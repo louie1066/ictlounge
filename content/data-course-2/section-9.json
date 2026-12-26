@@ -1,0 +1,1291 @@
+{
+ "lessons": [
+  {
+   "id": "extract-transform-load",
+   "title": "Extract, Transform, Load",
+   "summary": "Take raw data from the bike locks, clean it, and load it into a table for reports.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where does the data come from?",
+     "html": "<p>The trips table did not fall from the sky. Every night, the bike locks send a file. The website has its own list, and the workshop has another. Somebody must bring all this into one place.</p><p>This work has a name: <strong>ETL</strong>.</p><!--term--><p>It has three steps: <strong>extract</strong>, <strong>transform</strong> and <strong>load</strong>.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "ETL",
+       "say": "Extract, transform, load: three steps that bring data into one clean place.",
+       "eg": "Lock file, clean it, new_trips",
+       "mark": "clean it"
+      },
+      {
+       "word": "Extract",
+       "say": "Take the data out of the system where it was made.",
+       "eg": "Read the file of the bike locks",
+       "mark": "Read"
+      },
+      {
+       "word": "Transform",
+       "say": "Clean the data and change its form.",
+       "eg": "“HARBOUR ” becomes harbour",
+       "mark": "becomes"
+      },
+      {
+       "word": "Load",
+       "say": "Put the clean data into the table where people use it.",
+       "eg": "INSERT INTO new_trips",
+       "mark": "INSERT INTO"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/etl-steps.svg",
+      "alt": "Three steps. Extract: take the raw data from the bike locks, the website and the workshop. Transform: clean names, dates and types. Load: put the clean rows into one table for reports.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT * FROM raw_trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: this is the file from the locks for one day, 1 December 2026. It has 42 rows.</li><li>Profile it, as in Section 4. How many problems can you see?</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "“HARBOUR ” becomes “harbour”. Which step is this?",
+     "options": [
+      "Transform",
+      "Extract",
+      "Load",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain": "Cleaning and changing the form of the data is the transform step."
+    },
+    {
+     "type": "learn",
+     "title": "Transform",
+     "html": "<p>You know all the tools. Look at the plan:</p><ul><li><code>start_time</code>: keep only the date, the first 10 letters</li><li><code>station</code>: TRIM and LOWER</li><li><code>rider</code>: M becomes Member, and V becomes Visitor</li><li><code>minutes</code>: empty text becomes NULL, and the rest becomes real numbers</li><li>Two rows came twice. <code>SELECT DISTINCT *</code> takes out rows that are equal in <strong>every</strong> column.</li></ul>",
+     "code": [
+      "SELECT",
+      "  SUBSTR(start_time, 1, 10)",
+      "    AS trip_date,",
+      "  LOWER(TRIM(station))",
+      "    AS station,",
+      "  CASE rider",
+      "    WHEN 'M' THEN 'Member'",
+      "    ELSE 'Visitor'",
+      "  END AS rider,",
+      "  CAST(NULLIF(minutes, '')",
+      "    AS INTEGER) AS minutes",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips);"
+     ],
+     "after": "<ul><li>Try it and press Run: 40 clean rows.</li><li>Why is DISTINCT inside the brackets? There, the rows still have the exact time. Without the time, two different trips could look equal, and you would lose one.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT DISTINCT *\nFROM raw_trips",
+       "say": "Leaves out rows that are equal in every column."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Load",
+     "html": "<p>The table <strong>new_trips</strong> is still empty. <strong>INSERT ... SELECT</strong> puts the rows of a query into a table. The columns must be in the same order as in the table.</p><!--term--><p>Look at the first line: <code>DELETE FROM new_trips;</code> empties the table. Why? A load runs again and again. If you run it twice without this line, every trip is there twice.</p>",
+     "terms": [
+      {
+       "word": "INSERT ... SELECT",
+       "say": "Adds the rows of a query to a table.",
+       "eg": "INSERT INTO new_trips SELECT ...",
+       "mark": "INSERT INTO"
+      }
+     ],
+     "code": [
+      "DELETE FROM new_trips;",
+      "INSERT INTO new_trips",
+      "SELECT",
+      "  SUBSTR(start_time, 1, 10)",
+      "    AS trip_date,",
+      "  LOWER(TRIM(station))",
+      "    AS station,",
+      "  CASE rider",
+      "    WHEN 'M' THEN 'Member'",
+      "    ELSE 'Visitor'",
+      "  END AS rider,",
+      "  CAST(NULLIF(minutes, '')",
+      "    AS INTEGER) AS minutes",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips);",
+      "SELECT COUNT(*),",
+      "  COUNT(minutes)",
+      "FROM new_trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: 40 rows, and 37 with minutes.</li><li>Run it again. There are still 40.</li><li>Now take out the DELETE line and run it: 80 rows. Press <strong>Reset database</strong> to start again.</li></ul>",
+     "cheat": [
+      {
+       "code": "DELETE FROM new_trips;\nINSERT INTO new_trips\nSELECT ...;",
+       "say": "Empties the table and fills it. Safe to run again."
+      }
+     ],
+     "remember": [
+      "Extract, transform, load: take it, clean it, put it away.",
+      "Never change the source. Work on a copy.",
+      "Make a load safe to run again: empty the table first, or you get every row twice."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If a load runs twice, it is always better to have all the rows twice.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Then every total is twice as big. A good load gives the same result, however often you run it."
+    },
+    {
+     "type": "quiz",
+     "ask": "You find a mistake in the clean table. Where do you fix it?",
+     "options": [
+      "In the transform step, and then you load again",
+      "By hand in the clean table",
+      "In the file of the locks",
+      "In the report"
+     ],
+     "answer": 0,
+     "explain": "If you fix it by hand, the mistake comes back with the next load."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the load for a small table of station names.",
+     "code": [
+      "DELETE FROM new_trips;",
+      "[[INSERT INTO]] new_trips",
+      "[[SELECT]] date_id,",
+      "  station_id, 'Member',",
+      "  minutes",
+      "[[FROM]] fact_trips;"
+     ],
+     "extra": [
+      "CREATE VIEW",
+      "UPDATE",
+      "JOIN"
+     ],
+     "explain": "INSERT INTO names the table. Then comes an ordinary query with the columns in the same order."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only the good rows",
+     "html": "<p>Load only the trips that have <strong>minutes</strong> into <strong>new_trips</strong>. Then show the whole table.</p><ul><li>Add a condition at the end of the INSERT.</li></ul>",
+     "starter": [
+      "DELETE FROM new_trips;",
+      "INSERT INTO new_trips",
+      "SELECT",
+      "  SUBSTR(start_time, 1, 10)",
+      "    AS trip_date,",
+      "  LOWER(TRIM(station))",
+      "    AS station,",
+      "  CASE rider",
+      "    WHEN 'M' THEN 'Member'",
+      "    ELSE 'Visitor'",
+      "  END AS rider,",
+      "  CAST(NULLIF(minutes, '')",
+      "    AS INTEGER) AS minutes",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips);",
+      "SELECT * FROM new_trips;"
+     ],
+     "hint": "After FROM (SELECT DISTINCT * FROM raw_trips), take out the semicolon and add WHERE minutes <> '';",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Loads the 37 trips with minutes",
+       "fail": "Leave out the rows where <code>minutes</code> is an empty text."
+      },
+      {
+       "type": "uses",
+       "label": "Uses INSERT INTO",
+       "fail": "Use <code>INSERT INTO</code> in your query.",
+       "min": 1,
+       "word": "INSERT INTO"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DELETE FROM new_trips;",
+      "INSERT INTO new_trips",
+      "SELECT",
+      "  SUBSTR(start_time, 1, 10)",
+      "    AS trip_date,",
+      "  LOWER(TRIM(station))",
+      "    AS station,",
+      "  CASE rider",
+      "    WHEN 'M' THEN 'Member'",
+      "    ELSE 'Visitor'",
+      "  END AS rider,",
+      "  CAST(NULLIF(minutes, '')",
+      "    AS INTEGER) AS minutes",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips)",
+      "WHERE minutes <> '';",
+      "SELECT * FROM new_trips;"
+     ]
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "etl-or-elt",
+   "title": "ETL or ELT?",
+   "summary": "Change the order of two letters, and find out why many companies do it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Load first, clean later",
+     "html": "<p>In the old days, computers for databases were expensive. So people cleaned the data on another computer and loaded only the result. That is <strong>ETL</strong>.</p><p>Today, databases are fast. Many teams load the <strong>raw</strong> data first and clean it there, with SQL. The letters change places: <strong>ELT</strong>.</p><!--term--><p>The raw data goes into a <strong>staging table</strong>. Its name often starts with raw_ or stg_.</p><!--term-->",
+     "terms": [
+      {
+       "word": "ELT",
+       "say": "Extract, load, transform: load the raw data first, and clean it inside the database.",
+       "eg": "raw_trips first, then a view",
+       "mark": "raw_trips first"
+      },
+      {
+       "word": "Staging table",
+       "say": "A table for raw data that has just arrived. Reports do not use it.",
+       "eg": "raw_trips",
+       "mark": "raw_trips"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/etl-or-elt.svg",
+      "alt": "ETL and ELT. In ETL, the data is cleaned on the way and only clean data gets into the database. In ELT, the raw data goes into a staging table first, and a query cleans it inside the database. The raw data stays there.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the main difference between ETL and ELT?",
+     "options": [
+      "When the data is cleaned: before or after it is loaded",
+      "ELT does not clean the data",
+      "ETL is only for small data",
+      "ELT is a kind of file"
+     ],
+     "answer": 0,
+     "explain": "Both have the same three steps. Only the order is different."
+    },
+    {
+     "type": "learn",
+     "title": "Why keep the raw data?",
+     "html": "<p>Next month, the manager asks: “At what <strong>time</strong> of the day do people ride?” In the lesson before, you cut off the time. With ETL, it is gone. With ELT, the raw table still has it.</p>",
+     "code": [
+      "SELECT",
+      "  SUBSTR(start_time, 12, 2)",
+      "    AS hour,",
+      "  COUNT(*) AS trips",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips)",
+      "GROUP BY hour;"
+     ],
+     "after": "<ul><li>Try it and press Run: the trips of each hour, from 07 to 16.</li><li>But there is another side. Raw data can have names, addresses and other personal data. Keep only what you need and may keep, and not for ever.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is a good reason to clean the data before it gets into the database?",
+     "options": [
+      "It has personal data that nobody in the company should see",
+      "SQL cannot clean data",
+      "Raw data is always wrong",
+      "It looks nicer"
+     ],
+     "answer": 0,
+     "explain": "Take out personal data on the way. What is not in the database cannot be seen or stolen there."
+    },
+    {
+     "type": "learn",
+     "title": "Clean with a view",
+     "html": "<p>In ELT, the transform step can be a view on the staging table. You know this from Section 4. When new raw rows arrive, the view cleans them by itself.</p>",
+     "code": [
+      "DROP VIEW IF EXISTS trips_v;",
+      "CREATE VIEW trips_v AS",
+      "SELECT",
+      "  SUBSTR(start_time, 1, 10)",
+      "    AS trip_date,",
+      "  LOWER(TRIM(station))",
+      "    AS station,",
+      "  CASE rider",
+      "    WHEN 'M' THEN 'Member'",
+      "    ELSE 'Visitor'",
+      "  END AS rider,",
+      "  CAST(NULLIF(minutes, '')",
+      "    AS INTEGER) AS minutes",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips);",
+      "SELECT rider, COUNT(*),",
+      "  AVG(minutes)",
+      "FROM trips_v",
+      "GROUP BY rider;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Check every load",
+     "html": "<p>A load runs at night, and nobody watches. One day, a file is empty or a column has moved. Then the report is wrong in the morning.</p><p>So every load ends with a <strong>check</strong>. A good check is one row with the most important numbers.</p>",
+     "code": [
+      "SELECT",
+      "  (SELECT COUNT(*)",
+      "    FROM raw_trips) AS raw,",
+      "  (SELECT COUNT(*) FROM",
+      "    (SELECT DISTINCT *",
+      "      FROM raw_trips))",
+      "    AS different,",
+      "  (SELECT COUNT(*)",
+      "    FROM raw_trips",
+      "    WHERE minutes = '')",
+      "    AS no_minutes;"
+     ],
+     "after": "<ul><li>Try it and press Run: 42 raw rows, 40 different ones, 3 with no minutes.</li><li>If tomorrow has 0 rows, or 500 with no minutes, stop and look before anybody reads the report.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT\n  (SELECT COUNT(*) FROM a)\n    AS n_a,\n  (SELECT COUNT(*) FROM b)\n    AS n_b;",
+       "say": "Several checks in one row."
+      }
+     ],
+     "remember": [
+      "ETL cleans before loading. ELT loads the raw data first and cleans it in the database.",
+      "With ELT, the raw data is still there when you find a mistake.",
+      "After every load, check the number of rows and the gaps."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Reports should read from the staging table, because it is the newest.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The staging table is raw. Reports read the clean table or the view."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check for new spellings of stations: which names are not in dim_station?",
+     "code": [
+      "SELECT DISTINCT r.station",
+      "FROM [[raw_trips]] r",
+      "[[LEFT JOIN]] dim_station s",
+      "  ON LOWER(s.name)",
+      "    = LOWER(TRIM(r.station))",
+      "WHERE s.station_id [[IS NULL]];"
+     ],
+     "extra": [
+      "JOIN",
+      "= 0",
+      "fact_trips"
+     ],
+     "explain": "0 rows are good news: after cleaning, every name has a match."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: trips in the morning",
+     "html": "<p>Use the raw data to count the <strong>different</strong> rows for each <code>hour</code> before <strong>10</strong>. Show <code>hour</code> and <code>trips</code>.</p><ul><li>The hour is text: SUBSTR(start_time, 12, 2).</li></ul>",
+     "starter": [
+      "-- Trips before 10"
+     ],
+     "hint": "Take the query from the lesson and add WHERE SUBSTR(start_time, 12, 2) < '10' before GROUP BY.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "hour",
+        "trips"
+       ],
+       "label": "Shows the columns hour, trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>hour, trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the trips of the hours 07, 08 and 09",
+       "fail": "Compare the hour with the text <code>'10'</code>, and use the different rows only."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  SUBSTR(start_time, 12, 2)",
+      "    AS hour,",
+      "  COUNT(*) AS trips",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips)",
+      "WHERE",
+      "  SUBSTR(start_time, 12, 2)",
+      "    < '10'",
+      "GROUP BY hour;"
+     ]
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "database-warehouse-or-lake",
+   "title": "Database, Warehouse or Lake?",
+   "summary": "Choose the right place for the right data.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The daily work",
+     "html": "<p>Somebody takes a bike. The app writes <strong>one</strong> row, and it must be quick. A second later, somebody else pays. This is the job of an ordinary <strong>database</strong>. It keeps the company running.</p><p>Now an analyst asks for the average of five years. This one question reads millions of rows. If it runs in the same database, the apps get slow, and people wait at the lock.</p><p>So big companies copy the data to another place for reports.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The warehouse",
+     "html": "<p>A <strong>data warehouse</strong> is a database for questions. It has clean data from <strong>many</strong> systems: trips, payments, repairs, weather. It keeps the history for years.</p><!--term--><p>Think of a real warehouse: everything has a label and stands on the right shelf. ETL or ELT fills it, often every night.</p>",
+     "terms": [
+      {
+       "word": "Data warehouse",
+       "say": "A big database for reports, with clean data from many systems.",
+       "eg": "Five years of sales from all the shops",
+       "mark": "Five years"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/database-warehouse-lake.svg",
+      "alt": "Three places for data. A database is for the daily work: one trip starts, one customer pays. A warehouse is for reports: clean tables from many systems, over many years. A lake is for files of every kind, just as they are: photos, sensor data, texts.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question belongs in a warehouse?",
+     "options": [
+      "How did the trips change in five years, for each area?",
+      "Is bike 42 free now?",
+      "What is the phone number of this customer?",
+      "Start a new trip"
+     ],
+     "answer": 0,
+     "explain": "It reads a lot of history and gives a summary. The other three are daily work with one record."
+    },
+    {
+     "type": "learn",
+     "title": "The lake",
+     "html": "<p>Some data has no rows and columns: photos of broken bikes, texts from customers, millions of lines from sensors. A <strong>data lake</strong> takes all of it, just as it is, in files.</p><!--term--><p>It is cheap and it takes everything. But be careful: if nobody writes down what is in it, the lake becomes a <strong>swamp</strong>. Nobody finds anything, and nobody trusts it.</p>",
+     "terms": [
+      {
+       "word": "Data lake",
+       "say": "A big store for files of every kind, just as they are.",
+       "eg": "Photos, sensor files, e-mails",
+       "mark": "Photos"
+      }
+     ],
+     "remember": [
+      "Database: the daily work. Warehouse: reports about everything. Lake: files of every kind.",
+      "A lake with no order becomes a swamp: nobody can find or trust anything.",
+      "Most small companies need only a good database."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "10,000 photos of broken bikes. Where do they go?",
+     "options": [
+      "In a data lake",
+      "In a fact table",
+      "In a spreadsheet",
+      "In a view"
+     ],
+     "answer": 0,
+     "explain": "Photos are unstructured data. A lake stores files of every kind."
+    },
+    {
+     "type": "quiz",
+     "ask": "The app must know if bike 42 is free. Where does it look?",
+     "options": [
+      "In the database for the daily work",
+      "In the warehouse",
+      "In the lake",
+      "In last month's report"
+     ],
+     "answer": 0,
+     "explain": "It needs one record, and it needs it now. The warehouse may be a day old."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A warehouse has cleaner data than a lake.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Data is cleaned before people use it in the warehouse. A lake keeps files as they are."
+    },
+    {
+     "type": "quiz",
+     "ask": "A small café with one till asks for a data lake. What do you say?",
+     "options": [
+      "A database, or even a spreadsheet, is enough",
+      "Yes, every company needs one",
+      "Build a warehouse and a lake",
+      "Buy more computers first"
+     ],
+     "answer": 0,
+     "explain": "Tools cost time and money. Choose the smallest one that answers the questions."
+    },
+    {
+     "type": "learn",
+     "title": "Both in one",
+     "html": "<p>You may read the word <strong>lakehouse</strong>. It is a mix: files as in a lake, but with tables and rules as in a warehouse. The names change every few years. The questions stay the same: What kind of data is it? Who uses it? One record, or many years?</p>",
+     "code": [
+      "SELECT 'one record' AS job,",
+      "  COUNT(*) AS rows_read",
+      "FROM fact_trips",
+      "WHERE trip_id = 7",
+      "UNION ALL",
+      "SELECT 'report', COUNT(*)",
+      "FROM fact_trips;"
+     ],
+     "after": "<ul><li>Try it and press Run. Daily work needs one row. A report needs them all. This is why they often live in different places.</li></ul>"
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "the-star-schema",
+   "title": "Facts and Dimensions: the Star Schema",
+   "summary": "Build a report on the form that almost every warehouse uses.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What happened, and what describes it",
+     "html": "<p>In a warehouse, the tables have a special form. In the middle is one long table with the things that <strong>happened</strong>: trips, sales, visits. This is the <strong>fact table</strong>.</p><!--term--><p>Around it are short tables that <strong>describe</strong>: which station, which day, which bike. They are the <strong>dimension tables</strong>.</p><!--term--><p>Draw lines between them, and you see a star: the <strong>star schema</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Fact table",
+       "say": "The long table in the middle: one row for each thing that happened.",
+       "eg": "fact_trips: one row, one trip",
+       "mark": "one trip"
+      },
+      {
+       "word": "Dimension table",
+       "say": "A short table that describes the who, what, where or when.",
+       "eg": "dim_station: name and area",
+       "mark": "dim_station"
+      },
+      {
+       "word": "Star schema",
+       "say": "One fact table in the middle with dimension tables around it.",
+       "eg": "Trips, with stations and dates",
+       "mark": "Trips"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/star-schema.svg",
+      "alt": "A star schema. The fact table fact_trips is in the middle, with station_id, date_id and minutes. Around it are the dimension tables: dim_station with name and area, dim_date with month and weekday. A bigger company would add dim_bike and dim_member.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT * FROM fact_trips",
+      "LIMIT 10;"
+     ],
+     "after": "<ul><li>Try it and press Run: only numbers and keys. This makes the long table small and quick.</li><li>Look at <code>dim_station</code> and <code>dim_date</code> too: change the name after FROM.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A shop has a table with one row for each sale: date_id, product_id, amount. What is it?",
+     "options": [
+      "A fact table",
+      "A dimension table",
+      "A staging table",
+      "A view"
+     ],
+     "answer": 0,
+     "explain": "A sale is something that happened. The products and the dates would be dimensions."
+    },
+    {
+     "type": "learn",
+     "title": "A table of days?",
+     "html": "<p><code>dim_date</code> looks strange at first. It has one row for each day, with the month and the weekday. Why not use strftime?</p><p>Because now everybody uses the same words, and because a table can know more than a function: holidays, school days, festivals. You only add a column.</p>",
+     "code": [
+      "SELECT d.weekday,",
+      "  COUNT(*) AS trips",
+      "FROM fact_trips f",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "GROUP BY d.weekday",
+      "ORDER BY trips DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: Thursday is first, and Sunday is last.</li><li>(This small table has every 7th trip from September to November 2026.)</li></ul>",
+     "cheat": [
+      {
+       "code": "JOIN dim_date d\n  ON d.date_id = f.date_id",
+       "say": "Adds the month and the weekday to each fact."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One pattern for every report",
+     "html": "<p>Almost every report on a star has the same form:</p><ol><li>Start with the fact table.</li><li>Join the dimensions that you need.</li><li><strong>Group by</strong> columns of the dimensions.</li><li><strong>Add up</strong> or average the facts.</li></ol><p>Dimensions have one row for each key, so nothing is counted twice.</p>",
+     "code": [
+      "SELECT s.area, d.month,",
+      "  COUNT(*) AS trips,",
+      "  AVG(f.minutes) AS avg_min",
+      "FROM fact_trips f",
+      "JOIN dim_station s",
+      "  ON s.station_id",
+      "    = f.station_id",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "GROUP BY s.area, d.month;"
+     ],
+     "after": "<ul><li>Try it and press Run: six rows, two areas times three months.</li></ul>",
+     "remember": [
+      "Facts are numbers about things that happened. Dimensions say who, what, where and when.",
+      "Each dimension has one row for each thing, so a join does not count twice.",
+      "In a report, you group by a dimension and add up a fact."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In a star schema, you usually group by a column of a dimension table.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The dimensions have the words that people ask for, such as area, month or weekday. The facts are counted and added."
+    },
+    {
+     "type": "quiz",
+     "ask": "The manager wants “average minutes for each weekday”. Which tables do you need?",
+     "options": [
+      "fact_trips and dim_date",
+      "fact_trips and dim_station",
+      "dim_date and dim_station",
+      "All three"
+     ],
+     "answer": 0,
+     "explain": "The minutes are facts, and the weekday is in dim_date. The station is not in the question."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the report: minutes for each station name.",
+     "code": [
+      "SELECT s.name,",
+      "  [[SUM(f.minutes)]] AS total",
+      "FROM [[fact_trips]] f",
+      "JOIN [[dim_station]] s",
+      "  ON s.station_id",
+      "    = f.station_id",
+      "GROUP BY s.name;"
+     ],
+     "extra": [
+      "SUM(s.area)",
+      "dim_date",
+      "raw_trips"
+     ],
+     "explain": "The fact is added up, and the name comes from the dimension."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: weekend trips by area",
+     "html": "<p>For each <code>area</code>, count the trips on <strong>Saturday</strong> and <strong>Sunday</strong> together. Call the number <code>trips</code>.</p>",
+     "starter": [
+      "-- Weekend trips"
+     ],
+     "hint": "Join both dimensions. WHERE d.weekday IN ('Saturday', 'Sunday'), GROUP BY s.area.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "area",
+        "trips"
+       ],
+       "label": "Shows the columns area, trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>area, trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Counts the weekend trips for both areas",
+       "fail": "Join <code>dim_station</code> and <code>dim_date</code>, keep the two days, and group by area."
+      },
+      {
+       "type": "uses",
+       "label": "Uses JOIN",
+       "fail": "Use <code>JOIN</code> in your query.",
+       "min": 1,
+       "word": "JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT s.area,",
+      "  COUNT(*) AS trips",
+      "FROM fact_trips f",
+      "JOIN dim_station s",
+      "  ON s.station_id",
+      "    = f.station_id",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "WHERE d.weekday",
+      "  IN ('Saturday', 'Sunday')",
+      "GROUP BY s.area;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the best station of November",
+     "html": "<p>Which station had the most trips in <strong>November</strong>? Show its <code>name</code> and the number of <code>trips</code>. Only one row.</p>",
+     "starter": [
+      "-- Best station of November"
+     ],
+     "hint": "WHERE d.month = 'November', GROUP BY s.name, ORDER BY trips DESC, LIMIT 1.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "name",
+        "trips"
+       ],
+       "label": "Shows the columns name, trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>name, trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the station with the most trips in November",
+       "fail": "Keep November, count for each name, sort and take the first."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT s.name,",
+      "  COUNT(*) AS trips",
+      "FROM fact_trips f",
+      "JOIN dim_station s",
+      "  ON s.station_id",
+      "    = f.station_id",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "WHERE d.month = 'November'",
+      "GROUP BY s.name",
+      "ORDER BY trips DESC",
+      "LIMIT 1;"
+     ]
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "row-storage-and-column-storage",
+   "title": "Row Storage and Column Storage",
+   "summary": "Find out why the same question can take one second or one minute.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How a table lies on the disk",
+     "html": "<p>You see a table with rows and columns. But a disk is one long line. So the computer must decide what comes after what.</p><p><strong>Row storage</strong> writes the first row, then the second row, and so on.</p><!--term--><p><strong>Column storage</strong> writes the whole first column, then the whole second column.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Row storage",
+       "say": "Keeps all the values of one row together.",
+       "eg": "Good for finding one customer",
+       "mark": "one customer"
+      },
+      {
+       "word": "Column storage",
+       "say": "Keeps all the values of one column together.",
+       "eg": "Good for the average of 1 billion rows",
+       "mark": "average"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/rows-or-columns.svg",
+      "alt": "The same small table, stored in two ways. Row storage: trip 1, Harbour, 12, then trip 2, Castle, 30, then trip 3, Beach, 21. Column storage: all the trip numbers 1, 2, 3, then all the stations, then all the minutes 12, 30, 21. For the average of the minutes, column storage reads only the last block.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The app needs everything about trip 500. Which storage is better?",
+     "options": [
+      "Row storage, because all the values of the trip are together",
+      "Column storage, because it is newer",
+      "Both read the same",
+      "A lake"
+     ],
+     "answer": 0,
+     "explain": "With column storage, the computer must look in every column block for the one value."
+    },
+    {
+     "type": "learn",
+     "title": "How much must it read?",
+     "html": "<p>Let us count. The real trips table has 7 columns and 100,000 rows. Imagine that each value needs 8 bytes. (A byte is one small unit of storage.)</p><p>For <code>AVG(minutes)</code>, row storage reads all 7 columns. Column storage reads only one.</p>",
+     "code": [
+      "SELECT",
+      "  100000 * 7 * 8 / 1000000.0",
+      "    AS row_mb,",
+      "  100000 * 1 * 8 / 1000000.0",
+      "    AS column_mb;"
+     ],
+     "after": "<ul><li>Try it and press Run: 5.6 million bytes, or 0.8.</li><li>Change 100000 to 1000000000 for a billion trips in all three places where it stands for the rows. Now it is 56,000 or 8,000 megabytes. That is the difference between waiting and not waiting.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Equal neighbours",
+     "html": "<p>Column storage has a second advantage. In one column, the neighbours are alike: Member, Member, Member, Visitor. The computer can write “Member, 3 times”. This makes the data much smaller.</p><p>In a row, the neighbours are different: a number, a name, a date.</p>",
+     "code": [
+      "SELECT",
+      "  COUNT(*) AS all_values,",
+      "  COUNT(DISTINCT station_id)",
+      "    AS different",
+      "FROM fact_trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: 1,903 values, but only 10 different ones.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You must learn another kind of SQL for column storage.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "SELECT, JOIN and GROUP BY work in the same way. Only the speed is different."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your warehouse has column storage and asks for money for every byte that it reads. Which query is cheaper?",
+     "options": [
+      "SELECT AVG(minutes) FROM trips",
+      "SELECT * FROM trips",
+      "SELECT * FROM trips LIMIT 10",
+      "They cost the same"
+     ],
+     "answer": 0,
+     "explain": "It reads one column. In many of these systems, LIMIT does not help, because the whole columns are read first. You will meet this in BigQuery, in Data Analysis Expert."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which systems usually use column storage?",
+     "options": [
+      "Warehouses for reports",
+      "The database behind a shop's till",
+      "A phone's contact list",
+      "A text file"
+     ],
+     "answer": 0,
+     "explain": "Reports use a few columns and very many rows. The others work with one record at a time."
+    },
+    {
+     "type": "fill",
+     "ask": "A table has 20 columns of 8 bytes and 1 million rows. A report uses 2 columns. How many million bytes are read with column storage?",
+     "code": [
+      "SELECT",
+      "  1000000 * [[2]] * [[8]]",
+      "  / [[1000000]] AS million;"
+     ],
+     "extra": [
+      "20",
+      "160",
+      "1"
+     ],
+     "explain": "2 columns * 8 bytes = 16 million bytes. Row storage would read 160 million."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask only for what you need",
+     "html": "<p>Somebody wrote <code>SELECT *</code> for a report that needs only the <code>date_id</code> and the <code>minutes</code>. Change it so that it reads two columns.</p>",
+     "starter": [
+      "SELECT *",
+      "FROM fact_trips;"
+     ],
+     "hint": "Write the names of the two columns in place of the star.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "date_id",
+        "minutes"
+       ],
+       "label": "Shows the columns date_id, minutes in that order",
+       "fail": "Show exactly these columns, in this order: <code>date_id, minutes</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows only date_id and minutes",
+       "fail": "Name the two columns after <code>SELECT</code>, in this order."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT date_id, minutes",
+      "FROM fact_trips;"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which one is on this page?",
+     "html": "<p>The database in these lessons is SQLite. It uses <strong>row storage</strong>, and it is in almost every phone. For 100,000 trips, it is quick enough. For a billion trips, you would choose a warehouse with column storage.</p>",
+     "remember": [
+      "Row storage is good for one record. Column storage is good for totals over many records.",
+      "With column storage, ask only for the columns that you need. <code>SELECT *</code> reads everything.",
+      "You write the same SQL for both."
+     ]
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "load-the-weather-data",
+   "title": "Quiz and Project: Load the Weather Data",
+   "summary": "Check what you know, then build a load from the first look to the last check.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 9 in a nutshell",
+     "html": "<ul><li><strong>ETL</strong>: extract, transform, load. <strong>ELT</strong>: load first, then transform.</li><li>A load must be safe to run again, and it ends with a check.</li><li>A <strong>database</strong> is for the daily work, a <strong>warehouse</strong> for reports, and a <strong>lake</strong> for files of every kind.</li><li><strong>Star schema</strong>: facts in the middle, dimensions around them.</li><li><strong>Column storage</strong> is good for totals. Ask only for the columns you need.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the L in ETL stand for?",
+     "options": [
+      "Load",
+      "List",
+      "Learn",
+      "Link"
+     ],
+     "answer": 0,
+     "explain": "Extract, transform, load."
+    },
+    {
+     "type": "quiz",
+     "ask": "Every night, the load adds all the rows again, and the totals get bigger and bigger. What is missing?",
+     "options": [
+      "The table is not emptied before the load",
+      "The data is not extracted",
+      "The table has no name",
+      "There are too few columns"
+     ],
+     "answer": 0,
+     "explain": "DELETE FROM the table first, or load only the new rows."
+    },
+    {
+     "type": "quiz",
+     "ask": "dim_product has the name and the colour of each product. What is it?",
+     "options": [
+      "A dimension table",
+      "A fact table",
+      "A staging table",
+      "A lake"
+     ],
+     "answer": 0,
+     "explain": "It describes things. The sales would be the facts."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In ELT, the raw data stays in the database, so you can clean it again in another way.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "That is one of its biggest advantages."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which data goes in a lake, and not in a warehouse?",
+     "options": [
+      "Sound files of customer calls",
+      "Total sales for each month",
+      "A list of stations",
+      "A table of dates"
+     ],
+     "answer": 0,
+     "explain": "Sound is unstructured data. A lake takes any kind of file."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is SELECT * a bad habit in a warehouse with column storage?",
+     "options": [
+      "It reads all the columns, and that is slow and can cost money",
+      "It gives an error",
+      "It changes the data",
+      "It sorts the rows"
+     ],
+     "answer": 0,
+     "explain": "Read only the columns that your question needs."
+    },
+    {
+     "type": "code",
+     "title": "Load the Weather Data 1 of 5: a profile (2 marks)",
+     "html": "<p>A weather station sends its file for November 2026. It is in <strong>raw_weather</strong>. The station is American: the temperature is in Fahrenheit, and the rain is in inches. Dates have the day first. If the thermometer did not work, the file says -999.</p><p>Look at the table first. Then show the number of rows (<code>all_rows</code>), the number of different days (<code>days</code>) and the number of rows with <code>-999</code> (<code>no_temp</code>). All the columns are text.</p>",
+     "starter": [
+      "SELECT * FROM raw_weather;"
+     ],
+     "hint": "COUNT(*), COUNT(DISTINCT day), and SUM(CASE WHEN temp_f = '-999' THEN 1 ELSE 0 END)",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "all_rows",
+        "days",
+        "no_temp"
+       ],
+       "label": "Shows the columns all_rows, days, no_temp in that order",
+       "fail": "Show exactly these columns, in this order: <code>all_rows, days, no_temp</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the three numbers of the profile",
+       "fail": "Count the rows, the different days, and the rows with <code>'-999'</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS all_rows,",
+      "  COUNT(DISTINCT day) AS days,",
+      "  SUM(CASE WHEN",
+      "    temp_f = '-999'",
+      "    THEN 1 ELSE 0 END)",
+      "    AS no_temp",
+      "FROM raw_weather;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Load the Weather Data 2 of 5: transform (3 marks)",
+     "html": "<p>Write the transform step. Show 30 different rows with:</p><ul><li><code>weather_date</code>: year-month-day</li><li><code>max_temp</code>: in Celsius, rounded to 0 places. The rule is (F - 32) * 5 / 9. A -999 becomes NULL.</li><li><code>rain_mm</code>: in millimetres, rounded to 1 place. One inch is 25.4 mm.</li></ul>",
+     "starter": [
+      "-- Transform",
+      "SELECT DISTINCT",
+      "  SUBSTR(day, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(day, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(day, 1, 2)",
+      "    AS weather_date",
+      "FROM raw_weather;"
+     ],
+     "hint": "ROUND((CAST(NULLIF(temp_f, '-999') AS REAL) - 32) * 5 / 9, 0) and ROUND(CAST(rain_in AS REAL) * 25.4, 1). REAL is a number with a decimal point.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "weather_date",
+        "max_temp",
+        "rain_mm"
+       ],
+       "label": "Shows the columns weather_date, max_temp, rain_mm in that order",
+       "fail": "Show exactly these columns, in this order: <code>weather_date, max_temp, rain_mm</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 30 clean rows",
+       "fail": "Check the date, the two rules and the rounding. <code>NULLIF(temp_f, '-999')</code> makes the gap NULL."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT DISTINCT",
+      "  SUBSTR(day, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(day, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(day, 1, 2)",
+      "    AS weather_date,",
+      "  ROUND((CAST(",
+      "    NULLIF(temp_f, '-999')",
+      "    AS REAL) - 32) * 5 / 9, 0)",
+      "    AS max_temp,",
+      "  ROUND(CAST(rain_in",
+      "    AS REAL) * 25.4, 1)",
+      "    AS rain_mm",
+      "FROM raw_weather;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Load the Weather Data 3 of 5: load (2 marks)",
+     "html": "<p>Load the clean rows into the table <strong>weather</strong>. It has the columns weather_date, max_temp and rain_mm. Make the load safe to run again. Then show the whole table.</p>",
+     "starter": [
+      "-- Empty, fill, show"
+     ],
+     "hint": "DELETE FROM weather; then INSERT INTO weather and your query from step 2, then SELECT * FROM weather;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The table weather has 30 clean rows",
+       "fail": "Use <code>INSERT INTO weather</code> with your transform query, and end with <code>SELECT * FROM weather;</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses DELETE FROM",
+       "fail": "Use <code>DELETE FROM</code> in your query.",
+       "min": 1,
+       "word": "DELETE FROM"
+      },
+      {
+       "type": "uses",
+       "label": "Uses INSERT INTO",
+       "fail": "Use <code>INSERT INTO</code> in your query.",
+       "min": 1,
+       "word": "INSERT INTO"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DELETE FROM weather;",
+      "INSERT INTO weather",
+      "SELECT DISTINCT",
+      "  SUBSTR(day, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(day, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(day, 1, 2)",
+      "    AS weather_date,",
+      "  ROUND((CAST(",
+      "    NULLIF(temp_f, '-999')",
+      "    AS REAL) - 32) * 5 / 9, 0)",
+      "    AS max_temp,",
+      "  ROUND(CAST(rain_in",
+      "    AS REAL) * 25.4, 1)",
+      "    AS rain_mm",
+      "FROM raw_weather;",
+      "SELECT * FROM weather;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Load the Weather Data 4 of 5: check (2 marks)",
+     "html": "<p>End with a check. Keep your load, and show one row about <strong>weather</strong>: the number of rows (<code>n</code>), the rows with a temperature (<code>with_temp</code>), and the smallest and the largest temperature (<code>coldest</code>, <code>warmest</code>).</p>",
+     "starter": [
+      "DELETE FROM weather;",
+      "INSERT INTO weather",
+      "SELECT DISTINCT",
+      "  SUBSTR(day, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(day, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(day, 1, 2)",
+      "    AS weather_date,",
+      "  ROUND((CAST(",
+      "    NULLIF(temp_f, '-999')",
+      "    AS REAL) - 32) * 5 / 9, 0)",
+      "    AS max_temp,",
+      "  ROUND(CAST(rain_in",
+      "    AS REAL) * 25.4, 1)",
+      "    AS rain_mm",
+      "FROM raw_weather;",
+      "-- Your check:"
+     ],
+     "hint": "SELECT COUNT(*) AS n, COUNT(max_temp) AS with_temp, MIN(max_temp) AS coldest, MAX(max_temp) AS warmest FROM weather;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "n",
+        "with_temp",
+        "coldest",
+        "warmest"
+       ],
+       "label": "Shows the columns n, with_temp, coldest, warmest in that order",
+       "fail": "Show exactly these columns, in this order: <code>n, with_temp, coldest, warmest</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the check of the load",
+       "fail": "Ask the table <strong>weather</strong>, not the raw table."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DELETE FROM weather;",
+      "INSERT INTO weather",
+      "SELECT DISTINCT",
+      "  SUBSTR(day, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(day, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(day, 1, 2)",
+      "    AS weather_date,",
+      "  ROUND((CAST(",
+      "    NULLIF(temp_f, '-999')",
+      "    AS REAL) - 32) * 5 / 9, 0)",
+      "    AS max_temp,",
+      "  ROUND(CAST(rain_in",
+      "    AS REAL) * 25.4, 1)",
+      "    AS rain_mm",
+      "FROM raw_weather;",
+      "SELECT COUNT(*) AS n,",
+      "  COUNT(max_temp)",
+      "    AS with_temp,",
+      "  MIN(max_temp) AS coldest,",
+      "  MAX(max_temp) AS warmest",
+      "FROM weather;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Load the Weather Data, step 5 of 5 (1 mark). Which note do you write for the team?",
+     "options": [
+      "Loaded 30 days of November 2026. One day was there twice. 17 November has no temperature. The values go from 4 to 14 degrees.",
+      "Loaded 31 days of November 2026.",
+      "Loaded 30 days. On 17 November it was -573 degrees.",
+      "Loaded 29 days, because one day was wrong."
+     ],
+     "answer": 0,
+     "explain": "November has 30 days, so the row count is right. A missing temperature is a gap, not a number. If you forget NULLIF, -999 becomes -573 degrees, colder than anything in the universe.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have built a complete load: profile, transform, load and check. Add up your marks: the project has 10.</p><p>Only the final project is left. You will need everything: SQL, statistics and careful claims.</p>"
+    }
+   ],
+   "db": "bikes-etl"
+  }
+ ]
+}

@@ -117,47 +117,128 @@
   {
    "number": 2,
    "title": "Group and Compare",
-   "summary": "Get one answer for each station or month with GROUP BY, make your own groups with CASE, and work out shares."
+   "summary": "Get one answer for each station or month with GROUP BY, make your own groups with CASE, and work out shares.",
+   "picture": {
+    "src": "data-course-2/section-2-group-and-compare.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Coloured dots are sorted into three groups. Below each group stands a column, and the tallest column belongs to the biggest group"
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "db": "bikes"
   },
   {
    "number": 3,
    "title": "Join Tables Safely",
-   "summary": "Put facts from several tables together, keep the rows that have no match, and stop a join from counting twice."
+   "summary": "Put facts from several tables together, keep the rows that have no match, and stop a join from counting twice.",
+   "picture": {
+    "src": "data-course-2/section-3-join-tables.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two overlapping circles, trips and stations, with a key where they meet. Below them is a small result table with columns from both"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "db": "bikes"
   },
   {
    "number": 4,
    "title": "Clean Data with SQL",
-   "summary": "Profile a table, deal with empty values and duplicates, fix types and dates, and save a clean version."
+   "summary": "Profile a table, deal with empty values and duplicates, fix types and dates, and save a clean version.",
+   "picture": {
+    "src": "data-course-2/section-4-clean-data.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A list with badly written station names goes through a filter and comes out as a clean list with a tick"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "db": "bikes"
   },
   {
    "number": 5,
    "title": "Questions in Steps",
-   "summary": "Break a hard question into named steps, rank rows, and follow a trend with running totals and moving averages."
+   "summary": "Break a hard question into named steps, rank rows, and follow a trend with running totals and moving averages.",
+   "picture": {
+    "src": "data-course-2/section-5-steps-and-trends.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Three steps, 1, 2 and 3, lead up to a line chart with a smooth trend line"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "db": "bikes"
   },
   {
    "number": 6,
    "title": "Describe Data with Statistics",
-   "summary": "Use the median, quartiles, standard deviation and box plots, and decide if an outlier is a mistake or news."
+   "summary": "Use the median, quartiles, standard deviation and box plots, and decide if an outlier is a mistake or news.",
+   "picture": {
+    "src": "data-course-2/section-6-statistics.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A histogram with a tail on the right, a box plot below it, and one dot far away with a question mark"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "db": "bikes"
   },
   {
    "number": 7,
    "title": "Probability and Sampling",
-   "summary": "Work out chances from data, spot a bad sample, and say how sure you are with a confidence interval."
+   "summary": "Work out chances from data, spot a bad sample, and say how sure you are with a confidence interval.",
+   "picture": {
+    "src": "data-course-2/section-7-sampling.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A few coloured dots are taken out of a big box of dots. Below them, a line shows an estimate with a margin on both sides"
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "db": "bikes"
   },
   {
    "number": 8,
    "title": "Correlation and Careful Claims",
-   "summary": "Measure how two numbers move together, find hidden groups, and check a claim before you make it."
+   "summary": "Measure how two numbers move together, find hidden groups, and check a claim before you make it.",
+   "picture": {
+    "src": "data-course-2/section-8-correlation.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A scatter chart. All the dots together go up, but inside each of two groups the dots go down"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "db": "bikes"
   },
   {
    "number": 9,
    "title": "ETL, Warehouses and Lakes",
-   "summary": "See how data travels from many systems into one place, and how a star schema keeps it easy to use."
+   "summary": "See how data travels from many systems into one place, and how a star schema keeps it easy to use.",
+   "picture": {
+    "src": "data-course-2/section-9-warehouse.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Three sources lead to a cleaning step and then to a star of tables: one fact table with four dimension tables around it"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "db": "bikes"
   },
   {
    "number": 10,
    "title": "Final Project: Why Are Members Leaving?",
-   "summary": "Plan, query, test the claims and write a report. Then take the final quiz and get your certificate."
+   "summary": "Plan, query, test the claims and write a report. Then take the final quiz and get your certificate.",
+   "picture": {
+    "src": "data-course-2/section-10-final-project.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A report with a line chart that has one high point, a magnifying glass, and a certificate with a star"
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "db": "bikes"
   }
  ]
 }

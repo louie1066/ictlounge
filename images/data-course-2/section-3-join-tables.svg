@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Two overlapping circles, trips and stations, with a key where they meet. Below them is a small result table with columns from both</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="175" cy="105" r="82" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="305" cy="105" r="82" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="140" y="112" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">trips</text>
+  <text x="334" y="112" font-size="16" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">stations</text>
+  <circle cx="240" cy="88" r="13" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <path d="M240 101V138M240 122H252M240 134H252" fill="none" stroke="#b45309" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="120" y="200" width="80" height="24" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="200" y="200" width="80" height="24" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="280" y="200" width="80" height="24" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="120" y="224" width="80" height="24" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="200" y="224" width="80" height="24" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="280" y="224" width="80" height="24" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="120" y="248" width="80" height="24" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="200" y="248" width="80" height="24" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="280" y="248" width="80" height="24" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="14" y="280" width="452" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="309" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">JOIN ... ON, LEFT JOIN</text>
+</svg>

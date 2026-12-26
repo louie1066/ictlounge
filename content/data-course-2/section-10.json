@@ -1,0 +1,885 @@
+{
+ "lessons": [
+  {
+   "id": "plan-and-profile",
+   "title": "Plan and Profile",
+   "summary": "Turn the manager's question into a plan, and take a first look at the members.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The question",
+     "html": "<p>The manager writes: “Something is wrong. Many members have left this year. <strong>Why?</strong> Is it the price of Plus? The bad weather? Do we need new bikes? Please find out. I have a meeting on Friday.”</p><p>This is your final project. It has <strong>20 marks</strong>: 5 in this lesson, 8 in the next and 7 in the third. After that comes the final quiz with your certificate.</p><p>The number that we need is the <strong>churn rate</strong>. Companies look at it every month, because it costs much more to find a new customer than to keep one.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Churn rate",
+       "say": "The share of customers who leave in a certain time.",
+       "eg": "8 of 100 members left this year: 8%",
+       "mark": "8%"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/project-plan.svg",
+      "alt": "The plan for the project. The question: why are members leaving? Then four small questions: how many and when, where, who, and what happened there? Then test each explanation, and write the report.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Explanations first",
+     "html": "<p>Before you look at the data, write down what could be the reason. Each one is a <strong>hypothesis</strong>.</p><!--term--><ul><li><strong>A:</strong> Plus is too expensive.</li><li><strong>B:</strong> The weather was bad.</li><li><strong>C:</strong> It always happens at this time of the year.</li><li><strong>D:</strong> Something happened at one station.</li></ul><p>Why now? If you look first, you will find <strong>one</strong> pattern, like it, and stop. With a list, you must test them all.</p>",
+     "terms": [
+      {
+       "word": "Hypothesis",
+       "say": "A possible explanation that you can test with data.",
+       "eg": "“They leave because Plus is too expensive.”",
+       "mark": "because Plus is too expensive"
+      }
+     ],
+     "remember": [
+      "Turn a big question into small ones that a query can answer.",
+      "Write down several explanations before you look for the answer. If not, you see only what you expect.",
+      "Profile the data first, even if you know it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a good hypothesis?",
+     "options": [
+      "Members leave because their station was closed",
+      "Members are strange",
+      "Is something wrong?",
+      "We need more members"
+     ],
+     "answer": 0,
+     "explain": "You can test it: compare members of the closed station with the others."
+    },
+    {
+     "type": "quiz",
+     "ask": "For hypothesis C, which comparison do you need?",
+     "options": [
+      "The same months of last year",
+      "Members and visitors",
+      "Red and blue bikes",
+      "Harbour and Castle"
+     ],
+     "answer": 0,
+     "explain": "If it happens every spring, last year must show it too."
+    },
+    {
+     "type": "fill",
+     "ask": "Get ready: complete the query for people who left in May 2026.",
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM members",
+      "WHERE left_on [[>=]] '2026-05-01'",
+      "  [[AND]] left_on",
+      "    [[<]] '2026-06-01';"
+     ],
+     "extra": [
+      "OR",
+      "=",
+      "LIKE"
+     ],
+     "explain": "From the first day of May to before the first day of June: 97 people."
+    },
+    {
+     "type": "code",
+     "title": "Final Project 1 of 9: profile the members (2 marks)",
+     "html": "<p>Look at the <strong>members</strong> table. Show in one row:</p><ul><li>the number of people (<code>people</code>)</li><li>how many have left (<code>have_left</code>)</li><li>the first and the last date in <code>left_on</code> (<code>first_date</code> and <code>last_date</code>)</li></ul>",
+     "starter": [
+      "-- Profile of members"
+     ],
+     "hint": "COUNT(*), COUNT(left_on), MIN(left_on), MAX(left_on)",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "people",
+        "have_left",
+        "first_date",
+        "last_date"
+       ],
+       "label": "Shows the columns people, have_left, first_date, last_date in that order",
+       "fail": "Show exactly these columns, in this order: <code>people, have_left, first_date, last_date</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the profile of the members table",
+       "fail": "Four columns: all people, those who left, and the first and last date."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS people,",
+      "  COUNT(left_on) AS have_left,",
+      "  MIN(left_on) AS first_date,",
+      "  MAX(left_on) AS last_date",
+      "FROM members;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Final Project 2 of 9: is it true? (3 marks)",
+     "html": "<p>The manager says that <strong>many</strong> have left this year. Check it. For <strong>2025</strong> and <strong>2026</strong>, show the <code>year</code>, the number of people who left (<code>have_left</code>), and what percentage this is of all 2,000 people (<code>percent</code>, 1 decimal place).</p><ul><li>Use a subquery for the total, not the number 2000.</li></ul>",
+     "starter": [
+      "-- People who left each year"
+     ],
+     "hint": "WHERE left_on IS NOT NULL, GROUP BY strftime('%Y', left_on), and divide by (SELECT COUNT(*) FROM members).",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "year",
+        "have_left",
+        "percent"
+       ],
+       "label": "Shows the columns year, have_left, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>year, have_left, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows both years with the numbers and percentages",
+       "fail": "Leave out the people who are still here, and use a subquery for all the members."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y', left_on)",
+      "    AS year,",
+      "  COUNT(*) AS have_left,",
+      "  ROUND(COUNT(*) * 100.0 /",
+      "    (SELECT COUNT(*)",
+      "      FROM members), 1)",
+      "    AS percent",
+      "FROM members",
+      "WHERE left_on IS NOT NULL",
+      "GROUP BY year;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The manager is right",
+     "html": "<p>122 people left in 2025, and 334 in 2026. And 2026 is even a part year. So there really is something to find.</p><p>Now you know <strong>that</strong> it happened. In the next lesson, you will ask <strong>when</strong>, <strong>where</strong> and <strong>who</strong>.</p>"
+    }
+   ]
+  },
+  {
+   "id": "query-the-data",
+   "title": "Query the Data",
+   "summary": "Ask when, where and who, and follow the pattern.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "When, where, who?",
+     "html": "<p>Good analysts do not guess. They cut the data in different ways and look for the place where the number is much bigger than the rest.</p><p>Every cut is one query: by month, by station, by plan. Three of them are your tasks here.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You cut the data by station and see that Harbour lost 35 members and Museum 10. Is Harbour the problem?",
+     "options": [
+      "Not yet: Harbour has many more members, so compare rates",
+      "Yes, 35 is more than 10",
+      "Yes, because Harbour is first",
+      "No, 35 is a small number"
+     ],
+     "answer": 0,
+     "explain": "35 of 312 is 11%, and 10 of 90 is 11%. The rates are the same."
+    },
+    {
+     "type": "code",
+     "title": "Final Project 3 of 9: when? (2 marks)",
+     "html": "<p>Count the people who left in each <code>month</code> (year and month). Call the number <code>have_left</code>, and put the months in order.</p>",
+     "starter": [
+      "-- When did they leave?"
+     ],
+     "hint": "strftime('%Y-%m', left_on) AS month, WHERE left_on IS NOT NULL, GROUP BY month, ORDER BY month",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "have_left"
+       ],
+       "label": "Shows the columns month, have_left in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, have_left</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the number for every month, in order",
+       "fail": "Group by year and month of <code>left_on</code>, without the empty values.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m', left_on)",
+      "    AS month,",
+      "  COUNT(*) AS have_left",
+      "FROM members",
+      "WHERE left_on IS NOT NULL",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at your result. What stands out?",
+     "options": [
+      "April, May and June 2026 are far above the other months",
+      "It gets worse every month",
+      "Every spring is bad",
+      "December is the worst month"
+     ],
+     "answer": 0,
+     "explain": "36, 97 and 79, when most months have 5 to 19. Spring 2025 was normal, so it does not happen every year."
+    },
+    {
+     "type": "code",
+     "title": "Final Project 4 of 9: where? (3 marks)",
+     "html": "<p>For each home station, show the <code>name</code>, the number of <code>people</code> and the churn rate <code>percent</code> (the share who have left, 1 decimal place). Put the highest rate first.</p>",
+     "starter": [
+      "-- Where did they live?"
+     ],
+     "hint": "JOIN stations on home_station_id. ROUND(COUNT(m.left_on) * 100.0 / COUNT(*), 1) AS percent.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "name",
+        "people",
+        "percent"
+       ],
+       "label": "Shows the columns name, people, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>name, people, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the churn rate of each home station, highest first",
+       "fail": "Join the home station, work out the share who left, and sort.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses JOIN",
+       "fail": "Use <code>JOIN</code> in your query.",
+       "min": 1,
+       "word": "JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT s.name,",
+      "  COUNT(*) AS people,",
+      "  ROUND(COUNT(m.left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS percent",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY s.name",
+      "ORDER BY percent DESC;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "One station",
+     "html": "<p>Lighthouse: 61%. No other station is above 26%. In Section 5, you saw that the trips at Lighthouse fell too. Now put both facts together: when and where.</p>",
+     "image": {
+      "src": "data-course-2/leaving-by-month.svg",
+      "alt": "Members who left in each month from February 2025 to November 2026. In most months, 5 to 19 people left. In April 2026 it was 36, in May 97 and in June 79. The dark part of the columns shows the members of Lighthouse: 22, 77 and 67.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  strftime('%Y-%m', left_on)",
+      "    AS month,",
+      "  SUM(CASE WHEN",
+      "    home_station_id = 9",
+      "    THEN 1 ELSE 0 END)",
+      "    AS lighthouse,",
+      "  SUM(CASE WHEN",
+      "    home_station_id <> 9",
+      "    THEN 1 ELSE 0 END)",
+      "    AS others",
+      "FROM members",
+      "WHERE left_on >= '2026-01-01'",
+      "GROUP BY month;"
+     ],
+     "after": "<ul><li>Try it and press Run: 22, 77 and 67 people from Lighthouse in three months. The others hardly changed.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Final Project 5 of 9: what happened there? (3 marks)",
+     "html": "<p>Look at the trips that <strong>started</strong> at Lighthouse (station <strong>9</strong>) from <strong>1 April to 31 May 2026</strong>. Show each day with trips (<code>trip_date</code>) and the date of the day with trips <strong>before</strong> it (<code>before</code>), but only where there is a gap of more than <strong>1</strong> day.</p><ul><li>Steps: the different days, then LAG, then a filter with <code>julianday(trip_date) - julianday(before) &gt; 1</code>.</li></ul>",
+     "starter": [
+      "-- A gap at Lighthouse?",
+      "WITH days AS (",
+      "  SELECT DISTINCT trip_date",
+      "  FROM trips",
+      "  WHERE station_id = 9",
+      "    AND trip_date",
+      "      >= '2026-04-01'",
+      "    AND trip_date",
+      "      < '2026-06-01')",
+      "SELECT * FROM days;"
+     ],
+     "hint": "Add a step with LAG(trip_date) OVER (ORDER BY trip_date) AS before. Then keep the rows where the difference of the two julianday values is more than 1.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "trip_date",
+        "before"
+       ],
+       "label": "Shows the columns trip_date, before in that order",
+       "fail": "Show exactly these columns, in this order: <code>trip_date, before</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the one gap in the trips of Lighthouse",
+       "fail": "Put the day before beside each day with <code>LAG</code>, and keep only gaps of more than 1 day."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LAG",
+       "fail": "Use <code>LAG</code> in your query.",
+       "min": 1,
+       "word": "LAG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH days AS (",
+      "  SELECT DISTINCT trip_date",
+      "  FROM trips",
+      "  WHERE station_id = 9",
+      "    AND trip_date",
+      "      >= '2026-04-01'",
+      "    AND trip_date",
+      "      < '2026-06-01'),",
+      "pairs AS (",
+      "  SELECT trip_date,",
+      "    LAG(trip_date) OVER (",
+      "      ORDER BY trip_date)",
+      "      AS before",
+      "  FROM days)",
+      "SELECT trip_date, before",
+      "FROM pairs",
+      "WHERE julianday(trip_date)",
+      "  - julianday(before) > 1;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "A closed station",
+     "html": "<p>There were trips on 12 April and again on 25 May, and none between. For <strong>42 days</strong>, nobody took a bike at Lighthouse. You call the station team. “Yes,” they say, “the street was open for building work. We had to close the station.”</p><p>Did anybody tell the members? Nobody remembers.</p>",
+     "remember": [
+      "Ask when, where and who. A pattern in one of them shows you where to look.",
+      "Compare rates, not totals.",
+      "Keep every query. Somebody will ask you how you got the number."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The gap in the trips proves that the closed station was the reason.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It is a strong hint: the right time and the right place. But you must still test the other explanations and compare with the other stations."
+    }
+   ]
+  },
+  {
+   "id": "test-and-report",
+   "title": "Test the Claims and Write the Report",
+   "summary": "Test every explanation, and write a report that the manager can use on Friday.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A fair comparison",
+     "html": "<p>Your hypothesis is D: “Members left because Lighthouse was closed.” To test it, you need a <strong>comparison group</strong>: members of the other stations, in the <strong>same weeks</strong>. They had the same weather, the same prices and the same season.</p><!--term--><p>Count only people who were members on 13 April. Then look who left from 13 April to 30 June.</p><p>Facts that make your claim stronger or weaker are the <strong>evidence</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Comparison group",
+       "say": "A similar group where the thing did not happen.",
+       "eg": "Members of the other nine stations",
+       "mark": "other nine stations"
+      },
+      {
+       "word": "Evidence",
+       "say": "Facts that make a claim stronger or weaker.",
+       "eg": "55% at Lighthouse, 3% elsewhere",
+       "mark": "55% at Lighthouse"
+      }
+     ],
+     "code": [
+      "WITH there AS (",
+      "  SELECT home_station_id,",
+      "    plan,",
+      "    CASE WHEN left_on",
+      "      BETWEEN '2026-04-13'",
+      "      AND '2026-06-30'",
+      "      THEN 1.0 ELSE 0 END",
+      "      AS has_left",
+      "  FROM members",
+      "  WHERE joined < '2026-04-13'",
+      "    AND (left_on IS NULL",
+      "    OR left_on",
+      "      >= '2026-04-13'))",
+      "SELECT COUNT(*),",
+      "  SUM(has_left)",
+      "FROM there;"
+     ],
+     "after": "<ul><li>Try it and press Run: 1,823 people were members on that day, and 207 of them left in these weeks.</li><li>This step is long. Read it slowly: who was there, and who has left?</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Final Project 6 of 9: Lighthouse and the others (3 marks)",
+     "html": "<p>Use the step. Show for <code>Lighthouse</code> and for <code>Others</code> (a column called <code>who</code>):</p><ul><li>the number of <code>people</code></li><li>the <code>percent</code> who left in these weeks (1 decimal place)</li><li>the <code>margin</code> of error in percent (1 decimal place): 196 * SQRT(p * (1 - p) / n), where p is AVG(has_left)</li></ul>",
+     "starter": [
+      "WITH there AS (",
+      "  SELECT home_station_id,",
+      "    plan,",
+      "    CASE WHEN left_on",
+      "      BETWEEN '2026-04-13'",
+      "      AND '2026-06-30'",
+      "      THEN 1.0 ELSE 0 END",
+      "      AS has_left",
+      "  FROM members",
+      "  WHERE joined < '2026-04-13'",
+      "    AND (left_on IS NULL",
+      "    OR left_on",
+      "      >= '2026-04-13'))",
+      "SELECT CASE",
+      "    WHEN home_station_id = 9",
+      "      THEN 'Lighthouse'",
+      "    ELSE 'Others'",
+      "  END AS who",
+      "FROM there",
+      "GROUP BY who;"
+     ],
+     "hint": "COUNT(*) AS people, ROUND(AVG(has_left) * 100, 1) AS percent, ROUND(196 * SQRT(AVG(has_left) * (1 - AVG(has_left)) / COUNT(*)), 1) AS margin",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "who",
+        "people",
+        "percent",
+        "margin"
+       ],
+       "label": "Shows the columns who, people, percent, margin in that order",
+       "fail": "Show exactly these columns, in this order: <code>who, people, percent, margin</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows both groups with the share and the margin",
+       "fail": "Use the column <code>has_left</code> of the step. Its average is p."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SQRT",
+       "fail": "Use <code>SQRT</code> in your query.",
+       "min": 1,
+       "word": "SQRT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH there AS (",
+      "  SELECT home_station_id,",
+      "    plan,",
+      "    CASE WHEN left_on",
+      "      BETWEEN '2026-04-13'",
+      "      AND '2026-06-30'",
+      "      THEN 1.0 ELSE 0 END",
+      "      AS has_left",
+      "  FROM members",
+      "  WHERE joined < '2026-04-13'",
+      "    AND (left_on IS NULL",
+      "    OR left_on",
+      "      >= '2026-04-13'))",
+      "SELECT CASE",
+      "    WHEN home_station_id = 9",
+      "      THEN 'Lighthouse'",
+      "    ELSE 'Others'",
+      "  END AS who,",
+      "  COUNT(*) AS people,",
+      "  ROUND(AVG(has_left) * 100,",
+      "    1) AS percent,",
+      "  ROUND(196 * SQRT(",
+      "    AVG(has_left)",
+      "    * (1 - AVG(has_left))",
+      "    / COUNT(*)), 1)",
+      "    AS margin",
+      "FROM there",
+      "GROUP BY who;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Not by chance",
+     "html": "<p>55.3% plus or minus 5.6 at Lighthouse, and 2.7% plus or minus 0.8 at the others. These two ranges are very far apart. This is not chance.</p><p>And one year before, in the same weeks, both groups had less than 2%. So it is not the season.</p>",
+     "image": {
+      "src": "data-course-2/evidence-table.svg",
+      "alt": "The evidence. Members who left from 13 April to 30 June 2026. Lighthouse: 166 of 300, 55 percent. All other stations: 41 of 1,523, 3 percent. One year before, in the same weeks, Lighthouse had 1.5 percent and the others 1.6 percent.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Final Project 7 of 9: is it the price? (2 marks)",
+     "html": "<p>Test hypothesis A. Compare the two plans <strong>inside</strong> both groups. Show <code>who</code>, <code>plan</code> and <code>percent</code> (1 decimal place), with the same step.</p>",
+     "starter": [
+      "-- Plans inside both groups",
+      "WITH there AS (",
+      "  SELECT home_station_id,",
+      "    plan,",
+      "    CASE WHEN left_on",
+      "      BETWEEN '2026-04-13'",
+      "      AND '2026-06-30'",
+      "      THEN 1.0 ELSE 0 END",
+      "      AS has_left",
+      "  FROM members",
+      "  WHERE joined < '2026-04-13'",
+      "    AND (left_on IS NULL",
+      "    OR left_on",
+      "      >= '2026-04-13'))"
+     ],
+     "hint": "Take your query from the last task. Add plan to SELECT and to GROUP BY.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "who",
+        "plan",
+        "percent"
+       ],
+       "label": "Shows the columns who, plan, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>who, plan, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the four groups with their percentages",
+       "fail": "Group by <code>who</code> and <code>plan</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH there AS (",
+      "  SELECT home_station_id,",
+      "    plan,",
+      "    CASE WHEN left_on",
+      "      BETWEEN '2026-04-13'",
+      "      AND '2026-06-30'",
+      "      THEN 1.0 ELSE 0 END",
+      "      AS has_left",
+      "  FROM members",
+      "  WHERE joined < '2026-04-13'",
+      "    AND (left_on IS NULL",
+      "    OR left_on",
+      "      >= '2026-04-13'))",
+      "SELECT CASE",
+      "    WHEN home_station_id = 9",
+      "      THEN 'Lighthouse'",
+      "    ELSE 'Others'",
+      "  END AS who,",
+      "  plan,",
+      "  ROUND(AVG(has_left) * 100,",
+      "    1) AS percent",
+      "FROM there",
+      "GROUP BY who, plan;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Final Project 8 of 9 (1 mark). What about the four explanations?",
+     "options": [
+      "D fits the data. A, B and C do not: both plans left, the other stations had the same weather, and last year was normal",
+      "A fits: Plus is too expensive",
+      "B fits: April was wet",
+      "All four are equally likely"
+     ],
+     "answer": 0,
+     "explain": "At Lighthouse, more than half of both plans left. In the other stations, almost nobody did, with the same prices, weather and season.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What a report needs",
+     "html": "<p>The manager has two minutes. Put the answer first:</p><ol><li><strong>Answer:</strong> one or two sentences.</li><li><strong>Evidence:</strong> the three or four numbers that show it.</li><li><strong>Limits:</strong> what you do not know.</li><li><strong>Recommendation:</strong> what to do now.</li></ol><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Limits",
+       "say": "What your data cannot tell you. An honest report says it.",
+       "eg": "We did not ask anybody why they left",
+       "mark": "did not ask"
+      },
+      {
+       "word": "Recommendation",
+       "say": "Your advice after the analysis. It says what to do.",
+       "eg": "Give the Lighthouse members a free month",
+       "mark": "Give"
+      }
+     ],
+     "remember": [
+      "Test the other explanations too, not only your favourite.",
+      "A strong case: the right time, the right place, a big gap, and a good reason.",
+      "A report has the answer first, then the evidence, the limits and the recommendation."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Final Project 9 of 9 (1 mark). Which report do you send?",
+     "options": [
+      "Most of these members left because Lighthouse was closed for 42 days. 55% of its members left from April to June, but only 3% elsewhere. We did not ask them why. Write to them, offer a free month, and tell members early before a station closes.",
+      "Members leave because of many reasons. We should look at more data next year.",
+      "456 members left. The churn rate is 22.8%. The query has 14 lines and uses BETWEEN.",
+      "Lighthouse is a bad station. We should close it for ever."
+     ],
+     "answer": 0,
+     "explain": "The first report has the answer, the evidence, a limit and a recommendation. It is a claim with very strong evidence, and it says honestly that nobody was asked.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "A model report",
+     "html": "<p><strong>To:</strong> the manager. <strong>About:</strong> members who left in 2026</p><p><strong>Answer.</strong> Lighthouse was closed from 13 April to 24 May 2026. Most of the extra members who left this year lived near this station.</p><p><strong>Evidence.</strong></p><ul><li>166 of the 300 Lighthouse members left from 13 April to 30 June: 55%. At the other stations, 41 of 1,523 did: 3%.</li><li>In the same weeks of 2025, both groups were under 2%.</li><li>Basic and Plus members left in the same way, so the price is not the reason.</li></ul><p><strong>Limits.</strong> We did not ask people why they left. The data does not show if they were told about the building work.</p><p><strong>Recommendation.</strong> Write to the 166 people and offer a free month. Before the next closing, tell members early and put bikes nearby.</p><p>Now add up your marks: the final project has <strong>20</strong>. 16 or more is excellent. With 10 or more, you can be proud. With fewer, look at the lessons again and try once more.</p>"
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz, Certificate and What Next",
+   "summary": "Show what you have learned, print your certificate and choose your next course.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You started with <code>SELECT * FROM trips;</code>. Now you can:</p><ul><li>ask a database questions with joins, groups, named steps and windows</li><li>clean messy data, and check every step</li><li>describe data with the median, quartiles and the standard deviation</li><li>say how sure you are, and judge if a claim is true, false or not proven</li></ul><p>Twelve questions are left. Good luck!</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of a query filters groups?",
+     "options": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "LIMIT"
+     ],
+     "answer": 0,
+     "explain": "WHERE filters rows before the groups are made."
+    },
+    {
+     "type": "quiz",
+     "ask": "A report must show all 11 stations, also those with no trips. What do you need?",
+     "options": [
+      "stations LEFT JOIN trips",
+      "stations JOIN trips",
+      "trips LEFT JOIN stations",
+      "UNION ALL"
+     ],
+     "answer": 0,
+     "explain": "The complete list is the left table."
+    },
+    {
+     "type": "quiz",
+     "ask": "After a join, the total is 400 times too big. Why?",
+     "options": [
+      "The join repeats each row for every match",
+      "The numbers are stored as text",
+      "NULL is counted",
+      "The database is slow"
+     ],
+     "answer": 0,
+     "explain": "Check the rows before and after, and do not add up a repeated number."
+    },
+    {
+     "type": "quiz",
+     "ask": "COUNT(plan) gives 59 and COUNT(*) gives 68. What does it mean?",
+     "options": [
+      "9 rows have no plan (NULL)",
+      "9 plans are there twice",
+      "There are 59 kinds of plan",
+      "9 rows are wrong"
+     ],
+     "answer": 0,
+     "explain": "COUNT with a column leaves out NULL."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one gives the value of the month before?",
+     "options": [
+      "LAG(trips) OVER (ORDER BY month)",
+      "RANK() OVER (ORDER BY month)",
+      "SUM(trips) OVER (ORDER BY month)",
+      "MIN(month)"
+     ],
+     "answer": 0,
+     "explain": "LAG looks one row back."
+    },
+    {
+     "type": "quiz",
+     "ask": "House prices have a long tail on the right. Which number describes a normal house best?",
+     "options": [
+      "The median",
+      "The mean",
+      "The maximum",
+      "The standard deviation"
+     ],
+     "answer": 0,
+     "explain": "A few very expensive houses pull the mean up."
+    },
+    {
+     "type": "quiz",
+     "ask": "Q1 is 10, and Q3 is 30. Where is the upper fence for outliers?",
+     "options": [
+      "60",
+      "50",
+      "45",
+      "40"
+     ],
+     "answer": 0,
+     "explain": "The IQR is 20. 30 + 1.5 * 20 = 60."
+    },
+    {
+     "type": "quiz",
+     "ask": "You ask 1,000 people in a sports shop if they do sport. What is the problem?",
+     "options": [
+      "The sample is biased",
+      "The sample is too small",
+      "The margin of error is 0",
+      "There is no problem"
+     ],
+     "answer": 0,
+     "explain": "In a sports shop, you meet more people who do sport. More answers do not repair this."
+    },
+    {
+     "type": "quiz",
+     "ask": "60%, plus or minus 4%. What is the 95% confidence interval?",
+     "options": [
+      "56% to 64%",
+      "58% to 62%",
+      "60% to 64%",
+      "95% to 100%"
+     ],
+     "answer": 0,
+     "explain": "Subtract and add the margin."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ice cream sales and swimming accidents go up together. Why?",
+     "options": [
+      "Hot weather changes both",
+      "Ice cream is dangerous",
+      "Accidents make people hungry",
+      "r is wrong"
+     ],
+     "answer": 0,
+     "explain": "The hot weather is a confounder. A correlation is not a cause."
+    },
+    {
+     "type": "quiz",
+     "ask": "A share goes from 50% to 60%. What is right?",
+     "options": [
+      "10 percentage points, or 20 percent more",
+      "10 percent more",
+      "20 percentage points more",
+      "60 percent more"
+     ],
+     "answer": 0,
+     "explain": "60 - 50 = 10 points, and 10 / 50 = 20 percent."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is in the middle of a star schema?",
+     "options": [
+      "The fact table",
+      "The dimension tables",
+      "The staging table",
+      "The lake"
+     ],
+     "answer": 0,
+     "explain": "The facts are in the middle, and the dimensions describe them."
+    },
+    {
+     "type": "fill",
+     "ask": "One last query: the 3 best stations of every month. Complete it.",
+     "code": [
+      "WITH counts AS (",
+      "  SELECT station_id,",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY station_id, month),",
+      "ranked AS (",
+      "  SELECT *, [[RANK()]] OVER (",
+      "    [[PARTITION BY]] month",
+      "    ORDER BY n DESC) AS place",
+      "  FROM counts)",
+      "SELECT *",
+      "FROM ranked",
+      "[[WHERE]] place <= 3;"
+     ],
+     "extra": [
+      "GROUP BY",
+      "HAVING",
+      "LAG()"
+     ],
+     "explain": "Count, rank, keep. Three steps, and a hard question has an answer."
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>You have finished Data Analysis Intermediate. Here are some ideas:</p><ul><li><a href=\"../sql-course/index.html\">SQL Basic</a>: more practice with SQL, and how to add, change and delete data.</li><li><a href=\"../python-course/index.html\">Python Basic</a>: learn to program. The next level of Data Analysis uses Python.</li><li><a href=\"../excel-course/index.html\">Excel Basic</a>: build and format spreadsheets for your reports.</li><li><a href=\"../data-course/index.html\">Data Analysis Basic</a>: look again at charts and dashboards for your results.</li></ul><p><strong>Data Analysis Advanced</strong>, with Python and pandas, is planned.</p><p>Keep going with your own data: your steps, your music, your team. Ask one good question, and answer it honestly.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and can find answers in a database, check them with statistics and report them honestly."
+  }
+ ]
+}

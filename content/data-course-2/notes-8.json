@@ -1,0 +1,802 @@
+{
+ "title": "Section 8 notes: Correlation and Careful Claims",
+ "summary": "Step-by-step notes for Section 8: correlation and r, causes and confounders, Simpson's paradox, percent and percentage points, and four questions before you claim something.",
+ "concepts": [
+  {
+   "id": "r",
+   "lesson": "see-and-measure-correlation",
+   "title": "Correlation and r",
+   "intro": "<p>A <strong>correlation</strong> means that two numbers change together. <strong>r</strong> measures it from -1 to 1.</p>",
+   "terms": [
+    {
+     "term": "Correlation",
+     "say": "Two numbers that change together. It does not prove that one causes the other."
+    },
+    {
+     "term": "r",
+     "say": "A number from -1 to 1 that measures how well the dots follow a straight line."
+    },
+    {
+     "term": "Positive correlation",
+     "say": "When one number goes up, the other usually goes up too."
+    },
+    {
+     "term": "Negative correlation",
+     "say": "When one number goes up, the other usually goes down."
+    }
+   ],
+   "steps": [
+    "Make a step with one row for each day, bike or station.",
+    "Call the two numbers x and y.",
+    "Copy the formula for r.",
+    "Look at the sign and at the distance from 0."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/temperature-and-trips.svg",
+     "alt": "A scatter chart with one dot for each fifth day. The temperature goes from left to right, from -5 to 30 degrees, and the number of trips goes up to 300. The dots rise from left to right: r is 0.79."
+    },
+    {
+     "src": "data-course-2/values-of-r.svg",
+     "alt": "Four small scatter charts. r = 0.95: the dots are close to a line that goes up. r = 0.5: a weak rise. r = 0: a cloud with no direction. r = -0.8: the dots go down."
+    }
+   ],
+   "example": {
+    "title": "temperature and trips",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH pairs AS (",
+     "  SELECT w.max_temp AS x,",
+     "    COUNT(*) AS y",
+     "  FROM trips t",
+     "  JOIN weather w",
+     "    ON w.weather_date",
+     "      = t.trip_date",
+     "  GROUP BY t.trip_date)",
+     "SELECT",
+     "  (AVG(x * y)",
+     "    - AVG(x) * AVG(y))",
+     "  / (SQRT(AVG(x * x)",
+     "      - AVG(x) * AVG(x))",
+     "    * SQRT(AVG(y * y)",
+     "      - AVG(y) * AVG(y)))",
+     "    AS r",
+     "FROM pairs;"
+    ],
+    "explain": [
+     "0.79: warm days have more trips."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "x from one day and y from another",
+     "why": "Then the dots mean nothing.",
+     "right": "One row must have both numbers of the same day."
+    },
+    {
+     "wrong": "“r = -0.8 is weak, because it is below zero.”",
+     "why": "The sign is only the direction.",
+     "right": "“r = -0.8 is strong, and it goes down.”"
+    }
+   ],
+   "remember": [
+    "Look at the dots first. Then work out r.",
+    "Near 1 or -1: the dots are close to a line. Near 0: no straight-line pattern.",
+    "The sign shows the direction. It does not say if the link is good or bad."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The table of dots",
+     "task": "<p>Show the temperature and the number of trips for each day of July 2026.</p>",
+     "starter": [
+      "-- Dots of July 2026"
+     ],
+     "solution": [
+      "SELECT w.max_temp,",
+      "  COUNT(*) AS trips",
+      "FROM trips t",
+      "JOIN weather w",
+      "  ON w.weather_date",
+      "    = t.trip_date",
+      "WHERE t.trip_date",
+      "  LIKE '2026-07-%'",
+      "GROUP BY t.trip_date;"
+     ],
+     "explain": "<ul><li>31 rows, one for each dot.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rain and trips",
+     "task": "<p>Work out r for rain_mm and the number of trips.</p>",
+     "starter": [
+      "-- r for rain"
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT w.rain_mm AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  GROUP BY t.trip_date)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "explain": "<ul><li>About -0.35: more rain goes with fewer trips.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Visitors and temperature",
+     "task": "<p>Work out r for the temperature and the number of trips by visitors only.</p>",
+     "starter": [
+      "-- r for visitors"
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  WHERE t.rider = 'Visitor'",
+      "  GROUP BY t.trip_date)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "explain": "<ul><li>Is it stronger than for all the riders?</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "lesson": "what-r-can-and-cannot-say",
+   "title": "The limits of r",
+   "intro": "<p><strong>r</strong> sees only straight lines, and one strange dot can change it. Always look at the dots too.</p>",
+   "terms": [
+    {
+     "term": "r",
+     "say": "A number from -1 to 1 that measures how well the dots follow a straight line."
+    }
+   ],
+   "steps": [
+    "Draw or imagine the dots. Is it a line, a curve or a cloud?",
+    "Look for dots that are far away.",
+    "Work out r with and without them."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/values-of-r.svg",
+     "alt": "Four small scatter charts. r = 0.95: the dots are close to a line that goes up. r = 0.5: a weak rise. r = 0: a cloud with no direction. r = -0.8: the dots go down."
+    }
+   ],
+   "example": {
+    "title": "a curve with r = 0",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH pairs AS (",
+     "  SELECT -1 AS x, 1 AS y",
+     "  UNION ALL SELECT 0, 0",
+     "  UNION ALL SELECT 1, 1)",
+     "SELECT",
+     "  (AVG(x * y)",
+     "    - AVG(x) * AVG(y))",
+     "  / (SQRT(AVG(x * x)",
+     "      - AVG(x) * AVG(x))",
+     "    * SQRT(AVG(y * y)",
+     "      - AVG(y) * AVG(y)))",
+     "    AS r",
+     "FROM pairs;"
+    ],
+    "explain": [
+     "y is x times x, but r is 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“r = 0, so there is no link.”",
+     "why": "There may be a curve.",
+     "right": "“There is no straight-line link.”"
+    },
+    {
+     "wrong": "“r = 0.8, so y goes up by 0.8.”",
+     "why": "r is not the slope of the line.",
+     "right": "“The dots are close to a line.”"
+    }
+   ],
+   "remember": [
+    "r sees only straight lines. A curve can have r = 0.",
+    "One dot far away can change r a lot.",
+    "r does not say how much y goes up. It only says how close the dots are to a line."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The square of r",
+     "task": "<p>Use SQL to square -0.35 and turn it into a percentage.</p>",
+     "starter": [
+      "-- Square of r"
+     ],
+     "solution": [
+      "SELECT -0.35 * -0.35 * 100;"
+     ],
+     "explain": "<ul><li>About 12%. Rain alone explains only a small part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Cold days",
+     "task": "<p>Work out r for temperature and trips on days under 10 degrees.</p>",
+     "starter": [
+      "-- r on cold days"
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  WHERE w.max_temp < 10",
+      "  GROUP BY t.trip_date)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "explain": "<ul><li>Weaker than for all the days, because the range is smaller.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Without the festival",
+     "task": "<p>Work out r for temperature and trips without 15 August 2026.</p>",
+     "starter": [
+      "-- r without the festival"
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  WHERE t.trip_date",
+      "    <> '2026-08-15'",
+      "  GROUP BY t.trip_date)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "explain": "<ul><li>One day of 699 changes r only a little.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "causes",
+   "lesson": "correlation-is-not-cause",
+   "title": "Correlation is not cause",
+   "intro": "<p>Two things can change together because a third thing, a <strong>confounder</strong>, changes both. Only an <strong>experiment</strong> can really prove a <strong>cause</strong>.</p>",
+   "terms": [
+    {
+     "term": "Confounder",
+     "say": "A third thing that changes both numbers, so they only seem to be linked."
+    },
+    {
+     "term": "Cause",
+     "say": "A thing that makes another thing happen."
+    },
+    {
+     "term": "Experiment",
+     "say": "A test where chance decides who gets the change and who does not."
+    }
+   ],
+   "steps": [
+    "Write down the four explanations.",
+    "Think of a third thing that could change both.",
+    "Compare inside groups where the third thing is the same.",
+    "If you can, plan an experiment."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/confounder.svg",
+     "alt": "Hot weather is the third thing. An arrow goes from hot weather to ice cream sales, and another to swimming accidents. Between ice cream and accidents there is a dashed line with a question mark: they go up together, but one does not cause the other."
+    }
+   ],
+   "example": {
+    "title": "rain inside one month",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT rain_mm > 0 AS wet,",
+     "  COUNT(*) * 1.0 / COUNT(",
+     "    DISTINCT trip_date)",
+     "    AS trips_per_day",
+     "FROM trips",
+     "JOIN weather",
+     "  ON weather_date = trip_date",
+     "WHERE trip_date",
+     "  LIKE '2026-06-%'",
+     "GROUP BY wet;"
+    ],
+    "explain": [
+     "1 means wet. All the days are in June, so the season is not the reason."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Trips went up after the new logo, so the logo works.”",
+     "why": "It was also spring.",
+     "right": "Compare with last spring, or test the logo in half of the city."
+    },
+    {
+     "wrong": "“r is high, so it is a cause.”",
+     "why": "r knows nothing about causes.",
+     "right": "“They change together. We do not know why yet.”"
+    }
+   ],
+   "remember": [
+    "A and B change together? There are four explanations: A causes B, B causes A, something else causes both, or it is chance.",
+    "Compare like with like to take a confounder out.",
+    "Only an experiment can really prove a cause."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Weekend and rain",
+     "task": "<p>Is it wetter at the weekend? Show the average rain for weekend (1) and weekday (0).</p>",
+     "starter": [
+      "-- Rain at the weekend"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%w',",
+      "    weather_date)",
+      "    IN ('0', '6') AS weekend,",
+      "  AVG(rain_mm) AS rain",
+      "FROM weather",
+      "GROUP BY weekend;"
+     ],
+     "explain": "<ul><li>It is almost the same. The rain does not know which day it is.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Season and long rides",
+     "task": "<p>Are visitors the reason why summer trips are longer? Show the average minutes in July and in January for each rider (under 1,000 minutes).</p>",
+     "starter": [
+      "-- Summer and winter"
+     ],
+     "solution": [
+      "SELECT rider,",
+      "  strftime('%m', trip_date)",
+      "    AS month,",
+      "  AVG(minutes) AS avg_min",
+      "FROM trips",
+      "WHERE minutes < 1000",
+      "  AND strftime('%m',",
+      "    trip_date) IN ('01', '07')",
+      "GROUP BY rider, month;"
+     ],
+     "explain": "<ul><li>Inside each group, the summer makes almost no difference. Trips are longer in summer because there are more visitors.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rain and riders",
+     "task": "<p>For each rider, show the average trips of a dry day and of a wet day.</p>",
+     "starter": [
+      "-- Rain for each rider"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT rider, trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY rider, trip_date)",
+      "SELECT rider,",
+      "  AVG(CASE WHEN rain_mm = 0",
+      "    THEN n END) AS dry,",
+      "  AVG(CASE WHEN rain_mm > 0",
+      "    THEN n END) AS wet",
+      "FROM daily",
+      "JOIN weather",
+      "  ON weather_date = trip_date",
+      "GROUP BY rider;"
+     ],
+     "explain": "<ul><li>Both kinds of riders stay away in the rain, by about the same share.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "lesson": "hidden-groups",
+   "title": "Hidden groups",
+   "intro": "<p>In <strong>Simpson's paradox</strong>, every group says one thing, and the total says the opposite. Compare inside each group.</p>",
+   "terms": [
+    {
+     "term": "Simpson's paradox",
+     "say": "When every group says one thing, and all the groups together say the opposite."
+    }
+   ],
+   "steps": [
+    "Ask which groups are inside the total: area, age, year.",
+    "Add the group to GROUP BY.",
+    "Look at the sizes of the groups.",
+    "Decide which comparison answers your question."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/hidden-groups.svg",
+     "alt": "Members who left. Together: Basic 19.6 percent, Plus 26.7 percent. Inside each area it is the other way round. Centre: Basic 12, Plus 8. Suburb: Basic 40, Plus 32. 700 of the 900 Plus members live in the Suburb."
+    }
+   ],
+   "example": {
+    "title": "four groups",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT s.area, m.plan,",
+     "  COUNT(*) AS people,",
+     "  COUNT(m.left_on) AS gone",
+     "FROM members m",
+     "JOIN stations s",
+     "  ON s.station_id",
+     "    = m.home_station_id",
+     "GROUP BY s.area, m.plan;"
+    ],
+    "explain": [
+     "96 of 800, 16 of 200, 120 of 300 and 224 of 700."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Plus is worse: 26.7% is more than 19.6%.”",
+     "why": "Most Plus members live in the Suburb, where many people leave.",
+     "right": "“Inside each area, Plus is better.”"
+    },
+    {
+     "wrong": "Average the two areas: (8 + 32) / 2",
+     "why": "The areas have different numbers of people.",
+     "right": "Add the people first, then divide."
+    }
+   ],
+   "remember": [
+    "A total can hide the groups inside it, and even turn the answer round.",
+    "Compare inside each group: area by area, year by year.",
+    "Ask how the people are spread over the groups."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sizes of the groups",
+     "task": "<p>Count the members for each area and plan.</p>",
+     "starter": [
+      "-- Sizes"
+     ],
+     "solution": [
+      "SELECT s.area, m.plan,",
+      "  COUNT(*)",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY s.area, m.plan;"
+     ],
+     "explain": "<ul><li>800, 200, 300 and 700.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the areas",
+     "task": "<p>Show the share of people who left for each area, without the plans.</p>",
+     "starter": [
+      "-- Share for each area"
+     ],
+     "solution": [
+      "SELECT s.area,",
+      "  COUNT(m.left_on) * 100.0",
+      "    / COUNT(*) AS percent",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY s.area;"
+     ],
+     "explain": "<ul><li>11.2% and 34.4%. The area makes a big difference.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Without Lighthouse",
+     "task": "<p>Show area, plan and the share who left, but leave out station 9.</p>",
+     "starter": [
+      "-- Without Lighthouse"
+     ],
+     "solution": [
+      "SELECT s.area, m.plan,",
+      "  COUNT(m.left_on) * 100.0",
+      "    / COUNT(*) AS percent",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "WHERE s.station_id <> 9",
+      "GROUP BY s.area, m.plan;"
+     ],
+     "explain": "<ul><li>The Suburb looks much better now. Remember this for the final project.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "points",
+   "lesson": "percent-and-percentage-points",
+   "title": "Percent and percentage points",
+   "intro": "<p>A <strong>percentage point</strong> is the difference between two percentages. Percent compares the difference with the old number.</p>",
+   "terms": [
+    {
+     "term": "Percentage point",
+     "say": "The difference between two percentages."
+    }
+   ],
+   "steps": [
+    "Two percentages? Subtract them and say “points”.",
+    "For percent, divide the difference by the old number.",
+    "Show the real numbers behind every percentage."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/percentage-points.svg",
+     "alt": "Two bars. On weekdays, 35.4 percent of the trips are by visitors. At the weekend, 47.8 percent. The difference is 12.4 percentage points. As a percentage change, it is 35 percent more, because 12.4 divided by 35.4 is 0.35."
+    }
+   ],
+   "example": {
+    "title": "both answers",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT 50 - 40 AS points,",
+     "  (50 - 40) * 100.0 / 40",
+     "    AS percent;"
+    ],
+    "explain": [
+     "10 points, or 25 percent."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“From 40% to 50%: 10% more”",
+     "why": "The difference is in points.",
+     "right": "“10 percentage points more”"
+    },
+    {
+     "wrong": "“Complaints fell by 50%!”",
+     "why": "They fell from 2 to 1.",
+     "right": "“Complaints fell from 2 to 1.”"
+    }
+   ],
+   "remember": [
+    "From 40% to 50% is 10 percentage points, but 25 percent more.",
+    "Always show the numbers behind a percentage.",
+    "“200% more” can mean from 1 to 3."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "From 8 to 10",
+     "task": "<p>A share goes from 8% to 10%. Work out points and percent.</p>",
+     "starter": [
+      "-- From 8 to 10"
+     ],
+     "solution": [
+      "SELECT 10 - 8 AS points,",
+      "  (10 - 8) * 100.0 / 8",
+      "    AS percent;"
+     ],
+     "explain": "<ul><li>2 points, or 25 percent.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Visitors in two months",
+     "task": "<p>Show the share of visitors in January 2026 and in July 2026.</p>",
+     "starter": [
+      "-- January and July"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%m', trip_date)",
+      "    AS month,",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS percent",
+      "FROM trips",
+      "WHERE trip_date",
+      "    LIKE '2026-01-%'",
+      "  OR trip_date",
+      "    LIKE '2026-07-%'",
+      "GROUP BY month;"
+     ],
+     "explain": "<ul><li>The difference is about 30 percentage points.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Small months",
+     "task": "<p>Show the number of Wheel repairs for each month and the percentage change from the month before. Look at how it jumps.</p>",
+     "starter": [
+      "-- Wheel repairs"
+     ],
+     "solution": [
+      "WITH m AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      repair_date) AS month,",
+      "    COUNT(*) AS n",
+      "  FROM repairs",
+      "  WHERE problem = 'Wheel'",
+      "  GROUP BY month)",
+      "SELECT month, n,",
+      "  ROUND((n - LAG(n) OVER (",
+      "      ORDER BY month))",
+      "    * 100.0 / LAG(n) OVER (",
+      "      ORDER BY month), 0)",
+      "    AS percent",
+      "FROM m;"
+     ],
+     "explain": "<ul><li>With so few repairs in a month, the percentages mean very little.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "claims",
+   "lesson": "check-it-before-you-claim-it",
+   "title": "Check a claim",
+   "intro": "<p>Before you make a <strong>claim</strong>, ask: right, fair, chance, another reason? The verdict can be true, false or <strong>not proven</strong>.</p>",
+   "terms": [
+    {
+     "term": "Claim",
+     "say": "A sentence that says something is true. It needs proof."
+    },
+    {
+     "term": "Not proven",
+     "say": "The data does not show that the claim is true, and it does not show that it is false."
+    }
+   ],
+   "steps": [
+    "Check the number.",
+    "Make the comparison fair.",
+    "Work out the margin. For a mean it is 1.96 * sd / SQRT(n).",
+    "Look for another reason.",
+    "Write the number, the comparison and the limits."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/claim-checklist.svg",
+     "alt": "Four questions before you claim something. 1. Is the number right? 2. Is it a fair comparison? 3. Can it be chance? 4. Is there another reason? Then the answer is True, False or Not proven."
+    }
+   ],
+   "example": {
+    "title": "a mean with its margin",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT AVG(cost) AS mean,",
+     "  1.96 * SQRT(",
+     "    AVG(cost * cost)",
+     "    - AVG(cost) * AVG(cost))",
+     "    / SQRT(COUNT(*))",
+     "    AS margin",
+     "FROM repairs",
+     "WHERE problem = 'Lock';"
+    ],
+    "explain": [
+     "41.39, plus or minus about 1.16."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“6.24 is more than 6.00, so it is proven.”",
+     "why": "The margin is about 0.45.",
+     "right": "“The gap can be chance.”"
+    },
+    {
+     "wrong": "“Not proven, so there is no difference.”",
+     "why": "You just do not know.",
+     "right": "“This data does not show a difference.”"
+    }
+   ],
+   "remember": [
+    "Before you claim it: Is the number right? Is it a fair comparison? Can it be chance? Is there another reason?",
+    "“Not proven” is a good and honest answer.",
+    "Say what would help: more data, or an experiment."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Margin of a mean",
+     "task": "<p>Work out the margin for a standard deviation of 6.3 and 61,000 trips.</p>",
+     "starter": [
+      "-- Margin"
+     ],
+     "solution": [
+      "SELECT 1.96 * 6.3",
+      "  / SQRT(61000) AS margin;"
+     ],
+     "explain": "<ul><li>0.05 minutes. With so many trips, chance is very small. Bias and other reasons are not.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Monday or Friday",
+     "task": "<p>For Monday ('1') and Friday ('5'), show the mean number of trips in a day and the margin.</p>",
+     "starter": [
+      "-- Monday and Friday"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT strftime('%w',",
+      "    trip_date) AS day,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT day, AVG(n) AS mean,",
+      "  1.96 * SQRT(AVG(n * n)",
+      "    - AVG(n) * AVG(n))",
+      "    / SQRT(COUNT(*))",
+      "    AS margin",
+      "FROM daily",
+      "WHERE day IN ('1', '5')",
+      "GROUP BY day;"
+     ],
+     "explain": "<ul><li>148 and 146, with margins of about 10. Not proven.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Weekend or weekday",
+     "task": "<p>Do the same for weekend and weekday. What is your verdict?</p>",
+     "starter": [
+      "-- Weekend and weekday"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT CASE WHEN strftime(",
+      "      '%w', trip_date)",
+      "      IN ('0', '6')",
+      "      THEN 'weekend'",
+      "      ELSE 'weekday' END",
+      "      AS part,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT part, AVG(n) AS mean,",
+      "  1.96 * SQRT(AVG(n * n)",
+      "    - AVG(n) * AVG(n))",
+      "    / SQRT(COUNT(*))",
+      "    AS margin",
+      "FROM daily",
+      "GROUP BY part;"
+     ],
+     "explain": "<ul><li>149 and 128, and the ranges do not overlap. Weekdays have more trips.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

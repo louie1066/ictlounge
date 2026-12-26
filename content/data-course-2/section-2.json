@@ -1,0 +1,1688 @@
+{
+ "lessons": [
+  {
+   "id": "group-by",
+   "title": "GROUP BY",
+   "summary": "Get one answer for each group with a single query, not one query for each station.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One query for all the groups",
+     "html": "<p>In Section 1, you counted the trips of Harbour. To compare all the stations like that, you would need ten queries.</p><p><strong>GROUP BY</strong> does it with one. It puts rows with the same value together. Then COUNT works on each group.</p><!--term--><p>The result has one <strong>summary row</strong> for each group.</p><!--term--><p>In Excel, you did this with a PivotTable: rider in Rows, and Count in Values.</p>",
+     "terms": [
+      {
+       "word": "GROUP BY",
+       "say": "Puts rows with the same value together.",
+       "eg": "GROUP BY rider",
+       "mark": "GROUP BY"
+      },
+      {
+       "word": "Summary row",
+       "say": "One row that sums up a whole group.",
+       "eg": "Visitor, 38,604",
+       "mark": "38,604"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/group-by.svg",
+      "alt": "GROUP BY puts equal values together. Six trips have the riders Member, Visitor, Member, Member, Visitor and Member. GROUP BY rider makes two groups, and COUNT(*) gives two summary rows: Member 4 and Visitor 2.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT rider, COUNT(*)",
+      "FROM trips",
+      "GROUP BY rider;"
+     ],
+     "after": "<ul><li>Try it and press Run: two groups, so two rows.</li><li>Members made 61,396 trips, and visitors made 38,604.</li><li>Together that is 100,000. No trip is lost.</li></ul>",
+     "cheat": [
+      {
+       "code": "GROUP BY rider",
+       "say": "Makes one summary row for each kind of rider."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A question says: “How many repairs were there for each problem?” Which words tell you to use GROUP BY?",
+     "options": [
+      "for each",
+      "How many",
+      "were there",
+      "repairs"
+     ],
+     "answer": 0,
+     "explain": "“For each” and “per” mean one answer for every group. “How many” tells you to use COUNT."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: there are 11 stations in the area Centre or Suburb. How many rows will this query show? Choose, then run it to check.",
+     "options": [
+      "2",
+      "11",
+      "1",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "There are two different values in the column area, so there are two groups.",
+     "predict": true,
+     "code": [
+      "SELECT area, COUNT(*)",
+      "FROM stations",
+      "GROUP BY area;"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sort the groups",
+     "html": "<p>A list of groups is easier to read when the biggest group is at the top.</p><p>ORDER BY comes after GROUP BY. Use the name that you gave with AS.</p>",
+     "code": [
+      "SELECT station_id,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY station_id",
+      "ORDER BY trips DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: station 1, Harbour, is far ahead.</li><li>There are 10 rows, but the company has 11 stations. Northgate opened on 1 December 2026 and has no trips yet, so there is no group for it.</li></ul>",
+     "cheat": [
+      {
+       "code": "GROUP BY station_id\nORDER BY trips DESC",
+       "say": "The biggest group comes first. trips is a name given with AS."
+      }
+     ],
+     "remember": [
+      "Look for the words “for each” or “per” in a question. They tell you to use GROUP BY.",
+      "In SELECT, use only the grouped column and aggregate functions.",
+      "A group with no rows does not show. Northgate has no trips, so it is not in the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A station with no trips shows in the result with the number 0.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "GROUP BY makes groups from the rows that exist. No rows, no group. In Section 3, you will learn how to keep the missing ones."
+    },
+    {
+     "type": "learn",
+     "title": "More than one number for each group",
+     "html": "<p>You can use several aggregate functions at once. Each one works inside its group.</p><p>But be careful with the other columns. In SELECT, use only the grouped column and aggregate functions.</p>",
+     "code": [
+      "SELECT rider,",
+      "  COUNT(*) AS trips,",
+      "  AVG(minutes) AS avg_minutes",
+      "FROM trips",
+      "GROUP BY rider;"
+     ],
+     "after": "<ul><li>Try it and press Run: visitors ride much longer than members.</li><li>Now add <code>bike_id,</code> after <code>rider,</code> and run it again. There is no error here, but which bike is it? A group has thousands of bikes, and SQL shows just one of them. The number means nothing.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT rider, AVG(minutes)\nFROM trips\nGROUP BY rider",
+       "say": "The average for each group."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line does not belong in a query with GROUP BY station_id?",
+     "options": [
+      "SELECT station_id, bike_id",
+      "SELECT station_id, COUNT(*)",
+      "SELECT station_id, AVG(minutes)",
+      "SELECT station_id, SUM(minutes)"
+     ],
+     "answer": 0,
+     "explain": "bike_id is not grouped and has no function. SQL would show one bike of the group, which tells you nothing."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the number of repairs of each problem.",
+     "code": [
+      "SELECT [[problem]], COUNT(*)",
+      "FROM repairs",
+      "[[GROUP BY]] problem;"
+     ],
+     "extra": [
+      "ORDER BY",
+      "cost",
+      "WHERE"
+     ],
+     "explain": "The column in GROUP BY is also in SELECT, so that you can see which group is which."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: members on each plan",
+     "html": "<p>How many members are there on each <strong>plan</strong>? Show the plan and the number, called <code>people</code>.</p><ul><li>Use the members table.</li></ul>",
+     "starter": [
+      "SELECT COUNT(*) AS people",
+      "FROM members;"
+     ],
+     "hint": "Show plan and COUNT(*) AS people, and add the line GROUP BY plan.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "plan",
+        "people"
+       ],
+       "label": "Shows the columns plan, people in that order",
+       "fail": "Show exactly these columns, in this order: <code>plan, people</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the number of members on each plan",
+       "fail": "Show <code>plan</code> and the count, one row for each plan."
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your query.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT plan,",
+      "  COUNT(*) AS people",
+      "FROM members",
+      "GROUP BY plan;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what do repairs cost?",
+     "html": "<p>For each <strong>problem</strong> in the repairs table, show the problem, the number of repairs (<code>repairs</code>) and the total cost (<code>total_cost</code>). Put the highest total cost first.</p>",
+     "starter": [
+      "-- Repairs by problem"
+     ],
+     "hint": "SELECT problem, COUNT(*) AS repairs, SUM(cost) AS total_cost. Then GROUP BY problem and ORDER BY total_cost DESC.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "problem",
+        "repairs",
+        "total_cost"
+       ],
+       "label": "Shows the columns problem, repairs, total_cost in that order",
+       "fail": "Show exactly these columns, in this order: <code>problem, repairs, total_cost</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the count and the total cost of each problem, highest first",
+       "fail": "Group by <code>problem</code>, then sort by the total, biggest first.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT problem,",
+      "  COUNT(*) AS repairs,",
+      "  SUM(cost) AS total_cost",
+      "FROM repairs",
+      "GROUP BY problem",
+      "ORDER BY total_cost DESC;"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Flat tyres are the most common repair, but Brakes cost the most in total. What does this show?",
+     "options": [
+      "The biggest count is not always the biggest total",
+      "The query is wrong",
+      "Flat tyres are free",
+      "Brakes break every day"
+     ],
+     "answer": 0,
+     "explain": "There are more flat tyres, but one brake repair costs about twice as much. Choose the number that answers the question."
+    }
+   ]
+  },
+  {
+   "id": "having-or-where",
+   "title": "HAVING or WHERE?",
+   "summary": "Filter rows before grouping, and filter groups after it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Keep only some groups",
+     "html": "<p>Which stations had more than 9,000 trips? You need a test on the <strong>group</strong>, not on one trip.</p><p>WHERE cannot do this. It looks at one row at a time, before the groups exist. <strong>HAVING</strong> comes after GROUP BY and tests each group.</p><!--term-->",
+     "terms": [
+      {
+       "word": "HAVING",
+       "say": "Keeps only the groups that pass a test.",
+       "eg": "HAVING COUNT(*) > 9000",
+       "mark": "HAVING"
+      }
+     ],
+     "code": [
+      "SELECT station_id,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY station_id",
+      "HAVING COUNT(*) > 9000;"
+     ],
+     "after": "<ul><li>Try it and press Run: 6 of the 10 stations pass the test.</li><li>Change 9000 to 20000 and run it again. Only Harbour is left.</li></ul>",
+     "cheat": [
+      {
+       "code": "HAVING COUNT(*) > 9000",
+       "say": "Keeps the groups with more than 9,000 rows."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question needs HAVING?",
+     "options": [
+      "Which bikes had more than 10 repairs?",
+      "Which repairs cost more than 50?",
+      "Which trips took over an hour?",
+      "Which days had rain?"
+     ],
+     "answer": 0,
+     "explain": "“More than 10 repairs” is a test on a group of repairs. The other three test one row at a time, so they need WHERE."
+    },
+    {
+     "type": "learn",
+     "title": "WHERE and HAVING together",
+     "html": "<p>A query can have both. WHERE works first and takes out rows. Then GROUP BY makes the groups. HAVING works last and takes out groups.</p><p>The query below asks: which stations had more than 9,000 trips <strong>by members</strong>?</p>",
+     "image": {
+      "src": "data-course-2/where-and-having.svg",
+      "alt": "WHERE filters rows, and HAVING filters groups. 100,000 trips go in. WHERE rider = 'Member' leaves 61,396 trips. GROUP BY station_id makes 10 groups. HAVING COUNT(*) > 9000 leaves 2 groups: stations 1 and 6.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT station_id,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "GROUP BY station_id",
+      "HAVING COUNT(*) > 9000;"
+     ],
+     "after": "<ul><li>Try it and press Run: only 2 stations are left, Harbour (1) and University (6).</li><li>The test is the same as before, but WHERE has made every group smaller.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE rider = 'Member'",
+       "say": "Filters rows, before the groups are made."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? HAVING works before the groups are made.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "HAVING needs the groups. WHERE is the part that works before grouping."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this query do? Choose, then run it to check.",
+     "options": [
+      "It stops with an error",
+      "It shows 6 stations",
+      "It shows all the stations",
+      "It shows 0 rows"
+     ],
+     "answer": 0,
+     "explain": "COUNT(*) belongs to a group, and WHERE works before there are any groups. Move the test to HAVING.",
+     "predict": true,
+     "code": [
+      "SELECT station_id",
+      "FROM trips",
+      "WHERE COUNT(*) > 9000",
+      "GROUP BY station_id;"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The order of all the parts",
+     "html": "<p>You now know seven parts of a query. You do not always need all of them, but the order never changes.</p><p>Read the query below as a sentence: <em>the three stations with the most member trips, if they had more than 5,000</em>.</p>",
+     "image": {
+      "src": "data-course-2/query-order.svg",
+      "alt": "The order of the parts of a query: 1 SELECT, 2 FROM, 3 WHERE filters rows, 4 GROUP BY makes groups, 5 HAVING filters groups, 6 ORDER BY sorts, 7 LIMIT keeps the first rows.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT station_id,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "GROUP BY station_id",
+      "HAVING COUNT(*) > 5000",
+      "ORDER BY trips DESC",
+      "LIMIT 3;"
+     ],
+     "after": "<ul><li>Try it and press Run: stations 1, 6 and 7.</li></ul>",
+     "remember": [
+      "WHERE filters rows before grouping. HAVING filters groups after.",
+      "COUNT and SUM cannot go in WHERE. Put them in HAVING.",
+      "Write the parts in this order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the bikes with more than 10 repairs.",
+     "code": [
+      "SELECT bike_id, COUNT(*)",
+      "FROM repairs",
+      "[[GROUP BY]] bike_id",
+      "[[HAVING]] COUNT(*) > 10;"
+     ],
+     "extra": [
+      "WHERE",
+      "ORDER BY",
+      "LIMIT"
+     ],
+     "explain": "First make one group for each bike, then keep the groups that pass the test."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: bikes with many repairs",
+     "html": "<p>The workshop wants a list of the bikes with <strong>11 or more</strong> repairs. Show the <code>bike_id</code> and the number of repairs, called <code>repairs</code>.</p>",
+     "starter": [
+      "SELECT bike_id,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY bike_id;"
+     ],
+     "hint": "Add HAVING COUNT(*) >= 11 at the end. The semicolon moves to the last line.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the bikes with 11 repairs or more",
+       "fail": "Keep the groups where <code>COUNT(*)</code> is 11 or more."
+      },
+      {
+       "type": "uses",
+       "label": "Uses HAVING",
+       "fail": "Use <code>HAVING</code> in your query.",
+       "min": 1,
+       "word": "HAVING"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT bike_id,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY bike_id",
+      "HAVING COUNT(*) >= 11;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong place",
+     "html": "<p>This query should show the problems that cost more than <strong>4,000</strong> in total, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT problem, SUM(cost)",
+      "FROM repairs",
+      "WHERE SUM(cost) > 4000",
+      "GROUP BY problem;"
+     ],
+     "hint": "SUM cannot be in WHERE. Take out the WHERE line, and put HAVING SUM(cost) > 4000 after GROUP BY.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the problems with a total cost over 4,000",
+       "fail": "Test the total in <code>HAVING</code>, after <code>GROUP BY</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses HAVING",
+       "fail": "Use <code>HAVING</code> in your query.",
+       "min": 1,
+       "word": "HAVING"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT problem, SUM(cost)",
+      "FROM repairs",
+      "GROUP BY problem",
+      "HAVING SUM(cost) > 4000;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: expensive repairs only",
+     "html": "<p>Look only at repairs that cost <strong>more than 30</strong>. Which problems have more than <strong>50</strong> of them? Show the problem and the number, called <code>repairs</code>.</p>",
+     "starter": [
+      "-- Expensive repairs"
+     ],
+     "hint": "WHERE cost > 30 filters the repairs. HAVING COUNT(*) > 50 filters the problems.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the problems with more than 50 expensive repairs",
+       "fail": "Use <code>WHERE</code> for the cost and <code>HAVING</code> for the count."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Use <code>WHERE</code> in your query.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses HAVING",
+       "fail": "Use <code>HAVING</code> in your query.",
+       "min": 1,
+       "word": "HAVING"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT problem,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "WHERE cost > 30",
+      "GROUP BY problem",
+      "HAVING COUNT(*) > 50;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "totals-by-month",
+   "title": "Totals by Month",
+   "summary": "Turn dates into months, follow the trips over time, and avoid an unfair comparison.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a day to a month",
+     "html": "<p>The trips table has a date for each trip, such as <code>2026-11-30</code>. If you group by the date, you get 699 groups. That is too many to read.</p><p><strong>strftime</strong> picks out one part of a date. Its name is short for “string format time”.</p><!--term--><p>You tell it which part with a code in quotes: <code>'%Y'</code> is the year, <code>'%m'</code> is the month, and <code>'%Y-%m'</code> is both.</p>",
+     "terms": [
+      {
+       "word": "strftime",
+       "say": "Picks out one part of a date, such as the year or month.",
+       "eg": "strftime('%Y-%m', trip_date)",
+       "mark": "strftime"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/month-from-date.svg",
+      "alt": "strftime picks a part of the date 2026-11-30. The code %Y gives 2026, %m gives 11, and %Y-%m gives 2026-11.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  strftime('%Y-%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "after": "<ul><li>Try it and press Run: 23 months, from January 2025 to November 2026.</li><li>Trips go up in summer and down in winter. You can see it without a chart.</li><li>In this database you can write <code>GROUP BY month</code>, with the new name. In some others you must write the whole strftime part again.</li></ul>",
+     "cheat": [
+      {
+       "code": "strftime('%Y-%m', trip_date)",
+       "say": "The year and month of a date, such as 2026-11."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does strftime('%Y-%m', '2026-08-15') give?",
+     "options": [
+      "2026-08",
+      "08-15",
+      "2026",
+      "08"
+     ],
+     "answer": 0,
+     "explain": "%Y is the year and %m is the month. The day is left out."
+    },
+    {
+     "type": "learn",
+     "title": "Choose a time in WHERE",
+     "html": "<p>You can also use a date as a condition. Dates here are written with the year first, so later dates are “bigger”.</p><p>To get November 2026, ask for every trip from 1 November. The data stops on 30 November.</p>",
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE",
+      "  trip_date >= '2026-11-01';"
+     ],
+     "after": "<ul><li>Try it and press Run: 3,644 trips.</li><li>For a month in the middle, use two conditions: <code>trip_date &gt;= '2026-08-01'</code> AND <code>trip_date &lt; '2026-09-01'</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE trip_date >= '2026-11-01'",
+       "say": "Keeps the rows from 1 November 2026 on."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which condition keeps all the trips of July 2026, and no others?",
+     "options": [
+      "trip_date >= '2026-07-01' AND trip_date < '2026-08-01'",
+      "trip_date > '2026-07-01' AND trip_date < '2026-08-01'",
+      "trip_date >= '2026-07-01' AND trip_date <= '2026-08-01'",
+      "trip_date = '2026-07'"
+     ],
+     "answer": 0,
+     "explain": "Start with the first day, and stop before the first day of the next month. The others lose 1 July, add 1 August or match nothing."
+    },
+    {
+     "type": "learn",
+     "title": "The month that looks quiet",
+     "html": "<p>Now use <code>'%m'</code> alone. The query puts January 2025 and January 2026 in the same group.</p><p>Look at December. Is it really so quiet?</p>",
+     "code": [
+      "SELECT",
+      "  strftime('%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month;"
+     ],
+     "after": "<ul><li>Try it and press Run: December has only 3,078 trips.</li><li>But the data has two Januaries and only one December. The other months are counted twice. The query is right, and the comparison is wrong.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Is 2026 worse than 2025?",
+     "html": "<p>The same trap waits for years. The query shows 51,500 trips in 2025 and 48,500 in 2026. Did the company lose 3,000 trips?</p><p>No. 2026 is a <strong>part year</strong>: its data stops on 30 November.</p><!--term--><p>A fair comparison uses the same months. January to November 2025 had 48,422 trips. So 2026 is a little better, not worse.</p>",
+     "terms": [
+      {
+       "word": "Part year",
+       "say": "A year with some months missing.",
+       "eg": "2026 stops in November",
+       "mark": "stops in November"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/part-year.svg",
+      "alt": "Compare the same months. All the trips: 51,500 in 2025 and 48,500 in 2026, but 2026 has no December. January to November only: 48,422 in 2025 and 48,500 in 2026.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  strftime('%Y', trip_date)",
+      "    AS year,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY year;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Now add a line before GROUP BY: <code>WHERE strftime('%m', trip_date) &lt; '12'</code>. This leaves out December in both years.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE strftime('%m', trip_date) < '12'",
+       "say": "Leaves out December, so that both years have the same months."
+      }
+     ],
+     "remember": [
+      "Use <code>'%Y-%m'</code> to group by month. <code>'%m'</code> alone mixes the years together.",
+      "Check for part years before you compare totals. Compare the same months in both years."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You can compare the total of a part year with the total of a full year.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The part year has fewer days, so its total is smaller even if nothing has changed. Compare the same months."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the number of repairs in each month.",
+     "code": [
+      "SELECT",
+      "  [[strftime]]([['%Y-%m']],",
+      "    repair_date) AS month,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY month;"
+     ],
+     "extra": [
+      "'%m'",
+      "ROUND",
+      "WHERE"
+     ],
+     "explain": "'%Y-%m' keeps the years apart. '%m' alone would mix them."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the rain of each month",
+     "html": "<p>How much rain fell in each month? Use the <strong>weather</strong> table. Show the <code>month</code> (year and month) and the total of <code>rain_mm</code>, called <code>rain</code>. Put the months in time order.</p>",
+     "starter": [
+      "-- Rain in each month"
+     ],
+     "hint": "Use strftime('%Y-%m', weather_date) AS month and SUM(rain_mm) AS rain, then GROUP BY month and ORDER BY month.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "rain"
+       ],
+       "label": "Shows the columns month, rain in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, rain</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the total rain of every month, in time order",
+       "fail": "Group by year and month, and add up <code>rain_mm</code>.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m',",
+      "    weather_date) AS month,",
+      "  SUM(rain_mm) AS rain",
+      "FROM weather",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: mixed years",
+     "html": "<p>The manager wants the number of trips for each month of each year. This query gives only 12 rows. Fix it so that it gives 23.</p>",
+     "starter": [
+      "SELECT",
+      "  strftime('%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month;"
+     ],
+     "hint": "Change '%m' to '%Y-%m'.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the trips of all 23 months",
+       "fail": "Keep the year in the month: <code>'%Y-%m'</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a fair comparison",
+     "html": "<p>Compare <strong>January to November</strong> in both years. Show the <code>year</code> and the number of <code>trips</code>.</p>",
+     "starter": [
+      "SELECT",
+      "  strftime('%Y', trip_date)",
+      "    AS year,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY year;"
+     ],
+     "hint": "Add WHERE strftime('%m', trip_date) < '12' before GROUP BY. The month is text, so it needs quotes.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the trips of January to November for both years",
+       "fail": "Leave out the trips of month <code>'12'</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y', trip_date)",
+      "    AS year,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE",
+      "  strftime('%m', trip_date)",
+      "    < '12'",
+      "GROUP BY year;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-groups-with-case",
+   "title": "Make Groups with CASE",
+   "summary": "Put trips into your own groups, such as Short, Medium and Long, and find out where empty values go.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your own groups",
+     "html": "<p>GROUP BY needs equal values. But almost every number of minutes is different, so “for each number of minutes” is not a useful question.</p><p>In Excel, you made groups with IF. In SQL, <strong>CASE</strong> does the same job. It asks questions about each row.</p><!--term--><p>Each question is a <strong>WHEN</strong>, and the answer comes after <strong>THEN</strong>.</p><!--term--><p>If no test is true, the row gets the value after <strong>ELSE</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "CASE",
+       "say": "Chooses a value for each row. It finishes with END.",
+       "eg": "CASE ... END AS length",
+       "mark": "CASE ... END"
+      },
+      {
+       "word": "WHEN ... THEN",
+       "say": "A test, and the value to show if it is true.",
+       "eg": "WHEN minutes < 15 THEN 'Short'",
+       "mark": "THEN 'Short'"
+      },
+      {
+       "word": "ELSE",
+       "say": "The value to show if no test is true.",
+       "eg": "ELSE 'Long'",
+       "mark": "ELSE"
+      }
+     ],
+     "code": [
+      "SELECT trip_id, minutes, CASE",
+      "    WHEN minutes < 15",
+      "      THEN 'Short'",
+      "    WHEN minutes < 30",
+      "      THEN 'Medium'",
+      "    ELSE 'Long'",
+      "  END AS length",
+      "FROM trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: every trip has a length now.</li><li><code>END AS length</code> finishes the CASE and names the new column.</li><li>There are no commas between the WHEN lines.</li></ul>",
+     "cheat": [
+      {
+       "code": "CASE\n  WHEN minutes < 15\n    THEN 'Short'\n  ELSE 'Long'\nEND AS length",
+       "say": "Chooses a value for each row."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A trip took exactly 15 minutes. The tests are: under 15 is Short, under 30 is Medium, ELSE is Long. Which group is it in?",
+     "options": [
+      "Medium",
+      "Short",
+      "Long",
+      "No group"
+     ],
+     "answer": 0,
+     "explain": "15 is not under 15, so the first test is false. 15 is under 30, so it is Medium."
+    },
+    {
+     "type": "learn",
+     "title": "Count your groups",
+     "html": "<p>The new column works like any other. Give it a name, and group by the name.</p><p>The boundaries, 15 and 30 minutes, are the same as in Data Analysis Basic. Write down your boundaries <strong>before</strong> you look at the answer.</p>",
+     "code": [
+      "SELECT CASE",
+      "    WHEN minutes < 15",
+      "      THEN 'Short'",
+      "    WHEN minutes < 30",
+      "      THEN 'Medium'",
+      "    ELSE 'Long'",
+      "  END AS length,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY length;"
+     ],
+     "after": "<ul><li>Try it and press Run: three groups that add up to 100,000.</li><li>Something is wrong here, but there is no error. Can you guess what it is? The next step shows you.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Where did the empty values go?",
+     "html": "<p>500 trips have no minutes. Is an empty value under 15? We do not know, so the test is not true. Under 30? Not true. So these trips fall through to ELSE and are counted as <strong>Long</strong>.</p><p>Test for empty values first. The test is <strong>IS NULL</strong>. Do not write <code>= NULL</code>: it is never true, not even for an empty value.</p><!--term-->",
+     "terms": [
+      {
+       "word": "IS NULL",
+       "say": "Is true when a value is empty.",
+       "eg": "WHEN minutes IS NULL",
+       "mark": "IS NULL"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/case-tests.svg",
+      "alt": "How CASE chooses. Test 1: is minutes empty? Yes gives Unknown. Test 2: under 15? Yes gives Short. Test 3: under 30? Yes gives Medium. If no test is true, ELSE gives Long. A trip of exactly 15 minutes is Medium, and a trip of exactly 30 is Long.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT CASE",
+      "    WHEN minutes IS NULL",
+      "      THEN 'Unknown'",
+      "    WHEN minutes < 15",
+      "      THEN 'Short'",
+      "    WHEN minutes < 30",
+      "      THEN 'Medium'",
+      "    ELSE 'Long'",
+      "  END AS length,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY length;"
+     ],
+     "after": "<ul><li>Try it and press Run: now there is a group Unknown with 500 trips.</li><li>Long goes down from 30,231 to 29,731.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHEN minutes IS NULL\n  THEN 'Unknown'",
+       "say": "Gives empty values a group of their own. Put it first."
+      }
+     ],
+     "remember": [
+      "SQL checks the WHEN lines from top to bottom and stops at the first true one.",
+      "An empty value goes to ELSE. Test for IS NULL first.",
+      "Check what happens exactly on the boundary."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many trips will this query count? Choose, then run it to check.",
+     "options": [
+      "0",
+      "500",
+      "100,000",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "= NULL is never true. Use IS NULL to find empty values.",
+     "predict": true,
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE minutes = NULL;"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The first test is minutes < 30 and the second test is minutes < 15. What happens?",
+     "options": [
+      "No trip is ever Short",
+      "Every trip is Short",
+      "It stops with an error",
+      "The result is the same"
+     ],
+     "answer": 0,
+     "explain": "A trip of 10 minutes is under 30, so CASE stops at the first test. The second test is never reached."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the groups for the temperature of each day.",
+     "code": [
+      "SELECT weather_date, CASE",
+      "    [[WHEN]] max_temp < 10",
+      "      [[THEN]] 'Cold'",
+      "    [[ELSE]] 'Mild or warm'",
+      "  END AS feel",
+      "FROM weather;"
+     ],
+     "extra": [
+      "IF",
+      "WHERE",
+      "AND"
+     ],
+     "explain": "WHEN has the test, THEN has the value, and ELSE is for all the other days."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: dry and wet days",
+     "html": "<p>Put each day of the <strong>weather</strong> table into a group: <code>Dry</code> if <code>rain_mm</code> is 0, and <code>Wet</code> for all other days. Show the group, called <code>kind</code>, and the number of <code>days</code>.</p>",
+     "starter": [
+      "SELECT CASE",
+      "    WHEN rain_mm = 0",
+      "      THEN 'Dry'",
+      "  END AS kind",
+      "FROM weather;"
+     ],
+     "hint": "Add ELSE 'Wet' before END, a comma and COUNT(*) AS days after kind, and GROUP BY kind at the end.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the dry and the wet days",
+       "fail": "Use <code>ELSE 'Wet'</code>, count the rows and group by <code>kind</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses CASE",
+       "fail": "Use <code>CASE</code> in your query.",
+       "min": 1,
+       "word": "CASE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your query.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN rain_mm = 0",
+      "      THEN 'Dry'",
+      "    ELSE 'Wet'",
+      "  END AS kind,",
+      "  COUNT(*) AS days",
+      "FROM weather",
+      "GROUP BY kind;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong order",
+     "html": "<p>Repairs up to 20 should be <code>Cheap</code>, up to 40 <code>Normal</code>, and the rest <code>Expensive</code>. But the result has no Cheap repairs. Fix it.</p>",
+     "starter": [
+      "SELECT CASE",
+      "    WHEN cost <= 40",
+      "      THEN 'Normal'",
+      "    WHEN cost <= 20",
+      "      THEN 'Cheap'",
+      "    ELSE 'Expensive'",
+      "  END AS price,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY price;"
+     ],
+     "hint": "SQL stops at the first true test. Put the smallest boundary first.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the three groups correctly",
+       "fail": "Test <code>cost &lt;= 20</code> before <code>cost &lt;= 40</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN cost <= 20",
+      "      THEN 'Cheap'",
+      "    WHEN cost <= 40",
+      "      THEN 'Normal'",
+      "    ELSE 'Expensive'",
+      "  END AS price,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY price;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who has left?",
+     "html": "<p>In the members table, <code>left_on</code> is empty for people who are still members. Show two groups, <code>Still here</code> and <code>Left</code>, in a column called <code>status</code>, with the number of <code>people</code>.</p>",
+     "starter": [
+      "-- Still here or left?"
+     ],
+     "hint": "WHEN left_on IS NULL THEN 'Still here' ELSE 'Left' END AS status.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the people who are still here and who have left",
+       "fail": "Test <code>left_on IS NULL</code>, and use the exact words <code>Still here</code> and <code>Left</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses CASE",
+       "fail": "Use <code>CASE</code> in your query.",
+       "min": 1,
+       "word": "CASE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses IS NULL",
+       "fail": "Use <code>IS NULL</code> in your query.",
+       "min": 1,
+       "word": "IS NULL"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN left_on IS NULL",
+      "      THEN 'Still here'",
+      "    ELSE 'Left'",
+      "  END AS status,",
+      "  COUNT(*) AS people",
+      "FROM members",
+      "GROUP BY status;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "share-of-the-total",
+   "title": "Share of the Total",
+   "summary": "Turn counts into percentages, avoid a hidden rounding trap, and compare groups of different sizes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a count to a share",
+     "html": "<p>“Harbour had 21,842 trips.” Is that a lot? A <strong>share</strong> makes it clear: 21,842 of 100,000 trips is about 22 percent.</p><!--term--><p>Divide the part by the whole, and multiply by 100. <strong>ROUND</strong> keeps the number of digits that you want.</p><!--term--><p>We know that the whole table has 100,000 trips, so we type this number.</p>",
+     "terms": [
+      {
+       "word": "Share of the total",
+       "say": "One part divided by the whole, as a percentage.",
+       "eg": "COUNT(*) * 100.0 / 100000",
+       "mark": "/ 100000"
+      },
+      {
+       "word": "ROUND",
+       "say": "Rounds a number to the digits you choose.",
+       "eg": "ROUND(AVG(minutes), 1)",
+       "mark": "ROUND"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/share-of-total.svg",
+      "alt": "How to work out a share. Harbour has 21,842 of 100,000 trips. 21842 / 100000 with whole numbers gives 0. 21842 times 100.0 divided by 100000 gives 21.842, and ROUND makes it 21.8 percent.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT station_id,",
+      "  ROUND(COUNT(*) * 100.0",
+      "    / 100000, 1) AS share",
+      "FROM trips",
+      "GROUP BY station_id",
+      "ORDER BY share DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: Harbour has 21.8 percent of all trips.</li><li>If new trips arrive, the number 100000 is wrong and you must change it. In Section 5, you will let SQL find the total by itself.</li></ul>",
+     "cheat": [
+      {
+       "code": "ROUND(COUNT(*) * 100.0\n  / 100000, 1)",
+       "say": "The share of all trips as a percentage, with one decimal place."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why 100.0 and not 100?",
+     "html": "<p>SQL treats whole numbers in a special way. When it divides one whole number by another, it drops the part after the point. This is <strong>integer division</strong>. An integer is a whole number.</p><!--term--><p>A number with a point, such as <code>100.0</code>, stops this. So multiply by 100.0 <strong>first</strong>, and then divide.</p><p>Some other databases give 0.25 for 1 / 4. The .0 works in all of them, so make it a habit.</p>",
+     "terms": [
+      {
+       "word": "Integer division",
+       "say": "Dividing two whole numbers. SQL drops the part after the point.",
+       "eg": "1 / 4 gives 0",
+       "mark": "0"
+      }
+     ],
+     "code": [
+      "SELECT 1 / 4 AS whole,",
+      "  1 * 100.0 / 4 AS percent;"
+     ],
+     "after": "<ul><li>Try it and press Run: the first answer is 0, and the second is 25.</li><li>A query without FROM works like a calculator.</li></ul>",
+     "cheat": [
+      {
+       "code": "* 100.0",
+       "say": "Makes a number with a point, so the division keeps the decimals."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this query show? Choose, then run it to check.",
+     "options": [
+      "0",
+      "38.6",
+      "38",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "38604 / 100000 comes first. Both are whole numbers, so the answer is 0, and 0 times 100 is still 0.",
+     "predict": true,
+     "code": [
+      "SELECT 38604 / 100000 * 100;"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does ROUND(21.842, 1) give?",
+     "options": [
+      "21.8",
+      "22",
+      "21.84",
+      "21.9"
+     ],
+     "answer": 0,
+     "explain": "The 1 means one digit after the point. The next digit is 4, so the 8 does not change."
+    },
+    {
+     "type": "learn",
+     "title": "A share inside each group",
+     "html": "<p>Now a different question: at <strong>each station</strong>, what part of the trips are by visitors? The whole is no longer 100,000. It is the number of trips of that station, <code>COUNT(*)</code>.</p><p>To count only the visitors, let CASE give 1 for a visitor and 0 for everybody else. Then add up the ones with SUM.</p>",
+     "code": [
+      "SELECT station_id,",
+      "  ROUND(SUM(CASE",
+      "    WHEN rider = 'Visitor'",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS visitor_share",
+      "FROM trips",
+      "GROUP BY station_id",
+      "ORDER BY visitor_share DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: at Harbour (1), more than half of the trips are by visitors.</li><li>At Hospital (8), only 7.4 percent are. The two stations need different plans.</li><li>These shares do not add up to 100, because each one is a part of a different whole.</li></ul>",
+     "cheat": [
+      {
+       "code": "SUM(CASE WHEN rider = 'Visitor'\n  THEN 1 ELSE 0 END)",
+       "say": "Counts only the visitors inside each group."
+      }
+     ],
+     "remember": [
+      "Multiply by 100.0 before you divide, not by 100. The .0 keeps the part after the point.",
+      "Always say what the percentage is a part of: all the trips, or the trips of one station.",
+      "Add up the shares. They should make about 100. Rounding can give 99.9 or 100.1."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If the shares add up to 99.9, there must be a mistake in the query.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Each share is rounded, so the total can be a little off. If the total is 80 or 120, look for a mistake."
+    },
+    {
+     "type": "quiz",
+     "ask": "“55.3 percent of the trips are by visitors.” What is missing in this sentence?",
+     "options": [
+      "Which trips: all of them, or the trips of one station",
+      "The number of bikes",
+      "The name of the database",
+      "The word average"
+     ],
+     "answer": 0,
+     "explain": "It is true for Harbour, but not for the whole company. Always say what the percentage is a part of."
+    },
+    {
+     "type": "fill",
+     "ask": "There are 1,500 repairs. Complete the query for the share of each problem.",
+     "code": [
+      "SELECT problem,",
+      "  [[ROUND]](COUNT(*) * [[100.0]]",
+      "    / 1500, 1) AS share",
+      "FROM repairs",
+      "GROUP BY problem;"
+     ],
+     "extra": [
+      "100",
+      "SUM",
+      "CASE"
+     ],
+     "explain": "100.0 keeps the decimals, and ROUND makes them short."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the share of each plan",
+     "html": "<p>There are <strong>2,000</strong> people in the members table. What percentage is on each plan? Show the <code>plan</code> and the <code>share</code>, with one decimal place.</p>",
+     "starter": [
+      "SELECT plan, COUNT(*)",
+      "FROM members",
+      "GROUP BY plan;"
+     ],
+     "hint": "ROUND(COUNT(*) * 100.0 / 2000, 1) AS share",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "plan",
+        "share"
+       ],
+       "label": "Shows the columns plan, share in that order",
+       "fail": "Show exactly these columns, in this order: <code>plan, share</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share of each plan as a percentage",
+       "fail": "Multiply the count by 100.0, divide by 2000 and round to 1 place."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT plan,",
+      "  ROUND(COUNT(*) * 100.0",
+      "    / 2000, 1) AS share",
+      "FROM members",
+      "GROUP BY plan;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: only zeros",
+     "html": "<p>This query should show the share of dry and wet days, but every share is 0. Fix it. The weather table has 699 days. Keep one decimal place.</p>",
+     "starter": [
+      "SELECT CASE",
+      "    WHEN rain_mm = 0",
+      "      THEN 'Dry'",
+      "    ELSE 'Wet'",
+      "  END AS kind,",
+      "  ROUND(COUNT(*) / 699",
+      "    * 100, 1) AS share",
+      "FROM weather",
+      "GROUP BY kind;"
+     ],
+     "hint": "Multiply by 100.0 before you divide by 699.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the share of dry and wet days",
+       "fail": "The count is divided first, so the answer is 0. Multiply by <code>100.0</code> first."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN rain_mm = 0",
+      "      THEN 'Dry'",
+      "    ELSE 'Wet'",
+      "  END AS kind,",
+      "  ROUND(COUNT(*) * 100.0",
+      "    / 699, 1) AS share",
+      "FROM weather",
+      "GROUP BY kind;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many have left?",
+     "html": "<p>For each <strong>plan</strong>, what percentage of the people have left? They have a date in <code>left_on</code>. Show the <code>plan</code> and the share, called <code>left_share</code>, with one decimal place.</p><ul><li>COUNT(left_on) counts only the values that are not empty.</li></ul>",
+     "starter": [
+      "-- Share of people who left"
+     ],
+     "hint": "ROUND(COUNT(left_on) * 100.0 / COUNT(*), 1) AS left_share, then GROUP BY plan.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the share of people who left, for each plan",
+       "fail": "Divide the number who left by the number of people in the same plan."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT plan,",
+      "  ROUND(COUNT(left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS left_share",
+      "FROM members",
+      "GROUP BY plan;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-monthly-report",
+   "title": "Quiz and Project: The Monthly Report",
+   "summary": "Check what you know, then write the report on November for the manager.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 2 in a nutshell",
+     "html": "<ul><li><strong>GROUP BY</strong> gives one summary row for each group.</li><li><strong>WHERE</strong> filters rows before grouping, and <strong>HAVING</strong> filters groups after it.</li><li><strong>strftime</strong> turns a date into a month. Compare the same months in both years.</li><li><strong>CASE</strong> makes your own groups. Test for empty values first.</li><li>A <strong>share</strong> is one part of a whole. Multiply by 100.0 before you divide.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which query gives the number of trips for each bike?",
+     "options": [
+      "SELECT bike_id, COUNT(*) FROM trips GROUP BY bike_id",
+      "SELECT COUNT(*) FROM trips WHERE bike_id",
+      "SELECT bike_id FROM trips ORDER BY bike_id",
+      "SELECT COUNT(bike_id) FROM trips"
+     ],
+     "answer": 0,
+     "explain": "“For each bike” means GROUP BY bike_id, with bike_id in SELECT too."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want only the months with more than 5,000 trips. Where does the test go?",
+     "options": [
+      "In HAVING",
+      "In WHERE",
+      "In ORDER BY",
+      "In LIMIT"
+     ],
+     "answer": 0,
+     "explain": "The number of trips belongs to a group, so test it after GROUP BY."
+    },
+    {
+     "type": "quiz",
+     "ask": "December looks very quiet in a table with '%m'. What should you check first?",
+     "options": [
+      "How many Decembers are in the data",
+      "The weather in December",
+      "The number of stations",
+      "The price of a trip"
+     ],
+     "answer": 0,
+     "explain": "The data has two of every other month, but only one December."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In a CASE, a trip with no minutes goes to ELSE if you do not test for it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "No test with an empty value is true, so the row falls through to ELSE."
+    },
+    {
+     "type": "quiz",
+     "ask": "30 of 120 trips were in the rain. Which calculation gives 25?",
+     "options": [
+      "30 * 100.0 / 120",
+      "30 / 120 * 100",
+      "120 * 100.0 / 30",
+      "30 / 100.0 * 120"
+     ],
+     "answer": 0,
+     "explain": "Multiply the part by 100.0, then divide by the whole. The second one gives 0, because 30 / 120 is integer division."
+    },
+    {
+     "type": "quiz",
+     "ask": "In which order do you write these parts?",
+     "options": [
+      "WHERE, GROUP BY, HAVING, ORDER BY",
+      "GROUP BY, WHERE, HAVING, ORDER BY",
+      "WHERE, HAVING, GROUP BY, ORDER BY",
+      "HAVING, GROUP BY, WHERE, ORDER BY"
+     ],
+     "answer": 0,
+     "explain": "Filter rows, make groups, filter groups, then sort."
+    },
+    {
+     "type": "code",
+     "title": "The Monthly Report 1 of 6: every month (2 marks)",
+     "html": "<p>It is 1 December 2026. The manager wants a report on November. Start with the big picture: count the trips for each month.</p><ul><li>Show the <code>month</code> (year and month) and the number of <code>trips</code>.</li><li>Put the oldest month first.</li><li>Write down the numbers of November 2025 and November 2026.</li></ul>",
+     "starter": [
+      "-- Trips for each month"
+     ],
+     "hint": "strftime('%Y-%m', trip_date) AS month, COUNT(*) AS trips, then GROUP BY month and ORDER BY month.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "trips"
+       ],
+       "label": "Shows the columns month, trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the trips of all 23 months, oldest first",
+       "fail": "Group by year and month, and sort by <code>month</code>.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monthly Report 2 of 6: the busy months (1 mark)",
+     "html": "<p>Now keep only the months with <strong>more than 5,500</strong> trips. Show the <code>month</code> and the <code>trips</code>.</p>",
+     "starter": [
+      "SELECT",
+      "  strftime('%Y-%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month;"
+     ],
+     "hint": "Add HAVING COUNT(*) > 5500 after GROUP BY month.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 4 months with more than 5,500 trips",
+       "fail": "Test the number of trips of each month in <code>HAVING</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses HAVING",
+       "fail": "Use <code>HAVING</code> in your query.",
+       "min": 1,
+       "word": "HAVING"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY month",
+      "HAVING COUNT(*) > 5500;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monthly Report 3 of 6: November by station (2 marks)",
+     "html": "<p>Count the trips of <strong>November 2026</strong> for each station number, with the busiest station first. Show <code>station_id</code> and <code>trips</code>.</p>",
+     "starter": [
+      "-- November by station"
+     ],
+     "hint": "WHERE trip_date >= '2026-11-01' comes before GROUP BY station_id. Sort with ORDER BY trips DESC.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the November trips of each station, busiest first",
+       "fail": "Keep the trips from <code>'2026-11-01'</code> on, group by <code>station_id</code> and sort.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT station_id,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE",
+      "  trip_date >= '2026-11-01'",
+      "GROUP BY station_id",
+      "ORDER BY trips DESC;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monthly Report 4 of 6: short or long? (2 marks)",
+     "html": "<p>Put the trips of <strong>November 2026</strong> into four groups, in a column called <code>length</code>, and count the <code>trips</code> in each group:</p><ul><li><code>Unknown</code>: no minutes</li><li><code>Short</code>: under 15 minutes</li><li><code>Medium</code>: 15 to under 30</li><li><code>Long</code>: 30 or more</li></ul>",
+     "starter": [
+      "SELECT CASE",
+      "",
+      "  END AS length,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE",
+      "  trip_date >= '2026-11-01'",
+      "GROUP BY length;"
+     ],
+     "hint": "Start with WHEN minutes IS NULL THEN 'Unknown'. Then test under 15, then under 30, then ELSE 'Long'.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the four groups for November 2026",
+       "fail": "Check the order of the tests, the exact words, and that empty values are <code>Unknown</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses CASE",
+       "fail": "Use <code>CASE</code> in your query.",
+       "min": 1,
+       "word": "CASE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses IS NULL",
+       "fail": "Use <code>IS NULL</code> in your query.",
+       "min": 1,
+       "word": "IS NULL"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN minutes IS NULL",
+      "      THEN 'Unknown'",
+      "    WHEN minutes < 15",
+      "      THEN 'Short'",
+      "    WHEN minutes < 30",
+      "      THEN 'Medium'",
+      "    ELSE 'Long'",
+      "  END AS length,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE",
+      "  trip_date >= '2026-11-01'",
+      "GROUP BY length;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Monthly Report 5 of 6: members and visitors (2 marks)",
+     "html": "<p>What share of the trips of <strong>November 2026</strong> were by members, and by visitors? Show the <code>rider</code> and the <code>share</code>, with one decimal place.</p><ul><li>Use the number of November trips from step 1 as the whole.</li></ul>",
+     "starter": [
+      "-- Share of each rider"
+     ],
+     "hint": "ROUND(COUNT(*) * 100.0 / 3644, 1) AS share. The whole is 3644, not 100000.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "rider",
+        "share"
+       ],
+       "label": "Shows the columns rider, share in that order",
+       "fail": "Show exactly these columns, in this order: <code>rider, share</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share of members and visitors in November 2026",
+       "fail": "Divide by the number of trips in November 2026, and multiply by <code>100.0</code> first."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT rider,",
+      "  ROUND(COUNT(*) * 100.0",
+      "    / 3644, 1) AS share",
+      "FROM trips",
+      "WHERE",
+      "  trip_date >= '2026-11-01'",
+      "GROUP BY rider;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "The Monthly Report, step 6 of 6 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "November 2026 had 3,644 trips, 33 fewer than November 2025, and 30.8% of them were by visitors.",
+      "November 2026 had 3,644 trips, 814 fewer than November 2025, and 30.8% of them were by visitors.",
+      "November 2026 had 3,677 trips, 33 more than November 2025, and 30.8% of them were by visitors.",
+      "November 2026 had 3,644 trips, 33 fewer than November 2025, and 69.2% of them were by visitors."
+     ],
+     "answer": 0,
+     "explain": "November 2025 had 3,677 trips, and 3,677 - 3,644 = 33. This is the fair comparison: the same month, one year before. October is busier every year.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have written a real monthly report with five queries. Add up your marks: the project has 10.</p><p>Your report still has station <strong>numbers</strong>, not names. In Section 3, you will join tables, so that the manager can read “Harbour” and not “1”.</p>"
+    }
+   ]
+  }
+ ]
+}
