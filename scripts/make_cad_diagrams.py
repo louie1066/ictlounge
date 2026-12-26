@@ -74,13 +74,11 @@ a.eye(475, 392, 68); a.block(0, 0, 0, 1, 1, 1)
 a.save("dimensions.svg")
 
 a = Art("Images in 1D, 2D and 3D")
-for k, (name, sub) in enumerate((("1D", "one line"), ("2D", "flat"), ("3D", "solid"))):
+for k, (name, sub) in enumerate((("1D", "a line"), ("2D", "flat"), ("3D", "solid"))):
     a.rect(8 + k * 212, 60, 200, 330, ("#ffffff", "#94a3b8"), 10, 2)
     a.text(108 + k * 212, 338, name, 28, True); a.text(108 + k * 212, 368, sub, 20)
-x = 34
-for w, g in zip((4, 2, 7, 3, 2, 6, 3, 5, 2, 4, 7, 2, 3, 5), (4, 6, 3, 5, 8, 3, 6, 4, 5, 7, 3, 6, 4, 0)):
-    a.raw(f'<rect x="{x}" y="110" width="{w}" height="118" fill="{INK}"/>'); x += w + g
-a.line("M34 254H176", stroke="#b91c1c"); a.text(106, 284, "read this way", 18)
+a.line("M38 182H178", arrow=False, stroke="#1864ab"); a.circle(38, 182, 6, ("#e03131", "#7f1d1d")); a.circle(178, 182, 6, ("#e03131", "#7f1d1d"))
+a.line("M40 246H176", both=True); a.text(108, 296, "length", 18)
 
 
 def mug(x, y, s, solid):
@@ -99,7 +97,7 @@ a.rect(240, 96, 160, 172, ("#e0f2fe", "#475569"), 2, 3); mug(312, 184, 1, False)
 a.text(320, 296, "a photo", 18)
 mug(520, 168, 1.05, True)
 a.line("M462 232C478 266 566 268 586 236", stroke="#1d4ed8"); a.text(532, 296, "turns round", 18)
-a.save("images-1d-2d-3d.svg")
+a.save("line-photo-model.svg")
 
 a = Art("From an idea to a real object")
 for k, (n, name) in enumerate((("1", "Design"), ("2", "Export"), ("3", "Slice"), ("4", "Print"))):

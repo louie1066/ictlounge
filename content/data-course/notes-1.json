@@ -1,0 +1,1236 @@
+{
+ "title": "Section 1 Notes: Start with a Spreadsheet",
+ "summary": "Notes for Data Analysis Basic Section 1: data sets, records and fields, clear questions, sort and filter, COUNT, SUM and AVERAGE, and the analysis cycle.",
+ "concepts": [
+  {
+   "id": "open-the-data",
+   "lesson": "open-the-data",
+   "title": "Look at the data first",
+   "intro": "<p>Before you calculate anything, find out what is in the table.</p>",
+   "terms": [
+    {
+     "term": "Data",
+     "say": "Facts that we collect, such as numbers, words and dates.",
+     "eg": "25 minutes, Harbour, 3 May"
+    },
+    {
+     "term": "Data set",
+     "say": "A collection of data about one topic.",
+     "eg": "40 bike trips"
+    },
+    {
+     "term": "Data analysis",
+     "say": "Looking at data carefully to answer a question.",
+     "eg": "Which station is the busiest?"
+    }
+   ],
+   "steps": [
+    "Read the headings in row 1.",
+    "Say what one row stands for.",
+    "Jump to the last row to see how long the list is.",
+    "Look for empty cells and strange values."
+   ],
+   "images": [
+    {
+     "src": "data-course/data-set-of-trips.svg",
+     "alt": "A table of bike trips with the headings Day, Start station, Rider and Minutes. One row is marked: Saturday, Harbour, Visitor, 34. It is one trip",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/from-data-to-answer.svg",
+     "alt": "Three boxes with arrows: a table of data, then a careful look, then an answer: Harbour is the busiest station",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "win": "Ctrl + Down Arrow jumps to the last row",
+    "mac": "Command + Down Arrow",
+    "note": "Jump to the bottom of a long list to see how many rows it has. Ctrl + Home takes you back to A1. <strong>Google Sheets:</strong> the same keys work."
+   },
+   "example": {
+    "title": "A cafe's sales",
+    "intro": "<p>Each row is one drink that the cafe sold. Look for the most expensive one.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Drink",
+      "B1": "Size",
+      "C1": "Price",
+      "A2": "Tea",
+      "B2": "Small",
+      "C2": "3",
+      "A3": "Coffee",
+      "B3": "Large",
+      "C3": "5",
+      "A4": "Tea",
+      "B4": "Large",
+      "C4": "4",
+      "A5": "Juice",
+      "B5": "Small",
+      "C5": "4",
+      "A6": "Coffee",
+      "B6": "Small",
+      "C6": "4"
+     },
+     "cols": 3,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 68
+     }
+    },
+    "explain": [
+     "There are 5 sales in rows 2 to 6.",
+     "The most expensive drink is the large coffee, at 5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Counting the heading as a row of data",
+     "why": "Row 1 holds names, not facts.",
+     "right": "Start to count in row 2"
+    },
+    {
+     "wrong": "Starting with a chart",
+     "why": "You do not know yet what the numbers mean.",
+     "right": "Look at the table first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The vet's list",
+     "task": "<p>Type in <strong>B8</strong> how many animals are in the list, and in <strong>B9</strong> the name of the heaviest one.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Animal",
+       "C1": "Kilos",
+       "A2": "Rex",
+       "B2": "Dog",
+       "C2": "14",
+       "A3": "Milo",
+       "B3": "Cat",
+       "C3": "5",
+       "A4": "Bella",
+       "B4": "Dog",
+       "C4": "22",
+       "A5": "Coco",
+       "B5": "Cat",
+       "C5": "4",
+       "A6": "Luna",
+       "B6": "Dog",
+       "C6": "9",
+       "A8": "Animals",
+       "A9": "Heaviest"
+      },
+      "cols": 3,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 68
+      },
+      "target": [
+       "B8",
+       "B9"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 68
+      },
+      "cells": {
+       "A1": "Name",
+       "B1": "Animal",
+       "C1": "Kilos",
+       "A2": "Rex",
+       "B2": "Dog",
+       "C2": "14",
+       "A3": "Milo",
+       "B3": "Cat",
+       "C3": "5",
+       "A4": "Bella",
+       "B4": "Dog",
+       "C4": "22",
+       "A5": "Coco",
+       "B5": "Cat",
+       "C5": "4",
+       "A6": "Luna",
+       "B6": "Dog",
+       "C6": "9",
+       "A8": "Animals",
+       "A9": "Heaviest",
+       "B8": "5",
+       "B9": "Bella"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>There are 5 animals. Bella weighs 22 kilos.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the data before you calculate anything. Ask what one row stands for."
+   ]
+  },
+  {
+   "id": "rows-columns-and-data-types",
+   "lesson": "rows-columns-and-data-types",
+   "title": "Records, fields and data types",
+   "intro": "<p>A tidy table has one record in each row, one field in each column and one type of data in each field.</p>",
+   "terms": [
+    {
+     "term": "Record",
+     "say": "One row. It holds everything about one thing.",
+     "eg": "One bike trip"
+    },
+    {
+     "term": "Field",
+     "say": "One column. It holds the same kind of fact for every record.",
+     "eg": "Minutes"
+    },
+    {
+     "term": "Header",
+     "say": "The name at the top of a column.",
+     "eg": "Start station"
+    },
+    {
+     "term": "Data type",
+     "say": "The kind of value in a column.",
+     "eg": "Text, number, date"
+    }
+   ],
+   "steps": [
+    "Give every column a clear header.",
+    "Put the unit in the header, not in the cells.",
+    "Check that numbers line up on the right."
+   ],
+   "images": [
+    {
+     "src": "data-course/record-field-header.svg",
+     "alt": "A small table. The top row is marked header, one row is marked record, and the Minutes column is marked field",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/three-data-types.svg",
+     "alt": "Three boxes. Text, such as Harbour, lines up on the left. A number, such as 25, lines up on the right. A date, such as 03/05/2026, lines up on the right, because Excel stores it as a number",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The cat's weight",
+    "intro": "<p>Type <strong>5 kg</strong> in <strong>C3</strong> and watch the total.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Animal",
+      "C1": "Kilos",
+      "A2": "Rex",
+      "B2": "Dog",
+      "C2": "14",
+      "A3": "Milo",
+      "B3": "Cat",
+      "C3": "5",
+      "A4": "Bella",
+      "B4": "Dog",
+      "C4": "22",
+      "B5": "Total",
+      "C5": "=SUM(C2:C4)"
+     },
+     "cols": 3,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 68
+     },
+     "open": [
+      "C3"
+     ]
+    },
+    "explain": [
+     "The total is 41 with the number 5.",
+     "It is only 36 with 5 kg, because the cell is text now."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "12 min",
+     "why": "Excel cannot add text.",
+     "right": "12, with Minutes in the header"
+    },
+    {
+     "wrong": "Dog, 14 in one cell",
+     "why": "Two facts are mixed in one field.",
+     "right": "Two columns: Animal and Kilos"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A price that is text",
+     "task": "<p>The total in <strong>C7</strong> is too low. Fix the cell that holds text.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5 dollars",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4",
+       "B7": "Total",
+       "C7": "=SUM(C2:C6)"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 84
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 84
+      },
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4",
+       "B7": "Total",
+       "C7": "=SUM(C2:C6)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Type 5 in C3. The total changes from 15 to 20.</p>"
+    }
+   ],
+   "remember": [
+    "One row is one record. One column is one kind of fact.",
+    "Keep only one type of data in a column."
+   ]
+  },
+  {
+   "id": "ask-a-question",
+   "lesson": "ask-a-question",
+   "title": "Ask a clear question",
+   "intro": "<p>A clear question tells you which columns to use.</p>",
+   "terms": [
+    {
+     "term": "Analysis question",
+     "say": "A clear question that the data can answer.",
+     "eg": "Which day had the most trips?"
+    },
+    {
+     "term": "Measure",
+     "say": "The number that answers the question.",
+     "eg": "Number of trips"
+    },
+    {
+     "term": "Category",
+     "say": "A word that puts records into groups.",
+     "eg": "Member or visitor"
+    }
+   ],
+   "steps": [
+    "Choose the measure: what do you count, add up or average?",
+    "Choose the category: which groups do you compare?",
+    "Check that the table has both columns.",
+    "Add a time if you need one, such as this week."
+   ],
+   "images": [
+    {
+     "src": "data-course/vague-and-clear-questions.svg",
+     "alt": "Two panels. Vague: Are we doing well? Clear: Which day had the most trips this week? The clear question has a measure, a group and a time",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/measure-and-category.svg",
+     "alt": "The question Which station has the most trips? is split into two parts: most trips is the measure and station is the category",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Questions for the vet",
+    "intro": "<p>Which columns answer the question: which kind of animal is the heaviest on average?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Animal",
+      "C1": "Kilos",
+      "A2": "Rex",
+      "B2": "Dog",
+      "C2": "14",
+      "A3": "Milo",
+      "B3": "Cat",
+      "C3": "5",
+      "A4": "Bella",
+      "B4": "Dog",
+      "C4": "22",
+      "A5": "Coco",
+      "B5": "Cat",
+      "C5": "4",
+      "A6": "Luna",
+      "B6": "Dog",
+      "C6": "9"
+     },
+     "cols": 3,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 68
+     }
+    },
+    "explain": [
+     "The category is Animal: one group for dogs and one for cats.",
+     "The measure is the average of Kilos."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Are the animals healthy?",
+     "why": "The table has no column for it.",
+     "right": "Which animal is the heaviest?"
+    },
+    {
+     "wrong": "Tell me about the dogs",
+     "why": "It does not say what to count.",
+     "right": "How many dogs are in the list?"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Find the columns",
+     "task": "<p>The question is: <strong>which size of drink sold more often?</strong> Type the name of the category in <strong>B8</strong>. Type <strong>Rows</strong> or <strong>Price</strong> in <strong>B9</strong> for the measure.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4",
+       "A8": "Category",
+       "A9": "Measure"
+      },
+      "cols": 3,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 68
+      },
+      "target": [
+       "B8",
+       "B9"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 68
+      },
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4",
+       "A8": "Category",
+       "A9": "Measure",
+       "B8": "Size",
+       "B9": "Rows"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>How often means the number of rows. The groups are the sizes.</p>"
+    }
+   ],
+   "remember": [
+    "Start with a question, not with a chart.",
+    "A good question names what you count and which groups you compare."
+   ]
+  },
+  {
+   "id": "sort-and-filter-for-answers",
+   "lesson": "sort-and-filter-for-answers",
+   "title": "Sort and filter",
+   "intro": "<p>A sort puts the rows in order. A filter shows only one group.</p>",
+   "terms": [
+    {
+     "term": "Sort",
+     "say": "Puts the rows in order.",
+     "eg": "Longest trip first"
+    },
+    {
+     "term": "Filter",
+     "say": "Shows only the rows you want. The other rows are hidden, not deleted.",
+     "eg": "Only Harbour"
+    }
+   ],
+   "steps": [
+    "Click a cell in the column you want to use.",
+    "Sort largest to smallest to see the top.",
+    "Turn on the filter and tick the group you want.",
+    "Read how many records were found.",
+    "Clear the filter before the next question."
+   ],
+   "images": [
+    {
+     "src": "data-course/sort-moves-whole-rows.svg",
+     "alt": "A table before and after a sort. The row with 41 minutes moves to the top, and its station and rider move with it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Sort & Filter > Sort Largest to Smallest",
+    "note": "Click one cell in the column first. Excel moves whole rows, as long as the table has no empty rows or columns. <strong>Google Sheets:</strong> select the table, then Data &gt; Sort range &gt; Advanced range sorting options."
+   },
+   "example": {
+    "title": "The vet's list",
+    "intro": "<p>Sort by <strong>Kilos</strong>, then show only the dogs.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Animal",
+      "C1": "Kilos",
+      "A2": "Rex",
+      "B2": "Dog",
+      "C2": "14",
+      "A3": "Milo",
+      "B3": "Cat",
+      "C3": "5",
+      "A4": "Bella",
+      "B4": "Dog",
+      "C4": "22",
+      "A5": "Coco",
+      "B5": "Cat",
+      "C5": "4",
+      "A6": "Luna",
+      "B6": "Dog",
+      "C6": "9"
+     },
+     "cols": 3,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 84,
+      "C": 68
+     },
+     "sort": true
+    },
+    "explain": [
+     "Bella is at the top with 22 kilos.",
+     "3 of 5 records are dogs."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sorting only one column",
+     "why": "The rows get mixed up.",
+     "right": "Click one cell and let Excel sort the whole table"
+    },
+    {
+     "wrong": "Counting with a filter still on",
+     "why": "Some rows are hidden.",
+     "right": "Clear the filter first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Small drinks",
+     "task": "<p>Show only the <strong>Small</strong> drinks, with the most expensive one first.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 68
+      },
+      "sort": true
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 68
+      },
+      "sort": true,
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Coffee",
+       "B2": "Large",
+       "C2": "5",
+       "A3": "Tea",
+       "B3": "Large",
+       "C3": "4",
+       "A4": "Juice",
+       "B4": "Small",
+       "C4": "4",
+       "A5": "Coffee",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Tea",
+       "B6": "Small",
+       "C6": "3"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "filter": {
+       "box": "A1:C6",
+       "crit": {
+        "B": {
+         "vals": [
+          "small"
+         ]
+        }
+       }
+      }
+     },
+     "explain": "<p>Three drinks are small. Juice and coffee cost 4, and tea costs 3.</p>"
+    }
+   ],
+   "remember": [
+    "Sort the whole table, not one column.",
+    "Clear the filter before you answer a new question."
+   ]
+  },
+  {
+   "id": "your-first-numbers",
+   "lesson": "your-first-numbers",
+   "title": "COUNT, SUM and AVERAGE",
+   "intro": "<p>Three numbers give a good first picture of a column.</p>",
+   "terms": [
+    {
+     "term": "Summary",
+     "say": "A few numbers that describe many rows.",
+     "eg": "40 trips, 22 minutes on average"
+    },
+    {
+     "term": "Average (mean)",
+     "say": "The total divided by how many values there are.",
+     "eg": "=AVERAGE(D2:D41)"
+    }
+   ],
+   "steps": [
+    "Use COUNT to see how many numbers there are.",
+    "Use SUM for the total.",
+    "Use AVERAGE for the mean.",
+    "Say the count together with the average."
+   ],
+   "images": [
+    {
+     "src": "data-course/count-sum-average.svg",
+     "alt": "40 trips go into three boxes: COUNT gives 40, SUM gives 880 minutes, and AVERAGE gives 22 minutes. 880 divided by 40 is 22",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/average-and-row-count.svg",
+     "alt": "Two bars. Castle has an average of 24 minutes from 7 trips. Tower has an average of 50 minutes from only 1 trip, with a warning sign",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Editing > AutoSum",
+    "win": "Alt + =",
+    "note": "The arrow beside AutoSum also has Average and Count Numbers. <strong>Google Sheets:</strong> the same functions work. Type them, or use the Σ button on the toolbar."
+   },
+   "example": {
+    "title": "How heavy are the animals?",
+    "intro": "<p>Change a number in the list and watch the summary.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Animal",
+      "C1": "Kilos",
+      "A2": "Rex",
+      "B2": "Dog",
+      "C2": "14",
+      "A3": "Milo",
+      "B3": "Cat",
+      "C3": "5",
+      "A4": "Bella",
+      "B4": "Dog",
+      "C4": "22",
+      "A5": "Coco",
+      "B5": "Cat",
+      "C5": "4",
+      "A6": "Luna",
+      "B6": "Dog",
+      "C6": "9",
+      "D1": "Count",
+      "E1": "=COUNT(C2:C6)",
+      "D2": "Sum",
+      "E2": "=SUM(C2:C6)",
+      "D3": "Average",
+      "E3": "=AVERAGE(C2:C6)"
+     },
+     "cols": 5,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 68,
+      "B": 72,
+      "C": 60,
+      "D": 76,
+      "E": 60
+     },
+     "open": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+     ]
+    },
+    "explain": [
+     "5 animals weigh 54 kilos together.",
+     "The average is 54 / 5 = 10.8 kilos."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=COUNT(A2:A6) for names",
+     "why": "COUNT skips text, so it shows 0.",
+     "right": "=COUNTA(A2:A6)"
+    },
+    {
+     "wrong": "The average is 50",
+     "why": "We do not know how many rows it comes from.",
+     "right": "The average is 50, from 1 trip"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The cafe's morning",
+     "task": "<p>Work out the number of sales in <strong>E1</strong>, the total in <strong>E2</strong> and the average price in <strong>E3</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4",
+       "D1": "Sales",
+       "D2": "Total",
+       "D3": "Average"
+      },
+      "cols": 5,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 60,
+       "D": 76,
+       "E": 60
+      },
+      "target": [
+       "E1",
+       "E2",
+       "E3"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 60,
+       "D": 76,
+       "E": 60
+      },
+      "cells": {
+       "A1": "Drink",
+       "B1": "Size",
+       "C1": "Price",
+       "A2": "Tea",
+       "B2": "Small",
+       "C2": "3",
+       "A3": "Coffee",
+       "B3": "Large",
+       "C3": "5",
+       "A4": "Tea",
+       "B4": "Large",
+       "C4": "4",
+       "A5": "Juice",
+       "B5": "Small",
+       "C5": "4",
+       "A6": "Coffee",
+       "B6": "Small",
+       "C6": "4",
+       "D1": "Sales",
+       "D2": "Total",
+       "D3": "Average",
+       "E1": "=COUNT(C2:C6)",
+       "E2": "=SUM(C2:C6)",
+       "E3": "=AVERAGE(C2:C6)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>5 sales, 20 in total, and an average of 4.</p>"
+    }
+   ],
+   "remember": [
+    "COUNT counts only cells with numbers.",
+    "Always say how many rows are behind an average."
+   ]
+  },
+  {
+   "id": "the-analysis-cycle",
+   "lesson": "the-analysis-cycle",
+   "title": "The analysis cycle",
+   "intro": "<p>Good projects follow the same steps, and they end with an action.</p>",
+   "terms": [
+    {
+     "term": "Analysis cycle",
+     "say": "The steps of a data project: ask, collect, clean, analyse, share, act.",
+     "eg": "Then ask again"
+    },
+    {
+     "term": "Insight",
+     "say": "Something useful that you learn from data.",
+     "eg": "Visitors ride longer than members"
+    }
+   ],
+   "steps": [
+    "Ask",
+    "Collect",
+    "Clean",
+    "Analyse",
+    "Share",
+    "Act, then ask the next question"
+   ],
+   "images": [
+    {
+     "src": "data-course/analysis-cycle.svg",
+     "alt": "Six boxes in a circle with arrows: ask, collect, clean, analyse, share, act, and then back to ask",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/number-insight-action.svg",
+     "alt": "Three steps. Number: visitors 33 minutes, members 15 minutes. Insight: visitors ride longer than members. Action: give visitors comfortable bikes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A small project",
+    "intro": "<p>Read column B from top to bottom. It is one trip round the cycle.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Step",
+      "B1": "What we did",
+      "A2": "Ask",
+      "B2": "Which drink sells best?",
+      "A3": "Collect",
+      "B3": "Wrote down each sale",
+      "A4": "Clean",
+      "B4": "Fixed Cofee to Coffee",
+      "A5": "Analyse",
+      "B5": "Counted each drink",
+      "A6": "Share",
+      "B6": "Told the owner",
+      "A7": "Act",
+      "B7": "Ordered more coffee"
+     },
+     "cols": 2,
+     "rows": 7,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 200
+     }
+    },
+    "explain": [
+     "Each step needs the one before it.",
+     "The next question could be: is it the same on Sundays?"
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Stopping at “the average is 22”",
+     "why": "Nobody knows what to do with it.",
+     "right": "“Visitors ride longer, so give them comfortable bikes”"
+    },
+    {
+     "wrong": "Analysing before cleaning",
+     "why": "Mistakes in the data give wrong answers.",
+     "right": "Clean first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which step is it?",
+     "task": "<p>Type the name of the step in column B: <strong>Ask</strong>, <strong>Clean</strong> or <strong>Share</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "What happened",
+       "B1": "Step",
+       "A2": "Took out a row that was there twice",
+       "A3": "Sent a chart to the team",
+       "A4": "Wrote: how many people walk to school?"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 290,
+       "B": 84
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "solution": {
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 290,
+       "B": 84
+      },
+      "cells": {
+       "A1": "What happened",
+       "B1": "Step",
+       "A2": "Took out a row that was there twice",
+       "A3": "Sent a chart to the team",
+       "A4": "Wrote: how many people walk to school?",
+       "B2": "Clean",
+       "B3": "Share",
+       "B4": "Ask"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Fixing the list is cleaning. A chart for the team is sharing. A question is where you start.</p>"
+    }
+   ],
+   "remember": [
+    "Most projects go round the cycle more than once.",
+    "An answer helps only if someone can use it."
+   ]
+  }
+ ]
+}

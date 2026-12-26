@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Many rows become one answer. Four trips have 10, 20, an empty box and 30 minutes. COUNT(*) gives 4 because it counts every row. SUM(minutes) gives 60, and AVG(minutes) gives 20, which is 60 divided by 3, because the empty value is left out.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Many rows, one answer</text>
+  <rect x="24" y="74" width="226" height="240" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="25" y="75" width="224" height="47" fill="#f1f5f9"/>
+  <text x="32" y="106.64" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_id</text>
+  <text x="142" y="106.64" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">minutes</text>
+  <text x="32" y="154.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="142" y="154.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">10</text>
+  <text x="32" y="202.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="142" y="202.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="32" y="250.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="136" y="220" width="112" height="44" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="142" y="250.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="32" y="298.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="142" y="298.64" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">30</text>
+  <path d="M134 74V314" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 122H250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 170H250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 218H250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 266H250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="137" y="344" font-size="19" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Trip 3 has no minutes.</text>
+  <path d="M256 110H292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="300" y="68" width="324" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="316" y="103" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(*)</text>
+  <text x="316" y="134" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">every row</text>
+  <text x="604" y="122" font-size="32" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <path d="M256 206H292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="300" y="164" width="324" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="316" y="199" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SUM(minutes)</text>
+  <text x="316" y="230" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">10 + 20 + 30</text>
+  <text x="604" y="218" font-size="32" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">60</text>
+  <path d="M256 302H292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="300" y="260" width="324" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="316" y="295" font-size="21" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AVG(minutes)</text>
+  <text x="316" y="326" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">60 / 3, not 60 / 4</text>
+  <text x="604" y="314" font-size="32" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">20</text>
+  <rect x="16" y="384" width="608" height="78" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="416" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SUM and AVG leave out the empty value.</text>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Empty means “we do not know”. It is not zero.</text>
+</svg>
