@@ -1,0 +1,286 @@
+{
+ "title": "Section 4 Notes: Joins and Stronger Queries",
+ "summary": "Notes for Access Expert Section 4: outer joins, unmatched records, Nz, UNION, subqueries, UPDATE, INSERT and DELETE.",
+ "concepts": [
+  {
+   "id": "outer-joins",
+   "lesson": "outer-joins",
+   "title": "Outer joins",
+   "intro": "<p>Keep every record of one table.</p>",
+   "terms": [
+    {
+     "term": "Outer join",
+     "say": "A join that keeps all the records of one table, also those with no match."
+    },
+    {
+     "term": "LEFT JOIN",
+     "say": "An outer join that keeps every record of the table on the left, the one before the word JOIN."
+    },
+    {
+     "term": "RIGHT JOIN",
+     "say": "An outer join that keeps every record of the table on the right."
+    },
+    {
+     "term": "Join Properties",
+     "say": "The box where you choose one of three kinds of join. Double-click the line to open it."
+    }
+   ],
+   "steps": [
+    "Say which table must be complete.",
+    "Double-click the line between the tables.",
+    "Choose the option that includes all its records.",
+    "Count the rows."
+   ],
+   "images": [
+    {
+     "src": "access-expert/three-joins.svg",
+     "alt": "Three pairs of circles for customers and jobs. An inner join colours only the middle. A left join colours all customers. A right join colours all jobs",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "An inner join for a list of all customers",
+     "why": "Customers with no jobs are missing.",
+     "right": "Customers LEFT JOIN Jobs"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Ask yourself: which table must be complete? The outer join keeps every record of this table."
+   ]
+  },
+  {
+   "id": "find-unmatched-records",
+   "lesson": "find-unmatched-records",
+   "title": "Unmatched records",
+   "intro": "<p>Find what is missing.</p>",
+   "terms": [
+    {
+     "term": "Unmatched record",
+     "say": "A record with no partner in the other table, such as a customer with no jobs."
+    }
+   ],
+   "steps": [
+    "Make an outer join that keeps the table you want to see.",
+    "Add Is Null for the key of the other table.",
+    "Or use the Find Unmatched Query Wizard."
+   ],
+   "images": [
+    {
+     "src": "access-expert/is-null-finds-them.svg",
+     "alt": "A left join of customers and jobs. Dvorak, Mori and Quinn have an empty JobID. The condition Is Null keeps only these three rows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "JobID = Null",
+     "why": "Nothing is equal to Null.",
+     "right": "JobID Is Null"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "An outer join and Is Null on the other side find the records with no match."
+   ]
+  },
+  {
+   "id": "totals-that-show-zero",
+   "lesson": "totals-that-show-zero",
+   "title": "Nz",
+   "intro": "<p>Show 0 in place of an empty value.</p>",
+   "terms": [
+    {
+     "term": "Nz",
+     "say": "A function that puts another value, such as 0, in place of Null."
+    }
+   ],
+   "steps": [
+    "Write the total.",
+    "Put Nz around it, with 0 as the second part.",
+    "Use Count of a field, not Count(*)."
+   ],
+   "images": [
+    {
+     "src": "access-expert/nz-shows-zero.svg",
+     "alt": "Without Nz, the total of Mori is empty. With Nz, it is zero",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Sum(Nz(Cost, 0)) and no outer join",
+     "why": "The customer is not in the result at all.",
+     "right": "An outer join, and Nz(Sum(Cost), 0)"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Nz goes around the total: Nz(Sum(Cost), 0)."
+   ]
+  },
+  {
+   "id": "too-many-rows",
+   "lesson": "too-many-rows",
+   "title": "Too many rows",
+   "intro": "<p>A join can show one record several times.</p>",
+   "terms": [
+    {
+     "term": "Row multiplication",
+     "say": "When one record shows many times, because it has many partners. Totals are then too big."
+    }
+   ],
+   "steps": [
+    "Run the query without totals, and count the rows.",
+    "Look for a key that is there twice.",
+    "Add up the many side in a query of its own.",
+    "Join this query."
+   ],
+   "images": [
+    {
+     "src": "access-expert/too-many-rows.svg",
+     "alt": "Job 5 costs 320 and has two parts. After the join with Parts_Used it is there twice, so the sum is 640",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Sum(Cost) after a join with the parts",
+     "why": "A job with two parts counts twice.",
+     "right": "First a query with one row for each job"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Before you trust a sum, check the number of rows. One job must be one row."
+   ]
+  },
+  {
+   "id": "union",
+   "lesson": "union",
+   "title": "UNION",
+   "intro": "<p>Put two lists under each other.</p>",
+   "terms": [
+    {
+     "term": "UNION",
+     "say": "Puts the results of two queries under each other, as one list."
+    },
+    {
+     "term": "UNION ALL",
+     "say": "The same as UNION, but it keeps records that are there twice."
+    }
+   ],
+   "steps": [
+    "Write the first SELECT, with the names of the columns.",
+    "Write UNION.",
+    "Write the second SELECT, with the same number of columns.",
+    "Put ORDER BY at the end."
+   ],
+   "images": [
+    {
+     "src": "access-expert/union-two-lists.svg",
+     "alt": "The phone list of customers and the phone list of engineers become one list under each other",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "UNION before you add up money",
+     "why": "Two equal amounts become one.",
+     "right": "UNION ALL"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Both parts of a UNION need the same number of columns, in the same order."
+   ]
+  },
+  {
+   "id": "subqueries",
+   "lesson": "subqueries",
+   "title": "Subqueries",
+   "intro": "<p>A query in brackets gives a value or a list.</p>",
+   "terms": [
+    {
+     "term": "Subquery",
+     "say": "A query in round brackets inside another query."
+    }
+   ],
+   "steps": [
+    "Write the inner query, and run it alone.",
+    "Copy it into round brackets.",
+    "Use > or = for one value, and In for a list."
+   ],
+   "images": [
+    {
+     "src": "access-expert/subquery-in-brackets.svg",
+     "alt": "The inner query works out the average cost, 160. The outer query then shows the jobs above it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "= (SELECT CustomerID FROM Jobs)",
+     "why": "The inner query gives many rows.",
+     "right": "In (SELECT CustomerID FROM Jobs)"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Test the query in the brackets alone first. Then put it into the big query."
+   ]
+  },
+  {
+   "id": "change-data-with-sql",
+   "lesson": "change-data-with-sql",
+   "title": "UPDATE, INSERT, DELETE",
+   "intro": "<p>Change data with one query.</p>",
+   "terms": [
+    {
+     "term": "UPDATE",
+     "say": "Changes values in many records at once."
+    },
+    {
+     "term": "INSERT INTO",
+     "say": "Adds new records to a table."
+    },
+    {
+     "term": "DELETE",
+     "say": "Takes whole records out of a table."
+    }
+   ],
+   "steps": [
+    "Back up the database.",
+    "Write a SELECT with the same WHERE, and look at the records.",
+    "Change the first line to UPDATE or DELETE.",
+    "Read the number of rows, and then click Yes."
+   ],
+   "images": [
+    {
+     "src": "access-expert/safe-change.svg",
+     "alt": "Four steps to change data safely: back up, look with SELECT, change the first line, check the number of rows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "DELETE FROM Jobs;",
+     "why": "It deletes every job.",
+     "right": "DELETE FROM Jobs WHERE JobID = 3;"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Back up first. Write the WHERE as a SELECT, look at the records, and only then change the first line."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Two front ends, one for Ana and one for Ben, use the tables of one back end</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <path d="M16 20H160L186 46V140H16z" fill="#ffffff" stroke="#a4373a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 20V46H186" fill="none" stroke="#a4373a" stroke-width="3"/>
+  <rect x="16" y="54" width="170" height="36" rx="0" fill="#a4373a" stroke="#a4373a" stroke-width="1"/>
+  <text x="101.0" y="79" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Ana</text>
+  <text x="101.0" y="118" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">forms, queries</text>
+  <path d="M294 20H438L464 46V140H294z" fill="#ffffff" stroke="#a4373a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M438 20V46H464" fill="none" stroke="#a4373a" stroke-width="3"/>
+  <rect x="294" y="54" width="170" height="36" rx="0" fill="#a4373a" stroke="#a4373a" stroke-width="1"/>
+  <text x="379.0" y="79" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Ben</text>
+  <text x="379.0" y="118" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">forms, queries</text>
+  <path d="M140 196H314L340 222V324H140z" fill="#ffffff" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M314 196V222H340" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="140" y="230" width="200" height="36" rx="0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="240.0" y="255" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">back end</text>
+  <text x="240.0" y="294" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">all the tables</text>
+  <path d="M104 146L176 192" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M376 146L304 192" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+</svg>

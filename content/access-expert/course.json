@@ -1,0 +1,372 @@
+{
+ "title": "Access Expert: Databases for Professionals",
+ "page_title": "Access Expert: Free Course for Professionals (MO-500)",
+ "intro": "Build and look after a database that a whole office can use. Learn the last skills for the exam MO-500, and then SQL, macros, VBA, sharing and security. You work right here in your browser, with instant checks, and then try it in Access.",
+ "description": "A free expert Access course: linked tables, SQL View, outer joins, macros, VBA, split databases, security and speed, with two MO-500 style practice exams.",
+ "level": "Expert",
+ "teaches": "Microsoft Access for professionals: linked tables, form and report design, Access SQL, outer joins and subqueries, macros, data macros, VBA, split databases, security, indexes and maintenance",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Access are trademarks of the Microsoft group of companies. This is a ComputeLounge course, not a Microsoft certificate. It is not made or endorsed by Microsoft.",
+ "before": "You should know tables, relationships, queries, forms and reports, as taught in <a href=\"../access-igcse/index.html\">Access Intermediate</a> and <a href=\"../access-advanced/index.html\">Access Advanced</a>. The lessons use Microsoft 365 Access for Windows, but you can finish every lesson without it.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps.",
+  "<strong>Practise:</strong> each task gives you a database to work in. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>In Access:</strong> red <strong>In Access</strong> boxes show where to click. Some lessons also have a part to do in real Access. This part is optional.",
+  "<strong>Beyond the exam (*):</strong> these lessons are not part of MO-500. They teach what you need at work.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below)."
+ ],
+ "next_course": {
+  "href": "../sql-course-2/index.html",
+  "label": "Next: SQL Intermediate",
+  "also": {
+   "href": "../excel-expert/index.html",
+   "label": "Or go to Excel Expert"
+  }
+ },
+ "should_know": {
+  "intro": "This is the last of four levels. You should be able to:",
+  "items": [
+   {
+    "text": "set field types, rules, default values and input masks;",
+    "link": "Access Advanced, Section 3",
+    "href": "../access-advanced/index.html#section-3"
+   },
+   {
+    "text": "make queries with several tables, calculations and totals;",
+    "link": "Access Advanced, Sections 4 and 5",
+    "href": "../access-advanced/index.html#section-4"
+   },
+   {
+    "text": "make a grouped report, and a form with a subform.",
+    "link": "Access Advanced, Sections 7 and 8",
+    "href": "../access-advanced/index.html#section-7"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions. Answer them all, then click the button. Each wrong answer links to the lessons that teach it.",
+  "questions": [
+   {
+    "ask": "Two tables have a one-to-many link. What stops a job for a customer who does not exist?",
+    "options": [
+     "Referential integrity",
+     "A caption",
+     "A Total Row",
+     "An input mask"
+    ],
+    "skill": "Referential integrity",
+    "href": "../access-advanced/index.html#section-3"
+   },
+   {
+    "ask": "Which mask fits a code such as B201?",
+    "options": [
+     ">L000",
+     ">0LLL",
+     ">LLLL",
+     ">0000"
+    ],
+    "skill": "Input masks",
+    "href": "../access-advanced/index.html#section-3"
+   },
+   {
+    "ask": "What does Nz([Price],0) do?",
+    "options": [
+     "It shows 0 when Price is empty",
+     "It rounds Price to 0",
+     "It deletes empty records",
+     "It counts the prices"
+    ],
+    "skill": "Functions in queries",
+    "href": "../access-advanced/index.html#section-4"
+   },
+   {
+    "ask": "How do you ask for a town when the query runs?",
+    "options": [
+     "[Enter the town]",
+     "\"Enter the town\"",
+     "(Enter the town)",
+     "=Ask(town)"
+    ],
+    "skill": "Parameter queries",
+    "href": "../access-advanced/index.html#section-4"
+   },
+   {
+    "ask": "In a query with totals, what does Where do?",
+    "options": [
+     "It chooses records before the total",
+     "It adds up the records",
+     "It makes a group",
+     "It sorts the groups"
+    ],
+    "skill": "The Total row in queries",
+    "href": "../access-advanced/index.html#section-5"
+   },
+   {
+    "ask": "What should you do before you run a delete query?",
+    "options": [
+     "Back up and look at the records",
+     "Compact the file",
+     "Close all tables",
+     "Hide the table"
+    ],
+    "skill": "Action queries",
+    "href": "../access-advanced/index.html#section-6"
+   },
+   {
+    "ask": "Where does a total for each group of a report go?",
+    "options": [
+     "In the group footer",
+     "In the page header",
+     "In the report header",
+     "In the detail"
+    ],
+    "skill": "Grouped reports",
+    "href": "../access-advanced/index.html#section-7"
+   },
+   {
+    "ask": "A form shows one customer and a small table with the customer's jobs. What is the small table?",
+    "options": [
+     "A subform",
+     "A report",
+     "A switchboard",
+     "A query"
+    ],
+    "skill": "Subforms",
+    "href": "../access-advanced/index.html#section-8"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Organise a Work Database",
+   "summary": "Linked tables, objects from another file, captions, the Total Row and Replace.",
+   "picture": {
+    "src": "access-expert/section-1-organise.svg",
+    "alt": "An Excel file is linked to a database window with a tidy list of objects",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "access-expert/section-1-practice.accdb",
+    "data": [
+     "access-expert/donations.xlsx",
+     "access-expert/food-bank-2026.accdb"
+    ],
+    "answer": "access-expert/section-1-model-answer.pdf",
+    "text": "It has the two tables of the project. Put it in one folder with the other two files. Then link, import and tidy up as in the project."
+   }
+  },
+  {
+   "number": 2,
+   "title": "Forms and Reports for Work",
+   "summary": "Control properties, tab order, logos, colour rules, columns and print settings.",
+   "picture": {
+    "src": "access-expert/section-2-forms-and-reports.svg",
+    "alt": "A form with a logo and a red cost, and a page with labels in two columns",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "access-expert/section-2-practice.accdb",
+    "answer": "access-expert/section-2-model-answer.pdf",
+    "text": "It has the table Orders of the project. First make a simple form and a report from it. Then finish them as in the project. Use a small picture of your own as the logo."
+   }
+  },
+  {
+   "number": 3,
+   "title": "SQL View",
+   "summary": "Read, write and fix the SQL behind every Access query.",
+   "picture": {
+    "src": "access-expert/section-3-sql-view.svg",
+    "alt": "A query in SQL: SELECT, FROM, WHERE and ORDER BY, with its result under it",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "access-expert/section-3-practice.accdb",
+    "code": "access-expert/section-3-code.txt",
+    "code_name": "SQL",
+    "answer": "access-expert/section-3-model-answer.pdf",
+    "text": "It has the two tables of the project. Write the three queries in SQL View. The text file has the SQL of the model answer, to copy."
+   }
+  },
+  {
+   "number": 4,
+   "title": "Joins and Stronger Queries",
+   "summary": "Keep every customer, find what is missing, join lists and change data with SQL.",
+   "picture": {
+    "src": "access-expert/section-4-joins.svg",
+    "alt": "Two circles overlap: customers and jobs. A left join keeps every customer, also those with no jobs",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "access-expert/section-4-practice.accdb",
+    "code": "access-expert/section-4-code.txt",
+    "code_name": "SQL",
+    "answer": "access-expert/section-4-model-answer.pdf",
+    "text": "It has the two tables of the project. Make a copy of the file before part 3, because that query changes data."
+   }
+  },
+  {
+   "number": 5,
+   "title": "Macros",
+   "summary": "Let Access do several steps for you, with decisions and rules, and no code.",
+   "picture": {
+    "src": "access-expert/section-5-macros.svg",
+    "alt": "A button starts three actions of a macro: open a form, show a message, print",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "access-expert/section-5-practice.accdb",
+    "answer": "access-expert/section-5-model-answer.pdf",
+    "text": "It has the two tables of the project. First make the forms House form and Visit form, and put a button on House form. Then build the three macros. The file has no macros in it, so nothing is blocked."
+   }
+  },
+  {
+   "number": 6,
+   "title": "First Steps in VBA",
+   "summary": "Write short code: messages, decisions, your own functions and events.",
+   "picture": {
+    "src": "access-expert/section-6-vba.svg",
+    "alt": "Four lines of VBA: a Sub with an If that shows a message",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "access-expert/section-6-practice.accdb",
+    "code": "access-expert/section-6-code.txt",
+    "code_name": "VBA code",
+    "answer": "access-expert/section-6-model-answer.pdf",
+    "text": "It has the table of the project. First make the form Event form with a button cmdSame. Then write the code. The text file has the code of the model answer. The database has no code in it, so nothing is blocked."
+   }
+  },
+  {
+   "number": 7,
+   "title": "VBA That Works with Data",
+   "summary": "Look up values, build a search form, loop through records and handle errors.",
+   "picture": {
+    "src": "access-expert/section-7-vba-and-data.svg",
+    "alt": "A search box, a loop through records and a shield for errors",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "access-expert/section-7-practice.accdb",
+    "code": "access-expert/section-7-code.txt",
+    "code_name": "VBA code",
+    "answer": "access-expert/section-7-model-answer.pdf",
+    "text": "It has the two tables of the project. First make the form with its search box and buttons. Then write the code. The text file has the code of the model answer. The database has no code in it, so nothing is blocked."
+   }
+  },
+  {
+   "number": 8,
+   "title": "Split and Share",
+   "summary": "Front end and back end, broken links, two people at once and new versions.",
+   "picture": {
+    "src": "access-expert/section-8-split.svg",
+    "alt": "Two front ends, one for Ana and one for Ben, use the tables of one back end",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "access-expert/section-8-practice.accdb",
+    "answer": "access-expert/section-8-model-answer.pdf",
+    "text": "It has the two tables of the project in one file. First make the form Order form. Then split the file, and use two folders on your computer as Ana's PC and the server. The model answer has the steps."
+   }
+  },
+  {
+   "number": 9,
+   "title": "Keep Data Secure",
+   "summary": "Trust, passwords, folder rights, a locked design and a change log.",
+   "picture": {
+    "src": "access-expert/section-9-secure.svg",
+    "alt": "A lock on a database file, with a list of who changed what",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "access-expert/section-9-practice.accdb",
+    "code": "access-expert/section-9-code.txt",
+    "code_name": "VBA code",
+    "answer": "access-expert/section-9-model-answer.pdf",
+    "text": "It has the tables of the project. Use it for the password and the change log. Practise passwords only on this file, and write the password down."
+   }
+  },
+  {
+   "number": 10,
+   "title": "Keep It Fast and Safe",
+   "summary": "Indexes, slow queries, Compact and Repair, backups and a monthly check.",
+   "picture": {
+    "src": "access-expert/section-10-fast.svg",
+    "alt": "A clock and an index: the index finds a job after 3 records, without it Access reads 4,000",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "file": "access-expert/section-10-practice.accdb",
+    "code": "access-expert/section-10-code.txt",
+    "code_name": "SQL",
+    "answer": "access-expert/section-10-model-answer.pdf",
+    "text": "It has the tables of the project. Add the index, compact the file, make a backup and test it."
+   }
+  },
+  {
+   "number": 11,
+   "title": "Practice Exams and Certificate",
+   "summary": "Two practice exams in the style of MO-500, a work project, a final quiz and your certificate.",
+   "picture": {
+    "src": "access-expert/section-11-exam.svg",
+    "alt": "A practice exam with a clock of 50 minutes and a certificate",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-11.json",
+   "notes": "notes-11.json",
+   "practice": {
+    "name": "Practice Exam A: Rainbow Stained Glass",
+    "file": "access-expert/section-11-exam-a-practice.accdb",
+    "data": [
+     "access-expert/glass-prices.xlsx",
+     "access-expert/rainbow-2026.accdb"
+    ],
+    "answer": "access-expert/section-11-exam-a-model-answer.pdf",
+    "text": "It has the tables of the exam. Save the two source files in the same folder. First make the simple queries, forms and reports that the tasks name. Then do the 20 tasks.",
+    "more": [
+     {
+      "name": "Practice Exam B: Sunny Side Window Blinds",
+      "file": "access-expert/section-11-exam-b-practice.accdb",
+      "data": [
+       "access-expert/cloth-list.xlsx",
+       "access-expert/blinds-north.accdb"
+      ],
+      "answer": "access-expert/section-11-exam-b-model-answer.pdf",
+      "text": "It has the tables of the exam. Save the two source files in the same folder. First make the simple queries, forms and reports that the tasks name. Then do the 20 tasks."
+     }
+    ]
+   }
+  }
+ ]
+}

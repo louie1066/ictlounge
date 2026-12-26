@@ -1,0 +1,3334 @@
+{
+ "lessons": [
+  {
+   "id": "what-can-go-wrong",
+   "title": "What Can Go Wrong, and Personal Data *",
+   "summary": "Think about people first, and then about passwords.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names, phones, addresses",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p>What can go wrong? A laptop is stolen. A file goes to the wrong person. A colleague deletes 300 records by mistake. Somebody is curious.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Personal data",
+       "say": "Facts about a person who can be recognised, such as a name, an address or a phone number."
+      },
+      {
+       "word": "Access right",
+       "say": "What a person is allowed to do with a file or a folder."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Personal data",
+       "say": "Facts about a person who can be recognised, such as a name, an address or a phone number"
+      },
+      {
+       "code": "Access right",
+       "say": "What a person is allowed to do with a file or a folder"
+      }
+     ],
+     "remember": [
+      "Collect only the data you need, keep it only as long as you need it, and show it only to people who need it."
+     ],
+     "image": {
+      "src": "access-expert/three-rules-for-personal-data.svg",
+      "alt": "Three rules for personal data: collect less, keep it for a shorter time, show it to fewer people",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Many countries have a law about personal data. Your company must follow the law of its country. Ask the person in your company who is responsible. This lesson is not legal advice.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field is personal data?",
+     "options": [
+      "Phone in Customers",
+      "Hour_Rate in a price list",
+      "Part_Name in Parts_Used",
+      "The number of all jobs"
+     ],
+     "answer": 0,
+     "explain": "With the phone number, you can find the person.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody asks for a field Health_Notes in the table Customers. What is the best answer?",
+     "options": [
+      "Leave it out: a boiler company does not need it",
+      "Add it, because more data is always better",
+      "Add it, but give it a secret name",
+      "Add it, and hide the column"
+     ],
+     "answer": 0,
+     "explain": "Data that you do not have cannot get lost.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Delete what you do not need",
+     "html": "<p>The company keeps customers with no job for <strong>five years</strong>. Today is 1 March 2027.</p><ol><li><strong>Back up</strong> the database.</li><li>Look at the records with a SELECT first, if you like.</li><li>Write and run a query that deletes the customers in <strong>Old_Customers</strong> whose <strong>Last_Job</strong> is <strong>before 1 March 2022</strong>. Save it as <strong>Delete old customers</strong>.</li></ol><p>Remember: the backup has these people too. Old backups must go one day as well.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Old_Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Last_Job",
+          "date"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C011",
+          "Tate",
+          "555 0021",
+          "2019-05-02"
+         ],
+         [
+          "C019",
+          "Ueda",
+          "555 0045",
+          "2024-11-12"
+         ],
+         [
+          "C024",
+          "Byrne",
+          null,
+          "2021-12-20"
+         ],
+         [
+          "C038",
+          "Silva",
+          "555 0078",
+          "2022-01-14"
+         ],
+         [
+          "C041",
+          "Novak",
+          "555 0083",
+          "2020-08-30"
+         ]
+        ]
+       }
+      ],
+      "open": "Old_Customers",
+      "lab": {
+       "tools": [
+        "newq",
+        "run",
+        "saveq",
+        "backup"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "DELETE FROM Old_Customers WHERE Last_Job < #1-Mar-2022#;",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "action"
+      },
+      {
+       "type": "x_data",
+       "label": "The old customers are gone",
+       "fail": "{got} old customers are still there.",
+       "sql": "SELECT Count(*) FROM Old_Customers WHERE Last_Job<#2022-03-01#",
+       "is": "0"
+      },
+      {
+       "type": "x_data",
+       "label": "The newer customer is still there",
+       "fail": "I found {got}.",
+       "sql": "SELECT CustomerID FROM Old_Customers",
+       "is": "C019"
+      },
+      {
+       "type": "x_at",
+       "label": "The query is saved",
+       "fail": "It is not there yet.",
+       "at": "Q:Delete old customers"
+      }
+     ],
+     "solution": [
+      "[Back Up Database]",
+      "[New Query in SQL View]",
+      "SQL:\nDELETE FROM Old_Customers\nWHERE Last_Job\n< #1-Mar-2022#;",
+      "[Save As: Name = Delete old customers]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "title": "Trust: Enable Content, Blocked Macros, Trusted Locations *",
+   "summary": "A database can have code in it. Who wrote it?",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Red, yellow, or no bar",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Security warning",
+       "say": "The yellow bar. Access switched off macros and code until you click Enable Content."
+      },
+      {
+       "word": "Blocked macros",
+       "say": "The red bar. The file came from the internet, so its macros and code do not run."
+      },
+      {
+       "word": "Trusted location",
+       "say": "A folder whose files Access trusts. Their macros and code run at once."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Security warning",
+       "say": "The yellow bar. Access switched off macros and code until you click Enable Content"
+      },
+      {
+       "code": "Blocked macros",
+       "say": "The red bar. The file came from the internet, so its macros and code do not run"
+      },
+      {
+       "code": "Trusted location",
+       "say": "A folder whose files Access trusts. Their macros and code run at once"
+      }
+     ],
+     "remember": [
+      "Click Enable Content only when you know the file and the person who made it. Never trust the Downloads folder."
+     ],
+     "image": {
+      "src": "access-expert/red-yellow-or-no-bar.svg",
+      "alt": "Three files. A file from the internet gets a red bar and its macros are blocked. A file from your own folder gets a yellow bar with a button. A file in a trusted location gets no bar",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Options > Trust Center > Trust Center Settings > Trusted Locations",
+      "note": "Trust one small folder that only you and your colleagues can write in. Do not trust a whole disk. And do not change the setting for all macros."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You get a database by e-mail from somebody you do not know. The bar is red. What do you do?",
+     "options": [
+      "Do not use it, and tell the IT people",
+      "Move it to a trusted location",
+      "Click Enable Content quickly",
+      "Send it to a colleague to test"
+     ],
+     "answer": 0,
+     "explain": "Macros in strange files can harm your computer. The red bar protects you.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Access skip for a file in a trusted location?",
+     "options": [
+      "The question about macros and code",
+      "The password of the file",
+      "The rights of the folder",
+      "The rules of the tables"
+     ],
+     "answer": 0,
+     "explain": "Everything else works as before: passwords, rights and rules.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Trust the right folder",
+     "html": "<p>Your front end has macros, and each morning the yellow bar comes.</p><ol><li><strong>Open</strong> boiler-care.accdb on <strong>Ana's PC</strong>. Look at the yellow bar.</li><li>Make the folder of <strong>Ana's PC</strong> a <strong>trusted location</strong>.</li><li><strong>Open</strong> the file again. The bar is gone.</li><li><strong>Open</strong> free-invoices.accdb in the folder <strong>Downloads</strong>. Which word do you see in the bar after SECURITY? Type it. Do <strong>not</strong> trust this folder.</li></ol><p>On this page we only show the bars. No real setting changes.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "openfile",
+        "trust",
+        "enable"
+       ],
+       "disk": {
+        "me": "",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Downloads"
+        ],
+        "files": [
+         {
+          "n": "boiler-care.accdb",
+          "at": "Ana's PC",
+          "v": 1,
+          "macros": true
+         },
+         {
+          "n": "free-invoices.accdb",
+          "at": "Downloads",
+          "web": true,
+          "macros": true
+         }
+        ],
+        "v": 1
+       },
+       "ask": [
+        [
+         "w",
+         "The word after SECURITY"
+        ]
+       ]
+      }
+     },
+     "hint": "Add Trusted Location, and then Open File once more. The red bar says SECURITY and one more word.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "The folder on Ana's PC is trusted",
+       "fail": "I found: {got}.",
+       "what": "trust",
+       "is": {
+        "at": "Ana's PC"
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "The folder Downloads is not trusted",
+       "fail": "You trusted Downloads. Click Undo.",
+       "what": "trust",
+       "is": {
+        "at": "Downloads"
+       },
+       "none": true
+      },
+      {
+       "type": "x_did",
+       "label": "Your file opens with no bar",
+       "fail": "Open boiler-care.accdb again after you trust the folder.",
+       "what": "openfile",
+       "is": {
+        "n": "boiler-care.accdb",
+        "bar": ""
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "You saw the red bar",
+       "fail": "Open free-invoices.accdb.",
+       "what": "openfile",
+       "is": {
+        "n": "free-invoices.accdb",
+        "bar": "block"
+       }
+      },
+      {
+       "type": "x_ans",
+       "label": "You read the red bar",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "w",
+       "is": "risk"
+      }
+     ],
+     "solution": [
+      "[Open File: File = boiler-care.accdb (Ana's PC)]",
+      "[Add Trusted Location: Place = Ana's PC]",
+      "[Open File: File = boiler-care.accdb (Ana's PC)]",
+      "[Open File: File = free-invoices.accdb (Downloads)]",
+      "Answer: w = RISK"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Look at your own settings, but do not change them. If you do not have Access, click Continue.</p><ol><li>Open the Trust Center Settings, and click <strong>Trusted Locations</strong>.</li><li>You see a list of folders. Under the list, there is a box about your network.</li><li>Is this box ticked? Type yes or no.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "n",
+         "Is the network box ticked?"
+        ]
+       ]
+      }
+     },
+     "hint": "The box says: Allow Trusted Locations on my network.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "You looked at the setting",
+       "fail": "Type yes or no.",
+       "id": "n",
+       "is": [
+        "yes",
+        "no"
+       ]
+      }
+     ],
+     "solution": [
+      "Answer: n = no"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "encrypt-with-a-password",
+   "title": "Encrypt with a Password *",
+   "summary": "A stolen file is only noise without the password.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One password for the file",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Encrypt",
+       "say": "To mix up the data in a file, so that nobody can read it without the password."
+      },
+      {
+       "word": "Exclusive",
+       "say": "Open for you alone. Nobody else can open the file at that time."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Encrypt",
+       "say": "To mix up the data in a file, so that nobody can read it without the password"
+      },
+      {
+       "code": "Exclusive",
+       "say": "Open for you alone. Nobody else can open the file at that time"
+      }
+     ],
+     "remember": [
+      "Write the password down in a safe place. If you lose it, nobody can open the file, not even Microsoft."
+     ],
+     "image": {
+      "src": "access-expert/encrypt-both-files.svg",
+      "alt": "The front end and the back end both have a lock. The links of the front end know the password of the back end. A key lies in a safe",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Info > Encrypt with Password",
+      "note": "First open the file with <strong>File &gt; Open &gt; Browse</strong>, the arrow next to Open, and <strong>Open Exclusive</strong>. In a split database, give both files a password. Then link the tables again: Access asks for the password of the back end."
+     },
+     "after": "<p>Everybody uses the same password. When a colleague leaves the company, change it. Access has no list of users with their own passwords for .accdb files.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which password is the best one?",
+     "options": [
+      "purple-ladder-Tuesday-41",
+      "QuarryRoad-2027",
+      "123456789",
+      "password-Ana"
+     ],
+     "answer": 0,
+     "explain": "Long, with several words, and not easy to guess from the company.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Nobody remembers the password, and it is written nowhere. What now?",
+     "options": [
+      "The data is lost, unless there is a backup without it",
+      "Microsoft sends a new one by e-mail",
+      "You open the file with Shift",
+      "You wait for 24 hours"
+     ],
+     "answer": 0,
+     "explain": "There is no way back. So write it down, and keep the paper in a safe place.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Lock the back end",
+     "html": "<p>The back end has names and phone numbers. On this page we only show the steps. No real file is encrypted.</p><ol><li><strong>Back up</strong> the database to the <strong>Backup disk</strong>.</li><li>Open <strong>boiler-care_be.accdb</strong> with <strong>Open Exclusive</strong>.</li><li><strong>Encrypt</strong> it with the practice password <strong>seven-blue-boilers</strong>.</li><li>The links do not work now. <strong>Relink</strong> both tables to the <strong>Office server</strong>, with the password.</li><li>Open <strong>Customers</strong> to test it.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "exclusive",
+        "encrypt",
+        "ltm"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       }
+      }
+     },
+     "hint": "The Linked Table Manager has a box for the password.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "encrypt"
+      },
+      {
+       "type": "x_file",
+       "label": "The back end has a password",
+       "fail": "The back end: {got}.",
+       "n": "boiler-care_be\\.accdb",
+       "at": "Office server",
+       "pw": true
+      },
+      {
+       "type": "x_did",
+       "label": "Both tables are linked with the password",
+       "fail": "You relinked: {got}. Tick both tables.",
+       "what": "relink",
+       "is": {
+        "n": 2
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "You tested the table Customers",
+       "fail": "Open the table Customers.",
+       "what": "open",
+       "is": {
+        "n": "Customers"
+       }
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Open Exclusive: File = boiler-care_be.accdb (Office server)]",
+      "[Encrypt with Password: Password = seven-blue-boilers; Verify = seven-blue-boilers]",
+      "[Linked Table Manager: Do = Relink; Tables = Customers, Jobs; New place = Office server; Database password = seven-blue-boilers]",
+      "[Open Customers]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Use a <strong>copy</strong> of a practice file, never your real database. If you do not have Access, click Continue.</p><ol><li>Open the copy in the normal way, and click <strong>File &gt; Info &gt; Encrypt with Password</strong>. Access shows a message.</li><li>Which word is missing? “You must have the database open for ... use”. Type it.</li><li>Close the file, open it with Open Exclusive, and set a password. Write the password down.</li><li>Remove the password again: <strong>Decrypt Database</strong> is in the same place.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "w",
+         "The missing word"
+        ]
+       ]
+      }
+     },
+     "hint": "It is a key word of this lesson.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The missing word",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "w",
+       "is": "exclusive"
+      }
+     ],
+     "solution": [
+      "Answer: w = exclusive"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "hiding-is-not-security",
+   "title": "Hiding Is Not Security: Who Can Open the Folder? *",
+   "summary": "A curtain is not a door.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The curtain and the door",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><p>In Section 1, you hid tables to keep the list tidy. Two clicks in Navigation Options, and everybody sees them. The same is true for locked boxes on a form: the data is still in the table.</p>",
+     "terms": [
+      {
+       "word": "Folder rights",
+       "say": "The Windows settings that say who can open, change or delete the files of a folder."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Folder rights",
+       "say": "The Windows settings that say who can open, change or delete the files of a folder"
+      }
+     ],
+     "remember": [
+      "Hiding a table does not protect it. Folder rights and encryption do."
+     ],
+     "image": {
+      "src": "access-expert/who-can-open-the-folder.svg",
+      "alt": "Two folders. The folder Database is for the office only. The folder Reports has PDF files, and engineers can read them. A hidden table is only behind a curtain",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>People who use the database need the right <strong>Change</strong> in the folder of the back end. So they can also copy or delete the file. That is why only the people who need the database should have this folder. Give all others a PDF report.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You hid the table Salaries in the back end. Ben has the right Change in this folder. Can he read the table?",
+     "options": [
+      "Yes, he can show hidden objects",
+      "No, hidden objects are locked",
+      "Only with your password",
+      "Only on your computer"
+     ],
+     "answer": 0,
+     "explain": "Salaries belong in another file, in a folder that Ben cannot open.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "The engineers need the list of jobs, but not the phone numbers of all customers. What do you give them?",
+     "options": [
+      "A PDF report in a folder that they can read",
+      "The whole database, with hidden columns",
+      "A copy of the back end on a USB stick",
+      "The password of the back end"
+     ],
+     "answer": 0,
+     "explain": "They get what they need, and nothing more.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Close the doors",
+     "html": "<p>There are two folders on the server. Set the <strong>Folder Rights</strong> for the three groups:</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Folder</th><th scope=\"col\">Office</th><th scope=\"col\">Engineers</th><th scope=\"col\">Visitors</th></tr></thead><tbody><tr><td>Office server (the database)</td><td>Change</td><td>No access</td><td>No access</td></tr><tr><td>Reports folder (PDF files)</td><td>Change</td><td>Read</td><td>No access</td></tr></tbody></table></div><p>At the moment, everybody can do everything.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "rights"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Reports folder"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         },
+         {
+          "n": "jobs-this-week.pdf",
+          "at": "Reports folder"
+         }
+        ],
+        "v": 1,
+        "groups": [
+         "Office",
+         "Engineers",
+         "Visitors"
+        ],
+        "rights": {
+         "Office server": {
+          "Office": "Change",
+          "Engineers": "Change",
+          "Visitors": "Change"
+         },
+         "Reports folder": {
+          "Office": "Change",
+          "Engineers": "Change",
+          "Visitors": "Change"
+         }
+        }
+       }
+      }
+     },
+     "hint": "Office has the right rights already. Four rights must change.",
+     "checks": [
+      {
+       "type": "x_right",
+       "label": "Office server: Office has Change",
+       "fail": "Office has {got}.",
+       "place": "Office server",
+       "group": "Office",
+       "is": "Change"
+      },
+      {
+       "type": "x_right",
+       "label": "Office server: Engineers has No access",
+       "fail": "Engineers has {got}.",
+       "place": "Office server",
+       "group": "Engineers",
+       "is": "No access"
+      },
+      {
+       "type": "x_right",
+       "label": "Office server: Visitors has No access",
+       "fail": "Visitors has {got}.",
+       "place": "Office server",
+       "group": "Visitors",
+       "is": "No access"
+      },
+      {
+       "type": "x_right",
+       "label": "Reports folder: Office has Change",
+       "fail": "Office has {got}.",
+       "place": "Reports folder",
+       "group": "Office",
+       "is": "Change"
+      },
+      {
+       "type": "x_right",
+       "label": "Reports folder: Engineers has Read",
+       "fail": "Engineers has {got}.",
+       "place": "Reports folder",
+       "group": "Engineers",
+       "is": "Read"
+      },
+      {
+       "type": "x_right",
+       "label": "Reports folder: Visitors has No access",
+       "fail": "Visitors has {got}.",
+       "place": "Reports folder",
+       "group": "Visitors",
+       "is": "No access"
+      }
+     ],
+     "solution": [
+      "[Folder Rights: Place = Office server; Group = Engineers; Right = No access]",
+      "[Folder Rights: Place = Office server; Group = Visitors; Right = No access]",
+      "[Folder Rights: Place = Reports folder; Group = Engineers; Right = Read]",
+      "[Folder Rights: Place = Reports folder; Group = Visitors; Right = No access]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lock-the-design",
+   "title": "Lock the Design: ACCDE and Startup Options *",
+   "summary": "Show people only what they need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A simple start",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Startup options",
+       "say": "Settings that work when the file opens, such as which form shows first."
+      },
+      {
+       "word": "Bypass",
+       "say": "To hold down Shift while the file opens. Then the startup options do not work."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Startup options",
+       "say": "Settings that work when the file opens, such as which form shows first"
+      },
+      {
+       "code": "Bypass",
+       "say": "To hold down Shift while the file opens. Then the startup options do not work"
+      }
+     ],
+     "remember": [
+      "Startup options keep people from making mistakes. They do not keep out a person who wants to get in."
+     ],
+     "image": {
+      "src": "access-expert/a-simple-start.svg",
+      "alt": "On the left Access with all its objects. On the right the same file with startup options: only the start form with two buttons",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Options > Current Database",
+      "note": "<strong>Display Form</strong> chooses the first form. <strong>Display Navigation Pane</strong> hides the list. <strong>Use Access Special Keys</strong> switches off F11, which shows the list again. Set them in the .accdb, close and reopen it, and then make the ACCDE."
+     },
+     "after": "<p>The Shift key helps you, too: when you hide too much, it brings you back in. VBA can switch the Shift key off (AllowBypassKey). Do this only when you have a second copy of the .accdb.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one protects the design of your forms for real?",
+     "options": [
+      "Make an ACCDE file",
+      "Hide the Navigation Pane",
+      "Choose a start form",
+      "Give the forms strange names"
+     ],
+     "answer": 0,
+     "explain": "In an ACCDE, there is no design to change. The others are only a curtain.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Your start form does not open, and the list is hidden. How do you get back in?",
+     "options": [
+      "Hold down Shift while you open the file",
+      "Delete the file and start again",
+      "Click Enable Content twice",
+      "Compact the database"
+     ],
+     "answer": 0,
+     "explain": "Shift jumps over the startup options and AutoExec.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Make it simple",
+     "html": "<p>Set the <strong>Current Database Options</strong>:</p><ol><li>Application Title: <strong>Quarry Road</strong>. Display Form: <strong>Start form</strong>.</li><li>No Navigation Pane, and no Access Special Keys.</li><li><strong>Close and Open</strong> the database. Look at the window.</li><li>Now open it with <strong>Shift</strong>. What do you see?</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Start form",
+        "of": "",
+        "title": "Quarry Road Boiler Care",
+        "controls": [
+         [
+          "cmdNew",
+          {
+           "kind": "button",
+           "label": "New job"
+          }
+         ],
+         [
+          "cmdFind",
+          {
+           "kind": "button",
+           "label": "Find a customer"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "options",
+        "reopen",
+        "shift"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       }
+      }
+     },
+     "hint": "The options start to work after Close and Open.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The title is Quarry Road",
+       "fail": "I found {got}.",
+       "at": "K.op.Application Title",
+       "is": "Quarry Road"
+      },
+      {
+       "type": "x_at",
+       "label": "Start form opens first",
+       "fail": "I found {got}.",
+       "at": "K.op.Display Form",
+       "is": "Start form"
+      },
+      {
+       "type": "x_at",
+       "label": "The Navigation Pane is off",
+       "fail": "I found {got}.",
+       "at": "K.op.Display Navigation Pane",
+       "is": false
+      },
+      {
+       "type": "x_at",
+       "label": "The special keys are off",
+       "fail": "I found {got}.",
+       "at": "K.op.Use Access Special Keys",
+       "is": false
+      },
+      {
+       "type": "x_did",
+       "label": "You closed and opened the database",
+       "fail": "Click Close and Open.",
+       "what": "reopen",
+       "is": {}
+      },
+      {
+       "type": "x_did",
+       "label": "You tried the Shift key",
+       "fail": "Click Open with Shift.",
+       "what": "shift",
+       "is": {},
+       "last": true
+      }
+     ],
+     "solution": [
+      "[Current Database Options: Application Title = Quarry Road; Display Form = Start form; Display Navigation Pane = No; Use Access Special Keys = No]",
+      "[Close and Open]",
+      "[Open with Shift]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Use a practice file with a form. If you do not have Access, click Continue.</p><ol><li>Turn off <strong>Display Navigation Pane</strong>, and choose a Display Form. Close and open the file.</li><li>The special keys are still on. Press the function key that shows the Navigation Pane. Which key is it?</li><li>Open the file with Shift, and turn the options back.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "k",
+         "The key for the Navigation Pane"
+        ]
+       ]
+      }
+     },
+     "hint": "It is in the red box of this lesson.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The key for the Navigation Pane",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "k",
+       "is": "f11"
+      }
+     ],
+     "solution": [
+      "Answer: k = F11"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "a-change-log",
+   "title": "Who Changed What? Keep a Change Log *",
+   "summary": "When a price is wrong, see the old one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One row for each change",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Change log",
+       "say": "A table that keeps who changed what, and when."
+      },
+      {
+       "word": "OldValue",
+       "say": "The value of a box before the change: Me.Cost.OldValue."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Change log",
+       "say": "A table that keeps who changed what, and when"
+      },
+      {
+       "code": "OldValue",
+       "say": "The value of a box before the change: Me.Cost.OldValue"
+      }
+     ],
+     "remember": [
+      "A change log shows what happened. Tell your colleagues that it is there."
+     ],
+     "image": {
+      "src": "access-expert/a-change-log.svg",
+      "alt": "The cost of job 5 changes from 320 to 230. The table Change_Log gets a new row with the job, the old cost, the new cost, the person and the time",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><strong>Environ(\"USERNAME\")</strong> gives the name of the person who is signed in to Windows. A log has personal data too: it says who worked when. Keep it only as long as you need it.</p><p>The code of a form sees only changes on this form. A data macro (Section 5) in the table sees every change.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Cost was 320, and somebody typed 230. In Form_BeforeUpdate, what is Me.Cost.OldValue?",
+     "options": [
+      "320",
+      "230",
+      "90",
+      "Null"
+     ],
+     "answer": 0,
+     "explain": "The record is not saved yet, so the old value is still there.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben changes a cost straight in the table, and not on the form. What does the log of the form show?",
+     "options": [
+      "Nothing",
+      "Ben's name and the old cost",
+      "A record with no name",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The code belongs to the form. A data macro would see it.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Log the cost",
+     "html": "<p>The table <strong>Change_Log</strong> is ready. Write the event <strong>Before Update</strong> of <strong>Job form</strong>: when the <strong>Cost</strong> is different from its old value, add one row with <strong>JobID</strong>, <strong>Old_Cost</strong>, <strong>New_Cost</strong>, <strong>Who</strong> (the Windows name) and <strong>Changed_At</strong> (Now()).</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Change_Log",
+        "fields": [
+         [
+          "LogID",
+          "auto"
+         ],
+         [
+          "JobID",
+          "number"
+         ],
+         [
+          "Old_Cost",
+          "money"
+         ],
+         [
+          "New_Cost",
+          "money"
+         ],
+         [
+          "Who",
+          "text"
+         ],
+         [
+          "Changed_At",
+          "date"
+         ]
+        ],
+        "key": "LogID",
+        "rows": []
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "If Nz(Me.Cost, 0) <> Nz(Me.Cost.OldValue, 0) Then. In the SQL, Now() can stand between the round brackets of VALUES, with no quotes.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "A new cost writes one row: 1, 85, 99, Ana",
+       "fail": "In the log, I find: {got}",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Cost: Value = 99",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT JobID, Old_Cost, New_Cost, Who FROM Change_Log",
+         "is": "1|$85.00|$99.00|Ana"
+        },
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Count(*) FROM Change_Log WHERE Changed_At Is Not Null",
+         "is": "1"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Another change writes nothing in the log",
+       "fail": "When only the hours change, I find: {got}",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Hours: Value = 2",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} rows",
+         "sql": "SELECT Count(*) FROM Change_Log",
+         "is": "0"
+        },
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Hours FROM Jobs WHERE JobID=1",
+         "is": "2"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = Form; Event = Before Update]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub Form_BeforeUpdate( _\n    Cancel As Integer)\n    Dim s As String\n    If Nz(Me.Cost, 0) <> _\n        Nz(Me.Cost.OldValue, 0) Then\n        s = \"INSERT INTO Change_Log\" & _\n            \" (JobID, Old_Cost, \" & _\n            \"New_Cost, Who, \" & _\n            \"Changed_At) VALUES (\" _\n            & Me.JobID & \", \" _\n            & Nz(Me.Cost.OldValue, 0) _\n            & \", \" & Nz(Me.Cost, 0) _\n            & \", '\" & _\n            Environ(\"USERNAME\") _\n            & \"', Now())\"\n        CurrentDb.Execute s, _\n            dbFailOnError\n    End If\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "second-gear-driving-school",
+   "title": "Quiz and Project: Second Gear Driving School",
+   "summary": "Answer the section quiz, then protect the data of a driving school.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which one keeps a thief from reading a stolen file?",
+     "options": [
+      "Encryption with a password",
+      "A hidden table",
+      "A start form",
+      "A change log"
+     ],
+     "answer": 0,
+     "explain": "Without the password, the data is only noise.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which folder should you never trust?",
+     "options": [
+      "Downloads",
+      "Your own project folder",
+      "A folder that only the office can write in",
+      "The folder of the front end"
+     ],
+     "answer": 0,
+     "explain": "Everything from the internet lands there.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You set startup options. Who can still see all the objects?",
+     "options": [
+      "Everybody who holds down Shift",
+      "Nobody",
+      "Only Microsoft",
+      "Only the person with the password"
+     ],
+     "answer": 0,
+     "explain": "The options stop mistakes, not people.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Before you set a password, the file must be open ...",
+     "options": [
+      "exclusive",
+      "on two computers",
+      "in a trusted location",
+      "as an ACCDE"
+     ],
+     "answer": 0,
+     "explain": "File > Open > Browse > the arrow > Open Exclusive.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: lock the data",
+     "html": "<p>The back end <strong>second-gear_be.accdb</strong> is on the Office server.</p><ol><li><strong>Back up</strong> to the <strong>Backup disk</strong>.</li><li>Open the back end <strong>exclusive</strong>, and <strong>encrypt</strong> it with a practice password of 12 characters or more. Write it down.</li><li><strong>Relink</strong> all three tables with the password.</li><li>Set the <strong>Folder Rights</strong> of the Office server: Office gets <strong>Change</strong>, and Teachers get <strong>No access</strong>.</li></ol>",
+     "base": {
+      "file": "second-gear",
+      "tables": [
+       {
+        "name": "Learners",
+        "fields": [
+         [
+          "LearnerID",
+          "auto"
+         ],
+         [
+          "Learner",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ]
+        ],
+        "key": "LearnerID",
+        "rows": [
+         [
+          1,
+          "Isla Reid",
+          "555 0501",
+          "Thornby"
+         ],
+         [
+          2,
+          "Marco Bell",
+          "555 0512",
+          "Eastmoor"
+         ],
+         [
+          3,
+          "Noor Khan",
+          "555 0520",
+          "Thornby"
+         ]
+        ],
+        "link": "access",
+        "file": "second-gear_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Drives",
+        "fields": [
+         [
+          "DriveID",
+          "auto"
+         ],
+         [
+          "LearnerID",
+          "number"
+         ],
+         [
+          "Drive_Date",
+          "date"
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "DriveID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-03-01",
+          1,
+          38,
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-03-01",
+          2,
+          74,
+          false
+         ],
+         [
+          3,
+          3,
+          "2027-03-02",
+          1.5,
+          56,
+          false
+         ],
+         [
+          4,
+          1,
+          "2027-03-04",
+          2,
+          74,
+          false
+         ]
+        ],
+        "link": "access",
+        "file": "second-gear_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Price_Log",
+        "fields": [
+         [
+          "LogID",
+          "auto"
+         ],
+         [
+          "DriveID",
+          "number"
+         ],
+         [
+          "Old_Price",
+          "money"
+         ],
+         [
+          "New_Price",
+          "money"
+         ],
+         [
+          "Who",
+          "text"
+         ],
+         [
+          "Changed_At",
+          "date"
+         ]
+        ],
+        "key": "LogID",
+        "rows": [],
+        "link": "access",
+        "file": "second-gear_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Learners",
+        "LearnerID",
+        "Drives",
+        "LearnerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Drive form",
+        "of": "Drives",
+        "title": "Driving lessons",
+        "controls": [
+         "DriveID",
+         "Drive_Date",
+         "Hours",
+         "Price",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Welcome",
+        "of": "",
+        "title": "Second Gear Driving School",
+        "controls": [
+         [
+          "cmdDrives",
+          {
+           "kind": "button",
+           "label": "Lessons"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "exclusive",
+        "encrypt",
+        "ltm",
+        "rights"
+       ],
+       "today": "2027-03-01",
+       "disk": {
+        "me": "second-gear.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "second-gear_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1,
+        "groups": [
+         "Office",
+         "Teachers"
+        ],
+        "rights": {
+         "Office server": {
+          "Office": "Change",
+          "Teachers": "Change"
+         }
+        }
+       }
+      }
+     },
+     "hint": "The steps are the same as in Lessons 3 and 4.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "encrypt"
+      },
+      {
+       "type": "x_file",
+       "label": "The back end has a password",
+       "fail": "The back end: {got}.",
+       "n": "second-gear_be\\.accdb",
+       "at": "Office server",
+       "pw": true
+      },
+      {
+       "type": "x_did",
+       "label": "All three tables are linked with the password",
+       "fail": "You relinked: {got}. Tick all three tables.",
+       "what": "relink",
+       "is": {
+        "n": 3
+       }
+      },
+      {
+       "type": "x_right",
+       "label": "Teachers cannot open the folder",
+       "fail": "Teachers have {got}.",
+       "place": "Office server",
+       "group": "Teachers",
+       "is": "No access"
+      },
+      {
+       "type": "x_right",
+       "label": "The office can still work",
+       "fail": "Office has {got}.",
+       "place": "Office server",
+       "group": "Office",
+       "is": "Change"
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Open Exclusive: File = second-gear_be.accdb (Office server)]",
+      "[Encrypt with Password: Password = green-light-at-nine; Verify = green-light-at-nine]",
+      "[Linked Table Manager: Do = Relink; Tables = Learners, Drives, Price_Log; New place = Office server; Database password = green-light-at-nine]",
+      "[Folder Rights: Place = Office server; Group = Teachers; Right = No access]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: a simple front end",
+     "html": "<p>The office staff only need the form <strong>Welcome</strong> at the start.</p><ol><li>Set the options: title <strong>Second Gear</strong>, first form <strong>Welcome</strong>, no Navigation Pane.</li><li><strong>Close and Open</strong> the database to test it.</li><li>Make <strong>second-gear.accde</strong> on <strong>Ben's PC</strong>.</li></ol>",
+     "base": {
+      "file": "second-gear",
+      "tables": [
+       {
+        "name": "Learners",
+        "fields": [
+         [
+          "LearnerID",
+          "auto"
+         ],
+         [
+          "Learner",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ]
+        ],
+        "key": "LearnerID",
+        "rows": [
+         [
+          1,
+          "Isla Reid",
+          "555 0501",
+          "Thornby"
+         ],
+         [
+          2,
+          "Marco Bell",
+          "555 0512",
+          "Eastmoor"
+         ],
+         [
+          3,
+          "Noor Khan",
+          "555 0520",
+          "Thornby"
+         ]
+        ],
+        "link": "access",
+        "file": "second-gear_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Drives",
+        "fields": [
+         [
+          "DriveID",
+          "auto"
+         ],
+         [
+          "LearnerID",
+          "number"
+         ],
+         [
+          "Drive_Date",
+          "date"
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "DriveID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-03-01",
+          1,
+          38,
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-03-01",
+          2,
+          74,
+          false
+         ],
+         [
+          3,
+          3,
+          "2027-03-02",
+          1.5,
+          56,
+          false
+         ],
+         [
+          4,
+          1,
+          "2027-03-04",
+          2,
+          74,
+          false
+         ]
+        ],
+        "link": "access",
+        "file": "second-gear_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Price_Log",
+        "fields": [
+         [
+          "LogID",
+          "auto"
+         ],
+         [
+          "DriveID",
+          "number"
+         ],
+         [
+          "Old_Price",
+          "money"
+         ],
+         [
+          "New_Price",
+          "money"
+         ],
+         [
+          "Who",
+          "text"
+         ],
+         [
+          "Changed_At",
+          "date"
+         ]
+        ],
+        "key": "LogID",
+        "rows": [],
+        "link": "access",
+        "file": "second-gear_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Learners",
+        "LearnerID",
+        "Drives",
+        "LearnerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Drive form",
+        "of": "Drives",
+        "title": "Driving lessons",
+        "controls": [
+         "DriveID",
+         "Drive_Date",
+         "Hours",
+         "Price",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Welcome",
+        "of": "",
+        "title": "Second Gear Driving School",
+        "controls": [
+         [
+          "cmdDrives",
+          {
+           "kind": "button",
+           "label": "Lessons"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "options",
+        "reopen",
+        "accde",
+        "disk"
+       ],
+       "today": "2027-03-01",
+       "disk": {
+        "me": "second-gear.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Ben's PC",
+         "Office server"
+        ],
+        "files": [
+         {
+          "n": "second-gear_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       }
+      }
+     },
+     "hint": "Set the options before you make the ACCDE file.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The title is Second Gear",
+       "fail": "I found {got}.",
+       "at": "K.op.Application Title",
+       "is": "Second Gear"
+      },
+      {
+       "type": "x_at",
+       "label": "Welcome opens first",
+       "fail": "I found {got}.",
+       "at": "K.op.Display Form",
+       "is": "Welcome"
+      },
+      {
+       "type": "x_at",
+       "label": "The Navigation Pane is off",
+       "fail": "I found {got}.",
+       "at": "K.op.Display Navigation Pane",
+       "is": false
+      },
+      {
+       "type": "x_did",
+       "label": "You set the options before you made the ACCDE file",
+       "fail": "{got}: set the options first.",
+       "what": "options",
+       "is": {},
+       "before": "accde"
+      },
+      {
+       "type": "x_did",
+       "label": "You tested it with Close and Open",
+       "fail": "Click Close and Open.",
+       "what": "reopen",
+       "is": {}
+      },
+      {
+       "type": "x_file",
+       "label": "Ben has the ACCDE file",
+       "fail": "I looked for the file: {got}.",
+       "n": "second-gear\\.accde",
+       "at": "Ben's PC"
+      }
+     ],
+     "solution": [
+      "[Current Database Options: Application Title = Second Gear; Display Form = Welcome; Display Navigation Pane = No]",
+      "[Close and Open]",
+      "[Make ACCDE: File name = second-gear.accde; Save in = Ben's PC]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: who changed the price?",
+     "html": "<p>Write the event <strong>Before Update</strong> of <strong>Drive form</strong>. When the <strong>Price</strong> changes, add a row to <strong>Price_Log</strong> with <strong>DriveID</strong>, <strong>Old_Price</strong>, <strong>New_Price</strong>, <strong>Who</strong> and <strong>Changed_At</strong>.</p>",
+     "base": {
+      "file": "second-gear",
+      "tables": [
+       {
+        "name": "Learners",
+        "fields": [
+         [
+          "LearnerID",
+          "auto"
+         ],
+         [
+          "Learner",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ]
+        ],
+        "key": "LearnerID",
+        "rows": [
+         [
+          1,
+          "Isla Reid",
+          "555 0501",
+          "Thornby"
+         ],
+         [
+          2,
+          "Marco Bell",
+          "555 0512",
+          "Eastmoor"
+         ],
+         [
+          3,
+          "Noor Khan",
+          "555 0520",
+          "Thornby"
+         ]
+        ]
+       },
+       {
+        "name": "Drives",
+        "fields": [
+         [
+          "DriveID",
+          "auto"
+         ],
+         [
+          "LearnerID",
+          "number"
+         ],
+         [
+          "Drive_Date",
+          "date"
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "DriveID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-03-01",
+          1,
+          38,
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-03-01",
+          2,
+          74,
+          false
+         ],
+         [
+          3,
+          3,
+          "2027-03-02",
+          1.5,
+          56,
+          false
+         ],
+         [
+          4,
+          1,
+          "2027-03-04",
+          2,
+          74,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Price_Log",
+        "fields": [
+         [
+          "LogID",
+          "auto"
+         ],
+         [
+          "DriveID",
+          "number"
+         ],
+         [
+          "Old_Price",
+          "money"
+         ],
+         [
+          "New_Price",
+          "money"
+         ],
+         [
+          "Who",
+          "text"
+         ],
+         [
+          "Changed_At",
+          "date"
+         ]
+        ],
+        "key": "LogID",
+        "rows": []
+       }
+      ],
+      "relations": [
+       [
+        "Learners",
+        "LearnerID",
+        "Drives",
+        "LearnerID",
+        true
+       ]
+      ],
+      "open": "Drive form",
+      "forms": [
+       {
+        "name": "Drive form",
+        "of": "Drives",
+        "title": "Driving lessons",
+        "controls": [
+         "DriveID",
+         "Drive_Date",
+         "Hours",
+         "Price",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Welcome",
+        "of": "",
+        "title": "Second Gear Driving School",
+        "controls": [
+         [
+          "cmdDrives",
+          {
+           "kind": "button",
+           "label": "Lessons"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "Use the code of Lesson 6, and change the names.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "A new price writes one row",
+       "fail": "In the log, I find: {got}",
+       "do": [
+        "[Close Drive form]",
+        "[Open Drive form]",
+        "[Next Record]",
+        "Box Price: Value = 47",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT DriveID, Old_Price, New_Price, Who FROM Price_Log",
+         "is": "2|$74.00|$47.00|Ana"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Another change writes nothing",
+       "fail": "When only the hours change, I find: {got}",
+       "do": [
+        "[Close Drive form]",
+        "[Open Drive form]",
+        "Box Hours: Value = 2",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} rows",
+         "sql": "SELECT Count(*) FROM Price_Log",
+         "is": "0"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = Form; Event = Before Update]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub Form_BeforeUpdate( _\n    Cancel As Integer)\n    Dim s As String\n    If Nz(Me.Price, 0) <> _\n        Nz(Me.Price.OldValue, 0) Then\n        s = \"INSERT INTO Price_Log\" & _\n            \" (DriveID, Old_Price, \" & _\n            \"New_Price, Who, \" & _\n            \"Changed_At) VALUES (\" _\n            & Me.DriveID & \", \" _\n            & Nz(Me.Price.OldValue, 0) _\n            & \", \" & Nz(Me.Price, 0) _\n            & \", '\" & _\n            Environ(\"USERNAME\") _\n            & \"', Now())\"\n        CurrentDb.Execute s, _\n            dbFailOnError\n    End If\nEnd Sub"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}
