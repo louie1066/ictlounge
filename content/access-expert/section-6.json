@@ -1,0 +1,3490 @@
+{
+ "lessons": [
+  {
+   "id": "the-visual-basic-editor",
+   "title": "The Visual Basic Editor; Turn a Macro into VBA *",
+   "summary": "See code for the first time, and let Access write it for you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Code is only text",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "VBA",
+       "say": "Visual Basic for Applications: the programming language inside Office programs."
+      },
+      {
+       "word": "Visual Basic Editor",
+       "say": "The window where you write and read VBA. Press Alt + F11 to open it."
+      },
+      {
+       "word": "Module",
+       "say": "A page with code. A form can also have its own module."
+      },
+      {
+       "word": "Sub",
+       "say": "A named block of code that does something. It ends with End Sub."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "VBA",
+       "say": "Visual Basic for Applications: the programming language inside Office programs"
+      },
+      {
+       "code": "Visual Basic Editor",
+       "say": "The window where you write and read VBA. Press Alt + F11 to open it"
+      },
+      {
+       "code": "Module",
+       "say": "A page with code. A form can also have its own module"
+      },
+      {
+       "code": "Sub",
+       "say": "A named block of code that does something. It ends with End Sub"
+      }
+     ],
+     "remember": [
+      "A macro is a list of actions. VBA is text. Both can start from the same button."
+     ],
+     "image": {
+      "src": "access-expert/macro-to-vba.svg",
+      "alt": "On the left a macro with OpenForm and MessageBox. On the right the same two steps as lines of VBA",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "win": "Alt+F11",
+      "path": "Create > Macros & Code > Module",
+      "note": "To turn a macro into code: open the macro in Design View, and click <strong>Convert Macros to Visual Basic</strong> in the group Tools."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What this page can run",
+     "html": "<p>This page runs a <strong>small part</strong> of VBA: enough for all the lessons. When you write something else, it says: “This is VBA, but this page cannot run it. Try it in Access.”</p><p>You write in a box with line numbers. An error message gives the number of the line.</p><p>Lines that start with <strong>'</strong> are comments. The computer does not read them. Write there <strong>why</strong> you do something.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the line ' Open the form of today do?",
+     "options": [
+      "Nothing, it is a comment",
+      "It opens a form",
+      "It shows a message",
+      "It gives an error"
+     ],
+     "answer": 0,
+     "explain": "A line that starts with ' is only for people.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one can only VBA do, and not a macro?",
+     "options": [
+      "Go through 500 records one by one",
+      "Open a form",
+      "Show a message",
+      "Go to a new record"
+     ],
+     "answer": 0,
+     "explain": "Loops through records need code. You learn this in Section 7.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Convert a macro",
+     "html": "<p>Open the macro <strong>Morning</strong> and click <strong>Convert Macros to Visual Basic</strong>. Access writes a module. Read it, and answer:</p><ul><li>Which word stands before <strong>.OpenForm</strong>?</li><li>Which word shows the message?</li></ul><p>Then click <strong>Run Sub</strong> to see that the code works.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Morning",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "macros": [
+       {
+        "name": "Morning",
+        "actions": [
+         {
+          "a": "OpenForm",
+          "v": {
+           "Form Name": "Job form",
+           "View": "Form"
+          }
+         },
+         {
+          "a": "GoToRecord",
+          "v": {
+           "Record": "New"
+          }
+         },
+         {
+          "a": "MessageBox",
+          "v": {
+           "Message": "Good morning!"
+          }
+         }
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "convert",
+        "runsub"
+       ],
+       "ask": [
+        [
+         "do",
+         "The word before .OpenForm"
+        ],
+        [
+         "msg",
+         "The word that shows a message"
+        ]
+       ]
+      }
+     },
+     "hint": "Look at the lines that start with Do and with Msg.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The new module is there",
+       "fail": "It is not there yet.",
+       "at": "C:Converted Macro- Morning"
+      },
+      {
+       "type": "x_ans",
+       "label": "The word before .OpenForm",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "do",
+       "is": "docmd"
+      },
+      {
+       "type": "x_ans",
+       "label": "The word that shows a message",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "msg",
+       "is": "msgbox"
+      },
+      {
+       "type": "x_did",
+       "label": "You ran the code",
+       "fail": "Not yet.",
+       "what": "runsub",
+       "is": {
+        "ok": true
+       }
+      }
+     ],
+     "solution": [
+      "[Convert Macros to Visual Basic]",
+      "Answer: do = DoCmd",
+      "Answer: msg = MsgBox",
+      "[Run Sub]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Do you have Access? Then try the real editor. If not, click Continue.</p><ol><li>Open any database, or make an empty one.</li><li>Click <strong>Create &gt; Module</strong>.</li><li>Access writes one or two lines at the top. Type the <strong>first line</strong> in the box.</li><li>Press <strong>Alt + F11</strong> to go back to Access, and again to come back.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "first",
+         "The first line of the new module"
+        ]
+       ]
+      }
+     },
+     "hint": "It starts with Option.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The first line of a new module",
+       "fail": "I expected another line, and not {got}.",
+       "id": "first",
+       "is": "option compare database"
+      }
+     ],
+     "solution": [
+      "Answer: first = Option Compare Database"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "variables-and-messages",
+   "title": "Variables and Messages *",
+   "summary": "Keep a value, work with it, and show it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A box with a name",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A named place in memory that holds a value while the code runs."
+      },
+      {
+       "word": "Dim",
+       "say": "Makes a variable and says its type, such as Dim n As Long."
+      },
+      {
+       "word": "MsgBox",
+       "say": "Shows a message. With vbYesNo it can also ask a question."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Variable",
+       "say": "A named place in memory that holds a value while the code runs"
+      },
+      {
+       "code": "Dim",
+       "say": "Makes a variable and says its type, such as Dim n As Long"
+      },
+      {
+       "code": "MsgBox",
+       "say": "Shows a message. With vbYesNo it can also ask a question"
+      }
+     ],
+     "remember": [
+      "Give each variable a Dim with a type: String for text, Long for whole numbers, Currency for money, Date for dates."
+     ],
+     "image": {
+      "src": "access-expert/variables-are-boxes.svg",
+      "alt": "Three boxes with labels. The box Customer holds text, the box Jobs holds a whole number, the box Total holds money",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The sign <strong>&amp;</strong> joins text and values. Look at the parts of a message: <strong>\"Total: \" &amp; Total</strong>. The first Total is text, because it is between quotation marks. The second one is the variable.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict the message: Dim n As Long: n = 3: n = n + 2: MsgBox \"n\" & n",
+     "options": [
+      "n5",
+      "55",
+      "nn",
+      "5n"
+     ],
+     "answer": 0,
+     "explain": "\"n\" is the letter n. Then comes the value of n, which is 5.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which type fits a phone number such as 0141 555?",
+     "options": [
+      "String",
+      "Long",
+      "Currency",
+      "Date"
+     ],
+     "answer": 0,
+     "explain": "You never calculate with it, and it can start with 0.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps in the code.",
+     "code": [
+      "[[Dim]] Town [[As]] String",
+      "Town = [[\"Thornby\"]]",
+      "MsgBox \"Town: \" [[&]] Town"
+     ],
+     "extra": [
+      "+ Dim",
+      "Is",
+      "Thornby"
+     ],
+     "explain": "The text Thornby needs quotation marks. The variable Town does not."
+    },
+    {
+     "type": "code",
+     "title": "How many open bills?",
+     "html": "<p>Make a module with a Sub called <strong>OpenBills</strong>:</p><ol><li>Make a variable <strong>n</strong> with the type <strong>Long</strong>.</li><li>Put into it: <strong>DCount(\"*\", \"Jobs\", \"Paid = False\")</strong>.</li><li>Show the message <strong>Open bills: </strong> and the number.</li></ol><p>Save the module as <strong>Tools</strong>, and run the Sub.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate"
+       ]
+      }
+     },
+     "hint": "Sub OpenBills(), then three lines, then End Sub. Access writes End Sub for you, but this page does not.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "There is a module Tools",
+       "fail": "It is not there yet.",
+       "at": "C:Tools"
+      },
+      {
+       "type": "x_try",
+       "label": "It shows: Open bills: 4",
+       "fail": "I see: {got}",
+       "do": [
+        "[Open Tools]",
+        "[Run Sub]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Open bills: 4"
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "It uses a variable with a type",
+       "fail": "I do not see Dim n As Long.",
+       "at": "C:Tools",
+       "has": [
+        "dim\\s+n\\s+as\\s+long"
+       ]
+      },
+      {
+       "type": "x_did",
+       "label": "You ran the Sub",
+       "fail": "You ran: {got}.",
+       "what": "runsub",
+       "is": {
+        "n": "OpenBills"
+       }
+      }
+     ],
+     "solution": [
+      "[Create Module]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nSub OpenBills()\n    Dim n As Long\n    n = DCount(\"*\", \"Jobs\", _\n        \"Paid = False\")\n    MsgBox \"Open bills: \" & n\nEnd Sub",
+      "[Save As: Name = Tools]",
+      "[Run Sub]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "if-and-select-case",
+   "title": "Decisions: If and Select Case *",
+   "summary": "Let the code choose between two ways, or between many.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One of many ways",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p>An If in VBA looks like the If of a macro: <strong>If ... Then</strong>, <strong>Else</strong>, <strong>End If</strong>. For another test, write <strong>ElseIf ... Then</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Select Case",
+       "say": "Chooses one of many ways by the value of one thing."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Select Case",
+       "say": "Chooses one of many ways by the value of one thing"
+      }
+     ],
+     "remember": [
+      "Use If for one or two ways. Use Select Case for many ways that look at the same value."
+     ],
+     "image": {
+      "src": "access-expert/select-case.svg",
+      "alt": "A signpost for the number of hours: up to 1 is short, 2 to 4 is normal, more than 4 is long",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Hours is 4. Which message shows: If Hours > 4 Then MsgBox \"A\" Else MsgBox \"B\"",
+     "options": [
+      "B",
+      "A",
+      "A and B",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "4 is not greater than 4.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: Case 1 To 5 stands first, and Case 3 stands second. What happens for the value 3?",
+     "options": [
+      "The first Case is used, never the second",
+      "The second Case is used",
+      "Both are used",
+      "VBA shows an error"
+     ],
+     "answer": 0,
+     "explain": "VBA takes the first Case that fits.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line ends a block If?",
+     "options": [
+      "End If",
+      "End Sub",
+      "Else",
+      "Next"
+     ],
+     "answer": 0,
+     "explain": "Every If with more than one line needs its own End If.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "How big is the job?",
+     "html": "<p>The module <strong>Tools</strong> has a function <strong>JobSize</strong> with a gap. Complete it with <strong>Select Case</strong>:</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Hours</th><th scope=\"col\">Answer</th></tr></thead><tbody><tr><td>up to 1</td><td>Short</td></tr><tr><td>up to 4</td><td>Normal</td></tr><tr><td>everything else</td><td>Long</td></tr></tbody></table></div><p>Test it in the <strong>Immediate Window</strong>: <strong>? JobSize(3)</strong></p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Tools",
+      "modules": [
+       {
+        "name": "Tools",
+        "code": "Option Compare Database\nOption Explicit\n\nFunction JobSize(Hours)\n    Select Case Hours\n\n    End Select\nEnd Function"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "runsub",
+        "compile",
+        "immediate"
+       ]
+      }
+     },
+     "hint": "Case Is <= 1, then JobSize = \"Short\" on the next line. The last one is Case Else.",
+     "checks": [
+      {
+       "type": "x_call",
+       "label": "Up to 1 hour is Short",
+       "fail": "{got}",
+       "fn": "JobSize",
+       "cases": [
+        [
+         [
+          1
+         ],
+         "Short"
+        ],
+        [
+         [
+          0.5
+         ],
+         "Short"
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "More than 1 and up to 4 hours is Normal",
+       "fail": "{got}",
+       "fn": "JobSize",
+       "cases": [
+        [
+         [
+          1.5
+         ],
+         "Normal"
+        ],
+        [
+         [
+          3
+         ],
+         "Normal"
+        ],
+        [
+         [
+          4
+         ],
+         "Normal"
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "More than 4 hours is Long",
+       "fail": "{got}",
+       "fn": "JobSize",
+       "cases": [
+        [
+         [
+          4.5
+         ],
+         "Long"
+        ],
+        [
+         [
+          9
+         ],
+         "Long"
+        ]
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "It uses Select Case with Case lines",
+       "fail": "Use Case in place of If.",
+       "at": "C:Tools",
+       "has": [
+        "select\\s+case[\\s\\S]*case\\s+is[\\s\\S]*case\\s+else"
+       ]
+      },
+      {
+       "type": "x_did",
+       "label": "You tested it in the Immediate Window",
+       "fail": "Not yet.",
+       "what": "immediate",
+       "is": {}
+      }
+     ],
+     "solution": [
+      "Code:\nOption Compare Database\nOption Explicit\n\nFunction JobSize(Hours)\n    Select Case Hours\n        Case Is <= 1\n            JobSize = \"Short\"\n        Case Is <= 4\n            JobSize = \"Normal\"\n        Case Else\n            JobSize = \"Long\"\n    End Select\nEnd Function",
+      "[Immediate Window: Type = ? JobSize(3)]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "your-own-function",
+   "title": "Write Your Own Function and Use It in a Query *",
+   "summary": "Teach Access a new word, such as WithTax.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Something goes in, an answer comes out",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Function",
+       "say": "A named block of code that gives back an answer."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Function",
+       "say": "A named block of code that gives back an answer"
+      }
+     ],
+     "remember": [
+      "A function gives its answer when you put the answer into its own name."
+     ],
+     "image": {
+      "src": "access-expert/a-function-machine.svg",
+      "alt": "A machine with the name WithTax. The price 100 goes in, and 110 comes out. A query uses the machine for every record",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Write the rule once, and use it in every query, form and report. When the tax changes, you change one line.</p><p>For a query, the function must be in a <strong>standard module</strong>, not in the module of a form. The module must have another name than the function.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A function has the line Result = Price * 1.1 and no other line. What does it give back?",
+     "options": [
+      "Nothing, or 0",
+      "The price with tax",
+      "The word Result",
+      "An error in every case"
+     ],
+     "answer": 0,
+     "explain": "The answer must go into the name of the function: WithTax = Price * 1.1.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Some records have no price, so Price is Null. What happens to WithTax(Price As Currency)?",
+     "options": [
+      "Those records show #Error",
+      "They show 0",
+      "They are left out",
+      "Access asks for a price"
+     ],
+     "answer": 0,
+     "explain": "Currency cannot hold Null. Use As Variant and Nz, as in the task.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Call-out fee",
+     "html": "<p>Every job has a call-out fee. Write a function <strong>Final_Price</strong> with one argument, <strong>Cost</strong>. It gives back the cost <strong>plus 10</strong>, and when the cost is <strong>200 or more</strong>, only the cost. An empty cost counts as 0.</p><ol><li>Make a module and save it as <strong>Prices</strong>.</li><li>Make a query on Jobs that shows <strong>JobID</strong>, <strong>Cost</strong> and a new field <strong>To_Pay</strong> with your function. Save it as <strong>Final prices</strong>.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate",
+        "newq",
+        "saveq",
+        "run"
+       ]
+      }
+     },
+     "hint": "Function Final_Price(Cost As Variant) As Currency. First: Dim c As Currency, c = Nz(Cost, 0). In SQL: Final_Price(Cost) AS To_Pay.",
+     "checks": [
+      {
+       "type": "x_call",
+       "label": "Under 200, it adds 10",
+       "fail": "{got}",
+       "fn": "Final_Price",
+       "cases": [
+        [
+         [
+          85
+         ],
+         95
+        ],
+        [
+         [
+          199.5
+         ],
+         209.5
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "From 200 on, it adds nothing",
+       "fail": "{got}",
+       "fn": "Final_Price",
+       "cases": [
+        [
+         [
+          200
+         ],
+         200
+        ],
+        [
+         [
+          365
+         ],
+         365
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "An empty cost counts as 0",
+       "fail": "{got}",
+       "fn": "Final_Price",
+       "cases": [
+        [
+         [
+          null
+         ],
+         10
+        ]
+       ]
+      },
+      {
+       "type": "x_data",
+       "label": "The query shows the right prices",
+       "fail": "The query gives {got}.",
+       "sql": "SELECT Sum(To_Pay), Count(*) FROM [Final prices]",
+       "is": "$2,010.00|12"
+      },
+      {
+       "type": "x_text",
+       "label": "The query uses your function",
+       "fail": "I do not see Final_Price in the SQL.",
+       "at": "Q:Final prices",
+       "has": [
+        "final_price\\s*\\("
+       ]
+      }
+     ],
+     "solution": [
+      "[Create Module]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nFunction Final_Price( _\n    Cost As Variant) As Currency\n    Dim c As Currency\n    c = Nz(Cost, 0)\n    If c < 200 Then\n        c = c + 10\n    End If\n    Final_Price = c\nEnd Function",
+      "[Save As: Name = Prices]",
+      "[New Query in SQL View]",
+      "SQL:\nSELECT JobID, Cost,\nFinal_Price(Cost) AS To_Pay\nFROM Jobs;",
+      "[Run]",
+      "[Save As: Name = Final prices]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "events-in-code",
+   "title": "Events: Stop a Bad Record before It Is Saved *",
+   "summary": "Run code at the right moment, and say no to a wrong record.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The right moment",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Event procedure",
+       "say": "A Sub that runs when an event happens. Its name is the control, a line, and the event."
+      },
+      {
+       "word": "Me",
+       "say": "The form that the code belongs to. Me.Cost is the box Cost on this form."
+      },
+      {
+       "word": "Cancel",
+       "say": "In BeforeUpdate: Cancel = True stops Access from saving the record."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Event procedure",
+       "say": "A Sub that runs when an event happens. Its name is the control, a line, and the event"
+      },
+      {
+       "code": "Me",
+       "say": "The form that the code belongs to. Me.Cost is the box Cost on this form"
+      },
+      {
+       "code": "Cancel",
+       "say": "In BeforeUpdate: Cancel = True stops Access from saving the record"
+      }
+     ],
+     "remember": [
+      "BeforeUpdate can stop a bad record. AfterUpdate comes too late for that."
+     ],
+     "image": {
+      "src": "access-expert/before-the-record-is-saved.svg",
+      "alt": "Typing, then BeforeUpdate, then saving, then AfterUpdate. BeforeUpdate can turn the record back with Cancel = True",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Property Sheet > Event > Before Update > the button with three dots > Code Builder",
+      "note": "Access writes the first line and the last line of the Sub. Do not change the name. For the form, click the small square at the top left corner first."
+     },
+     "after": "<p>A message alone does not stop anything. You need both lines: the message for the person, and <strong>Cancel = True</strong> for Access.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the name of the Sub for a click on the button cmdPrint?",
+     "options": [
+      "cmdPrint_Click",
+      "Click_cmdPrint",
+      "cmdPrint.Click",
+      "Print_Click"
+     ],
+     "answer": 0,
+     "explain": "First the control, then the line, then the event.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You check the date in Form_AfterUpdate and find a mistake. What is the problem?",
+     "options": [
+      "The record is already saved",
+      "The form is closed",
+      "Me does not work there",
+      "There is no problem"
+     ],
+     "answer": 0,
+     "explain": "Use BeforeUpdate for checks.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Two rules for a job",
+     "html": "<p>Write the event <strong>Before Update</strong> of the <strong>form</strong> Job form. Before a record is saved:</p><ul><li>If <strong>Hours</strong> is <strong>more than 10</strong>, show <strong>Too many hours.</strong> and do not save.</li><li>If the <strong>Kind</strong> is <strong>Repair</strong> and the <strong>Cost</strong> is <strong>less than 50</strong>, show <strong>A repair costs 50 or more.</strong> and do not save.</li></ul><p>Click <strong>Code Builder</strong> to begin. Test it in Form View.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile"
+       ]
+      }
+     },
+     "hint": "Two Ifs, one after the other. In each one: MsgBox, and Cancel = True.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "12 hours: a message, and no saving",
+       "fail": "With 12 hours, I find: {got}",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Hours: Value = 12",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Hours FROM Jobs WHERE JobID=1",
+         "is": "1"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "Too many hours.",
+           "Too many hours"
+          ]
+         },
+         "last": true
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "A repair for 20: a message, and no saving",
+       "fail": "With a repair for 20, I find: {got}",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "[Next Record]",
+        "Box Cost: Value = 20",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Cost FROM Jobs WHERE JobID=2",
+         "is": "$210.00"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "A repair costs 50 or more.",
+           "A repair costs 50 or more"
+          ]
+         },
+         "last": true
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "A service for 20 is saved",
+       "fail": "The service is not saved: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Cost: Value = 20",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Cost FROM Jobs WHERE JobID=1",
+         "is": "$20.00"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "A good record with 10 hours is saved",
+       "fail": "It is not saved: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "[Next Record]",
+        "Box Hours: Value = 10",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Hours FROM Jobs WHERE JobID=2",
+         "is": "10"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = Form; Event = Before Update]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub Form_BeforeUpdate( _\n    Cancel As Integer)\n    If Me.Hours > 10 Then\n        MsgBox \"Too many hours.\"\n        Cancel = True\n    End If\n    If Me.Kind = \"Repair\" _\n        And Me.Cost < 50 Then\n        MsgBox \"A repair \" & _\n            \"costs 50 or more.\"\n        Cancel = True\n    End If\nEnd Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Fill in a field for the user",
+     "html": "<p>When somebody chooses the Kind <strong>Service</strong>, the cost is always <strong>85</strong>. Write the event <strong>After Update</strong> of the control <strong>Kind</strong>: if the kind is Service, put 85 into the box Cost.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile"
+       ]
+      }
+     },
+     "hint": "If Me.Kind = \"Service\" Then Me.Cost = 85",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "Service gives 85",
+       "fail": "For Service, I find: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "[Next Record]",
+        "Box Kind: Value = Service",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Kind, Cost FROM Jobs WHERE JobID=2",
+         "is": "Service|$85.00"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Another kind does not change the cost",
+       "fail": "For another kind, I find: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "[Next Record]",
+        "Box Kind: Value = Check",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Kind, Cost FROM Jobs WHERE JobID=2",
+         "is": "Check|$210.00"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = Kind; Event = After Update]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub Kind_AfterUpdate()\n    If Me.Kind = \"Service\" Then\n        Me.Cost = 85\n    End If\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "docmd",
+   "title": "DoCmd: Open, Filter and Print *",
+   "summary": "Use the macro actions from code.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same actions, with commas",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><p>The arguments have a fixed order. When you leave one out, its comma must stay:</p><pre class=\"acx-code\">DoCmd.OpenForm \"Job form\", , , _\n    \"CustomerID='C104'\"</pre><p>Form name, <em>(view)</em>, <em>(filter)</em>, and then the condition. You can also write the name of the argument: <strong>WhereCondition:=</strong>.</p>",
+     "terms": [
+      {
+       "word": "DoCmd",
+       "say": "Does the same work as macro actions, such as opening a form."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "DoCmd",
+       "say": "Does the same work as macro actions, such as opening a form"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Put the value into the condition",
+     "html": "<p>The condition is a text that you build from pieces.</p>",
+     "remember": [
+      "Text in a condition needs quotation marks inside quotation marks. A number does not."
+     ],
+     "image": {
+      "src": "access-expert/quotes-in-a-condition.svg",
+      "alt": "Building a condition for the text Repair. The pieces are the field with an opening quote, the value, and a closing quote. Together they give Kind equals Repair in quotes",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Me.JobID is 7. Which text does \"JobID=\" & Me.JobID make?",
+     "options": [
+      "JobID=7",
+      "JobID=Me.JobID",
+      "JobID='7'",
+      "\"JobID=\"7"
+     ],
+     "answer": 0,
+     "explain": "The value 7 takes the place of Me.JobID.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "CustomerID is text. Which condition is right?",
+     "options": [
+      "\"CustomerID='\" & Me.CustomerID & \"'\"",
+      "\"CustomerID=\" & Me.CustomerID",
+      "\"CustomerID=Me.CustomerID\"",
+      "CustomerID=\"Me.CustomerID\""
+     ],
+     "answer": 0,
+     "explain": "The result must be CustomerID='C104', with the quotes.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "DoCmd.OpenReport \"Job list\" with no other argument: what happens?",
+     "options": [
+      "It prints at once",
+      "It opens in Print Preview",
+      "It opens in Design View",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The normal view of OpenReport is: print. Write acViewPreview to look first.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Two buttons",
+     "html": "<p>Write the code for two buttons of <strong>Customer form</strong>:</p><ol><li><strong>cmdJobs</strong> opens <strong>Job form</strong> with only the jobs of this customer.</li><li><strong>cmdList</strong> opens the report <strong>Job list</strong> in <strong>Print Preview</strong>, also only for this customer.</li></ol><p>CustomerID is text.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         [
+          "cmdJobs",
+          {
+           "kind": "button",
+           "label": "Jobs"
+          }
+         ],
+         [
+          "cmdList",
+          {
+           "kind": "button",
+           "label": "Job list"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Job list",
+        "of": "Jobs",
+        "title": "Jobs",
+        "width": 14,
+        "columns": [
+         "JobID",
+         "Job_Date",
+         "CustomerID",
+         "Kind",
+         "Cost"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile"
+       ]
+      }
+     },
+     "hint": "DoCmd.OpenReport \"Job list\", acViewPreview, , and then the same condition.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "cmdJobs shows the jobs 2 and 11 for C102",
+       "fail": "For C102, cmdJobs shows: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "[Next Record]",
+        "[Click cmdJobs]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Job form",
+         "field": "JobID",
+         "is": "2, 11"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "cmdList opens the preview with 2 jobs for C101",
+       "fail": "For C101, cmdList gives: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "[Click cmdList]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "openreport",
+         "is": {
+          "n": "Job list",
+          "rows": 2
+         }
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = cmdJobs; Event = On Click]",
+      "[Close Code]",
+      "[Code Builder: Control = cmdList; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdJobs_Click()\n    DoCmd.OpenForm \"Job form\", _\n        , , \"CustomerID='\" _\n        & Me.CustomerID & \"'\"\nEnd Sub\n\nPrivate Sub cmdList_Click()\n    DoCmd.OpenReport \"Job list\", _\n        acViewPreview, , _\n        \"CustomerID='\" _\n        & Me.CustomerID & \"'\"\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-mistakes",
+   "title": "Find Mistakes: Option Explicit, Compile, Breakpoints *",
+   "summary": "Three tools that show you where the mistake is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before it runs, and while it runs",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Option Explicit",
+       "say": "The line that makes VBA check that every variable has a Dim."
+      },
+      {
+       "word": "Compile",
+       "say": "Checks the whole code for mistakes in how it is written, before it runs."
+      },
+      {
+       "word": "Breakpoint",
+       "say": "A mark on a line. The code stops there, and you can look at the values."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Option Explicit",
+       "say": "The line that makes VBA check that every variable has a Dim"
+      },
+      {
+       "code": "Compile",
+       "say": "Checks the whole code for mistakes in how it is written, before it runs"
+      },
+      {
+       "code": "Breakpoint",
+       "say": "A mark on a line. The code stops there, and you can look at the values"
+      }
+     ],
+     "remember": [
+      "Write Option Explicit at the top of every module. It finds spelling mistakes for you."
+     ],
+     "image": {
+      "src": "access-expert/breakpoint-and-values.svg",
+      "alt": "Five lines of code with a red dot at line 4. The code stops there, and a small window shows the values of the variables i and Total",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Debug > Compile",
+      "win": "F9",
+      "note": "In the editor, <strong>Tools &gt; Options &gt; Require Variable Declaration</strong> writes Option Explicit in each new module for you. F9 sets a breakpoint, and F8 goes one line on. The Locals window (View menu) shows all the values."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Without Option Explicit, you write Totl = Total + 1. What does VBA do?",
+     "options": [
+      "It makes a new variable Totl",
+      "It shows an error",
+      "It corrects the name",
+      "It stops the code"
+     ],
+     "answer": 0,
+     "explain": "Total never changes, and nobody tells you why the answer is wrong.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Compile finds no mistake, but the total is wrong. What now?",
+     "options": [
+      "Set a breakpoint and read the values",
+      "Compile the module once more",
+      "Delete the module and start again",
+      "Restart Access and try again"
+     ],
+     "answer": 0,
+     "explain": "Compile checks the writing, and not the thinking.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Three mistakes",
+     "html": "<p>The Sub <strong>CostOfWeek</strong> must add up the hours 2, 3 and 4 and show <strong>Cost: 432</strong> (9 hours at 48). It has three mistakes:</p><ol><li>Click <strong>Compile</strong>, and correct the first mistake.</li><li>Compile again, and correct the second one.</li><li>Turn on <strong>Step Into</strong>, run the Sub, and look at the values. Correct the last mistake.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "Costs",
+      "modules": [
+       {
+        "name": "Costs",
+        "code": "Option Compare Database\nOption Explicit\n\nSub CostOfWeek()\n    Dim i As Long\n    Dim Hours As Long\n    Dim Cost As Currency\n    For i = 2 To 4\n        Hours = i\n    Next i\n    If Hours > 0\n        Cost = Hours * 48\n    End If\n    MsgBox \"Cost: \" & Csot\nEnd Sub"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "compile",
+        "runsub",
+        "into"
+       ]
+      }
+     },
+     "hint": "The message says the line and what is missing. In the loop, the hours must be added: Hours = Hours + i.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "The code compiles",
+       "fail": "Click Compile when you have corrected the lines.",
+       "what": "compile",
+       "is": {
+        "ok": true
+       },
+       "last": true
+      },
+      {
+       "type": "x_at",
+       "label": "Step Into is on",
+       "fail": "It is off.",
+       "at": "step",
+       "is": true
+      },
+      {
+       "type": "x_try",
+       "label": "It shows: Cost: 432",
+       "fail": "I see: {got}",
+       "do": [
+        "[Open Costs]",
+        "[Run Sub]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Cost: 432"
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "The loop is still there",
+       "fail": "Keep the loop.",
+       "at": "C:Costs",
+       "has": [
+        "for\\s+i\\s*=\\s*2\\s+to\\s+4"
+       ]
+      }
+     ],
+     "solution": [
+      "Code:\nOption Compare Database\nOption Explicit\n\nSub CostOfWeek()\n    Dim i As Long\n    Dim Hours As Long\n    Dim Cost As Currency\n    For i = 2 To 4\n        Hours = Hours + i\n    Next i\n    If Hours > 0 Then\n        Cost = Hours * 48\n    End If\n    MsgBox \"Cost: \" & Cost\nEnd Sub",
+      "[Compile]",
+      "[Step Into]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Try the real tools with the same code. If you do not have Access, click Continue.</p><ol><li>Make a module in Access, and paste the corrected Sub from the task before this one.</li><li>Click in the line <strong>Next i</strong> and press <strong>F9</strong>. A red dot comes.</li><li>Press <strong>F5</strong>. The code stops at the red dot.</li><li>Point at the word <strong>Hours</strong>. Type its value when the code stops for the <strong>second</strong> time (press F5 once more).</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "v",
+         "Hours at the second stop"
+        ]
+       ]
+      }
+     },
+     "hint": "The first stop is after i = 2, and the second one after i = 3.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The value of Hours at the second stop",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "v",
+       "is": "5"
+      }
+     ],
+     "solution": [
+      "Answer: v = 5"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "full-plate-catering",
+   "title": "Quiz and Project: Full Plate Catering",
+   "summary": "Answer the section quiz, then write three pieces of code for a caterer.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where must a function be, so that a query can use it?",
+     "options": [
+      "In a standard module",
+      "In the code of a form",
+      "In a macro",
+      "In the query itself"
+     ],
+     "answer": 0,
+     "explain": "Queries cannot see the code of a form.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Me.Guests mean?",
+     "options": [
+      "The box Guests on this form",
+      "A table with guests",
+      "A new variable",
+      "The number of forms"
+     ],
+     "answer": 0,
+     "explain": "Me is the form that the code belongs to.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which event is right for: do not save a record with 0 guests?",
+     "options": [
+      "Form_BeforeUpdate",
+      "Form_AfterUpdate",
+      "Form_Load",
+      "cmdSave_Click"
+     ],
+     "answer": 0,
+     "explain": "It runs before every save, also when the user goes to the next record.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: If Me.Menu = Buffet Then",
+     "options": [
+      "Buffet needs quotation marks",
+      "Me must be Menu",
+      "Then must be Do",
+      "= must be =="
+     ],
+     "answer": 0,
+     "explain": "Without the quotes, VBA looks for a variable with the name Buffet.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the price of a guest",
+     "html": "<p>Write a function <strong>Price_Per_Guest</strong> with the argument <strong>Menu</strong>, in a module with the name <strong>Prices</strong>. Use Select Case:</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Menu</th><th scope=\"col\">Price</th></tr></thead><tbody><tr><td>Buffet</td><td>18</td></tr><tr><td>Barbecue</td><td>22</td></tr><tr><td>Three courses</td><td>35</td></tr><tr><td>anything else</td><td>0</td></tr></tbody></table></div><p>Then make the query <strong>Event prices</strong> with <strong>Client</strong> and <strong>Total</strong>: guests times the price of a guest.</p>",
+     "base": {
+      "file": "full-plate",
+      "tables": [
+       {
+        "name": "Events",
+        "fields": [
+         [
+          "EventID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Event_Date",
+          "date"
+         ],
+         [
+          "Guests",
+          "number"
+         ],
+         [
+          "Menu",
+          "text"
+         ],
+         [
+          "Deposit",
+          "money"
+         ],
+         [
+          "Confirmed",
+          "yesno"
+         ]
+        ],
+        "key": "EventID",
+        "rows": [
+         [
+          1,
+          "Lark Theatre",
+          "2027-04-03",
+          80,
+          "Buffet",
+          200,
+          true
+         ],
+         [
+          2,
+          "Family Okafor",
+          "2027-04-10",
+          25,
+          "Three courses",
+          150,
+          true
+         ],
+         [
+          3,
+          "Bay Sailing Club",
+          "2027-04-17",
+          120,
+          "Barbecue",
+          null,
+          false
+         ],
+         [
+          4,
+          "Hill Primary",
+          "2027-04-24",
+          60,
+          "Buffet",
+          null,
+          false
+         ],
+         [
+          5,
+          "Miss Tran",
+          "2027-05-01",
+          45,
+          "Three courses",
+          300,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Events",
+      "forms": [
+       {
+        "name": "Event form",
+        "of": "Events",
+        "title": "Events",
+        "controls": [
+         "EventID",
+         "Client",
+         "Event_Date",
+         "Guests",
+         "Menu",
+         "Deposit",
+         [
+          "Confirmed",
+          {
+           "kind": "check"
+          }
+         ],
+         [
+          "cmdSame",
+          {
+           "kind": "button",
+           "label": "Same menu"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate",
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "newq",
+        "saveq",
+        "run"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "Case \"Buffet\", and then Price_Per_Guest = 18. In SQL: Guests * Price_Per_Guest(Menu) AS Total.",
+     "checks": [
+      {
+       "type": "x_call",
+       "label": "The three prices are right",
+       "fail": "{got}",
+       "fn": "Price_Per_Guest",
+       "cases": [
+        [
+         [
+          "Buffet"
+         ],
+         18
+        ],
+        [
+         [
+          "Barbecue"
+         ],
+         22
+        ],
+        [
+         [
+          "Three courses"
+         ],
+         35
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "Another menu gives 0",
+       "fail": "{got}",
+       "fn": "Price_Per_Guest",
+       "cases": [
+        [
+         [
+          "Soup"
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "type": "x_data",
+       "label": "The query shows the right totals",
+       "fail": "The query gives {got}.",
+       "sql": "SELECT Sum(Total), Count(*) FROM [Event prices]",
+       "is": "$7,610.00|5",
+       "alt": "7610|5"
+      }
+     ],
+     "solution": [
+      "[Create Module]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nFunction Price_Per_Guest( _\n    Menu As Variant) As Currency\n    Select Case Menu\n        Case \"Buffet\"\n            Price_Per_Guest = 18\n        Case \"Barbecue\"\n            Price_Per_Guest = 22\n        Case \"Three courses\"\n            Price_Per_Guest = 35\n        Case Else\n            Price_Per_Guest = 0\n    End Select\nEnd Function",
+      "[Save As: Name = Prices]",
+      "[New Query in SQL View]",
+      "SQL:\nSELECT Client, Guests *\nPrice_Per_Guest(Menu) AS Total\nFROM Events;",
+      "[Run]",
+      "[Save As: Name = Event prices]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: no deposit, no confirmation",
+     "html": "<p>On <strong>Event form</strong>, stop a record before it is saved: if <strong>Confirmed</strong> is Yes and the <strong>Deposit</strong> is empty or 0, show the message <strong>Ask for the deposit first.</strong> and do not save.</p>",
+     "base": {
+      "file": "full-plate",
+      "tables": [
+       {
+        "name": "Events",
+        "fields": [
+         [
+          "EventID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Event_Date",
+          "date"
+         ],
+         [
+          "Guests",
+          "number"
+         ],
+         [
+          "Menu",
+          "text"
+         ],
+         [
+          "Deposit",
+          "money"
+         ],
+         [
+          "Confirmed",
+          "yesno"
+         ]
+        ],
+        "key": "EventID",
+        "rows": [
+         [
+          1,
+          "Lark Theatre",
+          "2027-04-03",
+          80,
+          "Buffet",
+          200,
+          true
+         ],
+         [
+          2,
+          "Family Okafor",
+          "2027-04-10",
+          25,
+          "Three courses",
+          150,
+          true
+         ],
+         [
+          3,
+          "Bay Sailing Club",
+          "2027-04-17",
+          120,
+          "Barbecue",
+          null,
+          false
+         ],
+         [
+          4,
+          "Hill Primary",
+          "2027-04-24",
+          60,
+          "Buffet",
+          null,
+          false
+         ],
+         [
+          5,
+          "Miss Tran",
+          "2027-05-01",
+          45,
+          "Three courses",
+          300,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Event form",
+      "forms": [
+       {
+        "name": "Event form",
+        "of": "Events",
+        "title": "Events",
+        "controls": [
+         "EventID",
+         "Client",
+         "Event_Date",
+         "Guests",
+         "Menu",
+         "Deposit",
+         [
+          "Confirmed",
+          {
+           "kind": "check"
+          }
+         ],
+         [
+          "cmdSame",
+          {
+           "kind": "button",
+           "label": "Same menu"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate",
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "newq",
+        "saveq",
+        "run"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "If Me.Confirmed And Nz(Me.Deposit, 0) = 0 Then",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "Event 3 has no deposit: it is not saved",
+       "fail": "For event 3, I find: {got}",
+       "do": [
+        "[Close Event form]",
+        "[Open Event form]",
+        "[Next Record]",
+        "[Next Record]",
+        "Box Confirmed: Value = Yes",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Confirmed FROM Events WHERE EventID=3",
+         "is": "No"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "Ask for the deposit first.",
+           "Ask for the deposit first"
+          ]
+         },
+         "last": true
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "With a deposit of 100, it is saved",
+       "fail": "It is not saved: {got}.",
+       "do": [
+        "[Close Event form]",
+        "[Open Event form]",
+        "[Next Record]",
+        "[Next Record]",
+        "Box Deposit: Value = 100",
+        "Box Confirmed: Value = Yes",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Confirmed FROM Events WHERE EventID=3",
+         "is": "Yes"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "An event that is not confirmed is saved with no deposit",
+       "fail": "It is not saved: {got}.",
+       "do": [
+        "[Close Event form]",
+        "[Open Event form]",
+        "[Last Record]",
+        "[Previous Record]",
+        "Box Guests: Value = 70",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Guests FROM Events WHERE EventID=4",
+         "is": "70"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = Form; Event = Before Update]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub Form_BeforeUpdate( _\n    Cancel As Integer)\n    If Me.Confirmed = True And _\n        Nz(Me.Deposit, 0) = 0 Then\n        MsgBox \"Ask for the \" & _\n            \"deposit first.\"\n        Cancel = True\n    End If\nEnd Sub"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: the same menu",
+     "html": "<p>The button <strong>cmdSame</strong> must open <strong>Event form</strong> again with only the events that have the <strong>same menu</strong> as this one. Write its code. Menu is text.</p>",
+     "base": {
+      "file": "full-plate",
+      "tables": [
+       {
+        "name": "Events",
+        "fields": [
+         [
+          "EventID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Event_Date",
+          "date"
+         ],
+         [
+          "Guests",
+          "number"
+         ],
+         [
+          "Menu",
+          "text"
+         ],
+         [
+          "Deposit",
+          "money"
+         ],
+         [
+          "Confirmed",
+          "yesno"
+         ]
+        ],
+        "key": "EventID",
+        "rows": [
+         [
+          1,
+          "Lark Theatre",
+          "2027-04-03",
+          80,
+          "Buffet",
+          200,
+          true
+         ],
+         [
+          2,
+          "Family Okafor",
+          "2027-04-10",
+          25,
+          "Three courses",
+          150,
+          true
+         ],
+         [
+          3,
+          "Bay Sailing Club",
+          "2027-04-17",
+          120,
+          "Barbecue",
+          null,
+          false
+         ],
+         [
+          4,
+          "Hill Primary",
+          "2027-04-24",
+          60,
+          "Buffet",
+          null,
+          false
+         ],
+         [
+          5,
+          "Miss Tran",
+          "2027-05-01",
+          45,
+          "Three courses",
+          300,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Event form",
+      "forms": [
+       {
+        "name": "Event form",
+        "of": "Events",
+        "title": "Events",
+        "controls": [
+         "EventID",
+         "Client",
+         "Event_Date",
+         "Guests",
+         "Menu",
+         "Deposit",
+         [
+          "Confirmed",
+          {
+           "kind": "check"
+          }
+         ],
+         [
+          "cmdSame",
+          {
+           "kind": "button",
+           "label": "Same menu"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate",
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "newq",
+        "saveq",
+        "run"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "Keep the menu in a variable first: Dim m As String, m = Me.Menu. Then DoCmd.OpenForm \"Event form\", , , \"Menu='\" & m & \"'\"",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "For a buffet, it shows the events 1 and 4",
+       "fail": "For a buffet, it shows: {got}",
+       "do": [
+        "[Close Event form]",
+        "[Open Event form]",
+        "[Click cmdSame]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Event form",
+         "field": "EventID",
+         "is": "1, 4"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "For three courses, it shows the events 2 and 5",
+       "fail": "For three courses, it shows: {got}",
+       "do": [
+        "[Close Event form]",
+        "[Open Event form]",
+        "[Next Record]",
+        "[Click cmdSame]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Event form",
+         "field": "EventID",
+         "is": "2, 5"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = cmdSame; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdSame_Click()\n    Dim m As String\n    m = Me.Menu\n    DoCmd.OpenForm \"Event form\", _\n        , , \"Menu='\" & m & \"'\"\nEnd Sub"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

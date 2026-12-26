@@ -180,7 +180,7 @@
         if (Array.isArray(x)) { x.forEach(function (y) { names(y, line); }); return; }
         if (x.k === "name") {
           var k = low(x.n);
-          if (known[k] || CON[k] !== undefined || S.FN[k] || /^(docmd|currentdb|forms|err|debug|msgbox|inputbox|date|now|time|dbengine|string|space|vba|nz|chr|isnull|reports|tempvars|application|instrrev|currentuser|environ)$/.test(k) || self.find(x.n)) { return; }
+          if (known[k] || CON[k] !== undefined || S.FN[k] || /^(docmd|currentdb|forms|err|debug|msgbox|inputbox|beep|date|now|time|dbengine|string|space|vba|nz|chr|isnull|reports|tempvars|application|instrrev|currentuser|environ)$/.test(k) || self.find(x.n)) { return; }
           if (self.form && Lab.look(self.st, self.form)(x.n) !== undefined || self.form && Lab.ctl(self.form, x.n)) { return; }
           if (call) { throw Bad("Sub or Function not defined: " + x.n, line); }
           if (self.mod.opt) { throw Bad("Variable not defined: " + x.n, line); }
@@ -454,6 +454,7 @@
       p = this.find(x.n);
       if (p) { v = this.args(a, f, p.a.map(function (y) { return y.n; })); this.call(p, v); return; }
       if (same(x.n, "msgbox")) { this.msg(this.args(a, f, ["Prompt", "Buttons", "Title"])); return; }
+      if (same(x.n, "beep")) { return; }
       if (S.FN[low(x.n)] || same(x.n, "inputbox")) { this.func(low(x.n), x.n, a, f); return; }
       throw Bad("Sub or Function not defined: " + x.n, this.line);
     }
@@ -496,6 +497,7 @@
   /* ---------- The editor ---------- */
   Lab.READ.push(function (st, base) { st.C = (base.modules || []).map(function (m) { return { n: m.name, v: m.code || "" }; }); });
   Lab.VIEW.C = [["code", "Code"]];
+  Lab.VIEW.F.forEach(function (x) { var next = x[2]; x[2] = function (st) { var no = next(st); if (!no) { delete st.cod; } return no; }; });   // a click on a view closes the code
   function form(st) { var f = Lab.cur(st, "F"); return f && st.cod === st.act ? f : null; }
   function isCode(st) { return !!Lab.cur(st, "C") || !!form(st); }
   Lab.text = (function (next) { return function (st, kind, v, of) { var c; if (kind !== "Code") { return next ? next(st, kind, v, of) : null; } c = of ? Lab.get(st, "C:" + of) || Lab.get(st, "F:" + of) : Lab.cur(st, "C") || form(st); if (!c) { return bad("Open a module first."); } if (c.v !== undefined) { c.v = v; } else { c.code = v; } return "The code is changed."; }; }(Lab.text));

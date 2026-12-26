@@ -31,7 +31,9 @@ TEXT = {1: "It has the two tables of the project. Put it in one folder with the 
         2: "It has the table Orders of the project. First make a simple form and a report from it. Then finish them as in the project. Use a small picture of your own as the logo.",
         3: "It has the two tables of the project. Write the three queries in SQL View. The text file has the SQL of the model answer, to copy.",
         4: "It has the two tables of the project. Make a copy of the file before part 3, because that query changes data.",
-        5: "It has the two tables of the project. First make the forms House form and Visit form, and put a button on House form. Then build the three macros. The file has no macros in it, so nothing is blocked."}   # what to do with the practice files of a section
+        5: "It has the two tables of the project. First make the forms House form and Visit form, and put a button on House form. Then build the three macros. The file has no macros in it, so nothing is blocked.",
+        6: "It has the table of the project. First make the form Event form with a button cmdSame. Then write the code. The text file has the code of the model answer. The database has no code in it, so nothing is blocked.",
+        7: "It has the two tables of the project. First make the form with its search box and buttons. Then write the code. The text file has the code of the model answer. The database has no code in it, so nothing is blocked."}   # what to do with the practice files of a section
 PRACTICE = {n: {"file": f"section-{n}-practice.accdb", **({"data": DATA[n]} if n in DATA else {}), **({"code": f"section-{n}-code.txt", "code_name": "SQL" if n in (3, 4) else "VBA code"} if (FILES / f"section-{n}-code.txt").exists() else {}), "answer": f"section-{n}-model-answer.pdf", "text": t}
             for n, t in TEXT.items() if (FILES / f"section-{n}-practice.accdb").exists()}   # scripts/make_access_expert_practice.py makes the files
 SECTIONS = [
