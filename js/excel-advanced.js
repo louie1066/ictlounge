@@ -23,6 +23,7 @@
                     "pivot"    Insert > PivotTable and PivotChart (js/excel-pivot.js, which also explains "state": {"pivot": {...}}, its solution lines and checks)
                     "charts"   Insert > Charts with separate ranges, combo charts, axis scales and pie sectors (js/excel-charts.js, which also explains "state": {"chart": {...}}, its solution lines and checks)
                     "expcharts" Insert > Charts with Histogram, Box and Whisker, Waterfall, Funnel and Sunburst (js/excel-expert-charts.js, Excel Expert only)
+                    "datacharts" the same file, with only Histogram and Scatter (Data Analysis Basic)
                     "goalseek" Data > Forecast > What-If Analysis > Goal Seek (js/excel-goalseek.js, which also explains its solution line and check)
                     "tables"   Insert > Table and Table Design (js/excel-tables.js, Excel Expert, which also explains "tables": {...}, its solution lines and checks)
                     "series", "flash", "codes", "manage"   Fill Series, Flash Fill, format codes and the Rules Manager (js/excel-entry.js, Excel Expert, which also explains them)
@@ -947,7 +948,7 @@
       if (tb) { tb.ribbon(group, btn, pick); }
       if (on.pivot) { pv.ribbon(group, btn); }
       if (on.charts) { cx.ribbon(group, btn); }
-      if (on.expcharts) { ec.ribbon(group, btn); }
+      if (on.expcharts || on.datacharts) { ec.ribbon(group, btn, on.datacharts); }
       if (on.hide) {
         g = group("Home > Format");
         btn(g, "xl-rb-adv", "Hide Rows", "Hide & Unhide > Hide Rows: hide the selected rows", function () { hideRows(true); });
@@ -1362,7 +1363,7 @@
       cx = CX.attach(c, { sheet: function () { return doc.sheets[0]; }, run: function (op, said, what) { return run({ cx: op }, said, what); }, region: region,
         read: function (box) { pull(); return lister(doc, doc.sheets[0])(box); } });
     }
-    if (EC && (on.expcharts || doc.sheets[0].ec)) {
+    if (EC && (on.expcharts || on.datacharts || doc.sheets[0].ec)) {
       ec = EC.attach(c, { sheet: function () { return doc.sheets[0]; }, run: function (op, said, what) { return run({ ec: op }, said, what); }, region: region,
         read: function (box) { pull(); return lister(doc, doc.sheets[0])(box); } });
     }
@@ -1471,7 +1472,7 @@
         if (on.subt) { h += " Subtotal: " + t + " a cell in the list, then the button."; }
         if (on.pivot) { h += pv.help(); }
         if (on.charts) { h += cx.help(); }
-        if (on.expcharts) { h += ec.help(); }
+        if (on.expcharts || on.datacharts) { h += ec.help(); }
         if (gs) { h += gs.help(); }
         if (tb) { h += tb.help(); }
         if (en) { h += en.help(); }
