@@ -9,10 +9,11 @@ from make_word_expert_diagrams import ALT
 WC = Path(__file__).resolve().parent.parent / "content" / "word-expert"
 B, I, A = "../word-course/", "../word-igcse/", "../word-advanced/"
 BUILT = {   # section number -> its picture
-    1: "section-1-set-up-word-for-work",
+    1: "section-1-set-up-word-for-work", 2: "section-2-versions-and-protection",
 }
 PRACTICE = {   # section number -> (practice file, other files, text)
     1: ("compass-notice.docx", [], "It is the notice of the project in this section, before the repair. The model answer is the finished notice. The settings of Word itself (toolbar, tabs, default font) are not in a file, so follow the steps of the task for them."),
+    2: ("boat-rules-may.docx", ["boat-rules-june.docx"], "They are the two versions of the project in this section. In Word, use Review > Compare > Compare: the May file is the original and the June file is the revised document. The model answer is the finished document. Its protection has no password, so you can stop it."),
 }
 SECTIONS = [
     ("Set Up Word for Work", "Your own toolbar, the hidden tabs, a default font, and text in more than one language."),

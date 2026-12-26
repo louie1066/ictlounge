@@ -20,6 +20,21 @@ JOBS = {1: [("the-expert-level-and-the-exam", 6, ["p:3", "c:st-h1", "sel:9:00", 
             ("three-language-settings", 5, [*lang("The water is off today.", "en"), *lang("El agua no funciona hoy.", "es")]), ("three-language-settings", 6, ["c:langopt", "x:aes", "x:afr", "B:OK", *lang("Bienvenidos, vecinos!", "es"), *lang("Bonjour \u00e0 tous!", "fr")]),
             ("language-tools", 5, [x for w in ("GR-204", "B7X", "Kestrelhaus") for x in lang(w, "en", "x:n")]), ("language-tools", 6, ["sel:Please call us before you visit.@1", "c:translate", "B:Insert", *lang("Por favor, ll\u00e1menos antes de su visita.", "es"), "p:3", "c:rtl"]),
             ("section-1-quiz-and-project", 6, ["c:qatm", "B:Spelling & Grammar", *more("Speak"), "B:OK", "c:opttabs", "x:t9", "B:OK", *font("calibri", 12), "row:4,6", "c:proof", "f:l=es", "B:OK", *lang("CP-77", "en", "x:n"), *lang("CP-78", "en", "x:n"), "sel:abierto", "t:cerrado", *save("NEW HOURS")])]}
+def cmp_(o, r, by): return ["c:compare", "b:Compare...", f"f:o={o}.docx", f"f:r={r}.docx", f"f:by={by}", "B:OK"]
+def comb(o, r): return ["c:compare", "b:Combine...", f"f:o={o}.docx", f"f:r={r}.docx", "B:OK"]
+def dec(*l): return [x for y in l for x in (f"c:{y}", f"b:{y.capitalize()} and Move")]   # one decision after the other, from the first change
+def every(on): return [f"c:{on}", f"b:{on.capitalize()} All Changes"]
+def open_(w): return [f"sel:{w}", "c:except"]
+RO = ["c:protect", "f:k=read", "B:Yes, Start Enforcing Protection"]
+def opts(o="", m=""): return ["c:protectdoc", "b:Save As", f"f:o={o}", f"f:m={m}", "B:OK"]
+JOBS[2] = [("version-history", 5, ["c:versions", "b:Yesterday", "js:[...document.querySelectorAll('.pc-step.is-current .wd-merge button')].find(b=>b.textContent==='Restore').click()"]), ("version-history", 6, ["c:versions", "b:Monday", "js:[...document.querySelectorAll('.pc-step.is-current .wd-merge button')].find(b=>b.textContent==='Close').click()", "p:2", "t: 23:00"]),
+           ("compare-two-versions", 5, cmp_("prices-may", "prices-june", "Mina")), ("compare-two-versions", 6, [*cmp_("keys-old", "keys-new", "Ana"), "c:nextch", *dec("accept", "accept"), *every("reject"), *save("KEY RULES")]),
+           ("combine-changes-from-two-people", 5, comb("rules-ana", "rules-mina")), ("combine-changes-from-two-people", 6, [*comb("rules-theo", "rules-ana"), "sel:Tuesday", *dec("reject"), "sel:Monday", *dec("reject"), *every("accept"), *save("HOUSE RULES")]),
+           ("text-from-another-document", 5, ["c:uplink"]), ("text-from-another-document", 6, ["p:1", "c:textfile", "f:l=1", "B:OK", "c:opensrc", "b:contact.docx", "f:l1=Phone: 555 0177", "B:Save and close", "c:uplink"]),
+           ("protect-all-but-one-part", 5, ["c:protect", *open_("Please use the stairs. Thank you!"), *open_("write the date here"), *RO]), ("protect-all-but-one-part", 6, [*open_("write here"), *open_("write here@1"), *RO, "sel:write here", "t:Haddad", "sel:write here", "t:12"]),
+           ("passwords-to-open-and-to-change", 5, opts("river-stone-88")), ("passwords-to-open-and-to-change", 6, [*opts("", "copper-kite-31"), "c:reopen", "f:p=copper-kite-31", "B:OK"]),
+           ("before-you-send-it", 5, ["c:inspect", "b:Remove All comments", "b:Remove All properties", "b:Remove All hidden text", "B:Close"]), ("before-you-send-it", 6, ["c:a11y", "b:Add a description", "f:a=A sailing boat", "B:OK", "b:Use first row", "b:Change the font", "B:Close"]),
+           ("section-2-quiz-and-project", 6, [*cmp_("boat-rules-may", "boat-rules-june", "Ana"), "sel:18:00", *dec("reject", "reject"), *every("accept"), *open_("write a name here"), *RO, *opts("", "rope-and-oar-5"), *save("BOAT RULES")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

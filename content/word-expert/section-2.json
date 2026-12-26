@@ -1,0 +1,3230 @@
+{
+ "lessons": [
+  {
+   "id": "version-history",
+   "title": "Version History: Go Back Safely",
+   "summary": "Find the text that somebody deleted yesterday.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two rules are gone",
+     "html": "<p>Yesterday the house rules had three lines. Today there is one. Undo cannot help: another person closed the file. But the file is in OneDrive, and OneDrive keeps old versions.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Version history",
+       "say": "A list of older versions of one file, with the date and the name of the person."
+      },
+      {
+       "word": "Restore",
+       "say": "Makes an old version the newest one again."
+      }
+     ],
+     "image": {
+      "src": "word-expert/version-history-list.svg",
+      "alt": "A list of versions of one file with date and name. Open an old version, look at it, and restore it if you need it",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > Info > Version History",
+      "note": "You can also click the name of the file at the top. The file must be in OneDrive or SharePoint, with AutoSave on. On a Mac: <strong>File &gt; Browse Version History</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You open a version from Monday. What happens to your document of today?",
+     "options": [
+      "Nothing",
+      "It is deleted",
+      "It becomes the version of Monday",
+      "It is locked"
+     ],
+     "answer": 0,
+     "explain": "Looking is safe. Only Restore changes the document."
+    },
+    {
+     "type": "learn",
+     "title": "Go back one day",
+     "html": "<ol><li>Click <strong>Version History</strong>. You see three older versions.</li><li>Open <strong>Yesterday, 16:30</strong>. Read it. The other two rules are there!</li><li>Click <strong>Close</strong>. Your document is still the short one.</li><li>Open the version again and click <strong>Restore</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Keep the stairs clear."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "versions"
+      ],
+      "versions": [
+       {
+        "when": "Today, 9:05",
+        "by": "Tom",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear."
+        ]
+       },
+       {
+        "when": "Yesterday, 16:30",
+        "by": "Lena",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear.",
+         "No loud music after 22:00.",
+         "Bikes stay in the yard."
+        ]
+       },
+       {
+        "when": "Monday, 11:00",
+        "by": "Mina",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear.",
+         "No loud music after 23:00."
+        ]
+       }
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Version History",
+       "say": "Look at older versions"
+      },
+      {
+       "code": "Restore",
+       "say": "Make an old version the newest"
+      }
+     ],
+     "remember": [
+      "Look at an old version first. Restore it only if you want all of it back.",
+      "Version History needs a file in OneDrive or SharePoint."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You restore the version from yesterday. What happens to the version from this morning?",
+     "options": [
+      "It stays in the list",
+      "It is deleted",
+      "It is mixed into the text",
+      "It gets a password"
+     ],
+     "answer": 0,
+     "explain": "Restore adds a new version. So you can go back again."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The file must be in [[OneDrive]] or SharePoint.",
+      "Open a version to [[look]] at it.",
+      "Click [[Restore]] to get it back."
+     ],
+     "extra": [
+      "Print",
+      "Outlook"
+     ],
+     "explain": "A file that is only on your computer has no version history."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong version",
+     "html": "<p>Lena wants all three rules back, with quiet from <strong>22:00</strong>. Tom restored a version with 23:00. Look at the versions and restore the right one.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Keep the stairs clear.",
+       "No loud music after 23:00."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "versions"
+      ],
+      "jobs": {
+       "restored": "Monday, 11:00"
+      },
+      "versions": [
+       {
+        "when": "Today, 9:05",
+        "by": "Tom",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear."
+        ]
+       },
+       {
+        "when": "Yesterday, 16:30",
+        "by": "Lena",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear.",
+         "No loud music after 22:00.",
+         "Bikes stay in the yard."
+        ]
+       },
+       {
+        "when": "Monday, 11:00",
+        "by": "Mina",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear.",
+         "No loud music after 23:00."
+        ]
+       }
+      ]
+     },
+     "hint": "Which version has a rule about bikes?",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The right version is restored",
+       "fail": "Your page {got}. Look for 22:00 and the bikes.",
+       "k": "restored",
+       "is": "Yesterday, 16:30"
+      },
+      {
+       "type": "reads",
+       "label": "All three rules are back",
+       "fail": "Your document {got}. Click Undo until the text is right again.",
+       "has": [
+        "No loud music after 22:00.",
+        "Bikes stay in the yard."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Version History and open the versions one by one. Yesterday, 16:30 has all the rules.",
+      "Click Restore."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keep the stairs clear."
+       },
+       {
+        "t": "No loud music after 22:00."
+       },
+       {
+        "t": "Bikes stay in the yard."
+       }
+      ],
+      "jobs": {
+       "restored": "Yesterday, 16:30"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only one word",
+     "html": "<p>The document is fine. We only want to know what the first rule about music said. Do <strong>not</strong> restore anything.</p><ol><li>Open the version from <strong>Monday</strong> and find the time.</li><li>Close it. Type the time at the end of the last line, after a space.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Keep the stairs clear.",
+       "The first music rule said:"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "versions"
+      ],
+      "versions": [
+       {
+        "when": "Today, 9:05",
+        "by": "Tom",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear."
+        ]
+       },
+       {
+        "when": "Yesterday, 16:30",
+        "by": "Lena",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear.",
+         "No loud music after 22:00.",
+         "Bikes stay in the yard."
+        ]
+       },
+       {
+        "when": "Monday, 11:00",
+        "by": "Mina",
+        "paras": [
+         {
+          "t": "House rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the stairs clear.",
+         "No loud music after 23:00."
+        ]
+       }
+      ]
+     },
+     "hint": "Looking is enough. Then click Close.",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "The time is in the last line",
+       "fail": "Your document {got}. Look at the version from Monday.",
+       "has": [
+        "The first music rule said: 23:00"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "Nothing was restored",
+       "fail": "Your page {got}. Click Undo, or Reset the page.",
+       "k": "restored",
+       "is": null
+      }
+     ],
+     "solution": [
+      "Click Version History > Monday, 11:00. The rule says 23:00. Click Close.",
+      "Click at the end of the last line. Type a space and 23:00."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keep the stairs clear."
+       },
+       {
+        "t": "The first music rule said: 23:00"
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Word",
+     "html": "<p>You need a Microsoft account with OneDrive for this.</p><p><strong>Do you have Word?</strong> Then try this now. If not, read the steps and go on.</p><ol><li>Make a new document with three lines. Save it in OneDrive and wait a minute.</li><li>Delete a line. Wait until the title says <strong>Saved</strong>.</li><li>Click <strong>File &gt; Info &gt; Version History</strong>.</li><li>Click the older version in the list on the right.</li></ol><p><strong>You should see:</strong> your older text opens in a new window, with a bar that has the buttons Compare and Restore.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Word show above an old version?",
+     "options": [
+      "A bar with Compare and Restore",
+      "Nothing",
+      "A red page",
+      "The box Save As"
+     ],
+     "answer": 0,
+     "explain": "If you did not try it: these are the two buttons. Compare shows the differences to the newest version."
+    }
+   ]
+  },
+  {
+   "id": "compare-two-versions",
+   "title": "Compare Two Versions",
+   "summary": "Let Word find every difference between two files.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nobody turned tracking on",
+     "html": "<p>You sent a price list to a colleague. It came back with another name, and with changes. Which ones? Track Changes was off. Do not read both files with your finger on the screen. Word can do it.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Compare",
+       "say": "Finds the differences between two files and shows them as tracked changes in a third document."
+      },
+      {
+       "word": "Original document",
+       "say": "The older file. Word shows what was changed since then."
+      },
+      {
+       "word": "Revised document",
+       "say": "The newer file, with the changes."
+      }
+     ],
+     "image": {
+      "src": "word-expert/compare-idea.svg",
+      "alt": "The original document plus the revised document makes a third document with the differences as tracked changes",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Compare > Compare",
+      "note": "Word can also show the two old files beside the new one: <strong>Compare &gt; Show Source Documents &gt; Show Both</strong>. On a Mac: <strong>Review &gt; Compare &gt; Compare Documents</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Compare do to your two files?",
+     "options": [
+      "Nothing. It makes a third document",
+      "It mixes them",
+      "It deletes the older one",
+      "It locks them"
+     ],
+     "answer": 0,
+     "explain": "The result is a new document with tracked changes. Save it if you need it."
+    },
+    {
+     "type": "learn",
+     "title": "Compare the price lists",
+     "html": "<ol><li>Click <strong>Compare</strong> &gt; <strong>Compare...</strong></li><li>Original document: <strong>prices-may.docx</strong>. Revised document: <strong>prices-june.docx</strong>. Click <strong>OK</strong>.</li><li>Look at the page: what is crossed out, and what is new?</li><li>Click <strong>Next Change</strong> to go through the changes.</li></ol>",
+     "doc": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept"
+      ],
+      "docs": {
+       "prices-may.docx": {
+        "paras": [
+         {
+          "t": "Rent and services",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "A flat with one room costs £450 a month.",
+         "The rent day is the first of the month.",
+         "Pets are not allowed."
+        ],
+        "by": "Lena"
+       },
+       "prices-june.docx": {
+        "paras": [
+         {
+          "t": "Rent and services",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "A flat with one room costs £470 a month.",
+         "The rent day is the first of the month.",
+         "Parking costs £20 a month."
+        ],
+        "by": "Mina"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Compare",
+       "say": "Two files, one result"
+      },
+      {
+       "code": "Original",
+       "say": "The old file"
+      },
+      {
+       "code": "Revised",
+       "say": "The new file"
+      }
+     ],
+     "remember": [
+      "Choose the old file as the original and the new file as the revised document.",
+      "Compare does not change the two files."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You mix up the two files: the new one is the original. What do you see?",
+     "options": [
+      "The new words are crossed out",
+      "The same result",
+      "An empty page",
+      "A message from Word"
+     ],
+     "answer": 0,
+     "explain": "Then Word shows how to get from the new text back to the old one."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The older file is the [[original]] document.",
+      "The newer file is the [[revised]] document.",
+      "The differences are tracked [[changes]]."
+     ],
+     "extra": [
+      "comments",
+      "template"
+     ],
+     "explain": "You can accept or reject each one, as you know it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the rent goes down?",
+     "html": "<p>Tom compared the price lists of May and June. He says: “The rent went down from £470 to £450!” That is wrong. Compare the files again, the right way round.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent and services",
+        "m": [
+         [
+          17,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "A flat with one room costs £470£450 a month.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          4,
+          "ti:Mina"
+         ],
+         [
+          9,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The rent day is the first of the month."
+       },
+       {
+        "t": "Parking costs £20 a month.",
+        "m": [
+         [
+          26,
+          "td:Mina"
+         ]
+        ]
+       },
+       {
+        "t": "Pets are not allowed.",
+        "m": [
+         [
+          21,
+          "ti:Mina"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept"
+      ],
+      "docs": {
+       "prices-may.docx": {
+        "paras": [
+         {
+          "t": "Rent and services",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "A flat with one room costs £450 a month.",
+         "The rent day is the first of the month.",
+         "Pets are not allowed."
+        ],
+        "by": "Lena"
+       },
+       "prices-june.docx": {
+        "paras": [
+         {
+          "t": "Rent and services",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "A flat with one room costs £470 a month.",
+         "The rent day is the first of the month.",
+         "Parking costs £20 a month."
+        ],
+        "by": "Mina"
+       }
+      },
+      "styles": {},
+      "jobs": {
+       "cmp": {
+        "kind": "compare",
+        "o": "prices-june.docx",
+        "r": "prices-may.docx"
+       }
+      }
+     },
+     "hint": "May is older than June.",
+     "checks": [
+      {
+       "type": "compared",
+       "label": "The files are compared the right way round",
+       "fail": "Your document {got}. Click Compare > Compare. The May file is the original.",
+       "kind": "compare",
+       "o": "prices-may.docx",
+       "r": "prices-june.docx"
+      },
+      {
+       "type": "change",
+       "label": "£470 is the new price",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "£470",
+       "by": "Mina"
+      }
+     ],
+     "solution": [
+      "Click Compare > Compare. Original document: prices-may.docx. Revised document: prices-june.docx. Label changes with: Mina. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent and services",
+        "m": [
+         [
+          17,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "A flat with one room costs £450£470 a month.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          4,
+          "ti:Mina"
+         ],
+         [
+          9,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The rent day is the first of the month."
+       },
+       {
+        "t": "Pets are not allowed.",
+        "m": [
+         [
+          21,
+          "td:Mina"
+         ]
+        ]
+       },
+       {
+        "t": "Parking costs £20 a month.",
+        "m": [
+         [
+          26,
+          "ti:Mina"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cmp": {
+        "kind": "compare",
+        "o": "prices-may.docx",
+        "r": "prices-june.docx"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: old keys, new keys",
+     "html": "<ol><li>Compare <strong>keys-old.docx</strong> with <strong>keys-new.docx</strong>. Label the changes with <strong>Ana</strong>.</li><li>We agree with three keys. <strong>Accept</strong> both parts of this change.</li><li>The other change is not needed. <strong>Reject</strong> all its parts.</li><li>Save the result as <strong>KEY RULES</strong> in <strong>Shared</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Compare Result 1"
+      },
+      "docs": {
+       "keys-old.docx": {
+        "paras": [
+         {
+          "t": "Key rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Every flat gets two keys.",
+         "A new key costs £15.",
+         "Bring all keys back when you move out."
+        ],
+        "by": "Tom"
+       },
+       "keys-new.docx": {
+        "paras": [
+         {
+          "t": "Key rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Every flat gets three keys.",
+         "A new key costs £15.",
+         "Bring all keys back when you leave the flat."
+        ],
+        "by": "Ana"
+       }
+      }
+     },
+     "hint": "A changed word has two parts: one deleted, one added.",
+     "checks": [
+      {
+       "type": "compared",
+       "label": "keys-old is the original",
+       "fail": "Your document {got}. Click Compare > Compare.",
+       "kind": "compare",
+       "o": "keys-old.docx",
+       "r": "keys-new.docx"
+      },
+      {
+       "type": "reads",
+       "label": "Every flat gets three keys",
+       "fail": "Your document {got}. Accept both parts of this change.",
+       "has": [
+        "Every flat gets three keys."
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The last rule has its old words",
+       "fail": "Your document {got}. Reject the parts of this change.",
+       "has": [
+        "Bring all keys back when you move out."
+       ]
+      },
+      {
+       "type": "clean",
+       "label": "There are no marks left",
+       "fail": "Your document {got}. Look for the next change.",
+       "changes": true
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as KEY RULES.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type KEY RULES exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "KEY RULES",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Compare > Compare. Original document: keys-old.docx. Revised document: keys-new.docx. Label changes with: Ana. Click OK.",
+      "Accept two (deleted) and three (added).",
+      "Reject the other changes: the last rule has its old words again.",
+      "Click Save As. File name: KEY RULES. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Key rules",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Every flat gets three keys."
+       },
+       {
+        "t": "A new key costs £15."
+       },
+       {
+        "t": "Bring all keys back when you move out."
+       }
+      ],
+      "saved": {
+       "name": "KEY RULES",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "cmp": {
+        "kind": "compare",
+        "o": "keys-old.docx",
+        "r": "keys-new.docx"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "combine-changes-from-two-people",
+   "title": "Combine Changes from Two People",
+   "summary": "Two people worked on two copies. Make one document again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two copies came back",
+     "html": "<p>You sent the house rules to Theo and to Ana. Each of them turned Track Changes on and worked on an own copy. Now you have two files with different changes. <strong>Combine</strong> puts them together, and every change keeps its name.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Combine",
+       "say": "Puts the changes of several people into one document. You combine two files at a time."
+      }
+     ],
+     "image": {
+      "src": "word-expert/combine-two-people.svg",
+      "alt": "Two people have changed two copies of one document. Combine puts the changes of both into one document, each with a name",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Compare > Combine",
+      "note": "If the format is different in the two files, Word asks which format you want to keep."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you use Combine and not Compare?",
+     "options": [
+      "Several people have changed copies of one document",
+      "You have one file and no changes",
+      "You need a password",
+      "You want to print"
+     ],
+     "answer": 0,
+     "explain": "Compare is for two versions. Combine is for changes from several people."
+    },
+    {
+     "type": "learn",
+     "title": "Make one document",
+     "html": "<ol><li>Click <strong>Compare</strong> &gt; <strong>Combine...</strong></li><li>Choose <strong>rules-theo.docx</strong> and <strong>rules-ana.docx</strong>. Click <strong>OK</strong>.</li><li>Click <strong>Next Change</strong>. The message tells you who made each change.</li><li>Accept or reject them.</li></ol>",
+     "doc": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept"
+      ],
+      "docs": {
+       "rules-theo.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs and the hall clear.",
+          "m": [
+           [
+            15,
+            ""
+           ],
+           [
+            13,
+            "ti:Theo"
+           ],
+           [
+            7,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "Put the bins out on MondayTuesday.",
+          "m": [
+           [
+            20,
+            ""
+           ],
+           [
+            6,
+            "td:Theo"
+           ],
+           [
+            7,
+            "ti:Theo"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "The laundry room closes at 21:00."
+         }
+        ],
+        "by": "Theo"
+       },
+       "rules-ana.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs clear."
+         },
+         {
+          "t": "Put the bins out on Monday."
+         },
+         {
+          "t": "The laundry room closes at 21:0022:00.",
+          "m": [
+           [
+            27,
+            ""
+           ],
+           [
+            5,
+            "td:Ana"
+           ],
+           [
+            5,
+            "ti:Ana"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         }
+        ],
+        "by": "Ana"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Combine",
+       "say": "The changes of two files in one"
+      }
+     ],
+     "remember": [
+      "Combine keeps the name beside each change.",
+      "For three people, combine two files, then combine the result with the third."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Theo and Ana both changed the same word in different ways. What do you see after Combine?",
+     "options": [
+      "Both changes, with two names",
+      "Only the change of Theo",
+      "Only the change of Ana",
+      "The old word only"
+     ],
+     "answer": 0,
+     "explain": "Word does not decide for you. You accept one and reject the other."
+    },
+    {
+     "type": "fill",
+     "ask": "Compare or Combine?",
+     "code": [
+      "The old and the new price list: [[Compare]]",
+      "Two copies with tracked changes: [[Combine]]",
+      "A third copy comes later: [[Combine]] again"
+     ],
+     "extra": [
+      "Restore",
+      "Insert"
+     ],
+     "explain": "Each time you take two files."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Mina is missing",
+     "html": "<p>Theo, Ana and Mina sent their copies. Lena combined only two of them. The work of <strong>Theo</strong> is not needed: he said so. Combine the copies of <strong>Ana</strong> and <strong>Mina</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keep the stairs and the hall clear.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          13,
+          "ti:Theo"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Put the bins out on MondayTuesday.",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          6,
+          "td:Theo"
+         ],
+         [
+          7,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The laundry room closes at 21:0022:00.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          5,
+          "td:Ana"
+         ],
+         [
+          5,
+          "ti:Ana"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept"
+      ],
+      "docs": {
+       "rules-theo.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs and the hall clear.",
+          "m": [
+           [
+            15,
+            ""
+           ],
+           [
+            13,
+            "ti:Theo"
+           ],
+           [
+            7,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "Put the bins out on MondayTuesday.",
+          "m": [
+           [
+            20,
+            ""
+           ],
+           [
+            6,
+            "td:Theo"
+           ],
+           [
+            7,
+            "ti:Theo"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "The laundry room closes at 21:00."
+         }
+        ],
+        "by": "Theo"
+       },
+       "rules-ana.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs clear."
+         },
+         {
+          "t": "Put the bins out on Monday."
+         },
+         {
+          "t": "The laundry room closes at 21:0022:00.",
+          "m": [
+           [
+            27,
+            ""
+           ],
+           [
+            5,
+            "td:Ana"
+           ],
+           [
+            5,
+            "ti:Ana"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         }
+        ],
+        "by": "Ana"
+       },
+       "rules-mina.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs clear at all times.",
+          "m": [
+           [
+            21,
+            ""
+           ],
+           [
+            13,
+            "ti:Mina"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "Put the bins out on Monday."
+         },
+         {
+          "t": "The laundry room closes at 21:00."
+         }
+        ],
+        "by": "Mina"
+       }
+      },
+      "styles": {},
+      "jobs": {
+       "cmp": {
+        "kind": "combine",
+        "o": "rules-theo.docx",
+        "r": "rules-ana.docx"
+       }
+      }
+     },
+     "hint": "Click Compare > Combine and look at the names of the files.",
+     "checks": [
+      {
+       "type": "compared",
+       "label": "The copies of Ana and Mina are combined",
+       "fail": "Your document {got}. Choose rules-ana.docx and rules-mina.docx.",
+       "kind": "combine",
+       "o": "rules-ana.docx",
+       "r": "rules-mina.docx"
+      },
+      {
+       "type": "change",
+       "label": "The change of Ana is there",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "22:00",
+       "by": "Ana"
+      },
+      {
+       "type": "change",
+       "label": "The change of Mina is there",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "at all times",
+       "by": "Mina"
+      }
+     ],
+     "solution": [
+      "Click Compare > Combine. Choose rules-ana.docx and rules-mina.docx. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keep the stairs clear at all times.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          13,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Put the bins out on Monday."
+       },
+       {
+        "t": "The laundry room closes at 21:0022:00.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          5,
+          "td:Ana"
+         ],
+         [
+          5,
+          "ti:Ana"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cmp": {
+        "kind": "combine",
+        "o": "rules-ana.docx",
+        "r": "rules-mina.docx"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two people, two decisions",
+     "html": "<ol><li>Combine <strong>rules-theo.docx</strong> and <strong>rules-ana.docx</strong>.</li><li>Accept all the changes of <strong>Ana</strong>: the laundry room closes at 22:00.</li><li>Accept <strong>and the hall</strong>, but reject <strong>Tuesday</strong>: the bins go out on Monday.</li><li>Save as <strong>HOUSE RULES</strong> in <strong>Shared</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Combine Result 1"
+      },
+      "docs": {
+       "rules-theo.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs and the hall clear.",
+          "m": [
+           [
+            15,
+            ""
+           ],
+           [
+            13,
+            "ti:Theo"
+           ],
+           [
+            7,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "Put the bins out on MondayTuesday.",
+          "m": [
+           [
+            20,
+            ""
+           ],
+           [
+            6,
+            "td:Theo"
+           ],
+           [
+            7,
+            "ti:Theo"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "The laundry room closes at 21:00."
+         }
+        ],
+        "by": "Theo"
+       },
+       "rules-ana.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs clear."
+         },
+         {
+          "t": "Put the bins out on Monday."
+         },
+         {
+          "t": "The laundry room closes at 21:0022:00.",
+          "m": [
+           [
+            27,
+            ""
+           ],
+           [
+            5,
+            "td:Ana"
+           ],
+           [
+            5,
+            "ti:Ana"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         }
+        ],
+        "by": "Ana"
+       },
+       "rules-mina.docx": {
+        "paras": [
+         {
+          "t": "House rules",
+          "m": [
+           [
+            11,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "Keep the stairs clear at all times.",
+          "m": [
+           [
+            21,
+            ""
+           ],
+           [
+            13,
+            "ti:Mina"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         },
+         {
+          "t": "Put the bins out on Monday."
+         },
+         {
+          "t": "The laundry room closes at 21:00."
+         }
+        ],
+        "by": "Mina"
+       }
+      }
+     },
+     "hint": "Decide about each change. Do not use Accept All.",
+     "checks": [
+      {
+       "type": "compared",
+       "label": "The two copies are combined",
+       "fail": "Your document {got}. Click Compare > Combine.",
+       "kind": "combine",
+       "o": "rules-theo.docx",
+       "r": "rules-ana.docx"
+      },
+      {
+       "type": "reads",
+       "label": "Two changes are in the text",
+       "fail": "Your document {got}. Accept and the hall, 21:00 and 22:00.",
+       "has": [
+        "Keep the stairs and the hall clear.",
+        "The laundry room closes at 22:00."
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The bins go out on Monday",
+       "fail": "Your document {got}. Reject both parts of this change.",
+       "has": [
+        "Put the bins out on Monday."
+       ]
+      },
+      {
+       "type": "clean",
+       "label": "There are no marks left",
+       "fail": "Your document {got}. Look for the next change.",
+       "changes": true
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as HOUSE RULES.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type HOUSE RULES exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "HOUSE RULES",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Compare > Combine. Choose rules-theo.docx and rules-ana.docx. Click OK.",
+      "Reject both parts of the change of the bins: Monday and Tuesday.",
+      "Accept the others: and the hall, 21:00 and 22:00.",
+      "Click Save As. File name: HOUSE RULES. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keep the stairs and the hall clear."
+       },
+       {
+        "t": "Put the bins out on Monday."
+       },
+       {
+        "t": "The laundry room closes at 22:00."
+       }
+      ],
+      "saved": {
+       "name": "HOUSE RULES",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "cmp": {
+        "kind": "combine",
+        "o": "rules-theo.docx",
+        "r": "rules-ana.docx"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "text-from-another-document",
+   "title": "Text That Comes from Another Document",
+   "summary": "Insert the text of a file, with or without a link.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same address in forty documents",
+     "html": "<p>Our phone number is in the letters, in the agreements and in the handbook. If it changes, somebody must find all the places. Keep the text in one small file, and link it. Then you change it once.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Insert as Text",
+       "say": "Puts the text of a file into your document and keeps a link to that file."
+      },
+      {
+       "word": "Update Link",
+       "say": "Gets the newest text from the linked file."
+      }
+     ],
+     "image": {
+      "src": "word-expert/linked-text.svg",
+      "alt": "One source file with the rent rules is linked to three documents. Change the source once and update the links",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Insert > Text > Object (the small arrow) > Text from File > Insert (the small arrow) > Insert as Text",
+      "win": "F9",
+      "mac": "Fn + F9",
+      "note": "F9 updates the link where your cursor is. Word keeps the full path of the source file, so do not move it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You insert a file with the button Insert, not Insert as Text. Then the file changes. What happens to your document?",
+     "options": [
+      "Nothing: the text is a copy",
+      "It changes too",
+      "It shows an error",
+      "It closes"
+     ],
+     "answer": 0,
+     "explain": "Without a link, the text is a normal copy."
+    },
+    {
+     "type": "learn",
+     "title": "Link a file",
+     "html": "<ol><li>Click at the end of the line <strong>Here are our rules ...</strong></li><li>Click <strong>Object: Text from File</strong>. Button: <strong>Insert as Text (link)</strong>. Click <strong>OK</strong>.</li><li>Click <strong>Open the source file</strong>. Change <strong>first</strong> to <strong>second</strong> and click <strong>Save and close</strong>.</li><li>Look at your letter. Is it new? Now click <strong>Update Link</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Welcome letter",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Here are our rules about the rent.",
+       "Best wishes, Lena"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "textfile"
+      ],
+      "src": {
+       "rent-rules.docx": [
+        "The rent day is the first of the month.",
+        "Please pay by bank transfer."
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "Text from File",
+       "say": "Insert the text of another document"
+      },
+      {
+       "code": "Insert as Text",
+       "say": "Insert it with a link"
+      },
+      {
+       "code": "F9",
+       "say": "Update the link"
+      }
+     ],
+     "remember": [
+      "Link text that is the same in many documents.",
+      "Change the source file, then update the link in each document."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change some words inside the linked text in your letter. Then you update the link. What happens to your words?",
+     "options": [
+      "They are gone",
+      "They stay",
+      "They go into the source file",
+      "They are bold"
+     ],
+     "answer": 0,
+     "explain": "The link brings the text of the file again. Make changes only in the source."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Text from File is in the menu [[Object]].",
+      "Insert as Text keeps a [[link]].",
+      "The key [[F9]] updates it."
+     ],
+     "extra": [
+      "F1",
+      "copy"
+     ],
+     "explain": "The text has a gray background when you click it in Word."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the old rent day",
+     "html": "<p>The file rent-rules.docx says <strong>fifth</strong> since yesterday. But the agreement still says first! The text is linked. What did somebody forget?</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Flat agreement",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The tenant pays the rent on time.",
+       {
+        "t": "The rent day is the first of the month.",
+        "f": "lt:1"
+       },
+       {
+        "t": "Please pay by bank transfer.",
+        "f": "lt:1"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "textfile"
+      ],
+      "src": {
+       "rent-rules.docx": [
+        "The rent day is the first of the month.",
+        "Please pay by bank transfer."
+       ]
+      },
+      "jobs": {
+       "links": {
+        "1": "rent-rules.docx"
+       },
+       "files": {
+        "rent-rules.docx": [
+         "The rent day is the fifth of the month.",
+         "Please pay by bank transfer."
+        ]
+       }
+      }
+     },
+     "hint": "Do not type the new word. Which button gets the newest text?",
+     "checks": [
+      {
+       "type": "linked_text",
+       "label": "The linked text is up to date",
+       "fail": "Your document {got}. Click Update Link.",
+       "file": "rent-rules.docx",
+       "link": true,
+       "lines": [
+        "The rent day is the first of the month.",
+        "Please pay by bank transfer."
+       ],
+       "changed": "fifth"
+      }
+     ],
+     "solution": [
+      "Click Update Link. The page says fifth now."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Flat agreement",
+        "m": [
+         [
+          14,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The tenant pays the rent on time."
+       },
+       {
+        "t": "The rent day is the fifth of the month.",
+        "f": "lt:1"
+       },
+       {
+        "t": "Please pay by bank transfer.",
+        "f": "lt:1"
+       }
+      ],
+      "jobs": {
+       "links": {
+        "1": "rent-rules.docx"
+       },
+       "files": {
+        "rent-rules.docx": [
+         "The rent day is the fifth of the month.",
+         "Please pay by bank transfer."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one address for all",
+     "html": "<ol><li>Under the line <strong>Do you have a question?</strong>, insert the file <strong>contact.docx</strong> with a link.</li><li>Open the source file. The new phone number is <strong>555 0177</strong>. Save and close.</li><li>Update the link.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Do you have a question?",
+       "See you soon!"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "textfile"
+      ],
+      "src": {
+       "contact.docx": [
+        "Office: 14 Harbor Lane",
+        "Phone: 555 0134"
+       ]
+      }
+     },
+     "hint": "Click at the end of the line first.",
+     "checks": [
+      {
+       "type": "linked_text",
+       "label": "contact.docx is linked and up to date",
+       "fail": "Your document {got}. Insert it with Insert as Text (link), then use Update Link.",
+       "file": "contact.docx",
+       "link": true,
+       "lines": [
+        "Office: 14 Harbor Lane",
+        "Phone: 555 0134"
+       ],
+       "changed": "555 0177"
+      },
+      {
+       "type": "reads",
+       "label": "The address is in the right place",
+       "fail": "Your document {got}. It belongs under the question.",
+       "has": [
+        "Do you have a question?\nOffice: 14 Harbor Lane\nPhone: 555 0177\nSee you soon!"
+       ]
+      }
+     ],
+     "solution": [
+      "Click at the end of Do you have a question? Click Object: Text from File, choose contact.docx and Insert as Text (link). Click OK.",
+      "Click Open the source file > contact.docx. Change the number to 555 0177. Click Save and close.",
+      "Click Update Link."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Do you have a question?"
+       },
+       {
+        "t": "Office: 14 Harbor Lane",
+        "f": "lt:1"
+       },
+       {
+        "t": "Phone: 555 0177",
+        "f": "lt:1"
+       },
+       {
+        "t": "See you soon!"
+       }
+      ],
+      "jobs": {
+       "links": {
+        "1": "contact.docx"
+       },
+       "files": {
+        "contact.docx": [
+         "Office: 14 Harbor Lane",
+         "Phone: 555 0177"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "protect-all-but-one-part",
+   "title": "Protect All but One Part: Exceptions",
+   "summary": "Lock a document, but leave one part open for everybody.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One line is for you, the rest is not",
+     "html": "<p>Tom puts up repair notices. The text is always the same. Only the date changes. If he changes anything else, it is a mistake. So we lock the notice, and make one exception.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Exception",
+       "say": "A part that people can change in a document that is protected as read-only."
+      }
+     ],
+     "image": {
+      "src": "word-expert/exceptions-in-a-read-only-document.svg",
+      "alt": "A read-only page with a padlock. One line has brackets and a yellow background: everybody can change this part",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Protect > Restrict Editing",
+      "note": "Under <strong>Editing restrictions</strong>, choose <strong>No changes (Read only)</strong>. Select a part and tick <strong>Everyone</strong> under <strong>Exceptions (optional)</strong>. Then click <strong>Yes, Start Enforcing Protection</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind of protection can have exceptions?",
+     "options": [
+      "No changes (Read only)",
+      "Tracked changes",
+      "Filling in forms",
+      "Encrypt with Password"
+     ],
+     "answer": 0,
+     "explain": "It works with read-only, and with Comments too. In a form, the controls are open anyway."
+    },
+    {
+     "type": "learn",
+     "title": "One open part",
+     "html": "<ol><li>Select <strong>write the date here</strong>. Click <strong>Everyone</strong>. You see small brackets.</li><li>Click <strong>Restrict Editing</strong>, choose <strong>No changes (Read only)</strong> and click <strong>Yes, Start Enforcing Protection</strong>.</li><li>Try to change the title. What does Word say?</li><li>Now change the date.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Repair notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We repair the lift in house A.",
+       "Date of the repair: write the date here",
+       "Please use the stairs. Thank you!"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect",
+       "except"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Everyone",
+       "say": "All people may change this part"
+      },
+      {
+       "code": "[ ]",
+       "say": "The brackets around an exception"
+      },
+      {
+       "code": "Stop Protection",
+       "say": "Unlock the document"
+      }
+     ],
+     "remember": [
+      "Choose the exceptions first. Then start the protection.",
+      "Everything without an exception is read-only."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You start the protection and forget the exception. What can Tom do?",
+     "options": [
+      "Only read the notice",
+      "Change the date",
+      "Change everything",
+      "Delete the file only"
+     ],
+     "answer": 0,
+     "explain": "Stop the protection, add the exception and start again."
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in order.",
+     "code": [
+      "1. [[Select]] the part.",
+      "2. Tick [[Everyone]].",
+      "3. Start the [[protection]]."
+     ],
+     "extra": [
+      "Print",
+      "Nobody"
+     ],
+     "explain": "You can choose more than one part."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong part is open",
+     "html": "<p>The notice is locked. But Tom can change the last line, and not the date!</p><ol><li>Stop the protection. It has no password.</li><li>Take the exception away from the last line.</li><li>Make an exception for <strong>write the date here</strong>, and only for this.</li><li>Start the protection again (read-only, no password).</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Repair notice",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "We repair the lift in house A."
+       },
+       {
+        "t": "Date of the repair: write the date here"
+       },
+       {
+        "t": "Please use the stairs. Thank you!",
+        "m": [
+         [
+          33,
+          "ev"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect",
+       "except"
+      ],
+      "jobs": {
+       "prot": {
+        "k": "read",
+        "pw": ""
+       }
+      }
+     },
+     "hint": "Select the last line and click Everyone again to take the exception away.",
+     "checks": [
+      {
+       "type": "exceptions",
+       "label": "Only the date is open",
+       "fail": "Your document {got}. Select a part and click Everyone.",
+       "is": [
+        "write the date here"
+       ]
+      },
+      {
+       "type": "protection",
+       "label": "The notice is protected as read-only",
+       "fail": "Your document {got}. Use Restrict Editing.",
+       "is": "read",
+       "password": ""
+      }
+     ],
+     "solution": [
+      "Click Stop Protection.",
+      "Select the last line and click Everyone. The brackets are gone.",
+      "Select write the date here and click Everyone.",
+      "Click Restrict Editing > No changes (Read only) > Yes, Start Enforcing Protection."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Repair notice",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "We repair the lift in house A."
+       },
+       {
+        "t": "Date of the repair: write the date here",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          19,
+          "ev"
+         ]
+        ]
+       },
+       {
+        "t": "Please use the stairs. Thank you!"
+       }
+      ],
+      "jobs": {
+       "prot": {
+        "k": "read",
+        "pw": ""
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a list for the laundry room",
+     "html": "<ol><li>Make two exceptions: <strong>write here</strong> after Name, and <strong>write here</strong> after Flat.</li><li>Protect the document as read-only. Leave the password empty.</li><li>Now test it: write <strong>Haddad</strong> as the name and <strong>12</strong> as the flat.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Laundry list",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Every flat can use the machine for two hours.",
+       "Name: write here",
+       "Flat: write here",
+       "Please clean the machine after you use it."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect",
+       "except"
+      ]
+     },
+     "hint": "Select the words write here again when you type the name.",
+     "checks": [
+      {
+       "type": "protection",
+       "label": "The list is protected as read-only",
+       "fail": "Your document {got}. Use Restrict Editing.",
+       "is": "read",
+       "password": ""
+      },
+      {
+       "type": "reads",
+       "label": "The name and the flat are filled in",
+       "fail": "Your document {got}. Select write here and type the answer.",
+       "has": [
+        "Name: Haddad",
+        "Flat: 12"
+       ]
+      },
+      {
+       "type": "exceptions",
+       "label": "Only these two parts are open",
+       "fail": "Your document {got}. Stop the protection and look at the brackets.",
+       "is": [
+        "Haddad",
+        "12"
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The other text did not change",
+       "fail": "Your document {got}. Click Undo until the text is right again.",
+       "has": [
+        "Every flat can use the machine for two hours.",
+        "Please clean the machine after you use it."
+       ]
+      }
+     ],
+     "solution": [
+      "Select write here after Name and click Everyone. Do the same after Flat.",
+      "Click Restrict Editing > No changes (Read only) > Yes, Start Enforcing Protection.",
+      "Select write here after Name and type Haddad. Select write here after Flat and type 12."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Laundry list",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Every flat can use the machine for two hours."
+       },
+       {
+        "t": "Name: Haddad",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          6,
+          "ev"
+         ]
+        ]
+       },
+       {
+        "t": "Flat: 12",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          2,
+          "ev"
+         ]
+        ]
+       },
+       {
+        "t": "Please clean the machine after you use it."
+       }
+      ],
+      "jobs": {
+       "prot": {
+        "k": "read",
+        "pw": ""
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "passwords-to-open-and-to-change",
+   "title": "Passwords: to Open and to Change",
+   "summary": "Keep a file secret, or let people read it but not change it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two different locks",
+     "html": "<p>A list with bank details must stay secret. A price list may be read by everybody, but only the office can change it. Word has a password for each of them.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Encrypt",
+       "say": "Changes a file into a secret code. Only a person with the password can read it."
+      },
+      {
+       "word": "Password to modify",
+       "say": "A password that you need to save changes. Everybody can still read the file."
+      }
+     ],
+     "image": {
+      "src": "word-expert/two-passwords.svg",
+      "alt": "A password to open means nobody can read the file without it. A password to modify means everybody can read it, but only some can save changes",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > Info > Protect Document > Encrypt with Password",
+      "note": "The password to modify: <strong>File &gt; Save As &gt; Tools &gt; General Options</strong>. On a Mac, both are in <strong>Review &gt; Protect &gt; Protect Document</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which password keeps the text secret?",
+     "options": [
+      "The password to open",
+      "The password to modify",
+      "Both of them",
+      "The password of Restrict Editing"
+     ],
+     "answer": 0,
+     "explain": "Only the password to open encrypts the file."
+    },
+    {
+     "type": "learn",
+     "title": "Lock the list",
+     "html": "<ol><li>Click <strong>Protect Document</strong> &gt; <strong>Encrypt with Password</strong>. Type <strong>harbor-lamp-42</strong> two times. (This is a practice password.)</li><li>Click <strong>Close and open again</strong>. Type a wrong password first. Then type the right one.</li></ol><p>On this page we show the steps. Your file is not really encrypted.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Bank details",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The bank details of our tenants are in this list."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "encrypt"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Encrypt with Password",
+       "say": "Nobody can read it without the password"
+      },
+      {
+       "code": "Password to modify",
+       "say": "Reading is free, saving is not"
+      }
+     ],
+     "remember": [
+      "A password to open keeps a file secret. A password to modify does not.",
+      "Word cannot find a lost password."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You forget the password to open. Who can help you?",
+     "options": [
+      "Nobody. Word cannot find it",
+      "Microsoft sends it to you",
+      "Restrict Editing shows it",
+      "The Document Inspector"
+     ],
+     "answer": 0,
+     "explain": "Write it down in a safe place, such as a password manager."
+    },
+    {
+     "type": "fill",
+     "ask": "Which password?",
+     "code": [
+      "Only two people may read it: password to [[open]]",
+      "Everybody may read it: password to [[modify]]",
+      "A strong password is [[long]]."
+     ],
+     "extra": [
+      "print",
+      "short"
+     ],
+     "explain": "Three or four words that do not belong together make a good password."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a secret that everybody can read",
+     "html": "<p>Tom put a password on the salary list. But Ana could read all of it! He used the wrong kind.</p><ol><li>Take the password to modify away.</li><li>Encrypt the document with the password <strong>river-stone-88</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Salary list",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Lena, Tom and Mina"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "encrypt"
+      ],
+      "jobs": {
+       "enc": {
+        "open": "",
+        "mod": "gull-9-lamp"
+       }
+      }
+     },
+     "hint": "General Options has both passwords. Leave Password to modify empty.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "You need a password to open the list",
+       "fail": "Your page {got}. Use Encrypt with Password.",
+       "k": "enc.open",
+       "is": "river-stone-88"
+      },
+      {
+       "type": "state",
+       "label": "There is no password to modify any more",
+       "fail": "Your page {got}. Empty this box in General Options.",
+       "k": "enc.mod",
+       "is": ""
+      }
+     ],
+     "solution": [
+      "Click Protect Document > Save As > Tools > General Options. Password to open: river-stone-88. Leave Password to modify empty. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Salary list",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Lena, Tom and Mina"
+      ],
+      "jobs": {
+       "enc": {
+        "open": "river-stone-88",
+        "mod": ""
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: read, but do not change",
+     "html": "<ol><li>Everybody may read the text. Only people with the password <strong>copper-kite-31</strong> may save changes.</li><li>Close the document, open it again and use this password.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Moving in",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "All tenants read this. Only the office changes it."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "encrypt"
+      ]
+     },
+     "hint": "Reading must be free, so Password to open stays empty.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The password to modify is right",
+       "fail": "Your page {got}. Use General Options.",
+       "k": "enc.mod",
+       "is": "copper-kite-31"
+      },
+      {
+       "type": "state",
+       "label": "Everybody can open the document",
+       "fail": "Your page {got}. Leave Password to open empty.",
+       "k": "enc.open",
+       "is": ""
+      },
+      {
+       "type": "state",
+       "label": "You opened the document again",
+       "fail": "Your page {got}. Click Close and open again.",
+       "k": "reopened",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Click Protect Document > Save As > Tools > General Options. Password to modify: copper-kite-31. Click OK.",
+      "Click Close and open again. Type copper-kite-31 and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Moving in",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "All tenants read this. Only the office changes it."
+      ],
+      "jobs": {
+       "enc": {
+        "open": "",
+        "mod": "copper-kite-31"
+       },
+       "reopened": true
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Word",
+     "html": "<p><strong>Do you have Word?</strong> Then try this now. If not, read the steps and go on.</p><ol><li>Make a new document with one line. Do not use an important file.</li><li>Click <strong>File &gt; Info &gt; Protect Document &gt; Encrypt with Password</strong>. Type <strong>harbor-lamp-42</strong> two times.</li><li>Save the document, close it and open it again.</li></ol><p><strong>You should see:</strong> a small box with the text “Enter password to open file”. Without the password, you do not see any text.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the page File > Info say about this document?",
+     "options": [
+      "A password is required to open this document",
+      "This document is a template",
+      "This document is empty",
+      "This document has a macro"
+     ],
+     "answer": 0,
+     "explain": "The line is beside Protect Document, with a yellow background."
+    }
+   ]
+  },
+  {
+   "id": "before-you-send-it",
+   "title": "Before You Send It: Inspect Document and Accessibility Checker *",
+   "summary": "Find secrets, and find what some people cannot read.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The file leaves the office",
+     "html": "<p><strong>Beyond the exam.</strong> The MO-111 exam does not ask for this, but it helps you at work.</p><p>A notice goes to 60 families. There is an old comment in it, and the name of the writer. One picture has no description, so a blind neighbor does not know what it shows. Two checks find all of this in a minute.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Document Inspector",
+       "say": "Finds things that you do not see at once, such as comments, names and hidden text."
+      },
+      {
+       "word": "Accessibility Checker",
+       "say": "Finds parts that some people cannot read, such as a picture without alt text."
+      }
+     ],
+     "image": {
+      "src": "word-expert/before-you-send-it.svg",
+      "alt": "Two checks before a file leaves the office: Inspect Document finds secrets, Check Accessibility finds problems for some readers",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > Info > Check for Issues > Inspect Document",
+      "note": "The other check: <strong>Review &gt; Check Accessibility</strong>. A Mac has no Inspect Document; there you use <strong>Tools &gt; Protect Document &gt; Remove personal information</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Who needs alt text for a picture?",
+     "options": [
+      "People who use a screen reader",
+      "Only the printer",
+      "The Document Inspector",
+      "People with a big screen"
+     ],
+     "answer": 0,
+     "explain": "The screen reader reads the alt text aloud."
+    },
+    {
+     "type": "learn",
+     "title": "Check the notice",
+     "html": "<ol><li>Click <strong>Inspect Document</strong>. What did it find? Remove the comment and the name of the author.</li><li>Click <strong>Check Accessibility</strong>. Add a description to the picture: <strong>A lighthouse on a rock</strong>.</li><li>Run both checks again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "New notice board",
+        "m": [
+         [
+          16,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "￼The board hangs in the hall.",
+        "m": [
+         [
+          1,
+          "p:lighthouse;2.2;2.8;left;0,0,0,0;"
+         ],
+         [
+          28,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please ask before you put up a paper.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          3,
+          "cm:1"
+         ],
+         [
+          27,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "inspect",
+       "a11y",
+       "comments",
+       "alt"
+      ],
+      "jobs": {
+       "props": {
+        "Author": "Tom Berg"
+       },
+       "cm": {
+        "1": {
+         "by": "Mina",
+         "t": "Ask who? Tom?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Inspect Document",
+       "say": "Comments, names, hidden text"
+      },
+      {
+       "code": "Check Accessibility",
+       "say": "Alt text, header rows, colors"
+      },
+      {
+       "code": "Remove All",
+       "say": "Take it out of the file"
+      }
+     ],
+     "remember": [
+      "Inspect a copy of the file, not the only one you have.",
+      "Give every picture alt text and every table a header row."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You inspect the only copy of your file and remove all comments. Tomorrow you need them. Can you get them back?",
+     "options": [
+      "Not for sure",
+      "Yes, always",
+      "Yes, with F9",
+      "Yes, from the printer"
+     ],
+     "answer": 0,
+     "explain": "After you close the file, they are gone. Keep a copy."
+    },
+    {
+     "type": "fill",
+     "ask": "Which check finds it?",
+     "code": [
+      "An old comment: [[Inspect]]",
+      "A picture without alt text: [[Accessibility]]",
+      "Hidden text: [[Inspect]]"
+     ],
+     "extra": [
+      "Compare",
+      "Spelling"
+     ],
+     "explain": "Use both before a file goes to many people."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a very bad letter",
+     "html": "<p>This letter goes to all tenants. It looks fine. But somebody hid a sentence, and there is a comment. Click ¶ to see hidden text.</p><ol><li>Remove the <strong>comment</strong>, the <strong>author</strong> and the <strong>hidden text</strong>. Keep the rest.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "For our tenants",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The rent goes up by £20 in June.",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          3,
+          "cm:1"
+         ],
+         [
+          9,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "They will not like this. Do not tell them before May!",
+        "m": [
+         [
+          53,
+          "hid"
+         ]
+        ]
+       },
+       {
+        "t": "Please pay on the first of the month."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "inspect"
+      ],
+      "jobs": {
+       "props": {
+        "Author": "Lena"
+       },
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Could be more.",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "hint": "Inspect Document can remove all three.",
+     "checks": [
+      {
+       "type": "no_hidden",
+       "label": "The hidden text is gone",
+       "fail": "Your document {got}. Use Inspect Document > Remove All hidden text."
+      },
+      {
+       "type": "comment",
+       "label": "There are no comments",
+       "fail": "Your document {got}.",
+       "count": 0
+      },
+      {
+       "type": "state",
+       "label": "The name of the author is gone",
+       "fail": "Your page {got}. Remove the document properties.",
+       "k": "props.Author",
+       "is": ""
+      },
+      {
+       "type": "reads",
+       "label": "The letter itself is complete",
+       "fail": "Your document {got}. Click Undo until the text is right again.",
+       "has": [
+        "The rent goes up by £20 in June.",
+        "Please pay on the first of the month."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Inspect Document. Click Remove All comments.",
+      "Click Remove All properties.",
+      "Click Remove All hidden text. Click Close."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "For our tenants",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The rent goes up by £20 in June."
+       },
+       {
+        "t": "Please pay on the first of the month."
+       }
+      ],
+      "jobs": {
+       "props": {
+        "Author": ""
+       },
+       "cm": {}
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: hours that everybody can read",
+     "html": "<p>Find and repair all the problems on this page.</p><ol><li>The picture shows a <strong>boat</strong>. Write this word in its description.</li><li>The table needs a header row.</li><li>One line is too light.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Opening hours",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,5"
+       },
+       {
+        "t": "Office hours",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9:00 to 17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9:00 to 13:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       "",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;3;2.4;line;0,0,0,0;"
+         ]
+        ]
+       },
+       {
+        "t": "Closed on Sunday",
+        "look": "c:lightgrey"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "a11y"
+      ]
+     },
+     "hint": "Check Accessibility shows a list with a button for each problem.",
+     "checks": [
+      {
+       "type": "accessible",
+       "label": "There are no accessibility problems",
+       "fail": "Your document {got}. Click Check Accessibility."
+      },
+      {
+       "type": "reads",
+       "label": "The text did not change",
+       "fail": "Your document {got}. Click Undo until the text is right again.",
+       "has": [
+        "Closed on Sunday"
+       ]
+      },
+      {
+       "type": "picture",
+       "label": "The description says what the picture shows",
+       "fail": "The picture {got}. Write boat in the description.",
+       "name": "boat",
+       "is": {
+        "alt": "boat"
+       }
+      }
+     ],
+     "solution": [
+      "Click Check Accessibility. Missing alt text: click Add a description and type: A sailing boat on the sea",
+      "No header row: click Use first row as header.",
+      "Hard-to-read text contrast: click Change the font color. Then click Close."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Opening hours",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4,5"
+       },
+       {
+        "t": "Office hours",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9:00 to 17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "9:00 to 13:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;3;2.4;line;0,0,0,0;A%20sailing%20boat%20on%20the%20sea"
+         ]
+        ]
+       },
+       {
+        "t": "Closed on Sunday"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Quiz and Project: Two Rivers Boat Share",
+   "summary": "Six quick questions, then you look after the rules of a boat club.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where is the result of Compare?",
+     "options": [
+      "In a third document",
+      "In the original file",
+      "In the revised file",
+      "In a comment"
+     ],
+     "answer": 0,
+     "explain": "The two files do not change."
+    },
+    {
+     "type": "quiz",
+     "ask": "A password to modify keeps the text secret.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Everybody can read it. Only the password to open encrypts the file."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know what a rule said last week. The file is in OneDrive. What do you do?",
+     "options": [
+      "Open an old version and look",
+      "Restore every version",
+      "Compare it with a template",
+      "Encrypt the file"
+     ],
+     "answer": 0,
+     "explain": "Looking at a version changes nothing."
+    },
+    {
+     "type": "quiz",
+     "ask": "Combine keeps the name of each person.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "So you know who suggested what."
+    },
+    {
+     "type": "quiz",
+     "ask": "The source file has a new phone number. Your letter is linked. What is missing?",
+     "options": [
+      "Update Link",
+      "Save As",
+      "A new password",
+      "A header row"
+     ],
+     "answer": 0,
+     "explain": "Press F9 or use Update Link."
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you choose the exceptions?",
+     "options": [
+      "Before you start the protection",
+      "After you start it",
+      "Only in a form",
+      "When you print"
+     ],
+     "answer": 0,
+     "explain": "The document must be open when you select them."
+    },
+    {
+     "type": "code",
+     "title": "Project: the rules of the boat club",
+     "html": "<p><strong>13 marks.</strong> Members of a club share three boats. There is a version of the rules from May and one from June. Nobody tracked the changes.</p><ol><li>Compare the two files. Which one is the original? Label the changes with <strong>Ana</strong>. (3)</li><li>The new time was a mistake. <strong>Reject</strong> it: 18:00 stays. (2)</li><li><strong>Accept</strong> the new price and the new rule about children. (2)</li><li>Members may change only the words <strong>write a name here</strong>. Protect the rest as read-only, without a password. (3)</li><li>Everybody can open the file, but you need the password <strong>rope-and-oar-5</strong> to save changes. (2)</li><li>Save as <strong>BOAT RULES</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept",
+       "cc",
+       "protect",
+       "except",
+       "encrypt",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Compare Result 1"
+      },
+      "docs": {
+       "boat-rules-may.docx": {
+        "paras": [
+         {
+          "t": "Boat rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "A boat for four people costs £12 a day.",
+         "Bring the boat back before 18:00.",
+         "Life jackets are in the red box.",
+         "Trip leader: write a name here"
+        ],
+        "by": "Theo"
+       },
+       "boat-rules-june.docx": {
+        "paras": [
+         {
+          "t": "Boat rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "A boat for four people costs £14 a day.",
+         "Bring the boat back before 20:00.",
+         "Life jackets are in the red box.",
+         "Children sit in the middle.",
+         "Trip leader: write a name here"
+        ],
+        "by": "Ana"
+       }
+      }
+     },
+     "hint": "Decide about the changes first. Protect the document last.",
+     "checks": [
+      {
+       "type": "compared",
+       "label": "May is compared with June",
+       "fail": "Your document {got}. The older file is the original.",
+       "kind": "compare",
+       "o": "boat-rules-may.docx",
+       "r": "boat-rules-june.docx"
+      },
+      {
+       "type": "reads",
+       "label": "The boats are back before 18:00",
+       "fail": "Your document {got}. Reject both parts of this change.",
+       "has": [
+        "Bring the boat back before 18:00."
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The new price and the new rule are in the text",
+       "fail": "Your document {got}. Accept these changes.",
+       "has": [
+        "costs £14 a day.",
+        "Children sit in the middle."
+       ]
+      },
+      {
+       "type": "clean",
+       "label": "There are no marks left",
+       "fail": "Your document {got}. Look for the next change.",
+       "changes": true
+      },
+      {
+       "type": "exceptions",
+       "label": "Members can change only the name",
+       "fail": "Your document {got}. Select write a name here and click Everyone.",
+       "is": [
+        "write a name here"
+       ]
+      },
+      {
+       "type": "protection",
+       "label": "The rest is protected as read-only",
+       "fail": "Your document {got}. Use Restrict Editing.",
+       "is": "read",
+       "password": ""
+      },
+      {
+       "type": "state",
+       "label": "The password to modify is right",
+       "fail": "Your page {got}. Use General Options.",
+       "k": "enc.mod",
+       "is": "rope-and-oar-5"
+      },
+      {
+       "type": "state",
+       "label": "Everybody can open the file",
+       "fail": "Your page {got}. Leave Password to open empty.",
+       "k": "enc.open",
+       "is": ""
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as BOAT RULES.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type BOAT RULES exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "BOAT RULES",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Compare > Compare. Original document: boat-rules-may.docx. Revised document: boat-rules-june.docx. Label changes with: Ana. Click OK.",
+      "Reject both parts of the change of the time: 18:00 stays.",
+      "Accept the other changes: £14, and the rule about children.",
+      "Select write a name here and click Everyone.",
+      "Click Restrict Editing > No changes (Read only) > Yes, Start Enforcing Protection.",
+      "Click Protect Document > Save As > Tools > General Options. Password to modify: rope-and-oar-5. Click OK.",
+      "Click Save As. File name: BOAT RULES. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat rules",
+        "m": [
+         [
+          10,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "A boat for four people costs £14 a day."
+       },
+       {
+        "t": "Bring the boat back before 18:00."
+       },
+       {
+        "t": "Life jackets are in the red box."
+       },
+       {
+        "t": "Children sit in the middle."
+       },
+       {
+        "t": "Trip leader: write a name here",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          17,
+          "ev"
+         ]
+        ]
+       }
+      ],
+      "saved": {
+       "name": "BOAT RULES",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "cmp": {
+        "kind": "compare",
+        "o": "boat-rules-may.docx",
+        "r": "boat-rules-june.docx"
+       },
+       "prot": {
+        "k": "read",
+        "pw": ""
+       },
+       "enc": {
+        "open": "",
+        "mod": "rope-and-oar-5"
+       }
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You can find what changed, bring two copies together, and decide who may change what.</p><p>Next: find and replace like an expert. You clean a long, messy list in a few seconds.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: original or revised",
+      "note": "Read the task twice before you use Compare. If the two files are the wrong way round, every change is wrong. The result is a new document: save it with the exact name from the task."
+     }
+    }
+   ]
+  }
+ ]
+}

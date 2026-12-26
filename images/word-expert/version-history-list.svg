@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list of versions of one file with date and name. Open an old version, look at it, and restore it if you need it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every save is a step you can go back to</text>
+  <rect x="24" y="66" width="330" height="330" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M24 98V72q0 -6 6 -6h318q6 0 6 6v26z" fill="#185abd"/>
+  <text x="36" y="89" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Version History</text>
+  <rect x="38" y="112" width="302" height="58" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="52" y="137" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Today, 14:10</text>
+  <text x="52" y="160" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Lena</text>
+  <rect x="38" y="180" width="302" height="58" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="52" y="205" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Today, 9:05</text>
+  <text x="52" y="228" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Tom</text>
+  <rect x="38" y="248" width="302" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="52" y="273" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Yesterday, 16:30</text>
+  <text x="52" y="296" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Lena</text>
+  <rect x="38" y="316" width="302" height="58" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="52" y="341" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Monday, 11:00</text>
+  <text x="52" y="364" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Mina</text>
+  <path d="M364 276L404 276" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="416" y="150" width="200" height="190" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="516" y="186" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yesterday, 16:30</text>
+  <path d="M434 210L598 210" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M434 226L598 226" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M434 242L598 242" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M434 258L532.4 258" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="446" y="290" width="140" height="36" rx="6" fill="#dbeafe" stroke="#185abd" stroke-width="3"/>
+  <text x="516.0" y="314.65" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Restore</text>
+  <rect x="24" y="410" width="592" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="442" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The version of today does not get lost. It stays in the list.</text>
+</svg>

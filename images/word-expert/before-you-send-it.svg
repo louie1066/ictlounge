@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two checks before a file leaves the office: Inspect Document finds secrets, Check Accessibility finds problems for some readers</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two checks before you click Send</text>
+  <rect x="24" y="66" width="284" height="300" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="42" y="98" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Inspect Document</text>
+  <text x="42" y="134" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Is there a secret in it?</text>
+  <rect x="44" y="158" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="84" y="178" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">old comments</text>
+  <rect x="44" y="206" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="84" y="226" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the author's name</text>
+  <rect x="44" y="254" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="84" y="274" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">hidden text</text>
+  <rect x="44" y="302" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="84" y="322" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">headers and footers</text>
+  <rect x="332" y="66" width="284" height="300" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="350" y="98" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Check Accessibility</text>
+  <text x="350" y="134" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Can everybody read it?</text>
+  <rect x="352" y="158" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="392" y="178" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">pictures with alt text</text>
+  <rect x="352" y="206" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="392" y="226" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">tables with a header row</text>
+  <rect x="352" y="254" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="392" y="274" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">dark text on white</text>
+  <rect x="352" y="302" width="26" height="26" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="392" y="322" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">headings with styles</text>
+  <rect x="24" y="384" width="592" height="82" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="416" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Work on a copy</text>
+  <text x="42" y="444" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">What the Inspector removes, you cannot always get back.</text>
+</svg>

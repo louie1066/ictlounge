@@ -14,6 +14,21 @@ V.JS = V.JS.replace('require("./js/word-advanced.js");', 'require("./js/word-adv
 LANG = {"es": "es-ES", "fr": "fr-FR", "de": "de-DE", "it": "it-IT", "ar": "ar-EG", "he": "he-IL"}
 
 
+COUNT = [0]
+
+
+def put_open(p, t, look, own):
+    """An exception: a part that everyone may change."""
+    if "ev" not in words(look) or t == "\ufffc":
+        return False
+    COUNT[0] += 1
+    element("w:permStart", p._p, id=7000 + COUNT[0], edGrp="everyone")
+    r = p.add_run(t)
+    P.font(r.font, " ".join(w for w in own.split() if w != "ev"))
+    element("w:permEnd", p._p, id=7000 + COUNT[0])
+    return True
+
+
 def put_lang(p, t, look, own):
     """The proofing language of words, or no check at all."""
     v = words(look)
@@ -30,6 +45,7 @@ def put_lang(p, t, look, own):
 
 
 P.EXTRA_RUNS.insert(0, put_lang)
+P.EXTRA_RUNS.insert(0, put_open)
 
 
 def step(section, lesson, n=-1):
@@ -43,6 +59,19 @@ def section_1():
     d, f = step(1, "section-1-quiz-and-project")
     X.build(page_of(d), "New hours", "compass-notice.docx")
     X.build(page_of(f), "New hours (model answer)", "section-1-model-answer.docx")
+
+
+def section_2():
+    d, f = step(2, "section-2-quiz-and-project")
+    for n in ("may", "june"):
+        X.build(page_of(d["docs"][f"boat-rules-{n}.docx"]), "Boat rules", f"boat-rules-{n}.docx")
+    X.build(page_of(f), "Boat rules (model answer)", "section-2-model-answer.docx", lambda doc, pairs: protect(doc, "readOnly"))
+
+
+def protect(doc, kind):
+    """Restrict Editing with no password."""
+    X.protect_forms(doc)
+    doc.settings.element.find(qn("w:documentProtection")).set(qn("w:edit"), kind)
 
 
 if __name__ == "__main__":

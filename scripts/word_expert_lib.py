@@ -38,8 +38,8 @@ def ST(k, label, fail, **kw):   # any setting in the jobs: is_, has, lacks, says
     return chk("state", label, f"Your page {{got}}. {fail}", k=k, **kw)
 
 
-def C(kind, label, fail, **kw):   # a check of js/word-expert.js
-    return chk(kind, label, f"Your document {{got}}. {fail}", **kw)
+def C(kind_, label, fail, **kw):   # a check of js/word-expert.js
+    return {**chk(kind_, label, f"Your document {{got}}. {fail}"), **{k.rstrip("_"): v for k, v in kw.items()}}
 
 
 def KEEPS(*has, label="The other text did not change", fail="Click Undo until the text is right again.", **kw):

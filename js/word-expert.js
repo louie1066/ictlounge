@@ -6,6 +6,7 @@
 
    Parts of this file, and the words for "tools":
    1. Settings and languages: "qat" (Quick Access Toolbar), "opttabs" (Customize Ribbon), "normfont" (Font box with Set As Default, New), "proof" (Set Proofing Language), "langopt" (Language options), "translate", "rtl"
+   2. Versions and protection: "versions" (with "versions": [{"when", "by", "paras"}]), "compare" (with "docs": {"a.docx": {"paras", "by"}}), "textfile" (with "src": {"rules.docx": [lines]}), "except" (with "cc", "protect"), "encrypt", "inspect", "a11y"
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -244,5 +245,219 @@
     if (n.to !== c.to) { return n.to === "all" ? "has it for all documents" : "has it for one document only"; }
     return c.fresh && !ex.jobs.fresh ? "is still the old document" : c.fresh && (now.font !== c.font || now.size !== c.size) ? "is a new document that was made too early" : "";
   };
+
+  /* ---------- 2. Versions and protection (Section 2) ----------
+     A paragraph format can have lt:1 (text that is linked to a file: jobs.links {1: "rules.docx"}). A look can have ev (an exception: everyone may change it) and hid (hidden text).
+     jobs: cmp {kind, o, r}, seenv and restored (Version History), links, files (the source files, after a change), enc {open, mod}, reopened */
+  LOOKF.push("ev", "hid"); PARAX.lt = /^\d+$/;
+  function setP(p, t, ls) { p.t = t; delete p.m; var m = K.pack(ls); if (m) { p.m = m; } return p; }
+  function bits(t) { return t.match(/\s+|[\w\u00a3\u00c0-\u024f]+(?:[.:,\/'\u2019-][\w\u00c0-\u024f]+)*|[^]/g) || []; }
+  function lcs(a, b, same) {   // pairs [i, j] of the parts that are the same, in order. same gives a number: the longest sum wins
+    var n = a.length, m = b.length, T = [], i, j, out = [], s;
+    for (i = 0; i <= n; i++) { T.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) { for (j = m - 1; j >= 0; j--) { s = same(a[i], b[j]); T[i][j] = Math.max(T[i + 1][j], T[i][j + 1], s ? s + T[i + 1][j + 1] : 0); } }
+    i = j = 0;
+    while (i < n && j < m) { s = same(a[i], b[j]); if (s && T[i][j] === s + T[i + 1][j + 1]) { out.push([i++, j++]); } else if (T[i + 1][j] >= T[i][j + 1]) { i++; } else { j++; } }
+    return out;
+  }
+  function like(p, q) { if (p.t === q.t) { return 2; } var a = bits(p.t).filter(function (x) { return /\S/.test(x); }), b = bits(q.t).filter(function (x) { return /\S/.test(x); }), n = lcs(a, b, function (x, y) { return x === y ? 1 : 0; }).length, r = 2 * n / Math.max(1, a.length + b.length); return r >= 0.45 ? 1 + r / 2 : 0; }
+  function marked(p, how, by) { var set = {}; set[how] = by; return setP(p, p.t, W.unpack(p).map(function (l) { return W.changeLook(l, set); })); }
+  function compare(old, now, by) {   // -> the paragraphs of a third document, with the differences as tracked changes
+    var a = K.copy(old), b = K.copy(now), pairs = lcs(a, b, like).concat([[a.length, b.length]]), out = [], i = 0, j = 0;
+    pairs.forEach(function (x) {
+      while (i < x[0]) { out.push(marked(a[i++], "td", by)); }
+      while (j < x[1]) { out.push(marked(b[j++], "ti", by)); }
+      if (x[0] >= a.length) { return; }
+      var p = a[i++], q = b[j++], u = bits(p.t), v = bits(q.t), lp = W.unpack(p), lq = W.unpack(q), t = "", ls = [], m = 0, n = 0, pu = 0, pv = 0;
+      lcs(u, v, function (c, d) { return c === d ? /\S/.test(c) ? 1 : 0.1 : 0; }).concat([[u.length, v.length]]).forEach(function (y) {
+        while (m < y[0]) { u[m].split("").forEach(function (c) { t += c; ls.push(W.changeLook(lp[pu++], { td: by })); }); m++; }
+        while (n < y[1]) { v[n].split("").forEach(function (c) { t += c; ls.push(W.changeLook(lq[pv++], { ti: by })); }); n++; }
+        if (y[0] < u.length) { u[m].split("").forEach(function (c) { t += c; ls.push(lq[pv]); pu++; pv++; }); m++; n++; }
+      });
+      q = setP(q, t, ls); out.push(q);
+    });
+    return K.withStyles(out, now.styles);
+  }
+  function combine(one, two) {   // two copies of the same document, each with the changes of one person -> one document with both
+    return K.withStyles(one.map(function (p, i) {
+      var q = two[i], out = K.copy([p])[0], t = "", ls = [], A = walk(p), B = q ? walk(q) : null, k;
+      if (!B || A.old !== B.old) { return out; }
+      for (k = 0; k <= A.old.length; k++) {
+        var x = A.ins[k] || [], y = B.ins[k] || [], sx = x.map(function (c) { return c[0]; }).join(""), sy = y.map(function (c) { return c[0]; }).join("");
+        x.concat(sx === sy ? [] : y).forEach(function (c) { t += c[0]; ls.push(c[1]); });
+        if (k < A.old.length) { t += A.old.charAt(k); ls.push(MARK(A.del[k], "td") ? A.del[k] : B.del[k]); }
+      }
+      return setP(out, t, ls);
+    }), one.styles);
+  }
+  function MARK(l, k) { var m = l && new RegExp("(?:^| )" + k + ":(\\w+)").exec(l); return m ? m[1] : ""; }
+  function walk(p) { var o = { old: "", ins: {}, del: [] }; W.unpack(p).forEach(function (l, n) { var c = p.t.charAt(n); if (MARK(l, "ti")) { (o.ins[o.old.length] = o.ins[o.old.length] || []).push([c, l]); } else { o.old += c; o.del.push(l); } }); return o; }
+  X.compare = compare; X.combine = combine;
+  function fileParas(lines, id) { return lines.map(function (t) { return K.para({ t: t, f: id ? "lt:" + id : "" }); }); }
+  function linkOf(p) { return W.readPara(p.f).lt; }
+  function putFile(paras, at, lines, id) { var out = K.copy(paras), empty = out[at] && !out[at].t; out.splice.apply(out, [empty ? at : at + 1, empty ? 1 : 0].concat(fileParas(lines, id))); return out; }
+  function updateFile(paras, id, lines) { var out = K.copy(paras), at = out.map(linkOf).indexOf(String(id)), n = out.filter(function (p) { return linkOf(p) === String(id); }).length; if (at >= 0) { out.splice.apply(out, [at, n].concat(fileParas(lines, id))); } return out; }
+  X.putFile = putFile; X.updateFile = updateFile;
+
+  var guard0 = MORE.guard;
+  function free(paras, a, b) {   // is this part an exception? For typing, the letter before the cursor must be one
+    var base = 0, ok = true;
+    if (a === b) { a--; }
+    paras.forEach(function (p) { var ls = W.unpack(p); for (var i = Math.max(a, base); i < b && i <= base + p.t.length; i++) { if (i === base + p.t.length || !K.readLook(ls[i - base]).ev) { ok = false; } } base += p.t.length + 1; });
+    return ok && a >= 0;
+  }
+  X.free = free;
+  MORE.guard = function (env, a, b) { var p = env.jobs.prot; if (p && p.k === "read" && env.has("except")) { return a !== undefined && free(env.paras, a, b) ? "" : "This document is protected. You can change only the parts with a yellow background."; } return guard0(env, a, b); };
+
+  function issues(paras) {   // the Accessibility Checker: [{t: a heading, on, k, n}]
+    var out = [], low = {};
+    W.pictures(paras).forEach(function (x, n) { if (x.pic.name !== "fd" && !x.pic.alt && !x.pic.deco) { out.push({ t: "Missing alt text", on: W.PICS[x.pic.name][0], k: "alt", n: n }); } });
+    W.tables(paras).forEach(function (t, n) { if (!t.head) { out.push({ t: "No header row", on: "Table " + (n + 1), k: "head", n: n }); } });
+    paras.forEach(function (p, i) { W.unpack(p).some(function (l, n) { if (!/\S/.test(p.t.charAt(n)) || p.t.charAt(n) === W.PIC || W.contrast(W.formatOf(l).hex, W.formatOf(l).back) >= 4.5 || low[i]) { return false; } low[i] = 1; out.push({ t: "Hard-to-read text contrast", on: p.t.split(W.PIC).join(""), k: "color", n: i }); return true; }); });
+    return out;
+  }
+  function repair(paras, k, n, v) {
+    var out = K.copy(paras), x, ls;
+    if (k === "alt") { x = W.pictures(out)[n]; ls = W.unpack(out[x.i]); x.pic.alt = v; ls[x.o] = W.changeLook(ls[x.o], { pic: W.writePic(x.pic) }); return setP(out[x.i], out[x.i].t, ls) && out; }
+    if (k === "head") { x = W.tables(out)[n]; ls = out[x.at].c.split(";"); ls[3] = "1"; out[x.at].c = ls.join(";"); return out; }
+    setP(out[n], out[n].t, W.unpack(out[n]).map(function (l) { return W.changeLook(l, { c: "auto" }); })); return out;
+  }
+  function unhide(paras) { return K.withStyles(paras.map(function (p) { var q = K.copy([p])[0], ls = W.unpack(p), t = "", m = []; ls.forEach(function (l, n) { if (!K.readLook(l).hid) { t += p.t.charAt(n); m.push(l); } }); return p.t && !t ? null : setP(q, t, m); }).filter(Boolean), paras.styles); }
+  function hidden(paras) { return paras.map(function (p) { return W.unpack(p).map(function (l, n) { return K.readLook(l).hid ? p.t.charAt(n) : ""; }).join(""); }).join(""); }
+  X.issues = issues; X.repair = repair; X.unhide = unhide;
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, pane = null;
+    function look(d, name, btns) {   // another version, to look at
+      if (!pane) { pane = el("div", "wd-merge"); env.desk.parentNode.insertBefore(pane, env.desk.nextSibling); }
+      pane.textContent = "";
+      var row = el("p", "wd-merge-nav"), h = el("div", "wd-view is-view");
+      row.appendChild(el("span", "wd-print-name", name));
+      btns.concat([["Close", shut]]).forEach(function (b) { env.toolButton(row, b[0], b[0] === "Restore", b[1]); });
+      pane.appendChild(row); pane.appendChild(h);
+      W.buildPage(h, { doc: { paras: d.paras, styles: d.styles, tools: [] }, noHelp: true });
+      h.querySelector(".wd-page").setAttribute("contenteditable", "false");
+      pane.hidden = false; env.desk.hidden = true;
+    }
+    function shut() { if (pane) { pane.hidden = true; env.desk.hidden = false; } }
+    if (has("versions")) {
+      p.menu(p.row("File"), "versions", "Version History", function () {
+        return (env.cfg.versions || []).map(function (v) { return { label: v.when + ", " + v.by, on: jobs().restored === v.when, go: function () {
+          jobs().seenv = (jobs().seenv || []).filter(function (x) { return x !== v.when; }).concat([v.when]);
+          env.changed();
+          look(v, "Version: " + v.when + ", " + v.by, [["Restore", function () { shut(); jobs().restored = v.when; p.load(v, "The version from " + v.when + " is the newest one now. The version that you had is still in the list."); }]]);
+          env.say("You only look at this version. Your document has not changed.");
+        } }; });
+      });
+    }
+    if (has("compare")) {
+      var names = Object.keys(env.cfg.docs || {}), opts = names.map(function (n) { return [n, n]; }), run = function (kind, v) {
+        var a = env.cfg.docs[v.o], b = env.cfg.docs[v.r], next = kind === "compare" ? compare(W.startParas(a), W.startParas(b), v.by || b.by || "You") : combine(W.startParas(a), W.startParas(b)), n = MORE.changesOf(next).length;
+        jobs().cmp = { kind: kind, o: v.o, r: v.r };
+        env.saved = null; next.styled = true; env.sel = { a: 0, b: 0 }; env.swapKeep(next); env.changed();
+        env.say(n ? "This is a new, third document with " + many(n, "change") + ". The two files did not change." : "Word found no differences.");
+      };
+      p.menu(p.row("Compare"), "compare", "Compare", function () {
+        return [["compare", "Compare...", "Compare two versions of a document"], ["combine", "Combine...", "Combine changes from several people"]].map(function (k) { return { label: k[1], stay: true, go: function () {
+          var fs = [{ k: "o", label: "Original document", type: "pick", v: names[0], opts: opts }, { k: "r", label: "Revised document", type: "pick", v: names[0], opts: opts }];
+          if (k[0] === "compare") { fs.push({ k: "by", label: "Label changes with", type: "pick", v: "Mina", opts: ["Mina", "Theo", "Ana", "You"].map(function (x) { return [x, x]; }) }); }
+          p.form(k[0] === "compare" ? "Compare Documents" : "Combine Documents", fs, function (v) { run(k[0], v); }, { check: function (v) { return v.o === v.r ? "Choose two different files." : ""; } });
+        } }; });
+      });
+    }
+    if (has("textfile")) {
+      var t = p.row("Text from a file"), src = function (n) { return jobs().files && jobs().files[n] || env.cfg.src[n]; }, files = Object.keys(env.cfg.src || {});
+      p.button(t, "textfile", "Object: Text from File", function () {
+        p.sel();
+        p.form("Insert File", [{ k: "f", label: "File", type: "pick", v: files[0], opts: files.map(function (n) { return [n, n]; }) }, { k: "l", label: "Button", type: "pick", v: "", opts: [["", "Insert"], ["1", "Insert as Text (link)"]] }], function (v) {
+          var at = K.find(env.paras, env.sel.a).i, id = "";
+          if (v.l) { jobs().links = jobs().links || {}; id = String(Object.keys(jobs().links).length + 1); jobs().links[id] = v.f; }
+          p.keep(putFile(env.paras, at, src(v.f), id), v.l ? "The text of " + v.f + " is here, with a link to its file." : "The text of " + v.f + " is here. It is normal text now.");
+        }, { name: "textfile", ok: "OK" });
+      });
+      p.menu(t, "opensrc", "Open the source file", function () {
+        return files.map(function (n) { return { label: n, stay: true, go: function () {
+          var b = p.box(n + " - Word", "This is the other file. Change a line and save it."), l = src(n).slice();
+          l.forEach(function (x, i) { b.text("l" + i, "Line " + (i + 1), x); });
+          b.btn("Save and close", true, function () { b.close(); jobs().files = jobs().files || {}; jobs().files[n] = l.map(function (x, i) { return b.get["l" + i].value.trim(); }); p.did(n + " is saved. Look at your document: is the text new there?"); });
+          b.btn("Cancel", false, b.close);
+        } }; });
+      });
+      p.button(t, "uplink", "Update Link", function () {
+        var j = jobs().links || {}, next = env.paras;
+        Object.keys(j).forEach(function (id) { next = updateFile(next, id, src(j[id])); });
+        if (!Object.keys(j).length) { env.say("There is no linked text here.", true); return; }
+        env.say(p.keep(next) ? "The linked text is the same as in its file again." : "The linked text is up to date.");
+      });
+      env.mount.addEventListener("keydown", function (e) { if (e.key === "F9" && !e.altKey && env.page.contains(e.target)) { e.preventDefault(); B9(); } });
+    }
+    function B9() { p.B.uplink.click(); }
+    if (has("except")) {
+      p.button(p.row("Exceptions"), "except", "Everyone", function () {
+        if (jobs().prot) { env.say("Stop the protection first. Then you can choose other parts.", true); return; }
+        p.sel();
+        var s = env.sel;
+        if (s.a === s.b) { env.say("Select the part that people may change first.", true); return; }
+        var on = !free(env.paras, s.a, s.b);
+        p.keep(W.reshape(env.paras, s.a, s.b, function (l) { return W.changeLook(l, { ev: on }); }), on ? "Everyone may change this part when the document is protected as read-only." : "This part is not an exception any more.");
+      });
+    }
+    if (has("encrypt")) {
+      var e = p.row("File > Info"), F = function (k, l, sub) { return { k: k, label: l, type: "text", v: "", sub: sub }; }, safe = "This is for practice. Never use one of your real passwords here. On this page we show the steps. Your file is not really encrypted.";
+      p.menu(e, "protectdoc", "Protect Document", function () {
+        return [{ label: "Encrypt with Password", stay: true, go: function () { p.form("Encrypt Document", [F("a", "Password"), F("b", "Reenter password")], function (v) { jobs().enc = Object.assign({}, jobs().enc, { open: v.a }); p.did(v.a ? "A password is required to open this document." : "The document has no password to open it any more."); }, { note: safe, check: function (v) { return v.a !== v.b ? "The two passwords are not the same." : ""; } }); } },
+          { label: "Save As > Tools > General Options", stay: true, go: function () { p.form("General Options", [F("o", "Password to open"), F("m", "Password to modify")], function (v) { jobs().enc = { open: v.o, mod: v.m }; p.did(v.m && !v.o ? "Everyone can read the file. Only people with the password can save changes in it." : "The passwords are set."); }, { note: safe }); } }];
+      });
+      p.button(e, "reopen", "Close and open again", function () {
+        var q = jobs().enc || {}, last = function (t) { jobs().reopened = true; p.did(t); }, mod = function () {
+          if (!q.mod) { last("The document is open."); return; }
+          var b = p.box("Password", "Type the password to modify, or open the document read-only."); b.text("p", "Password", "");
+          b.btn("OK", true, function () { if (b.get.p.value !== q.mod) { b.msg("The password is incorrect."); return; } b.close(); last("The document is open, and you can save changes."); });
+          b.btn("Read Only", false, function () { b.close(); last("The document is open as read-only. You can look at it, but you cannot save under this name."); });
+        };
+        if (q.open) { p.form("Password", [F("p", "Enter password to open file")], mod, { check: function (v) { return v.p === q.open ? "" : "The password is incorrect. Word cannot open the document."; } }); } else { mod(); }
+      });
+    }
+    if (has("inspect") || has("a11y")) {
+      var c = p.row("Check for Issues");
+      if (has("inspect")) { p.button(c, "inspect", "Inspect Document", inspect); }
+      if (has("a11y")) { p.button(c, "a11y", "Check Accessibility", access); }
+    }
+    function list(b, rows) { rows.forEach(function (r) { var d = el("div", "wd-find"); d.appendChild(el("span", null, r[0])); if (r[1]) { env.toolButton(d, r[1], false, r[2]); } b.add(d); }); }
+    function inspect() {
+      var b = p.box("Document Inspector", "Remove All cannot always be undone. Work on a copy."), n = MORE.commentsOf(env.paras, jobs()).length, g = W.setupOf(env.paras), j = jobs(), who = (j.props || {}).Author, again = function (t) { p.did(t); inspect(); };
+      list(b, [n ? ["\u2757 Comments: " + n + " found", "Remove All comments", function () { j.cm = {}; env.swapKeep(W.reshape(env.paras, 0, env.text().length, function (l) { return W.changeLook(l, { cm: "" }); })); again("The comments are gone."); }] : ["\u2714 Comments: nothing found"],
+        who ? ["\u2757 Document Properties and Personal Information: Author " + who, "Remove All properties", function () { j.props = Object.assign({}, j.props, { Author: "" }); again("The name of the author is gone."); }] : ["\u2714 Document Properties and Personal Information: nothing found"],
+        g.h[0].trim() || g.f[0].trim() ? ["\u2757 Headers, Footers, and Watermarks: found. Look at them: maybe you need them", ""] : ["\u2714 Headers, Footers, and Watermarks: nothing found"],
+        hidden(env.paras) ? ["\u2757 Hidden Text: found", "Remove All hidden text", function () { env.swapKeep(unhide(env.paras)); again("The hidden text is gone."); }] : ["\u2714 Hidden Text: nothing found"]]);
+      b.btn("Close", true, b.close);
+      jobs().inspected = true; env.changed();
+    }
+    function access() {
+      var l = issues(env.paras), b = p.box("Accessibility"), fix = function (k, n, v, t) { p.keep(repair(env.paras, k, n, v)); env.say(t); access(); };
+      if (!l.length) { b.head("No accessibility issues found. People with disabilities should not have difficulty reading this document."); }
+      list(b, l.map(function (x) { return [x.t + ": " + K.short(x.on), { alt: "Add a description", head: "Use first row as header", color: "Change the font color" }[x.k], function () { if (x.k !== "alt") { fix(x.k, x.n, "", "Repaired."); return; } p.form("Alt Text", [{ k: "a", label: "Describe the picture", type: "text", v: "", wide: true }], function (v) { fix("alt", x.n, v.a.trim(), "The picture has a description."); }, { check: function (v) { return v.a.trim() ? "" : "Type a description."; } }); }]; }));
+      b.btn("Close", true, b.close);
+    }
+    return function () { if (pane && !pane.hidden && env.desk.hidden && !env.paras) { shut(); } };
+  });
+
+  MORE.checks.compared = function (c, paras, ex) { var j = ex.jobs && ex.jobs.cmp; return !j ? "is not the result of " + (c.kind === "combine" ? "Combine" : "Compare") + " yet" : j.kind !== c.kind ? "was made with " + (j.kind === "combine" ? "Combine" : "Compare") : j.o === c.r && j.r === c.o && c.kind === "compare" ? "has the two files the wrong way round, so old and new are mixed up" : c.kind === "compare" ? j.o !== c.o ? "has " + j.o + " as the original document" : j.r !== c.r ? "has " + j.r + " as the revised document" : "" : [j.o, j.r].sort().join() !== [c.o, c.r].sort().join() ? "is made from other files" : ""; };
+  // Text from another file. "link": true (linked) or false (normal text). "fresh": it is the same as in the file now ("src" of the page)
+  MORE.checks.linked_text = function (c, paras, ex) {
+    var j = ex.jobs || {}, id = Object.keys(j.links || {}).filter(function (k) { return j.links[k] === c.file && paras.some(function (p) { return linkOf(p) === k; }); })[0], want = j.files && j.files[c.file] || c.lines, got = paras.filter(function (p) { return id ? linkOf(p) === id : !linkOf(p); }).map(function (p) { return p.t; }).join("\n");
+    if (c.link && !id) { return got.indexOf(c.lines[0]) >= 0 ? "has the text of " + c.file + ", but without a link" : "has no text from " + c.file; }
+    if (!c.link && id) { return "has the text of " + c.file + " with a link"; }
+    if (c.changed && !(j.files && j.files[c.file] && K.loose(j.files[c.file].join("\n")).indexOf(K.loose(c.changed)) >= 0)) { return "has a source file that does not say " + q2(c.changed); }
+    return got.indexOf(want.join("\n")) >= 0 ? "" : id ? "shows the old text of " + c.file : "does not have the text of " + c.file;
+  };
+  MORE.checks.exceptions = function (c, paras) {   // "is": the parts that everyone may change
+    var got = [], now = "";
+    paras.forEach(function (p) { W.unpack(p).concat([""]).forEach(function (l, n) { if (n < p.t.length && K.readLook(l).ev) { now += p.t.charAt(n); } else if (now) { got.push(now.trim()); now = ""; } }); });
+    var no = c.is.filter(function (w) { return !got.some(function (g) { return K.loose(g) === K.loose(w); }); })[0], extra = got.filter(function (g) { return g && !c.is.some(function (w) { return K.loose(g) === K.loose(w); }); })[0];
+    return no !== undefined && c.start ? got.length === c.is.length ? "" : "has another number of exceptions" : no !== undefined ? extra ? "has the exception " + q2(extra) : "has no exception for " + q2(no) : extra ? "also has the exception " + q2(extra) : "";
+  };
+  MORE.checks.no_hidden = function (c, paras) { var t = hidden(paras).trim(); return t ? "still has hidden text: " + q2(t) : ""; };
+  MORE.checks.accessible = function (c, paras) { var l = issues(paras); return l.length ? "still has this problem: " + l[0].t + " (" + K.short(l[0].on) + ")" : ""; };
   /* next part */
 }());

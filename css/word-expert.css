@@ -9,3 +9,9 @@
 .wd-transout { flex-basis: 100%; margin: 0; padding: 8px 10px; color: var(--text); border-left: 4px solid var(--wd-blue); background: var(--bg); }
 .wd-toolbox select[size] { height: auto; min-width: min(17rem, 100%); }
 .wd-toolbox select option { padding: 3px 4px; }
+.wd-ev { box-shadow: inset 2px 0 0 -1px #a16207, inset -2px 0 0 -1px #a16207; }
+.wd-app.is-prot .wd-ev { background: #fff3b0; }
+.wd-hid { display: none; }
+.wd-page.has-marks .wd-hid { display: inline; border-bottom: 2px dotted #475569; }
+.wd-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; flex-basis: 100%; padding: 5px 0; color: var(--text); }
+.wd-view .wd-app { margin: 0; }
