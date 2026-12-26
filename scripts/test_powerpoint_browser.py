@@ -72,6 +72,8 @@ async def main():
                 await press(CUR + ".ppt-rb-newas"); await press(CUR + ".ppt-fromoutline"); await press(CUR + f".ppt-file-pick[data-file='{m[1]}']"); await press(CUR + ".ppt-file-ok"); await pg.wait_for_timeout(50)
                 new = await pg.evaluate("f => PowerPointMore.slidesOf(f)", next(f for f in st["deck"]["files"] if f["name"] == m[1]))
                 have[int(m[2]):int(m[2])] = [{k: plain(v) for k, v in s.items()} for s in new]; locks[int(m[2]):int(m[2])] = [[] for _ in new]
+            if st["deck"].get("history") and any(x.startswith("[Hide slide") for x in extra):   # Section 5 of PowerPoint for IGCSE ICT: Undo brings a slide back
+                await press(CUR + ".ppt-rb-undo"); have = [{k: plain(v) for k, v in s.items() if k in ("title", "subtitle", "body", "body2", "layout")} for s in st["deck"]["history"][-1]]; locks = [[] for _ in have]
             async def menu(i, word, cls):   # the right-click menu, or the button on a phone
                 if phone: await press(thumb(i)); await press(CUR + cls)
                 else: await pg.click(thumb(i), button="right"); await pg.click(CUR + f".ppt-menu >> text={word}")
@@ -402,8 +404,39 @@ async def main():
                         if await pg.get_attribute(tt + ".ppt-pb-thead", "aria-pressed") != "true": await press(tt + ".ppt-pb-thead")
                     else: await table_line(f"[Change {m[1]}, slide {m[2]}: {w}]")
                 return True
+            # PowerPoint for IGCSE ICT, Section 5: clips, Animation Painter and hidden slides
+            painted = []
+            MEDIA5 = await pg.evaluate("window.PowerPointMore ? Object.fromEntries(Object.entries(PowerPointMore.MEDIA).map(([k, m]) => [m[0], [k, m[3]]])) : {}")
+            async def pick5(i, name):
+                await go(i)
+                if not await pg.locator(CUR + f".ppt-frame[aria-label^='{name}']").count(): await press(CUR + f".ppt-slide.is-live .ppt-pic:has(img[src*='powerpoint-media/{'speaker' if MEDIA5[name][1] == 'audio' else name.rsplit('.', 1)[0]}.svg'])")
+            async def clip_line(l):
+                m = re.match(r"\[(Hide|Unhide) slide (\d+)\]$", l)
+                if m:
+                    if phone: await go(int(m[2]) - 1); await press(CUR + ".ppt-rb-hide")
+                    else: await pg.click(thumb(int(m[2]) - 1), button="right"); await pg.click(CUR + f".ppt-menu >> text={m[1]} Slide")
+                    return True
+                m = re.match(r"\[Animation Painter: from slide (\d+) to slide (\d+)\]$", l)
+                if m:
+                    await go(int(m[1]) - 1); await press(CUR + ".ppt-slide.is-live .ppt-box-body", position={"x": 12, "y": 12}); await press(CUR + ".ppt-mb-anpaint"); await go(int(m[2]) - 1); await press(CUR + ".ppt-slide.is-live .ppt-box-body", position={"x": 12, "y": 12}); await pg.wait_for_timeout(100)
+                    painted.append(m[2]); return True
+                if painted and l.startswith(f"[Animate text, slide {painted[-1]}:"): return True
+                m = re.match(r"\[(Insert|Delete|Picture|Alt text|Clip) ([a-z-]+\.\w+)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)
+                if not m: return False
+                i, name = int(m[3]) - 1, m[2]
+                if m[1] == "Insert": await go(i); await press(CUR + {"video": ".ppt-rb-video", "audio": ".ppt-rb-audio"}.get(MEDIA5[name][1], ".ppt-rb-pic")); await press(CUR + f".ppt-gallery [data-pick={MEDIA5[name][0]}]"); return True
+                await pick5(i, name)
+                if m[1] == "Delete": await (press(tab + ".ppt-pb-del") if phone else pg.keyboard.press("Delete"))
+                elif m[1] == "Alt text": await press(tab + ".ppt-pb-alt"); await pg.fill(CUR + ".ppt-textbox .wd-altfield textarea", m[4]); await press(CUR + ".ppt-alt-ok")
+                elif m[1] == "Clip":
+                    for w in m[4].split(", "):
+                        if w.startswith("Start "): await press(tab + ".ppt-pb-start"); await choose6(w[6:])
+                        else: await press(tab + ".ppt-pb-clipicon")
+                else:
+                    for w in m[4].split(", "): v = re.match(r"([\d.]+) cm (.+)$", w); await cm3(SIDE[v[2]], v[1])
+                return True
             for l in extra:
-                if await more_line(l) or await chart_line(l) or await table_line(l) or await shape_line(l): continue
+                if await clip_line(l) or await more_line(l) or await chart_line(l) or await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]
