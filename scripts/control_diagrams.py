@@ -88,8 +88,20 @@ def temp_display():
         S = ((0, 0, 90, 18), (84, 10, 18, 92), (84, 118, 18, 92), (0, 202, 90, 18), (-12, 118, 18, 92), (-12, 10, 18, 92), (0, 101, 90, 18)); return "".join(B(x + a, 190 + b_, w, h, "#ef4444" if on == "1" else "#3b1212", 8) for (a, b_, w, h), on in zip(S, seg[ch]))
     save("temperature-display", 800, 600, b + R(130, 130, 540, 340, "#1f2933", 18, INK, 7) + R(156, 156, 488, 288, "#160808", 8) + digit(206, "2") + digit(346, "8") + C(492, 210, 15, "none", "#ef4444", 9) + f'<text x="516" y="{290}" font-size="110" font-weight="bold" fill="#ef4444">C</text>' + mid(400, 540, "Greenhouse temperature", 38, INK, True))
 
+def solenoid():
+    def half(x, on):
+        end = 300 if on else 372   # the collar on the free end of the metal rod
+        rod = R(end - 210, 244, 210, 42, "#9ca3af", 6, INK, 4)
+        coil = "".join(R(50 + i*34, 190, 26, 150, "#f59e0b" if on else "#d6a15c", 10, INK, 4) for i in range(5))
+        a, step = 214, (end - 214)/10   # the return spring sits between the coil and the collar
+        spring = P(f"M{a} 265 " + " ".join(f"L{a + step*k:.0f} {232 if k % 2 else 298}" for k in range(1, 10)) + f" L{end} 265", s=INK, sw=5)
+        collar = R(end, 226, 16, 78, "#374151", 2, INK, 3)
+        field = "".join(P(f"M64 {y} Q133 {y + d} 202 {y}", s="#2563eb", sw=7) for y, d in ((172, -46), (358, 46))) if on else ""
+        arrow = block(290, 138, 110, 56, "#38bdf8", "", 20, 180) if on else ""
+        return G(x, 0, 1, mid(210, 62, "Current ON" if on else "Current OFF", 40, "#b91c1c" if on else INK, True) + rod + coil + spring + collar + field + arrow + para(210, 440, ["The coil is a magnet.", "It pulls the rod in."] if on else ["No magnet. The spring", "holds the rod out."], 34))
+    save("solenoid-how", 860, 520, half(0, False) + R(428, 30, 4, 460, "#94a3b8") + half(440, True), BG)
 if __name__ == "__main__":
     both()
     loop("monitoring-loop", "MONITORING", ["If the data is _outside_ the range,", "a _warning message_ is shown", "or an _alarm_ is sounded"], ["The microprocessor _monitors_ the", "input data. Its output has _no direct_", "_effect_ on the data input"], G1, None)
     loop("control-loop", "CONTROL", ["If the data is _outside_ the range,", "the microprocessor starts", "a _physical output_"], ["The microprocessor's output _can_", "_affect_ the _next set_ of data input"], Y1, None)
-    for f in (vitals, alarm, street, heating, brakes, chemical, temp_display): f()
+    for f in (vitals, alarm, street, heating, brakes, chemical, temp_display, solenoid): f()

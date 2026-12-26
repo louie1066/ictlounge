@@ -29,7 +29,8 @@
 <p>Relays:</p>
 <ul><li>Used to open or close an electrical circuit.</li><li>Commonly used in automatic light systems, burglar alarms and traffic lights at junctions.</li></ul>
 <p>Solenoids:</p>
-<ul><li>These are coils of wire that expand/contract when electrical current is applied.</li><li>Used to open/close switches and valves to turn on/off motors or cause water to flow or stop flowing in washing machines.</li></ul>
+<ul><li>A solenoid is a coil of wire with a metal rod inside. When current flows, the coil becomes a magnet and pulls the rod. When the current stops, a spring pushes the rod back.</li><li>Used to work switches and valves, for example to let water into a washing machine.</li></ul>
+<figure class="lesson-figure lesson-figure--clear lesson-figure--cropped is-wide lesson-figure--solo"><img alt="How a solenoid works. With the current off, a metal rod sticks out of a coil of wire. With the current on, the coil becomes a magnet and pulls the rod in" loading="lazy" src="{{root}}images/lessons/control-solenoid-how.svg"/><figcaption>A solenoid turns electricity into a push or pull movement.</figcaption></figure>
 <p>Motors:</p>
 <ul><li>Used to move objects.</li><li>Used in automatic greenhouses to open/close windows, open/close automatic doors etc.</li></ul>
 <figure class="lesson-figure lesson-figure--even lesson-figure--cropped"><img alt="A relay with its cover off, showing a copper coil and metal contacts" loading="lazy" src="{{root}}images/lessons/control-relay.jpg"/><figcaption>Relay</figcaption></figure>
@@ -57,7 +58,7 @@
 <h2>Terms used in this section - Input frequency</h2>
 <p>The time intervals at which sensors input data are known as input frequency.</p>
 <p>Not all systems have the same input frequency:</p>
-<ul><li><strong>High frequency example</strong> - a vital signs monitor needs to input readings such as heart rate and temperature every few seconds to give accurate data about patient health.</li><li><strong>Low frequency example</strong> - an automatic street lamp system only needs data input every 30 minutes. This is because natural light levels change very gradually.</li></ul>
+<ul><li><strong>High frequency example</strong> - a vital signs monitor needs to input readings such as heart rate and temperature continuously to give accurate data about patient health.</li><li><strong>Low frequency example</strong> - an automatic street lamp system only needs data input every 30 minutes. This is because natural light levels change very gradually.</li></ul>
 <figure class="lesson-figure lesson-figure--even lesson-figure--cropped"><img alt="A patient with sensors stuck to the chest. Wires go to a small heart monitor" loading="lazy" src="{{root}}images/lessons/control-patient.jpg"/><figcaption>Patient vital signs have to be as up-to-date as possible.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--even lesson-figure--cropped"><img alt="A green street lamp next to a road in the daytime" loading="lazy" src="{{root}}images/lessons/control-street-lamp-day.jpg"/><figcaption>Natural light changes gradually and inputs can be read less frequently.</figcaption></figure>
 <h2>Monitoring and control systems</h2>
@@ -70,16 +71,16 @@
 <ul><li>Monitoring vital signs of a medical patient.</li><li>Monitoring the presence of an intruder in a home.</li><li>Monitoring the levels of pollution in a river.</li></ul>
 <p>Control:</p>
 <ul><li>Turning on street lamps when it gets dark and turning them off when it gets light.</li><li>Controlling the temperature in a central heating system.</li><li>Turning on sprinkler systems in a greenhouse when soil gets too dry and turning the sprinklers off when soil is moist enough.</li></ul>
-<figure class="lesson-figure lesson-figure--even lesson-figure--whole lesson-figure--cropped"><img alt="A small heart monitor with a green screen and four coloured leads" loading="lazy" src="{{root}}images/lessons/control-heart-monitor.jpg"/><figcaption>Vital sign monitoring machine.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--even lesson-figure--whole lesson-figure--cropped"><img alt="A small heart monitor with a green screen and four coloured leads" loading="lazy" src="{{root}}images/lessons/control-heart-monitor.jpg"/><figcaption>Vital signs monitoring machine.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--even lesson-figure--cropped"><img alt="Orange street lamps lighting an old street at night" loading="lazy" src="{{root}}images/lessons/control-street-lamps-night.jpg"/><figcaption>Automatic street lights.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--cropped lesson-figure--desktop lesson-figure--lead"><img alt="Drawing of a red number display in a greenhouse, showing 28 degrees Celsius" loading="lazy" src="{{root}}images/lessons/control-temperature-display.svg"/><figcaption>Monitoring systems display the data provided by sensors.</figcaption></figure>
 <h2>Difference between monitoring and control - Greenhouse</h2>
 <p>Monitoring (also sometimes called Measurement):</p>
-<ul><li>Temperature sensor detects and inputs the levels of heat in the greenhouse.</li><li>The microprocessor compares the data to pre-set values:<ul><li>If temperature is within acceptable range, just display the temperature on-screen.</li><li>If temperature is outside of acceptable range, display the temperature on-screen and alert the gardener with an alarm.</li></ul></li><li>The gardener will decide to open or close a window depending on the data shown on-screen.</li></ul>
+<ul><li>Temperature sensor detects and inputs the temperature in the greenhouse.</li><li>The microprocessor compares the data to pre-set values:<ul><li>If temperature is within acceptable range, just display the temperature on-screen.</li><li>If temperature is outside of acceptable range, display the temperature on-screen and alert the gardener with an alarm.</li></ul></li><li>The gardener will decide to open or close a window depending on the data shown on-screen.</li></ul>
 <figure class="lesson-figure lesson-figure--cropped lesson-figure--phone is-wide"><img alt="Drawing of a red number display in a greenhouse, showing 28 degrees Celsius" loading="lazy" src="{{root}}images/lessons/control-temperature-display.svg"/><figcaption>Monitoring systems display the data provided by sensors.</figcaption></figure>
 <p>Control:</p>
 <figure class="lesson-figure lesson-figure--clear lesson-figure--cropped lesson-figure--desktop"><img alt="A long row of greenhouse windows, all open" loading="lazy" src="{{root}}images/lessons/control-greenhouse-windows.jpg"/><figcaption>Control systems automatically initiate physical outputs such as opening and closing windows.</figcaption></figure>
-<ul><li>Temperature sensor detects and inputs the levels of heat in the greenhouse.</li><li>The microprocessor compares the data to pre-set values:<ul><li>If temperature is within acceptable range, do nothing.</li><li>If temperature is outside of acceptable range, send a signal to an actuator to open/close the windows.</li></ul></li><li>The microprocessor makes the decision to open/close windows without the aid of the gardener.</li></ul>
+<ul><li>Temperature sensor detects and inputs the temperature in the greenhouse.</li><li>The microprocessor compares the data to pre-set values:<ul><li>If temperature is within acceptable range, do nothing.</li><li>If temperature is outside of acceptable range, send a signal to an actuator to open/close the windows.</li></ul></li><li>The microprocessor makes the decision to open/close windows without the aid of the gardener.</li></ul>
 <figure class="lesson-figure lesson-figure--cropped lesson-figure--phone"><img alt="A long row of greenhouse windows, all open" loading="lazy" src="{{root}}images/lessons/control-greenhouse-windows.jpg"/><figcaption>Control systems automatically initiate physical outputs such as opening and closing windows.</figcaption></figure>
 <h2>Monitoring systems</h2>
 <aside class="callout callout-yellow"><p>A system that uses sensors and a microprocessor to monitor a process.</p></aside>
@@ -96,12 +97,12 @@
 <figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="Sensors on a patient send breathing, heart rate and temperature data through an ADC to a microprocessor, which checks the pre-set values. In range: show the data. Out of range: show the data and sound the alarm" loading="lazy" src="{{root}}images/lessons/control-vital-signs.svg"/><figcaption>A vital signs machine.</figcaption></figure>
 <h2>Examples of monitoring systems - burglar alarms</h2>
 <p>Input (sensors):</p>
-<ul><li><strong>Infra-red (motion) sensor</strong> - detects the movement of an intruder.</li><li><strong>Acoustic (sound) sensor</strong> - detects any noises made by an intruder.</li><li><strong>Pressure (weight) sensor</strong> - detects the weight of the intruder coming into the room.</li><li>If the sensor data is analogue, it is sent to a microprocessor via an ADC.</li></ul>
+<ul><li><strong>Infrared (motion) sensor</strong> - detects the movement of an intruder.</li><li><strong>Acoustic (sound) sensor</strong> - detects any noises made by an intruder.</li><li><strong>Pressure (weight) sensor</strong> - detects the weight of the intruder coming into the room.</li><li>If the sensor data is analogue, it is sent to a microprocessor via an ADC.</li></ul>
 <p>Processing (microprocessor):</p>
 <ul><li>The microprocessor monitors the sensor data in order to decide what the output will be.</li><li>If the output device is analogue, digital signals from the processor are converted to analogue via a digital-to-analogue converter (DAC). The signals instruct the output device what to do.</li></ul>
 <p>Output (loud siren or bright light):</p>
 <ul><li>If an intruder is not detected, the alarm will remain off.</li><li>If an intruder is detected, the microprocessor will send a signal telling an actuator to switch on the alarm (which could be a loud siren or a security light).</li></ul>
-<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="Pressure, infra-red and acoustic sensors send data through an ADC to a microprocessor. No intruder: the alarm stays off. Intruder: the alarm sounds" loading="lazy" src="{{root}}images/lessons/control-burglar-alarm.svg"/><figcaption>A burglar alarm.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="Pressure, infrared and acoustic sensors send data through an ADC to a microprocessor. No intruder: the alarm stays off. Intruder: the alarm sounds" loading="lazy" src="{{root}}images/lessons/control-burglar-alarm.svg"/><figcaption>A burglar alarm.</figcaption></figure>
 <h2>Control systems</h2>
 <aside class="callout callout-yellow"><p>A system that uses sensors, a microprocessor and actuators to control a process.</p></aside>
 <p>Control systems produce an output based on information received by sensors and instructions sent by the microprocessor:</p>
@@ -117,9 +118,9 @@
 <figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="A light sensor sends data through an ADC to a microprocessor. 35 lux or more: the lamp is off. Less than 35 lux: the lamp is on" loading="lazy" src="{{root}}images/lessons/control-street-lamps.svg"/><figcaption>Automatic street lamps.</figcaption></figure>
 <h2>Examples of control systems - central heating</h2>
 <p>Input (temperature sensor):</p>
-<ul><li>Heat sensor in the system detects temperature levels in the room.</li><li>Sensor data is fed into a microprocessor via an ADC.</li></ul>
+<ul><li>Temperature sensor in the system detects temperature levels in the room.</li><li>Sensor data is fed into a microprocessor via an ADC.</li></ul>
 <p>Processing (microprocessor):</p>
-<ul><li>The processor is pre-programmed with the desired room temperature (e.g. 20°C).</li><li>The processor compares data from heat sensors with the desired room temperature in its memory at regular intervals (once every minute, for example).</li><li>Signals instructing actuators what to do are sent via a DAC.</li></ul>
+<ul><li>The processor is pre-programmed with the desired room temperature (e.g. 20°C).</li><li>The processor compares data from temperature sensors with the desired room temperature in its memory at regular intervals (once every minute, for example).</li><li>Signals instructing actuators what to do are sent via a DAC.</li></ul>
 <p>Output (gas valve and water pump):</p>
 <ul><li>If sensor temperature data is &lt; pre-set value - actuators open the gas valve to the heater and turn on the water pump.</li><li>If sensor temperature data is &gt;= pre-set value - actuators close the gas valve and turn off the water pump.</li></ul>
 <figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="A keypad sets the temperature to 20 degrees and a sensor measures the room. 20 degrees or more: gas valve closed and pump off. Less than 20 degrees: gas valve open and pump on" loading="lazy" src="{{root}}images/lessons/control-central-heating.svg"/><figcaption>A central heating system.</figcaption></figure>
@@ -133,7 +134,7 @@
 <figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="A magnetic sensor sends the wheel speed to a microprocessor, which compares it with the other wheels. Same speed: do nothing. Faster: more brake pressure. Slower: less brake pressure" loading="lazy" src="{{root}}images/lessons/control-anti-lock-brakes.svg"/><figcaption>Anti-lock brakes in a car.</figcaption></figure>
 <h2>Examples of control systems - chemical process control</h2>
 <p>Input (sensors):</p>
-<ul><li><strong>Temperature sensor</strong> - detects the heat levels in the chemical reactor.</li><li><strong>pH sensor</strong> - detects acidity levels in the reactor.</li><li>Sensor data is fed to a microprocessor via an ADC.</li></ul>
+<ul><li><strong>Temperature sensor</strong> - detects the temperature in the chemical reactor.</li><li><strong>pH sensor</strong> - detects acidity levels in the reactor.</li><li>Sensor data is fed to a microprocessor via an ADC.</li></ul>
 <p>Processing (microprocessor):</p>
 <ul><li>The microprocessor compares the sensor data with pre-set values stored in memory.</li><li>Digital signals from the processor to outputs are converted to analogue using a DAC.</li></ul>
 <p>Output (heaters and valves):</p>
