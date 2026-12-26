@@ -345,6 +345,46 @@ def section_6():
     write("headings-to-slides", "A Word file on the left and two slides on the right. The Heading 1 lines Feeding times and Our shop become slide titles. The Heading 2 lines become bullets. The normal text, Please be quiet, is left out", p + [text(486, 432, "Normal text is left out", size=19)])
 
 
+def section_7():
+    cover("section-7-animation-you-control", "A toy train that moves along a dotted path from a green point to a red point", [
+        rect(20, 20, 440, 300, "#ffffff"), path("M96 220C150 60 320 60 384 196", "none", LINE, 5, 'stroke-dasharray="14 10"'), circle(96, 220, 11, "#16a34a", "#fff", 2), circle(384, 196, 11, "#dc2626", "#fff", 2),
+        rect(70, 236, 96, 34, "#b91c1c", INK, 3, 5), rect(74, 200, 40, 38, "#1d4ed8", INK, 3, 4), rect(140, 214, 14, 24, INK, INK, 2, 2), circle(90, 276, 13, "#fcd34d", INK), circle(142, 276, 13, "#fcd34d", INK), path("M46 292H440", "none", INK, 4)])
+    cards("four-kinds-of-animation", "Four kinds of animation. Entrance, green star: something comes onto the slide. Emphasis, yellow star: it is there, and you want people to look. Exit, red star: it leaves the slide. Motion path: it goes from one place to another", "Four kinds of animation",
+          [("Entrance (green)", ["It comes onto the slide"]), ("Emphasis (yellow)", ["It is there: look at it now"]), ("Exit (red)", ["It leaves the slide"]), ("Motion path", ["It goes to another place"])])
+    p = [head("When does it start?"), left(24, 88, "Click", 20, bold=True), path("M120 66V400", "none", "#94a3b8", 3)] + [text(120 + i * 110, 426, f"{i} s", size=18) for i in range(5)] + [path(f"M{120 + i * 110} 100V400", "none", "#cbd5e1", 1) for i in range(1, 5)]
+    for k, (n, a, w, col) in enumerate([("On Click", 0, 1, "#156082"), ("With Previous", 0, 1, "#166534"), ("After Previous", 1, 1, "#9a3412"), ("Delay", 2, 1.5, "#6b21a8")]):
+        y = 108 + k * 74
+        p += [rect(120 + a * 110, y, w * 110, 40, col, INK, 2, 6), (text(330, y + 28, "With Previous, Delay 1 s", 20, anchor="end", bold=True) if k == 3 else left(132 + (a + w) * 110, y + 28, n, 20, bold=True))]
+    write("start-of-animations", "A time line in seconds after one click. The On Click animation runs from 0 to 1. With Previous runs at the same time, from 0 to 1. After Previous runs from 1 to 2. With Previous and a delay of 1 second waits one more second, and runs from 2 to 3 and a half", p + [text(320, 462, "One click, four animations.", size=20, bold=True)])
+    pair("emphasis-and-exit", "On the left an emphasis: the ticket price grows to one and a half times its size. On the right an exit: the old price fades out", "Look here! Goodbye!",
+         ("Emphasis", ["It stays, but it moves", "or changes"], lambda x, y: [rect(x, y, 260, 170), text(x + 70, y + 98, "$9", size=34, bold=True), arrow(f"M{x + 104} {y + 86}H{x + 138}", width=4), text(x + 196, y + 106, "$9", size=60, bold=True, fill="#b45309")]),
+         ("Exit", ["It goes away", "and makes space"], lambda x, y: [rect(x, y, 260, 170), text(x + 66, y + 100, "$12", size=44, bold=True), arrow(f"M{x + 116} {y + 86}H{x + 150}", width=4), f'<g opacity="0.25">{text(x + 200, y + 100, "$12", size=44, bold=True)}</g>']))
+    p = [head("Green to red"), rect(30, 58, 580, 300)]
+    for y, d, s in ((110, "M150 110H390", "Line"), (208, "M150 214C190 130 350 130 390 214", "Arc"), (300, "M150 304A60 34 0 1 1 149 305", "Loop")):
+        p += [left(50, y + 8, s, 22, bold=True), path(d, "none", LINE, 4, 'stroke-dasharray="10 8"'), circle(150, 110 if s == "Line" else 214 if s == "Arc" else 304, 10, "#16a34a", "#fff", 2)] + ([circle(390, 110 if s == "Line" else 214, 10, "#dc2626", "#fff", 2)] if s != "Loop" else [])
+    write("motion-paths", "Three motion paths: a line, an arc and a loop. The green point is the start and the red point is the end. A loop comes back to its start", p + [left(430, 116, "Drag the red point", 19), left(430, 142, "to change the end", 19), left(430, 306, "It comes back", 19), text(320, 404, "Green: the start. Red: the end.", size=21, bold=True), text(320, 440, "The path starts in the middle of the object.", size=20)])
+    pair("dim-old-points", "On the left three points are all black, so people read ahead or read the old ones. On the right the first two points are grey and only the third one is black", "Old points turn grey",
+         ("Without dim", ["Three points", "Where are we?"], lambda x, y: [rect(x, y, 260, 170)] + [left(x + 24, y + 48 + i * 46, "\u2022 " + s, 23, bold=True) for i, s in enumerate(["Wind it up", "Let it go", "Watch it walk"])]),
+         ("Dim to grey", ["Only the new point", "is strong"], lambda x, y: [rect(x, y, 260, 170)] + [f'<g opacity="{1 if i == 2 else 0.4}">{left(x + 24, y + 48 + i * 46, chr(8226) + " " + s, 23, bold=True)}</g>' for i, s in enumerate(["Wind it up", "Let it go", "Watch it walk"])]))
+    p = [head("One chart, two ways to build it")]
+    for k, (n, s) in enumerate([("By Series", "First all of one colour"), ("By Category", "First all of one month")]):
+        y = 60 + k * 200
+        p += [box(20, y, 600, 188, COLS[k]), left(40, y + 34, n, 23, bold=True), left(230, y + 34, s, 20)]
+        for j in range(2):
+            x0 = 50 + j * 300
+            p += [rect(x0, y + 50, 250, 124)] + [text(x0 + 26, y + 78, "12"[j], size=20, bold=True)] + [path(f"M{x0 + 30} {y + 164}H{x0 + 236}", "none", INK, 2)]
+            for m, (a, b) in enumerate([(0.5, 0.8), (0.9, 0.6)]):
+                q = x0 + 54 + m * 92
+                on = (True, j == 1) if k == 0 else (m <= j, m <= j)
+                p += ([rect(q, y + 164 - 90 * a, 32, 90 * a, "#156082", INK, 1, 0)] if on[0] else []) + ([rect(q + 34, y + 164 - 90 * b, 32, 90 * b, "#c2570c", INK, 1, 0)] if on[1] else [])
+        p += [arrow(f"M304 {y + 112}H344", width=4)]
+    write("chart-by-series-or-category", "Two ways to build a chart. By Series: first all the blue columns, then all the orange ones. By Category: first the two columns of the first month, then those of the second month", p)
+    p = [head("Morph: PowerPoint fills the gap")]
+    p += [*slide(30, 80, 250, 150, "Slide 1", False, 20), circle(78, 176, 22, "#f59e0b"), *slide(360, 80, 250, 150, "Slide 2", False, 20), circle(546, 168, 46, "#f59e0b"), arrow("M288 158H352", width=6)]
+    p += [rect(110, 270, 420, 120, "#f8fafc"), *[f'<g opacity="{0.25 + i * 0.18}">{circle(150 + i * 86, 340 - i * 5, 18 + i * 6, "#f59e0b")}</g>' for i in range(5)], text(320, 424, "You see one smooth move.", size=21, bold=True), text(320, 456, "The same object is on both slides.", size=20)]
+    write("how-morph-works", "Slide 1 has a small orange ball on the left. Slide 2 has the same ball, big and on the right. With Morph, people see one smooth move between the two", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

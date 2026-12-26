@@ -4097,9 +4097,9 @@
         slide.className = "ppt-slide" + skinClass(s.skin);
         slide.innerHTML = slideHtml(s, false, at + 1);
         far = Math.max(far, near(at, 1) < 0 ? slides.length - 1 : at);   // hidden slides at the end do not count
-        clicks = clicksOf(s);
+        clicks = MORE && MORE.timeline && MORE.timeline(s) || clicksOf(s);   // the Animation Pane of js/powerpoint-advanced.js
         done1 = all ? clicks.length : 0;
-        waitFrom(slide, s, clicks, done1);
+        (clicks.tl ? MORE.tlWait : waitFrom)(slide, s, clicks, done1);
         if (was) {
           comeIn(scene, slide, was === "black" ? ["ppt-slide ppt-black", ""] : old, s.mov);
           if (s.mov.tr && calm()) { note.textContent = "Slide " + (at + 1) + " comes in with " + transName(s.mov) + ". Your device asks for less movement, so it is here at once."; }
@@ -4107,6 +4107,7 @@
         if (LK) { LK.draw(slide); }
         if (MP) { MP.draw(slide, s, done1, all); }
       } else if (MP) { MP.stop(); }
+      if (MORE && MORE.showDrawn) { MORE.showDrawn(slide, s, was, over, calm(), note); }
       if (AT) { AT.draw(over ? null : s); back.hidden = next.hidden = AT.kiosk; }
       buttons();
     }
@@ -4184,7 +4185,7 @@
       };
       o.draw = function () {
         var to = near(at, 1), n = slides[to], s = slides[at], step1 = !over && clicks[done1];
-        nextHead.textContent = step1 ? "Next click: " + clickWords(s, step1) : "Next slide";
+        nextHead.textContent = step1 ? "Next click: " + (step1.words || clickWords(s, step1)) : "Next slide";
         nextSlide.hidden = over || !n;
         nextEnd.hidden = !nextSlide.hidden;
         if (n) { nextSlide.className = "ppt-slide" + skinClass(n.skin); nextSlide.innerHTML = slideHtml(n, false, to + 1); }
@@ -4200,6 +4201,7 @@
       if (over) { if (d > 0) { finish(); return; } over = false; draw(null, true); return; }
       if (d > 0 && done1 < clicks.length) {   // the next thing on this slide
         leaveScene(scene, slide);
+        if (clicks.tl) { note.textContent = "Now: " + MORE.tlBring(slide, slides[at], clicks, done1, calm()); done1++; buttons(); return; }
         if (clicks[done1].m.an.k === "play") { note.textContent = "Now playing: " + clickWords(slides[at], clicks[done1]); }
         bring(slide, slides[at], clicks[done1], MP);
         if (clicks[done1].m.an.k !== "play") { note.textContent = "Now on the slide: " + clickWords(slides[at], clicks[done1]) + (calm() && clicks[done1].m.an.k !== "appear" ? " (" + ANIMS[clicks[done1].m.an.k][0] + ")" : ""); }
@@ -4208,7 +4210,7 @@
         buttons();
         return;
       }
-      if (d < 0 && done1) { leaveScene(scene, slide); done1--; if (MP) { MP.stop(); } waitFrom(slide, slides[at], clicks, done1); note.textContent = ""; buttons(); return; }
+      if (d < 0 && done1) { leaveScene(scene, slide); done1--; if (MP) { MP.stop(); } (clicks.tl ? MORE.tlWait : waitFrom)(slide, slides[at], clicks, done1); note.textContent = ""; buttons(); return; }
       if (near(at, d) < 0 && d > 0 && AT && AT.loops) { AT.round(); at = near(-1, 1); draw("slide"); return; }   // the loop starts again
       if (near(at, d) < 0) { if (d > 0) { over = true; draw(); } return; }
       at = near(at, d);
@@ -4217,6 +4219,7 @@
     function finish() {
       if (ended) { return; }
       ended = true;
+      if (MORE && MORE.showDone) { MORE.showDone(); }
       clearInterval(ticking);
       if (AT) { AT.stop(); used.lo = AT.lo(); }
       if (MP) { MP.stop(); }
@@ -4373,7 +4376,7 @@
       holder.classList.add("is-live");
     });
   }
-  var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
+  var api = { pointsOf: pointsOf, colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
     withMov: withMov, readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics, picWith: picWith, withSkin: withSkin, withText: withText, startSlide: readSlide, withLook: withLook, withFmt: function (s, fmt, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, fmt, s.skin, pics, s.mov, s.ex); } };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }

@@ -748,6 +748,123 @@ def learner_files(n, ad):   # section-6-tickets.xlsx and so on: the files that t
         basic.save(d, f"section-{n}-{name}")
 
 
+# Section 7: the Animation Pane as p:timing, and Morph
+FX = {"appear": ("entr", 1, 0), "fade": ("entr", 10, 0), "fly": ("entr", 2, 4), "wipe": ("entr", 22, 8), "zoom": ("entr", 23, 16), "pulse": ("emph", 26, 0), "spin": ("emph", 8, 0), "grow": ("emph", 6, 0), "color": ("emph", 1, 2), "gone": ("exit", 1, 0), "out": ("exit", 10, 0), "flyout": ("exit", 2, 4)}
+
+
+def path_of(e):   # as pathOf() in js/powerpoint-advanced.js, in parts of the slide
+    import math
+    x, y = e["x"] / 33.87, e["x"] / 19.05
+    one = {"right": (x, 0), "left": (-x, 0), "up": (0, -y), "down": (0, y)}.get(e["t"])
+    if one:
+        return f"M 0 0 L {one[0]:.5f} {one[1]:.5f} E"
+    pts = [i / 24 * math.pi * (2 if e["t"] == "loop" else 1) for i in range(1, 25)]
+    pts = [(x / 2 * math.sin(a), y / 2 * (1 - math.cos(a))) if e["t"] == "loop" else (x / 2 * (1 - math.cos(a)), -y / 3 * math.sin(a)) for a in pts]
+    return "M 0 0 " + " ".join(f"L {a:.5f} {b:.5f}" for a, b in pts) + " E"
+
+
+def timeline(slide, s, shapes, n, d):
+    ad = (s.get("ex") or {}).get("ad") or {}
+    if ad.get("mo"):
+        for nm, o in shapes.items():
+            name_it(o, "!!" + nm)
+        op = {"word": "byWord", "chr": "byChar"}.get(ad.get("me"), "byObject")
+        ms = round(ad.get("md", 2) * 1000)
+        slide._element.append(etree.fromstring(f'<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" {PNS}><mc:Choice xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159"><p:transition spd="slow" xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" p14:dur="{ms}">'
+                                               f'<p159:morph option="{op}"/></p:transition></mc:Choice><mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>'))
+    if not ad.get("tl"):
+        return
+    c = [2]
+
+    def nid():
+        c[0] += 1
+        return c[0]
+    clicks, builds, group = [], [], {}
+    for e in ad["tl"]:
+        obj = slide.placeholders[1] if e["w"] == "Content" else slide.placeholders[0] if e["w"] == "Title" else shapes[e["w"]]
+        pic = dict(zip(s["names"], s["pics"])).get(e["w"], {})
+        text = e["w"] in ("Content", "Title") or pic.get("shape") and pic["shape"] not in ("line", "arrow")
+        grp = group[e["w"]] = group.get(e["w"], -1) + 1
+        parts = [None]
+        if e.get("g") == "para":
+            parts = [f'<p:txEl><p:pRg st="{k}" end="{k}"/></p:txEl>' for k in range(len(obj.text_frame.paragraphs))]
+        elif pic.get("chart") and e.get("g"):
+            size = len(pic["data"][0]) - 1 if e["g"] == "series" else len(pic["data"]) - 1
+            parts = [f'<p:graphicEl><a:chart seriesIdx="{k if e["g"] == "series" else -3}" categoryIdx="{-3 if e["g"] == "series" else k}" bldStep="{"series" if e["g"] == "series" else "category"}"/></p:graphicEl>' for k in range(size)]
+        if text:
+            builds.append(f'<p:bldP spid="{obj.shape_id}" grpId="{grp}"' + (" build='p'" if e.get("g") == "para" else "" if e["w"] in ("Content", "Title") else ' animBg="1"') + "/>")
+        elif pic.get("chart"):
+            builds.append(f'<p:bldGraphic spid="{obj.shape_id}" grpId="{grp}">' + (f'<p:bldSub><a:bldChart bld="{"series" if e["g"] == "series" else "category"}" animBg="0"/></p:bldSub>' if e.get("g") else "<p:bldAsOne/>") + "</p:bldGraphic>")
+        for k, part in enumerate(parts):
+            how = "click" if k and e["s"] == "with" else e["s"]
+            if how == "click" or not clicks:
+                clicks.append({"auto": how != "click", "groups": [[0, []]], "at": 0, "end": 0})
+            q = clicks[-1]
+            if how == "after" and q["groups"][-1][1]:
+                q["at"] = q["end"]
+                q["groups"].append([q["at"], []])
+            q["groups"][-1][1].append((e, obj.shape_id, part, how, grp if text or pic.get("chart") else None))
+            q["end"] = max(q["end"], q["at"] + round((e["d"] + e["u"]) * 1000))
+    out = []
+    for q in clicks:
+        a = nid()
+        begin = '<p:cond delay="indefinite"/>' + ('<p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>' if q["auto"] else "")
+        body = ""
+        for at, effects_ in q["groups"]:
+            b = nid()
+            body += f'<p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="{at}"/></p:stCondLst><p:childTnLst>' + "".join(one_effect(nid, *x) for x in effects_) + "</p:childTnLst></p:cTn></p:par>"
+        out.append(f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst>{begin}</p:stCondLst><p:childTnLst>{body}</p:childTnLst></p:cTn></p:par>')
+    slide._element.append(etree.fromstring(f'<p:timing {PNS}><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{"".join(out)}</p:childTnLst></p:cTn>'
+                                           '<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>'
+                                           + (f'<p:bldLst>{"".join(builds)}</p:bldLst>' if builds else "") + "</p:timing>"))
+
+
+def one_effect(nid, e, spid, part, how, grp):
+    c, ms = nid(), max(1, round(e["u"] * 1000))
+    what = f'<p:tgtEl><p:spTgt spid="{spid}">{part or ""}</p:spTgt></p:tgtEl>' if part else f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>'
+    attr = lambda *a: "<p:attrNameLst>" + "".join(f"<p:attrName>{x}</p:attrName>" for x in a) + "</p:attrNameLst>"   # noqa: E731
+    show = lambda v, at=0: f'<p:set><p:cBhvr><p:cTn id="{nid()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="{at}"/></p:stCondLst></p:cTn>{what}{attr("style.visibility")}</p:cBhvr><p:to><p:strVal val="{v}"/></p:to></p:set>'   # noqa: E731
+    move = lambda name, a, b: (f'<p:anim calcmode="lin" valueType="num"><p:cBhvr additive="base"><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}{attr(name)}</p:cBhvr><p:tavLst><p:tav tm="0"><p:val><p:strVal val="{a}"/></p:val></p:tav><p:tav tm="100000"><p:val><p:strVal val="{b}"/></p:val></p:tav></p:tavLst></p:anim>')   # noqa: E731
+    t = e["t"]
+    kind, preset, sub = FX.get(t, ("path", 0, 0))
+    x = show("visible") if kind == "entr" else ""
+    if t == "fade":
+        x += f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{ms}"/>{what}</p:cBhvr></p:animEffect>'
+    elif t == "wipe":
+        x += f'<p:animEffect transition="in" filter="wipe(left)"><p:cBhvr><p:cTn id="{nid()}" dur="{ms}"/>{what}</p:cBhvr></p:animEffect>'
+    elif t == "fly":
+        x += move("ppt_x", "#ppt_x", "#ppt_x") + move("ppt_y", "1+#ppt_h/2", "#ppt_y")
+    elif t == "zoom":
+        x += move("ppt_w", "0", "#ppt_w") + move("ppt_h", "0", "#ppt_h")
+    elif t == "pulse":
+        x = (f'<p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" tmFilter="0, 0; .2, .5; .8, .5; 1, 0"/>{what}</p:cBhvr></p:animEffect><p:animScale><p:cBhvr><p:cTn id="{nid()}" dur="{ms // 2 or 1}" autoRev="1" fill="hold"/>{what}</p:cBhvr><p:by x="105000" y="105000"/></p:animScale>')
+    elif t == "spin":
+        x = f'<p:animRot by="21600000"><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}{attr("r")}</p:cBhvr></p:animRot>'
+    elif t == "grow":
+        x = f'<p:animScale><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}</p:cBhvr><p:by x="150000" y="150000"/></p:animScale>'
+    elif t == "color":
+        x = (f'<p:animClr clrSpc="rgb" dir="cw"><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}{attr("fillcolor")}</p:cBhvr><p:to><a:schemeClr val="accent2"/></p:to></p:animClr>'
+             f'<p:set><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}{attr("fill.type")}</p:cBhvr><p:to><p:strVal val="solid"/></p:to></p:set><p:set><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}{attr("fill.on")}</p:cBhvr><p:to><p:strVal val="true"/></p:to></p:set>')
+    elif t == "out":
+        x = f'<p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{ms}"/>{what}</p:cBhvr></p:animEffect>' + show("hidden", ms - 1)
+    elif t == "flyout":
+        x = move("ppt_x", "ppt_x", "ppt_x") + move("ppt_y", "ppt_y", "1+ppt_h/2") + show("hidden", ms - 1)
+    elif t == "gone":
+        x = show("hidden")
+    elif kind == "path":
+        x = f'<p:animMotion origin="layout" path="{path_of(e)}" pathEditMode="relative" ptsTypes=""><p:cBhvr><p:cTn id="{nid()}" dur="{ms}" fill="hold"/>{what}{attr("ppt_x", "ppt_y")}</p:cBhvr></p:animMotion>'
+    after = ""
+    if e.get("a") == "dim":
+        after = f'<p:subTnLst><p:animClr clrSpc="rgb" dir="cw"><p:cBhvr override="childStyle"><p:cTn dur="1" fill="hold" display="0" masterRel="nextClick" afterEffect="1"/>{what}{attr("ppt_c")}</p:cBhvr><p:to><a:srgbClr val="A6A6A6"/></p:to></p:animClr></p:subTnLst>'
+    elif e.get("a") in ("hide", "next"):
+        when = f'<p:stCondLst><p:cond evt="end" delay="0"><p:tn val="{c}"/></p:cond></p:stCondLst>' if e["a"] == "hide" else ""
+        after = f'<p:subTnLst><p:set><p:cBhvr override="childStyle"><p:cTn dur="1" fill="hold" display="0" masterRel="{"sameClick" if when else "nextClick"}" afterEffect="1">{when}</p:cTn>{what}{attr("style.visibility")}</p:cBhvr><p:to><p:strVal val="hidden"/></p:to></p:set></p:subTnLst>'
+    return (f'<p:par><p:cTn id="{c}" presetID="{preset}" presetClass="{kind}" presetSubtype="{sub}" fill="hold" {"" if grp is None else f"grpId=\'{grp}\' "}nodeType="{how}Effect"><p:stCondLst><p:cond delay="{round(e["d"] * 1000)}"/></p:stCondLst><p:childTnLst>{x}</p:childTnLst>{after}</p:cTn></p:par>')
+
+
+SLIDE.append(timeline)
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")

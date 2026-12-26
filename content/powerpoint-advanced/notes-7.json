@@ -1,0 +1,2234 @@
+{
+ "title": "Section 7 Notes: Animation You Control",
+ "summary": "Detailed notes for PowerPoint Advanced Section 7: the four kinds of animation, the Animation Pane, motion paths, dimming, charts step by step and Morph.",
+ "concepts": [
+  {
+   "id": "n-four-kinds-of-animation",
+   "lesson": "four-kinds-of-animation",
+   "title": "Four Kinds of Animation",
+   "intro": "<p>There are four kinds: in, look, out and move. Each one has a colour in PowerPoint.</p>",
+   "terms": [
+    {
+     "term": "Entrance",
+     "say": "An animation that brings something onto the slide."
+    },
+    {
+     "term": "Emphasis",
+     "say": "An animation for something that is on the slide already."
+    },
+    {
+     "term": "Exit",
+     "say": "An animation that takes something away."
+    },
+    {
+     "term": "Motion path",
+     "say": "An animation that moves something along a line."
+    }
+   ],
+   "steps": [
+    "Click the object.",
+    "Choose <strong>Animations</strong> &gt; <strong>Add Animation</strong>.",
+    "Choose the kind and the effect.",
+    "Play the slide."
+   ],
+   "powerpoint": {
+    "path": "Animations > Add Animation",
+    "note": "Green stars are entrances, yellow ones are emphasis, and red ones are exits. <strong>Motion Paths</strong> are at the bottom of the list. Use <strong>Add Animation</strong> for a second effect on the same object. The other button changes the first one."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/four-kinds-of-animation.svg",
+     "alt": "Four kinds of animation. Entrance, green star: something comes onto the slide. Emphasis, yellow star: it is there, and you want people to look. Exit, red star: it leaves the slide. Motion path: it goes from one place to another",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three clicks",
+    "intro": "<p>Click Animation Pane, then Play This Slide.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Feeding time",
+       "pics": [
+        {
+         "pic": "penguin",
+         "x": 3,
+         "y": 6,
+         "w": 8,
+         "h": 11,
+         "alt": "A penguin"
+        },
+        {
+         "shape": "oval",
+         "id": 2,
+         "x": 14,
+         "y": 7,
+         "w": 7,
+         "h": 7,
+         "text": "Fish",
+         "fill": "orange",
+         "line": "black",
+         "ts": 24,
+         "b": true,
+         "tc": "black"
+        },
+        {
+         "shape": "round",
+         "id": 3,
+         "x": 23,
+         "y": 8,
+         "w": 8,
+         "h": 5,
+         "text": "11 o'clock",
+         "fill": "purple",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        }
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Penguin",
+          "t": "fade",
+          "s": "click"
+         },
+         {
+          "w": "Oval 2",
+          "t": "pulse",
+          "s": "click"
+         },
+         {
+          "w": "Rounded Rectangle 3",
+          "t": "out",
+          "s": "click"
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "anpane"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "Click 1: the penguin comes.",
+     "Click 2: look at the fish.",
+     "Click 3: the time goes away."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "An animation on everything",
+     "why": "People wait for effects and forget the message.",
+     "right": "Animate only what you explain step by step"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Spin",
+     "task": "<p>Give Oval 2 the emphasis <strong>Spin</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Oval 2",
+           "t": "spin",
+           "s": "click",
+           "u": 2
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>It turns once.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Clean up",
+     "task": "<p>Remove the animation of the penguin. Keep the other one.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fly",
+           "s": "click"
+          },
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "zoom",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "zoom",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>Now the penguin is there from the start.</p>"
+    }
+   ],
+   "remember": [
+    "Ask first: does it come, stay, move or leave?",
+    "One idea needs one animation."
+   ]
+  },
+  {
+   "id": "n-time-your-animations",
+   "lesson": "time-your-animations",
+   "title": "Time Your Animations",
+   "intro": "<p>The Animation Pane is a list in time. Each animation starts with a click, together with the one before, or after it.</p>",
+   "terms": [
+    {
+     "term": "With Previous",
+     "say": "It starts together with the animation before it."
+    },
+    {
+     "term": "After Previous",
+     "say": "It starts when the animation before it has finished."
+    },
+    {
+     "term": "Delay",
+     "say": "The time to wait before an animation starts."
+    }
+   ],
+   "steps": [
+    "Open the <strong>Animation Pane</strong>.",
+    "Put the animations in the right order.",
+    "Choose <strong>Start</strong> for each one.",
+    "Type <strong>Duration</strong> and <strong>Delay</strong>.",
+    "Play the slide."
+   ],
+   "powerpoint": {
+    "path": "Animations > Animation Pane",
+    "note": "Choose <strong>Start</strong>, <strong>Duration</strong> and <strong>Delay</strong> on the ribbon. Drag an animation up or down in the pane to change the order.",
+    "win": "Alt, A, C"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/start-of-animations.svg",
+     "alt": "A time line in seconds after one click. The On Click animation runs from 0 to 1. With Previous runs at the same time, from 0 to 1. After Previous runs from 1 to 2. With Previous and a delay of 1 second waits one more second, and runs from 2 to 3 and a half",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One click, three things",
+    "intro": "<p>Play the slide and count the clicks.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Feeding time",
+       "pics": [
+        {
+         "pic": "penguin",
+         "x": 3,
+         "y": 6,
+         "w": 8,
+         "h": 11,
+         "alt": "A penguin"
+        },
+        {
+         "shape": "oval",
+         "id": 2,
+         "x": 14,
+         "y": 7,
+         "w": 7,
+         "h": 7,
+         "text": "Fish",
+         "fill": "orange",
+         "line": "black",
+         "ts": 24,
+         "b": true,
+         "tc": "black"
+        },
+        {
+         "shape": "round",
+         "id": 3,
+         "x": 23,
+         "y": 8,
+         "w": 8,
+         "h": 5,
+         "text": "11 o'clock",
+         "fill": "purple",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        }
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Penguin",
+          "t": "fade",
+          "s": "click"
+         },
+         {
+          "w": "Oval 2",
+          "t": "zoom",
+          "s": "with"
+         },
+         {
+          "w": "Rounded Rectangle 3",
+          "t": "wipe",
+          "s": "after",
+          "d": 0.5
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "anpane"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The penguin and the fish come together.",
+     "The time comes half a second later.",
+     "You click only once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Long durations for small things",
+     "why": "People wait, and you stand there.",
+     "right": "Half a second is enough for most entrances"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Together",
+     "task": "<p>Start the second animation <strong>With Previous</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Oval 2",
+           "t": "fade",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Oval 2",
+           "t": "fade",
+           "s": "with"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>Both have the number 1 now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Wait a little",
+     "task": "<p>The time comes too early. Give the second animation a delay of <strong>2</strong> seconds.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fly",
+           "s": "click"
+          },
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "zoom",
+           "s": "after"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fly",
+           "s": "click"
+          },
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "zoom",
+           "s": "after",
+           "d": 2
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>People see the penguin first.</p>"
+    }
+   ],
+   "remember": [
+    "With Previous: together. After Previous: one after the other.",
+    "The Animation Pane shows the order from top to bottom."
+   ]
+  },
+  {
+   "id": "n-emphasis-and-exit",
+   "lesson": "emphasis-and-exit",
+   "title": "Emphasis and Exit",
+   "intro": "<p>Emphasis is for objects that are on the slide. Exit takes them away until the slide opens again.</p>",
+   "terms": [
+    {
+     "term": "Grow/Shrink",
+     "say": "An emphasis that changes the size."
+    },
+    {
+     "term": "Duration",
+     "say": "How long an animation takes."
+    }
+   ],
+   "steps": [
+    "Click the object.",
+    "Choose <strong>Add Animation</strong>.",
+    "Choose a yellow or a red star.",
+    "Set the start and the duration."
+   ],
+   "powerpoint": {
+    "path": "Animations > Add Animation > Emphasis or Exit",
+    "note": "For <strong>Grow/Shrink</strong>, the size is in <strong>Effect Options</strong>. The usual size is 150%."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/emphasis-and-exit.svg",
+     "alt": "On the left an emphasis: the ticket price grows to one and a half times its size. On the right an exit: the old price fades out",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Out, then bigger",
+    "intro": "<p>Play the slide.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Family tickets",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 4,
+         "y": 8,
+         "w": 10,
+         "h": 5,
+         "text": "Old: 12 euros",
+         "fill": "grey",
+         "line": "black",
+         "ts": 24,
+         "b": true,
+         "tc": "black"
+        },
+        {
+         "shape": "round",
+         "id": 3,
+         "x": 19,
+         "y": 8,
+         "w": 11,
+         "h": 5,
+         "text": "Now: 9 euros",
+         "fill": "darkgreen",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        }
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Rounded Rectangle 2",
+          "t": "out",
+          "s": "click",
+          "u": 1
+         },
+         {
+          "w": "Rounded Rectangle 3",
+          "t": "grow",
+          "s": "after"
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "anpane"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "One click starts both.",
+     "The old price goes.",
+     "The new price grows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Putting a white box over the old price",
+     "why": "In the notes pages and on paper, people see the white box.",
+     "right": "Use an exit"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A pulse",
+     "task": "<p>Give the new price the emphasis <strong>Pulse</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "pulse",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>A pulse is short and calm.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Slower",
+     "task": "<p>The old price leaves too fast. Set its duration to <strong>2</strong> seconds.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rounded Rectangle 2",
+           "t": "out",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rounded Rectangle 2",
+           "t": "out",
+           "s": "click",
+           "u": 2
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>Now everybody sees it go.</p>"
+    }
+   ],
+   "remember": [
+    "Emphasis says: look here now.",
+    "Exit makes space for something new."
+   ]
+  },
+  {
+   "id": "n-move-objects-along-a-path",
+   "lesson": "move-objects-along-a-path",
+   "title": "Move Objects Along a Path",
+   "intro": "<p>A motion path moves an object from a green point to a red point.</p>",
+   "terms": [
+    {
+     "term": "Start point",
+     "say": "The green end of a motion path."
+    },
+    {
+     "term": "End point",
+     "say": "The red end of a motion path."
+    }
+   ],
+   "steps": [
+    "Click the object.",
+    "Choose <strong>Add Animation</strong> &gt; <strong>Motion Paths</strong>.",
+    "Click the path and drag the red point.",
+    "Set the duration. A long way needs more time."
+   ],
+   "powerpoint": {
+    "path": "Animations > Add Animation > Motion Paths",
+    "note": "Choose <strong>Lines</strong>, <strong>Arcs</strong>, <strong>Loops</strong> or <strong>Custom Path</strong> to draw your own. Click the path and drag the red point. <strong>Effect Options</strong> has the direction."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/motion-paths.svg",
+     "alt": "Three motion paths: a line, an arc and a loop. The green point is the start and the red point is the end. A loop comes back to its start",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A slow boat",
+    "intro": "<p>Play it. Then change the duration.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Where does the turtle ferry go?",
+       "pics": [
+        {
+         "pic": "sailboat",
+         "x": 2,
+         "y": 9,
+         "w": 7,
+         "h": 6,
+         "alt": "A small boat"
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 27,
+         "y": 9.5,
+         "w": 5,
+         "h": 5,
+         "text": "Island",
+         "fill": "darkgreen",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        }
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Sailing boat",
+          "t": "arc",
+          "s": "click",
+          "x": 18,
+          "u": 4
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "anpane"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The dotted line is the way.",
+     "It takes 4 seconds.",
+     "The boat stays at the island."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A long path in half a second",
+     "why": "Nobody can follow it with their eyes.",
+     "right": "Give a long path 3 or 4 seconds"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Up we go",
+     "task": "<p>Give the boat a <strong>Loop</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Sailing boat",
+           "t": "loop",
+           "s": "click",
+           "x": 8,
+           "u": 2
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>It comes back to its place.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Longer",
+     "task": "<p>Make the path <strong>18</strong> cm long and give it <strong>3</strong> seconds.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Sailing boat",
+           "t": "right",
+           "s": "click",
+           "x": 6,
+           "u": 1
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Sailing boat",
+           "t": "right",
+           "s": "click",
+           "x": 18,
+           "u": 3
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>The red point is near the island now.</p>"
+    }
+   ],
+   "remember": [
+    "Green is the start, and red is the end.",
+    "Check the path in the slide show, not only in the editor."
+   ]
+  },
+  {
+   "id": "n-dim-a-point-after-you-explain-it",
+   "lesson": "dim-a-point-after-you-explain-it",
+   "title": "Dim a Point After You Explain It",
+   "intro": "<p>After animation decides what happens to a point when the next one comes.</p>",
+   "terms": [
+    {
+     "term": "After animation",
+     "say": "What happens to an object when its animation is over."
+    },
+    {
+     "term": "Dim",
+     "say": "To make an old point pale, so that people look at the new one."
+    }
+   ],
+   "steps": [
+    "Give the text an entrance.",
+    "Choose <strong>Effect Options</strong> &gt; <strong>By Paragraph</strong>.",
+    "In the Animation Pane, open <strong>Effect Options</strong>.",
+    "Choose a colour in <strong>After animation</strong>."
+   ],
+   "powerpoint": {
+    "path": "Animation Pane > Effect Options",
+    "note": "Click the small arrow next to the animation and choose <strong>Effect Options</strong>. On the tab <strong>Effect</strong>, open the list <strong>After animation</strong> and choose a colour or <strong>Hide on Next Mouse Click</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/dim-old-points.svg",
+     "alt": "On the left three points are all black, so people read ahead or read the old ones. On the right the first two points are grey and only the third one is black",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three clicks",
+    "intro": "<p>Play the slide.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "How to hold a crab",
+       "body": [
+        "Wet your hands",
+        "Hold it from behind",
+        "Put it back softly"
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Content",
+          "t": "fade",
+          "s": "click",
+          "g": "para",
+          "a": "dim"
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "anpane"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "Each click brings one point.",
+     "The one before turns grey.",
+     "Everybody looks at the new point."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dimming to a colour that is almost white",
+     "why": "Nobody can look back at the old points.",
+     "right": "Use a middle grey"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Grey",
+     "task": "<p>Set After animation to <strong>Grey</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Content",
+           "t": "fade",
+           "s": "click",
+           "g": "para"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Content",
+           "t": "fade",
+           "s": "click",
+           "g": "para",
+           "a": "dim"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>The points stay on the slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Gone",
+     "task": "<p>This time each old point must go away: <strong>Hide on Next Mouse Click</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Content",
+           "t": "fade",
+           "s": "click",
+           "g": "para",
+           "a": "dim"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Content",
+           "t": "fade",
+           "s": "click",
+           "g": "para",
+           "a": "next"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>There is only one point at a time.</p>"
+    }
+   ],
+   "remember": [
+    "Dim old points to grey.",
+    "Use By Paragraph, so that one click brings one point."
+   ]
+  },
+  {
+   "id": "n-animate-a-chart-step-by-step",
+   "lesson": "animate-a-chart-step-by-step",
+   "title": "Animate a Chart Step by Step",
+   "intro": "<p>A chart can come in parts. By Series shows one colour after the other. By Category shows one group after the other.</p>",
+   "terms": [
+    {
+     "term": "By Series",
+     "say": "Builds a chart colour by colour."
+    },
+    {
+     "term": "By Category",
+     "say": "Builds a chart group by group."
+    }
+   ],
+   "steps": [
+    "Click the chart.",
+    "Choose an entrance, such as <strong>Wipe</strong>.",
+    "Choose <strong>Effect Options</strong> &gt; <strong>By Series</strong> or <strong>By Category</strong>.",
+    "Practise what you say at each click."
+   ],
+   "powerpoint": {
+    "path": "Animations > Effect Options > By Series",
+    "note": "First give the chart an entrance, such as <strong>Wipe</strong>. The sequence choices come from the kind of chart. The axes come first."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/chart-by-series-or-category.svg",
+     "alt": "Two ways to build a chart. By Series: first all the blue columns, then all the orange ones. By Category: first the two columns of the first month, then those of the second month",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Children first",
+    "intro": "<p>Play the slide.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Who visits us?",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Month",
+           "Children",
+           "Adults"
+          ],
+          [
+           "May",
+           "120",
+           "190"
+          ],
+          [
+           "June",
+           "210",
+           "250"
+          ],
+          [
+           "July",
+           "460",
+           "360"
+          ]
+         ],
+         "title": "Visitors",
+         "leg": true
+        }
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Chart 1",
+          "t": "wipe",
+          "s": "click",
+          "g": "series"
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "anpane"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "Click 1: the children.",
+     "Click 2: the adults.",
+     "The axes are there from the start."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Every single column with its own click",
+     "why": "Twelve clicks are too many, and people get bored.",
+     "right": "Use series or categories"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "In one piece",
+     "task": "<p>Show the chart <strong>As One Object</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Chart 1",
+           "t": "wipe",
+           "s": "click",
+           "g": "cat"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Chart 1",
+           "t": "wipe",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>One click is enough now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Month by month",
+     "task": "<p>Add <strong>Wipe</strong> and choose <strong>By Category</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Chart 1",
+           "t": "wipe",
+           "s": "click",
+           "g": "cat"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>May, June, July: three clicks.</p>"
+    }
+   ],
+   "remember": [
+    "By Series compares the colours.",
+    "By Category tells a story in time."
+   ]
+  },
+  {
+   "id": "n-move-things-with-morph",
+   "lesson": "move-things-with-morph",
+   "title": "Move Things with Morph",
+   "intro": "<p>Morph is a transition. It moves, resizes and recolours the same object between two slides.</p>",
+   "terms": [
+    {
+     "term": "Morph",
+     "say": "A transition that moves the same objects from one slide to the next."
+    },
+    {
+     "term": "Duplicate Slide",
+     "say": "The command that makes a copy of a slide."
+    }
+   ],
+   "steps": [
+    "Make the first slide.",
+    "Choose <strong>Duplicate Slide</strong>.",
+    "Move, resize or recolour the objects on the copy.",
+    "Choose <strong>Transitions</strong> &gt; <strong>Morph</strong> on the copy.",
+    "Play from the first slide."
+   ],
+   "powerpoint": {
+    "path": "Transitions > Morph",
+    "note": "Then choose <strong>Effect Options</strong>: Objects, Words or Characters. To help PowerPoint find a pair, give both objects the same name in the <strong>Selection Pane</strong>, with two exclamation marks in front, such as <strong>!!ball</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/how-morph-works.svg",
+     "alt": "Slide 1 has a small orange ball on the left. Slide 2 has the same ball, big and on the right. With Morph, people see one smooth move between the two",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The pearl grows",
+    "intro": "<p>Play from slide 1.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "A pearl grows",
+       "pics": [
+        {
+         "shape": "oval",
+         "id": 2,
+         "x": 3,
+         "y": 12,
+         "w": 4,
+         "h": 4,
+         "text": "Pearl",
+         "fill": "orange",
+         "line": "black",
+         "ts": 24,
+         "b": true,
+         "tc": "black"
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "After five years",
+       "pics": [
+        {
+         "shape": "oval",
+         "id": 2,
+         "x": 21,
+         "y": 6,
+         "w": 11,
+         "h": 11,
+         "text": "Pearl",
+         "fill": "orange",
+         "line": "black",
+         "ts": 24,
+         "b": true,
+         "tc": "black"
+        }
+       ],
+       "ad": {
+        "mo": true
+       }
+      }
+     ],
+     "adv": [
+      "morph"
+     ],
+     "tools": [
+      "show",
+      "size",
+      "place"
+     ]
+    },
+    "explain": [
+     "Slide 1 has a small pearl.",
+     "Slide 2 has the same pearl, but bigger.",
+     "Morph is on slide 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Drawing a new circle on the second slide",
+     "why": "PowerPoint may not know that it is the same one.",
+     "right": "Duplicate the slide, or use names with !!"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn it on",
+     "task": "<p>Give slide 2 the transition <strong>Morph</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 21,
+          "y": 6,
+          "w": 11,
+          "h": 11,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "morph"
+      ],
+      "tools": [
+       "show"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 21,
+          "y": 6,
+          "w": 11,
+          "h": 11,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "mo": true
+        }
+       }
+      ]
+     },
+     "explain": "<p>The pearl moves and grows.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Slowly",
+     "task": "<p>Set the duration of Morph to <strong>4</strong> seconds.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 21,
+          "y": 6,
+          "w": 11,
+          "h": 11,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "mo": true
+        }
+       }
+      ],
+      "adv": [
+       "morph"
+      ],
+      "tools": [
+       "show"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 21,
+          "y": 6,
+          "w": 11,
+          "h": 11,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "mo": true,
+         "md": 4
+        }
+       }
+      ]
+     },
+     "explain": "<p>A slow Morph looks calm.</p>"
+    }
+   ],
+   "remember": [
+    "Duplicate the slide first, then change the copy.",
+    "Put Morph on the second slide."
+   ]
+  }
+ ]
+}

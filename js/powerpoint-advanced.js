@@ -23,7 +23,9 @@
       Checks: "smart": "slide", "sk", "items": [["Boss", 0], ...] or ["Pick", ...], "sc", "ss", "none"; "joined": "links": [[of, of, type], ...], "max".
    5. Charts (Section 5), for a column chart: "s2" the second series is a line, "a2" it uses the secondary axis, "x2" the title of that axis, "gw" Gap Width, "ov" Series Overlap, "pf" and "pm" a picture in the columns, "hl" one column with another colour, "pb" and "cb" the colours of the plot area and the chart area, "gr" gridlines. Lines and checks: "[Set Chart 1, slide 2: ...]" and "adv".
    6. Data from other files (Section 6). The files of the lesson are in "ad" of the deck: "fl": {"prices.xlsx": [[cells]]}, "wf": ["plan.docx"], "op": {"old.pptx": [slides]}, "wo": {"plan.docx": [[words, heading level]]}, "pf": ["kite"]. Object {"pic": "sheet", "ad": {"xd": cells, "xf": file, "xm": "link", "xi": icon, "xu": "man"}}; a picture has "pl".
-      Lines: "[Paste Special, slide 2: prices.xlsx as Worksheet Object]" (Table, Link; ", Icon"), "[Insert Object, slide 2: plan.docx, Icon]", "[Worksheet, slide 2: B3 = 12]", "[Update Links]", "[Change Source, slide 2: prices.xlsx]", "[Break Link, slide 2]", "[Insert kite.png, slide 2: Link to File]", "[Reuse Slides after slide 2: old.pptx, slides 1, 3; Keep source formatting]", "[Slides from Outline after slide 1: plan.docx]". Check "sheet". */
+      Lines: "[Paste Special, slide 2: prices.xlsx as Worksheet Object]" (Table, Link; ", Icon"), "[Insert Object, slide 2: plan.docx, Icon]", "[Worksheet, slide 2: B3 = 12]", "[Update Links]", "[Change Source, slide 2: prices.xlsx]", "[Break Link, slide 2]", "[Insert kite.png, slide 2: Link to File]", "[Reuse Slides after slide 2: old.pptx, slides 1, 3; Keep source formatting]", "[Slides from Outline after slide 1: plan.docx]". Check "sheet".
+   7. Animation (Section 7). Slide: "tl" the list of the Animation Pane (see part 7), "mo" Morph, "md" its duration, "me" Objects, Words or Characters. The show in js/powerpoint-course.js asks timeline(), tlWait(), tlBring() and showDrawn() for a slide with "tl" or Morph.
+      Lines: "[Animation, slide 2: Add Oval 3 Fly In, With Previous, Delay 0.5, Duration 2, After animation Grey]", "[Animation, slide 2: Change 1 After Previous]", "[Animation, slide 2: Remove 2]", "[Animation, slide 2: Move 3 to 1]". Check "timeline": "is": [{"w": "Oval 3", "t": "fly", "s": "with"}]. */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -1026,6 +1028,207 @@
     if (c.cell) { m = p.ad.xd && p.ad.xd[c.cell[0].slice(1) - 1]["ABCDEF".indexOf(c.cell[0].charAt(0))]; if (String(m).trim() !== c.cell[1]) { return "Cell " + c.cell[0] + " of the worksheet is " + (m || "empty") + ". It should be " + c.cell[1]; } }
     if (c.fresh && linkState(p, deckAd(st)) !== "ok") { return linkState(p, deckAd(st)) === "old" ? "The worksheet on slide " + c.slide + " still has the old numbers" : "The file " + p.ad.xf + " is not found"; }
     return "";
+  };
+
+  /* ---------- 7. Animation ---------- */
+  /* "tl" of a slide is the list in the Animation Pane: [{w: the object, t: the effect, s: click, with or after, d: Delay, u: Duration, a: After animation, g: what comes together, x: length of a path in cm}].
+     A slide with "tl" is played here, and not by js/powerpoint-course.js. What the basic course calls an animation ("an") is not used then */
+  var FX = { appear: ["Appear", "Entrance", 0], fade: ["Fade", "Entrance", 0.5], fly: ["Fly In", "Entrance", 0.5], wipe: ["Wipe", "Entrance", 0.5], zoom: ["Zoom", "Entrance", 0.5],
+    pulse: ["Pulse", "Emphasis", 0.5], spin: ["Spin", "Emphasis", 2], grow: ["Grow/Shrink", "Emphasis", 2], color: ["Fill Color", "Emphasis", 1],
+    gone: ["Disappear", "Exit", 0], out: ["Fade Out", "Exit", 0.5], flyout: ["Fly Out", "Exit", 0.5],
+    right: ["Line Right", "Motion Paths", 2], left: ["Line Left", "Motion Paths", 2], up: ["Line Up", "Motion Paths", 2], down: ["Line Down", "Motion Paths", 2], arc: ["Arc", "Motion Paths", 2], loop: ["Loop", "Motion Paths", 2] };
+  var STARTED = { click: "On Click", "with": "With Previous", after: "After Previous" }, AFTER = { dim: "Grey", hide: "Hide After Animation", next: "Hide on Next Mouse Click" }, GROUPS = { para: "By Paragraph", series: "By Series", cat: "By Category" };
+  function isPath(t) { return FX[t][1] === "Motion Paths"; }
+  function tidyTl(l) {
+    if (!Array.isArray(l)) { return null; }
+    l = l.filter(function (e) { return e && FX[e.t] && e.w; }).map(function (e) {
+      var o = { w: String(e.w), t: e.t, s: STARTED[e.s] ? e.s : "click", d: Math.round(Math.max(0, Math.min(30, Number(e.d) || 0)) * 100) / 100, u: Math.round(Math.max(0, Math.min(30, e.u === undefined || e.u === null || e.u === "" ? FX[e.t][2] : Number(e.u) || 0)) * 100) / 100 };
+      if (AFTER[e.a]) { o.a = e.a; }
+      if (GROUPS[e.g]) { o.g = e.g; }
+      if (isPath(e.t)) { o.x = Math.round(Math.max(1, Math.min(30, Number(e.x) || 8)) * 10) / 10; }
+      return o;
+    });
+    return l.length ? l : null;
+  }
+  set("slide", "tl", "Animations", { free: true });
+  set("slide", "mo", "Morph", { tick: true });
+  set("slide", "md", "Morph duration", { num: [0.5, 10, 0.25, " s"], d: 2 });
+  set("slide", "me", "Morph effect", { v: { obj: "Objects", word: "Words", chr: "Characters" }, d: "obj" });
+  function namesOn(s) { return s.pics.map(function (p) { return ppt().objName(p); }).concat((s.text.body || "").trim() ? ["Content"] : [], (s.text.title || "").trim() ? ["Title"] : []); }
+  function tlOf(s) { var n = namesOn(s); return (tidyTl(s.ex.ad && s.ex.ad.tl) || []).filter(function (e) { return n.indexOf(e.w) >= 0; }); }
+  function partsOf(s, e) {   // [part number or -1 for the whole thing]
+    var p, n;
+    if (e.g === "para" && e.w === "Content") { return ppt().pointsOf(s, "body").map(function (x, i) { return i; }); }
+    p = s.pics.filter(function (q) { return ppt().objName(q) === e.w; })[0];
+    if (!p || !p.chart || e.g !== "series" && e.g !== "cat") { return [-1]; }
+    n = e.g === "series" ? p.data[0].length - 1 : p.data.length - 1;
+    return Array.apply(null, Array(n)).map(function (x, i) { return i; });
+  }
+  M.timeline = function (s) {   // the clicks of a slide: [{fx: [[effect, part, start time in ms]], words}], with .first for what starts by itself
+    var l = tlOf(s), out = [], cur, at = 0, end = 0;
+    if (!l.length) { return null; }
+    out.tl = true; cur = out.first = { fx: [], words: "" };
+    l.forEach(function (e) {
+      partsOf(s, e).forEach(function (part, i) {
+        var how = i && e.s === "with" ? "click" : e.s;
+        if (how === "click") { cur = { fx: [], words: "" }; out.push(cur); at = end = 0; } else if (how === "after") { at = end; }
+        cur.fx.push([e, part, (at + e.d) * 1000]);
+        cur.words += (cur.words ? ", " : "") + sayWho(s, e, part) + ": " + FX[e.t][0];
+        end = Math.max(end, at + e.d + e.u);
+      });
+    });
+    return out;
+  };
+  function sayWho(s, e, part) {
+    var p = s.pics.filter(function (q) { return ppt().objName(q) === e.w; })[0];
+    if (e.w === "Content" && part >= 0) { return s.text.body.split("\n").filter(function (x) { return x.trim(); })[part] || e.w; }
+    return p && p.chart && part >= 0 ? e.g === "series" ? p.data[0][part + 1] : p.data[part + 1][0] : p && p.text ? p.text.replace(/\n/g, " ") : p && p.alt ? p.alt : e.w;
+  }
+  function elsOf(root, s, e, part) {
+    var i = s.pics.map(function (p) { return ppt().objName(p); }).indexOf(e.w), box, p, bars, seen = {};
+    if (i < 0) { box = root.querySelector(".ppt-box-" + (e.w === "Title" ? "title" : "body")); return !box ? [] : part < 0 ? [box] : (ppt().pointsOf(s, "body")[part] || []).map(function (n) { return box.querySelectorAll(".ppt-line")[n]; }).filter(Boolean); }
+    box = Array.prototype.filter.call(root.children, function (x) { return x.classList.contains("ppt-pic"); })[i];
+    if (!box || part < 0) { return box ? [box] : []; }
+    p = s.pics[i];
+    bars = Array.prototype.slice.call(box.querySelectorAll('[class*="ppt-c"]')).filter(function (x) { return /(^| )ppt-c\d/.test(x.getAttribute("class")); });
+    if (p.leg) { bars = bars.slice(p.data[0].length - 1); }
+    return bars.filter(function (x) { var c = Number(/ppt-c(\d)/.exec(x.getAttribute("class"))[1]) - 1; seen[c] = (seen[c] === undefined ? -1 : seen[c]) + 1; return e.g === "series" ? c === part : seen[c] === part; });
+  }
+  var KEEP = [], timers = [];   // KEEP: what each thing looks like now: [element, {hide, x, y, r, z, dim, col}]
+  function lookOf7(el) { var k = KEEP.filter(function (x) { return x[0] === el; })[0]; if (!k) { k = [el, { x: 0, y: 0, r: 0, z: 1 }]; KEEP.push(k); } return k[1]; }
+  function dress7(el) {
+    var k = lookOf7(el), svg = el.ownerSVGElement, rot = el.classList.contains("ppa-d3-rot") ? "perspective(60cqw) rotateY(32deg) " : "";
+    el.style.visibility = k.hide ? "hidden" : "";
+    el.style.transform = k.x || k.y || k.r || k.z !== 1 ? "translate(" + k.x + (svg ? "px," : "cqw,") + k.y + (svg ? "px)" : "cqw)") + " " + rot + "rotate(" + k.r + "deg) scale(" + k.z + ")" : "";
+    el.style.filter = k.dim ? "grayscale(1) opacity(0.4)" : k.col ? "hue-rotate(150deg) saturate(1.6)" : "";
+    if (svg) { el.style.transformBox = "fill-box"; el.style.transformOrigin = "center"; }
+  }
+  function pathOf(e) { var x = e.x / 33.87 * 100, l = { right: [[0, 0], [x, 0]], left: [[0, 0], [-x, 0]], up: [[0, 0], [0, -x]], down: [[0, 0], [0, x]] }[e.t], i, a; if (l) { return l; } l = []; for (i = 0; i <= 24; i++) { a = i / 24 * Math.PI * (e.t === "loop" ? 2 : 1); l.push(e.t === "loop" ? [x / 2 * Math.sin(a), x / 2 * (1 - Math.cos(a))] : [x / 2 * (1 - Math.cos(a)), -x / 3 * Math.sin(a)]); } return l; }
+  function effect(el, e, run) {   // one effect on one thing. run: move it now; else only what is left after it
+    var k = lookOf7(el), t = e.t, ms = run ? e.u * 1000 : 0, frames = null, was = { x: k.x, y: k.y, r: k.r, z: k.z }, tr = function (x, y, r, z) { return "translate(" + (was.x + x) + "cqw," + (was.y + y) + "cqw) rotate(" + (was.r + r) + "deg) scale(" + was.z * z + ")"; };
+    if (FX[t][1] === "Entrance") { k.hide = false; k.dim = k.col = false; frames = { fade: [{ opacity: 0 }, { opacity: 1 }], fly: [{ transform: tr(0, 60, 0, 1) }, { transform: tr(0, 0, 0, 1) }], wipe: [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], zoom: [{ transform: tr(0, 0, 0, 0.05), opacity: 0 }, { transform: tr(0, 0, 0, 1), opacity: 1 }] }[t]; }
+    else if (t === "pulse") { frames = [{ transform: tr(0, 0, 0, 1) }, { transform: tr(0, 0, 0, 1.12), opacity: 0.6 }, { transform: tr(0, 0, 0, 1) }]; }
+    else if (t === "spin") { frames = [{ transform: tr(0, 0, 0, 1) }, { transform: tr(0, 0, 360, 1) }]; }
+    else if (t === "grow") { k.z = was.z * 1.5; frames = [{ transform: tr(0, 0, 0, 1) }, { transform: tr(0, 0, 0, 1.5) }]; }
+    else if (t === "color") { k.col = true; }
+    else if (FX[t][1] === "Exit") { k.hide = true; frames = { out: [{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible" }], flyout: [{ transform: tr(0, 0, 0, 1), visibility: "visible" }, { transform: tr(0, 60, 0, 1), visibility: "visible" }] }[t]; }
+    else { var p = pathOf(e), z = p[p.length - 1]; k.x = was.x + z[0]; k.y = was.y + z[1]; frames = p.map(function (q) { return { transform: tr(q[0], q[1], 0, 1) }; }); }
+    dress7(el);
+    if (ms && frames && el.animate) { el.animate(frames, { duration: ms, easing: frames.length > 3 ? "linear" : "ease-in-out" }); }
+  }
+  function later(ms, f, run) { if (run && ms) { timers.push(setTimeout(f, ms)); } else { f(); } }
+  function stop7() { timers.forEach(clearTimeout); timers = []; }
+  function playClick(root, s, c, run) {
+    c.fx.forEach(function (x) { later(x[2], function () { elsOf(root, s, x[0], x[1]).forEach(function (el) { effect(el, x[0], run); if (x[0].a === "hide") { later(x[0].u * 1000, function () { lookOf7(el).hide = true; dress7(el); }, run); } }); }, run); });
+  }
+  function closeClick(root, s, c) { c.fx.forEach(function (x) { if (x[0].a === "dim" || x[0].a === "next") { elsOf(root, s, x[0], x[1]).forEach(function (el) { lookOf7(el)[x[0].a === "dim" ? "dim" : "hide"] = true; dress7(el); }); } }); }   // the next click has come
+  M.tlWait = function (root, s, clicks, n, run) {   // the slide as it is after n clicks. run: what starts by itself moves
+    var first = {};
+    stop7(); KEEP = [];
+    Array.prototype.forEach.call(root.querySelectorAll(".ppt-pic, .ppt-line, .ppt-box, svg *"), function (el) { if (el.getAnimations) { el.getAnimations().forEach(function (a) { a.cancel(); }); } if (el.style.visibility || el.style.transform && !el.closest("text")) { el.style.visibility = ""; if (el.classList.contains("ppt-pic") || el.classList.contains("ppt-line") || /(^| )ppt-c\d/.test(el.getAttribute("class") || "")) { el.style.transform = ""; } } if (el.classList.contains("ppt-pic") || el.classList.contains("ppt-line")) { el.style.filter = ""; } });
+    [clicks.first].concat(clicks).forEach(function (c) { c.fx.forEach(function (x) { elsOf(root, s, x[0], x[1]).forEach(function (el) { var id = [x[0].w, x[1]].join(); if (!first[id] && FX[x[0].t][1] === "Entrance") { lookOf7(el).hide = true; dress7(el); } }); first[[x[0].w, x[1]].join()] = true; }); });
+    playClick(root, s, clicks.first, run && !n);
+    for (var i = 0; i < n; i++) { closeClick(root, s, i ? clicks[i - 1] : clicks.first); playClick(root, s, clicks[i], false); }
+  };
+  M.tlBring = function (root, s, clicks, n, calm) { stop7(); M.tlWait(root, s, clicks, n, false); closeClick(root, s, n ? clicks[n - 1] : clicks.first); playClick(root, s, clicks[n], !calm); return clicks[n].words; };
+  function twin(o, list) { return list.map(function (q) { return o.pic ? q.pic === o.pic : o.shape ? q.shape === o.shape && q.id === o.id : !!o.chart === !!q.chart && !!o.table === !!q.table && !q.pic && !q.shape; }).indexOf(true); }
+  var shown = null;
+  M.showDrawn = function (root, s, was, over, calm, note) {   // after a slide is drawn in the show
+    var before = shown, a = (!over && s && s.ex.ad) || {}, t = !over && s && M.timeline(s);
+    shown = over ? null : s;
+    if (over || !was) { return; }
+    if (t && t.first.fx.length) { if (calm) { note.textContent = "Moves by itself: " + t.first.words + ". Your device asks for less movement, so it is done at once."; } else { M.tlWait(root, s, t, 0, true); } }
+    if (!a.mo || was === "black" || !before) { return; }
+    if (calm) { note.textContent = "This slide comes in with Morph. Your device asks for less movement, so it is here at once."; return; }
+    Array.prototype.filter.call(root.children, function (x) { return x.classList.contains("ppt-pic"); }).forEach(function (el, i) {
+      var p = s.pics[i], k = twin(p, before.pics), o = before.pics[k], q = function (v) { return v / 33.87 * 100; };
+      if (!el.animate || !p) { return; }
+      el.style.transformOrigin = "0 0";
+      el.animate(o ? [{ transform: "translate(" + q(o.x - p.x) + "cqw," + q(o.y - p.y) + "cqw) scale(" + o.w / (p.w || 1) + "," + o.h / (p.h || 1) + ")" }, { transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: get(a, "md") * 1000, easing: "ease-in-out" });
+    });
+  };
+  M.showDone = function () { stop7(); shown = null; };
+  function marks7(s) {   // the numbers and the paths on the slide in the editor
+    var n = 0, g = tlOf(s), seen = {}, svg = "";
+    var h = g.map(function (e) {
+      var p = s.pics.filter(function (q) { return ppt().objName(q) === e.w; })[0], c, x = p ? p.x : 0.6, y = p ? p.y : e.w === "Title" ? 1 : 5, l;
+      if (e.s === "click") { n++; }
+      if (p && isPath(e.t)) { c = [p.x + p.w / 2, p.y + p.h / 2]; l = pathOf(e).map(function (v) { return N(c[0] + v[0] * 0.3387) + " " + N(c[1] + v[1] * 0.3387); }); svg += '<path d="M' + l.join("L") + '" fill="none" stroke="#475569" stroke-width="0.09" stroke-dasharray="0.3 0.2"/><circle cx="' + l[0].split(" ")[0] + '" cy="' + l[0].split(" ")[1] + '" r="0.22" fill="#16a34a"/><circle cx="' + l[l.length - 1].split(" ")[0] + '" cy="' + l[l.length - 1].split(" ")[1] + '" r="0.22" fill="#dc2626"/>'; }
+      seen[e.w] = (seen[e.w] || 0) + 1;
+      return '<span class="ppa-num" style="left:' + N(Math.max(0, (x + (seen[e.w] - 1) * 1.4 - 0.5) / 33.87 * 100)) + "%;top:" + N(Math.max(0, (y - 0.6) / 19.05 * 100)) + '%">' + n + "</span>";
+    }).join("");
+    return h || svg ? '<span class="ppa-anmarks" aria-hidden="true">' + (svg ? '<svg viewBox="0 0 33.87 19.05">' + svg + "</svg>" : "") + h + "</span>" : "";
+  }
+  old.deckLook7 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) { old.deckLook7(root, st, slideEl, s); var g = slideEl.querySelector(":scope > .ppa-anmarks"), h = marks7(s); if (g) { g.remove(); } if (h) { slideEl.insertAdjacentHTML("beforeend", h); } };
+  function tellFx(e, i) { return (i + 1) + ". " + e.w + ": " + FX[e.t][0] + (e.s === "click" ? "" : e.s === "with" ? " (with)" : " (after)"); }
+  pane("anpane", "Animation Pane", "Animation Pane", {
+    on: "slide",
+    draw: function (a, body) {
+      var s = a.here(), cfg = a.kit.cfg, l = tlOf(s), at = Math.min(cfg._fx || 0, l.length - 1), names = namesOn(s), obj, kind, row, e, who, sel, now = a.kit.at();
+      if (!names.length) { body.appendChild(a.elx("p", "ppa-hint", "There is nothing on this slide to animate.")); return; }
+      function put(list, words, n) { cfg._fx = n === undefined ? at : n; a.slide(a.st().at, { tl: tidyTl(list) }, words); }
+      if (now && names.indexOf(ppt().objName(now)) >= 0) { cfg._an = ppt().objName(now); }
+      obj = a.field(body, "Object", a.select(names.map(function (n) { var p = s.pics.filter(function (q) { return ppt().objName(q) === n; })[0]; return [n, p && p.text ? n + ": " + p.text.slice(0, 16) : n]; }), names.indexOf(cfg._an) >= 0 ? cfg._an : names[0])); obj.setAttribute("data-set", "anobj"); obj.onchange = function () { a.kit.leave(); cfg._an = obj.value; };
+      kind = a.elx("select");
+      ["Entrance", "Emphasis", "Exit", "Motion Paths"].forEach(function (g) { var og = a.elx("optgroup"); og.label = g; Object.keys(FX).forEach(function (k) { if (FX[k][1] === g) { var o = a.elx("option", null, FX[k][0]); o.value = k; og.appendChild(o); } }); kind.appendChild(og); });
+      kind.value = cfg._ek || "fade"; a.field(body, "Effect", kind); kind.setAttribute("data-set", "aneffect"); kind.onchange = function () { cfg._ek = kind.value; };
+      row = a.row(body);
+      a.btn(row, "Add Animation", function () { cfg._an = obj.value; put(l.concat([{ w: obj.value, t: kind.value, s: "click" }]), FX[kind.value][0] + " for " + obj.value + ".", l.length); });
+      if (!l.length) { return; }
+      e = l[at];
+      sel = a.field(body, "Animations on this slide", a.select(l.map(function (x, i) { return [i, tellFx(x, i)]; }), at)); sel.setAttribute("data-set", "anpick"); sel.parentNode.classList.add("ppa-wide"); sel.onchange = function () { cfg._fx = Number(sel.value); a.again(); };
+      function change(c, w) { put(l.map(function (x, i) { return i === at ? Object.assign({}, x, c) : x; }), w); }
+      function pick(label, opts, v, key, w) { var f = a.field(body, label, a.select(opts, v)); f.setAttribute("data-set", "an" + key); f.onchange = function () { var c = {}; c[key] = f.value; change(c, w + ": " + f.options[f.selectedIndex].text + "."); }; }
+      function num(label, v, key, max, stepBy) { var f = a.field(body, label, a.input("number", v, { min: key === "x" ? 1 : 0, max: max, step: stepBy })); f.setAttribute("data-set", "an" + key); f.onchange = function () { var c = {}; c[key] = f.value; change(c, label + ": " + f.value + "."); }; }
+      function pairs(o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }); }
+      pick("Start", pairs(STARTED), e.s, "s", "Start");
+      num("Delay (s)", e.d, "d", 30, 0.25); num("Duration (s)", e.u, "u", 30, 0.25);
+      if (isPath(e.t)) { num("Length of the path (cm)", e.x, "x", 30, 1); }
+      pick("After animation", [["", "Don't Dim"]].concat(pairs(AFTER)), e.a || "", "a", "After animation");
+      who = s.pics.filter(function (q) { return ppt().objName(q) === e.w; })[0];
+      if (e.w === "Content" || who && who.chart) { pick("Effect Options", [["", "As One Object"]].concat(e.w === "Content" ? [["para", GROUPS.para]] : [["series", GROUPS.series], ["cat", GROUPS.cat]]), e.g || "", "g", "Effect Options"); }
+      row = a.row(body);
+      var up = a.btn(row, "Move Earlier", function () { var x = l.slice(); x.splice(at - 1, 0, x.splice(at, 1)[0]); put(x, "It comes earlier now.", at - 1); }), dn = a.btn(row, "Move Later", function () { var x = l.slice(); x.splice(at + 1, 0, x.splice(at, 1)[0]); put(x, "It comes later now.", at + 1); });
+      up.disabled = !at; dn.disabled = at >= l.length - 1;
+      a.btn(row, "Remove Animation", function () { put(l.filter(function (x, i) { return i !== at; }), "The animation is gone.", Math.max(0, at - 1)); }, "anremove");
+      a.btn(row, "Play This Slide", function () { a.kit.runShow(a.st().at); }, "anplay");
+    }
+  });
+  pane("morph", "Morph", "Transitions: Morph", { on: "slide", hint: "The same objects must be on the slide before. Duplicate that slide, then move or resize them here.", keys: ["mo", "md", "me"], draw: function (a, body) { a.btn(a.row(body), "Play From the Slide Before", function () { a.kit.runShow(Math.max(0, a.st().at - 1)); }, "moplay"); } });
+  function byWord(o, w) { return Object.keys(o).filter(function (k) { return (Array.isArray(o[k]) ? o[k][0] : o[k]) === w; })[0]; }
+  function fxWords(words, e) {
+    words.forEach(function (w) {
+      var m;
+      if (byWord(STARTED, w)) { e.s = byWord(STARTED, w); } else if ((m = /^Delay ([\d.]+)$/.exec(w))) { e.d = Number(m[1]); } else if ((m = /^Duration ([\d.]+)$/.exec(w))) { e.u = Number(m[1]); } else if ((m = /^Length ([\d.]+)$/.exec(w))) { e.x = Number(m[1]); }
+      else if ((m = /^After animation (.+)$/.exec(w))) { e.a = byWord(AFTER, m[1]) || ""; } else if (byWord(GROUPS, w)) { e.g = byWord(GROUPS, w); } else if (w === "As One Object") { e.g = ""; } else if (byWord(FX, w)) { e.t = byWord(FX, w); } else { throw new Error("No such animation word: " + w); }
+    });
+    return e;
+  }
+  STEPS.push(function (l) {
+    var m = /^\[Animation, slide (\d+): (Add|Change|Remove|Move) (.+)\]$/.exec(l);
+    return m && function (slides) {
+      return slides.map(function (s, i) {
+        if (i !== m[1] - 1) { return s; }
+        var t = (tlOf(s)).slice(), w = m[3].split(", "), x, n, k;
+        if (m[2] === "Add") { k = Object.keys(FX).filter(function (q) { return w[0].slice(-FX[q][0].length - 1) === " " + FX[q][0]; })[0]; n = k && w[0].slice(0, -FX[k][0].length - 1); if (!k || namesOn(s).indexOf(n) < 0) { throw new Error("Cannot animate: " + l + ". On the slide: " + namesOn(s).join(", ")); } t.push(fxWords(w.slice(1), { w: n, t: k, s: "click" })); }
+        else if (m[2] === "Remove") { t.splice(m[3] - 1, 1); }
+        else if (m[2] === "Move") { x = /^(\d+) to (\d+)$/.exec(m[3]); t.splice(x[2] - 1, 0, t.splice(x[1] - 1, 1)[0]); }
+        else { x = /^(\d+) (.+)$/.exec(w[0]); t[x[1] - 1] = fxWords([x[2]].concat(w.slice(1)), Object.assign({}, t[x[1] - 1])); }
+        return setSlide(s, { tl: tidyTl(t) });
+      });
+    };
+  });
+  M.checks.timeline = function (c, st) {   // "is": the list in the pane, with the parts that count: [{w, t, s, d, u, a, g, x}]
+    var s = st.slides[c.slide - 1], l = s ? tlOf(s) : [], bad = "", F = { t: ["the effect", function (v) { return FX[v] ? FX[v][0] : v; }], s: ["Start", function (v) { return STARTED[v]; }], d: ["Delay", String], u: ["Duration", String], a: ["After animation", function (v) { return AFTER[v] || "Don't Dim"; }], g: ["Effect Options", function (v) { return GROUPS[v] || "As One Object"; }], x: ["the length of the path", String] };
+    c.is.some(function (x, i) {
+      var e = l[i], who = "Slide " + c.slide + ", animation " + (i + 1);
+      if (!e) { bad = "Slide " + c.slide + " has " + (l.length ? "only " + l.length + (l.length === 1 ? " animation" : " animations") : "no animations") + " in the Animation Pane. There should be " + c.is.length; return true; }
+      if (e.w !== x.w) { bad = who + " is for " + e.w + ". It should be for " + x.w; return true; }
+      Object.keys(F).some(function (k) { var v = e[k] === undefined ? "" : e[k], w = x[k]; if (w === undefined || [].concat(w).some(function (z) { return String(z) === String(v); })) { return false; } bad = who + " (" + e.w + "): " + F[k][0] + " is " + F[k][1](v) + ". It should be " + [].concat(w).map(F[k][1]).join(" or "); return true; });
+      return !!bad;
+    });
+    return bad || (l.length > c.is.length ? "Slide " + c.slide + " has " + l.length + " animations. " + c.is.length + " are enough" : "");
   };
 
   M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf };
