@@ -89,16 +89,35 @@ async def main():
                         await fill(pg, s, v)
                 a = pg.locator(CUR + ".acc-alert")
                 if await a.is_visible(): raise Exception(l + ": " + await a.inner_text())
-        if PART != "look":
+        if PART in ("", "hand", "exam"):   # a practice exam: start, 19 right tasks by hand, one wrong task, finish, and the marks
+            for les in [x for x in LESSONS if x.get("exam")]:
+                for w in (1280, 390):
+                    pg = await page(w, "light", les["id"], 0)
+                    try:
+                        await pg.get_by_role("button", name="Start the exam").click(); await pg.wait_for_timeout(150)
+                        for i, st in enumerate(les["steps"][1:-1], 1):
+                            if i != 5:   # task 5 (2.1) stays wrong
+                                try: await by_hand(pg, st)
+                                except Exception as e: ok(False, f"{w} {les['id']} {i}: by hand", str(e)[:300])
+                            await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(60)
+                            ok(not await pg.locator(CUR + ".pc-result.is-pass, " + CUR + ".pc-result.is-fail").count(), f"{w} {les['id']} {i}: no marks during the exam")
+                            if SHOTS: await pg.locator(CUR + ".acx").first.screenshot(path=str(SHOTS / f"exam-{les['id']}-{i}-{w}.png"))
+                            await pg.locator(".pc-continue").first.click(); await pg.wait_for_timeout(60)
+                        await pg.get_by_role("button", name="Finish the exam").click(); await pg.wait_for_timeout(600)
+                        t = await pg.locator(CUR + "[data-exam-result]").inner_text(); ok("19 of 20" in t, f"{w} {les['id']}: 19 of 20 marks", t[:900])
+                        if SHOTS: await pg.screenshot(path=str(SHOTS / f"exam-{les['id']}-result-{w}.png"), full_page=True)
+                    except Exception as e: ok(False, f"{w} {les['id']}: the exam", str(e)[:500])
+                    ok(not pg.errs, f"{w} {les['id']}: script errors", pg.errs[:2]); await pg.context.close()
+        if PART not in ("look", "exam"):
             for w in (1280, 390):
                 for les in LESSONS:
                     for i, st in enumerate(les["steps"]):
-                        if st["type"] != "code": continue
+                        if st["type"] != "code" or les.get("exam"): continue
                         pg = await page(w, "light", les["id"], i)
                         try:
                             await by_hand(pg, st)
                             if SHOTS: await pg.locator(CUR + ".acx, " + CUR + ".acc").first.screenshot(path=str(SHOTS / f"{les['id']}-{i + 1}-{w}.png"))
-                            if not st.get("exam"):
+                            if True:
                                 await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(120)
                                 ok(await pg.locator(CUR + ".pc-result.is-pass").count() == 1, f"{w} {les['id']} {i + 1}: by hand", await pg.locator(CUR + ".pc-check-msg").all_inner_texts())
                                 await pg.reload(); await pg.wait_for_timeout(150); await pg.evaluate("i=>{document.querySelectorAll('.pc-step').forEach((s,k)=>{s.classList.toggle('is-current',k===i);s.hidden=k!==i})}", i); await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(120)
@@ -106,7 +125,7 @@ async def main():
                         except Exception as e: ok(False, f"{w} {les['id']} {i + 1}", str(e)[:500])
                         ok(not pg.errs, f"{w} {les['id']} {i + 1}: script errors", pg.errs[:2])
                         await pg.context.close()
-        if PART != "hand":
+        if PART not in ("hand", "exam"):
             wide = """()=>{const W=document.documentElement.clientWidth,out=[];if(document.documentElement.scrollWidth>W+1)out.push('page '+document.documentElement.scrollWidth);
               document.querySelectorAll('.pc-step.is-current *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&!e.closest('.acc-scroll,.acc-staticbox,.acx-wide,.acx-code,pre,.table-wrap,svg'))out.push(e.tagName+'.'+e.className+' '+Math.round(r.right))});return out.slice(0,4)}"""
             for w in (390, 768, 1024, 1280):
