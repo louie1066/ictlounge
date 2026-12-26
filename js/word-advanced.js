@@ -10,6 +10,7 @@
    6. Checks for Submit
    7. Labels, and objects from Excel
    8. Long documents: numbered headings, cross-references, notes, contents lists, headers for the first and for even pages, page numbers in parts
+   9. Work together: comments, Track Changes, the four views, Accept and Reject, Lock Tracking
 
    A field is one character of its paragraph, like a picture, and its look has the code: "p:fd;2;0.1;line;0,0,0,0;MERGEFIELD%20Town". So Undo, copy and saved work need nothing new.
    The codes are those of Word: MERGEFIELD, IF, SKIPIF, NEXT, NEXTIF, FILLIN, ASK, REF, DATE, DOCPROPERTY, ADDRESSBLOCK, GREETINGLINE, MERGEREC and = (formula), with the switches \@ and \#.
@@ -1189,4 +1190,229 @@
   };
   // The page numbers that the pages show: {"Contents": "i", "Introduction": "1"}: words at the start of a paragraph on that page
   MORE.checks.page_label = function (c, paras) { var l = MORE.layout(paras), no = pageNos(paras, l), bad = ""; Object.keys(c.is).some(function (w) { var i = -1, x; paras.forEach(function (p, k) { if (i < 0 && K.loose(p.t).indexOf(K.loose(w)) === 0 && (!W.isToc(p) || W.styleOf(p) === "toct")) { i = k; } }); x = i < 0 ? "" : String(no[l.of[i]].label); if (x === c.is[w]) { return false; } bad = i < 0 ? "does not have " + q2(w) : "has the number " + x + " on the page with " + q2(w); return true; }); return bad; };
+
+  /* ---------- 9. Work on a document together (Section 7) ----------
+     "tools": "comments", "track" (Track Changes and the four views), "accept" (Accept, Reject, Previous, Next), "lock" (Lock Tracking)
+     A letter that was added has ti:Mina in its look (who added it), a deleted one has td:Mina, and a letter with a comment has cm:2 (the number of the comment).
+     jobs: cm {2: {by, t, re: [{by, t}], done}}, track ("all", "mine" or ""), view ("all", "simple", "none", "orig"), views (the ones that were used), lock (the password). The learner is "You" */
+
+  var ME = "You", oldReadL = MORE.readLook, oldWriteL = MORE.writeLook, MARKS = ["ti", "td", "cm"], VIEWS = [["simple", "Simple Markup"], ["all", "All Markup"], ["none", "No Markup"], ["orig", "Original"]];
+  MORE.readLook = function (o, x) { var m = /^(ti|td|cm):(\w+)$/.exec(x); if (m) { o[m[1]] = m[2]; } else { oldReadL(o, x); } };
+  MORE.writeLook = function (o, out) { oldWriteL(o, out); MARKS.forEach(function (k) { if (o[k]) { out.push(k + ":" + o[k]); } }); };
+  function markOf(l, k) { var m = l && new RegExp("(?:^| )" + k + ":(\\w+)").exec(l); return m ? m[1] : ""; }
+  function setP(p, t, ls) { p.t = t; delete p.m; var m = K.pack(ls); if (m) { p.m = m; } }
+  // Every change of the text goes through here. -> {paras, at: the cursor}, {no: a message}, or null for the usual way
+  MORE.tracked = function (env, a, b, put, looks, kind) {
+    var stop = MORE.guard ? MORE.guard(env, a, b) : "";
+    if (stop) { return { no: stop }; }
+    if (!["comments", "track", "accept"].some(env.has)) { return null; }
+    var paras = env.paras, on = !!env.jobs.track, f = K.find(paras, a), z = K.find(paras, b), ls = W.unpack(paras[f.i]), left = ls[f.o - 1], right = ls[f.o], side = left === undefined ? right === undefined ? K.styleDef(paras, W.styleOf(paras[f.i])).l : right : left;
+    if (paras.slice(f.i, z.i + 1).some(function (p) { return p.k || p.c; })) { return null; }
+    var fresh = { ti: on ? ME : "", td: "", pic: "" }, inside = markOf(left, "cm"), put2 = put.split("").map(function (c, n) { var l = looks ? looks[n] : side; return W.changeLook(l || "", Object.assign({ cm: !looks && inside && inside === markOf(right, "cm") ? inside : "" }, looks ? { ti: fresh.ti, td: "" } : fresh)); });
+    if (!on) { var next = W.replace(paras, a, b, put, put2); return next ? { paras: next, at: a + put.length } : null; }
+    var out = K.copy(paras), end = b;
+    for (var i = f.i; i <= z.i; i++) {
+      var from = i === f.i ? f.o : 0, to = i === z.i ? z.o : out[i].t.length, q = W.unpack(out[i]), t = "", m = [];
+      out[i].t.split("").forEach(function (c, n) {
+        if (n < from || n >= to) { t += c; m.push(q[n]); return; }
+        if (markOf(q[n], "ti") === ME) { end--; return; }   // your own new text just goes
+        t += c; m.push(markOf(q[n], "td") ? q[n] : W.changeLook(q[n], { td: ME }));
+      });
+      setP(out[i], t, m);
+    }
+    if (put) { out = W.replace(out, end, end, put, put2); }
+    return { paras: out, at: put ? end + put.length : kind === "fwd" ? end : a };
+  };
+  function changesOf(paras) {   // [{a, b, kind: "ins" or "del", by, t}], in order
+    var out = [], base = 0;
+    paras.forEach(function (p) {
+      W.unpack(p).forEach(function (l, n) {
+        var d = markOf(l, "td"), by = d || markOf(l, "ti"), k = d ? "del" : "ins", x = out[out.length - 1];
+        if (!by) { return; }
+        if (x && x.b === base + n && x.kind === k && x.by === by && n) { x.b++; x.t += p.t.charAt(n); } else { out.push({ a: base + n, b: base + n + 1, kind: k, by: by, t: p.t.charAt(n) }); }
+      });
+      base += p.t.length + 1;
+    });
+    return out;
+  }
+  function decide(paras, ch, yes) {   // accept (yes) or reject one change
+    var base = 0, out = [], gone = (ch.kind === "ins") !== yes;
+    K.copy(paras).forEach(function (p) {
+      var q = W.unpack(p), t = "", m = [], was = p.t;
+      p.t.split("").forEach(function (c, n) { var at = base + n; if (at < ch.a || at >= ch.b) { t += c; m.push(q[n]); } else if (!gone) { t += c; m.push(W.changeLook(q[n], ch.kind === "ins" ? { ti: "" } : { td: "" })); } });
+      base += p.t.length + 1;
+      setP(p, t, m);
+      if (!was || t || p.c) { out.push(p); }
+    });
+    return K.withStyles(out.length ? out : [K.para("")], paras.styles);
+  }
+  function decideAll(paras, yes) { changesOf(paras).reverse().forEach(function (c) { paras = decide(paras, c, yes); }); return paras; }
+  function readAs(p, old) { return W.unpack(p).map(function (l, n) { return markOf(l, old ? "ti" : "td") ? "" : p.t.charAt(n); }).join(""); }   // a paragraph after all the changes, or before them (old)
+  function commentsOf(paras, jobs) {   // [{id, a, b, on, d}], in order
+    var out = [], base = 0;
+    paras.forEach(function (p) {
+      W.unpack(p).forEach(function (l, n) { var id = markOf(l, "cm"), x; if (!id || !(jobs.cm || {})[id]) { return; } x = out.filter(function (y) { return y.id === id; })[0]; if (x) { x.b = base + n + 1; x.on += p.t.charAt(n); } else { out.push({ id: id, a: base + n, b: base + n + 1, on: p.t.charAt(n), d: jobs.cm[id] }); } });
+      base += p.t.length + 1;
+    });
+    return out;
+  }
+  MORE.changesOf = changesOf; MORE.decide = decide; MORE.decideAll = decideAll; MORE.commentsOf = commentsOf; MORE.readAs = readAs;
+
+  var tools8 = MORE.tools, APPS = 0;
+  MORE.tools = function (env) {
+    var res = tools8(env), has = env.has;
+    if (!["comments", "track", "accept"].some(has)) { return res; }
+    var B = {}, ui = MORE.kit(env, B), bars = res.bar || el("div", "wd-exbars"), list = el("div", "wd-cmts"), css = el("style"), mark = "wd-rv-" + (++APPS), placed = false, row;
+    res.bar = bars;
+    list.setAttribute("role", "region");
+    list.setAttribute("aria-label", "Comments");
+    function jobs() { return env.jobs; }
+    function pick(x) {   // shows a change or a comment on the page
+      env.sel = { a: x.a, b: x.b };
+      env.lastKind = "";
+      if (env.touchy()) { env.page.blur(); env.setHits([{ a: x.a, b: x.b }], { a: x.a, b: x.b }); } else { env.page.focus({ preventScroll: true }); }
+      env.draw(); env.showSel(); env.follow();
+    }
+    function tell(c) { return c.by + (c.kind === "ins" ? " added " : " deleted ") + q2(c.t.trim() || "a space") + "."; }
+    function ready() { if (env.composing) { env.finish(); } if (env.focused()) { env.readSel(); } env.shutTool(false); env.setHits([], null); }
+    function hereIn(l) { var s = env.sel; return l.filter(function (c) { return s.a === s.b ? c.a <= s.a && s.a < c.b : c.a < s.b && c.b > s.a; })[0] || null; }
+    function step(l, d, none) {   // the next or the previous one, and round again
+      ready();
+      if (!l.length) { env.say(none, true); return null; }
+      var now = hereIn(l), s = env.sel.a, x = d > 0 ? l.filter(function (c) { return now ? c.a > now.a : c.a >= s; })[0] || l[0] : l.filter(function (c) { return now ? c.a < now.a : c.a < s; }).pop() || l[l.length - 1];
+      pick(x);
+      return x;
+    }
+
+    if (has("comments")) {
+      row = ui.group("Comments");
+      ui.button(row, "newcm", "New Comment", "New Comment", function () {
+        ready();
+        var r = env.sel.a === env.sel.b ? env.reach() : { a: env.sel.a, b: env.sel.b }, l = commentsOf(env.paras, jobs());
+        if (!r || r.a === r.b || !env.text().slice(r.a, r.b).trim()) { env.say("Select the words for your comment first.", true); return; }
+        if (hereIn(l)) { env.say("There is a comment here already. Click Reply under it.", true); return; }
+        ui.form("New comment on " + q2(env.text().slice(r.a, r.b)), [{ k: "t", label: "Start a conversation", type: "text", v: "", wide: true }], function (v) {
+          var id = String(Object.keys(jobs().cm || {}).reduce(function (m, k) { return Math.max(m, Number(k)); }, 0) + 1);
+          jobs().cm = jobs().cm || {};
+          jobs().cm[id] = { by: ME, t: v.t.trim(), re: [], done: false };
+          env.swapKeep(W.reshape(env.paras, r.a, r.b, function (x) { return W.changeLook(x, { cm: id }); }));
+          env.draw(); env.showSel();
+          env.say("Your comment is there. The text itself did not change.");
+        }, { ok: "Post", check: function (v) { return v.t.trim() ? "" : "Type your comment."; } });
+      });
+      [["prevcm", "Previous Comment", -1], ["nextcm", "Next Comment", 1]].forEach(function (x) { ui.button(row, x[0], x[1], x[1], function () { var c = step(commentsOf(env.paras, jobs()), x[2], "There are no comments."); if (c) { env.say(c.d.by + ": " + c.d.t); } }); });
+      bars.appendChild(row);
+    }
+    function locked() { if (!jobs().lock) { return false; } env.say("Tracking is locked. Unlock it with the password first: Track Changes > Lock Tracking.", true); return true; }
+    function setTrack(v) { jobs().track = v; env.changed(); env.say(v ? "Track Changes is on" + (v === "mine" ? " for your own changes" : " for everyone") + ". Word marks what is added and deleted." : "Track Changes is off. The old changes stay until somebody accepts or rejects them."); }
+    if (has("track") || has("accept")) {
+      row = ui.group("Tracking");
+      if (has("track")) {
+        ui.menu(row, "track", "Track Changes", "Track Changes", function () {
+          return [["all", "For Everyone"], ["mine", "Just Mine"]].map(function (x) { return { label: x[1], on: jobs().track === x[0], go: function () { if (locked()) { return; } setTrack(jobs().track === x[0] ? "" : x[0]); } }; }).concat(has("lock") ? [{ label: "Lock Tracking...", on: !!jobs().lock, stay: true, go: function () {
+            if (jobs().lock) { ui.form("Unlock Tracking", [{ k: "p", label: "Password", type: "text", v: "" }], function () { jobs().lock = ""; env.changed(); env.say("Tracking is not locked any more."); }, { check: function (v) { return v.p === jobs().lock ? "" : "This password is not right."; } }); return; }
+            ui.form("Lock Tracking", [{ k: "p", label: "Enter password", type: "text", v: "" }, { k: "r", label: "Reenter to confirm", type: "text", v: "" }], function (v) { jobs().lock = v.p; if (!jobs().track) { jobs().track = "all"; } env.changed(); env.say("Tracking is locked. Nobody can turn it off, accept or reject without the password."); }, { note: "This is for practice. Never use one of your real passwords here.", check: function (v) { return !v.p ? "Type a password. (Word lets you leave it empty.)" : v.p !== v.r ? "The two passwords are not the same." : ""; } });
+          } }] : []);
+        });
+      }
+      ui.menu(row, "view", "All Markup", "Display for Review", function () { return VIEWS.map(function (x) { return { label: x[1], on: (jobs().view || "all") === x[0], go: function () { jobs().view = x[0]; jobs().views = (jobs().views || []).filter(function (v) { return v !== x[0]; }).concat([x[0]]); env.changed(); env.say({ simple: "Simple Markup: the new text, and a red line beside each paragraph with a change.", all: "All Markup: you see everything that was added and deleted.", none: "No Markup: the document as it will be if you accept everything. The changes are still there.", orig: "Original: the document as it was before the changes." }[x[0]]); } }; }); });
+      if (has("accept")) {
+        [["accept", "Accept", true], ["reject", "Reject", false]].forEach(function (x) {
+          var one = function (go) {
+            if (locked()) { return; }
+            ready();
+            var l = changesOf(env.paras), c = hereIn(l), n;
+            if (!l.length) { env.say("There are no changes in the document.", true); return; }
+            if (!c) { c = step(l, 1, ""); env.say(tell(c) + " Click " + x[1] + " again for this one."); return; }
+            env.swapKeep(decide(env.paras, c, x[2]));
+            env.sel = { a: Math.min(c.a, env.text().length), b: Math.min(c.a, env.text().length) };
+            l = changesOf(env.paras);
+            n = l.filter(function (y) { return y.a >= c.a; })[0] || l[0];
+            if (go && n) { pick(n); env.say((x[2] ? "Accepted. " : "Rejected. ") + "Next: " + tell(n)); } else { env.draw(); env.showSel(); env.say((x[2] ? "Accepted." : "Rejected.") + (l.length ? "" : " That was the last change.")); }
+          };
+          ui.menu(row, x[0], x[1], x[1], function () {
+            var all = function (off) { if (locked()) { return; } var n = changesOf(env.paras).length; ready(); env.swapKeep(decideAll(env.paras, x[2])); if (off) { jobs().track = ""; } env.sel = { a: 0, b: 0 }; env.changed(); env.showSel(); env.say(n ? n + (n === 1 ? " change is " : " changes are ") + (x[2] ? "accepted" : "rejected") + "." + (off ? " Track Changes is off." : "") : "There are no changes in the document."); };
+            return [{ label: x[1] + " and Move to Next", stay: true, go: function () { one(true); } }, { label: x[1] + " This Change", stay: true, go: function () { one(false); } }, { label: x[1] + " All Changes", stay: true, go: function () { all(false); } }, { label: x[1] + " All Changes and Stop Tracking", stay: true, go: function () { all(true); } }];
+          });
+        });
+        [["prevch", "Previous Change", -1], ["nextch", "Next Change", 1]].forEach(function (x) { ui.button(row, x[0], x[1], x[1], function () { var c = step(changesOf(env.paras), x[2], "There are no changes in the document."); if (c) { env.say(tell(c)); } }); });
+      }
+      bars.appendChild(row);
+    }
+
+    function cards() {
+      var l = commentsOf(env.paras, jobs()), done = [];
+      list.textContent = "";
+      list.hidden = !l.length;
+      if (l.length) { list.appendChild(el("p", "wd-cmts-title", l.length + (l.length === 1 ? " comment" : " comments"))); }
+      l.forEach(function (c) {
+        var d = c.d, box = el("div", "wd-cmt" + (d.done ? " is-done" : "")), say = function (x, cls) { var p = el("p", cls); p.appendChild(el("strong", null, x.by + ": ")); p.appendChild(document.createTextNode(x.t)); return p; }, row2 = el("p", "wd-cmt-row"), go = el("button", "wd-cmt-on", q2(c.on.trim()));
+        if (d.done) { done.push(c.id); }
+        go.type = "button";
+        go.title = "Show these words on the page";
+        go.addEventListener("click", function () { ready(); pick(c); env.say("The comment belongs to these words."); });
+        box.appendChild(go);
+        if (d.done) { box.appendChild(el("span", "wd-cmt-tag", "Resolved")); }
+        box.appendChild(say(d));
+        d.re.forEach(function (r) { box.appendChild(say(r, "wd-cmt-re")); });
+        if (has("comments")) {
+          (d.done ? [["Reopen", function () { d.done = false; env.changed(); env.say("The comment is open again."); }]] : [["Reply", function () { ui.form("Reply to " + d.by, [{ k: "t", label: "Reply", type: "text", v: "", wide: true }], function (v) { d.re.push({ by: ME, t: v.t.trim() }); env.changed(); env.say("Your reply is under the comment."); }, { ok: "Post", check: function (v) { return v.t.trim() ? "" : "Type your reply."; } }); }],
+            ["Resolve thread", function () { d.done = true; env.changed(); env.say("Resolved: the comment is gray now. It is still in the document."); }]]).concat([["Delete thread", function () { env.swapKeep(W.reshape(env.paras, c.a, c.b, function (x) { return markOf(x, "cm") === c.id ? W.changeLook(x, { cm: "" }) : x; })); env.draw(); env.say("The comment is deleted, with all its replies."); }]]).forEach(function (x) {
+            var b = el("button", "wd-opt", x[0]);
+            b.type = "button";
+            b.setAttribute("aria-label", x[0] + ": " + d.t);
+            b.addEventListener("click", x[1]);
+            row2.appendChild(b);
+          });
+          box.appendChild(row2);
+        }
+        list.appendChild(box);
+      });
+      css.textContent = done.map(function (id) { return "." + mark + " .wd-page .wd-cm-" + id; }).join(",") + (done.length ? "{background:#e5e7eb;border-color:#9ca3af}" : "");
+    }
+    var show = res.show, closed = res.closed, seen = "";
+    res.show = function () {
+      if (env.cfg.jobs && !Object.keys(jobs()).length) { Object.assign(jobs(), JSON.parse(JSON.stringify(env.cfg.jobs))); }
+      show();
+      if (!placed && env.desk && env.desk.parentNode) { placed = true; env.desk.parentNode.insertBefore(list, env.desk.nextSibling); env.app.appendChild(css); env.app.classList.add(mark, "wd-review"); }
+      if (!placed) { return; }
+      var v = jobs().view || "all", now = JSON.stringify([jobs().cm || 0, commentsOf(env.paras, jobs()).map(function (c) { return [c.id, c.on, c.a]; })]);
+      env.app.setAttribute("data-view", v);
+      if (B.view) { B.view.firstChild.textContent = VIEWS.filter(function (x) { return x[0] === v; })[0][1]; }
+      if (B.track) { B.track.firstChild.textContent = "Track Changes: " + (jobs().lock ? "Locked" : jobs().track ? "On" : "Off"); B.track.classList.toggle("is-on", !!jobs().track); }
+      if (now !== seen) { seen = now; cards(); }
+    };
+    res.closed = function () { closed(); ui.closed(); };
+    return res;
+  };
+
+  // A comment on the words "on". "by": who wrote it. "has": words in it. "reply": words in a reply of the learner. "done": true or false. "gone": it is deleted. "count": how many comments there are
+  MORE.checks.comment = function (c, paras, ex) {
+    var l = commentsOf(paras, ex.jobs || {}), on = K.loose(c.on || ""), one;
+    if ("count" in c) { return l.length === c.count ? "" : "has " + l.length + (l.length === 1 ? " comment" : " comments"); }
+    one = l.filter(function (x) { return K.loose(x.on).indexOf(on) >= 0 && (!c.by || x.d.by === c.by); })[0];
+    if (c.gone) { return one ? "still has the comment on " + q2(one.on) : ""; }
+    if (!one) { return "has no comment " + (c.by === ME ? "of yours " : "") + "on " + q2(c.on); }
+    if (c.has && K.loose(one.d.t).indexOf(K.loose(c.has)) < 0) { return "has the comment " + q2(one.d.t) + " on " + q2(c.on); }
+    if (c.reply && !one.d.re.some(function (r) { return r.by === ME && K.loose(r.t).indexOf(K.loose(c.reply)) >= 0; })) { return one.d.re.some(function (r) { return r.by === ME; }) ? "has another reply under the comment on " + q2(c.on) : "has no reply of yours under the comment on " + q2(c.on); }
+    if ("done" in c && !!one.d.done !== c.done) { return c.done ? "has the comment on " + q2(c.on) + ", but it is still open" : "has the comment on " + q2(c.on) + ", but it is resolved already"; }
+    return "";
+  };
+  // Nothing is left: "changes" and "comments"
+  MORE.checks.clean = function (c, paras, ex) { var n = changesOf(paras).length, m = commentsOf(paras, ex.jobs || {}).length; return c.changes && n ? "still has " + n + (n === 1 ? " change" : " changes") + " to accept or reject" : c.comments && m ? "still has " + m + (m === 1 ? " comment" : " comments") : ""; };
+  // How the document reads after all the changes ("has", "lacks"), or before them ("was"), letter by letter
+  MORE.checks.reads = function (c, paras) {
+    var now = low(paras.map(function (p) { return readAs(p); }).join("\n")), was = low(paras.map(function (p) { return readAs(p, true); }).join("\n")), bad = "";
+    (c.has || []).some(function (w) { if (now.indexOf(low(w)) >= 0) { return false; } bad = now.replace(/\s/g, "").indexOf(low(w).replace(/\s/g, "")) >= 0 ? "has " + q2(w) + " with the wrong spaces" : "does not say " + q2(w); return true; });
+    if (!bad) { (c.lacks || []).some(function (w) { if (now.indexOf(low(w)) < 0) { return false; } bad = "still says " + q2(w); return true; }); }
+    if (!bad) { (c.was || []).some(function (w) { if (was.indexOf(low(w)) >= 0) { return false; } bad = "does not show the old words " + q2(w) + " any more, so the change was not tracked"; return true; }); }
+    return bad;
+  };
+  // A tracked change. "what": ins or del, "t": its words, "by": who made it. "gone": it is not there any more
+  MORE.checks.change = function (c, paras) {
+    var one = changesOf(paras).filter(function (x) { return x.kind === c.what && x.by === (c.by || ME) && K.loose(x.t).indexOf(K.loose(c.t)) >= 0; })[0];
+    return c.gone ? one ? "still has the change " + q2(one.t) : "" : one ? "" : K.loose(paras.map(function (p) { return readAs(p); }).join(" ")).indexOf(K.loose(c.t)) >= 0 === (c.what === "ins") ? "has " + (c.what === "ins" ? q2(c.t) : "no " + q2(c.t) + " any more") + ", but Track Changes was off" : c.what === "ins" ? "does not have " + q2(c.t) + " yet" : "still has " + q2(c.t);
+  };
+  MORE.checks.tracking = function (c, paras, ex) { var j = ex.jobs || {}, now = j.lock ? "locked" : j.track ? "on" : "off"; return now !== c.is && !(c.is === "on" && now === "locked") ? "has Track Changes " + now : c.who && j.track !== c.who ? "tracks " + (j.track === "mine" ? "only your changes" : "the changes of everyone") : c.password && j.lock !== c.password ? "is locked with another password" : ""; };
+  MORE.checks.viewed = function (c, paras, ex) { var v = ex.jobs && ex.jobs.views || [], no = c.is.filter(function (x) { return v.indexOf(x) < 0; })[0]; return no ? "was not looked at in " + VIEWS.filter(function (x) { return x[0] === no; })[0][1] : c.now && ex.jobs.view !== c.now ? "is shown in another view" : ""; };
 }());

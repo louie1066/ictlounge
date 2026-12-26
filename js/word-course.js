@@ -1656,7 +1656,9 @@
       if (!looks) { put = clean(put).replace(/\ufffc/g, ""); }   // a picture always comes with its look
       if (pend !== null && !looks && put && kind === "type" && a === b) { looks = clean(put).split("").map(function () { return pend; }); }   // Bold was switched on for new typing
       if (kind !== "type" || put) { pend = null; }
-      var next = replace(paras, a, b, put, looks, fs), at0 = find(paras, a), head = paras[at0.i];
+      var tr = env && MORE.tracked ? MORE.tracked(env, a, b, clean(put), looks, kind) : null;   // js/word-advanced.js: Track Changes and protected forms
+      if (tr && tr.no) { say(tr.no, true); return false; }
+      var next = tr ? tr.paras : replace(paras, a, b, put, looks, fs), at0 = find(paras, a), head = paras[at0.i];
       if (next && put === "\n" && a === b && styleOf(head) !== "normal" && !head.c && at0.o === head.t.length) {   // Enter at the end of a heading: Normal text comes next, as in Word
         next[at0.i + 1] = withPara({ t: "", k: false }, styleDef(paras, "normal").f);
       }
@@ -1666,7 +1668,7 @@
         say("That text is part of the question, so it is locked. Type above it or below it: press Enter to start a new paragraph.", true);
         return false;
       }
-      if (same(next, paras)) { return true; }
+      if (same(next, paras)) { if (tr) { sel = { a: tr.at, b: tr.at }; } return true; }
       // Undo takes back one word at a time, or one run of Backspace or Delete
       var old = text(), join = kind && kind === lastKind && sel.a === a && !redo.length && undo.length &&
         !(kind === "type" && /\S/.test(put) && /[\s\u000b]$/.test(old.slice(0, a)));
@@ -1674,7 +1676,7 @@
       if (!join) { undo.push({ p: paras, a: sel.a, b: sel.b }); if (undo.length > UNDO_MAX) { undo.shift(); } }
       redo = [];
       paras = next;
-      var at = a + clean(put).length;
+      var at = tr ? tr.at : a + clean(put).length;
       sel = { a: at, b: at };
       lastKind = kind || "";
       if (status.classList.contains("ce-bad")) { say(""); }
@@ -1730,6 +1732,7 @@
       var caret = sel, put = now.slice(a, y);
       sel = before || { a: x, b: x };
       var ok = change(a, x, put, put && a === x ? "type" : "");
+      if (ok && env && MORE.tracked && jobs.track) { before = null; if (readPage(page) !== text()) { composing = false; draw(); showSel(); } return; }   // a deleted letter stays on the page
       if (ok) { sel = caret; }
       before = null;
       if (!ok) { composing = false; draw(); showSel(); }
