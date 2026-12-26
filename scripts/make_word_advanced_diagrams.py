@@ -295,6 +295,28 @@ def section_8():
         head("Only the answers can change"), sheet(24, 62, 330, 220, True), left(44, 104, "Boat Hire", 24, bold=True), left(44, 152, "Name:", 21), *cc(116, 152, "Ana Silva", 210, 19, True), left(44, 202, "Boat:", 21), *cc(116, 202, "Kayak", 210, 19, True), *rows(44, 230, 280, 2),
         *card(378, 62, 238, 100, GREEN, "Answers", "open for everybody"), *card(378, 182, 238, 100, RED, "All other words", "locked"), *[q for k, (a, b) in enumerate((("Restrict Editing", "choose Filling in forms"), ("Yes, Start Enforcing Protection", "a password is optional"), ("Test it", "try to delete a question"))) for q in (box(24, 300 + k * 56, 592, 48, (BLUE, AMBER, GREEN)[k], rx=8), *num(54, 324 + k * 56, k + 1), left(84, 331 + k * 56, a, 20, bold=True), left(410, 331 + k * 56, b, 19))]])
 
+def clock(x, y, r):
+    return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" stroke="{WB}" stroke-width="6"/>', line(x, y, x, y - r * 0.62, INK, 5), line(x, y, x + r * 0.45, y + r * 0.2, INK, 5)]
+
+
+def section_9():
+    pic("section-9-practice-papers", "Two practice papers with a clock, and a certificate with a star", [
+        sheet(24, 60, 150, 220, True), left(36, 98, "Paper 1", 19, bold=True), *rows(42, 122, 114, 7, 20), sheet(116, 84, 150, 220, True), text(191, 124, "Paper 2", 23, bold=True), *rows(134, 146, 114, 7, 20), *clock(330, 92, 54),
+        box(288, 184, 172, 118, AMBER, rx=8), text(374, 222, "Certificate", 23, bold=True), text(374, 272, "\u2605", 44, fill=AMBER[1])])
+    write("exam-time-plan", "Paper 4 has 150 minutes for 90 marks. That is 1 minute 40 seconds a mark: 15 marks take 25 minutes, 30 marks take 50 minutes and 45 marks take 75 minutes", [
+        head("One mark = 1 minute 40 seconds"), *clock(116, 144, 62), text(400, 110, "Paper 4: 2 h 30 min = 150 minutes", 22, bold=True), text(400, 146, "90 marks", 22, bold=True), text(400, 182, "150 \u00f7 90 = 1.67 minutes", 22),
+        *[q for k, (m, t, w) in enumerate(((15, 25, 110), (30, 50, 220), (45, 75, 330))) for q in (left(24, 254 + k * 50, f"{m} marks", 21, bold=True), rect(134, 230 + k * 50, w, 36, GREEN[0], GREEN[1], 3, 6), text(134 + w / 2, 255 + k * 50, f"{t} min", 21, bold=True))],
+        *card(24, 384, 592, 78, AMBER, "Try to be a little faster", "Then you have time to look at every finished letter.", size=20)])
+    write("files-and-evidence", "Four things to hand in: the master document with its fields, the field codes, the finished letters, and the exact file names", [
+        head("What proves your work?"), *[q for k, (a, b, c) in enumerate((("Master document", "It shows which fields you used.", BLUE), ("Field codes: Alt + F9", "They show formats, If and formulas.", PURPLE), ("Finished letters", "They show that the merge works.", GREEN), ("Exact names and folders", "SHIP MASTER is not Ship master.", AMBER))) for q in (box(24, 62 + k * 82, 592, 72, c, rx=9), *num(58, 98 + k * 82, k + 1), left(92, 92 + k * 82, a, 22, bold=True), left(92, 120 + k * 82, b, 20))], text(320, 424, "Read in the task what it wants to see:", 21, bold=True), text(320, 454, "a file, a printout or a screenshot.", 21)])
+    write("read-the-task", "Words in a task and what to do: only means filter, in the format means a date or number switch, if and otherwise mean If Then Else, calculate means a formula field", [
+        head("Words in the task, tools in Word"), *[q for k, (a, b) in enumerate((("only, all who ...", "Filter or Skip Record If"), ("in the order of", "Sort"), ("in the format", "\\@ or \\#"), ("if ... otherwise", "If...Then...Else"), ("calculate", "{ = ... }"), ("Word asks for", "Fill-in or Ask"))) for q in (box(24, 60 + k * 66, 280, 56, AMBER, rx=8), left(42, 96 + k * 66, a, 22, bold=True), arrow(312, 88 + k * 66, 352, 88 + k * 66), box(362, 60 + k * 66, 254, 56, BLUE, rx=8), left(378, 96 + k * 66, b, 20, bold=True))]])
+    write("two-sets-from-one-master", "One master document. With the filter Member equal to Yes it makes one set of letters, with No it makes the other set", [
+        head("One master, two sets of letters"), sheet(232, 62, 176, 120, True), text(320, 98, "SEWING MASTER", 18, bold=True), *rows(250, 116, 140, 3), arrow(250, 192, 170, 240), arrow(390, 192, 470, 240), box(24, 248, 280, 58, AMBER, rx=8), text(164, 285, "filter: Member = Yes", 21, bold=True), box(336, 248, 280, 58, AMBER, rx=8), text(476, 285, "filter: Member = No", 21, bold=True), arrow(164, 312, 164, 344), arrow(476, 312, 476, 344),
+        *card(24, 350, 280, 108, GREEN, "MEMBER LETTERS", "merge, then save", "this set first", tsize=21), *card(336, 350, 280, 108, GREEN, "GUEST LETTERS", "change the filter,", "merge and save again", tsize=21)])
+    write("long-document-checklist", "The order for a long document: styles, numbers, notes and references, sections and page numbers, contents list, update all, save", [
+        head("A good order for a long document"), *[q for k, (a, b) in enumerate((("Styles", "Heading 1, 2 and 3"), ("Numbers", "Multilevel List"), ("Notes and references", "footnotes, \u201csee 2.1\u201d"), ("Sections", "breaks and page numbers"), ("Contents list", "levels and dots"), ("Update all", "Ctrl + A, then F9"))) for q in (box(24, 60 + k * 66, 592, 56, (BLUE, GREEN)[k % 2], rx=8), *num(56, 88 + k * 66, k + 1), left(90, 95 + k * 66, a, 22, bold=True), left(350, 95 + k * 66, b, 20))]])
+
 
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_") and v.__module__ == __name__]:

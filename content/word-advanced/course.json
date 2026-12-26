@@ -260,7 +260,7 @@
    "practice": {
     "file": "word-advanced/footpaths-report.docx",
     "answer": "word-advanced/section-6-model-answer.docx",
-    "text": "It is the report of the project in this section, with no styles and no numbers yet. The model answer is the finished report. If Word asks to update the fields, click Yes."
+    "text": "It is the report of the project in this section, with no styles and no numbers yet. The model answer is the finished report. To update all its fields in Word, press Ctrl + A and then F9."
    }
   },
   {
@@ -305,7 +305,32 @@
   {
    "number": 9,
    "title": "Practice Papers",
-   "summary": "Two exam-style mail merge papers and one long document project, then your certificate."
+   "summary": "Two exam-style mail merge papers and one long document project, then your certificate.",
+   "picture": {
+    "src": "word-advanced/section-9-practice-papers.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two practice papers with a clock, and a certificate with a star"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "word-advanced/pinball-letter.docx",
+    "answer": "word-advanced/section-9-model-answer.docx",
+    "text": "The first files are for Practice Paper 1: the letter, the list players.xlsx (with its spelling mistake) and the finished letters. Then come the files for Practice Paper 2 and for the long document project, with their model answers.",
+    "data": [
+     "word-advanced/players.xlsx",
+     "word-advanced/section-9-pinball-letters.docx",
+     "word-advanced/sewing-letter.docx",
+     "word-advanced/sewers.xlsx",
+     "word-advanced/section-9-sewing-model-answer.docx",
+     "word-advanced/section-9-member-letters.docx",
+     "word-advanced/section-9-guest-letters.docx",
+     "word-advanced/section-9-sewing-labels.docx",
+     "word-advanced/night-bus-text.docx",
+     "word-advanced/section-9-night-bus-model-answer.docx"
+    ]
+   }
   }
  ]
 }

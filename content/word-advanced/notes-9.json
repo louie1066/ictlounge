@@ -1,0 +1,780 @@
+{
+ "title": "Section 9 Notes: Practice Papers",
+ "summary": "Notes for Word for A-Level IT Section 9: a time plan for Paper 4, files and evidence, from the words of a task to the right tool, two sets of letters, and a good order for a long document, with practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-your-time-and-your-files",
+   "lesson": "plan-your-time-and-your-files",
+   "title": "Plan your time and your files",
+   "intro": "<p>Paper 4 has 90 marks in 150 minutes. That is <strong>1 minute 40 seconds</strong> for each mark.</p>",
+   "terms": [
+    {
+     "term": "Mark scheme",
+     "say": "The list that examiners use. It says what earns each mark."
+    },
+    {
+     "term": "Evidence",
+     "say": "Something that proves how you did a task, such as a screenshot of the field codes."
+    },
+    {
+     "term": "Field name accuracy",
+     "say": "The names of fields and files are exactly the same as in the task, letter by letter."
+    }
+   ],
+   "steps": [
+    "Read the whole paper first.",
+    "Write the time beside each task: marks times 5, divided by 3.",
+    "Do the tasks that you know well first.",
+    "Save often, with the exact names."
+   ],
+   "word": {
+    "win": "Alt + F9",
+    "mac": "Option + F9",
+    "note": "These keys show the field codes. For a screenshot of a part of the screen, press <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> (Mac: <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>). Then paste it where the task says."
+   },
+   "images": [
+    {
+     "src": "word-advanced/exam-time-plan.svg",
+     "alt": "Paper 4 has 150 minutes for 90 marks. That is 1 minute 40 seconds a mark: 15 marks take 25 minutes, 30 marks take 50 minutes and 45 marks take 75 minutes",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-advanced/files-and-evidence.svg",
+     "alt": "Four things to hand in: the master document with its fields, the field codes, the finished letters, and the exact file names",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "18 marks",
+    "intro": "<p>How many minutes are 18 marks?</p>",
+    "doc": {
+     "paras": [
+      "Mail merge, 18 marks: MINUTES minutes"
+     ],
+     "tools": [
+      "select",
+      "alt"
+     ]
+    },
+    "explain": [
+     "18 times 5 is 90. 90 divided by 3 is 30."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One hour for a task with 20 marks",
+     "why": "You lose the time for other marks.",
+     "right": "33 minutes, then go on"
+    },
+    {
+     "wrong": "Names such as letters final 2",
+     "why": "The examiner looks for the name in the task.",
+     "right": "Copy the name exactly"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Work it out",
+     "task": "<p>Type the number in the place of <strong>MINUTES</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Mail merge, 18 marks: MINUTES minutes"
+      ],
+      "tools": [
+       "select",
+       "alt"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Mail merge, 18 marks: 30 minutes"
+       }
+      ]
+     },
+     "explain": "<ol><li>18 times 5, divided by 3: 30.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Count 1 minute 40 seconds for each mark.",
+    "Read the whole task first. Underline words such as only, if and in the format."
+   ]
+  },
+  {
+   "id": "practice-paper-1-pinball-palace",
+   "lesson": "practice-paper-1-pinball-palace",
+   "title": "From the words of a task to the tool",
+   "intro": "<p>The words of a task tell you which tool you need.</p>",
+   "terms": [],
+   "steps": [
+    "<strong>only</strong>: a filter or Skip Record If.",
+    "<strong>in the format</strong>: \\@ or \\#.",
+    "<strong>if ... otherwise</strong>: If...Then...Else.",
+    "<strong>calculate</strong>: a formula field.",
+    "<strong>in the order of</strong>: sort."
+   ],
+   "word": {
+    "path": "Mailings > Preview Results",
+    "note": "After each part, preview one letter. A mistake is easy to find when you have just made it."
+   },
+   "images": [
+    {
+     "src": "word-advanced/read-the-task.svg",
+     "alt": "Words in a task and what to do: only means filter, in the format means a date or number switch, if and otherwise mean If Then Else, calculate means a formula field",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A number with a comma",
+    "intro": "<p>Show the best score like <strong>640,250</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Your best score is SCORE points."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "codes"
+     ],
+     "lists": {
+      "players.xlsx": {
+       "f": [
+        "First_Name",
+        "Best_Score"
+       ],
+       "r": [
+        [
+         "Oscar",
+         1250400
+        ],
+        [
+         "Priya",
+         640250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "players.xlsx"
+     }
+    },
+    "explain": [
+     "The switch is \\# \"#,##0\"."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Doing the filter first",
+     "why": "You cannot test the If with all the people.",
+     "right": "Filter after the text is right"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The score",
+     "task": "<p>Do the example: put the field in the place of <strong>SCORE</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your best score is SCORE points."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "players.xlsx": {
+        "f": [
+         "First_Name",
+         "Best_Score"
+        ],
+        "r": [
+         [
+          "Oscar",
+          1250400
+         ],
+         [
+          "Priya",
+          640250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "players.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your best score is ￼ points.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Best_Score%20%5C%23%20%22%23%2C%23%230%22"
+         ],
+         [
+          8,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "players.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Best_Score"
+        ],
+        "r": [
+         [
+          "Oscar",
+          1250400
+         ],
+         [
+          "Priya",
+          640250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Insert Best_Score. Edit Field: add \\# \"#,##0\".</li></ol>"
+    }
+   ],
+   "remember": [
+    "Work in this order: list, fields, formats, rules, recipients, preview, merge, save."
+   ]
+  },
+  {
+   "id": "practice-paper-2-button-lane",
+   "lesson": "practice-paper-2-button-lane",
+   "title": "Two sets of letters from one list",
+   "intro": "<p>One list and one master document can make two sets.</p>",
+   "terms": [],
+   "steps": [
+    "Set the filter for the first set. Merge and save.",
+    "Go back to the <strong>master document</strong>.",
+    "Change the filter. Merge and save with another name.",
+    "Count: both sets together are the whole list."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List > Filter",
+    "note": "The filter stays in the master document. Look at it again before each merge."
+   },
+   "images": [
+    {
+     "src": "word-advanced/two-sets-from-one-master.svg",
+     "alt": "One master document. With the filter Member equal to Yes it makes one set of letters, with No it makes the other set",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Only the guests",
+    "intro": "<p>Set a filter so that only people who are not members get a letter.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Welcome to the club."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "sortfilter"
+     ],
+     "lists": {
+      "sewers.xlsx": {
+       "f": [
+        "First_Name",
+        "Member"
+       ],
+       "r": [
+        [
+         "Alma",
+         "Yes"
+        ],
+        [
+         "Bo",
+         "No"
+        ],
+        [
+         "Cleo",
+         "No"
+        ],
+        [
+         "Dev",
+         "Yes"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "sewers.xlsx"
+     }
+    },
+    "explain": [
+     "Bo and Cleo get a letter."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Two copies of the list",
+     "why": "A new address must be changed twice.",
+     "right": "One list with a filter"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The second set",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Welcome to the club."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "sewers.xlsx": {
+        "f": [
+         "First_Name",
+         "Member"
+        ],
+        "r": [
+         [
+          "Alma",
+          "Yes"
+         ],
+         [
+          "Bo",
+          "No"
+         ],
+         [
+          "Cleo",
+          "No"
+         ],
+         [
+          "Dev",
+          "Yes"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "sewers.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Welcome to the club."
+       }
+      ],
+      "jobs": {
+       "src": "sewers.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Member"
+        ],
+        "r": [
+         [
+          "Alma",
+          "Yes"
+         ],
+         [
+          "Bo",
+          "No"
+         ],
+         [
+          "Cleo",
+          "No"
+         ],
+         [
+          "Dev",
+          "Yes"
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Member",
+          "=",
+          "No",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Edit Recipient List > Filter: Member, Equal to, No.</li></ol>"
+    }
+   ],
+   "remember": [
+    "For two sets of letters: filter, merge, save. Then change the filter, merge and save again."
+   ]
+  },
+  {
+   "id": "long-document-project-night-bus-guide",
+   "lesson": "long-document-project-night-bus-guide",
+   "title": "A good order for a long document",
+   "intro": "<p>Each step needs the one before it. A contents list, for example, needs the headings.</p>",
+   "terms": [],
+   "steps": [
+    "Styles, then numbers.",
+    "Footnotes and cross-references.",
+    "Section breaks and page numbers.",
+    "The contents list.",
+    "<kbd>Ctrl</kbd> + <kbd>A</kbd>, then <kbd>F9</kbd>. Save."
+   ],
+   "word": {
+    "path": "References > Update Table",
+    "note": "<kbd>Ctrl</kbd> + <kbd>A</kbd> and then <kbd>F9</kbd> updates all the fields. Word can ask what to update in the contents list. Choose <strong>Update entire table</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/long-document-checklist.svg",
+     "alt": "The order for a long document: styles, numbers, notes and references, sections and page numbers, contents list, update all, save",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Numbers first, then the list",
+    "intro": "<p>Number the headings. Then put a contents list with 2 levels and dots on the empty line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Night Bus Guide",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "",
+      {
+       "t": "The buses",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Line N1",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "It goes to the hospital.",
+      {
+       "t": "Line N2",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "It goes to the lake."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "toc",
+      "multi",
+      "styles"
+     ],
+     "page": {
+      "flow": true
+     }
+    },
+    "explain": [
+     "The list shows 1 The buses, 1.1 Line N1 and 1.2 Line N2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The contents list first",
+     "why": "It is empty or old.",
+     "right": "Make it late"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Two steps",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Night Bus Guide",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "",
+       {
+        "t": "The buses",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Line N1",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "It goes to the hospital.",
+       {
+        "t": "Line N2",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "It goes to the lake."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "toc",
+       "multi",
+       "styles"
+      ],
+      "page": {
+       "flow": true
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Night Bus Guide",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Contents",
+        "m": [
+         [
+          8,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:toct sb:12 sa:4 tl:2d"
+       },
+       {
+        "t": "1 The buses\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "1.1 Line N1\t1",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "1.2 Line N2\t1",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "The buses",
+        "m": [
+         [
+          9,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Line N1",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "It goes to the hospital."
+       },
+       {
+        "t": "Line N2",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "It goes to the lake."
+       }
+      ],
+      "page": {
+       "size": "a4",
+       "land": false,
+       "m": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "explain": "<ol><li>Multilevel List > 1 Heading 1.</li><li>Custom Table of Contents: dots, 2 levels.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Make the contents list late, and update everything at the end."
+   ]
+  }
+ ]
+}

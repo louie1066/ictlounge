@@ -27,9 +27,9 @@ REM = {
     6: ["Lock tracking while people work. For the final copy: unlock, decide about every change, delete the comments, save a new file."],
 }
 term = cards(T)
-CMW = {"path": "Review > Comments > New Comment", "win": "Ctrl + Alt + M, then Ctrl + Enter to post", "mac": "Command + Option + A", "note": "In Word, comments are in the margin on the right. On our page, they are in a list under the document."}
+CMW = {"path": "Review > Comments > New Comment", "win": "Ctrl + Alt + M", "mac": "Command + Option + A", "note": "<kbd>Ctrl</kbd> + <kbd>Enter</kbd> posts the comment. In Word, comments are in the margin on the right. On our page, they are in a list under the document."}
 RESW = {"path": "Click the three dots (More thread actions) in the comment", "note": "There you find <strong>Resolve thread</strong> and <strong>Delete thread</strong>. To delete all of them: <strong>Review &gt; Delete &gt; Delete All Comments in Document</strong>."}
-TRW = {"path": "Review > Tracking > Track Changes > For Everyone", "win": "Ctrl + Shift + E turns it on and off", "mac": "Command + Shift + E", "note": "<strong>Just Mine</strong> tracks only your own changes. Word tracks new formats too, such as bold. Our page tracks only words."}
+TRW = {"path": "Review > Tracking > Track Changes > For Everyone", "win": "Ctrl + Shift + E", "mac": "Command + Shift + E", "note": "These keys turn it on and off. <strong>Just Mine</strong> tracks only your own changes. Word tracks new formats too, such as bold. Our page tracks only words."}
 VIEWW = {"path": "Review > Tracking > the list with Simple Markup", "note": "The list is called <strong>Display for Review</strong>. In Simple Markup, click the red line in the margin to see all the marks."}
 ACCW = {"path": "Review > Accept or Reject", "note": "Click the arrow under the button for more choices, such as <strong>Accept All Changes</strong>. A right-click on a change has Accept and Reject too."}
 LOCKW = {"path": "Review > Tracking > Track Changes > Lock Tracking", "note": "While tracking is locked, nobody can turn it off, and nobody can accept or reject. Before you send a final file, you can also use <strong>File &gt; Info &gt; Check for Issues &gt; Inspect Document</strong>. It finds comments and changes that you forgot."}
