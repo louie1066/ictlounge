@@ -724,7 +724,7 @@ def sheet(s, p):
     if a.get("xm") == "link":
         ole.remove(ole.find(qn("p:embed")))
         old = ole.get(qn("r:id"))
-        rid = s.part.relate_to(name, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", is_external=True)
+        rid = s.part.relate_to("file:///" + name, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", is_external=True)
         ole.set(qn("r:id"), rid)
         ole.insert(0, etree.fromstring(f'<p:link {PNS}' + ('' if a.get("xu") == "man" else ' updateAutomatic="1"') + "/>"))
         s.part.drop_rel(old) if old != rid else None
