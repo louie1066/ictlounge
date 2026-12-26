@@ -496,9 +496,64 @@ def section_5():
         arrow("M549 224V316H106V226"), text(320, 344, "back to the login", size=20, bold=True), box(40, 366, 560, 92, GREY, rx=12), text(320, 402, "Hash, session, check, token:", size=22, bold=True), text(320, 436, "you need all four.", size=22, bold=True)])
 
 
+def section_6():
+    # 1. The two roles
+    parts = [head("Who can do what?")]
+    for x, col, name, can in ((16, BLUE, "Guests", ("read the messages", "post a message")), (328, GREEN, "Staff", ("read the messages", "post a message", "log in and log out", "delete a message"))):
+        parts += [box(x, 66, 296, 300, col, rx=12), text(x + 148, 108, name, size=27, bold=True, fill=col[1])]
+        for k, w in enumerate(can):
+            parts += [box(x + 20, 130 + k * 56, 256, 46, WHITE, rx=8), text(x + 148, 160 + k * 56, w, size=21, bold=k > 1)]
+    write("php2-hotel-roles.svg", "Guests can read and post. The staff can also log in, delete and log out", parts + [box(40, 388, 560, 70, AMBER, rx=12), text(320, 431, "Only the staff need a login.", size=23, bold=True)])
+
+    # 2. The files
+    parts = [head("Eight small files"), text(34, 86, "Pages: a browser opens them", size=22, bold=True, anchor="start", fill=BLUE[1])]
+    for k, (name, words) in enumerate((("index.php", "the board"), ("login.php", "log in"), ("logout.php", "log out"), ("delete.php", "delete a post"))):
+        x = 16 + (k % 2) * 312; y = 98 + (k // 2) * 82
+        parts += [box(x, y, 296, 70, BLUE, rx=10), text(x + 16, y + 44, name, size=22, bold=True, anchor="start", mono=True), text(x + 280, y + 43, words, size=20, anchor="end")]
+    parts.append(text(34, 300, "Helpers: the pages load them", size=22, bold=True, anchor="start", fill=GREEN[1]))
+    for k, (name, words) in enumerate((("db.php", "opens hotel.db"), ("tables.php", "the table"), ("staff.php", "the staff"), ("tools.php", "e(), go() ..."))):
+        x = 16 + (k % 2) * 312; y = 312 + (k // 2) * 78
+        parts += [box(x, y, 296, 66, GREEN, rx=10), text(x + 16, y + 42, name, size=22, bold=True, anchor="start", mono=True), text(x + 280, y + 41, words, size=20, anchor="end")]
+    write("php2-hotel-files.svg", "Four pages that a browser opens and four helper files that the pages load", parts)
+
+    # 3. The table
+    write("php2-messages-table.svg", "The table messages: PHP sends name, topic and message, the database fills in id and posted", [
+        head("Who fills in which column?"), text(320, 88, "messages", size=23, bold=True, mono=True), *table(12, 102, [40, 72, 84, 230, 190], [["id", "name", "topic", "message", "posted"], ["1", "Ana", "Pool", "The water is warm.", "2026-12-26 09:30:00"], ["2", "Kai", "Food", "Try the soup!", "2026-12-26 09:41:12"]], size=18, lh=46),
+        box(100, 282, 310, 92, BLUE, rx=12), text(255, 318, "PHP sends these three:", size=21, bold=True), text(255, 350, "name, topic, message", size=21), arrow("M255 278V246"), box(424, 282, 200, 92, AMBER, rx=12), text(524, 318, "The database", size=21, bold=True), text(524, 350, "writes the time", size=21), arrow("M524 278V246"),
+        note(424, "The database also makes the ID.", 22)])
+
+    # 4. Post a message
+    write("php2-post-a-message.svg", "Check the token and the values. Then save and redirect, or show the errors", [
+        head("The way of a message"), *flow([(BLUE, "The guest presses Post", "name, topic, message"), (GREY, "Is the token right?", "No: save nothing"), (GREY, "Are there errors?", "Yes: show them"), (GREEN, "Save the message", "INSERT INTO"), (PURPLE, "Open the board again", 'go("index.php")')], top=60, h=56, gap=26)])
+
+    # 5. Two views
+    parts = [head("One page, two views")]
+    for x, col, who, staff in ((16, BLUE, "A guest sees", False), (328, GREEN, "Ana sees", True)):
+        parts += [text(x + 148, 88, who, size=23, bold=True, fill=col[1]), box(x, 102, 296, 280, col, rx=12), box(x + 16, 118, 264, 46, WHITE, rx=8)]
+        parts += [text(x + 32, 148, "Hello, ana!", size=20, anchor="start"), text(x + 264, 148, "Log out", size=20, bold=True, anchor="end")] if staff else [text(x + 148, 148, "Staff login", size=20, bold=True, fill=BLUE[1])]
+        for k, (a, b_) in enumerate((("Kai: Food", "Try the soup!"), ("Ana: Pool", "It is warm."))):
+            y = 180 + k * 98
+            parts += [box(x + 16, y, 264, 86, WHITE, rx=8), text(x + 32, y + 34, a, size=21, bold=True, anchor="start"), text(x + 32, y + 66, b_, size=20, anchor="start")] + ([text(x + 268, y + 34, "Delete", size=20, bold=True, anchor="end", fill=RED[1])] if staff else [])
+    write("php2-two-views.svg", "A guest sees the messages and Staff login. Ana also sees Log out and a Delete link for each message", parts + [note(424, "PHP asks the session who is there."), text(320, 456, "Then it sends the right HTML.", size=21)])
+
+    # 6. Three questions
+    parts = [head("Three questions before you delete")]
+    for k, (words, code, no) in enumerate((("Is somebody logged in?", "staff_only()", "Go to login.php"), ("Is the form ours?", "token_ok()", "Delete nothing"), ("Is there such a message?", "$row === false", "Message not found."))):
+        y = 64 + k * 96
+        parts += [box(16, y, 372, 82, AMBER, rx=12), text(34, y + 34, words, size=21, bold=True, anchor="start"), text(34, y + 66, code, size=20, anchor="start", mono=True), arrow(f"M394 {y + 41}H424"), box(432, y, 192, 82, RED, rx=12), text(528, y + 34, "No:", size=20, bold=True), text(528, y + 62, no, size=19)]
+    write("php2-three-questions.svg", "Is somebody logged in, is the form ours, and does the message exist? Only then it is deleted", parts + [arrow("M202 340V372"), box(16, 380, 372, 74, GREEN, rx=12), text(202, 425, "Three times yes: delete", size=22, bold=True)])
+
+    # 7. A real site
+    parts = [head("From practice to a real site"), box(16, 66, 220, 370, BLUE, rx=12), text(126, 106, "Now", size=25, bold=True, fill=BLUE[1]), text(126, 170, "Only you", size=22, bold=True), text(126, 200, "can see it.", size=21), text(126, 270, "It is only", size=21), text(126, 300, "in your browser.", size=21), arrow("M242 250H284"), box(292, 66, 332, 370, GREEN, rx=12), text(458, 106, "A real site needs", size=24, bold=True, fill=GREEN[1])]
+    for k, w in enumerate(("a web host with PHP", "https", "new passwords", "a backup every day", "somebody to read the posts")):
+        parts += [box(308, 124 + k * 60, 300, 50, WHITE, rx=8), text(458, 156 + k * 60, w, size=20, bold=True)]
+    write("php2-real-site.svg", "A real site needs a host with PHP, https, new passwords, backups and somebody who reads the posts", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

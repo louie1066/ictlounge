@@ -44,7 +44,7 @@ p.text(240, 304, "Any word is safe in a search", 24, True, fill=LINE)
 c.add(3, "section-3-safe-searching.svg", p)
 
 # 4 Add, Change, Delete
-p = Pic("A table of games in the middle. Three buttons beside it say Add, Change and Delete, with a plus sign, a pencil line and a cross.")
+p = Pic("A table of games in the middle. Three buttons beside it say Add, Change and Delete, with a plus sign, an equals sign and a cross.")
 for k, (col, sign, words) in enumerate(((GREEN, "+", "Add"), (AMBER, "=", "Change"), (RED, "x", "Delete"))):
     y = 32 + k * 80
     p.rect(14, y, 172, 62, col, 10); p.text(42, y + 43, sign, 36, True, True, fill=col[1]); p.text(68, y + 40, words, 25, True, anchor="start"); p.line(f"M192 {y + 31}H226")
@@ -66,5 +66,15 @@ p.rect(272, 30, 194, 236, AMBER, 8); p.text(369, 78, "Staff room", 26, True)
 p.path("M342 150V130A27 27 0 0 1 396 130V150", GREEN[1], "none", 9); p.rect(326, 150, 86, 70, GREEN, 10); p.circle(369, 180, 8, (GREEN[1], GREEN[1]), 1); p.path("M369 182V202", GREEN[1], "none", 6)
 p.text(240, 304, "Only the staff can come in", 24, True, fill=LINE)
 c.add(5, "section-5-staff-login.svg", p)
+
+# 6 Final Project: Hotel Message Board
+p = Pic("A browser page called Hotel board with three messages: Food, Pool and Trips. One message has a red Delete button beside it.")
+top = p.window(60, 16, 360, 254); p.text(240, top + 34, "Hotel board", 26, True)
+for k, (col, topic, words) in enumerate(((AMBER, "Food", "Try the soup!"), (BLUE, "Pool", "It is warm."), (GREEN, "Trips", "We saw fish!"))):
+    y = top + 50 + k * 54
+    p.rect(76, y, 328, 46, col, 8); p.text(92, y + 31, topic, 21, True, anchor="start"); p.text(160, y + 31, words, 20, anchor="start")
+p.rect(316, top + 109, 80, 36, RED, 6); p.text(356, top + 134, "Delete", 19, True)
+p.text(240, 304, "Your own site, with a login", 24, True, fill=LINE)
+c.add(6, "section-6-final-project.svg", p)
 
 c.patch()
