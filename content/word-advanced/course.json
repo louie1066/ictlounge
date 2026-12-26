@@ -181,7 +181,24 @@
   {
    "number": 3,
    "title": "Choose Who Gets a Letter",
-   "summary": "Sort and filter the list, use And and Or, and skip records with a rule."
+   "summary": "Sort and filter the list, use And and Or, and skip records with a rule.",
+   "picture": {
+    "src": "word-advanced/section-3-choose-who-gets-a-letter.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A list of six people goes through a filter, and only the three people from Otter Bay get a letter"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "word-advanced/birds-letter.docx",
+    "answer": "word-advanced/section-3-model-answer.docx",
+    "text": "It is the letter of the exam task in this section, without fields. The list is volunteers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters.",
+    "data": [
+     "word-advanced/volunteers.xlsx",
+     "word-advanced/section-3-finished-letters.docx"
+    ]
+   }
   },
   {
    "number": 4,

@@ -1,6 +1,6 @@
 """Word for A-Level IT: tasks done by hand in Chrome, with the buttons and boxes of js/word-advanced.js, at 1280 px and on a phone. Needs playwright.
 Run: python3 generate.py, python3 -m http.server 8765 in build/, then python3 scripts/test_word_advanced_editor.py [section numbers] [=lesson]
-The actions are those of scripts/test_word_igcse_editor.py, and "cell:r,c=words" fills a cell of the list ("h,2" is a field name), "tb:words" clicks a document tab, "code:words" types a field code."""
+The actions are those of scripts/test_word_igcse_editor.py, and "cell:r,c=words" fills a cell of the list ("h,2" is a field name), "tb:words" clicks a document tab, "code:words" types a field code, "nx:" goes to the next letter and "bk:" is Backspace (the button on a phone)."""
 import asyncio, sys
 from playwright.async_api import async_playwright
 argv = sys.argv; sys.argv = argv[:1]
@@ -14,6 +14,7 @@ async def run(pg, acts, ph):
         elif k == "tb": await pg.locator(CUR + ".wd-doctab").filter(has_text=v).first.click()
         elif k == "code": await pg.fill(CUR + ".wd-codein", v)
         elif k == "nx": await pg.locator(CUR + ".wd-merge-nav .wd-key").nth(1).click()
+        elif k == "bk": await (pg.locator(CUR + ".wd-keys .wd-key").filter(has_text="Backspace").tap() if ph else pg.keyboard.press("Backspace"))
         else: await E.run(pg, [a], ph)
 def ins(word, name): return [f"sel:{word}", "c:insfield", f"B:{name}"]
 def link(f): return ["c:recips", f"b:Use an Existing List: {f}"]
@@ -37,6 +38,14 @@ JOBS[2] = [("make-or-repair-a-list", 6, [*EDIT, "B:Add a Column", "cell:h,0=Firs
            ("today-and-document-properties", 5, ["row:0,0", "c:today", "f:f=dd/MM/yyyy", "x:a", "B:OK"]), ("today-and-document-properties", 6, ["sel:DATE", "c:today", "f:f=d-MMM-yy", "x:a", "B:OK", "sel:NAME", "c:docprop", "b:Author", "sel:SCHOOL", "c:docprop", "b:Company"]),
            ("section-2-quiz-and-exam-task", 6, [*link("archers"), "sel:DATE", "c:today", "f:f=dd/MM/yyyy", "x:a", "B:OK", *[x for a, b in (("TITLE", "Title"), ("FIRSTNAME", "First_Name"), ("LASTNAME", "Last_Name"), ("ADDRESS", "Address"), ("TOWN", "Town"), ("POSTCODE", "Postcode"), ("TITLE", "Title"), ("LASTNAME", "Last_Name"), ("BOW", "Bow"), ("LESSON", "Lesson_Date")) for x in ins(a, b)],
              "c:edfield", 'code:MERGEFIELD Lesson_Date \\@ "dddd d MMMM yyyy"', "B:OK", *ins("PRICE", "Price"), "c:edfield", 'code:MERGEFIELD Price \\# "\u00a30.00"', "B:OK", *ins("POINTS", "Points"), "c:edfield", 'code:MERGEFIELD Points \\# "#,##0"', "B:OK", *save("ARCHERS MASTER"), *MERGE, *save("ARCHERS LETTERS")])]
+def flt(*r): return ["c:edlist", "B:Filter...", *[x for n, (f, c, v, *j) in enumerate(r) for x in ([f"f:j{n}={j[0]}"] if n else []) + [f"f:f{n}={f}", f"f:c{n}={c}", f"f:v{n}={v}"]], "B:OK", "B:OK"]
+def srt(a, x, b="", y=0): return ["c:edlist", "B:Sort...", f"f:a={a}", f"f:x={x}", f"f:b={b}", f"f:y={y}", "B:OK", "B:OK"]
+def rule(name, f, c, v, *more): return ["c:rules", f"b:{name}", f"f:f={f}", f"f:c={c}", f"f:v={v}", *more, "B:OK"]
+OFF = 'document.querySelectorAll(".pc-step.is-current .wd-grid input[type=checkbox]")'
+JOBS[3] = [("untick-people", 6, ["c:edlist", f"js:for(const k of [5,6,9]){OFF}[k].click()", "B:OK", *MERGE]), ("sort-the-letters", 6, srt("Owed", 1, "Last_Name")), ("filter-with-one-rule", 6, [*flt(("Owed", ">", 0)), *ins("AMOUNT", "Owed"), "c:edfield", 'code:MERGEFIELD Owed \\# "\u00a30.00"', "B:OK", *MERGE]),
+           ("filter-with-and-or", 5, flt(("Level", "=", "Beginner"), ("Level", "=", "Expert", "or"))), ("filter-with-and-or", 6, [*flt(("Age", ">=", 12), ("Age", "<=", 17, "and"), ("Town", "=", "Otter Bay", "and")), *srt("First_Name", 0)]),
+           ("skip-record-if", 5, code(0, 'SKIPIF { MERGEFIELD Level } <> "Beginner"')), ("skip-record-if", 6, ["s:0", *rule("Skip", "Age", "<", 18), *MERGE]), ("filter-or-skip-record-if", 5, ["pic:0", "bk:"]),
+           ("section-3-quiz-and-exam-task", 6, [*link("volunteers"), "s:0", *rule("Skip", "Telescope", "=", "No"), *ins("TITLE", "Title"), *ins("LASTNAME", "Last_Name"), *ins("YEARS", "Years"), *ins("COUNTDAY", "Count_Day"), "c:edfield", 'code:MERGEFIELD Count_Day \\@ "d MMMM yyyy"', "B:OK", *flt(("Area", "=", "Marsh"), ("Years", ">=", 2, "and")), *srt("Last_Name", 0), *save("BIRDS MASTER"), *MERGE, *save("BIRDS LETTERS")])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0

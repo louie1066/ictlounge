@@ -8,10 +8,11 @@ from make_word_advanced_diagrams import ALT
 
 WC = Path(__file__).resolve().parent.parent / "content" / "word-advanced"
 B, I = "../word-course/", "../word-igcse/"
-BUILT = {1: "section-1-your-first-mail-merge", 2: "section-2-fields-that-look-right"}   # section number -> its picture
+BUILT = {1: "section-1-your-first-mail-merge", 2: "section-2-fields-that-look-right", 3: "section-3-choose-who-gets-a-letter"}   # section number -> its picture
 PRACTICE = {   # section number -> (practice file, other files, text)
     1: ("stars-letter.docx", ["stargazers.xlsx", "section-1-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is stargazers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
     2: ("archers-letter.docx", ["archers.xlsx", "section-2-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is archers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
+    3: ("birds-letter.docx", ["volunteers.xlsx", "section-3-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is volunteers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
 }
 SECTIONS = [
     ("Your First Mail Merge", "Link a letter to a list, insert merge fields, and make a finished letter for everybody."),
