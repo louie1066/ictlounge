@@ -247,3 +247,103 @@ R10 = [[*r, r[8] - r[9]] for r in R9 + [
 def ten(*fields):
     """The list with ten members, with only these fields."""
     return {"members.xlsx": pick(*fields, f=F10, r=R10)}
+
+
+# ---------- Sections 6 to 9: pages with headings, notes, comments, changes and form controls. The finished pages are made by js/word-advanced.js itself (Long.js), so the page and its solution always agree
+NODE = ('const M=require("./js/word-igcse.js");require("./js/word-advanced.js");const W=require("./js/word-course.js"),D=JSON.parse(require("fs").readFileSync(0)),M_=globalThis.WordMore,K=W.k;let p=W.startParas(D),j=D.jobs||{};'
+        'const at=w=>{const i=p.findIndex(q=>!W.isToc(q)&&q.t.split("\\ufffc").join("").startsWith(w));if(i<0)throw Error("no paragraph: "+w);return i;};const style=(w,k)=>{const i=at(w);p=W.giveStyle(p,[p[i]],k);};'
+        'const rf=i=>{const o=W.readPara(p[i].f);if(!o.rf){o.rf=String(p.reduce((m,q)=>Math.max(m,+(W.readPara(q.f).rf||0)),0)+1);p[i].f=K.writePara(o);}return o.rf;};'
+        'const swapText=(w,word,l)=>{const i=at(w),k=word===""?p[i].t.length:p[i].t.indexOf(word);if(k<0)throw Error(word);const ls=W.unpack(p[i]);p[i].t=p[i].t.slice(0,k)+"\\ufffc"+p[i].t.slice(k+word.length);ls.splice(k,word.length,l);delete p[i].m;const m=K.pack(ls);if(m)p[i].m=m;};'
+        'const ref=(w,word,to,kind)=>{const n=rf(at(to)),c=(kind==="page"?"PAGEREF":"REF")+" _Ref"+n+(kind==="num"?" \\\\r":"")+" \\\\h";swapText(w,word,M_.rlook(c,M_.refNow(p,c)));};'
+        'const note=(w,after,kind,t)=>{const i=at(w),k=p[i].t.indexOf(after)+after.length,ls=W.unpack(p[i]),id=M_.notesOf(p).reduce((m,x)=>Math.max(m,x.id),0)+1;p[i].t=p[i].t.slice(0,k)+"\\ufffc"+p[i].t.slice(k);ls.splice(k,0,M_.noteLook({kind,id,t}));p[i].m=K.pack(ls);};'
+        'const toc=(before,tl)=>{const s=p.findIndex(q=>W.isToc(q));if(s>=0){let n=0;while(p[s+n]&&W.isToc(p[s+n]))n++;p=M_.tocMake(p,s,n,tl);}else p=M_.tocMake(p,at(before),0,tl);};'
+        'const add=(before,...x)=>{const l=x.map(t=>K.para(t));p.splice(before===null?p.length:at(before),0,...l);};const refs=()=>{p=M_.updateRefs(p).paras;};const page=fn=>{p=W.setPage(p,fn);};')
+A5 = {"flow": True, "size": "a5", "margins": [1.8, 1.8, 1.8, 1.8]}
+
+
+def engine(d, js):
+    """Runs JavaScript on the paragraphs p of a page (see NODE), and gives the page back."""
+    import subprocess
+    r = subprocess.run(["node", "-e", NODE + js + ';const st={...(p.styles||{})},pg=st.page;delete st.page;console.log(JSON.stringify({paras:p.map(q=>{const o={t:q.t};for(const k of ["m","f","c"])if(q[k])o[k]=q[k];return o;}),styles:st,page:pg||null,jobs:j}))'],
+                       input=json.dumps({k: d[k] for k in ("paras", "styles", "page", "jobs") if k in d}), text=True, capture_output=True, cwd=B.ROOT)
+    if r.returncode:
+        raise SystemExit(r.stderr[-1500:] + "\n" + js)
+    x = json.loads(r.stdout)
+    assert not d.get("page") or x["page"], "the page settings are gone: do not use filter() on p: " + js
+    out = {**d, "paras": x["paras"]}
+    for k in ("styles", "page"):
+        if x[k]:
+            out[k] = x[k]
+        else:
+            out.pop(k, None)
+    if x["jobs"]:
+        out["jobs"] = x["jobs"]
+    return out
+
+
+HEADS = {"#": ("h1", "s:20 c:teal", "sb:18 sa:4"), "##": ("h2", "s:16 c:teal", "sb:8 sa:4"), "###": ("h3", "s:14 c:teal", "sb:8 sa:4"), "!": ("title", "s:28", "ls:1 sa:4"), "Fig": ("caption", "i s:9 c:darkblue", "ls:1 sa:10")}
+
+
+def text_doc(*lines, tools=(), page=A5, js="", save=None, **more):
+    """A document: "# Heading 1", "## Heading 2", "### Heading 3", "! Title", "Fig words" (a caption), "---" (a page break), "===" (a next page section break). js: changes at the start, such as numbers and old references."""
+    ps = []
+    for t in lines:
+        k, _, r = t.partition(" ") if isinstance(t, str) else ("", "", "")
+        if not isinstance(t, str):
+            ps.append(t)
+        elif k in HEADS and r:
+            s, l, f = HEADS[k]
+            ps.append(p(r, f"st:{s} {f}", l))
+        elif t == "---":
+            ps.append("\f")
+        elif t == "===":
+            ps.append({"t": NEXT, "f": "sx:" + sx(m=(page or {}).get("margins", (2.54,) * 4))})
+        else:
+            ps.append(t)
+    d = {"paras": ps, "tools": ["select", "alt", *tools, *(["save"] if save else [])], **({"page": page} if page else {}), **({"save": save} if save else {}), **more}
+    return engine(d, js) if js else d
+
+
+class Long(Merge):
+    def js(self, code, *lines):
+        x = engine({**self.d, "jobs": self.jobs}, code)
+        self.jobs = x.pop("jobs", {})
+        self.d = x
+        return self.say(*lines)
+
+
+# checks of Section 6 (part 8 of js/word-advanced.js)
+def OUTLINE(label, *heads, fail="Click the heading and choose its style with Styles."):   # heads: "# Welcome", "## Shoes"
+    return chk("outline", label, f"Your document {{got}}. {fail}", is_=[[len(h.split()[0]), h.split(" ", 1)[1]] for h in heads])
+
+
+def NUMS(label, fail="Use Multilevel List, and choose the right heading styles.", **is_):
+    return chk("numbers", label, f"Your document {{got}}. {fail}", is_={k.replace("_", " "): v for k, v in is_.items()})
+
+
+def XREF(at, to, kind, label, fail="Click in the right place, then use Cross-reference.", **kw):
+    return chk("xref", label, f"The line \u201c{at} ...\u201d {{got}}. {fail}", at=at, to=to, what=kind, **kw)
+
+
+FRESH = chk("refs_fresh", "All cross-references are up to date", "Your document {got}. Click Update All.")
+TOC = chk("contents", "The contents list matches the headings and their pages", "The contents list {got}. Click Update Table and choose Update entire table.")
+
+
+def NOTE(kind, has, after, label, **kw):
+    return chk("note", label, "Your document {got}. " + f"Click right after \u201c{after}\u201d and use Insert {'Footnote' if kind == 'foot' else 'Endnote'}.", what=kind, has=has, after=after, **kw)
+
+
+def NOTES(kind, n, label):
+    return chk("note", label, "Your document {got}.", what=kind, count=n)
+
+
+def TOCIS(label, fail="Use Table of Contents > Custom Table of Contents.", **kw):
+    return chk("toc_is", label, f"The contents list {{got}}. {fail}", **kw)
+
+
+def HFP(page, on, label, fail, empty=False, **is_):
+    return chk("hf_page", label, f"Your document {{got}}. {fail}", page=page, on=on, **({"empty": True} if empty else {"is": is_}))
+
+
+def LABELS(label, fail="Open the footer on that page. Use Page Number > Format Page Numbers.", **is_):
+    return chk("page_label", label, f"Your document {{got}}. {fail}", is_={k.replace("_", " "): v for k, v in is_.items()})

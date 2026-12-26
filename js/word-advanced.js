@@ -8,6 +8,8 @@
    4. How a field looks on the page
    5. The Mailings buttons and boxes, the preview and the merged document
    6. Checks for Submit
+   7. Labels, and objects from Excel
+   8. Long documents: numbered headings, cross-references, notes, contents lists, headers for the first and for even pages, page numbers in parts
 
    A field is one character of its paragraph, like a picture, and its look has the code: "p:fd;2;0.1;line;0,0,0,0;MERGEFIELD%20Town". So Undo, copy and saved work need nothing new.
    The codes are those of Word: MERGEFIELD, IF, SKIPIF, NEXT, NEXTIF, FILLIN, ASK, REF, DATE, DOCPROPERTY, ADDRESSBLOCK, GREETINGLINE, MERGEREC and = (formula), with the switches \@ and \#.
@@ -25,7 +27,7 @@
   function el(tag, cls, text) { return K.elx(tag, cls, text); }
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function squash(t) { return String(t).replace(/\s+/g, " ").trim(); }
-  MORE.init = function (api) { W = api; K = api.k; W.PICS.fd = ["Field", 2, 0.5]; first(api); };
+  MORE.init = function (api) { W = api; K = api.k; W.PICS.fd = ["Field", 2, 0.5]; W.STYLES.h3 = { name: "Heading 3", l: "s:14 c:teal", f: "sb:8 sa:4" }; W.STYLES.toc3 = { name: "TOC 3", l: "", f: "sa:6 in:2" }; first(api); };
 
   /* ---------- 1. Field codes ---------- */
 
@@ -870,4 +872,321 @@
     if (!bad && /Error!|!Syntax/.test(t)) { bad = "has an error message"; }
     return bad;
   };
+
+  /* ---------- 8. Long documents (Section 6) ----------
+     "tools" (on a page with "flow"): "multi" (Multilevel List), "xref" (Cross-reference, Update Field), "notes" (footnotes and endnotes), "toc" (Table of Contents, Update Table), "hfopts" (with "hf": Different First Page, Different
+     Odd & Even Pages), "numfmt" (with "hf": Format Page Numbers).
+     A paragraph format can have: hn (the heading has a number; it is in the style too), rf:3 (the hidden bookmark of a cross-reference), tl:2d (on the title of the contents list: how many levels, and d dots, n none or l line)
+     and pn:i_1 (on a section break: number format, and the number to start at). "page" can have df and h1, f1 (first page), oe and h2, f2 (even pages) and pn (the last section).
+     A cross-reference is a field with its result behind the code: "p:fd;1;0.1;line;0,0,0,0;REF%20_Ref3%20%5Cr%20%5Ch;%3D2.1". A note is a field too: NOTE foot 1 "text" */
+
+  var oldStart = MORE.paraStart, oldReadP = MORE.readPara, oldWriteP = MORE.writePara, oldSetup = MORE.readSetup, MOREF = { rf: /^\d+$/, tl: /^[1-3][dnl]$/, pn: /^[1iIaA]_\d*$/ };
+  MORE.paraStart = function (o) { oldStart(o); o.hn = false; };
+  MORE.readPara = function (o, k, v, x) {
+    if (x === "hn") { o.hn = true; return true; }
+    if (MOREF[k]) { if (MOREF[k].test(v)) { o[k] = v; } return true; }
+    return oldReadP(o, k, v, x);
+  };
+  MORE.writePara = function (o, out) { oldWriteP(o, out); if (o.hn) { out.push("hn"); } Object.keys(MOREF).forEach(function (k) { if (o[k]) { out.push(k + ":" + o[k]); } }); };
+  MORE.readSetup = function (g, x) {
+    g = oldSetup(g, x);
+    if (!g.flow) { return g; }
+    var line = function (v) { return [String((Array.isArray(v) ? v[0] : v) || "").replace(/[\n\f\u000b\ufffc]/g, " ").slice(0, 240), "left"]; };
+    [["df", "1"], ["oe", "2"]].forEach(function (q) { if (x[q[0]] || x["h" + q[1]] || x["f" + q[1]]) { g[q[0]] = !!x[q[0]]; g["h" + q[1]] = line(x["h" + q[1]]); g["f" + q[1]] = line(x["f" + q[1]]); } });
+    if (MOREF.pn.test(x.pn || "")) { g.pn = x.pn; }
+    return g;
+  };
+  function fieldsIn(paras) { return W.pictures(paras).filter(function (x) { return x.pic.name === "fd"; }); }
+  function resultOf(o) { return o.x ? decodeURIComponent(o.x).slice(1) : null; }
+  function rlook(code, result, l, w) { return W.changeLook(l || "", { pic: ["fd", w || Math.max(0.5, Math.min(16, Math.round(result.length * 2.1) / 10)), 0.1, "line", "0,0,0,0", encodeURIComponent(code), encodeURIComponent("=" + result)].join(";") }); }
+  MORE.rlook = rlook; MORE.resultOf = resultOf;
+  KINDS.PAGEREF = 1;
+
+  // Numbered headings
+  function headNos(paras) {
+    var n = [0, 0, 0];
+    return paras.map(function (p) {
+      var m = /(?:^| )st:h([1-3])(?: |$)/.exec(p.f || ""), v;
+      if (!m || !/(^| )hn( |$)/.test(p.f) || !K.words(p.t)) { return ""; }
+      v = m[1] - 1;
+      n[v]++;
+      for (var k = v + 1; k < 3; k++) { n[k] = 0; }
+      return n.slice(0, v + 1).join(".");
+    });
+  }
+  MORE.headNo = function (paras, i) { var x = headNos(paras)[i]; return x ? x + " " : ""; };
+  MORE.moreMarks = function (paras, list) { headNos(paras).forEach(function (x, i) { if (x) { list[i] = x; } }); return list; };
+  function numbered(paras, on) {
+    ["h1", "h2", "h3"].forEach(function (k) { var d = K.styleDef(paras, k), q = { l: d.l, f: W.changePara(d.f, { hn: on }) }; if (d.base) { q.base = d.base; } paras = W.changeStyle(paras, k, q); });
+    paras.styled = true;
+    return paras;
+  }
+  MORE.numbered = numbered;
+
+  // Page numbers
+  function romanOf(n) { var out = ""; [[100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]].forEach(function (x) { while (n >= x[0]) { out += x[1]; n -= x[0]; } }); return out; }
+  function numLabel(n, f) { return f === "i" ? romanOf(n) : f === "I" ? romanOf(n).toUpperCase() : f === "a" || f === "A" ? String.fromCharCode((f === "a" ? 96 : 64) + Math.max(1, Math.min(26, n))) : n; }
+  function pnOf(paras, s) { return ((s.end ? W.readPara(paras[s.to].f).pn : W.setupOf(paras).pn) || "1_").split("_"); }
+  function pageNos(paras, l) {   // the number of every page: [{n, label, k: its section}]
+    var n = 0;
+    return Array.apply(null, Array(l.n)).map(function (x, p) { var k = l.first[p], f = pnOf(paras, l.secs[k]); n = (!p || l.first[p - 1] !== k) && f[1] !== "" ? Number(f[1]) : n + 1; return { n: n, label: numLabel(n, f[0]), k: k }; });
+  }
+  MORE.pageLabel = function (paras, p) { if (!W.setupOf(paras).flow) { return p + 1; } var x = pageNos(paras, MORE.layout(paras))[p]; return x ? x.label : p + 1; };
+  function setPn(paras, k, v) {   // the number format of section k
+    var s = MORE.sections(paras)[k], out = K.copy(paras);
+    if (s.end) { var o = W.readPara(out[s.to].f); if (v === "1_") { delete o.pn; } else { o.pn = v; } out[s.to].f = K.writePara(o); return out; }
+    return W.setPage(out, function (g) { if (v === "1_") { delete g.pn; } else { g.pn = v; } });
+  }
+
+  // Headers and footers for the first page and for even pages
+  function partOf(g, no, p) { return g.df && !p ? "1" : g.oe && no.n % 2 === 0 ? "2" : ""; }
+  MORE.hfFor = function (paras, l, g, p) { var no = pageNos(paras, l)[p] || { n: p + 1, label: p + 1 }, x = partOf(g, no, p); return { h: g["h" + x], f: g["f" + x], label: no.label }; };
+  MORE.hfSlot = function (paras, p, on) { var g = W.setupOf(paras); return on + partOf(g, pageNos(paras, MORE.layout(paras))[p] || { n: p + 1 }, p); };
+  MORE.hfName = function (env, hf) { var g = W.setupOf(env.paras), x = MORE.hfSlot(env.paras, hf.k, hf.on).slice(1); return "The " + (x === "1" ? "first page " : x === "2" ? "even page " : g.oe ? "odd page " : "") + (hf.on === "h" ? "header" : "footer"); };
+  MORE.numMore = function (env, hf, ui, back) {
+    if (!env.has("numfmt")) { return []; }
+    return [{ label: "Format Page Numbers...", stay: true, go: function () {
+      var l = MORE.layout(env.paras), k = l.first[hf.k], f = pnOf(env.paras, l.secs[k]), on = hf.on, page = hf.k;
+      ui.form("Page Number Format" + (l.secs.length > 1 ? ": section " + (k + 1) : ""), [{ k: "f", label: "Number format", type: "pick", v: f[0], opts: [["1", "1, 2, 3, ..."], ["i", "i, ii, iii, ..."], ["I", "I, II, III, ..."], ["a", "a, b, c, ..."]] }, { k: "w", label: "Page numbering", type: "pick", v: f[1] === "" ? "go" : "at", opts: [["go", "Continue from previous section"], ["at", "Start at"]] },
+        { k: "n", label: "Start at", type: "num", v: f[1] === "" ? 1 : Number(f[1]), min: 0, max: 99, step: 1 }], function (v) {
+        var next = setPn(env.paras, k, v.f + "_" + (v.w === "at" ? Math.round(v.n) : ""));
+        next.styled = true;
+        env.swapKeep(next);
+        back(on, page);
+        env.say("The page numbers of " + (l.secs.length > 1 ? "section " + (k + 1) : "the document") + " have changed.");
+      });
+    } }];
+  };
+  MORE.PAGE_TOOLS.push(function (env, ui, bar, o) {
+    if (!env.has("hfopts")) { return; }
+    var B = {}, flip = function (name, key, label) {
+      B[key] = ui.button(o.hfRow, name, label, label, function () {
+        var hf = o.hf, on = hf.on, k = hf.k, now = !W.setupOf(env.paras)[key], n = key === "df" ? "1" : "2";
+        o.set(function (g) { g[key] = now; g["h" + n] = g["h" + n] || ["", "left"]; g["f" + n] = g["f" + n] || ["", "left"]; }, "");
+        o.edithf(on, k);
+        env.say(label + " is " + (now ? "on. " + MORE.hfName(env, o.hf) + " is in front of you." : "off."));
+      });
+    };
+    flip("dfirst", "df", "Different First Page");
+    flip("doddeven", "oe", "Different Odd & Even Pages");
+    [["prevhf", "Previous", -1], ["nexthf", "Next", 1]].forEach(function (x) { ui.button(o.hfRow, x[0], x[1], x[1] + " header or footer", function () { var hf = o.hf, k = hf.k + x[2]; if (k < 0 || k >= MORE.layout(env.paras).n) { env.say("There is no " + (x[2] < 0 ? "page before" : "next page") + "."); return; } o.edithf(hf.on, k); env.say(MORE.hfName(env, o.hf) + ", page " + (k + 1) + "."); }); });
+    env.hfOpts = function () { var g = W.setupOf(env.paras); Object.keys(B).forEach(function (k) { B[k].setAttribute("aria-pressed", g[k] ? "true" : "false"); }); };
+    env.hfOpts();
+  });
+
+  // Footnotes and endnotes
+  function noteOf(code) { var m = /^NOTE (foot|end) (\d+) "([^]*)"$/.exec(code); return m ? { kind: m[1], id: Number(m[2]), t: m[3] } : null; }
+  function notesOf(paras) {   // every note, with its number: [{kind, id, t, no, i, o, pos}]
+    var n = { foot: 0, end: 0 };
+    return fieldsIn(paras).map(function (x) { var q = noteOf(x.pic.alt); if (!q) { return null; } n[q.kind]++; q.no = q.kind === "foot" ? String(n.foot) : romanOf(n.end); q.i = x.i; q.o = x.o; q.pos = x.pos; return q; }).filter(Boolean);
+  }
+  MORE.noteCm = function (pic, width) { var q = pic.name === "fd" && noteOf(pic.alt); return q && q.kind === "foot" ? 0.2 + 0.45 * Math.ceil((q.t.length + 3) * 0.185 / Math.max(4, width)) : 0; };
+  function noteLook(q, l) { return W.changeLook(l || "", { pic: ["fd", 0.2, 0.1, "line", "0,0,0,0", encodeURIComponent("NOTE " + q.kind + " " + q.id + ' "' + q.t.replace(/"/g, "\u2019\u2019") + '"')].join(";") }); }
+  MORE.noteLook = noteLook;
+  var fieldPic = MORE.picHtml;
+  MORE.picHtml = function (o) {
+    var q = o.name === "fd" && noteOf(o.alt), me;
+    if (!q) { return fieldPic(o); }
+    me = NOW ? notesOf(NOW.env.paras).filter(function (x) { return x.id === q.id && x.kind === q.kind; })[0] : null;
+    me = me ? me.no : "1";
+    return '<span class="wd-fd wd-note" data-pic="fd" contenteditable="false" role="img" aria-label="' + (q.kind === "foot" ? "Footnote " : "Endnote ") + me + ": " + esc(q.t) + '" data-t="' + me + '"></span>';
+  };
+  MORE.sheetMore = function (env, sheet, p, o) {
+    var list = notesOf(env.paras), geo = o.s.geo, mine, ends, put = function (l, css, name) {
+      var d = el("div", "wd-notes");
+      d.style.cssText = css + ";left:" + geo.left * o.S + "px;right:" + geo.m[3] * o.S + "px";
+      d.setAttribute("data-kind", name);
+      l.forEach(function (q) { var x = el("p"); x.appendChild(el("sup", null, q.no)); x.appendChild(DOCU.createTextNode(" " + q.t)); d.appendChild(x); });
+      sheet.appendChild(d);
+    };
+    if (env.hfOpts && !p) { env.hfOpts(); }
+    if (!list.length) { return; }
+    mine = list.filter(function (q) { return q.kind === "foot" && pageOfNote(o.l, q) === p; });
+    if (mine.length) { put(mine, "bottom:" + geo.m[1] * o.S + "px", "foot"); }
+    ends = list.filter(function (q) { return q.kind === "end"; });
+    if (o.last && ends.length) { put(ends, "top:" + (Math.max.apply(null, Array.prototype.map.call(o.page.children, function (x) { return x.offsetTop + x.offsetHeight; })) - o.s.top + 8) + "px", "end"); }
+  };
+  var DOCU = typeof document !== "undefined" ? document : null;
+  function pageOfNote(l, q) { var f = l.frags.filter(function (x) { return !x.cells && x.i === q.i && x.u && x.u.lines[x.a].a <= q.o && q.o < x.u.lines[x.b - 1].b; })[0]; return f ? f.page : l.of[q.i]; }
+  function noteBox(env, ui, kind, was) {
+    var name = kind === "foot" ? "Footnote" : "Endnote";
+    ui.form(was ? name + " " + was.no : "Insert " + name, [{ k: "t", label: "Text of the note", type: "text", v: was ? was.t : "", wide: true }], function (v) {
+      var list = notesOf(env.paras), q = { kind: kind, id: was ? was.id : list.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1, t: v.t.trim() }, a = was ? was.pos : env.sel.b, f = K.find(env.paras, a);
+      if (!was && env.paras[f.i].c) { env.say("On our page, a note cannot be in a table.", true); return; }
+      if (!env.change(a, was ? a + 1 : a, W.PIC, "", [noteLook(q, W.changeLook(was ? W.unpack(env.paras[f.i])[f.o] : env.lookHere() || "", { pic: "" }))])) { return; }
+      env.sel = { a: a + 1, b: a + 1 };
+      env.draw(); env.showSel();
+      q = notesOf(env.paras).filter(function (x) { return x.id === q.id; })[0];
+      env.say(name + " " + q.no + (was ? " has changed." : " is there. Its text is " + (kind === "foot" ? "at the foot of the page." : "at the end of the document.")));
+    }, { check: function (v) { return v.t.trim() ? "" : "Type the text of the note."; }, note: was ? "To delete the note, delete its number in the text." : "In Word, you type the note at the " + (kind === "foot" ? "foot of the page." : "end of the document.") });
+  }
+  var oldClick = MORE.fieldClick;
+  MORE.fieldClick = function (env, me, x, ui) {
+    var q = noteOf(x.pic.alt), n;
+    if (q) { n = notesOf(env.paras).filter(function (y) { return y.pos === x.pos; })[0]; if (env.has("notes")) { noteBox(env, ui, n.kind, n); } else { env.say((n.kind === "foot" ? "Footnote " : "Endnote ") + n.no + ": " + n.t); } return true; }
+    return oldClick ? oldClick(env, me, x, ui) : false;
+  };
+
+  // Cross-references. The result stays old until Update Field
+  function refTo(code) { var m = /^(REF|PAGEREF) _Ref(\d+)( \\r)?/.exec(code); return m ? { page: m[1] === "PAGEREF", id: m[2], num: !!m[3] } : null; }
+  function refTarget(paras, q) { return paras.map(function (p) { return (" " + (p.f || "") + " ").indexOf(" rf:" + q.id + " ") >= 0; }).indexOf(true); }
+  function captionLabel(p) { var m = /^\S+ \d+/.exec(p.t); return m ? m[0] : p.t; }
+  function refNow(paras, code) {   // what the field shows after Update Field
+    var q = refTo(code), i = refTarget(paras, q);
+    if (i < 0) { return q.page ? "Error! Bookmark not defined." : "Error! Reference source not found."; }
+    if (q.page) { return String(MORE.pageLabel(paras, W.pagesOf(paras).of[i])); }
+    return q.num ? headNos(paras)[i] || "0" : K.isCaption(paras[i]) ? captionLabel(paras[i]) : K.words(paras[i].t);
+  }
+  function updateRefs(paras, test) {   // -> {paras, n: how many results have changed}
+    var out = K.copy(paras), n = 0, seen = 0;
+    fieldsIn(paras).forEach(function (x) {
+      if (!refTo(x.pic.alt) || test && !test(x.pos)) { return; }
+      var now = refNow(paras, x.pic.alt), ls = W.unpack(out[x.i]);
+      seen++;
+      if (now === resultOf(x.pic)) { return; }
+      n++;
+      ls[x.o] = rlook(x.pic.alt, now, W.changeLook(ls[x.o], { pic: "" }));
+      out[x.i].m = K.pack(ls);
+    });
+    return { paras: out, n: n, seen: seen };
+  }
+  MORE.refNow = refNow; MORE.updateRefs = updateRefs; MORE.notesOf = notesOf; MORE.headNos = headNos;
+  var refHtml = MORE.fieldHtml;
+  MORE.fieldHtml = function (o, now, env) {
+    if (!refTo(o.alt)) { return refHtml ? refHtml(o, now, env) : ""; }
+    var t = resultOf(o) || "";
+    return '<span class="wd-fd wd-ref' + (/^Error!/.test(t) ? " is-bad" : "") + '" data-pic="fd" contenteditable="false" role="img" aria-label="Cross-reference: ' + esc(t) + '" data-t="' + esc(t) + '"></span>';
+  };
+  function refUpdate(env, all) {
+    var s = env.sel, whole = all || s.b - s.a >= env.text().length, r = updateRefs(env.paras, whole ? null : function (pos) { return s.a === s.b ? pos === s.a || pos === s.a - 1 : pos >= s.a && pos < s.b; });
+    if (!r.seen) { env.say(whole ? "There is no cross-reference on the page yet." : "Click a cross-reference first, then update it. Update All does all of them.", true); return; }
+    env.swapKeep(r.paras); env.draw(); env.showSel();
+    env.say(r.n ? r.n + (r.n === 1 ? " cross-reference has" : " cross-references have") + " a new result." : "Nothing had to change.");
+  }
+  function refBox(env, ui) {
+    var heads = [], figs = [], nos = headNos(env.paras);
+    env.paras.forEach(function (p, i) { var m = /^h([1-3])$/.exec(W.styleOf(p)); if (m && K.words(p.t)) { heads.push([String(i), (nos[i] ? nos[i] + " " : "") + K.words(p.t)]); } else if (K.isCaption(p)) { figs.push([String(i), K.short(p.t)]); } });
+    if (!heads.length && !figs.length) { env.say("There is no heading or caption to refer to.", true); return; }
+    var HOW = { head: [["text", "Heading text"], ["num", "Heading number"], ["page", "Page number"]], fig: [["text", "Only label and number"], ["page", "Page number"]] };
+    var fillIn = function (sel, opts) { sel.textContent = ""; opts.forEach(function (x) { var q = el("option", null, x[1]); q.value = x[0]; sel.appendChild(q); }); };
+    ui.form("Cross-reference", [{ k: "t", label: "Reference type", type: "pick", v: heads.length ? "head" : "fig", opts: (heads.length ? [["head", "Heading"]] : []).concat(figs.length ? [["fig", "Figure"]] : []), change: function (g) { fillIn(g.h, HOW[g.t.value]); fillIn(g.i, g.t.value === "head" ? heads : figs); } },
+      { k: "h", label: "Insert reference to", type: "pick", v: "text", opts: HOW[heads.length ? "head" : "fig"] }, { k: "i", label: "For which one", type: "pick", v: (heads[0] || figs[0])[0], opts: heads.length ? heads : figs }], function (v) {
+      var next = K.copy(env.paras), i = Number(v.i), o = W.readPara(next[i].f), a = env.sel.a, code, res;
+      if (!o.rf) { o.rf = String(next.reduce(function (m, p) { return Math.max(m, Number(W.readPara(p.f).rf) || 0); }, 0) + 1); next[i].f = K.writePara(o); }
+      code = (v.h === "page" ? "PAGEREF" : "REF") + " _Ref" + o.rf + (v.h === "num" ? " \\r" : "") + " \\h";
+      res = refNow(next, code);
+      var put = W.replace(next, a, env.sel.b, W.PIC, [rlook(code, res, W.changeLook(env.lookHere() || "", { pic: "" }))]);
+      if (!put) { env.say("That text is locked.", true); return; }
+      env.swapKeep(put);
+      env.sel = { a: a + 1, b: a + 1 };
+      env.draw(); env.showSel();
+      env.say("The cross-reference says \u201c" + res + "\u201d.");
+    }, { ok: "Insert" });
+  }
+
+  // The contents list
+  MORE.tocKeep = function (p) { var t = W.styleOf(p) === "toct" && W.readPara(p.f).tl; return t ? " tl:" + t : ""; };
+  function tocSet(paras) { var p = paras.filter(function (q) { return W.styleOf(q) === "toct"; })[0], t = p && W.readPara(p.f).tl || "3d"; return { levels: Number(t.charAt(0)), leader: t.charAt(1), at: p ? paras.indexOf(p) : -1 }; }
+  MORE.tocWant = function (paras, list) { var n = tocSet(paras).levels; return list.filter(function (h) { return h.level <= n; }); };
+  function tocMake(paras, at, n, tl) { var out = K.copy(paras); out.splice(at, n, K.para({ t: "Contents", f: "st:toct" + (tl && tl !== "3d" ? " tl:" + tl : "") })); return W.buildToc(out, at, 1); }
+  MORE.tocMake = tocMake;
+  function tocSpan(paras) { var at = tocSet(paras).at, n = 0; while (at >= 0 && paras[at + n] && W.isToc(paras[at + n])) { n++; } return { at: at, n: n }; }
+  function tocPut(env, tl) {
+    var s = tocSpan(env.paras), f = K.find(env.paras, env.sel.a), p = env.paras[f.i], empty = !p.t && !p.c;
+    if (s.at < 0 && p.c) { env.say("Click outside the table first.", true); return; }
+    var at = s.at >= 0 ? s.at : f.i + (f.o && !empty ? 1 : 0), next = tocMake(env.paras, at, s.at >= 0 ? s.n : empty ? 1 : 0, tl), pos;
+    env.swapKeep(next);
+    pos = K.placeOfPara(env.paras, at);
+    env.sel = { a: pos, b: pos };
+    env.draw(); env.showSel();
+    env.say(W.headings(env.paras).length ? "Word made the list from your headings." : "The list is empty, because no text has a heading style yet.");
+  }
+
+  MORE.PAGE_TOOLS.push(function (env, ui, bar) {
+    if (env.has("multi")) {
+      var m = ui.group("Paragraph");
+      ui.menu(m, "multi", "Multilevel List", "Multilevel List", function () { return [["1 Heading 1, 1.1 Heading 2, 1.1.1 Heading 3", true], ["None", false]].map(function (x) { return { label: x[0], go: function () { env.say(env.swapKeep(numbered(env.paras, x[1])) ? x[1] ? "Every heading has a number now. Word counts for you." : "The headings have no numbers any more." : "It was like that already."); env.showSel(); } }; }); });
+      bar.appendChild(m);
+    }
+    if (!["toc", "xref", "notes"].some(env.has)) { return; }
+    var r = ui.group("References");
+    if (env.has("toc")) {
+      ui.menu(r, "tocm", "Table of Contents", "Table of Contents", function () {
+        return [{ label: "Automatic Table 1", go: function () { tocPut(env, "3d"); } }, { label: "Custom Table of Contents...", stay: true, go: function () {
+          var t = tocSet(env.paras);
+          ui.form("Table of Contents", [{ k: "l", label: "Tab leader", type: "pick", v: t.leader, opts: [["d", "......."], ["l", "_______"], ["n", "(none)"]] }, { k: "n", label: "Show levels", type: "num", v: t.levels, min: 1, max: 3, step: 1 }], function (v) { tocPut(env, Math.round(v.n) + v.l); });
+        } }];
+      });
+      ui.button(r, "tocup2", "Update Table", "Update Table", function () {
+        if (tocSet(env.paras).at < 0) { env.say("There is no contents list yet. Click Table of Contents first.", true); return; }
+        ui.form("Update Table of Contents", [{ k: "w", label: "What to update", type: "pick", v: "num", opts: [["num", "Update page numbers only"], ["all", "Update entire table"]] }], function (v) {
+          var s = tocSpan(env.paras), did = env.swapKeep(v.w === "all" ? W.buildToc(env.paras, s.at, s.n) : W.tocNumbers(env.paras));
+          env.draw(); env.showSel();
+          env.say(!did ? "Nothing in the list had to change." : v.w === "all" ? "The list matches your headings and pages again." : "The page numbers are right again. The words in the list did not change.");
+        });
+      });
+    }
+    if (env.has("notes")) { [["foot", "Insert Footnote"], ["end", "Insert Endnote"]].forEach(function (x) { ui.button(r, "note" + x[0], x[1], x[1], function () { if (env.focused()) { env.readSel(); } noteBox(env, ui, x[0], null); }); }); }
+    if (env.has("xref")) {
+      ui.button(r, "xref", "Cross-reference", "Cross-reference", function () { if (env.focused()) { env.readSel(); } refBox(env, ui); });
+      ui.button(r, "refup", "Update Field", "Update Field (F9)", function () { if (env.focused()) { env.readSel(); } refUpdate(env, false); });
+      ui.button(r, "refall", "Update All", "Update all the fields (Ctrl + A, then F9)", function () { refUpdate(env, true); });
+      env.mount.addEventListener("keydown", function (e) { if (e.key === "F9" && !e.altKey && env.page.contains(e.target)) { e.preventDefault(); env.readSel(); refUpdate(env, false); } });
+    }
+    bar.appendChild(r);
+  });
+
+  function starts(paras, w) { return paras.map(function (p) { return !W.isToc(p) && K.loose(p.t).indexOf(K.loose(w)) === 0; }).indexOf(true); }
+  function q2(t) { return "\u201c" + K.short(t) + "\u201d"; }
+  // The headings of the document. "is": [[level, words]]
+  MORE.checks.outline = function (c, paras) {
+    var got = [], bad = "";
+    paras.forEach(function (p) { var m = /^h([1-3])$/.exec(W.styleOf(p)); if (m && K.words(p.t)) { got.push([Number(m[1]), K.words(p.t)]); } });
+    c.is.some(function (x, k) {
+      var g = got[k], i = starts(paras, x[1]);
+      if (g && g[0] === x[0] && K.loose(g[1]) === K.loose(x[1])) { return false; }
+      bad = i < 0 ? "does not have " + q2(x[1]) : !/^h[1-3]$/.test(W.styleOf(paras[i])) ? "has " + q2(x[1]) + " without a heading style" : W.styleOf(paras[i]) !== "h" + x[0] ? "has " + q2(x[1]) + " as " + W.STYLES[W.styleOf(paras[i])].name : "has " + (g ? q2(g[1]) + " where " + q2(x[1]) + " should be" : q2(x[1]) + " in another place");
+      return true;
+    });
+    return bad || (got.length > c.is.length ? "has too many headings: " + q2(got.filter(function (g) { return !c.is.some(function (x) { return K.loose(x[1]) === K.loose(g[1]); }); }).concat(got)[0][1]) : "");
+  };
+  // The numbers of headings: {"Safety": "2.1"}. "" is no number
+  MORE.checks.numbers = function (c, paras) { var n = headNos(paras), bad = ""; Object.keys(c.is).some(function (w) { var i = starts(paras, w); if (i >= 0 && n[i] === c.is[w]) { return false; } bad = i < 0 ? "does not have " + q2(w) : n[i] ? "has the number " + n[i] + " for " + q2(w) : "has no number for " + q2(w); return true; }); return bad; };
+  // A cross-reference in the paragraph that starts with "at" (words before the field), to the paragraph that starts with "to". "what": text, num or page. Its result is up to date
+  MORE.checks.xref = function (c, paras) {
+    var i = starts(paras, c.at), t = starts(paras, c.to), list, one, q, k;
+    if (i < 0) { return "is missing: " + q2(c.at) + " is not on the page"; }
+    list = fieldsIn(paras).filter(function (x) { return x.i === i && refTo(x.pic.alt); });
+    if (!list.length) { return "has no cross-reference yet"; }
+    one = list.filter(function (x) { q = refTo(x.pic.alt); return refTarget(paras, q) === t && (q.page ? "page" : q.num ? "num" : "text") === c.what; })[0];
+    if (!one) {
+      q = refTo(list[0].pic.alt); k = refTarget(paras, q);
+      return k < 0 ? "has a cross-reference to something that is gone" : k !== t ? "has a cross-reference to " + q2(paras[k].t) : "has a cross-reference to the " + (q.page ? "page number" : q.num ? "heading number" : "words") + ", not to the " + { page: "page number", num: "heading number", text: "words" }[c.what];
+    }
+    k = refNow(paras, one.pic.alt);
+    return resultOf(one.pic) === k ? "" : "still says " + q2(resultOf(one.pic)) + ", but it should be " + q2(k) + " now";
+  };
+  MORE.checks.refs_fresh = function (c, paras) { var bad = ""; fieldsIn(paras).some(function (x) { if (!refTo(x.pic.alt)) { return false; } var k = refNow(paras, x.pic.alt); if (/^Error/.test(k)) { bad = "has a cross-reference to something that is gone"; } else if (k !== resultOf(x.pic)) { bad = "has an old cross-reference: " + q2(resultOf(x.pic)) + " should be " + q2(k); } return !!bad; }); return bad; };
+  // A note. "what": foot or end. "after": the words right before its number. "has": words of its text. "count": how many notes of this kind
+  MORE.checks.note = function (c, paras) {
+    var l = notesOf(paras).filter(function (q) { return q.kind === c.what; }), name = c.what === "foot" ? "footnote" : "endnote", one, before;
+    if ("count" in c) { return l.length === c.count ? "" : "has " + l.length + " " + name + (l.length === 1 ? "" : "s"); }
+    if (!l.length) { return "has no " + name + " yet"; }
+    before = function (q) { return paras[q.i].t.slice(0, q.o).split(W.PIC).join(""); };
+    one = l.filter(function (q) { return K.loose(q.t).indexOf(K.loose(c.has)) >= 0; })[0];
+    if (!one) { return "has no " + name + " that says " + q2(c.has); }
+    return before(one).slice(-c.after.length) === c.after ? "" : "has the number of this " + name + " after " + q2(before(one).slice(-24).replace(/^\S*\s/, ""));
+  };
+  MORE.checks.toc_is = function (c, paras) { var t = tocSet(paras); return t.at < 0 ? "is not there yet" : "levels" in c && t.levels !== c.levels ? "shows " + t.levels + (t.levels === 1 ? " level" : " levels") : c.leader && t.leader !== c.leader ? "has " + { d: "dots", l: "a line", n: "nothing" }[t.leader] + " between the words and the numbers" : ""; };
+  // The header or footer ("on") of the "first" or the "even" pages, as in header_part
+  MORE.checks.hf_page = function (c, paras) {
+    var g = W.setupOf(paras), n = c.page === "first" ? "1" : "2";
+    if (!g[n === "1" ? "df" : "oe"]) { return "has the same header and footer on " + (n === "1" ? "the first page" : "odd and even pages"); }
+    var out = W.setPage(K.copy(paras), function (x) { x.h = g["h" + n]; x.f = g["f" + n]; }), bad = "", parts = MORE.hfParts(g[(c.on === "header" ? "h" : "f") + n][0]);
+    if (c.empty) { return parts.join("").trim() ? "has " + q2(parts.join(" ").trim()) + " in the " + c.on + " of the " + c.page + " page" : ""; }
+    bad = MORE.checks.header_part({ on: c.on, is: c.is }, out);
+    return bad ? bad + " of the " + (c.page === "first" ? "first page" : "even pages") : "";
+  };
+  // The page numbers that the pages show: {"Contents": "i", "Introduction": "1"}: words at the start of a paragraph on that page
+  MORE.checks.page_label = function (c, paras) { var l = MORE.layout(paras), no = pageNos(paras, l), bad = ""; Object.keys(c.is).some(function (w) { var i = -1, x; paras.forEach(function (p, k) { if (i < 0 && K.loose(p.t).indexOf(K.loose(w)) === 0 && (!W.isToc(p) || W.styleOf(p) === "toct")) { i = k; } }); x = i < 0 ? "" : String(no[l.of[i]].label); if (x === c.is[w]) { return false; } bad = i < 0 ? "does not have " + q2(w) : "has the number " + x + " on the page with " + q2(w); return true; }); return bad; };
 }());
