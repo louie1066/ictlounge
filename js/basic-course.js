@@ -9,6 +9,7 @@
       - the usual one: a code box, Run, and the screen beside it
       - "typein" tasks: the program is a list you cannot edit. You type one line or command at a time under the screen, as on a 1982 computer
    4. The finished game on the course start page
+   5. The certificate on the last lesson
 
    Checks (each has "label" and "fail"):
      valid         the program has no mistakes and runs without an error
@@ -419,8 +420,40 @@
       G.BasicScreen.mount(box, { program: src.textContent.trim(), name: "star-rescue", pad: true, poster: 90, loading: "Star Rescue", label: "Star Rescue, a space game. Shoot meteors and aliens, catch astronauts." });
     }
   }
+
+  /* ---------- 5. The certificate on the last lesson: type a name, then print only the certificate ---------- */
+
+  // Same markup and print rules as the other courses (generate.py pc_certificate, css .lc-cert and body.lc-print-cert)
+  function initCertificate() {
+    var box = document.querySelector("[data-lc-cert-box]");
+    if (!box) { return; }
+    var input = box.querySelector("[data-lc-cert-input]"), name = box.querySelector("[data-lc-cert-name]");
+    try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
+    });
+    function cleanUp() {
+      var old = document.querySelector(".lc-print-copy");
+      document.body.classList.remove("lc-print-cert");
+      if (old) { old.remove(); }
+    }
+    box.querySelector("[data-lc-cert-print]").addEventListener("click", function () {
+      var copy = document.createElement("div"), cert = box.querySelector("[data-lc-cert]").cloneNode(true);
+      copy.className = "lc-print-copy";
+      cert.removeAttribute("data-lc-cert");
+      copy.appendChild(cert);
+      document.body.appendChild(copy);
+      document.body.classList.add("lc-print-cert");
+      window.print();
+      setTimeout(cleanUp, 0);
+    });
+    window.addEventListener("afterprint", cleanUp);
+  }
+
+  function start() { initGame(); initCertificate(); }
   if (typeof document !== "undefined") {
-    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initGame); } else { initGame(); }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
   }
 
   G.BasicCourse = { colour: colour, editor: makeEditor, run: run, mark: mark };
