@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A test plan with three columns: test, what should happen, and OK. Shoot a meteor: 10 points, yes. Shoot an alien: 20 points, no. Hold right: the ship stops at the edge, not tested yet. Lose 3 lives: GAME OVER, not tested yet.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A test plan</text>
+  <text x="122" y="88" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Test</text>
+  <text x="366" y="88" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">What should happen</text>
+  <text x="566" y="88" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">OK?</text>
+  <rect x="24" y="102" width="196" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="122" y="145" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shoot a meteor</text>
+  <rect x="232" y="102" width="268" height="70" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366" y="145" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">10 points</text>
+  <rect x="512" y="102" width="108" height="70" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="566" y="148" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="24" y="184" width="196" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="122" y="227" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shoot an alien</text>
+  <rect x="232" y="184" width="268" height="70" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366" y="227" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">20 points</text>
+  <rect x="512" y="184" width="108" height="70" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="566" y="230" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no</text>
+  <rect x="24" y="266" width="196" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="122" y="309" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hold right</text>
+  <rect x="232" y="266" width="268" height="70" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366" y="309" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">stops at the edge</text>
+  <rect x="512" y="266" width="108" height="70" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="566" y="312" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">?</text>
+  <rect x="24" y="348" width="196" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="122" y="391" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lose 3 lives</text>
+  <rect x="232" y="348" width="268" height="70" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366" y="391" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">GAME OVER</text>
+  <rect x="512" y="348" width="108" height="70" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="566" y="394" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">?</text>
+  <text x="320" y="462" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write the middle column before you test.</text>
+</svg>

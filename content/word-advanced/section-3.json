@@ -1,0 +1,6104 @@
+{
+ "lessons": [
+  {
+   "id": "untick-people",
+   "title": "Untick People in the List",
+   "summary": "Leave one person out without deleting anything.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Not everybody needs this letter",
+     "html": "<p>Ben has told Mina that he will not come. He should get no letter, but he must stay in the list.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Mail Merge Recipients",
+       "say": "The box where you choose, sort and filter the people in the list."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/tick-boxes.svg",
+      "alt": "The Mail Merge Recipients box: Ana, Chloe and Dina are ticked and get a letter, Ben has no tick and gets none",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Edit Recipient List",
+      "note": "Clear the tick in front of a person. Click <strong>OK</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You take away the tick in front of Ben. What happens to his data?",
+     "options": [
+      "It stays in the list",
+      "It is deleted from the workbook",
+      "It moves to the end",
+      "It is printed on another page"
+     ],
+     "answer": 0,
+     "explain": "The tick is only for this merge."
+    },
+    {
+     "type": "learn",
+     "title": "Try it",
+     "html": "<ol><li>Click <strong>Edit Recipient List</strong>.</li><li>Take away the tick in front of <strong>Ben</strong> and <strong>Eli</strong>. Click <strong>OK</strong>.</li><li>Click <strong>Preview Results</strong>. There are 8 records now, and nobody called Ben.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>For two people, this is quick. For a list with 300 people, you need a better way: a filter.</p>",
+     "cheat": [
+      {
+       "code": "Edit Recipient List",
+       "say": "Ticks, Sort and Filter"
+      }
+     ],
+     "remember": [
+      "Take the tick away for one or two people.",
+      "The data stays in the list. Only the letter is not made."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The list has 10 people. You take away 3 ticks. How many letters does Word make?",
+     "options": [
+      "7",
+      "10",
+      "3",
+      "13"
+     ],
+     "answer": 0,
+     "explain": "One letter for each tick that is left."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "No [[tick]] means no letter.",
+      "The person stays in the [[list]].",
+      "For many people, use a [[filter]]."
+     ],
+     "extra": [
+      "font",
+      "footer"
+     ],
+     "explain": "A tick is good for one or two people."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong person has no tick",
+     "html": "<p>Mina wanted to leave out <strong>Fay</strong>. But she took away the tick of <strong>Dina</strong>.</p><p>Correct the ticks: everybody gets a letter, only Fay does not.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "off": [
+         3
+        ]
+       }
+      }
+     },
+     "hint": "Click Edit Recipient List. Dina needs her tick again.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Everybody gets a letter, but not Fay",
+       "fail": "Your merge {got}. Look at the ticks.",
+       "is": [
+        "Ana",
+        "Ben",
+        "Chloe",
+        "Dina",
+        "Eli",
+        "Goran",
+        "Hana",
+        "Isla",
+        "Jonas"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List. Tick Dina. Take away the tick of Fay. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "off": [
+         5
+        ]
+       },
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three people have paid",
+     "html": "<p>This letter asks for money. <strong>Goran</strong>, <strong>Fay</strong> and <strong>Jonas</strong> have paid today, so they must not get it.</p><ol><li>Take away their ticks.</li><li>Make the finished letters.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay for your course ￼ this week.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          11,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Click Edit Recipient List, clear three ticks and click OK. Then use Finish & Merge.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Seven people get a letter, and not Goran, Fay or Jonas",
+       "fail": "Your merge {got}. Look at the ticks.",
+       "is": [
+        "Ana",
+        "Ben",
+        "Chloe",
+        "Dina",
+        "Eli",
+        "Hana",
+        "Isla"
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List. Take away the ticks of Fay, Goran and Jonas. Click OK.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay for your course ￼ this week.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          11,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "off": [
+         5,
+         6,
+         9
+        ]
+       },
+       "merged": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sort-the-letters",
+   "title": "Sort the Letters",
+   "summary": "Put the letters in a useful order before you make them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why does the order matter?",
+     "html": "<p>The postman wants all the letters for one town together. The office wants them by last name. Sort the list, and the letters come in that order.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Ascending",
+       "say": "From A to Z, or from the smallest number to the biggest."
+      },
+      {
+       "word": "Descending",
+       "say": "From Z to A, or from the biggest number to the smallest."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/sort-the-letters.svg",
+      "alt": "The list in the order of typing on the left, and sorted by town and then by last name on the right",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Edit Recipient List > Sort",
+      "note": "You can also click the arrow beside a field name, and then <strong>Sort Ascending</strong> or <strong>Sort Descending</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you sort?",
+     "options": [
+      "Before Finish &amp; Merge",
+      "After the letters are printed",
+      "Before you type the letter",
+      "Only in the exam"
+     ],
+     "answer": 0,
+     "explain": "The finished letters keep the order that the list has at the merge."
+    },
+    {
+     "type": "learn",
+     "title": "Sort by two fields",
+     "html": "<ol><li>Click <strong>Edit Recipient List</strong> &gt; <strong>Sort</strong>.</li><li>Sort by <strong>Town</strong>, <strong>Ascending</strong>. Then by <strong>Last_Name</strong>, <strong>Ascending</strong>. Click <strong>OK</strong>.</li><li>Look at the new order in the box, and click <strong>OK</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Little Marrow comes first, then Otter Bay, then Westhaven. In each town, the last names go from A to Z.</p>",
+     "cheat": [
+      {
+       "code": "Edit Recipient List > Sort",
+       "say": "The order of the letters"
+      },
+      {
+       "code": "Then by",
+       "say": "Decides when the first field is equal"
+      }
+     ],
+     "remember": [
+      "Sort before you merge.",
+      "The letters come in the order of the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You sort by Age, Descending. Whose letter is first?",
+     "options": [
+      "The letter to the oldest person",
+      "The letter to the youngest person",
+      "The letter to Ana",
+      "The letter that was typed first"
+     ],
+     "answer": 0,
+     "explain": "Descending: from the biggest number to the smallest."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A to Z is [[ascending]].",
+      "Biggest to smallest is [[descending]].",
+      "Sort [[before]] you merge."
+     ],
+     "extra": [
+      "after",
+      "bold"
+     ],
+     "explain": "The merged document cannot be sorted any more."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Z comes first",
+     "html": "<p>The letters should be in order of <strong>Last_Name</strong> from A to Z. Now they start with Vuk.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The boats are ready."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "sort": [
+         [
+          "Last_Name",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "hint": "Click Edit Recipient List, Sort. Which order is chosen?",
+     "checks": [
+      {
+       "type": "who",
+       "label": "The letters go from Adeyemi to Vuk",
+       "fail": "Your merge {got}. Sort by Last_Name, Ascending.",
+       "is": [
+        "Chloe",
+        "Eli",
+        "Ben",
+        "Jonas",
+        "Dina",
+        "Fay",
+        "Isla",
+        "Hana",
+        "Ana",
+        "Goran"
+       ],
+       "order": true
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Sort. Change the order of Last_Name to Ascending. Click OK twice."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The boats are ready."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       },
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who owes the most?",
+     "html": "<p>Mina wants the letters in this order:</p><ol><li>First by the field <strong>Owed</strong>, from the biggest number to the smallest.</li><li>If two people owe the same, by <strong>Last_Name</strong> from A to Z.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You owe us £￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Biggest to smallest is Descending.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "The order is by Owed, and then by Last_Name",
+       "fail": "Your merge {got}. Sort by Owed, Descending, then by Last_Name, Ascending.",
+       "is": [
+        "Chloe",
+        "Hana",
+        "Dina",
+        "Ben",
+        "Isla",
+        "Eli",
+        "Jonas",
+        "Fay",
+        "Ana",
+        "Goran"
+       ],
+       "order": true
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Sort. Sort by Owed, Descending. Then by Last_Name, Ascending. Click OK twice."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You owe us £￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "sort": [
+         [
+          "Owed",
+          1
+         ],
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "filter-with-one-rule",
+   "title": "Filter with One Rule",
+   "summary": "Let Word choose the people: by town, by number or by an empty field.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A rule is a question",
+     "html": "<!--term--><!--term--><p>Word asks the question for each record. If the answer is yes, the person gets a letter.</p>",
+     "terms": [
+      {
+       "word": "Filter",
+       "say": "Shows only the records that match your rules. The others stay in the list, but they get no letter."
+      },
+      {
+       "word": "Comparison",
+       "say": "How a rule looks at a value, such as Equal to or Greater than."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/filter-rule.svg",
+      "alt": "A filter rule has three parts: the field Town, the comparison Equal to, and the value Otter Bay",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Edit Recipient List > Filter",
+      "note": "The box has the tabs <strong>Filter Records</strong> and <strong>Sort Records</strong>. To take the filter away, click <strong>Clear All</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want only people who are 18 or older. Which rule is right?",
+     "options": [
+      "Age, Greater than or equal, 18",
+      "Age, Greater than, 18",
+      "Age, Equal to, 18",
+      "Age, Less than, 18"
+     ],
+     "answer": 0,
+     "explain": "Greater than 18 leaves out the people who are exactly 18."
+    },
+    {
+     "type": "learn",
+     "title": "Only Otter Bay",
+     "html": "<ol><li>Click <strong>Edit Recipient List</strong> &gt; <strong>Filter</strong>.</li><li>Field: <strong>Town</strong>. Comparison: <strong>Equal to</strong>. Compare to: <strong>Otter Bay</strong>. Click <strong>OK</strong>.</li><li>How many people are left? Click <strong>OK</strong> and look at the preview.</li><li>Change the rule: <strong>Age</strong>, <strong>Less than</strong>, <strong>18</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Five people live in Otter Bay, and three people are younger than 18.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: only the right letters",
+      "note": "A mark can depend on <strong>only</strong> the right people. One letter too many is as bad as one that is missing."
+     },
+     "cheat": [
+      {
+       "code": "Filter: Equal to",
+       "say": "Exactly this value"
+      },
+      {
+       "code": "Filter: Is not blank",
+       "say": "The field has data"
+      },
+      {
+       "code": "Greater than or equal",
+       "say": "This number or more"
+      }
+     ],
+     "remember": [
+      "A rule has three parts: the field, the comparison and the value.",
+      "Read it as a question, and test it with one person."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The rule is: Owed, Greater than, 0. Who gets a letter?",
+     "options": [
+      "Everybody who still owes money",
+      "Everybody who has paid all of it",
+      "Everybody in the list",
+      "Nobody"
+     ],
+     "answer": 0,
+     "explain": "0 is not greater than 0, so people with nothing to pay are left out."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Not from Otter Bay: [[Not equal to]]",
+      "No town in the list: [[Is blank]]",
+      "50 or less: [[Less than or equal]]"
+     ],
+     "extra": [
+      "Equal to",
+      "Greater than"
+     ],
+     "explain": "Read the rule as a question about one person."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: 18 is missing",
+     "html": "<p>The night tour is for people who are <strong>18 or older</strong>. Hana is exactly 18, but she gets no letter.</p><p>Correct the filter.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You can come on the night tour."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Age",
+          ">",
+          "18",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "hint": "Click Edit Recipient List, Filter. Look at the comparison.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Everybody who is 18 or older gets a letter",
+       "fail": "Your merge {got}. Which comparison also takes 18?",
+       "is": [
+        "Ben",
+        "Chloe",
+        "Dina",
+        "Goran",
+        "Hana",
+        "Isla",
+        "Jonas"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Filter. Change the comparison to Greater than or equal. Click OK twice."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You can come on the night tour."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Age",
+          ">=",
+          "18",
+          "and"
+         ]
+        ]
+       },
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who still owes money?",
+     "html": "<p>Only the people who owe money get this letter.</p><ol><li>Filter the list: <strong>Owed</strong> is greater than <strong>0</strong>.</li><li>Put the field <strong>Owed</strong> in the place of <strong>AMOUNT</strong>, with the format <strong>£0.00</strong>.</li><li>Make the finished letters.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You still have to pay AMOUNT."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The number format is \\# \"£0.00\". Use Edit Field.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Only the five people who owe money get a letter",
+       "fail": "Your merge {got}. Filter by Owed.",
+       "is": [
+        "Ben",
+        "Chloe",
+        "Dina",
+        "Hana",
+        "Isla"
+       ]
+      },
+      {
+       "type": "recip",
+       "label": "The list has a filter",
+       "fail": "The list {got}. Use a filter, not the ticks.",
+       "is": "filter"
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “You still have to pay £40.00.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "You still have to pay £40.00."
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Filter. Field Owed, comparison Greater than, compare to 0. Click OK twice.",
+      "Insert Owed in the place of AMOUNT. Click Edit Field and add \\# \"£0.00\".",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You still have to pay ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Owed",
+          ">",
+          "0",
+          "and"
+         ]
+        ]
+       },
+       "merged": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "filter-with-and-or",
+   "title": "Filter with And, Or",
+   "summary": "Use two rules together, and choose the right word between them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two rules, one little word",
+     "html": "<!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "And",
+       "say": "Both rules must be true."
+      },
+      {
+       "word": "Or",
+       "say": "One true rule is enough."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/and-or.svg",
+      "alt": "Two circles. And: only the part where both circles overlap. Or: both whole circles",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Test your rule with one person. Chloe lives in Otter Bay and owes £120: And says yes, and Or says yes. Ana lives in Otter Bay and owes nothing: And says no, but Or says yes.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the people from Otter Bay and the people from Westhaven. Which filter is right?",
+     "options": [
+      "Town = Otter Bay Or Town = Westhaven",
+      "Town = Otter Bay And Town = Westhaven",
+      "Town = Otter Bay Westhaven",
+      "Town, Not equal to, Westhaven"
+     ],
+     "answer": 0,
+     "explain": "Nobody lives in both towns, so And gives nobody. In a filter, use Or here."
+    },
+    {
+     "type": "learn",
+     "title": "Try both words",
+     "html": "<ol><li>Click <strong>Edit Recipient List</strong> &gt; <strong>Filter</strong>.</li><li>Rule 1: <strong>Town</strong>, <strong>Equal to</strong>, <strong>Otter Bay</strong>.</li><li>Rule 2: <strong>And</strong>, <strong>Owed</strong>, <strong>Greater than</strong>, <strong>0</strong>. How many people are left?</li><li>Change <strong>And</strong> to <strong>Or</strong> and count again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>And: 2 people. Or: 8 people.</p>",
+     "word": {
+      "path": "Mailings > Edit Recipient List > Filter",
+      "note": "With three or more rules, Word puts <strong>And</strong> together first, and then <strong>Or</strong>."
+     },
+     "cheat": [
+      {
+       "code": "And",
+       "say": "Both rules must be true"
+      },
+      {
+       "code": "Or",
+       "say": "One true rule is enough"
+      }
+     ],
+     "remember": [
+      "And gives fewer people. Or gives more people.",
+      "To get two towns, use Or: nobody lives in both."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Rule 1: Level is Beginner. And rule 2: Age less than 18. Who gets a letter?",
+     "options": [
+      "Young beginners only",
+      "All beginners, and everybody under 18",
+      "Everybody over 18",
+      "All beginners"
+     ],
+     "answer": 0,
+     "explain": "And: both must be true for the same person."
+    },
+    {
+     "type": "fill",
+     "ask": "And or Or?",
+     "code": [
+      "Beginners who owe money: [[And]]",
+      "Age 13 to 17: >= 13 [[And]] <= 17",
+      "From Otter Bay or Westhaven: [[Or]]"
+     ],
+     "extra": [
+      "Not"
+     ],
+     "explain": "From one number to another needs both rules."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: nobody gets a letter",
+     "html": "<p>The letter is for all <strong>Beginner</strong> and all <strong>Expert</strong> members. But the merge makes no letters at all.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your level is ￼. Come to the club day.",
+        "m": [
+         [
+          14,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ],
+         [
+          23,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Level",
+          "=",
+          "Beginner",
+          "and"
+         ],
+         [
+          "Level",
+          "=",
+          "Expert",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "hint": "Can one person be a Beginner and an Expert at the same time?",
+     "checks": [
+      {
+       "type": "who",
+       "label": "All beginners and all experts get a letter",
+       "fail": "Your merge {got}. Look at the word between the rules.",
+       "is": [
+        "Ana",
+        "Chloe",
+        "Dina",
+        "Eli",
+        "Goran",
+        "Isla",
+        "Jonas"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Filter. Change And to Or in rule 2. Click OK twice."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your level is ￼. Come to the club day.",
+        "m": [
+         [
+          14,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ],
+         [
+          23,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Level",
+          "=",
+          "Beginner",
+          "and"
+         ],
+         [
+          "Level",
+          "=",
+          "Expert",
+          "or"
+         ]
+        ]
+       },
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the junior race",
+     "html": "<p>The junior race is for members who are <strong>from 12 to 17 years old</strong>, and only for people from <strong>Otter Bay</strong>.</p><ol><li>Make a filter with <strong>three</strong> rules.</li><li>Sort the letters by <strong>First_Name</strong>, ascending.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You are ￼, so you can sail in the junior race.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Age"
+         ],
+         [
+          37,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The rules are Age >= 12, Age <= 17 and Town = Otter Bay. All three must be true.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Only Ana and Fay get a letter",
+       "fail": "Your merge {got}. All three rules need And.",
+       "is": [
+        "Ana",
+        "Fay"
+       ],
+       "order": true
+      },
+      {
+       "type": "recip",
+       "label": "The list has a filter",
+       "fail": "The list {got}. Use a filter, not the ticks.",
+       "is": "filter"
+      },
+      {
+       "type": "recip",
+       "label": "The list is sorted",
+       "fail": "The list {got}. Click Edit Recipient List, Sort.",
+       "is": "sort"
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Filter. Age, Greater than or equal, 12. And Age, Less than or equal, 17. And Town, Equal to, Otter Bay. Click OK.",
+      "Click Sort. Sort by First_Name, Ascending. Click OK twice."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You are ￼, so you can sail in the junior race.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Age"
+         ],
+         [
+          37,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Age",
+          ">=",
+          "12",
+          "and"
+         ],
+         [
+          "Age",
+          "<=",
+          "17",
+          "and"
+         ],
+         [
+          "Town",
+          "=",
+          "Otter Bay",
+          "and"
+         ]
+        ],
+        "sort": [
+         [
+          "First_Name",
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "skip-record-if",
+   "title": "Skip Record If",
+   "summary": "Put a rule in the letter itself that leaves people out.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A rule in the letter",
+     "html": "<!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Rule",
+       "say": "An instruction for the merge, such as Skip Record If."
+      },
+      {
+       "word": "Condition",
+       "say": "A question with the answer true or false, such as: is the town Westhaven?"
+      },
+      {
+       "word": "Skip Record If",
+       "say": "Makes no letter for a person when the condition is true."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/skip-record-if.svg",
+      "alt": "At the start of each letter Word asks: is the town Westhaven? If true, it skips the person. If false, it makes the letter",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Rules > Skip Record If",
+      "note": "Choose the field and the comparison, and type the value. The field «Skip Record If...» is in the letter now, but it is not printed."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The rule is: Skip Record If Town, Equal to, Westhaven. Who gets a letter?",
+     "options": [
+      "Everybody who does not live in Westhaven",
+      "Only people from Westhaven",
+      "Everybody",
+      "Nobody"
+     ],
+     "answer": 0,
+     "explain": "Skip means: leave out. So the people from Westhaven are left out."
+    },
+    {
+     "type": "learn",
+     "title": "Leave out Westhaven",
+     "html": "<ol><li>Click at the very start of the letter.</li><li>Click <strong>Rules</strong> &gt; <strong>Skip Record If</strong>. Field: <strong>Town</strong>, <strong>Equal to</strong>, <strong>Westhaven</strong>. Click <strong>OK</strong>.</li><li>Look at the preview. Ben is still there!</li><li>Click <strong>Finish &amp; Merge</strong> &gt; <strong>Edit Individual Documents</strong>. Now there are 7 letters, and none for Ben.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>The preview shows all the records. Only the merge skips people. So always check this rule in the finished letters.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: letter by letter",
+      "note": "In a rule, <strong>westhaven</strong> and <strong>Westhaven</strong> are not the same. Copy the value from the list."
+     },
+     "cheat": [
+      {
+       "code": "{ SKIPIF { MERGEFIELD Town } = \"Westhaven\" }",
+       "say": "No letter for Westhaven"
+      },
+      {
+       "code": "Finish & Merge",
+       "say": "The only place where you see who is skipped"
+      }
+     ],
+     "remember": [
+      "Put Skip Record If at the very start of the letter.",
+      "Type the people that you do NOT want."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You want letters only for people who owe money. Which rule is right?",
+     "options": [
+      "Skip Record If Owed, Equal to, 0",
+      "Skip Record If Owed, Greater than, 0",
+      "Skip Record If Owed, Is not blank",
+      "Skip Record If Owed, Equal to, 100"
+     ],
+     "answer": 0,
+     "explain": "Say who is left out: the people who owe nothing."
+    },
+    {
+     "type": "fill",
+     "ask": "Turn it around.",
+     "code": [
+      "Want only adults (18 or older):",
+      "skip if Age is [[less than]] 18.",
+      "Want only Otter Bay: skip if",
+      "Town is [[not equal to]] Otter Bay."
+     ],
+     "extra": [
+      "equal to",
+      "greater than"
+     ],
+     "explain": "The rule names the people that you do not want."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the rule is the wrong way round",
+     "html": "<p>The letter is for the <strong>beginners</strong>. But all the beginners are skipped, and the others get a letter.</p><p>Change the rule with <strong>Edit Field</strong>, or delete it and make a new one.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Level%20%7D%20%3D%20%22Beginner%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your first lesson is easy and slow."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The sign <> means: not equal to.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Only the beginners get a letter",
+       "fail": "Your merge {got}. Skip everybody who is NOT a beginner.",
+       "is": [
+        "Ana",
+        "Dina",
+        "Eli",
+        "Isla",
+        "Jonas"
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The letter has a rule Skip Record If",
+       "fail": "The letter {got}. Use Rules, Skip Record If.",
+       "has": [
+        "SKIPIF",
+        "Level"
+       ]
+      }
+     ],
+     "solution": [
+      "Click the field Skip Record If, then Edit Field. Change = to <>. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Level%20%7D%20%3C%3E%20%22Beginner%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your first lesson is easy and slow."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: not for children",
+     "html": "<p>The night sailing letter is only for members who are <strong>18 or older</strong>.</p><ol><li>At the start of the letter, insert a rule that skips everybody who is <strong>younger than 18</strong>.</li><li>Make the finished letters and look at them.</li><li>Do not use a filter this time.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Night sailing starts in May. You need a warm coat and a lamp."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Click before the word Dear. The comparison is Less than.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The letter has a rule Skip Record If for Age",
+       "fail": "The letter {got}. Use Rules, Skip Record If.",
+       "has": [
+        "SKIPIF",
+        "Age"
+       ]
+      },
+      {
+       "type": "who",
+       "label": "Seven people get a letter, and nobody under 18",
+       "fail": "Your merge {got}. Look at the comparison.",
+       "is": [
+        "Ben",
+        "Chloe",
+        "Dina",
+        "Goran",
+        "Hana",
+        "Isla",
+        "Jonas"
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      }
+     ],
+     "solution": [
+      "Click at the start of the letter. Click Rules > Skip Record If. Age, Less than, 18. Click OK.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%20%2218%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Night sailing starts in May. You need a warm coat and a lamp."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "filter-or-skip-record-if",
+   "title": "Filter or Skip Record If?",
+   "summary": "Compare the two methods, choose one, and say why.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Both can be right",
+     "html": "<!--term-->",
+     "terms": [
+      {
+       "word": "Efficient method",
+       "say": "A way that also works for a long list, and with no work that is not needed."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/filter-or-rule.svg",
+      "alt": "A comparison: a filter names the people you want, is kept with the list and shows in the preview. Skip Record If names the people you do not want, is a field in the letter, and works only in the finished letters",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Microsoft says that a filter is the easier way when you only want to choose people. A task can ask for one of them by name: then use that one.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: an efficient method",
+      "note": "Mark schemes give a mark for a filter or a rule. Ticks by hand can lose it, because they do not work for a long list."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which method can you see in the letter when you press Alt + F9?",
+     "options": [
+      "Skip Record If",
+      "The filter",
+      "The ticks",
+      "The sort order"
+     ],
+     "answer": 0,
+     "explain": "The rule is a field in the letter. A filter is only in the recipient list."
+    },
+    {
+     "type": "learn",
+     "title": "The same people, two ways",
+     "html": "<p>Only Otter Bay, with a filter and with a rule. Try both.</p><ol><li>Filter: <strong>Town</strong>, <strong>Equal to</strong>, <strong>Otter Bay</strong>. Merge, and count the letters.</li><li>Take the filter away: open <strong>Filter</strong> and choose <strong>(none)</strong> as the field.</li><li>Rule: <strong>Skip Record If</strong>, <strong>Town</strong>, <strong>Not equal to</strong>, <strong>Otter Bay</strong>. Merge, and count again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. See you soon in ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Both make 5 letters: for Ana, Chloe, Fay, Hana and Jonas.</p>",
+     "cheat": [
+      {
+       "code": "Filter",
+       "say": "Names the people you want"
+      },
+      {
+       "code": "Skip Record If",
+       "say": "Names the people you do not want"
+      }
+     ],
+     "remember": [
+      "Use a filter or a rule, not ticks by hand.",
+      "Count the finished letters and compare them with the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Next month, 20 new people from Otter Bay are in the list. Which method has to be done again?",
+     "options": [
+      "The ticks by hand",
+      "The filter",
+      "Skip Record If",
+      "All three"
+     ],
+     "answer": 0,
+     "explain": "A filter and a rule look at the data, so they also find the new people."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[filter]] is in the recipient list.",
+      "Skip Record If is in the [[letter]].",
+      "Ticks are not [[efficient]] for",
+      "a long list."
+     ],
+     "extra": [
+      "footer",
+      "blank"
+     ],
+     "explain": "If a task names a method, use that method."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: filter and rule work against each other",
+     "html": "<p>Mina made a filter for <strong>Otter Bay</strong>. Theo did not know, and added a rule that skips Otter Bay. Now nobody gets a letter.</p><p>The letter is for <strong>Otter Bay</strong>. Delete the rule in the letter.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Town%20%7D%20%3D%20%22Otter%20Bay%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The harbour is closed on Monday."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Town",
+          "=",
+          "Otter Bay",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "hint": "Click the field Skip Record If and press Delete or Backspace.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "The five people from Otter Bay get a letter",
+       "fail": "Your merge {got}. Is the rule gone, and the filter still there?",
+       "is": [
+        "Ana",
+        "Chloe",
+        "Fay",
+        "Hana",
+        "Jonas"
+       ]
+      }
+     ],
+     "solution": [
+      "Click the field Skip Record If and press Backspace."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The harbour is closed on Monday."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Town",
+          "=",
+          "Otter Bay",
+          "and"
+         ]
+        ]
+       },
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: choose the method",
+     "html": "<p>This letter is for members who <strong>owe money</strong> and are <strong>not beginners</strong>.</p><ol><li>Use a filter, a rule, or both. You decide, but do not use ticks.</li><li>Make the finished letters, and save them as <strong>MONEY LETTERS</strong> in <strong>Paper 4</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼ before the races.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed"
+         ],
+         [
+          18,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes",
+       "save"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "One way: a filter with Owed > 0 And Level, Not equal to, Beginner.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Only Ben, Chloe and Hana get a letter",
+       "fail": "Your merge {got}. Both must be true: owes money, and is not a beginner.",
+       "is": [
+        "Ben",
+        "Chloe",
+        "Hana"
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as MONEY LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "MONEY LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Filter. Owed, Greater than, 0. And Level, Not equal to, Beginner. Click OK twice.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: MONEY LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼ before the races.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed"
+         ],
+         [
+          18,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Owed",
+          ">",
+          "0",
+          "and"
+         ],
+         [
+          "Level",
+          "<>",
+          "Beginner",
+          "and"
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "MONEY LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Wren Valley Bird Count",
+   "summary": "Six quick questions, then letters for the right people only, in the right order.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does a filter do with the other records?",
+     "options": [
+      "It hides them for this merge",
+      "It deletes them",
+      "It prints them last",
+      "It copies them to a new list"
+     ],
+     "answer": 0,
+     "explain": "The data stays in the list."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rule chooses people with 5 or more years?",
+     "options": [
+      "Years, Greater than or equal, 5",
+      "Years, Greater than, 5",
+      "Years, Less than or equal, 5",
+      "Years, Is not blank"
+     ],
+     "answer": 0,
+     "explain": "The comparison must also take the number 5 itself."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a filter, Area = Marsh And Area = Lake gives the people of both areas.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Nobody is in both areas. Use Or."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you see who is skipped by Skip Record If?",
+     "options": [
+      "In the finished letters",
+      "In the preview",
+      "In the recipient list",
+      "In the title bar"
+     ],
+     "answer": 0,
+     "explain": "The preview still shows everybody."
+    },
+    {
+     "type": "quiz",
+     "ask": "The finished letters have the same order as the sorted list.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "So sort before you merge."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a filter better than ticks for 500 people?",
+     "options": [
+      "It is faster and makes fewer mistakes",
+      "It uses less ink",
+      "It makes the letters longer",
+      "It works without a list"
+     ],
+     "answer": 0,
+     "explain": "That is what an efficient method means."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Wren Valley Bird Count",
+     "html": "<p>Volunteers count birds in three areas. <strong>14 marks.</strong></p><ol><li>Link the letter to <strong>volunteers.xlsx</strong>. (1)</li><li>Insert the fields in the place of the words in CAPITALS. The date looks like this: <strong>30 January 2027</strong>. (4)</li><li>With a <strong>filter</strong>, choose only the volunteers of the area <strong>Marsh</strong> who have <strong>2 or more</strong> years. (3)</li><li>With <strong>Skip Record If</strong>, leave out everybody whose <strong>Telescope</strong> is <strong>No</strong>. (2)</li><li>Sort by <strong>Last_Name</strong>, ascending. (1)</li><li>Save the letter as <strong>BIRDS MASTER</strong> and the finished letters as <strong>BIRDS LETTERS</strong>, both in <strong>Paper 4</strong>. (3)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "Thank you for helping again. You have YEARS years of experience."
+       },
+       {
+        "t": "Your count is on COUNTDAY. Please bring your telescope."
+       },
+       {
+        "t": "Wren Valley Bird Count"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes",
+       "save"
+      ],
+      "lists": {
+       "volunteers.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Area",
+         "Years",
+         "Count_Day",
+         "Telescope"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Alfie",
+          "Dunn",
+          "Marsh",
+          4,
+          "2027-01-30",
+          "Yes"
+         ],
+         [
+          "Ms",
+          "Bea",
+          "Holt",
+          "Forest",
+          6,
+          "2027-01-31",
+          "No"
+         ],
+         [
+          "Mrs",
+          "Carys",
+          "Ngo",
+          "Marsh",
+          1,
+          "2027-01-30",
+          "No"
+         ],
+         [
+          "Dr",
+          "Dev",
+          "Rao",
+          "Marsh",
+          9,
+          "2027-02-06",
+          "Yes"
+         ],
+         [
+          "Miss",
+          "Edie",
+          "Moor",
+          "Lake",
+          3,
+          "2027-02-06",
+          "Yes"
+         ],
+         [
+          "Mr",
+          "Finn",
+          "Abel",
+          "Marsh",
+          2,
+          "2027-01-30",
+          "Yes"
+         ],
+         [
+          "Ms",
+          "Gwen",
+          "Tate",
+          "Forest",
+          2,
+          "2027-01-31",
+          "Yes"
+         ],
+         [
+          "Mr",
+          "Hari",
+          "Bose",
+          "Marsh",
+          5,
+          "2027-02-06",
+          "No"
+         ],
+         [
+          "Mrs",
+          "Iris",
+          "Cho",
+          "Lake",
+          7,
+          "2027-02-07",
+          "Yes"
+         ],
+         [
+          "Mr",
+          "Jack",
+          "Ives",
+          "Marsh",
+          3,
+          "2027-02-06",
+          "Yes"
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "The filter has two rules with And. The rule for the telescope goes at the very start of the letter.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to volunteers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose volunteers.xlsx.",
+       "is": "volunteers.xlsx"
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dev says “Dear Dr Rao,”",
+       "fail": "The letter for Dev {got}. Click Preview Results and read this letter.",
+       "for": "Dev",
+       "has": [
+        "Dear Dr Rao,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dev says “You have 9 years of experience.”",
+       "fail": "The letter for Dev {got}. Click Preview Results and read this letter.",
+       "for": "Dev",
+       "has": [
+        "You have 9 years of experience."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Alfie says “Your count is on 30 January 2027.”",
+       "fail": "The letter for Alfie {got}. Click Preview Results and read this letter.",
+       "for": "Alfie",
+       "has": [
+        "Your count is on 30 January 2027."
+       ]
+      },
+      {
+       "type": "recip",
+       "label": "The list has a filter",
+       "fail": "The list {got}. Use Filter, not the ticks.",
+       "is": "filter"
+      },
+      {
+       "type": "code",
+       "label": "The letter has a rule Skip Record If for Telescope",
+       "fail": "The letter {got}. Use Rules, Skip Record If.",
+       "has": [
+        "SKIPIF",
+        "Telescope"
+       ]
+      },
+      {
+       "type": "who",
+       "label": "Only Abel, Dunn, Ives and Rao get a letter, in this order",
+       "fail": "Your merge {got}. Check the filter, the rule and the order.",
+       "is": [
+        "Finn",
+        "Alfie",
+        "Jack",
+        "Dev"
+       ],
+       "order": true
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as BIRDS MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type BIRDS MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "BIRDS MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as BIRDS LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "BIRDS LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose volunteers.xlsx.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select YEARS. Click Insert Merge Field and choose Years.",
+      "Insert Count_Day. Click Edit Field and add \\@ \"d MMMM yyyy\".",
+      "Click Edit Recipient List, then Filter. Area, Equal to, Marsh. And Years, Greater than or equal, 2. Click OK.",
+      "Click Sort. Sort by Last_Name, Ascending. Click OK twice.",
+      "Click at the start of the letter. Click Rules > Skip Record If. Telescope, Equal to, No. Click OK.",
+      "Click Save As. File name: BIRDS MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: BIRDS LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼Dear ￼ ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Telescope%20%7D%20%3D%20%22No%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for helping again. You have ￼ years of experience.",
+        "m": [
+         [
+          38,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Years"
+         ],
+         [
+          21,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your count is on ￼. Please bring your telescope.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Count_Day%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          30,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Wren Valley Bird Count"
+       }
+      ],
+      "saved": {
+       "name": "BIRDS MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "volunteers.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Area",
+         "Years",
+         "Count_Day",
+         "Telescope"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Alfie",
+          "Dunn",
+          "Marsh",
+          4,
+          "2027-01-30",
+          "Yes"
+         ],
+         [
+          "Ms",
+          "Bea",
+          "Holt",
+          "Forest",
+          6,
+          "2027-01-31",
+          "No"
+         ],
+         [
+          "Mrs",
+          "Carys",
+          "Ngo",
+          "Marsh",
+          1,
+          "2027-01-30",
+          "No"
+         ],
+         [
+          "Dr",
+          "Dev",
+          "Rao",
+          "Marsh",
+          9,
+          "2027-02-06",
+          "Yes"
+         ],
+         [
+          "Miss",
+          "Edie",
+          "Moor",
+          "Lake",
+          3,
+          "2027-02-06",
+          "Yes"
+         ],
+         [
+          "Mr",
+          "Finn",
+          "Abel",
+          "Marsh",
+          2,
+          "2027-01-30",
+          "Yes"
+         ],
+         [
+          "Ms",
+          "Gwen",
+          "Tate",
+          "Forest",
+          2,
+          "2027-01-31",
+          "Yes"
+         ],
+         [
+          "Mr",
+          "Hari",
+          "Bose",
+          "Marsh",
+          5,
+          "2027-02-06",
+          "No"
+         ],
+         [
+          "Mrs",
+          "Iris",
+          "Cho",
+          "Lake",
+          7,
+          "2027-02-07",
+          "Yes"
+         ],
+         [
+          "Mr",
+          "Jack",
+          "Ives",
+          "Marsh",
+          3,
+          "2027-02-06",
+          "Yes"
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Area",
+          "=",
+          "Marsh",
+          "and"
+         ],
+         [
+          "Years",
+          ">=",
+          "2",
+          "and"
+         ]
+        ],
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "BIRDS LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: only the right letters",
+      "note": "A mark can depend on <strong>only</strong> the right people. One letter too many is as bad as one that is missing."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Think like an examiner",
+     "html": "<p><strong>Written question (3 marks):</strong> A company sends letters to the customers in one city. Explain why Skip Record If or a filter is better than choosing the customers by hand.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>It is faster, because Word looks at every record by itself.</li><li>There are fewer mistakes: nobody is forgotten.</li><li>It still works when customers are added to the list.</li><li>The same rule can be used again for the next letter.</li></ul></details><p>Next section: text that changes from person to person.</p>"
+    }
+   ]
+  }
+ ]
+}

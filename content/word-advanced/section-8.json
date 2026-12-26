@@ -1,0 +1,2547 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-template-is",
+   "title": "What a Template Is",
+   "summary": "Why companies do not start each letter with an empty page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same letter, again and again",
+     "html": "<p>This section is <strong>not in the A Level IT exam</strong>. It helps you at work and in a club.</p><p>The sailing school writes a booking letter to somebody every day. Mina opens the letter from yesterday and types over it. One day, she forgets to change a name.</p><p>A <strong>template</strong> is safer. It has everything that stays the same, and a <strong>placeholder</strong> for everything that changes.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Template",
+       "say": "A file that new documents are made from. The new document starts with everything that is in it."
+      },
+      {
+       "word": "Placeholder",
+       "say": "A word that you replace later, such as [NAME]."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/template-idea.svg",
+      "alt": "One template gives three new documents. The template itself does not change",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > New",
+      "note": "Word has many ready templates, such as letters and calendars. Look at the preview first. A template from the internet can be unsafe if its name ends in <strong>.dotm</strong>: it has macros."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best reason for a template?",
+     "options": [
+      "New documents start with the right text and look",
+      "The file is very small",
+      "Nobody can print it",
+      "Word checks the spelling"
+     ],
+     "answer": 0,
+     "explain": "Everybody in the company starts from the same page."
+    },
+    {
+     "type": "learn",
+     "title": "What changes, and what stays?",
+     "html": "<p>Read the letter. Which three things are different in every letter?</p><ol><li>Select the date and type <strong>[DATE]</strong>.</li><li>Do the same for the name: <strong>[NAME]</strong>.</li><li>And the course: <strong>[COURSE]</strong>.</li></ol><p>The square brackets make the places easy to see.</p>",
+     "doc": {
+      "paras": [
+       "Otter Bay Sailing School, 1 Harbor Road",
+       "3 May 2027",
+       "Dear Ms Silva,",
+       "Thank you for your booking. Your course is Dinghy Sailing.",
+       "Please be on the jetty 15 minutes before the start.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "[NAME]",
+       "say": "A placeholder in square brackets"
+      },
+      {
+       "code": "Stays the same",
+       "say": "Address, thank you, signature"
+      },
+      {
+       "code": "Changes",
+       "say": "Name, date, course"
+      }
+     ],
+     "remember": [
+      "Make a template for a document that you write again and again. Put placeholders where the text changes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A template has the address of the company at the top. The company moves. How many templates and old letters must Mina change?",
+     "options": [
+      "One template, and no old letters",
+      "All the old letters",
+      "One template and all the old letters",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "New letters come from the template. Old letters were right on their day."
+    },
+    {
+     "type": "fill",
+     "ask": "Same or different in each letter?",
+     "code": [
+      "The address of the school: [[same]]",
+      "The name of the customer: [[placeholder]]",
+      "The signature of the office: [[same]]"
+     ],
+     "extra": [
+      "footnote",
+      "macro"
+     ],
+     "explain": "Only things that change need a placeholder."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: typed over an old letter",
+     "html": "<p>Mina typed over the letter from yesterday. This letter goes to <strong>Mr Cole</strong>. One old name is still in it.</p><p>Correct the letter.</p>",
+     "doc": {
+      "paras": [
+       "Otter Bay Sailing School, 1 Harbor Road",
+       "3 May 2027",
+       "Dear Mr Cole,",
+       "Thank you for your booking, Ms Silva. Your course is Windsurfing.",
+       "Please be on the jetty 15 minutes before the start.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt"
+      ]
+     },
+     "hint": "Read the whole letter, not only the first line.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The old name is gone",
+       "fail": "The old name is still there. Read every line.",
+       "lacks": "Silva"
+      },
+      {
+       "type": "text",
+       "label": "The sentence has the name of Mr Cole",
+       "fail": "Put Mr Cole in the place of the old name.",
+       "has": "Thank you for your booking, Mr Cole."
+      }
+     ],
+     "solution": [
+      "Select Ms Silva in the second sentence and type Mr Cole."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School, 1 Harbor Road"
+       },
+       {
+        "t": "3 May 2027"
+       },
+       {
+        "t": "Dear Mr Cole,"
+       },
+       {
+        "t": "Thank you for your booking, Mr Cole. Your course is Windsurfing."
+       },
+       {
+        "t": "Please be on the jetty 15 minutes before the start."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make the placeholders",
+     "html": "<p>Turn this letter into the text for a template. Use exactly these placeholders:</p><ul><li><strong>[DATE]</strong> for 3 May 2027</li><li><strong>[NAME]</strong> for Ms Silva</li><li><strong>[COURSE]</strong> for Dinghy Sailing</li></ul>",
+     "doc": {
+      "paras": [
+       "Otter Bay Sailing School, 1 Harbor Road",
+       "3 May 2027",
+       "Dear Ms Silva,",
+       "Thank you for your booking. Your course is Dinghy Sailing.",
+       "Please be on the jetty 15 minutes before the start.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt"
+      ]
+     },
+     "hint": "Capital letters and square brackets. Keep the comma after the name.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The name is a placeholder",
+       "fail": "Select Ms Silva and type [NAME].",
+       "has": "Dear [NAME],",
+       "exact": true
+      },
+      {
+       "type": "text",
+       "label": "The date is a placeholder",
+       "fail": "Select the whole date and type [DATE].",
+       "has": "[DATE]",
+       "exact": true
+      },
+      {
+       "type": "text",
+       "label": "The course is a placeholder",
+       "fail": "Select Dinghy Sailing and type [COURSE].",
+       "has": "Your course is [COURSE].",
+       "exact": true
+      },
+      {
+       "type": "text",
+       "label": "No old name is left",
+       "fail": "There is still an old name.",
+       "lacks": "Silva"
+      }
+     ],
+     "solution": [
+      "Select 3 May 2027 and type [DATE].",
+      "Select Ms Silva and type [NAME].",
+      "Select Dinghy Sailing and type [COURSE]."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School, 1 Harbor Road"
+       },
+       {
+        "t": "[DATE]"
+       },
+       {
+        "t": "Dear [NAME],"
+       },
+       {
+        "t": "Thank you for your booking. Your course is [COURSE]."
+       },
+       {
+        "t": "Please be on the jetty 15 minutes before the start."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "save-your-own-template",
+   "title": "Save Your Own Template",
+   "summary": "Save a document as a .dotx file in the right folder.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One letter makes the difference",
+     "html": "<p>A document is a <strong>.docx</strong> file. A template is a <strong>.dotx</strong> file: t for template. It must be in the right folder, or Word does not find it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": ".dotx",
+       "say": "The file type of a Word template. A normal document is a .docx file."
+      },
+      {
+       "word": "Custom Office Templates",
+       "say": "The folder where Word looks for your own templates."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/save-a-template.svg",
+      "alt": "Save As with the type Word Template dotx. Word goes to the folder Custom Office Templates by itself",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > Save As > Save as type: Word Template (*.dotx)",
+      "mac": "File > Save as Template",
+      "note": "The folder is <strong>Documents &gt; Custom Office Templates</strong>. If your school or company has another folder for templates, ask for its name."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file is a template?",
+     "options": [
+      "NOTICE.dotx",
+      "NOTICE.docx",
+      "NOTICE template.docx",
+      "NOTICE.pdf"
+     ],
+     "answer": 0,
+     "explain": "The file type decides, not the name."
+    },
+    {
+     "type": "learn",
+     "title": "Save the notice",
+     "html": "<ol><li>Look for the placeholders <strong>[DATE]</strong> and <strong>[REASON]</strong>.</li><li>Click <strong>Save As</strong>. File name: <strong>NOTICE</strong>.</li><li>Save as type: <strong>Word Template (*.dotx)</strong>. What happens to the folder?</li><li>Click <strong>Save</strong>. Then click <strong>New</strong>: your template is in the list.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Notice for all members",
+       "On [DATE], there is no sailing because of [REASON].",
+       "We are sorry. Call the office if you have a question.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      }
+     },
+     "cheat": [
+      {
+       "code": ".docx",
+       "say": "A document"
+      },
+      {
+       "code": ".dotx",
+       "say": "A template"
+      },
+      {
+       "code": ".dotm",
+       "say": "A template with macros"
+      }
+     ],
+     "remember": [
+      "Choose the type Word Template (*.dotx) first. Then Word goes to the right folder by itself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You save a template in the folder Downloads. What do you see under New > Personal?",
+     "options": [
+      "The template is not there",
+      "The template is there",
+      "All your documents",
+      "An empty letter"
+     ],
+     "answer": 0,
+     "explain": "Word looks only in the folder for templates."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "File name: [[NOTICE]]",
+      "Save as type: Word [[Template]] (*.dotx)",
+      "Folder: Custom Office [[Templates]]"
+     ],
+     "extra": [
+      "Document",
+      "Macros"
+     ],
+     "explain": "Choose the type first."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: this is not a template yet",
+     "html": "<p>Theo says that NOTICE is a template. But the file is a <strong>.docx</strong>, and there is still an old date in it.</p><ol><li>Replace <strong>5 June</strong> with <strong>[DATE]</strong>.</li><li>Save it as a <strong>template</strong> with the name <strong>NOTICE</strong> in the right folder.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Notice for all members",
+       "On 5 June, there is no sailing because of [REASON].",
+       "We are sorry. Call the office if you have a question.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "NOTICE",
+       "saved": {
+        "name": "NOTICE",
+        "folder": "Documents",
+        "type": "docx"
+       }
+      }
+     },
+     "hint": "Use Save As, not Save. Save keeps the type .docx.",
+     "checks": [
+      {
+       "type": "template",
+       "label": "The template NOTICE has both placeholders and no old date",
+       "fail": "Your template {got}. Click Save As and choose Word Template.",
+       "name": "NOTICE",
+       "has": [
+        "On [DATE], there",
+        "[REASON]"
+       ],
+       "lacks": [
+        "5 June"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NOTICE.dotx in Custom Office Templates",
+       "fail": "Your file {got}. Click Save As, type NOTICE exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NOTICE",
+       "file_type": "dotx",
+       "folder": "Custom Office Templates"
+      }
+     ],
+     "solution": [
+      "Select 5 June and type [DATE].",
+      "Click Save As. File name: NOTICE. Save as type: Word Template (*.dotx). Folder: Custom Office Templates. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "m": [
+         [
+          24,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Notice for all members"
+       },
+       {
+        "t": "On [DATE], there is no sailing because of [REASON]."
+       },
+       {
+        "t": "We are sorry. Call the office if you have a question."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ],
+      "saved": {
+       "name": "NOTICE",
+       "folder": "Custom Office Templates",
+       "type": "dotx"
+      },
+      "jobs": {
+       "tpls": {
+        "NOTICE": {
+         "paras": [
+          {
+           "t": "Otter Bay Sailing School",
+           "m": [
+            [
+             24,
+             "s:28"
+            ]
+           ],
+           "f": "st:title ls:1 sa:4"
+          },
+          {
+           "t": "Notice for all members"
+          },
+          {
+           "t": "On [DATE], there is no sailing because of [REASON]."
+          },
+          {
+           "t": "We are sorry. Call the office if you have a question."
+          },
+          {
+           "t": "Mina Okoro, office"
+          }
+         ],
+         "styles": null,
+         "folder": "Custom Office Templates"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the booking letter",
+     "html": "<ol><li>One thing is not a placeholder yet. Replace <strong>Windsurfing</strong> with <strong>[COURSE]</strong>.</li><li>Save the letter as a template: <strong>BOOKING LETTER</strong>, in the folder for templates.</li></ol>",
+     "doc": {
+      "paras": [
+       "Otter Bay Sailing School, 1 Harbor Road",
+       "[DATE]",
+       "Dear [NAME],",
+       "Thank you for your booking. Your course is Windsurfing.",
+       "Please be on the jetty 15 minutes before the start.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Correct the text first. Then save.",
+     "checks": [
+      {
+       "type": "template",
+       "label": "The template BOOKING LETTER has three placeholders",
+       "fail": "Your template {got}. Click Save As and choose Word Template.",
+       "name": "BOOKING LETTER",
+       "has": [
+        "[DATE]",
+        "Dear [NAME],",
+        "Your course is [COURSE]."
+       ],
+       "lacks": [
+        "Windsurfing"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as BOOKING LETTER.dotx in Custom Office Templates",
+       "fail": "Your file {got}. Click Save As, type BOOKING LETTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "BOOKING LETTER",
+       "file_type": "dotx",
+       "folder": "Custom Office Templates"
+      }
+     ],
+     "solution": [
+      "Select Windsurfing and type [COURSE].",
+      "Click Save As. File name: BOOKING LETTER. Save as type: Word Template (*.dotx). Folder: Custom Office Templates. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School, 1 Harbor Road"
+       },
+       {
+        "t": "[DATE]"
+       },
+       {
+        "t": "Dear [NAME],"
+       },
+       {
+        "t": "Thank you for your booking. Your course is [COURSE]."
+       },
+       {
+        "t": "Please be on the jetty 15 minutes before the start."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ],
+      "saved": {
+       "name": "BOOKING LETTER",
+       "folder": "Custom Office Templates",
+       "type": "dotx"
+      },
+      "jobs": {
+       "tpls": {
+        "BOOKING LETTER": {
+         "paras": [
+          {
+           "t": "Otter Bay Sailing School, 1 Harbor Road"
+          },
+          {
+           "t": "[DATE]"
+          },
+          {
+           "t": "Dear [NAME],"
+          },
+          {
+           "t": "Thank you for your booking. Your course is [COURSE]."
+          },
+          {
+           "t": "Please be on the jetty 15 minutes before the start."
+          },
+          {
+           "t": "Mina Okoro, office"
+          }
+         ],
+         "styles": null,
+         "folder": "Custom Office Templates"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "use-and-change-a-template",
+   "title": "Use and Change a Template",
+   "summary": "Make a new document from a template, and change the template itself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "New, or Open?",
+     "html": "<p>With <strong>New</strong>, you get a copy without a name. The template is safe. With <strong>Open</strong>, you are in the template itself.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Personal",
+       "say": "The place under File > New where your own templates are."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/new-from-template.svg",
+      "alt": "File, New, Personal makes a new document without a name. File, Open opens the template itself",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > New > Personal",
+      "note": "On some computers, <strong>Personal</strong> is called <strong>Custom</strong>. You see it only when you have saved a template. A double-click on a .dotx file in the folder also makes a new document."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to write a notice for next Sunday. What do you choose?",
+     "options": [
+      "New > Personal > NOTICE",
+      "Open > NOTICE.dotx",
+      "Save As",
+      "Restrict Editing"
+     ],
+     "answer": 0,
+     "explain": "You need a new document, not a new template."
+    },
+    {
+     "type": "learn",
+     "title": "Make a notice",
+     "html": "<ol><li>Click <strong>New</strong> &gt; <strong>Personal: NOTICE</strong>. Look at the title bar: the document has no name of its own.</li><li>Type a date and a reason in the places of <strong>[DATE]</strong> and <strong>[REASON]</strong>.</li><li>Save it as <strong>SUNDAY</strong>, a Word Document, in <strong>Documents</strong>.</li><li>Click <strong>New</strong> &gt; <strong>NOTICE</strong> again. Are the placeholders still there?</li></ol>",
+     "doc": {
+      "paras": [
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      },
+      "templates": {
+       "NOTICE": {
+        "paras": [
+         {
+          "t": "Otter Bay Sailing School",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Notice for all members",
+         "On [DATE], there is no sailing because of [REASON].",
+         "We are sorry. Call the office if you have a question.",
+         "Mina Okoro, office"
+        ]
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "New > Personal",
+       "say": "A new document from the template"
+      },
+      {
+       "code": "Open",
+       "say": "The template itself"
+      },
+      {
+       "code": "Save",
+       "say": "Saves what is open: a document or a template"
+      }
+     ],
+     "remember": [
+      "New > Personal makes a new document. Open changes the template itself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change the phone number in the template today. What happens to the notice from last week?",
+     "options": [
+      "Nothing",
+      "It gets the new number",
+      "It is deleted",
+      "It becomes a template"
+     ],
+     "answer": 0,
+     "explain": "Only new documents get the change."
+    },
+    {
+     "type": "fill",
+     "ask": "New or Open?",
+     "code": [
+      "Write a letter to Mr Falk: [[New]]",
+      "Add a new line to every future letter: [[Open]]",
+      "The template must stay as it is: [[New]]"
+     ],
+     "extra": [
+      "Print",
+      "Close"
+     ],
+     "explain": "Open only when you want to change the template."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: somebody changed the template",
+     "html": "<p>Somebody clicked Open in place of New. Now the template <strong>NOTICE</strong> always says <strong>strong wind</strong>.</p><ol><li>Open the template.</li><li>Put <strong>[REASON]</strong> back in the place of <strong>strong wind</strong>.</li><li>Save the template.</li></ol>",
+     "doc": {
+      "paras": [
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      },
+      "templates": {
+       "NOTICE": {
+        "paras": [
+         {
+          "t": "Otter Bay Sailing School",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Notice for all members",
+         "On [DATE], there is no sailing because of strong wind.",
+         "We are sorry. Call the office if you have a question.",
+         "Mina Okoro, office"
+        ]
+       }
+      }
+     },
+     "hint": "Click Open, not New. After the change, click Save: the name and the type are right already.",
+     "checks": [
+      {
+       "type": "template",
+       "label": "The template NOTICE has [REASON] again",
+       "fail": "Your template {got}. Click Open and choose NOTICE. Change it, then click Save.",
+       "name": "NOTICE",
+       "has": [
+        "because of [REASON]."
+       ],
+       "lacks": [
+        "strong wind"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NOTICE.dotx in Custom Office Templates",
+       "fail": "Your file {got}. Click Save As, type NOTICE exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NOTICE",
+       "file_type": "dotx",
+       "folder": "Custom Office Templates"
+      }
+     ],
+     "solution": [
+      "Click Open and choose NOTICE.dotx.",
+      "Select strong wind and type [REASON].",
+      "Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "m": [
+         [
+          24,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Notice for all members"
+       },
+       {
+        "t": "On [DATE], there is no sailing because of [REASON]."
+       },
+       {
+        "t": "We are sorry. Call the office if you have a question."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ],
+      "saved": {
+       "name": "NOTICE",
+       "folder": "Custom Office Templates",
+       "type": "dotx"
+      },
+      "jobs": {
+       "from": "",
+       "tpls": {
+        "NOTICE": {
+         "paras": [
+          {
+           "t": "Otter Bay Sailing School",
+           "m": [
+            [
+             24,
+             "s:28"
+            ]
+           ],
+           "f": "st:title ls:1 sa:4"
+          },
+          {
+           "t": "Notice for all members"
+          },
+          {
+           "t": "On [DATE], there is no sailing because of [REASON]."
+          },
+          {
+           "t": "We are sorry. Call the office if you have a question."
+          },
+          {
+           "t": "Mina Okoro, office"
+          }
+         ],
+         "styles": null,
+         "folder": "Custom Office Templates"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a letter for Mr Falk",
+     "html": "<ol><li>Make a new document from the template <strong>BOOKING LETTER</strong>.</li><li>Date: <strong>14 June 2027</strong>. Name: <strong>Mr Falk</strong>. Course: <strong>Night Sailing</strong>.</li><li>Save it as <strong>FALK</strong>, a Word Document, in <strong>Documents</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      },
+      "templates": {
+       "BOOKING LETTER": {
+        "paras": [
+         "Otter Bay Sailing School, 1 Harbor Road",
+         "[DATE]",
+         "Dear [NAME],",
+         "Thank you for your booking. Your course is [COURSE].",
+         "Please be on the jetty 15 minutes before the start.",
+         "Mina Okoro, office"
+        ]
+       }
+      }
+     },
+     "hint": "Click New first. Select a placeholder with its brackets, then type.",
+     "checks": [
+      {
+       "type": "made_from",
+       "label": "The document is made from the template BOOKING LETTER",
+       "fail": "Your document {got}. Click New and choose BOOKING LETTER.",
+       "is": "BOOKING LETTER"
+      },
+      {
+       "type": "text",
+       "label": "The letter is for Mr Falk",
+       "fail": "Put the name in the place of [NAME].",
+       "has": "Dear Mr Falk,"
+      },
+      {
+       "type": "text",
+       "label": "The date is right",
+       "fail": "Put the date in the place of [DATE].",
+       "has": "14 June 2027"
+      },
+      {
+       "type": "text",
+       "label": "The course is right",
+       "fail": "Put the course in the place of [COURSE].",
+       "has": "Your course is Night Sailing."
+      },
+      {
+       "type": "text",
+       "label": "No placeholder is left",
+       "fail": "There is still a square bracket in the letter.",
+       "lacks": "["
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as FALK.docx in Documents",
+       "fail": "Your file {got}. Click Save As, type FALK exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "FALK",
+       "file_type": "docx",
+       "folder": "Documents"
+      }
+     ],
+     "solution": [
+      "Click New > Personal: BOOKING LETTER.",
+      "Replace [DATE] with 14 June 2027, [NAME] with Mr Falk and [COURSE] with Night Sailing.",
+      "Click Save As. File name: FALK. Save as type: Word Document (*.docx). Folder: Documents. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School, 1 Harbor Road"
+       },
+       {
+        "t": "14 June 2027"
+       },
+       {
+        "t": "Dear Mr Falk,"
+       },
+       {
+        "t": "Thank you for your booking. Your course is Night Sailing."
+       },
+       {
+        "t": "Please be on the jetty 15 minutes before the start."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ],
+      "saved": {
+       "name": "FALK",
+       "folder": "Documents",
+       "type": "docx"
+      },
+      "jobs": {
+       "from": "BOOKING LETTER"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "text-boxes-and-dates",
+   "title": "Text Boxes and Dates",
+   "summary": "Make places for answers in a form.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Paper forms do not work on a screen",
+     "html": "<p>A form with <strong>Name: ________</strong> is fine on paper. On a screen, the line moves when people type, and everybody writes the date in another way.</p><p>Use <strong>content controls</strong>. They are on the <strong>Developer tab</strong>.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Content control",
+       "say": "A place for an answer in a form, such as a text box, a list or a tick box."
+      },
+      {
+       "word": "Developer tab",
+       "say": "The tab with the tools for forms. You must turn it on first."
+      },
+      {
+       "word": "Date picker",
+       "say": "A control with a small calendar. Every date has the same format."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/text-and-date-controls.svg",
+      "alt": "A line of underscores moves when you type. A text control keeps its place, and a date picker gives every date the same format",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Developer > Controls > Plain Text Content Control, Date Picker Content Control",
+      "note": "No Developer tab? <strong>File &gt; Options &gt; Customize Ribbon</strong>, then tick <strong>Developer</strong>. On a Mac: <strong>Word &gt; Preferences &gt; Ribbon &amp; Toolbar</strong>. In Word, you type the answer in the control. On our page, a click opens a box."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a date picker better than a text box for a date?",
+     "options": [
+      "Every date has the same format",
+      "It is bigger",
+      "It prints faster",
+      "It has a password"
+     ],
+     "answer": 0,
+     "explain": "6/5 and 5/6 can be the same day in two countries. A picker writes all dates in one way."
+    },
+    {
+     "type": "learn",
+     "title": "Build the form",
+     "html": "<ol><li>Click at the end of the line <strong>Name:</strong>. Click <strong>Plain Text</strong>.</li><li>Click <strong>Properties</strong>. Title: <strong>Name</strong>. Click <strong>OK</strong>.</li><li>Click at the end of the line <strong>Day:</strong>. Click <strong>Date Picker</strong>. Title: <strong>Day</strong>.</li><li>Test your form: click each control and give an answer.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Name: ",
+       "Phone: ",
+       "Day: "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Plain Text",
+       "say": "A free answer"
+      },
+      {
+       "code": "Date Picker",
+       "say": "A date from a calendar"
+      },
+      {
+       "code": "Properties",
+       "say": "Title and format"
+      }
+     ],
+     "remember": [
+      "Use a text control for a free answer and a date picker for a date. Give each one a title."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The format is dd/MM/yyyy. Somebody picks the fifth of June 2027. What does the form show?",
+     "options": [
+      "05/06/2027",
+      "5 June 2027",
+      "06/05/27",
+      "June 5"
+     ],
+     "answer": 0,
+     "explain": "dd is the day with two digits, and MM is the month."
+    },
+    {
+     "type": "fill",
+     "ask": "Which control?",
+     "code": [
+      "Your address: Plain [[Text]]",
+      "Your birthday: Date [[Picker]]",
+      "To set the title: [[Properties]]"
+     ],
+     "extra": [
+      "Footnote",
+      "Table"
+     ],
+     "explain": "An address can be anything. A birthday is always a date."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a line of underscores",
+     "html": "<p>In this form, the line after <strong>Name:</strong> is typed with underscores.</p><ol><li>Delete the underscores. Keep the space after the colon.</li><li>Insert a <strong>Plain Text</strong> control there with the title <strong>Name</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ____________________"
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "hint": "Select all the underscores and press Delete. The cursor is in the right place then.",
+     "checks": [
+      {
+       "type": "cc",
+       "label": "There is a text control with the title Name",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Name",
+       "what": "text",
+       "at": "Name:"
+      },
+      {
+       "type": "text",
+       "label": "The underscores are gone",
+       "fail": "There are still underscores in the line.",
+       "lacks": "_"
+      },
+      {
+       "type": "cc",
+       "label": "The date picker is still there",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Day",
+       "what": "date",
+       "at": "Day:"
+      }
+     ],
+     "solution": [
+      "Select the underscores and press Delete.",
+      "Click Plain Text. Click Properties, type the title Name and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Lost and Found",
+     "html": "<p>Finish the form with three controls:</p><ul><li>after <strong>Your name:</strong> a text control with the title <strong>Name</strong></li><li>after <strong>What did you lose?</strong> a text control with the title <strong>Thing</strong></li><li>after <strong>When?</strong> a date picker with the title <strong>Date</strong>. It shows dates like <strong>5 June 2027</strong>.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Lost and Found",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Your name: ",
+       "What did you lose? ",
+       "When? "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "hint": "The format of a date is in Properties.",
+     "checks": [
+      {
+       "type": "cc",
+       "label": "Name: a text control",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Name",
+       "what": "text",
+       "at": "Your name:"
+      },
+      {
+       "type": "cc",
+       "label": "Thing: a text control",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Thing",
+       "what": "text",
+       "at": "What did you lose?"
+      },
+      {
+       "type": "cc",
+       "label": "Date: a date picker with the right format",
+       "fail": "Your form {got}. Click the control, then Properties.",
+       "title": "Date",
+       "what": "date",
+       "at": "When?",
+       "format": "d MMMM yyyy"
+      }
+     ],
+     "solution": [
+      "Click at the end of the line Your name. Click Plain Text, then Properties: Name.",
+      "Click at the end of the next line. Click Plain Text, then Properties: Thing.",
+      "Click at the end of the line When? Click Date Picker, then Properties: Date, format 5 June 2027."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Lost and Found",
+        "m": [
+         [
+          14,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Your name: ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "What did you lose? ￼",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Thing%22"
+         ]
+        ]
+       },
+       {
+        "t": "When? ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Date%22%20%22d%20MMMM%20yyyy%22"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lists-and-tick-boxes",
+   "title": "Lists and Tick Boxes",
+   "summary": "Let people choose an answer in place of typing it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Dinghy, dingy or dingi?",
+     "html": "<p>Ask forty people for the name of a course, and you get ten spellings. With a list, everybody chooses from the same words.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Drop-down list",
+       "say": "A control where people choose one answer from a list."
+      },
+      {
+       "word": "Check box",
+       "say": "A small box for yes or no. A click puts a mark in it."
+      },
+      {
+       "word": "Properties",
+       "say": "The settings of a control: its title, the items of a list, or the format of a date."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/list-and-tick-controls.svg",
+      "alt": "A drop-down list for one of several answers, and a tick box for yes or no",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Developer > Controls > Drop-Down List Content Control, then Properties",
+      "note": "In Word, click <strong>Add</strong> for each item and type its <strong>Display Name</strong>. A mark in a check box is an <strong>X</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A person can choose only one of four courses. Which control is best?",
+     "options": [
+      "A drop-down list",
+      "Four check boxes",
+      "A text control",
+      "A date picker"
+     ],
+     "answer": 0,
+     "explain": "With check boxes, people could tick two courses."
+    },
+    {
+     "type": "learn",
+     "title": "A list with three items",
+     "html": "<ol><li>Click at the end of the line <strong>Boat:</strong>. Click <strong>Drop-Down List</strong>.</li><li>Click <strong>Properties</strong>. Title: <strong>Boat</strong>. Items: <strong>Dinghy</strong>, <strong>Kayak</strong>, <strong>Windsurfer</strong>.</li><li>Click at the end of the next line. Click <strong>Check Box</strong>. Title: <strong>Swim</strong>.</li><li>Test it: choose a boat and tick the box.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Boat: ",
+       "I can swim. "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Drop-Down List",
+       "say": "One answer from a list"
+      },
+      {
+       "code": "Check Box",
+       "say": "Yes or no"
+      },
+      {
+       "code": "Item",
+       "say": "One line of the list"
+      }
+     ],
+     "remember": [
+      "Use a list when people choose one thing. Use check boxes for yes or no."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list has the items Dinghy and Kayak. Somebody wants a canoe. What can he do in this form?",
+     "options": [
+      "Only choose one of the two items",
+      "Type canoe in the list",
+      "Add an item",
+      "Tick both"
+     ],
+     "answer": 0,
+     "explain": "A drop-down list has only its items. For other answers, add an item Other and a text control."
+    },
+    {
+     "type": "fill",
+     "ask": "Which control?",
+     "code": [
+      "I am a member: [[Check Box]]",
+      "Size S, M, L or XL: Drop-Down [[List]]",
+      "The items are typed in [[Properties]]"
+     ],
+     "extra": [
+      "Picker",
+      "Header"
+     ],
+     "explain": "Yes or no is a check box."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: a list without a name",
+     "html": "<p>The list after <strong>Level:</strong> has two problems:</p><ol><li>It has no title. Call it <strong>Level</strong>.</li><li>The item <strong>Expert</strong> is missing. Add it as item 3.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Course Booking",
+        "m": [
+         [
+          14,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Level: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22%22%20%22Beginner%7CImprover%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "hint": "Click the control. Close its box, then click Properties. Or click Properties right after you click the control.",
+     "checks": [
+      {
+       "type": "cc",
+       "label": "The list has the title Level and three items",
+       "fail": "Your form {got}. Click the list, then Properties.",
+       "title": "Level",
+       "what": "drop",
+       "at": "Level:",
+       "items": [
+        "Beginner",
+        "Improver",
+        "Expert"
+       ]
+      },
+      {
+       "type": "cc",
+       "label": "The check box is still there",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Swim",
+       "what": "check",
+       "at": "I can swim."
+      }
+     ],
+     "solution": [
+      "Click the list, then Properties. Title: Level. Item 3: Expert. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Course Booking",
+        "m": [
+         [
+          14,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Level: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Level%22%20%22Beginner%7CImprover%7CExpert%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the booking form",
+     "html": "<ul><li>After <strong>Course:</strong> a drop-down list, title <strong>Course</strong>, with the items <strong>Dinghy Sailing</strong>, <strong>Windsurfing</strong>, <strong>Night Sailing</strong></li><li>After <strong>I can swim.</strong> a check box, title <strong>Swim</strong></li><li>After <strong>I need a life jacket.</strong> a check box, title <strong>Jacket</strong></li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Course Booking",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Course: ",
+       "I can swim. ",
+       "I need a life jacket. "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "hint": "Type the items in this order, one in each line of Properties.",
+     "checks": [
+      {
+       "type": "cc",
+       "label": "The list Course has three items",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Course",
+       "what": "drop",
+       "at": "Course:",
+       "items": [
+        "Dinghy Sailing",
+        "Windsurfing",
+        "Night Sailing"
+       ]
+      },
+      {
+       "type": "cc",
+       "label": "There is a check box for swimming",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Swim",
+       "what": "check",
+       "at": "I can swim."
+      },
+      {
+       "type": "cc",
+       "label": "There is a check box for the life jacket",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Jacket",
+       "what": "check",
+       "at": "I need a life jacket."
+      }
+     ],
+     "solution": [
+      "Click at the end of the line Course. Click Drop-Down List, then Properties: title Course and three items.",
+      "Click after I can swim. Click Check Box, then Properties: Swim.",
+      "Click after I need a life jacket. Click Check Box, then Properties: Jacket."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Course Booking",
+        "m": [
+         [
+          14,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Course: ￼",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Course%22%20%22Dinghy%20Sailing%7CWindsurfing%7CNight%20Sailing%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       },
+       {
+        "t": "I need a life jacket. ￼",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Jacket%22"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "protect-a-form",
+   "title": "Protect a Form",
+   "summary": "Lock the questions, so that people can change only the answers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Somebody deleted a question!",
+     "html": "<p>A form is still a normal document. People can delete a question by mistake, or on purpose. So protect it before you send it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Restrict Editing",
+       "say": "Locks a document, so that people can do only one kind of thing."
+      },
+      {
+       "word": "Filling in forms",
+       "say": "The kind of protection where only the answers can change."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/protect-a-form.svg",
+      "alt": "In a protected form only the answers can change. The questions are locked",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Developer > Protect > Restrict Editing (also Review > Protect)",
+      "note": "Tick <strong>Allow only this type of editing in the document</strong>, choose <strong>Filling in forms</strong> and click <strong>Yes, Start Enforcing Protection</strong>. The password is optional. If you forget it, Word cannot tell you."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind of editing do you allow in a form?",
+     "options": [
+      "Filling in forms",
+      "No changes (Read only)",
+      "Comments",
+      "Tracked changes"
+     ],
+     "answer": 0,
+     "explain": "With Read only, nobody can answer the questions."
+    },
+    {
+     "type": "learn",
+     "title": "Protect it and test it",
+     "html": "<ol><li>Delete a letter in a question. It works, and that is bad. Click <strong>Undo</strong>.</li><li>Click <strong>Restrict Editing</strong>. Choose <strong>Filling in forms</strong>.</li><li>Leave the password empty. Click <strong>Yes, Start Enforcing Protection</strong>.</li><li>Try to delete a letter again. Then click a control and answer it.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Boat: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Boat%22%20%22Dinghy%7CKayak%7CWindsurfer%22"
+         ]
+        ]
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Filling in forms",
+       "say": "Only the answers can change"
+      },
+      {
+       "code": "No changes (Read only)",
+       "say": "Nothing can change"
+      },
+      {
+       "code": "Stop Protection",
+       "say": "Unlock it, to correct the form"
+      }
+     ],
+     "remember": [
+      "Restrict Editing > Filling in forms > Yes, Start Enforcing Protection. Then test your form."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You protect a form without a password. Who can stop the protection?",
+     "options": [
+      "Everybody",
+      "Only you",
+      "Nobody",
+      "Only Microsoft"
+     ],
+     "answer": 0,
+     "explain": "Without a password, it stops mistakes, but not a person who wants to change the form."
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in order.",
+     "code": [
+      "1. Build and [[test]] the form.",
+      "2. Restrict Editing > [[Filling]] in forms",
+      "3. Yes, Start [[Enforcing]] Protection"
+     ],
+     "extra": [
+      "Printing",
+      "Merging"
+     ],
+     "explain": "Protect it last. While it is protected, you cannot change the questions."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: nobody can answer",
+     "html": "<p>The members say: “We cannot fill in this form.” Look at the kind of protection.</p><ol><li>Stop the protection. There is no password.</li><li>Protect the form again, so that people can fill it in. Leave the password empty.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Boat: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Boat%22%20%22Dinghy%7CKayak%7CWindsurfer%22"
+         ]
+        ]
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect"
+      ],
+      "jobs": {
+       "prot": {
+        "k": "read",
+        "pw": ""
+       }
+      }
+     },
+     "hint": "Click Stop Protection. Then the button is called Restrict Editing again.",
+     "checks": [
+      {
+       "type": "protection",
+       "label": "Only filling in forms is allowed",
+       "fail": "Your document {got}. Stop the protection, then choose Filling in forms.",
+       "is": "forms"
+      }
+     ],
+     "solution": [
+      "Click Stop Protection.",
+      "Click Restrict Editing. Choose Filling in forms. Click Yes, Start Enforcing Protection."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Boat: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Boat%22%20%22Dinghy%7CKayak%7CWindsurfer%22"
+         ]
+        ]
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "prot": {
+        "k": "forms",
+        "pw": ""
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: protect it, then fill it in",
+     "html": "<ol><li>Protect the form for <strong>Filling in forms</strong> with the password <strong>gull</strong>.</li><li>Then fill it in. Name: <strong>Ana Silva</strong>. Boat: <strong>Kayak</strong>. Day: <strong>5 June 2027</strong>. She can swim.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Boat: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Boat%22%20%22Dinghy%7CKayak%7CWindsurfer%22"
+         ]
+        ]
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect"
+      ]
+     },
+     "hint": "Click a control to answer it. A click on the check box ticks it.",
+     "checks": [
+      {
+       "type": "protection",
+       "label": "The form is protected with the password gull",
+       "fail": "Your document {got}. Use Restrict Editing.",
+       "is": "forms",
+       "password": "gull"
+      },
+      {
+       "type": "cc",
+       "label": "The name is Ana Silva",
+       "fail": "Your form {got}. Click the control and type the answer.",
+       "title": "Name",
+       "value": "Ana Silva"
+      },
+      {
+       "type": "cc",
+       "label": "The boat is a kayak",
+       "fail": "Your form {got}. Click the list and choose Kayak.",
+       "title": "Boat",
+       "value": "Kayak"
+      },
+      {
+       "type": "cc",
+       "label": "The day is 5 June 2027",
+       "fail": "Your form {got}. Click the date picker and choose the date.",
+       "title": "Day",
+       "value": "05/06/2027"
+      },
+      {
+       "type": "cc",
+       "label": "The check box is ticked",
+       "fail": "Your form {got}. Click the box.",
+       "title": "Swim",
+       "value": true
+      }
+     ],
+     "solution": [
+      "Click Restrict Editing. Choose Filling in forms. Type gull two times. Click Yes, Start Enforcing Protection.",
+      "Click each control: Ana Silva, Kayak, 5 June 2027. Click the check box."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat Hire",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;CC%20text%20%22Name%22;%3DAna%20Silva"
+         ]
+        ]
+       },
+       {
+        "t": "Boat: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.1;0.1;line;0,0,0,0;CC%20drop%20%22Boat%22%20%22Dinghy%7CKayak%7CWindsurfer%22;%3DKayak"
+         ]
+        ]
+       },
+       {
+        "t": "Day: ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22dd%2FMM%2Fyyyy%22;%3D05%2F06%2F2027"
+         ]
+        ]
+       },
+       {
+        "t": "I can swim. ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Swim%22;%3D1"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "prot": {
+        "k": "forms",
+        "pw": "gull"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Quiz and Project: Puffin Island Landing Permit",
+   "summary": "Six quick questions, then a form that is also a template.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which file type is a template?",
+     "options": [
+      ".dotx",
+      ".docx",
+      ".rtf",
+      ".pdf"
+     ],
+     "answer": 0,
+     "explain": "t for template."
+    },
+    {
+     "type": "quiz",
+     "ask": "When you change a template, all the old documents change too.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Only new documents get the change."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where are your own templates in Word?",
+     "options": [
+      "File > New > Personal",
+      "File > Print",
+      "Insert > Pictures",
+      "View > Macros"
+     ],
+     "answer": 0,
+     "explain": "On some computers, it is called Custom."
+    },
+    {
+     "type": "quiz",
+     "ask": "A date picker gives every date the same format.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The format is in Properties."
+    },
+    {
+     "type": "quiz",
+     "ask": "People can say yes to more than one thing. Which controls do you use?",
+     "options": [
+      "Check boxes",
+      "One drop-down list",
+      "A date picker",
+      "A header"
+     ],
+     "answer": 0,
+     "explain": "Each check box is a yes or no of its own."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Filling in forms protect?",
+     "options": [
+      "The questions and all other text",
+      "The answers",
+      "Only the title",
+      "The printer"
+     ],
+     "answer": 0,
+     "explain": "Only the answers can change."
+    },
+    {
+     "type": "code",
+     "title": "Project: the landing permit",
+     "html": "<p><strong>14 marks. Not in the exam.</strong> A bird club looks after an island with puffins. Visitors need a permit. Make the form.</p><ol><li><strong>Name:</strong> a text control, title <strong>Name</strong>. (2)</li><li><strong>Day of the visit:</strong> a date picker, title <strong>Day</strong>, with dates like <strong>5 June 2027</strong>. (2)</li><li><strong>Landing place:</strong> a drop-down list, title <strong>Place</strong>, with <strong>North Beach</strong>, <strong>Old Pier</strong> and <strong>Seal Bay</strong>. (3)</li><li>A check box after each of the last two lines, titles <strong>Path</strong> and <strong>Dog</strong>. (2)</li><li>Protect the form: only filling in forms, no password. (2)</li><li>Save it as a <strong>template</strong> with the name <strong>PUFFIN PERMIT</strong> in the right folder. (3)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Puffin Island Landing Permit",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Puffins build their nests from April to July. Only people with this permit can land on the island.",
+       "Name: ",
+       "Day of the visit: ",
+       "Landing place: ",
+       "I stay on the path. ",
+       "I bring no dog. "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "cc",
+       "dev",
+       "protect",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Permit"
+      }
+     },
+     "hint": "Protect it after you have tested all the controls. Save at the end.",
+     "checks": [
+      {
+       "type": "cc",
+       "label": "Name: a text control",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Name",
+       "what": "text",
+       "at": "Name:"
+      },
+      {
+       "type": "cc",
+       "label": "Day: a date picker with the right format",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Day",
+       "what": "date",
+       "at": "Day of the visit:",
+       "format": "d MMMM yyyy"
+      },
+      {
+       "type": "cc",
+       "label": "Place: a list with three items",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Place",
+       "what": "drop",
+       "at": "Landing place:",
+       "items": [
+        "North Beach",
+        "Old Pier",
+        "Seal Bay"
+       ]
+      },
+      {
+       "type": "cc",
+       "label": "Path: a check box",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Path",
+       "what": "check",
+       "at": "I stay on the path."
+      },
+      {
+       "type": "cc",
+       "label": "Dog: a check box",
+       "fail": "Your form {got}. Use the buttons of Controls, then Properties.",
+       "title": "Dog",
+       "what": "check",
+       "at": "I bring no dog."
+      },
+      {
+       "type": "protection",
+       "label": "The form is protected",
+       "fail": "Your document {got}. Use Restrict Editing.",
+       "is": "forms",
+       "password": ""
+      },
+      {
+       "type": "template",
+       "label": "The template PUFFIN PERMIT is saved",
+       "fail": "Your template {got}. Click Save As and choose Word Template.",
+       "name": "PUFFIN PERMIT",
+       "has": [
+        "Puffin Island Landing Permit"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as PUFFIN PERMIT.dotx in Custom Office Templates",
+       "fail": "Your file {got}. Click Save As, type PUFFIN PERMIT exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "PUFFIN PERMIT",
+       "file_type": "dotx",
+       "folder": "Custom Office Templates"
+      }
+     ],
+     "solution": [
+      "Click at the end of the line Name. Click Plain Text. Properties: Name.",
+      "Click at the end of the next line. Click Date Picker. Properties: Day, format 5 June 2027.",
+      "Click after Landing place. Click Drop-Down List. Properties: Place, with the items North Beach, Old Pier and Seal Bay.",
+      "Click after I stay on the path. Click Check Box. Properties: Path. Do the same for I bring no dog, with the title Dog.",
+      "Click Restrict Editing. Choose Filling in forms, no password. Click Yes, Start Enforcing Protection.",
+      "Click Save As. File name: PUFFIN PERMIT. Save as type: Word Template (*.dotx). Folder: Custom Office Templates. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Puffin Island Landing Permit",
+        "m": [
+         [
+          28,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Puffins build their nests from April to July. Only people with this permit can land on the island."
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Day of the visit: ￼",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22d%20MMMM%20yyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "Landing place: ￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Place%22%20%22North%20Beach%7COld%20Pier%7CSeal%20Bay%22"
+         ]
+        ]
+       },
+       {
+        "t": "I stay on the path. ￼",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Path%22"
+         ]
+        ]
+       },
+       {
+        "t": "I bring no dog. ￼",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Dog%22"
+         ]
+        ]
+       }
+      ],
+      "saved": {
+       "name": "PUFFIN PERMIT",
+       "folder": "Custom Office Templates",
+       "type": "dotx"
+      },
+      "jobs": {
+       "prot": {
+        "k": "forms",
+        "pw": ""
+       },
+       "tpls": {
+        "PUFFIN PERMIT": {
+         "paras": [
+          {
+           "t": "Puffin Island Landing Permit",
+           "m": [
+            [
+             28,
+             "s:28"
+            ]
+           ],
+           "f": "st:title ls:1 sa:4"
+          },
+          {
+           "t": "Puffins build their nests from April to July. Only people with this permit can land on the island."
+          },
+          {
+           "t": "Name: ￼",
+           "m": [
+            [
+             6,
+             ""
+            ],
+            [
+             1,
+             "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+            ]
+           ]
+          },
+          {
+           "t": "Day of the visit: ￼",
+           "m": [
+            [
+             18,
+             ""
+            ],
+            [
+             1,
+             "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Day%22%20%22d%20MMMM%20yyyy%22"
+            ]
+           ]
+          },
+          {
+           "t": "Landing place: ￼",
+           "m": [
+            [
+             15,
+             ""
+            ],
+            [
+             1,
+             "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Place%22%20%22North%20Beach%7COld%20Pier%7CSeal%20Bay%22"
+            ]
+           ]
+          },
+          {
+           "t": "I stay on the path. ￼",
+           "m": [
+            [
+             20,
+             ""
+            ],
+            [
+             1,
+             "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Path%22"
+            ]
+           ]
+          },
+          {
+           "t": "I bring no dog. ￼",
+           "m": [
+            [
+             16,
+             ""
+            ],
+            [
+             1,
+             "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Dog%22"
+            ]
+           ]
+          }
+         ],
+         "styles": null,
+         "folder": "Custom Office Templates"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You can write long documents, work in a team, and make templates and forms. Before you send out a form:</p><ol><li>Fill it in yourself, like a visitor.</li><li>Ask a friend to do it too.</li><li>Keep a copy without protection.</li></ol><p>Next: the last section, with two practice papers for the exam, a long document project and your certificate.</p>"
+    }
+   ]
+  }
+ ]
+}

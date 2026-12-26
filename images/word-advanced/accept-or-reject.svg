@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The change from 11 pm to 10 pm: accept gives 10 pm, reject gives 11 pm. Both take the marks away</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Accept or reject each change</text>
+  <rect x="170" y="62" width="300" height="66" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="190" y="104" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Close at</text>
+  <text x="284" y="104" font-size="23" text-anchor="start" fill="#166534" xml:space="preserve">11 pm</text>
+  <path d="M284 97.1L344.95 97.1" stroke="#166534" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <text x="362" y="104" font-size="23" text-anchor="start" fill="#7e22ce" font-weight="700" xml:space="preserve">10 pm</text>
+  <path d="M362 109L426.4 109" stroke="#7e22ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M230 136L170 186" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M410 136L470 186" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="110" y="160" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Accept both</text>
+  <text x="540" y="160" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Reject both</text>
+  <rect x="24" y="194" width="288" height="70" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="168" y="238" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Close at 10 pm</text>
+  <rect x="328" y="194" width="288" height="70" rx="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="472" y="238" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Close at 11 pm</text>
+  <rect x="24" y="286" width="288" height="172" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="318" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Accept</text>
+  <text x="42" y="346" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The added word stays.</text>
+  <text x="42" y="373" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The deleted word goes.</text>
+  <text x="42" y="400" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The marks are gone.</text>
+  <rect x="328" y="286" width="288" height="172" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="346" y="318" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Reject</text>
+  <text x="346" y="346" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The added word goes.</text>
+  <text x="346" y="373" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The deleted word is back.</text>
+  <text x="346" y="400" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The marks are gone.</text>
+</svg>

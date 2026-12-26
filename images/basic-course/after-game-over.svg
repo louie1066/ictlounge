@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The path after GAME OVER. Show the score, look for a new best score, show the best score, wait for fire, and go back to line 160 for a new game.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After GAME OVER</text>
+  <rect x="24" y="62" width="440" height="72" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="244" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show GAME OVER and the score</text>
+  <text x="244" y="121" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 1290 to 1340</text>
+  <path d="M244 136V151" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="154" width="440" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="244" y="186" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it a new best score? Save it</text>
+  <text x="244" y="213" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 1350 and 1355</text>
+  <path d="M244 228V243" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="246" width="440" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="244" y="278" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show the best score</text>
+  <text x="244" y="305" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">line 1370</text>
+  <path d="M244 320V335" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="338" width="440" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="244" y="370" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wait for fire</text>
+  <text x="244" y="397" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 1390 to 1398</text>
+  <rect x="492" y="62" width="128" height="348" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="556" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 160:</text>
+  <text x="556" y="238" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">a new</text>
+  <text x="556" y="268" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">game</text>
+  <path d="M466 374H488" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The pictures stay loaded, so the game starts at once.</text>
+</svg>

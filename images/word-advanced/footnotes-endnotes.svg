@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left, a footnote: the text is at the foot of the same page. On the right, an endnote: the text is at the end of the document</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Footnote or endnote?</text>
+  <rect x="24" y="60" width="284" height="300" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="92" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Footnote</text>
+  <rect x="80" y="106" width="170" height="214" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M96 126L234 126" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M96 142L234 142" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M96 158L234 158" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M96 174L178.8 174" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="186" y="180" font-size="17" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">1</text>
+  <path d="M96 270L150 270" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="96" y="292" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">1 The text</text>
+  <text x="166" y="346" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">same page</text>
+  <rect x="332" y="60" width="284" height="300" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="350" y="92" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Endnote</text>
+  <rect x="352" y="106" width="110" height="150" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M364 124L448 124" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M364 140L448 140" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M364 156L414.4 156" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="432" y="160" font-size="17" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">i</text>
+  <path d="M468 190L494 190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="500" y="106" width="104" height="150" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M512 124L590 124" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M512 140L590 140" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M512 156L558.8 156" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M512 206L550 206" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="512" y="228" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">i The text</text>
+  <text x="474" y="316" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">end of the</text>
+  <text x="474" y="342" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">document</text>
+  <rect x="24" y="376" width="592" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="408" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Word counts the notes</text>
+  <text x="42" y="436" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Footnotes: 1, 2, 3. Endnotes: i, ii, iii.</text>
+</svg>

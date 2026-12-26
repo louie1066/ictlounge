@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>If the space is outside the rule, an empty text leaves two spaces. If the space is inside the text, nothing is left over</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A text, or nothing at all</text>
+  <text x="320" y="76" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The empty text is ""</text>
+  <rect x="24" y="92" width="592" height="168" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="42" y="124" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The space is outside the rule</text>
+  <text x="44" y="158" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Hello Ana.</text>
+  <rect x="146" y="140" width="12" height="24" rx="2" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="162" y="138" width="54" height="28" rx="4" fill="#dbe3ee"/>
+  <text x="167" y="158" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">If...</text>
+  <rect x="220" y="140" width="12" height="24" rx="2" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="238" y="158" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">See you soon.</text>
+  <text x="44" y="204" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hello Ana.  See you soon.</text>
+  <text x="500" y="204" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">two spaces</text>
+  <rect x="24" y="276" width="592" height="180" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="308" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The space is inside the text</text>
+  <text x="44" y="342" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Hello Ana.</text>
+  <rect x="146" y="322" width="54" height="28" rx="4" fill="#dbe3ee"/>
+  <text x="151" y="342" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">If...</text>
+  <text x="206" y="342" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">See you soon.</text>
+  <text x="478" y="342" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">" Please pay." ""</text>
+  <text x="44" y="388" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hello Ben. Please pay. See you soon.</text>
+  <text x="44" y="426" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hello Ana. See you soon.</text>
+  <path d="M560 414l8 9l15 -19" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
