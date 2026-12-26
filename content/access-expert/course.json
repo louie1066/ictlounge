@@ -296,7 +296,22 @@
   {
    "number": 9,
    "title": "Keep Data Secure",
-   "summary": "Trust, passwords, folder rights, a locked design and a change log."
+   "summary": "Trust, passwords, folder rights, a locked design and a change log.",
+   "picture": {
+    "src": "access-expert/section-9-secure.svg",
+    "alt": "A lock on a database file, with a list of who changed what",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "access-expert/section-9-practice.accdb",
+    "code": "access-expert/section-9-code.txt",
+    "code_name": "VBA code",
+    "answer": "access-expert/section-9-model-answer.pdf",
+    "text": "It has the tables of the project. Use it for the password and the change log. Practise passwords only on this file, and write the password down."
+   }
   },
   {
    "number": 10,

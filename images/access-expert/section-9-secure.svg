@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A lock on a database file, with a list of who changed what</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <path d="M24 40H168L194 66V260H24z" fill="#ffffff" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M168 40V66H194" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="24" y="74" width="170" height="36" rx="0" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="109.0" y="99" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">boiler_be</text>
+  <text x="109.0" y="138" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Customers</text>
+  <text x="109.0" y="164" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Jobs</text>
+  <path d="M82 198V184a24 24 0 0 1 48 0V198" fill="none" stroke="#a4373a" stroke-width="9"/>
+  <rect x="66" y="198" width="80" height="62" rx="8" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <circle cx="106" cy="224" r="8" fill="#ffffff"/>
+  <rect x="103" y="226" width="6" height="18" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="214" y="60" width="76" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="223" y="91.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Who</text>
+  <rect x="290" y="60" width="86" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="91.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Old</text>
+  <rect x="376" y="60" width="90" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="91.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">New</text>
+  <rect x="214" y="108" width="76" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="223" y="139.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="290" y="108" width="86" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="139.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">85</text>
+  <rect x="376" y="108" width="90" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="139.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">95</text>
+  <rect x="214" y="156" width="76" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="223" y="187.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="290" y="156" width="86" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="187.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">No</text>
+  <rect x="376" y="156" width="90" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="187.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Yes</text>
+  <text x="340" y="246" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a change log</text>
+  <text x="240" y="312" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Who can open it? Who did what?</text>
+</svg>

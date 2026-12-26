@@ -16,9 +16,9 @@
 (function () {
   "use strict";
   var node = typeof window === "undefined", Lab = node ? require("./access-expert.js") : window.AccessLab, S = Lab.S, same = Lab.same, bad = Lab.bad, cmd = Lab.cmd, esc = Lab.esc, low = Lab.low;
-  var PATH = { "Ana's PC": "C:\\Database", "Ben's PC": "C:\\Database", "Office server": "\\\\OFFICE\\Database", "OneDrive": "OneDrive\\Database", "USB stick": "E:\\", "New server": "\\\\NEWOFFICE\\Database", "Downloads": "C:\\Users\\Ana\\Downloads", "Backup disk": "F:\\Backups", "Office PC": "C:\\Work" };
+  var PATH = { "Ana's PC": "C:\\Database", "Ben's PC": "C:\\Database", "Office server": "\\\\OFFICE\\Database", "OneDrive": "OneDrive\\Database", "USB stick": "E:\\", "New server": "\\\\NEWOFFICE\\Database", "Downloads": "C:\\Users\\Ana\\Downloads", "Backup disk": "F:\\Backups", "Office PC": "C:\\Work", "Reports folder": "\\\\OFFICE\\Reports" };
   function K(st) { return st.K; }
-  function on(p) { return (p === "Downloads" ? "in " : /server|disk|stick/i.test(p) ? "on the " : "on ") + p; }   // "on the Office server"
+  function on(p) { return (p === "Downloads" ? "in " : /server|disk|stick/i.test(p) ? "on the " : /folder/i.test(p) ? "in the " : "on ") + p; }   // "on the Office server"
   function path(p) { return PATH[p] || p; }
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h; }
   function nm(f) { return f.n + " (" + f.at + ")"; }
