@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A square and a circle overlap. Intersect: only the part where they overlap stays. Fragment: three pieces, and you can move or delete each one</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Merge Shapes: keep and split</text>
+  <path d="M40 70h70v70h-70Z" fill="#93c5fd"/><circle cx="110" cy="140" r="36" fill="#fcd34d"/><path d="M40 70h70v70h-70Z" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="110" cy="140" r="36" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="180" y="106" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">First shape: the square</text>
+  <text x="180" y="138" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Second shape: the circle</text>
+  <rect x="16" y="206" width="298" height="256" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="240" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Intersect</text>
+  <mask id="m3intersect112262"><circle cx="182" cy="332" r="36" fill="#fff"/></mask><g mask="url(#m3intersect112262)"><path d="M112 262h70v70h-70Z" fill="#1f6b4a"/></g>
+  <text x="165" y="408" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Only the part where they</text>
+  <text x="165" y="435" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">overlap stays</text>
+  <rect x="326" y="206" width="298" height="256" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="240" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fragment</text>
+  <mask id="m3subtract392256"><path d="M383 247h200v200h-200Z" fill="#fff"/><circle cx="462" cy="326" r="36" fill="#000"/></mask><g mask="url(#m3subtract392256)"><path d="M392 256h70v70h-70Z" fill="#1f6b4a"/></g>
+  <mask id="m3intersect404266"><circle cx="474" cy="336" r="36" fill="#fff"/></mask><g mask="url(#m3intersect404266)"><path d="M404 266h70v70h-70Z" fill="#1f6b4a"/></g>
+  <mask id="m3other418278"><path d="M409 269h200v200h-200Z" fill="#fff"/><path d="M418 278h70v70h-70Z" fill="#000"/></mask><g mask="url(#m3other418278)"><circle cx="488" cy="348" r="36" fill="#1f6b4a"/></g>
+  <text x="475" y="408" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Three pieces. You can move</text>
+  <text x="475" y="435" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">or delete each one</text>
+</svg>

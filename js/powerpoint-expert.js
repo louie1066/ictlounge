@@ -10,7 +10,10 @@
    2. Brand templates (Section 2). Presentation: "bt" and "bs" the colours of titles and shapes as #rrggbb (Text 2 and Accent 1), "pal": [["Bean", "#5b3216"]] what the Eyedropper can pick, "ef" Embed fonts, "pr": {layout: {"Title": words, "Text": words}} prompt text,
       "brd": {"fo": theme fonts, "f": [fonts], "logo": own object, "at": [x, y], "min": pt, "fills": [colours]} the rules for the Brand Check. Object: "lk" Lock, "lc" the version of a logo.
       Lines: "[Set presentation: Titles #5b3216; Shapes #1f6b4a]", "[Replace Fonts: Impact with Arial]", "[Insert Logo, slide 2: 28, 1]" (x and y), "[Prompt text, Photo Left: Title = What do we see?]", "[Set Rectangle 1, slide 2: Lock on]".
-      Checks: "pairs": "bt" and "bs": the smallest contrast; "fonts": "only": [fonts]; "prompt": "lay", "in": Title or Text, "has": [words]; "brand": nothing is wrong. */
+      Checks: "pairs": "bt" and "bs": the smallest contrast; "fonts": "only": [fonts]; "prompt": "lay", "in": Title or Text, "has": [words]; "brand": nothing is wrong.
+   3. Own graphics (Section 3). Objects "fz1" to "fz8" are freeforms (Freeform 1, ...): "mg" the tree of Merge Shapes or "pts" the points [x, y, smooth] from 0 to 1, "zf" the fill, "zp" a photo in it. "letters" (Big letters): "lw" words. "beanphoto", "canphoto", "cupphoto", "bottlephoto": photos, "rb" Remove Background. "ic_cup" ... icons: "gst" style, "iw" line weight, "ico" colour; "icl" (presentation) the icons to insert.
+      Lines: "[Merge, slide 1: Rectangle 1, Oval 2, Subtract]" (first shape, second shape), "[Edit Points, slide 1: Freeform 1, point 2 to 10, 4]" (also "add after 2 at 12, 3", "delete 3", "smooth 2"), "[Insert Icon, slide 1: Cup, 3, 8]", "[Look of Cup icon to all icons, slide 1]", "[Remove Background, slide 1: Cup photo; keep spoon; remove lamp]".
+      Checks: "merged", "corners", "iconset", "cutout", "altwords". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -290,6 +293,294 @@
   });
   DIDS.push(function (l) { var m = /^\[Prompt text, (.+): (Title|Text) = (.+)\]$/.exec(l); return m && function (slides, did, ad) { var pr = copy((did.ad || {}).pr || (ad || {}).pr || {}); pr[m[1]] = pr[m[1]] || {}; pr[m[1]][m[2]] = m[3]; return didAd(did, { pr: pr }); }; });
 
-  M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook };
+  /* ---------- 3. Draw your own graphics ---------- */
+  var INKS = { teal: "Dark Teal", deep: "Deep Teal", white: "White", yellow: "Yellow", orange: "Orange", red: "Red", blue: "Blue", green: "Green", purple: "Purple", grey: "Grey" }, FZ = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return "fz" + n; });
+  var OPS = { union: "Union", combine: "Combine", fragment: "Fragment", intersect: "Intersect", subtract: "Subtract" };
+  function hexOf(k) { return (ppt().PAINTS[k] || ["", "#156082"])[1]; }
+  function isFz(p) { return FZ.indexOf(p.pic) >= 0; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  set("object", "mg", "Merged", { free: true });
+  set("object", "pts", "Points", { free: true });
+  set("object", "zf", "Fill color", { fits: function (p) { return isFz(p) && !(p.ad && p.ad.zp) || p.pic === "letters"; }, v: INKS, d: "teal" });
+  set("object", "zp", "Picture in it", { free: true });
+  set("object", "lw", "Words", { fits: function (p) { return p.pic === "letters"; }, text: 12 });
+
+  /* Photos of the course: drawings in parts. [name, words, svg in a box of 120 x 80, is it the subject?, does Remove Background keep it at first?] */
+  var beans = [[12, 14, 20], [36, 10, -30], [62, 16, 40], [88, 10, 5], [110, 20, -40], [22, 36, -20], [48, 38, 30], [76, 36, -15], [102, 44, 35], [10, 60, 40], [34, 62, 0], [60, 60, -35], [88, 66, 20], [112, 70, 0]].map(function (b) { return '<g transform="translate(' + b[0] + " " + b[1] + ") rotate(" + b[2] + ')"><ellipse rx="13" ry="9" fill="#8a4b20" stroke="#3b1d0a"/><path d="M-12 0Q-4 -4 0 0T12 0" fill="none" stroke="#3b1d0a" stroke-width="2"/></g>'; }).join("");
+  var cans = [0, 1, 2, 3, 4, 5].map(function (i) { return [0, 1, 2].map(function (j) { var c = ["#dc2626", "#2563eb", "#16a34a", "#f59e0b"][(i + j * 2) % 4]; return '<g transform="translate(' + (i * 20 + 1) + " " + (j * 27) + ')"><rect width="18" height="25" rx="3" fill="' + c + '"/><rect y="9" width="18" height="6" fill="#ffffff" opacity="0.8"/><ellipse cx="9" cy="2.5" rx="8" ry="2.5" fill="#e2e8f0"/></g>'; }).join(""); }).join("");
+  var PHOTO = {
+    beanphoto: ["Bean photo", '<rect width="120" height="80" fill="#5b3216"/>' + beans], canphoto: ["Can photo", '<rect width="120" height="80" fill="#475569"/>' + cans],
+    cupphoto: ["Cup photo", [["wall", "the wall", '<rect width="120" height="56" fill="#cbd5e1"/><path d="M0 14H120M0 28H120M0 42H120M20 0V14M60 0V14M100 0V14M40 14V28M80 14V28M20 28V42M60 28V42M100 28V42M40 42V56M80 42V56" stroke="#94a3b8"/>', false, false], ["table", "the table", '<rect y="54" width="120" height="26" fill="#a16207"/>', false, false], ["lamp", "the lamp", '<path d="M96 0V12" stroke="#1f2937" stroke-width="2"/><path d="M86 26L91 11H101L106 26Z" fill="#facc15" stroke="#1f2937"/>', false, true],
+      ["spoon", "the spoon", '<path d="M84 64L106 58" stroke="#475569" stroke-width="3"/><ellipse cx="109" cy="57" rx="6" ry="4" fill="#e2e8f0" stroke="#475569"/>', true, false], ["cup", "the cup", '<ellipse cx="54" cy="68" rx="30" ry="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><path d="M76 34C94 32 92 54 72 54" fill="none" stroke="#b91c1c" stroke-width="5"/><path d="M32 28H77L70 64H39Z" fill="#b91c1c"/><ellipse cx="54.500" cy="28" rx="22.500" ry="4.500" fill="#5b3216" stroke="#b91c1c" stroke-width="2"/>', true, true]]],
+    bagphoto: ["Bag photo", [["wall", "the wall", '<rect width="120" height="62" fill="#bae6fd"/>', false, false], ["shelf", "the shelf", '<rect y="60" width="120" height="20" fill="#92400e"/>', false, false], ["plant", "the plant", '<path d="M14 40C4 24 10 16 18 36C20 14 32 14 24 38C36 24 40 32 28 44Z" fill="#15803d" stroke="#14532d"/><path d="M12 44H32L29 62H15Z" fill="#ea580c" stroke="#7c2d12"/>', false, true],
+      ["bag", "the bag", '<path d="M46 12H84L88 72H42Z" fill="#7c4a21" stroke="#3b1d0a" stroke-width="1.5"/><path d="M46 12H84V20H46Z" fill="#5b3216"/>', true, true], ["label", "the label", '<rect x="50" y="30" width="30" height="24" fill="#fff6e5" stroke="#3b1d0a"/><ellipse cx="65" cy="42" rx="8" ry="5.500" fill="#1f6b4a"/>', true, false]]],
+    bottlephoto: ["Bottle photo", [["wall", "the wall", '<rect width="120" height="60" fill="#fde68a"/>', false, false], ["shelf", "the shelf", '<rect y="58" width="120" height="22" fill="#78716c"/>', false, false], ["box", "the box", '<rect x="84" y="38" width="28" height="26" fill="#c2884b" stroke="#78350f"/><path d="M84 48H112" stroke="#78350f"/>', false, true],
+      ["cap", "the cap", '<rect x="46" y="4" width="14" height="7" rx="2" fill="#1d4ed8"/>', true, false], ["bottle", "the bottle", '<path d="M48 11H58V20C68 26 68 32 68 40V68Q68 72 64 72H42Q38 72 38 68V40C38 32 38 26 48 20Z" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><rect x="38" y="42" width="30" height="14" fill="#f0fdf4"/>', true, true]]]
+  };
+  function parts(k) { return Array.isArray(PHOTO[k][1]) ? PHOTO[k][1] : null; }
+  set("object", "rb", "Remove Background", { free: true });
+  function kept(k, rb) { return parts(k).filter(function (q) { return rb.k.indexOf(q[0]) >= 0 || q[4] && rb.r.indexOf(q[0]) < 0; }).map(function (q) { return q[0]; }); }
+  function photoArt(k, rb) { var l = parts(k), ok; if (!l) { return PHOTO[k][1]; } ok = rb && kept(k, rb); return l.filter(function (q) { return !ok || ok.indexOf(q[0]) >= 0; }).map(function (q) { return q[2]; }).join(""); }
+  Object.keys(PHOTO).forEach(function (k) { A.own(k, PHOTO[k][0], 12, 8, function (p) { return '<svg viewBox="0 0 120 80" preserveAspectRatio="none">' + photoArt(k, get(p.ad, "rb")) + "</svg>"; }); });
+
+  /* Merge Shapes. A result is a tree: a shape {s, x, y, w, h}, letters {s: "abc", t: words}, a photo {s: "photo"}, a freeform {s: "path", pts}, or {o: what was done, a, b}. All in cm from the corner of the new object ("w", "h" of the tree) */
+  var maskNo = 0;
+  function smooth(pts, w, h) {   // the outline of a freeform. pts: [x, y, is it smooth?] from 0 to 1
+    var n = pts.length, d = "M" + r2(pts[0][0] * w) + " " + r2(pts[0][1] * h), i, a, b, z, y;
+    function p(k) { return pts[(k + n) % n]; }
+    for (i = 0; i < n; i++) {
+      a = p(i); b = p(i + 1); z = p(i - 1); y = p(i + 2);
+      if (!a[2] && !b[2]) { d += "L" + r2(b[0] * w) + " " + r2(b[1] * h); continue; }
+      d += "C" + [a[2] ? a[0] + (b[0] - z[0]) / 5 : a[0], a[2] ? a[1] + (b[1] - z[1]) / 5 : a[1], b[2] ? b[0] - (y[0] - a[0]) / 5 : b[0], b[2] ? b[1] - (y[1] - a[1]) / 5 : b[1], b[0], b[1]].map(function (v, k) { return r2(v * (k % 2 ? h : w)); }).join(" ");
+    }
+    return d + "Z";
+  }
+  function lineOf(n) { return n.s === "path" ? smooth(n.pts, n.w, n.h) : n.s === "abc" || n.s === "photo" ? "M0 0H" + n.w + "V" + n.h + "H0Z" : ppt().outline(n.s, n.w, n.h, {}); }
+  var WIDE = { A: 0.722, B: 0.722, C: 0.722, D: 0.722, E: 0.667, F: 0.611, G: 0.778, H: 0.722, I: 0.278, J: 0.556, K: 0.722, L: 0.611, M: 0.833, N: 0.722, O: 0.778, P: 0.667, Q: 0.778, R: 0.722, S: 0.667, T: 0.611, U: 0.722, V: 0.667, W: 0.944, X: 0.667, Y: 0.667, Z: 0.611, " ": 0.278 };   // Arial Bold
+  function abc(w, h, t, col) {   // letters that fill the box
+    var fs = r2(h * 1.26), n = r2(String(t).split("").reduce(function (q, c) { return q + (WIDE[c] || 0.58); }, 0) * fs) || 1;
+    return '<g transform="scale(' + Math.round(w / n * 1e4) / 1e4 + ' 1)"><text x="0" y="' + r2(h * 0.94) + '" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="' + fs + '" textLength="' + n + '" lengthAdjust="spacingAndGlyphs" fill="' + col + '">' + esc(t) + "</text></g>";
+  }
+  function ink(n, col) {
+    var id, a = n.a, b = n.b;
+    if (n.o === "scale") { return '<g transform="translate(' + r2(n.x) + " " + r2(n.y) + ") scale(" + Math.round(n.fx * 1e4) / 1e4 + " " + Math.round(n.fy * 1e4) / 1e4 + ')">' + ink(a, col) + "</g>"; }
+    if (n.o === "union") { return ink(a, col) + ink(b, col); }
+    if (n.o === "combine") { return ink({ o: "subtract", a: a, b: b }, col) + ink({ o: "subtract", a: b, b: a }, col); }
+    if (n.o) { id = "ppxm" + (++maskNo); return '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="-50" y="-50" width="150" height="150">' + (n.o === "subtract" ? '<path d="M-50 -50H100V100H-50Z" fill="#ffffff"/>' + ink(b, "#000000") : ink(b, "#ffffff")) + '</mask><g mask="url(#' + id + ')">' + ink(a, col) + "</g>"; }
+    return '<g transform="translate(' + r2(n.x) + " " + r2(n.y) + ')">' + (n.s === "abc" ? abc(n.w, n.h, n.t, col) : '<path d="' + lineOf(n) + '" fill="' + col + '"/>') + "</g>";
+  }
+  function flat(d) {   // the outline as points, to find out what is inside
+    var out = [], x = 0, y = 0, re = /([MLHVACZ])([^MLHVACZ]*)/g, m, v, i, k, t;
+    while ((m = re.exec(d))) {
+      v = (m[2].match(/-?[\d.]+/g) || []).map(Number);
+      if (m[1] === "H") { x = v[0]; out.push([x, y]); } else if (m[1] === "V") { y = v[0]; out.push([x, y]); } else if (m[1] === "M" || m[1] === "L") { for (i = 0; i < v.length; i += 2) { x = v[i]; y = v[i + 1]; out.push([x, y]); } }
+      else if (m[1] === "C") { for (i = 0; i < v.length; i += 6) { for (k = 1; k <= 10; k++) { t = k / 10; out.push([0, 1].map(function (q) { var s = [x, y][q]; return Math.pow(1 - t, 3) * s + 3 * t * Math.pow(1 - t, 2) * v[i + q] + 3 * t * t * (1 - t) * v[i + 2 + q] + t * t * t * v[i + 4 + q]; })); } x = v[i + 4]; y = v[i + 5]; } }
+      else if (m[1] === "A") { arc(out, x, y, v); x = v[5]; y = v[6]; }
+    }
+    return out;
+  }
+  function arc(out, x1, y1, v) {
+    var rx = v[0] || 1e-6, ry = v[1] || 1e-6, x2 = v[5], y2 = v[6], dx = (x1 - x2) / 2 / rx, dy = (y1 - y2) / 2 / ry, q = dx * dx + dy * dy, g = (v[3] === v[4] ? -1 : 1) * Math.sqrt(Math.max(0, 1 - Math.min(1, q)) / (q || 1)), cx = g * dy + (x1 + x2) / 2 / rx, cy = -g * dx + (y1 + y2) / 2 / ry, a = Math.atan2(y1 / ry - cy, x1 / rx - cx), b = Math.atan2(y2 / ry - cy, x2 / rx - cx), k;
+    if (q > 1) { cx = (x1 + x2) / 2 / rx; cy = (y1 + y2) / 2 / ry; a = Math.atan2(y1 / ry - cy, x1 / rx - cx); b = a + (v[4] ? Math.PI : -Math.PI); }
+    if (v[4] && b <= a) { b += 2 * Math.PI; } if (!v[4] && b >= a) { b -= 2 * Math.PI; }
+    for (k = 1; k <= 24; k++) { out.push([rx * (cx + Math.cos(a + (b - a) * k / 24)), ry * (cy + Math.sin(a + (b - a) * k / 24))]); }
+  }
+  function inside(n, x, y) {
+    var a, b, l, i, j, on = false;
+    if (n.o === "scale") { return inside(n.a, (x - n.x) / n.fx, (y - n.y) / n.fy); }
+    if (n.o) { a = inside(n.a, x, y); b = inside(n.b, x, y); return n.o === "union" ? a || b : n.o === "intersect" ? a && b : n.o === "subtract" ? a && !b : a !== b; }
+    x -= n.x; y -= n.y;
+    if (x < 0 || y < 0 || x > n.w || y > n.h) { return false; }
+    l = n._l || flat(lineOf(n));
+    for (i = 0, j = l.length - 1; i < l.length; j = i++) { if (l[i][1] > y !== l[j][1] > y && x < (l[j][0] - l[i][0]) * (y - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) { on = !on; } }
+    return on;
+  }
+  function prep(n, on) { if (n.o) { prep(n.a, on); if (n.b) { prep(n.b, on); } } else if (on) { n._l = flat(lineOf(n)); } else { delete n._l; } return n; }
+  function near(v, l, d) { return l.reduce(function (b, x) { return Math.abs(x - v) < d && Math.abs(x - v) < Math.abs(b - v) || b === v && Math.abs(x - v) < d ? x : b; }, v); }
+  function bounds(n, w, h, xs, ys) { var N = 200, x0 = N, x1 = -1, y0 = N, y1 = -1, i, j, c = 0; prep(n, true); for (i = 0; i < N; i++) { for (j = 0; j < N; j++) { if (inside(n, (i + 0.5) * w / N, (j + 0.5) * h / N)) { c++; x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j); } } } prep(n, false); if (c < 20) { return null; } x0 = near(x0 * w / N, xs, w / N * 1.5); x1 = near((x1 + 1) * w / N, xs, w / N * 1.5); y0 = near(y0 * h / N, ys, h / N * 1.5); y1 = near((y1 + 1) * h / N, ys, h / N * 1.5); return { x: r2(x0), y: r2(y0), w: r2(x1 - x0), h: r2(y1 - y0) }; }
+  function nodeOf(p, ox, oy) {   // an object as a part of the tree
+    var a = p.ad || {}, x = r2(p.x - ox), y = r2(p.y - oy), t;
+    if (isFz(p) && a.mg) { t = a.mg; return { o: "scale", a: t.n, x: x, y: y, fx: p.w / t.w, fy: p.h / t.h }; }
+    if (isFz(p)) { return { s: "path", pts: a.pts, x: x, y: y, w: p.w, h: p.h }; }
+    if (p.pic === "letters") { return { s: "abc", t: a.lw || "", x: x, y: y, w: p.w, h: p.h }; }
+    return p.pic ? { s: "photo", x: x, y: y, w: p.w, h: p.h } : { s: p.shape, x: x, y: y, w: p.w, h: p.h };
+  }
+  function moved(n, dx, dy) { return !dx && !dy ? n : { o: "scale", a: n, x: -dx, y: -dy, fx: 1, fy: 1 }; }
+  function canMerge(p) { return p.shape ? !M.isLine(p) && p.shape !== "text" : isFz(p) || p.pic === "letters" || !!PHOTO[p.pic]; }
+  function putFz(s, box, ad) { var k = FZ.filter(function (f) { return !s.pics.some(function (p) { return p.pic === f; }); })[0], t, i; if (!k) { return s; } t = ppt().withPics(s, s.pics.concat([ppt().startSlide({ layout: "only", pics: [{ pic: k }] }, 0).pics[0]])); i = t.pics.length - 1; return ppt().withPics(t, t.pics.map(function (p, q) { return q === i ? ppt().picWith(p, Object.assign({ ad: ad }, box)) : p; })); }
+  function merge(s, i, j, op) {   // the first shape (i) gives its look
+    var p = s.pics[i], q = s.pics[j], ox = Math.min(p.x, q.x), oy = Math.min(p.y, q.y), w = r2(Math.max(p.x + p.w, q.x + q.w) - ox), h = r2(Math.max(p.y + p.h, q.y + q.h) - oy), a = nodeOf(p, ox, oy), b = nodeOf(q, ox, oy), f = p.shape ? p.fill || "white" : get(p.ad, "zf");
+    var pf = PHOTO[p.pic] ? { k: p.pic, x: p.x, y: p.y, w: p.w, h: p.h } : (p.ad || {}).zp ? Object.assign({}, p.ad.zp) : null, out = ppt().withPics(s, s.pics.filter(function (x, k) { return k !== i && k !== j; })), any = false;
+    (op === "fragment" ? [["subtract", a, b], ["intersect", a, b], ["subtract", b, a]] : [[op, a, b]]).forEach(function (x) {
+      var n = { o: x[0], a: x[1], b: x[2] }, z = bounds(n, w, h, [p.x, p.x + p.w, q.x, q.x + q.w].map(function (v) { return v - ox; }), [p.y, p.y + p.h, q.y, q.y + q.h].map(function (v) { return v - oy; })), ad;
+      if (!z) { return; }
+      any = true;
+      ad = { mg: { w: z.w, h: z.h, op: op, n: moved(n, z.x, z.y) }, zf: INKS[f] ? f : "teal" };
+      if (pf) { ad.zp = Object.assign({}, pf, { x: r2((pf.x - ox - z.x) / z.w), y: r2((pf.y - oy - z.y) / z.h), w: r2(pf.w / z.w), h: r2(pf.h / z.h) }); }
+      out = putFz(out, { x: r2(ox + z.x), y: r2(oy + z.y), w: z.w, h: z.h }, ad);
+    });
+    return any ? out : null;
+  }
+  FZ.forEach(function (k, i) {
+    A.own(k, "Freeform " + (i + 1), 6, 6, function (p) {
+      var a = p.ad || {}, t = a.mg, w = t ? t.w : p.w, h = t ? t.h : p.h, body = t ? ink(t.n, a.zp ? "#ffffff" : hexOf(get(a, "zf"))) : a.pts ? '<path d="' + smooth(a.pts, w, h) + '" fill="' + hexOf(get(a, "zf")) + '"/>' : "", id, f = a.zp;
+      if (f) { id = "ppxm" + (++maskNo); body = '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="-50" y="-50" width="150" height="150">' + body + '</mask><g mask="url(#' + id + ')"><g transform="translate(' + r2(f.x * w) + " " + r2(f.y * h) + ") scale(" + f.w * w / 120 + " " + f.h * h / 80 + ')">' + photoArt(f.k) + "</g></g>"; }
+      return '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' + body + "</svg>";
+    });
+  });
+  A.own("letters", "Big letters", 20, 7, function (p) { return '<svg viewBox="0 0 ' + p.w + " " + p.h + '" preserveAspectRatio="none">' + abc(p.w, p.h, get(p.ad, "lw") || "", hexOf(get(p.ad, "zf"))) + "</svg>"; });
+  pane("merge", "Merge Shapes", "Shape Format > Merge Shapes", {
+    on: "slide", hint: "The first shape gives its colour to the result. With Subtract, the second shape is cut out of the first.",
+    draw: function (a, body) {
+      var s = a.here(), cfg = a.kit.cfg, l = s.pics.map(function (p, i) { return [i, ppt().objName(p)]; }).filter(function (x) { return canMerge(s.pics[x[0]]); }), one, two, row;
+      function ok(v) { return l.some(function (x) { return x[0] === v; }); }
+      if (l.length < 2) { body.appendChild(a.elx("p", "ppa-hint", "You need two shapes on this slide.")); return; }
+      if (!ok(cfg._m1)) { cfg._m1 = (l.filter(function (x) { return s.pics[x[0]].pic === "letters"; })[0] || l[0])[0]; } if (!ok(cfg._m2) || cfg._m2 === cfg._m1) { cfg._m2 = l.filter(function (x) { return x[0] !== cfg._m1; })[0][0]; }
+      one = a.field(body, "First shape", a.select(l, cfg._m1)); two = a.field(body, "Second shape", a.select(l, cfg._m2));
+      one.setAttribute("data-set", "m1"); two.setAttribute("data-set", "m2");
+      one.onchange = function () { cfg._m1 = Number(one.value); }; two.onchange = function () { cfg._m2 = Number(two.value); };
+      row = a.row(body);
+      Object.keys(OPS).forEach(function (o) {
+        a.btn(row, OPS[o], function () {
+          var i = Number(one.value), j = Number(two.value), at = a.st().at, r = i !== j && merge(a.st().slides[at], i, j, o);
+          if (i === j) { a.say("Choose two different shapes.", true); return; }
+          if (!r) { a.say("Nothing is left. The shapes must overlap.", true); return; }
+          a.putSlides(a.st().slides.map(function (q, k) { return k === at ? r : q; }), OPS[o] + ": " + (o === "fragment" ? "the shapes are pieces now." : "the two shapes are one object now."));
+        }, "op" + o);
+      });
+    }
+  });
+  pane("freeform", "Shape Fill", "Shape Format", { on: "object", fits: function (p) { return isFz(p) && !(p.ad && p.ad.zp) || p.pic === "letters"; }, none: "There is no freeform on this slide yet.", keys: ["lw", "zf"] });
+  function named(s, n) { var i = s.pics.map(function (p) { return ppt().objName(p); }).indexOf(n); if (i < 0) { throw new Error("Something that is not on the slide: " + n); } return i; }
+  function here(n, f) { return function (slides) { return slides.map(function (s, i) { return i === n - 1 ? f(s) : s; }); }; }
+  function fzOf(s, c) { return s.pics.filter(function (p) { return isFz(p) && (!c.op || p.ad.mg && p.ad.mg.op === c.op); }); }
+  M.checks.merged = function (c, st) {   // "op", "n" how many such objects, "fill", "photo", "letters": the words in it, "with": it was used before
+    var s = st.slides[c.slide - 1], l = s ? fzOf(s, c) : [], who = "Slide " + c.slide + ": ", word;
+    if (l.length < (c.n || 1)) { return who + (l.length ? "there " + (l.length === 1 ? "is 1 shape" : "are " + l.length + " shapes") + " made with " + OPS[c.op] : "there is no shape made with " + OPS[c.op] + " yet"); }
+    if (c.fill && !l.some(function (p) { return get(p.ad, "zf") === c.fill && !p.ad.zp; })) { return who + "the new shape is " + INKS[get(l[0].ad, "zf")] + ". It should be " + INKS[c.fill]; }
+    if (c.photo && !l.some(function (p) { return p.ad.zp && p.ad.zp.k === c.photo; })) { return who + "the picture is not in the new shape. Choose the picture as the first one"; }
+    function words(n) { return n.s === "abc" ? n.t : (n.a ? words(n.a) : "") + (n.b ? words(n.b) : ""); }
+    word = c.letters && !l.some(function (p) { return low(words(p.ad.mg.n)) === low(c.letters); });
+    if (word) { return who + "the letters are not " + c.letters; }
+    function did(n, o) { return !!n && (n.o === o || did(n.a, o) || did(n.b, o)); }
+    return c["with"] && !l.some(function (p) { return did(p.ad.mg.n, c["with"]); }) ? who + "the shape was not made with " + OPS[c["with"]] : "";
+  };
+
+  M.checks.altwords = function (c, st, t) {   // the alt text of the object "of" has the words "has" and at least "min" words. "deco": true: it is marked as decorative
+    var s = st.slides[c.slide - 1], k = s ? t.find(s, c.of)[0] : undefined, p = k === undefined ? null : s.pics[k], miss;
+    if (!p) { return "The object is not on slide " + c.slide + " yet"; }
+    if (c.deco) { return p.deco ? "" : ppt().objName(p) + " is not marked as decorative yet"; }
+    if (!tidy(p.alt)) { return ppt().objName(p) + " has no alt text yet"; }
+    miss = (c.has || []).filter(function (w) { return !has(p.alt, w); })[0];
+    return miss ? "The alt text \u201c" + p.alt + "\u201d does not have " + miss : count(p.alt) < (c.min || 1) ? "The alt text \u201c" + p.alt + "\u201d is very short" : "";
+  };
+
+  /* Edit Points: the corners of a shape. A simple shape becomes a freeform when a point changes */
+  var CORNERS = { rect: [[0, 0], [1, 0], [1, 1], [0, 1]], tri: [[0.5, 0], [1, 1], [0, 1]], diamond: [[0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5]] };
+  function hasPoints(p) { return !!CORNERS[p.shape] || isFz(p) && !!(p.ad || {}).pts; }
+  function pointsOf(p) { return (p.shape ? CORNERS[p.shape] : p.ad.pts).map(function (q) { return [r2(p.x + q[0] * p.w), r2(p.y + q[1] * p.h), !!q[2]]; }); }   // in cm on the slide
+  function putPoints(s, i, pts) {
+    var p = s.pics[i], xs = pts.map(function (q) { return q[0]; }), ys = pts.map(function (q) { return q[1]; }), x = Math.min.apply(null, xs), y = Math.min.apply(null, ys), w = Math.max(0.2, Math.max.apply(null, xs) - x), h = Math.max(0.2, Math.max.apply(null, ys) - y);
+    var ad = Object.assign({}, p.ad, { pts: pts.map(function (q) { return [Math.round((q[0] - x) / w * 1e4) / 1e4, Math.round((q[1] - y) / h * 1e4) / 1e4].concat(q[2] ? [1] : []); }) }), box = { x: r2(x), y: r2(y), w: r2(w), h: r2(h) }, t, last;
+    if (!p.shape) { return ppt().withPics(s, s.pics.map(function (q, k) { return k === i ? ppt().picWith(q, Object.assign({ ad: ad }, box)) : q; })); }
+    ad.zf = INKS[p.fill] ? p.fill : "teal"; ["fk", "tr", "sh", "d3"].forEach(function (k) { delete ad[k]; });
+    t = putFz(ppt().withPics(s, s.pics.filter(function (q, k) { return k !== i; })), box, ad); last = t.pics[t.pics.length - 1];
+    return ppt().withPics(t, t.pics.slice(0, i).concat([last], t.pics.slice(i, -1)));
+  }
+  function change(pts, k, c) { return pts.map(function (q, i) { return i === k ? [c.x === undefined ? q[0] : c.x, c.y === undefined ? q[1] : c.y, c.s === undefined ? q[2] : c.s] : q; }); }
+  function between(pts, k) { var a = pts[k], b = pts[(k + 1) % pts.length]; return pts.slice(0, k + 1).concat([[r2((a[0] + b[0]) / 2), r2((a[1] + b[1]) / 2), false]], pts.slice(k + 1)); }
+  pane("points", "Edit Points", "Shape Format > Edit Shape > Edit Points", {
+    on: "object", fits: hasPoints, hint: "Drag a point in the picture. Or choose a point and type its place, in cm from the left and the top of the slide.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], cfg = a.kit.cfg, pts, k, view, svg, sel, x, y, row, drag = -1;
+      if (!p || !hasPoints(p)) { return; }
+      pts = pointsOf(p); k = cfg._pt1 = Math.min(cfg._pt1 || 0, pts.length - 1);
+      function put(next, words, at) { if (at !== undefined) { cfg._pt1 = at; } var n = a.st().at; a.putSlides(a.st().slides.map(function (s, q) { return q === n ? putPoints(s, i, next) : s; }), words); }
+      function clamp(v, m) { return Math.max(0, Math.min(m, Math.round(v * 2) / 2)); }
+      function pathOf(l) { return smooth(l.map(function (q) { return [q[0], q[1], q[2]]; }), 1, 1); }
+      view = a.elx("div", "ppa-wide ppx-view ppx-points");
+      view.innerHTML = '<svg viewBox="0 0 33.87 19.05" aria-hidden="true"><rect width="33.87" height="19.05" fill="#ffffff"/><path class="ppx-shape" d="' + pathOf(pts) + '" fill="' + hexOf(p.shape ? p.fill || "white" : get(p.ad, "zf")) + '" fill-opacity="0.5" stroke="#b91c1c" stroke-width="0.12"/>' + pts.map(function (q, n) { return '<circle data-i="' + n + '" cx="' + q[0] + '" cy="' + q[1] + '" r="0.6" fill="' + (n === k ? "#fde047" : "#111827") + '" stroke="#ffffff" stroke-width="0.12"/><text x="' + q[0] + '" y="' + (q[1] + 0.3) + '" text-anchor="middle" font-size="0.85" font-weight="700" fill="' + (n === k ? "#111827" : "#ffffff") + '" pointer-events="none">' + (n + 1) + "</text>"; }).join("") + "</svg>";
+      body.appendChild(view); svg = view.firstChild;
+      svg.onpointerdown = function (e) { var n = e.target.getAttribute("data-i"); if (n === null) { return; } e.preventDefault(); drag = Number(n); cfg._pt1 = drag; if (svg.setPointerCapture) { svg.setPointerCapture(e.pointerId); } };
+      svg.onpointermove = function (e) { if (drag < 0) { return; } var b = svg.getBoundingClientRect(), c = svg.querySelector('[data-i="' + drag + '"]'); pts = change(pts, drag, { x: clamp((e.clientX - b.left) / b.width * 33.87, 33.5), y: clamp((e.clientY - b.top) / b.height * 19.05, 19) }); c.setAttribute("cx", pts[drag][0]); c.setAttribute("cy", pts[drag][1]); svg.querySelector(".ppx-shape").setAttribute("d", pathOf(pts)); };
+      svg.onpointerup = svg.onpointercancel = function () { var n = drag; if (n < 0) { return; } drag = -1; put(pts, "Point " + (n + 1) + " is at " + pts[n][0] + " cm and " + pts[n][1] + " cm.", n); };
+      sel = a.field(body, "Point", a.select(pts.map(function (q, n) { return [n, "Point " + (n + 1)]; }), k)); sel.setAttribute("data-set", "ptn"); sel.onchange = function () { cfg._pt1 = Number(sel.value); a.again(); };
+      x = a.field(body, "From the left (cm)", a.input("number", pts[k][0], { min: 0, max: 33.8, step: 0.5 })); y = a.field(body, "From the top (cm)", a.input("number", pts[k][1], { min: 0, max: 19, step: 0.5 }));
+      x.setAttribute("data-set", "ptx"); y.setAttribute("data-set", "pty");
+      x.onchange = function () { put(change(pts, k, { x: Math.max(0, Math.min(33.87, Number(x.value) || 0)) }), "Point " + (k + 1) + " has moved."); }; y.onchange = function () { put(change(pts, k, { y: Math.max(0, Math.min(19.05, Number(y.value) || 0)) }), "Point " + (k + 1) + " has moved."); };
+      row = a.row(body);
+      a.btn(row, "Add Point", function () { if (pts.length > 11) { a.say("Twelve points are enough here.", true); return; } put(between(pts, k), "There is a new point after point " + (k + 1) + ".", k + 1); }, "ptadd");
+      a.btn(row, "Delete Point", function () { if (pts.length < 4) { a.say("A shape needs at least three points.", true); return; } put(pts.filter(function (q, n) { return n !== k; }), "Point " + (k + 1) + " is deleted.", 0); }, "ptdel");
+      a.btn(row, pts[k][2] ? "Corner Point" : "Smooth Point", function () { put(change(pts, k, { s: !pts[k][2] }), "Point " + (k + 1) + " is " + (pts[k][2] ? "a corner now." : "smooth now.")); }, "ptsm");
+    }
+  });
+  M.checks.corners = function (c, st) {   // "n" points, "at": [[x, y], ...] there is a point here (0.6 cm near), "smooth" how many smooth ones
+    var s = st.slides[c.slide - 1], best = "There is no shape with points on slide " + c.slide;
+    (s ? s.pics.filter(function (p) { return hasPoints(p); }) : []).some(function (p) {
+      var l = pointsOf(p), who = ppt().objName(p), n = l.filter(function (q) { return q[2]; }).length, miss = (c.at || []).filter(function (w) { return !l.some(function (q) { return Math.abs(q[0] - w[0]) < 0.61 && Math.abs(q[1] - w[1]) < 0.61; }); })[0];
+      best = c.n && l.length !== c.n ? who + " has " + l.length + " points. It should have " + c.n : miss ? who + " has no point at " + miss[0] + " cm from the left and " + miss[1] + " cm from the top yet" : c.smooth && n < c.smooth ? who + " has " + (n ? "only " + n : "no") + (n === 1 ? " smooth point" : " smooth points") + " yet" : "";
+      return !best;
+    });
+    return best;
+  };
+
+  /* Icons: they have a style, a line weight and a colour */
+  var ICONS = { cup: ["Cup", '<path class="f" d="M3 8H16V14C16 18 13 19 9.500 19S3 18 3 14Z"/><path d="M16 9.500H18.500C21.500 9.500 21.500 14.500 18.500 14.500H16"/><path d="M7 2V5M12 2V5"/>'], bean: ["Bean", '<ellipse class="f" cx="12" cy="12" rx="9" ry="7"/><path class="d" d="M3.500 13C8 9 10 13 12 12S17 9 20.500 11"/>'], van: ["Van", '<path class="f" d="M2 5H14V16H2ZM14 9H19L22 12V16H14Z"/><circle class="w" cx="7" cy="17.500" r="2.500"/><circle class="w" cx="17.500" cy="17.500" r="2.500"/>'], shop: ["Shop", '<path class="f" d="M4 10V21H20V10"/><path class="f" d="M2 10L4 3H20L22 10Z"/><path class="d" d="M10 21V14H14V21"/>'], clock: ["Clock", '<circle class="f" cx="12" cy="12" r="9.500"/><path class="d" d="M12 6V12L16 14"/>'],
+    leaf: ["Leaf", '<path class="f" d="M4 20C2 8 10 3 21 3C21 14 16 21 4 20Z"/><path class="d" d="M4 20L14 10"/>'], paper: ["Paper", '<path class="f" d="M5 2H15L19 6V22H5Z"/><path class="d" d="M8 10H16M8 14H16M8 18H13"/>'], can: ["Can", '<path class="f" d="M6 4V20C6 23 18 23 18 20V4"/><ellipse class="f" cx="12" cy="4" rx="6" ry="2"/><path class="d" d="M6 10H18"/>'], jar: ["Jar", '<path class="f" d="M7 6H17L19 10V22H5V10Z"/><path class="f" d="M7 2H17V6H7Z"/><path class="d" d="M8 13H16"/>'] };
+  var ISTY = { line: "Line", solid: "Solid" };
+  function isIcon(p) { return /^ic_/.test(p.pic || ""); }
+  set("deck", "icl", "Icons", { free: true });
+  set("object", "gst", "Style", { fits: isIcon, v: ISTY, d: "line" });
+  set("object", "iw", "Line weight", { fits: function (p) { return isIcon(p) && get(p.ad, "gst") === "line"; }, num: [1, 6, 1, " pt"], d: 2 });
+  set("object", "ico", "Icon color", { fits: isIcon, v: INKS, d: "teal" });
+  Object.keys(ICONS).forEach(function (k) {
+    A.own("ic_" + k, ICONS[k][0] + " icon", 4, 4, function (p) {
+      var c = hexOf(get(p.ad, "ico")), solid = get(p.ad, "gst") === "solid", w = solid ? 1.2 : get(p.ad, "iw") * 0.7;
+      return '<svg viewBox="-1 -1 26 26" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round">' + ICONS[k][1].replace(/ class="(f|d|w)"/g, function (x, t) { return solid ? t === "f" ? ' fill="' + c + '"' : t === "d" ? ' stroke="#ffffff"' : ' fill="' + c + '" stroke="#ffffff"' : t === "w" ? ' fill="#ffffff"' : ""; }) + "</svg>";
+    });
+  });
+  function putOwn(s, key, more) { var t = ppt().withPics(s, s.pics.concat([ppt().startSlide({ layout: "only", pics: [{ pic: key }] }, 0).pics[0]])), i = t.pics.length - 1; return ppt().withPics(t, t.pics.map(function (p, k) { return k === i ? ppt().picWith(p, more) : p; })); }
+  pane("icons", "Icons", "Insert > Icons, and Graphics Format", {
+    on: "object", fits: isIcon, none: "There is no icon on this slide yet.", keys: ["gst", "iw", "ico"], hint: "Insert an icon. Then give all the icons the same style, weight and colour.",
+    draw: function (a, body, i) {
+      var row = a.row(body), s = a.here(), p = s.pics[i];
+      (get(a.deck(), "icl") || []).forEach(function (k) { a.btn(row, "Insert " + ICONS[k][0], function () { var n = a.st().at, q = a.here().pics.filter(isIcon).length; a.putSlides(a.st().slides.map(function (z, j) { return j === n ? putOwn(z, "ic_" + k, { x: 3 + q % 5 * 5.5, y: 8 }) : z; }), "The icon " + ICONS[k][0] + " is on the slide."); }, "ic" + k); });
+      if (p && isIcon(p) && s.pics.filter(isIcon).length > 1) { a.btn(a.row(body), "Give This Look to All Icons", function () { var n = a.st().at; a.putSlides(a.st().slides.map(function (z, j) { return j === n ? sameIcons(z, i) : z; }), "All the icons have the look and the size of " + ppt().objName(p) + "."); }, "icall"); }
+    }
+  });
+  function sameIcons(s, i) { var p = s.pics[i], l = {}; ["gst", "iw", "ico"].forEach(function (k) { l[k] = (p.ad || {})[k] || null; }); return ppt().withPics(s, s.pics.map(function (q) { return isIcon(q) ? ppt().picWith(q, { w: p.w, h: p.h, ad: Object.assign({}, q.ad, l) }) : q; })); }
+  M.checks.iconset = function (c, st) {   // the icons "of" (keys of ICONS) are there, with one style, weight, colour and size. "want": {"gst", "iw", "ico", "w"}
+    var s = st.slides[c.slide - 1], l = s ? s.pics.filter(isIcon) : [], miss = c.of.filter(function (k) { return !l.some(function (p) { return p.pic === "ic_" + k; }); })[0], bad = "", w = c.want || {};
+    if (miss) { return "The icon " + ICONS[miss][0] + " is not on slide " + c.slide; }
+    l.some(function (p) {
+      var who = ppt().objName(p) + ": ";
+      [["gst", "the style", ISTY], ["ico", "the colour", INKS], ["iw", "the line weight", null]].some(function (x) { var v = get(p.ad, x[0]), t = w[x[0]] === undefined ? get(l[0].ad, x[0]) : w[x[0]]; if (x[0] === "iw" && get(p.ad, "gst") === "solid" || v === t) { return false; } bad = who + x[1] + " is " + (x[2] ? x[2][v] : v + " pt") + ", not " + (x[2] ? x[2][t] : t + " pt"); return true; });
+      if (!bad && (Math.abs(p.w - (w.w || l[0].w)) > 0.06 || Math.abs(p.h - (w.w || l[0].h)) > 0.06)) { bad = who + "it is " + p.w + " x " + p.h + " cm, not " + (w.w || l[0].w) + " x " + (w.w || l[0].h) + " cm"; }
+      return !!bad;
+    });
+    return bad;
+  };
+
+  /* Remove Background: purple parts go away. The first guess of the program is never quite right */
+  pane("removebg", "Remove Background", "Picture Format > Remove Background", {
+    on: "object", fits: function (p) { return !!PHOTO[p.pic] && !!parts(p.pic); }, none: "There is no photo on this slide.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], cfg = a.kit.cfg, k, rb, ok, view, row, tool = cfg._rt || "k";
+      if (!p || !PHOTO[p.pic]) { return; }
+      k = p.pic; rb = get(p.ad, "rb");
+      if (!rb) { a.btn(a.row(body), "Remove Background", function () { a.obj(i, { rb: { k: [], r: [] } }, "Purple is what goes away. Now mark the areas that are wrong."); }, "rbgo"); return; }
+      ok = kept(k, rb);
+      view = a.elx("div", "ppa-wide ppx-view ppx-cut"); view.innerHTML = '<svg viewBox="0 0 120 80" aria-hidden="true">' + parts(k).map(function (q) { return '<g data-p="' + q[0] + '"' + (ok.indexOf(q[0]) < 0 ? ' class="ppx-gone"' : "") + ">" + q[2] + "</g>"; }).join("") + "</svg>";
+      body.appendChild(a.elx("p", "ppa-hint", "Purple parts go away. Choose a tool, then click a part of the photo.")); body.appendChild(view);
+      row = a.row(body);
+      [["k", "Mark Areas to Keep"], ["r", "Mark Areas to Remove"]].forEach(function (x) { var b = a.btn(row, x[1], function () { cfg._rt = x[0]; a.again(); }, "rb" + x[0]); b.setAttribute("aria-pressed", String(tool === x[0])); if (tool === x[0]) { b.classList.add("ppx-on"); } });
+      function mark(q) { var other = tool === "k" ? "r" : "k", n = { k: rb.k.slice(), r: rb.r.slice() }; n[other] = n[other].filter(function (z) { return z !== q; }); if (n[tool].indexOf(q) < 0) { n[tool].push(q); } a.obj(i, { rb: n }, (tool === "k" ? "Keep: " : "Remove: ") + parts(k).filter(function (z) { return z[0] === q; })[0][1] + "."); }
+      view.onclick = function (e) { var g = e.target.closest("[data-p]"); if (g) { mark(g.getAttribute("data-p")); } };
+      row = a.row(body); parts(k).forEach(function (q) { a.btn(row, q[1].replace(/^the /, "").replace(/^./, function (z) { return z.toUpperCase(); }), function () { mark(q[0]); }, "rbp" + q[0]); });
+      row = a.row(body); a.btn(row, "Discard All Changes", function () { a.obj(i, { rb: null }, "The whole photo is back."); }, "rbno");
+      body.appendChild(a.elx("p", "ppa-hint", "The slide already shows the result. In PowerPoint, click Keep Changes at the end."));
+    }
+  });
+  M.checks.cutout = function (c, st) {
+    var s = st.slides[c.slide - 1], p = s && s.pics.filter(function (q) { return q.pic === c.photo; })[0], rb = p && get(p.ad, "rb"), ok, bad;
+    if (!p) { return "The photo is not on slide " + c.slide; }
+    if (!rb) { return "The background is still there"; }
+    ok = kept(c.photo, rb); bad = parts(c.photo).filter(function (q) { return ok.indexOf(q[0]) >= 0 !== q[3]; })[0];
+    return bad ? bad[1].charAt(0).toUpperCase() + bad[1].slice(1) + (bad[3] ? " is gone. Mark it as an area to keep" : " is still there. Mark it as an area to remove") : "";
+  };
+  STEPS.push(function (l) {
+    var m;
+    if ((m = /^\[Merge, slide (\d+): (.+), (.+), (Union|Combine|Fragment|Intersect|Subtract)\]$/.exec(l))) { return here(m[1], function (s) { var r = merge(s, named(s, m[2]), named(s, m[3]), m[4].toLowerCase()); if (!r) { throw new Error("Nothing is left: " + l); } return r; }); }
+    if ((m = /^\[Edit Points, slide (\d+): (.+), (?:point (\d+) to ([\d.]+), ([\d.]+)|add after (\d+) at ([\d.]+), ([\d.]+)|delete (\d+)|smooth (\d+))\]$/.exec(l))) {
+      return here(m[1], function (s) { var i = named(s, m[2]), p = pointsOf(s.pics[i]); return putPoints(s, i, m[3] ? change(p, m[3] - 1, { x: Number(m[4]), y: Number(m[5]) }) : m[6] ? change(between(p, m[6] - 1), Number(m[6]), { x: Number(m[7]), y: Number(m[8]) }) : m[9] ? p.filter(function (q, k) { return k !== m[9] - 1; }) : change(p, m[10] - 1, { s: true })); });
+    }
+    if ((m = /^\[Insert Icon, slide (\d+): (\w+), ([\d.]+), ([\d.]+)\]$/.exec(l))) { return here(m[1], function (s) { return putOwn(s, "ic_" + Object.keys(ICONS).filter(function (k) { return ICONS[k][0] === m[2]; })[0], { x: Number(m[3]), y: Number(m[4]) }); }); }
+    if ((m = /^\[Description of (.+), slide (\d+): (.+)\]$/.exec(l))) { return here(m[2], function (s) { var i = named(s, m[1]); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? ppt().picWith(p, { alt: m[3] }) : p; })); }); }   // after a merge
+    if ((m = /^\[Look of (.+) to all icons, slide (\d+)\]$/.exec(l))) { return here(m[2], function (s) { return sameIcons(s, named(s, m[1])); }); }
+    if ((m = /^\[Remove Background, slide (\d+): ([^;]+)((?:; (?:keep|remove) \w+)*)\]$/.exec(l))) { return here(m[1], function (s) { var i = named(s, m[2]), rb = { k: [], r: [] }; m[3].split("; ").slice(1).forEach(function (x) { rb[x.charAt(0)].push(x.split(" ")[1]); }); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? A.setObj(p, { rb: rb }) : p; })); }); }
+    return null;
+  });
+
+  M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook, flat: flat, lineOf: lineOf, photoArt: photoArt, ICONS: ICONS, PHOTO: PHOTO, putOwn: putOwn, named: named, here: here, INKS: INKS, hexOf: hexOf, r2: r2 };
   if (NODE) { module.exports = M; }
 }());
