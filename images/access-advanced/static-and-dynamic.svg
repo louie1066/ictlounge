@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Static: the criteria Fenwick is in the design, so the result is always Fenwick. Dynamic: the criteria is a question, and the user types Ottery or Fenwick</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="160" y="42" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Static</text>
+  <text x="480" y="42" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Dynamic</text>
+  <rect x="20" y="60" width="280" height="70" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="160" y="104" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"Fenwick"</text>
+  <rect x="340" y="60" width="280" height="70" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="480" y="104" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">[Enter the town]</text>
+  <path d="M160 136V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M480 136V178" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="186" width="240" height="100" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="480" y="220" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Enter the town</text>
+  <rect x="384" y="234" width="192" height="34" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="396" y="258" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ottery</text>
+  <path d="M480 292V318" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="300" width="280" height="66" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="160" y="341" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">always Fenwick</text>
+  <rect x="340" y="326" width="280" height="66" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="480" y="367" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">this time Ottery</text>
+  <text x="320" y="440" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same question or a new one each time</text>
+</svg>

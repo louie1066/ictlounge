@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two filters. Where chooses the records before they are added. A criterion under the Sum chooses the groups after they are added</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="60" y="16" width="320" height="74" rx="12" fill="#f1f3f5" stroke="#7b8794" stroke-width="3"/>
+  <text x="220" y="62" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">All bookings</text>
+  <text x="400" y="62" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">16 records</text>
+  <path d="M220 94V124" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="132" width="320" height="74" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="220" y="178" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where: Paid = Yes</text>
+  <text x="400" y="178" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">fewer records</text>
+  <path d="M220 210V240" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="248" width="320" height="74" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="220" y="294" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Group and add</text>
+  <text x="400" y="294" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">one line for each group</text>
+  <path d="M220 326V356" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="364" width="320" height="74" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="220" y="410" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Under Sum: &gt;3</text>
+  <text x="400" y="410" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">fewer groups</text>
+</svg>
