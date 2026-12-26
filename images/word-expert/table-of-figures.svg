@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of figures collects all the captions with one label, with their page numbers</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Word collects the captions</text>
+  <rect x="24" y="70" width="120" height="150" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <rect x="36" y="82" width="96" height="56" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+  <rect x="62.88" y="107.2" width="42.24" height="25.2" rx="0" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+  <path d="M55.2 108.32 L84.0 90.4 L112.80000000000001 108.32 Z" fill="#dc2626" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+  <text x="84" y="160" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Figure 1</text>
+  <rect x="110" y="100" width="120" height="150" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <rect x="122" y="112" width="96" height="56" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+  <rect x="148.88" y="137.2" width="42.24" height="25.2" rx="0" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+  <path d="M141.2 138.32 L170.0 120.4 L198.8 138.32 Z" fill="#dc2626" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+  <text x="170" y="190" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Figure 2</text>
+  <rect x="196" y="130" width="120" height="150" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <rect x="208" y="142" width="96" height="56" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+  <rect x="234.88" y="167.2" width="42.24" height="25.2" rx="0" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+  <path d="M227.2 168.32 L256.0 150.4 L284.8 168.32 Z" fill="#dc2626" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+  <text x="256" y="220" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Figure 3</text>
+  <path d="M330 190L368 190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="376" y="66" width="244" height="240" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="392" y="102" font-size="23" text-anchor="start" fill="#185abd" font-weight="700" xml:space="preserve">Figures</text>
+  <text x="392" y="142" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Figure 1 Door</text>
+  <text x="606" y="142" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M394 150L604 150" stroke="#475569" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <text x="392" y="186" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Figure 2 Roof</text>
+  <text x="606" y="186" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">5</text>
+  <path d="M394 194L604 194" stroke="#475569" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <text x="392" y="230" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Figure 3 Lift</text>
+  <text x="606" y="230" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">9</text>
+  <path d="M394 238L604 238" stroke="#475569" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <rect x="24" y="330" width="284" height="126" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="362" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">One list for one label</text>
+  <text x="42" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Figure: one list</text>
+  <text x="42" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Table: another list</text>
+  <rect x="332" y="330" width="284" height="126" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="350" y="362" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Not in the list?</text>
+  <text x="350" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">You typed the caption</text>
+  <text x="350" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">by hand.</text>
+</svg>

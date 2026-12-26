@@ -42,3 +42,8 @@
 /* Building blocks */
 .wd-bb-see { max-width: 34rem; padding: 0.4rem 0.6rem; border-left: 3px solid #185abd; background: #f1f5f9; color: #1f1f1f; }
 .has-wm .wd-app .wd-sheet::after { content: var(--wd-wm); position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(-35deg); font: 700 4rem Arial, sans-serif; color: rgba(100, 116, 139, 0.28); pointer-events: none; }
+
+/* Index entries: fields in the text that Word shows only with the paragraph marks */
+.wd-xe { display: none; }
+.has-xe .wd-xe { display: inline; font-size: 0.78em; color: #475569; background: #f1f5f9; border-bottom: 1px dotted #475569; font-weight: 400; font-style: normal; }
+.wd-p:has(> .wd-toc-dots) { display: flex; align-items: baseline; }

@@ -1,5 +1,6 @@
 """Makes the practice files and model answers of Word Expert in files/word-expert/. Run: python3 scripts/make_word_expert_practice.py 1
 Give the section numbers, so files of older sections are not written again. Needs python-docx, openpyxl and node. No file has a macro in it."""
+from pathlib import Path
 import json
 import sys
 
@@ -193,6 +194,115 @@ def section_6():
                 c.text = w
         doc.add_paragraph("The block x is Vet now. Closing 2020 is deleted.")
     X.build(page_of(f), "Letter to Mr Sato (model answer)", "section-6-model-answer.docx", blocks)
+
+
+def section_7():
+    d, f = step(7, "section-7-quiz-and-project")
+    drawn("tree", "boat")
+    X.build(page_of(d), "Cave survey", "cave-survey-text.docx")
+    X.build(page_of(f), "Cave survey (model answer)", "section-7-model-answer.docx", lambda doc, pairs: fields7(doc, pairs, f))
+
+
+def drawn(*names):
+    """Our drawings (images/word-pics) as PNG files for the Word documents. Needs rsvg-convert."""
+    import subprocess
+    out = Path(__file__).resolve().parent.parent
+    for n in names:
+        subprocess.run(["rsvg-convert", "-w", "600", "-o", str(out / "files" / "word-expert" / f"{n}.png"), str(out / "images" / "word-pics" / f"{n}.svg")], check=True)
+
+
+def field(before, code, text, vanish=False, first=True, last=True):
+    """A field with its result, as runs after the element "before". first and last: a field over some paragraphs starts and ends in different ones."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn as q
+
+    def run(tag=None, t=None, **kw):
+        r = OxmlElement("w:r")
+        if vanish:
+            pr = OxmlElement("w:rPr")
+            pr.append(OxmlElement("w:vanish"))
+            r.append(pr)
+        if tag:
+            e = OxmlElement(tag)
+            for k, v in kw.items():
+                e.set(q("w:" + k), v)
+            if t is not None:
+                e.text = t
+                e.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            r.append(e)
+        return r
+    out = []
+    if first:
+        out += [run("w:fldChar", fldCharType="begin"), run("w:instrText", code)] + ([] if vanish else [run("w:fldChar", fldCharType="separate")])
+    for i, bit in enumerate(text.split("\t") if text else []):
+        out += ([run("w:tab")] if i else []) + ([run("w:t", bit)] if bit else [])
+    if last:
+        out.append(run("w:fldChar", fldCharType="end"))
+    for e in out:
+        before.addnext(e)
+        before = e
+    return before
+
+
+def fields7(doc, pairs, f):
+    """Captions with SEQ, a table of figures with TOC \\c, index entries with XE and an index with INDEX."""
+    import re
+    from docx.oxml import OxmlElement
+    num = f["jobs"].get("num", {})
+    groups = {}
+    for n, (w, q) in enumerate(pairs):
+        o = words(q.get("f", ""))
+        t = w.text
+        if "cp" in o:
+            label = o["cp"].replace("_", " ")
+            m = re.match(re.escape(label) + r" ([\d.\-]+)(.*)$", t)
+            ppr = w._p.pPr
+            for r in list(w.runs):
+                r._r.getparent().remove(r._r)
+            w.add_run(label + " ")
+            at = w.runs[-1]._r
+            c = num.get(label)
+            if c and c["ch"]:
+                a, b = m[1].rsplit(c["sep"], 1)
+                at = field(at, " STYLEREF 1 \\s ", a)
+                r = OxmlElement("w:r")
+                x = OxmlElement("w:t")
+                x.text = c["sep"]
+                r.append(x)
+                at.addnext(r)
+                at = field(r, f" SEQ {label} \\* ARABIC \\s 1 ", b)
+            else:
+                at = field(at, f" SEQ {label} \\* ARABIC ", m[1])
+            r = OxmlElement("w:r")
+            x = OxmlElement("w:t")
+            x.text = m[2]
+            x.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            r.append(x)
+            at.addnext(r)
+            assert ppr is None or w._p.pPr is ppr
+        elif "{XE" in t:
+            runs = "".join(r.text for r in w.runs)
+            for r in list(w.runs):
+                r._r.getparent().remove(r._r)
+            for bit in re.split(r"(\{XE[^}]*\})", runs):
+                if bit.startswith("{XE"):
+                    if not w.runs:
+                        w.add_run("")
+                    field(list(w._p)[-1], " " + bit[1:-1] + " ", "", vanish=True)
+                elif bit:
+                    w.add_run(bit)
+        elif "tg" in o or "ix" in o:
+            groups.setdefault("tg:" + o["tg"] if "tg" in o else "ix", []).append(w)
+    for k, l in groups.items():
+        code = f' TOC \\h \\z \\c "{k[3:]}" ' if k != "ix" else f' INDEX \\c "{f["jobs"]["ix"]["cols"]}" '
+        for i, w in enumerate(l):
+            t = w.text
+            for r in list(w.runs):
+                r._r.getparent().remove(r._r)
+            w.add_run("")
+            field(w.runs[0]._r, code, t, first=i == 0, last=i == len(l) - 1)
+            if "\t" in t:
+                w.paragraph_format.tab_stops.add_tab_stop(doc.sections[0].page_width - doc.sections[0].left_margin - doc.sections[0].right_margin, 2, 1)
 
 
 def protect(doc, kind):

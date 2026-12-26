@@ -12,6 +12,7 @@
       "linenos", "suppress" (this paragraph has no line number, or no hyphens)
    5. One look for every document: "themes" (Themes, Colors, Fonts; with "from": {"company.docx": {"theme": {name, c, f, cset, fset}}} also Browse for Themes), "tlook" (theme colors and fonts for words), "ssets" (style sets), "attach" (Document Template, with "from": {"company.dotx": {"styles"}})
    6. Building blocks: "blocks" (Quick Parts, AutoText, F3, Building Blocks Organizer; "jobs": {"bb": [...]}, "bbfiles": more templates to save in), "galleries" (Header, Cover Page and Watermark galleries)
+   7. Captions and index: "captions" (Insert Caption with labels and Numbering, Update Fields), "tof" (Insert Table of Figures, Update Table), "index" (Mark Entry, Insert Index, Update Index; "showxe": false hides the entries at the start)
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -1063,5 +1064,181 @@
   };
   // The header ("on": "h") or footer ("f") of the pages
   MORE.checks.page_head = function (c, paras) { var t = W.setupOf(paras)[c.on || "h"][0].trim(); return t === c.is ? "" : t ? "has " + q2(t) + " in the " + (c.on === "f" ? "footer" : "header") : "has nothing in the " + (c.on === "f" ? "footer" : "header"); };
+  /* ---------- 7. Captions, figures and an index (Section 7) ----------
+     A caption is a paragraph with the style Caption and cp:Label. A line of a table of figures has tg:Label, a line of the index ix:1 or ix:2 (a subentry). A space in a label is written _.
+     An index entry is a field in the text: {XE "bats:brown"}, {XE "dog" \t "See pets"} or {XE "lift" \r "LiftPart"}, with the look xe (Word shows it only with the paragraph marks).
+     jobs: labels [own labels], num {Label: {ch: true, sep: "-"}}, ix {cols, right} */
+  PARAX.cp = PARAX.tg = /^[^\s:]+$/; PARAX.ix = /^[12]$/; LOOKF.push("xe");
+  var SEPS = { "-": "- (hyphen)", ".": ". (period)", ":": ": (colon)", "\u2013": "\u2013 (en dash)" };
+  function key7(l) { return l.replace(/ /g, "_"); }
+  function cpOf(p) { if (!p.t.trim()) { return ""; } var m = /(?:^| )cp:(\S+)/.exec(p.f || ""); return m ? m[1].replace(/_/g, " ") : ""; }
+  function paraWord(p, k) { var m = new RegExp("(?:^| )" + k + ":(\\S+)").exec(p.f || ""); return m ? m[1] : ""; }
+  function chapterAt(paras, i) { var no = MORE.headNos(paras), k; for (k = i; k >= 0; k--) { if (/(^| )st:h1( |$)/.test(paras[k].f || "")) { return { at: k, n: no[k] }; } } return { at: -1, n: "" }; }
+  function capNos(paras, num) {   // the number that every caption must have
+    var seen = {};
+    return paras.map(function (p, i) { var l = cpOf(p), s = num && num[l], c; if (!l) { return ""; } c = s && s.ch ? chapterAt(paras, i) : null; var k = l + (c ? "|" + c.at : ""); seen[k] = (seen[k] || 0) + 1; return (c ? (c.n || "0") + s.sep : "") + seen[k]; });
+  }
+  function capSplit(p) { var l = cpOf(p), m = new RegExp("^" + l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ([0-9][0-9.:\\-\\u2013]*[0-9]|[0-9])").exec(p.t); return m ? { l: l, no: m[1], rest: p.t.slice(m[0].length) } : null; }
+  function renumber(paras, num) {
+    var no = capNos(paras, num), out = K.copy(paras);
+    out.forEach(function (p, i) { var s = no[i] && capSplit(p), a, ls; if (!s || s.no === no[i]) { return; } a = s.l.length + 1; ls = W.unpack(p); setP(p, p.t.slice(0, a) + no[i] + s.rest, ls.slice(0, a).concat(no[i].split("").map(function () { return ls[a]; }), ls.slice(a + s.no.length))); });
+    return K.withStyles(out, paras.styles);
+  }
+  function addCap(paras, i, o, num) {   // a caption for the thing at paragraph i. o: {l, t, above}
+    var d = K.styleDef(paras, "caption"), out = K.copy(paras), t = out[i].c ? K.tableAt(paras, i) : null, at = t ? (o.above ? t.at : t.at + t.n) : o.above ? i : i + 1, words = o.t.trim();
+    out.splice(at, 0, K.para({ t: o.l + " 0" + (words ? (/^[.:,)]/.test(words) ? "" : " ") + words : ""), look: d.l, f: "st:caption " + d.f + (o.above ? " kn" : "") + " cp:" + key7(o.l) }));
+    return renumber(K.withStyles(out, paras.styles), num);
+  }
+  X.renumber = renumber; X.addCap = addCap;
+  function pageOf(paras) { var o = W.pagesOf(paras).of; return function (i) { return MORE.pageLabel ? MORE.pageLabel(paras, o[i]) : o[i] + 1; }; }
+  function groupAt(paras, k, v) { var at = -1, n = 0; paras.forEach(function (p, i) { if (paraWord(p, k) && (!v || paraWord(p, k) === v) && (at < 0 || i === at + n)) { if (at < 0) { at = i; } n++; } }); return at < 0 ? null : { at: at, n: n }; }
+  function tofRows(paras, l) { var pg = pageOf(paras), out = []; paras.forEach(function (p, i) { if (cpOf(p) === l) { out.push([p.t, pg(i)]); } }); return out; }
+  function putTof(paras, at, n, l) {   // the table of figures for one label, in place of n paragraphs
+    var out = K.copy(paras), rows = tofRows(paras, l), f = "sa:4 tg:" + key7(l), line = function (r) { return K.para({ t: r[0] + "\t" + r[1], f: f }); };
+    out.splice.apply(out, [at, n].concat(rows.length ? rows.map(line) : [K.para({ t: "No table of figures entries found.", f: f })]));
+    if (!out[at + Math.max(1, rows.length)]) { out.push(K.para("")); }
+    out = K.withStyles(out, paras.styles);
+    tofRows(out, l).forEach(function (r, k) { out[at + k].t = r[0] + "\t" + r[1]; });
+    return out;
+  }
+  function tofPages(paras, l) { var g = groupAt(paras, "tg", key7(l)), out = K.copy(paras), rows = tofRows(paras, l), k; for (k = 0; k < g.n; k++) { var q = out[g.at + k], t = q.t.split("\t")[0], r = rows.filter(function (x) { return x[0] === t; })[0]; if (r) { setP(q, t + "\t" + r[1], []); } } return K.withStyles(out, paras.styles); }
+  X.tofHere = function (paras, i, l) { var g = groupAt(paras, "tg", key7(l)); return g ? putTof(paras, g.at, g.n, l) : putTof(paras, paras[i].t.trim() ? i + 1 : i, paras[i].t.trim() ? 0 : 1, l); };
+  /* Index entries */
+  function xesOf(paras) {
+    var out = [], base = 0;
+    paras.forEach(function (p, i) { var re = /\{ *XE +["\u201c]([^"\u201d]*)["\u201d]((?: *\\[trbi](?: *["\u201c][^"\u201d]*["\u201d])?)*) *\}/gi, m; while ((m = re.exec(p.t))) { var s = m[1].split(":"), t = /\\t *["\u201c]([^"\u201d]*)/.exec(m[2]), r = /\\r *["\u201c]([^"\u201d]*)/.exec(m[2]); out.push({ i: i, a: base + m.index, b: base + m.index + m[0].length, main: s[0].trim(), sub: (s[1] || "").trim(), see: t ? t[1] : "", range: r ? r[1] : "" }); } base += p.t.length + 1; });
+    return out;
+  }
+  X.xesOf = xesOf;
+  function code7(e) { return '{XE "' + e.main + (e.sub ? ":" + e.sub : "") + '"' + (e.see ? ' \\t "' + e.see + '"' : e.range ? ' \\r "' + e.range + '"' : "") + "}"; }
+  function putXe(paras, pos, e) { var f = K.find(paras, pos), out = K.copy(paras), q = out[f.i], ls = W.unpack(q), t = code7(e), near = ls[Math.max(0, f.o - 1)] || ""; setP(q, q.t.slice(0, f.o) + t + q.t.slice(f.o), ls.slice(0, f.o).concat(t.split("").map(function () { return K.writeLook(Object.assign(K.readLook(near), { xe: true })); }), ls.slice(f.o))); return K.withStyles(out, paras.styles); }
+  function markAll(paras, words, e) {   // after the first place in every paragraph, with the same capital letters. {paras, n}
+    var spots = [], base = 0;
+    paras.forEach(function (p) { var t = p.t.replace(/\{ *XE[^}]*\}/g, function (x) { return new Array(x.length + 1).join("\u0001"); }), re = new RegExp("(^|[^\\p{L}\\p{N}])(" + words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}\\p{N}])", "u"), m = paraWord(p, "tg") || paraWord(p, "ix") ? null : re.exec(t); if (m) { spots.push(base + m.index + m[0].length); } base += p.t.length + 1; });
+    spots.reverse().forEach(function (s) { paras = putXe(paras, s, e); });
+    return { paras: paras, n: spots.length };
+  }
+  X.putXe = putXe; X.markAll = markAll;
+  X.markIn = function (paras, line, words, e) { var base = 0, pos = -1; paras.forEach(function (p) { var i = p.t.indexOf(words); if (pos < 0 && p.t.indexOf(line) === 0 && i >= 0) { pos = base + i + words.length; } base += p.t.length + 1; }); if (pos < 0) { throw new Error("no " + words + " in " + line); } return putXe(paras, pos, e); };
+  function indexRows(paras) {   // [[level, words, pages or See]]
+    var pg = pageOf(paras), of = {}, out = [], up = function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; };
+    xesOf(paras).forEach(function (e) {
+      var o = of[e.main] = of[e.main] || { p: [], see: [], sub: {} }, x = e.sub ? (o.sub[e.sub] = o.sub[e.sub] || { p: [], see: [] }) : o, from = pg(e.i), to = from, base = 0, is = [];
+      if (e.see) { x.see.push(e.see); return; }
+      if (e.range) { paras.forEach(function (p, i) { if (W.unpack(p).some(function (l) { return K.readLook(l).bm === e.range; })) { is.push(i); } base++; }); if (is.length) { from = pg(is[0]); to = pg(is[is.length - 1]); } }
+      x.p.push([from, from === to ? String(from) : from + "\u2013" + to]);
+    });
+    function say(x) { var s = []; x.p.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (y) { if (s.indexOf(y[1]) < 0) { s.push(y[1]); } }); return s.concat(x.see).join(", "); }
+    Object.keys(of).sort(up).forEach(function (k) { out.push([1, k, say(of[k])]); Object.keys(of[k].sub).sort(up).forEach(function (s) { out.push([2, s, say(of[k].sub[s])]); }); });
+    return out;
+  }
+  X.indexRows = indexRows;
+  function putIndex(paras, at, n, set) {
+    var make = function (rows) { return rows.length ? rows.map(function (r) { return K.para({ t: r[1] + (r[2] ? (set.right ? "\t" : ", ") + r[2] : ""), f: "sa:0 ix:" + r[0] + (r[0] === 2 ? " in:0.5" : "") }); }) : [K.para({ t: "No index entries found.", f: "sa:0 ix:1" })]; }, out = K.copy(paras), rows = make(indexRows(paras));
+    out.splice.apply(out, [at, n].concat(rows)); if (!out[at + rows.length]) { out.push(K.para("")); }
+    out = K.withStyles(out, paras.styles); make(indexRows(out)).forEach(function (r, k) { out[at + k] = r; });
+    return K.withStyles(out, paras.styles);
+  }
+  X.indexHere = function (paras, i, set) { var g = groupAt(paras, "ix"); return g ? putIndex(paras, g.at, g.n, set) : putIndex(paras, paras[i].t.trim() ? i + 1 : i, paras[i].t.trim() ? 0 : 1, set); };
+  var dot0 = MORE.dotted;
+  MORE.dotted = function (p) { return /(^| )(tg|ix):/.test(p.f || "") || !!dot0 && dot0(p); };
+  X.capList = function (paras, l) { return paras.filter(function (p) { return cpOf(p) === l; }).map(function (p) { return p.t; }); };
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, r, shown = false;
+    function labels() { return ["Equation", "Figure", "Table"].concat(jobs().labels || []); }
+    function here() { p.sel(); return K.find(env.paras, env.sel.a).i; }
+    function refs() { return r = r || p.row("References"); }
+    if (has("captions")) {
+      p.button(refs(), "cap7", "Insert Caption", function () {
+        var i = here(), last = jobs().lastcap || "Figure", b = p.box("Caption"), see = b.add(el("p", "wd-bb-see")), show = function () { var l = b.get.l.value, q = addCap(env.paras, i, { l: l, t: b.get.t.value, above: b.get.pos.value === "above" }, jobs().num), old = X.capList(env.paras, l), now = X.capList(q, l); see.textContent = now.filter(function (t, k) { return t !== old[k]; })[0] || now[now.length - 1]; };
+        b.pick("l", "Label", labels(), last); b.text("t", "Caption (after the label and number)", ""); b.pick("pos", "Position", [["below", "Below selected item"], ["above", "Above selected item"]], last === "Table" ? "above" : "below");
+        ["l", "t", "pos"].forEach(function (k) { b.get[k].addEventListener("input", show); b.get[k].addEventListener("change", show); }); show();
+        b.btn("OK", true, function () { var l = b.get.l.value, o = { l: l, t: b.get.t.value, above: b.get.pos.value === "above" }; b.close(); jobs().lastcap = l; p.keep(addCap(env.paras, i, o, jobs().num), "The caption is " + (o.above ? "above" : "below") + " the item, and all captions with this label have the right number."); });
+        b.btn("New Label...", false, function () { b.close(); p.form("New Label", [{ k: "n", label: "Label", type: "text", v: "" }], function (v) { jobs().labels = (jobs().labels || []).concat([v.n.trim()]); jobs().lastcap = v.n.trim(); p.did("The label " + v.n.trim() + " is in the list. Click Insert Caption again."); }, { check: function (v) { return !v.n.trim() ? "Type the label." : /[:|]/.test(v.n) ? "Use letters and spaces only." : labels().indexOf(v.n.trim()) >= 0 ? "This label is in the list already." : ""; } }); });
+        b.btn("Numbering...", false, function () {
+          var l = b.get.l.value, s = jobs().num && jobs().num[l] || { ch: false, sep: "-" }; b.close();
+          p.form("Caption Numbering: " + l, [{ k: "ch", label: "Include chapter number", type: "tick", v: s.ch }, { k: "h", label: "Chapter starts with style", type: "pick", v: "h1", opts: [["h1", "Heading 1"]] }, { k: "sep", label: "Use separator", type: "pick", v: s.sep, opts: Object.keys(SEPS).map(function (k) { return [k, SEPS[k]]; }) }], function (v) {
+            var n = Object.assign({}, jobs().num), any = MORE.headNos(env.paras).some(Boolean);
+            n[l] = { ch: v.ch, sep: v.sep }; jobs().num = n; p.keep(renumber(env.paras, n));
+            p.did(v.ch && !any ? "There are no numbered headings yet, so the chapter number is 0. Number the headings with Multilevel List, and then update the fields." : "The captions with the label " + l + " have the new numbers.", v.ch && !any);
+          });
+        });
+        b.btn("Cancel", false, b.close);
+        b.get.t.focus({ preventScroll: true });
+      });
+      p.button(refs(), "upd7", "Update Fields (F9)", function () { p.keep(renumber(env.paras, jobs().num), "Word counted the captions again. (In Word: Ctrl + A, then F9.)"); });
+    }
+    if (has("tof")) {
+      p.button(refs(), "tof", "Insert Table of Figures", function () {
+        var i = here();
+        p.form("Table of Figures", [{ k: "num", label: "Show page numbers", type: "tick", v: true, disabled: true }, { k: "lead", label: "Tab leader", type: "pick", v: "d", opts: [["d", "......."]], disabled: true }, { k: "l", label: "Caption label", type: "pick", v: "Figure", opts: labels().map(function (x) { return [x, x]; }) }], function (v) { p.keep(X.tofHere(env.paras, i, v.l), "The list shows every caption with the label " + v.l + "."); });
+      });
+      p.menu(refs(), "utof", "Update Table", function () {
+        var l = {}; env.paras.forEach(function (q) { var x = paraWord(q, "tg"); if (x) { l[x.replace(/_/g, " ")] = 1; } });
+        var ks = Object.keys(l); if (!ks.length) { return [{ label: "(There is no table of figures yet)", go: function () { env.say("Insert a table of figures first.", true); } }]; }
+        return [{ label: "Update page numbers only", go: function () { var q = env.paras; ks.forEach(function (x) { q = tofPages(q, x); }); p.keep(q, "Only the page numbers are new."); } }, { label: "Update entire table", go: function () { var q = env.paras; ks.forEach(function (x) { q = X.tofHere(q, 0, x); }); p.keep(q, "The list is made again: new words and new page numbers."); } }];
+      });
+    }
+    if (has("index")) {
+      p.button(refs(), "xe", "Mark Entry", function () {
+        p.sel();
+        var s = { a: env.sel.a, b: env.sel.b }, f = K.find(env.paras, s.a), z = K.find(env.paras, s.b), words = f.i === z.i ? env.paras[f.i].t.slice(f.o, z.o).trim() : "", bms = [], b = p.box("Mark Index Entry"), go = function (all) {
+          var e = { main: b.get.m.value.trim(), sub: b.get.s.value.trim(), see: b.get.o.value === "see" ? b.get.see.value.trim() : "", range: b.get.o.value === "range" ? b.get.bm.value : "" }, x;
+          if (!e.main) { b.msg("Type the main entry."); return; }
+          if (/["{}]/.test(e.main + e.sub + e.see)) { b.msg("Please do not use quotation marks or { } in an entry."); return; }
+          if (b.get.o.value === "range" && !e.range) { b.msg("Choose a bookmark for the page range."); return; }
+          if (all && !words) { b.msg("Select the word on the page before you open this box. Then Mark All can look for it."); return; }
+          x = all ? markAll(env.paras, words, e) : { paras: putXe(env.paras, s.b, e), n: 1 };
+          b.close(); p.keep(x.paras, all ? "Word marked " + many(x.n, "paragraph") + " with " + q2(words) + "." : "The entry is marked."); pilcrow(true);
+        };
+        env.paras.forEach(function (q) { W.unpack(q).forEach(function (l) { var v = K.readLook(l).bm; if (v && bms.indexOf(v) < 0) { bms.push(v); } }); });
+        b.text("m", "Main entry", words); b.text("s", "Subentry", ""); b.pick("o", "Options", [["page", "Current page"], ["see", "Cross-reference"], ["range", "Page range"]], "page"); b.text("see", "Cross-reference", "See "); b.pick("bm", "Bookmark", [""].concat(bms), "");
+        function opts() { b.get.see.parentNode.hidden = b.get.o.value !== "see"; b.get.bm.parentNode.hidden = b.get.o.value !== "range"; }
+        b.get.o.addEventListener("change", opts); opts();
+        b.btn("Mark", true, function () { go(false); }); b.btn("Mark All", false, function () { go(true); }); b.btn("Close", false, b.close);
+      });
+      p.button(refs(), "index", "Insert Index", function () {
+        var i = here(), x = jobs().ix || { cols: 2, right: false };
+        p.form("Index", [{ k: "right", label: "Right align page numbers", type: "tick", v: x.right }, { k: "cols", label: "Columns", type: "num", v: x.cols, min: 1, max: 4, step: 1 }], function (v) { jobs().ix = { cols: Math.round(v.cols), right: v.right }; p.keep(X.indexHere(env.paras, i, jobs().ix), "The index is on the page. Our page shows it in one column."); });
+      });
+      p.button(refs(), "uix", "Update Index", function () { if (!groupAt(env.paras, "ix")) { env.say("Insert an index first.", true); return; } p.keep(X.indexHere(env.paras, 0, jobs().ix || {}), "The index is made again from the entries in the text."); });
+    }
+    function pilcrow(on) { if (env.page) { shown = on; env.page.classList.toggle("has-xe", on); } if (p.B.pil && p.B.pil.setAttribute) { p.B.pil.setAttribute("aria-pressed", String(on)); } }
+    if (has("index")) { p.button(p.row("Paragraph"), "pil", "Show/Hide \u00b6 entries", function () { pilcrow(!shown); env.say(shown ? "You see the index entries in the text." : "The index entries are hidden. They are still there."); }); pilcrow(env.cfg.showxe !== false); }
+    return function () { if (has("index") && env.page) { env.page.classList.toggle("has-xe", shown); } };
+  });
+  // The captions with one label: "is": their full texts, in order
+  MORE.checks.captions = function (c, paras) { var got = X.capList(paras, c.cap), k; if (!got.length) { return "has no caption with the label " + c.cap; } for (k = 0; k < Math.max(got.length, c.is.length); k++) { if (got[k] !== c.is[k]) { return got[k] === undefined ? "has no caption " + q2(c.is[k]) : c.is[k] === undefined ? "has a caption too many: " + q2(got[k]) : "says " + q2(got[k]) + " in caption " + (k + 1) + " with the label " + c.cap; } } return ""; };
+  // Where the captions stand: "above" or "below" a table or picture
+  MORE.checks.cap_place = function (c, paras) { var bad = ""; paras.forEach(function (p, i) { if (bad || cpOf(p) !== c.cap) { return; } var q = paras[i + (c.is === "above" ? 1 : -1)]; if (!q || !(q.c || q.t.indexOf("\ufffc") >= 0)) { bad = "has the caption " + q2(p.t) + " in another place"; } }); return bad; };
+  // The table of figures for a label is there and up to date
+  MORE.checks.tof_ok = function (c, paras) {
+    var g = groupAt(paras, "tg", key7(c.cap)), rows, got, bad;
+    if (!g) { return "has no list for the label " + c.cap; }
+    rows = tofRows(paras, c.cap); got = paras.slice(g.at, g.at + g.n).map(function (p) { return p.t.split("\t"); });
+    bad = got.filter(function (x) { return !rows.some(function (y) { return y[0] === x[0]; }); })[0]; if (bad) { return "still says " + q2(bad[0]) + " in the list"; }
+    bad = rows.filter(function (y) { return !got.some(function (x) { return y[0] === x[0]; }); })[0]; if (bad) { return "has a list without " + q2(bad[0]); }
+    bad = got.filter(function (x, k) { return x[0] !== rows[k][0] || x[1] !== String(rows[k][1]); })[0]; return bad ? "has the wrong page or place for " + q2(bad[0]) + " in the list" : "";
+  };
+  // Index entries: "has": [{main, sub, see, range, n: how many}], "lacks": [main or main:sub]
+  MORE.checks.entries = function (c, paras) {
+    var l = xesOf(paras), bad = "", nm = function (e) { return q2(e.main + (e.sub ? ":" + e.sub : "") + (e.see ? " (" + e.see + ")" : "") + (e.range ? " with the page range " + e.range : "")); };
+    (c.has || []).some(function (h) { var n = l.filter(function (e) { return e.main === h.main && e.sub === (h.sub || "") && e.see === (h.see || "") && e.range === (h.range || ""); }).length; if (!n) { bad = "has no entry " + nm(h); } else if (h.n && n !== h.n) { bad = "has the entry " + nm(h) + " " + many(n, "time"); } return !!bad; });
+    (c.lacks || []).some(function (w) { if (!bad && l.some(function (e) { return e.main + (e.sub ? ":" + e.sub : "") === w; })) { bad = "still has the entry " + q2(w); } return !!bad; });
+    return bad;
+  };
+  // The index is there and up to date. "cols", "right": its settings
+  MORE.checks.index_ok = function (c, paras, ex) {
+    var g = groupAt(paras, "ix"), set = ex.jobs && ex.jobs.ix || {}, now, k, a, b;
+    if (!g) { return "has no index"; }
+    if ("cols" in c && set.cols !== c.cols) { return "has an index with " + many(set.cols, "column"); }
+    if ("right" in c && !!set.right !== c.right) { return "has an index " + (set.right ? "with" : "without") + " right-aligned page numbers"; }
+    now = X.indexHere(paras, 0, set); k = groupAt(now, "ix"); a = paras.slice(g.at, g.at + g.n).map(function (p) { return p.t; }); b = now.slice(k.at, k.at + k.n).map(function (p) { return p.t; });
+    for (k = 0; k < Math.max(a.length, b.length); k++) { if (a[k] !== b[k]) { return "has an old index: it does not match the entries in the text"; } }
+    return "";
+  };
+  MORE.checks.heading_nos = function (c, paras) { var no = MORE.headNos(paras), bad = ""; paras.forEach(function (p, i) { if (!bad && /(^| )st:h1( |$)/.test(p.f || "") && p.t.trim() && !no[i]) { bad = "has no number at " + q2(p.t); } }); return bad; };
+  MORE.checks.no_tof = function (c, paras) { return groupAt(paras, "tg", key7(c.cap)) ? "also has a list for the label " + c.cap : ""; };
   /* next part */
 }());
