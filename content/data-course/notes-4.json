@@ -1,0 +1,933 @@
+{
+ "title": "Section 4 Notes: Join and Group Data",
+ "summary": "Notes for Data Analysis Basic Section 4: lookup tables and keys, XLOOKUP, #N/A, groups with IF, and weekdays and months from dates with TEXT.",
+ "concepts": [
+  {
+   "id": "two-tables-one-key",
+   "lesson": "two-tables-one-key",
+   "title": "Two tables and a key",
+   "intro": "<p>One table lists what happened. Another table describes the things in it.</p>",
+   "terms": [
+    {
+     "term": "Lookup table",
+     "say": "A short table that describes each thing once.",
+     "eg": "Station, Area, Bikes"
+    },
+    {
+     "term": "Key",
+     "say": "The column that two tables share, so that you can match their rows.",
+     "eg": "Station"
+    }
+   ],
+   "steps": [
+    "Find the column that is in both tables.",
+    "Check that the lookup table has each key only once.",
+    "Check that the key is written in the same way."
+   ],
+   "images": [
+    {
+     "src": "data-course/two-tables-one-key.svg",
+     "alt": "A trips table and a stations table. A line joins the Station column of both. Station is the key",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/one-fact-one-place.svg",
+     "alt": "One big table repeats 40 bikes in every Harbour row. With two tables, the 40 is there only once",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Library loans",
+    "intro": "<p>Column E is the lookup table. Which book did Ben borrow, and how many pages does it have?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Book",
+      "A2": "Ana",
+      "B2": "Comic",
+      "A3": "Ben",
+      "B3": "Atlas",
+      "A4": "Cai",
+      "B4": "Comic",
+      "E1": "Book",
+      "F1": "Pages",
+      "E2": "Atlas",
+      "F2": "320",
+      "E3": "Comic",
+      "F3": "48",
+      "E4": "Novel",
+      "F4": "210"
+     },
+     "cols": 6,
+     "rows": 4,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      },
+      "F1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 68,
+      "B": 72,
+      "C": 20,
+      "D": 20,
+      "E": 72,
+      "F": 60
+     }
+    },
+    "explain": [
+     "The key is Book.",
+     "Ben borrowed the Atlas, and it has 320 pages."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the pages beside every loan",
+     "why": "You type the same fact again and again.",
+     "right": "Keep it once, in the lookup table"
+    },
+    {
+     "wrong": "comics and Comic",
+     "why": "The keys do not match.",
+     "right": "Clean the key first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the key",
+     "task": "<p>Type the name of the key in <strong>B6</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Owner number",
+       "A2": "Rex",
+       "B2": "12",
+       "A3": "Milo",
+       "B3": "15",
+       "D1": "Owner number",
+       "E1": "Phone",
+       "D2": "12",
+       "E2": "555-0101",
+       "D3": "15",
+       "E3": "555-0102",
+       "A6": "Key"
+      },
+      "cols": 5,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "A6": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 60,
+       "B": 116,
+       "C": 20,
+       "D": 116,
+       "E": 84
+      },
+      "target": [
+       "B6"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 60,
+       "B": 116,
+       "C": 20,
+       "D": 116,
+       "E": 84
+      },
+      "cells": {
+       "A1": "Pet",
+       "B1": "Owner number",
+       "A2": "Rex",
+       "B2": "12",
+       "A3": "Milo",
+       "B3": "15",
+       "D1": "Owner number",
+       "E1": "Phone",
+       "D2": "12",
+       "E2": "555-0101",
+       "D3": "15",
+       "E3": "555-0102",
+       "A6": "Key",
+       "B6": "Owner number"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "A6": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Owner number is in both tables.</p>"
+    }
+   ],
+   "remember": [
+    "Keep each fact in one place. The number of bikes belongs in the station table, not in every trip.",
+    "The key must be written in the same way in both tables."
+   ]
+  },
+  {
+   "id": "bring-data-in-with-xlookup",
+   "lesson": "bring-data-in-with-xlookup",
+   "title": "XLOOKUP",
+   "intro": "<p>Bring a fact from the lookup table into your list.</p>",
+   "terms": [
+    {
+     "term": "XLOOKUP",
+     "say": "Finds a value in one column and gives you the value beside it from another column.",
+     "eg": "=XLOOKUP(A2,F2:F5,G2:G5)",
+     "mark": "XLOOKUP"
+    }
+   ],
+   "steps": [
+    "What do you want to find?",
+    "In which column is it?",
+    "Which column has the answer?",
+    "Lock the two ranges with $.",
+    "Fill the formula down."
+   ],
+   "images": [
+    {
+     "src": "data-course/xlookup-three-parts.svg",
+     "alt": "The formula XLOOKUP split into three parts: find A2, look in the Station column F2 to F5, and give back the value from the Bikes column G2 to G5",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Lookup & Reference > XLOOKUP",
+    "note": "XLOOKUP is in Microsoft 365 and in Excel 2021 and later. Older versions have VLOOKUP. <strong>Google Sheets:</strong> XLOOKUP works in the same way."
+   },
+   "example": {
+    "title": "Pages for each loan",
+    "intro": "<p>Click <strong>C2</strong> and read the formula. Then change <strong>B2</strong> to Novel.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Book",
+      "C1": "Pages",
+      "A2": "Ana",
+      "B2": "Comic",
+      "C2": "=XLOOKUP(B2,$E$2:$E$4,$F$2:$F$4)",
+      "A3": "Ben",
+      "B3": "Atlas",
+      "C3": "=XLOOKUP(B3,$E$2:$E$4,$F$2:$F$4)",
+      "E1": "Book",
+      "F1": "Pages",
+      "E2": "Atlas",
+      "F2": "320",
+      "E3": "Comic",
+      "F3": "48",
+      "E4": "Novel",
+      "F4": "210"
+     },
+     "cols": 6,
+     "rows": 4,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      },
+      "F1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 68,
+      "B": 72,
+      "C": 64,
+      "D": 20,
+      "E": 72,
+      "F": 60
+     },
+     "open": [
+      "B2",
+      "B3"
+     ]
+    },
+    "explain": [
+     "Comic has 48 pages. Novel has 210."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=XLOOKUP(B2,E2:F4)",
+     "why": "It does not say which column to give back.",
+     "right": "=XLOOKUP(B2,E2:E4,F2:F4)"
+    },
+    {
+     "wrong": "Filling down without $",
+     "why": "The ranges move down too, and rows are missed.",
+     "right": "$E$2:$E$4"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The price of a ticket",
+     "task": "<p>In <strong>B2</strong> and <strong>B3</strong>, bring in the price with XLOOKUP.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Ticket",
+       "B1": "Price",
+       "A2": "Child",
+       "A3": "Adult",
+       "D1": "Kind",
+       "E1": "Price",
+       "D2": "Adult",
+       "E2": "9",
+       "D3": "Child",
+       "E3": "5"
+      },
+      "cols": 5,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 20,
+       "D": 68,
+       "E": 60
+      },
+      "fill": true,
+      "target": [
+       "B2",
+       "B3"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 3,
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 20,
+       "D": 68,
+       "E": 60
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Ticket",
+       "B1": "Price",
+       "A2": "Child",
+       "A3": "Adult",
+       "D1": "Kind",
+       "E1": "Price",
+       "D2": "Adult",
+       "E2": "9",
+       "D3": "Child",
+       "E3": "5",
+       "B2": "=XLOOKUP(A2,$D$2:$D$3,$E$2:$E$3)",
+       "B3": "=XLOOKUP(A3,$D$2:$D$3,$E$2:$E$3)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>A child pays 5 and an adult pays 9.</p>"
+    }
+   ],
+   "remember": [
+    "XLOOKUP needs three parts: what to find, where to find it, and what to give back.",
+    "Lock both ranges with $ before you fill the formula down."
+   ]
+  },
+  {
+   "id": "when-nothing-matches",
+   "lesson": "when-nothing-matches",
+   "title": "#N/A and “not found”",
+   "intro": "<p>A row without a match tells you something about your data.</p>",
+   "terms": [
+    {
+     "term": "#N/A",
+     "say": "The error code for “not found”. The value is not in the lookup table.",
+     "eg": "Harbor is not in the list"
+    },
+    {
+     "term": "If not found",
+     "say": "The fourth part of XLOOKUP: the text to show when nothing matches.",
+     "eg": "=XLOOKUP(A2,F2:F5,G2:G5,\"Not found\")",
+     "mark": "\"Not found\""
+    }
+   ],
+   "steps": [
+    "Look at the key that did not match.",
+    "Is it a mistake? Fix it.",
+    "Is it new? Add it to the lookup table.",
+    "Show a clear message for the rest.",
+    "Count the rows without a match."
+   ],
+   "images": [
+    {
+     "src": "data-course/two-reasons-for-na.svg",
+     "alt": "Two reasons for #N/A. Reason 1: Harbor is spelled wrong, so fix the word. Reason 2: Tower is not in the table, so add a row to the table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Lookup & Reference > XLOOKUP",
+    "note": "XLOOKUP is in Microsoft 365 and in Excel 2021 and later. Older versions have VLOOKUP. <strong>Google Sheets:</strong> XLOOKUP works in the same way."
+   },
+   "example": {
+    "title": "A book that is not in the table",
+    "intro": "<p><strong>C2</strong> has a message for a book that is not found. Type <strong>Atlas</strong> in <strong>B2</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Book",
+      "C1": "Pages",
+      "A2": "Ana",
+      "B2": "Manga",
+      "C2": "=XLOOKUP(B2,$E$2:$E$4,$F$2:$F$4,\"Not found\")",
+      "E1": "Book",
+      "F1": "Pages",
+      "E2": "Atlas",
+      "F2": "320",
+      "E3": "Comic",
+      "F3": "48",
+      "E4": "Novel",
+      "F4": "210"
+     },
+     "cols": 6,
+     "rows": 4,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      },
+      "F1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 68,
+      "B": 72,
+      "C": 84,
+      "D": 20,
+      "E": 72,
+      "F": 60
+     },
+     "open": [
+      "B2"
+     ]
+    },
+    "explain": [
+     "Manga is not in the table, so C2 says Not found.",
+     "Atlas gives 320."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Showing 0 when nothing matches",
+     "why": "Zero looks like a real number.",
+     "right": "\"Not found\""
+    },
+    {
+     "wrong": "Deleting the rows with #N/A",
+     "why": "You lose real data.",
+     "right": "Find out why there is no match"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Is it on the menu?",
+     "task": "<p>In <strong>B2</strong> and <strong>B3</strong>, bring in the price. If the food is not on the menu, show <strong>No</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Food",
+       "B1": "Price",
+       "A2": "Soup",
+       "A3": "Sushi",
+       "D1": "Menu",
+       "E1": "Price",
+       "D2": "Pie",
+       "E2": "6",
+       "D3": "Soup",
+       "E3": "4"
+      },
+      "cols": 5,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 20,
+       "D": 68,
+       "E": 60
+      },
+      "fill": true,
+      "target": [
+       "B2",
+       "B3"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 3,
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 20,
+       "D": 68,
+       "E": 60
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Food",
+       "B1": "Price",
+       "A2": "Soup",
+       "A3": "Sushi",
+       "D1": "Menu",
+       "E1": "Price",
+       "D2": "Pie",
+       "E2": "6",
+       "D3": "Soup",
+       "E3": "4",
+       "B2": "=XLOOKUP(A2,$D$2:$D$3,$E$2:$E$3,\"No\")",
+       "B3": "=XLOOKUP(A3,$D$2:$D$3,$E$2:$E$3,\"No\")"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Soup costs 4. Sushi is not on the menu.</p>"
+    }
+   ],
+   "remember": [
+    "#N/A is a message, not a disaster. It shows you a value that does not match.",
+    "Count the rows that did not match, and say how many there are."
+   ]
+  },
+  {
+   "id": "make-groups-with-if",
+   "lesson": "make-groups-with-if",
+   "title": "Groups with IF",
+   "intro": "<p>Groups make a long list of numbers easier to compare.</p>",
+   "terms": [
+    {
+     "term": "Grouping",
+     "say": "Putting values into a few groups, so that you can compare them.",
+     "eg": "Short, Medium, Long"
+    },
+    {
+     "term": "Boundary",
+     "say": "The value where one group ends and the next one starts.",
+     "eg": "30 minutes: Long starts here",
+     "mark": "30"
+    }
+   ],
+   "steps": [
+    "Choose the groups and their boundaries.",
+    "Start with the lowest group.",
+    "Put the next IF in the last part.",
+    "Test a value that is exactly on a boundary."
+   ],
+   "images": [
+    {
+     "src": "data-course/groups-on-a-line.svg",
+     "alt": "A line from 0 to 60 minutes with boundaries at 15 and 30. Under 15 is Short, from 15 to under 30 is Medium, and 30 or more is Long",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Books by length",
+    "intro": "<p>Change <strong>B2</strong> to 100 and then to 99.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Book",
+      "B1": "Pages",
+      "C1": "Kind",
+      "A2": "Comic",
+      "B2": "48",
+      "C2": "=IF(B2<100,\"Thin\",\"Thick\")",
+      "A3": "Novel",
+      "B3": "210",
+      "C3": "=IF(B3<100,\"Thin\",\"Thick\")"
+     },
+     "cols": 3,
+     "rows": 3,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 72,
+      "B": 64,
+      "C": 72
+     },
+     "open": [
+      "B2",
+      "B3"
+     ]
+    },
+    "explain": [
+     "100 is Thick, because it is not less than 100.",
+     "99 is Thin."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "0-10, 10-20, 20-30",
+     "why": "10 and 20 fit in two groups.",
+     "right": "Under 10, 10 to 19, 20 to 29"
+    },
+    {
+     "wrong": "=IF(B2<30,\"Medium\",IF(B2<15,\"Short\",\"Long\"))",
+     "why": "5 is less than 30, so it says Medium.",
+     "right": "Test the lowest group first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Pass or try again",
+     "task": "<p>In <strong>C2</strong> and <strong>C3</strong>, show <strong>Pass</strong> for 50 or more and <strong>Try again</strong> for less.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Marks",
+       "C1": "Result",
+       "A2": "Ana",
+       "B2": "50",
+       "A3": "Ben",
+       "B3": "49"
+      },
+      "cols": 3,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 84
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 3,
+      "widths": {
+       "A": 68,
+       "B": 64,
+       "C": 84
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Marks",
+       "C1": "Result",
+       "A2": "Ana",
+       "B2": "50",
+       "A3": "Ben",
+       "B3": "49",
+       "C2": "=IF(B2>=50,\"Pass\",\"Try again\")",
+       "C3": "=IF(B3>=50,\"Pass\",\"Try again\")"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>50 is enough, because the test uses >=.</p>"
+    }
+   ],
+   "remember": [
+    "Choose the boundaries before you look at the answer, and write them down.",
+    "Check what happens exactly on the boundary."
+   ]
+  },
+  {
+   "id": "weekday-and-month",
+   "lesson": "weekday-and-month",
+   "title": "Weekdays and months",
+   "intro": "<p>A date holds more than a date. It also has a weekday and a month.</p>",
+   "terms": [
+    {
+     "term": "TEXT",
+     "say": "Shows a number or a date as text, in the way that you choose.",
+     "eg": "=TEXT(A2,\"dddd\") gives Saturday",
+     "mark": "TEXT"
+    }
+   ],
+   "steps": [
+    "Make a new column.",
+    "Use =TEXT(A2,\"ddd\") for the weekday or \"mmm\" for the month.",
+    "Fill it down.",
+    "Count or average for each group."
+   ],
+   "images": [
+    {
+     "src": "data-course/date-to-weekday-and-month.svg",
+     "alt": "The date 06/06/2026 goes into TEXT. With dddd it gives Saturday, with ddd Sat, and with mmmm June",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > TEXT",
+    "note": "The code depends on the language of your computer. In English it is d, m and y. <strong>Google Sheets:</strong> the same codes work."
+   },
+   "example": {
+    "title": "Birthdays",
+    "intro": "<p>Type your own date of birth in <strong>B2</strong>, such as 14/07/2012.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Date",
+      "C1": "Day",
+      "A2": "You",
+      "B2": "14/07/2012",
+      "C2": "=TEXT(B2,\"dddd\")"
+     },
+     "cols": 3,
+     "rows": 2,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 64,
+      "B": 100,
+      "C": 100
+     },
+     "open": [
+      "B2"
+     ]
+    },
+    "explain": [
+     "14 July 2012 was a Saturday."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=TEXT(A2,dddd)",
+     "why": "The code needs quotes.",
+     "right": "=TEXT(A2,\"dddd\")"
+    },
+    {
+     "wrong": "A date stored as text",
+     "why": "TEXT gives the same words back.",
+     "right": "Fix the date first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The month of the trip",
+     "task": "<p>In <strong>C2</strong> and <strong>C3</strong>, show the short name of the month.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Date",
+       "C1": "Month",
+       "A2": "Zoo",
+       "B2": "09/10/2026",
+       "A3": "Beach",
+       "B3": "21/08/2026"
+      },
+      "cols": 3,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 100,
+       "C": 72
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 3,
+      "widths": {
+       "A": 68,
+       "B": 100,
+       "C": 72
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Trip",
+       "B1": "Date",
+       "C1": "Month",
+       "A2": "Zoo",
+       "B2": "09/10/2026",
+       "A3": "Beach",
+       "B3": "21/08/2026",
+       "C2": "=TEXT(B2,\"mmm\")",
+       "C3": "=TEXT(B3,\"mmm\")"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>The answers are Oct and Aug.</p>"
+    }
+   ],
+   "remember": [
+    "ddd gives Sat and dddd gives Saturday. mmm gives Jun and mmmm gives June.",
+    "Days and months are groups too. Use them to look for patterns."
+   ]
+  }
+ ]
+}

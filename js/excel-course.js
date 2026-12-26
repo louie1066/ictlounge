@@ -54,6 +54,8 @@
   function AUD() { return (typeof window !== "undefined" ? window.ExcelAudit : typeof globalThis !== "undefined" ? globalThis.ExcelAudit : null) || null; }
   // Scenario Manager and Data Tables (js/excel-whatif.js, Excel Expert only): null on the pages of the other courses
   function WIF() { return (typeof window !== "undefined" ? window.ExcelWhatIf : typeof globalThis !== "undefined" ? globalThis.ExcelWhatIf : null) || null; }
+  // MEDIAN, MODE.SNGL, PROPER, TEXT and others (js/data-sheet.js, Data Analysis Basic only): null on the pages of the other courses
+  function DS() { return (typeof window !== "undefined" ? window.ExcelDataFns : typeof globalThis !== "undefined" ? globalThis.ExcelDataFns : null) || null; }
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -683,6 +685,7 @@
   function callFn(node, get) {
     var name = node.name, args = node.args;
     if (FN() && FN().list.indexOf(name) !== -1) { return FN().work(node, get); }
+    if (DS() && DS().list.indexOf(name) !== -1) { return DS().work(node, get); }
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
     var nums, total;
     switch (name) {
@@ -5280,6 +5283,7 @@
     return { focus: sh.focus };
   }
 
+  if (DS()) { DS().use({ XlError: XlError, evalNode: evalNode, numbersOf: numbersOf, toText: toText, fmtValue: fmtValue, FUNCS: FUNCS }); }
   if (ADV()) {
     if (ARR()) { ARR().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, toBool: toBool, sizeOf: sizeOf, parseRef: parseRef, refKey: refKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, isFormula: isFormula, parseFormula: parseFormula, MAX_COL: MAX_COL, MAX_ROW: MAX_ROW, sortCmp: sortCmp, display: display, loose: loose,
       formulaText: function (raw) { return raw.replace(/"[^"]*"/g, '""').replace(/[$\s]/g, "").toUpperCase(); } }); }

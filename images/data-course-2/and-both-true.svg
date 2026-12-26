@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>AND needs both conditions. Park has 12 bikes: more than 10 is true, fewer than 30 is true, so it stays. Harbour has 40 bikes: more than 10 is true, fewer than 30 is false, so it goes. Northgate has 10 bikes: more than 10 is false, so it goes.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND: both must be true</text>
+  <rect x="110" y="56" width="420" height="48" rx="10" fill="#0b1220"/>
+  <text x="140.0 153.2 166.4 179.6 192.8 206.0 219.2 232.4 245.6 258.8 272.0 285.2 298.4 311.6 324.8 338.0 351.2 364.4 377.6 390.8 404.0 417.2 430.4 443.6 456.8" y="87.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">bikes </tspan><tspan fill="#e2e8f0">&gt; </tspan><tspan fill="#fca5a5">10 </tspan><tspan fill="#93c5fd">AND </tspan><tspan fill="#e2e8f0">bikes </tspan><tspan fill="#e2e8f0">&lt; </tspan><tspan fill="#fca5a5">30</tspan></text>
+  <text x="120" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Station</text>
+  <text x="284" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">bikes &gt; 10</text>
+  <text x="424" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">bikes &lt; 30</text>
+  <text x="560" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Result</text>
+  <rect x="16" y="158" width="200" height="62" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="116" y="197" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Park: 12</text>
+  <rect x="224" y="158" width="120" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="284" y="197" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="364" y="158" width="120" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="424" y="197" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="504" y="158" width="120" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="564" y="197" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">stays</text>
+  <rect x="16" y="234" width="200" height="62" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="116" y="273" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Harbour: 40</text>
+  <rect x="224" y="234" width="120" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="284" y="273" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="364" y="234" width="120" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="424" y="273" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <rect x="504" y="234" width="120" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="564" y="273" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">goes</text>
+  <rect x="16" y="310" width="200" height="62" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="116" y="349" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Northgate: 10</text>
+  <rect x="224" y="310" width="120" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="284" y="349" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <rect x="364" y="310" width="120" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="424" y="349" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="504" y="310" width="120" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="564" y="349" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">goes</text>
+  <rect x="16" y="402" width="608" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="441" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One false is enough to lose the row.</text>
+</svg>

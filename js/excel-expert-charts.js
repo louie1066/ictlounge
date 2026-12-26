@@ -9,6 +9,7 @@
      "Quartiles: Inclusive median" (or Exclusive), "Outlier points: on", "Inner points: on", "Mean markers: off", "Mean line: on",
      "Set as total: Opening balance, Closing balance", "Clear total: Closing balance", "Connector lines: off",
      "The chart title is ...", "The horizontal axis title is ...", "The vertical axis title is ...", "The legend is off", "The data labels are on", "Delete the expert chart".
+   Data Analysis Basic (data-course/) also uses "Scatter chart of B1:C21" (the first column goes across, the second one up), with "Trendline: on" and the check key "trend".
    Check expert_chart (the "cell" is not used), any of: "kind" (hist, box, fall, funnel, sun), "n" (how many numbers it draws), "groups" (the names of the boxes, columns or stages, in order; for a sunburst, the inside ring, biggest first),
      "title", "x", "y" (true, or text it must hold), "legend", "labels" (true or false), "bins": {"width", "count", "under", "over"} (null: must be off), "counts": [1, 11, 7, 2, 1],
      "quart": "inc" or "exc", "outliers": [132], "show": {"out", "inner", "mean", "line", "conn": true or false}, "totals": ["Opening balance"] (exactly these),
@@ -25,8 +26,8 @@
   "use strict";
   var X = null, K = null, SC = null;   // the helpers of js/excel-course.js, its chart helpers, and the axis scale of js/excel-charts.js
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
-  var NAMES = { hist: "Histogram", box: "Box and Whisker", fall: "Waterfall", funnel: "Funnel", sun: "Sunburst" }, TYPES = ["hist", "box", "fall", "funnel", "sun"];
-  var FULL = { hist: "histogram", box: "box and whisker chart", fall: "waterfall chart", funnel: "funnel chart", sun: "sunburst chart" };
+  var NAMES = { hist: "Histogram", box: "Box and Whisker", fall: "Waterfall", funnel: "Funnel", sun: "Sunburst", scatter: "Scatter" }, TYPES = ["hist", "box", "fall", "funnel", "sun"];
+  var FULL = { hist: "histogram", box: "box and whisker chart", fall: "waterfall chart", funnel: "funnel chart", sun: "sunburst chart", scatter: "scatter chart" };
   var COL = { up: "#4472C4", down: "#ED7D31", total: "#A5A5A5" }, KIND = { up: "Increase", down: "Decrease", total: "Total" };
   function num(v) { return typeof v === "number"; }
   function empty(v) { return v === null || v === undefined || v === ""; }
@@ -83,6 +84,7 @@
       if (d.names) { return "A histogram needs only the column of numbers. Leave out the column with words" + (d.text ? " (" + d.text + ")" : "") + "."; }
       if (d.series.length > 1) { return "A histogram needs only one column of numbers. Select one column."; }
     }
+    if (type === "scatter" && (d.names || d.series.length !== 2)) { return "A scatter chart needs exactly two columns of numbers, side by side."; }
     if (type === "fall" || type === "funnel") {
       if (d.series.length > 1) { return "A " + FULL[type] + " needs one column of names and one column of numbers."; }
       if (!d.names) { return "Select the names too, so that each " + (type === "funnel" ? "stage" : "column in the chart") + " has a label."; }
@@ -122,12 +124,24 @@
     return { list: out, w: w };
   }
   function count(a, z, both) { return function (v) { return (both ? v >= a - 1e-9 : v > a + 1e-9) && v <= z + 1e-9; }; }
+  // The dots of a scatter chart, and the straight line that fits them best (least squares, as Excel's Linear trendline)
+  function dots(d, out) {
+    var xs = d.series[0].vals, ys = d.series[1].vals, mx, my, up = 0, dn = 0;
+    out.pts = []; xs.forEach(function (x, i) { if (num(x) && num(ys[i])) { out.pts.push([x, ys[i]]); } });
+    out.xn = d.series[0].name; out.name = d.series[1].name; out.n = out.pts.length;
+    if (!out.n) { out.bad = "There are no pairs of numbers to draw."; return out; }
+    mx = mean(out.pts.map(function (p) { return p[0]; })); my = mean(out.pts.map(function (p) { return p[1]; }));
+    out.pts.forEach(function (p) { up += (p[0] - mx) * (p[1] - my); dn += (p[0] - mx) * (p[0] - mx); });
+    out.slope = dn ? up / dn : 0; out.start = my - out.slope * mx;
+    return out;
+  }
   // What the chart draws now
   function data(ch, read) {
     if (ch.type === "sun") { return tree(ch.src, read); }
     var d = read_(ch.src, read), bad = why(ch.type, d, ch.src), out = { bad: bad }, run = 0;
     if (bad) { return out; }
     var vals = d.series[0].vals;
+    if (ch.type === "scatter") { return dots(d, out); }
     if (ch.type === "hist") { out.vals = vals.filter(num); out.name = d.series[0].name; var h = bins(out.vals, ch.bins); out.bins = h.list; out.w = h.w; return out; }
     if (ch.type === "box") {
       out.cats = []; out.n = 0;
@@ -184,6 +198,7 @@
     if (ch.type === "funnel" || ch.type === "sun") { (ch.type === "sun" ? drawSun : drawFunnel)(ch, d, out, b, function (i) { return ' data-part="' + i + '" class="ec-part' + (picked === i ? " is-picked" : "") + '"'; }); return wrap(); }
     if (ch.x) { out.push(T(W / 2, b.y2 - 3, K.fit(ch.x, W - 40), "xl-ch-axt")); b.y2 -= 20; }
     if (ch.y) { var my = n1((b.y1 + b.y2) / 2); out.push(T(b.x1 + 8, Number(my), K.fit(ch.y, b.y2 - b.y1), "xl-ch-axt", "middle", ' transform="rotate(-90 ' + (b.x1 + 8) + " " + my + ')"')); b.x1 += 20; }
+    if (ch.type === "scatter") { drawDots(ch, d, out, b, picked); return wrap(); }
     var cats = ch.type === "hist" ? d.bins.map(function (q) { return q.t; }) : ch.type === "box" ? d.cats : d.steps.map(function (s) { return s.name; });
     var nums = ch.type === "hist" ? d.bins.map(function (q) { return q.n; }) : ch.type === "box" ? d.boxes.reduce(function (a, q) { return a.concat([q.lo, q.hi], ch.show.out ? q.out : []); }, []) : d.steps.reduce(function (a, s) { return a.concat([s.from, s.to]); }, []);
     if (ch.type === "fall" && ch.labels && Math.min.apply(null, nums) < 0) { nums.push(Math.min.apply(null, nums) * 1.12); }   // room for the label under the lowest column
@@ -211,6 +226,23 @@
     }
     out.push(line("xl-ch-axis", pl, at(Math.max(sc.lo, Math.min(0, sc.hi))), pr, at(Math.max(sc.lo, Math.min(0, sc.hi)))) + '<g pointer-events="none">' + marks.join("") + "</g>");
     return wrap();
+  }
+  function drawDots(ch, d, out, b, picked) {
+    var col = function (k) { return d.pts.map(function (p) { return p[k]; }); }, sx = SC(col(0), null), sy = SC(col(1), null), marks = [], a, z;
+    var pl = b.x1 + Math.max.apply(null, sy.ticks.map(function (v) { return tick(v).length; })) * 7.2 + 8, pr = b.x2 - 14, pt = b.y1 + 6, pb = b.y2 - 20;
+    var X1 = function (v) { return pl + (v - sx.lo) / (sx.hi - sx.lo) * (pr - pl); }, Y1 = function (v) { return pb - (v - sy.lo) / (sy.hi - sy.lo) * (pb - pt); };
+    sy.ticks.forEach(function (v) { out.push(line("xl-ch-grid", pl, Y1(v), pr, Y1(v)) + T(pl - 6, Y1(v) + 4.5, tick(v), "", "end")); });
+    sx.ticks.forEach(function (v) { out.push(line("xl-ch-grid", X1(v), pt, X1(v), pb) + T(X1(v), pb + 16, tick(v))); });
+    out.push(line("xl-ch-axis", pl, pb, pr, pb));
+    if (ch.show.trend) {
+      a = Math.min.apply(null, col(0)); z = Math.max.apply(null, col(0));
+      out.push(line("ec-trend", X1(a), Y1(d.start + d.slope * a), X1(z), Y1(d.start + d.slope * z), ' stroke="#C55A11" stroke-width="2.6" stroke-dasharray="7 5"'));
+    }
+    d.pts.forEach(function (p, i) {
+      out.push('<circle cx="' + n1(X1(p[0])) + '" cy="' + n1(Y1(p[1])) + '" r="5.5" fill="' + COL.up + '" stroke="#ffffff" stroke-width="1.2" data-part="' + i + '" class="ec-part' + (picked === i ? " is-picked" : "") + '"/>');
+      if (ch.labels) { marks.push(T(X1(p[0]) + 8, Y1(p[1]) + 4.5, tick(p[1]), "xl-ch-text xl-ch-lab", "start")); }
+    });
+    out.push('<g pointer-events="none">' + marks.join("") + "</g>");
   }
   function drawBoxes(ch, d, out, marks, g) {
     var k = d.series.length, w = Math.min(70, g.band * 0.62 / k), step = g.band * 0.8 / k, at = g.at, old = {};
@@ -277,6 +309,7 @@
     var q;
     if (ch.type === "hist") { q = d.bins[i]; return q.say + ": " + q.n + (q.n === 1 ? " number" : " numbers"); }
     if (ch.type === "box") { q = d.boxes[i]; return (q.name || "The box") + ": median " + tick(q.med) + ", box from " + tick(q.q1) + " to " + tick(q.q3) + ", whiskers from " + tick(q.lo) + " to " + tick(q.hi) + ", mean " + tick(q.mean) + (q.out.length ? ", outlier" + (q.out.length > 1 ? "s " : " ") + q.out.map(tick).join(" and ") : ", no outliers"); }
+    if (ch.type === "scatter") { q = d.pts[i]; return (d.xn || "Across") + " " + tick(q[0]) + ", " + (d.name || "up") + " " + tick(q[1]); }
     if (ch.type === "sun") { q = d.nodes[i]; return q.path + ": " + tick(q.v) + ", " + share(q.v, d.total) + " of the total"; }
     q = d.steps[i];
     if (ch.type === "funnel") {
@@ -285,13 +318,14 @@
     }
     return q.name + ": " + (q.kind === "total" ? "total " + tick(q.v) : (q.v < 0 ? "decrease of " : "increase of ") + tick(Math.abs(q.v)) + ", from " + tick(q.from) + " to " + tick(q.to));
   }
-  function parts(ch, d) { return ch.type === "hist" ? d.bins : ch.type === "box" ? d.boxes : ch.type === "sun" ? d.nodes : d.steps; }
+  function parts(ch, d) { return ch.type === "hist" ? d.bins : ch.type === "box" ? d.boxes : ch.type === "sun" ? d.nodes : ch.type === "scatter" ? d.pts : d.steps; }
   function words(ch, d) {   // for screen readers
     var t = [NAMES[ch.type] + " chart of " + ch.src, ch.title ? "title: " + ch.title : "no title"];
     if (d.bad) { return t.concat(d.bad).join(". "); }
     if (ch.x) { t.push("horizontal axis title: " + ch.x); }
     if (ch.y) { t.push("vertical axis title: " + ch.y); }
     t.push(ch.legend ? "legend on" : "no legend");
+    if (ch.type === "scatter") { t.push(ch.show.trend ? "trendline: it goes " + (d.slope > 1e-9 ? "up" : d.slope < -1e-9 ? "down" : "flat") + " from left to right" : "no trendline"); }
     return t.concat(parts(ch, d).map(function (q, i) { return partWords(ch, d, i); })).join(". ") + ".";
   }
 
@@ -314,6 +348,7 @@
       n = fresh(op.ins.type, X.boxText(b));
       bad = whyNot(n.type, n.src, read);
       if (bad) { return bad; }
+      if (n.type === "scatter") { n.title = data(n, read).name || n.title; }   // one series: Excel uses its heading
       if (n.type === "box") { n.legend = read_(n.src, read).series.length > 1; }
       s.ec = n;
       return "";
@@ -340,7 +375,7 @@
       if (!d.bad && d.bins.length > 40) { return "That makes more than 40 bins. Type a bigger bin width."; }
     }
     if (op.show || op.quart) {
-      if (n.type !== (op.show && "conn" in op.show ? "fall" : "box")) { return "This chart does not have that choice."; }
+      if (n.type !== (op.show && "trend" in op.show ? "scatter" : op.show && "conn" in op.show ? "fall" : "box")) { return "This chart does not have that choice."; }
       Object.assign(n.show, op.show || {}); n.quart = op.quart || n.quart;
     }
     if (op.total) {
@@ -363,6 +398,8 @@
   function parseLine(t) {   // {ec: op}, null (a mistake in the line) or undefined (not one of these lines)
     var m, o = {}, w = function (op) { return { ec: op }; }, on = function (v) { return /^on$/i.test(v); };
     if ((m = /^(Histogram|Box and Whisker chart|Waterfall chart|Funnel chart|Sunburst chart) of ([A-Za-z]{1,3}\d+:[A-Za-z]{1,3}\d+)$/i.exec(t))) { return w({ ins: { type: { h: "hist", b: "box", w: "fall", f: "funnel", s: "sun" }[m[1].charAt(0).toLowerCase()], src: m[2].toUpperCase() } }); }
+    if ((m = /^Scatter chart of ([A-Za-z]{1,3}\d+:[A-Za-z]{1,3}\d+)$/i.exec(t))) { return w({ ins: { type: "scatter", src: m[1].toUpperCase() } }); }
+    if ((m = /^Trendline: (on|off)$/i.exec(t))) { return w({ show: { trend: on(m[1]) } }); }
     if ((m = /^Bins: (.+)$/i.exec(t))) {
       o = { mode: "auto" };
       return m[1].split(/, ?/).every(function (p) {
@@ -380,7 +417,7 @@
     if ((m = /^The legend is (on|off)$/i.exec(t))) { return w({ set: { legend: on(m[1]) } }); }
     if ((m = /^The data labels are (on|off)$/i.exec(t))) { return w({ set: { labels: on(m[1]) } }); }
     if (/^Delete the expert chart$/i.test(t)) { return w({ del: true }); }
-    return /^(Histogram of|Box and Whisker|Waterfall chart|Funnel chart|Sunburst chart|Bins:|Quartiles:|Set as total|Clear total)/i.test(t) ? null : undefined;
+    return /^(Histogram of|Scatter chart|Trendline:|Box and Whisker|Waterfall chart|Funnel chart|Sunburst chart|Bins:|Quartiles:|Set as total|Clear total)/i.test(t) ? null : undefined;
   }
   var SHOWN = { out: "Show outlier points", inner: "Show inner points", mean: "Show mean markers", line: "Show mean line", conn: "Show connector lines" };
   function check(c, s, read) {
@@ -390,7 +427,8 @@
     if (c.kind && c.kind !== ch.type) { return { ok: false, got: "It is a " + FULL[ch.type] }; }
     d = data(ch, read);
     if (d.bad) { return { ok: false, got: d.bad }; }
-    var names = ch.type === "hist" ? d.bins.map(function (q) { return q.t; }) : ch.type === "box" ? d.boxes.map(function (q) { return q.name; }) : (ch.type === "sun" ? d.nodes.filter(function (q) { return !q.level; }) : d.steps).map(function (q) { return q.name; }), n = ch.type === "hist" ? d.vals.length : d.n;
+    var names = ch.type === "hist" ? d.bins.map(function (q) { return q.t; }) : ch.type === "box" ? d.boxes.map(function (q) { return q.name; }) : ch.type === "scatter" ? [] : (ch.type === "sun" ? d.nodes.filter(function (q) { return !q.level; }) : d.steps).map(function (q) { return q.name; }), n = ch.type === "hist" ? d.vals.length : d.n;
+    if ("trend" in c && !!ch.show.trend !== c.trend) { fail(ch.show.trend ? "The chart has a trendline" : "There is no trendline yet"); }
     if ("n" in c && n !== c.n) { fail("The chart draws " + n + " numbers, but it should draw " + c.n); }
     if (c.groups && low(names) !== low(c.groups)) { fail("The chart shows: " + list(names)); }
     if (c.bins) {
@@ -435,9 +473,9 @@
     }
 
     // --- Buttons above the sheet ---
-    function ribbon(group, btn) {
+    function ribbon(group, btn, few) {
       var g = group("Insert > Charts");
-      TYPES.forEach(function (t) { btn(g, "xl-rb-adv", NAMES[t], "Insert a " + FULL[t] + " of the selected cells", function () { insert(t); }); });
+      (few ? ["hist", "scatter"] : TYPES).forEach(function (t) { btn(g, "xl-rb-adv", NAMES[t], "Insert a " + FULL[t] + " of the selected cells", function () { insert(t); }); });
     }
     function insert(t) {
       if (!ready()) { return; }
@@ -561,7 +599,9 @@
       bar.textContent = "";
       if (lock) { bar.hidden = true; return; }
       bar.appendChild(button("+ Elements", "Chart Elements: titles, data labels and the legend", openElements, "elements"));
-      if (ch.type === "hist") { bar.appendChild(button("Format Axis\u2026", "Format Axis: the bins", openBins, "bins")); } else if (ch.type === "box" || ch.type === "fall") {
+      if (ch.type === "hist") { bar.appendChild(button("Format Axis\u2026", "Format Axis: the bins", openBins, "bins")); } else if (ch.type === "scatter") {
+        bar.appendChild(button(ch.show.trend ? "Remove trendline" : "Trendline", ch.show.trend ? "Remove the trendline" : "Chart Elements > Trendline: draw the straight line that fits the dots best", function () { var now = !C().show.trend; go({ show: { trend: now } }, now ? "The chart has a trendline." : "The trendline is gone."); }, "trend"));
+      } else if (ch.type === "box" || ch.type === "fall") {
         if (ch.type === "fall") { bar.appendChild(button("Set as Total\u2026", "Format Data Point: set one column as a total", openTotal, "total")); }
         bar.appendChild(button("Format Data Series\u2026", ch.type === "box" ? "Format Data Series: points, mean and quartiles" : "Format Data Series: connector lines", openSeries, "series"));
       }
