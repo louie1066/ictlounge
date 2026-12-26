@@ -65,5 +65,13 @@ def ocr_software():
     right = R(424, 92, 340, 370, "#ffffff", 4, "#1d4ed8", 6) + "".join(T(446, 186 + i*54, t, 37) for i, t in enumerate(txt)) + B(442, 260 - 0, 0, 0, "#fff") + P("M694 372 V408", s="#1d4ed8", sw=5)
     save("ocr-software", 800, 600, body + left + right + block(400, 276, 74, 80, "#facc15") + mid(206, 506, "Scanned picture", 34, INK, True) + mid(206, 546, "of printed text", 32) + mid(594, 506, "Digital text", 34, INK, True) + mid(594, 546, "that you can edit", 32))
 
+def parcel():                # a hand-held barcode reader scans the label on a parcel
+    b = B(0, 0, 800, 600, "#e0e7ef") + B(0, 500, 800, 100, "#94a3b8") + P("M400 150 L720 110 L780 150 V470 L460 520 L400 470 Z", "#c08a4e", INK, 5) + P("M400 150 L460 190 L780 150 M460 190 V520", s=INK, sw=5) + P("M400 150 L720 110 L780 150 L460 190 Z", "#d9a566", INK, 5) + P("M548 130 L612 170 V240 L640 236 V166 L576 126 Z", "#e8c48f", "#a16207", 2)
+    lab = R(0, 0, 210, 170, "#ffffff", 4, INK, 4) + lines(modules("ean8", "2000014")[0].replace("G", "1"), 18, 18, 174, 84) + P("M18 122 H180 M18 144 H130", s="#64748b", sw=8)
+    b += f'<g transform="translate(500 280) skewY(-7)">{lab}</g>' + P("M282 262 L500 292 L708 262 L708 346 L500 372 Z", "#ef4444", "none", 0).replace("/>", ' opacity=".28"/>') + P("M502 332 L708 306", s="#dc2626", sw=6)
+    gun = P("M90 250 C90 200 130 190 190 196 L286 236 V300 L180 296 C130 296 92 290 90 250 Z", "#1f2933", INK, 5) + R(272, 230, 22, 74, "#dc2626", 5, INK, 4) + P("M100 280 L176 292 L160 480 Q158 500 138 500 H86 Q64 500 68 478 Z", "#374151", INK, 5) + P("M180 300 L166 352", s="#f59e0b", sw=15)
+    hand_ = "".join(R(60, 330 + i*38, 120, 36, SKIN, 18, INK, 4) for i in range(4)) + P("M0 380 L70 330 V480 L0 540 Z", "#1d4ed8", INK, 5)
+    save("parcel-scan", 800, 600, b + gun + hand_)
+
 if __name__ == "__main__":
-    for f in (devices, barcodes, codes, qr_parts, epos, rfid, ocr_software): f()
+    for f in (devices, barcodes, codes, qr_parts, epos, rfid, ocr_software, parcel): f()
