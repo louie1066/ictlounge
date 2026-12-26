@@ -66,6 +66,7 @@ course = {
         "<strong>In Access:</strong> red <strong>In Access</strong> boxes show where to click. Most sections have practice files to try in Access.",
         "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
     ],
+    "next_course": {"href": "../access-expert/index.html", "label": "Next: Access Expert", "also": {"href": "../sql-course/index.html", "label": "Or go to SQL Basic"}},
     "should_know": {"intro": "This course builds on Access Intermediate. You should be able to:", "items": [
         {"text": "import a file, and set data types and a primary key;", "link": "Access Intermediate, Sections 1 and 2", "href": "../access-igcse/index.html#section-1"},
         {"text": "link tables, and search with AND, OR and wildcards;", "link": "Access Intermediate, Sections 3 and 4", "href": "../access-igcse/index.html#section-3"},

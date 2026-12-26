@@ -3074,8 +3074,9 @@ select,
 }
 
 /* ---------- Desktop lesson layout: white cards, floated single pictures, quick links (1024px and up) ---------- */
-/* Phones and tablets do not use these rules: the lesson body stays one column on the page background. */
-@media (min-width: 1024px) {
+/* Phones do not use these rules: the lesson body stays one column on the page background.
+   26 Dec 2026 (Mark): the white cards also show on tablets (768px and up). The floated pictures and quick links stay desktop only. */
+@media (min-width: 768px) {
   /* Each section of a lesson (generate.py, wrap_cards) sits in its own white card with a small gap. */
   .lesson-card {
     background: var(--surface);
@@ -3092,7 +3093,8 @@ select,
     margin-top: 0;
     padding-top: 0;
   }
-
+}
+@media (min-width: 1024px) {
   /* A single picture (not is-wide) floats to the right of the text. Wide pictures and groups stay full width. */
   .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
     float: right;
@@ -3196,9 +3198,10 @@ select,
   .unit-list li { font-size: 0.9rem; }
 }
 
-/* Desktop: the "In this unit" card has the same border and corner rounding as the course menu card above it. */
-@media (min-width: 1024px) {
+/* Desktop and tablet: the "In this unit" card is white, with the same border and corner rounding as the course menu card above it. */
+@media (min-width: 768px) {
   .unit-box {
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
   }
@@ -3206,8 +3209,10 @@ select,
 
 /* Desktop: a smaller gap between the header and the first card on every page, and the "In this unit" heading
    uses the same blue as the course menu heading above it. (2026-12-14: was lesson pages only.) */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   main { padding-top: 12px; }
+}
+@media (min-width: 1024px) {
   .unit-box-title { color: var(--info-heading); }
 }
 
@@ -3232,13 +3237,14 @@ select,
 /* Desktop: "End of the topic" has no dividing line above it. Its card holds the end block, the pager and a breadcrumb.
    The "In this unit" card is white. The breadcrumb under the layout is for phones, so it is hidden here. */
 @media (min-width: 1024px) {
-  .lesson-end { border-top: 0; padding-top: 0; margin-top: 0; }
-  .lesson-crumb--page { display: none; }
-  .unit-box { background: var(--surface); }
   main:has(.lesson-layout) { padding-bottom: 24px; }
 }
-/* Phones and tablets: the breadcrumb inside the end card is not shown (the page breadcrumb below the layout is). */
-@media (max-width: 1023.98px) {
+@media (min-width: 768px) {   /* tablets too: the end block is a white card */
+  .lesson-end { border-top: 0; padding-top: 0; margin-top: 0; }
+  .lesson-crumb--page { display: none; }
+}
+/* Phones: the breadcrumb inside the end card is not shown (the page breadcrumb below the layout is). */
+@media (max-width: 767.98px) {
   .lesson-crumb--card { display: none; }
 }
 
@@ -3269,8 +3275,9 @@ select,
 
 /* ---------- v286: course pages on desktop (1024px and up): one white card, tinted unit cards inside ---------- */
 /* generate.py course_content() wraps the breadcrumb, title and unit sections in .course-card. Phones and tablets
-   keep the plain page. The unit cards (and their drop-down lesson lists) are tinted so they stand out on the white. */
-@media (min-width: 1024px) {
+   keep the plain page. The unit cards (and their drop-down lesson lists) are tinted so they stand out on the white.
+   26 Dec 2026 (Mark): tablets (768px and up) have the white card too. */
+@media (min-width: 768px) {
   .course-card {
     background: var(--surface);
     border: 1px solid #d0d1d5; /* same card edge as the lesson cards */
@@ -6360,7 +6367,7 @@ html.js .share { display: block; }
   html.js .nav-group-panel--tools.is-open,
   html.js .nav-group-panel--mega.is-open { display: block; }
   html.js .nav-tool-cols { display: block; columns: 13.25rem; column-gap: 20px; }
-  html.js .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
+  html.js .nav-tool-group { display: block; break-inside: avoid; margin: 0; padding: 0 0 16px; }   /* padding, not margin: Safari carries a margin over to the top of the next column */
   html.js .nav-tool-heading { margin-bottom: 6px; padding-left: 8px; }
   html.js .nav-tool {
     display: flex;
@@ -6456,7 +6463,6 @@ html.js .share { display: block; }
   .nav-row > .nav-group > .nav-group-btn { padding: 9px 9px; font-size: 0.88rem; }
   .nav-row > .nav-chip::after,
   .nav-row > .nav-group > .nav-group-btn::after { left: 9px; right: 9px; }
-}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6923,10 +6929,18 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   html.js .nav-split-list--tools .nav-tool-group { display: contents; }
   /* PDF Tools: headings for each PDF group, in one column list like the course units. */
   html.js .nav-split-list--pdf.is-active { display: block; columns: 16rem 2; column-gap: 24px; }
-  html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
+  html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; }
   html.js .nav-split-list--tools:not(.nav-split-list--pdf) .nav-tool-heading { display: none; }
   /* Coding Courses and Blog: the cards on the right sit in one column, one under another. */
   html.js .nav-split-list--stack.is-active { grid-template-columns: minmax(0, 24rem); }
+}
+
+/* 26 Dec 2026 (Mark), tablets: the groups in the Coding Courses, Computer Skills and Blog panels sit in a grid, so the headings
+   and links of each row line up. The wrappers add no box of their own. Courses and Tools have long lists, so they keep columns. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  html.js :is(#nav-group-python, #nav-group-skills, #nav-group-blog) > .nav-tool-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; columns: auto; }
+  html.js #nav-group-python > .nav-tool-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.js :is(#nav-group-python, #nav-group-skills, #nav-group-blog) :is(.nav-split-lists, .nav-split-list) { display: contents; }
 }
 
 /* ---------- Python Course: section notes (python-course/section-N-notes.html) and the "Section notes" buttons ---------- */
@@ -11759,6 +11773,42 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .acc-menubtn { flex: 1 1 auto; min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 700; text-align: left; color: #fff; background: var(--wd-bar); border: 0; border-radius: 6px; cursor: pointer; } .acc-menubtn:hover { text-decoration: underline; } .acc-menubtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .acc-menu.is-nav .acc-menulist { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 4px solid var(--wd-bar); } .acc-menu.is-nav .acc-menurow { margin: 0; } .acc-menu.is-nav .acc-menubtn { border-radius: 6px 6px 0 0; }
 .acc-filebox { max-width: 100%; margin: 8px 0; padding: 10px 12px; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; white-space: pre; color: var(--text); background: var(--table-head); border: 1px solid var(--wd-line); border-radius: 4px; }
+
+/* Access Expert (js/access-expert.js and the other access-*.js files of that course) */
+.lesson .lesson-card table.acx-sheet, table.acx-sheet { margin: 0; } .acx-sheet thead th { position: sticky; top: 0; z-index: 2; background: var(--table-head); white-space: nowrap; } .lesson .lesson-card .acx-sheet td:has(> .acx-in, > select), .acx-sheet td:has(> .acx-in, > select) { padding: 2px; }
+.acx-in, .acx-sheet td select { width: 100%; min-height: 36px; box-sizing: border-box; padding: 2px 8px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid transparent; border-radius: 3px; } .acx-sheet td select { border-color: var(--wd-line); min-width: 6rem; } .acx-in:hover { border-color: var(--wd-line); }
+:is(.acx-in, .acx-pick, .acx-text, .acx-ctl):focus-visible, .acx-sheet td select:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; } .acc-number .acx-in, .acc-money .acx-in, .acc-date .acx-in { text-align: right; }
+.acx-total td { background: var(--acc-cur); } .acx-total b { display: block; padding: 2px 8px; } .acx-pick { width: 100%; min-height: 36px; padding: 2px 4px; font: inherit; font-weight: 700; text-align: left; color: var(--title); background: none; border: 0; cursor: pointer; } .acx-pick:is(:hover, .is-sel) { text-decoration: underline; } .acx-sheet tr:has(.acx-pick.is-sel) td { background: var(--acc-cur); }
+.lesson .acx-note, .acx-note { margin: 0; padding: 6px 12px; font-size: 0.93rem; background: var(--table-head); border-bottom: 1px solid var(--wd-line); } .lesson .acx-more, .acx-more { margin: 0; padding: 6px 12px; font-size: 0.93rem; color: var(--text); }
+.acx-panel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; max-height: 21rem; padding: 10px 14px 14px; overflow-y: auto; border-top: 3px double var(--wd-line); background: var(--surface); } .acx-panel[hidden], .acx-asks[hidden] { display: none; } .acx-panel .adz-set input { width: 12rem; } .acx-panel .adz-set.is-wide { flex: 1 1 100%; } .acx-panel .adz-set.is-wide input { width: 100%; }
+.acx-asks { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 12px 0 0; padding: 12px 14px; background: var(--table-head); border: 1px solid var(--wd-line); border-radius: 6px; } .acx-asks .adz-set { font-weight: 700; } .acx-asks .adz-set input { width: 12rem; font-weight: 400; }
+.acc-obj.is-hid { opacity: 0.75; font-style: italic; } .acx-arrow { color: var(--wd-blue); } .lesson .acx-hint, .acx-hint { flex: 1 0 100%; margin: 0 0 8px; font-size: 0.92rem; } .lesson .acx-lab, .acx-lab { margin: 8px 0 4px; font-weight: 700; font-size: 0.95rem; } .acx-tip { font-size: 0.92rem; } .lesson .acx-q, .acx-q { margin: 0 0 14px; }
+.lesson .acx-cardno, .acx-cardno { margin: 0 0 12px; padding: 8px 12px; font-weight: 700; color: #7f1d1d; background: #fee2e2; border-left: 4px solid #dc2626; } .acx-cardno[hidden] { display: none; } .acx .acc-card { width: min(100%, 31rem); } .acx .acc-card .wd-field :is(input, select) { width: 100%; }
+.lesson .lesson-card ol.acx-order, ol.acx-order { margin: 0 0 12px; padding: 0; list-style: none; } .lesson .lesson-card .acx-order li, .acx-order li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 3px 0 3px 8px; border-bottom: 1px solid var(--wd-line); } .lesson .acx-order li::before { content: none; } .acx-order span { flex: 1 1 auto; }
+.acx-code { max-width: 100%; margin: 0 0 12px; padding: 10px 14px; overflow-x: auto; font-size: 1rem; line-height: 1.55; white-space: pre-wrap; color: var(--text); background: var(--table-head); border: 1px solid var(--wd-line); border-radius: 5px; } .lesson .acx-beyond, .acx-beyond { padding: 8px 14px; background: var(--table-head); border-left: 4px solid var(--wd-line); border-radius: 0 5px 5px 0; }
+.acx-form { width: min(30rem, 100% - 24px); box-sizing: border-box; margin: 12px; border: 1px solid var(--wd-line); border-radius: 6px; background: var(--surface); } .acx-fhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; background: var(--current-row); border-bottom: 1px solid var(--wd-line); } .acx-ftitle { font-size: 1.25rem; font-weight: 700; color: var(--title); } .acx-fdate { margin-left: auto; } .acx-pic { flex: none; background: #ffffff; border-radius: 5px; }
+.acx-fbody, .acx-ffoot { display: grid; gap: 6px; padding: 12px 14px; } .acx-ffoot { background: var(--current-row); border-top: 1px solid var(--wd-line); } .acx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .acx-flab { flex: 0 0 8.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.acx-ctl { flex: 0 1 14rem; min-width: 0; min-height: 38px; box-sizing: border-box; padding: 4px 10px; font: inherit; font-size: 1rem; line-height: 1.7; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 3px; } .acx-ctl:disabled, .acx-ctl[readonly] { color: var(--text); background: var(--table-head); opacity: 1; } .acx-ctl:disabled { border-style: dashed; }
+.acx-fbtn { display: inline-block; min-height: 40px; box-sizing: border-box; padding: 7px 18px; font: inherit; font-weight: 700; color: #ffffff; background: var(--acx-btn, #8f2f33); border: 0; border-radius: 5px; cursor: pointer; } .acx-fbtn:hover { text-decoration: underline; } .acx-fbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } .acx-fbtn:disabled { opacity: 0.55; cursor: default; }
+.acx-lay { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 3px 6px; border: 1px dashed transparent; border-radius: 4px; font-weight: 400; color: var(--text); } .acx-lay:hover { border-color: var(--wd-line); text-decoration: none; } .acx-lay.is-sel { background: var(--acc-cur); border-color: var(--wd-blue); text-decoration: none; } .acx-flt { padding: 0 8px; font-weight: 700; }
+:is(.acx-ctl, .acx-rv).is-red { color: #7f1d1d; background: #fecaca; } :is(.acx-ctl, .acx-rv).is-yellow { color: #1f1f1f; background: #fef08a; } :is(.acx-ctl, .acx-rv).is-green { color: #14532d; background: #bbf7d0; } :is(.acx-ctl, .acx-rv).is-blue { color: #1e3a8a; background: #bfdbfe; } :is(.acx-ctl, .acx-rv).is-bold { font-weight: 700; }
+.acx-desk { padding: 14px; background: var(--wd-desk); } .acx .acx-desk { max-height: 36rem; } .acx-page { width: 40rem; min-height: 24rem; box-sizing: border-box; margin: 0 auto; padding: 18px; font-size: 0.86rem; color: #1f2937; background: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); --text: #1f2937; --surface: #ffffff; --title: #7c2d12; --current-row: #f8fafc; --wd-line: #94a3b8; } .acx-page.is-land { width: 52rem; min-height: 20rem; }
+.acx-cols { display: flex; align-items: flex-start; margin-top: 12px; } .acx-col { min-width: 0; box-sizing: border-box; } .acx-card { padding: 5px 8px; border: 1px dashed #94a3b8; border-radius: 3px; } .acx-rv { padding: 0 4px; border-radius: 3px; } .lesson .acx-pageno, .acx-pageno { margin: 14px 0 0; font-size: 0.86rem; text-align: right; color: #334155; }
+.lesson .lesson-card table.acx-rt, table.acx-rt { width: 100%; min-width: 0; margin: 0; border: 0; border-collapse: collapse; font-size: 0.86rem; } .lesson .lesson-card .acx-rt :is(th, td), .acx-rt :is(th, td) { padding: 3px 6px; text-align: left; color: #1f2937; background: none; border: 0; border-bottom: 1px solid #cbd5e1; } .acx-rt .acx-pick, .acx-card .acx-pick { color: #7c2d12; font-size: 0.86rem; min-height: 28px; }
+.acx-note.is-warn { color: #1f1f1f; background: #fff4ce; } .is-small .acx-form { width: auto; margin: 8px; } .is-small .acx-flab { flex-basis: 100%; } .is-small .acx-ctl { flex: 1 1 100%; }
+.acx-ed { display: flex; margin: 4px 12px 12px; border: 1px solid var(--wd-line); border-radius: 5px; overflow: hidden; } .acx-ed .acx-nums { flex: none; margin: 0; padding: 10px 8px; font: 1.02rem/1.6 Consolas, Menlo, "DejaVu Sans Mono", monospace; text-align: right; color: var(--text); opacity: 0.75; background: var(--table-head); border: 0; border-right: 1px solid var(--wd-line); border-radius: 0; user-select: none; } .acx-text { flex: 1 1 auto; min-width: 0; min-height: 12rem; box-sizing: border-box; margin: 0; padding: 10px 12px; font: 1.02rem/1.6 Consolas, Menlo, "DejaVu Sans Mono", monospace; color: var(--text); background: var(--surface); border: 0; border-radius: 0; resize: none; overflow-y: hidden; } .acx-sqllab { display: block; padding: 8px 12px 0; font-size: 0.93rem; font-weight: 700; }
+.acx-tables { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 12px; background: var(--wd-desk); } .acx-table { display: grid; min-width: 8.5rem; font-size: 0.92rem; line-height: 1.5; background: var(--surface); border: 1px solid var(--wd-line); border-radius: 5px; overflow: hidden; } .acx-table b { padding: 3px 10px; color: var(--title); background: var(--table-head); border-bottom: 1px solid var(--wd-line); } .acx-table span { padding: 4px 10px 6px; }
+.lesson .lesson-card ul.acx-joins, ul.acx-joins { margin: 0; padding: 8px 12px; list-style: none; font-size: 0.95rem; border-bottom: 1px solid var(--wd-line); } .lesson .lesson-card .acx-joins li, .acx-joins li { margin: 0; padding: 0; } .lesson .acx-joins li::before { content: none; } .acx-grid tbody th { position: sticky; left: 0; z-index: 1; text-align: right !important; background: var(--table-head) !important; }
+.lesson .lesson-card ol.acx-acts, ol.acx-acts { margin: 0; padding: 8px 12px; list-style: none; } .acx-acts ol.acx-acts { margin: 4px 0 0 14px; padding: 0 0 0 10px; border-left: 3px solid var(--wd-line); } .lesson .lesson-card .acx-acts li, .acx-acts li { margin: 0 0 6px; padding: 0; } .lesson .acx-acts li::before { content: none; }
+.acx-act { width: 100%; min-height: 40px; padding: 7px 12px; font: inherit; font-size: 0.97rem; line-height: 1.5; text-align: left; overflow-wrap: anywhere; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 5px; cursor: pointer; } .acx-act:hover { background: var(--current-row); } .acx-act.is-sel { background: var(--acc-cur); border-color: var(--wd-blue); } .acx-act:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; } .acx-act.is-note { font-style: italic; } .acx-act small { font-size: 0.86rem; font-weight: 700; }
+.acx-actno { display: inline-block; min-width: 1.7em; margin-right: 4px; font-size: 0.86rem; font-weight: 700; color: var(--wd-blue); } .lesson .acx-else, .acx-else { margin: 4px 0 4px 12px; }
+.acx-msg { width: min(26rem, 100% - 24px); box-sizing: border-box; margin: 12px; color: var(--text); background: var(--surface); border: 2px solid var(--wd-blue); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); overflow: hidden; } .lesson .acx-msgt, .acx-msgt { margin: 0; padding: 5px 12px; font-size: 0.9rem; font-weight: 700; color: #ffffff; background: var(--wd-bar); } .lesson .acx-msgm, .acx-msgm { margin: 0; padding: 14px 16px; white-space: pre-line; } .acx-msgi { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 8px; color: #1f1f1f; background: #ffe98a; border-radius: 50%; }
+.acx-trace { margin: 12px; padding: 10px 14px; background: var(--table-head); border: 1px solid var(--wd-line); border-radius: 6px; } .lesson .acx-trace p, .acx-trace p { margin: 0 0 6px; } .lesson .lesson-card .acx-trace ol, .acx-trace ol { margin: 0; padding-left: 1.6em; } .acx-trace .is-err { font-weight: 700; color: #b91c1c; } :root:not([data-theme="light"]) .acx-trace .is-err { color: #fca5a5; }
+.acx-disk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 12px; padding: 12px; } .acx-place { border: 1px solid var(--wd-line); border-radius: 6px; background: var(--surface); overflow: hidden; } .lesson .acx-placehead, .acx-placehead { display: grid; margin: 0; padding: 8px 12px; background: var(--table-head); border-bottom: 1px solid var(--wd-line); } .acx-placehead span { font-size: 0.88rem; overflow-wrap: anywhere; }
+.lesson .acx-rights, .acx-rights { margin: 0; padding: 6px 12px; font-size: 0.92rem; border-bottom: 1px dashed var(--wd-line); } .lesson .acx-nofile, .acx-nofile { margin: 0; padding: 10px 12px; font-size: 0.92rem; } .lesson .lesson-card .acx-place ul, .acx-place ul { margin: 0; padding: 8px 12px 10px; list-style: none; display: grid; gap: 8px; } .lesson .lesson-card .acx-place li, .acx-place li { display: grid; margin: 0; padding: 6px 10px; border-left: 4px solid var(--wd-line); overflow-wrap: anywhere; font-size: 0.95rem; } .acx-place li span { font-size: 0.88rem; } .lesson .lesson-card .acx-place li.is-on, .acx-place li.is-on { border-left-color: var(--wd-blue); background: var(--current-row); } .acx-place li.is-lock { opacity: 0.8; font-style: italic; }
+.lesson .acx-bar, .acx-bar { margin: 0; padding: 9px 12px; color: #1f1f1f; background: #fff4ce; border-bottom: 1px solid #b45309; } .lesson .acx-bar.is-red, .acx-bar.is-red { background: #fde7e9; border-color: #b91c1c; } .acx .acc-side[hidden] { display: none; } .lesson .lesson-card .acx-imm ul, .acx-imm ul { margin: 0; padding: 0 0 0 1.1rem; }
+.acx-imm { margin: 12px; padding: 10px 14px; background: var(--table-head); border: 1px solid var(--wd-line); border-radius: 6px; } .lesson .acx-imm p, .acx-imm p { margin: 0 0 6px; } .acx-imm pre { margin: 0; padding: 0; font: 1rem/1.5 Consolas, Menlo, "DejaVu Sans Mono", monospace; white-space: pre-wrap; color: var(--text); background: none; border: 0; }
+.acx .wd-statusbar { justify-content: space-between; flex-wrap: wrap; } .acx .acc-scroll { max-height: 27rem; }
 
 
 /* ---------- Word for IGCSE ICT (26 Dec 2026): js/word-igcse.js. .is-flow: every paragraph has its own place on the paper. --S is 1 cm and --pt is 1 point on the screen ---------- */

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A button starts three actions of a macro: open a form, show a message, print</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="24" y="130" width="128" height="42" rx="6" fill="#a4373a" stroke="#a4373a" stroke-width="1"/>
+  <text x="88.0" y="158.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Start</text>
+  <path d="M160 151H200" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="210" y="40" width="246" height="62" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="333" y="79" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OpenForm</text>
+  <path d="M333 104V124" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="210" y="128" width="246" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="333" y="167" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If Paid = No</text>
+  <path d="M333 192V212" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="210" y="216" width="246" height="62" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="333" y="255" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MessageBox</text>
+  <text x="240" y="322" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One click, many steps</text>
+</svg>
