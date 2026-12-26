@@ -123,7 +123,7 @@ SLOT = {"d2": ("dk2", "text2"), "a1": ("accent1", "accent1"), "a2": ("accent2", 
 
 
 def themed(doc, pairs, f, heads=True):
-    """The colors and fonts of the page as the real theme of the file, and theme colors and fonts in the styles and words."""
+    """The colours and fonts of the page as the real theme of the file, and theme colours and fonts in the styles and words."""
     import re
     j = f["jobs"]
     c = j.get("cset", {}).get(j["th"]["c"]) or CSETS["Office"]

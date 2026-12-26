@@ -296,7 +296,7 @@
      "html": "<ol><li>Tick <strong>Use wildcards</strong>. Find what: <code>gr?y</code>. Click <strong>Find All</strong>. How many?</li><li>Find <code>\\(*\\) </code> with a space at the end. The \\ says: a real bracket, please. What is yellow now?</li><li>Leave Replace with empty and click <strong>Replace All</strong>.</li><li>Find <code>&lt;rent&gt;</code>. It finds only the whole word.</li></ol>",
      "doc": {
       "paras": [
-       "The gray door is for house A.",
+       "The grey door is for house A.",
        "The grey door is for house B.",
        "The rent (see page 4) is £450.",
        "The deposit (see page 6) is £300.",
@@ -1182,7 +1182,7 @@
     {
      "type": "learn",
      "title": "Red becomes Heading 2",
-     "html": "<ol><li>Click <strong>Find and Replace</strong>. Leave both boxes empty.</li><li>Format to find: <strong>Font color: Red</strong>. New format: <strong>Style: Heading 2</strong>.</li><li>Click <strong>Replace All</strong>. The three headings have a real style now.</li></ol>",
+     "html": "<ol><li>Click <strong>Find and Replace</strong>. Leave both boxes empty.</li><li>Format to find: <strong>Font colour: Red</strong>. New format: <strong>Style: Heading 2</strong>.</li><li>Click <strong>Replace All</strong>. The three headings have a real style now.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -1803,7 +1803,7 @@
     },
     {
      "type": "code",
-     "title": "Find the mistake: a tip in the wrong colors",
+     "title": "Find the mistake: a tip in the wrong colours",
      "html": "<p>This tip was pasted with the look of the website.</p><ol><li>Click <strong>Undo</strong>, or delete the two lines from the website. Leave one empty line.</li><li>Paste the text with <strong>Merge Formatting</strong>.</li></ol>",
      "doc": {
       "paras": [
@@ -2046,7 +2046,7 @@
       },
       {
        "type": "looks",
-       "label": "The heading has the color of our headings",
+       "label": "The heading has the colour of our headings",
        "fail": "Your document {got}. Click Undo and choose another paste option.",
        "words": [
         "Fire safety"
@@ -2177,7 +2177,7 @@
     },
     {
      "type": "quiz",
-     "ask": "Which paste option brings no bold, no color and no picture?",
+     "ask": "Which paste option brings no bold, no colour and no picture?",
      "options": [
       "Keep Text Only",
       "Merge Formatting",
@@ -2274,7 +2274,7 @@
       {
        "type": "outline",
        "label": "The title is a Heading 1",
-       "fail": "Your document {got}. Find Font color: Red and choose Style: Heading 1.",
+       "fail": "Your document {got}. Find Font colour: Red and choose Style: Heading 1.",
        "is": [
         [
          1,
@@ -2298,7 +2298,7 @@
       "Click Find and Replace. Find what: (<[A-Za-z]@>), (<[A-Za-z]@>). Replace with: \\2 \\1. Tick Use wildcards. Click Replace All.",
       "Click Find and Replace. Find what: ([0-9]{2})/([0-9]{2})/([0-9]{4}). Replace with: \\3-\\2-\\1. Tick Use wildcards. Click Replace All.",
       "Click Find and Replace. Find what: ^t. Replace with: , since . Click Replace All.",
-      "Click Find and Replace. Leave Find what empty. Format to find: Font color: Red. Leave Replace with empty. New format: Style: Heading 1. Click Replace All.",
+      "Click Find and Replace. Leave Find what empty. Format to find: Font colour: Red. Leave Replace with empty. New format: Style: Heading 1. Click Replace All.",
       "Click Save As. File name: MEMBERS. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
      ],
      "finish": {

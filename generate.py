@@ -60,6 +60,7 @@ HIDDEN_COURSES = {"igcse-cs",
                   "powerpoint-igcse", "word-igcse", "access-igcse", "word-advanced", "access-advanced", "powerpoint-advanced", "powerpoint-expert", "access-expert", "word-expert",
                   # Data Analysis Intermediate (26 Dec 2026)
                   "data-course-2"}
+SOON_COURSES = HIDDEN_COURSES - {"igcse-cs"}   # listed in the menus as "Coming soon", with no link (27 Dec 2026)
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
@@ -922,10 +923,11 @@ PYTHON_CARDS = [
 ]
 
 
-def python_courses():
+def python_courses(soon=False):
+    """The built courses. soon: also the hidden ones that the menus list as "Coming soon"."""
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
-    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key) and key not in HIDDEN_COURSES]
+    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key) and key not in (HIDDEN_COURSES - SOON_COURSES if soon else HIDDEN_COURSES)]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
@@ -939,33 +941,45 @@ COURSE_SUBGROUPS = [
 COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
 
 
-def course_groups():
+def course_groups(soon=False):
     """[(heading, [(key, label, blurb, icon), ...]), ...] for the built courses; a heading with no built course is left out."""
-    cards = {card[0]: card for card in python_courses()}
+    cards = {card[0]: card for card in python_courses(soon)}
     groups = [(heading, [cards[key] for key in keys if key in cards]) for heading, keys in COURSE_GROUPS]
     return [(heading, items) for heading, items in groups if items]
+
+
+def menu_card(root, key, label, blurb, icon, live, current):
+    """One course card in a header panel. A course that is not ready says "Coming soon" and is not a link."""
+    inner = (f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+             f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb if live else "Coming soon")}</span></span>')
+    if not live:
+        return f'<span class="nav-chip nav-tool nav-tool--soon">{inner}</span>'
+    mark = ' aria-current="page"' if current else ""
+    return f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{mark}>{inner}</a>'
+
+
+def drawer_course(root, key, label, live, current):
+    """One course in the phone menu."""
+    if not live:
+        return f'<span class="drawer-link drawer-sub drawer-soon">{esc(label)}: coming soon</span>'
+    return drawer_link(f"{root}{key}/index.html", label, current, " drawer-sub")
 
 
 def python_nav_group(root, nav_active):
     """The Coding Courses entry in the tablet and larger header, in the same split style as the Courses and Tools panels.
     On desktop the left column has a row for each kind of course (Starter Coding, Web Coding, Programming, Computer Science); hovering or
     clicking a row shows its course cards on the right. Tablets and browsers without JavaScript show every group in columns."""
-    keys = [key for _, items in course_groups() for key, _, _, _ in items]
+    keys = [key for _, items in course_groups(True) for key, _, _, _ in items]
     current = " is-current" if nav_active in keys else ""
-    cur = lambda key: ' aria-current="page"' if nav_active == key else ""
     items = []
-    built = {card[0]: card for card in python_courses()}
-    for heading, cards in course_groups():
+    built = {card[0]: card for card in python_courses(True)}
+    for heading, cards in course_groups(True):
         body = ""
         for sub, sub_keys in dict(COURSE_SUBGROUPS)[heading]:
             sub_cards = [built[key] for key in sub_keys if key in built]
             if sub_cards:
                 body += (f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(sub)}</p>'
-                         + "".join(
-                             f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
-                             f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
-                             f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
-                             for key, label, blurb, icon in sub_cards)
+                         + "".join(menu_card(root, key, label, blurb, icon, key not in SOON_COURSES, nav_active == key) for key, label, blurb, icon in sub_cards)
                          + '</div>')
         items.append((f"nav-coding-{slug(heading)}", heading, any(nav_active == key for key, _, _, _ in cards), body))
     return (f'<div class="nav-group nav-group--wide">'
@@ -979,8 +993,8 @@ def python_nav_group(root, nav_active):
 def python_drawer_group(root, nav_active):
     """The Coding Courses entry in the phone menu: a list that opens for each kind of course."""
     return drawer_main("coding", "Coding Courses", "".join(
-        drawer_sublist(heading, "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") for key, label, _, _ in items))
-        for heading, items in course_groups()))
+        drawer_sublist(heading, "".join(drawer_course(root, key, label, key not in SOON_COURSES, nav_active == key) for key, label, _, _ in items))
+        for heading, items in course_groups(True)))
 
 
 # The Computer Skills entry in the header (Excel Basic, 20 Dec 2026): office courses, one heading per program. A course with
@@ -1041,9 +1055,7 @@ def skills_groups():
     built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
-        if all(key in HIDDEN_COURSES for key in keys):   # every course under this heading is hidden, so the heading is too
-            continue
-        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys if key not in HIDDEN_COURSES]
+        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)) and key not in HIDDEN_COURSES,) for key in keys]
         out.append((heading, program, cards or [("", f"{program} Basic", "Coming soon", SOON_ICON, False)]))
     return out
 
@@ -1054,11 +1066,7 @@ def skills_nav_group(root, nav_active):
     items = []
     for heading, program, cards in skills_groups():
         body = f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading) + ("" if program == heading else f" ({esc(program)})")}</p>'
-        for key, label, blurb, icon, live in cards:
-            inner = (f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
-                     f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb if live else "Coming soon")}</span></span>')
-            body += (f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{" aria-current=" + chr(34) + "page" + chr(34) if nav_active == key else ""}>{inner}</a>'
-                     if live else f'<span class="nav-chip nav-tool nav-tool--soon">{inner}</span>')
+        body += "".join(menu_card(root, key, label, blurb, icon, live, nav_active == key) for key, label, blurb, icon, live in cards)
         items.append((f"nav-skills-{slug(heading)}", heading, any(nav_active == c[0] for c in cards), body + '</div>'))
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
@@ -1070,9 +1078,8 @@ def skills_nav_group(root, nav_active):
 def skills_drawer_group(root, nav_active):
     """The Computer Skills entry in the phone menu: a list that opens for each program, with its courses (or "coming soon")."""
     return drawer_main("skills", "Computer Skills", "".join(
-        drawer_sublist(heading if program == heading else f"{heading} ({program})", "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") if live
-                  else f'<span class="drawer-link drawer-sub drawer-soon">{esc(label)}: coming soon</span>'
-                  for key, label, _, _, live in cards))
+        drawer_sublist(heading if program == heading else f"{heading} ({program})",
+                       "".join(drawer_course(root, key, label, live, nav_active == key) for key, label, _, _, live in cards))
         for heading, program, cards in skills_groups()))
 
 
@@ -2369,13 +2376,18 @@ def course_intro(key):
     return "".join(f'<p class="course-intro">{text}</p>' for text in COURSE_INTRO.get(key, ()))
 
 
+def soon_row(label):
+    return f'<li><span class="unit-todo">{esc(label)}: coming soon</span></li>'
+
+
 def explore_groups(here="", inside="", root="../"):
     """The FOOTER_EXPLORE links as <details> groups. The arguments are those of explore_card()."""
     groups = []
     for heading, links in FOOTER_EXPLORE:
-        links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES]
+        links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES - SOON_COURSES]
         rows = "".join(
             f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
+            else soon_row(label) if href.split("/")[0] in SOON_COURSES
             else f'<li><a href="{root}{href}">{esc(label)}</a></li>' for label, href in links)
         opened = " open" if any(href in (here, inside) for _, href in links) else ""
         groups.append(f'<details class="explore-group"{opened}><summary>{esc(heading)}</summary><ul class="unit-list">{rows}</ul></details>')
@@ -2403,10 +2415,11 @@ def more_courses_card(here):
     def rows(items):
         return "".join(
             f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == page
+            else soon_row(label) if here not in HIDDEN_COURSES and href.split("/")[0] in SOON_COURSES
             else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in items)
 
-    if here not in HIDDEN_COURSES:   # a visible page lists no hidden course, so no group is left empty
-        links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES]
+    if here not in HIDDEN_COURSES:
+        links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES - SOON_COURSES]
     addresses = dict((href, label) for label, href in links)
     groups = [(heading, [(addresses[f"{k}/index.html"], f"{k}/index.html") for k in keys if f"{k}/index.html" in addresses])
               for heading, keys, _ in SKILLS_GROUPS]

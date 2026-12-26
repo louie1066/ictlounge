@@ -16,7 +16,7 @@ PRACTICE = {   # section number -> (practice file, other files, text)
     2: ("boat-rules-may.docx", ["boat-rules-june.docx"], "They are the two versions of the project in this section. In Word, use Review > Compare > Compare: the May file is the original and the June file is the revised document. The model answer is the finished document. Its protection has no password, so you can stop it."),
     3: ("railway-list.docx", [], "It is the messy list of the project in this section. Try each pattern on a copy. The model answer is the finished list."),
     4: ("rescue-dogs-text.docx", [], "It is the text of the project in this section, with no styles yet. The model answer has the styles, the table style as a look of the table, automatic hyphenation and line numbers."),
-    5: ("furniture-repairs-text.docx", [], "It is the text of the project in this section, with Word's own theme. The model answer has the new colors and fonts as a real theme: click in a heading and look at the color in the menu Font Color."),
+    5: ("furniture-repairs-text.docx", [], "It is the text of the project in this section, with Word's own theme. The model answer has the new colours and fonts as a real theme: click in a heading and look at the colour in the menu Font Colour."),
     6: ("cat-boarding-letter.docx", [], "It is the letter of the project in this section. Building blocks are saved in templates, not in documents. So the model answer has the finished letter, and on its last page a list of the blocks with their settings."),
     7: ("cave-survey-text.docx", [], "It is the text of the project in this section, without captions, lists and index. In the model answer they are real fields: press Ctrl + A and F9, and Word counts everything again."),
     8: ("peatland-briefing-text.docx", [], "It is the text of the project in this section, with no sources. In the model answer the sources are in the file: open References > Manage Sources and look at the Current List. All the books and web pages are made up."),
@@ -30,7 +30,7 @@ SECTIONS = [
     ("Versions and Protection", "Go back to an old version, compare two files, link text, and decide who can change what."),
     ("Find, Replace and Paste", "Clean a long text in seconds with special characters, wildcards and the right paste option."),
     ("Styles and Page Layout", "Character and table styles, style families, hyphenation, line numbers and page rules."),
-    ("One Look for Every Document", "Your own colors, fonts, theme and style set, and a template for old documents."),
+    ("One Look for Every Document", "Your own colours, fonts, theme and style set, and a template for old documents."),
     ("Building Blocks", "Save text that you use again and again, and share it with your team."),
     ("Captions, Figures and an Index", "Numbered captions with chapter numbers, a table of figures, and an index."),
     ("Sources and Bibliography", "Name your sources, cite them, and let Word write the bibliography."),
@@ -87,7 +87,7 @@ for ask, options, skill in [
     ("A heading moves to another page. What must you do to its cross-reference?", ["Update it", "Type it again", "Delete it", "Print it"], "cross-references"),
     ("What does Track Changes do?", ["It marks what is added and deleted", "It saves a copy each hour", "It checks the spelling", "It sends the file"], "track-changes"),
     ("What is a .dotx file?", ["A Word template", "A picture", "A list of data", "A web page"], "save-your-own-template"),
-    ("Why do you protect a form?", ["So that only the answers can change", "So that it prints faster", "So that nobody can read it", "So that it has colors"], "protect-a-form"),
+    ("Why do you protect a form?", ["So that only the answers can change", "So that it prints faster", "So that nobody can read it", "So that it has colours"], "protect-a-form"),
 ]:
     if skill not in LESSONS:
         raise SystemExit(f"{skill} is not a lesson: " + ", ".join(k for k in LESSONS if LESSONS[k][1] == A))

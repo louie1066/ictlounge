@@ -30,7 +30,7 @@
       "height": 480
      },
      "word": {
-      "path": "File > Options > Trust Center > Trust Center Settings > Macro Settings",
+      "path": "File > Options > Trust Centre > Trust Centre Settings > Macro Settings",
       "note": "Leave the setting <strong>Disable VBA macros with notification</strong>. Files with macros end with <strong>.docm</strong> or <strong>.dotm</strong>. Word blocks macros in files from the internet, and there is no button Enable."
      }
     },
@@ -1019,7 +1019,7 @@
     {
      "type": "learn",
      "title": "In Word: give it a shortcut",
-     "html": "<p>You need the macro <strong>Sign</strong> from the last lesson, or any other macro.</p><p><strong>Do you have Word?</strong> Then try this now. If not, read the steps and go on.</p><ol><li>Click <strong>File &gt; Options &gt; Customize Ribbon</strong>. At the bottom, next to <strong>Keyboard shortcuts</strong>, click <strong>Customize</strong>.</li><li>Categories: <strong>Macros</strong>. Choose your macro on the right.</li><li>Click in <strong>Press new shortcut key</strong>. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> or other free keys.</li><li>Click <strong>Assign</strong>, then <strong>Close</strong>. Press the keys in your document.</li></ol><p><strong>You should see:</strong> the macro runs when you press the keys.</p>"
+     "html": "<p>You need the macro <strong>Sign</strong> from the last lesson, or any other macro.</p><p><strong>Do you have Word?</strong> Then try this now. If not, read the steps and go on.</p><ol><li>Click <strong>File &gt; Options &gt; Customise Ribbon</strong>. At the bottom, next to <strong>Keyboard shortcuts</strong>, click <strong>Customise</strong>.</li><li>Categories: <strong>Macros</strong>. Choose your macro on the right.</li><li>Click in <strong>Press new shortcut key</strong>. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> or other free keys.</li><li>Click <strong>Assign</strong>, then <strong>Close</strong>. Press the keys in your document.</li></ol><p><strong>You should see:</strong> the macro runs when you press the keys.</p>"
     },
     {
      "type": "quiz",
@@ -1881,7 +1881,7 @@
       },
       {
        "code": "wdColorDarkBlue",
-       "say": "A color name"
+       "say": "A colour name"
       }
      ],
      "remember": [
@@ -2065,7 +2065,7 @@
     {
      "type": "code",
      "title": "Your turn: the company look",
-     "html": "<p>Change the macro <strong>Title</strong>:</p><ol><li>Size <strong>24</strong>, color <strong>wdColorDarkBlue</strong>.</li><li>A new line: bold is <strong>True</strong>.</li><li>The comment says: <strong>Title in the company look</strong>.</li><li>Run it.</li></ol>",
+     "html": "<p>Change the macro <strong>Title</strong>:</p><ol><li>Size <strong>24</strong>, colour <strong>wdColorDarkBlue</strong>.</li><li>A new line: bold is <strong>True</strong>.</li><li>The comment says: <strong>Title in the company look</strong>.</li><li>Run it.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -2225,27 +2225,27 @@
     {
      "type": "learn",
      "title": "Everybody wants Lena’s macro",
-     "html": "<p>The macro is in Lena’s Normal.dotm, on her computer. For the others, it must be in the company template. The <strong>Organizer</strong> copies it. You know this box: in Section 4 it copied styles.</p><!--term-->",
+     "html": "<p>The macro is in Lena’s Normal.dotm, on her computer. For the others, it must be in the company template. The <strong>Organiser</strong> copies it. You know this box: in Section 4 it copied styles.</p><!--term-->",
      "terms": [
       {
-       "word": "Organizer (macros)",
+       "word": "Organiser (macros)",
        "say": "Copies modules from one file to another."
       }
      ],
      "image": {
       "src": "word-expert/copy-a-macro.svg",
-      "alt": "The Organizer copies a module with macros from one file to another",
+      "alt": "The Organiser copies a module with macros from one file to another",
       "width": 640,
       "height": 480
      },
      "word": {
-      "path": "View > Macros > View Macros > Organizer",
+      "path": "View > Macros > View Macros > Organiser",
       "note": "The tab is <strong>Macro Project Items</strong>. Use <strong>Close File</strong> and <strong>Open File</strong> under a list to choose another file."
      }
     },
     {
      "type": "quiz",
-     "ask": "What does the Organizer copy?",
+     "ask": "What does the Organiser copy?",
      "options": [
       "A module with all its macros",
       "One line of code",
@@ -2258,7 +2258,7 @@
     {
      "type": "learn",
      "title": "From Normal to company",
-     "html": "<ol><li>Click <strong>Organizer</strong>. In: <strong>Normal.dotm</strong>. To: <strong>company.dotm</strong>.</li><li>Choose <strong>NewMacros</strong> on the first list. Click <strong>Rename</strong>: <strong>LetterMacros</strong>.</li><li>Open the Organizer again. Choose <strong>LetterMacros</strong> and click <strong>Copy -&gt;</strong>.</li><li>Click <strong>View Macros</strong>. How many times is Sign there?</li></ol>",
+     "html": "<ol><li>Click <strong>Organiser</strong>. In: <strong>Normal.dotm</strong>. To: <strong>company.dotm</strong>.</li><li>Choose <strong>NewMacros</strong> on the first list. Click <strong>Rename</strong>: <strong>LetterMacros</strong>.</li><li>Open the Organiser again. Choose <strong>LetterMacros</strong> and click <strong>Copy -&gt;</strong>.</li><li>Click <strong>View Macros</strong>. How many times is Sign there?</li></ol>",
      "doc": {
       "paras": [
        {
@@ -2321,18 +2321,18 @@
       }
      ],
      "remember": [
-      "The Organizer copies whole modules, not single macros.",
+      "The Organiser copies whole modules, not single macros.",
       "Rename NewMacros before you copy it."
      ]
     },
     {
      "type": "learn",
      "title": "In Word: copy a module",
-     "html": "<p>You need the macro <strong>Sign</strong> in Normal.dotm. Open a new document and save it as <strong>Test.docm</strong> (Word Macro-Enabled Document).</p><p><strong>Do you have Word?</strong> Then try this now. If not, read the steps and go on.</p><ol><li>Click <strong>View &gt; Macros &gt; View Macros &gt; Organizer</strong>.</li><li>On one side you see Test.docm, on the other side Normal.dotm. Choose <strong>NewMacros</strong> under Normal.dotm.</li><li>Click <strong>Copy</strong>, then <strong>Close</strong>.</li><li>Save the document. When you do not need it any more, delete the file Test.docm.</li></ol><p><strong>You should see:</strong> NewMacros in both lists.</p>"
+     "html": "<p>You need the macro <strong>Sign</strong> in Normal.dotm. Open a new document and save it as <strong>Test.docm</strong> (Word Macro-Enabled Document).</p><p><strong>Do you have Word?</strong> Then try this now. If not, read the steps and go on.</p><ol><li>Click <strong>View &gt; Macros &gt; View Macros &gt; Organiser</strong>.</li><li>On one side you see Test.docm, on the other side Normal.dotm. Choose <strong>NewMacros</strong> under Normal.dotm.</li><li>Click <strong>Copy</strong>, then <strong>Close</strong>.</li><li>Save the document. When you do not need it any more, delete the file Test.docm.</li></ol><p><strong>You should see:</strong> NewMacros in both lists.</p>"
     },
     {
      "type": "quiz",
-     "ask": "Did you try it in Word? On which tab of the Organizer are the macros?",
+     "ask": "Did you try it in Word? On which tab of the Organiser are the macros?",
      "options": [
       "Macro Project Items",
       "Styles",
@@ -2428,7 +2428,7 @@
       {
        "type": "modules",
        "label": "company.dotm has both modules",
-       "fail": "Your document {got}. Open the Organizer and look at both lists.",
+       "fail": "Your document {got}. Open the Organiser and look at both lists.",
        "is": {
         "company.dotm": [
          "LetterMacros",
@@ -2447,8 +2447,8 @@
       }
      ],
      "solution": [
-      "Click Organizer. In: Normal.dotm. Choose NewMacros. Click Rename. New name: LetterMacros. Click OK.",
-      "Click Organizer. In: Normal.dotm. To: company.dotm. Choose LetterMacros. Click Copy ->. Click Close."
+      "Click Organiser. In: Normal.dotm. Choose NewMacros. Click Rename. New name: LetterMacros. Click OK.",
+      "Click Organiser. In: Normal.dotm. To: company.dotm. Choose LetterMacros. Click Copy ->. Click Close."
      ],
      "finish": {
       "paras": [
@@ -2547,7 +2547,7 @@
       {
        "type": "modules",
        "label": "The modules are in the right files",
-       "fail": "Your document {got}. Open the Organizer and look at both lists.",
+       "fail": "Your document {got}. Open the Organiser and look at both lists.",
        "is": {
         "Document1.docm": [
          "Letters"
@@ -2559,9 +2559,9 @@
       }
      ],
      "solution": [
-      "Click Organizer. In: Document1.docm. Choose OldTests. Click Delete.",
+      "Click Organiser. In: Document1.docm. Choose OldTests. Click Delete.",
       "Choose NewMacros. Click Rename: Letters. Click OK.",
-      "Click Organizer. In: Document1.docm. To: Normal.dotm. Choose Letters. Click Copy ->. Click Close."
+      "Click Organiser. In: Document1.docm. To: Normal.dotm. Choose Letters. Click Copy ->. Click Close."
      ],
      "finish": {
       "paras": [
@@ -3751,7 +3751,7 @@
     },
     {
      "type": "quiz",
-     "ask": "The Organizer can copy one single macro out of a module.",
+     "ask": "The Organiser can copy one single macro out of a module.",
      "options": [
       "True",
       "False"
@@ -3786,7 +3786,7 @@
     {
      "type": "code",
      "title": "Project: a list for a plant nursery",
-     "html": "<p><strong>15 marks.</strong> Fern Hollow makes a new plant list every week. The macros are almost ready.</p><ol><li><strong>ListLook</strong> stops with an error: a color name has a typing mistake. Repair it. Change the size from 14 to <strong>20</strong>. (3)</li><li><strong>SoldOut</strong> finds the lines with “sold”. Write the line that makes the paragraph <strong>red</strong> (wdColorRed). (3)</li><li>Run both macros. (2)</li><li>Delete the three empty lines in the list. (1)</li><li>Record the macro <strong>Bye</strong>, shortcut <strong>Ctrl+Alt+B</strong>, in <strong>Normal.dotm</strong>: Ctrl + End, Enter, type <strong>Fern Hollow, open every day</strong>. (4)</li><li>Save as <strong>SPRING LIST</strong> in <strong>Shared</strong>. (2)</li></ol>",
+     "html": "<p><strong>15 marks.</strong> Fern Hollow makes a new plant list every week. The macros are almost ready.</p><ol><li><strong>ListLook</strong> stops with an error: a colour name has a typing mistake. Repair it. Change the size from 14 to <strong>20</strong>. (3)</li><li><strong>SoldOut</strong> finds the lines with “sold”. Write the line that makes the paragraph <strong>red</strong> (wdColorRed). (3)</li><li>Run both macros. (2)</li><li>Delete the three empty lines in the list. (1)</li><li>Record the macro <strong>Bye</strong>, shortcut <strong>Ctrl+Alt+B</strong>, in <strong>Normal.dotm</strong>: Ctrl + End, Enter, type <strong>Fern Hollow, open every day</strong>. (4)</li><li>Save as <strong>SPRING LIST</strong> in <strong>Shared</strong>. (2)</li></ol>",
      "doc": {
       "paras": [
        {

@@ -2449,6 +2449,8 @@ html.viewer-open {
 .unit-box-title { font-size: 1.15rem; margin: 0 0 4px; }
 .unit-name { margin: 0 0 12px; color: var(--text-muted); font-weight: 600; }
 .unit-list { list-style: none; margin: 0; padding: 0; }
+/* A course in a header panel that is not ready yet: shown, but not a link. */
+.nav-tool--soon { opacity: 0.65; cursor: default; pointer-events: none; }
 .unit-list li { border-top: 1px solid var(--border); padding: 8px 0; }
 .unit-list a { color: var(--link); }
 .unit-back { margin: 0; padding: 12px 8px 4px; border-top: 1px solid var(--border); text-align: center; font-weight: 700; }

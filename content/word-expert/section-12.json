@@ -234,7 +234,7 @@
     {
      "type": "learn",
      "title": "Your score",
-     "html": "<!--term--><p>You see your score on the screen when you finish. Many test centers say that you need 700 to pass. Microsoft says that the pass score depends on the exam, so read the newest rules before you book.</p>",
+     "html": "<!--term--><p>You see your score on the screen when you finish. Many test centres say that you need 700 to pass. Microsoft says that the pass score depends on the exam, so read the newest rules before you book.</p>",
      "terms": [
       {
        "word": "Scaled score",
@@ -359,7 +359,7 @@
       }
      ],
      "solution": [
-      "Click Customize Quick Access Toolbar. Choose Quick Print, then Email. Choose Redo to take it away."
+      "Click Customise Quick Access Toolbar. Choose Quick Print, then Email. Choose Redo to take it away."
      ],
      "finish": {
       "paras": [
@@ -1397,8 +1397,8 @@
     },
     {
      "type": "code",
-     "title": "Project 3, task 3: Night colors",
-     "html": "<p>Make our own color set for all documents, and use it:</p><ul><li>Name: <strong>Nightjar</strong></li><li>Text/Background - Dark 2: <strong>#2A2A4A</strong></li><li>Accent 1: <strong>#3B3B98</strong></li><li>Accent 2: <strong>#9A3412</strong></li><li>Accent 3: <strong>#166534</strong></li></ul>",
+     "title": "Project 3, task 3: Night colours",
+     "html": "<p>Make our own colour set for all documents, and use it:</p><ul><li>Name: <strong>Nightjar</strong></li><li>Text/Background - Dark 2: <strong>#2A2A4A</strong></li><li>Accent 1: <strong>#3B3B98</strong></li><li>Accent 2: <strong>#9A3412</strong></li><li>Accent 3: <strong>#166534</strong></li></ul>",
      "doc": {
       "paras": [
        {
@@ -1486,7 +1486,7 @@
        }
       }
      },
-     "hint": "Look at the lesson Your Own Color Set, with Contrast That Passes again.",
+     "hint": "Look at the lesson Your Own Colour Set, with Contrast That Passes again.",
      "checks": [
       {
        "type": "color_set",
@@ -1502,14 +1502,14 @@
       },
       {
        "type": "state",
-       "label": "The colors are Nightjar",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are Nightjar",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
        "is": "Nightjar"
       }
      ],
      "solution": [
-      "Click Colors > Customize Colors. Dark 2: #2A2A4A. Accent 1: #3B3B98. Accent 2: #9A3412. Accent 3: #166534. Name: Nightjar. Click Save."
+      "Click Colours > Customise Colours. Dark 2: #2A2A4A. Accent 1: #3B3B98. Accent 2: #9A3412. Accent 3: #166534. Name: Nightjar. Click Save."
      ],
      "finish": {
       "paras": [
@@ -1607,7 +1607,7 @@
       "task": 3,
       "area": "elements",
       "study": "your-own-color-set",
-      "study_title": "Your Own Color Set, with Contrast That Passes"
+      "study_title": "Your Own Colour Set, with Contrast That Passes"
      }
     },
     {
@@ -3107,7 +3107,7 @@
     {
      "type": "code",
      "title": "Project 5, task 4: A bigger title",
-     "html": "<p>The macro <strong>OnAir</strong> makes the first line red and small. Change its code: size <strong>22</strong> and the color <strong>wdColorDarkBlue</strong>. Then use it on this page.</p>",
+     "html": "<p>The macro <strong>OnAir</strong> makes the first line red and small. Change its code: size <strong>22</strong> and the colour <strong>wdColorDarkBlue</strong>. Then use it on this page.</p>",
      "doc": {
       "paras": [
        {
@@ -3156,7 +3156,7 @@
      "checks": [
       {
        "type": "vcode",
-       "label": "The code has the new size and color",
+       "label": "The code has the new size and colour",
        "fail": "Your document {got}. Open Visual Basic and compare your code.",
        "sub": "OnAir",
        "compile": true,
@@ -3388,7 +3388,7 @@
       }
      ],
      "solution": [
-      "Click Customize Ribbon. Put a tick beside Developer and take the tick away from References. Click OK."
+      "Click Customise Ribbon. Put a tick beside Developer and take the tick away from References. Click OK."
      ],
      "finish": {
       "paras": [
@@ -4246,7 +4246,7 @@
       }
      ],
      "solution": [
-      "Click Organizer. In: quayside.docx. Choose QB Heading and click Copy. Choose QB Text and click Copy. Click Close.",
+      "Click Organiser. In: quayside.docx. Choose QB Heading and click Copy. Choose QB Text and click Copy. Click Close.",
       "Click in Lost keys. Click Styles > QB Heading. Click in the text. Click Styles > QB Text."
      ],
      "finish": {
@@ -4433,7 +4433,7 @@
     {
      "type": "code",
      "title": "Project 3, task 3: One look for all programs",
-     "html": "<p>The colors and the fonts of the shop are ready. Both have the name <strong>Quayside</strong>. Use both, and save this look with the name <strong>Quayside</strong>, so that Excel and PowerPoint can use it too.</p>",
+     "html": "<p>The colours and the fonts of the shop are ready. Both have the name <strong>Quayside</strong>. Use both, and save this look with the name <strong>Quayside</strong>, so that Excel and PowerPoint can use it too.</p>",
      "doc": {
       "paras": [
        {
@@ -4527,8 +4527,8 @@
      "checks": [
       {
        "type": "state",
-       "label": "The colors are Quayside",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are Quayside",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
        "is": "Quayside"
       },
@@ -4542,7 +4542,7 @@
       {
        "type": "state",
        "label": "The saved look has both",
-       "fail": "Your page {got}. Choose the colors and the fonts first. Then save.",
+       "fail": "Your page {got}. Choose the colours and the fonts first. Then save.",
        "k": "thms.Quayside",
        "is": {
         "c": "Quayside",
@@ -4551,7 +4551,7 @@
       }
      ],
      "solution": [
-      "Click Colors > Quayside. Click Fonts > Quayside.",
+      "Click Colours > Quayside. Click Fonts > Quayside.",
       "Click Themes > Save Current Theme. File name: Quayside. Click OK."
      ],
      "finish": {
@@ -4715,7 +4715,7 @@
        ]
       }
      },
-     "hint": "Look at the lesson The Building Blocks Organizer: Edit, Move, Delete again.",
+     "hint": "Look at the lesson The Building Blocks Organiser: Edit, Move, Delete again.",
      "checks": [
       {
        "type": "block",
@@ -4747,7 +4747,7 @@
       }
      ],
      "solution": [
-      "Open the Organizer. Choose Goodbye 2020. Click Delete two times.",
+      "Open the Organiser. Choose Goodbye 2020. Click Delete two times.",
       "Choose Goodbye. Click Edit Properties. Category: Letters. Click OK.",
       "Click at the end of the last line. Click Quick Parts > Goodbye."
      ],
@@ -4814,7 +4814,7 @@
       "task": 4,
       "area": "elements",
       "study": "the-building-blocks-organizer",
-      "study_title": "The Building Blocks Organizer: Edit, Move, Delete"
+      "study_title": "The Building Blocks Organiser: Edit, Move, Delete"
      }
     },
     {
@@ -6207,7 +6207,7 @@
       }
      ],
      "solution": [
-      "Click Organizer. In: Document1.docm. To: Normal.dotm. Choose Bills. Click Copy ->. Click Close."
+      "Click Organiser. In: Document1.docm. To: Normal.dotm. Choose Bills. Click Copy ->. Click Close."
      ],
      "finish": {
       "paras": [
@@ -6482,7 +6482,7 @@
       },
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -6747,7 +6747,7 @@
       },
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -6798,7 +6798,7 @@
     {
      "type": "code",
      "title": "Part 2: give it the look of the company",
-     "html": "<ol><li>Use the colors <strong>GR Colors</strong> and the fonts <strong>GR Fonts</strong>. Save the theme: <strong>GR Book</strong>.</li><li>Make the paragraph style <strong>House Rule</strong>: italic, Keep lines together. Use it for the two rules on page 2: <strong>Quiet hours</strong> and <strong>One cat</strong>.</li></ol>",
+     "html": "<ol><li>Use the colours <strong>GR Colours</strong> and the fonts <strong>GR Fonts</strong>. Save the theme: <strong>GR Book</strong>.</li><li>Make the paragraph style <strong>House Rule</strong>: italic, Keep lines together. Use it for the two rules on page 2: <strong>Quiet hours</strong> and <strong>One cat</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -6978,7 +6978,7 @@
       ],
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -6999,15 +6999,15 @@
        }
       }
      },
-     "hint": "Colors, fonts, then save the theme. For the style, click in the first rule and use New Style.",
+     "hint": "Colours, fonts, then save the theme. For the style, click in the first rule and use New Style.",
      "checks": [
       {
        "type": "state",
-       "label": "The theme GR Book has the colors and the fonts",
+       "label": "The theme GR Book has the colours and the fonts",
        "fail": "Your page {got}. Choose both first, and then save.",
        "k": "thms.GR Book",
        "is": {
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        }
       },
@@ -7034,7 +7034,7 @@
       }
      ],
      "solution": [
-      "Click Colors > GR Colors. Click Fonts > GR Fonts.",
+      "Click Colours > GR Colours. Click Fonts > GR Fonts.",
       "Click Themes > Save Current Theme. File name: GR Book. Click OK.",
       "Click in the line Quiet hours. Click New Style. Name: House Rule. Italic. Tick Keep lines together. Click OK.",
       "Click in the line One cat. Click Styles > House Rule."
@@ -7231,7 +7231,7 @@
       },
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -7247,12 +7247,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        }
@@ -7461,7 +7461,7 @@
       ],
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -7477,12 +7477,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        }
@@ -7804,7 +7804,7 @@
       },
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -7820,12 +7820,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        },
@@ -8094,7 +8094,7 @@
       ],
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -8110,12 +8110,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        },
@@ -8453,7 +8453,7 @@
       },
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -8469,12 +8469,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        },
@@ -8802,7 +8802,7 @@
       ],
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -8818,12 +8818,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        },
@@ -9251,7 +9251,7 @@
       },
       "jobs": {
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -9267,12 +9267,12 @@
        },
        "th": {
         "name": "GR Book",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "thms": {
         "GR Book": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        },
@@ -9379,15 +9379,15 @@
     },
     {
      "type": "quiz",
-     "ask": "Your headings must follow a new theme. Which color do they need?",
+     "ask": "Your headings must follow a new theme. Which colour do they need?",
      "options": [
-      "A theme color, such as Accent 1",
-      "A standard color, such as Red",
-      "No color",
-      "The color of the printer"
+      "A theme colour, such as Accent 1",
+      "A standard colour, such as Red",
+      "No colour",
+      "The colour of the printer"
      ],
      "answer": 0,
-     "explain": "Standard colors stay as they are."
+     "explain": "Standard colours stay as they are."
     },
     {
      "type": "quiz",
@@ -9430,7 +9430,7 @@
      "ask": "You want to send 200 letters. What do you check first?",
      "options": [
       "Duplicates, empty boxes and wrong fields",
-      "The color of the paper only",
+      "The colour of the paper only",
       "The name of the printer",
       "The language of the menus"
      ],

@@ -122,7 +122,7 @@
     function addQ(c) { if (qat().indexOf(c) >= 0) { env.say(c + " is on the toolbar already."); return; } setQat(qat().concat([c]), c + " is on your Quick Access Toolbar now."); }
     if (has("qat")) {
       var r = p.row("Quick Access Toolbar");
-      p.menu(r, "qatm", "Customize Quick Access Toolbar", function () {
+      p.menu(r, "qatm", "Customise Quick Access Toolbar", function () {
         return ["New", "Open", "Save", "Email", "Quick Print", "Spelling & Grammar", "Undo", "Redo"].map(function (c) { return { label: c, on: qat().indexOf(c) >= 0, go: function () { if (qat().indexOf(c) >= 0) { setQat(qat().filter(function (x) { return x !== c; }), c + " is not on the toolbar any more."); } else { addQ(c); } } }; }).concat([{ label: "More Commands...", stay: true, go: more }]);
       });
       env.root.addEventListener("contextmenu", function (e) {   // right-click a button of the ribbon
@@ -137,7 +137,7 @@
     }
     function more() {
       var b = p.box("Word Options: Quick Access Toolbar"), l = qat().slice(), from = b.pick("from", "Choose commands from", Object.keys(CMDS), "Popular Commands"), cmd = b.pick("cmd", "Commands", CMDS["Popular Commands"], undefined, 6), mine;
-      b.pick("to", "Customize Quick Access Toolbar", ["For all documents (default)", "For this document"]);
+      b.pick("to", "Customise Quick Access Toolbar", ["For all documents (default)", "For this document"]);
       mine = b.pick("mine", "On the toolbar", l, undefined, 6);
       from.addEventListener("change", function () { b.fill(cmd, CMDS[from.value]); });
       b.btn("Add >>", false, function () { if (!cmd.value) { b.msg("Choose a command first."); return; } if (l.indexOf(cmd.value) < 0) { l.push(cmd.value); } b.msg(""); b.fill(mine, l, cmd.value); });
@@ -147,8 +147,8 @@
     }
     function tabs() { return jobs().tabs || ["Home", "Insert", "Draw", "Design", "Layout", "References", "Mailings", "Review", "View"]; }
     if (has("opttabs")) {
-      p.button(p.row("File > Options"), "opttabs", "Customize Ribbon", function () {
-        p.form("Word Options: Customize Ribbon", TABS.en.map(function (t, k) { return { k: "t" + k, label: t, type: "tick", v: tabs().indexOf(t) >= 0, sub: k ? "" : "Main Tabs" }; }), function (v) { jobs().tabs = TABS.en.filter(function (t, k) { return v["t" + k]; }); p.did("The ribbon shows " + many(jobs().tabs.length, "tab") + " now."); }, { name: "opttabs" });
+      p.button(p.row("File > Options"), "opttabs", "Customise Ribbon", function () {
+        p.form("Word Options: Customise Ribbon", TABS.en.map(function (t, k) { return { k: "t" + k, label: t, type: "tick", v: tabs().indexOf(t) >= 0, sub: k ? "" : "Main Tabs" }; }), function (v) { jobs().tabs = TABS.en.filter(function (t, k) { return v["t" + k]; }); p.did("The ribbon shows " + many(jobs().tabs.length, "tab") + " now."); }, { name: "opttabs" });
       });
     }
     if (has("normfont")) {
@@ -157,7 +157,7 @@
         var d = K.readLook(K.styleDef(env.paras, "normal").l), b = p.box("Font");
         b.pick("f", "Font", fonts.map(function (k) { return [k, K.FONTS[k]]; }), d.f || "aptos");
         b.pick("s", "Size", [10, 11, 12, 14, 16].map(String), String(d.s || 12));
-        b.pick("c", "Font color", Object.keys(K.COLOURS).filter(function (k) { return /^(auto|darkblue|darkred|purple|blue)$/.test(k); }).map(function (k) { return [k, K.COLOURS[k][0]]; }), d.c || "auto");
+        b.pick("c", "Font colour", Object.keys(K.COLOURS).filter(function (k) { return /^(auto|darkblue|darkred|purple|blue)$/.test(k); }).map(function (k) { return [k, K.COLOURS[k][0]]; }), d.c || "auto");
         b.btn("Set As Default", true, function () {
           var l = K.writeLook({ f: b.get.f.value, s: Number(b.get.s.value), c: b.get.c.value }), name = K.FONTS[b.get.f.value] + ", " + b.get.s.value + " pt";
           var q = p.box("Microsoft Word", "Do you want to set the default font to " + name + " for:");
@@ -445,7 +445,7 @@
     function access() {
       var l = issues(env.paras), b = p.box("Accessibility"), fix = function (k, n, v, t) { p.keep(repair(env.paras, k, n, v)); env.say(t); access(); };
       if (!l.length) { b.head("No accessibility issues found. People with disabilities should not have difficulty reading this document."); }
-      list(b, l.map(function (x) { return [x.t + ": " + K.short(x.on), { alt: "Add a description", head: "Use first row as header", color: "Change the font color" }[x.k], function () { if (x.k !== "alt") { fix(x.k, x.n, "", "Repaired."); return; } p.form("Alt Text", [{ k: "a", label: "Describe the picture", type: "text", v: "", wide: true }], function (v) { fix("alt", x.n, v.a.trim(), "The picture has a description."); }, { check: function (v) { return v.a.trim() ? "" : "Type a description."; } }); }]; }));
+      list(b, l.map(function (x) { return [x.t + ": " + K.short(x.on), { alt: "Add a description", head: "Use first row as header", color: "Change the font colour" }[x.k], function () { if (x.k !== "alt") { fix(x.k, x.n, "", "Repaired."); return; } p.form("Alt Text", [{ k: "a", label: "Describe the picture", type: "text", v: "", wide: true }], function (v) { fix("alt", x.n, v.a.trim(), "The picture has a description."); }, { check: function (v) { return v.a.trim() ? "" : "Type a description."; } }); }]; }));
       b.btn("Close", true, b.close);
     }
     return function () { if (pane && !pane.hidden && env.desk.hidden && !env.paras) { shut(); } };
@@ -517,7 +517,7 @@
   function putText(r, m, wild) {   // the text of the box Replace with, for one place that was found
     return r.replace(/\\(\d)|\^(&|p|t|l|\^|\+|=|13)/g, function (all, g, c) { return g ? wild ? m[g] || "" : all : { "&": m[0], p: "\n", t: "\t", l: "\u000b", "^": "^", "+": "\u2014", "=": "\u2013", 13: "\u25af" }[c]; });
   }
-  var LOOKF2 = { b: [{ b: true }, "Bold"], nb: [{ b: false }, "Not Bold"], i: [{ i: true }, "Italic"], ni: [{ i: false }, "Not Italic"], u: [{ u: true }, "Underline"], nu: [{ u: false }, "No underline"], "c:red": [{ c: "red" }, "Font color: Red"], "c:darkblue": [{ c: "darkblue" }, "Font color: Dark Blue"], "h:yellow": [{ h: "yellow" }, "Highlight"], "h:none": [{ h: "none" }, "No highlight"] };
+  var LOOKF2 = { b: [{ b: true }, "Bold"], nb: [{ b: false }, "Not Bold"], i: [{ i: true }, "Italic"], ni: [{ i: false }, "Not Italic"], u: [{ u: true }, "Underline"], nu: [{ u: false }, "No underline"], "c:red": [{ c: "red" }, "Font colour: Red"], "c:darkblue": [{ c: "darkblue" }, "Font colour: Dark Blue"], "h:yellow": [{ h: "yellow" }, "Highlight"], "h:none": [{ h: "none" }, "No highlight"] };
   function hasLook(l, q) { var o = K.readLook(l); return Object.keys(q).every(function (k) { return k === "c" || k === "h" ? (o[k] || (k === "c" ? "auto" : "none")) === q[k] : !!o[k] === q[k]; }); }
   function search(paras, o) {   // o: {f, w, m, ff} -> {hits: [{a, b, m}]} or {bad}
     var t = W.textOf(paras), P = pattern(o.f || "", o.w), out = [], m, re, looks = [], styles = [];
@@ -724,7 +724,7 @@
     }
     if (has("organizer")) {
       p.button(p.row("Manage Styles"), "organizer", "Import/Export", function () {
-        var from = env.cfg.from, names = Object.keys(from), b = p.box("Organizer: Styles"), file = b.pick("file", "In", names, names[0]), list = b.pick("st", "Styles in this file", [], undefined, 7), mine = b.pick("mine", "In your document", styles().map(function (k) { return [k, nameOf(k)]; }), undefined, 7), src, show = function () { src = from[file.value].styles; Object.keys(src).forEach(function (k) { if (/^x-/.test(k)) { KIT.own(k); } else if (/^y-/.test(k)) { ownC(k); } }); b.fill(list, Object.keys(src).map(function (k) { return [k, nameOf(k)]; })); };
+        var from = env.cfg.from, names = Object.keys(from), b = p.box("Organiser: Styles"), file = b.pick("file", "In", names, names[0]), list = b.pick("st", "Styles in this file", [], undefined, 7), mine = b.pick("mine", "In your document", styles().map(function (k) { return [k, nameOf(k)]; }), undefined, 7), src, show = function () { src = from[file.value].styles; Object.keys(src).forEach(function (k) { if (/^x-/.test(k)) { KIT.own(k); } else if (/^y-/.test(k)) { ownC(k); } }); b.fill(list, Object.keys(src).map(function (k) { return [k, nameOf(k)]; })); };
         file.addEventListener("change", show); show(); list.multiple = true;
         b.btn("Copy ->", true, function () {
           var ks = Array.prototype.filter.call(list.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
@@ -737,7 +737,7 @@
     if (has("tstyle")) {
       var tr = p.row("Table Design"), shades = Object.keys(W.SHADES).map(function (k) { return [k, W.SHADES[k][0]]; }), use = function (n, name) { var on = (jobs().tson || []).slice(); on[n] = name; jobs().tson = on; }, tbox = function (name) {
         var d = name ? jobs().ts[name] : { head: "darkblue", bold: true, band: "none", line: "all" };
-        p.form(name ? "Modify Style: " + name : "Create New Style from Formatting", [{ k: "name", label: "Name", type: "text", v: name || "Table1", disabled: !!name }, { k: "ty", label: "Style type", type: "pick", v: "t", opts: [["t", "Table"]], disabled: true }, { k: "head", label: "Fill color", type: "pick", v: d.head, opts: shades, sub: "Apply formatting to: Header row" }, { k: "bold", label: "Bold", type: "tick", v: d.bold }, { k: "band", label: "Fill color", type: "pick", v: d.band, opts: shades, sub: "Apply formatting to: Odd banded rows" },
+        p.form(name ? "Modify Style: " + name : "Create New Style from Formatting", [{ k: "name", label: "Name", type: "text", v: name || "Table1", disabled: !!name }, { k: "ty", label: "Style type", type: "pick", v: "t", opts: [["t", "Table"]], disabled: true }, { k: "head", label: "Fill colour", type: "pick", v: d.head, opts: shades, sub: "Apply formatting to: Header row" }, { k: "bold", label: "Bold", type: "tick", v: d.bold }, { k: "band", label: "Fill colour", type: "pick", v: d.band, opts: shades, sub: "Apply formatting to: Odd banded rows" },
           { k: "line", label: "Borders", type: "pick", v: d.line, opts: [["all", "All Borders"], ["rows", "Top and bottom of each row"], ["none", "No Border"]], sub: "Apply formatting to: Whole table" }], function (v) {
           var next = env.paras; name = name || v.name.trim();
           jobs().ts = Object.assign({}, jobs().ts); jobs().ts[name] = { head: v.head, bold: v.bold, band: v.band, line: v.line };
@@ -829,7 +829,7 @@
   MORE.checks.table_style = function (c, paras, ex) {
     var j = ex.jobs || {}, d = j.ts && j.ts[c.name], n = (j.tson || []).filter(function (x) { return x === c.name; }).length, S = W.SHADES, bad = "";
     if (!d) { return "has no table style " + q2(c.name) + " yet"; }
-    Object.keys(c.is || {}).some(function (k) { if (d[k] === c.is[k]) { return false; } bad = "has a table style with " + (k === "head" ? "the fill color " + S[d.head][0] + " in the header row" : k === "band" ? "the fill color " + S[d.band][0] + " in the banded rows" : k === "bold" ? (d.bold ? "" : "no ") + "bold text in the header row" : "other borders"); return true; });
+    Object.keys(c.is || {}).some(function (k) { if (d[k] === c.is[k]) { return false; } bad = "has a table style with " + (k === "head" ? "the fill colour " + S[d.head][0] + " in the header row" : k === "band" ? "the fill colour " + S[d.band][0] + " in the banded rows" : k === "bold" ? (d.bold ? "" : "no ") + "bold text in the header row" : "other borders"); return true; });
     return bad || ("used" in c && n !== c.used ? "has " + many(n, "table") + " with this style" : "");
   };
   MORE.checks.no_style = function (c, paras) { return byName(paras, c.style) ? "also has the style " + c.style : ""; };
@@ -847,7 +847,7 @@
   var SSETS = X.SSETS = {
     "Default": { title: ["s:28 tf:h", "ls:1 sa:4"], h1: ["s:20 tc:a1 tf:h", "sb:18 sa:4"], h2: ["s:16 tc:a1 tf:h", "sb:8 sa:4"] },
     "Basic (Simple)": { title: ["b s:24 tc:d2 tf:h", "ls:1 sa:6"], h1: ["b s:16 tc:d2 tf:h", "sb:12 sa:2"], h2: ["b s:13 tc:a1 tf:h", "sb:8 sa:2"] },
-    "Centered": { title: ["s:26 tc:a1 tf:h", "ls:1 sa:8 al:center"], h1: ["s:18 tc:a1 tf:h", "sb:18 sa:6 al:center"], h2: ["i s:14 tc:a2 tf:h", "sb:10 sa:4 al:center"] },
+    "Centred": { title: ["s:26 tc:a1 tf:h", "ls:1 sa:8 al:center"], h1: ["s:18 tc:a1 tf:h", "sb:18 sa:6 al:center"], h2: ["i s:14 tc:a2 tf:h", "sb:10 sa:4 al:center"] },
     "Shaded": { title: ["b s:24 tc:a1 tf:h", "ls:1 sa:8"], h1: ["b s:14 c:white tf:h", "sb:10 sa:6 tz:a1"], h2: ["b s:12 tc:a1 tf:h", "sb:8 sa:4"] } };
   function lum(h) { var v = [0, 2, 4].map(function (k) { var x = parseInt(h.substr(k, 2), 16) / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
   function ratio(h) { return Math.floor(1.05 / (lum(h) + 0.05) * 10) / 10; }   // contrast with white (1.05 / ...), rounded down
@@ -879,7 +879,7 @@
       r = p.row("Design");
       p.menu(r, "themes", "Themes", function () {
         var T = Object.assign({}, THMS, jobs().thms), from = env.cfg.from || {};
-        return Object.keys(T).map(function (n) { return { label: n, on: now().name === n, go: function () { use({ name: n, c: T[n].c, f: T[n].f }, "The document has the theme " + n + ". Colors and fonts changed together."); } }; })
+        return Object.keys(T).map(function (n) { return { label: n, on: now().name === n, go: function () { use({ name: n, c: T[n].c, f: T[n].f }, "The document has the theme " + n + ". Colours and fonts changed together."); } }; })
           .concat(Object.keys(from).filter(function (n) { return from[n].theme; }).length ? [{ label: "Browse for Themes...", stay: true, go: function () {
             var b = p.box("Choose Theme or Themed Document"), f = b.pick("file", "File", Object.keys(from));
             b.btn("Open", true, function () { var t = from[f.value].theme; if (!t) { b.msg("This file has no theme of its own."); return; } if (t.cset) { put("cset", t.c, t.cset); } if (t.fset) { put("fset", t.f, t.fset); } b.close(); use({ name: t.name, c: t.c, f: t.f }, "The document has the theme from " + f.value + "."); });
@@ -888,17 +888,17 @@
             p.form("Save Current Theme", [{ k: "name", label: "File name", type: "text", v: "Theme1" }, { k: "ty", label: "Save as type", type: "pick", v: "t", opts: [["t", "Office Theme (*.thmx)"]], disabled: true }], function (v) { var n = v.name.trim().replace(/\.thmx$/, ""); put("thms", n, { c: now().c, f: now().f }); use({ name: n }, "The theme " + n + " is saved. It is in the menu Themes now."); }, { check: function (v) { return v.name.trim() ? "" : "Type a name for the theme."; } });
           } }]);
       });
-      p.menu(r, "thcolors", "Colors", function () {
-        return keys(CSETS, jobs().cset).map(function (n) { return { label: n, on: now().c === n, go: function () { use({ c: n }, "The colors of the theme are " + n + "."); } }; }).concat([{ label: "Customize Colors...", stay: true, go: function () { colors(""); } }], Object.keys(jobs().cset || {}).map(function (n) { return { label: "Edit " + n + "...", stay: true, go: function () { colors(n); } }; }));
+      p.menu(r, "thcolors", "Colours", function () {
+        return keys(CSETS, jobs().cset).map(function (n) { return { label: n, on: now().c === n, go: function () { use({ c: n }, "The colours of the theme are " + n + "."); } }; }).concat([{ label: "Customise Colours...", stay: true, go: function () { colors(""); } }], Object.keys(jobs().cset || {}).map(function (n) { return { label: "Edit " + n + "...", stay: true, go: function () { colors(n); } }; }));
       });
       p.menu(r, "thfonts", "Fonts", function () {
-        return keys(FSETS, jobs().fset).map(function (n) { return { label: n, on: now().f === n, go: function () { use({ f: n }, "The fonts of the theme are " + n + "."); } }; }).concat([{ label: "Customize Fonts...", stay: true, go: function () { fonts(""); } }], Object.keys(jobs().fset || {}).map(function (n) { return { label: "Edit " + n + "...", stay: true, go: function () { fonts(n); } }; }));
+        return keys(FSETS, jobs().fset).map(function (n) { return { label: n, on: now().f === n, go: function () { use({ f: n }, "The fonts of the theme are " + n + "."); } }; }).concat([{ label: "Customise Fonts...", stay: true, go: function () { fonts(""); } }], Object.keys(jobs().fset || {}).map(function (n) { return { label: "Edit " + n + "...", stay: true, go: function () { fonts(n); } }; }));
       });
     }
     function colors(name) {
-      var c = name ? jobs().cset[name] : themeOf(jobs()).c, b = p.box(name ? "Edit Theme Colors" : "Create New Theme Colors", "Type the six signs of the color code (Hex). The page shows the contrast with white: 4.5 or more is good for text."), rows = {};
+      var c = name ? jobs().cset[name] : themeOf(jobs()).c, b = p.box(name ? "Edit Theme Colours" : "Create New Theme Colours", "Type the six signs of the colour code (Hex). The page shows the contrast with white: 4.5 or more is good for text."), rows = {};
       function clean(v) { return v.trim().replace(/^#/, "").toUpperCase(); }
-      function show(k) { var h = clean(b.get[k].value), ok = /^[0-9A-F]{6}$/.test(h), n = ok && ratio(h); rows[k].style.background = ok ? "#" + h : "transparent"; rows[k].nextSibling.textContent = ok ? "contrast " + n + (n >= 4.5 ? " \u2713 good" : " \u2717 too light") : "not a color code"; }
+      function show(k) { var h = clean(b.get[k].value), ok = /^[0-9A-F]{6}$/.test(h), n = ok && ratio(h); rows[k].style.background = ok ? "#" + h : "transparent"; rows[k].nextSibling.textContent = ok ? "contrast " + n + (n >= 4.5 ? " \u2713 good" : " \u2717 too light") : "not a colour code"; }
       Object.keys(SLOTS).forEach(function (k) {
         var i = b.text(k, SLOTS[k], "#" + c[k]), s = el("span", "wd-th-row"); i.style.width = "7rem"; i.setAttribute("autocapitalize", "characters");
         rows[k] = el("span", "wd-th-sw"); s.appendChild(rows[k]); s.appendChild(el("span", "wd-th-say")); i.parentNode.appendChild(s); i.addEventListener("input", function () { show(k); }); show(k);
@@ -907,8 +907,8 @@
       b.btn("Save", true, function () {
         var o = {}, bad = "", n = b.get.name.value.trim();
         Object.keys(SLOTS).forEach(function (k) { o[k] = clean(b.get[k].value); if (!/^[0-9A-F]{6}$/.test(o[k])) { bad = bad || SLOTS[k] + ": type six signs, 0 to 9 and A to F."; } });
-        if (bad || !n) { b.msg(bad || "Type a name for the colors."); return; }
-        put("cset", n, o); b.close(); use({ c: n }, "The color set " + n + " is saved, and the document uses it.");
+        if (bad || !n) { b.msg(bad || "Type a name for the colours."); return; }
+        put("cset", n, o); b.close(); use({ c: n }, "The colour set " + n + " is saved, and the document uses it.");
       });
       b.btn("Cancel", false, b.close);
     }
@@ -919,7 +919,7 @@
     if (has("tlook")) {
       r = p.row("Font");
       var put2 = function (k, v, t) { p.sel(); if (env.sel.a === env.sel.b) { env.say("Select the words first.", true); return; } p.keep(K.withStyles(W.reshape(env.paras, env.sel.a, env.sel.b, function (l) { return k === "c" || k === "f" ? W.changeLook(X.themeLook(l, "t" + (k === "c" ? "c" : "f"), ""), k === "c" ? { c: v } : { f: v }) : X.themeLook(l, k, v); }), env.paras.styles), t); };
-      p.menu(r, "tcolor", "Font Color", function () { return Object.keys(SLOTS).filter(function (k) { return k !== "hl"; }).map(function (k) { return { label: "Theme Colors: " + SLOTS[k], go: function () { put2("tc", k, "The words have the theme color " + SLOTS[k] + "."); } }; }).concat(["red", "blue", "darkblue"].map(function (k) { return { label: "Standard Colors: " + K.COLOURS[k][0], go: function () { put2("c", k, "The words are " + K.COLOURS[k][0] + ". The theme cannot change this color."); } }; })); });
+      p.menu(r, "tcolor", "Font Colour", function () { return Object.keys(SLOTS).filter(function (k) { return k !== "hl"; }).map(function (k) { return { label: "Theme Colours: " + SLOTS[k], go: function () { put2("tc", k, "The words have the theme colour " + SLOTS[k] + "."); } }; }).concat(["red", "blue", "darkblue"].map(function (k) { return { label: "Standard Colours: " + K.COLOURS[k][0], go: function () { put2("c", k, "The words are " + K.COLOURS[k][0] + ". The theme cannot change this colour."); } }; })); });
       p.menu(r, "tfont", "Font", function () { return [["tf", "h", "Theme Fonts: (Headings)"], ["tf", "b", "Theme Fonts: (Body)"], ["f", "arial", "All Fonts: Arial"], ["f", "georgia", "All Fonts: Georgia"]].map(function (x) { return { label: x[2], go: function () { put2(x[0], x[1], x[0] === "tf" ? "The words follow the theme now." : "The theme cannot change this font."); } }; }); });
     }
     if (has("ssets")) {
@@ -946,15 +946,15 @@
   // A color set of the learner: "is": {a1: "1F4E79"}, "pass": all these colors have a contrast of 4.5 or more with white
   MORE.checks.color_set = function (c, paras, ex) {
     var d = ex.jobs && ex.jobs.cset && ex.jobs.cset[c.name], bad = "";
-    if (!d) { return "has no color set " + q2(c.name) + " yet"; }
+    if (!d) { return "has no colour set " + q2(c.name) + " yet"; }
     Object.keys(c.is || {}).some(function (k) { if (d[k] === c.is[k]) { return false; } bad = "has #" + d[k] + " for " + SLOTS[k]; return true; });
-    (c.pass || []).forEach(function (k) { if (!bad && ratio(d[k]) < 4.5) { bad = "has a color that is too light for text: " + SLOTS[k] + ", contrast " + ratio(d[k]); } });
+    (c.pass || []).forEach(function (k) { if (!bad && ratio(d[k]) < 4.5) { bad = "has a colour that is too light for text: " + SLOTS[k] + ", contrast " + ratio(d[k]); } });
     return bad;
   };
   // The words follow the theme: "tc" and "tf" are the slots they must have
   MORE.checks.themed = function (c, paras) {
     var bad = "";
-    paras.forEach(function (p) { if (bad || !c.on.some(function (w) { return K.loose(p.t).indexOf(K.loose(w)) === 0; })) { return; } W.unpack(p).forEach(function (l, i) { var o = K.readLook(l); if (bad || !p.t.charAt(i).trim()) { return; } if (c.tc && (o.c && o.c !== "auto" || (c.tc === "any" ? !o.tc : o.tc !== c.tc))) { bad = "has " + q2(p.t) + " with " + (o.c && o.c !== "auto" ? "the fixed color " + K.COLOURS[o.c][0] : o.tc ? "the theme color " + SLOTS[o.tc] : "no theme color"); } else if (c.tf && (o.f && o.f !== "aptos" || o.tf !== c.tf)) { bad = "has " + q2(p.t) + " with " + (o.f && o.f !== "aptos" ? "the fixed font " + K.FONTS[o.f] : "another theme font"); } }); });
+    paras.forEach(function (p) { if (bad || !c.on.some(function (w) { return K.loose(p.t).indexOf(K.loose(w)) === 0; })) { return; } W.unpack(p).forEach(function (l, i) { var o = K.readLook(l); if (bad || !p.t.charAt(i).trim()) { return; } if (c.tc && (o.c && o.c !== "auto" || (c.tc === "any" ? !o.tc : o.tc !== c.tc))) { bad = "has " + q2(p.t) + " with " + (o.c && o.c !== "auto" ? "the fixed colour " + K.COLOURS[o.c][0] : o.tc ? "the theme colour " + SLOTS[o.tc] : "no theme colour"); } else if (c.tf && (o.f && o.f !== "aptos" || o.tf !== c.tf)) { bad = "has " + q2(p.t) + " with " + (o.f && o.f !== "aptos" ? "the fixed font " + K.FONTS[o.f] : "another theme font"); } }); });
     return bad;
   };
   // A saved style set that was made from one of Word's sets
@@ -1019,7 +1019,7 @@
       jobs().f3 = (jobs().f3 || 0) + 1; add(b, b.n.length);
     }
     function organizer() {
-      var b = p.box("Building Blocks Organizer"), list = b.pick("bb", "Building blocks (name, gallery, category, template)", [], undefined, 8), see = b.add(el("p", "wd-bb-see")), sure = "";
+      var b = p.box("Building Blocks Organiser"), list = b.pick("bb", "Building blocks (name, gallery, category, template)", [], undefined, 8), see = b.add(el("p", "wd-bb-see")), sure = "";
       function show() { var x = all()[+list.value]; see.textContent = x ? "Preview: " + blockText(x) + (x.d ? " (" + x.d + ")" : "") : ""; sure = ""; b.msg(""); }
       function fill(n) { var l = all().map(function (x, k) { return [String(k), [x.n, x.g, x.c, x.s].join("  |  ")]; }).sort(function (x, y) { return x[1].toLowerCase() < y[1].toLowerCase() ? -1 : 1; }); b.fill(list, l, n === undefined ? l[0] && l[0][0] : String(n)); show(); }
       function now() { var x = all()[+list.value]; if (!x || list.selectedIndex < 0) { b.msg("Choose a building block."); return null; } return x; }
@@ -1038,7 +1038,7 @@
       r = p.row("Insert");
       p.menu(r, "qparts", "Quick Parts", function () {
         return all().filter(function (b) { return b.g === "Quick Parts"; }).map(function (b) { return { label: b.n + " (" + b.c + ")", go: function () { add(b); } }; }).concat(all().filter(function (b) { return b.g === "AutoText"; }).map(function (b) { return { label: "AutoText: " + b.n, go: function () { add(b); } }; }), [
-          { label: "Save Selection to AutoText Gallery...", stay: true, go: function () { make("AutoText"); } }, { label: "Building Blocks Organizer...", stay: true, go: organizer }, { label: "Save Selection to Quick Part Gallery...", stay: true, go: function () { make("Quick Parts"); } }]);
+          { label: "Save Selection to AutoText Gallery...", stay: true, go: function () { make("AutoText"); } }, { label: "Building Blocks Organiser...", stay: true, go: organizer }, { label: "Save Selection to Quick Part Gallery...", stay: true, go: function () { make("Quick Parts"); } }]);
       });
       p.button(r, "f3", "F3", f3);
     }

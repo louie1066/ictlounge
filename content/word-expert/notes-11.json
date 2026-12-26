@@ -1,6 +1,6 @@
 {
  "title": "Section 11 Notes: Macros and VBA",
- "summary": "Notes for Word Expert Section 11: safe macros, the recorder, shortcuts and places, reading and editing code, the Organizer, ranges, For Each and If, with practice tasks.",
+ "summary": "Notes for Word Expert Section 11: safe macros, the recorder, shortcuts and places, reading and editing code, the Organiser, ranges, For Each and If, with practice tasks.",
  "concepts": [
   {
    "id": "what-a-macro-is",
@@ -27,7 +27,7 @@
     "Did I expect it?"
    ],
    "word": {
-    "path": "File > Options > Trust Center > Trust Center Settings > Macro Settings",
+    "path": "File > Options > Trust Centre > Trust Centre Settings > Macro Settings",
     "note": "Leave the setting <strong>Disable VBA macros with notification</strong>. Files with macros end with <strong>.docm</strong> or <strong>.dotm</strong>. Word blocks macros in files from the internet, and there is no button Enable."
    },
    "images": [
@@ -766,7 +766,7 @@
    ],
    "example": {
     "title": "Dark blue",
-    "intro": "<p>Change the color to <strong>wdColorDarkBlue</strong>. Run it.</p>",
+    "intro": "<p>Change the colour to <strong>wdColorDarkBlue</strong>. Run it.</p>",
     "doc": {
      "paras": [
       {
@@ -931,26 +931,26 @@
    "id": "copy-a-macro",
    "lesson": "copy-a-macro",
    "title": "Copy a macro",
-   "intro": "<p>The Organizer copies modules.</p>",
+   "intro": "<p>The Organiser copies modules.</p>",
    "terms": [
     {
-     "term": "Organizer (macros)",
+     "term": "Organiser (macros)",
      "say": "Copies modules from one file to another."
     }
    ],
    "steps": [
-    "Click <strong>View Macros &gt; Organizer</strong>.",
+    "Click <strong>View Macros &gt; Organiser</strong>.",
     "Choose the module.",
     "Click <strong>Copy</strong>."
    ],
    "word": {
-    "path": "View > Macros > View Macros > Organizer",
+    "path": "View > Macros > View Macros > Organiser",
     "note": "The tab is <strong>Macro Project Items</strong>. Use <strong>Close File</strong> and <strong>Open File</strong> under a list to choose another file."
    },
    "images": [
     {
      "src": "word-expert/copy-a-macro.svg",
-     "alt": "The Organizer copies a module with macros from one file to another",
+     "alt": "The Organiser copies a module with macros from one file to another",
      "width": 640,
      "height": 480
     }
@@ -1102,11 +1102,11 @@
        }
       }
      },
-     "explain": "<ol><li>Organizer > Letters > Copy > Close.</li></ol>"
+     "explain": "<ol><li>Organiser > Letters > Copy > Close.</li></ol>"
     }
    ],
    "remember": [
-    "The Organizer copies whole modules, not single macros.",
+    "The Organiser copies whole modules, not single macros.",
     "Rename NewMacros before you copy it."
    ]
   },
