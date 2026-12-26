@@ -904,6 +904,46 @@ OWN.update({k: media for k in MEDIA})
 OWN.update({k: lambda s, p: s.shapes.add_picture(png(p["art"].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial" ', 1), 1000), *[Cm(p[k]) for k in "xywh"]) for k in ("web", "screenrec", "bottle3", "boat3")})
 
 
+# Section 9: custom shows, links to them, and Zoom (a picture with a link, as PowerPoint writes it for older versions)
+def zoom(s, p):
+    a = p["ad"]
+    label = a["zn"].replace("&", "&amp;")
+    size = min(34, 560 / max(1, len(a["zn"])))
+    o = s.shapes.add_picture(png(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" font-family="Arial"><rect x="2" y="2" width="316" height="176" fill="#ffffff" stroke="#475569" stroke-width="4"/><text x="160" y="100" font-size="{size:g}" text-anchor="middle" fill="#1f2937">{label}</text></svg>', 800), *[Cm(p[k]) for k in "xywh"])
+    ZOOMS.append((o, a))
+    return o
+
+
+OWN["zoom"] = zoom
+ZOOMS = []
+
+
+def shows(d, data, slides):
+    titles = [next((r["t"] for r in s["looks"].get("title", [])), "") for s in data["slides"]]
+    starts = {(s["ex"].get("ad") or {}).get("sec"): n for n, s in enumerate(data["slides"])}
+    for o, a in ZOOMS:
+        n = starts.get(a["zn"]) if a.get("zt") == "section" else titles.index(a["zn"])
+        o.click_action.target_slide = slides[n]
+    ZOOMS.clear()
+    cs = data["ad"].get("cs") or []
+    if cs:
+        ids = {x.get("id"): x.get(qn("r:id")) for x in d.part._element.find(qn("p:sldIdLst"))}
+        rid = {s.slide_id: ids[str(s.slide_id)] for s in slides}
+        lst = "".join(f'<p:custShow name="{c["n"]}" id="{k}"><p:sldLst>' + "".join(f'<p:sld r:id="{rid[slides[titles.index(t)].slide_id]}"/>' for t in c["s"]) + "</p:sldLst></p:custShow>" for k, c in enumerate(cs))
+        d.part._element.find(qn("p:notesSz")).addnext(etree.fromstring(f"<p:custShowLst {PNS}>{lst}</p:custShowLst>"))
+    for one, s in zip(slides, data["slides"]):
+        for p, nm in zip(s["pics"], s["names"]):
+            a = p.get("ad") or {}
+            if a.get("cl"):
+                k = [c["n"] for c in cs].index(a["cl"])
+                o = next(x for x in one.shapes if x.name == nm)
+                c = o._element.xpath(".//p:cNvPr")[0]
+                c.insert(0, etree.fromstring(f'<a:hlinkClick {PNS} r:id="" action="ppaction://customshow?id={k}{"&amp;return=true" if a.get("cr") else ""}"/>'))
+
+
+DECK.append(shows)
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")

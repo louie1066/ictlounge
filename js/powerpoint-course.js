@@ -4056,7 +4056,7 @@
   function openShow(slides, from, done, view, cfg) {
     var at = from, far = from, over = false, ended = false, wasFull = false, clicks = [], done1 = 0;   // clicks: what the clicks on this slide bring (Section 8). done1: how many have come
     var MP = MORE ? MORE.player({ elx: elx, button: button, images: IMAGES, calm: calm, note: function (t) { note.classList.add("is-shown"); note.textContent = t; } }, slides) : null;   // plays video, sound and animated images
-    function near(i, d) { do { i += d; } while (slides[i] && slides[i].ex.hd); return slides[i] ? i : -1; }   // the next slide, or the one before, that is not hidden. -1: there is none
+    function near(i, d) { var r = MORE && MORE.route ? MORE.route(i, d) : null; if (r !== null) { return r; } do { i += d; } while (slides[i] && slides[i].ex.hd); return slides[i] ? i : -1; }   // the next slide, or the one before, that is not hidden. -1: there is none
     var LK = MORE ? MORE.linkShow({ at: function () { return at; }, near: near, count: slides.length, docs: cfg.docs || [], end: function () { finish(); }, note: function (t) { note.classList.add("is-shown"); note.textContent = t; }, go: function (i) { over = false; at = i; draw("slide"); stage.focus({ preventScroll: true }); } }) : null;   // links and action buttons
     var AT = MORE ? MORE.autoShow({ setup: cfg.setup, view: view, slides: slides, button: button, note: function (t) { note.classList.add("is-shown"); note.textContent = t; }, next: function () { done1 = clicks.length; go(1); } }) : null;   // slides that change by themselves
     if (!from && slides[0].ex.hd) { at = far = Math.max(0, near(0, 1)); }
@@ -4066,7 +4066,7 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "Slide show");
-    if (MORE && MORE.showLook) { box.className += MORE.showLook(); }   // js/powerpoint-advanced.js
+    if (MORE && MORE.showLook) { box.className += MORE.showLook(cfg); }   // js/powerpoint-advanced.js
     stage.tabIndex = -1;
     stage.setAttribute("aria-live", "polite");
     scene.appendChild(slide);

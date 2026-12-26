@@ -10,7 +10,7 @@
 .ppa-btn.quiz-button { margin: 0; padding: 0.4rem 0.8rem; min-height: 2.5rem; }
 .ppa-list { padding-left: 1.5rem; display: grid; gap: 0.35rem; }
 .ppa-list li > span { margin-right: 0.5rem; }
-.ppa-list .ppa-btn { padding: 0.2rem 0.6rem; margin-left: 0.25rem; }
+.ppa-list .ppa-btn.quiz-button { padding: 0.2rem 0.6rem; margin: 0 0 0.3rem 0.35rem; }
 
 /* 1. Sections: the name of a section over its first slide */
 .ppt-thumb[data-sec]:not([data-sec=""]) { padding-top: 1.5rem; position: relative; }
@@ -81,3 +81,9 @@
 .ppa-trim { position: relative; height: 1.25rem; background: #cbd5e1; border: 1px solid #475569; } .ppa-trim span { position: absolute; top: 0; bottom: 0; background: #156082; border: solid #14532d; border-width: 0 4px; box-sizing: border-box; }
 .ppa-voice { position: absolute; right: 1.5%; bottom: 2.5%; width: 4.5%; aspect-ratio: 1; background: #ffffff; border: 0.1cqw solid #334155; z-index: 2; } .ppa-voice svg { display: block; width: 100%; height: 100%; } .ppt-show .ppa-voice { display: none; }
 .ppa-notes { border-left: 4px solid #b7472a; padding-left: 0.6rem; }
+
+/* 9. Custom shows, Zoom and the pen */
+.ppa-zoom { display: block; position: relative; width: 100%; height: 100%; border: 0.15cqw solid #475569; box-sizing: border-box; overflow: hidden; background: #ffffff; } .ppa-zoom > .ppt-slide { width: 100%; height: 100%; aspect-ratio: auto; box-shadow: none; }  .ppa-zoom .ppt-box { border-color: transparent; outline: 0; }
+.ppa-zoom.is-lost { display: flex; align-items: center; justify-content: center; background: #e2e8f0; color: #1f2937; font-size: 1.6cqw; text-align: center; }
+.ppt-show .ppa-ink { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; z-index: 6; } .ppt-show .ppa-ink.is-on { pointer-events: auto; touch-action: none; }
+.ppt-show-btn.ppa-penbtn[aria-pressed="true"] { background: #ffd54a; color: #111827; }

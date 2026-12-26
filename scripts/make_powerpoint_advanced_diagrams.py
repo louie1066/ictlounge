@@ -416,6 +416,32 @@ def section_8():
     write("three-d-views", "The same 3D bottle from three sides: from the front with a yellow label, from the back without the label, and from the top, where you see a round shape with a red cap", p + [text(320, 440, "One model, every side. You need no new picture.", size=21)])
 
 
+def section_9():
+    cover("section-9-custom-shows-and-zoom", "A menu slide with three small pictures and arrows to three groups of slides", [
+        *slide(120, 24, 240, 120, "Menu", True, 24), *[rect(140 + i * 70, 72, 60, 44, c, INK, 2) for i, c in enumerate(["#fcd34d", "#93c5fd", "#86efac"])],
+        *[n for i, c in enumerate(["#fcd34d", "#93c5fd", "#86efac"]) for n in (arrow(f"M{170 + i * 70} 122L{90 + i * 150} 206", width=4), rect(44 + i * 150, 226, 100, 62, c, INK, 2), rect(36 + i * 150, 218, 100, 62, c, INK, 2))]])
+    p = [head("One presentation, two shows"), left(30, 82, "All slides", 20, bold=True)] + [n for i, (s, a, b) in enumerate([("Hello", 1, 1), ("Map", 1, 1), ("Costs", 0, 1), ("Otters", 1, 0), ("Plan", 0, 1)]) for n in (rect(30 + i * 118, 94, 106, 66), text(83 + i * 118, 134, s, size=20, bold=True))]
+    for k, (n, l, c) in enumerate([("Kids", ["Hello", "Otters", "Map"], BLUE), ("Sponsors", ["Hello", "Map", "Costs", "Plan"], GREEN)]):
+        y = 200 + k * 124
+        p += [box(20, y, 600, 108, c), left(40, y + 62, n, 23, bold=True)] + [x for i, s in enumerate(l) for x in (rect(170 + i * 110, y + 22, 98, 62), text(219 + i * 110, y + 60, s, size=19))]
+    write("one-file-two-shows", "One presentation has five slides: Hello, Map, Costs, Otters and Plan. The custom show Kids has Hello, Otters and Map. The custom show Sponsors has Hello, Map, Costs and Plan. The order can be different", p + [text(320, 464, "Another order is possible too.", size=20)])
+    p = [head("Copy, then change"), box(20, 66, 280, 250, BLUE), text(160, 102, "Sponsors", size=23, bold=True), *lines(160, 140, ["Hello", "Map", "Costs", "Plan"], 21, 34, "middle"), arrow("M306 190H334", width=6), box(340, 66, 280, 250, GREEN), text(480, 102, "Copy of Sponsors", size=22, bold=True), *lines(480, 140, ["Hello", "Map", "Costs"], 21, 34, "middle"), text(480, 242, "Plan", size=21, fill="#64748b"), path("M450 235H510", "none", RED[1], 4)]
+    write("copy-a-custom-show", "The custom show Sponsors has Hello, Map, Costs and Plan. The copy has a new name later, and the slide Plan is taken away. Remove deletes the custom show, not the slides", p + [box(40, 346, 560, 92, AMBER), *lines(320, 382, ["Remove deletes only the list.", "The slides stay in the presentation."], 21, 32, "middle")])
+    p = [head("Show and return"), *slide(220, 60, 200, 120, "Menu", True, 22), rect(240, 112, 72, 44, "#fcd34d", INK), text(276, 141, "Kids", size=19, bold=True), rect(328, 112, 72, 44, "#93c5fd", INK), text(364, 141, "Staff", size=19, bold=True)]
+    p += [n for i in range(3) for n in slide(70 + i * 180, 270, 140, 84, "Kids " + str(i + 1), False, 19, "#fef3c7")] + [arrow(f"M{212 + i * 180} 312H{246 + i * 180}", width=4) for i in range(2)] + [arrow("M250 160L160 264", width=5), path("M500 266C540 200 500 130 432 120", "none", PP, 5), path("M448 108L430 119L446 132Z", PP, PP, 1), text(556, 180, "return", size=20, bold=True)]
+    write("show-and-return", "A menu slide with two buttons, Kids and Staff. A click on Kids opens three slides. After the last one, the show returns to the menu", p + [text(320, 412, "With return: back to the menu.", size=21, bold=True), text(320, 446, "Without return: the show ends there.", size=21)])
+    cards("three-kinds-of-zoom", "Three kinds of zoom. Summary Zoom makes a new slide with a picture of each part. Section Zoom goes to one section, plays all of it and comes back. Slide Zoom goes to one slide", "Three kinds of zoom",
+          [("Summary Zoom", ["A new slide with a picture of each part"]), ("Section Zoom", ["Plays one section, then comes back"]), ("Slide Zoom", ["Jumps to one slide"])], "You see the small pictures, so you never get lost.")
+    p = [head("Keys for the show")]
+    for k, (a, b) in enumerate([("Ctrl + P", "Pen: draw on the slide"), ("Ctrl + A", "Arrow: stop drawing"), ("E", "Erase all the drawings"), ("B or W", "Black or white screen"), ("S", "Stop or start slides that run alone"), ("5, Enter", "Go to slide 5")]):
+        y = 60 + k * 66
+        p += [box(24, y, 592, 56, COLS[k % 4]), rect(40, y + 9, 140, 38, "#ffffff", INK, 2, 8), text(110, y + 35, a, size=20, bold=True), left(204, y + 36, b, 21)]
+    write("keys-in-the-show", "Keys for the show. Ctrl and P: the pen, draw on the slide. Ctrl and A: the arrow, stop drawing. E: erase all the drawings. B or W: a black or white screen. S: stop or start slides that run alone. 5 and Enter: go to slide 5", p)
+    pair("less-text-more-notes", "On the left a slide full of text, and people read. On the right a slide with three words and a picture, and the rest is in the notes. People look and listen", "The slide is not your script",
+         ("Everything on it", ["People read.", "Nobody listens."], lambda x, y: [rect(x, y, 260, 170)] + [path(f"M{x + 20} {y + 26 + i * 17}H{x + (240 if i % 3 else 200)}", "none", "#94a3b8", 6) for i in range(8)]),
+         ("Three words", ["The rest is in the notes.", "People listen to you."], lambda x, y: [rect(x, y, 260, 116), text(x + 130, y + 40, "She has three hearts", size=20, bold=True), fish(x + 90, y + 78, 0.9), rect(x, y + 124, 260, 46, "#fef3c7", AMBER[1]), left(x + 12, y + 153, "Notes: two for the gills ...", 18)]))
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

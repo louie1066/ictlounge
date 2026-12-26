@@ -27,7 +27,9 @@
    7. Animation (Section 7). Slide: "tl" the list of the Animation Pane (see part 7), "mo" Morph, "md" its duration, "me" Objects, Words or Characters. The show in js/powerpoint-course.js asks timeline(), tlWait(), tlBring() and showDrawn() for a slide with "tl" or Morph.
       Lines: "[Animation, slide 2: Add Oval 3 Fly In, With Previous, Delay 0.5, Duration 2, After animation Grey]", "[Animation, slide 2: Change 1 After Previous]", "[Animation, slide 2: Remove 2]", "[Animation, slide 2: Move 3 to 1]". Check "timeline": "is": [{"w": "Oval 3", "t": "fly", "s": "with"}].
    8. Video, voice and 3D (Section 8). A clip: "t1" and "t2" Trim, "f1" and "f2" Fade, "vo" Volume; a sound also "ac" Play Across Slides, "sa" Stop after slides, "lo" Loop. Presentation: "wv": {address: title} online videos, "wi": ["Mail"] windows of the practice screen. Slide: "na" seconds of voice.
-      Objects "web", "screenrec", "bottle3" and "boat3" ("my" turn, "mx" tilt, "zo" zoom, "a3" animation). Lines: "[Online video, slide 2: https://...]", "[Screen Recording, slide 2: only Shop]" or "the whole screen without Mail, Bank" ("; no sound", "; no pointer"), "[Insert 3D Boat, slide 2]". Checks: "voice", "screenrec". */
+      Objects "web", "screenrec", "bottle3" and "boat3" ("my" turn, "mx" tilt, "zo" zoom, "a3" animation). Lines: "[Online video, slide 2: https://...]", "[Screen Recording, slide 2: only Shop]" or "the whole screen without Mail, Bank" ("; no sound", "; no pointer"), "[Insert 3D Boat, slide 2]". Checks: "voice", "screenrec".
+   9. Custom shows, Zoom and the pen (Section 9). Presentation: "cs": [{"n": "Kids", "s": [titles of slides]}], "pc" the pen colour, "iu" what was used in the show. Object: "cl" and "cr" a link to a custom show. Object {"pic": "zoom", "ad": {"zt": "section", "zn": name, "zr": true}}. Slides are found by their titles, so the titles must be different.
+      Lines: "[New Custom Show Kids: Welcome / Penguins]" (also Edit), "[Copy Custom Show Kids: Teachers]", "[Remove Custom Show Kids]", "[Slide Zoom on slide 1: Penguins; Return to Zoom]", "[Section Zoom on slide 1: Animals]", "[Summary Zoom: Penguins / Tickets]", "[In the show: Pen, Erase, Black]". Checks: "customshow", "zoom", "inshow". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -1404,6 +1406,221 @@
     if ((m = /^\[Screen Recording, slide (\d+): (?:only (.+?)|the whole screen without (.+?))(; no sound)?(; no pointer)?\]$/.exec(l))) { return one(m[1], function (s, ad) { return screenRec(s, m[2] || "", (m[3] || "").split(", "), ad, !m[4], !m[5]); }); }
     return null;
   });
+
+  /* ---------- 9. Custom shows, Zoom and the pen ---------- */
+  var KITS = [], ALLSLIDES = [], ROUTE = null, SHOWKIT = null, SHOWSLIDES = [];   // ROUTE: a part of the presentation that is playing: {list: slide numbers from 0, back: the slide to return to or -1}
+  function titleOf(s) { return (s.text.title || "").replace(/\s+/g, " ").trim(); }
+  function indexOfTitle(slides, t) { return slides.map(titleOf).indexOf(t); }
+  old.advanced9 = M.advanced;
+  M.advanced = function (kit) { KITS.push(kit); return old.advanced9(kit); };
+  set("deck", "cs", "Custom shows", { free: true });
+  set("object", "cl", "Link to a custom show", { fits: function (p) { return isShape(p) || isPicture(p); }, text: 40 });
+  set("object", "cr", "Show and return", { fits: function (p) { return !!(p.ad && p.ad.cl); }, tick: true });
+  function showsOf(ad) { return get(ad, "cs") || []; }
+  function listOf(slides, titles) { return titles.map(function (t) { return indexOfTitle(slides, t); }).filter(function (i) { return i >= 0; }); }
+  pane("custom", "Custom Show", "Custom Shows", {
+    on: "deck", hint: "Choose some slides and their order. The presentation itself does not change.",
+    draw: function (a, body) {
+      var l = JSON.parse(JSON.stringify(showsOf(a.deck()))), cfg = a.kit.cfg, k = Math.max(0, Math.min(l.length - 1, cfg._cs || 0)), c = l[k], row = a.row(body), slides = a.st().slides, name, box, ol;
+      function put(words, n) { if (n !== undefined) { cfg._cs = n; } a.putDeck({ cs: l.length ? l : null }, words); }
+      a.btn(row, "New", function () { l.push({ n: "Custom Show " + (l.length + 1), s: [] }); put("A new custom show. Give it a name and choose the slides.", l.length - 1); }, "csnew");
+      if (!c) { return; }
+      a.btn(row, "Copy", function () { l.push({ n: "Copy of " + c.n, s: c.s.slice() }); put("There is a copy of " + c.n + ".", l.length - 1); }, "cscopy");
+      a.btn(row, "Remove", function () { l.splice(k, 1); put(c.n + " is gone. The slides are still in the presentation.", Math.max(0, k - 1)); }, "csdel");
+      a.btn(row, "Show", function () { var r = listOf(slides, c.s); if (!r.length) { a.say("This custom show has no slides yet.", true); return; } ROUTE = { list: r, back: -1 }; a.kit.runShow(r[0]); }, "csshow");
+      box = a.field(body, "Custom show", a.select(l.map(function (x, i) { return [i, x.n + " (" + x.s.length + (x.s.length === 1 ? " slide)" : " slides)")]; }), k)); box.setAttribute("data-set", "cspick"); box.onchange = function () { cfg._cs = Number(box.value); a.again(); };
+      name = a.field(body, "Slide show name", a.input("text", c.n, { maxLength: 40 })); name.setAttribute("data-set", "csname"); name.onchange = function () { var t = name.value.replace(/\s+/g, " ").trim(); if (!t) { return; } l[k].n = t; put("The custom show is called " + t + "."); };
+      body.appendChild(a.elx("p", "ppa-hint", "Slides in presentation. Click one to add it."));
+      row = a.row(body);
+      slides.forEach(function (s, i) { var t = titleOf(s), b = a.btn(row, (i + 1) + ". " + (t || "no title"), function () { c.s.push(t); put(t + " is in the custom show."); }, "csadd" + i); b.disabled = !t || c.s.indexOf(t) >= 0; });
+      ol = a.elx("ol", "ppa-list ppa-wide");
+      c.s.forEach(function (t, i) {
+        var li = a.elx("li"), b; li.appendChild(a.elx("span", null, t));
+        [["\u2191", -1, "Up"], ["\u2193", 1, "Down"]].forEach(function (d) { b = a.btn(li, d[0], function () { c.s.splice(i + d[1], 0, c.s.splice(i, 1)[0]); put(t + " has moved."); }, "csmove" + d[2] + i); b.setAttribute("aria-label", d[2] + ": " + t); b.disabled = !c.s[i + d[1]]; });
+        a.btn(li, "Remove", function () { c.s.splice(i, 1); put(t + " is not in the custom show now."); }, "csrem" + i).setAttribute("aria-label", "Remove " + t);
+        ol.appendChild(li);
+      });
+      if (c.s.length) { body.appendChild(a.elx("p", "ppa-hint", "Slides in custom show, in this order:")); body.appendChild(ol); }
+    }
+  });
+  pane("customlink", "Link to Show", "Action Settings: Hyperlink to Custom Show", {
+    on: "object", fits: function (p) { return isShape(p) || isPicture(p); }, none: "There is no shape on this slide.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], l = showsOf(a.deck()), s;
+      if (!p) { return; }
+      s = a.field(body, "Custom show", a.select([["", "None"]].concat(l.map(function (x) { return [x.n, x.n]; })), get(p.ad, "cl") || "")); s.setAttribute("data-set", "clshow");
+      s.onchange = function () { a.obj(i, { cl: s.value || null, cr: s.value ? get(p.ad, "cr") : null }, s.value ? "A click on it opens " + s.value + "." : "There is no link now."); };
+      if (p.ad && p.ad.cl) { a.control(body, "cr", get(p.ad, "cr"), function (v) { a.obj(i, { cr: v }, "Show and return: " + (v ? "on" : "off") + "."); }); }
+      a.btn(a.row(body), "Play This Slide", function () { a.kit.runShow(a.st().at); }, "clplay");
+    }
+  });
+
+  /* Zoom: a small picture of a slide. zt: slide, or section. zn: the title of the slide or the name of the section. zr: Return to Zoom (a section always returns, as in PowerPoint) */
+  set("object", "zt", "Kind of zoom", { fits: function () { return false; }, v: { slide: "Slide Zoom", section: "Section Zoom" }, d: "slide" });
+  set("object", "zn", "Zoom to", { fits: function () { return false; }, text: 60 });
+  set("object", "zr", "Return to Zoom", { fits: function (p) { return p.pic === "zoom" && get(p.ad, "zt") === "slide"; }, tick: true });
+  function zoomAt(slides, p) { var a = p.ad || {}, x; if (get(a, "zt") === "section") { x = sectionsOf(slides).filter(function (y) { return y.n === a.zn; })[0]; return x ? x.at : -1; } return indexOfTitle(slides, a.zn); }
+  var deep = 0;
+  own("zoom", "Zoom", 8, 4.5, function (p) {
+    var l = SHOWSLIDES.length ? SHOWSLIDES : ALLSLIDES, i = zoomAt(l, p), s = l[i], h;
+    if (!s || deep) { return '<span class="ppa-zoom is-lost"><span>' + esc((p.ad || {}).zn || "Zoom") + "</span></span>"; }
+    deep++; try { h = ppt().slideHtml(s, false, i + 1); } finally { deep--; }
+    return '<span class="ppa-zoom"><span class="ppt-slide' + ppt().skinClass(s.skin) + classes(s.ex.ad) + '">' + h + "</span></span>";
+  });
+  SAY.zoom = function (p) { return "Zoom to " + ((p.ad || {}).zn || ""); };
+  old.deckLook9 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) { var was = ALLSLIDES; ALLSLIDES = st.slides; if (was !== st.slides && s.pics.some(function (p) { return p.pic === "zoom"; })) { Array.prototype.forEach.call(slideEl.querySelectorAll(":scope > .ppa-own"), function (el, k) { var z = s.pics.filter(function (p) { return OWN[p.pic]; })[k], art = el.querySelector(".ppa-art"); if (z && z.pic === "zoom" && art) { art.innerHTML = OWN.zoom(z); } }); } old.deckLook9(root, st, slideEl, s); };
+  function addZoom(s, kind, name, ret, spot) { var t = ppt().insertPic(s, "zoom"), i = t.pics.length - 1; return ppt().withPics(t, t.pics.map(function (p, k) { return k === i ? ppt().picWith(p, Object.assign({ box: "", ad: { zt: kind, zn: name, zr: kind === "slide" ? ret : null } }, spot || { x: 3 + (i % 3) * 9.6, y: (s.text.body || "").trim() ? 12.6 : 5.6 + Math.floor(i / 3) * 5.6, w: 8, h: 4.5 })) : p; })); }
+  function summary(slides, picks) {   // picks: titles. A new slide comes before the first one, each pick starts a section, and the new slide has a zoom to each section
+    var at = Math.min.apply(null, listOf(slides, picks)), l = slides.map(function (s) { return picks.indexOf(titleOf(s)) >= 0 && !(s.ex.ad && s.ex.ad.sec) ? setSlide(s, { sec: titleOf(s) }) : s; }), n = picks.length, cols = n > 4 ? 3 : Math.min(n, 2), w = cols === 3 ? 8.6 : 11, s;
+    s = setSlide(Object.assign({}, ppt().startSlides({ slides: [{ layout: "only", title: "Summary", skin: slides[0].skin }] })[0], { from: -1 }), { sec: "Summary Section" });
+    picks.slice().sort(function (x, y) { return indexOfTitle(slides, x) - indexOfTitle(slides, y); }).forEach(function (t, i) { var sec = l[indexOfTitle(slides, t)].ex.ad.sec; s = addZoom(s, "section", sec, null, { x: (33.87 - cols * w - (cols - 1) * 1.2) / 2 + (i % cols) * (w + 1.2), y: 5 + Math.floor(i / cols) * (w * 0.5625 + 0.7), w: w, h: w * 0.5625 }); });
+    return l.slice(0, at).concat([s], l.slice(at));
+  }
+  pane("zoom", "Zoom", "Insert Zoom", {
+    on: "slide",
+    draw: function (a, body) {
+      var st = a.st(), slides = st.slides, cfg = a.kit.cfg, kind, row, sec = sectionsOf(slides).filter(function (x) { return !x.auto; }), z = a.here().pics.filter(function (p) { return p.pic === "zoom"; });
+      kind = a.field(body, "Kind of zoom", a.select([["summary", "Summary Zoom"], ["section", "Section Zoom"], ["slide", "Slide Zoom"]], cfg._zk || "slide")); kind.setAttribute("data-set", "zkind"); kind.onchange = function () { cfg._zk = kind.value; a.again(); };
+      if (kind.value === "summary") {
+        var picks = cfg._zp || (cfg._zp = []);
+        body.appendChild(a.elx("p", "ppa-hint", "Tick the first slide of each part. A new slide comes before them, with a small picture for each part."));
+        slides.forEach(function (s, i) { var t = titleOf(s), l = a.elx("label", "ppa-tick"), e = a.input("checkbox", picks.indexOf(t) >= 0); if (!t) { return; } e.setAttribute("data-set", "zs" + i); e.onchange = function () { var k = picks.indexOf(t); if (k >= 0) { picks.splice(k, 1); } else { picks.push(t); } }; l.appendChild(e); l.appendChild(a.elx("span", null, (i + 1) + ". " + t)); body.appendChild(l); });
+        a.btn(a.row(body), "Insert Summary Zoom", function () { var p = picks.filter(function (t) { return indexOfTitle(slides, t) >= 0; }); if (p.length < 2) { a.say("Tick two slides or more.", true); return; } var l = summary(slides, p), at = l.map(function (s) { return s.from === -1 && titleOf(s) === "Summary"; }).lastIndexOf(true); cfg._zp = null; a.kit.setSlides(l); a.kit.goTo(at); a.say("The summary slide is ready. Play it and click a picture."); a.again(); }, "zsum");
+      } else {
+        var names = kind.value === "section" ? sec.map(function (x) { return x.n; }) : slides.filter(function (s, i) { return i !== st.at && titleOf(s); }).map(titleOf), to;
+        if (!names.length) { body.appendChild(a.elx("p", "ppa-hint", "This presentation has no sections yet.")); }
+        else {
+          to = a.field(body, kind.value === "section" ? "Section" : "Slide", a.select(names.map(function (n) { return [n, n]; }), names.indexOf(cfg._zt) >= 0 ? cfg._zt : names[0])); to.setAttribute("data-set", "zto"); to.onchange = function () { cfg._zt = to.value; };
+          a.btn(a.row(body), "Insert", function () { onSlide(a, function (s) { return addZoom(s, kind.value, to.value, false); }, "The zoom to " + to.value + " is on the slide."); }, "zins");
+        }
+      }
+      if (z.length) {
+        var i = a.here().pics.indexOf(a.kit.at()), at = a.here().pics[i] && a.here().pics[i].pic === "zoom" ? i : a.here().pics.indexOf(z[Math.min(z.length - 1, cfg._zi || 0)]), p = a.here().pics[at], pick = a.field(body, "Zooms on this slide", a.select(z.map(function (q, k) { return [k, wordOf("zt", get(q.ad, "zt")) + ": " + q.ad.zn]; }), z.indexOf(p)));
+        pick.setAttribute("data-set", "zpick"); pick.onchange = function () { a.kit.leave(); cfg._zi = Number(pick.value); a.again(); };
+        if (get(p.ad, "zt") === "slide") { a.control(body, "zr", get(p.ad, "zr"), function (v) { a.obj(at, { zr: v }, "Return to Zoom: " + (v ? "on" : "off") + "."); }); }
+        row = a.row(body);
+        a.btn(row, "Delete This Zoom", function () { a.kit.leave(); onSlide(a, function (s) { return ppt().withPics(s, s.pics.filter(function (q, k) { return k !== at; })); }, "The zoom is gone. The slide that it showed is still there."); }, "zdel");
+        a.btn(row, "Play This Slide", function () { a.kit.runShow(st.at); }, "zplay");
+      }
+    }
+  });
+
+  /* The show: a route through some slides, links to custom shows, and clicks on a zoom */
+  M.route = function (i, d) {   // the next slide of the part that is playing, or null: the usual way
+    if (!ROUTE) { return null; }
+    var k = ROUTE.list.indexOf(i), n;
+    if (i < 0) { return ROUTE.list[0]; }
+    if (k < 0) { return null; }
+    n = ROUTE.list[k + d];
+    return n !== undefined ? n : ROUTE.back >= 0 ? ROUTE.back : -1;
+  };
+  old.player9 = M.player; old.linkShow9 = M.linkShow; old.showLook9 = M.showLook;
+  M.player = function (kit, slides) { SHOWSLIDES = slides; return old.player9(kit, slides); };
+  M.linkShow = function (kit) {
+    var o = old.linkShow9(kit);
+    function mineOf(el) { var top = el.closest(".ppt-scene"), s = SHOWSLIDES[kit.at()], i = top && s ? Array.prototype.filter.call(top.querySelector(":scope > .ppt-slide:not(.ppt-old)").children, function (x) { return x.classList.contains("ppt-pic"); }).map(function (x) { return x.contains(el); }).indexOf(true) : -1, p = i >= 0 && s.pics[i]; return p && p.ad && (p.ad.cl || p.pic === "zoom") ? p : null; }
+    return { log: o.log,
+      draw: function (node) { o.draw(node); var s = SHOWSLIDES[kit.at()]; Array.prototype.filter.call(node.children, function (x) { return x.classList.contains("ppt-pic"); }).forEach(function (e, i) { var p = s.pics[i]; if (p && p.ad && (p.ad.cl || p.pic === "zoom")) { e.tabIndex = 0; e.setAttribute("role", "link"); e.setAttribute("data-ln", ""); e.style.cursor = "pointer"; e.setAttribute("aria-label", p.ad.cl ? "Custom show " + p.ad.cl : SAY.zoom(p)); } }); },
+      follow: function (el) {
+        var p = mineOf(el), i = kit.at(), l, c, x;
+        if (!p) { return o.follow(el); }
+        if (PEN) { return true; }
+        if (p.ad.cl) {
+          c = showsOf(SHOWKIT ? deckAd(SHOWKIT.full()) : {}).filter(function (y) { return y.n === p.ad.cl; })[0]; l = c ? listOf(SHOWSLIDES, c.s) : [];
+          if (!l.length) { kit.note("The custom show " + p.ad.cl + " is not there, or it has no slides."); return true; }
+          ROUTE = { list: l, back: p.ad.cr ? i : -1 };
+        } else {
+          x = zoomAt(SHOWSLIDES, p);
+          if (x < 0) { kit.note("This zoom is broken: the slide is not there any more."); return true; }
+          if (get(p.ad, "zt") === "section") { c = sectionsOf(SHOWSLIDES).filter(function (y) { return y.at === x; })[0]; l = []; for (var k = c.at; k < c.end; k++) { l.push(k); } ROUTE = { list: l, back: i }; } else { l = [x]; ROUTE = p.ad.zr ? { list: l, back: i } : null; }
+        }
+        kit.go(l[0]);
+        return true;
+      } };
+  };
+  M.showLook = function (cfg) { SHOWKIT = KITS.filter(function (k) { return cfg && k.cfg.adv && k.cfg.adv === cfg.adv; })[0] || null; INK = {}; USED9 = {}; PEN = ""; return old.showLook9(); };
+
+  /* The pen: P is taken by "the slide before", so it is Ctrl + P, as in PowerPoint. The drawings are gone when the show ends */
+  var PEN = "", INK = {}, USED9 = {}, NOWAT = null, INKS = { red: ["Red", "#dc2626"], blue: ["Blue", "#2563eb"], green: ["Green", "#16a34a"], black: ["Black", "#111827"] };
+  set("deck", "pc", "Pen color", { v: firsts(INKS), d: "red", look: false });
+  set("deck", "iu", "Used in the show", { free: true });
+  pane("pen", "Pen", "Set Up Slide Show: pen color", { on: "deck", hint: "In the show: Pen, Eraser, Black and White are at the bottom. Keys: Ctrl + P pen, Ctrl + A arrow, E erase all, B black, W white. No mouse? With the pen on, Enter underlines the title.", keys: ["pc"], draw: function (a, body) { a.btn(a.row(body), "Play From This Slide", function () { a.kit.runShow(a.st().at); }, "penplay"); } });
+  function hasPen() { return !!SHOWKIT && (SHOWKIT.cfg.adv || []).indexOf("pen") >= 0; }
+  function used9(k) { USED9[k] = (USED9[k] || 0) + 1; }
+  function penLayer() { return document.querySelector(".ppt-show .ppa-ink"); }
+  function drawInk() { var g = penLayer(); if (g) { g.innerHTML = (INK[NOWAT] || []).map(function (l) { return '<path d="M' + l.map(function (p) { return N(p[0]) + " " + N(p[1]); }).join("L") + '"/>'; }).join(""); } }
+  function setPen(k) {
+    PEN = k; var g = penLayer();
+    if (g) { g.classList.toggle("is-on", !!k); g.style.cursor = k === "pen" ? "crosshair" : k ? "cell" : ""; }
+    document.querySelectorAll(".ppa-penbtn[data-pen]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pen") === k)); });
+  }
+  function erase() { if ((INK[NOWAT] || []).length) { INK[NOWAT] = []; used9("er"); drawInk(); } }
+  function penUi(root, s) {
+    var bar = document.querySelector(".ppt-show .ppt-show-bar"), stage = root.parentNode, kit = SHOWKIT, g, line = null, col = INKS[get(deckAd(kit.full()), "pc")][1];
+    if (!bar.querySelector(".ppa-penbtn")) {
+      [["Pen", "pen", function () { setPen(PEN === "pen" ? "" : "pen"); }], ["Eraser", "eraser", function () { setPen(PEN === "eraser" ? "" : "eraser"); }], ["Erase all", "", erase], ["Black", "", function () { key9("b"); }], ["White", "", function () { key9("w"); }]].forEach(function (x) { var b = kit.button("ppt-show-btn ppa-penbtn", x[0], x[2]); if (x[1]) { b.setAttribute("data-pen", x[1]); b.setAttribute("aria-pressed", "false"); } bar.insertBefore(b, bar.lastChild); });
+    }
+    g = penLayer(); if (g) { g.remove(); }
+    stage.insertAdjacentHTML("beforeend", '<svg class="ppa-ink" viewBox="0 0 1600 900" preserveAspectRatio="none" style="stroke:' + col + '" aria-hidden="true"></svg>');
+    g = penLayer(); NOWAT = SHOWSLIDES.indexOf(s); drawInk(); setPen(PEN);
+    function at(ev) { var r = g.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * 1600, (ev.clientY - r.top) / r.height * 900]; }
+    g.onpointerdown = function (ev) { ev.preventDefault(); g.setPointerCapture(ev.pointerId); line = [at(ev)]; if (PEN === "pen") { (INK[NOWAT] = INK[NOWAT] || []).push(line); } };
+    g.onpointermove = function (ev) { if (!line) { return; } var p = at(ev); if (PEN === "pen") { line.push(p); drawInk(); } else { var l = INK[NOWAT] || [], n = l.length; INK[NOWAT] = l.filter(function (q) { return !q.some(function (v) { return Math.abs(v[0] - p[0]) + Math.abs(v[1] - p[1]) < 30; }); }); if (INK[NOWAT].length < n) { used9("er"); drawInk(); } } };
+    g.onpointerup = function () { if (line && PEN === "pen" && line.length > 1) { used9("pen"); } line = null; };
+    g.onclick = function (ev) { ev.stopPropagation(); };
+  }
+  function key9(k) { var box = document.querySelector(".ppt-show"); if (box) { box.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true })); } }
+  if (typeof document !== "undefined") {
+    document.addEventListener("keydown", function (e) {
+      var box = document.querySelector(".ppt-show"), k = e.key.toLowerCase();
+      if (!box || !hasPen()) { return; }
+      if ((e.ctrlKey || e.metaKey) && (k === "p" || k === "a")) { e.preventDefault(); e.stopPropagation(); setPen(k === "p" ? "pen" : ""); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+      if (k === "e") { erase(); e.preventDefault(); e.stopPropagation(); }
+      else if (k === "b" || k === ".") { used9("bl"); } else if (k === "w" || k === ",") { used9("wh"); }
+      else if (k === "enter" && PEN === "pen" && !e.target.closest("button")) { (INK[NOWAT] = INK[NOWAT] || []).push([[110, 215], [900, 215]]); used9("pen"); drawInk(); e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  }
+  old.showDrawn9 = M.showDrawn; old.showDone9 = M.showDone;
+  M.showDrawn = function (root, s, was, over, calm, note) { if (ROUTE && s && SHOWSLIDES.indexOf(s) === ROUTE.back) { ROUTE = null; } old.showDrawn9(root, s, was, over, calm, note); if (hasPen() && !over) { penUi(root, s); } };
+  M.showDone = function () { old.showDone9(); ROUTE = null; if (SHOWKIT && Object.keys(USED9).length) { var did = SHOWKIT.st().did || {}, u = Object.assign({}, (did.ad || {}).iu); Object.keys(USED9).forEach(function (k) { u[k] = 1; }); SHOWKIT.did({ ad: Object.assign({}, did.ad, { iu: u }) }); } SHOWKIT = null; PEN = ""; setTimeout(function () { SHOWSLIDES = []; }, 0); };
+
+  STEPS.push(function (l) {
+    var one = function (n, f) { return function (slides, ad) { return slides.map(function (s, i) { return i === n - 1 ? f(s, ad) : s; }); }; }, m;
+    if ((m = /^\[(Slide|Section) Zoom on slide (\d+): (.+?)(; Return to Zoom)?\]$/.exec(l))) { return one(m[2], function (s) { return addZoom(s, m[1].toLowerCase(), m[3], !!m[4]); }); }
+    if ((m = /^\[Summary Zoom: (.+)\]$/.exec(l))) { return function (slides) { return summary(slides, m[1].split(" / ")); }; }
+    if ((m = /^\[Delete the zooms, slide (\d+)\]$/.exec(l))) { return one(m[1], function (s) { return ppt().withPics(s, s.pics.filter(function (p) { return p.pic !== "zoom"; })); }); }
+    return null;
+  });
+  DIDS.push(function (l) {
+    var m = /^\[(New Custom Show|Edit Custom Show|Copy Custom Show|Remove Custom Show) ([^:\]]+?)(?:: (.+))?\]$/.exec(l), u = /^\[In the show: (.+)\]$/.exec(l);
+    if (u) { return function (slides, did) { var o = Object.assign({}, (did.ad || {}).iu); u[1].split(", ").forEach(function (w) { o[{ Pen: "pen", Erase: "er", Black: "bl", White: "wh" }[w]] = 1; }); return { ad: Object.assign({}, did.ad, { iu: o }) }; }; }
+    return m && function (slides, did, start) {
+      var cs = JSON.parse(JSON.stringify((did.ad || {}).cs || (start || {}).cs || [])), c = cs.filter(function (x) { return x.n === m[2]; })[0];
+      if (m[1] !== "New Custom Show" && !c) { throw new Error("No such custom show: " + l); }
+      if (m[1] === "New Custom Show") { cs.push({ n: m[2], s: m[3].split(" / ") }); } else if (m[1] === "Edit Custom Show") { c.s = m[3].split(" / "); } else if (m[1] === "Copy Custom Show") { cs.push({ n: m[3] || "Copy of " + c.n, s: c.s.slice() }); } else { cs.splice(cs.indexOf(c), 1); }
+      return { ad: Object.assign({}, did.ad, { cs: cs.length ? cs : null }) };
+    };
+  });
+  M.checks.customshow = function (c, st, t) {   // "is": [{n, s}] all the custom shows, in any order; "gone": the name of one that is not there
+    var l = showsOf(deckAd(st)), low = function (x) { return t.strict(x).toLowerCase(); }, bad = "";
+    if (c.gone) { return l.some(function (x) { return low(x.n) === low(c.gone); }) ? "The custom show " + c.gone + " is still there" : ""; }
+    c.is.some(function (w) {
+      var x = l.filter(function (y) { return low(y.n) === low(w.n); })[0], miss, more;
+      if (!x) { bad = "There is no custom show called " + w.n + " yet"; return true; }
+      miss = w.s.filter(function (y) { return x.s.indexOf(y) < 0; })[0]; more = x.s.filter(function (y) { return w.s.indexOf(y) < 0; })[0];
+      bad = miss ? w.n + " does not have the slide " + miss : more ? w.n + " has a slide too many: " + more : same(x.s, w.s) ? "" : "The slides of " + w.n + " are in another order: " + x.s.join(", ");
+      return !!bad;
+    });
+    return bad || (c.max && l.length > c.max ? "There are " + l.length + " custom shows. There should be " + c.max : "");
+  };
+  M.checks.zoom = function (c, st) {   // "to": a list of names, "zt": slide or section, "ret": Return to Zoom, "max"
+    var s = st.slides[c.slide - 1], z = s ? s.pics.filter(function (p) { return p.pic === "zoom"; }) : [], bad = "";
+    c.to.some(function (n) { var p = z.filter(function (q) { return q.ad && q.ad.zn === n && (!c.zt || get(q.ad, "zt") === c.zt); })[0]; bad = !p ? "Slide " + c.slide + " has no " + (c.zt ? wordOf("zt", c.zt) : "zoom") + " to " + n + " yet" : zoomAt(st.slides, p) < 0 ? "The zoom to " + n + " is broken" : "ret" in c && !!p.ad.zr !== c.ret ? "The zoom to " + n + (p.ad.zr ? " returns" : " does not return") : ""; return !!bad; });
+    return bad || (z.length > (c.max || c.to.length) ? "There are " + z.length + " zooms on slide " + c.slide + ". " + (c.max || c.to.length) + " are enough" : "");
+  };
+  M.checks.inshow = function (c, st) { var u = get(deckAd(st), "iu") || {}, W = { pen: "You have not drawn with the pen yet", er: "You have not erased anything yet", bl: "You have not used the black screen yet", wh: "You have not used the white screen yet" }, k = c.did.filter(function (x) { return !u[x]; })[0]; return k ? W[k] : ""; };
 
   M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf, draw3: draw3 };
   if (NODE) { module.exports = M; }
