@@ -1,0 +1,1554 @@
+{
+ "lessons": [
+  {
+   "id": "choose-the-right-chart",
+   "title": "Choose the Right Chart",
+   "summary": "Match your question to one of three charts that everybody knows.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three questions, three charts",
+     "html": "<p>A chart answers a question faster than a table. But each kind of chart answers a different question.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Column chart",
+       "say": "Compares groups. The taller the column, the bigger the number.",
+       "eg": "Trips for each station"
+      },
+      {
+       "word": "Line chart",
+       "say": "Shows how a number changes over time.",
+       "eg": "Trips for each month"
+      },
+      {
+       "word": "Pie chart",
+       "say": "Shows the parts of one whole. It works for a few parts only.",
+       "eg": "Members 70%, visitors 30%"
+      }
+     ],
+     "image": {
+      "src": "data-course/question-to-chart.svg",
+      "alt": "Three questions and their charts. Compare groups: a column chart. Follow time: a line chart. Parts of a whole: a pie chart",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Column chart",
+       "say": "Compare groups"
+      },
+      {
+       "code": "Line chart",
+       "say": "Change over time"
+      },
+      {
+       "code": "Pie chart",
+       "say": "A few parts of one whole"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "“How did the number of members change this year?” Which chart is best?",
+     "options": [
+      "Line chart",
+      "Pie chart",
+      "Column chart with one column",
+      "A table with a colour"
+     ],
+     "answer": 0,
+     "explain": "The question is about time, so use a line.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Draw the first one",
+     "html": "<p><strong>Question:</strong> which station has the most trips per day?</p><p>That is a comparison of groups. Drag from <strong>A1</strong> to <strong>B5</strong>. Then click <strong>Column</strong>.</p><p>Now try <strong>Pie</strong> with the same cells. Which chart makes it easier to compare Castle and Park?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips per day",
+       "A2": "Harbour",
+       "B2": "160",
+       "A3": "Market",
+       "B3": "98",
+       "A4": "Castle",
+       "B4": "73",
+       "A5": "Park",
+       "B5": "61"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 108,
+       "C": 60
+      },
+      "charts": true
+     },
+     "after": "<p>In the column chart, you see at once that Castle is a little higher than Park. In a pie, two parts of almost the same size are hard to compare.</p>",
+     "excel": {
+      "path": "Insert > Charts",
+      "note": "Select the cells first, with the headings. <strong>Google Sheets:</strong> Insert &gt; Chart. Then choose the type in the panel on the right."
+     },
+     "remember": [
+      "Choose the question first, then the chart.",
+      "Compare: columns. Time: a line. Parts of a whole: a pie with 2 to 5 parts."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which data fits a pie chart?",
+     "options": [
+      "Tickets sold: child 60%, adult 40%",
+      "The temperature on 12 days",
+      "Trips at 15 stations",
+      "The height of five trees"
+     ],
+     "answer": 0,
+     "explain": "The two parts make one whole: all the tickets. The heights of trees do not make a whole that means anything.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the pet shop",
+     "html": "<p><strong>Question:</strong> which animal did people buy the most?</p><p>Draw the best chart for this question from <strong>A1 to B6</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Animal",
+       "B1": "Sold",
+       "A2": "Fish",
+       "B2": "48",
+       "A3": "Hamster",
+       "B3": "31",
+       "A4": "Rabbit",
+       "B4": "22",
+       "A5": "Bird",
+       "B5": "14",
+       "A6": "Snake",
+       "B6": "3"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 68,
+       "C": 60
+      },
+      "charts": true
+     },
+     "hint": "You compare groups. Select A1:B6 and click Column.",
+     "checks": [
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "There is a column chart drawn from A1:B6",
+       "fail": "The chart is not right yet: {got}.",
+       "kind": "column",
+       "range": "A1:B6"
+      }
+     ],
+     "solution": [
+      "Chart A1:B6: Column"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare-with-bars-follow-time-with-lines",
+   "title": "Compare with Bars, Follow Time with Lines",
+   "summary": "Put columns in a helpful order, and use a line for months, weeks and days.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Order helps",
+     "html": "<p>The same four numbers can be easy or hard to read. Look at the picture.</p><p>When the groups have no order of their own, put the <strong>biggest first</strong>. Then the chart answers “Who is first?” without any work.</p>",
+     "image": {
+      "src": "data-course/order-the-bars.svg",
+      "alt": "Two column charts of the same data. On the left, the stations are in A to Z order. On the right, the biggest station comes first, so the order is clear",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Sort the list from largest to smallest. The chart follows the list.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which groups should you NOT sort by size?",
+     "options": [
+      "Months",
+      "Stations",
+      "Pets",
+      "Football teams"
+     ],
+     "answer": 0,
+     "explain": "Months have their own order. If you mix them, nobody can follow the time.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "A line for time",
+     "html": "<p><strong>Question:</strong> when did the summer rush start?</p><p>Drag from <strong>A1</strong> to <strong>B8</strong> and click <strong>Line</strong>. Look where the line goes up fast.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Trips",
+       "A2": "Mar",
+       "B2": "320",
+       "A3": "Apr",
+       "B3": "390",
+       "A4": "May",
+       "B4": "450",
+       "A5": "Jun",
+       "B5": "545",
+       "A6": "Jul",
+       "B6": "650",
+       "A7": "Aug",
+       "B7": "680",
+       "A8": "Sep",
+       "B8": "480"
+      },
+      "cols": 3,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true
+     },
+     "after": "<p>The line climbs from March to <strong>August</strong>. The biggest jump is from June to July, with 105 more trips. In September, it falls by <strong>200</strong>.</p>",
+     "remember": [
+      "Put the columns in order, with the biggest first. Months stay in time order.",
+      "Use a line only when the order on the bottom axis has a meaning, such as time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend draws a line chart with Harbour, Castle, Market and Park on the bottom axis. What is wrong?",
+     "options": [
+      "The line says that something changes between the stations, but nothing does",
+      "A line chart needs at least ten points before it can show a pattern at all",
+      "The colours are wrong",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explain": "There is nothing halfway between Harbour and Castle. Use columns.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The names of your groups are long, such as “Went swimming with friends”. Which chart is easy to read?",
+     "options": [
+      "A bar chart, with the bars from left to right",
+      "A pie chart",
+      "A line chart",
+      "A column chart with very small letters under it"
+     ],
+     "answer": 0,
+     "explain": "A bar chart is a column chart on its side. Long names have room on the left.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the plant",
+     "html": "<p>Mia measured her plant every week. Show how it <strong>grew</strong>.</p><ul><li>Draw the best chart from <strong>A1 to B7</strong>.</li><li>Give it the title <strong>Height of the plant</strong>.</li><li>Add the vertical axis title <strong>Height (cm)</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Height",
+       "A2": "Week 1",
+       "B2": "2",
+       "A3": "Week 2",
+       "B3": "5",
+       "A4": "Week 3",
+       "B4": "9",
+       "A5": "Week 4",
+       "B5": "15",
+       "A6": "Week 5",
+       "B6": "18",
+       "A7": "Week 6",
+       "B7": "19"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 72,
+       "C": 60
+      },
+      "charts": true
+     },
+     "hint": "Weeks are time, so use a line.",
+     "checks": [
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "There is a line chart drawn from A1:B7",
+       "fail": "The chart is not right yet: {got}.",
+       "kind": "line",
+       "range": "A1:B7"
+      },
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "The title is Height of the plant",
+       "fail": "The chart is not right yet: {got}.",
+       "title": "height of the plant"
+      },
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "The vertical axis has the unit cm",
+       "fail": "The chart is not right yet: {got}.",
+       "y": "cm"
+      }
+     ],
+     "solution": [
+      "Chart A1:B7: Line",
+      "Chart title: Height of the plant",
+      "Vertical axis title: Height (cm)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "see-the-shape-histograms",
+   "title": "See the Shape: Histograms",
+   "summary": "Find out where most of the values are, and see what the average hides.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The average trip that nobody makes",
+     "html": "<p>Here are 20 trips. The mean is <strong>24.8</strong> minutes. So most people ride for about 25 minutes. Is that true?</p><!--term--><!--term--><p>Click a cell in the list and click <strong>Histogram</strong>. Then choose a bin width of <strong>10</strong>.</p>",
+     "terms": [
+      {
+       "word": "Histogram",
+       "say": "Shows how many values are in each part of a range. You see the shape of the data.",
+       "eg": "How many trips took 10 to 20 minutes?"
+      },
+      {
+       "word": "Bin",
+       "say": "One part of the range in a histogram. Each column is one bin.",
+       "eg": "10 to 20 minutes"
+      }
+     ],
+     "image": {
+      "src": "data-course/histogram-two-hills.svg",
+      "alt": "A histogram of 20 trips with two hills. 11 trips are from 8 to 18 minutes and 6 trips are from 38 to 48 minutes. The mean, 24.8, is in the empty part between them",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "12",
+       "A3": "41",
+       "A4": "9",
+       "A5": "15",
+       "A6": "37",
+       "A7": "14",
+       "A8": "46",
+       "A9": "11",
+       "A10": "18",
+       "A11": "42",
+       "A12": "8",
+       "A13": "16",
+       "A14": "39",
+       "A15": "14",
+       "A16": "19",
+       "A17": "48",
+       "A18": "13",
+       "A19": "34",
+       "A20": "17",
+       "A21": "43"
+      },
+      "cols": 3,
+      "rows": 21,
+      "bold": [
+       "A1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 24,
+       "C": 84
+      },
+      "adv": [
+       "datacharts"
+      ]
+     },
+     "after": "<p>There are <strong>two hills</strong>: one with short trips and one with long trips. Only <strong>one</strong> trip is in the bin from 18 to 28, where the mean is. Two kinds of riders are mixed: members and visitors.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Statistic Chart > Histogram",
+      "mouse": "Right-click the numbers on the bottom axis and choose <strong>Format Axis</strong> to change the bin width.",
+      "note": "<strong>Google Sheets:</strong> Insert &gt; Chart &gt; Histogram chart. Set the bucket size under Customize."
+     },
+     "cheat": [
+      {
+       "code": "Histogram",
+       "say": "How many values are in each bin"
+      },
+      {
+       "code": "Bin width: 10",
+       "say": "Each column covers 10 units"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the height of a column in a histogram show?",
+     "options": [
+      "How many values are in the bin",
+      "The biggest value in the bin",
+      "The mean of the bin",
+      "The name of the bin"
+     ],
+     "answer": 0,
+     "explain": "A histogram counts. Eleven trips in a bin make a column with a height of 11.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Wide or narrow?",
+     "html": "<p>Change the bin width to <strong>2</strong>. Then try <strong>40</strong>. What happens to the two hills?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "12",
+       "A3": "41",
+       "A4": "9",
+       "A5": "15",
+       "A6": "37",
+       "A7": "14",
+       "A8": "46",
+       "A9": "11",
+       "A10": "18",
+       "A11": "42",
+       "A12": "8",
+       "A13": "16",
+       "A14": "39",
+       "A15": "14",
+       "A16": "19",
+       "A17": "48",
+       "A18": "13",
+       "A19": "34",
+       "A20": "17",
+       "A21": "43"
+      },
+      "cols": 3,
+      "rows": 21,
+      "bold": [
+       "A1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 24,
+       "C": 84
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "state": {
+       "expchart": [
+        "Histogram of A1:A21",
+        "Bins: width 10"
+       ]
+      }
+     },
+     "after": "<p>With 2, you see many small columns and the shape is hard to see. With 40, everything is in one column and the two hills are gone. A good bin width shows the shape.</p>",
+     "remember": [
+      "A histogram shows what the mean hides.",
+      "Try two or three bin widths before you decide."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question needs a histogram?",
+     "options": [
+      "Do most pupils live near the school or far away?",
+      "Which bus has the most seats?",
+      "How did the price of a school lunch change each year?",
+      "What part of the class has a pet?"
+     ],
+     "answer": 0,
+     "explain": "You have one number for each pupil, the distance, and you want to see where most of the numbers are.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the test results",
+     "html": "<p>A class of 18 took a test.</p><ul><li>Draw a <strong>histogram</strong> of the marks in A1 to A19 with a bin width of <strong>10</strong>.</li><li>Look at the first column. How many learners have <strong>45 marks or less</strong>? Type the number in <strong>C2</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Marks",
+       "A2": "61",
+       "A3": "48",
+       "A4": "72",
+       "A5": "55",
+       "A6": "35",
+       "A7": "66",
+       "A8": "91",
+       "A9": "53",
+       "A10": "64",
+       "A11": "78",
+       "A12": "42",
+       "A13": "69",
+       "A14": "58",
+       "A15": "75",
+       "A16": "51",
+       "A17": "67",
+       "A18": "83",
+       "A19": "62",
+       "C1": "45 or less"
+      },
+      "cols": 3,
+      "rows": 19,
+      "bold": [
+       "A1",
+       "C1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 24,
+       "C": 84
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "hint": "Select A1:A19 and click Histogram. Choose the bin width 10. The first column goes from 35 to 45.",
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "There is a histogram of all the marks",
+       "fail": "{got}.",
+       "kind": "hist",
+       "n": 18
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The bins have a width of 10",
+       "fail": "{got}.",
+       "bins": {
+        "width": 10
+       }
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 has the number of learners in the first bin",
+       "fail": "C2 should show 2. It shows {got}.",
+       "is": 2
+      }
+     ],
+     "solution": [
+      "Histogram of A1:A19",
+      "Bins: width 10",
+      "C2: 2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-numbers-together-scatter-charts",
+   "title": "Two Numbers Together: Scatter Charts",
+   "summary": "See if two numbers go up and down together, and be careful with what it means.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Does the weather matter?",
+     "html": "<p><strong>Question:</strong> do people ride more on warm days?</p><p>You have two numbers for each day: the temperature and the trips.</p><!--term--><p>Drag from <strong>A1</strong> to <strong>B13</strong> and click <strong>Scatter</strong>.</p>",
+     "terms": [
+      {
+       "word": "Scatter chart",
+       "say": "Shows two numbers for each thing as one dot. You see if they go together.",
+       "eg": "Temperature and trips"
+      }
+     ],
+     "image": {
+      "src": "data-course/scatter-one-dot.svg",
+      "alt": "A scatter chart. One dot is one day: 21 degrees across and 310 trips up. The dots go up from left to right",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Temp",
+       "B1": "Trips",
+       "A2": "6",
+       "B2": "120",
+       "A3": "8",
+       "B3": "150",
+       "A4": "9",
+       "B4": "135",
+       "A5": "12",
+       "B5": "190",
+       "A6": "14",
+       "B6": "205",
+       "A7": "15",
+       "B7": "240",
+       "A8": "17",
+       "B8": "250",
+       "A9": "19",
+       "B9": "300",
+       "A10": "21",
+       "B10": "310",
+       "A11": "23",
+       "B11": "350",
+       "A12": "25",
+       "B12": "340",
+       "A13": "28",
+       "B13": "400"
+      },
+      "cols": 3,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 60
+      },
+      "adv": [
+       "datacharts"
+      ]
+     },
+     "after": "<p>The dots go <strong>up</strong> from left to right. On warmer days there are more trips.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Scatter (X, Y) or Bubble Chart > Scatter",
+      "mouse": "Click the chart, then the <strong>+</strong> beside it, and tick <strong>Trendline</strong>.",
+      "note": "The first column goes across and the second column goes up. <strong>Google Sheets:</strong> Insert &gt; Chart &gt; Scatter chart. The trendline is under Customize &gt; Series."
+     },
+     "cheat": [
+      {
+       "code": "Scatter chart",
+       "say": "Two numbers for each record, one dot each"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The dots go down from left to right. What does that mean?",
+     "options": [
+      "When the first number goes up, the second goes down",
+      "The data is wrong",
+      "Both numbers go up",
+      "There is no pattern, so the two numbers are not connected"
+     ],
+     "answer": 0,
+     "explain": "For example: more hours of rain, fewer visitors at the beach.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Draw the direction",
+     "html": "<!--term--><p>Turn on the <strong>Trendline</strong>. Then type <strong>40</strong> in <strong>B13</strong>, a hot day with very few trips. What does the line do?</p>",
+     "terms": [
+      {
+       "word": "Trendline",
+       "say": "A line through the middle of the dots. It shows the direction.",
+       "eg": "Warmer days, more trips"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Temp",
+       "B1": "Trips",
+       "A2": "6",
+       "B2": "120",
+       "A3": "8",
+       "B3": "150",
+       "A4": "9",
+       "B4": "135",
+       "A5": "12",
+       "B5": "190",
+       "A6": "14",
+       "B6": "205",
+       "A7": "15",
+       "B7": "240",
+       "A8": "17",
+       "B8": "250",
+       "A9": "19",
+       "B9": "300",
+       "A10": "21",
+       "B10": "310",
+       "A11": "23",
+       "B11": "350",
+       "A12": "25",
+       "B12": "340",
+       "A13": "28",
+       "B13": "400"
+      },
+      "cols": 3,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 60
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "state": {
+       "expchart": [
+        "Scatter chart of A1:B13"
+       ]
+      },
+      "target": [
+       "B13"
+      ]
+     },
+     "after": "<p>One dot is now far away from the others, and it pulls the line down. A dot like that is an outlier. Find out what happened on that day: perhaps the bikes were broken.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Together is not because",
+     "html": "<p>On days when a shop sells a lot of ice cream, there are also many bike trips. Does ice cream make people ride?</p><!--term--><p>No! There is a third thing: <strong>warm weather</strong>. It makes people buy ice cream, and it makes people ride.</p>",
+     "terms": [
+      {
+       "word": "Correlation",
+       "say": "Two numbers that change together. It does not prove that one causes the other.",
+       "eg": "Ice cream sales and bike trips"
+      }
+     ],
+     "image": {
+      "src": "data-course/correlation-third-thing.svg",
+      "alt": "Warm weather has an arrow to ice cream sales and an arrow to bike trips. Between ice cream and bike trips there is only a dotted line: they go together, but one does not cause the other",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Each dot is one record. Look for the direction and for dots that are far away.",
+      "Correlation is not cause. Ask: what else could be the reason?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Children with bigger feet read better. What is the best explanation?",
+     "options": [
+      "Older children have bigger feet and also read better",
+      "Big feet help you to sit well, and then you read better",
+      "Reading makes your feet grow",
+      "The numbers are a lie"
+     ],
+     "answer": 0,
+     "explain": "Age is the third thing. It changes both numbers.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rain on the beach",
+     "html": "<p>A beach cafe wrote down the hours of rain and the number of customers for nine days.</p><ul><li>Draw a <strong>scatter chart</strong> of A1 to B10 with a <strong>trendline</strong>.</li><li>What happens when it rains more? Type <strong>More</strong> or <strong>Fewer</strong> in <strong>D2</strong> for the customers.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Rain",
+       "B1": "Customers",
+       "A2": "0",
+       "B2": "58",
+       "A3": "1",
+       "B3": "52",
+       "A4": "2",
+       "B4": "47",
+       "A5": "3",
+       "B5": "45",
+       "A6": "4",
+       "B6": "38",
+       "A7": "5",
+       "B7": "36",
+       "A8": "6",
+       "B8": "25",
+       "A9": "8",
+       "B9": "20",
+       "A10": "9",
+       "B10": "12",
+       "D1": "Customers"
+      },
+      "cols": 4,
+      "rows": 11,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "D1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 96,
+       "C": 20,
+       "D": 96
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "hint": "Select A1:B10 and click Scatter. Turn the trendline on. Does it go up or down?",
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "There is a scatter chart of the nine days",
+       "fail": "{got}.",
+       "kind": "scatter",
+       "n": 9
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The trendline is on",
+       "fail": "{got}.",
+       "trend": true
+      },
+      {
+       "type": "text",
+       "cell": "D2",
+       "label": "D2 says what happens to the customers",
+       "fail": "D2 should say Fewer. It has {got}.",
+       "is": "Fewer"
+      }
+     ],
+     "solution": [
+      "Scatter chart of A1:B10",
+      "Trendline: on",
+      "D2: Fewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charts-that-mislead",
+   "title": "Charts That Mislead",
+   "summary": "Spot three tricks that make true numbers look like something else.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Trick 1: the cut axis",
+     "html": "<p>Two shops have almost the same number of customers: <strong>96</strong> and <strong>100</strong>. Look at the two charts. The numbers are the same.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Zero line",
+       "say": "The place where the number axis starts. In a column chart, it must be 0.",
+       "eg": "The axis goes from 0 to 120"
+      }
+     ],
+     "image": {
+      "src": "data-course/cut-axis.svg",
+      "alt": "Two column charts of 96 and 100. The left one starts at 94, so the second column is three times as high. The right one starts at 0, and the columns are almost the same",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>On the left, shop B looks <strong>three times</strong> as big. The axis starts at 94. On the right, it starts at 0, and you see the truth: the two are almost the same.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A column chart of prices starts at 500. What should you do?",
+     "options": [
+      "Read the numbers, not the height of the columns",
+      "Trust the picture, because charts are easier than numbers",
+      "Only look at the title",
+      "Count the columns"
+     ],
+     "answer": 0,
+     "explain": "The columns are cut off, so their heights do not compare fairly.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Trick 2: only a part of the story",
+     "html": "<p>This chart says: “Our sales are growing!” It uses only three months, from <strong>April to June</strong>. Look at the whole list. Is it true?</p><p>Drag from <strong>A1</strong> to <strong>B9</strong> and click <strong>Line</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Sales",
+       "A2": "Jan",
+       "B2": "90",
+       "A3": "Feb",
+       "B3": "84",
+       "A4": "Mar",
+       "B4": "75",
+       "A5": "Apr",
+       "B5": "50",
+       "A6": "May",
+       "B6": "54",
+       "A7": "Jun",
+       "B7": "60",
+       "A8": "Jul",
+       "B8": "52",
+       "A9": "Aug",
+       "B9": "48"
+      },
+      "cols": 3,
+      "rows": 10,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "line",
+       "range": "A5:B7",
+       "title": "Our sales are growing!",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>The sales went from 90 down to 48. Somebody chose the only part of the year that went up.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Trick 3: a pie that is not a whole",
+     "html": "<p>In a survey, pupils could choose <strong>more than one</strong> sport: 60% said football, 45% said swimming and 40% said cycling. That is 145%!</p><p>A pie chart must show the parts of <strong>one</strong> whole, so 145% cannot be a pie. Use columns.</p>",
+     "image": {
+      "src": "data-course/pie-over-100.svg",
+      "alt": "A pie chart with 60%, 45% and 40% has a red cross: together it is 145%. A column chart with the same numbers has a green tick",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Look at the numbers on the axis before you look at the picture.",
+      "Ask what is missing: which months, which groups, how many people?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The columns of a chart start at 0, all months are there, and the title is “Sales fell by a third”. The numbers are 90 and 60. Is this chart fair?",
+     "options": [
+      "Yes, the picture and the title fit the numbers",
+      "No, because a title must never say something bad",
+      "No, columns are never fair",
+      "No, it needs a pie"
+     ],
+     "answer": 0,
+     "explain": "90 - 60 = 30, and 30 is a third of 90. A fair chart can show bad news.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the full story",
+     "html": "<p>A gym says: “<strong>More and more members!</strong>” Its chart uses only the last three months.</p><ul><li>Draw a <strong>line</strong> chart of the whole list, <strong>A1 to B10</strong>.</li><li>Give it an honest title: <strong>Members fell, then grew a little</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Members",
+       "A2": "Jan",
+       "B2": "410",
+       "A3": "Feb",
+       "B3": "395",
+       "A4": "Mar",
+       "B4": "372",
+       "A5": "Apr",
+       "B5": "340",
+       "A6": "May",
+       "B6": "318",
+       "A7": "Jun",
+       "B7": "300",
+       "A8": "Jul",
+       "B8": "304",
+       "A9": "Aug",
+       "B9": "311",
+       "A10": "Sep",
+       "B10": "319"
+      },
+      "cols": 3,
+      "rows": 11,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 88,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "column",
+       "range": "A8:B10",
+       "title": "More and more members!",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "hint": "Select A1:B10, click Line, and then change the title.",
+     "checks": [
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "There is a line chart of all nine months",
+       "fail": "The chart is not right yet: {got}.",
+       "kind": "line",
+       "range": "A1:B10"
+      },
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "The title tells the honest story",
+       "fail": "The chart is not right yet: {got}.",
+       "title": "members fell, then grew a little"
+      }
+     ],
+     "solution": [
+      "Chart A1:B10: Line",
+      "Chart title: Members fell, then grew a little"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-title-that-says-what-you-found",
+   "title": "A Title That Says What You Found",
+   "summary": "Write a title, axis names and units, so that a busy reader understands the chart in five seconds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What do you want to say?",
+     "html": "<p>“Trips per station” tells the reader what is <strong>in</strong> the chart. It does not tell them what you <strong>found</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Headline title",
+       "say": "A chart title that says what you found.",
+       "eg": "“Park has the most trips for each bike”"
+      }
+     ],
+     "image": {
+      "src": "data-course/label-or-headline.svg",
+      "alt": "The same column chart twice. The title Trips per station only names the data. The title Harbour has twice as many trips as Castle says what you found",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Read only the second title. You know the answer before you look at the columns.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a headline title?",
+     "options": [
+      "“Visitors ride for almost three times as long as members”",
+      "“Minutes by rider”",
+      "“Chart 4”",
+      "“Data for June”"
+     ],
+     "answer": 0,
+     "explain": "It is a full sentence with a finding.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Units and names",
+     "html": "<p>The chart below shows 160 and 73. But 160 what? Trips, minutes, people?</p><ol><li>Add the vertical axis title <strong>Trips per day</strong>.</li><li>Change the title to <strong>Harbour has twice as many trips as Castle</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips",
+       "A2": "Harbour",
+       "B2": "160",
+       "A3": "Market",
+       "B3": "98",
+       "A4": "Castle",
+       "B4": "73",
+       "A5": "Park",
+       "B5": "61"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Trips",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>Is it true? 160 / 73 is about 2.2, so “twice as many” is fair. Always check your headline with the numbers.</p>",
+     "excel": {
+      "path": "Chart Design > Chart Layouts > Add Chart Element",
+      "mouse": "Double-click the title and type a new one.",
+      "note": "<strong>Google Sheets:</strong> double-click the chart, then Customize &gt; Chart &amp; axis titles."
+     },
+     "remember": [
+      "Say one thing in one chart, and say it in the title.",
+      "Every chart needs units, such as minutes or trips."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your chart shows 98 trips for Market and 73 for Castle. Which title is NOT true?",
+     "options": [
+      "“Market has twice as many trips as Castle”",
+      "“Market has more trips than Castle”",
+      "“Castle has 25 trips fewer than Market”",
+      "“Market is ahead of Castle”"
+     ],
+     "answer": 0,
+     "explain": "Twice 73 is 146. A headline must fit the numbers.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Red and green lines are hard to tell apart for some people. What helps?",
+     "options": [
+      "Write the name beside each line",
+      "Use a smaller chart",
+      "Use more colours, such as pink and brown",
+      "Remove the title"
+     ],
+     "answer": 0,
+     "explain": "Then nobody needs the colour. A clear difference between light and dark helps too.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tell the reader",
+     "html": "<p>Look at the numbers of the school library. Draw a <strong>column</strong> chart of <strong>A1 to B5</strong>. Then add:</p><ul><li>a headline title that names the <strong>busiest day</strong></li><li>the vertical axis title <strong>Books</strong></li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Books",
+       "A2": "Mon",
+       "B2": "34",
+       "A3": "Tue",
+       "B3": "29",
+       "A4": "Wed",
+       "B4": "81",
+       "A5": "Thu",
+       "B5": "40"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true
+     },
+     "hint": "For example: Wednesday is the busiest day in the library.",
+     "checks": [
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "There is a column chart drawn from A1:B5",
+       "fail": "The chart is not right yet: {got}.",
+       "kind": "column",
+       "range": "A1:B5"
+      },
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "The title names the busiest day",
+       "fail": "The chart is not right yet: {got}.",
+       "title": "wed"
+      },
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "The vertical axis title is Books",
+       "fail": "The chart is not right yet: {got}.",
+       "y": "books"
+      }
+     ],
+     "solution": [
+      "Chart A1:B5: Column",
+      "Chart title: Wednesday is the busiest day in the library",
+      "Vertical axis title: Books"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fix-the-bad-charts",
+   "title": "Quiz and Project: Fix the Bad Charts",
+   "summary": "Check the section with a quiz, then repair three charts from a report.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 in a nutshell",
+     "html": "<ul><li><strong>Columns</strong> compare groups, a <strong>line</strong> follows time, a <strong>pie</strong> shows a few parts of a whole.</li><li>A <strong>histogram</strong> shows the shape of one column of numbers.</li><li>A <strong>scatter chart</strong> shows if two numbers go together. It does not prove a cause.</li><li>Columns start at <strong>zero</strong>. Show all the data.</li><li>A <strong>headline title</strong> says what you found.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You have the age of 200 visitors. Which chart shows if they are mostly young or old?",
+     "options": [
+      "Histogram",
+      "Pie chart",
+      "Line chart",
+      "Scatter chart"
+     ],
+     "answer": 0,
+     "explain": "One number for each person, and you want to see the shape.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You have the price and the weight of 30 bikes. Do heavy bikes cost less? Which chart?",
+     "options": [
+      "Scatter chart",
+      "Histogram",
+      "Pie chart",
+      "Line chart"
+     ],
+     "answer": 0,
+     "explain": "There are two numbers for each bike.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A column chart that starts at 80 makes small differences look big.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The bottom part of each column is cut off."
+    },
+    {
+     "type": "quiz",
+     "ask": "Towns with more fire engines have more fires. What is the third thing?",
+     "options": [
+      "The size of the town",
+      "The colour of the engines",
+      "The number of firefighters on holiday",
+      "There is none, so engines cause fires"
+     ],
+     "answer": 0,
+     "explain": "A big town has more fires and also needs more fire engines.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the pie with eight slices",
+     "html": "<p><strong>Fix the bad charts.</strong> A student wrote a report for Saltmarsh Bikes. The manager says: “I do not understand these charts.”</p><p>The first one is a pie of eight months. The question is: <strong>how did the number of trips change?</strong></p><ul><li>Draw the right chart from <strong>A1 to B9</strong>.</li><li>Give it the title <strong>Trips more than doubled by August</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Trips",
+       "A2": "Jan",
+       "B2": "230",
+       "A3": "Feb",
+       "B3": "250",
+       "A4": "Mar",
+       "B4": "320",
+       "A5": "Apr",
+       "B5": "390",
+       "A6": "May",
+       "B6": "450",
+       "A7": "Jun",
+       "B7": "545",
+       "A8": "Jul",
+       "B8": "650",
+       "A9": "Aug",
+       "B9": "680"
+      },
+      "cols": 3,
+      "rows": 10,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "pie",
+       "range": "A1:B9",
+       "title": "Months",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      }
+     },
+     "hint": "Months are time. Select A1:B9 and click Line.",
+     "checks": [
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "There is a line chart of all eight months",
+       "fail": "The chart is not right yet: {got}.",
+       "kind": "line",
+       "range": "A1:B9"
+      },
+      {
+       "type": "chart",
+       "cell": "A1",
+       "label": "The title says what you found",
+       "fail": "The chart is not right yet: {got}.",
+       "title": "trips more than doubled by august"
+      }
+     ],
+     "solution": [
+      "Chart A1:B9: Line",
+      "Chart title: Trips more than doubled by August"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: twenty columns",
+     "html": "<p>The second chart had one column for each of 20 trips. The question is: <strong>how long are most trips?</strong></p><ul><li>Draw a <strong>histogram</strong> of A1 to A21 with a bin width of <strong>10</strong>.</li><li>How many trips are in the <strong>highest</strong> column? Type it in <strong>C2</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "12",
+       "A3": "41",
+       "A4": "9",
+       "A5": "15",
+       "A6": "37",
+       "A7": "14",
+       "A8": "46",
+       "A9": "11",
+       "A10": "18",
+       "A11": "42",
+       "A12": "8",
+       "A13": "16",
+       "A14": "39",
+       "A15": "14",
+       "A16": "19",
+       "A17": "48",
+       "A18": "13",
+       "A19": "34",
+       "A20": "17",
+       "A21": "43",
+       "C1": "Highest"
+      },
+      "cols": 3,
+      "rows": 21,
+      "bold": [
+       "A1",
+       "C1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 24,
+       "C": 84
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "hint": "Select A1:A21, click Histogram and choose the bin width 10.",
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "There is a histogram of all 20 trips",
+       "fail": "{got}.",
+       "kind": "hist",
+       "n": 20
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The bins have a width of 10",
+       "fail": "{got}.",
+       "bins": {
+        "width": 10
+       }
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 has the number of trips in the highest column",
+       "fail": "C2 should show 11. It shows {got}.",
+       "is": 11
+      }
+     ],
+     "solution": [
+      "Histogram of A1:A21",
+      "Bins: width 10",
+      "C2: 11"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: what can we say?",
+     "html": "<p>The third chart was a line that jumped up and down. The question is: <strong>do trips and temperature go together?</strong></p><ul><li>Draw a <strong>scatter chart</strong> of A1 to B13 with a <strong>trendline</strong>.</li><li>Which sentence fits the data? Type its letter in <strong>D2</strong>.</li></ul><p><strong>A</strong> Bike trips make the weather warmer.</p><p><strong>B</strong> On warmer days there are more trips.</p><p><strong>C</strong> Temperature and trips have nothing to do with each other.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Temp",
+       "B1": "Trips",
+       "A2": "6",
+       "B2": "120",
+       "A3": "8",
+       "B3": "150",
+       "A4": "9",
+       "B4": "135",
+       "A5": "12",
+       "B5": "190",
+       "A6": "14",
+       "B6": "205",
+       "A7": "15",
+       "B7": "240",
+       "A8": "17",
+       "B8": "250",
+       "A9": "19",
+       "B9": "300",
+       "A10": "21",
+       "B10": "310",
+       "A11": "23",
+       "B11": "350",
+       "A12": "25",
+       "B12": "340",
+       "A13": "28",
+       "B13": "400",
+       "D1": "Sentence"
+      },
+      "cols": 4,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "D1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 72,
+       "C": 20,
+       "D": 88
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "hint": "Which way does the trendline go? And which of the two can be a cause of the other?",
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "There is a scatter chart of the 12 days",
+       "fail": "{got}.",
+       "kind": "scatter",
+       "n": 12
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The trendline is on",
+       "fail": "{got}.",
+       "trend": true
+      },
+      {
+       "type": "text",
+       "cell": "D2",
+       "label": "D2 has the sentence that fits",
+       "fail": "D2 should say B. It has {got}.",
+       "is": "B"
+      }
+     ],
+     "solution": [
+      "Scatter chart of A1:B13",
+      "Trendline: on",
+      "D2: B"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "html": "<p>The practice file has four bad charts and their data.</p><ol><li>Say what is wrong with each chart.</li><li>Make a better one beside it.</li><li>Give each chart a headline title and units.</li><li>Compare your charts with the model answer.</li></ol>",
+     "after": "<p>A sentence for the manager: “There are more trips when it is warm, and most trips are short: 11 of 20 took 18 minutes or less.”</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}
