@@ -1,0 +1,1307 @@
+{
+ "title": "Section 6 Notes: Images and Other Objects",
+ "summary": "Notes for Word for IGCSE ICT Section 6: insert and resize pictures, rotate and flip, text wrap, exact position, brightness and contrast, shapes, text boxes and groups, charts, extracts and screenshots, with pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "insert-and-resize-a-picture",
+   "lesson": "insert-and-resize-a-picture",
+   "title": "Insert and resize a picture",
+   "intro": "<p>Click where the picture goes, then insert it. A new picture is <strong>in line with the text</strong>, like a letter.</p><p>For an exact size, open the <strong>Size</strong> box. With <strong>Lock aspect ratio</strong> on, you type one number, and the other one follows.</p>",
+   "terms": [
+    {
+     "term": "This Device",
+     "say": "The choice in the Pictures menu that shows the files on your computer."
+    },
+    {
+     "term": "Lock aspect ratio",
+     "say": "Keeps the shape of a picture when you type a new size."
+    }
+   ],
+   "steps": [
+    "Click in the right place.",
+    "Click <strong>Insert</strong> &gt; <strong>Pictures</strong> &gt; <strong>This Device</strong> and choose the file.",
+    "Click <strong>Picture Format</strong> &gt; <strong>Size</strong> (small arrow).",
+    "Type the width or the height.",
+    "If the task gives both, clear <strong>Lock aspect ratio</strong> first."
+   ],
+   "word": {
+    "path": "Insert > Pictures > This Device",
+    "note": "Choose the file and click <strong>Insert</strong>. The picture comes in line with the text, where your cursor is."
+   },
+   "images": [
+    {
+     "src": "word-igcse/exact-size.svg",
+     "alt": "Three pictures of a tram. The first has its first size. The second is smaller, with the same proportions. The third is stretched. Below, the Size box with Width 4.5 and Lock aspect ratio ticked",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Put a snail on the page",
+    "intro": "<p>Insert <strong>snail.png</strong> on the empty line and make it <strong>5 cm</strong> wide.</p>",
+    "doc": {
+     "paras": [
+      "Snail Race",
+      "",
+      "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+     ],
+     "tools": [
+      "pic",
+      "picsize",
+      "alt",
+      "select"
+     ],
+     "pics": [
+      "snail",
+      "tram"
+     ]
+    },
+    "explain": [
+     "Click on the empty line.",
+     "Click <strong>Pictures</strong> and <strong>snail.png</strong>.",
+     "Click <strong>Size</strong> and type <strong>5</strong> at Width. Click <strong>OK</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dragging a side handle",
+     "why": "The picture is stretched.",
+     "right": "Type one size with Lock aspect ratio on"
+    },
+    {
+     "wrong": "No alt text",
+     "why": "People who cannot see the picture miss it.",
+     "right": "Alt Text"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A smaller snail",
+     "task": "<p>Make the picture <strong>2.5 cm</strong> high and keep the proportions.</p>",
+     "starter": {
+      "paras": [
+       "Snail Race",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;8;5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "pic",
+       "picsize",
+       "alt",
+       "select"
+      ],
+      "pics": [
+       "snail",
+       "tram"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Snail Race",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;4;2.5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Size: Height 2.5.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Insert and describe",
+     "task": "<p>Insert <strong>snail.png</strong> on the empty line. Make it <strong>6.4 cm</strong> wide, keep the proportions, and add the alt text <strong>A snail with the number 7</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Snail Race",
+       "",
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "pic",
+       "picsize",
+       "alt",
+       "select"
+      ],
+      "pics": [
+       "snail",
+       "tram"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Snail Race",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;6.4;4;line;0,0,0,0;A%20snail%20with%20the%20number%207"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Click on the empty line. Pictures: snail.png.</li><li>Size: Width 6.4.</li><li>Alt Text: A snail with the number 7.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Click where the picture belongs, then insert it.",
+    "Lock aspect ratio stays on, unless the task gives both sizes."
+   ]
+  },
+  {
+   "id": "rotate-and-flip-a-picture",
+   "lesson": "rotate-and-flip-a-picture",
+   "title": "Rotate and flip",
+   "intro": "<ul><li><strong>Rotate:</strong> the picture turns, by 90° or by any angle that you type.</li><li><strong>Flip Horizontal:</strong> left and right change places.</li><li><strong>Flip Vertical:</strong> top and bottom change places.</li></ul>",
+   "terms": [
+    {
+     "term": "Rotate",
+     "say": "Turns a picture around its middle, like a wheel."
+    },
+    {
+     "term": "Flip",
+     "say": "Makes a mirror picture: left and right, or top and bottom, change places."
+    }
+   ],
+   "steps": [
+    "Click the picture.",
+    "Click <strong>Picture Format</strong> &gt; <strong>Rotate</strong>.",
+    "Choose one of the four buttons.",
+    "For another angle, open the <strong>Size</strong> box and type it at <strong>Rotation</strong>."
+   ],
+   "word": {
+    "path": "Picture Format > Rotate",
+    "note": "<strong>More Rotation Options</strong> opens the box with <strong>Rotation</strong>, where you can type any angle."
+   },
+   "images": [
+    {
+     "src": "word-igcse/rotate-and-flip.svg",
+     "alt": "A tram that drives to the right. Flip Horizontal: it drives to the left, and its words are mirrored. Flip Vertical: it is upside down. Rotate Right 90 degrees: it points down",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Turn the snail",
+    "intro": "<p>Try all four choices. Look at the number 7.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:snail;6;3.8;line;0,0,0,0;"
+        ]
+       ]
+      },
+      "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+     ],
+     "tools": [
+      "picsize",
+      "rotate",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click the picture and <strong>Rotate</strong>.",
+     "Choose <strong>Flip Horizontal</strong>: the 7 is mirrored.",
+     "Choose it again: the 7 is right again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Rotating by 180° for a mirror picture",
+     "why": "It is upside down.",
+     "right": "Flip Horizontal"
+    },
+    {
+     "wrong": "Turning it by hand",
+     "why": "The angle is not exact.",
+     "right": "Type it at Rotation"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "On its nose",
+     "task": "<p>Rotate the picture <strong>right by 90°</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;6;3.8;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "picsize",
+       "rotate",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;6;3.8;line;0,0,0,0;;r:90"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Rotate Right 90°.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Back to the start",
+     "task": "<p>Flip the snail <strong>horizontally</strong> and turn it by exactly <strong>350°</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;6;3.8;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "picsize",
+       "rotate",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:snail;6;3.8;line;0,0,0,0;;fh~r:350"
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Rotate: Flip Horizontal.</li><li>Size: Rotation 350.</li></ol><p>350° to the right is the same as 10° to the left.</p>"
+    }
+   ],
+   "remember": [
+    "Rotate turns the picture. Flip makes a mirror picture.",
+    "Flip Horizontal changes left and right."
+   ]
+  },
+  {
+   "id": "wrap-text-around-a-picture",
+   "lesson": "wrap-text-around-a-picture",
+   "title": "Wrap text around a picture",
+   "intro": "<table class=\"lesson-table\"><thead><tr><th scope=\"col\">Text wrap</th><th scope=\"col\">What the text does</th></tr></thead><tbody><tr><th scope=\"row\">In Line with Text</th><td>the picture is like a letter in the line</td></tr><tr><th scope=\"row\">Square</th><td>text beside a square around the picture</td></tr><tr><th scope=\"row\">Tight</th><td>text follows the shape of the picture</td></tr><tr><th scope=\"row\">Top and Bottom</th><td>text only above and below</td></tr><tr><th scope=\"row\">Behind Text, In Front of Text</th><td>the text does not move</td></tr></tbody></table>",
+   "terms": [
+    {
+     "term": "Tight",
+     "say": "The text follows the shape of the picture."
+    },
+    {
+     "term": "In Front of Text",
+     "say": "The object lies on top of the text."
+    }
+   ],
+   "steps": [
+    "Click the picture.",
+    "Click <strong>Picture Format</strong> &gt; <strong>Wrap Text</strong>.",
+    "Choose the wrap that the task names.",
+    "Then move the picture to its place."
+   ],
+   "word": {
+    "path": "Picture Format > Wrap Text",
+    "note": "You can also click the small <strong>Layout Options</strong> button beside a selected picture."
+   },
+   "images": [
+    {
+     "src": "word-igcse/wrap-around.svg",
+     "alt": "Four small pages. In Line: the picture is in the text, like a big letter. Square: the text is beside a square around the picture. Tight: the text follows the round edge. Top and Bottom: text is only above and below",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Six choices",
+    "intro": "<p>Click the snail and try each text wrap.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+       "m": [
+        [
+         1,
+         "p:snail;5;3.1;line;0,0,0,0;"
+        ],
+        [
+         278,
+         ""
+        ]
+       ]
+      },
+      "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+     ],
+     "tools": [
+      "picsize",
+      "picwrap",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click the picture and <strong>Wrap Text</strong>.",
+     "Choose <strong>Square</strong>, then <strong>Top and Bottom</strong>.",
+     "Choose <strong>In Front of Text</strong>. Some words are hidden now."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Moving the picture before the wrap",
+     "why": "An in line picture jumps from line to line.",
+     "right": "Wrap Text first"
+    },
+    {
+     "wrong": "Square instead of Top and Bottom",
+     "why": "Text is at the sides.",
+     "right": "Read the words above and below in the task"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Beside the text",
+     "task": "<p>Set the text wrap to <strong>Square</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;line;0,0,0,0;"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;left;0,0,0,0;"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Wrap Text: Square.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Above and below",
+     "task": "<p>Set the text wrap to <strong>Top and Bottom</strong> and the width to <strong>4 cm</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;line;0,0,0,0;"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;4;2.5;top;0,0,0,0;"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Wrap Text: Top and Bottom.</li><li>Size: Width 4.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Square puts the text beside the picture. Top and Bottom keeps the sides empty.",
+    "Choose the text wrap before you move the picture."
+   ]
+  },
+  {
+   "id": "line-up-a-picture",
+   "lesson": "line-up-a-picture",
+   "title": "Line up a picture",
+   "intro": "<p>The place of a picture has two parts:</p><ul><li><strong>Horizontal:</strong> left, center or right, relative to the <strong>margin</strong> or the <strong>column</strong>.</li><li><strong>Vertical:</strong> how many centimeters below the top of the <strong>paragraph</strong>.</li></ul>",
+   "terms": [
+    {
+     "term": "Position",
+     "say": "The settings for the exact place of a picture on the page."
+    },
+    {
+     "term": "Relative to",
+     "say": "What the place is measured from, such as the margin or the column."
+    }
+   ],
+   "steps": [
+    "Click the picture. Its text wrap must not be In Line with Text.",
+    "Click <strong>Position</strong> &gt; <strong>More Layout Options</strong>.",
+    "Horizontal: choose the alignment and <strong>relative to</strong>.",
+    "Vertical: Absolute position <strong>0 cm</strong>, below <strong>Paragraph</strong>.",
+    "Click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "Picture Format > Position > More Layout Options",
+    "note": "On the <strong>Position</strong> tab, <strong>Horizontal</strong> has Alignment and <strong>relative to</strong>. <strong>Vertical</strong> has Absolute position and <strong>below</strong>: choose <strong>Paragraph</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/line-it-up.svg",
+     "alt": "A page with two columns. A picture is at the right edge of the second column, and its top is level with the first line of a paragraph. A dashed line shows the right margin",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "To the right",
+    "intro": "<p>Put the snail on the right, level with the first line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+       "m": [
+        [
+         1,
+         "p:snail;5;3.1;left;0,0,0,0;"
+        ],
+        [
+         278,
+         ""
+        ]
+       ]
+      },
+      "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+     ],
+     "tools": [
+      "picsize",
+      "picwrap",
+      "position",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click the picture and <strong>Position</strong>.",
+     "Choose <strong>Right</strong>, relative to <strong>Margin</strong>.",
+     "Leave <strong>0</strong> cm. Click <strong>OK</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dragging it to the edge",
+     "why": "It is a little too far in or out.",
+     "right": "Alignment: Right"
+    },
+    {
+     "wrong": "Column instead of Margin",
+     "why": "On a page with columns, it is in another place.",
+     "right": "Copy the word from the task"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Right margin",
+     "task": "<p>Align the picture <strong>right</strong>, relative to the <strong>margin</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;left;0,0,0,0;"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;right;0,0,0,0;;hr:margin"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Position: Right, relative to Margin.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A little lower",
+     "task": "<p>Align the picture <strong>right</strong>, relative to the <strong>column</strong>, <strong>1 cm</strong> below the top of the paragraph.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;left;0,0,0,0;"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼The museum has a race every August. It is not fast. Last year the winner needed eleven minutes for one meter, and the crowd went wild. The rules are simple: no pushing, no sleeping and no lettuce on the track. The clock keeper takes the time with the biggest watch in the house.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;right;0,0,0,0;;hr:column~vp:1"
+         ],
+         [
+          278,
+          ""
+         ]
+        ]
+       },
+       "The prize is a cabbage. Everybody goes home happy, and most of them get there the next day."
+      ]
+     },
+     "explain": "<ol><li>Position: Right, relative to Column. Vertical 1 cm below the paragraph.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use the Position box for an exact place. Do not drag.",
+    "0 cm below Paragraph puts the top of the picture level with the first line."
+   ]
+  },
+  {
+   "id": "brightness-and-contrast",
+   "lesson": "brightness-and-contrast",
+   "title": "Brightness and contrast",
+   "intro": "<p><strong>Brightness</strong> makes the whole picture lighter (+) or darker (-). <strong>Contrast</strong> makes the difference between light and dark bigger (+) or smaller (-). 0% is the picture as it was.</p>",
+   "terms": [
+    {
+     "term": "Brightness",
+     "say": "How light or dark a picture is."
+    },
+    {
+     "term": "Contrast",
+     "say": "How different the light and the dark parts of a picture are."
+    }
+   ],
+   "steps": [
+    "Click the picture.",
+    "Click <strong>Picture Format</strong> &gt; <strong>Corrections</strong> &gt; <strong>Picture Corrections Options</strong>.",
+    "Type the brightness, with a minus sign for darker.",
+    "Type the contrast."
+   ],
+   "word": {
+    "path": "Picture Format > Corrections > Picture Corrections Options",
+    "note": "The menu shows small samples. For exact numbers, open the options and type them at <strong>Brightness</strong> and <strong>Contrast</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/brightness-contrast.svg",
+     "alt": "The same dark cellar picture three times. As it was, with brightness plus 40 percent, and with brightness and contrast changed so that the clock and the stairs are easy to see",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "What is in the cellar?",
+    "intro": "<p>Change the numbers until you can see everything.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:cellar;6;4.5;line;0,0,0,0;"
+        ]
+       ]
+      },
+      "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+     ],
+     "tools": [
+      "corrections",
+      "picsize",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click the picture and <strong>Corrections</strong>.",
+     "Type <strong>30</strong> and <strong>30</strong>.",
+     "Try other numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing the contrast for a dark photo",
+     "why": "Dark parts can get darker.",
+     "right": "Brightness first"
+    },
+    {
+     "wrong": "Very high numbers",
+     "why": "The picture is almost white.",
+     "right": "Small steps, such as 20%"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lighter",
+     "task": "<p>Set the brightness to <strong>+30%</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+      ],
+      "tools": [
+       "corrections",
+       "picsize",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;;br:30"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Corrections: Brightness 30.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Lighter and softer",
+     "task": "<p>Set the brightness to <strong>+50%</strong> and the contrast to <strong>-10%</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+      ],
+      "tools": [
+       "corrections",
+       "picsize",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;;br:50~ct:-10"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+      ]
+     },
+     "explain": "<ol><li>Click the picture. Corrections: Brightness 50, Contrast -10.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Brightness makes a picture lighter or darker.",
+    "Contrast makes the difference between light and dark bigger or smaller."
+   ]
+  },
+  {
+   "id": "shapes-text-boxes-and-groups",
+   "lesson": "shapes-text-boxes-and-groups",
+   "title": "Shapes, text boxes and groups",
+   "intro": "<p>Shapes and text boxes are <strong>in front of the text</strong>, so you can put them on a picture. The <strong>Selection Pane</strong> lists all the objects. The one at the top is in front.</p>",
+   "terms": [
+    {
+     "term": "Text box",
+     "say": "A box with words that you can put anywhere on the page."
+    },
+    {
+     "term": "Selection Pane",
+     "say": "A list of all the objects on the page."
+    },
+    {
+     "term": "Layer",
+     "say": "Which object lies on top when they cover each other."
+    },
+    {
+     "term": "Group (objects)",
+     "say": "Joins objects, so that they move and change size together."
+    }
+   ],
+   "steps": [
+    "Click <strong>Insert</strong> &gt; <strong>Shapes</strong> or <strong>Text Box</strong>.",
+    "Type the words and choose the fill.",
+    "Move it to its place, or type the position.",
+    "Open the <strong>Selection Pane</strong> to select an object or change its layer.",
+    "Select the objects that belong together and click <strong>Group</strong>."
+   ],
+   "word": {
+    "path": "Insert > Shapes, and Insert > Text Box > Draw Text Box",
+    "note": "The Selection Pane is on the <strong>Shape Format</strong> and <strong>Picture Format</strong> tabs, with <strong>Group</strong>, <strong>Bring Forward</strong> and <strong>Send Backward</strong>. To group a picture, its text wrap cannot be In Line with Text."
+   },
+   "images": [
+    {
+     "src": "word-igcse/layers-and-groups.svg",
+     "alt": "A plan of the museum with an arrow and a text box on top of it. The Selection Pane lists three objects, with the text box at the top and the plan at the bottom",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Add a star",
+    "intro": "<p>Add a star with the words <strong>New</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+       "m": [
+        [
+         1,
+         "p:plan;10;7;top;0,0,0,0;"
+        ],
+        [
+         80,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "shapes",
+      "pane",
+      "picsize",
+      "picwrap",
+      "position",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click at the start of the sentence.",
+     "Click <strong>Shapes</strong> and <strong>Star</strong>.",
+     "Click <strong>Edit Text</strong> and type <strong>New</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Clicking through many objects",
+     "why": "You select the wrong one.",
+     "right": "Selection Pane"
+    },
+    {
+     "wrong": "A label that is not grouped",
+     "why": "It stays behind when the arrow moves.",
+     "right": "Group"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A green star",
+     "task": "<p>Change the fill of the star to <strong>green</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;hp:10.8~k:front~tx:Moon%20clock~vp:1~z:1"
+         ],
+         [
+          1,
+          "p:sstar;3;3;line;0,0,0,0;;fill:yellow~hp:11~k:front~vp:3~z:2"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "shapes",
+       "pane",
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;hp:10.8~k:front~tx:Moon%20clock~vp:1~z:1"
+         ],
+         [
+          1,
+          "p:sstar;3;3;line;0,0,0,0;;fill:green~hp:11~k:front~vp:3~z:2"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Click the star. Shape Fill: Green.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Joined",
+     "task": "<p><strong>Group</strong> the star and the text box.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;hp:10.8~k:front~tx:Moon%20clock~vp:1~z:1"
+         ],
+         [
+          1,
+          "p:sstar;3;3;line;0,0,0,0;;fill:yellow~hp:11~k:front~vp:3~z:2"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "shapes",
+       "pane",
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;g:1~hp:10.8~k:front~tx:Moon%20clock~vp:1~z:1"
+         ],
+         [
+          1,
+          "p:sstar;3;3;line;0,0,0,0;;fill:yellow~g:1~hp:11~k:front~vp:3~z:2"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Selection Pane: tick Star and Text Box. Click Group.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The object at the top of the Selection Pane is in front.",
+    "Group objects that belong together before you move them."
+   ]
+  },
+  {
+   "id": "charts-extracts-and-screenshots",
+   "lesson": "charts-extracts-and-screenshots",
+   "title": "Charts, extracts and screenshots",
+   "intro": "<p>Copy a chart or some cells in Excel and paste them in Word. For everything else on the screen, take a <strong>screenshot</strong>.</p><p>All of them must fit inside the margins and be easy to read.</p>",
+   "terms": [
+    {
+     "term": "Extract",
+     "say": "Only a part of something, such as a few cells of a spreadsheet."
+    },
+    {
+     "term": "Screenshot",
+     "say": "A picture of what is on the screen."
+    }
+   ],
+   "steps": [
+    "In Excel, select the chart or the cells. Press <kbd>Ctrl</kbd> + <kbd>C</kbd>.",
+    "In Word, click in the right place. Press <kbd>Ctrl</kbd> + <kbd>V</kbd>.",
+    "For a screenshot, click <strong>Insert</strong> &gt; <strong>Screenshot</strong>.",
+    "Crop it, set the size and check the margins."
+   ],
+   "word": {
+    "path": "Insert > Screenshot",
+    "win": "Windows + Shift + S",
+    "mac": "Shift + Command + 4",
+    "note": "For Excel: select the chart or the cells, press <kbd>Ctrl</kbd> + <kbd>C</kbd>, then press <kbd>Ctrl</kbd> + <kbd>V</kbd> in Word."
+   },
+   "images": [
+    {
+     "src": "word-igcse/from-other-programs.svg",
+     "alt": "Three things from other programs on one page: a chart from Excel, two rows of cells from Excel as a table, and a screenshot of a web page",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Bring in the chart",
+    "intro": "<p>Put the chart on the empty line and make it <strong>9 cm</strong> wide.</p>",
+    "doc": {
+     "paras": [
+      "Report on the Spring",
+      "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+      "",
+      "The first two months were quiet, because the roof was wet and the cat was in a bad mood."
+     ],
+     "tools": [
+      "excel",
+      "shot",
+      "picsize",
+      "picwrap",
+      "position",
+      "select",
+      "crop"
+     ],
+     "excel": {
+      "chart": "visitors",
+      "cells": [
+       [
+        "Month",
+        "Visitors"
+       ],
+       [
+        "March",
+        "420"
+       ],
+       [
+        "April",
+        "650"
+       ]
+      ]
+     },
+     "shots": [
+      "tickets"
+     ]
+    },
+    "explain": [
+     "Click on the empty line.",
+     "Click <strong>Paste from Excel</strong> &gt; <strong>The chart</strong>.",
+     "Click <strong>Size</strong> and type <strong>9</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The whole sheet instead of an extract",
+     "why": "The task asked for a part.",
+     "right": "Select only the named cells"
+    },
+    {
+     "wrong": "A tiny screenshot",
+     "why": "Nobody can read it.",
+     "right": "Crop it first, then make it bigger"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The extract",
+     "task": "<p>Paste the <strong>cells</strong> on the empty line.</p>",
+     "starter": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       "",
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood."
+      ],
+      "tools": [
+       "excel",
+       "shot",
+       "picsize",
+       "picwrap",
+       "position",
+       "select",
+       "crop"
+      ],
+      "excel": {
+       "chart": "visitors",
+       "cells": [
+        [
+         "Month",
+         "Visitors"
+        ],
+        [
+         "March",
+         "420"
+        ],
+        [
+         "April",
+         "650"
+        ]
+       ]
+      },
+      "shots": [
+       "tickets"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       {
+        "t": "Month",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Visitors",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "March",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "420",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "April",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "650",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood."
+      ]
+     },
+     "explain": "<ol><li>Click on the empty line. Paste from Excel: The cells.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "The chart",
+     "task": "<p>Paste the <strong>chart</strong> on the empty line. Make it <strong>4.5 cm</strong> high and keep the proportions.</p>",
+     "starter": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       "",
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood."
+      ],
+      "tools": [
+       "excel",
+       "shot",
+       "picsize",
+       "picwrap",
+       "position",
+       "select",
+       "crop"
+      ],
+      "excel": {
+       "chart": "visitors",
+       "cells": [
+        [
+         "Month",
+         "Visitors"
+        ],
+        [
+         "March",
+         "420"
+        ],
+        [
+         "April",
+         "650"
+        ]
+       ]
+      },
+      "shots": [
+       "tickets"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:visitors;7.5;4.5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood."
+      ]
+     },
+     "explain": "<ol><li>Click on the empty line. Paste from Excel: The chart.</li><li>Size: Height 4.5.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Paste only what the task asks for: the chart or the named cells.",
+    "Every object must fit inside the margins and be easy to read."
+   ]
+  }
+ ]
+}

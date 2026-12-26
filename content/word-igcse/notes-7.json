@@ -1,0 +1,2950 @@
+{
+ "title": "Section 7 Notes: Links and Proofing",
+ "summary": "Notes for Word for IGCSE ICT Section 7: exact find and replace with evidence, bookmarks, links to a place, a file, a web page and an email address, widows and orphans, keep with next, blank pages and proofreading, with pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "replace-and-show-how-many",
+   "lesson": "replace-and-show-how-many",
+   "title": "Replace exactly and show how many",
+   "intro": "<ul><li><strong>Match case:</strong> only the same capital and small letters.</li><li><strong>Find whole words only:</strong> not a part of a longer word.</li></ul><p>After <strong>Replace All</strong>, a message shows the number of changes. It is your evidence.</p>",
+   "terms": [
+    {
+     "term": "Replacements message",
+     "say": "The box that tells you how many words were changed."
+    }
+   ],
+   "steps": [
+    "Open <strong>Replace</strong>.",
+    "Type both words exactly.",
+    "Click <strong>More &gt;&gt;</strong> and tick what you need.",
+    "Click <strong>Replace All</strong>.",
+    "Take a screenshot of the message."
+   ],
+   "word": {
+    "path": "Home > Replace",
+    "win": "Ctrl + H",
+    "mac": "Edit > Find > Replace",
+    "note": "Click <strong>More &gt;&gt;</strong> for <strong>Match case</strong> and <strong>Find whole words only</strong>. After <strong>Replace All</strong>, a message shows the number."
+   },
+   "images": [
+    {
+     "src": "word-igcse/replace-and-count.svg",
+     "alt": "The Find and Replace box with guest in Find what and visitor in Replace with, and Match case ticked. After Replace All, a message says: All done. We made 6 replacements",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "How many maps?",
+    "intro": "<p>Replace <strong>map</strong> with <strong>plan</strong>, but only the whole word in small letters.</p>",
+    "doc": {
+     "paras": [
+      "The map shows every room. If you lose your map, take a new map. The mapmaker was a clock keeper, and Maps are free."
+     ],
+     "tools": [
+      "find",
+      "snip",
+      "select"
+     ]
+    },
+    "explain": [
+     "Open <strong>Replace</strong> and type the two words.",
+     "Tick both boxes.",
+     "Click <strong>Replace All</strong>: 3 changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Nothing ticked",
+     "why": "mapmaker becomes planmaker.",
+     "right": "Find whole words only"
+    },
+    {
+     "wrong": "Screenshot too late",
+     "why": "The message is gone.",
+     "right": "Take it before you click OK"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new word",
+     "task": "<p>Replace every <strong>map</strong>, as a whole word in small letters, with <strong>plan</strong>.</p>",
+     "starter": {
+      "paras": [
+       "The map shows every room. If you lose your map, take a new map. The mapmaker was a clock keeper, and Maps are free."
+      ],
+      "tools": [
+       "find",
+       "snip",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The plan shows every room. If you lose your plan, take a new plan. The mapmaker was a clock keeper, and Maps are free."
+      ]
+     },
+     "explain": "<ol><li>Replace: map with plan. Tick Match case and Find whole words only. Replace All.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "With evidence",
+     "task": "<p>Replace every <strong>clock</strong> with <strong>watch</strong> and take a screenshot of the number.</p>",
+     "starter": {
+      "paras": [
+       "The map shows every room. If you lose your map, take a new map. The mapmaker was a clock keeper, and Maps are free."
+      ],
+      "tools": [
+       "find",
+       "snip",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The map shows every room. If you lose your map, take a new map. The mapmaker was a watch keeper, and Maps are free."
+       }
+      ],
+      "jobs": {
+       "snips": [
+        "Find and Replace: 1 change"
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Replace. Find what: clock. Replace with: watch. Click Replace All.</li><li>Click Screenshot while the message shows.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Tick Match case and Find whole words only, if the task needs an exact word.",
+    "Take the screenshot when the number of changes shows."
+   ]
+  },
+  {
+   "id": "add-bookmarks",
+   "lesson": "add-bookmarks",
+   "title": "Bookmarks",
+   "intro": "<p>A bookmark is a <strong>name</strong> for a place. A reader does not see it, but a link can go to it.</p><p>The name starts with a letter and has no spaces: <strong>Night_tour</strong>, not Night tour.</p>",
+   "terms": [
+    {
+     "term": "Bookmark",
+     "say": "A name for a place in a document, so that a link can go there."
+    }
+   ],
+   "steps": [
+    "Select the words, such as a heading.",
+    "Click <strong>Insert</strong> &gt; <strong>Bookmark</strong>.",
+    "Type the name exactly as in the task.",
+    "Click <strong>Add</strong>."
+   ],
+   "word": {
+    "path": "Insert > Bookmark",
+    "note": "In the exam, take a screenshot of the Bookmark box, if the task asks for evidence. To see bookmarks on the page: <strong>File</strong> &gt; <strong>Options</strong> &gt; <strong>Advanced</strong> &gt; <strong>Show bookmarks</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/bookmark-and-link.svg",
+     "alt": "Page 1 has the words See the prices as a blue link. An arrow goes to page 3, where the heading Prices has a bookmark with the name Prices",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Mark a heading",
+    "intro": "<p>Add the bookmark <strong>Cafe</strong> at the heading <strong>Clock Cafe</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Visitor Guide",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Opening times",
+       "look": "b i f:arial s:14",
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Prices",
+       "look": "b i f:arial s:14",
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Clock Cafe",
+       "look": "b i f:arial s:14",
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      }
+     ],
+     "tools": [
+      "bookmark",
+      "link",
+      "select"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      }
+     },
+     "linkfiles": [
+      "map.docx",
+      "menu.docx",
+      "prices.xlsx"
+     ]
+    },
+    "explain": [
+     "Select <strong>Clock Cafe</strong>.",
+     "Click <strong>Bookmark</strong>, type <strong>Cafe</strong>, click <strong>Add</strong>.",
+     "Click <strong>¶</strong> to see it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A space in the name",
+     "why": "The Add button does not work.",
+     "right": "Use _"
+    },
+    {
+     "wrong": "Nothing selected",
+     "why": "The bookmark is only a point, and it is easy to lose.",
+     "right": "Select the heading first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One bookmark",
+     "task": "<p>Add the bookmark <strong>Prices</strong> at the heading <strong>Prices</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "bookmark",
+       "link",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "linkfiles": [
+       "map.docx",
+       "menu.docx",
+       "prices.xlsx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Select Prices. Bookmark: Prices, Add.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A name with two words",
+     "task": "<p>Add the bookmark <strong>Opening_times</strong> at the heading <strong>Opening times</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "bookmark",
+       "link",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "linkfiles": [
+       "map.docx",
+       "menu.docx",
+       "prices.xlsx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Opening_times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Select Opening times. Bookmark: Opening_times, Add.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Select the words first, then add the bookmark.",
+    "A bookmark name has no spaces."
+   ]
+  },
+  {
+   "id": "add-links",
+   "lesson": "add-links",
+   "title": "Links to four kinds of places",
+   "intro": "<table class=\"lesson-table\"><thead><tr><th scope=\"col\">Link to</th><th scope=\"col\">What you type or choose</th></tr></thead><tbody><tr><th scope=\"row\">Place in This Document</th><td>the bookmark</td></tr><tr><th scope=\"row\">Existing File</th><td>the file, in the same folder</td></tr><tr><th scope=\"row\">Web Page</th><td>an address with https://</td></tr><tr><th scope=\"row\">E-mail Address</th><td>an address with one @</td></tr></tbody></table>",
+   "terms": [
+    {
+     "term": "Hyperlink",
+     "say": "Words or a picture that you click to go to another place."
+    },
+    {
+     "term": "Text to display",
+     "say": "The words of a link that the reader sees."
+    },
+    {
+     "term": "Address (of a link)",
+     "say": "Where the link goes: a file, a web page or an email address."
+    }
+   ],
+   "steps": [
+    "Select exactly the words that the task names.",
+    "Click <strong>Insert</strong> &gt; <strong>Link</strong>, or press <kbd>Ctrl</kbd> + <kbd>K</kbd>.",
+    "Choose the kind of link on the left.",
+    "Choose or type the address and click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "Insert > Link",
+    "win": "Ctrl + K",
+    "mac": "Command + K",
+    "mouse": "Right-click the selected words, then click Link",
+    "note": "Choose on the left: <strong>Existing File or Web Page</strong>, <strong>Place in This Document</strong> or <strong>E-mail Address</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/four-links.svg",
+     "alt": "Four kinds of links. A bookmark in this document, such as Prices. A file, such as map.docx. A web page that starts with https. An email address with one at sign",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "To the prices",
+    "intro": "<p>Link <strong>the prices</strong>, in the first paragraph, to the bookmark <strong>Prices</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Visitor Guide",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Opening times",
+       "m": [
+        [
+         13,
+         "b i f:arial s:14 bm:Times"
+        ]
+       ],
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Prices",
+       "m": [
+        [
+         6,
+         "b i f:arial s:14 bm:Prices"
+        ]
+       ],
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Clock Cafe",
+       "m": [
+        [
+         10,
+         "b i f:arial s:14 bm:Cafe"
+        ]
+       ],
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Print our map before you come.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Buy your ticket on our web page.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Questions? Write to the museum.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      }
+     ],
+     "tools": [
+      "bookmark",
+      "link",
+      "select"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      }
+     },
+     "linkfiles": [
+      "map.docx",
+      "menu.docx",
+      "prices.xlsx"
+     ]
+    },
+    "explain": [
+     "Select <strong>the prices</strong>.",
+     "Click <strong>Link</strong> and choose the bookmark.",
+     "Click <strong>Open Link</strong> to test it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting the full stop too",
+     "why": "The link is not exactly the named words.",
+     "right": "Select only the words"
+    },
+    {
+     "wrong": "www without https://",
+     "why": "The address is not complete.",
+     "right": "https:// first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A file",
+     "task": "<p>Make <strong>our map</strong> a link to the file <strong>map.docx</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "bookmark",
+       "link",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "linkfiles": [
+       "map.docx",
+       "menu.docx",
+       "prices.xlsx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "m": [
+         [
+          6,
+          "f:calibri s:11"
+         ],
+         [
+          7,
+          "f:calibri s:11 lk:f,map.docx"
+         ],
+         [
+          17,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Select our map. Link to: Existing File, map.docx.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "The web and email",
+     "task": "<p>Make <strong>web page</strong> a link to <strong>https://larkmere-clocks.example/tickets</strong> and <strong>the museum</strong>, in the last line, a link to <strong>info@larkmere-clocks.example</strong></p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "bookmark",
+       "link",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "linkfiles": [
+       "map.docx",
+       "menu.docx",
+       "prices.xlsx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "m": [
+         [
+          23,
+          "f:calibri s:11"
+         ],
+         [
+          8,
+          "f:calibri s:11 lk:w,https%3A%2F%2Flarkmere-clocks.example%2Ftickets"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "m": [
+         [
+          20,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:m,info%40larkmere-clocks.example"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Select web page. Link to: Web Page, https://larkmere-clocks.example/tickets</li><li>Select the museum. Link to: E-mail Address, info@larkmere-clocks.example</li></ol>"
+    }
+   ],
+   "remember": [
+    "Select the exact words, then click Link.",
+    "A web address starts with https://"
+   ]
+  },
+  {
+   "id": "test-edit-and-remove-links",
+   "lesson": "test-edit-and-remove-links",
+   "title": "Test, edit and remove links",
+   "intro": "<p>The words of a link and its address are two things. A link can look right and go to the wrong place. So test every link.</p>",
+   "terms": [],
+   "steps": [
+    "Hold <kbd>Ctrl</kbd> and click the link.",
+    "Does it go to the right place? Then go on to the next one.",
+    "If not, right-click it and click <strong>Edit Hyperlink</strong>. Change the address.",
+    "To take the link away, click <strong>Remove Hyperlink</strong>. The words stay."
+   ],
+   "word": {
+    "path": "Ctrl + click on the link",
+    "mouse": "Right-click the link, then click Edit Hyperlink, Open Hyperlink or Remove Hyperlink",
+    "note": "On a Mac, one click opens the link."
+   },
+   "images": [
+    {
+     "src": "word-igcse/parts-of-a-link.svg",
+     "alt": "A blue link with the words Buy a ticket. The words are the text to display. Under them, in a box, is the address, which the reader does not see. Right-click shows Edit Hyperlink, Open Hyperlink and Remove Hyperlink",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try the links",
+    "intro": "<p>Click in each link and use the three buttons.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Visitor Guide",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+       "m": [
+        [
+         75,
+         "f:calibri s:11"
+        ],
+        [
+         10,
+         "f:calibri s:11 lk:b,Prices"
+        ],
+        [
+         62,
+         "f:calibri s:11"
+        ]
+       ],
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Opening times",
+       "m": [
+        [
+         13,
+         "b i f:arial s:14 bm:Times"
+        ]
+       ],
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Prices",
+       "m": [
+        [
+         6,
+         "b i f:arial s:14 bm:Prices"
+        ]
+       ],
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Clock Cafe",
+       "m": [
+        [
+         10,
+         "b i f:arial s:14 bm:Cafe"
+        ]
+       ],
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Print our map before you come.",
+       "m": [
+        [
+         6,
+         "f:calibri s:11"
+        ],
+        [
+         7,
+         "f:calibri s:11 lk:f,map.docx"
+        ],
+        [
+         17,
+         "f:calibri s:11"
+        ]
+       ],
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Buy your ticket on our web page.",
+       "m": [
+        [
+         23,
+         "f:calibri s:11"
+        ],
+        [
+         8,
+         "f:calibri s:11 lk:w,https%3A%2F%2Flarkmere-clocks.example%2Ftickets"
+        ],
+        [
+         1,
+         "f:calibri s:11"
+        ]
+       ],
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Questions? Write to the museum.",
+       "m": [
+        [
+         20,
+         "f:calibri s:11"
+        ],
+        [
+         10,
+         "f:calibri s:11 lk:m,info%40larkmere-clocks.example"
+        ],
+        [
+         1,
+         "f:calibri s:11"
+        ]
+       ],
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      }
+     ],
+     "tools": [
+      "bookmark",
+      "link",
+      "select"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      }
+     },
+     "linkfiles": [
+      "map.docx",
+      "menu.docx",
+      "prices.xlsx"
+     ]
+    },
+    "explain": [
+     "Click in <strong>the prices</strong> and <strong>Open Link</strong>.",
+     "Click in <strong>web page</strong> and <strong>Link</strong>: the address shows.",
+     "Click in <strong>our map</strong> and <strong>Remove Link</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the words to remove a link",
+     "why": "The sentence is not complete any more.",
+     "right": "Remove Hyperlink"
+    },
+    {
+     "wrong": "Typing the link again",
+     "why": "The old address is still behind the words.",
+     "right": "Edit Hyperlink"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Take one away",
+     "task": "<p>Remove the link from <strong>our map</strong>. The words stay.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "m": [
+         [
+          75,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:b,Prices"
+         ],
+         [
+          62,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "m": [
+         [
+          6,
+          "f:calibri s:11"
+         ],
+         [
+          7,
+          "f:calibri s:11 lk:f,map.docx"
+         ],
+         [
+          17,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "m": [
+         [
+          23,
+          "f:calibri s:11"
+         ],
+         [
+          8,
+          "f:calibri s:11 lk:w,https%3A%2F%2Flarkmere-clocks.example%2Ftickets"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "m": [
+         [
+          20,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:m,info%40larkmere-clocks.example"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "bookmark",
+       "link",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "linkfiles": [
+       "map.docx",
+       "menu.docx",
+       "prices.xlsx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "m": [
+         [
+          75,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:b,Prices"
+         ],
+         [
+          62,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "m": [
+         [
+          23,
+          "f:calibri s:11"
+         ],
+         [
+          8,
+          "f:calibri s:11 lk:w,https%3A%2F%2Flarkmere-clocks.example%2Ftickets"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "m": [
+         [
+          20,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:m,info%40larkmere-clocks.example"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in our map. Remove Link.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Another file",
+     "task": "<p>Change the link <strong>our map</strong>: it goes to the file <strong>menu.docx</strong> now.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "m": [
+         [
+          75,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:b,Prices"
+         ],
+         [
+          62,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "m": [
+         [
+          6,
+          "f:calibri s:11"
+         ],
+         [
+          7,
+          "f:calibri s:11 lk:f,map.docx"
+         ],
+         [
+          17,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "m": [
+         [
+          23,
+          "f:calibri s:11"
+         ],
+         [
+          8,
+          "f:calibri s:11 lk:w,https%3A%2F%2Flarkmere-clocks.example%2Ftickets"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "m": [
+         [
+          20,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:m,info%40larkmere-clocks.example"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "bookmark",
+       "link",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "linkfiles": [
+       "map.docx",
+       "menu.docx",
+       "prices.xlsx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Visitor Guide",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Welcome to Larkmere Clock Museum. On this page you find the opening times, the prices and the way to the cafe. If you are hungry, start at the end.",
+        "m": [
+         [
+          75,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:b,Prices"
+         ],
+         [
+          62,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Opening times",
+        "m": [
+         [
+          13,
+          "b i f:arial s:14 bm:Times"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We are open from ten to five, but not on Tuesdays. On Fridays you can stay until nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b i f:arial s:14 bm:Prices"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "A day ticket is 6.50. The night tour is 12.00. Children under five and clocks are free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Clock Cafe",
+        "m": [
+         [
+          10,
+          "b i f:arial s:14 bm:Cafe"
+         ]
+        ],
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The cafe is behind the long hall. The hot chocolate is famous, and the cake is gone by three.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Print our map before you come.",
+        "m": [
+         [
+          6,
+          "f:calibri s:11"
+         ],
+         [
+          7,
+          "f:calibri s:11 lk:f,menu.docx"
+         ],
+         [
+          17,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Buy your ticket on our web page.",
+        "m": [
+         [
+          23,
+          "f:calibri s:11"
+         ],
+         [
+          8,
+          "f:calibri s:11 lk:w,https%3A%2F%2Flarkmere-clocks.example%2Ftickets"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Questions? Write to the museum.",
+        "m": [
+         [
+          20,
+          "f:calibri s:11"
+         ],
+         [
+          10,
+          "f:calibri s:11 lk:m,info%40larkmere-clocks.example"
+         ],
+         [
+          1,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in our map. Link: choose the file menu.docx.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Test every link before you save.",
+    "Edit changes the address. Remove keeps the words but takes the link away."
+   ]
+  },
+  {
+   "id": "widows-and-orphans",
+   "lesson": "widows-and-orphans",
+   "title": "Widows and orphans",
+   "intro": "<ul><li><strong>Widow:</strong> the last line of a paragraph, alone at the top of a page or column.</li><li><strong>Orphan:</strong> the first line of a paragraph, alone at the bottom.</li></ul><p><strong>Widow/Orphan control</strong> keeps at least two lines together.</p>",
+   "terms": [
+    {
+     "term": "Widow",
+     "say": "The last line of a paragraph, alone at the top of a page."
+    },
+    {
+     "term": "Orphan",
+     "say": "The first line of a paragraph, alone at the bottom of a page."
+    },
+    {
+     "term": "Widow/Orphan control",
+     "say": "The setting that never leaves one line of a paragraph alone."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>A</kbd> to select everything.",
+    "Open the <strong>Paragraph</strong> box.",
+    "Click <strong>Line and Page Breaks</strong>.",
+    "Tick <strong>Widow/Orphan control</strong> and click <strong>OK</strong>.",
+    "Look at the top and the bottom of every page and column."
+   ],
+   "word": {
+    "path": "Home > Paragraph (small arrow) > Line and Page Breaks",
+    "note": "For a table, select all the rows but the last one, then tick <strong>Keep with next</strong>. Also useful: <strong>Table Layout</strong> &gt; <strong>Properties</strong> &gt; <strong>Row</strong>, and clear <strong>Allow row to break across pages</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/widow-and-orphan.svg",
+     "alt": "Two pages. On the left, a widow: the last line of a paragraph is alone at the top of the next page. On the right, an orphan: the first line of a paragraph is alone at the bottom of a page. Widow/Orphan control keeps at least two lines together",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One line on page 2",
+    "intro": "<p>Find the widow and repair it.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The Moon Clock",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sa:22"
+      },
+      {
+       "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+      },
+      {
+       "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+      },
+      {
+       "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+      },
+      {
+       "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+      }
+     ],
+     "page": {
+      "flow": true,
+      "size": "a5",
+      "margins": [
+       3,
+       3,
+       2,
+       2
+      ]
+     },
+     "tools": [
+      "para",
+      "select",
+      "print",
+      "flow"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      }
+     }
+    },
+    "explain": [
+     "Look at the top of page 2.",
+     "Click <strong>Select All</strong> and <strong>Paragraph box</strong>.",
+     "Tick <strong>Widow/Orphan control</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter to move a line",
+     "why": "The next change makes it wrong again.",
+     "right": "Widow/Orphan control"
+    },
+    {
+     "wrong": "Looking at the pages only",
+     "why": "Columns have widows too.",
+     "right": "Look at each column"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One paragraph",
+     "task": "<p>Turn on <strong>Widow/Orphan control</strong> for the paragraph that starts with <strong>He took</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The Moon Clock",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sa:22"
+       },
+       {
+        "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        3,
+        3,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "para",
+       "select",
+       "print",
+       "flow"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The Moon Clock",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sa:22"
+       },
+       {
+        "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        3,
+        3,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the paragraph. Paragraph box: tick Widow/Orphan control.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "All of them",
+     "task": "<p>Turn it on for <strong>all four</strong> paragraphs under the title.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The Moon Clock",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sa:22"
+       },
+       {
+        "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 nw"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        3,
+        3,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "para",
+       "select",
+       "print",
+       "flow"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The Moon Clock",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sa:22"
+       },
+       {
+        "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        3,
+        3,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Select the four paragraphs. Paragraph box: tick Widow/Orphan control.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A widow is the last line alone. An orphan is the first line alone.",
+    "Widow/Orphan control repairs both."
+   ]
+  },
+  {
+   "id": "keep-things-together",
+   "lesson": "keep-things-together",
+   "title": "Keep things together and remove blank pages",
+   "intro": "<ul><li><strong>Keep with next:</strong> this paragraph stays with the next one. For headings, and for the rows of a table.</li><li><strong>Keep lines together:</strong> this paragraph is not split.</li></ul><p>An empty page comes from something that you cannot see: page breaks, section breaks or empty lines. Click <strong>¶</strong> to see them.</p>",
+   "terms": [
+    {
+     "term": "Keep with next",
+     "say": "Keeps a paragraph on the same page as the next one."
+    },
+    {
+     "term": "Keep lines together",
+     "say": "Keeps all the lines of a paragraph on one page."
+    }
+   ],
+   "steps": [
+    "Look at the bottom of each page.",
+    "Is a heading alone? Click in it and tick <strong>Keep with next</strong>.",
+    "Is a table split? Select all its rows but the last and tick <strong>Keep with next</strong>.",
+    "Is a page empty? Click <strong>¶</strong> and delete the extra break or the empty lines."
+   ],
+   "word": {
+    "path": "Home > ¶ (Show/Hide)",
+    "win": "Ctrl + Shift + 8",
+    "note": "An empty page often comes from an extra page break, a section break or some empty paragraphs."
+   },
+   "images": [
+    {
+     "src": "word-igcse/keep-together.svg",
+     "alt": "Before: a heading is at the bottom of page 1 and its text is on page 2. After: with Keep with next, the heading moves to page 2 with its text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Heading and table",
+    "intro": "<p>The heading is alone at the bottom of page 1. Keep it with its table.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "A Walk Through Time",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sa:24"
+      },
+      {
+       "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "The five oldest clocks",
+       "look": "b i f:arial s:14",
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "Clock",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;3.6,3.6,3.6"
+      },
+      {
+       "t": "Room",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Year",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Dragon clock",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Tower",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1788",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Moon clock",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Cellar",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1650",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Water clock",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Garden",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1130",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Cuckoo clock",
+       "f": "ls:1 sa:0",
+       "c": "4,0,1,1;none;tlbr"
+      },
+      {
+       "t": "Cafe",
+       "f": "ls:1 sa:0",
+       "c": "4,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1902",
+       "f": "ls:1 sa:0",
+       "c": "4,2,1,1;none;tlbr"
+      },
+      {
+       "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:8"
+      }
+     ],
+     "page": {
+      "flow": true,
+      "size": "a5",
+      "margins": [
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "tools": [
+      "para",
+      "select",
+      "print",
+      "flow"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      }
+     }
+    },
+    "explain": [
+     "Click in <strong>The five oldest clocks</strong>.",
+     "Open the <strong>Paragraph box</strong>.",
+     "Tick <strong>Keep with next</strong> and click <strong>OK</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A page break before the heading",
+     "why": "It stays there when the text gets shorter.",
+     "right": "Keep with next"
+    },
+    {
+     "wrong": "Keep with next for all the rows and the text below",
+     "why": "Everything moves to the next page.",
+     "right": "Not for the last row"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The heading",
+     "task": "<p>Turn on <strong>Keep with next</strong> for the heading <strong>The five oldest clocks</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "A Walk Through Time",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sa:24"
+       },
+       {
+        "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The five oldest clocks",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;3.6,3.6,3.6"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cellar",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:8"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "para",
+       "select",
+       "print",
+       "flow"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "A Walk Through Time",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sa:24"
+       },
+       {
+        "t": "Every clock in this museum has a story, but only one of them has a ghost. The old station was built in 1788, and for a hundred years it was the busiest place in the valley. Farmers came with cheese, soldiers came with letters, and once a circus came with an elephant who was afraid of trains. All of them looked at the same clock on the wall. When the last train left, the people of the town could not let the clocks stop. They took turns to wind them, one family for each week. That is how the museum started, without a plan and without any money, and with forty clocks that all showed another time.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "In the winter of 1911, the river froze and the trams stopped. For nine days nobody could come to the station, so the clock keeper wound all the clocks alone. He slept in the ticket office with a hot brick at his feet. On the last night he heard a clock strike that he did not know.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "He took his lamp and went to look for it. It was not in the long hall, and it was not in the tower. He found it at last in the cellar, behind a wall of old boxes. It was a small wooden clock with a painted moon, and it was going. Nobody knows who wound it. We still have the moon clock, and it still goes. Once a year, on the same night, somebody has to sleep in the ticket office and listen. So far, nobody has heard anything, but one visitor found a warm brick in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The five oldest clocks",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6 kn"
+       },
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;3.6,3.6,3.6"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cellar",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:8"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the heading. Paragraph box: Keep with next.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "No empty page",
+     "task": "<p>Take away the <strong>empty page</strong>. The heading Next month still starts on a new page.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Clock News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       "\f",
+       "\f",
+       {
+        "t": "Next month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We open the cellar. Bring a lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "select",
+       "print",
+       "breaks"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Clock News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "If you want to be the next listener, write your name in the book at the front desk. Bring your own pillow. We have the brick.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       "\f",
+       {
+        "t": "Next month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "We open the cellar. Bring a lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click ¶. Click on the second page break and press Delete.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use Keep with next for headings, and for the rows of a small table.",
+    "Find an empty page with the ¶ button, and delete what makes it."
+   ]
+  },
+  {
+   "id": "check-the-document-by-eye",
+   "lesson": "check-the-document-by-eye",
+   "title": "Check the document by eye",
+   "intro": "<p>The spelling check knows words, but not what you mean. After it, read the page yourself:</p><ul><li>a right word in the wrong place: <strong>form</strong> and <strong>from</strong>, <strong>there</strong> and <strong>their</strong></li><li>a word that is there twice</li><li>a missing or an extra space</li><li>names, dates and numbers that are not as in the source</li></ul>",
+   "terms": [
+    {
+     "term": "Source document",
+     "say": "The paper or file with the right data, to compare with yours."
+    }
+   ],
+   "steps": [
+    "Press <kbd>F7</kbd> and repair the marked words.",
+    "Read the text slowly, one sentence at a time.",
+    "Compare every name, date and number with the source.",
+    "Look at the pages from far away: headings, spaces and breaks."
+   ],
+   "word": {
+    "path": "Review > Spelling & Grammar",
+    "win": "F7",
+    "note": "Then read the whole page yourself. Word does not know your names, dates and prices."
+   },
+   "images": [
+    {
+     "src": "word-igcse/proof-checklist.svg",
+     "alt": "A list with six ticks: Words, Data, Styles, Spaces, Pages and Links, each with what to look for",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Four mistakes",
+    "intro": "<p>Find the four mistakes in this text and repair them.</p>",
+    "doc": {
+     "paras": [
+      "The clock repair workshop is open on Saturday. Bring you're clock form ten to four. Our experts will look at it for free. The the workshop is in the cellar.Please do not wind the clock before you come."
+     ],
+     "tools": [
+      "select"
+     ]
+    },
+    "explain": [
+     "you're: your",
+     "form: from",
+     "The the: The",
+     "cellar.Please: a space after the full stop"
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Clicking Change All without reading",
+     "why": "Names can become other words.",
+     "right": "Read each suggestion"
+    },
+    {
+     "wrong": "Reading only once",
+     "why": "You read what you want to see.",
+     "right": "Read it again, aloud"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The workshop",
+     "task": "<p>Repair the <strong>four</strong> mistakes in the text.</p>",
+     "starter": {
+      "paras": [
+       "The clock repair workshop is open on Saturday. Bring you're clock form ten to four. Our experts will look at it for free. The the workshop is in the cellar.Please do not wind the clock before you come."
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The clock repair workshop is open on Saturday. Bring your clock from ten to four. Our experts will look at it for free. The workshop is in the cellar. Please do not wind the clock before you come."
+      ]
+     },
+     "explain": "<ol><li>Bring you're: Bring your.</li><li>form ten: from ten.</li><li>The the: The.</li><li>cellar.Please: cellar. Please.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "The night tour",
+     "task": "<p>Repair the <strong>four</strong> mistakes. One is a space.</p>",
+     "starter": {
+      "paras": [
+       "The nite tour starts at nine. Weather or not it rains, we we go to the tower. Bring a lamp ,please."
+      ],
+      "tools": [
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The night tour starts at nine. Whether or not it rains, we go to the tower. Bring a lamp, please."
+      ]
+     },
+     "explain": "<ol><li>nite: night.</li><li>Weather or not: Whether or not.</li><li>we we: we.</li><li>lamp ,please: lamp, please.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The spelling check does not find a right word in the wrong place.",
+    "Compare names, dates and numbers with the source, letter by letter."
+   ]
+  }
+ ]
+}

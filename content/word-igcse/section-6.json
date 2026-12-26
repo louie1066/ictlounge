@@ -1,0 +1,2806 @@
+{
+ "lessons": [
+  {
+   "id": "insert-and-resize-a-picture",
+   "title": "Insert and Resize a Picture Exactly",
+   "summary": "Put a picture in the right place, and give it an exact size.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Insert a picture",
+     "html": "<p>First decide where the picture goes. Then insert it there.</p><!--term--><ol><li>Click at the end of the first paragraph and press <kbd>Enter</kbd>. Now there is an empty line.</li><li>Click <strong>Pictures</strong> and choose <strong>tram.png</strong>.</li><li>Click the picture. New buttons show: <strong>Picture</strong>.</li><li>Click <strong>Alt Text</strong> and describe the picture for people who cannot see it.</li></ol>",
+     "terms": [
+      {
+       "word": "This Device",
+       "say": "The choice in the Pictures menu that shows the files on your computer."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free.",
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "pic",
+       "picsize",
+       "alt",
+       "select"
+      ],
+      "pics": [
+       "tram",
+       "tower"
+      ]
+     },
+     "after": "<p>If the picture is in the wrong place, press <kbd>Delete</kbd> and try again. It is quicker than dragging.</p>",
+     "word": {
+      "path": "Insert > Pictures > This Device",
+      "note": "Choose the file and click <strong>Insert</strong>. The picture comes in line with the text, where your cursor is."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Pictures",
+       "say": "Puts a picture at your cursor"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You click in the middle of a sentence and insert a picture. Where does it go?",
+     "options": [
+      "In the middle of the sentence",
+      "At the top of the page",
+      "At the end of the document",
+      "In the header"
+     ],
+     "answer": 0,
+     "explain": "A new picture is in line with the text, exactly where your cursor is."
+    },
+    {
+     "type": "learn",
+     "title": "An exact size",
+     "html": "<p>The picture is 9 cm wide. The task says: width <strong>4.5 cm</strong>, keep the proportions.</p><!--term--><ol><li>Click the picture, then click <strong>Size</strong>.</li><li>Type <strong>4.5</strong> at <strong>Width</strong> and press <kbd>Tab</kbd>. The height changes too.</li><li>Click <strong>OK</strong>.</li><li>Open the box again. Clear <strong>Lock aspect ratio</strong> and type a height of <strong>6</strong>. What happens to the tram?</li></ol>",
+     "terms": [
+      {
+       "word": "Lock aspect ratio",
+       "say": "Keeps the shape of a picture when you type a new size."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/exact-size.svg",
+      "alt": "Three pictures of a tram. The first has its first size. The second is smaller, with the same proportions. The third is stretched. Below, the Size box with Width 4.5 and Lock aspect ratio ticked",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;9;6;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "pic",
+       "picsize",
+       "alt",
+       "select"
+      ],
+      "pics": [
+       "tram"
+      ]
+     },
+     "after": "<p>Now the tram is stretched. Click <strong>Undo</strong>.</p>",
+     "word": {
+      "path": "Picture Format > Size (small arrow)",
+      "mouse": "Right-click the picture, then click Size and Position",
+      "note": "The two boxes on the tab always keep the proportions. To type both sizes, open the box and clear <strong>Lock aspect ratio</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Size (small arrow)",
+       "say": "Exact height, width and angle"
+      },
+      {
+       "code": "Lock aspect ratio",
+       "say": "Keeps the shape of the picture"
+      }
+     ],
+     "remember": [
+      "Click where the picture belongs, then insert it.",
+      "Lock aspect ratio stays on, unless the task gives both sizes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A picture is 8 cm wide and 4 cm high. Lock aspect ratio is on. You type a width of 6 cm. How high is it?",
+     "options": [
+      "3 cm",
+      "4 cm",
+      "2 cm",
+      "6 cm"
+     ],
+     "answer": 0,
+     "explain": "The height is half of the width, before and after."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To keep the shape, leave Lock",
+      "[[aspect ratio]] on.",
+      "A picture with the wrong shape",
+      "is [[stretched]]."
+     ],
+     "extra": [
+      "text wrap",
+      "cropped"
+     ],
+     "explain": "Drag only the corners, or type one size."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a thin tram",
+     "html": "<p>The task asked for a <strong>width of 6 cm</strong> with the first proportions. Somebody cleared Lock aspect ratio, and now the tram is too thin.</p><p>Make it <strong>6 cm</strong> wide and <strong>not stretched</strong>. The first picture was 9 cm wide and 6 cm high.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;3;6;line;0,0,0,0;A%20red%20river%20tram%20that%20drives%20to%20the%20right"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "pic",
+       "picsize",
+       "alt",
+       "select"
+      ]
+     },
+     "hint": "If the width goes from 9 to 6, the height goes from 6 to 4. Clear Lock aspect ratio before you type the two numbers.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The picture is 6 cm wide",
+       "fail": "The picture {got}. Click it and open Size.",
+       "name": "tram",
+       "is": {
+        "width": 6
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture has its first proportions",
+       "fail": "The picture {got}. The height must be 4 cm.",
+       "name": "tram",
+       "is": {
+        "stretched": false
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Size: clear Lock aspect ratio. Width 6, Height 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;A%20red%20river%20tram%20that%20drives%20to%20the%20right"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two pictures",
+     "html": "<ol><li>Insert <strong>tower.png</strong> on the <strong>first</strong> empty line. Make it <strong>5 cm high</strong> and keep the proportions.</li><li>Insert <strong>tram.png</strong> on the <strong>second</strong> empty line. Set the width to <strong>6 cm</strong> and the height to <strong>3 cm</strong>, as the task gives both.</li><li>Write alt text for both pictures.</li></ol>",
+     "doc": {
+      "paras": [
+       "The Tower Clock",
+       "",
+       "The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move.",
+       "How to get there",
+       "",
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "pic",
+       "picsize",
+       "alt",
+       "select"
+      ],
+      "pics": [
+       "tram",
+       "tower",
+       "watch"
+      ]
+     },
+     "hint": "For the tram, clear Lock aspect ratio.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "tower.png is 5 cm high and not stretched",
+       "fail": "The picture {got}. Click it and open Size.",
+       "name": "tower",
+       "is": {
+        "height": 5,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "tower.png is on the first empty line",
+       "fail": "The picture {got}. Click on the empty line above “The tower clock is” first.",
+       "name": "tower",
+       "is": {
+        "under": "The Tower Clock"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "tram.png is on the second empty line",
+       "fail": "The picture {got}. Click on the empty line under “How to get there” first.",
+       "name": "tram",
+       "is": {
+        "under": "How to get there"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "tram.png is 6 cm wide and 3 cm high",
+       "fail": "The picture {got}. Clear Lock aspect ratio and type both sizes.",
+       "name": "tram",
+       "is": {
+        "width": 6,
+        "height": 3
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "tower.png has alt text",
+       "fail": "The picture {got}. Click it and click Alt Text.",
+       "name": "tower",
+       "is": {
+        "alt": true
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "tram.png has alt text",
+       "fail": "The picture {got}. Click it and click Alt Text.",
+       "name": "tram",
+       "is": {
+        "alt": true
+       }
+      },
+      {
+       "type": "order",
+       "label": "The text did not change",
+       "fail": "{got}. Click Undo until the text is back.",
+       "is": [
+        "The Tower Clock",
+        "The tower clock is",
+        "How to get there",
+        "The river tram"
+       ]
+      }
+     ],
+     "solution": [
+      "Click on the first empty line. Pictures: tower.png. Size: Height 5.",
+      "Click on the second empty line. Pictures: tram.png. Size: clear Lock aspect ratio, Width 6, Height 3.",
+      "Click each picture and Alt Text. Describe it."
+     ],
+     "finish": {
+      "paras": [
+       "The Tower Clock",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tower;3.75;5;line;0,0,0,0;A%20tall%20clock%20tower%20with%20a%20blue%20roof"
+         ]
+        ]
+       },
+       "The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move.",
+       "How to get there",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;3;line;0,0,0,0;A%20red%20river%20tram"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ]
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: one size or two",
+      "note": "<em>Resize to a width of 5 cm and maintain the aspect ratio</em>: type one number. <em>Width 5 cm and height 5 cm</em>: clear Lock aspect ratio and type both."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rotate-and-flip-a-picture",
+   "title": "Rotate and Flip a Picture",
+   "summary": "Turn a picture by an exact angle, or make a mirror picture.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Turn it",
+     "html": "<p>Rotate turns the picture around its middle.</p><!--term--><ol><li>Click the picture.</li><li>Click <strong>Rotate</strong> &gt; <strong>Rotate Right 90°</strong>. Do it again, until the tram is upright again.</li><li>Open <strong>Size</strong> and type <strong>15</strong> at <strong>Rotation</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Rotate",
+       "say": "Turns a picture around its middle, like a wheel."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/rotate-and-flip.svg",
+      "alt": "A tram that drives to the right. Flip Horizontal: it drives to the left, and its words are mirrored. Flip Vertical: it is upside down. Rotate Right 90 degrees: it points down",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "picsize",
+       "rotate",
+       "select"
+      ]
+     },
+     "after": "<p>The angle counts to the right, like the hands of a clock. 345° is the same as 15° to the left.</p>",
+     "word": {
+      "path": "Picture Format > Rotate",
+      "note": "<strong>More Rotation Options</strong> opens the box with <strong>Rotation</strong>, where you can type any angle."
+     },
+     "cheat": [
+      {
+       "code": "Rotate",
+       "say": "Turns a picture"
+      },
+      {
+       "code": "Rotation: 15°",
+       "say": "An exact angle"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You click Rotate Right 90° four times. What do you see?",
+     "options": [
+      "The picture as it was",
+      "The picture upside down",
+      "A mirror picture",
+      "The picture on its side"
+     ],
+     "answer": 0,
+     "explain": "4 x 90 = 360 degrees, a full turn."
+    },
+    {
+     "type": "learn",
+     "title": "Make a mirror picture",
+     "html": "<p>The tram drives out of the page. It looks better if it drives towards the text.</p><!--term--><ol><li>Click the picture.</li><li>Click <strong>Rotate</strong> &gt; <strong>Flip Horizontal</strong>.</li><li>Look at the words on the tram.</li></ol>",
+     "terms": [
+      {
+       "word": "Flip",
+       "say": "Makes a mirror picture: left and right, or top and bottom, change places."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "picsize",
+       "rotate",
+       "select"
+      ]
+     },
+     "after": "<p>The words are mirrored too. Do not flip a picture with important words in it, unless the task says so.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: what does the task show",
+      "note": "Some tasks show a small picture of the result. Look at one part, such as the lamp of the tram, to see if it is turned or flipped."
+     },
+     "cheat": [
+      {
+       "code": "Flip Horizontal",
+       "say": "Left and right change places"
+      },
+      {
+       "code": "Flip Vertical",
+       "say": "Top and bottom change places"
+      }
+     ],
+     "remember": [
+      "Rotate turns the picture. Flip makes a mirror picture.",
+      "Flip Horizontal changes left and right."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A picture shows an arrow that points to the left. You click Flip Horizontal. Where does it point?",
+     "options": [
+      "To the right",
+      "To the left",
+      "Up",
+      "Down"
+     ],
+     "answer": 0,
+     "explain": "Left and right change places."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To turn a picture by 20 degrees,",
+      "type 20 at [[Rotation]].",
+      "To change left and right, use",
+      "Flip [[Horizontal]]."
+     ],
+     "extra": [
+      "Vertical",
+      "Height"
+     ],
+     "explain": "Flip Vertical changes top and bottom."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: turned, not flipped",
+     "html": "<p>The task said: <em>flip the picture so that the tram drives to the <strong>left</strong></em>. Somebody rotated it by 180°, and now it is upside down.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;;r:180"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "picsize",
+       "rotate",
+       "select"
+      ]
+     },
+     "hint": "Turn it back first: Rotate Right 90° two times, or type 0 at Rotation.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The picture is not turned",
+       "fail": "The picture {got}. Use Rotate, or type 0 at Rotation.",
+       "name": "tram",
+       "is": {
+        "rotate": 0
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is flipped horizontally",
+       "fail": "The picture {got}. Use Rotate, Flip Horizontal.",
+       "name": "tram",
+       "is": {
+        "flip": "h"
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Size: Rotation 0.",
+      "Rotate: Flip Horizontal."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;;fh"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: size, angle and flip",
+     "html": "<ol><li>Make the picture <strong>5 cm</strong> wide and keep the proportions.</li><li>Flip it <strong>horizontally</strong>.</li><li>Turn it by exactly <strong>10°</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;9;6;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "picsize",
+       "rotate",
+       "select"
+      ]
+     },
+     "hint": "The angle is in the Size box, at Rotation.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The picture is 5 cm wide and not stretched",
+       "fail": "The picture {got}. Open Size and type the width.",
+       "name": "tram",
+       "is": {
+        "width": 5,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is flipped horizontally",
+       "fail": "The picture {got}. Use Rotate, Flip Horizontal.",
+       "name": "tram",
+       "is": {
+        "flip": "h"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is turned by 10°",
+       "fail": "The picture {got}. Open Size and type 10 at Rotation.",
+       "name": "tram",
+       "is": {
+        "rotate": 10
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Size: Width 5, Rotation 10.",
+      "Rotate: Flip Horizontal."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;5;3.3;line;0,0,0,0;;fh~r:10"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "wrap-text-around-a-picture",
+   "title": "Wrap Text: Square, Tight, Top and Bottom",
+   "summary": "Choose how the text goes around a picture.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Text beside the picture",
+     "html": "<p>A new picture is in line with the text, like a very big letter. That leaves a lot of empty space.</p><!--term--><ol><li>Click the picture and click <strong>Wrap Text</strong> &gt; <strong>Square</strong>.</li><li>Now choose <strong>Tight</strong>. Look at the round edge of the watch.</li><li>Choose <strong>Top and Bottom</strong>. The sides are empty again.</li></ol>",
+     "terms": [
+      {
+       "word": "Tight",
+       "say": "The text follows the shape of the picture."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/wrap-around.svg",
+      "alt": "Four small pages. In Line: the picture is in the text, like a big letter. Square: the text is beside a square around the picture. Tight: the text follows the round edge. Top and Bottom: text is only above and below",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;4;4;line;0,0,0,0;"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "select"
+      ]
+     },
+     "after": "<p>For a square picture, Square and Tight look almost the same. The marker checks the setting, so choose the one in the task.</p>",
+     "word": {
+      "path": "Picture Format > Wrap Text",
+      "note": "You can also click the small <strong>Layout Options</strong> button beside a selected picture."
+     },
+     "cheat": [
+      {
+       "code": "Wrap Text: Square",
+       "say": "Text beside a square around the picture"
+      },
+      {
+       "code": "Wrap Text: Tight",
+       "say": "Text follows the shape"
+      },
+      {
+       "code": "Wrap Text: Top and Bottom",
+       "say": "Text only above and below"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: text must wrap above and below the image, with none at the sides. Which wrap is it?",
+     "options": [
+      "Top and Bottom",
+      "Square",
+      "Tight",
+      "In Line with Text"
+     ],
+     "answer": 0,
+     "explain": "Square and Tight put text at the sides."
+    },
+    {
+     "type": "learn",
+     "title": "On top and behind",
+     "html": "<p>Two choices do not move the text at all.</p><!--term--><ol><li>Click the picture and choose <strong>In Front of Text</strong>. The picture covers the words.</li><li>Choose <strong>Behind Text</strong>. The words are over the picture.</li><li>Go back to <strong>Square</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "In Front of Text",
+       "say": "The object lies on top of the text."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;4;4;line;0,0,0,0;"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "select"
+      ]
+     },
+     "after": "<p>Behind Text is for a pale picture in the background. If the text is hard to read, it is the wrong choice.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: all the parts of an image step",
+      "note": "One image step can have four marks: the size, the text wrap, the horizontal place and the vertical place. Tick each one."
+     },
+     "remember": [
+      "Square puts the text beside the picture. Top and Bottom keeps the sides empty.",
+      "Choose the text wrap before you move the picture."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A picture is In Line with Text. You type ten words in front of it, in the same line. What does the picture do?",
+     "options": [
+      "It moves along the line, like a letter",
+      "It stays exactly where it is",
+      "It gets smaller",
+      "It covers the words"
+     ],
+     "answer": 0,
+     "explain": "In line means that Word treats it like a letter in the text."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "For text beside the picture,",
+      "choose [[Square]].",
+      "For text only above and below,",
+      "choose [[Top and Bottom]]."
+     ],
+     "extra": [
+      "Behind Text",
+      "Crop"
+     ],
+     "explain": "Tight also puts text beside the picture."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: hidden words",
+     "html": "<p>The picture covers the text. Nobody can read the first sentence.</p><p>The task asked for <strong>Square</strong> text wrap and a width of <strong>3.5 cm</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;4;4;line;0,0,0,0;;k:front"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "select"
+      ]
+     },
+     "hint": "Click the picture, not the text.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The text wrap is Square",
+       "fail": "The picture {got}. Click it and use Wrap Text.",
+       "name": "watch",
+       "is": {
+        "wrap": "square"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is 3.5 cm wide and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "watch",
+       "is": {
+        "width": 3.5,
+        "stretched": false
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Wrap Text: Square.",
+      "Size: Width 3.5."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;3.5;3.5;left;0,0,0,0;"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two pictures, two wraps",
+     "html": "<ol><li>The watch: <strong>3 cm</strong> wide, <strong>Tight</strong>.</li><li>The tram: <strong>6 cm</strong> wide, <strong>Top and Bottom</strong>.</li></ol><p>Both keep their proportions.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;6;6;line;0,0,0,0;"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free.",
+        "m": [
+         [
+          1,
+          "p:tram;9;6;line;0,0,0,0;"
+         ],
+         [
+          156,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "select"
+      ]
+     },
+     "hint": "Do one picture at a time.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The watch is 3 cm wide and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "watch",
+       "is": {
+        "width": 3,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text wrap of the watch is Tight",
+       "fail": "The picture {got}. Use Wrap Text.",
+       "name": "watch",
+       "is": {
+        "wrap": "tight"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The tram is 6 cm wide and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "tram",
+       "is": {
+        "width": 6,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text wrap of the tram is Top and Bottom",
+       "fail": "The picture {got}. Use Wrap Text.",
+       "name": "tram",
+       "is": {
+        "wrap": "top"
+       }
+      }
+     ],
+     "solution": [
+      "Click the watch. Size: Width 3. Wrap Text: Tight.",
+      "Click the tram. Size: Width 6. Wrap Text: Top and Bottom."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;3;3;left;0,0,0,0;;k:tight"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free.",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;top;0,0,0,0;"
+         ],
+         [
+          156,
+          ""
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "line-up-a-picture",
+   "title": "Line Up a Picture Exactly",
+   "summary": "Place a picture at the margin, in the column and level with the text.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Left or right, by the box",
+     "html": "<p>If you drag a picture, it is never exactly at the margin. Use the Position box.</p><!--term--><!--term--><ol><li>Click the picture. Its text wrap is Square already.</li><li>Click <strong>Position</strong>.</li><li>Horizontal: <strong>Alignment</strong>, <strong>Right</strong>, relative to <strong>Margin</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Position",
+       "say": "The settings for the exact place of a picture on the page."
+      },
+      {
+       "word": "Relative to",
+       "say": "What the place is measured from, such as the margin or the column."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/line-it-up.svg",
+      "alt": "A page with two columns. A picture is at the right edge of the second column, and its top is level with the first line of a paragraph. A dashed line shows the right margin",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:tower;3;4;left;0,0,0,0;"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "after": "<p>On a page with one column, Margin and Column give the same place. On a page with two columns, they do not.</p>",
+     "word": {
+      "path": "Picture Format > Position > More Layout Options",
+      "note": "On the <strong>Position</strong> tab, <strong>Horizontal</strong> has Alignment and <strong>relative to</strong>. <strong>Vertical</strong> has Absolute position and <strong>below</strong>: choose <strong>Paragraph</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Position > More Layout Options",
+       "say": "The exact place of a picture"
+      },
+      {
+       "code": "Right, relative to Margin",
+       "say": "At the right edge of the text"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A page has two columns. The picture must be at the right side of its own column. What is it relative to?",
+     "options": [
+      "Column",
+      "Margin",
+      "Page",
+      "Line"
+     ],
+     "answer": 0,
+     "explain": "Margin means the edge of the whole text area."
+    },
+    {
+     "type": "learn",
+     "title": "Level with the first line",
+     "html": "<p>This picture starts too low. Its top should be level with the first line of the paragraph.</p><ol><li>Click the picture and click <strong>Position</strong>.</li><li>Vertical: <strong>Absolute position</strong>. Change <strong>2</strong> to <strong>0</strong> cm below the paragraph. Click <strong>OK</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:tower;3;4;right;0,0,0,0;;hr:margin~vp:2"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "after": "<p>The paragraph with the anchor carries the picture. If the paragraph moves, the picture moves with it.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: align with the text",
+      "note": "<em>Align the top of the image with the top of the text in the paragraph</em> means: Vertical, Absolute position <strong>0 cm</strong>, below <strong>Paragraph</strong>."
+     },
+     "cheat": [
+      {
+       "code": "0 cm below Paragraph",
+       "say": "Level with the first line"
+      }
+     ],
+     "remember": [
+      "Use the Position box for an exact place. Do not drag.",
+      "0 cm below Paragraph puts the top of the picture level with the first line."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The vertical position is 3 cm below Paragraph. You add a new paragraph above it. What happens to the picture?",
+     "options": [
+      "It moves down with its paragraph",
+      "It stays at the same place on the page",
+      "It moves to the next page",
+      "It gets smaller"
+     ],
+     "answer": 0,
+     "explain": "The place is counted from the paragraph, so they move together."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "For the edge of the whole text,",
+      "choose relative to [[Margin]].",
+      "For the top of the paragraph,",
+      "type [[0]] cm."
+     ],
+     "extra": [
+      "Page",
+      "1"
+     ],
+     "explain": "Vertical: Absolute position, below Paragraph."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: in line, so it cannot move",
+     "html": "<p>The picture should be on the <strong>right</strong>, relative to the <strong>margin</strong>, with its top level with the first line of its paragraph. It is still <strong>in line</strong> with the text, so the Position box does not work.</p><p>Use <strong>Square</strong> text wrap.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:tower;3;4;line;0,0,0,0;"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "hint": "Wrap Text first, then Position.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The text wrap is Square",
+       "fail": "The picture {got}. Use Wrap Text.",
+       "name": "tower",
+       "is": {
+        "wrap": "square"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is at the right margin",
+       "fail": "The picture {got}. Position: Right, relative to Margin.",
+       "name": "tower",
+       "is": {
+        "side": "right",
+        "rel": "margin"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "Its top is level with the first line",
+       "fail": "The picture {got}. Vertical: 0 cm.",
+       "name": "tower",
+       "is": {
+        "below": 0,
+        "at_start": true
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Wrap Text: Square.",
+      "Position: Right, relative to Margin. Vertical 0 cm below the paragraph."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move. The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:tower;3;4;right;0,0,0,0;;hr:margin"
+         ],
+         [
+          388,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a full image step",
+     "html": "<p>Here is a step as in an exam. Place the picture of the <strong>watch</strong>:</p><ul><li>width <strong>3.2 cm</strong>, keep the aspect ratio</li><li>text wrap <strong>Tight</strong></li><li>aligned <strong>left</strong>, relative to the <strong>column</strong></li><li>top level with the first line of the paragraph that starts with <strong>The second time</strong></li></ul>",
+     "doc": {
+      "paras": [
+       "The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move.",
+       {
+        "t": "￼The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;6;6;right;0,0,0,0;;hr:margin~vp:1.5"
+         ],
+         [
+          206,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "hint": "Four settings: Size, Wrap Text and two in Position.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The picture is 3.2 cm wide and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "watch",
+       "is": {
+        "width": 3.2,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text wrap is Tight",
+       "fail": "The picture {got}. Use Wrap Text.",
+       "name": "watch",
+       "is": {
+        "wrap": "tight"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is at the left of the column",
+       "fail": "The picture {got}. Position: Left, relative to Column.",
+       "name": "watch",
+       "is": {
+        "side": "left",
+        "rel": "column"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "Its top is level with “The second time”",
+       "fail": "The picture {got}. Vertical: 0 cm.",
+       "name": "watch",
+       "is": {
+        "below": 0,
+        "in": "The second time"
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Size: Width 3.2.",
+      "Wrap Text: Tight.",
+      "Position: Left, relative to Column. Vertical 0 cm below the paragraph."
+     ],
+     "finish": {
+      "paras": [
+       "The tower clock is the oldest clock in Larkmere. It has shown the time since 1788, and it has been wrong only twice. The first time, it snowed so hard that the hands could not move.",
+       {
+        "t": "￼The second time, a pigeon sat on the big hand from ten to four until twenty past. Nobody wanted to disturb her. The people in the square stood still and waited, and the river tram was eighteen minutes late.",
+        "m": [
+         [
+          1,
+          "p:watch;3.2;3.2;left;0,0,0,0;;hr:column~k:tight"
+         ],
+         [
+          206,
+          ""
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "brightness-and-contrast",
+   "title": "Brightness and Contrast",
+   "summary": "Make a picture lighter or darker, and clearer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A dark cellar",
+     "html": "<p>There is a clock in this picture. Can you see it?</p><!--term--><ol><li>Click the picture and click <strong>Corrections</strong>.</li><li>Type <strong>40</strong> at <strong>Brightness</strong> and click <strong>OK</strong>.</li><li>Look again: there are stairs, a box and a clock.</li></ol>",
+     "terms": [
+      {
+       "word": "Brightness",
+       "say": "How light or dark a picture is."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/brightness-contrast.svg",
+      "alt": "The same dark cellar picture three times. As it was, with brightness plus 40 percent, and with brightness and contrast changed so that the clock and the stairs are easy to see",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+      ],
+      "tools": [
+       "corrections",
+       "picsize",
+       "select"
+      ]
+     },
+     "after": "<p>Now the picture is light, but it looks foggy. Contrast can help.</p>",
+     "word": {
+      "path": "Picture Format > Corrections > Picture Corrections Options",
+      "note": "The menu shows small samples. For exact numbers, open the options and type them at <strong>Brightness</strong> and <strong>Contrast</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Corrections: Brightness",
+       "say": "Lighter (+) or darker (-)"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A picture is much too light. Which brightness do you try?",
+     "options": [
+      "-20%",
+      "+20%",
+      "0%",
+      "+80%"
+     ],
+     "answer": 0,
+     "explain": "A number below 0 makes it darker."
+    },
+    {
+     "type": "learn",
+     "title": "Light parts and dark parts",
+     "html": "<p>More contrast makes light parts lighter and dark parts darker.</p><!--term--><ol><li>This picture has a brightness of 40%. Click it and click <strong>Corrections</strong>.</li><li>Type <strong>40</strong> at <strong>Contrast</strong> and click <strong>OK</strong>. The stairs are clearer.</li><li>Try <strong>-60</strong>. Everything looks grey.</li></ol>",
+     "terms": [
+      {
+       "word": "Contrast",
+       "say": "How different the light and the dark parts of a picture are."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;;br:40"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find."
+      ],
+      "tools": [
+       "corrections",
+       "picsize",
+       "select"
+      ]
+     },
+     "after": "<p>Change the brightness first, then the contrast.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: can you still see it?",
+      "note": "Images must be fit for purpose. If the brightness is too high, the picture is almost white, and a printed page shows nothing."
+     },
+     "cheat": [
+      {
+       "code": "Corrections: Contrast",
+       "say": "Bigger or smaller difference"
+      }
+     ],
+     "remember": [
+      "Brightness makes a picture lighter or darker.",
+      "Contrast makes the difference between light and dark bigger or smaller."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You set the brightness to 100%. What does the picture look like?",
+     "options": [
+      "White",
+      "Black",
+      "As it was at the start",
+      "Very colorful"
+     ],
+     "answer": 0,
+     "explain": "At 100%, every part is as light as it can be."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To make a photo lighter, use",
+      "[[brightness]].",
+      "For a bigger difference between",
+      "light and dark, use [[contrast]]."
+     ],
+     "extra": [
+      "rotation",
+      "alignment"
+     ],
+     "explain": "Both are in Picture Corrections."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: almost white",
+     "html": "<p>Somebody typed <strong>90</strong> for the brightness, and the picture is almost gone. The task asked for brightness <strong>+20%</strong> and contrast <strong>+20%</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;;br:90"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ],
+      "tools": [
+       "corrections",
+       "picsize",
+       "select"
+      ]
+     },
+     "hint": "Open Corrections and type both numbers.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The brightness is +20%",
+       "fail": "The picture {got}. Open Corrections.",
+       "name": "tram",
+       "is": {
+        "brightness": 20
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The contrast is +20%",
+       "fail": "The picture {got}. Open Corrections.",
+       "name": "tram",
+       "is": {
+        "contrast": 20
+       }
+      }
+     ],
+     "solution": [
+      "Click the picture. Corrections: Brightness 20, Contrast 20."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tram;6;4;line;0,0,0,0;;br:20~ct:20"
+         ]
+        ]
+       },
+       "The river tram stops right in front of the museum. It leaves every twenty minutes, and it always waits for people who wave. Dogs and clocks travel for free."
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two photos",
+     "html": "<ol><li>The cellar: brightness <strong>+40%</strong>, contrast <strong>+20%</strong>.</li><li>The tower: brightness <strong>-20%</strong>, so that it looks like evening. Leave its contrast at 0%.</li><li>Make both pictures <strong>4 cm high</strong> and keep their proportions.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;6;4.5;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tower;6;8;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ],
+      "tools": [
+       "corrections",
+       "picsize",
+       "select"
+      ]
+     },
+     "hint": "Type a minus sign in front of 20 for the tower.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The cellar has brightness +40% and contrast +20%",
+       "fail": "The picture {got}. Open Corrections.",
+       "name": "cellar",
+       "is": {
+        "brightness": 40,
+        "contrast": 20
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The tower has brightness -20% and contrast 0%",
+       "fail": "The picture {got}. Open Corrections.",
+       "name": "tower",
+       "is": {
+        "brightness": -20,
+        "contrast": 0
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The cellar is 4 cm high and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "cellar",
+       "is": {
+        "height": 4,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The tower is 4 cm high and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "tower",
+       "is": {
+        "height": 4,
+        "stretched": false
+       }
+      }
+     ],
+     "solution": [
+      "Click the cellar. Corrections: Brightness 40, Contrast 20. Size: Height 4.",
+      "Click the tower. Corrections: Brightness -20, Contrast 0. Size: Height 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:cellar;5.33;4;line;0,0,0,0;;br:40~ct:20"
+         ]
+        ]
+       },
+       "This is the cellar of the museum. There are nine steps, a box with old wheels and one clock that nobody can find.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tower;3;4;line;0,0,0,0;;br:-20"
+         ]
+        ]
+       },
+       "Every Friday at three, Imani climbs the 142 steps to wind the clock. You can go with her. Wear good shoes, and do not bring an ice cream."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "shapes-text-boxes-and-groups",
+   "title": "Shapes, Text Boxes and Groups",
+   "summary": "Put a label and an arrow on a picture, and keep them together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A label on a plan",
+     "html": "<p>Visitors do not know where to start. Give them a label and an arrow.</p><!--term--><ol><li>Click in the sentence under the plan, at the start. Click <strong>Text Box</strong>, type <strong>Start here</strong> and click <strong>OK</strong>.</li><li>Click <strong>Shape Fill</strong> and choose <strong>Yellow</strong>.</li><li>Click <strong>Position</strong>. Absolute position: <strong>11</strong> cm across. Vertical: <strong>0</strong>.</li><li>Click at the start of the sentence again and add a <strong>Right arrow</strong> from <strong>Shapes</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Text box",
+       "say": "A box with words that you can put anywhere on the page."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/layers-and-groups.svg",
+      "alt": "A plan of the museum with an arrow and a text box on top of it. The Selection Pane lists three objects, with the text box at the top and the plan at the bottom",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "shapes",
+       "pane",
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "after": "<p>Shapes and text boxes are in front of the text, so you can put them anywhere.</p>",
+     "word": {
+      "path": "Insert > Shapes, and Insert > Text Box > Draw Text Box",
+      "note": "The Selection Pane is on the <strong>Shape Format</strong> and <strong>Picture Format</strong> tabs, with <strong>Group</strong>, <strong>Bring Forward</strong> and <strong>Send Backward</strong>. To group a picture, its text wrap cannot be In Line with Text."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Shapes",
+       "say": "Arrows, boxes and stars"
+      },
+      {
+       "code": "Insert > Text Box",
+       "say": "Words anywhere on the page"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you need a text box for a label on a picture?",
+     "options": [
+      "You can put it anywhere, also on the picture",
+      "It has bigger letters",
+      "It is the only way to type in Word",
+      "It makes the picture lighter"
+     ],
+     "answer": 0,
+     "explain": "Normal text stays in its lines."
+    },
+    {
+     "type": "learn",
+     "title": "In front, behind and together",
+     "html": "<p>The arrow covers a part of the label. The Selection Pane shows the layers.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>Selection Pane</strong>. The arrow is at the top of the list, so it is in front.</li><li>Tick <strong>Text Box</strong> and click <strong>Bring to Front</strong>.</li><li>Tick <strong>Text Box</strong> and <strong>Right arrow</strong> and click <strong>Group</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Selection Pane",
+       "say": "A list of all the objects on the page."
+      },
+      {
+       "word": "Layer",
+       "say": "Which object lies on top when they cover each other."
+      },
+      {
+       "word": "Group (objects)",
+       "say": "Joins objects, so that they move and change size together."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;hp:1~k:front~tx:Start%20here~vp:4.8~z:2"
+         ],
+         [
+          1,
+          "p:sarrow;3.5;1.6;line;0,0,0,0;;fill:red~hp:3.5~k:front~vp:4.2~z:5"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "shapes",
+       "pane",
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "after": "<p>In Word, you can now drag the label and the arrow as one object.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: labels on a picture",
+      "note": "A label must be on its object, and it must stay there. Group the label and the arrow, then check the page again."
+     },
+     "cheat": [
+      {
+       "code": "Selection Pane",
+       "say": "The list of all objects"
+      },
+      {
+       "code": "Group",
+       "say": "Objects move together"
+      },
+      {
+       "code": "Bring to Front",
+       "say": "On top of all the others"
+      }
+     ],
+     "remember": [
+      "The object at the top of the Selection Pane is in front.",
+      "Group objects that belong together before you move them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A yellow star is at the bottom of the list in the Selection Pane. A blue box is at the top, and they cover each other. What do you see?",
+     "options": [
+      "The box covers the star",
+      "The star covers the box",
+      "Only the star",
+      "A green star"
+     ],
+     "answer": 0,
+     "explain": "The top of the list is the front."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To move two objects as one,",
+      "[[group]] them.",
+      "To put an object on top, click",
+      "Bring to [[Front]]."
+     ],
+     "extra": [
+      "flip",
+      "Back"
+     ],
+     "explain": "Ungroup makes them single again."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the words are hidden",
+     "html": "<p>The label <strong>Cafe open</strong> is behind the oval, so nobody can read it. The two objects are also not joined.</p><ol><li>Bring the <strong>text box</strong> to the front.</li><li>Group the <strong>text box</strong> and the <strong>oval</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;hp:10.8~k:front~tx:Cafe%20open~vp:1.9~z:1"
+         ],
+         [
+          1,
+          "p:soval;5;3;line;0,0,0,0;;fill:green~hp:10.3~k:front~vp:1~z:4"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "shapes",
+       "pane",
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "hint": "Open the Selection Pane. Tick only the text box for the first step.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The text box is in front of the oval",
+       "fail": "The text box {got}. Selection Pane: tick it, Bring to Front.",
+       "name": "stext",
+       "is": {
+        "above": "soval"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text box and the oval are one group",
+       "fail": "The text box {got}. Selection Pane: tick both, Group.",
+       "name": "stext",
+       "is": {
+        "group": "soval"
+       }
+      }
+     ],
+     "solution": [
+      "Selection Pane: tick Text Box. Bring to Front.",
+      "Tick Text Box and Oval. Group."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;g:1~hp:10.8~k:front~tx:Cafe%20open~vp:1.9~z:6"
+         ],
+         [
+          1,
+          "p:soval;5;3;line;0,0,0,0;;fill:green~g:1~hp:10.3~k:front~vp:1~z:4"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign for visitors",
+     "html": "<ol><li>Click at the start of the sentence. Add a <strong>star</strong> with a <strong>yellow</strong> fill and the words <strong>New</strong> (use <strong>Edit Text</strong>).</li><li>Put it <strong>11 cm</strong> across (absolute position) and <strong>0.5 cm</strong> below the top of the paragraph.</li><li>Add a <strong>text box</strong> with the words <strong>Moon clock</strong>, <strong>11 cm</strong> across and <strong>4 cm</strong> below.</li><li><strong>Group</strong> the star and the text box.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "shapes",
+       "pane",
+       "picsize",
+       "picwrap",
+       "position",
+       "select"
+      ]
+     },
+     "hint": "Click a shape to see its buttons: Position, Shape Fill and Edit Text.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "There is a yellow star with the word New",
+       "fail": "The star {got}. Use Shape Fill and Edit Text.",
+       "name": "sstar",
+       "is": {
+        "fill": "yellow",
+        "words": "New"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The star is 11 cm across and 0.5 cm below",
+       "fail": "The star {got}. Use Position.",
+       "name": "sstar",
+       "is": {
+        "left": 11,
+        "below": 0.5
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "There is a text box with Moon clock",
+       "fail": "The text box {got}. Use Text Box.",
+       "name": "stext",
+       "is": {
+        "words": "Moon clock"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text box is 11 cm across and 4 cm below",
+       "fail": "The text box {got}. Use Position.",
+       "name": "stext",
+       "is": {
+        "left": 11,
+        "below": 4
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The star and the text box are one group",
+       "fail": "The star {got}. Selection Pane: tick both, Group.",
+       "name": "sstar",
+       "is": {
+        "group": "stext"
+       }
+      }
+     ],
+     "solution": [
+      "Click at the start of the sentence. Shapes: Star. Shape Fill: Yellow. Edit Text: New.",
+      "Position: Absolute position 11 across, 0.5 below.",
+      "Click at the start again. Text Box: Moon clock. Position: 11 across, 4 below.",
+      "Selection Pane: tick Star and Text Box. Group."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼￼￼This is the plan of the museum. Buy your ticket first, then go to the long hall.",
+        "m": [
+         [
+          1,
+          "p:plan;10;7;top;0,0,0,0;"
+         ],
+         [
+          1,
+          "p:sstar;3;3;line;0,0,0,0;;fill:yellow~g:1~hp:11~k:front~tx:New~vp:0.5~z:1"
+         ],
+         [
+          1,
+          "p:stext;4;1.2;line;0,0,0,0;;g:1~hp:11~k:front~tx:Moon%20clock~vp:4~z:2"
+         ],
+         [
+          80,
+          ""
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "charts-extracts-and-screenshots",
+   "title": "Charts, Extracts and Screenshots",
+   "summary": "Bring a chart, some cells or a screenshot into your document.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a spreadsheet",
+     "html": "<p>You can copy a chart from Excel, or only some of the cells.</p><!--term--><ol><li>Click at the end of the paragraph about the chart and press <kbd>Enter</kbd>.</li><li>Click <strong>Paste from Excel</strong> &gt; <strong>The chart</strong>.</li><li>Click the chart. Set its width to <strong>8 cm</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Extract",
+       "say": "Only a part of something, such as a few cells of a spreadsheet."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/from-other-programs.svg",
+      "alt": "Three things from other programs on one page: a chart from Excel, two rows of cells from Excel as a table, and a screenshot of a web page",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood.",
+       "Most people buy their tickets on our web page now. This is what they see."
+      ],
+      "tools": [
+       "excel",
+       "shot",
+       "picsize",
+       "picwrap",
+       "position",
+       "select",
+       "crop"
+      ],
+      "excel": {
+       "chart": "visitors",
+       "cells": [
+        [
+         "Month",
+         "Visitors"
+        ],
+        [
+         "March",
+         "420"
+        ],
+        [
+         "April",
+         "650"
+        ]
+       ]
+      },
+      "shots": [
+       "tickets"
+      ]
+     },
+     "after": "<p>Do not make a chart too small. The numbers on it must be easy to read.</p>",
+     "word": {
+      "path": "Insert > Screenshot",
+      "win": "Windows + Shift + S",
+      "mac": "Shift + Command + 4",
+      "note": "For Excel: select the chart or the cells, press <kbd>Ctrl</kbd> + <kbd>C</kbd>, then press <kbd>Ctrl</kbd> + <kbd>V</kbd> in Word."
+     },
+     "cheat": [
+      {
+       "code": "Copy in Excel, paste in Word",
+       "say": "A chart or an extract of the cells"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: include an extract of the spreadsheet that shows March and April only. What do you copy?",
+     "options": [
+      "The heading row and the rows of March and April",
+      "The whole sheet",
+      "A screenshot of Excel",
+      "Only the numbers"
+     ],
+     "answer": 0,
+     "explain": "An extract is a part. With the headings, the reader knows what the numbers mean."
+    },
+    {
+     "type": "learn",
+     "title": "A picture of the screen",
+     "html": "<p>For a web page or a program, use a screenshot. It becomes a picture on your page.</p><!--term--><ol><li>Click at the end of the last paragraph and press <kbd>Enter</kbd>.</li><li>Click <strong>Screenshot of a window</strong> and choose the ticket page.</li><li>Click it and click <strong>Crop</strong>. Drag the black handle at the top down, until the address bar is gone. Click <strong>Crop</strong> again.</li></ol>",
+     "terms": [
+      {
+       "word": "Screenshot",
+       "say": "A picture of what is on the screen."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood.",
+       "Most people buy their tickets on our web page now. This is what they see."
+      ],
+      "tools": [
+       "excel",
+       "shot",
+       "picsize",
+       "picwrap",
+       "position",
+       "select",
+       "crop"
+      ],
+      "excel": {
+       "chart": "visitors",
+       "cells": [
+        [
+         "Month",
+         "Visitors"
+        ],
+        [
+         "March",
+         "420"
+        ],
+        [
+         "April",
+         "650"
+        ]
+       ]
+      },
+      "shots": [
+       "tickets"
+      ]
+     },
+     "after": "<p>Now the reader sees only what matters.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: inside the margins",
+      "note": "A chart or a screenshot that goes into the margin or over other text loses marks. Make it smaller, and keep the numbers readable."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Screenshot",
+       "say": "A picture of a window"
+      }
+     ],
+     "remember": [
+      "Paste only what the task asks for: the chart or the named cells.",
+      "Every object must fit inside the margins and be easy to read."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You paste an extract of cells into Word. Then you change a number in Excel. What happens in Word?",
+     "options": [
+      "Nothing, it is a copy",
+      "The number changes too",
+      "The table goes away",
+      "Word shows an error"
+     ],
+     "answer": 0,
+     "explain": "A normal paste is a copy. Only a linked paste can change later."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A part of a spreadsheet is an",
+      "[[extract]].",
+      "A picture of the screen is a",
+      "[[screenshot]]."
+     ],
+     "extra": [
+      "text box",
+      "caption"
+     ],
+     "explain": "A task may ask for either one, so read carefully."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: over the edge",
+     "html": "<p>The chart is stretched and much too wide, and it covers the text. The task asked for:</p><ul><li>width <strong>9 cm</strong> with the first proportions (10 cm to 6 cm)</li><li>text wrap <strong>Top and Bottom</strong>, <strong>centered</strong></li></ul>",
+     "doc": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       {
+        "t": "￼The first two months were quiet, because the roof was wet and the cat was in a bad mood.",
+        "m": [
+         [
+          1,
+          "p:visitors;15.5;4;line;0,0,0,0;;k:front"
+         ],
+         [
+          88,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "excel",
+       "shot",
+       "picsize",
+       "picwrap",
+       "position",
+       "select",
+       "crop"
+      ],
+      "excel": {
+       "chart": "visitors",
+       "cells": [
+        [
+         "Month",
+         "Visitors"
+        ],
+        [
+         "March",
+         "420"
+        ],
+        [
+         "April",
+         "650"
+        ]
+       ]
+      },
+      "shots": [
+       "tickets"
+      ]
+     },
+     "hint": "9 cm wide means 5.4 cm high. Clear Lock aspect ratio before you type both.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The chart is 9 cm wide and not stretched",
+       "fail": "The chart {got}. Open Size. The height is 5.4 cm.",
+       "name": "visitors",
+       "is": {
+        "width": 9,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text wrap is Top and Bottom",
+       "fail": "The chart {got}. Use Wrap Text.",
+       "name": "visitors",
+       "is": {
+        "wrap": "top"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The chart is centered",
+       "fail": "The chart {got}. Use Position, Centered.",
+       "name": "visitors",
+       "is": {
+        "side": "center"
+       }
+      }
+     ],
+     "solution": [
+      "Click the chart. Size: clear Lock aspect ratio. Width 9, Height 5.4.",
+      "Wrap Text: Top and Bottom.",
+      "Position: Centered."
+     ],
+     "finish": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       {
+        "t": "￼The first two months were quiet, because the roof was wet and the cat was in a bad mood.",
+        "m": [
+         [
+          1,
+          "p:visitors;9;5.4;top;0,0,0,0;;ha:center~hr:column"
+         ],
+         [
+          88,
+          ""
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the report",
+     "html": "<ol><li>On the <strong>first</strong> empty line, paste the <strong>chart</strong> and make it <strong>7 cm</strong> wide.</li><li>On the <strong>second</strong> empty line, paste the extract, the <strong>cells</strong>.</li><li>On the <strong>last</strong> empty line, add the <strong>screenshot</strong> of the ticket page. Make it <strong>8 cm</strong> wide.</li></ol><p>All pictures keep their proportions.</p>",
+     "doc": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       "",
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood.",
+       "",
+       "Most people buy their tickets on our web page now. This is what they see.",
+       ""
+      ],
+      "tools": [
+       "excel",
+       "shot",
+       "picsize",
+       "picwrap",
+       "position",
+       "select",
+       "crop"
+      ],
+      "excel": {
+       "chart": "visitors",
+       "cells": [
+        [
+         "Month",
+         "Visitors"
+        ],
+        [
+         "March",
+         "420"
+        ],
+        [
+         "April",
+         "650"
+        ]
+       ]
+      },
+      "shots": [
+       "tickets"
+      ]
+     },
+     "hint": "Click on the right empty line before each paste.",
+     "checks": [
+      {
+       "type": "pic_is",
+       "label": "The chart is 7 cm wide and not stretched",
+       "fail": "The chart {got}. Open Size.",
+       "name": "visitors",
+       "is": {
+        "width": 7,
+        "stretched": false
+       }
+      },
+      {
+       "type": "table",
+       "label": "The extract has the right cells",
+       "fail": "Your table {got}. Paste from Excel, The cells.",
+       "is": {
+        "cells": [
+         [
+          "Month",
+          "Visitors"
+         ],
+         [
+          "March",
+          "420"
+         ],
+         [
+          "April",
+          "650"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The screenshot is 8 cm wide and not stretched",
+       "fail": "The screenshot {got}. Open Size.",
+       "name": "tickets",
+       "is": {
+        "width": 8,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "There is one chart, on the first empty line",
+       "fail": "The chart {got}. Click on the empty line under “More people” first.",
+       "name": "visitors",
+       "is": {
+        "count": 1,
+        "under": "More people"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "There is one screenshot, on the last empty line",
+       "fail": "The screenshot {got}. Click on the last empty line first.",
+       "name": "tickets",
+       "is": {
+        "count": 1,
+        "under": "Most people"
+       }
+      }
+     ],
+     "solution": [
+      "Click on the first empty line. Paste from Excel: The chart. Size: Width 7.",
+      "Click on the second empty line. Paste from Excel: The cells.",
+      "Click on the last empty line. Screenshot. Size: Width 8."
+     ],
+     "finish": {
+      "paras": [
+       "Report on the Spring",
+       "More people visited the museum this spring than ever before. The chart shows the visitors for each month.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:visitors;7;4.2;line;0,0,0,0;"
+         ]
+        ]
+       },
+       "The first two months were quiet, because the roof was wet and the cat was in a bad mood.",
+       {
+        "t": "Month",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Visitors",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "March",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "420",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "April",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "650",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       "Most people buy their tickets on our web page now. This is what they see.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tickets;8;4.8;line;0,0,0,0;"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-exam-task",
+   "title": "Section 6 Quiz and Exam Task",
+   "summary": "Check what you know, then finish the page of a balloon club.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first seven lessons. Now you can:</p><ul><li>insert a picture and give it an exact size</li><li>rotate and flip it</li><li>choose the text wrap</li><li>line it up with the margin, the column and the text</li><li>change the brightness and the contrast</li><li>add shapes and text boxes, and group them</li><li>bring in charts, extracts and screenshots</li></ul><p>This lesson has a short quiz and an exam-style task with all the image skills.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A task gives only a width and says: maintain the aspect ratio. What do you do?",
+     "options": [
+      "Type the width and leave Lock aspect ratio on",
+      "Type the same number for the height",
+      "Clear Lock aspect ratio",
+      "Drag the side handle"
+     ],
+     "answer": 0,
+     "explain": "The height changes by itself."
+    },
+    {
+     "type": "quiz",
+     "ask": "Flip Horizontal turns a picture upside down.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It changes left and right. Flip Vertical changes top and bottom."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which text wrap follows a round picture most closely?",
+     "options": [
+      "Tight",
+      "Square",
+      "Top and Bottom",
+      "In Line with Text"
+     ],
+     "answer": 0,
+     "explain": "Square keeps a square of empty space around it."
+    },
+    {
+     "type": "quiz",
+     "ask": "The top of a picture must be level with the first line of its paragraph. What do you type?",
+     "options": [
+      "0 cm below Paragraph",
+      "0 cm below Page",
+      "1 cm below Margin",
+      "0 cm below Line 2"
+     ],
+     "answer": 0,
+     "explain": "Vertical, Absolute position, below Paragraph."
+    },
+    {
+     "type": "quiz",
+     "ask": "More contrast makes the light and dark parts more different.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Less contrast makes a picture look foggy."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two labels must move together. What do you use?",
+     "options": [
+      "Group",
+      "Sort",
+      "Crop",
+      "Tight"
+     ],
+     "answer": 0,
+     "explain": "You can select them in the Selection Pane first."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is an extract of a spreadsheet?",
+     "options": [
+      "A part of its cells",
+      "Its file name",
+      "A copy of the whole file",
+      "Its colors"
+     ],
+     "answer": 0,
+     "explain": "Copy only the cells that the task names."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The list of all objects is the",
+      "[[Selection Pane]].",
+      "How light a picture is, is its",
+      "[[brightness]]."
+     ],
+     "extra": [
+      "ruler",
+      "contrast"
+     ],
+     "explain": "Both help when a page has pictures."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Windmill Hill Balloon Club",
+     "html": "<p>Finish this page for a balloon club.</p><ol><li>Set all four margins to <strong>2 cm</strong>. <em>(1 mark)</em></li><li>Click at the start of the paragraph that starts with <strong>Our red</strong>. Insert <strong>balloon.png</strong>. <em>(1 mark)</em></li><li>Make it <strong>4.5 cm</strong> wide and keep the aspect ratio. <em>(1 mark)</em></li><li>Text wrap: <strong>Square</strong>. Align the picture <strong>right</strong>, relative to the <strong>margin</strong>, with its top level with the first line of the paragraph. <em>(3 marks)</em></li><li>Flip the picture <strong>horizontally</strong>, so that the flag points to the text. Turn it by <strong>5°</strong>. <em>(2 marks)</em></li><li>Brightness <strong>+20%</strong>, contrast <strong>+20%</strong>. <em>(1 mark)</em></li><li>Add alt text that describes the picture. <em>(1 mark)</em></li><li>In the last sentence, make <strong>Saturday evening</strong> <strong>bold and underlined</strong>. <em>(1 mark)</em></li><li>Save the document as <strong>BALLOON</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Windmill Hill Balloon Club",
+        "look": "b f:georgia s:24",
+        "f": "st:x-BC-Title al:center ls:1 sa:12"
+       },
+       {
+        "t": "Our red and yellow balloon is called Marmalade. She is forty years old, and she still goes up every Sunday when the wind is kind. There is room for three people and one small dog in the basket. The pilot decides how high you go, but the wind decides where. Last summer Marmalade landed in a wedding, and everybody got some cake. Bring a warm hat, because it is cold at 900 m, even in July. Before the flight, everybody helps. It takes twenty minutes and a lot of hot air to fill the balloon. After the flight, everybody helps again, because somebody has to put it all back into the bag.",
+        "look": "f:calibri s:12",
+        "f": "st:x-BC-Text al:justify ls:1.15 sa:8"
+       },
+       {
+        "t": "Phone the club on Saturday evening. If the birds are quiet, we fly.",
+        "look": "f:calibri s:12",
+        "f": "st:x-BC-Text al:justify ls:1.15 sa:8"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-BC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sa:12"
+       },
+       "x-BC-Text": {
+        "l": "f:calibri s:12",
+        "f": "al:justify ls:1.15 sa:8"
+       }
+      },
+      "tools": [
+       "pic",
+       "picsize",
+       "rotate",
+       "picwrap",
+       "position",
+       "corrections",
+       "alt",
+       "setup",
+       "biu",
+       "select",
+       "save"
+      ],
+      "pics": [
+       "balloon",
+       "tram",
+       "watch"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Insert the picture first. While it is selected, use the buttons in the row Picture from left to right.",
+     "checks": [
+      {
+       "type": "margins_are",
+       "label": "All margins are 2 cm",
+       "fail": "The page {got}.",
+       "is": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is in the right paragraph",
+       "fail": "The picture {got}. Click at the start of “Our red”, then insert it.",
+       "name": "balloon",
+       "is": {
+        "in": "Our red",
+        "count": 1
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture is 4.5 cm wide and not stretched",
+       "fail": "The picture {got}. Open Size.",
+       "name": "balloon",
+       "is": {
+        "width": 4.5,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The text wrap is Square",
+       "fail": "The picture {got}. Use Wrap Text.",
+       "name": "balloon",
+       "is": {
+        "wrap": "square"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It is at the right margin, level with the first line",
+       "fail": "The picture {got}. Use Position.",
+       "name": "balloon",
+       "is": {
+        "side": "right",
+        "rel": "margin",
+        "below": 0,
+        "at_start": true
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It is flipped horizontally",
+       "fail": "The picture {got}. Use Rotate.",
+       "name": "balloon",
+       "is": {
+        "flip": "h"
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It is turned by 5°",
+       "fail": "The picture {got}. Type 5 at Rotation in the Size box.",
+       "name": "balloon",
+       "is": {
+        "rotate": 5
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The brightness and the contrast are +20%",
+       "fail": "The picture {got}. Open Corrections.",
+       "name": "balloon",
+       "is": {
+        "brightness": 20,
+        "contrast": 20
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "The picture has alt text",
+       "fail": "The picture {got}. Click Alt Text and describe it.",
+       "name": "balloon",
+       "is": {
+        "alt": true
+       }
+      },
+      {
+       "type": "format",
+       "label": "“Saturday evening” is bold and underlined",
+       "fail": "“Saturday evening” is {got}.",
+       "words": "Saturday evening",
+       "is": {
+        "bold": true,
+        "underline": true
+       }
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as BALLOON.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type BALLOON exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "BALLOON",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Click Margins, then Custom Margins. Top 2, Bottom 2, Left 2, Right 2. Click OK.",
+      "Click at the start of Our red. Pictures: balloon.png.",
+      "Size: Width 4.5, Rotation 5.",
+      "Rotate: Flip Horizontal.",
+      "Wrap Text: Square.",
+      "Position: Right, relative to Margin. Vertical 0 cm below the paragraph.",
+      "Corrections: Brightness 20, Contrast 20.",
+      "Alt Text: A red and yellow hot air balloon with a green flag.",
+      "Select Saturday evening. Click Bold and Underline.",
+      "Click Save As. File name: BALLOON. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Windmill Hill Balloon Club",
+        "look": "b f:georgia s:24",
+        "f": "st:x-BC-Title al:center ls:1 sa:12"
+       },
+       {
+        "t": "￼Our red and yellow balloon is called Marmalade. She is forty years old, and she still goes up every Sunday when the wind is kind. There is room for three people and one small dog in the basket. The pilot decides how high you go, but the wind decides where. Last summer Marmalade landed in a wedding, and everybody got some cake. Bring a warm hat, because it is cold at 900 m, even in July. Before the flight, everybody helps. It takes twenty minutes and a lot of hot air to fill the balloon. After the flight, everybody helps again, because somebody has to put it all back into the bag.",
+        "m": [
+         [
+          1,
+          "p:balloon;4.5;6;right;0,0,0,0;A%20red%20and%20yellow%20hot%20air%20balloon%20with%20a%20green%20flag;br:20~ct:20~fh~hr:margin~r:5"
+         ],
+         [
+          586,
+          "f:calibri s:12"
+         ]
+        ],
+        "f": "st:x-BC-Text al:justify ls:1.15 sa:8"
+       },
+       {
+        "t": "Phone the club on Saturday evening. If the birds are quiet, we fly.",
+        "m": [
+         [
+          18,
+          "f:calibri s:12"
+         ],
+         [
+          16,
+          "f:calibri s:12 b u"
+         ],
+         [
+          33,
+          "f:calibri s:12"
+         ]
+        ],
+        "f": "st:x-BC-Text al:justify ls:1.15 sa:8"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-BC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sa:12"
+       },
+       "x-BC-Text": {
+        "l": "f:calibri s:12",
+        "f": "al:justify ls:1.15 sa:8"
+       }
+      },
+      "saved": {
+       "name": "BALLOON",
+       "folder": "Paper 2",
+       "type": "docx"
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and the picture <strong>balloon.png</strong>. Open the document in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the nine steps of the exam task above.</li><li>Click the picture and check every number in <strong>Size and Position</strong>.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your document with the model answer. Right-click its picture and look at Size and Position.</p>"
+    }
+   ]
+  }
+ ]
+}

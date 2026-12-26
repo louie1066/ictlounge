@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Left, a list in any order, tree, boat, lamp, bell, and the same list sorted in ascending order: bell, boat, lamp, tree. Right, a paragraph that starts with a drop cap, a letter T that is three lines high</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort a list, and start with a big letter</text>
+  <rect x="24" y="64" width="130" height="210" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="108" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">tree</text>
+  <text x="44" y="152" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">boat</text>
+  <text x="44" y="196" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">lamp</text>
+  <text x="44" y="240" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">bell</text>
+  <path d="M162 168H196" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="206" y="64" width="130" height="210" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="226" y="108" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">bell</text>
+  <text x="226" y="152" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">boat</text>
+  <text x="226" y="196" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">lamp</text>
+  <text x="226" y="240" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">tree</text>
+  <text x="180" y="304" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ascending: A to Z</text>
+  <rect x="356" y="64" width="260" height="210" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="400" y="160" font-size="92" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">T</text>
+  <path d="M442 96L596 96" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M442 122L596 122" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M442 148L596 148" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M376 188L596 188" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M376 210L596 210" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M376 232L596 232" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M376 254L508.0 254" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="486" y="304" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drop cap: 3 lines</text>
+  <rect x="24" y="330" width="288" height="126" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="362" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ascending</text>
+  <text x="42" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A to Z, 1 to 9</text>
+  <text x="42" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the oldest date first</text>
+  <rect x="328" y="330" width="288" height="126" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="346" y="362" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Descending</text>
+  <text x="346" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Z to A, 9 to 1</text>
+  <text x="346" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the newest date first</text>
+</svg>

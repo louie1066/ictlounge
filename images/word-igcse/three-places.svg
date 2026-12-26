@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A footer with three places. Left lines up with the left margin, center is in the middle, and right lines up with the right margin. Below, Insert Alignment Tab moves from one place to the next</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three places in one line</text>
+  <rect x="40" y="62" width="560" height="214" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <path d="M110 62L110 276" stroke="#64748b" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M530 62L530 276" stroke="#64748b" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M320 256L320 276" stroke="#64748b" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M110 96L530 96" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M110 112L530 112" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M110 128L530 128" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M110 144L530 144" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M110 160L362.0 160" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="114" y="244" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">cave.docx</text>
+  <text x="320" y="244" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Page 1 of 2</text>
+  <text x="526" y="244" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">26/12/2026</text>
+  <text x="110" y="306" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">left margin</text>
+  <text x="320" y="306" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">center</text>
+  <text x="530" y="306" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">right margin</text>
+  <rect x="40" y="336" width="270" height="118" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="58" y="370" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Right</text>
+  <text x="58" y="400" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Insert Alignment Tab,</text>
+  <text x="58" y="426" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">or press Tab in the footer</text>
+  <rect x="330" y="336" width="270" height="118" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="348" y="370" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Wrong</text>
+  <text x="348" y="400" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lots of spaces between</text>
+  <text x="348" y="426" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">the three parts</text>
+</svg>

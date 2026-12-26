@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two pages. On the left, a widow: the last line of a paragraph is alone at the top of the next page. On the right, an orphan: the first line of a paragraph is alone at the bottom of a page. Widow/Orphan control keeps at least two lines together</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No line is left alone</text>
+  <rect x="24" y="62" width="126" height="190" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="162" y="62" width="126" height="190" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M40 104L134 104" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 126L134 126" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 148L134 148" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 170L134 170" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 192L134 192" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 214L134 214" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 236L134 236" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M178 84L238 84" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M178 106L272 106" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M178 128L272 128" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M178 150L272 150" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M178 172L272 172" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M178 194L272 194" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <rect x="352" y="62" width="126" height="190" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="490" y="62" width="126" height="190" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M368 104L462 104" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M368 126L462 126" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M368 148L462 148" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M368 170L462 170" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M368 192L462 192" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M368 214L462 214" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M368 236L462 236" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M506 84L600 84" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M506 106L600 106" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M506 128L600 128" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M506 150L566 150" stroke="#1e293b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M506 172L600 172" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M506 194L600 194" stroke="#cbd5e1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="209" cy="84" r="0" fill="none"/>
+  <rect x="170" y="70" width="88" height="28" rx="4" fill="none" stroke="#b91c1c" stroke-width="4"/>
+  <rect x="360" y="222" width="110" height="28" rx="4" fill="none" stroke="#b91c1c" stroke-width="4"/>
+  <text x="156" y="288" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Widow: last line alone</text>
+  <text x="484" y="288" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Orphan: first line alone</text>
+  <rect x="24" y="316" width="592" height="144" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="348" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Widow/Orphan control</text>
+  <text x="42" y="376" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Paragraph box &gt; Line and Page Breaks.</text>
+  <text x="42" y="403" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">With the tick, Word keeps two or more lines together</text>
+  <text x="42" y="430" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">on each side of the page break.</text>
+</svg>

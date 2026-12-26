@@ -1,0 +1,2530 @@
+{
+ "lessons": [
+  {
+   "id": "exact-spacing",
+   "title": "Exact Spacing in the Paragraph Box",
+   "summary": "Set the space before, after and between lines with exact numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Open the Paragraph box",
+     "html": "<p>The menu for line spacing has only a few numbers. For all the others, open the <strong>Paragraph</strong> box.</p><!--term--><ol><li>Click in the second paragraph.</li><li>Click <strong>Paragraph box</strong>.</li><li>Type <strong>15</strong> at <strong>Before</strong>, <strong>9</strong> at <strong>After</strong> and <strong>1.3</strong> at <strong>Multiple, at</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Dialog launcher",
+       "say": "The small arrow in the corner of a group. It opens a box with more settings."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/paragraph-box.svg",
+      "alt": "The Paragraph box. Indentation has Left, Right and Special. Spacing has Before, After and Line spacing with the number at At. The small arrow in the corner of the Paragraph group opens it",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Clock Repair Day",
+       "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+       "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "after": "<p>You can type any number, also one that is not in a list.</p>",
+     "word": {
+      "path": "Home > Paragraph (small arrow)",
+      "mouse": "Right-click the paragraph, then click Paragraph",
+      "note": "Line spacing: choose <strong>Multiple</strong> and type the number at <strong>At</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Paragraph box",
+       "say": "Exact spacing, indents and alignment"
+      },
+      {
+       "code": "Multiple, at 1.3",
+       "say": "A line spacing of your own"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: set the line spacing to 1.25 lines. What do you choose in the Paragraph box?",
+     "options": [
+      "Multiple, at 1.25",
+      "Exactly, at 1.25",
+      "After, 1.25 pt",
+      "Double"
+     ],
+     "answer": 0,
+     "explain": "Exactly 1.25 pt would make the lines disappear, because it is much smaller than the letters."
+    },
+    {
+     "type": "learn",
+     "title": "Three paragraphs at once",
+     "html": "<p>Select more than one paragraph, and the box changes them all.</p><ol><li>Press <kbd>Ctrl</kbd> + <kbd>A</kbd> on the page, or click <strong>Select All</strong>.</li><li>Open the <strong>Paragraph box</strong>. Set <strong>Alignment</strong> to <strong>Justified</strong> and <strong>After</strong> to <strong>14</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Clock Repair Day",
+       "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+       "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "after": "<p>In an exam task, spacing usually belongs in a style. Use the Paragraph box when the task names one paragraph, such as the one after a table.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: points or centimeters?",
+      "note": "Spacing before and after is in <strong>points</strong> (pt). Indents and tab stops are in <strong>centimeters</strong> (cm). Look at the unit in the task."
+     },
+     "remember": [
+      "Open the Paragraph box for exact spacing.",
+      "Type the number from the task, even if it is not in the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Paragraph 1 has 6 pt after. Paragraph 2 has 10 pt before. How much space does Word put between them?",
+     "options": [
+      "16 pt",
+      "10 pt",
+      "6 pt",
+      "4 pt"
+     ],
+     "answer": 0,
+     "explain": "In a normal Word document, the two are added: 6 + 10 = 16."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The small arrow in a group is",
+      "the [[dialog launcher]].",
+      "Spacing before and after is in",
+      "[[points]]."
+     ],
+     "extra": [
+      "centimeters",
+      "ruler"
+     ],
+     "explain": "Indents and tab stops are in centimeters."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Exactly the wrong numbers",
+     "html": "<p>The task asked for this on <strong>all three</strong> paragraphs: <strong>0 pt before</strong>, <strong>6 pt after</strong>, line spacing <strong>1.25</strong>. Somebody mixed up the numbers.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock Repair Day",
+        "f": "ls:1.25 sb:6 sa:0"
+       },
+       {
+        "t": "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+        "f": "ls:1.5 sb:6 sa:0"
+       },
+       {
+        "t": "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it.",
+        "f": "ls:1.25 sa:6"
+       }
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "hint": "Click Select All, then open the Paragraph box and type the three numbers.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "All paragraphs have 0 pt before and 6 pt after",
+       "fail": "{got}. Select it and use the Paragraph box.",
+       "on": [
+        "Clock Repair Day",
+        "Bring one clock, and",
+        "Please wind your clo"
+       ],
+       "is": {
+        "before": 0,
+        "after": 6
+       }
+      },
+      {
+       "type": "para",
+       "label": "The line spacing is 1.25",
+       "fail": "{got}. Type 1.25 at Multiple.",
+       "on": [
+        "Clock Repair Day",
+        "Bring one clock, and",
+        "Please wind your clo"
+       ],
+       "is": {
+        "line": 1.25
+       }
+      }
+     ],
+     "solution": [
+      "Click Select All. Paragraph box: Before 0, After 6, Multiple at 1.25. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock Repair Day",
+        "f": "ls:1.25 sa:6"
+       },
+       {
+        "t": "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+        "f": "ls:1.25 sa:6"
+       },
+       {
+        "t": "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it.",
+        "f": "ls:1.25 sa:6"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three different paragraphs",
+     "html": "<ol><li>First line: <strong>centered</strong>, <strong>18 pt after</strong>.</li><li>Second paragraph: <strong>justified</strong>, line spacing <strong>1.4</strong>, <strong>10 pt after</strong>.</li><li>Third paragraph: <strong>justified</strong>, line spacing <strong>1.4</strong>, <strong>22 pt before</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Clock Repair Day",
+       "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+       "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "hint": "Click in each paragraph and open the box. Do one paragraph at a time.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "The first line is centered, with 18 pt after",
+       "fail": "{got}. Use the Paragraph box.",
+       "on": [
+        "Clock Repair Day"
+       ],
+       "is": {
+        "align": "center",
+        "after": 18
+       }
+      },
+      {
+       "type": "para",
+       "label": "The second paragraph is right",
+       "fail": "{got}. Use the Paragraph box.",
+       "on": [
+        "Bring one clock, and"
+       ],
+       "is": {
+        "align": "justify",
+        "line": 1.4,
+        "after": 10
+       }
+      },
+      {
+       "type": "para",
+       "label": "The third paragraph is right",
+       "fail": "{got}. Use the Paragraph box.",
+       "on": [
+        "Please wind your clo"
+       ],
+       "is": {
+        "align": "justify",
+        "line": 1.4,
+        "before": 22
+       }
+      }
+     ],
+     "solution": [
+      "First line. Paragraph box: Centered, After 18.",
+      "Second paragraph. Paragraph box: Justified, Multiple at 1.4, After 10.",
+      "Third paragraph. Paragraph box: Justified, Multiple at 1.4, Before 22."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock Repair Day",
+        "f": "al:center sa:18"
+       },
+       {
+        "t": "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+        "f": "al:justify ls:1.4 sa:10"
+       },
+       {
+        "t": "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it.",
+        "f": "al:justify ls:1.4 sb:22"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "indented-and-hanging-paragraphs",
+   "title": "Indented and Hanging Paragraphs",
+   "summary": "Move a paragraph in, or only its first line, or all the lines but the first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three kinds of indents",
+     "html": "<p>Compare the three pictures. Which lines move?</p><!--term--><ol><li>Click in the second paragraph and open the <strong>Paragraph box</strong>.</li><li>Type <strong>2</strong> at <strong>Left</strong> and <strong>2</strong> at <strong>Right</strong>. Click <strong>OK</strong>.</li><li>Now click in the third paragraph. Choose <strong>First line</strong> at <strong>Special</strong> and type <strong>1</strong> at <strong>By</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Special",
+       "say": "The list in the Paragraph box where you choose First line or Hanging."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/three-indents.svg",
+      "alt": "Three paragraphs beside the left margin. Left indent: all the lines move in. First line indent: only line 1 moves in. Hanging indent: line 1 stays at the margin, and the other lines move in",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Clock Repair Day",
+       "Bring one clock, and we will look at it for free. Our experts are here from ten to four, and the workshop cat is here all day.",
+       "Please wind your clock before you come. A clock that is not wound cannot tell us what is wrong with it."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "after": "<p>An indented paragraph is good for a quotation. A first line indent is common in novels.</p>",
+     "word": {
+      "path": "Home > Paragraph (small arrow)",
+      "mouse": "Right-click the paragraph, then click Paragraph",
+      "note": "Line spacing: choose <strong>Multiple</strong> and type the number at <strong>At</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Special: First line",
+       "say": "Only the first line moves in"
+      },
+      {
+       "code": "Left and Right",
+       "say": "The whole paragraph moves in"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In a hanging paragraph, which line starts furthest to the left?",
+     "options": [
+      "The first line",
+      "The last line",
+      "The second line",
+      "All the lines start together"
+     ],
+     "answer": 0,
+     "explain": "The other lines hang under the text of the first line."
+    },
+    {
+     "type": "learn",
+     "title": "A list of words",
+     "html": "<p>A hanging indent is perfect for a list of words with their meanings. The word stands out at the left.</p><!--term--><ol><li>Click <strong>Select All</strong> and open the <strong>Paragraph box</strong>.</li><li>Choose <strong>Hanging</strong> at <strong>Special</strong> and type <strong>3</strong> at <strong>By</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Hanging indent",
+       "say": "The first line starts at the left, and the other lines start further in."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "Pendulum\tA weight on a rod that swings from side to side. It keeps the clock at the same speed.",
+       "Escapement\tThe part that makes the sound tick, tock. It lets the wheels turn a little at a time.",
+       "Sundial\tA clock with no wheels at all. The shadow of a stick shows the time, but only when the sun shines."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "after": "<p>There is one <kbd>Tab</kbd> after each word. It jumps to the hanging indent by itself.</p>",
+     "word": {
+      "path": "Home > Paragraph (small arrow) > Special",
+      "win": "Ctrl + T (hanging indent)",
+      "note": "Type the distance at <strong>By</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Special: Hanging",
+       "say": "All lines but the first move in"
+      }
+     ],
+     "remember": [
+      "In a hanging paragraph, only the first line starts at the left.",
+      "Set the indent in the Paragraph box. Do not press Tab or the space bar on every line."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A paragraph has a hanging indent of 2 cm. You add ten more words at the end. Where do the new lines start?",
+     "options": [
+      "2 cm from the left",
+      "At the left margin",
+      "4 cm from the left",
+      "In the center"
+     ],
+     "answer": 0,
+     "explain": "All the lines after the first one start at the hanging indent."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "In a [[hanging]] paragraph, the",
+      "first line stays at the left.",
+      "You choose it in the list",
+      "[[Special]]."
+     ],
+     "extra": [
+      "justified",
+      "Spacing"
+     ],
+     "explain": "First line is the other choice in the same list."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: spaces and Enter on every line",
+     "html": "<p>Somebody pressed <kbd>Enter</kbd> in the middle of the sentence and typed spaces to make it look like a hanging paragraph.</p><ol><li>Make it one paragraph again: delete the extra <kbd>Enter</kbd> and the spaces.</li><li>Give it a <strong>hanging</strong> indent of <strong>3 cm</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Pendulum\tA weight on a rod that swings from side",
+       "                to side. It keeps the clock at the same speed."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ],
+      "marks": true
+     },
+     "hint": "Click at the start of the second line. Delete the spaces, then press Backspace and type one space.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "It is one paragraph again",
+       "fail": "Delete the Enter and the spaces between “side” and “to side”. Leave one space.",
+       "has": "swings from side to side"
+      },
+      {
+       "type": "paragraphs",
+       "label": "There is only one paragraph",
+       "fail": "Your page has {got} paragraphs.",
+       "is": 1
+      },
+      {
+       "type": "para",
+       "label": "It has a hanging indent of 3 cm",
+       "fail": "{got}. Paragraph box: Special, Hanging, By 3.",
+       "on": [
+        "Pendulum"
+       ],
+       "is": {
+        "hanging": 3,
+        "left": 0
+       }
+      }
+     ],
+     "solution": [
+      "Delete the spaces. Press Backspace at the start of the second line, and type one space.",
+      "Paragraph box: Special Hanging, By 3. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Pendulum\tA weight on a rod that swings from side to side. It keeps the clock at the same speed.",
+        "f": "hg:3"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a quotation and a word list",
+     "html": "<ol><li>The paragraph that starts with <strong>Time is</strong>: <strong>1.5 cm</strong> left indent and <strong>1.5 cm</strong> right indent.</li><li>The paragraph that starts with <strong>My grandfather</strong>: a <strong>first line</strong> indent of <strong>0.8 cm</strong>.</li><li>The two words with their meanings: a <strong>hanging</strong> indent of <strong>2.5 cm</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "My grandfather repaired clocks for fifty years. He worked at a small table by the window, because he needed the light more than the heat.",
+       "Time is patient with people who are patient with clocks, he said, and then he looked for his glasses.",
+       "Escapement\tThe part that makes the sound tick, tock. It lets the wheels turn a little at a time.",
+       "Sundial\tA clock with no wheels at all. The shadow of a stick shows the time, but only when the sun shines."
+      ],
+      "tools": [
+       "para",
+       "select"
+      ]
+     },
+     "hint": "Select the last two paragraphs together.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "The quotation is indented 1.5 cm on both sides",
+       "fail": "{got}. Paragraph box: Left and Right.",
+       "on": [
+        "Time is"
+       ],
+       "is": {
+        "left": 1.5,
+        "right": 1.5,
+        "first": 0,
+        "hanging": 0
+       }
+      },
+      {
+       "type": "para",
+       "label": "The first paragraph has a first line indent of 0.8 cm",
+       "fail": "{got}. Paragraph box: Special, First line.",
+       "on": [
+        "My grandfather"
+       ],
+       "is": {
+        "first": 0.8,
+        "left": 0
+       }
+      },
+      {
+       "type": "para",
+       "label": "Both words have a hanging indent of 2.5 cm",
+       "fail": "{got}. Paragraph box: Special, Hanging.",
+       "on": [
+        "Escapement",
+        "Sundial"
+       ],
+       "is": {
+        "hanging": 2.5,
+        "left": 0
+       }
+      }
+     ],
+     "solution": [
+      "Click in the quotation. Paragraph box: Left 1.5, Right 1.5.",
+      "Click in the first paragraph. Special: First line, By 0.8.",
+      "Select the last two paragraphs. Special: Hanging, By 2.5."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "My grandfather repaired clocks for fifty years. He worked at a small table by the window, because he needed the light more than the heat.",
+        "f": "fi:0.8"
+       },
+       {
+        "t": "Time is patient with people who are patient with clocks, he said, and then he looked for his glasses.",
+        "f": "il:1.5 ir:1.5"
+       },
+       {
+        "t": "Escapement\tThe part that makes the sound tick, tock. It lets the wheels turn a little at a time.",
+        "f": "hg:2.5"
+       },
+       {
+        "t": "Sundial\tA clock with no wheels at all. The shadow of a stick shows the time, but only when the sun shines.",
+        "f": "hg:2.5"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "left-center-and-right-tab-stops",
+   "title": "Left, Center and Right Tab Stops",
+   "summary": "Line up text in columns with exact tab stops.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The Tabs box",
+     "html": "<p>In Word Basic you used one tab stop. Now you use several, each with its own alignment.</p><!--term--><!--term--><ol><li>Click <strong>Select All</strong>, then <strong>Tabs</strong>.</li><li>Type <strong>7</strong>, choose <strong>Center</strong> and click <strong>Set</strong>.</li><li>Type <strong>12</strong>, choose <strong>Right</strong> and click <strong>Set</strong>. Then click <strong>Close</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Tabs box",
+       "say": "The box where you type the exact position and alignment of a tab stop."
+      },
+      {
+       "word": "Tab stop alignment",
+       "say": "How the text lines up at a tab stop: left, center, right or decimal."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/four-tab-stops.svg",
+      "alt": "Four columns of text, each with another kind of tab stop. Left: the text starts at the stop. Center: the middle of the text is at the stop. Right: the text ends at the stop. Decimal: the decimal points of the numbers are at the stop",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Tour\tGuide\tPlaces",
+       "Long hall\tImani\t24",
+       "Tower\tTheo\t8",
+       "Night of the bells\tLucas\t120"
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ]
+     },
+     "after": "<p>The names are centered at 7 cm. The numbers end at 12 cm, so the last digits are under each other.</p>",
+     "word": {
+      "path": "Home > Paragraph (small arrow) > Tabs",
+      "note": "Type the position, choose the alignment and click <strong>Set</strong> for each stop. Click <strong>OK</strong> at the end. You can also double-click a tab stop on the ruler."
+     },
+     "cheat": [
+      {
+       "code": "Tabs box",
+       "say": "Exact position and alignment of tab stops"
+      },
+      {
+       "code": "Right tab stop",
+       "say": "The text ends at the stop"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a column of whole numbers with the last digits under each other. Which tab stop do you use?",
+     "options": [
+      "Right",
+      "Left",
+      "Center",
+      "No tab stop"
+     ],
+     "answer": 0,
+     "explain": "At a right tab stop, the text ends at the stop."
+    },
+    {
+     "type": "learn",
+     "title": "One Tab is enough",
+     "html": "<p>Some people press <kbd>Tab</kbd> two or three times, until it looks right. With a tab stop, one is enough.</p><ol><li>Click <strong>¶</strong>. Every arrow is a Tab.</li><li>Take away the extra tabs in the second line: click before the name and press <kbd>Backspace</kbd>.</li><li>Select both lines and set a <strong>left</strong> tab stop at <strong>6</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Long hall\tImani",
+       "Tower\t\t\tTheo"
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ],
+      "marks": true
+     },
+     "after": "<p>If a name gets longer, the columns still line up.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: tabs or a table?",
+      "note": "Use tab stops when the task says tab stops or tabbed text. For a grid with lines around it, use a table."
+     },
+     "remember": [
+      "Select all the lines first, then set the tab stops.",
+      "Press Tab once between two columns, not again and again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A line has a center tab stop at 8 cm. After the Tab you type a long name. How does it move while you type?",
+     "options": [
+      "To both sides of 8 cm",
+      "Only to the right",
+      "Only to the left",
+      "Down to the next line"
+     ],
+     "answer": 0,
+     "explain": "The middle of the text stays at the tab stop."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "At a [[right]] tab stop, the",
+      "text ends at the stop.",
+      "Press Tab only [[once]] between",
+      "two columns."
+     ],
+     "extra": [
+      "left",
+      "twice"
+     ],
+     "explain": "Set the tab stops after you select all the lines."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only the first line",
+     "html": "<p>The tab stops were set in the first line only, and one of them has the wrong alignment.</p><p>Set these tab stops for <strong>all four lines</strong>: <strong>center at 7 cm</strong> and <strong>right at 13 cm</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tour\tGuide\tPlaces",
+        "f": "tb:l7|r13"
+       },
+       "Long hall\tImani\t24",
+       "Tower\tTheo\t8",
+       "Night of the bells\tLucas\t120"
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ]
+     },
+     "hint": "Click Select All and open Tabs. Set 7 again with Center: it takes the place of the old one.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "All four lines have a center tab stop at 7 cm and a right one at 13 cm",
+       "fail": "{got}. Select all the lines and use Tabs.",
+       "on": [
+        "Tour",
+        "Long hall",
+        "Tower",
+        "Night of the bells"
+       ],
+       "is": {
+        "tabs": [
+         [
+          "c",
+          7
+         ],
+         [
+          "r",
+          13
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Click Select All. Tabs: 7, Center, Set. Then 13, Right, Set."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Tour\tGuide\tPlaces",
+        "f": "tb:c7|r13"
+       },
+       {
+        "t": "Long hall\tImani\t24",
+        "f": "tb:c7|r13"
+       },
+       {
+        "t": "Tower\tTheo\t8",
+        "f": "tb:c7|r13"
+       },
+       {
+        "t": "Night of the bells\tLucas\t120",
+        "f": "tb:c7|r13"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a program for the evening",
+     "html": "<p>Line up this program.</p><ol><li>Put one <kbd>Tab</kbd> between the time, the event and the room, in place of the comma and the space.</li><li>Set these tab stops for all three lines: <strong>left at 3 cm</strong> and <strong>right at 15 cm</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "19:00, Doors open, Hall",
+       "19:30, First bells, Tower",
+       "20:15, Hot chocolate, Ticket office"
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ],
+      "marks": true
+     },
+     "hint": "Select a comma and the space after it, then press Tab. There are six places.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "There are no commas left",
+       "fail": "Put a Tab in place of each comma.",
+       "lacks": ","
+      },
+      {
+       "type": "paragraph",
+       "label": "There are two tabs in each line",
+       "fail": "{got}.",
+       "is": {
+        "tabs": 2
+       }
+      },
+      {
+       "type": "para",
+       "label": "The tab stops are left at 3 cm and right at 15 cm",
+       "fail": "{got}. Select all the lines and use Tabs.",
+       "on": [
+        "19:00",
+        "19:30",
+        "20:15"
+       ],
+       "is": {
+        "tabs": [
+         [
+          "l",
+          3
+         ],
+         [
+          "r",
+          15
+         ]
+        ]
+       }
+      },
+      {
+       "type": "no_extra_spaces",
+       "label": "There are no spaces beside the tabs",
+       "fail": "There are {got} extra spaces."
+      }
+     ],
+     "solution": [
+      "Select each comma with the space after it and press Tab.",
+      "Select All. Tabs: 3, Left, Set. Then 15, Right, Set."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "19:00\tDoors open\tHall",
+        "f": "tb:l3|r15"
+       },
+       {
+        "t": "19:30\tFirst bells\tTower",
+        "f": "tb:l3|r15"
+       },
+       {
+        "t": "20:15\tHot chocolate\tTicket office",
+        "f": "tb:l3|r15"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "decimal-tab-stops",
+   "title": "Decimal Tab Stops",
+   "summary": "Line up prices and other numbers at the decimal point.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The points under each other",
+     "html": "<p>Look at these prices. It is hard to see which one is the biggest.</p><!--term--><ol><li>Click <strong>Select All</strong>, then <strong>Tabs</strong>.</li><li>Type <strong>9</strong>, choose <strong>Decimal</strong> and click <strong>Set</strong>. Click <strong>Close</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Decimal tab stop",
+       "say": "Lines up numbers at their decimal point."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/four-tab-stops.svg",
+      "alt": "Four columns of text, each with another kind of tab stop. Left: the text starts at the stop. Center: the middle of the text is at the stop. Right: the text ends at the stop. Decimal: the decimal points of the numbers are at the stop",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Map of the museum\t2.50",
+       "Brass pocket clock\t114.75",
+       "Pencil\t0.8",
+       "Clock oil\t12.05"
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ]
+     },
+     "after": "<p>Now all the points are at 9 cm. The long number sticks out to the left, so you see at once that it is the biggest.</p>",
+     "word": {
+      "path": "Home > Paragraph (small arrow) > Tabs",
+      "note": "Type the position, choose the alignment and click <strong>Set</strong> for each stop. Click <strong>OK</strong> at the end. You can also double-click a tab stop on the ruler."
+     },
+     "cheat": [
+      {
+       "code": "Decimal tab stop",
+       "say": "The points are under each other"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The numbers are 3.5, 12.25 and 100.75. Which tab stop lines them up best?",
+     "options": [
+      "Decimal",
+      "Left",
+      "Center",
+      "Right"
+     ],
+     "answer": 0,
+     "explain": "A right tab stop would put 3.5 one digit too far to the right."
+    },
+    {
+     "type": "learn",
+     "title": "Numbers with no point",
+     "html": "<p>What happens to a whole number at a decimal tab stop?</p><ol><li>Click at the end of the last line and press <kbd>Enter</kbd>.</li><li>Type <strong>Postcard</strong>, press <kbd>Tab</kbd> and type <strong>3</strong>.</li><li>Now type <strong>.25</strong> after the 3.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Map of the museum\t2.50",
+        "f": "tb:d9"
+       },
+       {
+        "t": "Brass pocket clock\t114.75",
+        "f": "tb:d9"
+       },
+       {
+        "t": "Pencil\t0.8",
+        "f": "tb:d9"
+       },
+       {
+        "t": "Clock oil\t12.05",
+        "f": "tb:d9"
+       }
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ]
+     },
+     "after": "<p>The 3 ends at the stop, because its decimal point would come after it.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: say what you see",
+      "note": "If a task says line up the numbers at the decimal point, it means a decimal tab stop. Moving the numbers with spaces earns nothing."
+     },
+     "remember": [
+      "Use a decimal tab stop for prices.",
+      "Set it a little further right than you think, so that long numbers fit."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A decimal tab stop is at 10 cm. You type 45.99. Where is the 4?",
+     "options": [
+      "To the left of 10 cm",
+      "To the right of 10 cm",
+      "Exactly at 10 cm",
+      "At the left margin"
+     ],
+     "answer": 0,
+     "explain": "The point is at 10 cm, so the digits before it are to its left."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[decimal]] tab stop lines up",
+      "the points.",
+      "A whole number [[ends]] at the",
+      "stop."
+     ],
+     "extra": [
+      "center",
+      "starts"
+     ],
+     "explain": "It works for prices, times and weights."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong kind of stop",
+     "html": "<p>These prices are at a <strong>right</strong> tab stop, and the points are not under each other.</p><p>Change it: a <strong>decimal</strong> tab stop at <strong>8 cm</strong>, and no other tab stop.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Map of the museum\t2.50",
+        "f": "tb:r8|l11"
+       },
+       {
+        "t": "Brass pocket clock\t114.75",
+        "f": "tb:r8|l11"
+       },
+       {
+        "t": "Pencil\t0.8",
+        "f": "tb:r8|l11"
+       },
+       {
+        "t": "Clock oil\t12.05",
+        "f": "tb:r8|l11"
+       }
+      ],
+      "tools": [
+       "tabs",
+       "select"
+      ]
+     },
+     "hint": "Select All, then Tabs. Click Clear All first.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "Every line has only a decimal tab stop at 8 cm",
+       "fail": "{got}. Select all the lines. Use Clear All, then Set.",
+       "on": [
+        "Map of the museum",
+        "Brass pocket clock",
+        "Pencil",
+        "Clock oil"
+       ],
+       "is": {
+        "tabs": [
+         [
+          "d",
+          8
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Select All. Tabs: Clear All. Then 8, Decimal, Set."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Map of the museum\t2.50",
+        "f": "tb:d8"
+       },
+       {
+        "t": "Brass pocket clock\t114.75",
+        "f": "tb:d8"
+       },
+       {
+        "t": "Pencil\t0.8",
+        "f": "tb:d8"
+       },
+       {
+        "t": "Clock oil\t12.05",
+        "f": "tb:d8"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a price list with three columns",
+     "html": "<p>Set the tab stops for <strong>all four</strong> lines: the color <strong>centered at 6.5 cm</strong>, and the price at a <strong>decimal</strong> tab stop at <strong>12 cm</strong>. Then make the space after each line <strong>3 pt</strong>.</p>",
+     "doc": {
+      "paras": [
+       "Boat\tColor\tPrice",
+       "Small paper boat\tred\t0.75",
+       "Big paper boat\tblue\t1.2",
+       "Captain's hat\twhite and gold\t10.05"
+      ],
+      "tools": [
+       "tabs",
+       "para",
+       "select"
+      ]
+     },
+     "hint": "Select All. Use Tabs twice, then the Paragraph box.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "The tab stops are center at 6.5 cm and decimal at 12 cm",
+       "fail": "{got}. Select all the lines and use Tabs.",
+       "on": [
+        "Boat",
+        "Small",
+        "Big",
+        "Captain"
+       ],
+       "is": {
+        "tabs": [
+         [
+          "c",
+          6.5
+         ],
+         [
+          "d",
+          12
+         ]
+        ]
+       }
+      },
+      {
+       "type": "para",
+       "label": "There are 3 pt after each line",
+       "fail": "{got}. Use the Paragraph box.",
+       "on": [
+        "Boat",
+        "Small",
+        "Big",
+        "Captain"
+       ],
+       "is": {
+        "after": 3
+       }
+      }
+     ],
+     "solution": [
+      "Select All. Tabs: 6.5, Center, Set. Then 12, Decimal, Set.",
+      "Paragraph box: After 3."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat\tColor\tPrice",
+        "f": "tb:c6.5|d12 sa:3"
+       },
+       {
+        "t": "Small paper boat\tred\t0.75",
+        "f": "tb:c6.5|d12 sa:3"
+       },
+       {
+        "t": "Big paper boat\tblue\t1.2",
+        "f": "tb:c6.5|d12 sa:3"
+       },
+       {
+        "t": "Captain's hat\twhite and gold\t10.05",
+        "f": "tb:c6.5|d12 sa:3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bullets-with-exact-indents",
+   "title": "Bullets: Shape and Exact Indent",
+   "summary": "Choose the shape of the bullet and type its exact place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose the shape",
+     "html": "<p>A click on <strong>Bullets</strong> makes a round bullet. Tasks often ask for another shape.</p><!--term--><ol><li>Select the five short lines.</li><li>Click <strong>Bullets</strong> and choose the <strong>square</strong> one.</li><li>Try the <strong>arrow</strong> and the <strong>tick</strong> too.</li></ol>",
+     "terms": [
+      {
+       "word": "Bullet library",
+       "say": "The list of bullet shapes that you can choose from."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "For sale at the museum:",
+       "Toy boats",
+       "Paper hats",
+       "Lamp oil",
+       "Old bells",
+       "Brass keys"
+      ],
+      "tools": [
+       "bullets",
+       "select"
+      ]
+     },
+     "after": "<p>The whole list has the same shape. A list with two shapes looks like a mistake.</p>",
+     "word": {
+      "path": "Home > Bullets (arrow)",
+      "mouse": "Right-click the list, then click Adjust List Indents",
+      "note": "If the shape is not in the library, click <strong>Define New Bullet</strong> &gt; <strong>Symbol</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Bullets (arrow)",
+       "say": "Shows the bullet shapes"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: use square bullets. Your list has round ones. What do you do?",
+     "options": [
+      "Select the list and choose the square in the library",
+      "Type a square in front of each line",
+      "Make the round bullets bold",
+      "Put the list in a table"
+     ],
+     "answer": 0,
+     "explain": "Select all the items first, so that they all change."
+    },
+    {
+     "type": "learn",
+     "title": "The exact place",
+     "html": "<p>An exam task may say: <em>the bullet is 1.5 cm from the left margin</em>.</p><!--term--><ol><li>Click in the list and select all five items.</li><li>Click <strong>Adjust List Indents</strong>.</li><li>Type <strong>1.5</strong> at <strong>Bullet position</strong> and <strong>2.5</strong> at <strong>Text indent</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Adjust List Indents",
+       "say": "The box for the exact place of the bullets and the text of a list."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/bullet-position.svg",
+      "alt": "A bullet list beside a ruler. The bullet is 1.5 centimeters from the left margin, and the text starts at 2.5 centimeters. The box Adjust List Indents has Bullet position 1.5 cm and Text indent 2.5 cm",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "For sale at the museum:",
+       {
+        "t": "Toy boats",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Paper hats",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Lamp oil",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Old bells",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Brass keys",
+        "f": "li:bullet"
+       }
+      ],
+      "tools": [
+       "bullets",
+       "select"
+      ]
+     },
+     "after": "<p>In real Word, this box changes the whole list, even if you click in only one item.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: read the whole list step",
+      "note": "One step can ask for three things: the shape of the bullet, its place, and the space after the list. Tick each one."
+     },
+     "cheat": [
+      {
+       "code": "Adjust List Indents",
+       "say": "Exact place of the bullet and the text"
+      }
+     ],
+     "remember": [
+      "Choose the shape in the Bullets list, and the exact place in Adjust List Indents.",
+      "Every item of the list must have the same shape and the same indent."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The bullet position is 1 cm and the text indent is 1.6 cm. An item is two lines long. Where does its second line start?",
+     "options": [
+      "At 1.6 cm",
+      "At 1 cm",
+      "At the margin",
+      "At 2.6 cm"
+     ],
+     "answer": 0,
+     "explain": "All the text of the item lines up at the text indent."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The shapes are in the",
+      "[[bullet library]].",
+      "For the exact place, use",
+      "Adjust List [[Indents]]."
+     ],
+     "extra": [
+      "Breaks",
+      "Sort"
+     ],
+     "explain": "Do not move a bullet with spaces."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a mixed list",
+     "html": "<p>This list should have <strong>square</strong> bullets, and all the bullets should be at <strong>1 cm</strong> with the text at <strong>1.75 cm</strong>. Look at the five items.</p>",
+     "doc": {
+      "paras": [
+       "For sale at the museum:",
+       {
+        "t": "Toy boats",
+        "f": "li:bullet bu:square bp:1 tp:1.75"
+       },
+       {
+        "t": "Paper hats",
+        "f": "li:bullet bp:1 tp:1.75"
+       },
+       {
+        "t": "Lamp oil",
+        "f": "li:bullet bu:square bp:2 tp:2.75"
+       },
+       "- Old bells",
+       {
+        "t": "Brass keys",
+        "f": "li:bullet bu:square bp:1 tp:1.75"
+       }
+      ],
+      "tools": [
+       "bullets",
+       "select"
+      ]
+     },
+     "hint": "One item has a typed hyphen. Delete it with its space. Then select all five items.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "There is no typed hyphen",
+       "fail": "Delete the hyphen and the space in front of Old bells.",
+       "lacks": "- Old"
+      },
+      {
+       "type": "para",
+       "label": "All five items have a square bullet",
+       "fail": "{got}. Select the list and choose the square.",
+       "on": [
+        "Toy boats",
+        "Paper hats",
+        "Lamp oil",
+        "Old bells",
+        "Brass keys"
+       ],
+       "is": {
+        "bullet": "square"
+       }
+      },
+      {
+       "type": "para",
+       "label": "The bullets are at 1 cm and the text at 1.75 cm",
+       "fail": "{got}. Select the list and use Adjust List Indents.",
+       "on": [
+        "Toy boats",
+        "Paper hats",
+        "Lamp oil",
+        "Old bells",
+        "Brass keys"
+       ],
+       "is": {
+        "bullet_at": 1,
+        "text_at": 1.75
+       }
+      },
+      {
+       "type": "para",
+       "label": "The first line is not in the list",
+       "fail": "{got}. Click in it and choose None.",
+       "on": [
+        "For sale"
+       ],
+       "is": {
+        "bullet": ""
+       }
+      }
+     ],
+     "solution": [
+      "Delete the hyphen and the space in front of Old bells.",
+      "Select the five items. Bullets: square. Adjust List Indents: 1 and 1.75."
+     ],
+     "finish": {
+      "paras": [
+       "For sale at the museum:",
+       {
+        "t": "Toy boats",
+        "f": "li:bullet bu:square bp:1 tp:1.75"
+       },
+       {
+        "t": "Paper hats",
+        "f": "li:bullet bp:1 tp:1.75 bu:square"
+       },
+       {
+        "t": "Lamp oil",
+        "f": "li:bullet bu:square bp:1 tp:1.75"
+       },
+       {
+        "t": "Old bells",
+        "f": "li:bullet bu:square bp:1 tp:1.75"
+       },
+       {
+        "t": "Brass keys",
+        "f": "li:bullet bu:square bp:1 tp:1.75"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an exam-style list step",
+     "html": "<p>Format the five things as a bulleted list:</p><ul><li><strong>arrow</strong> bullets</li><li>the bullet at <strong>1.5 cm</strong> and the text at <strong>2.2 cm</strong></li><li><strong>0 pt</strong> after each item, but <strong>12 pt</strong> after the <strong>last</strong> item</li></ul>",
+     "doc": {
+      "paras": [
+       "You can buy these things:",
+       "Toy boats",
+       "Paper hats",
+       "Lamp oil",
+       "Old bells",
+       "Brass keys",
+       "We close the shop at four."
+      ],
+      "tools": [
+       "bullets",
+       "para",
+       "select"
+      ]
+     },
+     "hint": "Select the five items for the first three settings. Then click in Brass keys and set 12 pt after.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "All five items have an arrow bullet",
+       "fail": "{got}. Select the list and choose the arrow.",
+       "on": [
+        "Toy boats",
+        "Paper hats",
+        "Lamp oil",
+        "Old bells",
+        "Brass keys"
+       ],
+       "is": {
+        "bullet": "arrow"
+       }
+      },
+      {
+       "type": "para",
+       "label": "The bullets are at 1.5 cm and the text at 2.2 cm",
+       "fail": "{got}. Use Adjust List Indents.",
+       "on": [
+        "Toy boats",
+        "Paper hats",
+        "Lamp oil",
+        "Old bells",
+        "Brass keys"
+       ],
+       "is": {
+        "bullet_at": 1.5,
+        "text_at": 2.2
+       }
+      },
+      {
+       "type": "para",
+       "label": "The first four items have 0 pt after",
+       "fail": "{got}. Use the Paragraph box.",
+       "on": [
+        "Toy boats",
+        "Paper hats",
+        "Lamp oil",
+        "Old bells"
+       ],
+       "is": {
+        "after": 0
+       }
+      },
+      {
+       "type": "para",
+       "label": "The last item has 12 pt after",
+       "fail": "{got}. Click in it and use the Paragraph box.",
+       "on": [
+        "Brass keys"
+       ],
+       "is": {
+        "after": 12
+       }
+      },
+      {
+       "type": "para",
+       "label": "The other lines are not in the list",
+       "fail": "{got}. Choose None.",
+       "on": [
+        "You can",
+        "We close"
+       ],
+       "is": {
+        "bullet": ""
+       }
+      }
+     ],
+     "solution": [
+      "Select the five items. Bullets: arrow. Adjust List Indents: 1.5 and 2.2. Paragraph box: After 0.",
+      "Click in Brass keys. Paragraph box: After 12."
+     ],
+     "finish": {
+      "paras": [
+       "You can buy these things:",
+       {
+        "t": "Toy boats",
+        "f": "li:bullet bu:arrow bp:1.5 tp:2.2 sa:0"
+       },
+       {
+        "t": "Paper hats",
+        "f": "li:bullet bu:arrow bp:1.5 tp:2.2 sa:0"
+       },
+       {
+        "t": "Lamp oil",
+        "f": "li:bullet bu:arrow bp:1.5 tp:2.2 sa:0"
+       },
+       {
+        "t": "Old bells",
+        "f": "li:bullet bu:arrow bp:1.5 tp:2.2 sa:0"
+       },
+       {
+        "t": "Brass keys",
+        "f": "li:bullet bu:arrow bp:1.5 tp:2.2 sa:12"
+       },
+       "We close the shop at four."
+      ]
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: space after a list",
+      "note": "A task can ask for no space between the items, but a space after the last item. Set the space after the list on the last item only."
+     }
+    }
+   ]
+  },
+  {
+   "id": "numbered-lists-abc-and-roman",
+   "title": "Numbered Lists: a, b, c and i, ii, iii",
+   "summary": "Choose how a list counts, and make a sub-list with its own numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Not only 1, 2, 3",
+     "html": "<p>A list can count with letters or with Roman numbers.</p><!--term--><ol><li>Select the four lines.</li><li>Click <strong>Numbering</strong> and choose <strong>a, b, c</strong>.</li><li>Now choose <strong>i, ii, iii</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Number format",
+       "say": "How a list counts, such as 1, 2, 3 or a, b, c."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/number-formats.svg",
+      "alt": "Three lists that count in different ways: 1, 2, 3, then a, b, c, then i, ii, iii. Below, a numbered list with a sub-list that counts a, b under each number",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Fold the paper in half",
+       "Fold the corners to the middle",
+       "Fold the edges up",
+       "Pull the sides apart"
+      ],
+      "tools": [
+       "bullets",
+       "select"
+      ]
+     },
+     "after": "<p>Roman numbers: i is 1, v is 5 and x is 10. So iv is 4 and ix is 9.</p>",
+     "word": {
+      "path": "Home > Numbering (arrow)",
+      "note": "To go on counting after a paragraph without a number, right-click the number and click <strong>Continue Numbering</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Numbering (arrow)",
+       "say": "1, 2, 3 or a, b, c or i, ii, iii"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When is a numbered list better than a bulleted list?",
+     "options": [
+      "When the order matters",
+      "When the items are short",
+      "When there are only two items",
+      "When the text is bold"
+     ],
+     "answer": 0,
+     "explain": "The steps for folding a boat must be in the right order."
+    },
+    {
+     "type": "learn",
+     "title": "A list in a list",
+     "html": "<p>Rules often have parts: 1, then a and b under it.</p><ol><li>Click in <strong>Check that your boat floats</strong> and click <strong>Increase Indent</strong>.</li><li>Do the same for the next line, and for the last two lines.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Before the race",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "Check that your boat floats",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "Write your name on it",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "On the day",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "Be at the lake at nine",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "Bring dry socks",
+        "f": "li:number nu:123"
+       }
+      ],
+      "tools": [
+       "bullets",
+       "indent",
+       "select"
+      ]
+     },
+     "after": "<p>The sub-list counts a, b, and starts again at a under the next number.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: match the sample",
+      "note": "If the question paper shows a list, look closely: is it 1. or 1) or (1)? Is the sub-list a, b or i, ii?"
+     },
+     "cheat": [
+      {
+       "code": "Increase Indent",
+       "say": "Makes a sub-list"
+      }
+     ],
+     "remember": [
+      "Use the arrow beside Numbering to choose how the list counts.",
+      "Use Increase Indent to make a sub-list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list counts a, b, c, d. You delete the second item. How do the others count?",
+     "options": [
+      "a, b, c",
+      "a, c, d",
+      "b, c, d",
+      "1, 2, 3"
+     ],
+     "answer": 0,
+     "explain": "Word counts again after every change."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The Roman number for 4 is",
+      "[[iv]].",
+      "To make a sub-list, click",
+      "[[Increase Indent]]."
+     ],
+     "extra": [
+      "vi",
+      "Sort"
+     ],
+     "explain": "The number vi is 6."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: typed letters",
+     "html": "<p>Somebody typed the letters by hand. Then a step was missing, and now the letters are wrong.</p><ol><li>Delete the typed letters.</li><li>Make a real list that counts <strong>a, b, c</strong> with a full stop.</li></ol>",
+     "doc": {
+      "paras": [
+       "a. Fold the paper in half",
+       "b. Fold the corners to the middle",
+       "b. Fold the edges up",
+       "d. Pull the sides apart"
+      ],
+      "tools": [
+       "bullets",
+       "select"
+      ]
+     },
+     "hint": "Delete the letter, the full stop and the space in each line. Then select the four lines.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The typed letters are gone",
+       "fail": "Delete the letters that somebody typed.",
+       "lacks": "b. Fold"
+      },
+      {
+       "type": "para",
+       "label": "The four steps count a, b, c, d",
+       "fail": "{got}. Select the lines. Use Numbering, a, b, c.",
+       "on": [
+        "Fold the paper in half",
+        "Fold the corners to the middle",
+        "Fold the edges up",
+        "Pull the sides apart"
+       ],
+       "is": {
+        "number": "abc"
+       }
+      }
+     ],
+     "solution": [
+      "Delete the typed letter, full stop and space in each line.",
+      "Select the four lines. Numbering: a, b, c."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Fold the paper in half",
+        "f": "li:number nu:abc"
+       },
+       {
+        "t": "Fold the corners to the middle",
+        "f": "li:number nu:abc"
+       },
+       {
+        "t": "Fold the edges up",
+        "f": "li:number nu:abc"
+       },
+       {
+        "t": "Pull the sides apart",
+        "f": "li:number nu:abc"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rules for the race",
+     "html": "<ol><li>Make a numbered list of all six lines that counts <strong>I, II, III</strong> in capital Roman numbers.</li><li>Put the two lines under <strong>Before the race</strong> and the two lines under <strong>On the day</strong> in a <strong>sub-list</strong>.</li><li>The sub-list counts <strong>i, ii, iii</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Before the race",
+       "Check that your boat floats",
+       "Write your name on it",
+       "On the day",
+       "Be at the lake at nine",
+       "Bring dry socks"
+      ],
+      "tools": [
+       "bullets",
+       "indent",
+       "select"
+      ]
+     },
+     "hint": "First number all the lines. Then use Increase Indent for the four lines of the sub-lists. Select each pair and choose i, ii, iii.",
+     "checks": [
+      {
+       "type": "para",
+       "label": "The two main lines count I, II",
+       "fail": "{got}. Use Numbering, I, II, III.",
+       "on": [
+        "Before the race",
+        "On the day"
+       ],
+       "is": {
+        "number": "III",
+        "level": 1
+       }
+      },
+      {
+       "type": "para",
+       "label": "The other lines are in a sub-list",
+       "fail": "{got}. Use Increase Indent.",
+       "on": [
+        "Check that your boat floats",
+        "Write your name on it",
+        "Be at the lake at nine",
+        "Bring dry socks"
+       ],
+       "is": {
+        "level": 2
+       }
+      },
+      {
+       "type": "para",
+       "label": "The sub-list counts i, ii",
+       "fail": "{got}. Select the pair. Use Numbering, i, ii, iii.",
+       "on": [
+        "Check that your boat floats",
+        "Write your name on it",
+        "Be at the lake at nine",
+        "Bring dry socks"
+       ],
+       "is": {
+        "number": "iii"
+       }
+      }
+     ],
+     "solution": [
+      "Select All. Numbering: I, II, III.",
+      "Select each pair. Increase Indent. Then Numbering: i, ii, iii."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Before the race",
+        "f": "li:number nu:III"
+       },
+       {
+        "t": "Check that your boat floats",
+        "f": "li:number nu:iii lv:1"
+       },
+       {
+        "t": "Write your name on it",
+        "f": "li:number nu:iii lv:1"
+       },
+       {
+        "t": "On the day",
+        "f": "li:number nu:III"
+       },
+       {
+        "t": "Be at the lake at nine",
+        "f": "li:number nu:iii lv:1"
+       },
+       {
+        "t": "Bring dry socks",
+        "f": "li:number nu:iii lv:1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sort-a-list-and-add-a-drop-cap",
+   "title": "Sort a List and Add a Drop Cap",
+   "summary": "Put lines in order, and start a story with a big letter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A to Z in one click",
+     "html": "<p>Never sort a list by hand. It is slow, and it is easy to lose a line.</p><!--term--><!--term--><!--term--><ol><li>Select the six cities, but not the first line.</li><li>Click <strong>Sort</strong>. Leave <strong>Text</strong> and <strong>Ascending</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Sort",
+       "say": "Puts lines or rows in order, such as A to Z."
+      },
+      {
+       "word": "Ascending",
+       "say": "From A to Z, or from the smallest number to the biggest."
+      },
+      {
+       "word": "Descending",
+       "say": "From Z to A, or from the biggest number to the smallest."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/sort-and-drop-cap.svg",
+      "alt": "Left, a list in any order, tree, boat, lamp, bell, and the same list sorted in ascending order: bell, boat, lamp, tree. Right, a paragraph that starts with a drop cap, a letter T that is three lines high",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Our visitors came from:",
+       {
+        "t": "Oslo",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Lima",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Cairo",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Tokyo",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Accra",
+        "f": "li:bullet"
+       },
+       {
+        "t": "Dublin",
+        "f": "li:bullet"
+       }
+      ],
+      "tools": [
+       "sort",
+       "bullets",
+       "select"
+      ]
+     },
+     "after": "<p>Accra is first and Tokyo is last. The bullets stayed in place.</p>",
+     "word": {
+      "path": "Home > Sort",
+      "note": "The button has the letters <strong>A</strong> and <strong>Z</strong> and an arrow. For numbers, set <strong>Type</strong> to <strong>Number</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Sort",
+       "say": "Puts lines in order"
+      },
+      {
+       "code": "Ascending",
+       "say": "A to Z, small to big"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort 9, 100 and 25 as Text, not as Number. Which one comes first?",
+     "options": [
+      "100",
+      "9",
+      "25",
+      "They stay in the same order"
+     ],
+     "answer": 0,
+     "explain": "Text is sorted letter by letter, and 1 comes before 2 and 9. For numbers, choose the type Number."
+    },
+    {
+     "type": "learn",
+     "title": "A big first letter",
+     "html": "<p>Magazines and old books often start a story with a very big letter.</p><!--term--><ol><li>Click in the story.</li><li>Click <strong>Drop Cap</strong> &gt; <strong>Dropped, 3 lines</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Drop cap",
+       "say": "A big first letter that goes down two or more lines."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "The Thirteenth Bell",
+       "On a cold night in March, the tower clock struck thirteen. The baker heard it first, because he was awake already. He put down his bread, opened the window and counted again. Then he put on his coat and went to look for the clock keeper."
+      ],
+      "tools": [
+       "dropcap",
+       "select"
+      ]
+     },
+     "after": "<p>Use a drop cap once, at the start. One on every paragraph is hard to read.</p>",
+     "word": {
+      "path": "Insert > Drop Cap",
+      "note": "<strong>Drop Cap Options</strong> lets you type the number of lines."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Drop Cap",
+       "say": "A big first letter"
+      }
+     ],
+     "remember": [
+      "Select only the list before you sort it.",
+      "Look at the first and the last line to check the order."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You sort the years 1998, 2004, 1987 and 2020 in descending order. Which year comes first?",
+     "options": [
+      "2020",
+      "1987",
+      "1998",
+      "2004"
+     ],
+     "answer": 0,
+     "explain": "Descending goes from the biggest to the smallest."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A to Z is [[ascending]] order.",
+      "A big first letter is called a",
+      "[[drop cap]]."
+     ],
+     "extra": [
+      "descending",
+      "header"
+     ],
+     "explain": "Z to A is descending order."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the title was sorted too",
+     "html": "<p>Somebody selected everything and clicked Sort. Now the title is in the middle of the list.</p><p>Put <strong>Our visitors came from:</strong> back at the top. The cities stay in <strong>ascending</strong> order.</p>",
+     "doc": {
+      "paras": [
+       "Accra",
+       "Cairo",
+       "Dublin",
+       "Lima",
+       "Oslo",
+       "Our visitors came from:",
+       "Tokyo"
+      ],
+      "tools": [
+       "sort",
+       "select",
+       "clip"
+      ]
+     },
+     "hint": "Select the whole title line and cut it. Click at the start of the first city, press Enter, go up and paste.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The title is first and the cities are in order",
+       "fail": "{got}. Move the title to the top. Sort only the cities.",
+       "is": [
+        "Our visitors",
+        "Accra",
+        "Cairo",
+        "Dublin",
+        "Lima",
+        "Oslo",
+        "Tokyo"
+       ]
+      },
+      {
+       "type": "paragraphs",
+       "label": "There are seven lines",
+       "fail": "Your page has {got} lines.",
+       "is": 7
+      },
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      }
+     ],
+     "solution": [
+      "Cut the title line and paste it at the top.",
+      "Check that the cities are in the order A to Z."
+     ],
+     "finish": {
+      "paras": [
+       "Our visitors came from:",
+       "Accra",
+       "Cairo",
+       "Dublin",
+       "Lima",
+       "Oslo",
+       "Tokyo"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sort and drop",
+     "html": "<ol><li>Sort the five lines with the scores in <strong>descending</strong> order. Use the type <strong>Number</strong>, so that the best score is first.</li><li>Give the paragraph that starts with <strong>On a cold</strong> a drop cap of <strong>2 lines</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "The Thirteenth Bell",
+       "On a cold night in March, the tower clock struck thirteen. The baker heard it first, because he was awake already. He put down his bread, opened the window and counted again. Then he put on his coat and went to look for the clock keeper.",
+       "Best scores in the clock quiz:",
+       "95 Mira",
+       "8 Theo",
+       "120 Lucas",
+       "42 Anna",
+       "77 Omar"
+      ],
+      "tools": [
+       "sort",
+       "dropcap",
+       "select"
+      ]
+     },
+     "hint": "Select only the five lines with numbers.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The best score is first",
+       "fail": "{got}. Select the five lines. Sort: Number, Descending.",
+       "is": [
+        "Best scores",
+        "120",
+        "95",
+        "77",
+        "42",
+        "8"
+       ]
+      },
+      {
+       "type": "para",
+       "label": "The story has a drop cap of 2 lines",
+       "fail": "{got}. Use Drop Cap, Dropped, 2 lines.",
+       "on": [
+        "On a cold"
+       ],
+       "is": {
+        "dropcap": 2
+       }
+      },
+      {
+       "type": "para",
+       "label": "No other line has a drop cap",
+       "fail": "{got}. Choose None.",
+       "on": [
+        "The Thirteenth",
+        "Best scores"
+       ],
+       "is": {
+        "dropcap": 0
+       }
+      }
+     ],
+     "solution": [
+      "Select the five lines. Sort: Number, Descending.",
+      "Click in the story. Drop Cap: Dropped, 2 lines."
+     ],
+     "finish": {
+      "paras": [
+       "The Thirteenth Bell",
+       {
+        "t": "On a cold night in March, the tower clock struck thirteen. The baker heard it first, because he was awake already. He put down his bread, opened the window and counted again. Then he put on his coat and went to look for the clock keeper.",
+        "f": "dc:2"
+       },
+       "Best scores in the clock quiz:",
+       "120 Lucas",
+       "95 Mira",
+       "77 Omar",
+       "42 Anna",
+       "8 Theo"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-exam-task",
+   "title": "Section 4 Quiz and Exam Task",
+   "summary": "Check what you know, then finish the leaflet for a paper boat race.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first seven lessons. Now you can:</p><ul><li>set exact spacing in the Paragraph box</li><li>make indented and hanging paragraphs</li><li>set left, center, right and decimal tab stops</li><li>choose the shape and the exact place of bullets</li><li>make lists that count a, b, c or i, ii, iii</li><li>sort a list and add a drop cap</li></ul><p>This lesson has a short quiz and an exam-style task.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which box has Before, After and Special?",
+     "options": [
+      "The Paragraph box",
+      "The Tabs box",
+      "The Columns box",
+      "The Save As box"
+     ],
+     "answer": 0,
+     "explain": "Open it with the small arrow in the corner of the Paragraph group."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a hanging paragraph, the first line moves in and the others stay at the margin.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. That is a first line indent. In a hanging paragraph, the first line stays."
+    },
+    {
+     "type": "quiz",
+     "ask": "Prices should line up at the point. Which tab stop is right?",
+     "options": [
+      "Decimal",
+      "Center",
+      "Left",
+      "Right"
+     ],
+     "answer": 0,
+     "explain": "It puts every decimal point at the same place."
+    },
+    {
+     "type": "quiz",
+     "ask": "The bullet is 1 cm from the margin and the text is 1.8 cm from the margin. Where do you type 1.8?",
+     "options": [
+      "Text indent",
+      "Bullet position",
+      "Spacing after",
+      "Right indent"
+     ],
+     "answer": 0,
+     "explain": "Both numbers count from the left margin."
+    },
+    {
+     "type": "quiz",
+     "ask": "The Roman number ix is 9.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. One less than ten: ix."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is descending order for names?",
+     "options": [
+      "Z to A",
+      "A to Z",
+      "The shortest name first",
+      "The longest name first"
+     ],
+     "answer": 0,
+     "explain": "Ascending is A to Z."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you make a sub-list in a numbered list?",
+     "options": [
+      "Increase Indent",
+      "Sort",
+      "Drop Cap",
+      "Clear All"
+     ],
+     "answer": 0,
+     "explain": "In Word, the Tab key does it too, at the start of the item."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Type exact tab stops in the",
+      "[[Tabs]] box.",
+      "A big letter over some lines",
+      "is a [[drop cap]]."
+     ],
+     "extra": [
+      "Breaks",
+      "bullet"
+     ],
+     "explain": "Select all the lines before you set tab stops."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Paper Boat Race",
+     "html": "<p>Finish this leaflet for a race with paper boats.</p><ol><li>The title: font <strong>Georgia</strong>, <strong>26 pt</strong>. In the first paragraph, make the words <strong>very serious</strong> <strong>bold and italic</strong>. <em>(2 marks)</em></li><li>The paragraph that starts with <strong>Every June</strong>: a drop cap of <strong>3 lines</strong>. <em>(1 mark)</em></li><li>Sort the four things under <strong>What you need</strong> in <strong>ascending</strong> order. <em>(1 mark)</em></li><li>Make them a list with <strong>square</strong> bullets. The bullets are at <strong>1 cm</strong> and the text at <strong>1.8 cm</strong>. <em>(2 marks)</em></li><li>The three lines under <strong>Prices</strong>: a <strong>decimal</strong> tab stop at <strong>9 cm</strong>. <em>(1 mark)</em></li><li>The six lines under <strong>Rules</strong>: a numbered list that counts <strong>1, 2, 3</strong>. The two lines under <strong>Before the race</strong> and under <strong>On the day</strong> are a sub-list that counts <strong>a, b, c</strong>. <em>(3 marks)</em></li><li>The last paragraph: a <strong>hanging</strong> indent of <strong>2.5 cm</strong> and <strong>12 pt before</strong>. <em>(2 marks)</em></li><li>Save the document as <strong>BOATRACE</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Paper Boat Race",
+        "look": "b s:22"
+       },
+       "Every June, a hundred paper boats race across Mill Lake. The boats are small, but the captains are very serious. Last year the winner was a boat made from a pizza box.",
+       {
+        "t": "What you need",
+        "look": "b"
+       },
+       "Strong paper",
+       "A pencil",
+       "Dry socks",
+       "Candle wax",
+       {
+        "t": "Prices",
+        "look": "b"
+       },
+       "Entry for one boat\t2.50",
+       "Entry for a family\t8.25",
+       "Captain's hat\t11.5",
+       {
+        "t": "Rules",
+        "look": "b"
+       },
+       "Before the race",
+       "Check that your boat floats",
+       "Write your name on it",
+       "On the day",
+       "Be at the lake at nine",
+       "Do not swim after your boat",
+       "Good luck\tNobody goes home without a prize. The smallest boat, the strangest boat and the boat that sinks first all win something."
+      ],
+      "tools": [
+       "biu",
+       "font",
+       "bullets",
+       "indent",
+       "tabs",
+       "para",
+       "sort",
+       "dropcap",
+       "select",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Select only the lines that each step names. Sort first, then add the bullets. Save last.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "The title is Georgia, 26 pt",
+       "fail": "The title is {got}.",
+       "para": 1,
+       "is": {
+        "font": "Georgia",
+        "size": 26
+       }
+      },
+      {
+       "type": "format",
+       "label": "“very serious” is bold and italic",
+       "fail": "“very serious” is {got}.",
+       "words": "very serious",
+       "is": {
+        "bold": true,
+        "italic": true
+       }
+      },
+      {
+       "type": "para",
+       "label": "The first paragraph has a drop cap of 3 lines",
+       "fail": "{got}. Use Drop Cap.",
+       "on": [
+        "Every June"
+       ],
+       "is": {
+        "dropcap": 3
+       }
+      },
+      {
+       "type": "order",
+       "label": "The four things are in ascending order",
+       "fail": "{got}. Select the four lines and use Sort.",
+       "is": [
+        "What you need",
+        "A pencil",
+        "Candle wax",
+        "Dry socks",
+        "Strong paper",
+        "Prices"
+       ]
+      },
+      {
+       "type": "para",
+       "label": "They have square bullets",
+       "fail": "{got}. Select the list and choose the square.",
+       "on": [
+        "Strong paper",
+        "A pencil",
+        "Dry socks",
+        "Candle wax"
+       ],
+       "is": {
+        "bullet": "square"
+       }
+      },
+      {
+       "type": "para",
+       "label": "The bullets are at 1 cm and the text at 1.8 cm",
+       "fail": "{got}. Use Adjust List Indents.",
+       "on": [
+        "Strong paper",
+        "A pencil",
+        "Dry socks",
+        "Candle wax"
+       ],
+       "is": {
+        "bullet_at": 1,
+        "text_at": 1.8
+       }
+      },
+      {
+       "type": "para",
+       "label": "The prices have a decimal tab stop at 9 cm",
+       "fail": "{got}. Select the three lines and use Tabs.",
+       "on": [
+        "Entry for on",
+        "Entry for a ",
+        "Captain's ha"
+       ],
+       "is": {
+        "tabs": [
+         [
+          "d",
+          9
+         ]
+        ]
+       }
+      },
+      {
+       "type": "para",
+       "label": "The two main rules count 1, 2",
+       "fail": "{got}. Use Numbering.",
+       "on": [
+        "Before the race",
+        "On the day"
+       ],
+       "is": {
+        "number": "123",
+        "level": 1
+       }
+      },
+      {
+       "type": "para",
+       "label": "The other rules are a sub-list that counts a, b",
+       "fail": "{got}. Use Increase Indent.",
+       "on": [
+        "Check that your boat floats",
+        "Write your name on it",
+        "Be at the lake at nine",
+        "Do not swim after your boat"
+       ],
+       "is": {
+        "number": "abc",
+        "level": 2
+       }
+      },
+      {
+       "type": "para",
+       "label": "The last paragraph has a hanging indent of 2.5 cm and 12 pt before",
+       "fail": "{got}. Use the Paragraph box.",
+       "on": [
+        "Good luck"
+       ],
+       "is": {
+        "hanging": 2.5,
+        "before": 12
+       }
+      },
+      {
+       "type": "para",
+       "label": "The headings are not in a list",
+       "fail": "{got}. Choose None.",
+       "on": [
+        "What you need",
+        "Prices",
+        "Rules"
+       ],
+       "is": {
+        "bullet": "",
+        "number": ""
+       }
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as BOATRACE.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type BOATRACE exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "BOATRACE",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Select the title. Georgia, 26.",
+      "Select very serious. Click Bold and Italic.",
+      "Click in the first paragraph. Drop Cap: Dropped, 3 lines.",
+      "Select the four things. Sort: Text, Ascending.",
+      "Bullets: square. Adjust List Indents: 1 and 1.8.",
+      "Select the three prices. Tabs: 9, Decimal, Set.",
+      "Select the six rules. Numbering: 1, 2, 3 with a full stop.",
+      "Select each pair under a rule. Increase Indent, then Numbering: a, b, c.",
+      "Click in the last paragraph. Paragraph box: Hanging, By 2.5, Before 12.",
+      "Click Save As. File name: BOATRACE. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Paper Boat Race",
+        "m": [
+         [
+          15,
+          "b s:26 f:georgia"
+         ]
+        ]
+       },
+       {
+        "t": "Every June, a hundred paper boats race across Mill Lake. The boats are small, but the captains are very serious. Last year the winner was a boat made from a pizza box.",
+        "m": [
+         [
+          99,
+          ""
+         ],
+         [
+          12,
+          "b i"
+         ],
+         [
+          56,
+          ""
+         ]
+        ],
+        "f": "dc:3"
+       },
+       {
+        "t": "What you need",
+        "look": "b"
+       },
+       {
+        "t": "A pencil",
+        "f": "li:bullet bu:square bp:1 tp:1.8"
+       },
+       {
+        "t": "Candle wax",
+        "f": "li:bullet bu:square bp:1 tp:1.8"
+       },
+       {
+        "t": "Dry socks",
+        "f": "li:bullet bu:square bp:1 tp:1.8"
+       },
+       {
+        "t": "Strong paper",
+        "f": "li:bullet bu:square bp:1 tp:1.8"
+       },
+       {
+        "t": "Prices",
+        "look": "b"
+       },
+       {
+        "t": "Entry for one boat\t2.50",
+        "f": "tb:d9"
+       },
+       {
+        "t": "Entry for a family\t8.25",
+        "f": "tb:d9"
+       },
+       {
+        "t": "Captain's hat\t11.5",
+        "f": "tb:d9"
+       },
+       {
+        "t": "Rules",
+        "look": "b"
+       },
+       {
+        "t": "Before the race",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "Check that your boat floats",
+        "f": "li:number nu:abc lv:1"
+       },
+       {
+        "t": "Write your name on it",
+        "f": "li:number nu:abc lv:1"
+       },
+       {
+        "t": "On the day",
+        "f": "li:number nu:123"
+       },
+       {
+        "t": "Be at the lake at nine",
+        "f": "li:number nu:abc lv:1"
+       },
+       {
+        "t": "Do not swim after your boat",
+        "f": "li:number nu:abc lv:1"
+       },
+       {
+        "t": "Good luck\tNobody goes home without a prize. The smallest boat, the strangest boat and the boat that sinks first all win something.",
+        "f": "hg:2.5 sb:12"
+       }
+      ],
+      "saved": {
+       "name": "BOATRACE",
+       "folder": "Paper 2",
+       "type": "docx"
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the eight steps of the exam task above.</li><li>Click <strong>¶</strong> and check that there is only one tab in each line.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your document with the model answer. Click in each part and look at its settings.</p>"
+    }
+   ]
+  }
+ ]
+}

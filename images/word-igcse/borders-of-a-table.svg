@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three tables. The first has a thick line outside and thin lines inside. The second has only the outside line. The third has no lines, only light dotted gridlines that do not print</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Outside lines and inside lines</text>
+  <rect x="28" y="74" width="180" height="132" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="28" y="74" width="180" height="44" rx="0" fill="#dbeafe" stroke="#dbeafe" stroke-width="0"/>
+  <path d="M28 118L208 118" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M28 162L208 162" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M118 74L118 206" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="38" y="102.65" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Day</text>
+  <text x="128" y="102.65" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Open</text>
+  <text x="38" y="146.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Monday</text>
+  <text x="128" y="146.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">10:00</text>
+  <text x="38" y="190.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Friday</text>
+  <text x="128" y="190.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12:00</text>
+  <rect x="28" y="74" width="180" height="132" rx="0" fill="none" stroke="#1e293b" stroke-width="7"/>
+  <text x="118" y="240" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Outside 3 pt</text>
+  <text x="118" y="266" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">inside 0.5 pt</text>
+  <rect x="230" y="74" width="180" height="132" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="230" y="74" width="180" height="44" rx="0" fill="#dbeafe" stroke="#dbeafe" stroke-width="0"/>
+  <text x="240" y="102.65" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Day</text>
+  <text x="330" y="102.65" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Open</text>
+  <text x="240" y="146.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Monday</text>
+  <text x="330" y="146.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">10:00</text>
+  <text x="240" y="190.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Friday</text>
+  <text x="330" y="190.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12:00</text>
+  <rect x="230" y="74" width="180" height="132" rx="0" fill="none" stroke="#1e293b" stroke-width="4"/>
+  <text x="320" y="240" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Outside 1.5 pt</text>
+  <text x="320" y="266" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">inside: no line</text>
+  <rect x="432" y="74" width="180" height="132" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="432" y="74" width="180" height="44" rx="0" fill="#dbeafe" stroke="#dbeafe" stroke-width="0"/>
+  <text x="442" y="102.65" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Day</text>
+  <text x="532" y="102.65" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Open</text>
+  <text x="442" y="146.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Monday</text>
+  <text x="532" y="146.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">10:00</text>
+  <text x="442" y="190.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Friday</text>
+  <text x="532" y="190.65" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12:00</text>
+  
+  <path d="M432 74L612 74" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <path d="M432 118L612 118" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <path d="M432 162L612 162" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <path d="M432 206L612 206" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <path d="M432 74L432 206" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <path d="M522 74L522 206" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <path d="M612 74L612 206" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <text x="522" y="240" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No lines</text>
+  <text x="522" y="266" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">gridlines do not print</text>
+  <rect x="24" y="300" width="288" height="160" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="332" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Borders and Shading</text>
+  <text x="42" y="360" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Choose the setting,</text>
+  <text x="42" y="387" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the width of the line,</text>
+  <text x="42" y="414" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">and Apply to: Table.</text>
+  <rect x="328" y="300" width="288" height="160" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="346" y="332" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gridlines</text>
+  <text x="346" y="360" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Hidden lines show as</text>
+  <text x="346" y="387" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">dots on the screen.</text>
+  <text x="346" y="414" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">They do not print.</text>
+</svg>
