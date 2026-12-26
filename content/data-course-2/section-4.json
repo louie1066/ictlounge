@@ -72,7 +72,7 @@
       "GROUP BY station",
       "ORDER BY station;"
      ],
-     "after": "<ul><li>Try it and press Run: 12 rows, but the company has only 3 stations in this list.</li><li>Some names look the same twice. One of them has a space at the start or at the end that you cannot see.</li></ul>",
+     "after": "<ul><li>Try it and press Run: 12 rows, but there are only 3 stations in this list.</li><li>Some names look the same twice. One of them has a space at the start or at the end that you cannot see.</li></ul>",
      "cheat": [
       {
        "code": "SELECT station, COUNT(*)\nFROM signups\nGROUP BY station;",
@@ -1403,7 +1403,7 @@
     {
      "type": "learn",
      "title": "Section 4 in a nutshell",
-     "html": "<ul><li><strong>Profile</strong> a table first: rows, gaps, values, smallest and largest.</li><li><strong>COALESCE</strong> gives gaps a name. <strong>NULLIF</strong> catches empty texts.</li><li><strong>TRIM</strong>, <strong>LOWER</strong> and <strong>REPLACE</strong> turn many spellings into one.</li><li>Clean the key, then use **HAVING COUNT(*) &gt; 1** to find duplicates.</li><li><strong>CAST</strong> makes numbers, and <strong>SUBSTR</strong> with <code>||</code> turns dates round.</li><li>A <strong>view</strong> saves the cleaning, and <strong>UNION ALL</strong> puts two lists together.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+     "html": "<ul><li><strong>Profile</strong> a table first: rows, gaps, values, smallest and largest.</li><li><strong>COALESCE</strong> gives gaps a name. <strong>NULLIF</strong> catches empty texts.</li><li><strong>TRIM</strong>, <strong>LOWER</strong> and <strong>REPLACE</strong> turn many spellings into one.</li><li>Clean the key, then use <code>HAVING COUNT(*) &gt; 1</code> to find duplicates.</li><li><strong>CAST</strong> makes numbers, and <strong>SUBSTR</strong> with <code>||</code> turns dates round.</li><li>A <strong>view</strong> saves the cleaning, and <strong>UNION ALL</strong> puts two lists together.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
     },
     {
      "type": "quiz",

@@ -665,7 +665,7 @@
       "WHERE minutes > 120",
       "  AND minutes < 1000;"
      ],
-     "explain": "<ul><li>107 trips of 2 hours or more. A day at the beach is possible.</li></ul>"
+     "explain": "<ul><li>107 trips of more than 2 hours. A day at the beach is possible.</li></ul>"
     },
     {
      "level": "Medium",
@@ -704,7 +704,7 @@
       "ORDER BY n",
       "LIMIT 5;"
      ],
-     "explain": "<ul><li>Cold winter days, most of them with rain.</li></ul>"
+     "explain": "<ul><li>Cold winter days, all of them with rain.</li></ul>"
     }
    ]
   }

@@ -117,7 +117,7 @@
       "FROM trips",
       "GROUP BY rider;"
      ],
-     "after": "<ul><li>Try it and press Run: visitors ride much longer than members.</li><li>Now add <code>bike_id,</code> after <code>rider,</code> and run it again. There is no error here, but which bike is it? A group has thousands of bikes, and SQL shows just one of them. The number means nothing.</li></ul>",
+     "after": "<ul><li>Try it and press Run: visitors ride much longer than members.</li><li>Now add <code>bike_id,</code> after <code>rider,</code> and run it again. There is no error here, but which bike is it? A group has 245 different bikes, and SQL shows just one of them. The number means nothing.</li></ul>",
      "cheat": [
       {
        "code": "SELECT rider, AVG(minutes)\nFROM trips\nGROUP BY rider",
@@ -795,7 +795,7 @@
     {
      "type": "learn",
      "title": "Your own groups",
-     "html": "<p>GROUP BY needs equal values. But almost every number of minutes is different, so “for each number of minutes” is not a useful question.</p><p>In Excel, you made groups with IF. In SQL, <strong>CASE</strong> does the same job. It asks questions about each row.</p><!--term--><p>Each question is a <strong>WHEN</strong>, and the answer comes after <strong>THEN</strong>.</p><!--term--><p>If no test is true, the row gets the value after <strong>ELSE</strong>.</p><!--term-->",
+     "html": "<p>GROUP BY needs equal values. But there are 175 different numbers of minutes, so “for each number of minutes” gives far too many groups.</p><p>In Excel, you made groups with IF. In SQL, <strong>CASE</strong> does the same job. It asks questions about each row.</p><!--term--><p>Each question is a <strong>WHEN</strong>, and the answer comes after <strong>THEN</strong>.</p><!--term--><p>If no test is true, the row gets the value after <strong>ELSE</strong>.</p><!--term-->",
      "terms": [
       {
        "word": "CASE",

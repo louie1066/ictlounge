@@ -43,7 +43,7 @@ same(6, "sd of visitors without the lock", st.pstdev(clean["Visitor"]), 1, "Visi
 same(6, "trips in a day, mean", st.mean(day.values()), 1, "the mean is #")
 same(6, "trips in a day, sd", st.pstdev(day.values()), 1, "standard deviation is #")
 same(6, "days within 1 sd", 100 * sum(94.3 <= n <= 191.9 for n in day.values()) / len(day), 1, "#%")
-same(6, "visitor trips up to 60 minutes", 100 * sum(v <= 60 for v in clean["Visitor"]) / len(clean["Visitor"]), 0, "about #% of the visitors")
+same(6, "visitor trips up to 60 minutes", 100 * sum(v <= 60 for v in clean["Visitor"]) / len(clean["Visitor"]), 0, "about #% of these trips")
 july = [t[6] for t in trips if t[1] == 3 and t[5].startswith("2026-07") and t[6] is not None]
 same(6, "Market in July", st.mean(july), 0, "from # minutes")
 same(6, "Market in July without the lock", st.mean(v for v in july if v < 1000), 0, "to #.")
