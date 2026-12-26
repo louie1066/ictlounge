@@ -15,6 +15,7 @@ import make_basic_section5   # noqa: E402,F401
 import make_basic_section6   # noqa: E402,F401
 import make_basic_section7   # noqa: E402,F401
 import make_basic_section8   # noqa: E402,F401
+import make_basic_section9 as s9   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -1151,6 +1152,154 @@ def section_8():
     write("power-up-plan", parts + [text(469, 444, "Your screen", size=24, bold=True, fill=GREEN[1])])
 
 
+WORD_RE9 = re.compile(WORD_RE6.pattern.replace("GO SUB|", "GO SUB|RESTORE|SAVE|LOAD|DATA|READ|", 1))
+
+
+def prog9(x, y, w, rows, size=21, pad=14):
+    """Like prog6, with the words of Section 9. A line can start with a word: the pictures leave the line numbers out."""
+    lines = [[(t, STR if t[0] == '"' else NUM if k == 0 and t.isdigit() else WORD if t[0].isupper() and len(t) > 1 else C_TEXT) for k, t in enumerate(WORD_RE9.findall(r))] for r in rows]
+    return code_panel(x, y, w, round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
+
+
+def boss(x, y, cell=4, col="#ff00ff"):
+    """The boss ship: four squares on top and four below."""
+    rows = [int(v) for v in s9.BOSS_ROWS]
+    return grid(x, y, cell, rows[:32], 4, on=col, off="#000000", line=None) + grid(x, y + 8 * cell, cell, rows[32:], 4, on=col, off="#000000", line=None)
+
+
+def ask(q, yes, no, wide=300):
+    """A question at the top with a no path on the left and a yes path on the right."""
+    return [box(320 - wide / 2, 64, wide, 62, AMBER, rx=10), text(320, 103, q, size=25, bold=True), arrow("M240 126V170H160V190", width=5), arrow("M400 126V170H480V190", width=5),
+            text(170, 160, no, size=23, bold=True, fill=RED[1]), text(472, 160, yes, size=23, bold=True, fill=GREEN[1])]
+
+
+def section_9():
+    # 1. The numbers of a wave
+    parts = [head("Each wave is bigger and faster")] + [text(x, 92, s, size=23, bold=True, fill=LINE) for x, s in ((110, "wave"), (320, "left (things)"), (530, "fall (speed)"))]
+    for k in range(4):
+        y = 108 + k * 78
+        parts += [box(24, y, 172, 66, BLUE, rx=8), box(216, y, 208, 66, GREEN, rx=8), box(444, y, 172, 66, AMBER, rx=8)] + [text(x, y + 45, s, size=32, bold=True, mono=True) for x, s in ((110, str(k + 1)), (320, str(10 + 2 * k)), (530, ("0.15", "0.2", "0.25", "0.3")[k]))]
+    write("wave-numbers", parts + [text(320, 452, "2 more things, and 0.05 faster, in each wave", size=23, bold=True)])
+
+    # 2. When a wave ends
+    parts = [head("Is the wave over?")]
+    for k, (a, b, s1_, s2_, end) in enumerate(((3, 1, "Things are left,", "and some are in the sky.", False), (3, 0, "Things are left.", "The next one comes soon.", False), (0, 1, "The last things", "are still in the sky.", False), (0, 0, "Nothing is left, and", "the sky is empty.", True))):
+        x, y, c = 24 + k % 2 * 302, 62 + k // 2 * 196, GREEN if end else GREY
+        parts += [box(x, y, 290, 182, c, rx=10), text(x + 145, y + 42, f"left={a}   sky={b}", size=25, bold=True, mono=True), text(x + 145, y + 80, s1_, size=21), text(x + 145, y + 106, s2_, size=21), text(x + 145, y + 154, "Next wave!" if end else "Go on", size=28, bold=True, fill=c[1])]
+    write("when-a-wave-ends", parts + [text(320, 470, "The next wave starts only when left+sky is 0.", size=22, bold=True)])
+
+    # 3. The top speed
+    parts = [head("A top speed of 0.8"), f'<path d="M60 74V380H620" fill="none" stroke="{LINE}" stroke-width="4"/>']
+    for v in range(1, 19):
+        h = 340 * min(.8, .1 + .05 * v)
+        parts += [box(68 + (v - 1) * 30, 378 - h, 24, h, AMBER if v >= 14 else BLUE, rx=2, sw=2)] + ([text(80 + (v - 1) * 30, 408, str(v), size=20, bold=True)] if v in (1, 5, 10, 14, 18) else [])
+    write("speed-limit", parts + [f'<path d="M60 106H620" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="9 7"/>', text(34, 114, "0.8", size=22, bold=True, fill=RED[1]), text(340, 438, "wave", size=23, bold=True), text(200, 138, "From wave 14 on,", size=22, bold=True), text(200, 166, "the speed is the same.", size=22, bold=True)])
+
+    # 4. RESTORE moves the marker
+    parts = [head("RESTORE moves the marker")]
+    for y, code_, n, vals, on in ((70, "RESTORE 100", 100, ("meteor", "alien"), True), (262, "RESTORE 110", 110, ("boss", "ship"), False)):
+        parts += [*prog9(24, y + 40, 210, [code_], size=26, pad=14), arrow(f"M240 {y + 72}H282", width=5)]
+        for j, (m, v) in enumerate(((100, ("meteor", "alien")), (110, ("boss", "ship")))):
+            yy, here = y + 24 + j * 66, m == n
+            parts += [text(322, yy + 33, str(m), size=24, bold=True, mono=True, fill=GREEN[1] if here else LINE)] + [box(356 + i * 132, yy, 124, 50, GREEN if here and i == 0 else ("#ffffff", LINE), rx=6) + text(418 + i * 132, yy + 33, w, size=22, bold=True, mono=True) for i, w in enumerate(v)]
+    write("restore-moves-the-marker", parts + [text(320, 466, "Green: the value that READ takes next", size=23, bold=True, fill=GREEN[1])])
+
+    # 5. The same letters, two pictures
+    parts = [head("The same squares hold two pictures")]
+    for y, code_, a, b in ((66, "RESTORE 840", "alien", "astronaut"), (264, "RESTORE 3000", "the boss", "")):
+        parts += [*prog9(24, y + 52, 220, [code_], size=25, pad=14), arrow(f"M250 {y + 84}H290", width=5), f'<rect x="304" y="{y}" width="312" height="146" rx="8" fill="#000000"/>']
+        parts += [*thing(2, 330, y + 26, 6), *thing(3, 490, y + 26, 6), text(378, y + 174, a, size=22, bold=True), text(538, y + 174, b, size=22, bold=True)] if b else [*boss(364, y + 25, 6), text(460, y + 174, a, size=22, bold=True)]
+    write("same-letters-two-pictures", parts + [text(320, 472, "Squares 148 to 155, loaded before each wave", size=23, bold=True)])
+
+    # 6. Every third wave
+    parts = [head("Is wave/3 a whole number?")]
+    for k in range(9):
+        x, y, b = 24 + k % 3 * 202, 64 + k // 3 * 118, k % 3 == 2
+        parts += [box(x, y, 188, 104, PURPLE if b else GREY, rx=10), text(x + 94, y + 38, f"wave {k + 1}", size=26, bold=True), text(x + 94, y + 82, f"{(k + 1) // 3}: boss!" if b else f"{(k + 1) / 3:.2f}", size=26 if b else 23, bold=b, mono=not b, fill=PURPLE[1] if b else LINE)]
+    write("every-third-wave", parts + [text(320, 452, "3/3 is 1, 6/3 is 2 and 9/3 is 3.", size=24, bold=True)])
+
+    # 7. The boss turns round
+    parts = [head("The boss turns round at the edges"), '<rect x="24" y="76" width="592" height="118" fill="#000000"/>', *boss(24, 100, 4), *boss(488, 100, 4), arrow("M170 132H290", width=6, color="#fde047"), arrow("M470 132H350", width=6, color="#fde047"),
+             text(88, 226, "column 0", size=23, bold=True, fill=BLUE[1]), text(552, 226, "column 28", size=23, bold=True, fill=GREEN[1])]
+    for x, row, s, col in ((24, "LET bd=1", "It moves to the right.", BLUE), (344, "LET bd=-1", "It moves to the left.", GREEN)):
+        parts += [*prog9(x, 254, 272, [row], size=28, pad=14), text(x + 136, 354, s, size=23, bold=True, fill=col[1])]
+    write("boss-turns-round", parts + [text(320, 412, "The boss is 4 columns wide.", size=23), text(320, 442, "At column 28, it fills columns 28 to 31.", size=23)])
+
+    # 8. Hit points
+    parts = [head("Four hits to beat the boss"), '<rect x="190" y="64" width="260" height="150" rx="8" fill="#000000"/>', *boss(240, 84, 5), text(320, 200, "BOSS 4", size=24, bold=True, mono=True, fill="#ffffff")]
+    for k in range(5):
+        x = 28 + k * 124
+        parts += [box(x, 268, 88, 88, GREEN if k == 4 else PURPLE, rx=10), text(x + 44, 328, str(4 - k), size=44, bold=True, mono=True)] + ([arrow(f"M{x + 92} 312H{x + 118}", width=5), text(x + 106, 256, "hit", size=20, bold=True, fill=RED[1])] if k < 4 else [])
+    write("boss-hit-points", parts + [text(320, 402, "hp", size=28, bold=True, mono=True, fill=PURPLE[1]), text(320, 446, "When hp is 0, the boss is beaten.", size=24, bold=True)])
+
+    # 9. The laser and the boss
+    parts = [head("Does the laser touch the boss?"), '<rect x="68" y="92" width="504" height="126" fill="#000000"/>'] + [f'<path d="M{68 + c * 56} 92v126" stroke="#475569" stroke-width="1.5"/>' for c in range(1, 9)]
+    parts += [text(96 + c * 56, 84, str(11 + c), size=21, bold=True, fill=PURPLE[1] if 3 <= c <= 6 else LINE) for c in range(9)] + boss(236, 100, 7)
+    for y, c, hit in ((240, 12, False), (302, 13, True), (364, 17, True)):
+        x = 68 + (c - 11) * 56
+        parts += [box(x, y, 112, 46, GREEN if hit else RED, rx=6), text(x + 56, y + 32, "||", size=26, bold=True, mono=True)]
+        parts += [text(x + 126 if c < 17 else x - 14, y + 32, f"laser at {c}: " + ("hit" if hit else "miss"), size=23, bold=True, anchor="start" if c < 17 else "end", fill=(GREEN if hit else RED)[1])]
+    write("laser-and-boss", parts + [text(320, 452, "One square is enough for a hit.", size=24, bold=True)])
+
+    # 10. What falls next
+    parts = [head("What falls next?"), *ask("Is boss equal to 1?", "yes", "no"), box(24, 196, 272, 150, BLUE, rx=10), text(160, 232, "Is anything left?", size=25, bold=True), text(160, 262, "line 442", size=20), text(160, 298, "If yes, a new thing", size=22), text(160, 326, "starts at the top.", size=22),
+             box(344, 196, 272, 150, PURPLE, rx=10), text(480, 232, "The boss drops", size=25, bold=True), text(480, 262, "a meteor", size=25, bold=True), text(480, 298, "from line 2500", size=22), text(480, 326, "in row 5", size=22)]
+    write("what-falls-next", parts + ['<rect x="60" y="364" width="200" height="84" rx="8" fill="#000000"/>', *thing(1, 76, 382, 3), *thing(2, 136, 382, 3), *thing(3, 196, 382, 3), '<rect x="380" y="364" width="200" height="84" rx="8" fill="#000000"/>', *thing(1, 456, 382, 3), text(320, 474, "This runs only when the wait is over.", size=22, bold=True)])
+
+    # 11. After game over
+    parts = [head("After GAME OVER")]
+    for k, (a, b, col) in enumerate((("Show GAME OVER and the score", "lines 1290 to 1340", RED), ("Is it a new best score? Save it", "lines 1350 and 1355", AMBER), ("Show the best score", "line 1370", BLUE), ("Wait for fire", "lines 1390 to 1398", PURPLE))):
+        y = 62 + k * 92
+        parts += [box(24, y, 440, 72, col, rx=10), text(244, y + 32, a, size=23, bold=True), text(244, y + 59, b, size=20)] + ([arrow(f"M244 {y + 74}V{y + 89}", width=4)] if k < 3 else [])
+    write("after-game-over", parts + [box(492, 62, 128, 348, GREEN, rx=10), text(556, 206, "Line 160:", size=22, bold=True), text(556, 238, "a new", size=24), text(556, 268, "game", size=24), arrow("M466 374H488", width=5), text(320, 456, "The pictures stay loaded, so the game starts at once.", size=22, bold=True)])
+
+    # 12. SAVE and LOAD
+    parts = [head("SAVE today, LOAD tomorrow"), box(200, 168, 240, 150, AMBER, rx=12), text(320, 206, "Your browser", size=24, bold=True), box(232, 224, 176, 74, ("#ffffff", AMBER[1]), rx=6), text(320, 252, '"best"', size=22, bold=True, mono=True), text(320, 284, "850", size=27, bold=True, mono=True)]
+    parts += [text(110, 76, "Game 1", size=25, bold=True, fill=BLUE[1]), *var_box(40, 116, 140, 110, "b(1)", "850", BLUE, size=40), arrow("M110 232V350H292V324", width=5, color=BLUE[1]), text(200, 384, "SAVE", size=27, bold=True, mono=True, fill=BLUE[1]),
+              text(530, 76, "The next day", size=25, bold=True, fill=GREEN[1]), *var_box(460, 116, 140, 110, "b(1)", "850", GREEN, size=40), arrow("M348 320V350H530V236", width=5, color=GREEN[1]), text(440, 384, "LOAD", size=27, bold=True, mono=True, fill=GREEN[1])]
+    write("save-and-load", parts + [text(320, 446, "A variable is lost when you press Run. A saved array is not.", size=21, bold=True)])
+
+    # 13. Is it a new best score?
+    parts = [head("Is the score higher than the best?")] + [text(x, 92, s, size=23, bold=True, fill=LINE) for x, s in ((104, "score"), (284, "best"), (500, "What to do"))]
+    for k, (a, b, yes) in enumerate((("120", "0", True), ("80", "120", False), ("300", "120", True))):
+        y = 108 + k * 104
+        parts += [box(24, y, 160, 84, BLUE, rx=8), text(104, y + 56, a, size=38, bold=True, mono=True), text(200, y + 54, ">" if yes else "<", size=34, bold=True, mono=True, anchor="middle"), box(216, y, 136, 84, AMBER, rx=8), text(284, y + 56, b, size=38, bold=True, mono=True), box(384, y, 232, 84, GREEN if yes else GREY, rx=8), text(500, y + 53, "New best: SAVE" if yes else "Do nothing", size=24, bold=True)]
+    write("is-it-a-new-best", parts + [text(320, 458, "Save only a score that is higher.", size=24, bold=True)])
+
+    # 14. A test plan
+    parts = [head("A test plan")] + [text(x, 88, s, size=23, bold=True, fill=LINE) for x, s in ((122, "Test"), (366, "What should happen"), (566, "OK?"))]
+    for k, (a, b, ok, col) in enumerate((("Shoot a meteor", "10 points", "yes", GREEN), ("Shoot an alien", "20 points", "no", RED), ("Hold right", "stops at the edge", "?", GREY), ("Lose 3 lives", "GAME OVER", "?", GREY))):
+        y = 102 + k * 82
+        parts += [box(24, y, 196, 70, BLUE, rx=8), text(122, y + 43, a, size=22, bold=True), box(232, y, 268, 70, ("#ffffff", LINE), rx=8), text(366, y + 43, b, size=23), box(512, y, 108, 70, col, rx=8), text(566, y + 46, ok, size=28, bold=True)]
+    write("test-plan", parts + [text(320, 462, "Write the middle column before you test.", size=23, bold=True)])
+
+    # 15. Test the edges
+    parts = [head("Test the edges, not only the middle"), text(320, 88, "The ship may use columns 0 to 30.", size=23)]
+    for x, v, ok in ((24, "-1", False), (146, "0", True), (268, "15", True), (390, "30", True), (512, "31", False)):
+        parts += [box(x, 130, 104, 104, GREEN if ok else RED, rx=10), text(x + 52, 196, v, size=42, bold=True, mono=True), text(x + 52, 266, "allowed" if ok else "too far", size=21, bold=True, fill=(GREEN if ok else RED)[1])]
+    write("test-the-edges", parts + [f'<path d="M34 296H240M400 296H606" stroke="{AMBER[1]}" stroke-width="6"/>', text(137, 332, "edge", size=25, bold=True, fill=AMBER[1]), text(503, 332, "edge", size=25, bold=True, fill=AMBER[1]), *prog9(40, 360, 560, ["IF x<0 OR x>30 THEN LET x=old"], size=27, pad=14), text(320, 456, "Bugs hide at the edges.", size=24, bold=True)])
+
+    # 16. Find, fix, test
+    parts = [head("One bug at a time")]
+    for x, y, a, b, col in ((40, 80, "1. Test", "Play one part.", BLUE), (360, 80, "2. Look", "What is wrong?", AMBER), (360, 292, "3. Find", "Which line does it?", PURPLE), (40, 292, "4. Fix", "Change one thing.", GREEN)):
+        parts += [box(x, y, 240, 112, col, rx=12), text(x + 120, y + 46, a, size=29, bold=True), text(x + 120, y + 84, b, size=22)]
+    write("find-fix-test", parts + [arrow("M284 136H352", width=6), arrow("M480 196V284", width=6), arrow("M356 348H288", width=6), arrow("M160 288V200", width=6), text(320, 456, "After each fix, test again.", size=24, bold=True)])
+
+    # 17. Numbers to change
+    parts = [head("Six numbers to play with")]
+    for k, (n, a, b, col) in enumerate(((250, "lives", "3", GREEN), (630, "ship colour", "7", BLUE), (1125, "points for a catch", "50", AMBER), (2020, "things in a wave", "8", PURPLE), (2030, "speed step", "0.05", RED), (2262, "boss hit points", "3", PURPLE))):
+        y = 60 + k * 64
+        parts += [text(76, y + 37, str(n), size=26, bold=True, mono=True, fill=LINE), box(136, y, 300, 54, col, rx=8), text(286, y + 36, a, size=24, bold=True), box(456, y, 150, 54, ("#ffffff", col[1]), rx=8), text(531, y + 38, b, size=28, bold=True, mono=True)]
+    write("numbers-to-change", parts + [text(320, 468, "Change one, play, and then decide.", size=23, bold=True)])
+
+    # 18. The map of the game
+    parts = [head("The map of your game")]
+    for k, (a, b, col) in enumerate((("10 to 159", "Load the pictures", GREY), ("160 to 295", "Start a new game", BLUE), ("300 to 710", "The game loop", GREEN), ("800 to 975", "DATA: five pictures", GREY), ("1000 to 1940", "Hits, catches, power-ups, the end", RED), ("2000 to 2780", "Waves, boss, best score", PURPLE), ("3000 to 3075", "DATA: the boss", GREY), ("4000 to 4120", "The title screen", AMBER))):
+        y = 60 + k * 50
+        parts += [text(24, y + 29, a, size=22, bold=True, mono=True, anchor="start", fill=LINE), box(212, y, 404, 42, col, rx=8), text(414, y + 29, b, size=22, bold=True)]
+    write("game-map", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -1160,3 +1309,4 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()

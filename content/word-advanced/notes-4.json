@@ -1,0 +1,3660 @@
+{
+ "title": "Section 4 Notes: Text That Changes",
+ "summary": "Notes for Word for A-Level IT Section 4: If...Then...Else, a text or nothing, comparisons, a field inside a text, nested If, Fill-in, and Ask with Ref, with practice tasks.",
+ "concepts": [
+  {
+   "id": "if-then-else",
+   "lesson": "if-then-else",
+   "title": "If...Then...Else: one text or another",
+   "intro": "<p>The rule has a condition and two texts. Word looks at each record and prints one of them.</p>",
+   "terms": [
+    {
+     "term": "If...Then...Else",
+     "say": "A rule with two texts. Word prints the first one if the condition is true, and the other one if it is false."
+    },
+    {
+     "term": "Conditional text",
+     "say": "Text that is in the letter only when a condition is true."
+    }
+   ],
+   "steps": [
+    "Click where the text goes, or select the words that it replaces.",
+    "Click <strong>Rules</strong> &gt; <strong>If...Then...Else</strong>.",
+    "Choose the field and the comparison, and type the value.",
+    "Type the text for true and the text for false.",
+    "Preview one person for each text."
+   ],
+   "word": {
+    "path": "Mailings > Rules > If...Then...Else",
+    "note": "On our page, the rule shows as «If...». In Word, you see the text for the first record, or nothing at all. Press <kbd>Alt</kbd> + <kbd>F9</kbd> to find the rule."
+   },
+   "images": [
+    {
+     "src": "word-advanced/if-then-else.svg",
+     "alt": "The rule If Town is equal to Otter Bay inserts Walk to the harbour, otherwise it inserts Take the free bus",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Blue or white",
+    "intro": "<p>If <strong>Level</strong> is <strong>Expert</strong>, the shirt is <strong>blue</strong>. Otherwise it is <strong>white</strong>. Put the rule in the place of <strong>TEXT</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Your shirt is TEXT."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:if",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Chloe is an Expert: blue.",
+     "Ana is a Beginner: white."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing expert for Expert",
+     "why": "In a rule, capital letters count.",
+     "right": "Copy the value from the list"
+    },
+    {
+     "wrong": "Two full stops at the end",
+     "why": "One is in the text and one is in the letter.",
+     "right": "Use only one of them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The color of the shirt",
+     "task": "<p>Do the example: Expert is blue, the others are white.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your shirt is TEXT."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your shirt is ￼.",
+        "m": [
+         [
+          14,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Level%20%7D%20%3D%20%22Expert%22%20%22blue%22%20%22white%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select TEXT. Rules > If...Then...Else. Level, Equal to, Expert. Texts: blue, white.</li></ol>"
+    }
+   ],
+   "remember": [
+    "If the condition is true, Word prints the first text. If not, it prints the second.",
+    "Type the full stop inside both texts, or after the field, but not twice."
+   ]
+  },
+  {
+   "id": "text-or-nothing",
+   "lesson": "text-or-nothing",
+   "title": "A text or nothing",
+   "intro": "<p>Leave the second text empty, and Word prints nothing. Put the space <strong>inside</strong> the first text. Then there is no gap.</p>",
+   "terms": [
+    {
+     "term": "Empty text",
+     "say": "Two quotation marks with nothing between them: \"\". Word prints nothing."
+    }
+   ],
+   "steps": [
+    "Put the rule right after the full stop, with no space.",
+    "Start the first text with a space.",
+    "Leave the second text empty.",
+    "Preview a person who gets nothing."
+   ],
+   "word": {
+    "path": "Mailings > Rules > If...Then...Else",
+    "note": "On our page, the rule shows as «If...». In Word, you see the text for the first record, or nothing at all. Press <kbd>Alt</kbd> + <kbd>F9</kbd> to find the rule."
+   },
+   "images": [
+    {
+     "src": "word-advanced/text-or-nothing.svg",
+     "alt": "If the space is outside the rule, an empty text leaves two spaces. If the space is inside the text, nothing is left over",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Only for children",
+    "intro": "<p>At the end of the second line, add <strong>Bring a parent.</strong> for members who are younger than 18.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "We start at nine."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:if",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "The code is IF { MERGEFIELD Age } < 18 \" Bring a parent.\" \"\"."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A rule alone on a line",
+     "why": "An empty text leaves an empty line.",
+     "right": "Put the rule at the end of another line"
+    },
+    {
+     "wrong": "A space before the rule",
+     "why": "It is there even if the text is not.",
+     "right": "Put the space in the text"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bring a parent",
+     "task": "<p>Do the example. Put the rule right after <strong>nine.</strong></p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We start at nine."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We start at nine.￼",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2018%20%22%20Bring%20a%20parent.%22%20%22%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click after nine. Rules > If...Then...Else. Age, Less than, 18. First text: a space and Bring a parent. Second text: empty.</li></ol>"
+    }
+   ],
+   "remember": [
+    "For nothing, leave the box empty.",
+    "Put the space inside the text, so that no gap is left."
+   ]
+  },
+  {
+   "id": "numbers-text-and-blank-fields",
+   "lesson": "numbers-text-and-blank-fields",
+   "title": "Compare numbers, text and blank fields",
+   "intro": "<p>Read the task word by word: “more than”, “at least”, “up to”. Then test the <strong>boundary value</strong>.</p>",
+   "terms": [
+    {
+     "term": "Boundary value",
+     "say": "The number where the text changes, such as 18. Always test it."
+    }
+   ],
+   "steps": [
+    "At least 18, or 18 or more: <strong>&gt;=</strong>",
+    "More than 18: <strong>&gt;</strong>",
+    "Up to 18, or 18 or less: <strong>&lt;=</strong>",
+    "Fewer than 18: <strong>&lt;</strong>",
+    "No data: <strong>Is blank</strong>"
+   ],
+   "word": {
+    "path": "Mailings > Rules > If...Then...Else",
+    "note": "On our page, the rule shows as «If...». In Word, you see the text for the first record, or nothing at all. Press <kbd>Alt</kbd> + <kbd>F9</kbd> to find the rule."
+   },
+   "images": [
+    {
+     "src": "word-advanced/boundary-value.svg",
+     "alt": "Age 17, 18 and 19 tested with greater than or equal to 18, and age 18 tested with greater than 18, which is false",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Test 18",
+    "intro": "<p>Make a rule for <strong>TEXT</strong>: at least 18 is <strong>adults</strong>, the others are <strong>juniors</strong>. Look at Hana.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Your group: TEXT"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:if",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Hana is exactly 18, so she is with the adults."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "> 18 for “18 or more”",
+     "why": "People who are 18 get the wrong text.",
+     "right": ">= 18"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Adults and juniors",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your group: TEXT"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your group: ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3E%3D%2018%20%22adults%22%20%22juniors%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select TEXT. Rules > If...Then...Else. Age, Greater than or equal, 18. Texts: adults, juniors.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Test the number on the line and one number on each side.",
+    "Is blank finds empty fields."
+   ]
+  },
+  {
+   "id": "a-field-inside-the-text",
+   "lesson": "a-field-inside-the-text",
+   "title": "A merge field inside the text",
+   "intro": "<p>A conditional text can have fields of its own. The field has its own { }, and it stands between the quotation marks of the text.</p>",
+   "terms": [
+    {
+     "term": "Nested field",
+     "say": "A field inside another field."
+    }
+   ],
+   "steps": [
+    "Make the rule with a letter such as X where the field goes.",
+    "Press <kbd>Alt</kbd> + <kbd>F9</kbd>.",
+    "Select the X.",
+    "Click <strong>Insert Merge Field</strong> and choose the field.",
+    "Press <kbd>Alt</kbd> + <kbd>F9</kbd> and preview."
+   ],
+   "word": {
+    "win": "Alt + F9 to see the codes, Ctrl + F9 for new { }",
+    "mac": "Option + F9 and Command + F9",
+    "note": "You can also copy a merge field from the letter and paste it into the code. Press <kbd>F9</kbd> at the end."
+   },
+   "images": [
+    {
+     "src": "word-advanced/field-in-a-text.svg",
+     "alt": "The text Please pay followed by the field Owed is inside the If rule, and the letter shows Please pay 40.00 pounds",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The bus from your town",
+    "intro": "<p>Click the rule, then <strong>Edit Field</strong>. Delete the <strong>X</strong> and insert the field <strong>Town</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "We meet on Friday. ￼",
+       "m": [
+        [
+         19,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Town%20%7D%20%3C%3E%20%22Otter%20Bay%22%20%22The%20bus%20from%20X%20leaves%20at%20eight.%22%20%22You%20can%20walk.%22"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:if",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Ben reads: The bus from Westhaven leaves at eight.",
+     "Ana reads: You can walk."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing «Town» in the box of the rule",
+     "why": "Word prints these signs.",
+     "right": "Make the rule first, then insert the field in the code"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The right town",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We meet on Friday. ￼",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Town%20%7D%20%3C%3E%20%22Otter%20Bay%22%20%22The%20bus%20from%20X%20leaves%20at%20eight.%22%20%22You%20can%20walk.%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We meet on Friday. ￼",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Town%20%7D%20%3C%3E%20%22Otter%20Bay%22%20%22The%20bus%20from%20%7B%20MERGEFIELD%20Town%20%7D%20leaves%20at%20eight.%22%20%22You%20can%20walk.%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click the rule, then Edit Field. Delete X and insert the field Town. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Make the rule first. Then press Alt + F9 and insert the field between the quotation marks.",
+    "Never type { } on the keyboard."
+   ]
+  },
+  {
+   "id": "three-or-more-texts",
+   "lesson": "three-or-more-texts",
+   "title": "Three or more texts: nested If",
+   "intro": "<p>Ask one question. If the answer is no, ask the next one. The second If is the “otherwise” text of the first.</p>",
+   "terms": [
+    {
+     "term": "Nested If",
+     "say": "An If inside another If. With it, you can have three or more texts."
+    },
+    {
+     "term": "Decision tree",
+     "say": "A drawing of questions and answers. It shows which text comes out."
+    }
+   ],
+   "steps": [
+    "Draw the decision tree.",
+    "Make the first If, with the last text as its second text.",
+    "Open the code and put a new If between the last quotation marks.",
+    "Count the { } and the quotation marks.",
+    "Preview one person for each text."
+   ],
+   "word": {
+    "win": "Alt + F9 to see the codes, Ctrl + F9 for new { }",
+    "mac": "Option + F9 and Command + F9",
+    "note": "You can also copy a merge field from the letter and paste it into the code. Press <kbd>F9</kbd> at the end."
+   },
+   "images": [
+    {
+     "src": "word-advanced/nested-if-tree.svg",
+     "alt": "A decision tree. Is Age less than 13? Yes: child ticket. No: is Age less than 18? Yes: youth ticket. No: adult ticket",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Small, middle, big",
+    "intro": "<p>Under 13: <strong>small</strong>. Under 18: <strong>middle</strong>. The others: <strong>big</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "You sail a TEXT boat."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:if",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Eli (12): small. Fay (16): middle. Jonas (24): big."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Asking about 18 first",
+     "why": "A child of 12 is under 18 too, so it never gets to the next question.",
+     "right": "Start with the smallest number"
+    },
+    {
+     "wrong": "Three separate rules",
+     "why": "It works, but a task can ask for a single field.",
+     "right": "Nest them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Three sizes",
+     "task": "<p>Do the example with <strong>one</strong> field.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You sail a TEXT boat."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You sail a ￼ boat.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2013%20%22small%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2018%20%22middle%22%20%22big%22%20%7D%22"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select TEXT. Make the rule Age < 13 with small and big. In Edit Field, change big into a new If: Age < 18, middle, big.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Draw the decision tree first.",
+    "The second If goes in the “otherwise” part, and it needs its own { }."
+   ]
+  },
+  {
+   "id": "fill-in-questions",
+   "lesson": "fill-in-questions",
+   "title": "Fill-in: Word asks you",
+   "intro": "<p>Use a <strong>Fill-in</strong> field for something that is not in the list. Word asks for it during the merge.</p>",
+   "terms": [
+    {
+     "term": "Fill-in",
+     "say": "A field that asks you for a text while Word makes the letters."
+    },
+    {
+     "term": "Prompt",
+     "say": "The question that Word shows."
+    },
+    {
+     "term": "Default text",
+     "say": "The answer that is there already. You can change it or leave it."
+    }
+   ],
+   "steps": [
+    "Click where the answer goes.",
+    "Click <strong>Rules</strong> &gt; <strong>Fill-in</strong>.",
+    "Type a clear prompt, and a default if there is a usual answer.",
+    "Tick <strong>Ask once</strong> if the answer is the same for everybody.",
+    "Finish the merge and answer the questions."
+   ],
+   "word": {
+    "path": "Mailings > Rules > Fill-in",
+    "note": "Word can ask once already when you insert the field. Click <strong>OK</strong>. The real questions come at <strong>Finish &amp; Merge</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/fill-in-question.svg",
+     "alt": "While Word merges, a box asks: What did Ana do well? The answer goes into the letter for Ana. The box comes again for the next person",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A tip for everybody",
+    "intro": "<p>Insert a Fill-in field for <strong>TIP</strong>: prompt <strong>Which tip do you want to give?</strong>, with <strong>Ask once</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Our tip for you: TIP"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:fillin",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Word asks one question, and the answer is in all ten letters."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The prompt “Text?”",
+     "why": "Nobody knows what to type.",
+     "right": "Which tip do you want to give?"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One tip for all",
+     "task": "<p>Do the example. Then finish the merge and answer <strong>Drink water.</strong></p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Our tip for you: TIP"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:fillin",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Our tip for you: ￼",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;FILLIN%20%22Which%20tip%20do%20you%20want%20to%20give%3F%22%20%5Co"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "answers": {
+         "Which tip do you want to give?|*": "Drink water."
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Select TIP. Rules > Fill-in. Type the prompt and tick Ask once.</li><li>Click Finish & Merge > Edit Individual Documents, All. Answer Drink water. and click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use Fill-in for words that are not in the list.",
+    "Write a prompt that says exactly what to type."
+   ]
+  },
+  {
+   "id": "ask-and-ref",
+   "lesson": "ask-and-ref",
+   "title": "Ask: one answer in many places",
+   "intro": "<p><strong>Ask</strong> keeps an answer under a bookmark name. Each <strong>Ref</strong> field with this name prints it.</p>",
+   "terms": [
+    {
+     "term": "Ask",
+     "say": "A field that keeps your answer under a name. It prints nothing itself."
+    },
+    {
+     "term": "Ask once",
+     "say": "The tick box for one answer in all the letters."
+    },
+    {
+     "term": "Ref field",
+     "say": "A field that prints the text that is kept under a name."
+    }
+   ],
+   "steps": [
+    "Insert the Ask field at the start of the letter.",
+    "Choose a bookmark name with no spaces.",
+    "At each place, insert a Ref field with the same name.",
+    "Finish the merge and answer once."
+   ],
+   "word": {
+    "path": "Mailings > Rules > Ask",
+    "note": "Then print the answer: <strong>Insert</strong> &gt; <strong>Quick Parts</strong> &gt; <strong>Field</strong> &gt; <strong>Ref</strong>, and choose the bookmark name."
+   },
+   "images": [
+    {
+     "src": "word-advanced/ask-and-ref.svg",
+     "alt": "Ask puts the answer, room 5, in a box with the name Room. Two Ref fields print it in two places",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two places",
+    "intro": "<p>Ask for the <strong>Kind</strong> of film once, and print it twice.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "The film is about KIND. Do you like KIND?"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "rules:ask",
+      "codes",
+      "newfield"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Course",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Mr",
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Windsurfing",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Dr",
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Night Sailing",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Mrs",
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Dinghy Sailing",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Mr",
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Knots and Ropes",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Miss",
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Windsurfing",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Mr",
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Night Sailing",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Ms",
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Dinghy Sailing",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Mrs",
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Knots and Ropes",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Mr",
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Windsurfing",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "ASK Kind \"What is the film about?\" \\o is at the start.",
+     "REF Kind is in both places."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The Ask field at the end",
+     "why": "The Ref fields above it do not know the answer yet.",
+     "right": "Put it at the start"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The film",
+     "task": "<p>Do the example with the prompt <strong>What is the film about?</strong> Then finish the merge and answer <strong>whales</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The film is about KIND. Do you like KIND?"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:ask",
+       "codes",
+       "newfield"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;ASK%20Kind%20%22What%20is%20the%20film%20about%3F%22%20%5Co"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The film is about ￼. Do you like ￼?",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;REF%20Kind"
+         ],
+         [
+          14,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;REF%20Kind"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "answers": {
+         "What is the film about?|*": "whales"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Click at the start. Rules > Ask. Bookmark Kind, the prompt, and Ask once.</li><li>Select the first KIND. Insert Field { }, REF Kind.</li><li>Do the same for the second KIND.</li><li>Finish the merge and answer whales.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Ask keeps the answer. Ref prints it.",
+    "The Ask field must come before the first Ref field."
+   ]
+  }
+ ]
+}
