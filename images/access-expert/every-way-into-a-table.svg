@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A form, a query and an import all want to change the table. The data macro Before Change stands in front of the table and checks each one</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="40" width="150" height="80" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="95.0" y="88.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Form</text>
+  <path d="M176 80L262 140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="160" width="150" height="80" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="95.0" y="208.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Query</text>
+  <path d="M176 200L262 180" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="280" width="150" height="80" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="95.0" y="328.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Import</text>
+  <path d="M176 320L262 220" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="272" y="90" width="160" height="220" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="352" y="170" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="352" y="202" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change</text>
+  <text x="352" y="244" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Hours &gt; 10 ?</text>
+  <text x="352" y="272" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Stop!</text>
+  <path d="M438 200H488" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="496" y="150" width="66" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="505" y="176.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Job</text>
+  <rect x="562" y="150" width="66" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="571" y="176.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hours</text>
+  <rect x="496" y="190" width="66" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="505" y="216.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="562" y="190" width="66" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="571" y="216.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="496" y="230" width="66" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="505" y="256.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="562" y="230" width="66" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="571" y="256.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="320" y="400" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One rule for every way into the table</text>
+</svg>

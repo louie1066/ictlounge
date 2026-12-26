@@ -1,0 +1,251 @@
+{
+ "title": "Section 3 Notes: SQL View",
+ "summary": "Notes for Access Expert Section 3: SQL View, WHERE, GROUP BY, HAVING, TOP, DISTINCT, INNER JOIN and error messages.",
+ "concepts": [
+  {
+   "id": "see-the-sql",
+   "lesson": "see-the-sql",
+   "title": "SQL behind a query",
+   "intro": "<p>Access saves every query as SQL.</p>",
+   "terms": [
+    {
+     "term": "SQL",
+     "say": "The language of databases. Every Access query is saved as SQL."
+    },
+    {
+     "term": "SQL View",
+     "say": "The view of a query where you read and write its SQL."
+    },
+    {
+     "term": "Clause",
+     "say": "One part of a query that starts with its own word, such as WHERE."
+    }
+   ],
+   "steps": [
+    "Open the query in Design View.",
+    "Choose View > SQL View.",
+    "Find SELECT, FROM and WHERE.",
+    "Change the design, and look again."
+   ],
+   "images": [
+    {
+     "src": "access-expert/design-and-sql.svg",
+     "alt": "The same query twice. The design grid has the fields Kind and Cost, a sort and a criterion. The SQL has SELECT, FROM, WHERE and ORDER BY",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "SELECT ... WHERE ... FROM",
+     "why": "The clauses are in the wrong order.",
+     "right": "SELECT ... FROM ... WHERE"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Design View and SQL View are two pictures of the same query. Change one, and the other changes too."
+   ]
+  },
+  {
+   "id": "select-where-order-by",
+   "lesson": "select-where-order-by",
+   "title": "SELECT, WHERE, ORDER BY",
+   "intro": "<p>Choose fields and records, and sort them.</p>",
+   "terms": [
+    {
+     "term": "SELECT",
+     "say": "Starts the query, and says which fields to show."
+    },
+    {
+     "term": "WHERE",
+     "say": "Chooses records. It comes after FROM."
+    },
+    {
+     "term": "Wildcard",
+     "say": "A sign that stands for other letters. In Access, * is any text and ? is one letter."
+    }
+   ],
+   "steps": [
+    "Write the fields after SELECT, with commas.",
+    "Write the table after FROM.",
+    "Write the conditions after WHERE, with And or Or.",
+    "Write the sort last."
+   ],
+   "images": [
+    {
+     "src": "access-expert/quotes-and-hashes.svg",
+     "alt": "Three conditions. Text has quotation marks, a date has hash signs, a number has nothing around it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Town = Thornby",
+     "why": "Access thinks that Thornby is a field.",
+     "right": "Town = \"Thornby\""
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Text goes in quotation marks, a date goes in # signs, and a number has nothing around it."
+   ]
+  },
+  {
+   "id": "group-by-and-having",
+   "lesson": "group-by-and-having",
+   "title": "GROUP BY and HAVING",
+   "intro": "<p>One line for each group, with totals.</p>",
+   "terms": [
+    {
+     "term": "GROUP BY",
+     "say": "Puts records with the same value in one group."
+    },
+    {
+     "term": "HAVING",
+     "say": "Chooses groups after the total is worked out."
+    }
+   ],
+   "steps": [
+    "Put the group field in SELECT and in GROUP BY.",
+    "Put the numbers in Sum, Avg or Count.",
+    "Choose records with WHERE.",
+    "Choose groups with HAVING."
+   ],
+   "images": [
+    {
+     "src": "access-expert/where-and-having-sql.svg",
+     "alt": "Twelve jobs. WHERE keeps the repairs, GROUP BY makes one line for each customer, HAVING keeps only the sums over 300",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "WHERE Sum(Cost) > 300",
+     "why": "The sum is not there yet.",
+     "right": "HAVING Sum(Cost) > 300"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "WHERE chooses records before the total. HAVING chooses groups after it."
+   ]
+  },
+  {
+   "id": "top-and-distinct",
+   "lesson": "top-and-distinct",
+   "title": "TOP and DISTINCT",
+   "intro": "<p>Make a list shorter.</p>",
+   "terms": [
+    {
+     "term": "TOP",
+     "say": "Keeps only the first records of the sorted list, such as the first 3."
+    },
+    {
+     "term": "DISTINCT",
+     "say": "Shows each different value only once."
+    }
+   ],
+   "steps": [
+    "Write TOP and a number after SELECT.",
+    "Sort the list with ORDER BY.",
+    "For each value once, write DISTINCT."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "SELECT TOP 3 with no ORDER BY",
+     "why": "Access chooses any three records.",
+     "right": "ORDER BY Cost DESC"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "TOP needs ORDER BY. Without a sort, the first records have no meaning."
+   ]
+  },
+  {
+   "id": "inner-join",
+   "lesson": "inner-join",
+   "title": "INNER JOIN",
+   "intro": "<p>Put tables together where a field is the same.</p>",
+   "terms": [
+    {
+     "term": "INNER JOIN",
+     "say": "Puts two tables together. Only records with a match in both tables show."
+    },
+    {
+     "term": "ON",
+     "say": "Says which two fields of a join must be the same."
+    },
+    {
+     "term": "Table alias",
+     "say": "A short name for a table in one query, such as c for Customers."
+    }
+   ],
+   "steps": [
+    "Write the first table, INNER JOIN and the second table.",
+    "Write ON and the two fields.",
+    "For a third table, put brackets around the first join.",
+    "Use short names to keep the lines short."
+   ],
+   "images": [
+    {
+     "src": "access-expert/inner-join-on.svg",
+     "alt": "Customers and Jobs with a line between the two CustomerID fields. The ON part of the SQL names both ends of the line",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "CustomerID in SELECT, when both tables have it",
+     "why": "Access does not know which one you mean.",
+     "right": "Customers.CustomerID"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Every join needs ON. With three tables, put round brackets around the first join."
+   ]
+  },
+  {
+   "id": "fix-the-sql",
+   "lesson": "fix-the-sql",
+   "title": "Error messages",
+   "intro": "<p>A message tells you where to look.</p>",
+   "terms": [
+    {
+     "term": "Syntax error",
+     "say": "A mistake in how the SQL is written, so Access cannot read it."
+    }
+   ],
+   "steps": [
+    "Run the query, and read the message.",
+    "Look at the words that it shows.",
+    "Correct one thing, and run it again."
+   ],
+   "images": [
+    {
+     "src": "access-expert/read-the-message.svg",
+     "alt": "A query with a missing comma, the message of Access under it, and the corrected line",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Changing five things at once",
+     "why": "You do not know what helped.",
+     "right": "One change, and one test"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Read the message, look at the line, and change one thing at a time."
+   ]
+  }
+ ]
+}

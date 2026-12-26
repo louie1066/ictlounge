@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three pairs of circles for customers and jobs. An inner join colours only the middle. A left join colours all customers. A right join colours all jobs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <circle cx="250" cy="80" r="66" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <circle cx="330" cy="80" r="66" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M290 28A66 66 0 0 1 290 132A66 66 0 0 1 290 28Z" fill="#a4373a" stroke="#a4373a" stroke-width="3"/>
+  <text x="218" y="74" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Cust-</text>
+  <text x="218" y="94" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">omers</text>
+  <text x="362" y="86" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Jobs</text>
+  <text x="20" y="88" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">INNER JOIN</text>
+  <text x="412" y="88" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">only records with a match</text>
+  <circle cx="250" cy="234" r="66" fill="#f0b4b6" stroke="#a4373a" stroke-width="3"/>
+  <circle cx="330" cy="234" r="66" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M290 182A66 66 0 0 1 290 286A66 66 0 0 1 290 182Z" fill="#a4373a" stroke="#a4373a" stroke-width="3"/>
+  <text x="218" y="228" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Cust-</text>
+  <text x="218" y="248" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">omers</text>
+  <text x="362" y="240" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Jobs</text>
+  <text x="20" y="242" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">LEFT JOIN</text>
+  <text x="412" y="242" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">every customer</text>
+  <circle cx="250" cy="388" r="66" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <circle cx="330" cy="388" r="66" fill="#f0b4b6" stroke="#a4373a" stroke-width="3"/>
+  <path d="M290 336A66 66 0 0 1 290 440A66 66 0 0 1 290 336Z" fill="#a4373a" stroke="#a4373a" stroke-width="3"/>
+  <text x="218" y="382" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Cust-</text>
+  <text x="218" y="402" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">omers</text>
+  <text x="362" y="394" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Jobs</text>
+  <text x="20" y="396" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">RIGHT JOIN</text>
+  <text x="412" y="396" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">every job</text>
+</svg>
