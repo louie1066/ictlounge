@@ -102,6 +102,7 @@ PAGES = [
     ("privacy", "Privacy policy", "The Compute Lounge privacy policy: what information the site collects, how it is used and how you can contact us about it."),
     ("terms", "Terms of use", "The terms of use for Compute Lounge: how you may use the lessons, what is not allowed and the limits of our responsibility."),
     ("licence", "Licence", "Who owns the Compute Lounge lessons and pictures, and how teachers and students may use them."),
+    ("image-credits", "Image credits", "Who made the pictures used in Compute Lounge lessons, with the licence and original source for each image."),
 ]
 
 # Tool icons for the "What you need" list. The first rule whose words appear (at the start of a
