@@ -9089,8 +9089,10 @@ def pc_practice_set(pr, intro):
 
 
 # On every course start page (27 Dec 2026): the practice tools are not the real software. pages/about.html says the same.
-SIMULATION_NOTE = ('<p class="xl-device-note"><strong>Taking an official exam?</strong> The tools in this course only copy the real software, '
-                   'and they do not work exactly the same. Practise with the software your exam uses too.</p>\n')
+# Office courses at GCSE level and higher show a red card about exams (27 Dec 2026)
+EXAM_NOTE_COURSES = {f"{app}-{level}" for app in ("word", "excel", "access", "powerpoint") for level in ("igcse", "advanced", "expert")}
+EXAM_NOTE = ('<aside class="callout callout-red"><p><strong>Exam?</strong> Also practise in the real software. '
+             'Our tools only copy it.</p></aside>\n')
 
 
 def pc_device_note(course):
@@ -9578,7 +9580,7 @@ def pycourse_index_content(course):
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>{pc_device_note(course)}{SIMULATION_NOTE}'
+        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>{pc_device_note(course)}{EXAM_NOTE if course["slug"] in EXAM_NOTE_COURSES else ""}'
         + (f'<p class="pc-before">{course["before"]}</p>' if course.get("before") else "") +   # what to know first (Logo Course 2)
         f'<p class="quiz-buttons"><a class="quiz-button pc-start pc-gold" href="{first}.html" data-pc-start>Start the course</a></p></section>'
         + pc_game(course) +
