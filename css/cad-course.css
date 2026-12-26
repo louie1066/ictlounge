@@ -19,3 +19,9 @@
 .cdc-left, .cdc-front, .cdc-top { stroke: #0b3a66; stroke-width: 1; stroke-linejoin: round; }
 @media (min-width: 700px) { .cdc-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .pc-step--code .pc-figure { max-width: 380px; }   /* a small goal picture, so the steps and the tool stay close together */
+/* Desktop: while a task with the 3D tool is on screen, the right-hand card makes way and the lesson takes its space (Mark, 26 Dec 2026).
+   The card comes back on the reading and quiz steps. */
+@media (min-width: 1024px) {
+  .lesson-layout:has(.pc-step--code.is-current) { grid-template-columns: minmax(0, 1fr); }
+  .lesson-layout:has(.pc-step--code.is-current) > .pc-side { display: none; }
+}
