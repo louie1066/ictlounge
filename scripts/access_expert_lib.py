@@ -119,6 +119,14 @@ def code_box(x, y, w, rows, size=20, hot=()):
             *[text(x + 16, y + 9 + k * lh + lh * 0.7, r, size, "start", mono=True) for k, r in enumerate(rows)]]
 
 
+def cross(x, y, s=16):
+    return [f'<path d="M{x - s} {y - s}L{x + s} {y + s}M{x + s} {y - s}L{x - s} {y + s}" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>']
+
+
+def tick(x, y, s=16):
+    return [f'<path d="M{x - s} {y}L{x - s / 4} {y + s * 0.8}L{x + s} {y - s * 0.8}" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>']
+
+
 def write(n, title, summary, words, les, notes, sources=None, **more):
     for st in (st for x in les for st in x["steps"] if st.get("practice")):
         st["project"] = True   # make_access_expert_practice.py makes the files from these steps
