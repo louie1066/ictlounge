@@ -1,0 +1,249 @@
+{
+ "title": "Section 8 Notes: Split and Share",
+ "summary": "Notes for Access Expert Section 8: front end and back end, splitting, broken links, record locks, the shared folder and ACCDE files.",
+ "concepts": [
+  {
+   "id": "front-end-and-back-end",
+   "lesson": "front-end-and-back-end",
+   "title": "Front end and back end",
+   "intro": "<p>One file for the data, one file for each person.</p>",
+   "terms": [
+    {
+     "term": "Split database",
+     "say": "A database in two files: one with the tables, and one with all the rest."
+    },
+    {
+     "term": "Front end",
+     "say": "The file with the queries, forms, reports and code. Each person has a copy."
+    },
+    {
+     "term": "Back end",
+     "say": "The file with only the tables. There is one, and everybody shares it."
+    }
+   ],
+   "steps": [
+    "Tables go in the back end.",
+    "Queries, forms, reports, macros and code go in the front end.",
+    "Each person has a front end."
+   ],
+   "images": [
+    {
+     "src": "access-expert/front-end-back-end.svg",
+     "alt": "Ana's computer and Ben's computer each have the file boiler-care with forms and queries. Both are linked to one file on the office server, boiler-care_be, with the tables",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Everybody opens the same front end from the server",
+     "why": "It is slow, and the file can break.",
+     "right": "A copy on each computer"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The data has one home, the back end. Each person has their own front end."
+   ]
+  },
+  {
+   "id": "split-a-database",
+   "lesson": "split-a-database",
+   "title": "Split",
+   "intro": "<p>Turn one file into two.</p>",
+   "terms": [
+    {
+     "term": "Database Splitter",
+     "say": "The wizard that moves the tables to a new file and makes the links."
+    }
+   ],
+   "steps": [
+    "Back up the database.",
+    "Database Tools > Access Database > Split Database.",
+    "Save the back end in the shared folder.",
+    "Check the links, and copy the front end."
+   ],
+   "images": [
+    {
+     "src": "access-expert/split-in-four-steps.svg",
+     "alt": "Four steps: back up, split, check the links, copy the front end to each computer",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Splitting with no backup",
+     "why": "A mistake can cost all your tables.",
+     "right": "Back up first"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Back up first. After the split, check the links and give each person a copy of the front end."
+   ]
+  },
+  {
+   "id": "when-the-links-break",
+   "lesson": "when-the-links-break",
+   "title": "Broken links",
+   "intro": "<p>Give the tables their new address.</p>",
+   "terms": [
+    {
+     "term": "Linked Table Manager",
+     "say": "The box that shows where each linked table finds its data, and that repairs the links."
+    },
+    {
+     "term": "Relink",
+     "say": "To give a linked table the new place of its file."
+    }
+   ],
+   "steps": [
+    "Find out where the back end is now.",
+    "External Data > Linked Table Manager.",
+    "Tick the tables, and click Relink.",
+    "Open a table to test it."
+   ],
+   "images": [
+    {
+     "src": "access-expert/a-broken-link.svg",
+     "alt": "The link of the front end points at the old server, where the file is gone. The file is on the new server. Relink gives the link its new place",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Making a new empty table",
+     "why": "The data is still in the back end.",
+     "right": "Relink"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The tables are not lost when a link breaks. Find the file, and link the tables again."
+   ]
+  },
+  {
+   "id": "two-people-one-record",
+   "lesson": "two-people-one-record",
+   "title": "Locks",
+   "intro": "<p>Decide who can edit.</p>",
+   "terms": [
+    {
+     "term": "Write conflict",
+     "say": "Two people changed the same record at the same time, and one of them already saved."
+    },
+    {
+     "term": "Record Locks",
+     "say": "The form setting that says if others can change the record that you are editing."
+    },
+    {
+     "term": "Lock file",
+     "say": "A small file (.laccdb) next to the database. It shows who has records open."
+    }
+   ],
+   "steps": [
+    "Open the form in Layout View or Design View.",
+    "Set Record Locks to Edited Record.",
+    "Test it with two people."
+   ],
+   "images": [
+    {
+     "src": "access-expert/two-people-one-record.svg",
+     "alt": "Two rows. With No Locks, Ana and Ben both edit job 1, Ben saves first, and Ana sees Write Conflict. With Edited Record, Ana edits job 1 and Ben must wait",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Clicking Save Record in every Write Conflict",
+     "why": "The other person's work is lost.",
+     "right": "Drop Changes, look, and type again"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "No Locks lets two people edit the same record. Edited Record lets only one do it."
+   ]
+  },
+  {
+   "id": "where-to-keep-the-file",
+   "lesson": "where-to-keep-the-file",
+   "title": "The right folder",
+   "intro": "<p>Put the back end on the office network.</p>",
+   "terms": [
+    {
+     "term": "Shared folder",
+     "say": "A folder on the office network that all the users can open."
+    }
+   ],
+   "steps": [
+    "Ask for a shared folder on a server.",
+    "Give the users the right to read, write and delete there.",
+    "Move the back end, and relink."
+   ],
+   "images": [
+    {
+     "src": "access-expert/where-to-keep-it.svg",
+     "alt": "Four places. The office network is right. OneDrive makes two copies, a USB stick is with only one person, and a computer of one person is off in the evening",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The back end on OneDrive",
+     "why": "Two people get two different files.",
+     "right": "A folder on the office network"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Keep the back end in a folder on the office network. Do not open it from OneDrive, SharePoint or a USB stick."
+   ]
+  },
+  {
+   "id": "send-out-a-new-version",
+   "lesson": "send-out-a-new-version",
+   "title": "ACCDE files",
+   "intro": "<p>Give everybody the new front end.</p>",
+   "terms": [
+    {
+     "term": "ACCDE file",
+     "say": "A copy of the database in which nobody can change or see the design of forms, reports and code."
+    },
+    {
+     "term": "Version number",
+     "say": "A number that tells you which copy of the front end somebody has."
+    }
+   ],
+   "steps": [
+    "Change and test the .accdb.",
+    "Change the version number.",
+    "File > Save As > Make ACCDE.",
+    "Copy the .accde to each computer."
+   ],
+   "images": [
+    {
+     "src": "access-expert/make-and-give.svg",
+     "alt": "You change boiler-care.accdb, version 2. Make ACCDE writes boiler-care.accde. Ana and Ben get a copy of the .accde",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Deleting the .accdb",
+     "why": "You can never change the forms or code again.",
+     "right": "Keep it, with a backup"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Change the .accdb, and give your colleagues the .accde. Never lose the .accdb."
+   ]
+  }
+ ]
+}

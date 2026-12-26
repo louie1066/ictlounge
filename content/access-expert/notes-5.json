@@ -1,0 +1,295 @@
+{
+ "title": "Section 5 Notes: Macros",
+ "summary": "Notes for Access Expert Section 5: standalone, embedded and data macros, AutoExec, If and Else, OnError and Single Step.",
+ "concepts": [
+  {
+   "id": "three-kinds-of-macros",
+   "lesson": "three-kinds-of-macros",
+   "title": "Three kinds of macros",
+   "intro": "<p>Choose the place of a macro by who needs it.</p>",
+   "terms": [
+    {
+     "term": "Macro",
+     "say": "A list of actions that Access does for you, one after the other."
+    },
+    {
+     "term": "Standalone macro",
+     "say": "A macro with its own name in the Navigation Pane. Many forms can use it."
+    },
+    {
+     "term": "Embedded macro",
+     "say": "A macro inside a form, a report or a button. It does not show in the Navigation Pane."
+    },
+    {
+     "term": "Data macro",
+     "say": "A macro inside a table. It runs when a record is added, changed or deleted."
+    }
+   ],
+   "steps": [
+    "One button: embedded.",
+    "Many forms: standalone.",
+    "A rule for the data: data macro."
+   ],
+   "images": [
+    {
+     "src": "access-expert/three-kinds-of-macros.svg",
+     "alt": "Three boxes. A standalone macro is used by two forms, an embedded macro is inside one button, and a data macro is inside a table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A rule for prices in the macro of one form",
+     "why": "Another form does not have the rule.",
+     "right": "A data macro in the table"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A button for one form: embedded macro. The same steps in many places: standalone macro. A rule for the data: data macro."
+   ]
+  },
+  {
+   "id": "the-macro-builder",
+   "lesson": "the-macro-builder",
+   "title": "The Macro Builder",
+   "intro": "<p>A macro is a list of actions with arguments.</p>",
+   "terms": [
+    {
+     "term": "Macro Builder",
+     "say": "The window where you choose the actions of a macro."
+    },
+    {
+     "term": "Action",
+     "say": "One step of a macro, such as OpenForm or MessageBox."
+    },
+    {
+     "term": "Argument",
+     "say": "A setting of an action, such as the name of the form that it opens."
+    }
+   ],
+   "steps": [
+    "Create > Macro.",
+    "Choose an action.",
+    "Fill in its arguments.",
+    "Save the macro, and run it."
+   ],
+   "images": [
+    {
+     "src": "access-expert/actions-and-arguments.svg",
+     "alt": "A macro with two actions. OpenForm has the arguments Form Name and View. MessageBox has the argument Message",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "GoToRecord before OpenForm",
+     "why": "There is no form yet.",
+     "right": "OpenForm first"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Access does the actions from top to bottom. The order matters."
+   ]
+  },
+  {
+   "id": "open-the-right-record",
+   "lesson": "open-the-right-record",
+   "title": "Open the right record",
+   "intro": "<p>Send the key of the record to the next form.</p>",
+   "terms": [
+    {
+     "term": "Event",
+     "say": "Something that happens, such as a click on a button. An event can start a macro."
+    },
+    {
+     "term": "Where Condition",
+     "say": "An argument that chooses the records, like WHERE in SQL."
+    }
+   ],
+   "steps": [
+    "Open the form in Layout View, and click the button.",
+    "Property Sheet > Event > On Click > three dots.",
+    "Add OpenForm, and choose the form.",
+    "Write the Where Condition."
+   ],
+   "images": [
+    {
+     "src": "access-expert/open-the-right-record.svg",
+     "alt": "The customer form shows C104. The button opens the job form with a where condition, and it shows only the jobs of C104",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "[CustomerID]=[CustomerID]",
+     "why": "A field is always equal to itself, so all records show.",
+     "right": "[CustomerID]=[Forms]![Customer form]![CustomerID]"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The Where Condition compares the field of the new form with the box of the old form."
+   ]
+  },
+  {
+   "id": "decisions-in-macros",
+   "lesson": "decisions-in-macros",
+   "title": "If and Else",
+   "intro": "<p>The macro chooses between two ways.</p>",
+   "terms": [
+    {
+     "term": "If and Else",
+     "say": "The two ways of a decision: If the test is true, do this. Else, do that."
+    }
+   ],
+   "steps": [
+    "Add If, and write the condition.",
+    "Add the actions for true.",
+    "Click Add Else for false.",
+    "Test both ways."
+   ],
+   "images": [
+    {
+     "src": "access-expert/if-and-else.svg",
+     "alt": "A question, Is Paid equal to No? Yes leads to the message Please call. No leads to the message All paid",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "[Paid]=\"No\"",
+     "why": "A Yes/No field is not text.",
+     "right": "[Paid]=False"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Test both ways of an If: once with a value that is true, and once with one that is false."
+   ]
+  },
+  {
+   "id": "autoexec",
+   "lesson": "autoexec",
+   "title": "AutoExec",
+   "intro": "<p>This macro runs when the database opens.</p>",
+   "terms": [
+    {
+     "term": "AutoExec",
+     "say": "A macro with this exact name runs by itself when the database opens."
+    }
+   ],
+   "steps": [
+    "Make a standalone macro.",
+    "Save it as AutoExec.",
+    "Close the database, and open it again."
+   ],
+   "images": [
+    {
+     "src": "access-expert/autoexec-start.svg",
+     "alt": "You open the file. Access looks for a macro with the name AutoExec and runs it. The start form opens",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A long AutoExec with many messages",
+     "why": "People click them away and do not read them.",
+     "right": "One form, and at most one message"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Hold down the Shift key when you open the file, and AutoExec does not run."
+   ]
+  },
+  {
+   "id": "data-macros",
+   "lesson": "data-macros",
+   "title": "Data macros",
+   "intro": "<p>A rule that works for every way into the table.</p>",
+   "terms": [
+    {
+     "term": "Before Change",
+     "say": "The table event just before a record is saved. It can still stop the change."
+    },
+    {
+     "term": "RaiseError",
+     "say": "An action that shows your message and stops the change of the record."
+    }
+   ],
+   "steps": [
+    "Open the table.",
+    "Table > Before Change.",
+    "Add If with the wrong case.",
+    "Add RaiseError with a clear message."
+   ],
+   "images": [
+    {
+     "src": "access-expert/every-way-into-a-table.svg",
+     "alt": "A form, a query and an import all want to change the table. The data macro Before Change stands in front of the table and checks each one",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "RaiseError in After Update",
+     "why": "The record is saved already.",
+     "right": "Before Change"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A rule in a form works only in this form. A data macro works for every form, every query and every import."
+   ]
+  },
+  {
+   "id": "when-a-macro-goes-wrong",
+   "lesson": "when-a-macro-goes-wrong",
+   "title": "Errors in macros",
+   "intro": "<p>Find mistakes, and show kind messages.</p>",
+   "terms": [
+    {
+     "term": "OnError",
+     "say": "An action that says what the macro does when something goes wrong."
+    },
+    {
+     "term": "Single Step",
+     "say": "A tool that runs a macro one action at a time, so you can find the mistake."
+    }
+   ],
+   "steps": [
+    "Turn on Single Step, and run the macro.",
+    "Read the last action before the error.",
+    "Add OnError at the top.",
+    "Test MacroError after a step that can fail."
+   ],
+   "images": [
+    {
+     "src": "access-expert/onerror-next.svg",
+     "alt": "Without OnError the macro stops at a mistake with a hard message. With OnError it goes on, and your own message explains the problem",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "OnError: Next, and nothing else",
+     "why": "The mistake is still there, but nobody sees it.",
+     "right": "OnError, and a message with If"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Put OnError at the top of a macro. Then test the macro with wrong values too."
+   ]
+  }
+ ]
+}
