@@ -1,0 +1,1280 @@
+{
+ "title": "Section 6 Notes: Work as a Team",
+ "summary": "Detailed notes for PowerPoint Expert Section 6: shared files, changes by others, conflicts, Version History, two copies of one file, file names and sign-off.",
+ "concepts": [
+  {
+   "id": "n-one-shared-file",
+   "lesson": "one-shared-file",
+   "title": "One Shared File",
+   "intro": "<p>One shared file is better than many copies. You decide who may edit it and who may only view it.</p>",
+   "terms": [
+    {
+     "term": "Shared file",
+     "say": "One file on the internet that several people can open."
+    },
+    {
+     "term": "Can edit",
+     "say": "The person may change the file."
+    },
+    {
+     "term": "Can view",
+     "say": "The person may only read the file."
+    },
+    {
+     "term": "Coauthoring",
+     "say": "Several people change the same file at the same time."
+    }
+   ],
+   "steps": [
+    "Save the file on OneDrive or SharePoint.",
+    "Click <strong>Share</strong>.",
+    "Type the name of the person.",
+    "Choose <strong>Can edit</strong> or <strong>Can view</strong>.",
+    "Check the list again when the work is done."
+   ],
+   "powerpoint": {
+    "path": "Share > Share",
+    "note": "Save the file on <strong>OneDrive</strong> or <strong>SharePoint</strong> first. Type the name, and choose <strong>Can edit</strong> or <strong>Can view</strong>. To take the rights away again: <strong>Share</strong> &gt; <strong>Manage Access</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/one-shared-file.svg",
+     "alt": "One report on OneDrive or SharePoint. Rosa can edit: she writes and changes slides. Emil can view: he only reads. Tom has no access: he cannot open it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three people, three rights",
+    "intro": "<p>Open <strong>Share</strong> and read the list.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our cafés in May",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "Prices in June",
+       "body": [
+        "Coffee 2.50",
+        "Cake 3.10"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "New opening hours",
+       "body": [
+        "Station Road opens at 6:30"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Next steps",
+       "body": [
+        "Rosa: tell the staff"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "form:share"
+     ],
+     "ad": {
+      "ppl": [
+       "Rosa",
+       "Emil",
+       "Tom"
+      ],
+      "fm": {
+       "share": {
+        "title": "Share",
+        "label": "Share",
+        "hint": "The rights for the May report.",
+        "view": "people",
+        "f": [
+         [
+          "Rosa",
+          "Rosa",
+          [
+           "Can edit",
+           "Can view",
+           "No access"
+          ]
+         ],
+         [
+          "Emil",
+          "Emil",
+          [
+           "Can edit",
+           "Can view",
+           "No access"
+          ]
+         ],
+         [
+          "Tom",
+          "Tom",
+          [
+           "Can edit",
+           "Can view",
+           "No access"
+          ]
+         ]
+        ]
+       }
+      },
+      "fv": {
+       "share": {
+        "Rosa": "Can edit",
+        "Emil": "Can view",
+        "Tom": "No access"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Rosa writes.",
+     "Emil reads.",
+     "Tom is not in the team any more."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sending the file by email",
+     "why": "Every answer is a new copy.",
+     "right": "Send a link to the shared file"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The new colleague",
+     "task": "<p><strong>Nadia</strong> is new and will write one slide. Give her the right one.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:share"
+      ],
+      "ad": {
+       "ppl": [
+        "Nadia"
+       ],
+       "fm": {
+        "share": {
+         "title": "Share",
+         "label": "Share",
+         "hint": "What does Nadia do?",
+         "view": "people",
+         "f": [
+          [
+           "Nadia",
+           "Nadia",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Can edit: she writes in the file.</p>"
+    }
+   ],
+   "remember": [
+    "Share one file. Do not send copies.",
+    "Give each person only the rights that they need."
+   ]
+  },
+  {
+   "id": "n-who-changed-what",
+   "lesson": "who-changed-what",
+   "title": "Who Changed What?",
+   "intro": "<p>PowerPoint marks slides that other people changed. A blue dot in the list and a frame on the slide show what is new.</p>",
+   "terms": [
+    {
+     "term": "Unread changes",
+     "say": "Changes that other people made, and that you have not seen yet."
+    }
+   ],
+   "steps": [
+    "Open the shared file.",
+    "Look for blue dots in the list of slides.",
+    "Click each of these slides.",
+    "Look at the part in the frame.",
+    "Ask about changes that PowerPoint does not mark."
+   ],
+   "powerpoint": {
+    "path": "Review > Show Changes",
+    "note": "Slides with something new have a blue dot in the list. Click the slide: a frame shows what is new. This works in Microsoft 365, when all the people use it or PowerPoint for the web."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/who-changed-what.svg",
+     "alt": "A list of three slides. Slides 2 and 3 have a blue dot: something is new. On slide 2 there is a frame with the name Emil around Coffee 2.60. Not marked are notes, deleted shapes, comments and animations",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two dots",
+    "intro": "<p>Click slides 2 and 4.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our cafés in May",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "Prices in June",
+       "body": [
+        "Coffee 2.60",
+        "Cake 3.10"
+       ],
+       "ad": {
+        "rv": [
+         {
+          "by": "Emil",
+          "w": "Content",
+          "t": "He changed the price of coffee from 2.50 to 2.60"
+         }
+        ]
+       }
+      },
+      {
+       "layout": "content",
+       "title": "New opening hours",
+       "body": [
+        "Station Road opens at 6:30"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Next steps for everybody",
+       "body": [
+        "Rosa: tell the staff"
+       ],
+       "ad": {
+        "rv": [
+         {
+          "by": "Rosa",
+          "w": "Title",
+          "t": "She wrote a new title"
+         },
+         {
+          "by": "Rosa",
+          "w": "Content",
+          "t": "new notes",
+          "no": true
+         }
+        ]
+       }
+      }
+     ],
+     "tools": [
+      "show"
+     ],
+     "adv": [
+      "changes"
+     ]
+    },
+    "explain": [
+     "Slide 2: Emil changed a price.",
+     "Slide 4: Rosa changed the title.",
+     "There may be new notes too."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Working at once without looking",
+     "why": "You repair something that Emil has just finished.",
+     "right": "Follow the dots first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Seen",
+     "task": "<p>Look at the change on the slide, and tick <strong>Read</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cakes in June",
+        "body": [
+         "Plum cake is new"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Mina",
+           "w": "Content",
+           "t": "She added plum cake"
+          }
+         ]
+        }
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      },
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "changes"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cakes in June",
+        "body": [
+         "Plum cake is new"
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "explain": "<p>The frame and the dot are gone.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the blue dots before you start to work.",
+    "PowerPoint does not mark everything. Tell your team about big changes."
+   ]
+  },
+  {
+   "id": "n-when-two-people-change-the-same-thing",
+   "lesson": "when-two-people-change-the-same-thing",
+   "title": "When Two People Change the Same Thing",
+   "intro": "<p>A conflict happens when two people change the same thing. PowerPoint shows both versions, and you choose one.</p>",
+   "terms": [
+    {
+     "term": "Conflict",
+     "say": "Two people have changed the same thing in different ways."
+    }
+   ],
+   "steps": [
+    "Read both versions.",
+    "Ask the other person if you are not sure.",
+    "Click <strong>My Changes</strong> or <strong>Changes by Others</strong>.",
+    "Click <strong>Next</strong> for the next conflict.",
+    "Click <strong>Done</strong>."
+   ],
+   "powerpoint": {
+    "path": "Save > Resolve Conflicts",
+    "note": "You see <strong>My Changes</strong> and <strong>Changes by Others</strong> side by side. Choose one, click <strong>Next</strong>, and at the end <strong>Done</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/two-people-one-sentence.svg",
+     "alt": "The sentence The price is 2.40 is changed by two people. You write 2.50, Emil writes 2.60. PowerPoint asks: My Changes or Changes by Others. Only one can stay. You choose, or you call Emil",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One conflict",
+    "intro": "<p>Click both versions and look at the slide.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Prices in June",
+       "body": [
+        "Coffee 2.40",
+        "Cake 3.10"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "conflicts"
+     ],
+     "ad": {
+      "cf": [
+       {
+        "slide": 1,
+        "by": "Emil",
+        "box": "body",
+        "line": 1,
+        "mine": "Coffee 2.50",
+        "theirs": "Coffee 2.60"
+       }
+      ]
+     }
+    },
+    "explain": [
+     "Your version: 2.50.",
+     "The version of Emil: 2.60.",
+     "The slide shows what you chose."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying both versions onto the slide",
+     "why": "The audience sees two prices.",
+     "right": "Ask, and choose one"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Keep yours",
+     "task": "<p>You called Emil: 2.50 is right. Keep <strong>your</strong> version.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.40",
+         "Cake 3.10"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "conflicts"
+      ],
+      "ad": {
+       "cf": [
+        {
+         "slide": 1,
+         "by": "Emil",
+         "box": "body",
+         "line": 1,
+         "mine": "Coffee 2.50",
+         "theirs": "Coffee 2.60"
+        }
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Your version is under My Changes.</p>"
+    }
+   ],
+   "remember": [
+    "Before you choose, ask the other person.",
+    "Work on different slides, and there are fewer conflicts."
+   ]
+  },
+  {
+   "id": "n-version-history",
+   "lesson": "version-history",
+   "title": "Version History: Go Back Safely",
+   "intro": "<p>Version History keeps older versions of a shared file. You can look at them, copy a slide from them or restore them.</p>",
+   "terms": [
+    {
+     "term": "Version History",
+     "say": "A list of older versions of the file, with time and name."
+    },
+    {
+     "term": "Restore",
+     "say": "To make an older version the newest one again."
+    }
+   ],
+   "steps": [
+    "Click the file name at the top, then <strong>Version History</strong>.",
+    "Look for the right time and name.",
+    "Click the version to open it.",
+    "Copy the slide that you need.",
+    "Or click <strong>Restore</strong> for the whole file."
+   ],
+   "powerpoint": {
+    "path": "File > Info > Version History",
+    "note": "You can also click the file name at the top of the window. The file must be on OneDrive or SharePoint. An older version opens in its own window. Click <strong>Restore</strong>, or copy a slide from it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/version-history.svg",
+     "alt": "A time line with three versions. Now: slide 3 is gone. Today 10:05, Tom: slide 3 was deleted here. Monday 16:40, Rosa: slide 3 is still good. Copy one slide from Monday, or restore the whole file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three versions",
+    "intro": "<p>Open each version and count the slides.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Where our coffee grows",
+       "subtitle": "A talk for schools"
+      },
+      {
+       "layout": "content",
+       "title": "How a coffee plant grows",
+       "body": [
+        "Three years to the first beans"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Your questions",
+       "body": []
+      }
+     ],
+     "ad": {
+      "vh": [
+       [
+        "Today 10:05",
+        "Tom",
+        [
+         {
+          "layout": "title",
+          "title": "Where our coffee grows",
+          "subtitle": "A talk for schools"
+         },
+         {
+          "layout": "content",
+          "title": "How a coffee plant grows",
+          "body": [
+           "Three years to the first beans"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Your questions",
+          "body": []
+         }
+        ]
+       ],
+       [
+        "Monday 16:40",
+        "Rosa",
+        [
+         {
+          "layout": "title",
+          "title": "Where our coffee grows",
+          "subtitle": "A talk for schools"
+         },
+         {
+          "layout": "content",
+          "title": "How a coffee plant grows",
+          "body": [
+           "Three years to the first beans"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Our farms",
+          "body": [
+           "Two farms in Peru",
+           "One farm in Rwanda"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Your questions",
+          "body": []
+         }
+        ]
+       ],
+       [
+        "Friday 9:10",
+        "Rosa",
+        [
+         {
+          "layout": "title",
+          "title": "Where our coffee grows",
+          "subtitle": "A talk for schools"
+         },
+         {
+          "layout": "content",
+          "title": "How a coffee plant grows",
+          "body": [
+           "Three years to the first beans"
+          ]
+         }
+        ]
+       ]
+      ]
+     },
+     "tools": [
+      "new",
+      "delete",
+      "move"
+     ],
+     "adv": [
+      "versions"
+     ]
+    },
+    "explain": [
+     "Friday: two slides.",
+     "Monday: four slides.",
+     "Today: Tom deleted one."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Restoring the file because of one slide",
+     "why": "All the new work goes away.",
+     "right": "Copy only this slide"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Everything back",
+     "task": "<p>Restore the version of <strong>Monday 16:40</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "asdf",
+        "subtitle": ""
+       },
+       {
+        "layout": "content",
+        "title": "How a coffee plant grows",
+        "body": [
+         "xxxx"
+        ]
+       }
+      ],
+      "ad": {
+       "vh": [
+        [
+         "Today 8:30",
+         "Tom",
+         [
+          {
+           "layout": "title",
+           "title": "asdf",
+           "subtitle": ""
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "xxxx"
+           ]
+          }
+         ]
+        ],
+        [
+         "Monday 16:40",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Our farms",
+           "body": [
+            "Two farms in Peru",
+            "One farm in Rwanda"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Your questions",
+           "body": []
+          }
+         ]
+        ],
+        [
+         "Friday 9:10",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          }
+         ]
+        ]
+       ]
+      },
+      "tools": [
+       "new",
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "versions"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Where our coffee grows",
+        "subtitle": "A talk for schools"
+       },
+       {
+        "layout": "content",
+        "title": "How a coffee plant grows",
+        "body": [
+         "Three years to the first beans"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": []
+       }
+      ]
+     },
+     "explain": "<p>All four slides are there again.</p>"
+    }
+   ],
+   "remember": [
+    "You can go back. So stay calm.",
+    "Copy one slide if only one slide is broken. Restore the file if everything is broken."
+   ]
+  },
+  {
+   "id": "n-two-copies-of-one-file",
+   "lesson": "two-copies-of-one-file",
+   "title": "Two Copies of One File",
+   "intro": "<p>When there are two copies, compare them side by side and bring the good slides into one file.</p>",
+   "terms": [
+    {
+     "term": "Arrange All",
+     "say": "The command that shows two files side by side."
+    },
+    {
+     "term": "Reuse Slides",
+     "say": "The command that copies slides from another file."
+    }
+   ],
+   "steps": [
+    "Open both files.",
+    "Choose <strong>View</strong> &gt; <strong>Arrange All</strong>.",
+    "Write down what is different.",
+    "Copy the slides with <strong>Reuse Slides</strong>, or with copy and paste.",
+    "Delete the second copy."
+   ],
+   "powerpoint": {
+    "path": "View > Arrange All, and Home > New Slide > Reuse Slides",
+    "note": "The old command <strong>Compare</strong> is no longer in Microsoft 365. Put both windows side by side, and copy the slides that you need."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/two-copies-of-one-file.svg",
+     "alt": "Two copies of one report. Rosa changed slide 2, Emil changed slide 4. With Reuse Slides, the good slides come together in one file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find the difference",
+    "intro": "<p>Open <strong>Arrange All</strong> and compare.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our cafés in May",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "Prices go up by 10 cents",
+       "body": [
+        "Coffee 2.60",
+        "Cake 3.20"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "New opening hours",
+       "body": [
+        "Station Road opens at 6:30"
+       ]
+      }
+     ],
+     "ad": {
+      "op": {
+       "report-emil.pptx": [
+        {
+         "layout": "title",
+         "title": "Our cafés in May",
+         "subtitle": "Thimble Hill Coffee Roasters"
+        },
+        {
+         "layout": "content",
+         "title": "Prices in June",
+         "body": [
+          "Coffee 2.50",
+          "Cake 3.10"
+         ]
+        },
+        {
+         "layout": "content",
+         "title": "New opening hours",
+         "body": [
+          "Station Road opens at 6:30"
+         ]
+        },
+        {
+         "layout": "content",
+         "title": "Emil: we need a second oven",
+         "body": [
+          "Bread is empty at eleven",
+          "An oven costs 8,900"
+         ]
+        }
+       ]
+      }
+     },
+     "tools": [
+      "delete",
+      "move"
+     ],
+     "adv": [
+      "sidebyside",
+      "reuse"
+     ]
+    },
+    "explain": [
+     "Slide 2 is different: your prices are new.",
+     "Slide 4 is only in the file of Emil.",
+     "Slides 1 and 3 are the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Looking for the button Compare",
+     "why": "Microsoft took it away in 2025.",
+     "right": "Use Arrange All and Reuse Slides"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ice cream",
+     "task": "<p>Bring the slide <strong>Ice cream</strong> of Nadia to the end of your file.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Summer menu",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Cold drinks",
+        "body": [
+         "Cold brew"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Cakes",
+        "body": [
+         "Plum cake"
+        ]
+       }
+      ],
+      "ad": {
+       "op": {
+        "menu-nadia.pptx": [
+         {
+          "layout": "title",
+          "title": "Summer menu",
+          "subtitle": "Draft"
+         },
+         {
+          "layout": "content",
+          "title": "Cold drinks",
+          "body": [
+           "Cold brew",
+           "Iced tea with mint"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Ice cream",
+          "body": [
+           "Hazelnut",
+           "Lemon"
+          ]
+         }
+        ]
+       }
+      },
+      "at": 3,
+      "tools": [
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "sidebyside",
+       "reuse"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Summer menu",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Cold drinks",
+        "body": [
+         "Cold brew"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Cakes",
+        "body": [
+         "Plum cake"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Ice cream",
+        "body": [
+         "Hazelnut",
+         "Lemon"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Open your last slide first.</p>"
+    }
+   ],
+   "remember": [
+    "Compare first, then bring the good slides over.",
+    "At the end, delete the second copy."
+   ]
+  },
+  {
+   "id": "n-names-library-and-sign-off",
+   "lesson": "names-library-and-sign-off",
+   "title": "File Names, a Slide Library and Sign-off",
+   "intro": "<p>A good file name has a date, a topic and a version. A slide library saves work, and a sign-off ends the project.</p>",
+   "terms": [
+    {
+     "term": "Version number",
+     "say": "A number in the file name, such as v03, that says how new a file is."
+    },
+    {
+     "term": "Slide library",
+     "say": "A folder with finished slides that everybody may use."
+    },
+    {
+     "term": "Final version",
+     "say": "The version after the sign-off. Nobody changes it any more."
+    }
+   ],
+   "steps": [
+    "Write the date with the year first.",
+    "Add a short topic and a version number.",
+    "Put good slides into a shared folder.",
+    "Ask the right person for a clear yes.",
+    "Save a PDF of the final version."
+   ],
+   "powerpoint": {
+    "path": "File > Save a Copy",
+    "note": "Use the same pattern for all the files of a project. For the sign-off, save a PDF too: nobody can change it by accident."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/names-library-and-sign-off.svg",
+     "alt": "A bad file name: report_new_FINAL2. Nobody knows which one is the newest. A good file name: 2026-05-12_cafe-report_v03, with date, topic and version. Then four steps: draft, check, sign-off when Rosa says yes, and a library with good slides",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A name and a yes",
+    "intro": "<p>Open both boxes.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our cafés in May",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "Prices in June",
+       "body": [
+        "Coffee 2.50",
+        "Cake 3.10"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "form:name",
+      "form:signoff"
+     ],
+     "ad": {
+      "fm": {
+       "name": {
+        "title": "The name of the file",
+        "label": "File Name",
+        "hint": "Pattern: date_topic_version, for example 2026-05-12_cafe-report_v03",
+        "f": [
+         [
+          "n",
+          "File name",
+          "text",
+          60
+         ]
+        ]
+       },
+       "signoff": {
+        "title": "Sign-off",
+        "label": "Sign-off",
+        "f": [
+         [
+          "who",
+          "Who says yes?",
+          [
+           "Rosa, the owner",
+           "Tom, an intern",
+           "Nobody"
+          ]
+         ],
+         [
+          "how",
+          "How does this person say yes?",
+          [
+           "In writing, with the version number",
+           "With a smile",
+           "They say nothing"
+          ]
+         ],
+         [
+          "then",
+          "What happens after the yes?",
+          [
+           "We save a PDF and stop changing",
+           "Everybody makes a last small change",
+           "We start again"
+          ]
+         ]
+        ]
+       }
+      },
+      "fv": {
+       "name": {
+        "n": "2026-06-01_may-report_v03"
+       },
+       "signoff": {
+        "who": "Rosa, the owner",
+        "how": "In writing, with the version number",
+        "then": "We save a PDF and stop changing"
+       }
+      }
+     }
+    },
+    "explain": [
+     "The date has the year first.",
+     "v03 is the third version.",
+     "Rosa says yes in writing."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The word final in a file name",
+     "why": "There is always one more change.",
+     "right": "Use version numbers"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The next version",
+     "task": "<p>The file is <strong>2026-06-01_menu_v09</strong>. Write the name of the next version from the same day.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Menu",
+        "body": [
+         "Coffee"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:name"
+      ],
+      "ad": {
+       "fm": {
+        "name": {
+         "title": "The name of the file",
+         "label": "File Name",
+         "hint": "Pattern: date_topic_version, for example 2026-05-12_cafe-report_v03",
+         "f": [
+          [
+           "n",
+           "File name",
+           "text",
+           60
+          ]
+         ]
+        },
+        "signoff": {
+         "title": "Sign-off",
+         "label": "Sign-off",
+         "f": [
+          [
+           "who",
+           "Who says yes?",
+           [
+            "Rosa, the owner",
+            "Tom, an intern",
+            "Nobody"
+           ]
+          ],
+          [
+           "how",
+           "How does this person say yes?",
+           [
+            "In writing, with the version number",
+            "With a smile",
+            "They say nothing"
+           ]
+          ],
+          [
+           "then",
+           "What happens after the yes?",
+           [
+            "We save a PDF and stop changing",
+            "Everybody makes a last small change",
+            "We start again"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Menu",
+        "body": [
+         "Coffee"
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "explain": "<p>2026-06-01_menu_v10</p>"
+    }
+   ],
+   "remember": [
+    "Date, topic, version: then everybody finds the newest file.",
+    "After the sign-off, nobody changes the file."
+   ]
+  }
+ ]
+}

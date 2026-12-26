@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A time line with three versions. Now: slide 3 is gone. Today 10:05, Tom: slide 3 was deleted here. Monday 16:40, Rosa: slide 3 is still good. Copy one slide from Monday, or restore the whole file</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Version History: go back safely</text>
+  <path d="M110 90V400" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="110" cy="112" r="14" fill="#fde047" stroke="#475569" stroke-width="3" />
+  <rect x="150" y="62" width="470" height="104" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="172" y="104" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Now, You</text>
+  <text x="172" y="140" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Slide 3 is gone. Oh no!</text>
+  <circle cx="110" cy="234" r="14" fill="#fde047" stroke="#475569" stroke-width="3" />
+  <rect x="150" y="184" width="470" height="104" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="172" y="226" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Today 10:05, Tom</text>
+  <text x="172" y="262" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Slide 3 was deleted here</text>
+  <circle cx="110" cy="356" r="14" fill="#fde047" stroke="#475569" stroke-width="3" />
+  <rect x="150" y="306" width="470" height="104" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="172" y="348" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Monday 16:40, Rosa</text>
+  <text x="172" y="384" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Slide 3 is still good</text>
+  <path d="M70 356C14 300 14 180 70 116" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copy one slide from Monday, or restore the whole file.</text>
+</svg>
