@@ -7062,7 +7062,7 @@ BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "so
 BASE_MORE_CHECKS = {"format", "query_calc", "query_format", "report_text", "report_calc", "report_align", "report_decimals", "report_layout", "report_format", "label_size", "label_lines", "label_look", "label_fits", "form_control", "form_font", "form_gap"}   # Access Intermediate only: js/access-igcse.js
 BASE_MORE_CHECKS |= {"field_mask", "query_same", "query_kind", "query_prompts", "query_source", "report_group_calc", "report_says", "exported", "form_sub", "form_calc", "form_button", "form_note", "form_mark", "menu",
                      "design_tables", "design_fields", "design_link", "design_links", "design_key", "design_type", "design_size", "design_check", "design_normal"}   # Access Advanced only: js/access-advanced.js and js/access-design.js
-BASE_MORE_CHECKS |= {"x_at", "x_data", "x_same", "x_text", "x_did", "x_ans", "x_try", "x_fits", "x_form", "x_call"}   # Access Expert only: js/access-expert.js
+BASE_MORE_CHECKS |= {"x_at", "x_data", "x_same", "x_text", "x_did", "x_ans", "x_try", "x_fits", "x_form", "x_call", "x_file", "x_right"}   # Access Expert only: js/access-expert.js
 BASE_CHECK_TYPES |= BASE_MORE_CHECKS
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js

@@ -133,7 +133,7 @@
     var m, key, r = null, o;
     if ((m = /^([\s\S]*\]) and answer: (.+)$/.exec(l))) { Lab.answers = m[2].split(" | "); l = m[1]; } else if (!Lab.asking) { Lab.answers = []; }
     for (var k = 0; k < DOER.length; k++) { r = DOER[k](st, l); if (r) { return r; } }
-    if ((m = /^\[Open (.+)\]$/.exec(l))) { o = idOf(st, m[1]); if (!o) { return bad("There is no object with the name " + m[1] + "."); } if (get(st, o).miss) { return bad(get(st, o).miss); } did(st, "open", { n: get(st, o).n }); open(st, o); return get(st, o).n + " is open."; }
+    if ((m = /^\[Open (?!File:|Exclusive|with Shift)(.+)\]$/.exec(l))) { o = idOf(st, m[1]); if (!o) { return bad("There is no object with the name " + m[1] + "."); } r = get(st, o); if (r.of && tab(st, r.of) && tab(st, r.of).miss) { r = tab(st, r.of); } if (r.miss) { return bad(r.miss); } did(st, "open", { n: get(st, o).n }); open(st, o); return get(st, o).n + " is open."; }
     if ((m = /^\[Close (.+)\]$/.exec(l)) && Lab.idOf(st, m[1])) { close(st, idOf(st, m[1])); return m[1] + " is closed."; }
     if ((m = /^\[(.+ View|Print Preview)\]$/.exec(l)) && st.act) { o = VIEW[st.act.charAt(0)].filter(function (v) { return v[1] === m[1]; })[0]; if (o) { r = o[2] && o[2](st); if (r) { return bad(r); } st.view = o[0]; did(st, "view", { v: o[0], n: st.act.slice(2) }); return m[1] + "."; } }
     if ((m = /^\[([^:\]]+?)(?:: ([\s\S]*))?\]$/.exec(l))) { key = ORDER.filter(function (x) { return CMD[x].label === m[1] && has(x); }).sort(function (a, b) { return (CMD[b].on && CMD[b].on(st) ? 1 : 0) - (CMD[a].on && CMD[a].on(st) ? 1 : 0); })[0]; if (key) { return runCmd(st, key, m[2] ? pairs(m[2]) : {}); } }
@@ -371,7 +371,7 @@
     function askCard(need, then) {   // MsgBox with Yes and No, or InputBox
       var box = el("div", "acc-card"), i;
       box.setAttribute("role", "dialog"); box.setAttribute("aria-label", need.p);
-      box.innerHTML = '<p class="acc-ask"><strong>Microsoft Access</strong></p><p class="acx-q">' + esc(need.p) + "</p>" + (need.k === "input" ? '<div class="wd-field"><input type="text" data-answer aria-label="' + esc(need.p) + '" autocomplete="off"></div>' : "") + '<p class="wd-savebox-buttons">' + (need.k === "input" ? '<button type="button" class="quiz-button" data-a="ok">OK</button><button type="button" class="quiz-button pdf-secondary" data-a="">Cancel</button>' : '<button type="button" class="quiz-button" data-a="Yes">Yes</button><button type="button" class="quiz-button pdf-secondary" data-a="No">No</button>') + "</p>";
+      box.innerHTML = '<p class="acc-ask"><strong>Microsoft Access</strong></p><p class="acx-q">' + esc(need.p) + "</p>" + (need.k === "input" ? '<div class="wd-field"><input type="text" data-answer aria-label="' + esc(need.p) + '" autocomplete="off"></div>' : "") + '<p class="wd-savebox-buttons">' + (need.k === "input" ? '<button type="button" class="quiz-button" data-a="ok">OK</button><button type="button" class="quiz-button pdf-secondary" data-a="">Cancel</button>' : Array.isArray(need.k) ? need.k.map(function (x, n) { return '<button type="button" class="quiz-button' + (n ? " pdf-secondary" : "") + '" data-a="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") : '<button type="button" class="quiz-button" data-a="Yes">Yes</button><button type="button" class="quiz-button pdf-secondary" data-a="No">No</button>') + "</p>";
       i = box.querySelector("input");
       box.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("button") : null, a; if (!b) { return; } a = b.getAttribute("data-a"); a = a === "ok" ? i.value : a; shut(); then(a); });
       box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target === i) { e.preventDefault(); box.querySelector("button").click(); } });
@@ -408,7 +408,7 @@
       asks.innerHTML = (SPEC.ask || []).map(function (a) { return '<label class="adz-set"><span>' + esc(a[1]) + '</span><input data-set="Answer: ' + esc(a[0]) + '" value="' + esc(st.ans[a[0]] || "") + '" autocomplete="off"></label>'; }).join("");
       asks.hidden = !(SPEC.ask || []).length;
       foot.innerHTML = "<span>" + (st.cod && st.cod === st.act ? "Code" : obj ? esc((v.filter(function (x) { return x[0] === st.view; })[0] || ["", ""])[1]) : "Ready") + "</span><span>Your work on this page is saved by itself. In Access, press Ctrl + S.</span>";
-      app.classList.toggle("is-shut", shutPane); sideHead.setAttribute("aria-expanded", String(!shutPane));
+      side.hidden = !!(st.K && st.K.on["Display Navigation Pane"] === false); title.firstChild.textContent = st.K ? st.K.on["Application Title"] || st.K.me : (base.file || "database") + ".accdb"; app.classList.toggle("is-shut", shutPane); sideHead.setAttribute("aria-expanded", String(!shutPane));
       if (hold) { y = Array.prototype.filter.call(root.querySelectorAll("[data-set],[data-do]"), function (x) { return (x.getAttribute("data-set") || x.getAttribute("data-do")) === hold; })[0]; if (y && !card) { y.focus({ preventScroll: true }); } }
       dirty = null; busy = false;
       if (Lab.drawn) { Lab.drawn(st, area); }

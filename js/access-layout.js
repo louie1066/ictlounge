@@ -86,6 +86,7 @@
     if (!Object.keys(x.d).length) { return ""; }
     w = now(st, f);
     if (!w.l.t) { return "This recordset is not updateable."; }
+    if (Lab.clash && Lab.clash(st, f, w)) { x.d = {}; return ""; }   // another person changed the record too
     r = fire(st, f, null, "Before Update");
     if (r && (r.bad || r.stop)) { return r.bad || "The record is not saved, because the event Before Update was cancelled. Correct it, or press Undo Record."; }
     vals = Lab.copy(x.d);
@@ -109,6 +110,7 @@
       if (w.i < 0 && f.noadd) { return bad("This form does not allow new records."); }
       y = S.fit(w.l.f[i], v); if (y.bad || w.l.f[i].t === "auto") { return bad(y.bad ? "The value you entered isn't valid for this field. " + c.l + " is " + Lab.TYPES[w.l.f[i].t] + "." : "You cannot type in an AutoNumber."); }
       if (w.i < 0) { x.nw = true; }
+      if (Lab.begin && !Object.keys(x.d).length) { y = Lab.begin(st, f, w); if (y) { return { bad: y }; } }
       was = x.d[c.src]; x.d[c.src] = v;
       y = fire(st, f, c, "Before Update"); if (y && (y.stop || y.bad)) { if (was === undefined) { delete x.d[c.src]; } else { x.d[c.src] = was; } return y.bad ? bad(y.bad) : { bad: Lab.lastSaid || "The new value of " + c.l + " was cancelled.", keep: true }; }
     }
@@ -148,7 +150,7 @@
     if ((m = /^\[Close (.+)\]$/.exec(l)) && Lab.idOf(st, m[1]).charAt(0) === "F") { no = closeForm(st, Lab.get(st, Lab.idOf(st, m[1])).n); return no ? bad(no) : m[1] + " is closed."; }
     if (!f || st.view !== "form") { return null; }
     if ((m = /^\[(First|Previous|Next|Last|New) Record\]$/.exec(l))) { no = Lab.act(st, function () { return move(st, f, { First: "first", Previous: "prev", Next: "next", Last: "last", New: "new" }[m[1]]); }); return no ? bad(no.bad || no) : "Record " + (run(st, f).nw ? "new" : run(st, f).at + 1) + "."; }
-    if (l === "[Save Record]") { no = Lab.act(st, function () { return save(st, f); }); return no ? bad(no.bad || no) : "The record is saved."; }
+    if (l === "[Save Record]") { Lab.dropped = false; no = Lab.act(st, function () { return save(st, f); }); return no ? bad(no.bad || no) : Lab.dropped ? "Your changes are gone. You see the record that is saved now." : "The record is saved."; }
     if (l === "[Undo Record]") { run(st, f).d = {}; return "The changes of this record are gone."; }
     if (l === "[Delete Record]") { w = now(st, f); if (w.i < 0) { return bad("There is no record to delete."); } if (f.nodel) { return bad("This form does not allow deletions."); } no = Lab.del(st, w.l.t, w.r.src); return no ? bad(no) : "The record is deleted."; }
     if ((m = /^\[Click (.+)\]$/.exec(l))) { c = f.c.filter(function (x) { return x.k === "button" && (same(x.n, m[1]) || same(x.l, m[1])); })[0]; if (!c) { return bad("There is no button " + m[1] + "."); } if (c.dis) { return bad("The button is switched off: Enabled is No."); } r = Lab.act(st, function () { return fire(st, f, c, "On Click"); }); return r && r.bad ? r : r && r.none ? "Nothing happens. This button has no action yet." : Lab.lastSaid || "Done."; }
@@ -229,7 +231,7 @@
       if (Lab.events) { p = p.concat(Lab.events(st, f, c)); }
       return { id: "Control " + c.n, p: p };
     });
-    l.push({ id: "Form", first: !l.length, p: [tx("Caption", f, "t"), { k: "Record Source", t: "pick", o: [""].concat(Lab.names2(st)), v: f.of, set: function (v) { f.of = v; return ""; } }, { k: "Order By", t: "text", v: f.sort || "", set: function (v) { var r = v ? S.run("SELECT * FROM [" + f.of + "] ORDER BY " + v, Lab.db(st)) : {}; if (r.bad) { return r.bad; } if (v) { f.sort = v; } else { delete f.sort; } return ""; } }, { k: "Order By On Load", t: "yes", v: f.onl !== false, set: function (v) { if (v) { delete f.onl; } else { f.onl = false; } return ""; } }, yn("Allow Edits", f, "noedit", true), yn("Allow Additions", f, "noadd", true), yn("Allow Deletions", f, "nodel", true)].concat(Lab.events ? Lab.events(st, f, null) : []) });
+    l.push({ id: "Form", first: !l.length, p: [tx("Caption", f, "t"), { k: "Record Source", t: "pick", o: [""].concat(Lab.names2(st)), v: f.of, set: function (v) { f.of = v; return ""; } }, { k: "Order By", t: "text", v: f.sort || "", set: function (v) { var r = v ? S.run("SELECT * FROM [" + f.of + "] ORDER BY " + v, Lab.db(st)) : {}; if (r.bad) { return r.bad; } if (v) { f.sort = v; } else { delete f.sort; } return ""; } }, { k: "Order By On Load", t: "yes", v: f.onl !== false, set: function (v) { if (v) { delete f.onl; } else { f.onl = false; } return ""; } }, yn("Allow Edits", f, "noedit", true), yn("Allow Additions", f, "noadd", true), yn("Allow Deletions", f, "nodel", true)].concat(Lab.formMore ? Lab.formMore(st, f) : [], Lab.events ? Lab.events(st, f, null) : []) });
     return l;
   });
   Lab.names2 = function (st) { return st.T.concat(st.Q).map(function (x) { return x.n; }); };
