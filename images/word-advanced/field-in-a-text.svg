@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The text Please pay followed by the field Owed is inside the If rule, and the letter shows Please pay 40.00 pounds</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A field inside the text of an If</text>
+  <rect x="24" y="60" width="592" height="146" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="38" y="95" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">IF { MERGEFIELD Owed } &gt; 0</text>
+  <text x="38" y="133" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Please pay { MERGEFIELD Owed \# "£0.00" }."</text>
+  <text x="38" y="171" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"You have paid."</text>
+  <rect x="170" y="110" width="352" height="32" rx="6" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M400 146L400 246" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="480" y="274" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">a nested field</text>
+  <rect x="40" y="236" width="260" height="90" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="58" y="270" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Ben,</text>
+  <text x="58" y="304" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Please pay £40.00.</text>
+  <rect x="24" y="346" width="592" height="112" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="378" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">How to do it in Word</text>
+  <text x="42" y="406" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Make the rule first and leave a space for the field. Press Alt + F9.</text>
+  <text x="42" y="433" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Click between the quotation marks and insert the field there.</text>
+</svg>

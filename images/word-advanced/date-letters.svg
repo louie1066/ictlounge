@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of date letters with examples: d is 5, dd is 05, dddd is Saturday, MM is 06, MMM is Jun, MMMM is June, yy is 27, yyyy is 2027</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Letters for a date: Saturday 5 June 2027</text>
+  <rect x="24" y="58" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="87" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">d</text>
+  <rect x="154" y="58" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="87" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <rect x="324" y="58" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="86" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">day, short</text>
+  <rect x="24" y="104" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="133" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dd</text>
+  <rect x="154" y="104" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="133" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">05</text>
+  <rect x="324" y="104" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="132" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">day, two digits</text>
+  <rect x="24" y="150" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="179" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dddd</text>
+  <rect x="154" y="150" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="179" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Saturday</text>
+  <rect x="324" y="150" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="178" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">name of the day</text>
+  <rect x="24" y="196" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="225" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MM</text>
+  <rect x="154" y="196" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="225" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">06</text>
+  <rect x="324" y="196" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="224" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">month, two digits</text>
+  <rect x="24" y="242" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="271" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MMM</text>
+  <rect x="154" y="242" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="271" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Jun</text>
+  <rect x="324" y="242" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="270" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">month, three letters</text>
+  <rect x="24" y="288" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="317" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MMMM</text>
+  <rect x="154" y="288" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="317" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">June</text>
+  <rect x="324" y="288" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="316" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">name of the month</text>
+  <rect x="24" y="334" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="363" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yy</text>
+  <rect x="154" y="334" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="363" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">27</text>
+  <rect x="324" y="334" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="362" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">year, two digits</text>
+  <rect x="24" y="380" width="130" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="40" y="409" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yyyy</text>
+  <rect x="154" y="380" width="170" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="409" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2027</text>
+  <rect x="324" y="380" width="292" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="340" y="408" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">whole year</text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Capital M is the month. Small m is minutes!</text>
+</svg>

@@ -1,0 +1,8230 @@
+{
+ "lessons": [
+  {
+   "id": "calculate-in-a-letter",
+   "title": "Calculate in a Letter",
+   "summary": "Let Word add, take away, multiply and divide the numbers of the list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The list has no total",
+     "html": "<p>The list knows the fee and what each person has paid. It does not know what they still owe. Word can work it out.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Formula field",
+       "say": "A field that starts with = and calculates. The answer is in the letter."
+      },
+      {
+       "word": "Operator",
+       "say": "A sign that says what to do with two numbers: + - * /"
+      }
+     ],
+     "image": {
+      "src": "word-advanced/formula-field.svg",
+      "alt": "The formula field starts with an equals sign. It takes 40 from 85, and the letter shows 45 pounds",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "win": "Ctrl + F9, then type = and the sum",
+      "mac": "Command + F9",
+      "note": "Insert the merge fields with <strong>Insert Merge Field</strong> inside the { }. Then press <kbd>F9</kbd>, or click <strong>Preview Results</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the first sign of a formula field?",
+     "options": [
+      "=",
+      "IF",
+      "#",
+      "£"
+     ],
+     "answer": 0,
+     "explain": "As in Excel, a formula starts with an equals sign."
+    },
+    {
+     "type": "learn",
+     "title": "What do they owe?",
+     "html": "<ol><li>Select <strong>MONEY</strong>. Click <strong>Insert Field { }</strong>.</li><li>Type <strong>=</strong> and a space. Choose <strong>Fee</strong> in the list.</li><li>Type <strong>-</strong> and choose <strong>Paid</strong>.</li><li>Click the button <strong>\\#</strong> for the money format. Click <strong>OK</strong>.</li><li>Preview Ben: 60 - 20 is £40.00.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You still owe MONEY."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "newfield",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Course",
+         "Fee",
+         "Paid"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Dinghy Sailing",
+          85,
+          85
+         ],
+         [
+          "Ben",
+          "Windsurfing",
+          60,
+          20
+         ],
+         [
+          "Chloe",
+          "Night Sailing",
+          120,
+          0
+         ],
+         [
+          "Dina",
+          "Dinghy Sailing",
+          85,
+          40
+         ],
+         [
+          "Eli",
+          "Knots and Ropes",
+          25,
+          25
+         ],
+         [
+          "Fay",
+          "Windsurfing",
+          60,
+          60
+         ],
+         [
+          "Goran",
+          "Night Sailing",
+          120,
+          120
+         ],
+         [
+          "Hana",
+          "Dinghy Sailing",
+          85,
+          0
+         ],
+         [
+          "Isla",
+          "Knots and Ropes",
+          25,
+          0
+         ],
+         [
+          "Jonas",
+          "Windsurfing",
+          60,
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "cheat": [
+      {
+       "code": "{ = { MERGEFIELD A } + { MERGEFIELD B } }",
+       "say": "Add two fields"
+      },
+      {
+       "code": "* and /",
+       "say": "Times and divide"
+      },
+      {
+       "code": "Ctrl + F9",
+       "say": "New { }"
+      }
+     ],
+     "remember": [
+      "Start with = and use + - * /",
+      "Use ( ) for the part that comes first. Add \\# \"£0.00\" for money."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The price is 12 and Ana wants 3. The field is { = { MERGEFIELD Price } * { MERGEFIELD Shirts } \\# \"£0.00\" }. What does her letter say?",
+     "options": [
+      "£36.00",
+      "£15.00",
+      "36",
+      "£4.00"
+     ],
+     "answer": 0,
+     "explain": "12 times 3 is 36, and the switch adds £ and two decimals."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula: half of the fee.",
+     "code": [
+      "{ [[=]] { MERGEFIELD Fee }",
+      "[[/]] 2",
+      "[[\\#]] \"£0.00\" }"
+     ],
+     "extra": [
+      "*",
+      "\\@"
+     ],
+     "explain": "Half means: divide by 2."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the name on the shirt",
+     "html": "<p>Each shirt has its price, and the name on it costs £4 more. Ben takes 3 shirts for £15: he should pay <strong>£57.00</strong>. His letter says something else.</p><p>Correct the formula.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your shirts cost ￼.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Price%20%7D%20%2B%204%20%2A%20%7B%20MERGEFIELD%20Shirts%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "newfield",
+       "codes"
+      ],
+      "lists": {
+       "shirts.xlsx": {
+        "f": [
+         "First_Name",
+         "Shirts",
+         "Price"
+        ],
+        "r": [
+         [
+          "Ana",
+          1,
+          12
+         ],
+         [
+          "Ben",
+          3,
+          15
+         ],
+         [
+          "Chloe",
+          2,
+          12
+         ],
+         [
+          "Dina",
+          4,
+          9.5
+         ],
+         [
+          "Eli",
+          1,
+          9.5
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "shirts.xlsx"
+      }
+     },
+     "hint": "Word multiplies first. Put ( ) around the price and the 4.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “Your shirts cost £57.00.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "Your shirts cost £57.00."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Your shirts cost £16.00.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Your shirts cost £16.00."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "It is still a formula",
+       "fail": "The letter {got}. Edit the field. Do not type a number.",
+       "has": [
+        "=",
+        "Price",
+        "Shirts"
+       ]
+      }
+     ],
+     "solution": [
+      "Click the formula, then Edit Field. Put ( before { MERGEFIELD Price } and ) after the 4. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your shirts cost ￼.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%28%20%7B%20MERGEFIELD%20Price%20%7D%20%2B%204%20%29%20%2A%20%7B%20MERGEFIELD%20Shirts%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "shirts.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Shirts",
+         "Price"
+        ],
+        "r": [
+         [
+          "Ana",
+          1,
+          12
+         ],
+         [
+          "Ben",
+          3,
+          15
+         ],
+         [
+          "Chloe",
+          2,
+          12
+         ],
+         [
+          "Dina",
+          4,
+          9.5
+         ],
+         [
+          "Eli",
+          1,
+          9.5
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a deposit",
+     "html": "<p>To keep a place, each member pays <strong>a quarter of the fee</strong> now.</p><ol><li>In the place of <strong>DEPOSIT</strong>, insert a formula: the fee divided by 4, like <strong>£21.25</strong>.</li><li>In the place of <strong>REST</strong>, insert a formula: the fee minus what is paid, also with £ and two decimals.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay DEPOSIT now. The rest is REST."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "newfield",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Course",
+         "Fee",
+         "Paid"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Dinghy Sailing",
+          85,
+          85
+         ],
+         [
+          "Ben",
+          "Windsurfing",
+          60,
+          20
+         ],
+         [
+          "Chloe",
+          "Night Sailing",
+          120,
+          0
+         ],
+         [
+          "Dina",
+          "Dinghy Sailing",
+          85,
+          40
+         ],
+         [
+          "Eli",
+          "Knots and Ropes",
+          25,
+          25
+         ],
+         [
+          "Fay",
+          "Windsurfing",
+          60,
+          60
+         ],
+         [
+          "Goran",
+          "Night Sailing",
+          120,
+          120
+         ],
+         [
+          "Hana",
+          "Dinghy Sailing",
+          85,
+          0
+         ],
+         [
+          "Isla",
+          "Knots and Ropes",
+          25,
+          0
+         ],
+         [
+          "Jonas",
+          "Windsurfing",
+          60,
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The first field is = { MERGEFIELD Fee } / 4 and the number switch.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Please pay £21.25 now. The rest is £0.00.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Please pay £21.25 now. The rest is £0.00."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “Please pay £30.00 now. The rest is £120.00.”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "Please pay £30.00 now. The rest is £120.00."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "Both fields are formulas",
+       "fail": "The letter {got}. Use Insert Field { } and start with =",
+       "has": [
+        "=",
+        "Fee"
+       ],
+       "count": 2
+      }
+     ],
+     "solution": [
+      "Select DEPOSIT. Click Insert Field { }. The code is = { MERGEFIELD Fee } / 4 \\# \"£0.00\"",
+      "Select REST. Click Insert Field { }. The code is = { MERGEFIELD Fee } - { MERGEFIELD Paid } \\# \"£0.00\""
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay ￼ now. The rest is ￼.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Fee%20%7D%20%2F%204%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          18,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Fee%20%7D%20-%20%7B%20MERGEFIELD%20Paid%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Course",
+         "Fee",
+         "Paid"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Dinghy Sailing",
+          85,
+          85
+         ],
+         [
+          "Ben",
+          "Windsurfing",
+          60,
+          20
+         ],
+         [
+          "Chloe",
+          "Night Sailing",
+          120,
+          0
+         ],
+         [
+          "Dina",
+          "Dinghy Sailing",
+          85,
+          40
+         ],
+         [
+          "Eli",
+          "Knots and Ropes",
+          25,
+          25
+         ],
+         [
+          "Fay",
+          "Windsurfing",
+          60,
+          60
+         ],
+         [
+          "Goran",
+          "Night Sailing",
+          120,
+          120
+         ],
+         [
+          "Hana",
+          "Dinghy Sailing",
+          85,
+          0
+         ],
+         [
+          "Isla",
+          "Knots and Ropes",
+          25,
+          0
+         ],
+         [
+          "Jonas",
+          "Windsurfing",
+          60,
+          60
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "labels",
+   "title": "Labels for Everybody",
+   "summary": "Fill one label, and let Word fill the whole sheet.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ten letters need ten addresses",
+     "html": "<!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Label sheet",
+       "say": "A page of stickers, all with the same size."
+      },
+      {
+       "word": "Update Labels",
+       "say": "The button that copies the first label to all the others."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/label-sheet.svg",
+      "alt": "On the left, the master document: the first label has the fields, the others have Next Record and the same fields. On the right, six labels with six different people",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Start Mail Merge > Labels",
+      "note": "Word shows <strong>Label vendors</strong> and hundreds of <strong>product numbers</strong>. The number is on the packet of your labels. The numbers on our page are made up."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you type the fields?",
+     "options": [
+      "In the first label only",
+      "In every label",
+      "In the last label",
+      "Below the table"
+     ],
+     "answer": 0,
+     "explain": "Update Labels copies the first one."
+    },
+    {
+     "type": "learn",
+     "title": "Make a sheet of labels",
+     "html": "<ol><li>Click <strong>Start Mail Merge</strong> &gt; <strong>Labels</strong>. Choose <strong>CL-23</strong> and click <strong>OK</strong>.</li><li>Click in the <strong>first</strong> label. Insert <strong>First_Name</strong>, a space and <strong>Last_Name</strong>.</li><li>Press <kbd>Enter</kbd>. Insert <strong>Address</strong>. Press <kbd>Enter</kbd> and insert <strong>Town</strong>.</li><li>Click <strong>Update Labels</strong>.</li><li>Click <strong>Preview Results</strong>. Six people are on the first sheet and four on the second one.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "cheat": [
+      {
+       "code": "Start Mail Merge > Labels",
+       "say": "Choose the sheet"
+      },
+      {
+       "code": "Update Labels",
+       "say": "Copy the first label to the others"
+      },
+      {
+       "code": "«Next Record»",
+       "say": "Go on to the next person"
+      }
+     ],
+     "remember": [
+      "Put the fields in the first label only. Then click Update Labels.",
+      "The first label has no Next Record. All the others have one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A sheet has 6 labels and the list has 10 people. How many sheets do you need?",
+     "options": [
+      "2",
+      "1",
+      "10",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "Six on the first sheet and four on the second. The other two labels stay empty."
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in order.",
+     "code": [
+      "First, choose the [[sheet]].",
+      "Then fill the [[first]] label.",
+      "Then click [[Update Labels]].",
+      "At the end, click [[Finish]] & Merge."
+     ],
+     "extra": [
+      "last",
+      "Print"
+     ],
+     "explain": "If you change the first label later, click Update Labels again."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only one label on each sheet",
+     "html": "<p>The first sheet has a label for Ana, and five empty labels. The next sheet has only one for Goran.</p><p>The fields are in the first label. Which step is missing?</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "0,0,1,1;none;tlbr;0;7.8,7.8"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "kind": "labels",
+       "label": {
+        "name": "CL-23",
+        "h": 5,
+        "w": 8,
+        "a": 2,
+        "d": 3
+       }
+      }
+     },
+     "hint": "The other labels have only «Next Record». So they go on to the next person and print nothing.",
+     "checks": [
+      {
+       "type": "result",
+       "label": "Everybody has a label, in the order of the list",
+       "fail": "The finished merge {got}. Click Update Labels.",
+       "has": [
+        "Ms Ana Silva\n4 Quay Street\nOtter Bay\nOB1 4QS",
+        "Mr Ben Cole",
+        "Dr Chloe Adeyemi",
+        "Mr Jonas Falk"
+       ]
+      },
+      {
+       "type": "kind",
+       "label": "The merge makes labels",
+       "fail": "Your merge {got}. Use Start Mail Merge.",
+       "is": "labels"
+      }
+     ],
+     "solution": [
+      "The first label is right already.",
+      "Click Update Labels."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "0,0,1,1;none;tlbr;0;7.8,7.8"
+       },
+       {
+        "t": "￼￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼ ￼\n￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4.9",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "kind": "labels",
+       "label": {
+        "name": "CL-23",
+        "h": 5,
+        "w": 8,
+        "a": 2,
+        "d": 3
+       },
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name badges",
+     "html": "<p>Make badges for all the members.</p><ol><li>Choose the label sheet <strong>CL-34</strong>.</li><li>First line: the <strong>first name</strong>. Second line: the <strong>course</strong>.</li><li>Fill the whole sheet.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Press Enter in the first label for the second line. Then click Update Labels.",
+     "checks": [
+      {
+       "type": "label",
+       "label": "The sheet is CL-34",
+       "fail": "Your page {got}. Click Start Mail Merge > Labels.",
+       "is": {
+        "name": "CL-34"
+       }
+      },
+      {
+       "type": "result",
+       "label": "Everybody has a badge with two lines",
+       "fail": "The finished merge {got}. Look at the first label, then click Update Labels.",
+       "has": [
+        "Ana\nDinghy Sailing",
+        "Ben\nWindsurfing",
+        "Goran\nNight Sailing",
+        "Jonas\nWindsurfing"
+       ],
+       "docs": 1
+      }
+     ],
+     "solution": [
+      "Click Start Mail Merge > Labels. Choose CL-34 and click OK.",
+      "Click in the first label. Insert First_Name, press Enter, insert Course.",
+      "Click Update Labels."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "0,0,1,1;none;tlbr;0;5.2,5.2,5.2"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:4",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       },
+       "kind": "labels",
+       "label": {
+        "name": "CL-34",
+        "h": 4,
+        "w": 5.2,
+        "a": 3,
+        "d": 4
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "custom-labels",
+   "title": "Labels with Your Own Size",
+   "summary": "Measure a label and tell Word its size.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The packet has no number",
+     "html": "<p>Some labels are not in Word's list. Then you need a ruler.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Custom label",
+       "say": "A label with your own size. You make it with New Label."
+      },
+      {
+       "word": "Number across",
+       "say": "How many labels are next to each other in one row."
+      },
+      {
+       "word": "Number down",
+       "say": "How many rows of labels are on the page."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/custom-label.svg",
+      "alt": "A label sheet with three labels across and four down. Arrows show the height and the width of one label",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Start Mail Merge > Labels > New Label",
+      "note": "Word also asks for the <strong>top margin</strong> and <strong>side margin</strong>, and the <strong>pitch</strong>: from the edge of one label to the edge of the next one. With no gap, the pitch is the same as the height or the width."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A page is 21 cm wide. How many labels of 6 cm fit next to each other?",
+     "options": [
+      "3",
+      "4",
+      "2",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "3 times 6 is 18 cm. Four labels need 24 cm."
+    },
+    {
+     "type": "learn",
+     "title": "Make a new label",
+     "html": "<ol><li>Click <strong>Start Mail Merge</strong> &gt; <strong>Labels</strong> &gt; <strong>New Label</strong>.</li><li>Label name: <strong>Jar</strong>. Height: <strong>4</strong>. Width: <strong>6</strong>.</li><li>Number across: <strong>3</strong>. Number down: <strong>4</strong>. Click <strong>OK</strong>.</li><li>Insert <strong>First_Name</strong> in the first label and click <strong>Update Labels</strong>.</li><li>Now try 4 across. What does Word say?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes",
+       "newlabel"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "cheat": [
+      {
+       "code": "Label height",
+       "say": "From the top to the bottom of one label"
+      },
+      {
+       "code": "Label width",
+       "say": "From the left to the right side"
+      },
+      {
+       "code": "Vertical pitch",
+       "say": "Height and the gap below it"
+      },
+      {
+       "code": "Horizontal pitch",
+       "say": "Width and the gap beside it"
+      }
+     ],
+     "remember": [
+      "Measure one label: height and width. Count the labels across and down.",
+      "The labels must fit on the page."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A sheet has 3 labels across and 7 down. How many labels are on it?",
+     "options": [
+      "21",
+      "10",
+      "37",
+      "14"
+     ],
+     "answer": 0,
+     "explain": "3 times 7 is 21."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the settings: labels 5 cm wide and 2 cm high, 4 in each row, 12 rows.",
+     "code": [
+      "Label height: [[2]] cm",
+      "Label width: [[5]] cm",
+      "Number across: [[4]]",
+      "Number down: [[12]]"
+     ],
+     "extra": [
+      "10",
+      "24"
+     ],
+     "explain": "Down means how many rows."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: height and width",
+     "html": "<p>Theo made labels for his jars, but height and width have changed places. The labels are <strong>4 cm high</strong> and <strong>6 cm wide</strong>, <strong>3</strong> across and <strong>4</strong> down.</p><p>Make a new label with the name <strong>Jar</strong>. Put the <strong>first name</strong> in it and fill the sheet.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "0,0,1,1;none;tlbr;0;4,4,4"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:6",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes",
+       "newlabel"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "kind": "labels",
+       "label": {
+        "name": "Jar",
+        "h": 6,
+        "w": 4,
+        "a": 3,
+        "d": 4
+       }
+      }
+     },
+     "hint": "Start again with Start Mail Merge > Labels > New Label. Word empties the page.",
+     "checks": [
+      {
+       "type": "label",
+       "label": "The label is 4 cm high and 6 cm wide, 3 across and 4 down",
+       "fail": "Your page {got}. Click Start Mail Merge > Labels.",
+       "is": {
+        "h": 4,
+        "w": 6,
+        "a": 3,
+        "d": 4
+       }
+      },
+      {
+       "type": "label",
+       "label": "Its name is Jar",
+       "fail": "Your page {got}. Click Start Mail Merge > Labels.",
+       "is": {
+        "name": "Jar"
+       }
+      },
+      {
+       "type": "result",
+       "label": "All ten names are on one sheet",
+       "fail": "The finished merge {got}. Insert First_Name in the first label and click Update Labels.",
+       "has": [
+        "Ana",
+        "Ben",
+        "Chloe",
+        "Jonas"
+       ],
+       "docs": 1
+      }
+     ],
+     "solution": [
+      "Click Start Mail Merge > Labels > New Label. Name Jar, height 4, width 6, across 3, down 4. Click OK.",
+      "Click in the first label and insert First_Name.",
+      "Click Update Labels."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "0,0,1,1;none;tlbr;0;5.2,5.2,5.2"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "kind": "labels",
+       "label": {
+        "name": "Jar",
+        "h": 4,
+        "w": 6,
+        "a": 3,
+        "d": 4
+       },
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tags for the boats",
+     "html": "<p>Make a label with these settings:</p><ul><li>name: <strong>Boat Tag</strong></li><li>height <strong>3 cm</strong>, width <strong>10 cm</strong></li><li><strong>2</strong> across, <strong>8</strong> down</li></ul><p>Each tag says, for example, <strong>Silva, Ana</strong> and in the next line <strong>Level: Beginner</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes",
+       "newlabel"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The first line is Last_Name, a comma, a space and First_Name.",
+     "checks": [
+      {
+       "type": "label",
+       "label": "The label has the right name and size",
+       "fail": "Your page {got}. Click Start Mail Merge > Labels.",
+       "is": {
+        "name": "Boat Tag",
+        "h": 3,
+        "w": 10,
+        "a": 2,
+        "d": 8
+       }
+      },
+      {
+       "type": "result",
+       "label": "Every tag has two lines",
+       "fail": "The finished merge {got}. Look at the first label, then click Update Labels.",
+       "has": [
+        "Silva, Ana\nLevel: Beginner",
+        "Cole, Ben\nLevel: Improver",
+        "Falk, Jonas\nLevel: Beginner"
+       ],
+       "docs": 1
+      }
+     ],
+     "solution": [
+      "Click Start Mail Merge > Labels > New Label. Name Boat Tag, height 3, width 10, across 2, down 8. Click OK.",
+      "In the first label: Last_Name, a comma and a space, First_Name. Press Enter. Type Level: and a space, and insert Level.",
+      "Click Update Labels."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "0,0,1,1;none;tlbr;0;7.8,7.8"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "6,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "6,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "7,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼, ￼\nLevel: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Level"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:2.3",
+        "c": "7,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Level"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "Improver"
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "6 Ferry Road",
+          "Westhaven",
+          "WH1 6FR",
+          "Night Sailing",
+          "Expert"
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "22 Cliff Path",
+          "Otter Bay",
+          "OB2 2CP",
+          "Dinghy Sailing",
+          "Improver"
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "9 Green Lane",
+          "Little Marrow",
+          "LM5 9GL",
+          "Knots and Ropes",
+          "Beginner"
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "14 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Windsurfing",
+          "Beginner"
+         ]
+        ]
+       },
+       "kind": "labels",
+       "label": {
+        "name": "Boat Tag",
+        "h": 3,
+        "w": 10,
+        "a": 2,
+        "d": 8
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-directory",
+   "title": "A Directory: All in One List",
+   "summary": "Make one list with all the records, and not one page for each.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who is on the course?",
+     "html": "<p>Mina wants one page with the names of all the members. Ten letters with one line each would be silly.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Directory",
+       "say": "A kind of merge that puts all the records in one document, one after the other."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/directory.svg",
+      "alt": "Letters: one page for each record. Directory: all the records on one page",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Start Mail Merge > Directory",
+      "note": "The preview shows one record only. You see the whole list after <strong>Finish &amp; Merge</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job needs a directory?",
+     "options": [
+      "A phone list for the office",
+      "Letters to 50 parents",
+      "Address stickers",
+      "An invitation for each guest"
+     ],
+     "answer": 0,
+     "explain": "A phone list has all the records in one document."
+    },
+    {
+     "type": "learn",
+     "title": "Make the list",
+     "html": "<ol><li>Click <strong>Start Mail Merge</strong> &gt; <strong>Directory</strong>.</li><li>Click <strong>Finish &amp; Merge</strong> &gt; <strong>Edit Individual Documents</strong> &gt; <strong>OK</strong>.</li><li>Look: all ten names are on one page.</li><li>Now choose <strong>Letters</strong> and merge again. What is different?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼, ￼: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "recip",
+       "sortfilter",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Age"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          15
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          34
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          47
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          52
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          12
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          16
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          29
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          18
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          61
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          24
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>There is an empty line after the fields. It makes every record start on a new line.</p>",
+     "cheat": [
+      {
+       "code": "Start Mail Merge > Directory",
+       "say": "All the records in one document"
+      },
+      {
+       "code": "Enter after the last field",
+       "say": "Each record starts on a new line"
+      }
+     ],
+     "remember": [
+      "Use a directory for a list with all the records.",
+      "Press Enter after the last field. Type the title in the finished document."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You type the title “Our members” above the fields of a directory with 10 records. How often is it in the finished list?",
+     "options": [
+      "10 times",
+      "Once",
+      "Never",
+      "On every page"
+     ],
+     "answer": 0,
+     "explain": "Everything on the page comes again for each record."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[directory]] puts all the records in one document.",
+      "Press [[Enter]] after the last field.",
+      "Type the title in the [[finished]] document."
+     ],
+     "extra": [
+      "master",
+      "Tab"
+     ],
+     "explain": "The header of the page is also a good place for a title."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the title comes ten times",
+     "html": "<p>In the finished list, the words <strong>Our members</strong> stand above every single name.</p><p>Take the title out of the master document. Leave everything else as it is.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Our members"
+       },
+       {
+        "t": "￼, ￼: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "recip",
+       "sortfilter",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Age"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          15
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          34
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          47
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          52
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          12
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          16
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          29
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          18
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          61
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          24
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "kind": "directory"
+      }
+     },
+     "hint": "Delete the whole first line, also its Enter.",
+     "checks": [
+      {
+       "type": "kind",
+       "label": "The merge makes a directory",
+       "fail": "Your merge {got}. Use Start Mail Merge.",
+       "is": "directory"
+      },
+      {
+       "type": "result",
+       "label": "The list has no title any more, and each name is on its own line",
+       "fail": "The finished merge {got}. Delete only the title.",
+       "has": [
+        "Silva, Ana: Otter Bay\nCole, Ben: Westhaven",
+        "Falk, Jonas: Otter Bay"
+       ],
+       "lacks": [
+        "Our members"
+       ],
+       "docs": 1
+      }
+     ],
+     "solution": [
+      "Select the line Our members and delete it, and then delete the empty line."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼, ￼: ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "kind": "directory",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Age"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          15
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          34
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          47
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          52
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          12
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          16
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          29
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          18
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          61
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          24
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a list of ages",
+     "html": "<p>Make a directory with lines like <strong>Silva, Ana (15)</strong>.</p><ol><li>The merge makes a <strong>directory</strong>.</li><li>Each line: last name, a comma, a space, first name, a space, and the age in ( ).</li><li>Press <kbd>Enter</kbd> at the end.</li><li>Sort the records by <strong>Last_Name</strong>, A to Z.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "recip",
+       "sortfilter",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Age"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          15
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          34
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          47
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          52
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          12
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          16
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          29
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          18
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          61
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          24
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Type the comma, the spaces and the brackets yourself.",
+     "checks": [
+      {
+       "type": "kind",
+       "label": "The merge makes a directory",
+       "fail": "Your merge {got}. Use Start Mail Merge.",
+       "is": "directory"
+      },
+      {
+       "type": "result",
+       "label": "The list is right and in the order of the last names",
+       "fail": "The finished merge {got}. Look at the signs, and at Edit Recipient List, Sort.",
+       "has": [
+        "Adeyemi, Chloe (47)\nBrandt, Eli (12)\nCole, Ben (34)",
+        "Vuk, Goran (29)"
+       ],
+       "docs": 1
+      }
+     ],
+     "solution": [
+      "Click Start Mail Merge > Directory.",
+      "Insert Last_Name, type a comma and a space, insert First_Name, type a space and (, insert Age, type ). Press Enter.",
+      "Click Edit Recipient List, then Sort. Sort by Last_Name, Ascending. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼, ￼ (￼)",
+        "m": [
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Age"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Age"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          15
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          34
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          47
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          52
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          12
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          16
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          29
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          18
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          61
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          24
+         ]
+        ]
+       },
+       "kind": "directory",
+       "rec": {
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "next-record",
+   "title": "Next Record and Next Record If",
+   "summary": "Put two people on one page, and leave one out.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two tickets on one page",
+     "html": "<p>A ticket is small. With one ticket on each page, you waste a lot of paper.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Next Record",
+       "say": "A rule that goes on to the next person, but stays on the same page."
+      },
+      {
+       "word": "Next Record If",
+       "say": "A rule that goes on to the next person only if a condition is true."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/next-record.svg",
+      "alt": "A page with two tickets. Next Record stands between them, so the first ticket is for Ana and the second one for Ben",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Rules > Next Record",
+      "note": "In a sheet of labels, Word puts this rule in for you."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "There are 6 people, and each page has room for 3 tickets. How many Next Record fields are on the page?",
+     "options": [
+      "2",
+      "3",
+      "6",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The first ticket needs none. The second and the third one need one each."
+    },
+    {
+     "type": "learn",
+     "title": "Save paper",
+     "html": "<ol><li>Look at the preview: both tickets on the page are for Ana.</li><li>Click <strong>Preview Results</strong> again. Click at the start of the line with the second ticket.</li><li>Click <strong>Rules</strong> &gt; <strong>Next Record</strong>.</li><li>Look at the preview: Ana and Ben, then Chloe and Dina.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Ticket for ￼ on the boat ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Boat"
+         ]
+        ]
+       },
+       {
+        "t": "- - - - - - - - - -"
+       },
+       {
+        "t": "Ticket for ￼ on the boat ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Boat"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:next,nextif",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Boat",
+         "Comes"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Ben",
+          "Gull",
+          "No"
+         ],
+         [
+          "Chloe",
+          "Heron",
+          "Yes"
+         ],
+         [
+          "Dina",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Eli",
+          "Gull",
+          "No"
+         ],
+         [
+          "Fay",
+          "Heron",
+          "Yes"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "cheat": [
+      {
+       "code": "{ NEXT }",
+       "say": "Go on to the next record"
+      },
+      {
+       "code": "{ NEXTIF { MERGEFIELD Comes } = \"No\" }",
+       "say": "Go on only if the answer is No"
+      }
+     ],
+     "remember": [
+      "Put Next Record between two sets of fields, never before the first one.",
+      "To leave people out, a filter is easier than Next Record If."
+     ],
+     "after": "<p>Next Record If goes on by <strong>one</strong> record only. If two people with No stand one after the other, the second one still gets a letter. So for most jobs, a <strong>filter</strong> is the better choice.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Next Record stands before the first ticket. Who gets no ticket?",
+     "options": [
+      "The first person in the list",
+      "The last person in the list",
+      "Nobody gets one",
+      "Everybody gets one"
+     ],
+     "answer": 0,
+     "explain": "Word goes on before it has printed the first record."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Next Record stays on the [[same]] page.",
+      "It stands [[between]] two sets of fields.",
+      "[[Next Record If]] needs a condition."
+     ],
+     "extra": [
+      "new",
+      "before"
+     ],
+     "explain": "Labels use Next Record too."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Ana has no ticket",
+     "html": "<p>There are two tickets on each page. But the first ticket is for Ben, and Ana has none.</p><p>Move the rule to the right place.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼Ticket for ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ]
+       },
+       {
+        "t": "- - - - - - - - - -"
+       },
+       {
+        "t": "Ticket for ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:next,nextif",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Boat",
+         "Comes"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Ben",
+          "Gull",
+          "No"
+         ],
+         [
+          "Chloe",
+          "Heron",
+          "Yes"
+         ],
+         [
+          "Dina",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Eli",
+          "Gull",
+          "No"
+         ],
+         [
+          "Fay",
+          "Heron",
+          "Yes"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Delete «Next Record» at the top. Insert it again before the second ticket.",
+     "checks": [
+      {
+       "type": "result",
+       "label": "Everybody has one ticket, and there are three pages",
+       "fail": "The finished merge {got}. Look at the place of Next Record.",
+       "has": [
+        "Ticket for Ana",
+        "Ticket for Ben",
+        "Ticket for Chloe",
+        "Ticket for Dina",
+        "Ticket for Eli",
+        "Ticket for Fay"
+       ],
+       "count": [
+        "Ticket for",
+        6
+       ],
+       "docs": 3
+      }
+     ],
+     "solution": [
+      "Click «Next Record» at the top and press Delete.",
+      "Click at the start of the second ticket. Click Rules > Next Record."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Ticket for ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ]
+       },
+       {
+        "t": "- - - - - - - - - -"
+       },
+       {
+        "t": "￼Ticket for ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Boat",
+         "Comes"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Ben",
+          "Gull",
+          "No"
+         ],
+         [
+          "Chloe",
+          "Heron",
+          "Yes"
+         ],
+         [
+          "Dina",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Eli",
+          "Gull",
+          "No"
+         ],
+         [
+          "Fay",
+          "Heron",
+          "Yes"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: some people do not come",
+     "html": "<p>In the field <strong>Comes</strong>, two people have the answer <strong>No</strong>. They need no letter.</p><p>Put a <strong>Next Record If</strong> rule at the <strong>very start</strong>: if <strong>Comes</strong> is <strong>No</strong>, go on to the next record.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You sail on the boat ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Boat"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:next,nextif",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Boat",
+         "Comes"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Ben",
+          "Gull",
+          "No"
+         ],
+         [
+          "Chloe",
+          "Heron",
+          "Yes"
+         ],
+         [
+          "Dina",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Eli",
+          "Gull",
+          "No"
+         ],
+         [
+          "Fay",
+          "Heron",
+          "Yes"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Click at the start of the first line. Comes, Equal to, No.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "There is a Next Record If rule",
+       "fail": "The letter {got}. Use Rules, Next Record If.",
+       "has": [
+        "NEXTIF",
+        "Comes"
+       ]
+      },
+      {
+       "type": "result",
+       "label": "Four people get a letter: Ana, Chloe, Dina and Fay",
+       "fail": "The finished merge {got}. Look at the condition, and at the place of the rule.",
+       "has": [
+        "Dear Ana,",
+        "Dear Chloe,",
+        "Dear Dina,",
+        "Dear Fay,"
+       ],
+       "lacks": [
+        "Dear Ben",
+        "Dear Eli"
+       ],
+       "count": [
+        "Dear",
+        4
+       ]
+      }
+     ],
+     "solution": [
+      "Click at the start of the letter. Rules > Next Record If. Comes, Equal to, No. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXTIF%20%7B%20MERGEFIELD%20Comes%20%7D%20%3D%20%22No%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You sail on the boat ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Boat"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Boat",
+         "Comes"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Ben",
+          "Gull",
+          "No"
+         ],
+         [
+          "Chloe",
+          "Heron",
+          "Yes"
+         ],
+         [
+          "Dina",
+          "Petrel",
+          "Yes"
+         ],
+         [
+          "Eli",
+          "Gull",
+          "No"
+         ],
+         [
+          "Fay",
+          "Heron",
+          "Yes"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tables-and-charts-from-excel",
+   "title": "A Table or Chart from Excel",
+   "summary": "Decide if a table or chart in your letter is a copy or a link.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same picture in every letter",
+     "html": "<p>A letter can also have a table or a chart from Excel. It is the same for everybody. But what happens when the numbers change?</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Embedded object",
+       "say": "A copy of a table or chart from Excel. It is a part of the Word file."
+      },
+      {
+       "word": "Linked object",
+       "say": "A table or chart that shows what is in the Excel file."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/embed-or-link.svg",
+      "alt": "Embedded: the table is a copy inside the document. Linked: the table shows what is in the workbook, also after a change",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Copy in Excel. Then in Word: Home > Paste > Keep Source Formatting & Embed Workbook, or & Link Data",
+      "note": "For cells, use <strong>Paste Special</strong> &gt; <strong>Microsoft Excel Worksheet Object</strong>, with <strong>Paste</strong> or <strong>Paste link</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You send your Word file to a friend. The Excel file stays with you. What is safe?",
+     "options": [
+      "An embedded table",
+      "A linked table",
+      "Both are safe",
+      "Neither is safe"
+     ],
+     "answer": 0,
+     "explain": "The embedded table is inside the Word file. The link would look for a file that your friend does not have."
+    },
+    {
+     "type": "learn",
+     "title": "One of each",
+     "html": "<ol><li>Click on the empty line under <strong>A copy:</strong> and click <strong>Paste from Excel</strong> &gt; <strong>Embed Workbook</strong>.</li><li>Click on the empty line under <strong>A link:</strong> and choose <strong>Link Data</strong>.</li><li>Click <strong>Change the workbook</strong>. The boats cost more now.</li><li>Which table has the new prices?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "A copy:"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "A link:"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "xl"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Little Marrow"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "xl": {
+       "file": "prices.xlsx",
+       "what": "The price table",
+       "cells": [
+        [
+         "Boat",
+         "One hour"
+        ],
+        [
+         "Dinghy",
+         "£9"
+        ],
+        [
+         "Kayak",
+         "£6"
+        ]
+       ],
+       "then": [
+        [
+         "Boat",
+         "One hour"
+        ],
+        [
+         "Dinghy",
+         "£12"
+        ],
+        [
+         "Kayak",
+         "£7"
+        ]
+       ]
+      }
+     },
+     "after": "<p>In Word, right-click a linked object and choose <strong>Update Link</strong>. Word also asks when you open the file.</p>",
+     "cheat": [
+      {
+       "code": "Embed",
+       "say": "A copy in the Word file. It does not change with the workbook."
+      },
+      {
+       "code": "Link",
+       "say": "Shows the workbook. It can be updated."
+      }
+     ],
+     "remember": [
+      "Embed it if the file goes to other people.",
+      "Link it if the numbers will change."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The workbook of a linked chart moves to another folder. What happens?",
+     "options": [
+      "Word cannot find it, so the chart is not updated",
+      "The chart moves too",
+      "The chart is embedded now",
+      "Word makes a new workbook"
+     ],
+     "answer": 0,
+     "explain": "The link keeps the old place of the file."
+    },
+    {
+     "type": "fill",
+     "ask": "Embed or link?",
+     "code": [
+      "The numbers change every day: [[link]]",
+      "The letter goes to a customer by email: [[embed]]"
+     ],
+     "extra": [
+      "merge",
+      "sort"
+     ],
+     "explain": "A link can be updated. An embedded table is inside the file, so it travels with it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: last year's prices",
+     "html": "<p>The prices change every month. Mina wants the table in the letter to change too. But the table is a <strong>copy</strong>.</p><p>Delete it. Paste the table again in the same place, <strong>linked</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "These are our prices:"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;EMBED%20Excel.Sheet.12"
+         ]
+        ]
+       },
+       {
+        "t": "See you soon!"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "xl",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Little Marrow"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "xl": {
+       "file": "prices.xlsx",
+       "what": "The price table",
+       "cells": [
+        [
+         "Boat",
+         "One hour"
+        ],
+        [
+         "Dinghy",
+         "£9"
+        ],
+        [
+         "Kayak",
+         "£6"
+        ]
+       ],
+       "then": [
+        [
+         "Boat",
+         "One hour"
+        ],
+        [
+         "Dinghy",
+         "£12"
+        ],
+        [
+         "Kayak",
+         "£7"
+        ]
+       ]
+      }
+     },
+     "hint": "Click the table and press Delete. Then use Paste from Excel, Link Data.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The table is linked to prices.xlsx",
+       "fail": "The letter {got}. Choose Link Data.",
+       "has": [
+        "LINK",
+        "prices.xlsx"
+       ],
+       "count": 1
+      },
+      {
+       "type": "code",
+       "label": "The old copy is gone",
+       "fail": "The letter {got}. Click it and press Delete.",
+       "has": [
+        "EMBED"
+       ],
+       "none": true
+      },
+      {
+       "type": "code",
+       "label": "The table is on the line under “These are our prices:”",
+       "fail": "The letter {got}. Click on that line first.",
+       "has": [
+        "LINK"
+       ],
+       "under": "These are our prices"
+      }
+     ],
+     "solution": [
+      "Click the table and press Delete. Click Paste from Excel > Link Data: The price table."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "These are our prices:"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;LINK%20Excel.Sheet.12%20%22prices.xlsx%22"
+         ]
+        ]
+       },
+       {
+        "t": "See you soon!"
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Little Marrow"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a chart for the parents",
+     "html": "<p>The letter with the race results goes to many people by email. They do not have the Excel file.</p><p>Paste the <strong>chart</strong> on the empty line, in the right way.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Here are the winners of the summer:"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Mina Okoro"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "xl",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Little Marrow"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "xl": {
+       "file": "winners.xlsx",
+       "what": "The chart",
+       "chart": true,
+       "cells": [
+        [
+         "Boat",
+         "Races"
+        ],
+        [
+         "Petrel",
+         9
+        ],
+        [
+         "Gull",
+         4
+        ],
+        [
+         "Heron",
+         7
+        ]
+       ],
+       "then": [
+        [
+         "Boat",
+         "Races"
+        ],
+        [
+         "Petrel",
+         9
+        ],
+        [
+         "Gull",
+         8
+        ],
+        [
+         "Heron",
+         7
+        ]
+       ]
+      }
+     },
+     "hint": "The chart must be inside the Word file.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The chart is embedded",
+       "fail": "The letter {got}. The readers do not have the workbook.",
+       "has": [
+        "EMBED Excel.Chart"
+       ],
+       "count": 1
+      },
+      {
+       "type": "code",
+       "label": "There is no linked chart",
+       "fail": "The letter {got}. Click it and press Delete.",
+       "has": [
+        "LINK"
+       ],
+       "none": true
+      },
+      {
+       "type": "code",
+       "label": "The chart is on the empty line",
+       "fail": "The letter {got}. Click on the empty line first.",
+       "has": [
+        "EMBED"
+       ],
+       "under": "Here are the winners"
+      }
+     ],
+     "solution": [
+      "Click on the empty line. Click Paste from Excel > Embed Workbook: The chart."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Here are the winners of the summer:"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;EMBED%20Excel.Chart.8"
+         ]
+        ]
+       },
+       {
+        "t": "Mina Okoro"
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Little Marrow"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-the-finished-merge",
+   "title": "Check the Finished Merge",
+   "summary": "Find the small mistakes that cost the most marks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Five questions",
+     "html": "<p>Most lost marks are not about hard things. They are about a space, a date or a file name.</p>",
+     "image": {
+      "src": "word-advanced/merge-checklist.svg",
+      "alt": "A checklist: who, fields, dates and money, text, files",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: evidence for labels",
+      "note": "Show two things: the sheet with its fields, and the finished labels."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You find a mistake in the finished letters. What do you do?",
+     "options": [
+      "Correct the master document and merge again",
+      "Correct it in each finished letter",
+      "Correct the list only",
+      "Leave it"
+     ],
+     "answer": 0,
+     "explain": "Then both files are right, and the evidence fits."
+    },
+    {
+     "type": "learn",
+     "title": "Be the examiner",
+     "html": "<p>This letter should go to the <strong>Beginners</strong> only. There are three mistakes. Use the preview and the field codes to find them.</p><ol><li>Look at the greeting.</li><li>Look at the date.</li><li>Look at the people who get a letter.</li></ol><p>Correct what you find. The next task checks another letter.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:if,skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Course",
+         "Start_Date",
+         "Level",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Dinghy Sailing",
+          "2027-06-05",
+          "Improver",
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Windsurfing",
+          "2027-04-17",
+          "Beginner",
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "cheat": [
+      {
+       "code": "Who?",
+       "say": "The right people, in the right order"
+      },
+      {
+       "code": "Fields?",
+       "say": "Spaces, commas, no gaps"
+      },
+      {
+       "code": "Dates and money?",
+       "say": "The format of the task"
+      },
+      {
+       "code": "Text?",
+       "say": "One letter for each text"
+      },
+      {
+       "code": "Files?",
+       "say": "Exact names, right folder"
+      }
+     ],
+     "remember": [
+      "Check who, fields, dates and money, text, and files.",
+      "If you change anything, make the letters again and save them again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change one word in the master document after the merge. What about the finished letters?",
+     "options": [
+      "They still have the old word",
+      "They change by themselves",
+      "They are deleted",
+      "They ask you"
+     ],
+     "answer": 0,
+     "explain": "The finished letters are a new document with no fields. Merge again."
+    },
+    {
+     "type": "fill",
+     "ask": "What do you check?",
+     "code": [
+      "£40 or £40.00: [[money]]",
+      "4/10/2027 or 10 April 2027: [[date]]",
+      "Dear Mr  Cole: [[spaces]]",
+      "PARTY Letters or PARTY LETTERS: [[file name]]"
+     ],
+     "extra": [
+      "people",
+      "colors"
+     ],
+     "explain": "Each of these can cost a mark."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: four in one letter",
+     "html": "<p>The task was: a letter to everybody who <strong>owes money</strong>, sorted by <strong>last name</strong> (A to Z). Dates like <strong>10 April 2027</strong> and money like <strong>£45.00</strong>.</p><p>Find four mistakes and correct them.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼ ,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMM%20yy%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:if,skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Course",
+         "Start_Date",
+         "Level",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Dinghy Sailing",
+          "2027-06-05",
+          "Improver",
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Windsurfing",
+          "2027-04-17",
+          "Beginner",
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Look at the comma, the date code, the money, and the list of people.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "The people who owe money get a letter, sorted by last name",
+       "fail": "Your merge {got}. Filter: Owed, Greater than, 0. Sort: Last_Name.",
+       "is": [
+        "Chloe",
+        "Ben",
+        "Dina",
+        "Isla",
+        "Hana"
+       ],
+       "order": true
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “Dear Mrs Haddad,”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "Dear Mrs Haddad,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “starts on 10 April 2027.”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "starts on 10 April 2027."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “Please pay £45.00.”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "Please pay £45.00."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Delete the space before the comma.",
+      "Click the date, then Edit Field. Change the code to d MMMM yyyy.",
+      "Click Owed, then Edit Field. Add \\# \"£0.00\". Delete the £ that is typed in the letter.",
+      "Click Edit Recipient List, then Filter: Owed, Greater than, 0. Then Sort: Last_Name, Ascending. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay ￼.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Owed%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Course",
+         "Start_Date",
+         "Level",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Dinghy Sailing",
+          "2027-06-05",
+          "Improver",
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Windsurfing",
+          "2027-04-17",
+          "Beginner",
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Owed",
+          ">",
+          "0",
+          "and"
+         ]
+        ],
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the job",
+     "html": "<p>The letter is ready, but one thing is wrong: <strong>Experts</strong> should get no letter.</p><ol><li>Filter the list, so that everybody except the Experts gets a letter.</li><li>Save the letter as <strong>START MASTER</strong> in <strong>Paper 4</strong>.</li><li>Make the letters and save them as <strong>START LETTERS</strong> in <strong>Paper 4</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.￼",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Owed%20%7D%20%3E%200%20%22%20Please%20pay%20%7B%20MERGEFIELD%20Owed%20%5C%23%20%22%C2%A30.00%22%20%7D.%22%20%22%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:if,skip",
+       "codes",
+       "save"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Course",
+         "Start_Date",
+         "Level",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Dinghy Sailing",
+          "2027-06-05",
+          "Improver",
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Windsurfing",
+          "2027-04-17",
+          "Beginner",
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "The filter is: Level, Not equal to, Expert. First the filter, then the merge.",
+     "checks": [
+      {
+       "type": "who",
+       "label": "Everybody except the Experts gets a letter",
+       "fail": "Your merge {got}. Filter: Level, Not equal to, Expert.",
+       "is": [
+        "Ana",
+        "Ben",
+        "Dina",
+        "Eli",
+        "Fay",
+        "Hana",
+        "Isla",
+        "Jonas"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “10 April 2027. Please pay £45.00.”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "10 April 2027. Please pay £45.00."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as START MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type START MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "START MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as START LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "START LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Filter: Level, Not equal to, Expert. Click OK.",
+      "Click Save As. File name: START MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: START LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.￼",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Owed%20%7D%20%3E%200%20%22%20Please%20pay%20%7B%20MERGEFIELD%20Owed%20%5C%23%20%22%C2%A30.00%22%20%7D.%22%20%22%22"
+         ]
+        ]
+       }
+      ],
+      "saved": {
+       "name": "START MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Course",
+         "Start_Date",
+         "Level",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Dinghy Sailing",
+          "2027-04-10",
+          "Beginner",
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Windsurfing",
+          "2027-04-17",
+          "Improver",
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Night Sailing",
+          "2027-05-08",
+          "Expert",
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Dinghy Sailing",
+          "2027-06-05",
+          "Improver",
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Knots and Ropes",
+          "2027-03-20",
+          "Beginner",
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Windsurfing",
+          "2027-04-17",
+          "Beginner",
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Level",
+          "<>",
+          "Expert",
+          "and"
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "START LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-exam-task",
+   "title": "Quiz and Exam Tasks: Fernside Seed Swap",
+   "summary": "Six quick questions, then a sheet of labels and a list with sums.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which field calculates the total price?",
+     "options": [
+      "{ = { MERGEFIELD Price } * { MERGEFIELD Packets } }",
+      "{ IF { MERGEFIELD Price } * { MERGEFIELD Packets } }",
+      "{ MERGEFIELD Price * Packets }",
+      "{ SUM Price Packets }"
+     ],
+     "answer": 0,
+     "explain": "A formula starts with = and each merge field has its own { }."
+    },
+    {
+     "type": "quiz",
+     "ask": "You fill in every label of the sheet yourself.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Fill in the first one and click Update Labels."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which merge makes a phone list on one page?",
+     "options": [
+      "Directory",
+      "Letters",
+      "Envelopes",
+      "Emails"
+     ],
+     "answer": 0,
+     "explain": "A directory puts the records one after the other."
+    },
+    {
+     "type": "quiz",
+     "ask": "Next Record starts a new page.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It goes on to the next record on the same page."
+    },
+    {
+     "type": "quiz",
+     "ask": "The numbers in the workbook change every week. The letter should show the new ones. What do you use?",
+     "options": [
+      "A linked table",
+      "An embedded table",
+      "A picture of the table",
+      "A screenshot"
+     ],
+     "answer": 0,
+     "explain": "Only a link can be updated."
+    },
+    {
+     "type": "quiz",
+     "ask": "A label is 7 cm wide and an A4 page is 21 cm wide. The most you can have across is ...",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "3 times 7 is 21."
+    },
+    {
+     "type": "code",
+     "title": "Exam task 1: labels for the seed boxes",
+     "html": "<p><strong>9 marks.</strong> Every swapper gets a label for a box of seeds.</p><ol><li>Link the page to <strong>swappers.xlsx</strong>. (1)</li><li>Make a new label: name <strong>Seed Label</strong>, height <strong>4.5 cm</strong>, width <strong>6 cm</strong>, <strong>3</strong> across, <strong>6</strong> down. (3)</li><li>First line: first name and last name. Second line: the address. Third line: the town. (2)</li><li>Fill the whole sheet. (1)</li><li>Save the sheet as <strong>SEEDS MASTER</strong> and the finished labels as <strong>SEEDS LABELS</strong>, both in <strong>Paper 4</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "rules:next",
+       "codes",
+       "newlabel",
+       "save"
+      ],
+      "lists": {
+       "swappers.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Packets",
+         "Price"
+        ],
+        "r": [
+         [
+          "Ivy",
+          "Palmer",
+          "3 Fern Close",
+          "Fernside",
+          6,
+          0.5
+         ],
+         [
+          "Noah",
+          "Tran",
+          "11 Brook Lane",
+          "Fernside",
+          2,
+          1.25
+         ],
+         [
+          "Olga",
+          "Weiss",
+          "40 Meadow Way",
+          "Dunbury",
+          10,
+          0.75
+         ],
+         [
+          "Paolo",
+          "Conti",
+          "7 Fern Close",
+          "Fernside",
+          4,
+          2
+         ],
+         [
+          "Ruth",
+          "Abara",
+          "19 Station Road",
+          "Dunbury",
+          12,
+          0.5
+         ],
+         [
+          "Seb",
+          "Lund",
+          "2 Orchard Row",
+          "Fernside",
+          3,
+          1.5
+         ],
+         [
+          "Tess",
+          "Moyo",
+          "25 Brook Lane",
+          "Fernside",
+          8,
+          0.25
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Make the label first, because Word empties the page. Then insert the fields.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to swappers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose swappers.xlsx.",
+       "is": "swappers.xlsx"
+      },
+      {
+       "type": "label",
+       "label": "The label has the right name and size",
+       "fail": "Your page {got}. Click Start Mail Merge > Labels.",
+       "is": {
+        "name": "Seed Label",
+        "h": 4.5,
+        "w": 6,
+        "a": 3,
+        "d": 6
+       }
+      },
+      {
+       "type": "result",
+       "label": "Everybody has a label with three lines",
+       "fail": "The finished merge {got}. Look at the first label, then click Update Labels.",
+       "has": [
+        "Ivy Palmer\n3 Fern Close\nFernside",
+        "Noah Tran\n11 Brook Lane\nFernside",
+        "Tess Moyo\n25 Brook Lane\nFernside"
+       ],
+       "docs": 1
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as SEEDS MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type SEEDS MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "SEEDS MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as SEEDS LABELS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "SEEDS LABELS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose swappers.xlsx.",
+      "Click Start Mail Merge > Labels > New Label. Name Seed Label, height 4.5, width 6, across 3, down 6. Click OK.",
+      "In the first label: First_Name, a space, Last_Name, Enter, Address, Enter, Town.",
+      "Click Update Labels.",
+      "Click Save As. File name: SEEDS MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: SEEDS LABELS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "0,0,1,1;none;tlbr;0;5.2,5.2,5.2"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.9",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "saved": {
+       "name": "SEEDS MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "swappers.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Packets",
+         "Price"
+        ],
+        "r": [
+         [
+          "Ivy",
+          "Palmer",
+          "3 Fern Close",
+          "Fernside",
+          6,
+          0.5
+         ],
+         [
+          "Noah",
+          "Tran",
+          "11 Brook Lane",
+          "Fernside",
+          2,
+          1.25
+         ],
+         [
+          "Olga",
+          "Weiss",
+          "40 Meadow Way",
+          "Dunbury",
+          10,
+          0.75
+         ],
+         [
+          "Paolo",
+          "Conti",
+          "7 Fern Close",
+          "Fernside",
+          4,
+          2
+         ],
+         [
+          "Ruth",
+          "Abara",
+          "19 Station Road",
+          "Dunbury",
+          12,
+          0.5
+         ],
+         [
+          "Seb",
+          "Lund",
+          "2 Orchard Row",
+          "Fernside",
+          3,
+          1.5
+         ],
+         [
+          "Tess",
+          "Moyo",
+          "25 Brook Lane",
+          "Fernside",
+          8,
+          0.25
+         ]
+        ]
+       },
+       "kind": "labels",
+       "label": {
+        "name": "Seed Label",
+        "h": 4.5,
+        "w": 6,
+        "a": 3,
+        "d": 6
+       },
+       "merged": {
+        "saved": {
+         "name": "SEEDS LABELS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: evidence for labels",
+      "note": "Show two things: the sheet with its fields, and the finished labels."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Exam task 2: what everybody pays",
+     "html": "<p><strong>9 marks.</strong> The club needs one list with lines like <strong>Palmer, Ivy: 6 packets, £3.00</strong></p><ol><li>The merge makes a <strong>directory</strong>. (1)</li><li>Each line has the last name, the first name and the number of packets, with these signs and words. (3)</li><li>The money is a <strong>formula field</strong>: packets times price, with £ and two decimals. (3)</li><li>Sort by <strong>Last_Name</strong>, A to Z. (1)</li><li>Merge, and save the finished list as <strong>SEEDS LIST</strong> in <strong>Paper 4</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "LAST, FIRST: NUMBER packets, MONEY"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "recip",
+       "sortfilter",
+       "codes",
+       "newfield",
+       "save"
+      ],
+      "lists": {
+       "swappers.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Packets",
+         "Price"
+        ],
+        "r": [
+         [
+          "Ivy",
+          "Palmer",
+          "3 Fern Close",
+          "Fernside",
+          6,
+          0.5
+         ],
+         [
+          "Noah",
+          "Tran",
+          "11 Brook Lane",
+          "Fernside",
+          2,
+          1.25
+         ],
+         [
+          "Olga",
+          "Weiss",
+          "40 Meadow Way",
+          "Dunbury",
+          10,
+          0.75
+         ],
+         [
+          "Paolo",
+          "Conti",
+          "7 Fern Close",
+          "Fernside",
+          4,
+          2
+         ],
+         [
+          "Ruth",
+          "Abara",
+          "19 Station Road",
+          "Dunbury",
+          12,
+          0.5
+         ],
+         [
+          "Seb",
+          "Lund",
+          "2 Orchard Row",
+          "Fernside",
+          3,
+          1.5
+         ],
+         [
+          "Tess",
+          "Moyo",
+          "25 Brook Lane",
+          "Fernside",
+          8,
+          0.25
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "swappers.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "The formula is = { MERGEFIELD Packets } * { MERGEFIELD Price } and the number switch.",
+     "checks": [
+      {
+       "type": "kind",
+       "label": "The merge makes a directory",
+       "fail": "Your merge {got}. Use Start Mail Merge.",
+       "is": "directory"
+      },
+      {
+       "type": "result",
+       "label": "The list is right and in the order of the last names",
+       "fail": "The finished merge {got}. Look at the signs, the formula and the sort order.",
+       "has": [
+        "Abara, Ruth: 12 packets, £6.00\nConti, Paolo: 4 packets, £8.00",
+        "Palmer, Ivy: 6 packets, £3.00",
+        "Weiss, Olga: 10 packets, £7.50"
+       ],
+       "docs": 1
+      },
+      {
+       "type": "code",
+       "label": "The money is a formula",
+       "fail": "The letter {got}. Use Insert Field { } and start with =",
+       "has": [
+        "=",
+        "Packets",
+        "Price"
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as SEEDS LIST in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "SEEDS LIST",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Start Mail Merge > Directory.",
+      "Select LAST. Click Insert Merge Field and choose Last_Name.",
+      "Select FIRST. Click Insert Merge Field and choose First_Name.",
+      "Select NUMBER. Click Insert Merge Field and choose Packets.",
+      "Select MONEY. Click Insert Field { }. The code is = { MERGEFIELD Packets } * { MERGEFIELD Price } \\# \"£0.00\"",
+      "Click Edit Recipient List, then Sort: Last_Name, Ascending. Click OK.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: SEEDS LIST. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼, ￼: ￼ packets, ￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Packets"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Packets%20%7D%20%2A%20%7B%20MERGEFIELD%20Price%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "jobs": {
+       "src": "swappers.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Packets",
+         "Price"
+        ],
+        "r": [
+         [
+          "Ivy",
+          "Palmer",
+          "3 Fern Close",
+          "Fernside",
+          6,
+          0.5
+         ],
+         [
+          "Noah",
+          "Tran",
+          "11 Brook Lane",
+          "Fernside",
+          2,
+          1.25
+         ],
+         [
+          "Olga",
+          "Weiss",
+          "40 Meadow Way",
+          "Dunbury",
+          10,
+          0.75
+         ],
+         [
+          "Paolo",
+          "Conti",
+          "7 Fern Close",
+          "Fernside",
+          4,
+          2
+         ],
+         [
+          "Ruth",
+          "Abara",
+          "19 Station Road",
+          "Dunbury",
+          12,
+          0.5
+         ],
+         [
+          "Seb",
+          "Lund",
+          "2 Orchard Row",
+          "Fernside",
+          3,
+          1.5
+         ],
+         [
+          "Tess",
+          "Moyo",
+          "25 Brook Lane",
+          "Fernside",
+          8,
+          0.25
+         ]
+        ]
+       },
+       "kind": "directory",
+       "rec": {
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "SEEDS LIST",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: calculate in Word or in Excel?",
+      "note": "If the task says “use a field to calculate”, do it in Word. Then the examiner looks for the formula in your field codes."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Think like an examiner",
+     "html": "<p><strong>Written question (4 marks):</strong> A company puts a chart from a spreadsheet into its letters. Explain one reason to embed the chart and one reason to link it.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>Embed: the chart is a part of the document.</li><li>So it can be sent to people who do not have the spreadsheet.</li><li>Link: the chart shows the data of the spreadsheet.</li><li>So it can be updated when the data change, and nobody has to paste it again.</li></ul></details><p>You have now finished everything about mail merge. The next three sections are not in the exam. They show you how to write long documents, work together and make forms. If you have only little time, go to <strong>Section 9: Practice Papers</strong>.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Ask puts the answer, room 5, in a box with the name Room. Two Ref fields print it in two places</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ask keeps the answer. Ref prints it.</text>
+  <rect x="24" y="60" width="360" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="38" y="96" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ASK Room "Which room?"</text>
+  <path d="M394 87L438 87" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="448" y="58" width="168" height="58" rx="6" fill="#ffffff" stroke="#185abd" stroke-width="3"/>
+  <text x="532" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">room 5</text>
+  <path d="M532 122L532 158" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="448" y="164" width="168" height="76" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="532" y="194" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">bookmark</text>
+  <text x="532" y="224" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Room</text>
+  <path d="M440 202L372 202" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="24" y="136" width="340" height="200" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="44" y="172" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The meeting is in</text>
+  <rect x="44" y="187" width="110" height="27" rx="4" fill="#dbe3ee"/>
+  <text x="49" y="206" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">REF Room</text>
+  <text x="164" y="206" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">room 5.</text>
+  <path d="M44 228L344 228" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M44 244L224.0 244" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="44" y="280" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Please find</text>
+  <rect x="152" y="261" width="110" height="27" rx="4" fill="#dbe3ee"/>
+  <text x="157" y="280" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">REF Room</text>
+  <text x="44" y="314" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">room 5 before two.</text>
+  <rect x="24" y="354" width="288" height="104" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="386" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Fill-in</text>
+  <text x="42" y="414" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">one place</text>
+  <text x="42" y="441" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">prints your answer</text>
+  <rect x="328" y="354" width="288" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="346" y="386" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ask + Ref</text>
+  <text x="346" y="414" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">many places</text>
+  <text x="346" y="441" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ask itself prints nothing</text>
+</svg>

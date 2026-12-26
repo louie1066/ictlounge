@@ -247,6 +247,63 @@ for (const f of fs.readdirSync(COURSE).filter(f => /^section-\d+\.json$/.test(f)
   const trail = (rows) => text(rows).m.pix.some((b) => b); ok("lesson 4 bug: a trail only in the starter", trail(bug(3).starter) && !trail(bug(3).solution));
   for (const c of notes) { for (const t of c.practice) { ok("notes: " + t.title + " has no error", !text(t.solution).error, text(t.solution).error); } }
 }
+// Section 9: a beginner and a good player. Waves, the boss, the end screen, the best score and play again. Row 0 and row 1 must match the game, no trail, no open GO SUB, right speed
+{
+  const les = require("../content/basic-course/section-9.json").lessons, notes = require("../content/basic-course/notes-9.json").concepts, tasks = (k) => les[k].steps.filter((s) => s.type === "code"), last = (k) => tasks(k).pop().solution.join("\n");
+  const play = (src, o) => {   // o: seeds, seconds, boss (it can be hit), end (there is an end screen)
+    const n = { errors: 0, trail: 0, open: 0, slow: 0, wrong: 0, gap: 0, ended: 0, again: 0, best: 0, boss: 0, beaten: 0, wave: 0, sideways: 0 }, kinds = {};
+    for (let seed = 1; seed <= o.seeds; seed++) {
+      const d = {}, m = new Machine({ seed, store: { get: (q) => d[q] || null, set: (q, v) => { d[q] = v; } } }), good = seed % 2; let at = -1, pause = 0, over = false; m.load(src);
+      const spy = (line, f) => { const c = m.code.find((q) => q.line === line), was = c && c.run; if (c) { c.run = (x) => { f(x); was(x); }; } };
+      spy(300, (x) => { if (at >= 0 && x.frames - at > 3 + pause) { n.slow++; } if (x.stack.length) { n.open++; } at = x.frames; pause = 0; });
+      [[1000, 3], [1100, 21], [2010, 60], [2425, 3], [2460, 20]].forEach(([line, more]) => spy(line, () => { pause += more; }));
+      spy(2220, () => { n.boss++; }); spy(2460, () => { n.beaten++; }); spy(1290, () => { over = true; at = -1; }); spy(558, () => { n.sideways++; });
+      m.start();
+      for (let f = 0; f < 50 * o.seconds && m.state === "running"; f++) {
+        const v = m.vars, a = m.arrays;
+        if (m.lastLine === 4100) { m.keyDown(" "); m.frame(); m.keyUp(" "); continue; }   // the title screen
+        if (over && o.end) {
+          if (m.lastLine !== 1390) { m.frame(); continue; }
+          n.ended++; n.best += !!d.best && JSON.parse(d.best).data[0] === v.score && m.text().includes("BEST " + v.score);
+          ["o", "p", " "].forEach((q) => m.keyUp(q)); for (let q = 0; q < 30; q++) { m.frame(); } m.keyDown(" "); for (let q = 0; q < 6; q++) { m.frame(); } m.keyUp(" "); for (let q = 0; q < 70; q++) { m.frame(); }
+          n.again += m.state === "running" && !m.text().includes("GAME OVER") && v.wave === 1 && v.lives > 2 && v.shield === 0 && v.lasers === 1; break;
+        }
+        if (a.t && v.x !== undefined && f % (good ? 3 : 9) === 0) {
+          let low = -1, go = 0, fire = false; a.t.data.forEach((t, i) => { if (t && t < 5 && a.y.data[i] < 20 && (low < 0 || a.y.data[i] > a.y.data[low])) { low = i; } });
+          ["o", "p", " "].forEach((q) => m.keyUp(q));
+          if (low >= 0) { go = a.c.data[low] - v.x; fire = Math.abs(go) < 2 && a.t.data[low] < 3; if (good && a.t.data[low] < 3 && a.y.data[low] > 15 && Math.abs(go) < 3) { go = v.x > 27 ? -1 : v.x < 3 ? 1 : go > 0 ? -1 : 1; } }
+          if (v.boss && o.boss && (low < 0 || a.y.data[low] < 12)) { go = v.bx + 1 - v.x; fire = Math.abs(go) < 4; }
+          if (go) { m.keyDown(go < 0 ? "o" : "p"); } if (fire) { m.keyDown(" "); }
+        }
+        m.frame(); n.wave = Math.max(n.wave, v.wave || 0); if (f < 100 || m.lastLine !== 700 || m.state !== "running") { continue; }
+        const here = {}, big = (r, c) => { r = Math.floor(r) * 32 + c; [r, r + 1, r + 32, r + 33].forEach((q) => { here[q] = 1; }); }, ink = (q) => m.pix.subarray(q * 8, q * 8 + 8).some((b) => b);
+        a.t.data.forEach((t, i) => { if (t) { big(a.y.data[i], a.c.data[i]); kinds[t] = 1; } }); big(20, v.x);
+        if (v.l) { for (let q = v.lx - v.w + 1; q <= v.lx + v.w; q++) { if (q >= 0 && q < 32) { here[v.l * 32 + q] = 1; } } }
+        if (v.boss) { for (let q = 0; q < 4; q++) { [96, 128].forEach((r) => { here[r + v.bx + q] = 1; n.gap += !ink(r + v.bx + q); }); } }
+        for (let q = 64; q < 704; q++) { if (!here[q] && ink(q)) { n.trail++; } }
+        const rows = m.text().split("\n"), label = rows[1].slice(14, 22).trim(), third = v.wave % 3 === 0 && o.boss;   // after the boss, BOSS 0 stays until the wave ends
+        n.wrong += label !== (third ? "BOSS " + v.hp : "WAVE " + v.wave) || !rows[0].startsWith("SCORE " + v.score + " ") || !rows[0].includes("LIVES " + v.lives) || v.lives > 5;
+      }
+      if (m.error) { n.errors++; console.log(m.error); }
+    }
+    n.kinds = Object.keys(kinds).length; return n;
+  };
+  const clean = (n) => !(n.errors + n.trail + n.open + n.wrong + n.gap + n.slow);
+  let n = play(last(0), { seeds: 10, seconds: 200 }); ok("Section 9 lesson 1: waves", clean(n) && n.wave > 4 && n.kinds === 4, n);
+  n = play(last(1).replace("235 LET wave=0", "235 LET wave=2"), { seeds: 6, seconds: 30 }); ok("Section 9 lesson 2: the boss flies from edge to edge", clean(n) && n.boss === 6 && n.wave === 3, n);
+  n = play(last(2), { seeds: 10, seconds: 300, boss: true }); ok("Section 9 lesson 3: the boss can be beaten", clean(n) && n.boss > 8 && n.beaten > 5 && n.wave > 5, n);
+  for (const [name, src] of [["lesson 4", last(3)], ["title", tasks(5)[1].solution.join("\n")], ["project", last(5)], ["notes: aliens move sideways", notes[5].practice[2].solution.join("\n")]]) {
+    n = play(src, { seeds: 8, seconds: 200, boss: true, end: true }); ok("Section 9 " + name + ": the whole game", clean(n) && n.ended > 3 && n.again === n.ended && n.best === n.ended && n.beaten > 3 && (!name.startsWith("notes") || n.sideways > 50), n);
+  }
+  n = play(notes[2].practice[2].solution.join("\n"), { seeds: 4, seconds: 200, boss: true }); ok("notes: an angry boss", clean(n) && n.beaten > 0, n);
+  ok("Section 9 lesson 5: the repaired game is the game of lesson 4", last(4) === last(3));
+  const text = (rows, k) => run(rows.join("\n"), k || 900);
+  const win = new Machine({ seed: 2 }); win.load(notes[0].practice[2].solution.join("\n").replace("235 LET wave=0", "235 LET wave=3")); win.start(); for (let f = 0; f < 200; f++) { win.frame(); } ok("notes: YOU WIN", win.state === "done" && win.text().includes("YOU WIN"), win.text());
+  for (const c of notes) {
+    for (const t of c.practice) { ok("notes: " + t.title + " has no error", !text(t.solution).error, text(t.solution).error); ok("notes: " + t.title + " changes something", t.starter.join() !== t.solution.join()); }
+    for (const q of c.mistakes) { ok("notes: the right way runs", !text(q.right.split("\n")).error, q.right); const w = text(q.wrong.split("\n")); ok("notes: the wrong way is wrong as it says", /gives an error/.test(q.why) === !!w.error, q.wrong); }
+  }
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }

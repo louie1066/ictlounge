@@ -1,0 +1,3819 @@
+{
+ "title": "Section 3 Notes: Choose Who Gets a Letter",
+ "summary": "Notes for Word for A-Level IT Section 3: ticks, sorting, filters with one rule, And and Or, Skip Record If, and which method to choose, with practice tasks.",
+ "concepts": [
+  {
+   "id": "untick-people",
+   "lesson": "untick-people",
+   "title": "Untick people in the list",
+   "intro": "<p>In the box <strong>Mail Merge Recipients</strong>, every person has a tick. No tick means no letter. The data stays in the list.</p>",
+   "terms": [
+    {
+     "term": "Mail Merge Recipients",
+     "say": "The box where you choose, sort and filter the people in the list."
+    }
+   ],
+   "steps": [
+    "Click <strong>Edit Recipient List</strong>.",
+    "Take away the tick in front of a person.",
+    "Click <strong>OK</strong>.",
+    "Check the number of records in the preview."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List",
+    "note": "Clear the tick in front of a person. Click <strong>OK</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/tick-boxes.svg",
+     "alt": "The Mail Merge Recipients box: Ana, Chloe and Dina are ticked and get a letter, Ben has no tick and gets none",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Leave out two people",
+    "intro": "<p>Take away the ticks of <strong>Chloe</strong> and <strong>Goran</strong>. Look at the preview.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "This letter is about ￼.",
+       "m": [
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "sortfilter"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "There are 8 records now."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the row in the workbook",
+     "why": "The data is gone for all the other letters.",
+     "right": "Take away the tick, or use a filter"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One person",
+     "task": "<p>Leave out <strong>Isla</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "off": [
+         8
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List. Take away the tick of Isla. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Take the tick away for one or two people.",
+    "The data stays in the list. Only the letter is not made."
+   ]
+  },
+  {
+   "id": "sort-the-letters",
+   "lesson": "sort-the-letters",
+   "title": "Sort the letters",
+   "intro": "<p>The letters come in the order of the list. Sort by a field, and use <strong>Then by</strong> for records that are equal.</p>",
+   "terms": [
+    {
+     "term": "Ascending",
+     "say": "From A to Z, or from the smallest number to the biggest."
+    },
+    {
+     "term": "Descending",
+     "say": "From Z to A, or from the biggest number to the smallest."
+    }
+   ],
+   "steps": [
+    "Click <strong>Edit Recipient List</strong> &gt; <strong>Sort</strong>.",
+    "Choose the field and the order.",
+    "If you need it, choose a second field at <strong>Then by</strong>.",
+    "Click <strong>OK</strong> and check the order."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List > Sort",
+    "note": "You can also click the arrow beside a field name, and then <strong>Sort Ascending</strong> or <strong>Sort Descending</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/sort-the-letters.svg",
+     "alt": "The list in the order of typing on the left, and sorted by town and then by last name on the right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "By town, then by name",
+    "intro": "<p>Sort by <strong>Town</strong>, then by <strong>First_Name</strong>, both ascending.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "This letter is about ￼.",
+       "m": [
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "sortfilter"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "The first letter is for Dina in Little Marrow."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sorting the finished letters",
+     "why": "Word cannot do that.",
+     "right": "Sort the list, then merge"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "By age",
+     "task": "<p>Sort by <strong>Age</strong>, with the youngest person first.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "sort": [
+         [
+          "Age",
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Sort. Age, Ascending. Click OK twice.</li></ol><p>Eli is 12, so his letter is first.</p>"
+    }
+   ],
+   "remember": [
+    "Sort before you merge.",
+    "The letters come in the order of the list."
+   ]
+  },
+  {
+   "id": "filter-with-one-rule",
+   "lesson": "filter-with-one-rule",
+   "title": "Filter with one rule",
+   "intro": "<p>A <strong>filter</strong> has rules with three parts: a field, a comparison and a value. Only the records that match get a letter.</p>",
+   "terms": [
+    {
+     "term": "Filter",
+     "say": "Shows only the records that match your rules. The others stay in the list, but they get no letter."
+    },
+    {
+     "term": "Comparison",
+     "say": "How a rule looks at a value, such as Equal to or Greater than."
+    }
+   ],
+   "steps": [
+    "Click <strong>Edit Recipient List</strong> &gt; <strong>Filter</strong>.",
+    "Choose the field.",
+    "Choose the comparison.",
+    "Type the value, exactly as it is in the list.",
+    "Click <strong>OK</strong> and count the people."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List > Filter",
+    "note": "The box has the tabs <strong>Filter Records</strong> and <strong>Sort Records</strong>. To take the filter away, click <strong>Clear All</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/filter-rule.svg",
+     "alt": "A filter rule has three parts: the field Town, the comparison Equal to, and the value Otter Bay",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "People from Westhaven",
+    "intro": "<p>Filter: <strong>Town</strong>, <strong>Equal to</strong>, <strong>Westhaven</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "This letter is about ￼.",
+       "m": [
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "sortfilter"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Three people are left: Ben, Eli and Goran."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Greater than 18 for “18 or older”",
+     "why": "People who are exactly 18 are left out.",
+     "right": "Greater than or equal"
+    },
+    {
+     "wrong": "A space after the value",
+     "why": "Otter Bay with a space at the end is another text.",
+     "right": "Type the value with care"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Under 18",
+     "task": "<p>Choose the people who are younger than 18.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Age",
+          "<",
+          "18",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Filter. Age, Less than, 18. Click OK twice.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Not Otter Bay",
+     "task": "<p>Choose everybody who does <strong>not</strong> live in Otter Bay.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Town",
+          "<>",
+          "Otter Bay",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Filter. Town, Not equal to, Otter Bay. Click OK twice.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A rule has three parts: the field, the comparison and the value.",
+    "Read it as a question, and test it with one person."
+   ]
+  },
+  {
+   "id": "filter-with-and-or",
+   "lesson": "filter-with-and-or",
+   "title": "Filter with And, Or",
+   "intro": "<p>With <strong>And</strong>, both rules must be true for the same person. With <strong>Or</strong>, one is enough.</p>",
+   "terms": [
+    {
+     "term": "And",
+     "say": "Both rules must be true."
+    },
+    {
+     "term": "Or",
+     "say": "One true rule is enough."
+    }
+   ],
+   "steps": [
+    "Write the question in words first.",
+    "Make rule 1.",
+    "Choose <strong>And</strong> or <strong>Or</strong>.",
+    "Make rule 2.",
+    "Test it with one person who should get a letter, and one who should not."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List > Filter",
+    "note": "The box has the tabs <strong>Filter Records</strong> and <strong>Sort Records</strong>. To take the filter away, click <strong>Clear All</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/and-or.svg",
+     "alt": "Two circles. And: only the part where both circles overlap. Or: both whole circles",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two towns",
+    "intro": "<p>Choose the people from <strong>Westhaven</strong> or <strong>Little Marrow</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "This letter is about ￼.",
+       "m": [
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "sortfilter"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "With Or, five people are left. With And, nobody."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "And between two values of one field",
+     "why": "No record can have both values.",
+     "right": "Use Or"
+    },
+    {
+     "wrong": "Or for “from 12 to 17”",
+     "why": "Then everybody matches one of the rules.",
+     "right": "Use And"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Adults who owe money",
+     "task": "<p>Choose the people who are 18 or older <strong>and</strong> owe more than 0.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Age",
+          ">=",
+          "18",
+          "and"
+         ],
+         [
+          "Owed",
+          ">",
+          "0",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Filter: Age, Greater than or equal, 18. And Owed, Greater than, 0. Click OK twice.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two levels",
+     "task": "<p>Choose the members with the level <strong>Improver</strong> or <strong>Expert</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Level",
+          "=",
+          "Improver",
+          "and"
+         ],
+         [
+          "Level",
+          "=",
+          "Expert",
+          "or"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Filter: Level, Equal to, Improver. Or Level, Equal to, Expert. Click OK twice.</li></ol>"
+    }
+   ],
+   "remember": [
+    "And gives fewer people. Or gives more people.",
+    "To get two towns, use Or: nobody lives in both."
+   ]
+  },
+  {
+   "id": "skip-record-if",
+   "lesson": "skip-record-if",
+   "title": "Skip Record If",
+   "intro": "<p><strong>Skip Record If</strong> is a field in the letter. If its condition is true, Word makes no letter for this person and goes to the next one.</p>",
+   "terms": [
+    {
+     "term": "Rule",
+     "say": "An instruction for the merge, such as Skip Record If."
+    },
+    {
+     "term": "Condition",
+     "say": "A question with the answer true or false, such as: is the town Westhaven?"
+    },
+    {
+     "term": "Skip Record If",
+     "say": "Makes no letter for a person when the condition is true."
+    }
+   ],
+   "steps": [
+    "Click at the very start of the letter.",
+    "Click <strong>Rules</strong> &gt; <strong>Skip Record If</strong>.",
+    "Choose the field and the comparison, and type the value.",
+    "Click <strong>Finish &amp; Merge</strong> and check who gets a letter."
+   ],
+   "word": {
+    "path": "Mailings > Rules > Skip Record If",
+    "note": "Choose the field and the comparison, and type the value. The field «Skip Record If...» is in the letter now, but it is not printed."
+   },
+   "images": [
+    {
+     "src": "word-advanced/skip-record-if.svg",
+     "alt": "At the start of each letter Word asks: is the town Westhaven? If true, it skips the person. If false, it makes the letter",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Skip the experts",
+    "intro": "<p>Insert the rule: <strong>Level</strong>, <strong>Equal to</strong>, <strong>Expert</strong>. Then finish the merge.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "This letter is about ￼.",
+       "m": [
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "rules:skip",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "8 letters. Chloe and Goran are skipped."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the people you want",
+     "why": "They are the ones who are skipped.",
+     "right": "Type the people you do not want"
+    },
+    {
+     "wrong": "Checking only the preview",
+     "why": "It shows everybody.",
+     "right": "Check the finished letters"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Not for Little Marrow",
+     "task": "<p>Skip the people from <strong>Little Marrow</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Town%20%7D%20%3D%20%22Little%20Marrow%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click at the start. Rules > Skip Record If. Town, Equal to, Little Marrow. Click OK.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only people who owe money",
+     "task": "<p>Use Skip Record If, so that only people who owe money get a letter.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Owed%20%7D%20%3D%20%220%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click at the start. Rules > Skip Record If. Owed, Equal to, 0. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Put Skip Record If at the very start of the letter.",
+    "Type the people that you do NOT want."
+   ]
+  },
+  {
+   "id": "filter-or-skip-record-if",
+   "lesson": "filter-or-skip-record-if",
+   "title": "Filter or Skip Record If?",
+   "intro": "<p>Both choose people by their data. A filter is kept with the list. A rule is a field in the letter. If a task names one of them, use that one.</p>",
+   "terms": [
+    {
+     "term": "Efficient method",
+     "say": "A way that also works for a long list, and with no work that is not needed."
+    }
+   ],
+   "steps": [
+    "Read the task: is a method named?",
+    "If not, use a filter: it is easier, and the preview shows the result.",
+    "Write down who must get a letter.",
+    "Merge, and compare the letters with your note."
+   ],
+   "word": {
+    "exam": true,
+    "title": "Exam tip: an efficient method",
+    "note": "Mark schemes give a mark for a filter or a rule. Ticks by hand can lose it, because they do not work for a long list."
+   },
+   "images": [
+    {
+     "src": "word-advanced/filter-or-rule.svg",
+     "alt": "A comparison: a filter names the people you want, is kept with the list and shows in the preview. Skip Record If names the people you do not want, is a field in the letter, and works only in the finished letters",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Count the letters",
+    "intro": "<p>Choose only the <strong>Beginner</strong> members. Use the method that you like.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "This letter is about ￼.",
+       "m": [
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "sortfilter",
+      "rules:skip",
+      "codes"
+     ],
+     "lists": {
+      "members.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Level",
+        "Age",
+        "Owed"
+       ],
+       "r": [
+        [
+         "Ana",
+         "Silva",
+         "Otter Bay",
+         "Beginner",
+         15,
+         0
+        ],
+        [
+         "Ben",
+         "Cole",
+         "Westhaven",
+         "Improver",
+         34,
+         40
+        ],
+        [
+         "Chloe",
+         "Adeyemi",
+         "Otter Bay",
+         "Expert",
+         47,
+         120
+        ],
+        [
+         "Dina",
+         "Haddad",
+         "Little Marrow",
+         "Beginner",
+         52,
+         45
+        ],
+        [
+         "Eli",
+         "Brandt",
+         "Westhaven",
+         "Beginner",
+         12,
+         0
+        ],
+        [
+         "Fay",
+         "Okafor",
+         "Otter Bay",
+         "Improver",
+         16,
+         0
+        ],
+        [
+         "Goran",
+         "Vuk",
+         "Westhaven",
+         "Expert",
+         29,
+         0
+        ],
+        [
+         "Hana",
+         "Sato",
+         "Otter Bay",
+         "Improver",
+         18,
+         85
+        ],
+        [
+         "Isla",
+         "Reid",
+         "Little Marrow",
+         "Beginner",
+         61,
+         25
+        ],
+        [
+         "Jonas",
+         "Falk",
+         "Otter Bay",
+         "Beginner",
+         24,
+         0
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "members.xlsx"
+     }
+    },
+    "explain": [
+     "Both methods make 5 letters."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using a filter and a rule for the same thing",
+     "why": "It is hard to find a mistake.",
+     "right": "Use one of them for each question"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Two methods in one letter",
+     "task": "<p>With a <strong>filter</strong>, choose Otter Bay. With <strong>Skip Record If</strong>, leave out everybody under 18.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:skip",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;SKIPIF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%20%2218%22"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This letter is about ￼.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Town",
+          "=",
+          "Otter Bay",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Filter: Town, Equal to, Otter Bay. Click OK twice.</li><li>Click at the start. Rules > Skip Record If. Age, Less than, 18. Click OK.</li></ol><p>Chloe, Hana and Jonas get a letter.</p>"
+    }
+   ],
+   "remember": [
+    "Use a filter or a rule, not ticks by hand.",
+    "Count the finished letters and compare them with the list."
+   ]
+  }
+ ]
+}
