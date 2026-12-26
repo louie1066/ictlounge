@@ -15,7 +15,7 @@ WC.mkdir(parents=True, exist_ok=True)
 FOLDERS = ["Documents", "Paper 4"]
 SAVEBOX = {"folders": FOLDERS, "name": "Letter"}
 PIC = "\ufffc"
-KINDS = ("MERGEFIELD", "IF", "SKIPIF", "NEXT", "NEXTIF", "FILLIN", "ASK", "REF", "DATE", "DOCPROPERTY", "ADDRESSBLOCK", "GREETINGLINE", "MERGEREC", "=", "XREF", "NOTE", "CC")
+KINDS = ("MERGEFIELD", "IF", "SKIPIF", "NEXT", "NEXTIF", "FILLIN", "ASK", "REF", "DATE", "DOCPROPERTY", "ADDRESSBLOCK", "GREETINGLINE", "MERGEREC", "=", "LINK", "EMBED", "XREF", "NOTE", "CC")
 
 
 def img(name):
@@ -128,6 +128,37 @@ class Merge(Sol):
         return self.save(name, folder="Paper 4")
 
 
+    # Section 5
+    def kind(self, k, line=""):
+        self.jobs["kind"] = k
+        return self.say(line or f"Click Start Mail Merge > {k.capitalize()}.")
+
+    def labels(self, l, line=""):   # l: (name, height, width, across, down)
+        self.jobs.update(label_jobs(l))
+        self.d["paras"] = sheet(l)
+        return self.say(line or f"Click Start Mail Merge > Labels. Choose {l[0]} and click OK.")
+
+    def first(self, t, line, update=True):   # the text of the first label
+        l = self.jobs["label"]
+        self.d["paras"] = sheet((l["name"], l["h"], l["w"], l["a"], l["d"]), t, update)
+        return self.say(line).say("Click Update Labels.") if update else self.say(line)
+
+
+def label_jobs(l):
+    return {"kind": "labels", "label": dict(zip(("name", "h", "w", "a", "d"), l))}
+
+
+def sheet(l, t="", update=True):
+    """A sheet of labels, as sheetOf() and updated() in js/word-advanced.js make it."""
+    _, h, w, a, d = l
+    k = min(1, 15.6 / (w * a))
+    rows = [["" if not (r or c) else PIC for c in range(a)] for r in range(d)]
+    out = table(rows, [round(w * k * 10) / 10] * a, head=False, f=f"ls:1 sa:0 rh:{round(h * k * 10) / 10:g}")
+    for n, q in enumerate(out):
+        out[n] = {**mm(t if not n else "[[NEXT]]" + (t if update else ""), q["f"]), "c": q["c"]}
+    return out + [""]
+
+
 # ---------- checks
 def LINKED(name):
     return chk("linked", f"The letter is linked to {name}", "Your letter {got}. Click Select Recipients and choose " + name + ".", is_=name)
@@ -170,6 +201,14 @@ def SEEN(n):
 
 def KIND(k):
     return chk("kind", f"The merge makes {'a directory' if k == 'directory' else k}", "Your merge {got}. Use Start Mail Merge.", is_=k)
+
+
+def LABEL(label, **is_):
+    return chk("label", label, "Your page {got}. Click Start Mail Merge > Labels.", is_=is_)
+
+
+def RESULT(label, fail, *has, **kw):   # the whole merge. More: lacks, count=[text, how often], docs
+    return chk("result", label, f"The finished merge {{got}}. {fail}", has=list(has), **kw)
 
 
 def data_table(l, n=99, only=None):

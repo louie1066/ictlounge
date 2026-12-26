@@ -14,6 +14,8 @@ async def run(pg, acts, ph):
         elif k == "tb": await pg.locator(CUR + ".wd-doctab").filter(has_text=v).first.click()
         elif k == "code": await pg.fill(CUR + ".wd-codein", v)
         elif k == "nx": await pg.locator(CUR + ".wd-merge-nav .wd-key").nth(1).click()
+        elif k == "end":   # on a phone, a tap behind the field brings the keyboard back
+            if ph: r = await pg.evaluate("(q)=>{const g=document.querySelector(q),e=[...g.children].find(x=>x.querySelector('[data-pic]')||x.textContent.trim())||g.firstChild;e.scrollIntoView({block:'center'});const f=e.getBoundingClientRect(),l=[...e.querySelectorAll('[data-pic]')].pop().getBoundingClientRect();return[f.right-4,l.top+l.height/2]}", CUR + ".wd-page[contenteditable]"); await pg.touchscreen.tap(*r); await pg.wait_for_timeout(120)
         elif k == "bk": await (pg.locator(CUR + ".wd-keys .wd-key").filter(has_text="Backspace").tap() if ph else pg.keyboard.press("Backspace"))
         else: await E.run(pg, [a], ph)
 def ins(word, name): return [f"sel:{word}", "c:insfield", f"B:{name}"]
@@ -57,6 +59,21 @@ JOBS[4] = [("if-then-else", 5, code(1, 'IF { MERGEFIELD Town } = "Otter Bay" "Wa
            ("ask-and-ref", 5, [*code(3, "REF Boat"), *MERGE, *ans("Petrel")]), ("ask-and-ref", 6, ["s:0", "k:Home", "c:rules", "b:Ask", "f:b=RaceDay", "f:p=On which day is the race?", "x:o", "B:OK", *[x for _ in "12" for x in ("sel:DAY", "c:newfield", "code:REF RaceDay", "B:OK")], *MERGE, *ans("Sunday")]),
            ("section-4-quiz-and-exam-task", 6, [*link("repairs"), "sel:GREETING", *iff("Title", "blank", "", "Dear Customer,", "Dear X Y,"), "c:edfield", 'code:IF { MERGEFIELD Title } = "" "Dear Customer," "Dear { MERGEFIELD Title } { MERGEFIELD Last_Name },"', "B:OK", *ins("SHOES", "Shoes"), "sel:LATE", *iff("Days_Late", "=", "0", "They are ready on time.", "X"), "c:edfield",
              'code:IF { MERGEFIELD Days_Late } = 0 "They are ready on time." "{ IF { MERGEFIELD Days_Late } <= 5 "Sorry that we are late." "Sorry that we are so late. The next repair is free." }"', "B:OK", "sel:HOURS", "c:rules", "b:Fill-in", "f:p=When is the shop open?", "x:o", "B:OK", "sel:MONEY", *iff("Deposit", "<", "20", " Please bring the rest of the money.", ""), *save("SHOES MASTER"), *MERGE, *ans("9 to 5"), *save("SHOES LETTERS")])]
+def newlab(n, h, w, a, d): return ["c:startmm", "b:Labels", "B:New Label...", f"f:n={n}", f"f:h={h}", f"f:w={w}", f"f:a={a}", f"f:d={d}", "B:OK"]
+def fld(name): return ["c:insfield", f"B:{name}", "end:"]
+def form(word, c): return [f"sel:{word}", "c:newfield", f"code:{c}", "B:OK"]
+def three(name, f, c, v): return ["c:rules", f"b:{name}", f"f:f={f}", f"f:c={c}", f"f:v={v}", "B:OK"]
+UP = ["c:uplabels"]
+POUND = ' \\# "\u00a30.00"'
+JOBS[5] = [("calculate-in-a-letter", 5, code(1, "= ({ MERGEFIELD Price } + 4) * { MERGEFIELD Shirts }" + POUND)), ("calculate-in-a-letter", 6, [*form("DEPOSIT", "= { MERGEFIELD Fee } / 4" + POUND), *form("REST", "= { MERGEFIELD Fee } - { MERGEFIELD Paid }" + POUND)]),
+           ("labels", 5, UP), ("labels", 6, ["c:startmm", "b:Labels", "f:p=CL-34", "B:OK", *fld("First_Name"), "k:Enter", *fld("Course"), *UP]),
+           ("custom-labels", 5, [*newlab("Jar", 4, 6, 3, 4), *fld("First_Name"), *UP]), ("custom-labels", 6, [*newlab("Boat Tag", 3, 10, 2, 8), *fld("Last_Name"), "t:, ", *fld("First_Name"), "k:Enter", "t:Level: ", *fld("Level"), *UP]),
+           ("a-directory", 5, ["sel:Our members", "k:Delete", "k:Delete"]), ("a-directory", 6, ["c:startmm", "b:Directory", "s:0", *fld("Last_Name"), "t:, ", *fld("First_Name"), "t: (", *fld("Age"), "t:)", "k:Enter", *srt("Last_Name", 0)]),
+           ("next-record", 5, ["pic:0", "bk:", "sel:Ticket@1", "js:0", "k:ArrowLeft", "c:rules", "b:Next Record"]), ("next-record", 6, ["sel:Dear", "k:ArrowLeft", *three("Next Record If", "Comes", "=", "No")]),
+           ("tables-and-charts-from-excel", 5, ["pic:1", "bk:", "c:xlpaste", "b:Link Data"]), ("tables-and-charts-from-excel", 6, ["s:2", "c:xlpaste", "b:Embed"]),
+           ("check-the-finished-merge", 5, ["sel:,", "k:ArrowLeft", "k:Backspace", *code(2, 'MERGEFIELD Start_Date \\@ "d MMMM yyyy"'), *code(3, "MERGEFIELD Owed" + POUND), "sel:pay", "k:ArrowRight", "k:ArrowRight", "k:Delete", *flt(("Owed", ">", 0)), *srt("Last_Name", 0)]), ("check-the-finished-merge", 6, [*flt(("Level", "<>", "Expert")), *save("START MASTER"), *MERGE, *save("START LETTERS")]),
+           ("section-5-quiz-and-exam-task", 6, [*link("swappers"), *newlab("Seed Label", 4.5, 6, 3, 6), *fld("First_Name"), "t: ", *fld("Last_Name"), "k:Enter", *fld("Address"), "k:Enter", *fld("Town"), *UP, *save("SEEDS MASTER"), *MERGE, *save("SEEDS LABELS")]),
+           ("section-5-quiz-and-exam-task", 7, ["c:startmm", "b:Directory", *ins("LAST", "Last_Name"), *ins("FIRST", "First_Name"), *ins("NUMBER", "Packets"), *form("MONEY", "= { MERGEFIELD Packets } * { MERGEFIELD Price }" + POUND), *srt("Last_Name", 0), *MERGE, *save("SEEDS LIST")])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0

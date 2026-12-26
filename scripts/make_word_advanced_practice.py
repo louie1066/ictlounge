@@ -199,6 +199,17 @@ def section_4():
     exam(4, "section-4-quiz-and-exam-task", "shoes-letter.docx", "section-4-model-answer.docx", "section-4-finished-letters.docx", "Cobble Lane Shoe Repairs")
 
 
+def section_5():
+    les = next(x for x in json.loads((CONTENT / "section-5.json").read_text(encoding="utf-8"))["lessons"] if x["id"] == "section-5-quiz-and-exam-task")
+    one, two = [x for x in les["steps"] if x["type"] == "code"]
+    for name, l in one["doc"]["lists"].items():
+        workbook(name, l)
+    P.build(page_of(one["finish"]), "Fernside Seed Swap: labels (master document)", "section-5-model-answer.docx")
+    P.build(page_of(two["finish"]), "Fernside Seed Swap: list (master document)", "section-5-list-model-answer.docx")
+    finished_letters(one["finish"], "Fernside Seed Swap: finished labels", "section-5-finished-labels.docx")
+    finished_letters(two["finish"], "Fernside Seed Swap: finished list", "section-5-finished-list.docx")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()
