@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Questions that lead to a data type: money, Currency; a count, Integer; parts after the point, Decimal; a day or time, Date/Time; two values, Boolean; everything else, Text</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which data type?</text>
+  <rect x="24" y="62" width="330" height="54" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="40" y="97" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Is it money?</text>
+  <path d="M362 89H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="62" width="200" height="54" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="514" y="97" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Currency</text>
+  <rect x="24" y="130" width="330" height="54" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="40" y="165" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Do you count it?</text>
+  <path d="M362 157H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="130" width="200" height="54" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="514" y="165" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Integer</text>
+  <rect x="24" y="198" width="330" height="54" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="40" y="233" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Has it a decimal point?</text>
+  <path d="M362 225H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="198" width="200" height="54" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="514" y="233" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Decimal</text>
+  <rect x="24" y="266" width="330" height="54" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="40" y="301" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Is it a day or a time?</text>
+  <path d="M362 293H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="266" width="200" height="54" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="514" y="301" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Date/Time</text>
+  <rect x="24" y="334" width="330" height="54" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="40" y="369" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Only two values?</text>
+  <path d="M362 361H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="334" width="200" height="54" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="514" y="369" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Boolean</text>
+  <rect x="24" y="402" width="330" height="54" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="40" y="437" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Everything else</text>
+  <path d="M362 429H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="402" width="200" height="54" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="514" y="437" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text</text>
+</svg>

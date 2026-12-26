@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The table messages: PHP sends name, topic and message, the database fills in id and posted</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Who fills in which column?</text>
+  <text x="320" y="88" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">messages</text>
+  <rect x="12" y="102" width="616" height="138" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="12" y="102" width="616" height="46" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="22" y="134.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">id</text>
+  <text x="62" y="134.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">name</text>
+  <text x="134" y="134.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">topic</text>
+  <text x="218" y="134.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">message</text>
+  <text x="448" y="134.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">posted</text>
+  <path d="M12 148H628" stroke="#15803d" stroke-width="2"/>
+  <text x="22" y="180.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="62" y="180.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <text x="134" y="180.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Pool</text>
+  <text x="218" y="180.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">The water is warm.</text>
+  <text x="448" y="180.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-12-26 09:30:00</text>
+  <path d="M12 194H628" stroke="#15803d" stroke-width="2"/>
+  <text x="22" y="226.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="62" y="226.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Kai</text>
+  <text x="134" y="226.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Food</text>
+  <text x="218" y="226.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Try the soup!</text>
+  <text x="448" y="226.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-12-26 09:41:12</text>
+  <rect x="100" y="282" width="310" height="92" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="255" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PHP sends these three:</text>
+  <text x="255" y="350" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">name, topic, message</text>
+  <path d="M255 278V246" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="424" y="282" width="200" height="92" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="524" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The database</text>
+  <text x="524" y="350" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">writes the time</text>
+  <path d="M524 278V246" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="424" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The database also makes the ID.</text>
+</svg>

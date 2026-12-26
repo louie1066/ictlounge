@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Timing part of the Transitions tab has two boxes with seconds. Duration, here 1 second, is how fast the slide comes in. After, here 8 seconds, is how long the slide stays. On Mouse Click has no tick, and After has a tick</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two boxes with seconds</text>
+  <rect x="14" y="54" width="612" height="156" rx="3" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <rect x="14" y="54" width="612" height="38" fill="#334155"/>
+  <text x="320.0" y="80" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Transitions &gt; Timing</text>
+  <text x="36" y="136" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Duration:</text>
+  <rect x="150" y="112" width="96" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="198" y="137" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">01.00</text>
+  <text x="306" y="124" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Advance Slide</text>
+  <rect x="306" y="138" width="22" height="22" fill="#ffffff" stroke="#1e293b" stroke-width="3"/><text x="338" y="156" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">On Mouse Click</text>
+  <rect x="306" y="172" width="22" height="22" fill="#ffffff" stroke="#1e293b" stroke-width="3"/><path d="M310 182l6 7l9 -13" fill="none" stroke="#b7472a" stroke-width="4"/><text x="338" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">After:</text>
+  <rect x="410" y="168" width="110" height="32" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="465" y="191" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">00:08.00</text>
+  <text x="320" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What you see in the show</text>
+  <rect x="14" y="264" width="110" height="90" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="124" y="264" width="392" height="90" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="516" y="264" width="110" height="90" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="69" y="304" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">It comes</text>
+  <text x="69" y="330" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">in</text>
+  <text x="320" y="304" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The slide stays</text>
+  <text x="320" y="334" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">for 8 seconds</text>
+  <text x="571" y="304" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The next</text>
+  <text x="571" y="330" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">one</text>
+  <path d="M69 398V362" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M320 398V362" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="14" y="402" width="210" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="119" y="430" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Duration</text>
+  <text x="119" y="455" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">how fast it comes in</text>
+  <rect x="236" y="402" width="390" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="431" y="430" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <text x="431" y="455" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">how long it stays</text>
+</svg>

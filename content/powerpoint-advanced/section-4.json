@@ -1,0 +1,2855 @@
+{
+ "lessons": [
+  {
+   "id": "choose-the-right-diagram",
+   "title": "Choose the Right Diagram",
+   "summary": "Is it an order, a circle, a team or a base? The answer tells you the diagram.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The shape has a meaning",
+     "html": "<p>A diagram says something before anybody reads a word. Arrows in a row mean first, next, last. A ring means again and again. So choose the shape that says the right thing.</p><!--term--><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "SmartArt",
+       "say": "A ready-made diagram. You type the words, and PowerPoint draws it."
+      },
+      {
+       "word": "Process",
+       "say": "A diagram for steps in an order."
+      },
+      {
+       "word": "Cycle",
+       "say": "A diagram for steps that start again after the last one."
+      },
+      {
+       "word": "Hierarchy",
+       "say": "A diagram that shows who or what is above and below."
+      },
+      {
+       "word": "Pyramid",
+       "say": "A diagram with the biggest part at the bottom."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/which-smartart.svg",
+      "alt": "Which diagram do you need? Process: steps in an order. Cycle: the last step leads to the first. Hierarchy: who is above whom. Pyramid: the base is the biggest part",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > SmartArt",
+      "note": "Choose a group on the left, click a diagram and then <strong>OK</strong>. The name shows when you hold the mouse over it. The picture you see on the page has the most important ones.",
+      "win": "Alt, N, M, 1"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "How a frog grows: egg, tadpole, frog, and then new eggs. Which diagram?",
+     "options": [
+      "Cycle",
+      "Pyramid",
+      "Hierarchy",
+      "Process"
+     ],
+     "answer": 0,
+     "explain": "The last step leads to the first one again. That is a cycle.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Same words, another message",
+     "html": "<p>Try it: click <strong>SmartArt</strong> and change the <strong>SmartArt layout</strong>. The words stay the same. What does each diagram say about them?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our fish dinner",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Catch",
+             0
+            ],
+            [
+             "Cook",
+             0
+            ],
+            [
+             "Eat",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "remember": [
+      "First ask: is it an order, a circle, a team or a base?",
+      "Then choose the diagram."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Three helpers have the same boss. Somebody shows them in a process with arrows. What do people think?",
+     "options": [
+      "The helpers work one after the other",
+      "The helpers have one boss",
+      "The helpers are not important",
+      "There are three bosses"
+     ],
+     "answer": 0,
+     "explain": "Arrows mean an order. A hierarchy shows the boss above the three helpers.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Which diagram?",
+     "code": [
+      "Bake a cake: [[process]]",
+      "The four seasons: [[cycle]]",
+      "A family tree: [[hierarchy]]",
+      "Food we need most: [[pyramid]]"
+     ],
+     "extra": [
+      "photo",
+      "table"
+     ],
+     "explain": "Say the idea in one short sentence first. Then the choice is easy."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the water never comes back",
+     "html": "<p>Water goes up, makes clouds and falls as rain. Then it starts again. The diagram does not show that.</p><ol><li>Change the layout to the right diagram. Keep the words.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does rain come from?",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Water goes up",
+             0
+            ],
+            [
+             "Clouds",
+             0
+            ],
+            [
+             "Rain",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "hint": "Which diagram starts again after the last step?",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "The diagram is a cycle",
+       "fail": "{got}.",
+       "slide": 1,
+       "sk": "cycle"
+      },
+      {
+       "type": "smart",
+       "label": "The words are the same",
+       "fail": "{got}.",
+       "slide": 1,
+       "items": [
+        [
+         "Water goes up",
+         0
+        ],
+        [
+         "Clouds",
+         0
+        ],
+        [
+         "Rain",
+         0
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Where does rain come from?",
+      "[Set SmartArt, slide 1: SmartArt layout Basic Cycle]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two wrong diagrams",
+     "html": "<ol><li>Slide 1 shows the team. Change it to an <strong>Organization Chart</strong>.</li><li>Slide 2 shows what we need every day (the most is at the bottom). Change it to the right diagram.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who works in the kitchen?",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "cycle",
+           "si": [
+            [
+             "Chef Rosa",
+             0
+            ],
+            [
+             "Karim",
+             1
+            ],
+            [
+             "Lina",
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "What does the kitchen need?",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Cakes",
+             0
+            ],
+            [
+             "Fish",
+             0
+            ],
+            [
+             "Bread",
+             0
+            ],
+            [
+             "Water",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "hint": "Slide 2: the biggest part is at the bottom.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "Slide 1 is an organization chart",
+       "fail": "{got}.",
+       "slide": 1,
+       "sk": "hier"
+      },
+      {
+       "type": "smart",
+       "label": "Slide 2 is a pyramid",
+       "fail": "{got}.",
+       "slide": 2,
+       "sk": "pyramid"
+      },
+      {
+       "type": "smart",
+       "label": "The words on slide 2 are the same",
+       "fail": "{got}.",
+       "slide": 2,
+       "items": [
+        [
+         "Cakes",
+         0
+        ],
+        [
+         "Fish",
+         0
+        ],
+        [
+         "Bread",
+         0
+        ],
+        [
+         "Water",
+         0
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Who works in the kitchen?",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: What does the kitchen need?",
+      "[Set SmartArt, slide 1: SmartArt layout Organization Chart]",
+      "[Set SmartArt, slide 2: SmartArt layout Basic Pyramid]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the group names",
+      "note": "In PowerPoint the Organization Chart is in the group <strong>Hierarchy</strong>. The task often gives you the exact name of the layout."
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert-smartart-and-use-the-text-pane",
+   "title": "Insert SmartArt and Use the Text Pane",
+   "summary": "Make a diagram and type its words in a simple list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Type a list, get a diagram",
+     "html": "<p>You do not draw boxes. You type lines in the Text Pane. PowerPoint makes the boxes, the arrows and the right text size.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Text Pane",
+       "say": "The list next to a SmartArt diagram. You type the words there."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/text-pane.svg",
+      "alt": "The Text Pane on the left has the lines Hear it, Play it and Share it. On the right the diagram has the same three words in three boxes with arrows. Enter makes a new shape, Tab goes one level down, Shift and Tab goes one level up",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "SmartArt Design > Text Pane",
+      "note": "The small arrow at the left side of the diagram opens it too. In the pane, <kbd>Enter</kbd> makes a new shape, <kbd>Tab</kbd> goes one level down and <kbd>Shift</kbd> + <kbd>Tab</kbd> one level up."
+     },
+     "cheat": [
+      {
+       "code": "Enter",
+       "say": "A new shape"
+      },
+      {
+       "code": "Tab",
+       "say": "One level down"
+      },
+      {
+       "code": "Shift + Tab",
+       "say": "One level up"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You type 60 words in one shape. What does PowerPoint do?",
+     "options": [
+      "It makes the text smaller in all the shapes",
+      "It deletes some words",
+      "It makes a new slide",
+      "It shows an error"
+     ],
+     "answer": 0,
+     "explain": "All the shapes keep the same text size. So long texts make everything small.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Your first diagram",
+     "html": "<p>Try it:</p><ol><li>Click <strong>SmartArt</strong>, choose <strong>Basic Process</strong> and insert it.</li><li>Type three words in the Text Pane.</li><li>Press Enter after the last one and add a fourth.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to feed a duck"
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "remember": [
+      "Type in the Text Pane, not in the shapes.",
+      "Enter makes a new shape."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A new process has three empty boxes, but you need only two. What do you do?",
+     "options": [
+      "Delete the third line",
+      "Leave it empty",
+      "Type a dot in it",
+      "Make it white"
+     ],
+     "answer": 0,
+     "explain": "An empty box stays on the slide in some views, and it makes the others smaller.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which key?",
+     "code": [
+      "A new shape: [[Enter]]",
+      "One level down: [[Tab]]",
+      "One level up: [[Shift + Tab]]",
+      "Take a line away: [[Delete]]"
+     ],
+     "extra": [
+      "Esc",
+      "F5"
+     ],
+     "explain": "In the Text Pane the keys work as in a bulleted list."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: an empty box",
+     "html": "<p>The diagram has a box with no words, and one with a spelling mistake.</p><ol><li>Delete the empty line.</li><li>Change <strong>Tast it</strong> to <strong>Taste it</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Try our honey",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Smell it",
+             0
+            ],
+            [
+             "",
+             0
+            ],
+            [
+             "Tast it",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "hint": "Click the empty line, then Delete Shape.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "The two lines are right",
+       "fail": "{got}.",
+       "slide": 1,
+       "items": [
+        [
+         "Smell it",
+         0
+        ],
+        [
+         "Taste it",
+         0
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Try our honey",
+      "[Text Pane, slide 1: Smell it / Taste it]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new process",
+     "html": "<ol><li>Insert a <strong>Basic Process</strong>.</li><li>Type these four lines: <strong>Knock</strong>, <strong>Wait</strong>, <strong>Say hello</strong>, <strong>Come in</strong>.</li><li>Save as <strong>polite-guest</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to be a polite guest"
+       }
+      ],
+      "adv": [
+       "smartart"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Press Enter in the third line to get a fourth one.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "There is a Basic Process",
+       "fail": "{got}.",
+       "slide": 1,
+       "sk": "process"
+      },
+      {
+       "type": "smart",
+       "label": "It has the four lines in the right order",
+       "fail": "{got}.",
+       "slide": 1,
+       "items": [
+        [
+         "Knock",
+         0
+        ],
+        [
+         "Wait",
+         0
+        ],
+        [
+         "Say hello",
+         0
+        ],
+        [
+         "Come in",
+         0
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as polite-guest in the Level 3 folder",
+       "fail": "Save the presentation as polite-guest in the Level 3 folder. Now the file {got}.",
+       "name": "polite-guest",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: How to be a polite guest",
+      "[Insert SmartArt, slide 1: Basic Process; Knock / Wait / Say hello / Come in]",
+      "[Save as polite-guest in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turn-a-list-into-smartart",
+   "title": "Turn a List into SmartArt",
+   "summary": "Change bullets into a diagram with one command, and back again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You typed it already",
+     "html": "<p>The words are on the slide as a list. You do not have to type them again. PowerPoint can turn the list into a diagram.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Convert to SmartArt",
+       "say": "Turns a list on a slide into a diagram."
+      },
+      {
+       "word": "Convert to Text",
+       "say": "Turns a diagram back into a list."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/list-to-smartart.svg",
+      "alt": "Before: a slide with three bullets, Come, Listen, Dance. After Convert to SmartArt: the same three words in three boxes with arrows",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Home > Convert to SmartArt",
+      "note": "Click in the list first. The way back is on the tab <strong>SmartArt Design</strong>: choose <strong>Convert</strong>, then <strong>Convert to Text</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which list is good for SmartArt?",
+     "options": [
+      "Mix, bake, cool",
+      "Eggs, soap, a pen",
+      "A text with 80 words",
+      "One short sentence"
+     ],
+     "answer": 0,
+     "explain": "These are steps in an order. A shopping list has no order, so it can stay a list.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "There and back",
+     "html": "<p>Try it: click <strong>SmartArt</strong>, choose <strong>Basic Process</strong> and then <strong>Convert to SmartArt</strong>. Look at the slide. Then choose <strong>Convert to Text</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bread in three steps",
+        "body": [
+         "Mix",
+         "Bake",
+         "Cool"
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "remember": [
+      "Convert a list only when the words have an order or levels.",
+      "You can always convert it back."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The list has a second level under one bullet. What happens to these words in a hierarchy?",
+     "options": [
+      "They are one level lower",
+      "They are deleted",
+      "They become the title",
+      "They are the biggest"
+     ],
+     "answer": 0,
+     "explain": "The levels of the list become the levels of the diagram.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click in the [[list]].",
+      "2. [[Convert]] to SmartArt.",
+      "3. Choose a [[layout]].",
+      "Back again: Convert to [[Text]]"
+     ],
+     "extra": [
+      "Print",
+      "title"
+     ],
+     "explain": "Both ways work, and no words are lost."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: it is only a list",
+     "html": "<p>This slide shows a ring of jobs that never ends. The diagram is wrong for it: these are only things to bring.</p><ol><li>Convert the SmartArt back to <strong>text</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Please bring",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "cycle",
+           "si": [
+            [
+             "Boots",
+             0
+            ],
+            [
+             "A hat",
+             0
+            ],
+            [
+             "A sandwich",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "hint": "Look for Convert to Text at the end of the box.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "There is no SmartArt any more",
+       "fail": "{got}.",
+       "slide": 1,
+       "none": true
+      },
+      {
+       "type": "text",
+       "label": "The three things are a list",
+       "fail": "The text box {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": "Boots\nA hat\nA sandwich"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Please bring",
+      "[Convert SmartArt to text, slide 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a list with levels",
+     "html": "<ol><li>Convert the list to an <strong>Organization Chart</strong>.</li><li>Save as <strong>bakery-team</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The bakery team",
+        "body": [
+         "Olga, owner",
+         {
+          "t": "Sami, bread",
+          "f": "lv:1"
+         },
+         {
+          "t": "Ines, cakes",
+          "f": "lv:1"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Choose the layout first, then Convert to SmartArt.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "It is an organization chart",
+       "fail": "{got}.",
+       "slide": 1,
+       "sk": "hier"
+      },
+      {
+       "type": "smart",
+       "label": "Olga is at the top, and two people are under her",
+       "fail": "{got}.",
+       "slide": 1,
+       "items": [
+        [
+         "Olga, owner",
+         0
+        ],
+        [
+         "Sami, bread",
+         1
+        ],
+        [
+         "Ines, cakes",
+         1
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as bakery-team in the Level 3 folder",
+       "fail": "Save the presentation as bakery-team in the Level 3 folder. Now the file {got}.",
+       "name": "bakery-team",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: The bakery team",
+      "- Olga, owner",
+      "-- Sami, bread",
+      "-- Ines, cakes",
+      "[Convert to SmartArt, slide 1: Organization Chart]",
+      "[Save as bakery-team in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: levels first",
+      "note": "Check the levels of the list before you convert it. It is faster than Promote and Demote later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "change-a-smartart-diagram",
+   "title": "Change a SmartArt Diagram",
+   "summary": "Add, move, promote and delete shapes. Then change the colours and the style.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "People come and go",
+     "html": "<p>A team grows, a step is missing, somebody gets another boss. You can change a diagram without drawing it again.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Promote",
+       "say": "Moves a shape one level up."
+      },
+      {
+       "word": "Demote",
+       "say": "Moves a shape one level down."
+      },
+      {
+       "word": "Change Colors",
+       "say": "Gives a diagram other colours from the theme."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/promote-demote.svg",
+      "alt": "An organization chart. Leader is at the top. Under it are Music, Food and Tickets. Whistle class is one level lower, under Music. Demote moves a shape one level down, under the shape before it. Promote moves it one level up",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "SmartArt Design > Add Shape",
+      "note": "<strong>Promote</strong>, <strong>Demote</strong>, <strong>Move Up</strong> and <strong>Move Down</strong> are next to it. <strong>Change Colors</strong> and the styles are on the same tab. Press <kbd>Delete</kbd> to delete the selected shape."
+     },
+     "cheat": [
+      {
+       "code": "Add Shape After",
+       "say": "A new shape on the same level"
+      },
+      {
+       "code": "Move Up, Move Down",
+       "say": "Another place on the same level"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Pia is on the same level as Tara. You click Demote for Pia. Where is she now?",
+     "options": [
+      "Under Tara",
+      "Above Tara",
+      "At the top",
+      "Under the title"
+     ],
+     "answer": 0,
+     "explain": "She goes under the shape before her in the list. That is Tara.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Change the band",
+     "html": "<p>Try it: click a line in the Text Pane. Then use the buttons under it. At the end, try the colours and the styles.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our band",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Mo, leader",
+             0
+            ],
+            [
+             "Tara, drums",
+             1
+            ],
+            [
+             "Pia, flute",
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "remember": [
+      "Add Shape gives you a new shape on the same level.",
+      "Demote puts a shape under the one before it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You delete a shape that has two shapes under it. What happens to these two?",
+     "options": [
+      "They move one level up",
+      "They are deleted too",
+      "They become text boxes",
+      "They move to slide 2"
+     ],
+     "answer": 0,
+     "explain": "Only the selected shape goes. Look at the diagram again after you delete something.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Which button?",
+     "code": [
+      "One level up: [[Promote]]",
+      "One level down: [[Demote]]",
+      "One more box: [[Add Shape]]",
+      "Other colours: [[Change Colors]]"
+     ],
+     "extra": [
+      "Print",
+      "Crop"
+     ],
+     "explain": "They are all on the tab SmartArt Design."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a boss too low",
+     "html": "<p>Zoe leads the drivers. She is not under Ali: both have the same boss, Mrs Reed.</p><ol><li>Move <strong>Zoe</strong> one level up.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who does what?",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Mrs Reed",
+             0
+            ],
+            [
+             "Ali, tickets",
+             1
+            ],
+            [
+             "Zoe, drivers",
+             2
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "hint": "Click the line with Zoe. Then click Promote.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "Zoe is on the same level as Ali",
+       "fail": "{got}.",
+       "slide": 1,
+       "items": [
+        [
+         "Mrs Reed",
+         0
+        ],
+        [
+         "Ali, tickets",
+         1
+        ],
+        [
+         "Zoe, drivers",
+         1
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Who does what?",
+      "[Text Pane, slide 1: Mrs Reed / - Ali, tickets / - Zoe, drivers]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new player",
+     "html": "<ol><li>Add a shape for <strong>Bo, piano</strong> under Mo, after Pia.</li><li>Move <strong>Pia</strong> before Tara.</li><li>Change the colours to <strong>Colorful</strong> and the style to <strong>3-D Polished</strong>.</li><li>Save as <strong>our-band</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our band",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Mo, leader",
+             0
+            ],
+            [
+             "Tara, drums",
+             1
+            ],
+            [
+             "Pia, flute",
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click Pia first. Add Shape After makes a line on her level.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "The order is Mo, Pia, Tara, Bo",
+       "fail": "{got}.",
+       "slide": 1,
+       "items": [
+        [
+         "Mo, leader",
+         0
+        ],
+        [
+         "Pia, flute",
+         1
+        ],
+        [
+         "Tara, drums",
+         1
+        ],
+        [
+         "Bo, piano",
+         1
+        ]
+       ]
+      },
+      {
+       "type": "smart",
+       "label": "The colours are Colorful",
+       "fail": "{got}.",
+       "slide": 1,
+       "sc": "colorful"
+      },
+      {
+       "type": "smart",
+       "label": "The style is 3-D Polished",
+       "fail": "{got}.",
+       "slide": 1,
+       "ss": "three"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as our-band in the Level 3 folder",
+       "fail": "Save the presentation as our-band in the Level 3 folder. Now the file {got}.",
+       "name": "our-band",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our band",
+      "[Text Pane, slide 1: Mo, leader / - Pia, flute / - Tara, drums / - Bo, piano]",
+      "[Set SmartArt, slide 1: Change Colors Colorful; SmartArt Style 3-D Polished]",
+      "[Save as our-band in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: select the right shape",
+      "note": "New shapes come after the selected one. So click the right shape before you use Add Shape."
+     }
+    }
+   ]
+  },
+  {
+   "id": "draw-a-flowchart-with-connectors",
+   "title": "Draw a Flowchart with Connectors",
+   "summary": "Use the right shapes, and join them with lines that hold on.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Steps and questions",
+     "html": "<p>A flowchart shows what to do and when to decide. The shapes have fixed meanings, so everybody can read it. The lines must be real connectors: when you move a shape, they follow.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Flowchart",
+       "say": "A diagram of steps and decisions."
+      },
+      {
+       "word": "Terminator",
+       "say": "The round shape for the start and the end."
+      },
+      {
+       "word": "Decision",
+       "say": "The diamond. It asks a question, such as yes or no."
+      },
+      {
+       "word": "Connector",
+       "say": "A line that stays joined to two shapes."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/flowchart-shapes.svg",
+      "alt": "Three shapes are enough for a flowchart. Terminator: start and end. Process, a rectangle: one step, do something. Decision, a diamond: a question with yes or no",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Shapes > Flowchart",
+      "note": "The connectors are under <strong>Lines</strong>. Drag from a point on the first shape to a point on the second one. When the points turn <strong>green</strong>, the line is joined."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which shape do you use for \"Is the door open?\"",
+     "options": [
+      "Decision",
+      "Terminator",
+      "Process",
+      "Text box"
+     ],
+     "answer": 0,
+     "explain": "It is a question with the answers yes and no. That is a diamond.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Join them",
+     "html": "<p>Try it:</p><ol><li>Click <strong>Connector</strong>. Join <strong>Terminator 2</strong> (right) to <strong>Decision 3</strong> (left).</li><li>Now drag <strong>Start</strong> to another place. The line follows.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 17,
+          "y": 9.8,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "after": "<p>You can also drag the end of a line close to the middle of a side. It jumps to the shape.</p>",
+     "remember": [
+      "Look for the green points: the line is joined.",
+      "Every arrow from a decision needs yes or no."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look for green points",
+     "html": "<p>In PowerPoint, click a line. Green points at both ends mean: it is joined. A white point means: it only looks joined.</p>",
+     "image": {
+      "src": "powerpoint-advanced/joined-or-near.svg",
+      "alt": "On the left a connector: green points show that the line is joined to the boxes Gate and Stage. Move a shape and the line follows. On the right a free line: it ends near the boxes. Move a shape and the line stays behind",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A line ends near a shape, but it is not joined. You move the shape. What happens?",
+     "options": [
+      "The line stays where it was",
+      "The line follows",
+      "The line is deleted",
+      "The shape comes back"
+     ],
+     "answer": 0,
+     "explain": "Only a real connector follows. Join both ends.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the flowchart rules.",
+     "code": [
+      "Start and end: [[terminator]]",
+      "One step: [[rectangle]]",
+      "A question: [[decision]]",
+      "Lines that hold on: [[connectors]]"
+     ],
+     "extra": [
+      "star",
+      "photo"
+     ],
+     "explain": "Three shapes are enough for most flowcharts."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a loose arrow",
+     "html": "<p>The arrow between <strong>Start</strong> and <strong>Ticket?</strong> looks fine, but it is not joined.</p><ol><li>Join it: from <strong>Start</strong> (right) to <strong>Ticket?</strong> (left).</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 10.4,
+          "y": 6.8,
+          "w": 1.9,
+          "h": 0,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             4,
+             "l"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "hint": "Choose Arrow 6 (not joined) in the box Connector. Then choose the two shapes.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Start is joined to the question",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [
+        [
+         {
+          "id": 2
+         },
+         {
+          "id": 3
+         }
+        ],
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 4
+         }
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "There are only two arrows",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [],
+       "max": 2
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: At the gate",
+      "[Change Arrow 6, slide 1: Terminator 2 right to Decision 3 left, Straight]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the flowchart",
+     "html": "<ol><li>Join <strong>Ticket?</strong> (right) to <strong>Come in</strong> (left). That is the way for Yes.</li><li>Join <strong>Ticket?</strong> (bottom) to <strong>Buy a ticket</strong> (top). That is the way for No.</li><li>Save as <strong>gate-flowchart</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 17,
+          "y": 9.8,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "r"
+            ],
+            "b": [
+             3,
+             "l"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Leave Connector on New connector. Choose From, To and the sides, then Add Connector.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Yes: Ticket? is joined to Come in",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 4
+         }
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "No: Ticket? is joined to Buy a ticket",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 5
+         }
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "The first arrow is still there",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [
+        [
+         {
+          "id": 2
+         },
+         {
+          "id": 3
+         }
+        ]
+       ],
+       "max": 3
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as gate-flowchart in the Level 3 folder",
+       "fail": "Save the presentation as gate-flowchart in the Level 3 folder. Now the file {got}.",
+       "name": "gate-flowchart",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: At the gate",
+      "[Connect, slide 1: Decision 3 right to Rectangle 4 left, Straight]",
+      "[Connect, slide 1: Decision 3 bottom to Rectangle 5 top, Straight]",
+      "[Save as gate-flowchart in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: test it",
+      "note": "Move one shape a little, look at the lines, and press Undo. A loose line shows itself at once."
+     }
+    }
+   ]
+  },
+  {
+   "id": "change-a-connector",
+   "title": "Change a Connector",
+   "summary": "Make connectors straight or square, and join them to another shape.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tidy lines",
+     "html": "<p>Long slanted lines cross each other and look messy. Elbow connectors turn at right angles. You can change the kind at any time.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Elbow connector",
+       "say": "A connector with square corners."
+      },
+      {
+       "word": "Connection point",
+       "say": "A place on a shape where a connector can join."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/three-connectors.svg",
+      "alt": "Three kinds of connector between the same two boxes. Straight: the shortest way. Elbow: tidy corners. Curved: a soft bend. Use one kind in the whole flowchart",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Shape Format > Edit Shape > Reroute Connectors",
+      "note": "Right-click a connector and choose <strong>Connector Types</strong> for Straight, Elbow or Curved. To join another shape, drag the end of the line to it."
+     },
+     "cheat": [
+      {
+       "code": "Right-click > Connector Types",
+       "say": "Straight, Elbow, Curved"
+      },
+      {
+       "code": "Drag the end",
+       "say": "Join another shape"
+      },
+      {
+       "code": "Reroute Connectors",
+       "say": "PowerPoint finds the shortest way"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A line must go from the left side of a diamond to the top of a box below it. Which kind looks best?",
+     "options": [
+      "Elbow",
+      "Straight",
+      "Curved with an arrow at each end",
+      "No line"
+     ],
+     "answer": 0,
+     "explain": "It goes left, turns once, and goes down. A straight line would be slanted.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Try the three kinds",
+     "html": "<p>Try it: click <strong>Connector</strong>, choose <strong>Arrow 7</strong> and change the <strong>Type</strong>. Then change the side of the second shape.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 9,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 22.4,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "remember": [
+      "Use one kind of connector in the whole flowchart.",
+      "Move the shape, not the line."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You move the box In the tent far to the right. What does its elbow connector do?",
+     "options": [
+      "It gets a new way with new corners",
+      "It breaks",
+      "It becomes straight",
+      "It stays joined to the old place"
+     ],
+     "answer": 0,
+     "explain": "It is still joined, so PowerPoint draws it again.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Square corners: [[elbow]]",
+      "The shortest way: [[straight]]",
+      "A soft bend: [[curved]]",
+      "Shortest points: [[reroute]]"
+     ],
+     "extra": [
+      "crop",
+      "washout"
+     ],
+     "explain": "One kind for the whole flowchart looks best."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one is different",
+     "html": "<p>Two arrows leave the question. One is an elbow, and the other is slanted.</p><ol><li>Make <strong>Arrow 7</strong> an <strong>Elbow</strong> too.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 9,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 22.4,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "hint": "Choose Arrow 7 in the list Connector. Then change Type.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Both arrows are elbows",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 4
+         },
+         "elbow"
+        ],
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 5
+         },
+         "elbow"
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "There are three arrows",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [],
+       "max": 3
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Where do we dance?",
+      "[Set Arrow 7, slide 1: Connector type Elbow]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new question",
+     "html": "<p>The dance is always in the tent now, and the grass is for the food.</p><ol><li>Change <strong>Arrow 8</strong>: it must go from <strong>Rain?</strong> (bottom) to <strong>In the tent</strong> (right). Keep the kind <strong>Elbow</strong>.</li><li>Join <strong>In the tent</strong> (bottom) to <strong>On the grass</strong> (bottom) with an <strong>Elbow</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 9,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "hint": "First change Arrow 8. Then choose New connector for the last one.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Arrow 8 goes from the bottom of Rain? to the right side of the tent",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 8
+       },
+       "key": "cn",
+       "is": {
+        "a": [
+         3,
+         "b"
+        ],
+        "b": [
+         4,
+         "r"
+        ]
+       }
+      },
+      {
+       "type": "joined",
+       "label": "The tent is joined to the grass with an elbow",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [
+        [
+         {
+          "id": 4
+         },
+         {
+          "id": 5
+         },
+         "elbow"
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "There are four arrows",
+       "fail": "{got}.",
+       "slide": 1,
+       "links": [],
+       "max": 4
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Where do we dance?",
+      "[Change Arrow 8, slide 1: Decision 3 bottom to Rectangle 4 right, Elbow]",
+      "[Connect, slide 1: Rectangle 4 bottom to Rectangle 5 bottom, Elbow]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: change it, do not delete it",
+      "note": "When the task says change the connector, drag its end to the new shape. A new line can have another look."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Test yourself, then make the diagrams for a festival.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>choose a diagram with the right meaning</li><li>type in the Text Pane</li><li>turn a list into SmartArt and back</li><li>add, move, promote and demote shapes</li><li>join the shapes of a flowchart</li><li>change a connector</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which diagram shows steps that start again?",
+     "options": [
+      "Cycle",
+      "Process",
+      "Pyramid",
+      "Hierarchy"
+     ],
+     "answer": 0,
+     "explain": "A process ends after the last step.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Enter in the Text Pane makes a new shape.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Each line is one shape."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Demote do?",
+     "options": [
+      "Moves a shape one level down",
+      "Deletes a shape",
+      "Changes the colour",
+      "Moves a shape to the left"
+     ],
+     "answer": 0,
+     "explain": "The shape goes under the one before it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which shape is for a question in a flowchart?",
+     "options": [
+      "The diamond",
+      "The round one",
+      "The rectangle",
+      "The star"
+     ],
+     "answer": 0,
+     "explain": "Two or more lines leave a decision.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A normal line that touches a shape always follows it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It must be joined to a connection point. Look for green points."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you turn a list into a diagram fast?",
+     "options": [
+      "Home > Convert to SmartArt",
+      "Insert > Table",
+      "Design > Themes",
+      "View > Outline"
+     ],
+     "answer": 0,
+     "explain": "You do not type the words again.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the words.",
+     "code": [
+      "Type here: [[Text Pane]]",
+      "One level up: [[Promote]]",
+      "Square corners: [[Elbow]]",
+      "Start and end: [[Terminator]]"
+     ],
+     "extra": [
+      "Washout",
+      "Footer"
+     ],
+     "explain": "These words are on the cards of this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Tin Whistle Music Festival",
+     "html": "<p>The festival needs clear diagrams.</p><ol><li>Slide 2: convert the list to a <strong>Basic Process</strong>. [2]</li><li>Slide 2: add a fourth step at the end: <strong>Dance</strong>. [1] Use the colours <strong>Colorful</strong>. [1]</li><li>Slide 3: <strong>Suki</strong> has the same boss as Arun. Move her to the right level. [1] Add <strong>Tom, tickets</strong> after her, on the same level. [1]</li><li>Slide 4: the arrow from <strong>Is it here?</strong> to <strong>Say thank you</strong> is loose. Join it (right to left). [2]</li><li>Slide 4: join <strong>Is it here?</strong> (bottom) to <strong>Write a note</strong> (top). [2]</li><li>Save as <strong>whistle-festival</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>11 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tin Whistle Music Festival",
+        "subtitle": "One field, forty small bands"
+       },
+       {
+        "layout": "content",
+        "title": "Your day",
+        "body": [
+         "Hear",
+         "Try",
+         "Play"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "The festival team",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Nell, boss",
+             0
+            ],
+            [
+             "Arun, sound",
+             1
+            ],
+            [
+             "Suki, food",
+             2
+            ]
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Lost whistle?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 2,
+          "y": 6.6,
+          "w": 6,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 11,
+          "y": 5.6,
+          "w": 9,
+          "h": 4.4,
+          "text": "Is it here?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 25,
+          "y": 6.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Say thank you",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 12,
+          "y": 13.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Write a note",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.9,
+          "y": 5.9,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 16.2,
+          "y": 10.9,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "r"
+            ],
+            "b": [
+             3,
+             "l"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 20.8,
+          "y": 8.4,
+          "w": 3.6,
+          "h": 0.6,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart",
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Slide 4: choose Arrow 7 for the loose line, and New connector for the other one.",
+     "checks": [
+      {
+       "type": "smart",
+       "label": "Slide 2 has a Basic Process",
+       "fail": "{got}.",
+       "slide": 2,
+       "sk": "process"
+      },
+      {
+       "type": "smart",
+       "label": "It has four steps in the right order",
+       "fail": "{got}.",
+       "slide": 2,
+       "items": [
+        [
+         "Hear",
+         0
+        ],
+        [
+         "Try",
+         0
+        ],
+        [
+         "Play",
+         0
+        ],
+        [
+         "Dance",
+         0
+        ]
+       ]
+      },
+      {
+       "type": "smart",
+       "label": "Its colours are Colorful",
+       "fail": "{got}.",
+       "slide": 2,
+       "sc": "colorful"
+      },
+      {
+       "type": "smart",
+       "label": "Suki and Tom are on the level of Arun",
+       "fail": "{got}.",
+       "slide": 3,
+       "items": [
+        [
+         "Nell, boss",
+         0
+        ],
+        [
+         "Arun, sound",
+         1
+        ],
+        [
+         "Suki, food",
+         1
+        ],
+        [
+         "Tom, tickets",
+         1
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "Yes: the question is joined to Say thank you",
+       "fail": "{got}.",
+       "slide": 4,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 4
+         }
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "No: the question is joined to Write a note",
+       "fail": "{got}.",
+       "slide": 4,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 5
+         }
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "The first arrow is there, and there are three",
+       "fail": "{got}.",
+       "slide": 4,
+       "links": [
+        [
+         {
+          "id": 2
+         },
+         {
+          "id": 3
+         }
+        ]
+       ],
+       "max": 3
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as whistle-festival in the Level 3 folder",
+       "fail": "Save the presentation as whistle-festival in the Level 3 folder. Now the file {got}.",
+       "name": "whistle-festival",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Tin Whistle Music Festival",
+      "Subtitle: One field, forty small bands",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Your day",
+      "- Hear",
+      "- Try",
+      "- Play",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: The festival team",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: Lost whistle?",
+      "[Convert to SmartArt, slide 2: Basic Process]",
+      "[Text Pane, slide 2: Hear / Try / Play / Dance]",
+      "[Set SmartArt, slide 2: Change Colors Colorful]",
+      "[Text Pane, slide 3: Nell, boss / - Arun, sound / - Suki, food / - Tom, tickets]",
+      "[Change Arrow 7, slide 4: Decision 3 right to Rectangle 4 left, Straight]",
+      "[Connect, slide 4: Decision 3 bottom to Rectangle 5 top, Straight]",
+      "[Save as whistle-festival in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: read the levels",
+      "note": "The same boss means the same level. Look at the lines of the diagram, not at the order of the words."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Slide 2: click in the list and choose <strong>Convert to SmartArt</strong>.</li><li>Slide 3: the team is drawn with normal shapes. Delete them, choose <strong>Insert</strong> &gt; <strong>SmartArt</strong> &gt; <strong>Organization Chart</strong>, and type the names.</li><li>Slide 4: drag the ends of the arrows to the points of the shapes. Look for green.</li></ol>",
+     "after": "<p>Compare your work with the model answer. Its diagrams on slides 2 and 3 are normal shapes, not SmartArt, but they look the same. The arrows on slide 4 are real connectors.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

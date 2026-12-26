@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>How to write the inputs of a table with eight rows. Column A is four 0s, then four 1s. Column B is two 0s, then two 1s, and again. Column C is 0, 1, 0, 1 all the way down.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>How to write the inputs of a table with eight rows. Column A is four 0s, then four 1s. Column B is two 0s, then two 1s, and again. Column C is 0, 1, 0, 1 all the way down.</title><defs><filter id="fwriteeightrows-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fwriteeightrows-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="fwriteeightrows-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fwriteeightrows-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Eight rows, one column at a time</text>
   <rect x="60" y="70" width="82" height="38" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
@@ -57,14 +57,14 @@
   <text x="265.0" y="364" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
   <rect x="224" y="374" width="82" height="38" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
   <text x="265.0" y="402" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="340" y="74" width="280" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="340" y="74" width="280" height="100" rx="12" fill="url(#fwriteeightrows-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fwriteeightrows-s)"/>
   <text x="480" y="114" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column A</text>
   <text x="480" y="148" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">four 0s, four 1s</text>
-  <rect x="340" y="190" width="280" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="340" y="190" width="280" height="100" rx="12" fill="url(#fwriteeightrows-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fwriteeightrows-s)"/>
   <text x="480" y="230" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column B</text>
   <text x="480" y="264" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">two 0s, two 1s, again</text>
-  <rect x="340" y="306" width="280" height="100" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="340" y="306" width="280" height="100" rx="12" fill="url(#fwriteeightrows-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#fwriteeightrows-s)"/>
   <text x="480" y="346" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column C</text>
   <text x="480" y="380" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">0, 1, 0, 1, to the end</text>
   <text x="320" y="454" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Check: the first row is 000. The last row is 111.</text>
-</svg>
+<!-- finished --></svg>

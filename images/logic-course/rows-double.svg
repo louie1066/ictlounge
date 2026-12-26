@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The number of rows doubles with each new input. One input makes 2 rows, two inputs make 4 rows, and three inputs make 8 rows.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The number of rows doubles with each new input. One input makes 2 rows, two inputs make 4 rows, and three inputs make 8 rows.</title><defs><linearGradient id="frowsdouble-boxb45309" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#c67c44"/><stop offset="40%" stop-color="#b45309"/><stop offset="100%" stop-color="#974608"/></linearGradient></defs><defs><marker id="hb45309-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#frowsdouble-boxb45309)" stroke="#b45309" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One more input, two times the rows</text>
   <text x="99.0" y="88" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1 input</text>
@@ -78,7 +78,7 @@
   <text x="573.0" y="390" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <text x="527.0" y="440" font-size="27" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">8 rows</text>
   <text x="198" y="166" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">× 2</text>
-  <path d="M176 184H218" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M176 184H218" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#hb45309-21-5)"/>
   <text x="412" y="166" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">× 2</text>
-  <path d="M390 184H432" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
-</svg>
+  <path d="M390 184H432" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#hb45309-21-5)"/>
+<!-- finished --></svg>

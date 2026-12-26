@@ -1,50 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>From a truth table to an expression. Column X is 0, 1, 1, 0. The two rows with a 1 are marked. Row 0, 1 becomes (NOT A) AND B. Row 1, 0 becomes A AND (NOT B). OR joins them, so X = ((NOT A) AND B) OR (A AND (NOT B)).</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>From a truth table to an expression. Column X is 0, 1, 1, 0. The two rows with a 1 are marked. Row 0, 1 becomes (NOT A) AND B. Row 1, 0 becomes A AND (NOT B). OR joins them, so X = ((NOT A) AND B) OR (A AND (NOT B)).</title><defs><filter id="fwstoexpression-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fwstoexpression-box6d28d9" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#905ce2"/><stop offset="40%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#5c22b6"/></linearGradient><linearGradient id="fwstoexpression-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fwstoexpression-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><defs><marker id="h6d28d9-18_4-4" viewBox="0 0 10 10" refX="7.83" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fwstoexpression-box6d28d9)" stroke="#6d28d9" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a truth table to an expression</text>
-  <rect x="24" y="74" width="54" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="74" width="54" height="46" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="51.0" y="105.28" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <rect x="78" y="74" width="54" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="78" y="74" width="54" height="46" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="105.0" y="105.28" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <rect x="132" y="74" width="54" height="46" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <rect x="132" y="74" width="54" height="46" fill="#bfdbfe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="159.0" y="105.28" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <rect x="24" y="120" width="54" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="120" width="54" height="46" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="51.0" y="151.28" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="78" y="120" width="54" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="78" y="120" width="54" height="46" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="105.0" y="151.28" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="132" y="120" width="54" height="46" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="132" y="120" width="54" height="46" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="159.0" y="151.28" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="24" y="166" width="54" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="166" width="54" height="46" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="51.0" y="197.27999999999997" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="78" y="166" width="54" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <rect x="78" y="166" width="54" height="46" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="105.0" y="197.27999999999997" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="132" y="166" width="54" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <rect x="132" y="166" width="54" height="46" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="159.0" y="197.27999999999997" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="24" y="212" width="54" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="212" width="54" height="46" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="51.0" y="243.27999999999997" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="78" y="212" width="54" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <rect x="78" y="212" width="54" height="46" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="105.0" y="243.27999999999997" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="132" y="212" width="54" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <rect x="132" y="212" width="54" height="46" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="159.0" y="243.27999999999997" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="24" y="258" width="54" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="258" width="54" height="46" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="51.0" y="289.28" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="78" y="258" width="54" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="78" y="258" width="54" height="46" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="105.0" y="289.28" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="132" y="258" width="54" height="46" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
-  <text x="159.0" y="289.28" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="250" y="66" width="374" height="94" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="132" y="258" width="54" height="46" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="159.0" y="289.28" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text><path d="M24 120H186" stroke="#475569" stroke-width="2.5"/><rect x="24" y="74" width="162" height="230" rx="3" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="250" y="66" width="374" height="94" rx="12" fill="url(#fwstoexpression-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fwstoexpression-s)"/>
   <text x="270" y="100" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Row 0, 1</text>
   <text x="437" y="140" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(NOT A) AND B</text>
-  <path d="M192 189H214V112H240" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="250" y="196" width="374" height="94" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M192 189H214V112H240" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#h6d28d9-18_4-4)"/>
+  <rect x="250" y="196" width="374" height="94" rx="12" fill="url(#fwstoexpression-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fwstoexpression-s)"/>
   <text x="270" y="230" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Row 1, 0</text>
   <text x="437" y="270" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A AND (NOT B)</text>
-  <path d="M192 235H240" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="392" y="163" width="90" height="30" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M192 235H240" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#h6d28d9-18_4-4)"/>
+  <rect x="392" y="163" width="90" height="30" rx="12" fill="url(#fwstoexpression-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fwstoexpression-s)"/>
   <text x="437" y="186" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">OR</text>
-  <rect x="16" y="322" width="608" height="138" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="16" y="322" width="608" height="138" rx="12" fill="url(#fwstoexpression-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fwstoexpression-s)"/>
   <text x="320" y="352" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Join the two rows with OR:</text>
   <text x="320" y="394" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = ((NOT A) AND B)</text>
   <text x="320" y="438" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">OR (A AND (NOT B))</text>
-</svg>
+<!-- finished --></svg>

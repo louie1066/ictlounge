@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three motion paths: a line, an arc and a loop. The green point is the start and the red point is the end. A loop comes back to its start</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Green to red</text>
+  <rect x="30" y="58" width="580" height="300" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="50" y="118" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Line</text>
+  <path d="M150 110H390" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <circle cx="150" cy="110" r="10" fill="#16a34a" stroke="#fff" stroke-width="2" />
+  <circle cx="390" cy="110" r="10" fill="#dc2626" stroke="#fff" stroke-width="2" />
+  <text x="50" y="216" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Arc</text>
+  <path d="M150 214C190 130 350 130 390 214" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <circle cx="150" cy="214" r="10" fill="#16a34a" stroke="#fff" stroke-width="2" />
+  <circle cx="390" cy="214" r="10" fill="#dc2626" stroke="#fff" stroke-width="2" />
+  <text x="50" y="308" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Loop</text>
+  <path d="M150 304A60 34 0 1 1 149 305" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <circle cx="150" cy="304" r="10" fill="#16a34a" stroke="#fff" stroke-width="2" />
+  <text x="430" y="116" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Drag the red point</text>
+  <text x="430" y="142" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">to change the end</text>
+  <text x="430" y="306" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">It comes back</text>
+  <text x="320" y="404" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Green: the start. Red: the end.</text>
+  <text x="320" y="440" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The path starts in the middle of the object.</text>
+</svg>

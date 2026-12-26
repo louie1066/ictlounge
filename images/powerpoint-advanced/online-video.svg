@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A slide with an online video. A dotted line goes to the internet, where the video is. Good: the presentation stays small. Not so good: without internet, nobody sees the video</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The video stays on the internet</text>
+  <rect x="30" y="80" width="250" height="170" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="155.0" y="108" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Our beach</text>
+  <rect x="76" y="122" width="158" height="104" rx="3" fill="#0c4a6e" stroke="#1e293b" stroke-width="2" />
+  <circle cx="155" cy="174" r="22" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <path d="M147.3 163.0L167.1 174L147.3 185.0Z" fill="#b91c1c" stroke="#b91c1c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M290 166H410" fill="none" stroke="#475569" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="12 9"/>
+  <text x="350" y="146" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">internet</text>
+  <path d="M440 220C410 220 408 180 440 178C444 140 500 136 512 164C546 156 566 196 540 220Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="490" y="204" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">video</text>
+  <rect x="30" y="286" width="580" height="66" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="327" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Good: the presentation stays small.</text>
+  <rect x="30" y="368" width="580" height="66" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="409" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Careful: without internet, there is no video.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Sessions has Room and Room_Size. Room_Size depends on Room and not on the key SessionID, so Room and Room_Size go in a new table Rooms, and Room stays in Sessions as a foreign key</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A fact about a field that is not the key</text>
+  <rect x="200" y="58" width="240" height="184" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M200 96V61q0 -3 3 -3H437q3 0 3 3V96z" fill="#a4373a"/>
+  <text x="320.0" y="84" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="212" y="120" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <text x="430" y="120" font-size="19" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="212" y="154" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Session_Date</text>
+  <text x="212" y="188" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Room</text>
+  <text x="212" y="222" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Room_Size</text>
+  <path d="M446 158q44 18 0 36" fill="none" stroke="#b45309" stroke-width="4"/>
+  <text x="550" y="170" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Room_Size</text>
+  <text x="550" y="196" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">needs Room</text>
+  <path d="M320 252V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="304" width="230" height="150" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M60 342V307q0 -3 3 -3H287q3 0 3 3V342z" fill="#a4373a"/>
+  <text x="175.0" y="330" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="72" y="366" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <text x="280" y="366" font-size="19" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="72" y="400" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Session_Date</text>
+  <text x="72" y="434" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Room</text>
+  <text x="280" y="434" font-size="19" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">FK</text>
+  <rect x="370" y="304" width="210" height="116" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M370 342V307q0 -3 3 -3H577q3 0 3 3V342z" fill="#a4373a"/>
+  <text x="475.0" y="330" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Rooms</text>
+  <text x="382" y="366" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Room</text>
+  <text x="570" y="366" font-size="19" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="382" y="400" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Room_Size</text>
+  <path d="M370 402L290 402" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M357 391L357 413" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M290 414L310 402L290 390" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

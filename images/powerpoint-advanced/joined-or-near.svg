@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left a connector: green points show that the line is joined to the boxes Gate and Stage. Move a shape and the line follows. On the right a free line: it ends near the boxes. Move a shape and the line stays behind</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Joined, or only near?</text>
+  <rect x="20" y="58" width="292" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="166" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A connector</text>
+  <rect x="40" y="120" width="110" height="52" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="95.0" y="153.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Gate</text>
+  <rect x="180" y="226" width="110" height="52" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="235.0" y="259.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Stage</text>
+  <path d="M180 252H170" fill="none" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M95 172V252H177" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <circle cx="95" cy="172" r="7" fill="#16a34a" stroke="#fff" stroke-width="2" />
+  <circle cx="180" cy="252" r="7" fill="#16a34a" stroke="#fff" stroke-width="2" />
+  <text x="166" y="328" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Move a shape:</text>
+  <text x="166" y="356" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the line follows</text>
+  <rect x="328" y="58" width="292" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="474" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A free line</text>
+  <rect x="348" y="120" width="110" height="52" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="403.0" y="153.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Gate</text>
+  <rect x="488" y="226" width="110" height="52" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="543.0" y="259.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Stage</text>
+  <path d="M488 252H478" fill="none" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M403 200V282H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="474" y="328" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Move a shape:</text>
+  <text x="474" y="356" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the line stays behind</text>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Green points: the line is joined.</text>
+</svg>

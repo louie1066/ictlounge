@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Two circuits that use the same gates. In (A AND B) OR C, the AND gate comes first and five rows give 1. In A AND (B OR C), the OR gate comes first and only three rows give 1.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Two circuits that use the same gates. In (A AND B) OR C, the AND gate comes first and five rows give 1. In A AND (B OR C), the OR gate comes first and only three rows give 1.</title><defs><filter id="fovethebrackets-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same gates, different brackets</text>
-  <rect x="16" y="62" width="608" height="196" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="62" width="608" height="196" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3" filter="url(#fovethebrackets-s)"/>
   <text x="36" y="100" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A AND B) OR C</text>
   <text x="400" y="100" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">AND first</text>
-  <text x="46" y="149.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <text x="46" y="189.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <path d="M63.7 140.0H77.2V142.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M63.7 180.0H77.2V177.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="151.9" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="46" y="186.9" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M63.7 142.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M63.7 177.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M90.2 142.5H114.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M90.2 177.5H114.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M198.7 160.0H226.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(93.7 116.2) scale(1.75)" fill="#ffffff" stroke="#1e293b" stroke-width="1.83" stroke-linejoin="round"/>
-  <text x="153.2" y="165.95" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="154.9" y="167.9" font-size="21.9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <text x="46" y="229.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
   <path d="M226.2 160.0H236.2V172.5H250.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M63.7 220.0H236.2V207.5H250.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
@@ -22,7 +22,7 @@
   <path d="M249.2 207.5H278.1" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M361.2 190.0H385.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(252.7 146.2) scale(1.75)" fill="#ffffff" stroke="#1e293b" stroke-width="1.83" stroke-linejoin="round"/>
-  <text x="313.95" y="195.95" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="315.7" y="198.2" font-size="22.8" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
   <text x="402.59999999999997" y="199.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
   <rect x="442" y="148" width="42" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <text x="463" y="177" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
@@ -42,26 +42,26 @@
   <text x="589" y="217" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <text x="526" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X, row by row</text>
   <text x="526" y="249" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">5 rows give 1</text>
-  <rect x="16" y="268" width="608" height="196" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="268" width="608" height="196" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3" filter="url(#fovethebrackets-s)"/>
   <text x="36" y="306" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A AND (B OR C)</text>
   <text x="400" y="306" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">OR first</text>
   <text x="46" y="355.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <text x="46" y="395.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <text x="46" y="435.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
-  <path d="M63.7 386.0H77.2V388.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M63.7 426.0H77.2V423.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <text x="46" y="397.9" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="46" y="432.9" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <path d="M63.7 388.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M63.7 423.5H91.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M90.2 388.5H119.1" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M90.2 423.5H119.1" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M202.2 406.0H226.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(93.7 362.2) scale(1.75)" fill="#ffffff" stroke="#1e293b" stroke-width="1.83" stroke-linejoin="round"/>
-  <text x="154.95" y="411.95" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="156.7" y="414.2" font-size="22.8" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
   <path d="M63.7 346.0H236.2V358.5H250.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M226.2 406.0H236.2V393.5H250.2" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M249.2 358.5H273.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M249.2 393.5H273.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M357.7 376.0H385.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(252.7 332.2) scale(1.75)" fill="#ffffff" stroke="#1e293b" stroke-width="1.83" stroke-linejoin="round"/>
-  <text x="312.2" y="381.95" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="313.9" y="383.9" font-size="21.9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <text x="402.59999999999997" y="385.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
   <rect x="442" y="354" width="42" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <text x="463" y="383" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
@@ -81,4 +81,4 @@
   <text x="589" y="423" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <text x="526" y="342" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X, row by row</text>
   <text x="526" y="455" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3 rows give 1</text>
-</svg>
+<!-- finished --></svg>
