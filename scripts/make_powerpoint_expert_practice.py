@@ -240,6 +240,7 @@ def team_notes(d, data, slides):   # what PowerPoint keeps on OneDrive and not i
     ad, done = data["ad"], (data.get("did") or {}).get("ad", {})
     out = [f"Conflict on slide {c['slide']}: you wrote \u201c{c['mine']}\u201d, {c['by']} wrote \u201c{c['theirs']}\u201d." for c in ad.get("cf", []) if not done.get("cx")]
     out += [f"Change on slide {i + 1}: {r['t']}." for i, s in enumerate(data["slides"]) for r in ((s.get("ex") or {}).get("ad") or {}).get("rv", [])]
+    out += [ad["fct"]["t"], *ad["fct"]["l"]] if ad.get("fct") else []
     if out:
         tf = slides[0].notes_slide.notes_text_frame
         tf.text = "\n".join(([tf.text] if tf.text else []) + out)

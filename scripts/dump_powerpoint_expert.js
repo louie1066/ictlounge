@@ -10,4 +10,5 @@ const fz = q => { const p = q.ad && (q.ad.mg || q.ad.pts || q.pic === "letters")
 const own = q => { const p = fz(q); return own1(p); };
 const own1 = p => p.pic && M.adv.OWN[p.pic] && p.pic !== "sheet" && p.pic !== "zoom" && p.pic !== "smart" ? { ...p, art: M.adv.OWN[p.pic](p) } : p.pic === "smart" ? { ...p, lay: M.adv.smartLay(p) } : p.ad && p.ad.cn && p.ad.cs ? { ...p, route: M.adv.routeOf(p) } : p;
 const tidy = l => l.map(s => ({ ...s, pics: s.pics.map(own), looks: Object.fromEntries(Object.keys(s.text).map(b => [b, s.text[b].split("\n").map((t, i) => { const f = (s.fmt[b] || [])[i] || [0, ""]; return { t, m: f[0] || [], f: f[1] }; })])), names: s.pics.map(P.objName), skin: P.readSkin(s.skin) }));
-console.log(JSON.stringify({ title: st.title, start: { slides: tidy(start), ad: st.deck.ad || {}, did: {} }, end: { slides: tidy(end.slides), ad: { ...st.deck.ad, ...end.did.ad }, did: end.did } }));
+const ai = (st.deck.ad || {}).aia;   // the practice file starts with the slides that the AI made
+console.log(JSON.stringify({ title: st.title, start: { slides: tidy(ai ? P.startSlides({ slides: ai.good }) : start), ad: st.deck.ad || {}, did: {} }, end: { slides: tidy(end.slides), ad: { ...st.deck.ad, ...end.did.ad }, did: end.did } }));

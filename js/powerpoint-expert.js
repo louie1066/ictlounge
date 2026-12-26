@@ -21,7 +21,8 @@
    6. Work as a team (Section 6), see part 6. Slide: "rv" changes by others, "rd" they are read. Presentation: "cf" and "cx" conflicts, "vh" and "vr" versions, "ppl" the people of the form view "people".
       Lines: "[Set slide 2: Read on]", "[Resolve conflict 1: Changes by Others]", "[Restore version: Monday 16:40]", "[Copy slide 3 of version Monday 16:40 after slide 2]", "[Delete slide 4 at the end of the work]". Checks: "read", "settled", "restored", "cleanname".
    7. Present online and record (Section 7), see part 7. Nothing here uses the camera or the microphone. Objects "cameo" (Camera): "cma" shape, "cmb" blur; "inkart" (Ink): "ink" strokes, "irp" Ink Replay. Presentation: "sbt", "sbl", "sbo", "sbp" subtitles, "cap" and "cpx" caption lines, "rcd" the recording. Views "teams" and "film" for forms.
-      Lines: "[Insert Cameo, slide 2]", "[Place Camera, slide 2: 25, 10, 8 x 8 cm]", "[Draw a circle around Rectangle 1, slide 2: Red]", "[Erase all ink, slide 2]", "[Caption 2: words]", "[Record slides 1, 2, with camera]". Checks: "nocover", "captext", "inked", "recorded". */
+      Lines: "[Insert Cameo, slide 2]", "[Place Camera, slide 2: 25, 10, 8 x 8 cm]", "[Draw a circle around Rectangle 1, slide 2: Red]", "[Erase all ink, slide 2]", "[Caption 2: words]", "[Record slides 1, 2, with camera]". Checks: "nocover", "captext", "inked", "recorded".
+   8. Designer and Copilot (Section 8), see part 8: ready ideas and ready answers. Lines: "[Designer, slide 2: Photo idea]" (or No Thanks), "[Ask Copilot: request]", "[Correct slide 2, line 1: words]", "[Correct slide 2, title: words]". Checks: "idea", "asked". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -1099,6 +1100,63 @@
     var m = /^\[Caption (\d+): (.+)\]$/.exec(l), r = /^\[Record slides? ([\d, ]+)(, with camera)?\]$/.exec(l);
     if (m) { return function (slides, did, ad) { var x = copy((did.ad || {}).cpx || (ad || {}).cpx || {}); x[m[1] - 1] = m[2]; return didAd(did, { cpx: x }); }; }
     return r && function (slides, did, ad) { var x = copy((did.ad || {}).rcd || (ad || {}).rcd || {}); r[1].split(", ").forEach(function (n) { x[n - 1] = { t: timeFor(slides[n - 1]), m: true, c: !!r[2] }; }); return didAd(did, { rcd: x }); };
+  });
+
+  /* ---------- 8. Designer and Copilot. Every idea and every answer is written by us: nothing goes to an AI ---------- */
+  set("deck", "dgi", "Design ideas", { free: true });   // {slide number from 0: [[name, slide], ...]}
+  set("deck", "dgc", "Chosen ideas", { free: true });   // {slide number: name}
+  function useIdea(slides, i, slide) { return slides.map(function (s, k) { return k === i ? Object.assign({}, fromVersion([slide])[0], { id: s.id }) : s; }); }
+  pane("designer", "Designer", "Designer: ideas for this slide", {
+    on: "slide", hint: "These ideas are ready examples from this course. The real Designer makes new ones each time.",
+    draw: function (a, body) {
+      var i = a.st().at, l = (get(a.deck(), "dgi") || {})[i], c = copy(get(a.deck(), "dgc") || {}), box = a.elx("div", "ppa-wide ppx-two");
+      if (!l) { body.appendChild(a.elx("p", "ppa-hint", "There are no ideas for this slide.")); return; }
+      function pick(name, slides, w) { if (name) { c[i] = name; } else { delete c[i]; } a.kit.did({ ad: Object.assign({}, (a.st().did || {}).ad, { dgc: Object.keys(c).length ? c : null }) }); a.putSlides(slides, w); }
+      l.forEach(function (x, k) {
+        var d = a.elx("div", "ppx-side" + (c[i] === x[0] ? " is-on" : "")), z = fromVersion([x[1]])[0], b;
+        d.innerHTML = '<div class="ppt-slide ppx-mini' + ppt().skinClass(z.skin) + '" aria-hidden="true">' + ppt().slideHtml(z, false, i + 1) + "</div>";
+        b = a.btn(d, x[0], function () { pick(x[0], useIdea(a.st().slides, i, x[1]), "Slide " + (i + 1) + " has the " + x[0] + " now."); }, "dg" + k); b.setAttribute("aria-pressed", String(c[i] === x[0])); box.appendChild(d);
+      });
+      body.appendChild(box);
+      a.btn(a.row(body), "No Thanks", function () { pick("none", a.st().slides, "You keep your own slide."); }, "dgno");
+    }
+  });
+  M.checks.idea = function (c, st) { var v = (get(deckAd(st), "dgc") || {})[c.slide - 1]; return !v ? "You have not chosen an idea for slide " + c.slide + " yet" : c.is.indexOf(v) < 0 ? "Slide " + c.slide + ": " + (v === "none" ? "you kept the old slide" : v) + ". " + (c.why || "Another choice is better") : ""; };
+
+  /* A request to Copilot: "aia": {"need": {part: [words, one of them is enough]}, "say": {part: what is missing}, "weak": [slides], "good": [slides]} */
+  set("deck", "aia", "Ready answers", { free: true });
+  set("deck", "aiq", "Request", { text: 400 });
+  function askGaps(d, q) { return Object.keys(d.need).filter(function (k) { return !d.need[k].some(function (w) { return new RegExp(w, "i").test(q || ""); }); }); }
+  pane("copilot", "Copilot", "Copilot: describe the presentation", {
+    on: "deck", hint: "Nothing that you write here goes to an AI. The answers are ready examples from this course. Do not write private things.",
+    draw: function (a, body) {
+      var ad = a.deck(), d = get(ad, "aia"), q = get(ad, "aiq") || "", t = a.elx("textarea"), gaps = d && q ? askGaps(d, q) : [], ul;
+      if (!d) { return; }
+      t.rows = 4; t.maxLength = 400; t.value = a.kit.cfg._aiq === undefined ? q : a.kit.cfg._aiq; t.oninput = function () { a.kit.cfg._aiq = t.value; };
+      a.field(body, "Your request", t); t.setAttribute("data-set", "aiq"); t.parentNode.classList.add("ppa-wide");
+      a.btn(a.row(body), "Send", function () { var v = tidy(t.value), g; if (count(v) < 3) { a.say("Write your request first.", true); return; } g = askGaps(d, v); a.kit.did({ ad: Object.assign({}, (a.st().did || {}).ad, { aiq: v }) }); a.putSlides(fromVersion(g.length ? d.weak : d.good), g.length ? "The answer is weak. Read why." : "Your request is clear. The answer fits."); }, "aisend");
+      if (q && gaps.length) { body.appendChild(a.elx("p", "ppa-hint", "The slides are weak, because your request does not say:")); ul = a.elx("ul", "ppa-list ppa-wide"); gaps.forEach(function (k) { ul.appendChild(a.elx("li", null, d.say[k])); }); body.appendChild(ul); }
+      if (q && !gaps.length) { body.appendChild(a.elx("p", "ppa-hint", "\u2713 Your request says everything. Now check the slides.")); }
+    }
+  });
+  M.checks.asked = function (c, st) { var ad = deckAd(st), d = get(ad, "aia"), q = get(ad, "aiq"), g = q ? askGaps(d, q) : []; return !q ? "You have not sent a request yet" : g.length ? "Your request does not say " + d.say[g[0]] : ""; };
+
+  /* The facts of the company: a list to compare with. "fct": {"t": title, "l": [lines]} */
+  set("deck", "fct", "Facts", { free: true });
+  pane("facts", "Our Facts", "What we know: from our own files", { on: "deck", draw: function (a, body) { var f = get(a.deck(), "fct"), ul = a.elx("ul", "ppa-list ppa-wide"); if (!f) { return; } body.appendChild(a.elx("p", "ppa-hint", f.t)); f.l.forEach(function (x) { ul.appendChild(a.elx("li", null, x)); }); body.appendChild(ul); } });
+  STEPS.push(function (l) {
+    var m;
+    if ((m = /^\[Designer, slide (\d+): (.+)\]$/.exec(l))) { return function (slides, ad) { return m[2] === "No Thanks" ? slides : useIdea(slides, m[1] - 1, get(ad, "dgi")[m[1] - 1].filter(function (x) { return x[0] === m[2]; })[0][1]); }; }
+    if ((m = /^\[Ask Copilot: (.+)\]$/.exec(l))) { return function (slides, ad) { var d = get(ad, "aia"); return fromVersion(askGaps(d, m[1]).length ? d.weak : d.good); }; }
+    if ((m = /^\[Correct slide (\d+), line (\d+): (.+)\]$/.exec(l))) { return here(m[1], function (s) { return setLine(s, "body", Number(m[2]), m[3]); }); }
+    if ((m = /^\[Delete slide (\d+), line (\d+)\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withText(s, "body", s.text.body.split("\n").filter(function (x, i) { return i !== m[2] - 1; }).join("\n")); }); }
+    if ((m = /^\[Correct slide (\d+), title: (.+)\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withText(s, "title", m[2]); }); }
+    return null;
+  });
+  DIDS.push(function (l) {
+    var m = /^\[Designer, slide (\d+): (.+)\]$/.exec(l), q = /^\[Ask Copilot: (.+)\]$/.exec(l);
+    if (q) { return function (slides, did) { return didAd(did, { aiq: q[1] }); }; }
+    return m && function (slides, did) { var c = copy((did.ad || {}).dgc || {}); c[m[1] - 1] = m[2] === "No Thanks" ? "none" : m[2]; return didAd(did, { dgc: c }); };
   });
 
   M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook, flat: flat, lineOf: lineOf, photoArt: photoArt, ICONS: ICONS, PHOTO: PHOTO, putOwn: putOwn, named: named, here: here, INKS: INKS, hexOf: hexOf, r2: r2, human: human };

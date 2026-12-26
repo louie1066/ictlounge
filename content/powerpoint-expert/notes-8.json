@@ -1,0 +1,803 @@
+{
+ "title": "Section 8 Notes: Designer and Copilot",
+ "summary": "Detailed notes for PowerPoint Expert Section 8: design ideas, clear requests to an AI, checking facts and numbers, and private data.",
+ "concepts": [
+  {
+   "id": "n-designer-choose-or-say-no",
+   "lesson": "designer-choose-or-say-no",
+   "title": "Designer: Choose an Idea, or Say No",
+   "intro": "<p>Designer shows ready designs for a slide. You choose one, or you keep your own.</p>",
+   "terms": [
+    {
+     "term": "Designer",
+     "say": "A tool in PowerPoint that shows ready designs for your slide."
+    },
+    {
+     "term": "AI",
+     "say": "Artificial intelligence: a program that writes and draws after it has learned from very many examples."
+    }
+   ],
+   "steps": [
+    "Open the slide.",
+    "Choose <strong>Home</strong> &gt; <strong>Designer</strong>.",
+    "Look at each idea: does it fit, can people read it, is it our brand?",
+    "Click a good idea.",
+    "Or close the box and keep your slide."
+   ],
+   "powerpoint": {
+    "path": "Home > Designer",
+    "note": "In some versions, the button is called <strong>Design Suggestions</strong>. You need Microsoft 365 on the computer, or PowerPoint for the web. Designer sends the slide to Microsoft. We checked this on 26 December 2026. Names and prices change often."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/designer-choose-or-say-no.svg",
+     "alt": "Designer shows three ideas for the slide Our farms. Idea 1 is clear and in our colours: yes. Idea 2 has a photo of tea, not coffee: no. Idea 3 is pretty, but the words are tiny: no",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Look at three ideas",
+    "intro": "<p>Only one of them is good.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our farms",
+       "body": [
+        "Two farms in Peru",
+        "One farm in Rwanda"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "designer"
+     ],
+     "ad": {
+      "dgi": {
+       "0": [
+        [
+         "Side picture",
+         {
+          "layout": "content",
+          "title": "Our farms",
+          "body": [
+           "Two farms in Peru",
+           "One farm in Rwanda"
+          ],
+          "pics": [
+           {
+            "pic": "beanphoto",
+            "x": 22,
+            "y": 5,
+            "w": 10,
+            "h": 12,
+            "alt": "Coffee beans"
+           }
+          ]
+         }
+        ],
+        [
+         "Tea picture",
+         {
+          "layout": "content",
+          "title": "Our farms",
+          "body": [
+           "Two farms in Peru",
+           "One farm in Rwanda"
+          ],
+          "pics": [
+           {
+            "pic": "ic_leaf",
+            "x": 22,
+            "y": 5,
+            "w": 9,
+            "h": 9,
+            "alt": "",
+            "ad": {
+             "gst": "solid",
+             "ico": "green"
+            }
+           }
+          ]
+         }
+        ],
+        [
+         "Night design",
+         {
+          "layout": "content",
+          "title": [
+           {
+            "t": "Our farms",
+            "look": "s:18 c:white"
+           }
+          ],
+          "body": [
+           {
+            "t": "Two farms in Peru",
+            "look": "s:10 c:white"
+           },
+           {
+            "t": "One farm in Rwanda",
+            "look": "s:10 c:white"
+           }
+          ],
+          "skin": "bg:darkblue"
+         }
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Side picture: coffee, and big words.",
+     "Tea picture: the wrong plant.",
+     "Night design: tiny words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Taking the first idea",
+     "why": "It may show something wrong.",
+     "right": "Ask the three questions"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A cup, please",
+     "task": "<p>Choose the <strong>Cup picture</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Take a break",
+        "body": [
+         "Every day at ten"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "designer"
+      ],
+      "ad": {
+       "dgi": {
+        "0": [
+         [
+          "Lamp picture",
+          {
+           "layout": "content",
+           "title": "Take a break",
+           "body": [
+            "Every day at ten"
+           ],
+           "pics": [
+            {
+             "pic": "cupphoto",
+             "x": 16,
+             "y": 5,
+             "w": 16,
+             "h": 11,
+             "alt": "A cup of coffee, a lamp and a wall",
+             "ad": {
+              "rb": {
+               "k": [],
+               "r": [
+                "cup"
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ],
+         [
+          "Cup picture",
+          {
+           "layout": "content",
+           "title": "Take a break",
+           "body": [
+            "Every day at ten"
+           ],
+           "pics": [
+            {
+             "pic": "cupphoto",
+             "x": 16,
+             "y": 5,
+             "w": 16,
+             "h": 11,
+             "alt": "A red cup of coffee"
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Take a break",
+        "body": [
+         "Every day at ten"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 16,
+          "y": 5,
+          "w": 16,
+          "h": 11,
+          "alt": "A red cup of coffee"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The picture fits the words.</p>"
+    }
+   ],
+   "remember": [
+    "Designer gives ideas. You decide.",
+    "A design is wrong when the picture says something else than your words."
+   ]
+  },
+  {
+   "id": "n-write-a-clear-request",
+   "lesson": "write-a-clear-request",
+   "title": "Copilot: Write a Clear Request",
+   "intro": "<p>A clear request to an AI has five parts: what, for whom, what for, how long and from what.</p>",
+   "terms": [
+    {
+     "term": "Copilot",
+     "say": "The AI helper in Microsoft 365. You write what you want, and it answers."
+    },
+    {
+     "term": "Request",
+     "say": "The words that you write to an AI. Many people say prompt."
+    }
+   ],
+   "steps": [
+    "Say what the presentation is about.",
+    "Say who will see it, and what they should do then.",
+    "Say how many slides you want.",
+    "Give your own file as the source.",
+    "Read the answer, and say what to change."
+   ],
+   "powerpoint": {
+    "path": "Home > Copilot",
+    "note": "Copilot needs a special plan or licence, and your company can turn it off. You do not need it for this course. We checked this on 26 December 2026. Names and prices change often."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-clear-request.svg",
+     "alt": "A clear request has five parts. What: a presentation about our new opening hours. For whom: for the staff of six cafes. What for: so that they know their new shifts. How long: 5 slides, short sentences. From what: use only the file rota.docx",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From weak to strong",
+    "intro": "<p>Open <strong>Copilot</strong> and read the request. Which part is missing?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Welcome to Opening Hours!",
+       "subtitle": "An Exciting Journey"
+      },
+      {
+       "layout": "content",
+       "title": "Why Opening Hours Matter",
+       "body": [
+        "Opening hours are very important",
+        "Good opening hours make people happy"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Conclusion",
+       "body": [
+        "Thank you for your attention"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "copilot"
+     ],
+     "ad": {
+      "aia": {
+       "need": {
+        "what": [
+         "opening",
+         "hours",
+         "6:30"
+        ],
+        "who": [
+         "staff",
+         "team",
+         "colleague",
+         "employee"
+        ],
+        "goal": [
+         "so that",
+         "in order",
+         "they (should|must|need|can|know)",
+         " to (know|understand|learn|tell|explain|inform)"
+        ],
+        "len": [
+         "\\d+ ?(short )?slides?",
+         "(three|four|five|six) (short )?slides?"
+        ],
+        "src": [
+         "rota",
+         "file",
+         "\\.docx"
+        ]
+       },
+       "say": {
+        "what": "what it is about: the opening hours",
+        "who": "for whom it is: the staff",
+        "goal": "what it is for: “so that they know ...”",
+        "len": "how long it is: how many slides",
+        "src": "where the facts come from: the file rota.docx"
+       },
+       "weak": [
+        {
+         "layout": "title",
+         "title": "Welcome to Opening Hours!",
+         "subtitle": "An Exciting Journey"
+        },
+        {
+         "layout": "content",
+         "title": "Why Opening Hours Matter",
+         "body": [
+          "Opening hours are very important",
+          "Good opening hours make people happy"
+         ]
+        },
+        {
+         "layout": "content",
+         "title": "Conclusion",
+         "body": [
+          "Thank you for your attention"
+         ]
+        }
+       ],
+       "good": [
+        {
+         "layout": "title",
+         "title": "We open at 6:30 from 1 March",
+         "subtitle": "For the staff of our cafés"
+        },
+        {
+         "layout": "content",
+         "title": "Your new shifts",
+         "body": [
+          "Early: 6:00 to 13:00",
+          "Late: 12:30 to 19:00"
+         ]
+        },
+        {
+         "layout": "content",
+         "title": "What you do now",
+         "body": [
+          "Look at the rota on Friday",
+          "Questions? Ask Rosa"
+         ]
+        }
+       ]
+      },
+      "aiq": "Make 3 slides about the new opening hours for the staff, so that they know their shifts."
+     }
+    },
+    "explain": [
+     "The topic, the people, the goal and the length are there.",
+     "The source is missing.",
+     "So the answer has no real times."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One request for everything",
+     "why": "The answer is long and says little.",
+     "right": "Work in small steps"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Send it",
+     "task": "<p>Send this request: <strong>Make 2 slides about our cakes for our guests, so that they try them. Use only menu.docx.</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "An empty start",
+        "body": []
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "copilot"
+      ],
+      "ad": {
+       "aia": {
+        "need": {
+         "what": [
+          "cake"
+         ],
+         "who": [
+          "customer",
+          "guest",
+          "visitor"
+         ],
+         "goal": [
+          "so that",
+          "they (should|can|know|try|buy)",
+          " to (know|try|buy|see)"
+         ],
+         "len": [
+          "\\d+ ?(short )?slides?",
+          "(two|three|four) (short )?slides?"
+         ],
+         "src": [
+          "menu",
+          "file",
+          "\\.docx"
+         ]
+        },
+        "say": {
+         "what": "what it is about: the cakes",
+         "who": "for whom it is: the guests or customers",
+         "goal": "what it is for: “so that they try ...”",
+         "len": "how long it is: how many slides",
+         "src": "where the facts come from: the file menu.docx"
+        },
+        "weak": [
+         {
+          "layout": "title",
+          "title": "The World of Cake",
+          "subtitle": "A Sweet Adventure"
+         },
+         {
+          "layout": "content",
+          "title": "Cake Is Delicious",
+          "body": [
+           "People love cake"
+          ]
+         }
+        ],
+        "good": [
+         {
+          "layout": "title",
+          "title": "Three new cakes in June",
+          "subtitle": "Try one this week"
+         },
+         {
+          "layout": "content",
+          "title": "Our new cakes",
+          "body": [
+           "Carrot cake 3.10",
+           "Lemon cake 3.10",
+           "Plum cake 3.40"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Three new cakes in June",
+        "subtitle": "Try one this week"
+       },
+       {
+        "layout": "content",
+        "title": "Our new cakes",
+        "body": [
+         "Carrot cake 3.10",
+         "Lemon cake 3.10",
+         "Plum cake 3.40"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>All five parts are in two short sentences.</p>"
+    }
+   ],
+   "remember": [
+    "What, for whom, what for, how long, from what.",
+    "A short request gives a long and empty answer."
+   ]
+  },
+  {
+   "id": "n-check-what-ai-made",
+   "lesson": "check-what-ai-made",
+   "title": "Check What AI Made",
+   "intro": "<p>AI can write wrong facts in perfect sentences. Compare facts, numbers and sources with something that you trust.</p>",
+   "terms": [
+    {
+     "term": "Invented fact",
+     "say": "Something that an AI writes as if it was true, but it is not."
+    },
+    {
+     "term": "Source",
+     "say": "The place where a fact comes from."
+    }
+   ],
+   "steps": [
+    "Mark every fact and every number.",
+    "Look for each one in your own files.",
+    "Calculate the numbers again.",
+    "Open each source.",
+    "Delete what you cannot check."
+   ],
+   "powerpoint": {
+    "path": "Review > Check it yourself",
+    "note": "There is no button for this. Put a comment beside each fact, and delete the comment only after you have found it in your own files."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/check-what-ai-made.svg",
+     "alt": "Four checks for everything that AI made. Facts: is it true? Look in your own files, because AI can invent things. Numbers: calculate them again. Sources: open the link, does it say this? AI invents links too. Brand: colours, logo, our words? AI may not know your rules",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One line is true",
+    "intro": "<p>Open <strong>Our Facts</strong> and find it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our coffee",
+       "body": [
+        "We have eight cafés in the town",
+        "We buy from farms in Peru and Rwanda",
+        "Our company is the oldest in Europe"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "facts"
+     ],
+     "ad": {
+      "fct": {
+       "t": "From our own files, checked by Rosa on 1 June 2026:",
+       "l": [
+        "We have 6 cafés.",
+        "The farms are in Peru and Rwanda.",
+        "The company started in 2011.",
+        "In May we sold 900 cups of cold brew. In April it was 600."
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Peru and Rwanda: true.",
+     "Eight cafés: wrong, there are six.",
+     "The oldest in Europe: invented."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Asking the AI: is this true?",
+     "why": "It can say yes again, and still be wrong.",
+     "right": "Look in another place"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The right year",
+     "task": "<p>Correct the year: <strong>We started in 2011</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "About us",
+        "body": [
+         "We started in 1911"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "facts"
+      ],
+      "ad": {
+       "fct": {
+        "t": "From our own files, checked by Rosa on 1 June 2026:",
+        "l": [
+         "We have 6 cafés.",
+         "The farms are in Peru and Rwanda.",
+         "The company started in 2011.",
+         "In May we sold 900 cups of cold brew. In April it was 600."
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "About us",
+        "body": [
+         "We started in 2011"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is in the list of our facts.</p>"
+    }
+   ],
+   "remember": [
+    "AI writes well, but it does not know if it is true.",
+    "Your name is on the slides, so you check them."
+   ]
+  },
+  {
+   "id": "n-private-data-and-rules",
+   "lesson": "private-data-and-rules",
+   "title": "Private Data and the Rules of Your Company",
+   "intro": "<p>What you write to an AI leaves your computer. Take out private data, and follow the rules of your company.</p>",
+   "terms": [
+    {
+     "term": "Private data",
+     "say": "Information that not everybody may know, such as names, health or money."
+    },
+    {
+     "term": "Policy",
+     "say": "The rules of a company. A policy for AI says what you may use, and what you may write."
+    }
+   ],
+   "steps": [
+    "Ask which AI tools you may use.",
+    "Read your text: is there a name, an address, a number?",
+    "Take these things out, or invent an example.",
+    "Ask first when something is not public.",
+    "Never write passwords or health data."
+   ],
+   "powerpoint": {
+    "path": "File > Options > General > Privacy Settings",
+    "note": "Here you can turn off the services that send your content to Microsoft. At work, ask the IT team. We checked this on 26 December 2026. Names and prices change often."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/what-may-go-into-a-request.svg",
+     "alt": "What may go into a request to an AI? Yes: opening hours, text from your website, a made-up example. Ask first: numbers that are not public, plans of the company, files of a client. Never: names with health or money, passwords, photos of people without their yes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Four cards",
+    "intro": "<p>Read each line. Do you agree?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "May I send this?",
+       "body": []
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "form:send"
+     ],
+     "ad": {
+      "fm": {
+       "send": {
+        "title": "What may go into the request?",
+        "label": "Sort",
+        "f": [
+         [
+          "a",
+          "The opening hours from the website",
+          [
+           "May go in",
+           "Ask first",
+           "Never"
+          ]
+         ],
+         [
+          "b",
+          "The password of the till",
+          [
+           "May go in",
+           "Ask first",
+           "Never"
+          ]
+         ],
+         [
+          "c",
+          "Next year’s plan for a new café",
+          [
+           "May go in",
+           "Ask first",
+           "Never"
+          ]
+         ],
+         [
+          "d",
+          "Tom is ill and gets money from the insurance",
+          [
+           "May go in",
+           "Ask first",
+           "Never"
+          ]
+         ]
+        ]
+       }
+      },
+      "fv": {
+       "send": {
+        "a": "May go in",
+        "b": "Never",
+        "c": "Ask first",
+        "d": "Never"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Public: it may go in.",
+     "A plan: ask first.",
+     "Passwords and health: never."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying a whole email into an AI",
+     "why": "There are names and phone numbers under it.",
+     "right": "Copy only the sentence that you need"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No name",
+     "task": "<p>Change the line to <strong>A guest wants a birthday cake</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "An order",
+        "body": [
+         "Mr Lund, 0555 201, wants a birthday cake"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "An order",
+        "body": [
+         "A guest wants a birthday cake"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The name and the number are gone.</p>"
+    }
+   ],
+   "remember": [
+    "What you would not write on a postcard does not go into a request.",
+    "First ask your company which tools you may use."
+   ]
+  }
+ ]
+}
