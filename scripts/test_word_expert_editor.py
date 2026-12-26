@@ -91,6 +91,20 @@ JOBS[7] = [("caption-labels", 5, [*cut("Figure 2 Rents"), *cap7("sel:Flat", "Tab
            ("make-the-index-and-update-it", 5, ["sel:retn", "t:rent", "c:uix"]), ("make-the-index-and-update-it", 6, [*xe("sel:dog", "pets", "dogs", b=ALLX), "sel:Index", "k:ArrowDown", "k:End", "c:index", "x:right", "f:cols=1", "B:OK"]),
            ("section-7-quiz-and-project", 6, ["pic:0", "c:cap7", "b:Numbering", "x:ch", "B:OK", *cap7("pic:0", "Figure", "The entrance"), *cap7("pic:1", "Figure", "Our boat"), *cap7("sel:Long Hall@1", "Table", "Bats in May", "above"), *xe("sel:bats", b=ALLX), *xe("sel:lake", "water", "lake"), "sel:hall", *xe("", "hall", o="see", v="See Long Hall")[1:],
              "sel:Figures", "k:ArrowDown", "k:End", "c:tof", "B:OK", "sel:Index", "k:ArrowDown", "k:End", "c:index", "f:cols=2", "B:OK", *save("CAVE SURVEY")])]
+def srcf(k, **f): return [f"f:k={k}", *[f"f:{a}={b}" for a, b in f.items()], "B:OK"]
+def before(line, back=1): return [f"sel:{line}", "k:End", *["k:ArrowLeft"] * back]
+def ci(line, w, pg="", sup=""): return [*before(line), "c:cite", f"b:{w}", *(["k:ArrowLeft", "c:ecite", *([f"f:pg={pg}"] if pg else []), *([f"x:{sup}"] if sup else []), "B:OK"] if pg or sup else [])]
+def msl(box, w): return f"js:(()=>{{const s=document.querySelector('.pc-step.is-current [data-k={box}]');s.value=[...s.options].find(o=>o.text.includes({w!r})).value;s.dispatchEvent(new Event('change'))}})()"
+WM = dict(ti="Warm Flats", au="Okoro, Daniel", y="2022", city="Leeds", pub="Lantern House")
+HW = dict(corp="Heat Watch", ti="Ten Ways to Save Heat", site="Heat Watch", y="2024", url="https://heatwatch.example/ten")
+BM = dict(corp="Harbour Council", ti="Bins in May", y="2023", city="Harbour Town", pub="Harbour Council")
+JOBS[8] = [("why-we-name-sources", 5, ["sel:(Okoro", "c:esrc", *srcf("book", city="Leeds", pub="Lantern House")]), ("why-we-name-sources", 6, [*before("A warm flat"), "c:cite", "b:Add New Source", *srcf("web", **HW)]),
+           ("insert-a-citation-with-a-page-number", 5, ["sel:Old windows", "k:End", *["k:Backspace"] * 14, *ci("Old windows", "Okoro", "14")]), ("insert-a-citation-with-a-page-number", 6, [*ci("Old windows", "Okoro", "31"), *ci("Lind and Moss", "Lind", "7-9", "a"), *ci("Dry air", "Heat Watch")]),
+           ("placeholders-and-mistakes-in-a-source", 5, ["sel:(Daniel", "c:esrc", "f:au=Okoro, Daniel", "B:OK", "sel:(Watch", "c:esrc", "f:au=", "f:corp=Heat Watch", "B:OK"]), ("placeholders-and-mistakes-in-a-source", 6, ["sel:(Bins23", "c:esrc", *srcf("report", **BM), *ci("Glass is", "Harbour", "4")]),
+           ("the-source-manager", 5, ["c:msrc", msl("cu", "Coal"), "B:Delete", "B:Close", "c:ubib"]), ("the-source-manager", 6, ["c:msrc", msl("ma", "Okoro"), "b:Copy", msl("ma", "Heat Watch"), "b:Copy", msl("cu", "Coal"), "B:Delete", "B:Close", *ci("Old windows", "Okoro"), *ci("Dry air", "Heat Watch")]),
+           ("bibliography-and-the-style-problem", 5, ["c:ubib"]), ("bibliography-and-the-style-problem", 6, ["c:cstyle", "b:APA", "sel:Thick", "k:ArrowDown", "c:bib", "B:References"]),
+           ("section-8-quiz-and-project", 6, ["c:cstyle", "b:APA", *before("Peat keeps"), "c:cite", "b:Add New Source", *srcf("book", au="Varga, Ilona", ti="Peat for Beginners", y="2021", city="Dublin", pub="Curlew Books"), "k:ArrowLeft", "c:ecite", "f:pg=12", "B:OK", "sel:(Moss23", "c:esrc", *srcf("web", corp="Bog Watch", ti="How Moss Grows", site="Bog Watch", y="2023", url="https://bogwatch.example/moss"),
+             "c:msrc", msl("ma", "Fires"), "b:Copy", msl("cu", "Coal"), "B:Delete", msl("cu", "Fires"), "b:Edit", "f:au=Reed, Amina; Holt, Jan", "B:OK", *ci("Reed and Holt", "Reed", "5", "a"), "sel:Reed and Holt", "k:End", "k:ArrowDown", "c:bib", "B:References", *save("PEATLAND BRIEFING")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

@@ -305,6 +305,73 @@ def fields7(doc, pairs, f):
                 w.paragraph_format.tab_stops.add_tab_stop(doc.sections[0].page_width - doc.sections[0].left_margin - doc.sections[0].right_margin, 2, 1)
 
 
+def section_8():
+    d, f = step(8, "section-8-quiz-and-project")
+    d = {**d, "jobs": {**d["jobs"], "refs": {}}}
+    X.build(page_of(d), "Peatland briefing", "peatland-briefing-text.docx")
+    X.build(page_of(f), "Peatland briefing (model answer)", "section-8-model-answer.docx", lambda doc, pairs: sources8(doc, pairs, f["jobs"]))
+
+
+def sources8(doc, pairs, j):
+    """The Current List as the bibliography part of the file, CITATION fields in the text and a BIBLIOGRAPHY field for the list."""
+    import re
+    import uuid
+    from xml.sax.saxutils import escape
+    from docx.opc.packuri import PackURI
+    from docx.opc.part import Part
+    ns = "http://schemas.openxmlformats.org/officeDocument/2006/bibliography"
+    rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+    kinds = {"book": "Book", "web": "InternetSite", "report": "Report"}
+    body = ""
+    for n, (tag, s) in enumerate(j["refs"].items(), 1):
+        who = f"<b:Corporate>{escape(s['corp'])}</b:Corporate>" if s.get("corp") else "<b:NameList>" + "".join("<b:Person><b:Last>{}</b:Last><b:First>{}</b:First></b:Person>".format(*(escape(x.strip()) for x in a.split(","))) for a in s["au"].split(";")) + "</b:NameList>"
+        body += f"<b:Source><b:Tag>{tag}</b:Tag><b:SourceType>{kinds[s['k']]}</b:SourceType><b:Guid>{{{str(uuid.uuid5(uuid.NAMESPACE_URL, tag)).upper()}}}</b:Guid><b:Author><b:Author>{who}</b:Author></b:Author>" + "".join(f"<b:{e}>{escape(s[k])}</b:{e}>" for k, e in (("ti", "Title"), ("y", "Year"), ("city", "City"), ("pub", "Publisher"), ("site", "InternetSiteTitle"), ("url", "URL")) if s.get(k)) + f"<b:RefOrder>{n}</b:RefOrder></b:Source>"
+    xml = f'<?xml version="1.0" encoding="UTF-8" standalone="no"?><b:Sources SelectedStyle="\\APASixthEditionOfficeOnline.xsl" StyleName="APA" Version="6" xmlns:b="{ns}" xmlns="{ns}">{body}</b:Sources>'
+    props = f'<?xml version="1.0" encoding="UTF-8" standalone="no"?><ds:datastoreItem ds:itemID="{{{str(uuid.uuid5(uuid.NAMESPACE_URL, "peat")).upper()}}}" xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml"><ds:schemaRefs><ds:schemaRef ds:uri="{ns}"/></ds:schemaRefs></ds:datastoreItem>'
+    pk = doc.part.package
+    old = [r.target_part for r in doc.part.rels.values() if r.reltype.endswith("/customXml") and b"bibliography" in r.target_part.blob]
+    if old:   # the empty file has such a part already, and there must be only one
+        old[0]._blob = xml.encode("utf-8")
+    else:
+        item = Part(PackURI("/customXml/item9.xml"), "application/xml", xml.encode("utf-8"), pk)
+        item.relate_to(Part(PackURI("/customXml/itemProps9.xml"), "application/vnd.openxmlformats-officedocument.customXmlProperties+xml", props.encode("utf-8"), pk), rel + "customXmlProps")
+        doc.part.relate_to(item, rel + "customXml")
+    bib = []
+    for w, q in pairs:
+        if "bi" in words(q.get("f", "")):
+            bib.append(w)
+            continue
+        if not any("ct:" in l for _, l in q.get("m", [])):
+            continue
+        at, bits = 0, []
+        for n, l in q["m"]:
+            bits.append((q["t"][at:at + n], words(l).get("ct")))
+            at += n
+        for r in list(w.runs):
+            r._r.getparent().remove(r._r)
+        for t, ct in bits:
+            if not ct:
+                w.add_run(t)
+                continue
+            c = (ct.split("/") + ["", ""])[:3]
+            field(list(w._p)[-1], f" CITATION {c[0]}" + (f" \\p {c[1]}" if c[1] else "") + (" \\n" if "a" in c[2] else "") + " \\l 2057 ", t)
+    for i, w in enumerate(bib):   # the field starts in the first line and ends in the last one
+        first, last = w.runs[0]._r, w.runs[-1]._r
+        if i == 0:
+            for kind, code in (("begin", ""), ("", " BIBLIOGRAPHY "), ("separate", "")):
+                r = element("w:r")
+                r.append(element("w:fldChar", fldCharType=kind) if kind else element("w:instrText"))
+                if code:
+                    r[0].text = code
+                    r[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                first.addprevious(r)
+        if i == len(bib) - 1:
+            r = element("w:r")
+            r.append(element("w:fldChar", fldCharType="end"))
+            last.addnext(r)
+    assert bib and re
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

@@ -13,6 +13,7 @@
    5. One look for every document: "themes" (Themes, Colors, Fonts; with "from": {"company.docx": {"theme": {name, c, f, cset, fset}}} also Browse for Themes), "tlook" (theme colors and fonts for words), "ssets" (style sets), "attach" (Document Template, with "from": {"company.dotx": {"styles"}})
    6. Building blocks: "blocks" (Quick Parts, AutoText, F3, Building Blocks Organizer; "jobs": {"bb": [...]}, "bbfiles": more templates to save in), "galleries" (Header, Cover Page and Watermark galleries)
    7. Captions and index: "captions" (Insert Caption with labels and Numbering, Update Fields), "tof" (Insert Table of Figures, Update Table), "index" (Mark Entry, Insert Index, Update Index; "showxe": false hides the entries at the start)
+   8. Sources: "cite" (Insert Citation, Edit Citation, Edit Source, Manage Sources, Style, Bibliography, Update; "jobs": {"refs", "master", "cst"})
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -1240,5 +1241,134 @@
   };
   MORE.checks.heading_nos = function (c, paras) { var no = MORE.headNos(paras), bad = ""; paras.forEach(function (p, i) { if (!bad && /(^| )st:h1( |$)/.test(p.f || "") && p.t.trim() && !no[i]) { bad = "has no number at " + q2(p.t); } }); return bad; };
   MORE.checks.no_tof = function (c, paras) { return groupAt(paras, "tg", key7(c.cap)) ? "also has a list for the label " + c.cap : ""; };
+  /* ---------- 8. Sources and bibliography (Section 8) ----------
+     A citation is text with the look ct:Tag/pages/flags (flags: a = no author, y = no year). A line of the bibliography has bi:1.
+     jobs: refs {tag: {k: book, web or report, au: "Varga, Ilona; Moss, Tom", corp, ti, y, city, pub, site, url, ph: a placeholder}} is the Current List, master (the same, for this computer), cst: apa or mla. The page writes APA (6th edition) and MLA (7th edition) as Word does */
+  LOOKX.ct = /^[^\s:]+$/; PARAX.bi = /^1$/;
+  var KINDS8 = { book: "Book", web: "Web site", report: "Report" }, CST = X.CST = { apa: "APA (Sixth Edition)", mla: "MLA (Seventh Edition)" };
+  var F8 = { au: "Author (Last, First; Last, First)", corp: "Corporate author", ti: "Title", site: "Name of Web Site", y: "Year", city: "City", pub: "Publisher", url: "URL" }, SHOW8 = { book: ["au", "corp", "ti", "y", "city", "pub"], report: ["au", "corp", "ti", "y", "city", "pub"], web: ["au", "corp", "ti", "site", "y", "url"] };
+  function people8(s) { return (s.au || "").split(";").map(function (x) { var a = x.split(","); return a.length === 1 && / /.test(x.trim()) ? { l: x.trim().split(" ").pop(), f: x.trim().split(" ").slice(0, -1).join(" ") } : { l: a[0].trim(), f: (a[1] || "").trim() }; }).filter(function (x) { return x.l; }); }
+  function names8(s, st) {   // the name in a citation
+    var p = people8(s), l = p.map(function (x) { return x.l; }), and = st === "apa" ? " & " : " and ";
+    if (s.corp) { return s.corp; } if (!l.length) { return s.ti || "?"; }
+    return l.length === 1 ? l[0] : l.length === 2 ? l[0] + and + l[1] : st === "apa" ? l.slice(0, -1).join(", ") + ", & " + l[l.length - 1] : l.slice(0, -1).join(", ") + " and " + l[l.length - 1];
+  }
+  function citeText(j, ct) {
+    var c = ct.split("/"), s = (j.refs || {})[c[0]], st = j.cst || "apa", pg = (c[1] || "").replace(/_/g, " "), fl = c[2] || "", out;
+    if (!s || s.ph) { return "(" + c[0] + ")"; }
+    if (st === "mla") { return "(" + [fl.indexOf("a") >= 0 ? "" : names8(s, st), pg].filter(Boolean).join(" ") + ")"; }
+    out = [fl.indexOf("a") >= 0 ? "" : names8(s, st), fl.indexOf("y") >= 0 ? "" : s.y || "n.d.", pg ? (/[-,\u2013]/.test(pg) ? "pp. " : "p. ") + pg : ""];
+    return "(" + out.filter(Boolean).join(", ") + ")";
+  }
+  X.citeText = citeText;
+  function bibBits(s, st) {   // the parts of a line in the bibliography: [text, italic]
+    var p = people8(s), who, ini = function (f) { return f.split(/[ .]+/).filter(Boolean).map(function (x) { return x.charAt(0) + "."; }).join(" "); }, dot = function (t) { return /[.?!]$/.test(t) ? t : t + "."; };
+    if (st === "apa") {
+      who = s.corp || p.map(function (x) { return x.l + (x.f ? ", " + ini(x.f) : ""); }).reduce(function (a, x, k, l) { return a + (k ? k === l.length - 1 ? ", & " : ", " : "") + x; }, "");
+      return [[(who ? dot(who) + " " : "") + "(" + (s.y || "n.d.") + "). "], [s.ti, true], [". " + (s.k === "web" ? "Retrieved from " + [s.site, s.url].filter(Boolean).join(": ") : dot([s.city, s.pub].filter(Boolean).join(": ")))]];
+    }
+    who = s.corp || p.map(function (x, k) { return k ? [x.f, x.l].filter(Boolean).join(" ") : [x.l, x.f].filter(Boolean).join(", "); }).reduce(function (a, x, k, l) { return a + (k ? k === l.length - 1 ? " and " : ", " : "") + x; }, "");
+    return s.k === "web" ? [[(who ? dot(who) + " " : "")], [s.ti, true], [". " + [s.y, s.site].filter(Boolean).join(". ") + ". <" + (s.url || "") + ">."]] : [[(who ? dot(who) + " " : "")], [s.ti, true], [". " + [[s.city, s.pub].filter(Boolean).join(": "), s.y].filter(Boolean).join(", ") + "."]];
+  }
+  function bibLines(j) { var l = Object.keys(j.refs || {}).filter(function (t) { return !j.refs[t].ph; }).map(function (t) { return bibBits(j.refs[t], j.cst || "apa"); }), t = function (b) { return b.map(function (x) { return x[0]; }).join(""); }; return l.sort(function (a, b) { return t(a).toLowerCase() < t(b).toLowerCase() ? -1 : 1; }); }
+  X.bibText = function (j) { return bibLines(j).map(function (b) { return b.map(function (x) { return x[0]; }).join(""); }); };
+  function bibParas(j) { var l = bibLines(j); return l.length ? l.map(function (b) { var t = b.map(function (x) { return x[0]; }).join(""), ls = []; b.forEach(function (x) { for (var k = 0; k < x[0].length; k++) { ls.push(x[1] ? "i" : ""); } }); return setP(K.para({ t: t, f: "hg:1.27 sa:6 bi:1" }), t, ls); }) : [K.para({ t: "There are no sources in the current document.", f: "bi:1" })]; }
+  function recite(paras, j) {   // every citation says what the sources and the style say now. The bibliography too, if there is one
+    var out = K.copy(paras), g;
+    out.forEach(function (p) {
+      var ls = W.unpack(p), t = "", l2 = [], k = 0, c, e, n;
+      if (!ls.some(function (l) { return l && l.indexOf("ct:") >= 0; })) { return; }
+      while (k < ls.length) { c = K.readLook(ls[k]).ct; if (!c) { t += p.t.charAt(k); l2.push(ls[k]); k++; continue; } e = k; while (e < ls.length && K.readLook(ls[e]).ct === c) { e++; } n = citeText(j, c); t += n; n.split("").forEach(function () { l2.push(ls[k]); }); k = e; }
+      setP(p, t, l2);
+    });
+    g = groupAt(out, "bi"); if (g) { out.splice.apply(out, [g.at, g.n].concat(bibParas(j))); }
+    return K.withStyles(out, paras.styles);
+  }
+  X.recite = recite;
+  function putCite(paras, pos, tag, j) { var f = K.find(paras, pos), out = K.copy(paras), q = out[f.i], ls = W.unpack(q), near = K.readLook(ls[Math.max(0, f.o - 1)] || ""), t = citeText(j, tag), sp = f.o && !/\s/.test(q.t.charAt(f.o - 1)) ? " " : ""; delete near.ct; setP(q, q.t.slice(0, f.o) + sp + t + q.t.slice(f.o), ls.slice(0, f.o).concat(sp ? [K.writeLook(near)] : [], t.split("").map(function () { return K.writeLook(Object.assign({}, near, { ct: tag })); }), ls.slice(f.o))); return K.withStyles(out, paras.styles); }
+  X.citeAfter = function (paras, line, words, tag, j) { var base = 0, pos = -1; paras.forEach(function (p) { var i = p.t.indexOf(words); if (pos < 0 && p.t.indexOf(line) === 0 && i >= 0) { pos = base + i + words.length; } base += p.t.length + 1; }); if (pos < 0) { throw new Error("no " + words); } return putCite(paras, pos, tag, j); };
+  X.reciteAs = function (paras, from, to, j, pos) {   // the citation gets other parts. pos: only the one at this place
+    var out = K.copy(paras), f = pos === undefined ? null : K.find(paras, pos);
+    out.forEach(function (p, i) {
+      var ls = W.unpack(p), a = 0, b = ls.length;
+      if (f) { if (i !== f.i) { return; } a = K.readLook(ls[f.o] || "").ct === from ? f.o : f.o - 1; b = a; while (a > 0 && K.readLook(ls[a - 1]).ct === from) { a--; } while (b < ls.length && K.readLook(ls[b]).ct === from) { b++; } }
+      if (ls.some(function (l) { return K.readLook(l).ct === from; })) { setP(p, p.t, ls.map(function (l, n) { var o = K.readLook(l); if (n >= a && n < b && o.ct === from) { o.ct = to; } return K.writeLook(o); })); }
+    });
+    return recite(K.withStyles(out, paras.styles), j);
+  };
+  X.bibHere = function (paras, i, head, j) { var out = K.copy(paras), g = groupAt(paras, "bi"), at, add = bibParas(j); if (g) { return recite(paras, j); } at = paras[i].t.trim() ? i + 1 : i; if (head) { add.unshift(K.para({ t: head, look: K.styleDef(paras, "h1").l, f: "st:h1 " + K.styleDef(paras, "h1").f })); } out.splice.apply(out, [at, paras[i].t.trim() ? 0 : 1].concat(add)); if (!out[at + add.length]) { out.push(K.para("")); } return K.withStyles(out, paras.styles); };
+  X.tagOf = function (s, refs) { var p = people8(s), b = (s.corp || p[0] && p[0].l || s.ti || "Src").replace(/[^A-Za-z]/g, "").slice(0, 3) + String(s.y || "").slice(-2), n = 0, t = b; while (refs && refs[t]) { t = b + ++n; } return t; };
+  function cites(paras) { var out = []; paras.forEach(function (p, i) { var last = ""; W.unpack(p).forEach(function (l) { var c = K.readLook(l).ct || ""; if (c && c !== last) { out.push({ i: i, c: c }); } last = c; }); }); return out; }
+
+  part(function (p) {
+    var env = p.env, jobs = p.jobs, r;
+    if (!p.has("cite")) { return; }
+    r = p.row("Citations & Bibliography");
+    function refs() { return jobs().refs || {}; }
+    function put(k, tag, s) { var o = Object.assign({}, jobs()[k]); if (s) { o[tag] = s; } else { delete o[tag]; } jobs()[k] = o; }
+    function show(s, t) { return (s.ph ? "? " + t + " (placeholder)" : names8(s, "apa") + ": " + (s.ti || "?") + " (" + (s.y || "n.d.") + ")"); }
+    function redo(t) { p.keep(recite(env.paras, jobs())); p.did(t); }
+    function here() { p.sel(); var f = K.find(env.paras, env.sel.a), ls = W.unpack(env.paras[f.i]); return K.readLook(ls[f.o] || "").ct || K.readLook(ls[f.o - 1] || "").ct || ""; }
+    function sourceBox(tag, s, done) {   // Create Source and Edit Source
+      var b = p.box(tag ? "Edit Source" : "Create Source"), opts = function () { Object.keys(F8).forEach(function (k) { b.get[k].parentNode.hidden = SHOW8[b.get.k.value].indexOf(k) < 0; }); };
+      s = s || {}; b.pick("k", "Type of Source", Object.keys(KINDS8).map(function (k) { return [k, KINDS8[k]]; }), s.k || "book");
+      Object.keys(F8).forEach(function (k) { b.text(k, F8[k], s[k] || ""); }); b.get.k.addEventListener("change", opts); opts();
+      b.btn("OK", true, function () {
+        var o = { k: b.get.k.value }, t = tag;
+        SHOW8[o.k].forEach(function (k) { var v = b.get[k].value.trim(); if (v) { o[k] = v; } });
+        if (!o.ti) { b.msg("Type the title."); return; } if (!o.au && !o.corp) { b.msg("Type an author, or a corporate author."); return; }
+        if (o.au && /[;,] *$/.test(o.au)) { o.au = o.au.replace(/[;, ]+$/, ""); }
+        if (!t) { t = X.tagOf(o, Object.assign({}, jobs().master, refs())); }
+        b.close(); put("refs", t, o); put("master", t, o); done(t);
+      });
+      b.btn("Cancel", false, b.close); b.get.au.focus({ preventScroll: true });
+    }
+    p.menu(r, "cite", "Insert Citation", function () {
+      p.sel(); var pos = env.sel.b, add = function (t) { var n = env.paras.reduce(function (k, q) { return k + q.t.length; }, 0), next = putCite(env.paras, pos, t, jobs()), e = pos + next.reduce(function (k, q) { return k + q.t.length; }, 0) - n; p.keep(next, "The citation is in your text."); env.sel = { a: e, b: e }; env.showSel(); };
+      return Object.keys(refs()).map(function (t) { return { label: show(refs()[t], t), go: function () { add(t); } }; }).concat([{ label: "Add New Source...", stay: true, go: function () { sourceBox("", null, add); } }, { label: "Add New Placeholder...", stay: true, go: function () { p.form("Placeholder Name", [{ k: "n", label: "Name", type: "text", v: "Placeholder1" }], function (v) { put("refs", v.n.trim(), { ph: true }); add(v.n.trim()); }, { check: function (v) { return /^[A-Za-z][A-Za-z0-9]*$/.test(v.n.trim()) ? refs()[v.n.trim()] ? "There is a source with this name already." : "" : "Use letters and digits, without spaces."; } }); } }]);
+    });
+    p.button(r, "ecite", "Edit Citation", function () {
+      var c = here(), at = env.sel.a, x = c.split("/"); if (!c) { env.say("Click in a citation first.", true); return; }
+      p.form("Edit Citation", [{ k: "pg", label: "Pages", type: "text", v: (x[1] || "").replace(/_/g, " ") }, { k: "a", label: "Author", type: "tick", v: (x[2] || "").indexOf("a") >= 0, sub: "Suppress" }, { k: "y", label: "Year", type: "tick", v: (x[2] || "").indexOf("y") >= 0 }], function (v) { var n = [x[0], v.pg.trim().replace(/ /g, "_"), (v.a ? "a" : "") + (v.y ? "y" : "")].join("/").replace(/\/+$/, ""); p.keep(X.reciteAs(env.paras, c, n, jobs(), at), "The citation is changed."); });
+    });
+    p.button(r, "esrc", "Edit Source", function () { var c = here().split("/")[0]; if (!c) { env.say("Click in a citation first.", true); return; } sourceBox(c, refs()[c].ph ? {} : refs()[c], function () { redo("The source is changed. Every citation of it is new."); }); });
+    p.button(r, "msrc", "Manage Sources", function () {
+      var b = p.box("Source Manager"), m, c, fill = function () { var l = function (o, cur) { return Object.keys(o || {}).map(function (t) { return [t, (cur ? o[t].ph ? "" : cites(env.paras).some(function (x) { return x.c.split("/")[0] === t; }) ? "\u2713 " : "   " : "") + show(o[t], t)]; }); }; b.fill(m, l(jobs().master)); b.fill(c, l(refs(), true)); m.selectedIndex = c.selectedIndex = -1; };
+      m = b.pick("ma", "Master List (this computer)", [], undefined, 6); c = b.pick("cu", "Current List (this document). \u2713 cited, ? placeholder", [], undefined, 6); fill();
+      m.addEventListener("change", function () { c.selectedIndex = -1; }); c.addEventListener("change", function () { m.selectedIndex = -1; });
+      function pickd() { var t = m.selectedIndex >= 0 ? ["master", m.value] : c.selectedIndex >= 0 ? ["refs", c.value] : null; if (!t) { b.msg("Choose a source in one of the lists."); } return t; }
+      b.btn("Copy ->", false, function () { var t = pickd(); if (!t) { return; } if (t[0] !== "master") { b.msg("Choose a source in the Master List."); return; } put("refs", t[1], jobs().master[t[1]]); p.env.changed(); fill(); b.msg("The source is in the Current List now."); });
+      b.btn("Delete", false, function () { var t = pickd(); if (!t) { return; } if (t[0] === "refs" && cites(env.paras).some(function (x) { return x.c.split("/")[0] === t[1]; })) { b.msg("You cannot delete a source that is cited in the text."); return; } put(t[0], t[1], null); p.env.changed(); fill(); b.msg("The source is deleted from this list."); });
+      b.btn("Edit...", false, function () { var t = pickd(), s; if (!t) { return; } s = jobs()[t[0]][t[1]]; b.close(); sourceBox(t[1], s.ph ? {} : s, function () { redo("The source is changed in both lists."); }); });
+      b.btn("New...", false, function () { b.close(); sourceBox("", null, function () { p.did("The new source is in both lists."); }); });
+      b.btn("Close", true, b.close);
+    });
+    p.menu(r, "cstyle", "Style", function () { return Object.keys(CST).map(function (k) { return { label: CST[k], on: (jobs().cst || "apa") === k, go: function () { jobs().cst = k; redo("The citations and the bibliography have the style " + CST[k] + "."); } }; }); });
+    p.menu(r, "bib", "Bibliography", function () { var i = K.find(env.paras, env.sel.a).i, go = function (h) { return function () { p.sel(); i = K.find(env.paras, env.sel.a).i; p.keep(X.bibHere(env.paras, i, h, jobs()), "The list has every source of the Current List."); }; }; return [{ label: "Bibliography", go: go("Bibliography") }, { label: "References", go: go("References") }, { label: "Works Cited", go: go("Works Cited") }, { label: "Insert Bibliography (no heading)", go: go("") }, { label: "Convert Bibliography to Static Text", go: function () { var q = K.copy(env.paras); q.forEach(function (x) { if (paraWord(x, "bi")) { x.f = x.f.replace(/ ?bi:1/, ""); } }); p.keep(K.withStyles(q, env.paras.styles), "The list is normal text now. You can correct it, but Word does not update it any more."); } }]; });
+    p.button(r, "ubib", "Update Citations and Bibliography", function () { redo("Citations and bibliography are up to date."); });
+  });
+  // A source in the Current List with this title: "is": {au, corp, y, city, pub, site, url, k}. "gone": it is not in the list. "list": "master" for the other list
+  MORE.checks.source = function (c, paras, ex) {
+    var o = ex.jobs && ex.jobs[c.list || "refs"] || {}, t = Object.keys(o).filter(function (k) { return (o[k].ti || k).toLowerCase() === c.title.toLowerCase(); })[0], bad = "", N = c.list ? "the Master List" : "the Current List";
+    if (c.gone) { return t ? "still has " + q2(c.title) + " in " + N : ""; }
+    if (!t) { return "has no source " + q2(c.title) + " in " + N; }
+    Object.keys(c.is || {}).some(function (k) { var v = k === "k" ? KINDS8[o[t].k] : o[t][k] || "", w = k === "k" ? KINDS8[c.is.k] : c.is[k]; if (K.loose(v).replace(/ *([;,]) */g, "$1 ") === K.loose(w)) { return false; } bad = "has " + q2(v || "(nothing)") + " for " + (k === "k" ? "Type of Source" : F8[k].split(" (")[0]) + " in " + q2(c.title); return true; });
+    return bad;
+  };
+  // A citation of the source with this title in the paragraph that starts with "at". "pages", "flags" (a, y)
+  MORE.checks.cited = function (c, paras, ex) {
+    var o = ex.jobs && ex.jobs.refs || {}, i = paras.map(function (p) { return K.loose(p.t).indexOf(K.loose(c.at)) === 0; }).indexOf(true), l = cites(paras).filter(function (x) { return x.i === i; }), t = Object.keys(o).filter(function (k) { return (o[k].ti || k).toLowerCase() === c.title.toLowerCase(); })[0], hit = l.filter(function (x) { return x.c.split("/")[0] === t; })[0], x, bad;
+    if (!t) { return "has no source " + q2(c.title) + " yet"; } if (!hit) { return "has no citation of " + q2(c.title) + " in the sentence " + q2(c.at); }
+    x = hit.c.split("/"); bad = (x[1] || "") !== (c.pages || "") ? "has a citation with " + (x[1] ? "the page " + x[1] : "no page number") : (x[2] || "") !== (c.flags || "") ? "has other parts suppressed in the citation" : "";
+    if (bad) { return bad; }
+    return paras[i].t.indexOf(citeText(ex.jobs, hit.c)) < 0 ? "has an old citation. Update it" : c.before && paras[i].t.indexOf(citeText(ex.jobs, hit.c) + c.before) < 0 ? "has the citation in another place. It stands before the " + (c.before === "." ? "full stop" : q2(c.before)) : "";
+  };
+  MORE.checks.bib_ok = function (c, paras, ex) {
+    var g = groupAt(paras, "bi"), want = X.bibText(ex.jobs || {}), got = g ? paras.slice(g.at, g.at + g.n).map(function (p) { return p.t; }) : [], k;
+    if (!g) { return "has no bibliography"; } if (c.head && !(paras[g.at - 1] && paras[g.at - 1].t.trim() === c.head)) { return "has no heading " + q2(c.head) + " over the list"; }
+    for (k = 0; k < Math.max(got.length, want.length); k++) { if (got[k] !== want[k]) { return "has an old bibliography. Update it"; } }
+    if ("n" in c && want.length !== c.n) { return "has a bibliography with " + many(want.length, "source"); }
+    return "";
+  };
   /* next part */
 }());

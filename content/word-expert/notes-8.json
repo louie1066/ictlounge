@@ -1,0 +1,1339 @@
+{
+ "title": "Section 8 Notes: Sources and Bibliography",
+ "summary": "Notes for Word Expert Section 8: sources, citations with page numbers, placeholders, the Source Manager and the bibliography, with practice tasks.",
+ "concepts": [
+  {
+   "id": "why-we-name-sources",
+   "lesson": "why-we-name-sources",
+   "title": "Sources",
+   "intro": "<p>Say where your facts come from. In these notes, all sources are made up.</p>",
+   "terms": [
+    {
+     "term": "Source",
+     "say": "A book, web page or report that your facts come from."
+    },
+    {
+     "term": "Citation",
+     "say": "A short note in the text that names the source: (Okoro, 2022)."
+    },
+    {
+     "term": "Bibliography",
+     "say": "The list of all sources at the end of a text."
+    }
+   ],
+   "steps": [
+    "Click before the full stop.",
+    "Click <strong>Insert Citation &gt; Add New Source</strong>.",
+    "Choose the type and fill in the boxes."
+   ],
+   "word": {
+    "path": "References > Insert Citation > Add New Source",
+    "note": "Choose the <strong>Type of Source</strong> first, because the boxes change. On a Mac, the button is <strong>Citations</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/why-we-name-sources.svg",
+     "alt": "One source has three parts: the source with its details, the citation in the text, and the line in the bibliography",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A book",
+    "intro": "<p>Type: <strong>Book</strong><br>Author: <strong>Okoro, Daniel</strong><br>Title: <strong>Warm Flats</strong><br>Year: <strong>2022</strong><br>City: <strong>Leeds</strong><br>Publisher: <strong>Lantern House</strong></p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Heat",
+       "m": [
+        [
+         4,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Old windows lose a lot of heat."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cite"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "refs": {},
+      "master": {}
+     }
+    },
+    "explain": [
+     "The citation is in the text at once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A fact without a source",
+     "why": "Nobody can check it.",
+     "right": "Add a source"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add it",
+     "task": "<p>Add the book from the example to the last line.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {},
+       "master": {}
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Insert Citation > Add New Source > Book. Fill in the boxes.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use other people’s facts, but say where you found them.",
+    "Type a source once. Word writes the citation and the list."
+   ]
+  },
+  {
+   "id": "insert-a-citation-with-a-page-number",
+   "lesson": "insert-a-citation-with-a-page-number",
+   "title": "Page numbers",
+   "intro": "<p>(Okoro, 2022, p. 14)</p>",
+   "terms": [
+    {
+     "term": "Edit Citation",
+     "say": "Adds a page number, or leaves out the name or the year."
+    },
+    {
+     "term": "Suppress",
+     "say": "Leave out. Suppress Author gives (2022)."
+    }
+   ],
+   "steps": [
+    "Insert the citation.",
+    "Click in it, then <strong>Edit Citation</strong>.",
+    "Type the page."
+   ],
+   "word": {
+    "path": "References > Insert Citation",
+    "note": "To change it, click the citation, then its small arrow, and choose <strong>Edit Citation</strong>. Our page has a button for this."
+   },
+   "images": [
+    {
+     "src": "word-expert/citation-with-page.svg",
+     "alt": "A citation stands before the full stop. It has the name, the year and the page",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Page 14",
+    "intro": "<p>Cite Okoro in the last line, page <strong>14</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Heat",
+       "m": [
+        [
+         4,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Old windows lose a lot of heat."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cite"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "refs": {
+       "Oko22": {
+        "k": "book",
+        "au": "Okoro, Daniel",
+        "ti": "Warm Flats",
+        "y": "2022",
+        "city": "Leeds",
+        "pub": "Lantern House"
+       }
+      },
+      "master": {
+       "Oko22": {
+        "k": "book",
+        "au": "Okoro, Daniel",
+        "ti": "Warm Flats",
+        "y": "2022",
+        "city": "Leeds",
+        "pub": "Lantern House"
+       }
+      }
+     }
+    },
+    "explain": [
+     "You type only 14."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing p. 14 into the citation",
+     "why": "The update deletes it.",
+     "right": "Edit Citation > Pages"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cite the page",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022, p. 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Insert Citation > Okoro. Edit Citation > 14.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The citation stands before the full stop.",
+    "Page numbers belong in Edit Citation. Do not type them."
+   ]
+  },
+  {
+   "id": "placeholders-and-mistakes-in-a-source",
+   "lesson": "placeholders-and-mistakes-in-a-source",
+   "title": "Placeholders",
+   "intro": "<p>Keep the place, and fill in the details later.</p>",
+   "terms": [
+    {
+     "term": "Placeholder",
+     "say": "A name that keeps the place of a source until you know the details."
+    },
+    {
+     "term": "Corporate Author",
+     "say": "A company or group as the author, not a person."
+    }
+   ],
+   "steps": [
+    "<strong>Add New Placeholder</strong>, with a name without spaces.",
+    "Later, click in it and then <strong>Edit Source</strong>."
+   ],
+   "word": {
+    "path": "References > Insert Citation > Add New Placeholder",
+    "note": "To fill it in, click the citation, then its small arrow, and choose <strong>Edit Source</strong>. The name cannot have a space."
+   },
+   "images": [
+    {
+     "src": "word-expert/placeholder.svg",
+     "alt": "A placeholder keeps the place of a source that you do not know yet. Later, Edit Source fills in the details",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Bins23",
+    "intro": "<p>Type: <strong>Report</strong><br>Corporate author: <strong>Harbour Council</strong><br>Title: <strong>Bins in May</strong><br>Year: <strong>2023</strong><br>City: <strong>Harbour Town</strong><br>Publisher: <strong>Harbour Council</strong></p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Bins",
+       "m": [
+        [
+         4,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "People throw away less in May (Bins23).",
+       "m": [
+        [
+         30,
+         ""
+        ],
+        [
+         8,
+         "ct:Bins23"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cite"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "refs": {
+       "Bins23": {
+        "ph": true
+       }
+      },
+      "master": {}
+     }
+    },
+    "explain": [
+     "The author is a group."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A group in the box Author",
+     "why": "Word cuts the name.",
+     "right": "Use Corporate Author"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill it in",
+     "task": "<p>Fill in the placeholder with the details of the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "People throw away less in May (Bins23).",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          8,
+          "ct:Bins23"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Bins23": {
+         "ph": true
+        }
+       },
+       "master": {}
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "People throw away less in May (Harbour Council, 2023).",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          23,
+          "ct:Bins23"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Bins23": {
+         "k": "report",
+         "corp": "Harbour Council",
+         "ti": "Bins in May",
+         "y": "2023",
+         "city": "Harbour Town",
+         "pub": "Harbour Council"
+        }
+       },
+       "master": {
+        "Bins23": {
+         "k": "report",
+         "corp": "Harbour Council",
+         "ti": "Bins in May",
+         "y": "2023",
+         "city": "Harbour Town",
+         "pub": "Harbour Council"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Click in (Bins23). Edit Source > Report. Fill in the boxes.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Last name, first name. A company is a Corporate Author.",
+    "Correct the source, and all its citations are right."
+   ]
+  },
+  {
+   "id": "the-source-manager",
+   "lesson": "the-source-manager",
+   "title": "The Source Manager",
+   "intro": "<p>Master List: this computer. Current List: this document.</p>",
+   "terms": [
+    {
+     "term": "Source Manager",
+     "say": "The box with your two lists of sources."
+    },
+    {
+     "term": "Master List",
+     "say": "All the sources that you typed on this computer."
+    },
+    {
+     "term": "Current List",
+     "say": "The sources of this document. They go into the bibliography."
+    }
+   ],
+   "steps": [
+    "Click <strong>Manage Sources</strong>.",
+    "Choose a source on the left.",
+    "Click <strong>Copy</strong>."
+   ],
+   "word": {
+    "path": "References > Manage Sources",
+    "note": "The list on the left is in a file on your computer. If you change computers, use the button <strong>Browse</strong> to open that file."
+   },
+   "images": [
+    {
+     "src": "word-expert/source-manager.svg",
+     "alt": "The master list is on your computer, the current list is in the document. Copy brings a source from left to right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "An old book",
+    "intro": "<p>Copy <strong>Warm Flats</strong> and cite it.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Heat",
+       "m": [
+        [
+         4,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Old windows lose a lot of heat."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cite"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "refs": {},
+      "master": {
+       "Oko22": {
+        "k": "book",
+        "au": "Okoro, Daniel",
+        "ti": "Warm Flats",
+        "y": "2022",
+        "city": "Leeds",
+        "pub": "Lantern House"
+       }
+      }
+     }
+    },
+    "explain": [
+     "You do not type it again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Unused sources in the Current List",
+     "why": "They are in the bibliography.",
+     "right": "Delete them on the right side"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Copy and cite",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {},
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Manage Sources > Okoro > Copy. Insert Citation > Okoro.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The bibliography shows the Current List, not the Master List.",
+    "Copy brings an old source into a new document."
+   ]
+  },
+  {
+   "id": "bibliography-and-the-style-problem",
+   "lesson": "bibliography-and-the-style-problem",
+   "title": "Bibliography",
+   "intro": "<p>All sources of the document, in one style.</p>",
+   "terms": [
+    {
+     "term": "Citation style",
+     "say": "The rules for citations and the bibliography, such as APA or MLA."
+    },
+    {
+     "term": "Static text",
+     "say": "Normal text that Word does not update any more."
+    }
+   ],
+   "steps": [
+    "Choose the <strong>Style</strong>.",
+    "Click <strong>Bibliography &gt; References</strong>.",
+    "After changes, click <strong>Update</strong>."
+   ],
+   "word": {
+    "path": "References > Bibliography",
+    "note": "Choose the <strong>Style</strong> on the same tab. After changes, click the list and then <strong>Update Citations and Bibliography</strong>. Its small menu also has <strong>Convert bibliography to static text</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/bibliography-styles.svg",
+     "alt": "The same source in APA and in MLA. Word writes the sixth edition of APA",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A list",
+    "intro": "<p>Put the list <strong>References</strong> in the last line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Heat",
+       "m": [
+        [
+         4,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Old windows lose a lot of heat (Okoro, 2022).",
+       "m": [
+        [
+         31,
+         ""
+        ],
+        [
+         13,
+         "ct:Oko22"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cite"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "refs": {
+       "Oko22": {
+        "k": "book",
+        "au": "Okoro, Daniel",
+        "ti": "Warm Flats",
+        "y": "2022",
+        "city": "Leeds",
+        "pub": "Lantern House"
+       }
+      },
+      "master": {
+       "Oko22": {
+        "k": "book",
+        "au": "Okoro, Daniel",
+        "ti": "Warm Flats",
+        "y": "2022",
+        "city": "Leeds",
+        "pub": "Lantern House"
+       }
+      }
+     }
+    },
+    "explain": [
+     "It is sorted by name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Correcting the list too early",
+     "why": "The update deletes your corrections.",
+     "right": "Static text, at the very end"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make the list",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "References",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Okoro, D. (2022). Warm Flats. Leeds: Lantern House.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          10,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the last line. Bibliography > References.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Ask which style you need before you start.",
+    "Word writes APA 6. For APA 7, correct the list by hand at the very end."
+   ]
+  }
+ ]
+}

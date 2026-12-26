@@ -9,7 +9,7 @@ from make_word_expert_diagrams import ALT
 WC = Path(__file__).resolve().parent.parent / "content" / "word-expert"
 B, I, A = "../word-course/", "../word-igcse/", "../word-advanced/"
 BUILT = {   # section number -> its picture
-    1: "section-1-set-up-word-for-work", 2: "section-2-versions-and-protection", 3: "section-3-find-replace-and-paste", 4: "section-4-styles-and-page-layout", 5: "section-5-one-look-for-every-document", 6: "section-6-building-blocks", 7: "section-7-captions-figures-and-an-index",
+    1: "section-1-set-up-word-for-work", 2: "section-2-versions-and-protection", 3: "section-3-find-replace-and-paste", 4: "section-4-styles-and-page-layout", 5: "section-5-one-look-for-every-document", 6: "section-6-building-blocks", 7: "section-7-captions-figures-and-an-index", 8: "section-8-sources-and-bibliography",
 }
 PRACTICE = {   # section number -> (practice file, other files, text)
     1: ("compass-notice.docx", [], "It is the notice of the project in this section, before the repair. The model answer is the finished notice. The settings of Word itself (toolbar, tabs, default font) are not in a file, so follow the steps of the task for them."),
@@ -19,6 +19,7 @@ PRACTICE = {   # section number -> (practice file, other files, text)
     5: ("furniture-repairs-text.docx", [], "It is the text of the project in this section, with Word's own theme. The model answer has the new colors and fonts as a real theme: click in a heading and look at the color in the menu Font Color."),
     6: ("cat-boarding-letter.docx", [], "It is the letter of the project in this section. Building blocks are saved in templates, not in documents. So the model answer has the finished letter, and on its last page a list of the blocks with their settings."),
     7: ("cave-survey-text.docx", [], "It is the text of the project in this section, without captions, lists and index. In the model answer they are real fields: press Ctrl + A and F9, and Word counts everything again."),
+    8: ("peatland-briefing-text.docx", [], "It is the text of the project in this section, with no sources. In the model answer the sources are in the file: open References > Manage Sources and look at the Current List. All the books and web pages are made up."),
 }
 SECTIONS = [
     ("Set Up Word for Work", "Your own toolbar, the hidden tabs, a default font, and text in more than one language."),

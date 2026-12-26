@@ -47,3 +47,5 @@
 .wd-xe { display: none; }
 .has-xe .wd-xe { display: inline; font-size: 0.78em; color: #475569; background: #f1f5f9; border-bottom: 1px dotted #475569; font-weight: 400; font-style: normal; }
 .wd-p:has(> .wd-toc-dots) { display: flex; align-items: baseline; }
+/* Citations are fields: a light gray background, as Word shows them when you click in them */
+.wd-page [class*="wd-ct-"] { background: #e8edf3; }
