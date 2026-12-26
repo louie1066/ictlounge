@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A data dictionary with field names, data types and sizes, and a tick for a table that is built from it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="24" width="150" height="38" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="49.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field name</text>
+  <rect x="170" y="24" width="150" height="38" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="49.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Data type</text>
+  <rect x="320" y="24" width="70" height="38" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="329" y="49.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Size</text>
+  <rect x="390" y="24" width="70" height="38" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="399" y="49.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Key</text>
+  <rect x="20" y="62" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="87.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <rect x="170" y="62" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="87.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Text</text>
+  <rect x="320" y="62" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="329" y="87.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="390" y="62" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="399" y="87.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">PK</text>
+  <rect x="20" y="100" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="125.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Joined</text>
+  <rect x="170" y="100" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="125.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Date/Time</text>
+  <rect x="320" y="100" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="390" y="100" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="20" y="138" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="163.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Fee</text>
+  <rect x="170" y="138" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="163.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Currency</text>
+  <rect x="320" y="138" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="390" y="138" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="20" y="176" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="201.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Paid</text>
+  <rect x="170" y="176" width="150" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="201.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Boolean</text>
+  <rect x="320" y="176" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="390" y="176" width="70" height="38" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <path d="M240 222V256" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="110" y="264" width="260" height="56" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="228" y="300" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Table built</text>
+  <rect x="320" y="281" width="22" height="22" rx="4" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <path d="M325 292l5 5l8 -10" fill="none" stroke="#ffffff" stroke-width="3"/>
+</svg>

@@ -1,40 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>A car seen from above with its left door closed and its right door open. L is 1 and R is 0. An AND gate gives 0, because both doors are not closed. A NOT gate changes the 0 to 1, so the car beeps and X is 1.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>A car seen from above with its left door closed and its right door open. L is 1 and R is 0. An AND gate gives 0, because both doors are not closed. A NOT gate changes the 0 to 1, so the car beeps and X is 1.</title><defs><filter id="fcardoorbeep-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fcardoorbeep-box0f172a" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#383e4e"/><stop offset="40%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0d1323"/></linearGradient><linearGradient id="fcardoorbeep-box60a5fa" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#86bbfb"/><stop offset="40%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#518bd2"/></linearGradient><linearGradient id="fcardoorbeep-box334155" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#566172"/><stop offset="40%" stop-color="#334155"/><stop offset="100%" stop-color="#2b3747"/></linearGradient><linearGradient id="fcardoorbeep-box475569" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#737e8d"/><stop offset="40%" stop-color="#475569"/><stop offset="100%" stop-color="#3c4758"/></linearGradient><radialGradient id="fcardoorbeep-ballfef08a" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#fef6bb"/><stop offset="45%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d0c571"/></radialGradient><linearGradient id="fcardoorbeep-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fcardoorbeep-badge15803d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a945c"/><stop offset="60%" stop-color="#15803d"/><stop offset="100%" stop-color="#137337"/></linearGradient><linearGradient id="fcardoorbeep-cardfee2e2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4f4"/><stop offset="100%" stop-color="#fee2e2"/></linearGradient><linearGradient id="fcardoorbeep-badge475569" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#647081"/><stop offset="60%" stop-color="#475569"/><stop offset="100%" stop-color="#404d5f"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Not both closed, so the car beeps</text>
-  <rect x="260" y="70" width="120" height="206" rx="34" fill="#bfdbfe" stroke="#1e293b" stroke-width="3.5"/>
-  <path d="M278 132q42 -20 84 0l-9 26h-66zM286 230h68l6 20q-40 12 -80 0z" fill="#475569"/><rect x="288" y="162" width="64" height="64" rx="8" fill="#93c5fd" stroke="#1e293b" stroke-width="2.5"/>
-  <circle cx="284" cy="84" r="8" fill="#facc15"/><circle cx="356" cy="84" r="8" fill="#facc15"/>
+  <rect x="254.6" y="96.8" width="10.8" height="35.0" rx="3" fill="url(#fcardoorbeep-box0f172a)"/><rect x="254.6" y="214.2" width="10.8" height="35.0" rx="3" fill="url(#fcardoorbeep-box0f172a)"/><rect x="374.6" y="96.8" width="10.8" height="35.0" rx="3" fill="url(#fcardoorbeep-box0f172a)"/><rect x="374.6" y="214.2" width="10.8" height="35.0" rx="3" fill="url(#fcardoorbeep-box0f172a)"/><path d="M260.0 144.2l-12.0 -7.2v-10.3l12.0 4.1zM380.0 144.2l12.0 -7.2v-10.3l-12.0 4.1z" fill="url(#fcardoorbeep-box60a5fa)" stroke="#263e5e" stroke-width="2" filter="url(#fcardoorbeep-s)"/><rect x="260" y="70" width="120" height="206" rx="33.6" fill="url(#fcardoorbeep-box60a5fa)" stroke="#263e5e" stroke-width="3" filter="url(#fcardoorbeep-s)"/><path d="M286.4 80.3Q291.2 107.1 284.0 125.6M353.6 80.3Q348.8 107.1 356.0 125.6" fill="none" stroke="#1e293b" stroke-width="1.5" opacity=".35"/><path d="M276.8 133.9Q320.0 111.2 363.2 133.9L352.4 160.6Q320.0 150.3 287.6 160.6ZM287.6 230.7Q320.0 238.9 352.4 230.7L360.8 251.3Q320.0 265.7 279.2 251.3Z" fill="url(#fcardoorbeep-box334155)" stroke="#171f2a" stroke-width="1.5" filter="url(#fcardoorbeep-s)"/><path d="M274.4 146.2L282.8 166.8V189.5L274.4 189.5ZM365.6 146.2L357.2 166.8V189.5L365.6 189.5ZM274.4 195.7H282.8V222.4L274.4 238.9ZM365.6 195.7H357.2V222.4L365.6 238.9Z" fill="url(#fcardoorbeep-box475569)"/><path d="M296.0 131.8l12.0 -3.1l-8.4 24.7l-7.2 2.1z" fill="#ffffff" opacity=".45"/><ellipse cx="284.0" cy="81.3" rx="12.0" ry="6.2" fill="url(#fcardoorbeep-ballfef08a)" stroke="#475569" stroke-width="1.5"/><ellipse cx="356.0" cy="81.3" rx="12.0" ry="6.2" fill="url(#fcardoorbeep-ballfef08a)" stroke="#475569" stroke-width="1.5"/><rect x="274.4" y="266.7" width="21.6" height="6.2" rx="2" fill="#dc2626"/><rect x="344.0" y="266.7" width="21.6" height="6.2" rx="2" fill="#dc2626"/>
   <path d="M262 144v56" stroke="#16a34a" stroke-width="9" stroke-linecap="round"/>
   <path d="M378 144l46 34" stroke="#b91c1c" stroke-width="9" stroke-linecap="round"/>
-  <rect x="20" y="110" width="190" height="96" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="20" y="110" width="190" height="96" rx="12" fill="url(#fcardoorbeep-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fcardoorbeep-s)"/>
   <text x="115" y="146" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Left door closed</text>
   <text x="88" y="186" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">L =</text>
-  <circle cx="144" cy="177" r="20" fill="#15803d"/><text x="144" y="184.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
-  <rect x="430" y="110" width="190" height="96" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="144" cy="177" r="20" fill="url(#fcardoorbeep-badge15803d)"/><text x="144" y="184.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="430" y="110" width="190" height="96" rx="12" fill="url(#fcardoorbeep-cardfee2e2)" stroke="#b91c1c" stroke-width="3" filter="url(#fcardoorbeep-s)"/>
   <text x="525" y="146" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Right door open</text>
   <text x="498" y="186" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">R =</text>
-  <circle cx="554" cy="177" r="20" fill="#475569"/><text x="554" y="184.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
-  <text x="170" y="350.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">L</text>
-  <circle cx="208" cy="342.0" r="17" fill="#15803d"/><text x="208" y="348.46" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
-  <path d="M225 342H238V352H252" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round"/>
-  <text x="170" y="412.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">R</text>
-  <circle cx="208" cy="403.0" r="17" fill="#475569"/><text x="208" y="409.46" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
-  <path d="M225 403H238V392H252" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="554" cy="177" r="20" fill="url(#fcardoorbeep-badge475569)"/><text x="554" y="184.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="170" y="361.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">L</text>
+  <circle cx="208" cy="352.0" r="17" fill="url(#fcardoorbeep-badge15803d)"/><text x="208" y="358.46" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <path d="M225 352H252" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round"/>
+  <text x="170" y="401.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">R</text>
+  <circle cx="208" cy="392.0" r="17" fill="url(#fcardoorbeep-badge475569)"/><text x="208" y="398.46" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <path d="M225 392H252" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
   <path d="M250.0 352.0H278.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M250.0 392.0H278.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M374.0 372.0H406.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(254.0 322.0) scale(2.0)" fill="#ffffff" stroke="#1e293b" stroke-width="1.75" stroke-linejoin="round"/>
-  <text x="322.0" y="378.8" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="324.0" y="381.0" font-size="25.0" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M405 372H418" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="411.0" cy="346" r="14" fill="#475569"/><text x="411.0" y="351.32" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <circle cx="411.0" cy="346" r="14" fill="url(#fcardoorbeep-badge475569)"/><text x="411.0" y="351.32" font-size="16" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
   <path d="M416.0 372.0H448.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M540.0 372.0H572.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(420.0 322.0) scale(2.0)" fill="#ffffff" stroke="#1e293b" stroke-width="1.75" stroke-linejoin="round"/>
   <circle cx="532.0" cy="372" r="8.0" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="474.0" y="378.8" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
-  <circle cx="592.0" cy="372" r="20" fill="#15803d"/><text x="592.0" y="379.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="474.0" y="379.1" font-size="19.6" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <circle cx="592.0" cy="372" r="20" fill="url(#fcardoorbeep-badge15803d)"/><text x="592.0" y="379.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <text x="592.0" y="418" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Beep!</text>
   <text x="320" y="460" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">AND gives 0. NOT changes it to 1.</text>
-</svg>
+<!-- finished --></svg>

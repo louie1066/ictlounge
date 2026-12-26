@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A form with Ana and Star Farm becomes a new row in the table</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A form becomes a new row</text>
+  <rect x="16" y="74" width="230" height="250" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="34" y="112" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="34" y="122" width="194" height="40" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="149" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <text x="34" y="194" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Game</text>
+  <rect x="34" y="204" width="194" height="40" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="231" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Farm</text>
+  <rect x="34" y="266" width="110" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="89" y="294" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Send</text>
+  <path d="M252 200H320" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="477" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">wishes</text>
+  <rect x="330" y="110" width="294" height="120" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="330" y="110" width="294" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="340" y="138.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">id</text>
+  <text x="394" y="138.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">name</text>
+  <text x="484" y="138.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">game</text>
+  <path d="M330 150H624" stroke="#15803d" stroke-width="2"/>
+  <text x="340" y="178.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="394" y="178.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <text x="484" y="178.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Farm</text>
+  <path d="M330 190H624" stroke="#15803d" stroke-width="2"/>
+  <text x="340" y="218.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="394" y="218.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="484" y="218.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="477" y="266" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The database made</text>
+  <text x="477" y="292" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the number 1 itself.</text>
+  <rect x="16" y="352" width="608" height="50" rx="8" fill="#0b1220"/>
+  <text x="105.4 119.2 133.1 146.9 160.8 174.6 188.5 202.3 216.2 230.0 243.8 257.7 271.5 285.4 299.2 313.1 326.9 340.8 354.6 368.5 382.3 396.2 410.0 423.8 437.7 451.5 465.4 479.2 493.1 506.9 520.8" y="384.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">INSERT INTO</tspan><tspan fill="#e2e8f0"> wishes (name, game)</tspan></text>
+  <rect x="16" y="410" width="608" height="50" rx="8" fill="#0b1220"/>
+  <text x="174.6 188.5 202.3 216.2 230.0 243.8 257.7 271.5 285.4 299.2 313.1 326.9 340.8 354.6 368.5 382.3 396.2 410.0 423.8 437.7 451.5" y="442.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">VALUES</tspan><tspan fill="#fcd34d"> (:name, :game)</tspan></text>
+</svg>

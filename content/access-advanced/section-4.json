@@ -1,0 +1,2562 @@
+{
+ "lessons": [
+  {
+   "id": "static-and-dynamic-parameters",
+   "title": "Simple, Complex, Static and Dynamic",
+   "summary": "Name the kind of query, and see when a query should ask.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Words for queries",
+     "html": "<p>The syllabus has names for things that you do already.</p><!--term--><!--term--><p>In both kinds, the value can be fixed or asked for.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Simple query",
+       "say": "A query with one criterion, such as Town = Fenwick."
+      },
+      {
+       "word": "Complex query",
+       "say": "A query with two or more criteria, joined by AND, OR or NOT."
+      },
+      {
+       "word": "Static parameter",
+       "say": "A value that is typed in the design of the query. It is the same each time the query runs."
+      },
+      {
+       "word": "Dynamic parameter",
+       "say": "A value that the query asks for each time it runs."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Simple query",
+       "say": "A query with one criterion, such as Town = Fenwick"
+      },
+      {
+       "code": "Complex query",
+       "say": "A query with two or more criteria, joined by AND, OR or NOT"
+      },
+      {
+       "code": "Static parameter",
+       "say": "A value that is typed in the design of the query. It is the same each time the query runs"
+      },
+      {
+       "code": "Dynamic parameter",
+       "say": "A value that the query asks for each time it runs"
+      }
+     ],
+     "remember": [
+      "Static: the value is in the design. Dynamic: the query asks each time."
+     ],
+     "image": {
+      "src": "access-advanced/static-and-dynamic.svg",
+      "alt": "Static: the criteria Fenwick is in the design, so the result is always Fenwick. Dynamic: the criteria is a question, and the user types Ottery or Fenwick",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Town is \"Fenwick\" AND Full_Member is Yes. What kind of query is this?",
+     "options": [
+      "Complex, with static parameters",
+      "Simple, with a dynamic parameter",
+      "Simple, with static parameters",
+      "Complex, with dynamic parameters"
+     ],
+     "answer": 0,
+     "explain": "It has two criteria, and both values are in the design.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The secretary needs the members of a different town each day. What is the best?",
+     "options": [
+      "One query that asks for the town",
+      "One query for each town",
+      "A filter in the table",
+      "A report with all towns"
+     ],
+     "answer": 0,
+     "explain": "A dynamic parameter works for every town, also for a new one.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What must you change to use a static parameter with another value?",
+     "options": [
+      "The design of the query",
+      "The table",
+      "The relationship",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "The value is typed in the row Criteria.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "ask-for-a-value",
+   "title": "Ask for a Value",
+   "summary": "Write a prompt in square brackets, and run the query with an answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Square brackets make a question",
+     "html": "<p>Type a question between square brackets in the row Criteria. Access does not know a field with this name, so it asks you.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Prompt",
+       "say": "The question in square brackets that the user sees, such as [Enter the town]."
+      },
+      {
+       "word": "Enter Parameter Value",
+       "say": "The box in which Access shows the prompt and waits for an answer."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Prompt",
+       "say": "The question in square brackets that the user sees, such as [Enter the town]"
+      },
+      {
+       "code": "Enter Parameter Value",
+       "say": "The box in which Access shows the prompt and waits for an answer"
+      }
+     ],
+     "remember": [
+      "Type the question in square brackets in the row Criteria. Do not use the name of a field as the question."
+     ],
+     "image": {
+      "src": "access-advanced/a-query-that-asks.svg",
+      "alt": "In the design grid, the criteria under Town is Enter the town in square brackets. Access shows a box with this question",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Query Design > Criteria",
+      "note": "Type the question in square brackets under the field. Then click <strong>Run</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: the criteria under Town is [Town].",
+     "options": [
+      "It is the name of the field",
+      "It needs quotation marks",
+      "It needs an = sign",
+      "It must be under First_Name"
+     ],
+     "answer": 0,
+     "explain": "Access finds the field Town, so it asks nothing and shows every record.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You run the query and type a town that is not in the table. What do you get?",
+     "options": [
+      "No records",
+      "All the records",
+      "An error",
+      "The first record"
+     ],
+     "answer": 0,
+     "explain": "No record matches the answer.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Members of one town",
+     "html": "<p>Make a query on <strong>Members</strong> with <strong>First_Name</strong>, <strong>Last_Name</strong> and <strong>Town</strong>. It asks <strong>Enter the town</strong>, and shows the members of this town. Save it as <strong>Members by town</strong>.</p><p>Run it with Fenwick, and then with Ottery.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Under Town: [Enter the town]",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the three fields",
+       "fail": "It shows {got}.",
+       "name": "Members by town",
+       "is": [
+        "First_Name",
+        "Last_Name",
+        "Town"
+       ]
+      },
+      {
+       "type": "query_prompts",
+       "label": "It asks: Enter the town",
+       "fail": "The query asks {got}.",
+       "name": "Members by town",
+       "is": [
+        "Enter the town"
+       ]
+      },
+      {
+       "type": "query_same",
+       "label": "It finds the members of the town that you type",
+       "fail": "I found {got}. Check the fields, the criteria and the calculations.",
+       "name": "Members by town",
+       "as": {
+        "of": "Members",
+        "grid": [
+         [
+          "First_Name"
+         ],
+         [
+          "Last_Name"
+         ],
+         [
+          "Town",
+          {
+           "criteria": "[Enter the town]"
+          }
+         ]
+        ]
+       },
+       "answers": [
+        [
+         "Fenwick"
+        ],
+        [
+         "Ottery"
+        ],
+        [
+         "Nowhere"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Members by town",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Members by town"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Members]",
+      "[Add field First_Name]",
+      "[Add field Last_Name]",
+      "[Add field Town]",
+      "Column Town: Criteria = [Enter the town]",
+      "[Run with: Fenwick]",
+      "[Save Query1 as Members by town]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-for-a-range-or-part-of-a-word",
+   "title": "Ask for a Range or Part of a Word",
+   "summary": "Use prompts with Between and Like.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than equals",
+     "html": "<p>A prompt can stand where a value stands. So you can ask for two dates: <strong>Between [First date] And [Last date]</strong>. Access asks the questions one after the other.</p><p>You can also find part of a word. Join the stars and the answer with &amp;.</p>",
+     "remember": [
+      "For part of a word, use Like \"*\" & [Enter a word] & \"*\". The stars go in quotation marks, the question does not."
+     ],
+     "image": {
+      "src": "access-advanced/part-of-a-word.svg",
+      "alt": "Like, star in quotation marks, and, the question in square brackets, and, star in quotation marks. When the user types robot the criteria becomes star robot star",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Query Design > Criteria",
+      "note": "Type the question in square brackets under the field. Then click <strong>Run</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria finds fees up to the number that you type?",
+     "options": [
+      "<=[Highest fee]",
+      "[<=Highest fee]",
+      "<=\"[Highest fee]\"",
+      "<=(Highest fee)"
+     ],
+     "answer": 0,
+     "explain": "The sign is outside the brackets. The question is inside.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Like \"*\" & [Enter a word] & \"*\" find when you type nothing?",
+     "options": [
+      "Every record with a value",
+      "No records",
+      "Only the first record",
+      "Only empty fields"
+     ],
+     "answer": 0,
+     "explain": "Nothing between two stars means: any text at all.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: Like \"*[Enter a word]*\"",
+     "options": [
+      "The question is between quotation marks",
+      "It has too many stars",
+      "Like needs an = sign",
+      "The brackets must be round"
+     ],
+     "answer": 0,
+     "explain": "Access reads it as plain text and asks nothing.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Two questions",
+     "html": "<p>Make a query on <strong>Workshops</strong> and <strong>Sessions</strong> with <strong>Workshop_Name</strong>, <strong>Session_Date</strong> and <strong>Room</strong>. It asks:</p><ol><li><strong>First date</strong> and <strong>Last date</strong>, and finds the sessions between these dates;</li><li><strong>Part of the name</strong>, and finds workshops with this text anywhere in the name.</li></ol><p>Both must be true. Save it as <strong>Find sessions</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Workshops",
+        "WorkshopID",
+        "Sessions",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Between goes under Session_Date, and Like under Workshop_Name. Both on the row Criteria.",
+     "checks": [
+      {
+       "type": "query_prompts",
+       "label": "It asks: First date and Last date and Part of the name",
+       "fail": "The query asks {got}.",
+       "name": "Find sessions",
+       "is": [
+        "First date",
+        "Last date",
+        "Part of the name"
+       ]
+      },
+      {
+       "type": "query_same",
+       "label": "It finds the right sessions for different answers",
+       "fail": "I found {got}. Put the fields in the order of the task.",
+       "name": "Find sessions",
+       "as": {
+        "of": [
+         "Workshops",
+         "Sessions"
+        ],
+        "grid": [
+         [
+          "Workshop_Name",
+          {
+           "criteria": "Like \"*\" & [Part of the name] & \"*\""
+          }
+         ],
+         [
+          "Session_Date",
+          {
+           "table": "Sessions",
+           "criteria": "Between [First date] And [Last date]"
+          }
+         ],
+         [
+          "Room",
+          {
+           "table": "Sessions"
+          }
+         ]
+        ]
+       },
+       "answers": [
+        [
+         "o",
+         "1-Jan-2027",
+         "28-Feb-2027"
+        ],
+        [
+         "robot",
+         "1-Feb-2027",
+         "31-Mar-2027"
+        ],
+        [
+         "",
+         "1-Mar-2027",
+         "31-Mar-2027"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Find sessions",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Find sessions"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Workshops]",
+      "[Add table Sessions]",
+      "[Add field Workshop_Name from Workshops]",
+      "[Add field Session_Date from Sessions]",
+      "[Add field Room from Sessions]",
+      "Column Workshop_Name: Criteria = Like \"*\" & [Part of the name] & \"*\"",
+      "Column Session_Date: Criteria = Between [First date] And [Last date]",
+      "[Run with: robot; 1-Jan-2027; 28-Feb-2027]",
+      "[Save Query1 as Find sessions]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "join-and-split-text",
+   "title": "Join and Split Text",
+   "summary": "Use &, Left, Right and Mid in a calculated field.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Calculate with text",
+     "html": "<!--term--><!--term--><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Example</th><th scope=\"col\">Answer</th></tr></thead><tbody><tr><td>Left</td><td>Left(\"M101\",1)</td><td>M</td></tr><tr><td>Right</td><td>Right(\"M101\",3)</td><td>101</td></tr><tr><td>Mid</td><td>Mid(\"M101\",2,2)</td><td>10</td></tr><tr><td>UCase</td><td>UCase(\"bell\")</td><td>BELL</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Function",
+       "say": "A ready-made calculation with a name and round brackets, such as Year([Joined])."
+      },
+      {
+       "word": "Concatenation",
+       "say": "Joining pieces of text to make one text, with the sign &."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Function",
+       "say": "A ready-made calculation with a name and round brackets, such as Year([Joined])"
+      },
+      {
+       "code": "Concatenation",
+       "say": "Joining pieces of text to make one text, with the sign &"
+      }
+     ],
+     "remember": [
+      "& joins text. Put a space between quotation marks when you need one."
+     ],
+     "image": {
+      "src": "access-advanced/join-text-with-an-ampersand.svg",
+      "alt": "First_Name Asha, and a space in quotation marks, and Last_Name Bell are joined with two ampersands to Asha Bell",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Left([Town],3) give for Fenwick?",
+     "options": [
+      "Fen",
+      "Fenw",
+      "ick",
+      "wick"
+     ],
+     "answer": 0,
+     "explain": "It takes the first three letters.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: [First_Name] & [Last_Name] for Asha Bell",
+     "options": [
+      "AshaBell",
+      "Asha Bell",
+      "Asha, Bell",
+      "BellAsha"
+     ],
+     "answer": 0,
+     "explain": "There is no space, because nobody asked for one.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one gives the digits of the code S201?",
+     "options": [
+      "Right([SessionID],3)",
+      "Left([SessionID],3)",
+      "Mid([SessionID],1,3)",
+      "Right([SessionID],1)"
+     ],
+     "answer": 0,
+     "explain": "The digits are the last three characters.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Name badges",
+     "html": "<p>Make a query on <strong>Members</strong> with two calculated fields:</p><ul><li><strong>Full_Name</strong>: the first name, a space and the last name;</li><li><strong>Badge</strong>: the first letter of the first name, the first letter of the last name, and then the MemberID. For Asha Bell this is ABM101.</li></ul><p>Show only these two fields. Save the query as <strong>Badges</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Badge: Left([First_Name],1) & Left([Last_Name],1) & [MemberID]",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "Full_Name has the right name and the right text",
+       "fail": "I found: {got}.",
+       "name": "Badges",
+       "field": "Full_Name",
+       "same": "[First_Name] & \" \" & [Last_Name]"
+      },
+      {
+       "type": "query_calc",
+       "label": "Badge has the right name and the right text",
+       "fail": "I found: {got}.",
+       "name": "Badges",
+       "field": "Badge",
+       "same": "Left([First_Name],1) & Left([Last_Name],1) & [MemberID]"
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows only the two new fields",
+       "fail": "It shows {got}.",
+       "name": "Badges",
+       "is": [
+        "Full_Name",
+        "Badge"
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Badges",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Badges"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Members]",
+      "[Add calculated field Full_Name: [First_Name] & \" \" & [Last_Name]]",
+      "[Add calculated field Badge: Left([First_Name],1) & Left([Last_Name],1) & [MemberID]]",
+      "[Run]",
+      "[Save Query1 as Badges]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dates-and-numbers",
+   "title": "Work with Dates and Numbers",
+   "summary": "Use DateDiff, Year, Format and Round.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How long ago?",
+     "html": "<!--term--><p>Its first part is the unit, between quotation marks.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Calculation</th><th scope=\"col\">What it gives</th></tr></thead><tbody><tr><td>DateDiff(\"d\",[Booked_On],[Session_Date])</td><td>days between the two dates</td></tr><tr><td>DateDiff(\"m\",[Joined],Date())</td><td>months from joining until today</td></tr><tr><td>Year([Joined])</td><td>the year, such as 2025</td></tr><tr><td>Format([Joined],\"mmmm\")</td><td>the month as a word</td></tr><tr><td>Round([Fee]/3,2)</td><td>two decimal places</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "DateDiff",
+       "say": "A function that counts the years, months or days between two dates."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "DateDiff",
+       "say": "A function that counts the years, months or days between two dates"
+      }
+     ],
+     "remember": [
+      "The unit comes first and in quotation marks: DateDiff(\"d\",[Start],[End])."
+     ],
+     "after": "<p><strong>Watch out:</strong> DateDiff with \"yyyy\" counts how often the year changes. From 31-Dec-2026 to 1-Jan-2027 it gives 1. For a real age, use days: <strong>Int((Date()-[Born])/365.25)</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does DateDiff(\"d\",#1-Mar-2027#,#8-Mar-2027#) give?",
+     "options": [
+      "7",
+      "8",
+      "1",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "From 1 to 8 March are 7 days.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: DateDiff(d,[Joined],Date())",
+     "options": [
+      "d needs quotation marks",
+      "Date() must come first",
+      "It needs four parts",
+      "Joined must be text"
+     ],
+     "answer": 0,
+     "explain": "Without them, Access looks for a field with the name d.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Year([Session_Date]) give for 9-Jan-2027?",
+     "options": [
+      "2027",
+      "27",
+      "9",
+      "January"
+     ],
+     "answer": 0,
+     "explain": "Year gives the year with four digits.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "How early do they book?",
+     "html": "<p>Make a query on <strong>Sessions</strong> and <strong>Bookings</strong> with <strong>MemberID</strong> and <strong>SessionID</strong> (both from Bookings), and two calculated fields:</p><ul><li><strong>Days_Before</strong>: the days from <strong>Booked_On</strong> to <strong>Session_Date</strong>;</li><li><strong>Month_Name</strong>: the month of the session as a word, such as January.</li></ul><p>Find only the bookings that were made more than <strong>14</strong> days before. Save it as <strong>Early bookings</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Days_Before: DateDiff(\"d\",[Booked_On],[Session_Date]) with the criteria >14",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "Days_Before counts the days",
+       "fail": "I found: {got}.",
+       "name": "Early bookings",
+       "field": "Days_Before",
+       "same": "DateDiff(\"d\",[Booked_On],[Session_Date])"
+      },
+      {
+       "type": "query_calc",
+       "label": "Month_Name gives the month as a word",
+       "fail": "I found: {got}.",
+       "name": "Early bookings",
+       "field": "Month_Name",
+       "same": "Format([Session_Date],\"mmmm\")"
+      },
+      {
+       "type": "query_same",
+       "label": "Only bookings of more than 14 days before are found",
+       "fail": "I found {got}. Check the fields, the criteria and the calculations.",
+       "name": "Early bookings",
+       "as": {
+        "of": [
+         "Sessions",
+         "Bookings"
+        ],
+        "grid": [
+         [
+          "MemberID",
+          {
+           "table": "Bookings"
+          }
+         ],
+         [
+          "SessionID",
+          {
+           "table": "Bookings"
+          }
+         ],
+         [
+          "Days_Before",
+          {
+           "calc": "DateDiff(\"d\",[Booked_On],[Session_Date])",
+           "criteria": ">14"
+          }
+         ],
+         [
+          "Month_Name",
+          {
+           "calc": "Format([Session_Date],\"mmmm\")"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Early bookings",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Early bookings"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Sessions]",
+      "[Add table Bookings]",
+      "[Add field MemberID from Bookings]",
+      "[Add field SessionID from Bookings]",
+      "[Add calculated field Days_Before: DateDiff(\"d\",[Booked_On],[Session_Date])]",
+      "[Add calculated field Month_Name: Format([Session_Date],\"mmmm\")]",
+      "Column Days_Before: Criteria = >14",
+      "[Run]",
+      "[Save Query1 as Early bookings]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decide-with-iif",
+   "title": "Make a Decision with IIf",
+   "summary": "Give a different answer for different records.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "If this, then that",
+     "html": "<!--term--><p>It is the same idea as IF in Excel, but it has two letters i.</p><p>The answers can be text, numbers or calculations: <strong>IIf([Full_Member]=Yes,[Fee]*0.8,[Fee])</strong> gives members 20% off.</p>",
+     "terms": [
+      {
+       "word": "IIf",
+       "say": "A function that tests something and gives one answer when it is true and another one when it is false."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "IIf",
+       "say": "A function that tests something and gives one answer when it is true and another one when it is false"
+      }
+     ],
+     "remember": [
+      "IIf(test, answer if true, answer if false). Put text answers in quotation marks."
+     ],
+     "image": {
+      "src": "access-advanced/how-iif-decides.svg",
+      "alt": "IIf tests Paid equals Yes. If it is true the answer is Come in, if it is false the answer is Please pay",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>You can test two things with And or Or: <strong>IIf([People]&gt;1 And [Paid]=Yes, ...)</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does IIf([Fee]>20,\"High\",\"Low\") give for a fee of 20?",
+     "options": [
+      "Low",
+      "High",
+      "20",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "20 is not more than 20.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: IIf([Paid]=Yes,Come in,Please pay)",
+     "options": [
+      "The answers need quotation marks",
+      "It needs another comma",
+      "Yes needs quotation marks",
+      "Paid must be round"
+     ],
+     "answer": 0,
+     "explain": "Text always goes between quotation marks.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "How many parts has IIf?",
+     "options": [
+      "Three",
+      "Two",
+      "One",
+      "Four"
+     ],
+     "answer": 0,
+     "explain": "The test, the answer if true, and the answer if false.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "The price for each booking",
+     "html": "<p>Full members pay <strong>20% less</strong>. Make a query on <strong>all four tables</strong> with <strong>Last_Name</strong>, <strong>Workshop_Name</strong> and <strong>Fee</strong>. Add:</p><ul><li><strong>To_Pay</strong>: Fee times 0.8 for a full member, and Fee for the others;</li><li><strong>Status</strong>: the word <strong>Paid</strong> if Paid is Yes, and the word <strong>Open</strong> if not.</li></ul><p>Save the query as <strong>Prices</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Members",
+        "MemberID",
+        "Bookings",
+        "MemberID",
+        true
+       ],
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ],
+       [
+        "Workshops",
+        "WorkshopID",
+        "Sessions",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "To_Pay: IIf([Full_Member]=Yes,[Fee]*0.8,[Fee])",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "To_Pay gives full members 20% off",
+       "fail": "I found: {got}.",
+       "name": "Prices",
+       "field": "To_Pay",
+       "same": "IIf([Full_Member],[Fee]*0.8,[Fee])"
+      },
+      {
+       "type": "query_calc",
+       "label": "Status says Paid or Open",
+       "fail": "I found: {got}.",
+       "name": "Prices",
+       "field": "Status",
+       "same": "IIf([Paid],\"Paid\",\"Open\")"
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the five fields",
+       "fail": "It shows {got}.",
+       "name": "Prices",
+       "is": [
+        "Last_Name",
+        "Workshop_Name",
+        "Fee",
+        "To_Pay",
+        "Status"
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Prices",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Prices"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Members]",
+      "[Add table Bookings]",
+      "[Add table Sessions]",
+      "[Add table Workshops]",
+      "[Add field Last_Name from Members]",
+      "[Add field Workshop_Name from Workshops]",
+      "[Add field Fee from Workshops]",
+      "[Add calculated field To_Pay: IIf([Full_Member]=Yes,[Fee]*0.8,[Fee])]",
+      "[Add calculated field Status: IIf([Paid]=Yes,\"Paid\",\"Open\")]",
+      "[Run]",
+      "[Save Query1 as Prices]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sunrise-balloon-rides",
+   "title": "Quiz and Exam Task: Sunrise Balloon Rides",
+   "summary": "Answer the section quiz, then make two queries for a balloon company.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which one is a dynamic parameter?",
+     "options": [
+      "[Which valley?]",
+      "\"Green Valley\"",
+      "[Valley]",
+      "Like \"G*\""
+     ],
+     "answer": 0,
+     "explain": "It asks a question each time.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Mid([RideID],2,3) give for R301?",
+     "options": [
+      "301",
+      "R30",
+      "01",
+      "R301"
+     ],
+     "answer": 0,
+     "explain": "It starts at the second character and takes three.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A query asks for two numbers. In which order do the boxes come?",
+     "options": [
+      "As the questions stand in the grid",
+      "The shortest question first",
+      "In the order of the alphabet",
+      "The last one first"
+     ],
+     "answer": 0,
+     "explain": "Access reads the grid from left to right.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> run the query with at least two different answers, and take a screenshot of the design grid with the whole question visible. Make the column wider if it is cut off.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: a query with two questions",
+     "html": "<p>Using both tables, make a query that shows <strong>RideID</strong>, <strong>Pilot</strong>, <strong>Valley</strong>, <strong>Ride_Date</strong> and <strong>Guests</strong>, in this order.</p><ul><li><strong>Pilot</strong> is the first name, a space and the last name.</li><li>It asks <strong>Which valley?</strong> and <strong>At least how many guests?</strong> and finds the rides that fit both answers.</li></ul><p>Save it as <strong>Ride search</strong>.</p>",
+     "base": {
+      "file": "sunrise-rides",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Pilots",
+        "fields": [
+         [
+          "PilotID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Licence_Date",
+          "date"
+         ]
+        ],
+        "key": "PilotID",
+        "rows": [
+         [
+          "BP1",
+          "Vera",
+          "Sund",
+          "2015-04-10"
+         ],
+         [
+          "BP2",
+          "Milo",
+          "Reed",
+          "2021-09-01"
+         ],
+         [
+          "BP3",
+          "Zara",
+          "Khan",
+          "2018-06-22"
+         ]
+        ]
+       },
+       {
+        "name": "Rides",
+        "fields": [
+         [
+          "RideID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "PilotID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Valley",
+          "text"
+         ],
+         [
+          "Ride_Date",
+          "date"
+         ],
+         [
+          "Guests",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "RideID",
+        "rows": [
+         [
+          "R301",
+          "BP1",
+          "Green Valley",
+          "2027-05-02",
+          4,
+          120
+         ],
+         [
+          "R302",
+          "BP2",
+          "Stone Valley",
+          "2027-05-08",
+          6,
+          95
+         ],
+         [
+          "R303",
+          "BP1",
+          "Green Valley",
+          "2027-05-15",
+          2,
+          120
+         ],
+         [
+          "R304",
+          "BP3",
+          "Long Lake",
+          "2027-05-22",
+          8,
+          140
+         ],
+         [
+          "R305",
+          "BP2",
+          "Green Valley",
+          "2027-06-05",
+          5,
+          120
+         ],
+         [
+          "R306",
+          "BP3",
+          "Stone Valley",
+          "2027-06-12",
+          3,
+          95
+         ],
+         [
+          "R307",
+          "BP1",
+          "Long Lake",
+          "2027-06-19",
+          6,
+          140
+         ],
+         [
+          "R308",
+          "BP3",
+          "Green Valley",
+          "2027-06-26",
+          7,
+          120
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Pilots",
+        "PilotID",
+        "Rides",
+        "PilotID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Under Guests: >=[At least how many guests?]",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The fields are in the right order",
+       "fail": "It shows {got}.",
+       "name": "Ride search",
+       "is": [
+        "RideID",
+        "Pilot",
+        "Valley",
+        "Ride_Date",
+        "Guests"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_prompts",
+       "label": "It asks: Which valley? and At least how many guests?",
+       "fail": "The query asks {got}.",
+       "name": "Ride search",
+       "is": [
+        "Which valley?",
+        "At least how many guests?"
+       ]
+      },
+      {
+       "type": "query_same",
+       "label": "It finds the right rides for different answers",
+       "fail": "I found {got}. Check the fields, the criteria and the calculations.",
+       "name": "Ride search",
+       "as": {
+        "of": [
+         "Pilots",
+         "Rides"
+        ],
+        "grid": [
+         [
+          "RideID",
+          {
+           "table": "Rides"
+          }
+         ],
+         [
+          "Pilot",
+          {
+           "calc": "[First_Name] & \" \" & [Last_Name]"
+          }
+         ],
+         [
+          "Valley",
+          {
+           "table": "Rides",
+           "criteria": "[Which valley?]"
+          }
+         ],
+         [
+          "Ride_Date",
+          {
+           "table": "Rides"
+          }
+         ],
+         [
+          "Guests",
+          {
+           "table": "Rides",
+           "criteria": ">=[At least how many guests?]"
+          }
+         ]
+        ]
+       },
+       "answers": [
+        [
+         "Green Valley",
+         "4"
+        ],
+        [
+         "Long Lake",
+         "7"
+        ],
+        [
+         "Stone Valley",
+         "1"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Ride search",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Ride search"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Pilots]",
+      "[Add table Rides]",
+      "[Add field RideID from Rides]",
+      "[Add calculated field Pilot: [First_Name] & \" \" & [Last_Name]]",
+      "[Add field Valley from Rides]",
+      "[Add field Ride_Date from Rides]",
+      "[Add field Guests from Rides]",
+      "Column Valley: Criteria = [Which valley?]",
+      "Column Guests: Criteria = >=[At least how many guests?]",
+      "[Run with: Green Valley; 4]",
+      "[Save Query1 as Ride search]"
+     ],
+     "practice": true
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: calculations",
+     "html": "<p>Make a second query with <strong>RideID</strong> and three calculated fields:</p><ul><li><strong>Years_Licensed</strong>: the year of Ride_Date minus the year of Licence_Date;</li><li><strong>Total</strong>: Guests times Price, but with <strong>10% off</strong> when there are <strong>6 or more</strong> guests;</li><li><strong>Size</strong>: the word <strong>Large</strong> for 6 or more guests, and the word <strong>Small</strong> for fewer.</li></ul><p>Show Total as <strong>Currency</strong>. Save it as <strong>Ride money</strong>.</p>",
+     "base": {
+      "file": "sunrise-rides",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Pilots",
+        "fields": [
+         [
+          "PilotID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Licence_Date",
+          "date"
+         ]
+        ],
+        "key": "PilotID",
+        "rows": [
+         [
+          "BP1",
+          "Vera",
+          "Sund",
+          "2015-04-10"
+         ],
+         [
+          "BP2",
+          "Milo",
+          "Reed",
+          "2021-09-01"
+         ],
+         [
+          "BP3",
+          "Zara",
+          "Khan",
+          "2018-06-22"
+         ]
+        ]
+       },
+       {
+        "name": "Rides",
+        "fields": [
+         [
+          "RideID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "PilotID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Valley",
+          "text"
+         ],
+         [
+          "Ride_Date",
+          "date"
+         ],
+         [
+          "Guests",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "RideID",
+        "rows": [
+         [
+          "R301",
+          "BP1",
+          "Green Valley",
+          "2027-05-02",
+          4,
+          120
+         ],
+         [
+          "R302",
+          "BP2",
+          "Stone Valley",
+          "2027-05-08",
+          6,
+          95
+         ],
+         [
+          "R303",
+          "BP1",
+          "Green Valley",
+          "2027-05-15",
+          2,
+          120
+         ],
+         [
+          "R304",
+          "BP3",
+          "Long Lake",
+          "2027-05-22",
+          8,
+          140
+         ],
+         [
+          "R305",
+          "BP2",
+          "Green Valley",
+          "2027-06-05",
+          5,
+          120
+         ],
+         [
+          "R306",
+          "BP3",
+          "Stone Valley",
+          "2027-06-12",
+          3,
+          95
+         ],
+         [
+          "R307",
+          "BP1",
+          "Long Lake",
+          "2027-06-19",
+          6,
+          140
+         ],
+         [
+          "R308",
+          "BP3",
+          "Green Valley",
+          "2027-06-26",
+          7,
+          120
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Pilots",
+        "PilotID",
+        "Rides",
+        "PilotID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Total: IIf([Guests]>=6,[Guests]*[Price]*0.9,[Guests]*[Price])",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "Years_Licensed is right",
+       "fail": "I found: {got}.",
+       "name": "Ride money",
+       "field": "Years_Licensed",
+       "same": "Year([Ride_Date])-Year([Licence_Date])"
+      },
+      {
+       "type": "query_calc",
+       "label": "Total is right for small and large groups",
+       "fail": "I found: {got}.",
+       "name": "Ride money",
+       "field": "Total",
+       "same": "IIf([Guests]>=6,[Guests]*[Price]*0.9,[Guests]*[Price])"
+      },
+      {
+       "type": "query_calc",
+       "label": "Size says Large or Small",
+       "fail": "I found: {got}.",
+       "name": "Ride money",
+       "field": "Size",
+       "same": "IIf([Guests]>=6,\"Large\",\"Small\")"
+      },
+      {
+       "type": "query_format",
+       "label": "Total is shown as money",
+       "fail": "Total looks like this: {got}.",
+       "name": "Ride money",
+       "field": "Total",
+       "value": 513,
+       "is": [
+        "$513.00"
+       ]
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows RideID and the three new fields",
+       "fail": "It shows {got}.",
+       "name": "Ride money",
+       "is": [
+        "RideID",
+        "Years_Licensed",
+        "Total",
+        "Size"
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Ride money",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Ride money"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Pilots]",
+      "[Add table Rides]",
+      "[Add field RideID from Rides]",
+      "[Add calculated field Years_Licensed: Year([Ride_Date])-Year([Licence_Date])]",
+      "[Add calculated field Total: IIf([Guests]>=6,[Guests]*[Price]*0.9,[Guests]*[Price])]",
+      "[Add calculated field Size: IIf([Guests]>=6,\"Large\",\"Small\")]",
+      "Column Total: Format = Currency",
+      "[Run]",
+      "[Save Query1 as Ride money]"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

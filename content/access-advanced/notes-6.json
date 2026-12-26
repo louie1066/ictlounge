@@ -1,0 +1,229 @@
+{
+ "title": "Section 6 Notes: Queries That Change Data",
+ "summary": "Notes for Access Advanced Section 6: make table, append, update and delete queries, safe steps and archiving.",
+ "concepts": [
+  {
+   "id": "action-queries-stay-safe",
+   "lesson": "action-queries-stay-safe",
+   "title": "Safe steps",
+   "intro": "<p>Action queries change data, and Access cannot undo them.</p>",
+   "terms": [
+    {
+     "term": "Action query",
+     "say": "A query that changes data when you run it: make table, append, update or delete."
+    },
+    {
+     "term": "Backup copy",
+     "say": "A second copy of the file, made before you change something."
+    },
+    {
+     "term": "Preview",
+     "say": "A look at the records in Datasheet View before you run the query. Nothing changes yet."
+    }
+   ],
+   "steps": [
+    "Make a backup copy of the file.",
+    "Look at the records in Datasheet View.",
+    "Run the query once and read each warning.",
+    "Open the table and check it."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/safe-steps.svg",
+     "alt": "Four safe steps: back up the file, look at the records in Datasheet View, run the query once, check the table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Clicking Run to see the records",
+     "why": "This changes the data at once.",
+     "right": "View > Datasheet View"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Back up first. Look at the records second. Run the query last, and only once."
+   ]
+  },
+  {
+   "id": "make-a-new-table",
+   "lesson": "make-a-new-table",
+   "title": "Make table",
+   "intro": "<p>The result of the query becomes a new table.</p>",
+   "terms": [
+    {
+     "term": "Make table query",
+     "say": "A query that puts its result in a new table."
+    }
+   ],
+   "steps": [
+    "Make a select query and check its result.",
+    "Click Make Table and type a name.",
+    "Run it.",
+    "Set a primary key in the new table."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/make-table-and-append.svg",
+     "alt": "Make table: the result of the query becomes a new table. Append: the result is added at the end of a table that is there",
+     "width": 640,
+     "height": 490
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Thinking that the new table stays up to date",
+     "why": "It is a copy from one moment.",
+     "right": "Run the query again for new data"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A make table query copies the records. The old table does not change."
+   ]
+  },
+  {
+   "id": "append-records",
+   "lesson": "append-records",
+   "title": "Append",
+   "intro": "<p>Records are added to a table that is there.</p>",
+   "terms": [
+    {
+     "term": "Append query",
+     "say": "A query that adds records to the end of a table that is there already."
+    },
+    {
+     "term": "Append To",
+     "say": "The row of the design grid that says in which field each value goes."
+    }
+   ],
+   "steps": [
+    "Put the fields of the new records in the grid.",
+    "Click Append and choose the table.",
+    "Check the row Append To.",
+    "Run it once."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Append To is empty for one field",
+     "why": "This value is lost.",
+     "right": "Choose a field for each column"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Append adds records to a table. The primary keys must be new."
+   ]
+  },
+  {
+   "id": "update-many-records",
+   "lesson": "update-many-records",
+   "title": "Update",
+   "intro": "<p>Values change in all the records that fit the criteria.</p>",
+   "terms": [
+    {
+     "term": "Update query",
+     "say": "A query that changes values in many records at the same time."
+    },
+    {
+     "term": "Update To",
+     "say": "The row of the design grid where you type the new value or the calculation."
+    }
+   ],
+   "steps": [
+    "Put the field to change and the field with the rule in the grid.",
+    "Click Update.",
+    "Type the new value in Update To.",
+    "Type the rule in Criteria, and look before you run."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/an-update-query.svg",
+     "alt": "In the grid, Update To has Fee times 1.05 and the criteria under Category is Wood. The two wood workshops get a new fee, the others stay the same",
+     "width": 640,
+     "height": 490
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "\"Wood\" in Update To",
+     "why": "Then the category changes, and not the fee.",
+     "right": "\"Wood\" in Criteria"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Type the new value in Update To, and the rule in Criteria. With no criteria, every record changes."
+   ]
+  },
+  {
+   "id": "delete-many-records",
+   "lesson": "delete-many-records",
+   "title": "Delete",
+   "intro": "<p>Whole records are taken out.</p>",
+   "terms": [
+    {
+     "term": "Delete query",
+     "say": "A query that takes whole records out of a table."
+    }
+   ],
+   "steps": [
+    "Put the field with the rule in the grid.",
+    "Click Delete and type the criteria.",
+    "Look at the records.",
+    "Run it."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "No criteria",
+     "why": "Every record goes.",
+     "right": "Always check the Criteria row"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A delete query takes out whole records. To empty one field, use an update query with Null."
+   ]
+  },
+  {
+   "id": "the-archive-job",
+   "lesson": "the-archive-job",
+   "title": "Archive",
+   "intro": "<p>Move old records in two steps.</p>",
+   "terms": [
+    {
+     "term": "Archive",
+     "say": "A place for old records that you want to keep but do not need every day."
+    }
+   ],
+   "steps": [
+    "Copy the old records with a make table or append query.",
+    "Count the records in the archive.",
+    "Delete them from the first table, with the same criteria."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/the-archive-job.svg",
+     "alt": "Old sessions are copied from Sessions to Old_Sessions, then checked, then deleted from Sessions",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Delete first",
+     "why": "The records are lost.",
+     "right": "Copy, check, delete"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Archive in this order: copy, check, delete."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A thief can use plain passwords, but not hashes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A thief steals the table</text>
+  <rect x="16" y="66" width="296" height="380" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="104" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Plain passwords</text>
+  <rect x="32" y="124" width="264" height="132" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="32" y="124" width="264" height="44" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="42" y="154.8" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">name</text>
+  <text x="112" y="154.8" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">password</text>
+  <path d="M32 168H296" stroke="#b91c1c" stroke-width="2"/>
+  <text x="42" y="198.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">ana</text>
+  <text x="112" y="198.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">maple-river-42</text>
+  <path d="M32 212H296" stroke="#b91c1c" stroke-width="2"/>
+  <text x="42" y="242.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">ben</text>
+  <text x="112" y="242.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">sunny-desk-17</text>
+  <text x="164" y="306" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The thief logs in</text>
+  <text x="164" y="336" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">as Ana today.</text>
+  <text x="164" y="384" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Also on other sites</text>
+  <text x="164" y="410" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">with this password.</text>
+  <rect x="328" y="66" width="296" height="380" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="104" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Hashes</text>
+  <rect x="344" y="124" width="264" height="132" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="344" y="124" width="264" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="354" y="154.8" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">name</text>
+  <text x="424" y="154.8" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">hash</text>
+  <path d="M344 168H608" stroke="#15803d" stroke-width="2"/>
+  <text x="354" y="198.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">ana</text>
+  <text x="424" y="198.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">$2y$08$XZ.M0...</text>
+  <path d="M344 212H608" stroke="#15803d" stroke-width="2"/>
+  <text x="354" y="242.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">ben</text>
+  <text x="424" y="242.8" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">$2y$08$QnB.g...</text>
+  <text x="476" y="306" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The thief has only</text>
+  <text x="476" y="336" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">long texts.</text>
+  <text x="476" y="384" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">To guess a good password</text>
+  <text x="476" y="410" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">takes a very long time.</text>
+</svg>

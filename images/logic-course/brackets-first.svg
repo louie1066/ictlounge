@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Two expressions with the bracket part marked. In NOT (A AND B), do A AND B first and then NOT. In (NOT A) AND B, do NOT A first and then AND.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Two expressions with the bracket part marked. In NOT (A AND B), do A AND B first and then NOT. In (NOT A) AND B, do NOT A first and then AND.</title><defs><filter id="fbracketsfirst-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fbracketsfirst-box475569" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#737e8d"/><stop offset="40%" stop-color="#475569"/><stop offset="100%" stop-color="#3c4758"/></linearGradient><linearGradient id="fbracketsfirst-carde2e8f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f6f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient><linearGradient id="fbracketsfirst-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fbracketsfirst-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><defs><marker id="h475569-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fbracketsfirst-box475569)" stroke="#475569" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Work out the brackets first</text>
-  <rect x="20" y="66" width="600" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
-  <rect x="254" y="84" width="228" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3.5"/>
+  <rect x="20" y="66" width="600" height="186" rx="12" fill="url(#fbracketsfirst-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#fbracketsfirst-s)"/>
+  <rect x="254" y="84" width="228" height="58" rx="8" fill="url(#fbracketsfirst-cardede9fe)" stroke="#6d28d9" stroke-width="3.5" filter="url(#fbracketsfirst-s)"/>
   <text x="162.7" y="128" font-size="44" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="315" xml:space="preserve">NOT (A AND B)</text>
-  <rect x="60" y="170" width="240" height="62" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="60" y="170" width="240" height="62" rx="12" fill="url(#fbracketsfirst-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fbracketsfirst-s)"/>
   <text x="180" y="210" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">1. A AND B</text>
-  <path d="M308 201H352" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <rect x="362" y="170" width="218" height="62" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M308 201H352" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#h475569-21-5)"/>
+  <rect x="362" y="170" width="218" height="62" rx="12" fill="url(#fbracketsfirst-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fbracketsfirst-s)"/>
   <text x="471" y="210" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">2. NOT</text>
-  <rect x="20" y="270" width="600" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
-  <rect x="158" y="288" width="179" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3.5"/>
+  <rect x="20" y="270" width="600" height="186" rx="12" fill="url(#fbracketsfirst-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#fbracketsfirst-s)"/>
+  <rect x="158" y="288" width="179" height="58" rx="8" fill="url(#fbracketsfirst-cardede9fe)" stroke="#6d28d9" stroke-width="3.5" filter="url(#fbracketsfirst-s)"/>
   <text x="162.7" y="332" font-size="44" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="315" xml:space="preserve">(NOT A) AND B</text>
-  <rect x="60" y="374" width="240" height="62" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="60" y="374" width="240" height="62" rx="12" fill="url(#fbracketsfirst-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fbracketsfirst-s)"/>
   <text x="180" y="414" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">1. NOT A</text>
-  <path d="M308 405H352" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <rect x="362" y="374" width="218" height="62" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M308 405H352" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#h475569-21-5)"/>
+  <rect x="362" y="374" width="218" height="62" rx="12" fill="url(#fbracketsfirst-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fbracketsfirst-s)"/>
   <text x="471" y="414" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">2. AND</text>
-</svg>
+<!-- finished --></svg>

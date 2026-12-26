@@ -1,0 +1,5918 @@
+{
+ "lessons": [
+  {
+   "id": "cookies-and-sessions",
+   "title": "Cookies and Sessions",
+   "summary": "Find out how a site knows that you are the same visitor as a moment ago.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "PHP forgets you",
+     "html": "<p>Each time a browser asks for a page, PHP starts again. It does not know if you were here a second ago. So how can a site keep you logged in?</p><p>It gives your browser a small text to keep: a <strong>cookie</strong>. With every request, the browser sends the cookie back.</p><!--term--><p>In PHP, <strong><code>setcookie()</code></strong> sends one. The browser's cookies are in <code>$_COOKIE</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Cookie",
+       "say": "A small text that the browser keeps for your site and sends back each time.",
+       "eg": "visits=3",
+       "mark": "visits"
+      },
+      {
+       "word": "setcookie()",
+       "say": "Asks the browser to keep a cookie.",
+       "eg": "setcookie(\"visits\", $n);",
+       "mark": "setcookie"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-cookie.svg",
+      "alt": "A cookie in three steps. 1: PHP sends a small text to the browser: visits = 1. 2: the browser keeps it. 3: with the next request, the browser sends it back: visits = 1.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$n = $_COOKIE[\"visits\"] ?? 0;",
+      "$n = (int) $n + 1;",
+      "setcookie(\"visits\", $n);",
+      "echo \"<p>Visit $n</p>\";"
+     ],
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Then press <strong>↻</strong> (Reload) a few times.</li><li>Under the page, you can see the cookie that the browser keeps.</li><li>Press Run again. In this course, Run is like a new visitor with no cookies.</li></ul>",
+     "cheat": [
+      {
+       "code": "setcookie(\"visits\", $n);",
+       "say": "Asks the browser to keep a cookie. Write it before any HTML."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where is a cookie kept?",
+     "options": [
+      "In the visitor's browser",
+      "In the database",
+      "In the PHP file",
+      "In the address"
+     ],
+     "answer": 0,
+     "explain": "The server sends it, but the browser keeps it. So the visitor can read it, change it and delete it.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Data that stays with you",
+     "html": "<p>A visitor can open a cookie and change it. So a cookie like <code>staff=yes</code> would be a very bad login.</p><p>A <strong>session</strong> is safer. The data stays on the server. The browser gets only a cookie with a long secret number, the <strong>session ID</strong>. It is like a ticket for a coat: the ticket has a number, and the coat stays behind the desk.</p><!--term--><!--term--><p><strong><code>session_start()</code></strong> looks at the number and finds the right box.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Session",
+       "say": "Data about one visitor that stays on the server.",
+       "eg": "$_SESSION[\"n\"]",
+       "mark": "$_SESSION"
+      },
+      {
+       "word": "Session ID",
+       "say": "A long secret number in a cookie. It says which session is yours.",
+       "eg": "PHPSESSID",
+       "mark": "PHPSESSID"
+      },
+      {
+       "word": "session_start()",
+       "say": "Finds the visitor's session, or starts a new one.",
+       "eg": "session_start();",
+       "mark": "session_start"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-session.svg",
+      "alt": "The browser has only a number, the session ID. The server has a box with the same number, and in the box are the data: n = 3 and me = ana. The visitor cannot see or change what is in the box.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "$n = $_SESSION[\"n\"] ?? 0;",
+      "$n = $n + 1;",
+      "$_SESSION[\"n\"] = $n;",
+      "echo \"<p>Visit $n</p>\";"
+     ],
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Press <strong>↻</strong> a few times. The number grows, as before.</li><li>Look at the cookie now. <code>PHPSESSID</code> has only a secret number. The visits are not in it.</li></ul>",
+     "cheat": [
+      {
+       "code": "session_start();",
+       "say": "Finds the visitor's session. The first line of the page."
+      }
+     ],
+     "remember": [
+      "A cookie is in the visitor's browser. The visitor can read it, change it and delete it.",
+      "Session data is on the server. The browser has only the session ID.",
+      "<code>session_start();</code> goes at the very top, before any HTML.",
+      "Never put a password or a price in a cookie."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the browser get when you use a session?",
+     "options": [
+      "Only a secret number",
+      "All the session data",
+      "The password",
+      "A copy of the database"
+     ],
+     "answer": 0,
+     "explain": "The number says which box on the server is yours. What is in the box stays on the server.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You can write session_start() after the first line of HTML.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It sends a cookie, and cookies must go before the page. Write it at the very top."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these can be in a cookie with no problem?",
+     "options": [
+      "The language that the visitor likes",
+      "The price of a game in the basket",
+      "The words staff=yes",
+      "The visitor's password"
+     ],
+     "answer": 0,
+     "explain": "A visitor can change a cookie. For the language, that does no harm. For a price or a login, it does.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the counter with a session.",
+     "code": [
+      "<?php",
+      "[[session_start]]();",
+      "$n = [[$_SESSION]][\"n\"] ?? 0;",
+      "$n = $n + 1;",
+      "$_SESSION[\"n\"] = [[$n]];"
+     ],
+     "extra": [
+      "setcookie",
+      "$_POST",
+      "0"
+     ],
+     "explain": "First find the session. Then take the number out, add 1 and put it back."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the cookie that never comes",
+     "html": "<p>Press <strong>Run</strong> and then <strong>↻</strong>. The number is always 1. Read the yellow box, and move one line.</p>",
+     "starter": [
+      "<h1>Hello!</h1>",
+      "<?php",
+      "$n = $_COOKIE[\"visits\"] ?? 0;",
+      "$n = (int) $n + 1;",
+      "setcookie(\"visits\", $n);",
+      "echo \"<p>Visit $n</p>\";"
+     ],
+     "hint": "The heading is sent before the cookie. Move the h1 line down, so that <?php is the first line. You need ?> before the heading.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Visit 3",
+         "label": "The page shows: Visit 3",
+         "fail": "The page must show <code>Visit 3</code>. Check the spelling."
+        },
+        {
+         "type": "has",
+         "selector": "h1",
+         "text": "Hello!",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The third visit shows Visit 3",
+       "fail": "<code>setcookie()</code> must run before any HTML. Put the heading under it."
+      },
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "Hello!",
+       "label": "The page still has its heading",
+       "fail": "Do not delete the heading. Move it."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$n = $_COOKIE[\"visits\"] ?? 0;",
+      "$n = (int) $n + 1;",
+      "setcookie(\"visits\", $n);",
+      "?>",
+      "<h1>Hello!</h1>",
+      "<?php",
+      "echo \"<p>Visit $n</p>\";"
+     ],
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: welcome back",
+     "html": "<p>Make a page that knows a visitor. Use a session, not a cookie:</p><ul><li>On the first visit, show <code>Welcome!</code> in a paragraph.</li><li>On every later visit, show <code>Welcome back!</code> in a paragraph, and the number, such as <code>Visit 2</code>, in another one.</li></ul>",
+     "starter": [
+      "<?php",
+      ""
+     ],
+     "hint": "Count the visits as in the example. Then ask: if ($n === 1).",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bsession_start\\s*\\(",
+       "min": 1,
+       "label": "The page starts the session",
+       "fail": "Write <code>session_start();</code> under <code><?php</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Welcome!",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "back",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The first visit shows: Welcome!",
+       "fail": "Show it if <code>$n === 1</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Welcome back!",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Visit 2",
+         "label": "The page shows: Visit 2",
+         "fail": "The page must show <code>Visit 2</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The second visit shows: Welcome back! and Visit 2",
+       "fail": "Put the new number back into <code>$_SESSION</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Visit 4",
+         "label": "The page shows: Visit 4",
+         "fail": "The page must show <code>Visit 4</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The fourth visit shows: Visit 4",
+       "fail": "Add 1 on each visit."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "$n = $_SESSION[\"n\"] ?? 0;",
+      "$n = $n + 1;",
+      "$_SESSION[\"n\"] = $n;",
+      "if ($n === 1) {",
+      "  echo \"<p>Welcome!</p>\";",
+      "} else {",
+      "  $m = \"Welcome back!\";",
+      "  echo \"<p>$m</p>\";",
+      "  echo \"<p>Visit $n</p>\";",
+      "}"
+     ],
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "keep-data-in-a-session",
+   "title": "Keep Data in a Session",
+   "summary": "Build a shopping bag that stays full while a visitor goes from page to page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A bag for each visitor",
+     "html": "<p>Ten visitors are in the shop, and each has a bag. The bags are not for the database yet, because nobody has bought anything. They belong in the session.</p><p><strong><code>$_SESSION</code></strong> is an array. You choose the keys. A value can be a number, a text or another array.</p><!--term--><p>There are always three steps: take the bag out, change it, put it back.</p>",
+     "terms": [
+      {
+       "word": "$_SESSION",
+       "say": "An array that PHP keeps from page to page.",
+       "eg": "$_SESSION[\"bag\"] = $b;",
+       "mark": "$_SESSION"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-session-bag.svg",
+      "alt": "Three visits to one page. Each time, PHP takes the bag out of the session, adds a game and puts the bag back. The bag has one game, then two, then three.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$b = $_SESSION[\"bag\"] ?? [];",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($game !== \"\") {",
+      "  $b[] = $game;",
+      "  $_SESSION[\"bag\"] = $b;",
+      "  go(\"index.php\");",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Add</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "foreach ($b as $game) {",
+      "  $t = e($game);",
+      "  echo \"<li>$t</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Add <code>Lava Maze</code>, and then two more games.</li><li>Press <strong>↻</strong>. The bag is still full. Nothing is in the database.</li><li>Line 4 takes the bag out. On the first visit there is no bag, so it starts with <code>[]</code>.</li><li>Line 8 puts the bag back.</li></ul>",
+     "cheat": [
+      {
+       "code": "$b = $_SESSION[\"bag\"] ?? [];",
+       "say": "Takes the bag out of the session, or starts an empty one."
+      },
+      {
+       "code": "$_SESSION[\"bag\"] = $b;",
+       "say": "Puts the bag back into the session."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two visitors add games at the same time. What does each one see?",
+     "options": [
+      "Only their own games",
+      "The games of both",
+      "Only the last game",
+      "An empty bag"
+     ],
+     "answer": 0,
+     "explain": "Each browser has its own session ID, so each visitor has their own data.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Remember a choice",
+     "html": "<p>A session is also good for small choices, such as a colour. The visitor chooses once, and every page can use it.</p><p>This changes only what this visitor sees, so a link with GET is fine.</p>",
+     "code": [
+      "<?php",
+      "session_start();",
+      "$m = $_GET[\"mode\"] ?? \"\";",
+      "if ($m !== \"\") {",
+      "  $_SESSION[\"mode\"] = $m;",
+      "}",
+      "$mode = $_SESSION[\"mode\"]",
+      "  ?? \"light\";",
+      "$c = \"#fff\";",
+      "if ($mode === \"dark\") {",
+      "  $c = \"#9ad\";",
+      "}",
+      "?>",
+      "<div style=\"background:",
+      " <?= $c ?>\">",
+      "<p>Mode: light or dark</p>",
+      "</div>",
+      "<p><a href=\"?mode=dark\">",
+      "Dark</a>",
+      "<a href=\"?mode=light\">",
+      "Light</a></p>"
+     ],
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Press <strong>Dark</strong>. Then type only <code>index.php</code> in the address and press Go. The colour stays.</li><li>The visitor's word never goes on the page. The code only compares it with <code>dark</code>.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Take something out",
+     "html": "<p><strong><code>unset()</code></strong> takes one key out of the session. The other keys stay.</p><!--term--><p>A session does not live for ever. When the visitor closes the browser, the cookie is gone. And PHP deletes sessions that nobody uses for some time.</p>",
+     "terms": [
+      {
+       "word": "unset()",
+       "say": "Takes one value out of the array.",
+       "eg": "unset($_SESSION[\"bag\"]);",
+       "mark": "unset"
+      }
+     ],
+     "code": [
+      "<?php",
+      "session_start();",
+      "$_SESSION[\"bag\"] = [\"Golf\"];",
+      "$_SESSION[\"mode\"] = \"dark\";",
+      "unset($_SESSION[\"bag\"]);",
+      "echo count($_SESSION);",
+      "echo $_SESSION[\"mode\"];"
+     ],
+     "after": "<ul><li>Try it and press Run. The session had two keys, and now it has one.</li></ul>",
+     "cheat": [
+      {
+       "code": "unset($_SESSION[\"bag\"]);",
+       "say": "Takes one value out of the session."
+      }
+     ],
+     "remember": [
+      "Take the value out of <code>$_SESSION</code>, change it and put it back.",
+      "Use <code>??</code> for the first visit, when the session is empty.",
+      "Every page that uses <code>$_SESSION</code> needs <code>session_start();</code>.",
+      "The session is for one visitor. The database is for everybody."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows on the first visit. Choose your answer, then run the code to check.",
+     "options": [
+      "2",
+      "1",
+      "0",
+      "Golf"
+     ],
+     "answer": 0,
+     "explain": "On the first visit, the bag is empty. The code adds two games. On the second visit, the number is 4.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "session_start();",
+      "$b = $_SESSION[\"bag\"] ?? [];",
+      "$b[] = \"Golf\";",
+      "$b[] = \"Chess\";",
+      "$_SESSION[\"bag\"] = $b;",
+      "echo count($b);"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you keep the reviews that all visitors can read?",
+     "options": [
+      "In the database",
+      "In the session",
+      "In a cookie",
+      "In a variable"
+     ],
+     "answer": 0,
+     "explain": "A session is only for one visitor, and it ends. Reviews are for everybody, and they must stay.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If page 1 has session_start(), page 2 does not need it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Every page starts with no memory. Each page that uses $_SESSION must call session_start() itself."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the three steps.",
+     "code": [
+      "$b = $_SESSION[\"bag\"] [[??]] [];",
+      "[[$b[]]] = $game;",
+      "$_SESSION[\"bag\"] = [[$b]];"
+     ],
+     "extra": [
+      "===",
+      "$game",
+      "$_POST"
+     ],
+     "explain": "Take the bag out, add the game and put the bag back."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the empty bag",
+     "html": "<p>Press <strong>Run</strong> and add a game. The bag stays empty. There is no error. One of the three steps is missing. Write it.</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$b = $_SESSION[\"bag\"] ?? [];",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($game !== \"\") {",
+      "  $b[] = $game;",
+      "  go(\"index.php\");",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Add</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "foreach ($b as $game) {",
+      "  $t = e($game);",
+      "  echo \"<li>$t</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "hint": "The code adds the game to $b, but it never puts $b back. Write $_SESSION[\"bag\"] = $b; before go().",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "game": "Golf"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "li",
+         "min": 1,
+         "max": 1,
+         "label": "1 x li",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "li",
+         "text": "Golf",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "One game is in the bag after Add",
+       "fail": "Write <code>$_SESSION[\"bag\"] = $b;</code> under the line that adds the game."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "game": "Golf"
+         }
+        },
+        {
+         "fill": {
+          "game": "Chess"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "li",
+         "min": 2,
+         "max": 2,
+         "label": "2 x li",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "texts": [
+          "Golf",
+          "Chess"
+         ],
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Two games are in the bag after two times Add",
+       "fail": "Put the whole bag back, not only the new game."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$b = $_SESSION[\"bag\"] ?? [];",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($game !== \"\") {",
+      "  $b[] = $game;",
+      "  $_SESSION[\"bag\"] = $b;",
+      "  go(\"index.php\");",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Add</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "foreach ($b as $game) {",
+      "  $t = e($game);",
+      "  echo \"<li>$t</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: empty the bag",
+     "html": "<p>The page has a new button, <code>Empty bag</code>. It sends the hidden field <code>clear</code>, but nothing happens yet. Above the line <code>if ($game !== \"\")</code>, write this:</p><ul><li>If <code>$_POST[\"clear\"]</code> is there, take <code>bag</code> out of the session.</li><li>Then send the browser to <code>index.php</code> with <code>go()</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$b = $_SESSION[\"bag\"] ?? [];",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($game !== \"\") {",
+      "  $b[] = $game;",
+      "  $_SESSION[\"bag\"] = $b;",
+      "  go(\"index.php\");",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Add</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "foreach ($b as $game) {",
+      "  $t = e($game);",
+      "  echo \"<li>$t</li>\";",
+      "}",
+      "?>",
+      "</ul>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"clear\" value=\"1\">",
+      "<button>Empty bag</button>",
+      "</form>"
+     ],
+     "hint": "Ask with isset($_POST[\"clear\"]). Then use unset($_SESSION[\"bag\"]);",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "game": "Golf"
+         }
+        },
+        {
+         "fill": {
+          "clear": "1"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "li",
+         "min": 0,
+         "max": 0,
+         "label": "0 x li",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The button empties the bag",
+       "fail": "Write <code>unset($_SESSION[\"bag\"]);</code> in an <code>if</code> block."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "clear": "1"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        }
+       ],
+       "label": "After that, the browser is on index.php",
+       "fail": "Write <code>go(\"index.php\");</code> in the block."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "clear": "1"
+         }
+        },
+        {
+         "fill": {
+          "game": "Golf"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "li",
+         "min": 1,
+         "max": 1,
+         "label": "1 x li",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Add still works",
+       "fail": "Do not change the other block."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$b = $_SESSION[\"bag\"] ?? [];",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if (isset($_POST[\"clear\"])) {",
+      "  unset($_SESSION[\"bag\"]);",
+      "  go(\"index.php\");",
+      "}",
+      "if ($game !== \"\") {",
+      "  $b[] = $game;",
+      "  $_SESSION[\"bag\"] = $b;",
+      "  go(\"index.php\");",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Add</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "foreach ($b as $game) {",
+      "  $t = e($game);",
+      "  echo \"<li>$t</li>\";",
+      "}",
+      "?>",
+      "</ul>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"clear\" value=\"1\">",
+      "<button>Empty bag</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "never-store-a-password",
+   "title": "Never Store a Password",
+   "summary": "Turn a password into a hash before you save it, so that a thief who steals the table cannot use it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "If somebody steals the table",
+     "html": "<p>Every year, thieves steal the databases of big companies. If the passwords are in the table as plain text, the thief can log in as everybody. And many people use the same password for their email.</p><p>So there is one rule for every site in the world: <strong>never save a password</strong>. Not even you may be able to read it.</p>",
+     "image": {
+      "src": "php-course-2/php2-stolen-table.svg",
+      "alt": "Two tables that a thief has stolen. In the first, the passwords are plain text, and the thief can use them at once. In the second, there are only hashes, and the thief cannot log in with them.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a plain password in the table a danger for other sites too?",
+     "options": [
+      "Many people use one password for many sites",
+      "All sites share one database",
+      "The browser sends it to every site",
+      "Sites copy each other's tables"
+     ],
+     "answer": 0,
+     "explain": "A thief tries the same name and password on email, games and banks. So a stolen table hurts people in many places.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Make a hash",
+     "html": "<p>A <strong>hash</strong> is a long text that is made from the password. It works in one direction only. You can make the hash from the password, but not the password from the hash.</p><!--term--><p>In PHP, <strong><code>password_hash()</code></strong> does the work. <strong><code>PASSWORD_DEFAULT</code></strong> tells it to use the best way that PHP knows today.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Hash",
+       "say": "A long text made from a password. Nobody can turn it back.",
+       "eg": "$2y$08$XZ.M0u...",
+       "mark": "$2y$"
+      },
+      {
+       "word": "password_hash()",
+       "say": "Makes a hash that you can save.",
+       "eg": "password_hash($pw, ...)",
+       "mark": "password_hash"
+      },
+      {
+       "word": "PASSWORD_DEFAULT",
+       "say": "Tells PHP to use the best way it knows today.",
+       "eg": "PASSWORD_DEFAULT",
+       "mark": "PASSWORD_DEFAULT"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-password-hash.svg",
+      "alt": "password_hash() turns the password maple-river-42 into a long text that starts with $2y$. An arrow goes down to the hash. The arrow back is crossed out: nobody can turn the hash into the password again.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$pw = \"maple-river-42\";",
+      "$h = password_hash(",
+      "  $pw, PASSWORD_DEFAULT",
+      ");",
+      "echo \"<p>$h</p>\";",
+      "$n = strlen($h);",
+      "echo \"<p>$n characters</p>\";"
+     ],
+     "after": "<ul><li>Try it and press Run. It can take a second or two. This is by design: a thief who wants to try a million passwords needs a very long time.</li><li>Press Run again. The same password gives another hash. PHP adds some random letters each time, so two people with the same password have different hashes.</li></ul>",
+     "cheat": [
+      {
+       "code": "password_hash($pw, PASSWORD_DEFAULT)",
+       "say": "Makes a hash from a password."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The same password always gives the same hash with password_hash().",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "PHP mixes in random letters, called a salt. So a thief cannot see who has the same password."
+    },
+    {
+     "type": "learn",
+     "title": "The staff table",
+     "html": "<p>The ready file <code>staff.php</code> makes a table with two people who work in the shop, <code>ana</code> and <code>ben</code>. It has a column <code>hash</code>, not a column <code>password</code>.</p><p>For this course, their passwords are <code>maple-river-42</code> and <code>sunny-desk-17</code>. Can you find them in the table?</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$sql = \"SELECT *",
+      "  FROM staff\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $row) {",
+      "  $n = e($row[\"name\"]);",
+      "  $h = e($row[\"hash\"]);",
+      "  echo \"<p>$n: $h</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. You see only the hashes. You own the database, and you cannot read the passwords.</li><li>This page is only for the lesson. Never show hashes on a real page.</li></ul>",
+     "remember": [
+      "Never save a password. Save only its hash.",
+      "Use <code>password_hash()</code>. Do not build your own way.",
+      "The same password gives another hash each time. That is right.",
+      "A long password is better than a short one with strange signs."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A new person",
+     "html": "<p>Now add somebody. Check the password first: it needs 12 or more characters. Then make the hash, and save the hash.</p><p>The variable <code>$pw</code> is gone when the page has finished. Nobody has kept the password.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$errors = [];",
+      "if (trim($name) === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (strlen($pw) < 12) {",
+      "  $errors[] = \"Too short.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $h = password_hash(",
+      "    $pw, PASSWORD_DEFAULT",
+      "  );",
+      "  $sql = \"INSERT INTO staff",
+      "    (name, hash)",
+      "    VALUES (:name, :hash)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"hash\" => $h,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Add the name <code>cleo</code> with a short password, and then with a long one.</li><li>Do not use a real password of yours here.</li><li>Look at the table <code>staff</code> in <strong>Database</strong>.</li></ul>",
+     "cheat": [
+      {
+       "code": "if (strlen($pw) < 12) { }",
+       "say": "Runs the block if the password is too short."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague says: I forgot my password. What can you do?",
+     "options": [
+      "Let them choose a new one",
+      "Read it in the table",
+      "Turn the hash back",
+      "Send them the hash"
+     ],
+     "answer": 0,
+     "explain": "Nobody can turn the hash back. A good site never sends you your old password. It lets you choose a new one.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code.",
+     "code": [
+      "$h = [[password_hash]](",
+      "  [[$pw]], PASSWORD_DEFAULT",
+      ");",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "  \"hash\" => [[$h]],",
+      "]);"
+     ],
+     "extra": [
+      "strlen",
+      "$name",
+      "e"
+     ],
+     "explain": "The function gets the typed password. The table gets the hash."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong value",
+     "html": "<p>Press <strong>Run</strong> and add <code>cleo</code> with the password <code>green-kite-2026</code>. Then look at the table <code>staff</code> in <strong>Database</strong>. Oh no! Repair one line.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$errors = [];",
+      "if (trim($name) === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (strlen($pw) < 12) {",
+      "  $errors[] = \"Too short.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $h = password_hash(",
+      "    $pw, PASSWORD_DEFAULT",
+      "  );",
+      "  $sql = \"INSERT INTO staff",
+      "    (name, hash)",
+      "    VALUES (:name, :hash)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"hash\" => $pw,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "hint": "The page makes the hash in $h, but it saves $pw.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "name": "cleo",
+        "pw": "green-kite-2026"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "staff",
+         "label": "The table staff is right",
+         "fail": "",
+         "count": 3,
+         "row": {
+          "name": "cleo"
+         },
+         "match": {
+          "hash": "^\\$2y\\$"
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The table has a hash for cleo",
+       "fail": "Write <code>\"hash\" => $h</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "cleo",
+        "pw": "short"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "staff",
+         "label": "The table staff is right",
+         "fail": "",
+         "count": 2
+        },
+        {
+         "type": "shows",
+         "text": "Too short.",
+         "label": "The page shows: Too short.",
+         "fail": "The page must show <code>Too short.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A short password is not saved",
+       "fail": "Do not change the checks."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpassword_hash\\s*\\(",
+       "min": 1,
+       "label": "The code uses password_hash()",
+       "fail": "Write <code>$h = password_hash($pw, PASSWORD_DEFAULT);</code>"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$errors = [];",
+      "if (trim($name) === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (strlen($pw) < 12) {",
+      "  $errors[] = \"Too short.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $h = password_hash(",
+      "    $pw, PASSWORD_DEFAULT",
+      "  );",
+      "  $sql = \"INSERT INTO staff",
+      "    (name, hash)",
+      "    VALUES (:name, :hash)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"hash\" => $h,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new password for Ben",
+     "html": "<p>Ben has forgotten his password, so he chooses a new one. The form is ready, and the password is in <code>$pw</code>. Write the part in the middle:</p><ul><li>If the form was sent and the password has fewer than 12 characters, show <code>Too short.</code> in a paragraph.</li><li>If it is long enough, make a hash. Save it with <code>UPDATE staff SET hash = :hash WHERE name = 'ben'</code>. Then show <code>Saved.</code></li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "",
+      "?>",
+      "<h1>New password for ben</h1>",
+      "<form method=\"post\">",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "hint": "Make the hash as in the example. Then prepare the UPDATE and send \"hash\" => $h.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "pw": "blue-boat-3000"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "staff",
+         "label": "The table staff is right",
+         "fail": "",
+         "count": 2,
+         "row": {
+          "name": "ben"
+         },
+         "match": {
+          "hash": "^\\$2y\\$(?!08\\$QnB)"
+         }
+        },
+        {
+         "type": "shows",
+         "text": "Saved.",
+         "label": "The page shows: Saved.",
+         "fail": "The page must show <code>Saved.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A long password gives Ben a new hash",
+       "fail": "Use <code>password_hash()</code> and then <code>UPDATE</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "pw": "blue-boat-3000"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "staff",
+         "label": "The table staff is right",
+         "fail": "",
+         "row": {
+          "name": "ana"
+         },
+         "match": {
+          "hash": "^\\$2y\\$08\\$XZ"
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Ana keeps her old hash",
+       "fail": "The <code>UPDATE</code> needs <code>WHERE name = 'ben'</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "pw": "boat"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "staff",
+         "label": "The table staff is right",
+         "fail": "",
+         "row": {
+          "name": "ben"
+         },
+         "match": {
+          "hash": "^\\$2y\\$08\\$QnB"
+         }
+        },
+        {
+         "type": "shows",
+         "text": "Too short.",
+         "label": "The page shows: Too short.",
+         "fail": "The page must show <code>Too short.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Saved",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A short password changes nothing",
+       "fail": "Check <code>strlen($pw)</code> first."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpassword_hash\\s*\\(",
+       "min": 1,
+       "label": "The code uses password_hash()",
+       "fail": "Write <code>$h = password_hash($pw, PASSWORD_DEFAULT);</code>"
+      },
+      {
+       "type": "shows",
+       "lacks": "short",
+       "label": "The first visit shows no message",
+       "fail": "Show a message only if the form was sent."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$long = strlen($pw) >= 12;",
+      "if ($_POST !== [] && $long) {",
+      "  $h = password_hash(",
+      "    $pw, PASSWORD_DEFAULT",
+      "  );",
+      "  $sql = \"UPDATE staff",
+      "    SET hash = :hash",
+      "    WHERE name = 'ben'\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"hash\" => $h,",
+      "  ]);",
+      "  echo \"<p>Saved.</p>\";",
+      "} elseif ($_POST !== []) {",
+      "  echo \"<p>Too short.</p>\";",
+      "}",
+      "?>",
+      "<h1>New password for ben</h1>",
+      "<form method=\"post\">",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "check-a-password",
+   "title": "Check a Password",
+   "summary": "Compare what a visitor types with the hash in the table, and give away nothing to an attacker.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Does it fit?",
+     "html": "<p>Ana types her password. The table has only a hash. How do you compare them?</p><p><strong><code>password_verify()</code></strong> does it for you. It gets the typed password and the hash, and answers <code>true</code> or <code>false</code>.</p><!--term--><p>First find the row by the name. If there is no such name, use an empty text as the hash. Then the answer is <code>false</code>.</p>",
+     "terms": [
+      {
+       "word": "password_verify()",
+       "say": "Asks if a typed password fits a hash.",
+       "eg": "password_verify($pw, $hash)",
+       "mark": "password_verify"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-password-verify.svg",
+      "alt": "The visitor types a password. The database has the hash. password_verify() takes both and answers: true or false.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$sql = \"SELECT * FROM staff",
+      "  WHERE name = :name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"hash\"] ?? \"\";",
+      "$ok = password_verify(",
+      "  $pw, $hash",
+      ");",
+      "if ($ok) {",
+      "  echo \"<p>Welcome!</p>\";",
+      "} elseif ($_POST !== []) {",
+      "  $m = \"Wrong name or\";",
+      "  echo \"<p>$m password.</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Log in</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Log in as <code>ana</code> with <code>maple-river-42</code>.</li><li>Then try a wrong password, and a name that is not in the table.</li><li>The box has <code>type=\"password\"</code>, so nobody behind the visitor can read it.</li><li>This page only checks. It does not remember you yet.</li></ul>",
+     "cheat": [
+      {
+       "code": "password_verify($pw, $hash)",
+       "say": "true if the password fits the hash."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does password_verify() need?",
+     "options": [
+      "The typed password and the hash",
+      "Two hashes",
+      "The name and the password",
+      "Only the hash"
+     ],
+     "answer": 0,
+     "explain": "It takes the typed password, does the same work again and looks if the result fits the hash.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "No.",
+      "Welcome!",
+      "An error",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The real password has only small letters. For a password, a capital letter is another letter, so it does not fit.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = \"ana\";",
+      "$sql = \"SELECT * FROM staff",
+      "  WHERE name = :name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"hash\"] ?? \"\";",
+      "$ok = password_verify(",
+      "  \"Maple-River-42\", $hash",
+      ");",
+      "if ($ok) {",
+      "  echo \"Welcome!\";",
+      "} else {",
+      "  echo \"No.\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Do not help an attacker",
+     "html": "<p>This page wants to be friendly. It says exactly what is wrong. But look at it as an attacker: you can try a hundred names, and the page tells you which ones exist. Then you need only the password.</p><p>So use <strong>one message</strong> for both: <code>Wrong name or password.</code></p><!--term-->",
+     "terms": [
+      {
+       "word": "One message",
+       "say": "Say the same for a wrong name and a wrong password.",
+       "eg": "Wrong name or password."
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-one-message.svg",
+      "alt": "Two login pages. The first says: No such name. An attacker now knows which names exist. The second says: Wrong name or password. The attacker learns nothing.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$sql = \"SELECT * FROM staff",
+      "  WHERE name = :name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"hash\"] ?? \"\";",
+      "if ($_POST === []) {",
+      "  echo \"Log in:\";",
+      "} elseif ($row === false) {",
+      "  echo \"No such name.\";",
+      "} else {",
+      "  echo \"Wrong password.\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Log in</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Send the name <code>zoe</code> with any password, and then <code>ben</code>.</li><li>Now you know that Ben works in the shop. The page should not tell you that.</li></ul>",
+     "remember": [
+      "Find the row by the name. Then ask <code>password_verify()</code>.",
+      "You cannot compare two hashes with <code>===</code>.",
+      "Say only <code>Wrong name or password.</code>",
+      "Send a password with POST, never in the address."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? $pw === $hash tells you if the password is right.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The typed password and the hash are two different texts, so they are never the same. Use password_verify()."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which form is right for a login?",
+     "options": [
+      "A form with method=\"post\"",
+      "A form with method=\"get\"",
+      "A link with ?pw=...",
+      "A form with no method"
+     ],
+     "answer": 0,
+     "explain": "With GET, the password is in the address. It stays in the history of the browser, where the next person can read it.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check.",
+     "code": [
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"[[hash]]\"] ?? \"\";",
+      "$ok = [[password_verify]](",
+      "  [[$pw]], $hash",
+      ");"
+     ],
+     "extra": [
+      "password",
+      "password_hash",
+      "$row"
+     ],
+     "explain": "The hash comes from the table, and $pw comes from the visitor. The function compares them."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: nobody can log in",
+     "html": "<p>Press <strong>Run</strong> and log in as <code>ana</code> with <code>maple-river-42</code>. The password is right, but the page says no. Repair the line that compares.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$sql = \"SELECT * FROM staff",
+      "  WHERE name = :name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"hash\"] ?? \"\";",
+      "$ok = $pw === $hash;",
+      "if ($ok) {",
+      "  echo \"<p>Welcome!</p>\";",
+      "} elseif ($_POST !== []) {",
+      "  $m = \"Wrong name or\";",
+      "  echo \"<p>$m password.</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Log in</button>",
+      "</form>"
+     ],
+     "hint": "A hash and a password are never the same text. Use $ok = password_verify($pw, $hash);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bpassword_verify\\s*\\(",
+       "min": 1,
+       "label": "The code uses password_verify()",
+       "fail": "Write <code>password_verify($pw, $hash)</code>. It gives true or false."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "ana",
+        "pw": "maple-river-42"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Welcome!",
+         "label": "The page shows: Welcome!",
+         "fail": "The page must show <code>Welcome!</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Wrong",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana with maple-river-42 shows: Welcome!",
+       "fail": "Write <code>$ok = password_verify($pw, $hash);</code>"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "ana",
+        "pw": "sunny-desk-17"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Wrong name or password.",
+         "label": "The page shows: Wrong name or password.",
+         "fail": "The page must show <code>Wrong name or password.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Welcome",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A wrong password shows the message",
+       "fail": "Keep the <code>if</code> and the <code>elseif</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$sql = \"SELECT * FROM staff",
+      "  WHERE name = :name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"hash\"] ?? \"\";",
+      "$ok = password_verify(",
+      "  $pw, $hash",
+      ");",
+      "if ($ok) {",
+      "  echo \"<p>Welcome!</p>\";",
+      "} elseif ($_POST !== []) {",
+      "  $m = \"Wrong name or\";",
+      "  echo \"<p>$m password.</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Log in</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the check",
+     "html": "<p>The form and the two values are ready. Write the middle part from the start:</p><ul><li>Find the row in <code>staff</code> with this name. Use <code>prepare()</code>.</li><li>Check the password with <code>password_verify()</code>.</li><li>If it is right, show <code>Welcome!</code> in a paragraph.</li><li>If the form was sent and it is wrong, show <code>Wrong name or password.</code> in a paragraph.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Log in</button>",
+      "</form>"
+     ],
+     "hint": "There are three parts: the query, password_verify() and the if with an elseif. For a missing row, use $hash = $row[\"hash\"] ?? \"\";",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "name": "ben",
+        "pw": "sunny-desk-17"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Welcome!",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Wrong",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ben with sunny-desk-17 shows: Welcome!",
+       "fail": "Check the hash of the row that you found."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "ben",
+        "pw": "maple-river-42"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Wrong name or password.",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Welcome",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ben with the password of ana shows the message",
+       "fail": "Each person has their own hash. Use <code>WHERE name = :name</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "zoe",
+        "pw": "abc"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Wrong name or password.",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A name that does not exist shows the same message",
+       "fail": "Use <code>?? \"\"</code> for the hash, so there is no warning."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "x' OR 'a' = 'a",
+        "pw": "maple-river-42"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Wrong name or password.",
+         "label": "The page shows: Wrong name or password.",
+         "fail": "The page must show <code>Wrong name or password.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Welcome",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The attack text does not log in",
+       "fail": "Send the name with <code>execute()</code>."
+      },
+      {
+       "type": "shows",
+       "lacks": "Wrong",
+       "label": "The first visit shows no message",
+       "fail": "Show it only if <code>$_POST !== []</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpassword_verify\\s*\\(",
+       "min": 1,
+       "label": "The code uses password_verify()",
+       "fail": "Write <code>password_verify($pw, $hash)</code>. It gives true or false."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"staff.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$pw = $_POST[\"pw\"] ?? \"\";",
+      "$sql = \"SELECT * FROM staff",
+      "  WHERE name = :name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$hash = $row[\"hash\"] ?? \"\";",
+      "$ok = password_verify(",
+      "  $pw, $hash",
+      ");",
+      "if ($ok) {",
+      "  echo \"<p>Welcome!</p>\";",
+      "} elseif ($_POST !== []) {",
+      "  $m = \"Wrong name or\";",
+      "  echo \"<p>$m password.</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Password:",
+      "<input name=\"pw\"",
+      " type=\"password\">",
+      "</label></p>",
+      "<button>Log in</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "log-in-and-log-out",
+   "title": "Log In and Log Out",
+   "summary": "Remember who is logged in, give them a new session number and let them log out again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Write the name in the session",
+     "html": "<p>The password was right. Now the site must remember it. So write the name in the session: <code>$_SESSION[\"me\"] = $name;</code>. That is all that <strong>log in</strong> means.</p><!--term--><p>There are three pages. <code>login.php</code> checks the password. <code>index.php</code> is the staff room. <code>logout.php</code> ends the visit.</p>",
+     "terms": [
+      {
+       "word": "Log in",
+       "say": "Write the name in the session, after the password was right.",
+       "eg": "$_SESSION[\"me\"] = $name;",
+       "mark": "\"me\""
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-login-flow.svg",
+      "alt": "The way of a login. login.php checks the name and the password. If they are right, it makes a new session number, writes the name in the session and opens index.php. logout.php empties the session and goes back to login.php.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "if ($me === \"\") {",
+      "  go(\"login.php\");",
+      "}",
+      "?>",
+      "<h1>Staff room</h1>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. You asked for <code>index.php</code>, but you are not logged in. So the page sends you to <code>login.php</code>.</li><li>Log in as <code>ana</code> with <code>maple-river-42</code>.</li><li>Press <strong>↻</strong>. The site still knows you. Then press <strong>Log out</strong>, and type <code>index.php</code> in the address.</li></ul>",
+     "cheat": [
+      {
+       "code": "$_SESSION[\"me\"] = $name;",
+       "say": "Remembers who is logged in."
+      },
+      {
+       "code": "$me = $_SESSION[\"me\"] ?? \"\";",
+       "say": "The name of the person who is logged in, or an empty text."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How does index.php know that Ana is logged in?",
+     "options": [
+      "Her name is in the session",
+      "Her password is in a cookie",
+      "Her name is in the address",
+      "The database has a list of visitors"
+     ],
+     "answer": 0,
+     "explain": "login.php wrote the name in the session after the password was right. Each page can look there.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A new number at the door",
+     "html": "<p>Before the login, Ana was only a visitor, but she already had a session ID. What if an attacker knew that number? After the login, the attacker would be Ana too.</p><p>So give her a <strong>new session ID</strong> at the moment she logs in. The old number then opens nothing. The word <code>true</code> deletes the old session.</p><!--term--><p>Our function <code>log_in()</code> in <code>tools.php</code> does both things.</p>",
+     "terms": [
+      {
+       "word": "New session ID",
+       "say": "Give the visitor a new secret number at every login.",
+       "eg": "session_regenerate_id(true);",
+       "mark": "session_regenerate_id"
+      }
+     ],
+     "code": [
+      "<?php",
+      "session_start();",
+      "$old = session_id();",
+      "session_regenerate_id(true);",
+      "$new = session_id();",
+      "if ($old === $new) {",
+      "  echo \"The same number\";",
+      "} else {",
+      "  echo \"A new number\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The session is the same, but its number is new.</li><li>In the first example of this lesson, open <code>tools.php</code> and find the function <code>log_in()</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "session_regenerate_id(true);",
+       "say": "Gives the visitor a new session ID. Use it at every login."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Leave the room",
+     "html": "<p>To log out, empty the session and delete it. <strong><code>session_destroy()</code></strong> deletes the box on the server.</p><!--term--><p>On a computer that many people use, this is very important. And it changes something, so use a button with POST, not a link.</p>",
+     "terms": [
+      {
+       "word": "session_destroy()",
+       "say": "Deletes the session on the server. Use it to log out.",
+       "eg": "session_destroy();",
+       "mark": "session_destroy"
+      }
+     ],
+     "code": [
+      "<?php",
+      "session_start();",
+      "$_SESSION[\"me\"] = \"ana\";",
+      "$_SESSION = [];",
+      "session_destroy();",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "if ($me === \"\") {",
+      "  echo \"Not logged in.\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. Line 4 empties the array, and line 5 deletes the session on the server.</li><li>You need both lines. Without line 4, this page would still know the name until it has finished.</li></ul>",
+     "cheat": [
+      {
+       "code": "$_SESSION = [];",
+       "say": "Empties the session."
+      },
+      {
+       "code": "session_destroy();",
+       "say": "Deletes the session on the server."
+      }
+     ],
+     "remember": [
+      "Logged in means: there is a name in the session.",
+      "Make a new session ID at every login.",
+      "Log out with a form and POST. Empty the session, and then delete it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? After a login, the session can keep the password, so that every page can check it again.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Nobody needs the password after the check. Keep only the name. What you do not keep, nobody can steal."
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you make a new session ID?",
+     "options": [
+      "Straight after a right password",
+      "On every page",
+      "Only at the log out",
+      "When the password is wrong"
+     ],
+     "answer": 0,
+     "explain": "At the login, a visitor becomes a member of the staff. That is the moment when an old number is dangerous.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Put the log out together.",
+     "code": [
+      "<?php",
+      "[[session_start]]();",
+      "[[$_SESSION]] = [];",
+      "[[session_destroy]]();"
+     ],
+     "extra": [
+      "password_verify",
+      "$_POST",
+      "unset"
+     ],
+     "explain": "First find the session. Then empty it, and delete it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: you can never leave",
+     "html": "<p>Press <strong>Run</strong> and log in as <code>ben</code> with <code>sunny-desk-17</code>. Press <strong>Log out</strong>. Then type <code>index.php</code> in the address. Ben is still logged in! Open <code>logout.php</code> and add the two missing lines.</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "if ($me === \"\") {",
+      "  go(\"login.php\");",
+      "}",
+      "?>",
+      "<h1>Staff room</h1>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>"
+     ],
+     "hint": "logout.php only opens another page. It must first do $_SESSION = []; and session_destroy();",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "post": "logout.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "button",
+         "text": "Log in",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Hello",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "After Log out, index.php opens the login page",
+       "fail": "In logout.php, write <code>$_SESSION = [];</code> and <code>session_destroy();</code> above <code>go()</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "post": "logout.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Log out opens login.php",
+       "fail": "Keep the line <code>go(\"login.php\");</code> at the end."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hello, ben!",
+         "label": "The page shows: Hello, ben!",
+         "fail": "The page must show <code>Hello, ben!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Ben can still log in",
+       "fail": "Change only logout.php."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "if ($me === \"\") {",
+      "  go(\"login.php\");",
+      "}",
+      "?>",
+      "<h1>Staff room</h1>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "go(\"login.php\");"
+      ]
+     },
+     "solution_files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: open the door",
+     "html": "<p>In this site, <code>login.php</code> checks the password, but then nothing happens. The answer is in <code>$ok</code>. Open <code>login.php</code> and write the missing block:</p><ul><li>If <code>$ok</code> is true, call <code>log_in()</code> with the name.</li><li>Then send the browser to <code>index.php</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "?>",
+      "<h1>Pixel Games Shop</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Log in</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "hint": "The block has two lines: log_in($name); and go(\"index.php\");",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Hello, ana!",
+         "label": "The page shows: Hello, ana!",
+         "fail": "The page must show <code>Hello, ana!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana can log in and sees her name",
+       "fail": "Write <code>if ($ok) { }</code> with <code>log_in($name);</code> in it."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "abc"
+         }
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "lacks": "Hello",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "a[href='login.php']",
+         "text": "Log in",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A wrong password does not open the door",
+       "fail": "Log in only inside <code>if ($ok)</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hello, ben!",
+         "label": "The page shows: Hello, ben!",
+         "fail": "The page must show <code>Hello, ben!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The name stays on the next visit",
+       "fail": "<code>log_in()</code> writes the name in the session."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "post": "logout.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "lacks": "Hello",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Log out works",
+       "fail": "Do not change logout.php."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "?>",
+      "<h1>Pixel Games Shop</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Log in</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "solution_files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "protect-pages-and-forms",
+   "title": "Protect Pages and Forms",
+   "summary": "Keep strangers off the staff pages, and stop forms that come from another site.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Hidden is not locked",
+     "html": "<p>Here is a staff page. Only the staff know its address, and no other page has a link to it. Is it safe?</p><p>No. Anybody can type an address or guess it. A page is safe only if the page itself asks who is there.</p>",
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = 3\";",
+      "  $db->query($sql);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 3\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<p>Frost Dash: <?= $s ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"add\" value=\"5\">",
+      "<button>Add 5 copies</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. You are not logged in. But press <strong>Add 5 copies</strong>, and the stock changes.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "A guard on every page",
+     "html": "<p>So write a <strong>login check</strong> at the top of every staff page. We have a function for it in <code>tools.php</code>: <code>staff_only();</code>.</p><!--term--><p>If there is no name in the session, it sends the visitor to <code>login.php</code> and stops the page. Nothing under it runs.</p>",
+     "terms": [
+      {
+       "word": "Login check",
+       "say": "Sends everybody away who is not logged in.",
+       "eg": "staff_only();",
+       "mark": "staff_only"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-login-check.svg",
+      "alt": "Three pages: index.php, edit.php and delete.php. Each has a guard at the top. A visitor who is not logged in is sent to login.php, also if the visitor types the address of a page.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "staff_only();",
+      "if ($_POST !== []) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = 3\";",
+      "  $db->query($sql);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 3\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<p>Frost Dash: <?= $s ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"add\" value=\"5\">",
+      "<button>Add 5 copies</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Now you see the login page. Log in as <code>ana</code> with <code>maple-river-42</code>.</li><li>Open <code>tools.php</code> and read <code>staff_only()</code>.</li><li>The check goes above the code that changes data. If it is under it, it comes too late.</li></ul>",
+     "cheat": [
+      {
+       "code": "staff_only();",
+       "say": "Our function: sends everybody to login.php who is not logged in."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your list has no Delete link for visitors. Does delete.php still need the login check?",
+     "options": [
+      "Yes, because anyone can type its address",
+      "No, because nobody can find it",
+      "Only if it uses GET",
+      "No, because the list has the check"
+     ],
+     "answer": 0,
+     "explain": "A visitor does not need a link to open a page. Every page that only the staff may use must check for itself.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A trick from another site",
+     "html": "<p>Ana is logged in to the shop. In another tab, she opens a page that says \"You win a prize!\". She presses the button. But the button sends a hidden form to <strong>your</strong> shop.</p><p>The browser may send her cookie with it. Then your page thinks: this is Ana, and she wants five more copies. This is a <strong>forged form</strong>. The attack is called <strong>cross-site request forgery</strong> (CSRF).</p><!--term--><p>Our pretend browser has only one site, so the file <code>prize.php</code> plays the other one.</p>",
+     "terms": [
+      {
+       "word": "Forged form",
+       "say": "A form on another site that sends data to your site in the name of a visitor.",
+       "eg": "Get my prize!"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-forged-form.svg",
+      "alt": "Ana is logged in to the shop. On another site she presses a button: Get my prize. The button sends a hidden form to the shop. The browser adds her cookie, so the shop thinks that Ana wants the change.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "staff_only();",
+      "if ($_POST !== []) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = 3\";",
+      "  $db->query($sql);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 3\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<p>Frost Dash: <?= $s ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"add\" value=\"5\">",
+      "<button>Add 5 copies</button>",
+      "</form>",
+      "<p><a href=\"prize.php\">",
+      "Open another site</a></p>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ],
+      "prize.php": [
+       "<h1>You win!</h1>",
+       "<form action=\"index.php\"",
+       " method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"add\" value=\"5\">",
+       "<button>Get my prize</button>",
+       "</form>"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Log in as <code>ana</code>. The stock is 38.</li><li>Press <strong>Open another site</strong>, and then <strong>Get my prize</strong>. Look at the stock.</li><li>Many browsers now stop some of these forms. But do not trust the browser of every visitor. Your page must check.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "A secret in your form",
+     "html": "<p>How can your page know that a form is its own? Put a secret text in it: a <strong>token</strong>. PHP keeps the same text in the session. The other site cannot read your page, so it does not know the token.</p><!--term--><p>There are two functions in <code>tools.php</code>. <code>token()</code> gives the secret. It makes a new one for each session. <strong><code>token_ok()</code></strong> compares the token in the form with the one in the session.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Token",
+       "say": "A secret text in your form. It shows that the form is yours.",
+       "eg": "name=\"token\"",
+       "mark": "token"
+      },
+      {
+       "word": "token_ok()",
+       "say": "Our function that compares the token in the form with the one in the session.",
+       "eg": "if (token_ok()) { }",
+       "mark": "token_ok()"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-token.svg",
+      "alt": "The shop puts a secret token in its own form and in the session. When its form comes back, both tokens are the same, and the shop saves. The form of the other site has no token, so the shop says no.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "staff_only();",
+      "if (token_ok()) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = 3\";",
+      "  $db->query($sql);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 3\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<p>Frost Dash: <?= $s ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<input type=\"hidden\"",
+      " name=\"add\" value=\"5\">",
+      "<button>Add 5 copies</button>",
+      "</form>",
+      "<p><a href=\"prize.php\">",
+      "Open another site</a></p>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ],
+      "prize.php": [
+       "<h1>You win!</h1>",
+       "<form action=\"index.php\"",
+       " method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"add\" value=\"5\">",
+       "<button>Get my prize</button>",
+       "</form>"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Log in, and press <strong>Add 5 copies</strong>. It works.</li><li>Now try the prize. The stock does not change, because that form has no token.</li><li>Open <strong>HTML sent</strong> and find the token in the form.</li><li>Without a form, <code>token_ok()</code> gives <code>false</code>. So you do not need <code>$_POST !== []</code> here.</li></ul>",
+     "cheat": [
+      {
+       "code": "value=\"<?= token() ?>\"",
+       "say": "Puts the secret token in a hidden field with the name token."
+      },
+      {
+       "code": "if (token_ok()) { }",
+       "say": "Runs the block only if the form is really yours."
+      }
+     ],
+     "remember": [
+      "Every staff page needs the login check at its top. It is not enough to hide the link.",
+      "Every form that changes data needs a token.",
+      "Check on the server, before anything is changed.",
+      "A real login page also needs <code>https</code>, so nobody can read the password on its way."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "32 letters, The same",
+      "32 letters",
+      "16 letters, The same",
+      "0 letters"
+     ],
+     "answer": 0,
+     "explain": "token() makes 16 random bytes and writes each one with two letters or digits. The second call gives the same token, because it is in the session.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$a = token();",
+      "$b = token();",
+      "$n = strlen($a);",
+      "echo \"<p>$n letters</p>\";",
+      "if ($a === $b) {",
+      "  echo \"<p>The same</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the form of the other site not have the right token?",
+     "options": [
+      "The other site cannot read your page or your session",
+      "The other site is too slow",
+      "Tokens work only with GET",
+      "The browser deletes the token"
+     ],
+     "answer": 0,
+     "explain": "The token is only in your form and in the session on your server. The other site can only guess, and it has 32 letters.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A search form with GET needs a token.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A search changes nothing, so a forged search does no harm. Use a token for every form that changes data."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the safe page.",
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "[[staff_only]]();",
+      "if ([[token_ok]]()) {",
+      "  // change the data",
+      "}",
+      "?>",
+      "<form method=\"[[post]]\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= [[token]]() ?>\">"
+     ],
+     "extra": [
+      "get",
+      "log_in",
+      "exit"
+     ],
+     "explain": "First the login check, then the token check. The form uses POST and holds the token."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the guard is missing",
+     "html": "<p>Press <strong>Run</strong>. You are not logged in, but you can change the stock. Add one line in the right place.</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "if (token_ok()) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = 3\";",
+      "  $db->query($sql);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 3\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<p>Frost Dash: <?= $s ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<input type=\"hidden\"",
+      " name=\"add\" value=\"5\">",
+      "<button>Add 5 copies</button>",
+      "</form>"
+     ],
+     "hint": "Write staff_only(); under the require lines. It must be above the block that changes the stock.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Frost Dash",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A stranger is sent to login.php",
+       "fail": "Write <code>staff_only();</code> under the <code>require</code> lines."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "add": "5"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Frost Dash: 43",
+         "label": "The page shows: Frost Dash: 43",
+         "fail": "The page must show <code>Frost Dash: 43</code>. Check the spelling."
+        },
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Frost Dash",
+          "stock": 43
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana can open the page and add 5 copies",
+       "fail": "The check goes above the change, and the change stays as it is."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "post": "index.php",
+         "send": {
+          "add": "5"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Frost Dash",
+          "stock": 38
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A form from a stranger changes nothing",
+       "fail": "The login check must come before <code>if (token_ok())</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "staff_only();",
+      "if (token_ok()) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = 3\";",
+      "  $db->query($sql);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 3\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<p>Frost Dash: <?= $s ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<input type=\"hidden\"",
+      " name=\"add\" value=\"5\">",
+      "<button>Add 5 copies</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a token for the news",
+     "html": "<p>The staff write short news on this page. The login check is there, but the form has no token. Add both parts:</p><ul><li>In the form: a hidden field with the name <code>token</code> and the value <code>&lt;?= token() ?&gt;</code>.</li><li>At the top: save the news only if <code>token_ok()</code> is true.</li></ul>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"news.php\";",
+      "staff_only();",
+      "$text = $_POST[\"text\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO news",
+      "    (text) VALUES (:text)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"text\" => $text,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM news\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "$n = count($rows);",
+      "?>",
+      "<p>News: <?= $n ?></p>",
+      "<form method=\"post\">",
+      "<p><label>Text:",
+      "<input name=\"text\">",
+      "</label></p>",
+      "<button>Post</button>",
+      "</form>"
+     ],
+     "hint": "The hidden field is like the ID in Section 4. Then change if ($_POST !== []) to if (token_ok()).",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "form input[name=token][type=hidden][value]:not([value=''])",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The form has a token",
+       "fail": "Write <code><input type=\"hidden\" name=\"token\" value=\"<?= token() ?>\"></code> in the form."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "text": "New games today"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "News: 1",
+         "label": "The page shows: News: 1",
+         "fail": "The page must show <code>News: 1</code>. Check the spelling."
+        },
+        {
+         "type": "table",
+         "table": "news",
+         "label": "The table news is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "text": "New games today"
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana can post news",
+       "fail": "Change only the condition, not the query."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "post": "index.php",
+         "send": {
+          "text": "Free games"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "news",
+         "label": "The table news is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "News: 0",
+         "label": "The page shows: News: 0",
+         "fail": "The page must show <code>News: 0</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A form with no token saves nothing",
+       "fail": "Write <code>if (token_ok()) { }</code> around the query."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "post": "index.php",
+         "send": {
+          "text": "Free games",
+          "token": "abc"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "news",
+         "label": "The table news is right",
+         "fail": "",
+         "count": 0
+        }
+       ],
+       "label": "A wrong token saves nothing",
+       "fail": "Compare the token with <code>token_ok()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"news.php\";",
+      "staff_only();",
+      "$text = $_POST[\"text\"] ?? \"\";",
+      "if (token_ok()) {",
+      "  $sql = \"INSERT INTO news",
+      "    (text) VALUES (:text)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"text\" => $text,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM news\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "$n = count($rows);",
+      "?>",
+      "<p>News: <?= $n ?></p>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Text:",
+      "<input name=\"text\">",
+      "</label></p>",
+      "<button>Post</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ],
+      "news.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS news (",
+       "  news_id INTEGER",
+       "    PRIMARY KEY,",
+       "  text TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know about sessions, passwords and tokens. Then build a staff room with a real login.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 5 review",
+     "html": "<p>A login has four parts, and you need all of them:</p><ul><li>The table has a <strong>hash</strong>, not a password.</li><li>The <strong>session</strong> remembers who is logged in.</li><li>Every staff page has a <strong>login check</strong> at its top.</li><li>Every form that changes data has a <strong>token</strong>.</li></ul>",
+     "image": {
+      "src": "php-course-2/php2-staff-room-plan.svg",
+      "alt": "The plan of the Staff room. login.php checks the password and opens index.php. index.php is only for the staff: it shows the notes and has a form with a token. logout.php ends the session and opens login.php.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Hash for the password, session for the login, check on every page, token in every form.",
+      "A visitor can type any address and send any form. Your PHP decides."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is in the staff table?",
+     "options": [
+      "A name and a hash",
+      "A name and a password",
+      "A name and a session ID",
+      "Only names"
+     ],
+     "answer": 0,
+     "explain": "The password itself is nowhere. password_verify() can check it with the hash.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the browser keep after a login?",
+     "options": [
+      "A cookie with the session ID",
+      "A cookie with the password",
+      "A copy of the session",
+      "The hash"
+     ],
+     "answer": 0,
+     "explain": "The browser has only the secret number. Everything else is on the server.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what a visitor sees who is not logged in. Choose your answer, then run the code to check.",
+     "options": [
+      "Please log in.",
+      "Hello, !",
+      "Please log in.Hello, !",
+      "A warning"
+     ],
+     "answer": 0,
+     "explain": "There is no name in the session, so the first block runs. exit stops the page before the greeting.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "session_start();",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "if ($me === \"\") {",
+      "  echo \"Please log in.\";",
+      "  exit;",
+      "}",
+      "echo \"Hello, $me!\";"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The name is right, but the password is wrong. What does the page say?",
+     "options": [
+      "Wrong name or password.",
+      "Wrong password.",
+      "The name is right.",
+      "No such name."
+     ],
+     "answer": 0,
+     "explain": "One message for both cases gives nothing away.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The token makes the login check unnecessary.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "They stop two different things. The login check stops strangers. The token stops forged forms that use the login of a real person."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line belongs in logout.php?",
+     "options": [
+      "session_destroy();",
+      "session_regenerate_id(true);",
+      "password_verify();",
+      "setcookie();"
+     ],
+     "answer": 0,
+     "explain": "It deletes the session on the server. Then the old number opens nothing.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Put the right function in each place.",
+     "code": [
+      "// a new staff member",
+      "[[password_hash]]($pw, ...)",
+      "// at the login",
+      "[[password_verify]]($pw, $h)",
+      "// at the top of a staff page",
+      "[[staff_only]]();",
+      "// before a change",
+      "if ([[token_ok]]()) {",
+      "}"
+     ],
+     "extra": [
+      "session_id",
+      "htmlspecialchars",
+      "count"
+     ],
+     "explain": "Hash when you save, verify when you check, guard the page and check the form."
+    },
+    {
+     "type": "code",
+     "title": "Project: Staff room",
+     "html": "<p>Build a room for the shop's staff, where they leave notes for each other. You write three pages. These files are ready: <code>staff.php</code> (the staff table), <code>notes.php</code> (a table <code>notes</code> with the columns <code>name</code> and <code>note</code>) and <code>tools.php</code> with <code>e()</code>, <code>go()</code>, <code>log_in()</code>, <code>staff_only()</code>, <code>token()</code> and <code>token_ok()</code>.</p><p><strong><code>login.php</code></strong></p><ol><li>A form with the boxes <code>name</code> and <code>pw</code>. The password box has <code>type=\"password\"</code>.</li><li>If the password is right, log in and open <code>index.php</code>.</li><li>If not, show <code>Wrong name or password.</code></li></ol><p><strong><code>index.php</code></strong></p><ol><li>Only the staff can open it.</li><li>Show <code>Hello, ana!</code>, with the name from the session.</li><li>A form with the box <code>note</code> and a token. It saves the note with the name from the session. An empty note is not saved. Then it opens <code>index.php</code> again.</li><li>Show the notes in a list, the newest first, such as <code>ana: The door is open</code>.</li><li>A button <code>Log out</code> that sends a form with POST to <code>logout.php</code>.</li></ol><p><strong><code>logout.php</code></strong> ends the session and opens <code>login.php</code>.</p><p>Start with login.php. To test, use <code>ana</code> with <code>maple-river-42</code> and <code>ben</code> with <code>sunny-desk-17</code>. <strong>Extra challenge:</strong> let people delete their own notes, but not the notes of others.</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"notes.php\";",
+      "",
+      "?>",
+      "<h1>Staff room</h1>"
+     ],
+     "hint": "login.php is in Lesson 5, and so is logout.php. In index.php, the order is: session_start, require, staff_only, save if token_ok, read the notes, HTML.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A stranger who opens index.php is sent to login.php",
+       "fail": "Write <code>staff_only();</code> under the <code>require</code> lines."
+      },
+      {
+       "type": "with",
+       "open": "login.php",
+       "checks": [
+        {
+         "type": "count",
+         "selector": "form input[name=pw][type=password]",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Wrong",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "login.php has a form with a password box",
+       "fail": "Write <code><input name=\"pw\" type=\"password\"></code> in the form."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Hello, ana!",
+         "label": "The page shows: Hello, ana!",
+         "fail": "The page must show <code>Hello, ana!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana can log in and sees: Hello, ana!",
+       "fail": "Check the password, call <code>log_in($name)</code> and open <code>index.php</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "abc"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Wrong name or password.",
+         "label": "The page shows: Wrong name or password.",
+         "fail": "The page must show <code>Wrong name or password.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Hello",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A wrong password shows the message",
+       "fail": "Show it if the form was sent and the password does not fit."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "zoe",
+          "pw": "abc"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Wrong name or password.",
+         "label": "The page shows: Wrong name or password.",
+         "fail": "The page must show <code>Wrong name or password.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A wrong name shows the same message",
+       "fail": "Use <code>$row[\"hash\"] ?? \"\"</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "fill": {
+          "note": "The door is open"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "notes",
+         "label": "The table notes is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "name": "ben",
+          "note": "The door is open"
+         }
+        },
+        {
+         "type": "has",
+         "selector": "li",
+         "text": "ben: The door is open",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A note is saved with the name from the session",
+       "fail": "Use <code>INSERT INTO notes (name, note)</code>. The name is <code>$_SESSION[\"me\"]</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "fill": {
+          "note": "First note"
+         }
+        },
+        {
+         "fill": {
+          "note": "Second note"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "texts": [
+          "Second note",
+          "First note"
+         ],
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The newest note is first",
+       "fail": "Sort by <code>note_id DESC</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "fill": {
+          "note": "  "
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "notes",
+         "label": "The table notes is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "An empty note is not saved",
+       "fail": "Use <code>trim()</code>, and check for an empty text."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "fill": {
+          "note": "<b>Big</b>"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "li b",
+         "min": 0,
+         "max": 0,
+         "label": "No li b",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A note with HTML in it is shown as text",
+       "fail": "Use <code>e()</code> for the name and for the note."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "post": "index.php",
+         "send": {
+          "note": "Free games"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "notes",
+         "label": "The table notes is right",
+         "fail": "",
+         "count": 0
+        }
+       ],
+       "label": "A forged form saves nothing",
+       "fail": "Save only if <code>token_ok()</code> is true."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "post": "logout.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Hello",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Log out opens login.php and ends the session",
+       "fail": "In logout.php: <code>$_SESSION = [];</code>, <code>session_destroy();</code> and <code>go(\"login.php\");</code>"
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "form[action='logout.php'][method=post i] button",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "index.php has a Log out button with POST",
+       "fail": "Write a form with <code>action=\"logout.php\" method=\"post\"</code> and the button <code>Log out</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpassword_verify\\s*\\(",
+       "min": 1,
+       "label": "The code uses password_verify()",
+       "fail": "Write <code>password_verify($pw, $hash)</code>. It gives true or false.",
+       "file": "login.php"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "index.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"notes.php\";",
+      "staff_only();",
+      "$me = $_SESSION[\"me\"];",
+      "$note = $_POST[\"note\"] ?? \"\";",
+      "$note = trim($note);",
+      "$ok = $note !== \"\";",
+      "if (token_ok() && $ok) {",
+      "  $sql = \"INSERT INTO notes",
+      "    (name, note)",
+      "    VALUES (:name, :note)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $me,",
+      "    \"note\" => $note,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT * FROM notes",
+      "  ORDER BY note_id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Staff room</h1>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Note:",
+      "<input name=\"note\">",
+      "</label></p>",
+      "<button>Post</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $n = e($row[\"name\"]);",
+      "  $t = e($row[\"note\"]);",
+      "  echo \"<li>$n: $t</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "",
+       "?>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       ""
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "notes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS notes (",
+       "  note_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  note TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "solution_files": {
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"login.php\");"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ],
+      "notes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS notes (",
+       "  note_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  note TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "project": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The expression X = NOT (A NAND B) with a label for each part. The brackets hold the first gate, A NAND B. The last gate is NOT. Below: brackets first, P = A NAND B. Then invert P, X = NOT P.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The expression X = NOT (A NAND B) with a label for each part. The brackets hold the first gate, A NAND B. The last gate is NOT. Below: brackets first, P = A NAND B. Then invert P, X = NOT P.</title><defs><filter id="frspartsnotnand-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="frspartsnotnand-boxb45309" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#c67c44"/><stop offset="40%" stop-color="#b45309"/><stop offset="100%" stop-color="#974608"/></linearGradient><linearGradient id="frspartsnotnand-box1d4ed8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#5378e1"/><stop offset="40%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1842b5"/></linearGradient><linearGradient id="frspartsnotnand-box6d28d9" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#905ce2"/><stop offset="40%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#5c22b6"/></linearGradient><linearGradient id="frspartsnotnand-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="frspartsnotnand-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="frspartsnotnand-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient></defs><defs><marker id="hb45309-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#frspartsnotnand-boxb45309)" stroke="#b45309" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="h1d4ed8-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#frspartsnotnand-box1d4ed8)" stroke="#1d4ed8" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="h6d28d9-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#frspartsnotnand-box6d28d9)" stroke="#6d28d9" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Brackets first, last gate last</text>
-  <rect x="74" y="188" width="41" height="67" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-  <path d="M94 142V180" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
-  <text x="94" y="132" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Output</text>
-  <text x="79.5" y="236" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="29" xml:space="preserve">X</text>
-  <text x="124.6" y="236" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="29" xml:space="preserve">=</text>
-  <rect x="164" y="188" width="98" height="67" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-  <path d="M213 301V263" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
-  <text x="213" y="325" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Last gate</text>
-  <text x="169.8" y="236" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="86" xml:space="preserve">NOT</text>
-  <rect x="266" y="188" width="300" height="67" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
-  <path d="M416 142V180" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
-  <text x="416" y="132" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">First gate</text>
-  <text x="272.5" y="236" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="288" xml:space="preserve">(A NAND B)</text>
-  <rect x="40" y="342" width="560" height="58" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="73.6" y="168" width="40.6" height="67" rx="8" fill="url(#frspartsnotnand-cardfef3c7)" stroke="#b45309" stroke-width="3"/>
+  <path d="M94 122V160" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#hb45309-15_8-3)"/>
+  <text x="94" y="112" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Output</text>
+  <text x="79.5" y="216" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="29" xml:space="preserve">X</text>
+  <text x="124.6" y="216" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="29" xml:space="preserve">=</text>
+  <rect x="163.9" y="168" width="98.2" height="67" rx="8" fill="url(#frspartsnotnand-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#frspartsnotnand-s)"/>
+  <path d="M213 281V243" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#h1d4ed8-15_8-3)"/>
+  <text x="213" y="305" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Last gate</text>
+  <text x="169.8" y="216" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="86" xml:space="preserve">NOT</text>
+  <rect x="266.6" y="168" width="299.8" height="67" rx="8" fill="url(#frspartsnotnand-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#frspartsnotnand-s)"/>
+  <path d="M416 122V160" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#h6d28d9-15_8-3)"/>
+  <text x="416" y="112" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">First gate</text>
+  <text x="272.5" y="216" font-size="48" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="288" xml:space="preserve">(A NAND B)</text>
+  <rect x="40" y="342" width="560" height="58" rx="12" fill="url(#frspartsnotnand-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#frspartsnotnand-s)"/>
   <text x="320" y="380" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Brackets first: P = A NAND B</text>
-  <rect x="40" y="408" width="560" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="40" y="408" width="560" height="58" rx="12" fill="url(#frspartsnotnand-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#frspartsnotnand-s)"/>
   <text x="320" y="446" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Last gate: X = NOT P</text>
-</svg>
+<!-- finished --></svg>

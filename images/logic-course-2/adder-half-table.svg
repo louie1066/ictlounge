@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The truth table for the half adder, written one column at a time. First column C, A AND B: 0, 0, 0, 1. Then column S, A XOR B: 0, 1, 1, 0.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The truth table for the half adder, written one column at a time. First column C, A AND B: 0, 0, 0, 1. Then column S, A XOR B: 0, 1, 1, 0.</title><defs><filter id="fadderhalftable-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fadderhalftable-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="fadderhalftable-badgeb45309" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c06f30"/><stop offset="60%" stop-color="#b45309"/><stop offset="100%" stop-color="#a24b08"/></linearGradient><linearGradient id="fadderhalftable-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="fadderhalftable-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient><linearGradient id="fadderhalftable-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One column for each lamp</text>
-  <rect x="16" y="60" width="296" height="88" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-  <circle cx="46" cy="104" r="18" fill="#b45309"/>
+  <rect x="16" y="60" width="296" height="88" rx="12" fill="url(#fadderhalftable-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#fadderhalftable-s)"/>
+  <circle cx="46" cy="104" r="18" fill="url(#fadderhalftable-badgeb45309)"/>
   <text x="46" y="113" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <text x="76" y="96" font-size="25" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Column C</text>
   <text x="76" y="130" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A AND B</text>
@@ -48,8 +48,8 @@
   <text x="199" y="388" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <rect x="234" y="354" width="70" height="48" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <text x="269" y="388" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve"></text>
-  <rect x="328" y="60" width="296" height="88" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-  <circle cx="358" cy="104" r="18" fill="#1d4ed8"/>
+  <rect x="328" y="60" width="296" height="88" rx="12" fill="url(#fadderhalftable-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fadderhalftable-s)"/>
+  <circle cx="358" cy="104" r="18" fill="url(#fadderhalftable-badge1d4ed8)"/>
   <text x="358" y="113" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <text x="388" y="96" font-size="25" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Column S</text>
   <text x="388" y="130" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A XOR B</text>
@@ -93,6 +93,6 @@
   <text x="511" y="388" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <rect x="546" y="354" width="70" height="48" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
   <text x="581" y="388" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="16" y="414" width="608" height="54" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="414" width="608" height="54" rx="12" fill="url(#fadderhalftable-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fadderhalftable-s)"/>
   <text x="320" y="449" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Read C, then S: 00, 01, 01, 10</text>
-</svg>
+<!-- finished --></svg>

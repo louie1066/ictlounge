@@ -1,0 +1,134 @@
+{
+ "title": "Section 10 Notes: Practice Papers",
+ "summary": "Notes for Access Advanced Section 10: planning 150 minutes, evidence, file names and the two practice papers.",
+ "concepts": [
+  {
+   "id": "plan-your-time",
+   "lesson": "plan-your-time",
+   "title": "Plan your time",
+   "intro": "<p>Paper 2 gives you about 1 minute 40 seconds for each mark.</p>",
+   "terms": [],
+   "steps": [
+    "Read the whole paper.",
+    "Write a time beside each task.",
+    "Start with what you know best.",
+    "Go on when a step takes too long.",
+    "Keep 10 minutes to check."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-plan-for-150-minutes.svg",
+     "alt": "150 minutes for 90 marks. For a database task of 60 marks: 100 minutes, with 8 minutes to read, 82 minutes to work and 10 minutes to check",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "40 minutes on one relationship",
+     "why": "There is no time left for the report.",
+     "right": "Going on, and coming back later"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "You have about 1 minute 40 seconds for each mark. Keep 10 minutes at the end to check."
+   ]
+  },
+  {
+   "id": "evidence-and-file-names",
+   "lesson": "evidence-and-file-names",
+   "title": "Evidence",
+   "intro": "<p>Only the work that you hand in gets marks.</p>",
+   "terms": [
+    {
+     "term": "Evidence",
+     "say": "What you hand in to show your work, such as screenshots and exported files."
+    },
+    {
+     "term": "Evidence document",
+     "say": "The file in which you paste your screenshots, with the number of each step."
+    },
+    {
+     "term": "File name",
+     "say": "The name of a saved file. In the exam it must be exactly as in the task."
+    }
+   ],
+   "steps": [
+    "Take each screenshot when the step is done.",
+    "Write the number of the step above it.",
+    "Copy file names from the task, letter for letter.",
+    "Open each exported file and look at it."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/the-evidence-you-need.svg",
+     "alt": "For each task the evidence: ERD, a drawing in the document. Table, a screenshot of Design View. Links, the relationships window. Query, the design grid. Report, the exported file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A screenshot with cut-off criteria",
+     "why": "The examiner cannot see the rule.",
+     "right": "Wider columns, then the screenshot"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Right name, right format, right folder. A file in the wrong format gets no marks."
+   ]
+  },
+  {
+   "id": "practice-paper-1",
+   "lesson": "practice-paper-1",
+   "title": "Practice paper 1",
+   "intro": "<p>Design, dictionary, build, query and report, in 60 marks.</p>",
+   "terms": [],
+   "steps": [
+    "Read the brief and mark the things and the links.",
+    "Do each part once without help.",
+    "Count the marks of your first Submit.",
+    "Read the notes of the sections where you lost marks."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Two separate primary keys in Order_Lines",
+     "why": "A table has one primary key.",
+     "right": "OrderID and FlowerID together"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Read each part two times: once before you start, and once to check your work."
+   ]
+  },
+  {
+   "id": "practice-paper-2",
+   "lesson": "practice-paper-2",
+   "title": "Practice paper 2",
+   "intro": "<p>3NF, a split file, queries and a report that asks, in 60 marks.</p>",
+   "terms": [],
+   "steps": [
+    "Find the keys in the list before you move fields.",
+    "Use the same question in the query and in the report.",
+    "Look at the records before you run an update.",
+    "Compare your marks with paper 1."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "10% more as [Part_Price]*0.1",
+     "why": "This is only the extra part.",
+     "right": "[Part_Price]*1.1"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A new part starts with the right answer of the part before. Do not give up after one mistake."
+   ]
+  }
+ ]
+}

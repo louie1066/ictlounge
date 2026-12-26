@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three kinds of connector between the same two boxes. Straight: the shortest way. Elbow: tidy corners. Curved: a soft bend. Use one kind in the whole flowchart</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three kinds of connector</text>
+  <rect x="20" y="60" width="188" height="330" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="36" y="90" width="70" height="44" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <rect x="122" y="226" width="70" height="44" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <path d="M71 136L146 221" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="114" y="320" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Straight</text>
+  <text x="114" y="352" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">The shortest way</text>
+  <rect x="226" y="60" width="188" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="242" y="90" width="70" height="44" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <rect x="328" y="226" width="70" height="44" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <path d="M277 136V180H363V221" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="320" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Elbow</text>
+  <text x="320" y="352" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tidy corners</text>
+  <rect x="432" y="60" width="188" height="330" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="448" y="90" width="70" height="44" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <rect x="534" y="226" width="70" height="44" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <path d="M483 136C483 196 569 160 569 221" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="526" y="320" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Curved</text>
+  <text x="526" y="352" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">A soft bend</text>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use one kind in the whole flowchart.</text>
+</svg>

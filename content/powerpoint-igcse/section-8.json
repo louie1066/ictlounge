@@ -1,0 +1,1601 @@
+{
+ "lessons": [
+  {
+   "id": "plan-your-time",
+   "title": "Plan Your Time",
+   "summary": "Know how long each step can take, and what to do with a hard one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Marks tell you the time",
+     "html": "<p>The numbers in the task are your clock. Each one tells you how much the step is worth.</p><!--term--><!--term--><!--term--><p>In the two papers of this section there are 18 marks. That is about <strong>35 minutes</strong>.</p>",
+     "terms": [
+      {
+       "word": "Marks in brackets",
+       "say": "The number at the end of a step, such as [2]. It shows how many marks the step can earn."
+      },
+      {
+       "word": "Command word",
+       "say": "The word in a task that tells you what to do, such as import, create, hide or print."
+      },
+      {
+       "word": "Final check",
+       "say": "The last look at your work, one step of the task at a time."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/two-minutes-for-each-mark.svg",
+      "alt": "A time bar for 18 marks and about 35 minutes: 5 minutes to read, 25 minutes to do the steps in order and 5 minutes to check. A step with 1 mark takes about 2 minutes, with 2 marks about 4 and with 3 marks about 6. Stuck for three minutes? Mark the step and go on",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: one hard step",
+      "note": "Are you stuck for three minutes? Put a mark beside the step and go on. The next three steps can be easy marks."
+     },
+     "cheat": [
+      {
+       "code": "2 minutes for each mark",
+       "say": "How long a step can take"
+      },
+      {
+       "code": "Read, do, check",
+       "say": "The three parts of your time"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A step ends with [3]. About how long can it take?",
+     "options": [
+      "6 minutes",
+      "3 minutes",
+      "30 minutes",
+      "1 minute"
+     ],
+     "answer": 0,
+     "explain": "Two minutes for each mark: 3 x 2 = 6.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Read like an examiner",
+     "html": "<p>Each part of a step can be a mark. Look at this one:</p><p>“<strong>Hide</strong> the slide <strong>Volunteers only</strong>.”</p><ul><li>The command word is <strong>hide</strong>. Do not delete it.</li><li>The slide has a name. Look for the title, not for a number.</li></ul><p>And this one: “Add the notes <strong>Show the smallest train.</strong>” Here every letter counts, the full stop too.</p>",
+     "image": {
+      "src": "powerpoint-igcse/command-words.svg",
+      "alt": "Five command words. Import: bring a file in, do not type it. Create: make something new, such as a chart, a link or a button. Hide: keep it in the file, do not delete it. Extract: pull one sector out. Print: choose the settings and take a screenshot",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "You have about 2 minutes for each mark.",
+      "Leave a hard step and come back to it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You have been stuck for four minutes at a step with 1 mark. What is the best plan?",
+     "options": [
+      "Mark it, go on, and come back later",
+      "Try until it works",
+      "Start the presentation again",
+      "Stop and hand it in"
+     ],
+     "answer": 0,
+     "explain": "The time of one hard mark can bring you two or three easy ones.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the plan for 35 minutes.",
+     "code": [
+      "5 minutes: [[read]] it all.",
+      "25 minutes: do the [[steps]].",
+      "5 minutes: the final [[check]].",
+      "Then [[save]] again."
+     ],
+     "extra": [
+      "guess",
+      "print"
+     ],
+     "explain": "Reading first is not lost time. You see which steps belong together."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: two lost marks",
+     "html": "<p>The task was:</p><ol><li><strong>Hide</strong> the slide <strong>Volunteers only</strong>. [1]</li><li>Slide 2: add these notes exactly: <strong>Show the smallest train.</strong> [1]</li></ol><p>Somebody worked too fast, and both marks are lost. Do the final check and repair the slides.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Toy Train Day",
+        "subtitle": "At the old station"
+       },
+       {
+        "layout": "content",
+        "title": "What you can see",
+        "body": [
+         "Twelve small trains",
+         "A bridge made of matches"
+        ],
+        "notes": "show the smallest train."
+       },
+       {
+        "layout": "content",
+        "title": "Before you come",
+        "body": [
+         "Bring some coins",
+         "The tickets are at the gate"
+        ],
+        "hidden": true
+       },
+       {
+        "layout": "content",
+        "title": "Volunteers only",
+        "body": [
+         "Come at eight",
+         "Bring tools"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "See you there",
+        "body": [
+         "Read what to bring first"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "hide",
+       "notes"
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: the last five minutes",
+      "note": "Do not start anything new. Go through the task from step 1 and look at the slide for each step. Then save again."
+     },
+     "hint": "Which slide has a line through its number? Bring it back and hide the right one. Then look at the first letter of the notes.",
+     "checks": [
+      {
+       "type": "hidden",
+       "label": "Only the slide Volunteers only is hidden",
+       "fail": "{got}.",
+       "slides": [
+        4
+       ]
+      },
+      {
+       "type": "saynotes",
+       "label": "Slide 2 has the exact notes",
+       "fail": "{got}.",
+       "slide": 2,
+       "is": "Show the smallest train."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Toy Train Day",
+      "Subtitle: At the old station",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What you can see",
+      "- Twelve small trains",
+      "- A bridge made of matches",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Before you come",
+      "- Bring some coins",
+      "- The tickets are at the gate",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Volunteers only",
+      "- Come at eight",
+      "- Bring tools",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: See you there",
+      "- Read what to bring first",
+      "[Unhide slide 3]",
+      "[Hide slide 4]",
+      "[Notes of slide 2: Show the smallest train.]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: five marks in ten minutes",
+     "html": "<p>Look at the time, then start.</p><ol><li>Every slide, the title slide too, has an automatic slide number. [1]</li><li>Slide 3: make <strong>For the small cafe</strong> a sub-bullet. [1]</li><li>Slide 5: link only the words <strong>what to bring</strong> [1] to the slide <strong>Before you come</strong> [1].</li><li>Print handouts, <strong>2 slides</strong> to a page, portrait. [1]</li><li>Save as <strong>toy-trains</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Toy Train Day",
+        "subtitle": "At the old station"
+       },
+       {
+        "layout": "content",
+        "title": "What you can see",
+        "body": [
+         "Twelve small trains",
+         "A bridge made of matches"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Before you come",
+        "body": [
+         "Bring some coins",
+         "For the small cafe"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Volunteers only",
+        "body": [
+         "Come at eight",
+         "Bring tools"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "See you there",
+        "body": [
+         "Read what to bring first"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "footer",
+       "list",
+       "link",
+       "print"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Five marks, so about ten minutes. Slide numbers: leave Don’t show on title slide empty and click Apply to All.",
+     "checks": [
+      {
+       "type": "number",
+       "label": "Every slide has an automatic slide number",
+       "fail": "{got}. Click Slide Number, tick Slide number, leave Don’t show on title slide empty, and click Apply to All.",
+       "title": true
+      },
+      {
+       "type": "levels",
+       "label": "Slide 3: the line about the cafe is a sub-bullet",
+       "fail": "The bullet levels on slide 3 are not right yet. {got}.",
+       "slide": 3,
+       "box": "body",
+       "is": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "link",
+       "label": "Slide 5: only “what to bring” has the link",
+       "fail": "{got}.",
+       "slide": 5,
+       "words": "what to bring"
+      },
+      {
+       "type": "link",
+       "label": "Slide 5: it goes to Before you come",
+       "fail": "{got}.",
+       "slide": 5,
+       "words": "what to bring",
+       "to": "s3"
+      },
+      {
+       "type": "printout",
+       "label": "The handout has 2 slides to a page, in portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "type": "source",
+       "label": "The words are the same as before",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Toy Train Day",
+         [
+          "At the old station"
+         ]
+        ],
+        [
+         "What you can see",
+         [
+          "Twelve small trains",
+          "A bridge made of matches"
+         ]
+        ],
+        [
+         "Before you come",
+         [
+          "Bring some coins",
+          "For the small cafe"
+         ]
+        ],
+        [
+         "Volunteers only",
+         [
+          "Come at eight",
+          "Bring tools"
+         ]
+        ],
+        [
+         "See you there",
+         [
+          "Read what to bring first"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as toy-trains in the Paper 2 folder",
+       "fail": "Save the presentation as toy-trains in the Paper 2 folder. Now the file {got}.",
+       "name": "toy-trains",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Toy Train Day",
+      "Subtitle: At the old station",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What you can see",
+      "- Twelve small trains",
+      "- A bridge made of matches",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Before you come",
+      "- Bring some coins",
+      "-- For the small cafe",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Volunteers only",
+      "- Come at eight",
+      "- Bring tools",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: See you there",
+      "- Read what to bring first",
+      "[Slide numbers: on]",
+      "[Link \"what to bring\", slide 5: slide 3]",
+      "[Print 2 Slides: all slides, Portrait]",
+      "[Save as toy-trains in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-1-ice-cave",
+   "title": "Practice Paper 1: Frost Hollow Ice Cave",
+   "summary": "A full presentation task with 18 marks: an import, a master slide, a pie chart, notes, a link and handouts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper is like the presentation task in the exam. It has <strong>18 marks</strong>.</p><ol><li>Look at the time and write it down.</li><li>Read all the steps. They are above the slides.</li><li>Click <strong>Full screen</strong> to have more room.</li><li>Click <strong>Submit</strong> only at the end. It tells you which steps are right.</li></ol><p>Your work is saved in this browser. You can stop and come back.</p>",
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: try it alone first",
+      "note": "Do the paper without the hint and without the notes. After Submit, open the notes for each step that was wrong."
+     },
+     "remember": [
+      "Read the whole task before you start, and tick each step when it is done."
+     ]
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Practice paper 1: Frost Hollow Ice Cave",
+     "html": "<p>You work for an ice cave. Make a presentation for its visitors. There are <strong>18 marks</strong>. Try to finish in <strong>35 minutes</strong>.</p><ol><li>Import <strong>ice-cave.txt</strong> into this new presentation. There must be <strong>6 slides</strong>, and none of them blank. [1]</li><li>Slide 1 has the layout <strong>Title Slide</strong>, and slide 3 has <strong>Two Content</strong>. The bullet levels are as in the file. [1]</li><li>On every slide, the title slide too: the details <strong>Sam Lee ZZ999 9999</strong> in the footer [1], and an automatic slide number [1].</li><li>On the master slide: a <strong>dark blue</strong> horizontal line, <strong>3 pt</strong>, <strong>29.21 cm</strong> wide, <strong>2.33 cm</strong> from the left and <strong>17.4 cm</strong> from the top. [1]</li><li><strong>Hide</strong> the slide Repairs this week. [1]</li><li>Slide 3: use <strong>ice-visitors.csv</strong> to create a <strong>pie chart</strong> that compares the <strong>children</strong> in each season. Use no other data. [1]</li><li>Chart title: <strong>Children in the cave</strong> [1]</li><li>Show only the season and the percentage as labels [1]. Put them outside the sectors, with no legend [1].</li><li>Pull out only the largest sector. [1]</li><li>Put the chart to the <strong>right</strong> of the bullets. It covers no words. [1]</li><li>Slide 2: add these presenter notes exactly: <strong>Ask the group to feel the ice.</strong> [1]</li><li>Slide 6: link only the words <strong>safety rules</strong> [1] to the slide <strong>Staying safe</strong> [1].</li><li>Print <strong>slide 2 only</strong> as a <strong>notes page</strong>, portrait. [1]</li><li>Print <strong>handouts, 2 slides</strong> to a page, portrait [1], <strong>without</strong> the hidden slide [1].</li><li>Save as <strong>ice-cave</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: print last",
+      "note": "Do the printing steps after all the others. If you change a slide after printing, the paper no longer matches your file."
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "",
+        "subtitle": ""
+       }
+      ],
+      "tools": [
+       "new",
+       "layout",
+       "delete",
+       "list",
+       "master",
+       "mobjects",
+       "footer",
+       "reset",
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact",
+       "show",
+       "link",
+       "print",
+       "notes",
+       "hide"
+      ],
+      "files": [
+       {
+        "name": "ice-cave.txt",
+        "text": "Frost Hollow Ice Cave\n\tA cold walk under the hill\nInside the cave\n\tBlue ice, older than your town\n\tA frozen waterfall\nWhen people come\n\tWinter is our busy time\n\tBook early for December\nStaying safe\n\tWear a helmet\n\tWalk slowly\n\t\tThe floor is wet\nRepairs this week\n\tLamp 7 is broken\n\tThe ladder is new\nPlan your visit\n\tOpen from 10 to 4\n\tRead the safety rules first"
+       }
+      ],
+      "sheets": [
+       {
+        "name": "ice-visitors.csv",
+        "rows": [
+         [
+          "Season",
+          "Adults",
+          "Children"
+         ],
+         [
+          "Winter",
+          "6100",
+          "4400"
+         ],
+         [
+          "Spring",
+          "3900",
+          "1200"
+         ],
+         [
+          "Summer",
+          "2500",
+          "800"
+         ],
+         [
+          "Autumn",
+          "4300",
+          "1600"
+         ]
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do the steps in order. After the import, delete the blank slide at the front. For the chart, click A and C in the data file. Print at the end, then save.",
+     "checks": [
+      {
+       "type": "slides",
+       "label": "There are 6 slides",
+       "fail": "There should be 6 slides. There are {got}.",
+       "is": 6
+      },
+      {
+       "type": "no_empty",
+       "label": "No slide is blank",
+       "fail": "Delete the slides that are blank. Blank slides: {got}."
+      },
+      {
+       "type": "source",
+       "label": "Every word is the same as in ice-cave.txt",
+       "fail": "The words should be the same as in ice-cave.txt. {got}.",
+       "want": [
+        [
+         "Frost Hollow Ice Cave",
+         [
+          "A cold walk under the hill"
+         ]
+        ],
+        [
+         "Inside the cave",
+         [
+          "Blue ice, older than your town",
+          "A frozen waterfall"
+         ]
+        ],
+        [
+         "When people come",
+         [
+          "Winter is our busy time",
+          "Book early for December"
+         ]
+        ],
+        [
+         "Staying safe",
+         [
+          "Wear a helmet",
+          "Walk slowly",
+          "The floor is wet"
+         ]
+        ],
+        [
+         "Repairs this week",
+         [
+          "Lamp 7 is broken",
+          "The ladder is new"
+         ]
+        ],
+        [
+         "Plan your visit",
+         [
+          "Open from 10 to 4",
+          "Read the safety rules first"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "layout",
+       "label": "Slide 1 has the layout Title Slide",
+       "fail": "Slide 1 should have the layout Title Slide. It has {got}.",
+       "slide": 1,
+       "is": "title"
+      },
+      {
+       "type": "layout",
+       "label": "Slide 3 has the layout Two Content",
+       "fail": "Slide 3 should have the layout Two Content. It has {got}.",
+       "slide": 3,
+       "is": "two"
+      },
+      {
+       "type": "levels",
+       "label": "On slide 4, only the line about the floor is a sub-bullet",
+       "fail": "The bullet levels on slide 4 are not right yet. {got}.",
+       "slide": 4,
+       "box": "body",
+       "is": [
+        1,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "footer",
+       "label": "Every slide has the details in the footer",
+       "fail": "{got}. Click Header & Footer, tick Footer, type Sam Lee ZZ999 9999. Leave Don’t show on title slide empty, and click Apply to All.",
+       "title": true,
+       "has": "Sam Lee ZZ999 9999"
+      },
+      {
+       "type": "number",
+       "label": "Every slide has an automatic slide number",
+       "fail": "{got}. Click Slide Number, tick Slide number, leave Don’t show on title slide empty, and click Apply to All.",
+       "title": true
+      },
+      {
+       "type": "master",
+       "label": "The line on the master is as in the task",
+       "fail": "{got}.",
+       "want": "line=c.darkblue,wt.300,w.2921,x.233,y.1740"
+      },
+      {
+       "type": "room",
+       "label": "Nothing on the master covers any words",
+       "fail": "{got}."
+      },
+      {
+       "type": "hidden",
+       "label": "Only Repairs this week is hidden",
+       "fail": "{got}.",
+       "slides": [
+        5
+       ]
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: a pie chart of the children only",
+       "fail": "{got}.",
+       "slide": 3,
+       "kind": "pie",
+       "cells": [
+        [
+         "Season",
+         "Children"
+        ],
+        [
+         "Winter",
+         "4400"
+        ],
+        [
+         "Spring",
+         "1200"
+        ],
+        [
+         "Summer",
+         "800"
+        ],
+        [
+         "Autumn",
+         "1600"
+        ]
+       ]
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the chart title is exact",
+       "fail": "{got}.",
+       "slide": 3,
+       "title": "Children in the cave"
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the labels show only the season and the percentage",
+       "fail": "{got}.",
+       "slide": 3,
+       "labels": "np"
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the labels are outside, and there is no legend",
+       "fail": "{got}.",
+       "slide": 3,
+       "place": "out",
+       "legend": false
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: only the largest sector is pulled out",
+       "fail": "{got}.",
+       "slide": 3,
+       "pull": "Winter"
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the chart is on the right",
+       "fail": "{got}.",
+       "slide": 3,
+       "side": "right"
+      },
+      {
+       "type": "tidy",
+       "label": "Slide 3: nothing overlaps",
+       "fail": "{got}.",
+       "slide": 3
+      },
+      {
+       "type": "saynotes",
+       "label": "Slide 2 has the exact notes",
+       "fail": "{got}.",
+       "slide": 2,
+       "is": "Ask the group to feel the ice."
+      },
+      {
+       "type": "link",
+       "label": "Slide 6: only “safety rules” has the link",
+       "fail": "{got}.",
+       "slide": 6,
+       "words": "safety rules"
+      },
+      {
+       "type": "link",
+       "label": "Slide 6: it goes to Staying safe",
+       "fail": "{got}.",
+       "slide": 6,
+       "words": "safety rules",
+       "to": "s4"
+      },
+      {
+       "type": "printout",
+       "label": "Slide 2 is printed as a notes page, in portrait",
+       "fail": "{got}.",
+       "is": "notes",
+       "portrait": true,
+       "slides": [
+        2
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "The handout has 2 slides to a page, in portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true
+      },
+      {
+       "type": "printout",
+       "label": "The hidden slide is not in the handout",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        4,
+        6
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as ice-cave in the Paper 2 folder",
+       "fail": "Save the presentation as ice-cave in the Paper 2 folder. Now the file {got}.",
+       "name": "ice-cave",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Frost Hollow Ice Cave",
+      "Subtitle: A cold walk under the hill",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Inside the cave",
+      "- Blue ice, older than your town",
+      "- A frozen waterfall",
+      "Slide 3",
+      "Layout: Two Content",
+      "Title: When people come",
+      "- Winter is our busy time",
+      "- Book early for December",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Staying safe",
+      "- Wear a helmet",
+      "- Walk slowly",
+      "-- The floor is wet",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Repairs this week",
+      "- Lamp 7 is broken",
+      "- The ladder is new",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Plan your visit",
+      "- Open from 10 to 4",
+      "- Read the safety rules first",
+      "[Slides from Outline: ice-cave.txt, after slide 1]",
+      "[Master, Line: Dark Blue, 3 pt, 29.21 cm wide, 2.33 cm from the left, 17.4 cm from the top]",
+      "[Footer: Sam Lee ZZ999 9999]",
+      "[Slide numbers: on]",
+      "[Hide slide 5]",
+      "[Insert Pie Chart on slide 3]",
+      "[Data file ice-visitors.csv: copy columns A and C]",
+      "[Fill in Chart 1, slide 3: Season | Children / Winter | 4400 / Spring | 1200 / Summer | 800 / Autumn | 1600]",
+      "[Change Chart 1, slide 3: Title Children in the cave, Data Labels Category Name + Percentage, Labels Outside End, Legend off, Pull out Winter by 15%]",
+      "[Notes of slide 2: Ask the group to feel the ice.]",
+      "[Link \"safety rules\", slide 6: slide 4]",
+      "[Print Notes Pages: slide 2, Portrait]",
+      "[Print 2 Slides: all slides, Portrait, no hidden slides]",
+      "[Save as ice-cave in Paper 2]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "after": "<p>Compare your slides with the first model answer. Give yourself the marks, step by step.</p>",
+     "html": "<p>Do the same paper in the real program, with a clock beside you.</p><ol><li>Download <strong>ice-cave.txt</strong> and <strong>ice-visitors.csv</strong>.</li><li>Open a new, blank presentation. Import the text file, and open the .csv file in Excel to copy the data.</li><li>Open a Word document for your evidence. Put your name in it first.</li><li>Take a screenshot of the print settings. You do not need paper.</li><li>Do all the steps in 35 minutes.</li></ol>"
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-2-cable-car",
+   "title": "Practice Paper 2: Kite Hill Cable Car",
+   "summary": "Another full task with 18 marks: an .rtf file, sub-bullets, a bar chart with a scale and an action button.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper has <strong>18 marks</strong> too, with other skills. Which steps of paper 1 were wrong? Read their notes first.</p><ol><li>Look at the time and write it down.</li><li>Read all the steps. They are above the slides.</li><li>Click <strong>Full screen</strong> to have more room.</li><li>Click <strong>Submit</strong> only at the end. It tells you which steps are right.</li></ol><p>Try to be faster than in paper 1.</p>",
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: try it alone first",
+      "note": "Do the paper without the hint and without the notes. After Submit, open the notes for each step that was wrong."
+     },
+     "remember": [
+      "Check exact words, the right slide and the right side.",
+      "Small mistakes cost marks."
+     ]
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Practice paper 2: Kite Hill Cable Car",
+     "html": "<p>You help at a cable car. Make a presentation for its visitors. There are <strong>18 marks</strong>. Try to finish in <strong>35 minutes</strong>.</p><ol><li>Import <strong>cable-car.rtf</strong> into this new presentation. There must be <strong>6 slides</strong>, and none of them blank. [1]</li><li>On the master slide, make the headings <strong>dark blue</strong> on every slide. [1]</li><li>Every slide, the title slide too, has an automatic slide number. [1]</li><li>Slide 1 has the layout <strong>Title Slide</strong> [1]. Slide 3 has <strong>Two Content</strong> [1].</li><li>Slide 5: make <strong>The trip down is free</strong> and <strong>Under five is free</strong> sub-bullets. [1]</li><li>Slide 3: use <strong>cable-rides.csv</strong> to create a <strong>vertical bar chart</strong> that compares the passengers who go <strong>up</strong> and <strong>down</strong> on each day. Use no other data. [1]</li><li>Chart title: <strong>Passengers at the weekend</strong> [1]</li><li>Category axis title: <strong>Day</strong>. Value axis title: <strong>Number of Passengers</strong>. [1]</li><li>Show the values above the columns, and a legend. [1]</li><li>Value axis: from <strong>0</strong> to <strong>350</strong> [1], in steps of <strong>50</strong> [1].</li><li>Put the chart to the <strong>right</strong> of the bullets. It covers no words. [1]</li><li>Slide 6: add a <strong>star</strong>, <strong>3 cm</strong> high and <strong>3 cm</strong> wide [1], in the <strong>bottom right corner</strong>, above the slide number. It covers nothing. [1]</li><li>Make the star an <strong>action button</strong> [1] that goes to the slide <strong>Ticket prices</strong> [1].</li><li>Print <strong>handouts, 2 slides</strong> to a page, portrait. [1]</li><li>Save as <strong>cable-car</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: the last five minutes",
+      "note": "Do not start anything new. Go through the task from step 1 and look at the slide for each step. Then save again."
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "",
+        "subtitle": ""
+       }
+      ],
+      "tools": [
+       "new",
+       "layout",
+       "delete",
+       "list",
+       "master",
+       "mobjects",
+       "footer",
+       "reset",
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact",
+       "show",
+       "link",
+       "print",
+       "notes",
+       "action",
+       "shape"
+      ],
+      "files": [
+       {
+        "name": "cable-car.rtf",
+        "paras": [
+         [
+          "Heading 1",
+          "Kite Hill Cable Car"
+         ],
+         [
+          "Heading 2",
+          "Up to the top in six minutes"
+         ],
+         [
+          "Heading 1",
+          "Before you ride"
+         ],
+         [
+          "Heading 2",
+          "Hold the rail"
+         ],
+         [
+          "Heading 2",
+          "Keep your bag on your knees"
+         ],
+         [
+          "Heading 1",
+          "Busy days"
+         ],
+         [
+          "Heading 2",
+          "Friday is quiet"
+         ],
+         [
+          "Heading 2",
+          "Come early on Saturday"
+         ],
+         [
+          "Heading 1",
+          "At the top"
+         ],
+         [
+          "Heading 2",
+          "A cafe with a view"
+         ],
+         [
+          "Heading 2",
+          "Three walks for everyone"
+         ],
+         [
+          "Heading 1",
+          "Ticket prices"
+         ],
+         [
+          "Heading 2",
+          "Adults pay 9.00"
+         ],
+         [
+          "Heading 2",
+          "The trip down is free"
+         ],
+         [
+          "Heading 2",
+          "Children pay 4.50"
+         ],
+         [
+          "Heading 2",
+          "Under five is free"
+         ],
+         [
+          "Heading 1",
+          "See you on the hill"
+         ],
+         [
+          "Heading 2",
+          "The first car leaves at 9"
+         ],
+         [
+          "Heading 2",
+          "The last car leaves at 18"
+         ]
+        ]
+       }
+      ],
+      "sheets": [
+       {
+        "name": "cable-rides.csv",
+        "rows": [
+         [
+          "Day",
+          "Up",
+          "Bicycles",
+          "Down"
+         ],
+         [
+          "Friday",
+          "140",
+          "12",
+          "125"
+         ],
+         [
+          "Saturday",
+          "310",
+          "48",
+          "290"
+         ],
+         [
+          "Sunday",
+          "265",
+          "39",
+          "240"
+         ]
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do the steps in order. After the import, delete the blank slide at the front. For the chart, click A, B and D in the data file. For the star, 29 cm and 14 cm is a good place.",
+     "checks": [
+      {
+       "type": "slides",
+       "label": "There are 6 slides",
+       "fail": "There should be 6 slides. There are {got}.",
+       "is": 6
+      },
+      {
+       "type": "no_empty",
+       "label": "No slide is blank",
+       "fail": "Delete the slides that are blank. Blank slides: {got}."
+      },
+      {
+       "type": "source",
+       "label": "Every word is the same as in cable-car.rtf",
+       "fail": "The words should be the same as in cable-car.rtf. {got}.",
+       "want": [
+        [
+         "Kite Hill Cable Car",
+         [
+          "Up to the top in six minutes"
+         ]
+        ],
+        [
+         "Before you ride",
+         [
+          "Hold the rail",
+          "Keep your bag on your knees"
+         ]
+        ],
+        [
+         "Busy days",
+         [
+          "Friday is quiet",
+          "Come early on Saturday"
+         ]
+        ],
+        [
+         "At the top",
+         [
+          "A cafe with a view",
+          "Three walks for everyone"
+         ]
+        ],
+        [
+         "Ticket prices",
+         [
+          "Adults pay 9.00",
+          "The trip down is free",
+          "Children pay 4.50",
+          "Under five is free"
+         ]
+        ],
+        [
+         "See you on the hill",
+         [
+          "The first car leaves at 9",
+          "The last car leaves at 18"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "master",
+       "label": "The headings are dark blue on the master",
+       "fail": "{got}.",
+       "want": "t=c.darkblue"
+      },
+      {
+       "type": "follows",
+       "label": "Every slide follows the master",
+       "fail": "{got}. Click that slide, then click Reset."
+      },
+      {
+       "type": "number",
+       "label": "Every slide has an automatic slide number",
+       "fail": "{got}. Click Slide Number, tick Slide number, leave Don’t show on title slide empty, and click Apply to All.",
+       "title": true
+      },
+      {
+       "type": "layout",
+       "label": "Slide 1 has the layout Title Slide",
+       "fail": "Slide 1 should have the layout Title Slide. It has {got}.",
+       "slide": 1,
+       "is": "title"
+      },
+      {
+       "type": "layout",
+       "label": "Slide 3 has the layout Two Content",
+       "fail": "Slide 3 should have the layout Two Content. It has {got}.",
+       "slide": 3,
+       "is": "two"
+      },
+      {
+       "type": "levels",
+       "label": "Slide 5: the two lines are sub-bullets",
+       "fail": "The bullet levels on slide 5 are not right yet. {got}.",
+       "slide": 5,
+       "box": "body",
+       "is": [
+        1,
+        2,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: a vertical bar chart of up and down only",
+       "fail": "{got}.",
+       "slide": 3,
+       "kind": "column",
+       "cells": [
+        [
+         "Day",
+         "Up",
+         "Down"
+        ],
+        [
+         "Friday",
+         "140",
+         "125"
+        ],
+        [
+         "Saturday",
+         "310",
+         "290"
+        ],
+        [
+         "Sunday",
+         "265",
+         "240"
+        ]
+       ]
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the chart title is exact",
+       "fail": "{got}.",
+       "slide": 3,
+       "title": "Passengers at the weekend"
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: both axis titles are exact, and on the right axes",
+       "fail": "{got}.",
+       "slide": 3,
+       "cat": "Day",
+       "val": "Number of Passengers"
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the values are above the columns, with a legend",
+       "fail": "{got}.",
+       "slide": 3,
+       "labels": "v",
+       "place": "out",
+       "legend": true
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the value axis goes from 0 to 350",
+       "fail": "{got}.",
+       "slide": 3,
+       "min": 0,
+       "max": 350
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the steps are 50",
+       "fail": "{got}.",
+       "slide": 3,
+       "unit": 50
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: the chart is on the right, and every day shows in full",
+       "fail": "{got}.",
+       "slide": 3,
+       "side": "right",
+       "full": true
+      },
+      {
+       "type": "tidy",
+       "label": "Slide 3: nothing overlaps",
+       "fail": "{got}.",
+       "slide": 3
+      },
+      {
+       "type": "exact",
+       "label": "Slide 6: the star is 3 cm high and 3 cm wide",
+       "fail": "It {got}.",
+       "slide": 6,
+       "of": {
+        "kind": "star"
+       },
+       "h": 3,
+       "w": 3
+      },
+      {
+       "type": "media",
+       "label": "Slide 6: the star is in the bottom right corner",
+       "fail": "The star {got}.",
+       "slide": 6,
+       "of": {
+        "kind": "star"
+       },
+       "corner": "br"
+      },
+      {
+       "type": "tidy",
+       "label": "Slide 6: nothing overlaps",
+       "fail": "{got}.",
+       "slide": 6
+      },
+      {
+       "type": "link",
+       "label": "Slide 6: the star is an action button",
+       "fail": "{got}.",
+       "slide": 6,
+       "of": {
+        "kind": "star"
+       }
+      },
+      {
+       "type": "link",
+       "label": "Slide 6: it goes to Ticket prices",
+       "fail": "{got}.",
+       "slide": 6,
+       "of": {
+        "kind": "star"
+       },
+       "to": "s5"
+      },
+      {
+       "type": "printout",
+       "label": "The handout has 2 slides to a page, in portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cable-car in the Paper 2 folder",
+       "fail": "Save the presentation as cable-car in the Paper 2 folder. Now the file {got}.",
+       "name": "cable-car",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Kite Hill Cable Car",
+      "Subtitle: Up to the top in six minutes",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Before you ride",
+      "- Hold the rail",
+      "- Keep your bag on your knees",
+      "Slide 3",
+      "Layout: Two Content",
+      "Title: Busy days",
+      "- Friday is quiet",
+      "- Come early on Saturday",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: At the top",
+      "- A cafe with a view",
+      "- Three walks for everyone",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Ticket prices",
+      "- Adults pay 9.00",
+      "-- The trip down is free",
+      "- Children pay 4.50",
+      "-- Under five is free",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: See you on the hill",
+      "- The first car leaves at 9",
+      "- The last car leaves at 18",
+      "[Slides from Outline: cable-car.rtf, after slide 1]",
+      "[Master, Title: Dark Blue]",
+      "[Slide numbers: on]",
+      "[Insert Clustered Column Chart on slide 3]",
+      "[Data file cable-rides.csv: copy columns A, B and D]",
+      "[Fill in Chart 1, slide 3: Day | Up | Down / Friday | 140 | 125 / Saturday | 310 | 290 / Sunday | 265 | 240]",
+      "[Change Chart 1, slide 3: Title Passengers at the weekend, Category axis title Day, Value axis title Number of Passengers, Data Labels Value, Labels Outside End, Legend Bottom, Scale 0 to 350 in steps of 50]",
+      "[Insert Star on slide 6]",
+      "[Shape Star 1, slide 6: 3 cm high, 3 cm wide, 29 cm from the left, 14 cm from the top]",
+      "[Action Star 1, slide 6: slide 5]",
+      "[Print 2 Slides: all slides, Portrait]",
+      "[Save as cable-car in Paper 2]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "after": "<p>Do the new slides have another colour or font? Select them all and click <strong>Reset</strong>. Then compare your slides with the second model answer.</p>",
+     "html": "<p>Do the same paper in the real program, with a clock beside you.</p><ol><li>Download <strong>cable-car.rtf</strong> and <strong>cable-rides.csv</strong>.</li><li>Open a new, blank presentation. Import the text file, and open the .csv file in Excel to copy the data.</li><li>Open a Word document for your evidence. Put your name in it first.</li><li>Take a screenshot of the print settings. You do not need paper.</li><li>Do all the steps in 35 minutes.</li></ol>"
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "certificate": true,
+   "certificate_text": "and finished two exam-style papers with a master slide, charts, links, notes and handouts.",
+   "summary": "Answer 20 questions about the whole course, and print your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look how far you have come",
+     "html": "<p>You can do a whole presentation task now, from the text file to the last check:</p><ul><li>import slides and repair them</li><li>set the look once, on the slide master</li><li>place shapes, callouts and tables exactly</li><li>make charts with the right data, titles and scale</li><li>add video, sound and movement</li><li>link words, pictures and buttons</li><li>set up a show, and print notes and handouts</li></ul><p>Now answer <strong>20 questions</strong> about the whole course.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Question 1 of 20",
+     "ask": "How do you turn a text file into slides?",
+     "options": [
+      "New Slide > Slides from Outline",
+      "Insert > Table",
+      "File > Print",
+      "Design > Themes"
+     ],
+     "answer": 0,
+     "explain": "Slides from Outline makes a slide from each title in the file.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 2 of 20",
+     "ask": "In a .txt file, a line starts with one tab. What does it become?",
+     "options": [
+      "A bullet",
+      "The title of a new slide",
+      "A sub-bullet",
+      "A note"
+     ],
+     "answer": 0,
+     "explain": "No tab is a title, one tab is a bullet and two tabs are a sub-bullet.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 3 of 20",
+     "ask": "What do you do first after an import?",
+     "options": [
+      "Count the slides and look for blank ones",
+      "Print the slides",
+      "Add a transition",
+      "Change the fonts"
+     ],
+     "answer": 0,
+     "explain": "A blank slide or a missing one costs a mark, and it is easy to repair now.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 4 of 20",
+     "ask": "You want the same heading colour on every slide. Where do you set it?",
+     "options": [
+      "On the slide master",
+      "On slide 1",
+      "In the slide show",
+      "In the notes"
+     ],
+     "answer": 0,
+     "explain": "One change on the master reaches every slide.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 5 of 20",
+     "ask": "One slide has a red heading and does not follow the master. What do you click?",
+     "options": [
+      "Reset",
+      "Delete",
+      "Hide Slide",
+      "Duplicate"
+     ],
+     "answer": 0,
+     "explain": "Reset takes away the look that somebody gave to this slide only.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 6 of 20",
+     "ask": "The task wants an automatic slide number. What do you use?",
+     "options": [
+      "Insert > Slide Number",
+      "A text box with a number",
+      "The notes",
+      "A number in the title"
+     ],
+     "answer": 0,
+     "explain": "A typed number is wrong as soon as a slide moves.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 7 of 20",
+     "ask": "A picture must be 9 cm high and keep its shape. What must be on?",
+     "options": [
+      "Lock aspect ratio",
+      "On Mouse Click",
+      "Header Row",
+      "Loop continuously"
+     ],
+     "answer": 0,
+     "explain": "Then the width follows the height, and the picture is not stretched.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 8 of 20",
+     "ask": "Which chart compares sales on five days with columns side by side?",
+     "options": [
+      "Clustered Column",
+      "Pie",
+      "Stacked Bar",
+      "A table"
+     ],
+     "answer": 0,
+     "explain": "The exam calls it a vertical bar chart.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 9 of 20",
+     "ask": "The data file has five columns, but the task asks for two. What do you copy?",
+     "options": [
+      "Only the two columns that you need",
+      "All the columns",
+      "Only the first row",
+      "Nothing. You type a new title"
+     ],
+     "answer": 0,
+     "explain": "Extra data in a chart loses the mark for the right data.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 10 of 20",
+     "ask": "What does Major mean in Format Axis?",
+     "options": [
+      "The step between the numbers",
+      "The biggest number",
+      "The title of the axis",
+      "The first number"
+     ],
+     "answer": 0,
+     "explain": "With Major 50, the axis shows 0, 50, 100 and so on.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 11 of 20",
+     "ask": "The task says: extract the largest sector. What do you do?",
+     "options": [
+      "Pull this sector out of the pie",
+      "Delete this sector",
+      "Give it another colour",
+      "Print this sector"
+     ],
+     "answer": 0,
+     "explain": "Extract means that one sector stands a little outside the pie.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 12 of 20",
+     "ask": "The video must start by itself. Which Start setting is right?",
+     "options": [
+      "Automatically",
+      "When Clicked On",
+      "In Click Sequence",
+      "On Mouse Click"
+     ],
+     "answer": 0,
+     "explain": "Then the video plays as soon as its slide comes.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 13 of 20",
+     "ask": "A slide is not for the audience, but you must keep it. What do you do?",
+     "options": [
+      "Hide it",
+      "Delete it",
+      "Make it black",
+      "Move it to the end"
+     ],
+     "answer": 0,
+     "explain": "A hidden slide stays in the file and is left out in the show.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 14 of 20",
+     "ask": "You link the words “our menu” to menu.pdf. Which choice is right?",
+     "options": [
+      "Existing File or Web Page",
+      "Place in This Document",
+      "E-mail Address",
+      "ScreenTip"
+     ],
+     "answer": 0,
+     "explain": "The file is outside the presentation.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 15 of 20",
+     "ask": "How do you make a sun shape into an action button?",
+     "options": [
+      "Select it, then Insert > Action",
+      "Type Button in it",
+      "Animate it",
+      "Print it"
+     ],
+     "answer": 0,
+     "explain": "Action Settings then asks where the button goes.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 16 of 20",
+     "ask": "Where do you test a link?",
+     "options": [
+      "In the slide show",
+      "In Slide Sorter view",
+      "In the print preview",
+      "On the slide master"
+     ],
+     "answer": 0,
+     "explain": "Click every link once in the show.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 17 of 20",
+     "ask": "Each slide must stay for 8 seconds. Where do you type 8?",
+     "options": [
+      "In After",
+      "In Duration",
+      "In Delay",
+      "In Slides"
+     ],
+     "answer": 0,
+     "explain": "Duration is only the speed of the transition.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 18 of 20",
+     "ask": "A show runs in a shop window all day. What does it need, beside the timings?",
+     "options": [
+      "The loop",
+      "A speaker",
+      "Handouts",
+      "A password"
+     ],
+     "answer": 0,
+     "explain": "Loop continuously until 'Esc' starts the show again after the last slide.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 19 of 20",
+     "ask": "You print a handout with 2 slides to a page. There are 8 slides, and 2 are hidden and left out. How many pages?",
+     "options": [
+      "3",
+      "4",
+      "8",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "Six slides are left, and two fit on each page.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 20 of 20",
+     "ask": "What makes a screenshot good evidence?",
+     "options": [
+      "It shows the setting and is big enough to read",
+      "It is very small",
+      "It shows the first slide",
+      "It has a nice border"
+     ],
+     "answer": 0,
+     "explain": "The examiner sees only the picture, so the setting must be in it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You can now make a presentation that matches a task exactly. Choose what to learn next:</p><ul><li><a href=\"../igcse-ict/presentations.html\"><strong>Unit 19, Presentations</strong></a>: the exam unit that goes with this course.</li><li><a href=\"../word-igcse/index.html\"><strong>Word Intermediate (for IGCSE ICT)</strong></a>: styles, columns, tables and pictures in documents.</li><li><a href=\"../excel-igcse/index.html\"><strong>Excel Intermediate (for IGCSE ICT)</strong></a>: formulas, functions and models.</li><li><a href=\"../access-igcse/index.html\"><strong>Access Intermediate (for IGCSE ICT)</strong></a>: tables, queries and reports.</li></ul><p>Click <strong>Finish lesson</strong> to get your certificate.</p>"
+    }
+   ]
+  }
+ ]
+}

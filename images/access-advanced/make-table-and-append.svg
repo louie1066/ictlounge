@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490" font-family="Arial, Helvetica, sans-serif">
+  <title>Make table: the result of the query becomes a new table. Append: the result is added at the end of a table that is there</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="490" fill="#ffffff"/>
+  <text x="160" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Make table</text>
+  <text x="480" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Append</text>
+  <rect x="40" y="60" width="240" height="90" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="160" y="100" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">result of</text>
+  <text x="160" y="130" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">the query</text>
+  <path d="M160 156V206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="60" width="240" height="90" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="480" y="100" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">result of</text>
+  <text x="480" y="130" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">the query</text>
+  <path d="M480 156V206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="216" width="200" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="69" y="247.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">New table</text>
+  <rect x="60" y="262" width="200" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="69" y="293.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <rect x="60" y="308" width="200" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="69" y="339.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <rect x="380" y="216" width="200" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="247.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Old table</text>
+  <rect x="380" y="262" width="200" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="293.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">was here</text>
+  <rect x="380" y="308" width="200" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="339.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">was here</text>
+  <rect x="380" y="354" width="200" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="385.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <rect x="380" y="400" width="200" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="431.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <text x="160" y="400" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">a table is made</text>
+  <text x="480" y="474" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">records are added</text>
+</svg>

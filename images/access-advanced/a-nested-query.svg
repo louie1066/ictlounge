@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The table Bookings goes into the query People per session. This query goes into the query Busy sessions</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="70" y="24" width="500" height="100" rx="12" fill="#f1f3f5" stroke="#7b8794" stroke-width="3"/>
+  <text x="320" y="66" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bookings (table)</text>
+  <text x="320" y="102" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">16 records</text>
+  <path d="M320 128V168" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="70" y="176" width="500" height="100" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="320" y="218" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">People per session (query 1)</text>
+  <text x="320" y="254" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">adds the people of each session</text>
+  <path d="M320 280V320" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="70" y="328" width="500" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="370" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Busy sessions (query 2)</text>
+  <text x="320" y="406" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">keeps only sums of 3 or more</text>
+</svg>

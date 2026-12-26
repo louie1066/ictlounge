@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The circuit for X = NOT (A AND B). A and B go into an AND gate. The wire that leaves the AND gate is called P. P goes into a NOT gate, and the NOT gate gives X.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The circuit for X = NOT (A AND B). A and B go into an AND gate. The wire that leaves the AND gate is called P. P goes into a NOT gate, and the NOT gate gives X.</title><defs><filter id="fjointwogates-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fjointwogates-box6d28d9" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#905ce2"/><stop offset="40%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#5c22b6"/></linearGradient><linearGradient id="fjointwogates-badge6d28d9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#844adf"/><stop offset="60%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#6224c3"/></linearGradient><linearGradient id="fjointwogates-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fjointwogates-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs><defs><marker id="h6d28d9-18_4-4" viewBox="0 0 10 10" refX="7.83" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fjointwogates-box6d28d9)" stroke="#6d28d9" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The output of AND is the input of NOT</text>
-  <text x="62" y="176.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <text x="62" y="240.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <path d="M86.7 164.0H107.2V169.0H128.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
-  <path d="M86.7 228.0H107.2V223.0H128.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <text x="62" y="182.0" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="62" y="236.0" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M86.7 169.0H128.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M86.7 223.0H128.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M127.2 169.0H165.0" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M127.2 223.0H165.0" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M294.6 196.0H337.8" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(132.6 128.5) scale(2.7)" fill="#ffffff" stroke="#1e293b" stroke-width="1.48" stroke-linejoin="round"/>
-  <text x="224.4" y="205.18" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="227.1" y="208.2" font-size="33.8" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M337.3 196.0H373.4" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M372.4 196.0H415.6" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M539.8 196.0H583.0" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(377.8 128.5) scale(2.7)" fill="#ffffff" stroke="#1e293b" stroke-width="1.48" stroke-linejoin="round"/>
   <circle cx="529.0" cy="196.0" r="10.8" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
-  <text x="450.70000000000005" y="205.18" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="450.7" y="205.5" font-size="26.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <text x="606.4" y="208.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <circle cx="358" cy="196" r="7" fill="#6d28d9"/>
+  <circle cx="358" cy="196" r="7" fill="url(#fjointwogates-badge6d28d9)"/>
   <text x="357.8" y="122.0" font-size="40" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
-  <path d="M358 132V180" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="20" y="300" width="290" height="70" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M358 132V180" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#h6d28d9-18_4-4)"/>
+  <rect x="20" y="300" width="290" height="70" rx="12" fill="url(#fjointwogates-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fjointwogates-s)"/>
   <text x="165" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">P = A AND B</text>
-  <rect x="330" y="300" width="290" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="330" y="300" width="290" height="70" rx="12" fill="url(#fjointwogates-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fjointwogates-s)"/>
   <text x="475" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = NOT P</text>
   <text x="165" y="404" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">First gate</text>
   <text x="475" y="404" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Second gate</text>
   <text x="320" y="454" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = NOT (A AND B)</text>
-</svg>
+<!-- finished --></svg>

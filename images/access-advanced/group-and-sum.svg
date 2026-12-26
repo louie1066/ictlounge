@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Six bookings are put in groups by category. Wood has 1, 2 and 3 people, which gives 6. Metal has 1 and 1, which gives 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="170" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bookings</text>
+  <text x="486" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Summary</text>
+  <rect x="40" y="58" width="150" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="89.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Category</text>
+  <rect x="190" y="58" width="110" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="291" y="89.28" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">People</text>
+  <rect x="40" y="104" width="150" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="135.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Wood</text>
+  <rect x="190" y="104" width="110" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="291" y="135.28" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="40" y="150" width="150" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="181.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Metal</text>
+  <rect x="190" y="150" width="110" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="291" y="181.28" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="40" y="196" width="150" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="227.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Wood</text>
+  <rect x="190" y="196" width="110" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="291" y="227.28" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="40" y="242" width="150" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="273.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Metal</text>
+  <rect x="190" y="242" width="110" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="291" y="273.28" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="40" y="288" width="150" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="319.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Wood</text>
+  <rect x="190" y="288" width="110" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="291" y="319.28" font-size="23" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <path d="M312 196H356" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="126" width="118" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="369" y="155.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Category</text>
+  <rect x="478" y="126" width="152" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="621" y="155.84" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">SumOfPeople</text>
+  <rect x="360" y="172" width="118" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="369" y="201.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Metal</text>
+  <rect x="478" y="172" width="152" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="621" y="201.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="360" y="218" width="118" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="369" y="247.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Wood</text>
+  <rect x="478" y="218" width="152" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="621" y="247.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">6</text>
+  <text x="320" y="388" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Group By: Category</text>
+  <text x="320" y="424" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sum: People</text>
+</svg>

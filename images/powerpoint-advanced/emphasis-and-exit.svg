@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left an emphasis: the ticket price grows to one and a half times its size. On the right an exit: the old price fades out</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Look here! Goodbye!</text>
+  <rect x="20" y="58" width="292" height="404" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="166" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Emphasis</text>
+  <rect x="36" y="108" width="260" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="106" y="206" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$9</text>
+  <path d="M140 194H174" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="232" y="214" font-size="60" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">$9</text>
+  <text x="166" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">It stays, but it moves</text>
+  <text x="166" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">or changes</text>
+  <rect x="328" y="58" width="292" height="404" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Exit</text>
+  <rect x="344" y="108" width="260" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="410" y="208" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$12</text>
+  <path d="M460 194H494" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <g opacity="0.25"><text x="544" y="208" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$12</text></g>
+  <text x="474" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">It goes away</text>
+  <text x="474" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">and makes space</text>
+</svg>
