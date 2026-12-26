@@ -1,4 +1,4 @@
-/* 3D Designer, part 3: the page (tools/3d-designer.html). Keeps the design, the selection and the undo list, and fills in the
+/* 3D CAD Designer, part 3: the page (tools/3d-designer.html). Keeps the design, the selection and the undo list, and fills in the
    settings panel. The shapes come from js/cad-shapes.js and the 3D view from js/cad-view.js. three.js, Manifold and the letter
    outlines are loaded from js/vendor only on this page. Save downloads the design as a JSON file; Open reads it back. */
 (function () {
@@ -12,9 +12,9 @@
   const PLATES = [100, 200, 300, 400];
   const find = function (s) { return root.querySelector(s); };
   const stage = find("[data-stage]"), frame = find("[data-frame]"), panel = find("[data-panel]"), status = find("[data-status]"), loading = find("[data-loading]");
-  const fileBox = find("[data-file]"), many = find("[data-many]"), snapBox = find("[data-snap]");
+  const fileBox = find("[data-file]"), snapBox = find("[data-snap]");
   let core = null, view = null, shapes = [], chosen = new Set(), title = "my-design", plate = 200;
-  let past = [], future = [], before = null, savedAt = "[]", clip = null, repeat = null, keepRatio = false;
+  let past = [], future = [], before = null, savedAt = "[]", clip = null, repeat = null, keepRatio = false, several = false;   // several: every press adds a shape to the selection or takes it out
   root.hidden = false;
 
   function say(text, bad) { status.textContent = text; status.classList.toggle("c3-bad", !!bad); }
@@ -57,13 +57,28 @@
     view.sync();
     const list = picked(), n = list.length;
     button("undo").disabled = !past.length; button("redo").disabled = !future.length;
-    ["hole", "copy", "drop", "delete"].forEach(function (k) { button(k).disabled = !n; });
-    button("group").disabled = n < 2;
-    button("ungroup").disabled = !list.some(function (o) { return o.type === "group"; });
+    // Only the buttons that work on this selection are shown.
+    ["hole", "copy", "drop", "delete"].forEach(function (k) { button(k).hidden = !n; });
+    button("group").hidden = n < 2;
+    button("ungroup").hidden = !list.some(function (o) { return o.type === "group"; });
+    find("[data-hint]").hidden = n > 0;
+    find("[data-hint]").textContent = shapes.length ? "Press a shape in the view to change it." : "Add a shape to begin.";
+    find("[data-count]").textContent = n + " selected";
     const holes = n > 0 && list.every(function (o) { return o.hole; });
-    button("hole").textContent = holes ? "Make solid" : "Make a hole";
+    button("hole").querySelector("span").textContent = holes ? "Make solid" : "Make hole";
     button("hole").setAttribute("aria-pressed", String(holes));
     fillPanel(list);
+  }
+
+  function setSeveral(on) {               // Select several: on until Done, Group or a new shape
+    if (several === on) { return; }
+    several = on;
+    ["all", "none"].forEach(function (k) { button(k).hidden = !on; });
+    find("[data-count]").hidden = !on;
+    button("several").querySelector("span").textContent = on ? "Done" : "Select several";
+    button("several").classList.toggle("c3-btn--main", on);
+    find("[data-pick]").classList.toggle("c3-pick--on", on);
+    view.draw();
   }
 
   // ---------- What the 3D view asks for ----------
@@ -71,14 +86,16 @@
     shapes: function () { return shapes; }, selection: function () { return chosen; }, step: function () { return Number(snapBox.value); }, say: say, begin: begin, end: end,
     live: function () { view.sync(); fillPanel(picked(), true); },
     pick: function (id, add) {
-      if (add || many.checked) { if (id) { if (chosen.has(id)) { chosen.delete(id); } else { chosen.add(id); } } }
+      if (add || several) { if (id) { if (chosen.has(id)) { chosen.delete(id); } else { chosen.add(id); } } }
       else { chosen = new Set(id ? [id] : []); }
       refresh();
       const list = picked();
       say(list.length > 1 ? list.length + " shapes selected. Press Group to join them." : list.length ? list[0].name + " selected." : "");
     },
+    several: function () { return several; },
+    held: function (id) { setSeveral(true); chosen.add(id); refresh(); say("Select several is on. Tap more shapes, or drag a box round them."); },   // a finger held on a shape
     drawn: function () { drawButtons(); },
-    pickMany: function (ids, add) { if (!add && !many.checked) { chosen = new Set(); } ids.forEach(function (id) { chosen.add(id); }); refresh(); say(ids.length ? chosen.size + " shapes selected." : "No shapes in that box."); }
+    pickMany: function (ids, add) { if (!add && !several) { chosen = new Set(); } ids.forEach(function (id) { chosen.add(id); }); refresh(); say(ids.length ? chosen.size + " shapes selected." : "No shapes in that box."); }
   };
 
   // ---------- Actions ----------
@@ -104,6 +121,7 @@
     o.pos[0] = place[0]; o.pos[1] = place[1];
     shapes.push(o);
     chosen = new Set([o.id]);
+    setSeveral(false);
     return o;
   }
   function copies(list, by) {
@@ -118,6 +136,8 @@
   const drawBar = find("[data-drawbar]"), editBar = find("[data-editbar]"), kindBox = find("[data-drawkind]"), wideBox = find("[data-drawwidth]");
   function startDraw() {
     if (view.pen()) { return; }
+    setSeveral(false);
+    find("[data-pick]").hidden = true;
     chosen = new Set();
     refresh();
     view.startPen(kindBox.value === "fill", Number(wideBox.value) || 3);
@@ -143,7 +163,7 @@
       if (!o) { say("That drawing is too small. Draw a bigger shape.", true); return; }
     }
     view.stopPen();
-    drawBar.hidden = true; editBar.hidden = false;
+    drawBar.hidden = true; editBar.hidden = find("[data-pick]").hidden = false;
     view.look("home"); find("[data-view]").value = "home";
     if (!o) { say(""); return; }
     const names = shapes.filter(function (s) { return s.name.indexOf(o.name) === 0; }).length;
@@ -181,7 +201,7 @@
       const size = out.box.max.map(function (v, i) { return round(v - out.box.min[i], 1); }), low = out.box.min[2], loose = shapes.filter(function (o) { return o.hole; }).length;
       let text = "Exported " + fileName() + ".stl: " + size.join(" × ") + " mm, " + (out.pieces === 1 ? "1 piece" : out.pieces + " separate pieces") + ".";
       if (loose) { text += " " + (loose === 1 ? "1 hole is" : loose + " holes are") + " not in a group, so nothing was cut. Group each hole with a solid shape."; }
-      if (Math.abs(low) > 0.01) { text += low > 0 ? " The design is above the base. Select it all and press Drop to base before you print." : " Part of the design is below the base."; }
+      if (Math.abs(low) > 0.01) { text += low > 0 ? " The design is above the base. Select it all and press Drop before you print." : " Part of the design is below the base."; }
       say(text, loose > 0);
     },
     undo: function () { step(past, future); }, redo: function () { step(future, past); },
@@ -193,7 +213,7 @@
       const g = core.group(list);
       if (!g) { say("The hole is bigger than the shape, so nothing would be left. Make the hole smaller first.", true); return; }
       change(function () { swap(list, [g]); });
-      many.checked = false;
+      setSeveral(false);
       refresh();
       say(list.some(function (o) { return o.hole; }) && !g.hole ? "Grouped. The holes have been cut out." : "Grouped into one shape.");
     },
@@ -214,6 +234,9 @@
     },
     drop: function () { change(function () { picked().forEach(function (o) { lift(o, -view.box(o).min[2]); }); }); },
     delete: function () { const n = chosen.size; change(function () { shapes = shapes.filter(function (o) { return !chosen.has(o.id); }); }); if (n) { say(n === 1 ? "Shape deleted. Press Undo to bring it back." : n + " shapes deleted. Press Undo to bring them back."); } },
+    several: function () { setSeveral(!several); say(several ? "Press each shape you want, or drag a box round them. Then press Done." : chosen.size > 1 ? chosen.size + " shapes selected. Drag one to move them all." : ""); },
+    all: function () { chosen = new Set(shapes.map(function (o) { return o.id; })); refresh(); say(chosen.size + " shapes selected."); },
+    none: function () { chosen = new Set(); refresh(); say(""); },
     in: function () { view.zoom(0.8); }, out: function () { view.zoom(1.25); }, fit: function () { view.fit(); }
   };
   function swap(list, items) {      // swap the selected shapes for new ones
@@ -242,6 +265,7 @@
   }
   function load(list, name, size) {
     shapes = list; title = name; plate = PLATES.indexOf(size) < 0 ? 200 : size;
+    setSeveral(false);
     chosen = new Set(); past = []; future = []; before = null; repeat = null; savedAt = JSON.stringify(shapes);
     view.setPlate(plate);
     refresh();
@@ -318,10 +342,7 @@
       return [core.group(list)];
     }
   };
-  find("[data-example]").addEventListener("change", function (e) {
-    const key = e.target.value, name = e.target.selectedOptions[0].textContent;
-    e.target.value = "";
-    if (!key) { return; }
+  function openExample(key, name) {
     confirmLoss("Open the " + name.toLowerCase() + " example?").then(function (yes) {
       if (!yes) { return; }
       return loadFonts([{ type: "text", params: { font: "rounded", bold: true } }]).then(function () {
@@ -331,7 +352,7 @@
         say("This is a finished group. Select it and press Ungroup to see how it was made.");
       });
     }).catch(function () { say("The example could not be loaded. Check your connection and try again.", true); });
-  });
+  }
 
   // ---------- Settings panel ----------
   let panelFor = "", live = [];           // live: functions that put the current values back in the boxes
@@ -362,6 +383,12 @@
     return make("label", { className: "c3-check" }, [c, " " + label]);
   }
   function section(name, kids, cls) { return make("section", { className: "c3-section" }, [make("h3", { textContent: name }), make("div", { className: cls || "c3-row" }, kids)]); }
+  const folds = { "Position and turn": stage.clientWidth >= 820 };   // which parts of the panel are open, kept while the page is open
+  function fold(name, kids) {
+    const d = make("details", { className: "c3-fold", open: !!folds[name] }, [make("summary", { textContent: name }), make("div", { className: "c3-fold-in" }, kids)]);
+    d.addEventListener("toggle", function () { folds[name] = d.open; });
+    return d;
+  }
   function press(label, work, title) { const b = make("button", { type: "button", className: "c3-btn", textContent: label, title: title || "" }); b.addEventListener("click", work); return b; }
 
   function fillPanel(list, onlyValues) {
@@ -373,8 +400,8 @@
     const parts = [];
     if (list.length === 1) { oneShape(list[0].id, parts); }
     if (list.length > 1) { parts.push(make("h3", { className: "c3-title", textContent: list.length + " shapes selected" }), colours(list)); }
-    if (list.length) { parts.push(aligner(list)); }
-    parts.push(designPart());
+    if (list.length > 1) { parts.push(aligner(list)); }
+    parts.push(shapeList(), designPart());
     panel.replaceChildren.apply(panel, parts);
     if (had) { const again = Array.from(panel.querySelectorAll("[data-keep]")).find(function (el) { return el.dataset.keep === had; }); if (again) { again.focus({ preventScroll: true }); } }
   }
@@ -407,16 +434,16 @@
         return numberBox(f[1] + (f[5] ? " (" + f[5] + ")" : ""), function () { return me().params[f[0]]; }, function (v) { const c = {}; c[f[0]] = f[4] === 1 ? Math.round(v) : v; core.setParams(me(), c); }, { min: f[2], max: f[3], step: f[4] === 1 ? 1 : "any" });
       })));
     }
-    parts.push(section("Position (mm)", [
+    parts.push(fold("Position and turn", [section("Position (mm)", [
       numberBox("Left / right", function () { return me().pos[0]; }, function (v) { me().pos[0] = v; }),
       numberBox("Front / back", function () { return me().pos[1]; }, function (v) { me().pos[1] = v; }),
-      numberBox("Above base", function () { return view.box(me()).min[2]; }, function (v) { lift(me(), v - view.box(me()).min[2]); })]));
-    parts.push(section("Turn (degrees)", ["X (red)", "Y (green)", "Z (blue)"].map(function (n, i) {
+      numberBox("Above base", function () { return view.box(me()).min[2]; }, function (v) { lift(me(), v - view.box(me()).min[2]); })]),
+    section("Turn (degrees)", ["X (red)", "Y (green)", "Z (blue)"].map(function (n, i) {
       return numberBox(n, function () { return me().rot[i]; }, function (v) { me().rot[i] = v; }, { min: -360, max: 360 });
-    })));
-    parts.push(section("Flip", ["Left / right", "Front / back", "Up / down"].map(function (n, i) {
+    }))]));
+    parts.push(fold("Flip and centre", [section("Flip", ["Left / right", "Front / back", "Up / down"].map(function (n, i) {
       return press(n, function () { change(function () { me().flip[i] *= -1; }); });
-    }), "c3-buttons"));
+    }), "c3-buttons"), aligner([start])]));
   }
 
   function textPart(me) {
@@ -507,6 +534,9 @@
     const kids = [make("label", { className: "c3-field c3-wide" }, [make("span", { textContent: "File name" }), name]),
       pick("Base plate", PLATES.map(function (s) { return [String(s), s + " × " + s + " mm"]; }), String(plate), function (v) { plate = Number(v); view.setPlate(plate); })];
     kids[1].classList.add("c3-wide");
+    return fold("File name and base plate", [make("div", { className: "c3-row" }, kids)]);
+  }
+  function shapeList() {                  // every shape in the design, to select one that is hard to reach in the view
     const list = make("div", { className: "c3-list c3-wide" });
     shapes.forEach(function (o) {
       const b = make("button", { type: "button", className: "c3-item", textContent: o.name + (o.hole ? " (hole)" : "") });
@@ -515,13 +545,23 @@
       b.addEventListener("click", function (e) { app.pick(o.id, e.shiftKey || e.ctrlKey || e.metaKey); });
       list.append(b);
     });
-    kids.push(shapes.length ? list : make("p", { className: "c3-note c3-wide", textContent: "No shapes yet. Press a shape to begin." }));
-    return section("Design", kids);
+    return section("Shapes in your design", [shapes.length ? list : make("p", { className: "c3-note", textContent: "No shapes yet." })], "c3-plain");
   }
 
   // ---------- Buttons, keys and full screen ----------
+  const menu = find("[data-menu]");
+  document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) { menu.open = false; } });
+  menu.addEventListener("focusout", function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget)) { menu.open = false; } });
+  menu.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); e.preventDefault(); e.stopPropagation(); } });
   root.addEventListener("click", function (e) {
-    const b = e.target.closest("[data-do]");
+    const b = e.target.closest("[data-do]"), sample = e.target.closest("[data-example]"), tab = e.target.closest("[data-tab]");
+    if (b || sample) { menu.open = false; }
+    if (sample && view) { endDraw(true); openExample(sample.dataset.example, sample.textContent); }
+    if (tab) {                            // narrow screens show one kind of shape at a time
+      root.querySelectorAll("[data-tab]").forEach(function (t) { t.setAttribute("aria-pressed", String(t === tab)); });
+      root.querySelectorAll("[data-set]").forEach(function (s) { s.classList.toggle("c3-set--on", s.dataset.set === tab.dataset.tab); });
+      find("[data-shapes]").scrollLeft = 0;
+    }
     if (b && view) {
       const name = b.dataset.do;
       if (view.pen() && name === "undo") { if (view.pen().strokes.length) { undraw(); } }
@@ -531,13 +571,15 @@
       }
     }
     // After a mouse or touch press the 3D view gets the focus, so the arrow keys and shortcuts work straight away.
-    if (e.detail && view && e.target.closest(".c3-btn, .c3-shape, .c3-item, .c3-colour") && !document.querySelector("dialog[open]")) { frame.focus({ preventScroll: true }); }
+    if (e.detail && view && e.target.closest("button.c3-btn, .c3-shape, .c3-item, .c3-colour") && !document.querySelector("dialog[open]")) { frame.focus({ preventScroll: true }); }
   });
   find("[data-view]").addEventListener("change", function (e) { view.look(e.target.value); });
   function setFull(on) {
     stage.classList.toggle("c3--full", on);
     document.documentElement.classList.toggle("c3-no-scroll", on);
-    button("full").textContent = on ? "Exit full screen" : "Full screen";
+    const label = on ? "Exit full screen" : "Full screen";
+    button("full").querySelector("span").textContent = button("full").title = label;
+    button("full").setAttribute("aria-label", label);
     button("full").setAttribute("aria-pressed", String(on));
     if (on && stage.requestFullscreen) { stage.requestFullscreen().catch(function () { /* the page cover is enough */ }); }
     if (!on && document.fullscreenElement) { document.exitFullscreen(); }
@@ -565,11 +607,11 @@
     else if (ctrl && k === "c" && inView && chosen.size) { clip = copyOf(picked()); say("Copied. Press Ctrl + V to paste."); }
     else if (ctrl && k === "v" && inView && clip) { if (room(core.countAll(clip))) { change(function () { clip = copyOf(copies(clip, [10, 10, 0])); }); } }
     else if (ctrl && k === "d") { actions.copy(); }
-    else if (ctrl && k === "g") { if (e.shiftKey) { if (!button("ungroup").disabled) { actions.ungroup(); } } else { actions.group(); } }
+    else if (ctrl && k === "g") { if (e.shiftKey) { if (!button("ungroup").hidden) { actions.ungroup(); } } else { actions.group(); } }
     else if (ctrl && k === "a" && inView) { chosen = new Set(shapes.map(function (o) { return o.id; })); refresh(); }
     else if (ctrl) { done = false; }
     else if ((k === "delete" || k === "backspace") && chosen.size) { actions.delete(); }
-    else if (k === "escape" && inView && !document.fullscreenElement) { if (chosen.size) { chosen = new Set(); refresh(); } else if (stage.classList.contains("c3--full")) { setFull(false); } }
+    else if (k === "escape" && inView && !document.fullscreenElement) { if (several) { setSeveral(false); } else if (chosen.size) { chosen = new Set(); refresh(); } else if (stage.classList.contains("c3--full")) { setFull(false); } }
     else if (inView && k === "h" && chosen.size) { actions.hole(); }
     else if (inView && k === "d" && chosen.size) { actions.drop(); }
     else if (inView && k === "f") { actions.fit(); }
@@ -579,9 +621,10 @@
 
   // ---------- Shape buttons: press to add, or drag into the view with a mouse ----------
   function shapeButtons() {
-    // The flat pictures come just before Text, which stays last with Free draw.
+    // Three groups: solid shapes, flat shapes (with the pictures), and Text beside Free draw.
+    const FLAT = ["polygon", "star", "heart"].concat(Object.keys(core.ART));
     const types = Object.keys(core.TYPES).filter(function (t) { return !core.TYPES[t].unlisted && t !== "text"; }).concat(Object.keys(core.ART), "text");
-    const pics = view.pictures(types), box = find("[data-shapes]"), pencil = find("[data-drawstart]");
+    const pics = view.pictures(types), pencil = find("[data-drawstart]");
     pencil.addEventListener("click", startDraw);
     types.forEach(function (type) {
       const b = make("button", { type: "button", className: "c3-shape" }, [make("img", { src: pics[type], alt: "", width: 56, height: 56, draggable: false }), make("span", { textContent: (core.TYPES[type] || core.ART[type]).label })]);
@@ -605,7 +648,8 @@
         change(function () { o = add(type); });
         if (o) { view.reveal(o); say(o.name + " added. Drag it to move it, or type its size in the boxes."); }
       });
-      box.insertBefore(b, pencil);
+      const kind = type === "text" ? "draw" : FLAT.indexOf(type) >= 0 ? "flat" : "solid";
+      find('[data-set="' + kind + '"]').insertBefore(b, kind === "draw" ? pencil : null);
     });
     pencil.hidden = false;
   }
@@ -617,6 +661,7 @@
     return loadFonts([{ type: "text", params: core.TYPES.text.params }]).then(function () {
       view = window.CadView(r[0], core, frame, app);
       loading.remove();
+      find("[data-pick]").hidden = find("[data-zoom]").hidden = false;
       shapeButtons();
       load([], title, plate);
       say("Press a shape to begin.");
