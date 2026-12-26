@@ -463,11 +463,98 @@ def section_4b():   # lessons 5 to 7
     write("chart-mark-check", "A finished slide with a column chart on the left and three bullets on the right. Under it are four checks. The chart is on the side that the task says. No words are covered. No word is cut in two. All labels are fully visible", p)
 
 
+def inset(drawing, x, y, w, h):   # a picture of scripts/make_powerpoint_igcse_media.py inside a diagram
+    return re.sub(r'^<svg [^>]*?viewBox="([^"]+)"[^>]*>', rf'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="\1">', drawing)
+
+
+def bullets(x, y, points, size=20, step=32):
+    return [left(x, y + k * step, "\u2022 " + t, size) for k, t in enumerate(points)]
+
+
+def play(x, y, r=20):   # a round Play button
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#111827" stroke="#ffffff" stroke-width="3"/><path d="M{x - r * 0.32:.1f} {y - r * 0.5:.1f}L{x + r * 0.55:.1f} {y}L{x - r * 0.32:.1f} {y + r * 0.5:.1f}z" fill="#ffffff"/>'
+
+
+def thumb(x, y, n, title, on=False, cut=False, w=104, h=58):   # a slide in the slide list
+    p = [text(x + 14, y + 26, str(n), size=20, bold=True), rect(x + 32, y, w, h, "#ffffff", PP if on else LINE, 4 if on else 2), text(x + 32 + w / 2, y + h / 2 + 6, title, size=17, fill="#94a3b8" if cut else INK)]
+    return p + ([f'<path d="M{x + 1} {y + 8}L{x + 27} {y + 34}" stroke="{RED[1]}" stroke-width="4" stroke-linecap="round"/>'] if cut else [])
+
+
+def section_5():
+    from make_powerpoint_igcse_media import SPEAKER, hot_chocolate, marble_run
+    # Course page picture
+    write("section-5-sound-video-and-movement", "A slide with a video and a speaker icon, and beside it a slide list with a line through the number of slide 3", [
+        *[q for k, t in enumerate(("Start", "Video", "Rota", "Visit")) for q in thumb(6, 20 + k * 78, k + 1, t, on=k == 1, cut=k == 2, w=88, h=60)],
+        rect(146, 20, 320, 296, line=PP, sw=5), left(164, 62, "Marbles roll", 27, bold=True), inset(marble_run(1.4), 164, 82, 284, 160), play(306, 162, 26), inset(SPEAKER, 408, 258, 44, 44), *bullets(166, 278, ["Listen for the bell"], 20)], h=340, w=480)
+
+    # 1. Three kinds
+    p = [text(320, 34, "What does the task ask for?", size=26, bold=True)]
+    for k, (name, file, moves, sound, col) in enumerate((("Still image", "cup.png", False, False, BLUE), ("Animated image", "cup.gif", True, False, AMBER), ("Video clip", "run.mp4", True, True, GREEN))):
+        x = 10 + k * 210
+        p += [box(x, 52, 200, 412, col, rx=12), rect(x + 14, 66, 172, 160, "#ffffff", LINE, 2)]
+        p += [inset(marble_run(2), x + 18, 98, 164, 92), play(x + 100, 144, 20)] if k == 2 else [inset(hot_chocolate(0 if not k else 0.5), x + 36, 74, 128, 146)]
+        p += [text(x + 100, 262, name, size=22, bold=True), text(x + 100, 294, file, size=20)]
+        for j, (w, yes) in enumerate((("moves", moves), ("sound", sound))):
+            p += [tick(x + 38, 340 + j * 56, yes, 17), left(x + 62, 347 + j * 56, ("can have sound" if w == "sound" else w) if yes else "no " + w.replace("moves", "movement"), 19)]
+    write("still-animated-video", "Three cards. A still image, such as cup.png, has no movement and no sound. An animated image, such as cup.gif, moves but has no sound. A video clip, such as run.mp4, moves and can have sound", p)
+
+    # 2. Three ways to start
+    p = [text(320, 34, "How does the video start?", size=26, bold=True)]
+    hand = lambda x, y: f'<path d="M{x} {y}l0 30l8 -7l7 15l8 -4l-7 -14l11 -1z" fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'   # noqa: E731
+    for k, (name, say, col) in enumerate((("Automatically", "By itself. No click.", GREEN), ("When Clicked On", "A click on the video", AMBER), ("In Click Sequence", "A click anywhere", BLUE))):
+        y = 50 + k * 140
+        p += [box(14, y, 612, 130, col, rx=12), rect(30, y + 11, 200, 108, "#ffffff", PP, 3), left(44, y + 40, "Our run", 19, bold=True), inset(marble_run(1.2), 128, y + 30, 92, 52)]
+        p += [play(174, y + 56, 15)] if k == 0 else [hand(172, y + 54)] if k == 1 else [hand(66, y + 66)]
+        p += [left(254, y + 58, name, 25, bold=True), left(254, y + 94, say, 22)]
+    write("how-a-video-starts", "Three ways a video can start. Automatically: by itself, with no click. When Clicked On: a click on the video itself. In Click Sequence: a click anywhere on the slide", p)
+
+    # 3. The audio icon
+    p = [text(320, 34, "Where does the audio icon go?", size=26, bold=True)]
+    for k, (t, a) in enumerate((("Good", "An empty corner"), ("Not good", "It covers the words"))):
+        x = 14 + k * 316
+        p += [box(x, 54, 296, 300, GREEN if not k else RED, rx=12), rect(x + 14, 68, 268, 170, "#ffffff", LINE, 3), left(x + 30, 104, "Find the beat", 23, bold=True), *bullets(x + 30, 140, ["Listen first", "Clap with it", "Then move"], 20, 32)]
+        p += [inset(SPEAKER, x + 230, 188, 42, 42) if not k else inset(SPEAKER, x + 68, 130, 48, 48), tick(x + 40, 284, not k), left(x + 72, 292, t, 24, bold=True), left(x + 30, 330, a, 21)]
+    p += [box(14, 370, 612, 96, BLUE, rx=12), text(320, 408, "Hide During Show hides the icon.", size=22, bold=True), text(320, 442, "Use it only if the sound starts automatically.", size=21)]
+    write("place-for-the-audio-icon", "Two slides with an audio icon. On the good slide, the icon is in an empty corner. On the other slide, it covers the words of a bullet. Under them: Hide During Show hides the icon, so use it only if the sound starts automatically", p)
+
+    # 4. Set once, Apply To All
+    p = [text(320, 34, "Set one slide, then share it", size=26, bold=True), box(14, 54, 236, 412, BLUE, rx=12), text(132, 88, "One slide", size=22, bold=True), rect(40, 102, 184, 104, "#ffffff", PP, 5), text(132, 162, "Slide 1", size=23, bold=True)]
+    for k, (n, t) in enumerate((("1", "Fade"), ("2", "Duration: 1 s"), ("3", "Apply To All"))):
+        p += [f'<circle cx="48" cy="{252 + k * 70}" r="19" fill="{PP}"/>', text(48, 259 + k * 70, n, size=20, bold=True, fill="#ffffff"), left(80, 260 + k * 70, t, 23, bold=k == 2)]
+    p += [arrow("M262 260H338", width=6), box(352, 54, 274, 412, GREEN, rx=12), text(489, 88, "Every slide", size=22, bold=True)]
+    for k in range(4):
+        x, y = 368 + k % 2 * 126, 104 + k // 2 * 132
+        p += [rect(x, y, 116, 72, "#ffffff", LINE, 3), text(x + 58, y + 43, f"Slide {k + 1}", size=19), text(x + 58, y + 98, "\u2605 Fade, 1 s", size=18, bold=True)]
+    p += [text(489, 396, "The same effect", size=21), text(489, 426, "and the same time", size=21)]
+    write("set-once-apply-to-all", "On one slide you do three steps: 1 Fade, 2 Duration 1 second, 3 Apply To All. An arrow goes to four slides. Every slide now has a star and Fade, 1 second: the same effect and the same time", p)
+
+    # 5. Animation Painter
+    p = [text(320, 34, "Animation Painter copies the movement", size=26, bold=True)]
+    for k, (t, pts) in enumerate((("What you can see", ("A robot", "A clock", "A bridge")), ("How to vote", ("Look", "Choose", "Vote")))):
+        x = 14 + k * 366
+        p += [rect(x, 60, 246, 214, line=PP if k else LINE, sw=4), left(x + 16, 98, t, 23, bold=True)]
+        for j, b in enumerate(pts):
+            p += [f'<rect x="{x + 12}" y="{118 + j * 48}" width="28" height="28" fill="#ffffff" stroke="{PP}" stroke-width="3"/>', text(x + 26, 139 + j * 48, str(j + 1), size=19, bold=True), left(x + 52, 140 + j * 48, "\u2022 " + b, 21)]
+    p += [f'<path d="M296 128h40v24h-40z" fill="{AMBER[1]}"/><path d="M336 134h12v26h-30v14" fill="none" stroke="{INK}" stroke-width="5"/><path d="M311 172h14v34h-14z" fill="{INK}"/>', arrow("M268 232H368", width=5)]
+    for k, (n, a) in enumerate((("1", "Click the list that moves already."), ("2", "Click Animation Painter."), ("3", "Click the other list."))):
+        p += [box(14, 292 + k * 60, 612, 52, (BLUE, AMBER, GREEN)[k], rx=10), left(34, 326 + k * 60, n, 24, bold=True), left(70, 326 + k * 60, a, 22)]
+    write("animation-painter-two-lists", "Two slides with lists. The points of the first list have the animation numbers 1, 2 and 3. A paint brush and an arrow go to the second list, which now has the same numbers. Steps: 1, click the list that moves already. 2, click Animation Painter. 3, click the other list", p)
+
+    # 6. A hidden slide
+    p = [text(320, 34, "Slide 4 is hidden", size=26, bold=True), box(14, 52, 236, 414, BLUE, rx=12), text(132, 86, "In the slide list", size=22, bold=True)]
+    for k, t in enumerate(("Start", "Visit", "Shop", "Rota", "End")):
+        p += thumb(44, 100 + k * 70, k + 1, t, cut=k == 3)
+    p += [box(268, 52, 358, 260, GREEN, rx=12), text(447, 86, "In the slide show", size=22, bold=True), rect(286, 110, 138, 86, "#ffffff", LINE, 3), text(355, 160, "Slide 3", size=23, bold=True), arrow("M430 153H464", width=5), rect(472, 110, 138, 86, "#ffffff", LINE, 3), text(541, 160, "Slide 5", size=23, bold=True), text(447, 240, "After slide 3 comes slide 5.", size=21), text(447, 274, "Nobody sees slide 4.", size=21),
+          box(268, 326, 358, 140, AMBER, rx=12), text(447, 360, "Your evidence", size=22, bold=True), text(447, 396, "The line through the 4", size=21), text(447, 428, "The last slide is still 5", size=21)]
+    write("a-hidden-slide", "On the left, a slide list with slides 1 to 5. The number 4 has a line through it. On the right, the slide show goes from slide 3 to slide 5, so nobody sees slide 4. Your evidence: the line through the 4, and the last slide is still 5", p)
+
+
 section_1()
 section_2()
 section_2b()
 section_3()
 section_4()
 section_4b()
+section_5()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

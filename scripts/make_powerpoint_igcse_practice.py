@@ -7,6 +7,7 @@ import make_powerpoint_practice as basic
 from lxml import etree
 from make_powerpoint_practice import CONTENT, TITLE, add, new_deck
 from pptx.dml.color import RGBColor
+from pptx.opc import serialized
 from pptx.oxml.ns import qn
 from pptx.util import Cm, Emu
 
@@ -57,6 +58,20 @@ def section_1():
         if done:
             sub(s, 1)
         basic.save(d, name)
+
+
+def svg_png(svg, w, h, scale=2):
+    """A drawing as a .png file in a temporary folder. Drawn by Chrome (needs playwright)."""
+    import tempfile
+    from playwright.sync_api import sync_playwright
+    out = Path(tempfile.mkdtemp()) / "drawing.png"
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale)
+        pg.set_content(f'<body style="margin:0;background:transparent">{svg}</body>')
+        pg.screenshot(path=str(out), omit_background=True)
+        b.close()
+    return out
 
 
 def logo_png(name):
@@ -251,6 +266,77 @@ def section_4():
                 exam_chart(s, 1, 2.33, "column", FLY, "Balloon flights each day", legend=True, scale=(0, 48, 8), ct="Day", vt="Number of Flights", alt="Column chart: most flights are on Saturday, and there are more flights in the morning than in the evening")
             if n == 3 and done:
                 exam_chart(s, 2, 17.14, "pie", WAY, "How visitors came on Saturday", out=0, colour=MSO_THEME_COLOR.ACCENT_1, alt="Pie chart: 40% of the visitors came by car, and this sector is pulled out")
+        basic.save(d, name)
+
+
+def clip(s, file, x, y, w, h, start, alt, poster, box=None):
+    """A real video or sound on a slide, as Insert > Video and Insert > Audio make it. start: "auto" (Automatically) or "click" (When Clicked On). box: the number of the empty content box that it takes the place of.
+    A click on the clip always plays and pauses it (the interactive sequence). With "auto", its turn in the main sequence starts it too. The shapes of the timing are the ones that PowerPoint writes."""
+    sound = file.endswith(".mp3")
+    m = s.shapes.add_movie(str(OUT / file), Cm(x), Cm(y), Cm(w), Cm(h), str(poster), "audio/mpeg" if sound else "video/mp4")
+    m.name = file.rsplit(".", 1)[0]
+    m._element.nvPicPr.cNvPr.set("descr", alt)
+    if sound:   # python-pptx writes every clip as a video
+        v = m._element.find(".//" + qn("a:videoFile"))
+        v.tag = qn("a:audioFile")
+        part = s.part.rels[v.get(qn("r:link"))].target_part
+        s.part.rels.pop(v.get(qn("r:link")))
+        v.set(qn("r:link"), s.part.relate_to(part, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/audio"))
+        serialized.default_content_types += (("mp3", "audio/mpeg"),)
+    if box is not None:
+        old = next(q for q in s.placeholders if q.placeholder_format.idx == box)._element
+        old.getparent().remove(old)
+    old = s._element.find(qn("p:timing"))   # the simple timing of python-pptx
+    if old is not None:
+        s._element.remove(old)
+    sid, length = m.shape_id, 2000 if sound else 6000
+    par = lambda inside, attrs='fill="hold"', when='<p:cond delay="0"/>': f'<p:par><p:cTn id="@" {attrs}><p:stCondLst>{when}</p:stCondLst><p:childTnLst>{inside}</p:childTnLst></p:cTn></p:par>'   # noqa: E731
+    target = f'<p:tgtEl><p:spTgt spid="{sid}"/></p:tgtEl>'
+    call = lambda cmd, dur: f'<p:cmd type="call" cmd="{cmd}"><p:cBhvr><p:cTn id="@" dur="{dur}" fill="hold"/>{target}</p:cBhvr></p:cmd>'   # noqa: E731
+    main = ""
+    if start == "auto":
+        main = ('<p:seq concurrent="1" nextAc="seek"><p:cTn id="@" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
+                + par(par(par(call("playFrom(0.0)", length), 'presetID="1" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="afterEffect"')), when='<p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>')
+                + '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>')
+    media = "audio" if sound else "video"
+    stop = '<p:endCondLst><p:cond evt="onStopAudio" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:endCondLst>' if sound else ""
+    node = f'<p:{media}><p:cMediaNode vol="80000"><p:cTn id="@" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst>{stop}</p:cTn>{target}</p:cMediaNode></p:{media}>'
+    touch = (f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="@" restart="whenNotActive" fill="hold" evtFilter="cancelBubble" nodeType="interactiveSeq"><p:stCondLst><p:cond evt="onClick" delay="0">{target}</p:cond></p:stCondLst><p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync><p:childTnLst>'
+             + par(par(par(call("togglePause", 1), 'presetID="2" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="clickEffect"'))) + f'</p:childTnLst></p:cTn><p:nextCondLst><p:cond evt="onClick" delay="0">{target}</p:cond></p:nextCondLst></p:seq>')
+    x = f'<p:timing {NSP}><p:tnLst><p:par><p:cTn id="@" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>{main}{touch}{node}</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>'
+    k = 0
+    while 'id="@"' in x:   # the numbers go up in the order of the file
+        k += 1
+        x = x.replace('id="@"', f'id="{k}"', 1)
+    s._element.append(etree.fromstring(x))
+    return m
+
+
+def section_5():
+    """The exam task Clatter Lane Marble Run Museum: the six slides, and the same slides with real video, sound, transitions and animations. The three media files come from scripts/make_powerpoint_igcse_media.py."""
+    from make_powerpoint_igcse_media import SPEAKER, marble_run
+    from make_powerpoint_igcse_section5 import MARBLE
+    icon, poster = svg_png(SPEAKER, 100, 100), svg_png(marble_run(0), 640, 360, 1)
+    for name, title, done in (("section-5-practice.pptx", "Clatter Lane Marble Run Museum (practice)", False), ("section-5-model-answer.pptx", "Clatter Lane Marble Run Museum (model answer)", True)):
+        d = new_deck(title)
+        for n, g in enumerate(MARBLE, 1):
+            s = add(d, {"title": TITLE, "content": CONTENT, "two": basic.TWO}[g["layout"]], g["title"], [g["subtitle"]] if n == 1 else g.get("body", []))
+            if not done:
+                continue
+            if n == 5:
+                s._element.set("show", "0")   # hidden
+            basic.transition(s, "fade", 1)
+            if n == 2:
+                clip(s, "marble-run.mp4", 17.14, 7.07, 14.39, 8.09, "auto", "A marble rolls down three ramps into a cup", poster, 2)
+            if n == 3:
+                clip(s, "finish-bell.mp3", 30.5, 15.8, 2.2, 2.2, "click", "The sound of the finish bell", icon)
+            if n == 6:
+                old = next(q for q in s.placeholders if q.placeholder_format.idx == 2)._element
+                old.getparent().remove(old)
+                p = s.shapes.add_picture(str(OUT / "spinning-wheel.gif"), Cm(22.25), Cm(8.6), height=Cm(5))
+                p._element.nvPicPr.cNvPr.set("descr", "A wheel with marbles spinning")
+            if n in (4, 6):
+                basic.animate(s, (s.placeholders[1], "appear", True))
         basic.save(d, name)
 
 

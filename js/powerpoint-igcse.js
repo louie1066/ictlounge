@@ -54,7 +54,16 @@
    Such a pie is drawn here (pie()), any other pie is still drawn by js/powerpoint-course.js. Name and percentage are on two lines, as in PowerPoint.
    Tools: "clabels" Data Labels, "clegend" Legend and "cpull" Point Explosion (also: click the pie, click a sector, drag it).
    Solution lines: "[Change Chart 1, slide 1: Data Labels Category Name + Percentage, Labels Outside End, Legend Right, Pull out Car by 15%]" ("Pull out all sectors by 0%" puts them back)
-   Check: plot, see CHECKS. */
+   Check: plot, see CHECKS.
+
+   5. Sound, video and movement (Section 5)
+   A clip is a picture in "pics": {"pic": "marblerun", "x", "y", "w", "h", "st": "auto"}. pic: a key of MEDIA. st: how a video or a sound starts: "auto" (Automatically), "click" (When Clicked On), or left out: In Click
+   Sequence. hs: Hide During Show, for a sound. A clip in the click sequence, or one that starts automatically, has the animation "play" in "an", as in PowerPoint, so it has its turn between the other animations.
+   Tools: "video" and "audio" (Insert Video and Insert Audio), "playback" (Start, Hide During Show), "anpaint" (Animation Painter) and "hide" (Hide Slide). "media" in the deck: the clips to choose from. An animated image
+     is in the list of "pic", when "pics" in the deck names it. A hidden slide has "hidden": true.
+   Solution lines: "[Insert marble-run.mp4 on slide 2]", "[Clip marble-run.mp4, slide 2: Start Automatically]" (also "Hide During Show" and "Show the icon"), "[Hide slide 5]", "[Unhide slide 5]" and "[Animation Painter: from slide 2 to slide 4]",
+     which only tells the learner what to do.
+   Checks: media, hidden and moving, see CHECKS. */
 (function () {
   "use strict";
 
@@ -396,7 +405,7 @@
   // The new kinds of shape, as in SHAPES of js/powerpoint-course.js: the name, the size it starts with (cm) and the part that holds the words. generate.py has the same list (PPT_MORE_SHAPES)
   var SHAPES = { line: ["Line", 8, 0, [0, 0, 1, 1]], arrow: ["Arrow", 8, 0, [0, 0, 1, 1]], crect: ["Rectangular Callout", 8, 4, [0, 0, 1, 1]], cround: ["Rounded Callout", 8, 4, [0.03, 0.03, 0.97, 0.97]], coval: ["Oval Callout", 8, 5, [0.146, 0.146, 0.854, 0.854]] };
   var TIP = [0.292, 1.125], HEADS = { "": "No arrowhead", start: "Arrowhead at the start", end: "Arrowhead at the end" };   // TIP: where the tip of a new callout is, as part of its width and height
-  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale", "clabels", "clegend", "cpull"];
+  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale", "clabels", "clegend", "cpull", "video", "audio", "playback"];
   function cm2(n) { return Math.round(n * 100) / 100; }
   function isLine(o) { return !!o && (o.shape === "line" || o.shape === "arrow"); }
   function isCall(o) { return !!o && /^c(rect|round|oval)$/.test(o.shape || ""); }
@@ -426,12 +435,12 @@
       if (sh) { o.sh = sh; }
       if (va) { o.va = va; }
     }
-    return o;
+    return o.pic ? keepClip(o, q) : o;
   }
   function extra(p) {   // the same things from a lesson or from saved work, or null
     var out = {}, any = false;
     if (p.chart) { keepChart(out, p); return Object.keys(out).length ? out : null; }
-    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco"))) { out[k] = p[k]; any = true; } });
+    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va", "st", "hs"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco"))) { out[k] = p[k]; any = true; } });
     if (p.table && out.sh === undefined && out.va === undefined && !out.alt && out.lk === undefined && !out.deco) { any = false; }
     return any ? out : null;
   }
@@ -1024,6 +1033,140 @@
   }
 
   /* Checks. t: helpers of js/powerpoint-course.js. -> "" when all is well, or what is wrong */
+
+  /* ---------- 5. Sound, video and movement ---------- */
+  // The clips: file name, size on the slide (cm) and kind. scripts/make_powerpoint_igcse_media.py makes them. The first picture of a clip is the .svg file with the same name. generate.py has the same list (PPT_MEDIA)
+  var MEDIA = { marblerun: ["marble-run.mp4", 12.8, 7.2, "video"], windturbine: ["wind-turbine.mp4", 12.8, 7.2, "video"], puppetshow: ["puppet-show.mp4", 12.8, 7.2, "video"],
+    finishbell: ["finish-bell.mp3", 2.2, 2.2, "audio"], trainwhistle: ["train-whistle.mp3", 2.2, 2.2, "audio"], drumbeat: ["drum-beat.mp3", 2.2, 2.2, "audio"],
+    spinningwheel: ["spinning-wheel.gif", 6, 7.2, "gif"], hotchocolate: ["hot-chocolate.gif", 6, 7.2, "gif"], wheelstill: ["spinning-wheel.png", 6, 7.2, "still"], chocolatestill: ["hot-chocolate.png", 6, 7.2, "still"] };
+  var STARTS = { "": "In Click Sequence", auto: "Automatically", click: "When Clicked On" }, GIF_TIME = 5000;   // an animated image stops after 5 seconds, so that nobody has to look at something that never stops
+  var CLIP_PICS = {};   // for the list of pictures in js/powerpoint-course.js
+  Object.keys(MEDIA).forEach(function (k) { CLIP_PICS[k] = MEDIA[k].slice(0, 3); });
+  function kindOf(o) { return o.pic && MEDIA[o.pic] ? MEDIA[o.pic][3] : ""; }
+  function isClip(o) { return /^(video|audio)$/.test(kindOf(o)); }   // it has a Start setting
+  function keepClip(o, q) {   // as keep(), for a picture. The animation comes last, so two clips can be compared as text
+    if (!isClip(o)) { return o; }
+    delete o.an;
+    if (q.st === "auto" || q.st === "click") { o.st = q.st; }
+    if (q.hs === true && kindOf(o) === "audio") { o.hs = true; }
+    if (o.st !== "click") { o.an = { k: "play", n: q.an && q.an.k === "play" ? q.an.n : 9999 }; }
+    return o;
+  }
+  function waits(s, m) { return !(m.at.length && s.pics[m.at[0]].st === "auto"); }   // false: this turn on the slide needs no click
+  function clipFile(name) { return MEDIA[name] ? "powerpoint-media/" + (MEDIA[name][3] === "audio" ? "speaker" : MEDIA[name][0].replace(/\.[a-z0-9]+$/, "")) + ".svg" : ""; }   // its first picture, in images/
+  function clipClass(p) { var k = kindOf(p); return k ? " ppt-clip is-" + k + (p.hs ? " is-iconoff" : "") : ""; }
+
+  /* The clips in the slide show. kit: elx, button, images: the folder, note(words), calm(). A video has no sound. A sound waits until the learner has clicked Sound on.
+     People who asked their device for less movement get a Play button in place of a clip that starts by itself. Some phones do not let a video start by itself; then the Play button comes too */
+  function player(kit, slides) {
+    var P = ppt(), slide = null, node = null, now = {}, loud = false, api = {}, any = slides.some(function (s) { return s.pics.some(function (p) { return kindOf(p) === "audio"; }); });   // now: what is playing on this slide: {place in s.pics: {el, end()}}
+    api.button = any ? kit.button("ppt-show-btn ppt-show-sound", "\ud83d\udd0a Sound on", function () {
+      loud = !loud;
+      api.button.textContent = loud ? "\ud83d\udd07 Sound off" : "\ud83d\udd0a Sound on";
+      api.button.setAttribute("aria-pressed", String(loud));
+      Object.keys(now).forEach(function (i) { if (now[i].wants) { if (loud) { api.play(i); } else { now[i].el.pause(); } } });
+    }) : null;
+    if (api.button) { api.button.setAttribute("aria-pressed", "false"); }
+    function name(i) { return MEDIA[slide.pics[i].pic][0]; }
+    function spot(i) { return node.querySelectorAll(".ppt-pic")[i]; }
+    function playButton(i, words) {
+      var el = spot(i), b = el.querySelector(".ppt-clipbtn");
+      if (b) { return; }
+      b = kit.elx("button", "ppt-clipbtn");
+      b.type = "button";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+      b.setAttribute("aria-label", (words || "Play") + " " + name(i));
+      b.setAttribute("data-clip", i);
+      el.appendChild(b);
+    }
+    function noButton(i) { var b = spot(i).querySelector(".ppt-clipbtn"); if (b) { b.parentNode.removeChild(b); } }
+    function end(i) { if (now[i]) { now[i].end(); delete now[i]; } }
+    api.stop = function () { Object.keys(now).forEach(end); };
+    api.draw = function (el, s, done, back) {   // a slide has come. done: how many clicks are over. back: the show went back, and nothing starts
+      api.stop();
+      slide = s;
+      node = el;
+      s.pics.forEach(function (p, i) {
+        if (kindOf(p) === "gif") { if (kit.calm() || back) { playButton(i); } else { api.play(i); } }
+        else if (isClip(p) && p.st === "click" && !p.hs) { playButton(i); }
+      });
+      if (!back) { api.due(done); } else { s.pics.forEach(function (p, i) { if (isClip(p) && p.st === "auto" && !p.hs) { playButton(i); } }); }
+    };
+    api.due = function (done) {   // the clips that start automatically wait for the clicks before their turn
+      slide.pics.forEach(function (p, i) {
+        if (!isClip(p) || p.st !== "auto") { return; }
+        var before = P.clicksOf(slide).filter(function (c) { return c.m.an.n < p.an.n; }).length;
+        if (before === done) { if (kit.calm() && kindOf(p) === "video") { playButton(i); } else { api.play(i); } }
+      });
+    };
+    api.play = function (i) {
+      var p = slide.pics[i], kind = kindOf(p), el = spot(i), v, img, t;
+      end(i);
+      noButton(i);
+      if (kind === "gif") {
+        img = el.querySelector("img");
+        var still = img.getAttribute("src");
+        img.src = kit.images + "powerpoint-media/" + MEDIA[p.pic][0];
+        t = setTimeout(function () { end(i); playButton(i, "Play again:"); }, GIF_TIME);
+        now[i] = { end: function () { clearTimeout(t); img.src = still; } };
+        return;
+      }
+      if (kind === "audio") {
+        kit.note(MEDIA[p.pic][0] + (loud ? " plays now." : " plays now, but the sound is off. Click Sound on to hear it."));
+        v = new Audio();
+        now[i] = { el: v, wants: true, end: function () { v.pause(); el.classList.remove("is-playing"); } };
+        el.classList.add("is-playing");
+        if (!loud) { return; }
+      } else {
+        v = kit.elx("video", "ppt-clipfilm");
+        v.muted = true;
+        v.playsInline = true;
+        v.setAttribute("aria-label", p.alt || MEDIA[p.pic][0]);
+        el.appendChild(v);
+        now[i] = { el: v, end: function () { v.pause(); if (v.parentNode) { v.parentNode.removeChild(v); } } };
+      }
+      v.src = kit.images + "powerpoint-media/" + MEDIA[p.pic][0];
+      v.addEventListener("ended", function () { el.classList.remove("is-playing"); if (now[i]) { now[i].wants = false; now[i].over = true; } if (p.st === "click") { playButton(i, "Play again:"); } });
+      var go = v.play();
+      if (go && go.catch) { go.catch(function () { if (now[i] && now[i].el === v && !now[i].over) { end(i); playButton(i); } }); }
+    };
+    api.click = function (e) {   // a click in the show. true: it was for a clip, so the show does not go on
+      var b = e.target.closest(".ppt-clipbtn"), el = e.target.closest(".ppt-pic"), i = b ? Number(b.getAttribute("data-clip")) : el && node ? Array.prototype.indexOf.call(node.querySelectorAll(".ppt-pic"), el) : -1, p = slide && slide.pics[i], n = now[i];
+      if (!p || !b && !(isClip(p) && (p.st === "click" || n && n.el))) { return false; }
+      if (b || !n || n.over) { api.play(i); } else if (n.el && n.el.src) { if (n.el.paused) { n.el.play(); } else { n.el.pause(); } }
+      return true;
+    };
+    return api;
+  }
+
+  /* The buttons for clips. kit: add, menuButton, at, put, "with", has. sync(p) is called when another object is selected */
+  function clipTools(kit) {
+    var B = {};
+    kit.menuButton("start", "Start", function () { return [["", Object.keys(STARTS).map(function (k) { return { label: STARTS[k], on: function (o) { return (o.st || "") === k; }, go: function () { var p = kit.at(); kit.put(kit["with"](p, { st: k }), MEDIA[p.pic][0] + " starts: " + STARTS[k] + "."); } }; })]]; });
+    B.hide = kit.add("clipicon", "ppt-pb-clipicon", "Hide During Show", "Hide During Show: the audio icon does not show in the slide show", function () { var p = kit.at(); kit.put(kit["with"](p, { hs: !p.hs }), p.hs ? "The audio icon shows in the slide show." : "The audio icon is hidden in the slide show now."); });
+    return { sync: function (p) {
+      var clip = !!p && isClip(p), st = kit.bar.querySelector(".ppt-pb-start");
+      st.hidden = !clip;
+      B.hide.hidden = !clip || kindOf(p) !== "audio";
+      B.hide.setAttribute("aria-pressed", String(!!p && !!p.hs));
+    } };
+  }
+  function clipStep(l) {   // a solution line about a clip or a hidden slide -> what it does to the slides, or null
+    var m = /^\[(Hide|Unhide) slide (\d+)\]$/.exec(l), P = ppt(), i, k, set = {};
+    if (m) { i = m[2] - 1; return function (slides) { return slides.map(function (s, n) { return n === i ? P.withExtra(s, { hd: m[1] === "Hide" }) : s; }); }; }
+    m = /^\[Clip (.+?), slide (\d+): (.+)\]$/.exec(l);
+    if (!m) { return null; }
+    i = m[2] - 1;
+    m[3].split(", ").forEach(function (w) {
+      k = Object.keys(STARTS).filter(function (x) { return "Start " + STARTS[x] === w; })[0];
+      if (k !== undefined) { set.st = k; } else if (w === "Hide During Show" || w === "Show the icon") { set.hs = w.charAt(0) === "H"; } else { throw new Error("A solution line that is not understood: " + l); }
+    });
+    return function (slides) {
+      if (!slides[i] || !slides[i].pics.some(function (p) { return isClip(p) && MEDIA[p.pic][0] === m[1]; })) { throw new Error("A clip that is not there: " + l); }
+      return slides.map(function (s, n) { return n !== i ? s : P.withPics(s, s.pics.map(function (p) { return isClip(p) && MEDIA[p.pic][0] === m[1] ? P.picWith(p, set) : p; })); });
+    };
+  }
+
   function objWord(p, v) { return p === "c" ? wordFor("c", v) : p === "n" ? "the picture " + ppt().PICS[v][0] : v / 100 + (p === "wt" ? " pt" : MEASURES[p]); }
   function onTop(p, q) { return p.x + 0.05 < q.x + q.w && q.x + 0.05 < p.x + p.w && p.y + 0.05 < q.y + q.h && q.y + 0.05 < p.y + p.h; }
   function along(o) { var e = endsOf(o), out = []; for (var i = 0; i <= 40; i++) { out.push({ x: e[0].x + (e[1].x - e[0].x) * i / 40, y: e[0].y + (e[1].y - e[0].y) * i / 40 }); } return out; }   // places on a line
@@ -1047,7 +1190,36 @@
     if (!name) { return out.length ? "The sector " + out[0] + " is still pulled out" : ""; }
     return out.length > 1 && out.length === names.length ? "All the sectors are pulled out" : !out.length ? "No sector is pulled out yet" : rest.length ? "The sector " + rest[0] + " is pulled out" + (by ? " too" : "") : by < 5 ? name + " is out by only " + by + "%. Use 5% or more" : by > 30 ? name + " is out by " + by + "%. Use 30% or less" : "";
   }
+  function numbers(l) { return l.length > 1 ? "Slides " + l.join(" and ") : "Slide " + l[0]; }
   var CHECKS = {
+    /* Section 5. "media": one of the clips "of" on slide "slide" has the Start setting "start" ("seq", "auto" or "click"), "hide": Hide During Show is on or off, "side": it is on the "left" or the "right" half, and "corner": it is in the bottom right corner ("br") */
+    media: function (c, st, t) {
+      return best(c, st, t, function (o) {
+        var sq = STARTS[o.st || ""];
+        if (c.side && (o.x + o.w / 2 < SW / 2 ? "left" : "right") !== c.side) { return "is not on the " + c.side + " side of the slide"; }
+        if (c.corner && (o.x + o.w / 2 < SW * 0.78 || o.y + o.h / 2 < SH * 0.72)) { return "is not in the bottom right corner yet"; }
+        if (o.x < -0.05 || o.y < -0.05 || o.x + o.w > SW + 0.05 || o.y + o.h > SH + 0.05) { return "goes off the slide"; }
+        if (c.start && (o.st || "seq") !== c.start) { return "has the Start setting " + sq; }
+        return "hide" in c && !!o.hs !== c.hide ? o.hs ? "is still hidden during the show" : "still shows its icon in the show" : "";
+      });
+    },
+    // "hidden": the slides in "slides" are hidden, and no others
+    hidden: function (c, st) {
+      var is = st.slides.map(function (s, i) { return s.ex.hd ? i + 1 : 0; }).filter(Boolean), more = is.filter(function (n) { return c.slides.indexOf(n) < 0; }), less = c.slides.filter(function (n) { return is.indexOf(n) < 0; });
+      return more.length ? numbers(more) + (more.length > 1 ? " are" : " is") + " hidden, and should not be" : less.length ? st.slides.length < less[less.length - 1] ? "There is no slide " + less[less.length - 1] + " any more. Undo brings it back" : numbers(less) + (less.length > 1 ? " are" : " is") + " not hidden yet" : "";
+    },
+    // "moving": the things in "of" ([slide number, box or object]) have the animation "is" ("by": true, one point for each click), and nothing else in the presentation is animated. A clip does not count
+    moving: function (c, st, t) {
+      var P = ppt(), want = c.of.map(function (w) { return w[0] + " " + (typeof w[1] === "string" ? w[1] : t.find(st.slides[w[0] - 1], w[1]).join()); }), have = {}, wrong = "";
+      st.slides.forEach(function (s, i) { P.movesOf(s).forEach(function (m) { if (m.an.k !== "play") { have[i + 1 + " " + (m.box || m.at.join())] = m.an; } }); });
+      want.some(function (k, i) {
+        var a = have[k], where = "On slide " + c.of[i][0] + ", ";
+        wrong = !a ? where + "something has no animation yet" : c.is && [].concat(c.is).indexOf(a.k) < 0 ? where + "the animation is " + P.ANIMS[a.k][0] : c.by && !a.by ? where + "the bullets come all at once" : "";
+        return !!wrong;
+      });
+      Object.keys(have).some(function (k) { if (!wrong && want.indexOf(k) < 0) { wrong = "On slide " + k.split(" ")[0] + ", " + (/title/.test(k) ? "the title moves too" : "something else moves too"); } return !!wrong; });
+      return wrong;
+    },
     /* Section 4. "plot": one of the charts on slide "slide" is of the kind "kind", has the grid "cells", the title "title", the axis titles "cat" and "val" (all with the same capital letters; "" is none) and the scale "min", "max", "unit".
        "labels": what the labels say ("v", "np", or "" for none), "place": out, in, ctr or fit, "legend": false, true, or b, r or t for its place, "pull": the name of the only sector that is out, from 5% to 30% ("": none),
        "side": the chart is on the "left" or the "right" half of the slide, "full": no word in the chart is cut off */
@@ -1216,7 +1388,8 @@
 
   var api = { SHAPES: SHAPES, TOOLS: TOOLS, HEADS: HEADS, TIP: TIP, isLine: isLine, isCall: isCall, tipOf: tipOf, endsOf: endsOf, headOf: headOf, lockOf: lockOf, keep: keep, extra: extra, fresh: fresh, span: span, outline: outline, inside: inside, said: said, cellStyle: cellStyle, movedCells: movedCells, inScope: inScope, setCells: setCells, pulled: pulled, flipped: flipped, dress: dress,
     CHARTS: CHARTS, CHART_PICS: CHART_PICS, isPlot: isPlot, keepChart: keepChart, axisOf: axisOf, plot: plot, axisWords: axisWords, chartWord: chartWord, chartTools: chartTools, isPie: isPie, pie: pie, legend: legend, dataFile: dataFile,
-    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$|^\[Data file [a-z0-9-]+\.csv: .+\]$/.test(l); } };
+    MEDIA: MEDIA, CLIP_PICS: CLIP_PICS, isClip: isClip, waits: waits, clipFile: clipFile, clipClass: clipClass, player: player, clipTools: clipTools, slideStep: function (l) { return clipStep(l); },
+    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$|^\[Data file [a-z0-9-]+\.csv: .+\]$|^\[Animation Painter: from slide \d+ to slide \d+\]$/.test(l); } };
   ROOT.PowerPointMore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

@@ -6984,6 +6984,12 @@ PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "
 PPT_MORE_CHARTS = {"column": "Clustered Column", "stack": "Stacked Column", "bar": "Clustered Bar", "sbar": "Stacked Bar", "pie": "Pie"}   # as CHARTS there
 PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk", "lc", "lp", "lg", "ex"}
 PPT_LABEL_PLACES = {"out": "Outside End", "in": "Inside End", "ctr": "Center", "fit": "Best Fit"}   # as PLACES there. A place that is the usual one is left out of the deck
+# Section 5 (part 5 there): clips, as MEDIA there: file name and kind. "st" (auto or click) and "hs" are keys of a clip, "hidden" a key of a slide. The checks media, hidden and moving
+PPT_MEDIA = {"marblerun": ("marble-run.mp4", "video"), "windturbine": ("wind-turbine.mp4", "video"), "puppetshow": ("puppet-show.mp4", "video"), "finishbell": ("finish-bell.mp3", "audio"), "trainwhistle": ("train-whistle.mp3", "audio"), "drumbeat": ("drum-beat.mp3", "audio"),
+             "spinningwheel": ("spinning-wheel.gif", "gif"), "hotchocolate": ("hot-chocolate.gif", "gif"), "wheelstill": ("spinning-wheel.png", "still"), "chocolatestill": ("hot-chocolate.png", "still")}
+PPT_MORE_CHECKS |= {"media": {"of", "start", "hide", "side", "corner"}, "hidden": {"slides"}, "moving": {"of", "is", "by"}}
+PPT_WHOLE_CHECKS = {"tidy", "hidden", "moving"}   # these need no "slide"
+SLIDE_CHECK_TYPES |= {"media", "hidden", "moving"}
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7122,7 +7128,7 @@ def ppt_deck_problem(deck):
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
         if not PPT_SKIN.fullmatch(s.get("skin", "")) or s.get("skin", "") != s.get("skin", "").strip():
             return f'slide {n} has a skin that js/powerpoint-course.js does not know: {s["skin"]}'
-        anims = [*s.get("mov", {}).get("box", {}).values(), *(p["an"] for p in s.get("pics", []) if "an" in p)]   # Section 8
+        anims = [*s.get("mov", {}).get("box", {}).values(), *(p["an"] for p in s.get("pics", []) if "an" in p and p["an"].get("k") != "play")]   # Section 8
         mov = s.get("mov", {})
         if set(mov) - {"tr", "du", "to", "box"} or mov.get("tr", "fade") not in PPT_TRANS or not 0.1 <= mov.get("du", 1) <= 59 or mov.get("to") and mov["to"] not in PPT_TRANS[mov["tr"]] or set(mov.get("box", {})) - set(PPT_LAYOUTS[s["layout"]]) \
                 or any(set(a) - {"k", "n", "to", "by"} or a.get("k") not in PPT_ANIMS or a.get("n", 0) < 1 or a.get("to") and a["to"] not in PPT_ANIMS[a["k"]] for a in anims):
@@ -7130,7 +7136,9 @@ def ppt_deck_problem(deck):
         s = {**s, "pics": [{k: v for k, v in p.items() if k != "an"} for p in s.get("pics", [])]}
         if not isinstance(s.get("notes", ""), str) or not isinstance(s.get("footer", ""), str) or s.get("number", True) is not True or len(s.get("notes", "")) > 1500 or len(s.get("footer", "")) > 60:   # Section 9
             return f'slide {n}: "notes" and "footer" are text, and "number" is true or left out'
-        s = {k: v for k, v in s.items() if k not in ("notes", "number", "footer")}
+        if s.get("hidden", True) is not True or any("st" in p and (PPT_MEDIA.get(p.get("pic"), ("", ""))[1] not in ("video", "audio") or p["st"] not in ("auto", "click")) or "hs" in p and (PPT_MEDIA.get(p.get("pic"), ("", ""))[1] != "audio" or p["hs"] is not True) for p in s["pics"]):
+            return f'slide {n}: "hidden" is true or left out, "st" of a video or a sound is auto or click, and "hs" of a sound is true'
+        s = {k: v for k, v in s.items() if k not in ("notes", "number", "footer", "hidden")}
         if set(s) - {"layout", "lock", "skin", "pics", "mov", *PPT_LAYOUTS[s["layout"]]}:
             return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}))}'
         for p in (p for p in s.get("pics", []) if "shape" in p):   # Section 6
@@ -7151,7 +7159,7 @@ def ppt_deck_problem(deck):
             if p.get("lp", "in") not in {"pie": ("in", "ctr", "fit"), "stack": ("in",), "sbar": ("in",)}.get(p["chart"], ("in", "ctr")) or p.get("lg", "r") not in ("r", "t") or (p.keys() & {"lc", "ex"}) and p["chart"] != "pie" \
                     or "lc" in p and p.get("lab", "") != {"n": "", "nv": "value", "np": "percent", "vp": "percent", "nvp": "percent"}.get(p["lc"]) or "ex" in p and (len(p["ex"]) != len(t) - 1 or not any(p["ex"]) or any(not isinstance(v, int) or not 0 <= v <= 100 for v in p["ex"])):
                 return f"slide {n} has a chart with labels, a legend or a sector that js/powerpoint-igcse.js does not know: {p}"
-        if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
+        if any(p.get("pic") not in PPT_PICS | PPT_MEDIA or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk", "st", "hs"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
             looks = [look for _, look in line["m"]]
@@ -7243,7 +7251,7 @@ def load_pycourse(slug):
                     if check["type"] in ("master", "follows", "room") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides" if check["type"] == "follows" else "type"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
                                                                                                 or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
-                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] != "tidy" and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot") and not check.get("of")
+                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] not in PPT_WHOLE_CHECKS and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot", "hidden") and not check.get("of")
                                                                                              or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, \"slide\", \"of\" and only its own keys, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
@@ -8139,9 +8147,12 @@ def ppt_pic_html(p):
     """One picture on a slide, as picHtml() in js/powerpoint-course.js: the part you see, with the whole picture inside it. Places are in cm of a 33.87 x 19.05 slide."""
     left, top, right, bottom = p.get("crop", (0, 0, 0, 0))
     fw, fh = 100 / (1 - (left + right) / 100), 100 / (1 - (top + bottom) / 100)   # the whole picture, in percent of the part you see
-    alt = "" if p.get("deco") else p.get("alt") or f'{PPT_PICS[p["pic"]]} (this picture has no alt text)'
-    folder = "word-pics" if list(PPT_PICS).index(p["pic"]) < 9 else "powerpoint-pics"
-    return (f'<span class="ppt-pic" style="left:{p["x"] / 33.87 * 100:.2f}%;top:{p["y"] / 19.05 * 100:.2f}%;width:{p["w"] / 33.87 * 100:.2f}%;height:{p["h"] / 19.05 * 100:.2f}%"><img src="../images/{folder}/{p["pic"]}.svg" alt="{esc(alt)}" '
+    name, kind = PPT_MEDIA.get(p["pic"], (PPT_PICS.get(p["pic"]), ""))   # a clip shows its first picture, as clipFile() and clipClass() in js/powerpoint-igcse.js
+    alt = "" if p.get("deco") else p.get("alt") or f'{name} (this picture has no alt text)'
+    folder = "powerpoint-media" if kind else "word-pics" if list(PPT_PICS).index(p["pic"]) < 9 else "powerpoint-pics"
+    file = p["pic"] if not kind else "speaker" if kind == "audio" else name.rsplit(".", 1)[0]
+    clip = f' ppt-clip is-{kind}{" is-iconoff" if p.get("hs") else ""}' if kind else ""
+    return (f'<span class="ppt-pic{clip}" style="left:{p["x"] / 33.87 * 100:.2f}%;top:{p["y"] / 19.05 * 100:.2f}%;width:{p["w"] / 33.87 * 100:.2f}%;height:{p["h"] / 19.05 * 100:.2f}%"><img src="../images/{folder}/{file}.svg" alt="{esc(alt)}" '
             f'style="left:{-fw * left / 100:.2f}%;top:{-fh * top / 100:.2f}%;width:{fw:.2f}%;height:{fh:.2f}%"></span>')
 
 
@@ -8586,7 +8597,7 @@ def pc_deck_static(deck, caption=""):
     one = len(deck["slides"]) == 1
     master = f' data-ppt-ma="{esc(deck["master"])}"' if deck.get("master") else ""   # showMasters() in js/powerpoint-igcse.js gives the slide the look of its master
     return (f'<div class="ppt-static{" is-one" if one else ""}"{label}>' + "".join(
-        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""), deck.get("master"))}"{master}>{ppt_slide_html(s, n)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
+        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""), deck.get("master"))}"{master}>{ppt_slide_html(s, n)}</div>' + ("" if one else f'<p class="ppt-static-n{" is-cut" if s.get("hidden") else ""}">Slide {n}</p>') + "</div>"
         for n, s in enumerate(deck["slides"], 1)) + "</div>\n")
 
 
@@ -8796,7 +8807,7 @@ def pc_practice_set(pr, intro):
     ext = pr["file"].rsplit(".", 1)[-1]
     text = (f'<p>Download the practice file and {"import it into Access" if ext == "csv" else "open it in " + ("Word" if ext in ("docx", "rtf") else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel")}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
-    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Data file" if d.startswith("powerpoint-") and d.endswith(".csv") else "Model answer 2" if "model-answer-2" in d else "Word file" if d.endswith(".docx") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
+    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Video" if d.endswith(".mp4") else "Sound" if d.endswith(".mp3") else "Animated image" if d.endswith(".gif") else "PDF file" if d.endswith(".pdf") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Data file" if d.startswith("powerpoint-") and d.endswith(".csv") else "Model answer 2" if "model-answer-2" in d else "Word file" if d.endswith(".docx") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
     more += f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["code"])}" download>{esc(pr.get("code_name", "VBA code"))} (.txt)</a>' if pr.get("code") else ""   # Excel Expert, Section 9: the macros as text, because Windows blocks macros in downloaded files
     pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
     if pack and not (ROOT / "files" / pack["file"]).exists():

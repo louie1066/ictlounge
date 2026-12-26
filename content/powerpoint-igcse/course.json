@@ -4,7 +4,7 @@
  "intro": "Ready to go further with PowerPoint? This course builds on PowerPoint Basic and gets you ready for the presentation task in the IGCSE ICT exam. You work on slides right on the page, with instant checks, and each section ends with an exam-style task, an exam tip and practice files to try in Microsoft PowerPoint.",
  "description": "A free PowerPoint course for IGCSE ICT students and anyone who knows the basics. Import slides from a text file, check them and fix them, with exam-style tasks and practice files.",
  "level": "IGCSE ICT",
- "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data, vertical bar charts, chart titles, axis titles and scale, data labels, legend, pie chart sectors",
+ "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data, vertical bar charts, chart titles, axis titles and scale, data labels, legend, pie chart sectors, video clips, audio clips, animated images, consistent transitions and animations, hidden slides",
  "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
  "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
  "before": "Best after <a href=\"../powerpoint-course/index.html\">PowerPoint Basic</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. The course goes with <a href=\"../igcse-ict/presentations.html\">Unit 19 Presentations</a>. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -221,7 +221,25 @@
   {
    "number": 5,
    "title": "Sound, Video and Movement",
-   "summary": "Add video and sound clips, use the same transitions and animations, and hide a slide."
+   "summary": "Add video and sound clips, use the same transitions and animations, and hide a slide.",
+   "picture": {
+    "src": "powerpoint-igcse/section-5-sound-video-and-movement.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A slide with a video and a speaker icon, and beside it a slide list with a line through the number of slide 3"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-5-practice.pptx",
+    "answer": "powerpoint-igcse/section-5-model-answer.pptx",
+    "data": [
+     "powerpoint-igcse/marble-run.mp4",
+     "powerpoint-igcse/finish-bell.mp3",
+     "powerpoint-igcse/spinning-wheel.gif"
+    ],
+    "text": "It has the six slides of the exam task in this section, before any change. The video, the sound and the animated image are the three files that you insert."
+   }
   },
   {
    "number": 6,
