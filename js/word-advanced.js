@@ -63,7 +63,7 @@
     return bad ? { bad: bad } : { p: p };
   }
   function kindOf(code) { var m = /^\s*(=|[A-Za-z]+)/.exec(code); return m ? m[1].toUpperCase() : ""; }
-  var KINDS = { MERGEFIELD: 1, IF: 1, SKIPIF: 1, NEXT: 1, NEXTIF: 1, FILLIN: 1, ASK: 1, REF: 1, DATE: 1, DOCPROPERTY: 1, ADDRESSBLOCK: 1, GREETINGLINE: 1, MERGEREC: 1, "=": 1 };
+  var KINDS = { MERGEFIELD: 1, IF: 1, SKIPIF: 1, NEXT: 1, NEXTIF: 1, FILLIN: 1, ASK: 1, REF: 1, DATE: 1, DOCPROPERTY: 1, LINK: 1, EMBED: 1, ADDRESSBLOCK: 1, GREETINGLINE: 1, MERGEREC: 1, "=": 1 };
   function badCode(code) {   // what is wrong with a code, or ""
     var r = read(code), k = kindOf(code);
     if (!squash(code)) { return "Type the code first."; }
@@ -248,12 +248,14 @@
       var ls = W.unpack(p), t = "", m = [], only = true, all = "", gone = false;
       p.t.split("").forEach(function (ch, k) {
         var code = ch === W.PIC ? isField(ls[k]) : null, v;
+        if (code !== null && !c.show && /^(LINK|EMBED)$/.test(kindOf(code))) { t += ch; m.push(ls[k]); only = false; return; }   // a table or a chart from Excel stays an object
         if (code === null) { t += ch; m.push(ls[k]); all += ch; if (/\S/.test(ch)) { only = false; } return; }
         v = c.show ? c.show(code) : run(read(code).p || [], c);
         if (kindOf(code) !== "MERGEFIELD") { only = false; } else if (v === "") { gone = true; }
         t += v; all += v;
         v.split("").forEach(function () { m.push(W.changeLook(ls[k], { pic: "" })); });
       });
+      if (p.c && c.labels && !c.rec) { t = ""; m = []; }   // no more records: this label stays empty
       if (only && gone && !t.trim() && !p.c) { return; }   // as in Word: a line with nothing but an empty merge field is not printed
       var q = { t: t, k: false }, pk = K.pack(m);
       if (pk) { q.m = pk; }
@@ -269,14 +271,14 @@
     var who = people(jobs), docs = [], asks = [], m = jobs.merged || {}, at = 0, marks = {};
     o = o || {};
     while (at < who.length) {
-      var from = at, c = { list: jobs.list, rec: jobs.list.r[who[at]], no: at, answers: o.answers || m.answers, marks: marks, props: jobs.props, go: {}, asks: asks, next: null };
+      var from = at, c = { list: jobs.list, rec: jobs.list.r[who[at]], no: at, answers: o.answers || m.answers, marks: marks, props: jobs.props, go: {}, asks: asks, next: null, labels: jobs.kind === "labels" };
       c.next = (function (x) { return function () { at++; x.no = at; x.rec = at < who.length ? jobs.list.r[who[at]] : null; }; }(c));
       var ps = filled(paras, c);
       if (!(c.go.skip && !o.all)) { docs.push({ no: from, row: who[from], paras: ps }); }
       at++;
     }
     if (jobs.kind === "directory") {
-      var one = docs.reduce(function (l, d) { return l.concat(d.paras); }, []);
+      var one = docs.reduce(function (l, d) { var x = d.paras; return l.concat(x.length > 1 && !x[x.length - 1].t ? x.slice(0, -1) : x); }, []);   // the empty line at the end only separates the records
       if (paras.styles) { one.styles = paras.styles; }
       return { docs: docs.length ? [{ no: 0, row: 0, paras: one }] : [], each: docs, asks: asks };
     }
@@ -292,14 +294,14 @@
     if (k === "MERGEFIELD") { return "\u00ab" + n.replace(/ /g, "_") + "\u00bb"; }
     if (k === "REF") { return "\u00ab" + n + "\u00bb"; }
     if (k === "DATE") { return run(p, {}); }
-    return { ADDRESSBLOCK: "\u00abAddressBlock\u00bb", GREETINGLINE: "\u00abGreetingLine\u00bb", NEXT: "\u00abNext Record\u00bb", NEXTIF: "\u00abNext Record If...\u00bb", SKIPIF: "\u00abSkip Record If...\u00bb", MERGEREC: "\u00abMerge Record #\u00bb", IF: "\u00abIf...\u00bb", FILLIN: "\u00abFill-in\u00bb", ASK: "\u00abAsk\u00bb", "=": "\u00ab= formula\u00bb", DOCPROPERTY: "\u00ab" + n + "\u00bb" }[k] || "\u00ab" + k + "\u00bb";
+    return { ADDRESSBLOCK: "\u00abAddressBlock\u00bb", GREETINGLINE: "\u00abGreetingLine\u00bb", NEXT: "\u00abNext Record\u00bb", NEXTIF: "\u00abNext Record If...\u00bb", SKIPIF: "\u00abSkip Record If...\u00bb", MERGEREC: "\u00abMerge Record #\u00bb", IF: "\u00abIf...\u00bb", FILLIN: "\u00abFill-in\u00bb", ASK: "\u00abAsk\u00bb", "=": "\u00ab= formula\u00bb", DOCPROPERTY: "\u00ab" + n + "\u00bb", LINK: "Linked object", EMBED: "Embedded object" }[k] || "\u00ab" + k + "\u00bb";
   }
   function codeText(code) { return "{ " + squash(code) + " }"; }
-  var ENVS = [], NOW = null, oldMarks = MORE.listMarks, oldPic = MORE.picHtml;
+  var ENVS = [], NOW = null, LAST = null, oldMarks = MORE.listMarks, oldPic = MORE.picHtml;
   MORE.listMarks = function (paras) { NOW = ENVS.filter(function (e) { return e.env.paras === paras; })[0] || null; if (NOW) { NOW.k = 0; } return MORE.moreMarks ? MORE.moreMarks(paras, oldMarks(paras)) : oldMarks(paras); };
   MORE.picHtml = function (o) {
     if (o.name !== "fd") { return oldPic(o); }
-    var t = MORE.fieldHtml && MORE.fieldHtml(o, NOW), codes = NOW && NOW.codes, k = kindOf(o.alt);
+    var codes = NOW && NOW.codes, t = MORE.fieldHtml && !codes && MORE.fieldHtml(o, NOW, NOW ? NOW.env : LAST), k = kindOf(o.alt);
     if (t) { return t; }
     t = codes ? codeText(o.alt) : k === "DOCPROPERTY" && NOW ? run(read(o.alt).p || [], { props: NOW.env.jobs.props || NOW.env.cfg.props, marks: {} }) : shown(o.alt);
     return '<span class="wd-fd' + (codes ? " is-code" : "") + '" data-pic="fd" contenteditable="false" role="img" aria-label="' + esc(t) + '" data-t="' + esc(t) + '"></span>';   // the words are in the CSS (::before), so the cursor cannot get inside the field
@@ -381,7 +383,8 @@
       view.k = Math.max(0, Math.min(n - 1, view.k));
       d = m.docs[view.k];
       pv.textContent = "";
-      var row = el("p", "wd-merge-nav"), name = el("span", "wd-print-name", view.kind === "preview" ? "Preview: record " + (view.k + 1) + " of " + n : (jobs().kind === "directory" ? "Directory1" : jobs().kind === "labels" ? "Labels1: sheet " + (view.k + 1) + " of " + n : docNameOf() + ": letter " + (view.k + 1) + " of " + n));
+      LAST = env;
+      var row = el("p", "wd-merge-nav"), name = el("span", "wd-print-name", view.kind === "preview" ? "Preview: " + (jobs().kind === "labels" ? "sheet " : "record ") + (view.k + 1) + " of " + n : (jobs().kind === "directory" ? "Directory1" : jobs().kind === "labels" ? "Labels1: sheet " + (view.k + 1) + " of " + n : docNameOf() + ": letter " + (view.k + 1) + " of " + n));
       [["\u25c0", "Record before", -1], ["\u25b6", "Next record", 1]].forEach(function (x, i) {
         var b = el("button", "wd-key", x[0]);
         b.type = "button";
@@ -481,7 +484,7 @@
         if (view && view.kind === "preview") { stop(); env.say("You see the fields again. Now you can change the letter."); return; }
         view = { kind: "preview", k: 0 };
         show();
-        env.say("This is how the letters will look. Use the arrows to see each person. Click Preview Results again to go back.");
+        env.say((jobs().kind === "labels" ? "This is how the labels will look. Use the arrows to see each sheet." : "This is how the letters will look. Use the arrows to see each person.") + " Click Preview Results again to go back.");
       });
       B.preview.setAttribute("aria-pressed", "false");
       ui.menu(row, "finish", "Finish & Merge", "Finish & Merge", function () {
@@ -729,6 +732,7 @@
   MORE.checks.code = function (c, paras) {
     var n = allCodes(paras).filter(function (x) { return c.has.every(function (w) { return norm(x).indexOf(norm(w)) >= 0; }); }).length;
     if (c.none) { return n ? "still has it" : ""; }
+    if (c.under) { var i = paras.map(function (p) { return p.t.indexOf(c.under) === 0; }).indexOf(true) + 1, q = i && paras[i]; return n && q && q.t.indexOf(W.PIC) >= 0 && norm(allCodes([q])[0] || "").indexOf(norm(c.has[0])) >= 0 ? "" : n ? "has it in another place" : "does not have it yet"; }
     return "count" in c ? n === c.count ? "" : "has " + n + " of them" : n ? "" : "does not have it yet";
   };
   // The list. "fields": the exact names, in order. "rows": how many. "at": [[value of the key field, field, value]]
@@ -761,5 +765,109 @@
     var f = oldFinished(d);
     if (f.jobs.merged && !f.jobs.merged.sign) { f.jobs.merged = Object.assign({ answers: {} }, f.jobs.merged, { sign: sign(f.paras, f.jobs) }); }
     return f;
+  };
+
+  /* ---------- 7. Labels, and objects from Excel (Section 5) ----------
+     "tools": "kinds" (Start Mail Merge), "labels" (Update Labels), "newlabel" (New Label: the learner's own size), "xl" (Paste from Excel, with "xl": {"file", "what", "cells": [[...]], "then": [[...]], "chart": true})
+     jobs.label: {name, h, w (cm), a, d (how many across and down)}. A sheet of labels is a table with one cell for each label. jobs.xl: 1 when the workbook has changed */
+
+  var LABELS = [["CL-23", 5, 8, 2, 3], ["CL-24", 4, 8, 2, 4], ["CL-34", 4, 5.2, 3, 4]];   // name, height, width, across, down
+  function sheetOf(l) {   // the empty sheet: every label but the first one starts with Next Record
+    var t = W.newTable(l.a, l.d), k = Math.min(1, 15.6 / (l.w * l.a));
+    t.head = false;
+    t.w = t.w.map(function () { return Math.round(l.w * k * 10) / 10; });
+    t.cells.forEach(function (x) { var o = W.readPara("ls:1 sa:0"); o.rh = Math.round(l.h * k * 10) / 10; x.p.f = K.writePara(o); x.sh = "none"; if (x.r || x.c) { setText(x.p, W.PIC, [look("NEXT", "")]); } });
+    return W.tableParas(t).concat([{ t: "", k: false }]);
+  }
+  function setText(p, t, ls) { var m = K.pack(ls); p.t = t; delete p.m; if (m) { p.m = m; } }
+  function updated(paras) {   // Update Labels: the first label goes into all the others, after Next Record
+    var next = K.copy(paras), first = next[0], t = first.t, ls = W.unpack(first);
+    if (!first.c) { return null; }
+    next.forEach(function (p, n) { if (n && p.c) { setText(p, W.PIC + t, [look("NEXT", "")].concat(ls)); var a = W.readPara(first.f), b = W.readPara(p.f); a.rh = b.rh; p.f = K.writePara(a); } });
+    return next;
+  }
+  MORE.sheetOf = sheetOf; MORE.updated = updated;
+  function setPage(env, next, said) { env.swapKeep(K.withStyles(next, env.paras.styles)); env.sel = { a: 0, b: 0 }; env.draw(); env.showSel(); env.say(said); }
+  function useLabel(env, l) {
+    env.jobs.kind = "labels"; env.jobs.label = l; delete env.jobs.merged;
+    setPage(env, sheetOf(l), "The page is a sheet of labels now: " + l.a + " across and " + l.d + " down. Click in the first label.");
+    env.changed();
+  }
+  MORE.labelBox = function (env) {
+    if (env.focused()) { env.readSel(); }
+    var ui = MORE.kit(env, {}), now = env.jobs.label;
+    ui.form("Label Options", [{ k: "p", label: "Product number", type: "pick", v: LABELS[0][0], opts: LABELS.map(function (x) { return [x[0], x[0] + ": " + x[3] + " across, " + x[4] + " down, " + x[2] + " \u00d7 " + x[1] + " cm"]; }) }], function (v) {
+      var x = LABELS.filter(function (q) { return q[0] === v.p; })[0];
+      useLabel(env, { name: x[0], h: x[1], w: x[2], a: x[3], d: x[4] });
+    }, { note: (now ? "Your labels now: " + now.name + ". " : "") + "Word empties the page before it makes the sheet." });
+    if (!env.has("newlabel")) { return; }
+    env.toolButton(env.toolBox.querySelector(".wd-savebox-buttons"), "New Label...", false, function () {
+      ui.form("Label Details", [{ k: "n", label: "Label name", type: "text", v: "" }, { k: "h", label: "Label height", type: "num", v: 3, unit: "cm" }, { k: "w", label: "Label width", type: "num", v: 6, unit: "cm" }, { k: "a", label: "Number across", type: "num", v: 2, min: 1, max: 6 }, { k: "d", label: "Number down", type: "num", v: 3, min: 1, max: 12 }, { k: "g", label: "Page size", type: "pick", v: "A4", opts: [["A4", "A4 (21 \u00d7 29.7 cm)"]] }], function (v) {
+        useLabel(env, { name: v.n.trim(), h: v.h, w: v.w, a: Math.round(v.a), d: Math.round(v.d) });
+      }, { check: function (v) { return !v.n.trim() ? "Type a name for the label." : !(v.h >= 1) || !(v.w >= 1) ? "A label is at least 1 cm high and 1 cm wide." : !(v.a >= 1) || !(v.d >= 1) || v.a > 6 || v.d > 12 ? "Look at the number across and down." : v.w * v.a > 21 ? "These labels are wider than the page: " + v.a + " \u00d7 " + v.w + " cm." : v.h * v.d > 29.7 ? "These labels are higher than the page: " + v.d + " \u00d7 " + v.h + " cm." : ""; } });
+    });
+  };
+  MORE.labelTools = function (env, me, row) {
+    me.ui.button(row, "uplabels", "Update Labels", "Update Labels: copy the first label to all the others", function () {
+      if (env.jobs.kind !== "labels") { env.say("This works only with labels. Click Start Mail Merge > Labels first.", true); return; }
+      me.stop();
+      var next = updated(env.paras);
+      if (!next || !next[0].t.trim()) { env.say("The first label is empty. Put the fields in it first.", true); return; }
+      setPage(env, next, "Every label has the fields of the first one now. The others start with \u00abNext Record\u00bb.");
+      env.changed();
+    });
+  };
+  function cellsOf(o, env) { var x = env && env.cfg.xl; return x ? kindOf(o.alt) === "LINK" && env.jobs.xl ? x.then : x.cells : null; }
+  var oldHtml = MORE.fieldHtml;
+  MORE.fieldHtml = function (o, now, env) {
+    if (!/^(LINK|EMBED)$/.test(kindOf(o.alt))) { return oldHtml ? oldHtml(o, now, env) : ""; }
+    var c = cellsOf(o, env), kind = kindOf(o.alt) === "LINK" ? "Linked" : "Embedded", top, body;
+    if (!c) { return ""; }
+    if (/Chart/.test(o.alt)) {
+      top = Math.max.apply(null, c.slice(1).map(function (r) { return Number(r[1]); }));
+      body = '<svg viewBox="0 0 ' + (c.length - 1) * 70 + ' 130" aria-hidden="true">' + c.slice(1).map(function (r, k) { var h = Math.round(80 * r[1] / top); return '<rect x="' + (k * 70 + 15) + '" y="' + (105 - h) + '" width="40" height="' + h + '" fill="#185abd"/><text x="' + (k * 70 + 35) + '" y="' + (98 - h) + '" text-anchor="middle" font-size="15">' + esc(r[1]) + '</text><text x="' + (k * 70 + 35) + '" y="123" text-anchor="middle" font-size="15">' + esc(r[0]) + "</text>"; }).join("") + "</svg>";
+    } else { body = '<span class="wd-xlgrid" style="grid-template-columns:repeat(' + c[0].length + ',auto)">' + c.map(function (r, k) { return r.map(function (v) { return "<span" + (k ? "" : ' class="is-head"') + ">" + esc(v) + "</span>"; }).join(""); }).join("") + "</span>"; }
+    return '<span class="wd-xl' + (/Chart/.test(o.alt) ? " is-chart" : "") + '" data-pic="fd" contenteditable="false" role="img" aria-label="' + kind + " " + (/Chart/.test(o.alt) ? "chart: " : "table: ") + esc(c.map(function (r) { return r.join(" "); }).join(", ")) + '">' + body + "</span>";
+  };
+  MORE.moreTools = (MORE.moreTools || []).concat([function (env, me, ui, bars) {
+    var x = env.cfg.xl;
+    if (!env.has("xl") || !x) { return; }
+    var row = ui.group("Excel"), kind = x.chart ? "Excel.Chart.8" : "Excel.Sheet.12";
+    ui.menu(row, "xlpaste", "Paste from Excel", "Paste from Excel: " + x.what, function () {
+      return [["Embed Workbook: " + x.what, "EMBED " + kind, "is embedded: it is a part of your document now."], ["Link Data: " + x.what, "LINK " + kind + ' "' + x.file + '"', "is linked: it shows what is in " + x.file + "."]].map(function (q) { return { label: q[0], go: function () { me.put(q[1], x.what + " " + q[2]); } }; });
+    });
+    ui.button(row, "xledit", "Change the workbook", "Change " + x.file + " in Excel, then update the links", function () {
+      me.stop();
+      env.jobs.xl = env.jobs.xl ? 0 : 1;
+      env.changed(); env.draw(); env.showSel();
+      env.say(env.jobs.xl ? x.file + " has new numbers, and Word has updated its links. Look which objects changed." : x.file + " has its old numbers again.");
+    });
+    bars.appendChild(row);
+  }]);
+
+  // The label size. "is": {name, h, w, a, d}
+  MORE.checks.label = function (c, paras, ex) {
+    var l = ex.jobs && ex.jobs.kind === "labels" && ex.jobs.label, N = { name: "name", h: "label height", w: "label width", a: "number across", d: "number down" }, bad = "";
+    if (!l) { return "is not a sheet of labels yet"; }
+    Object.keys(c.is).some(function (k) { if (l[k] === c.is[k]) { return false; } bad = "has the " + N[k] + " " + l[k]; return true; });
+    return bad;
+  };
+  // The whole finished merge, for labels, a directory and Next Record. "has": texts in this order, letter by letter. "lacks". "count": [text, how often]. "docs": how many sheets or letters
+  MORE.checks.result = function (c, paras, ex) {
+    var x = made(paras, ex, c), t, at = 0, bad = "";
+    if (x.bad) { return x.bad; }
+    t = low(x.m.docs.map(wordsOf).join("\n"));
+    (c.has || []).some(function (w) {
+      var i = t.indexOf(low(w), at);
+      if (i >= 0) { at = i + w.length; return false; }
+      var q = "\u201c" + w.replace(/\n/g, " / ") + "\u201d";
+      bad = t.indexOf(low(w)) >= 0 ? "has " + q + " in the wrong place" : t.replace(/\s/g, "").indexOf(low(w).replace(/\s/g, "")) >= 0 ? "has " + q + " with the wrong spaces or lines" : "does not have " + q;
+      return true;
+    });
+    if (!bad) { (c.lacks || []).some(function (w) { if (t.indexOf(low(w)) < 0) { return false; } bad = "has \u201c" + w.replace(/\n/g, " / ") + "\u201d"; return true; }); }
+    if (!bad && c.count) { var n = t.split(low(c.count[0])).length - 1; if (n !== c.count[1]) { bad = "has \u201c" + c.count[0] + "\u201d " + (n === 1 ? "once" : n + " times"); } }
+    if (!bad && c.docs && x.m.docs.length !== c.docs) { bad = "has " + x.m.docs.length + (x.m.docs.length === 1 ? " page" : " pages"); }
+    if (!bad && /Error!|!Syntax/.test(t)) { bad = "has an error message"; }
+    return bad;
   };
 }());

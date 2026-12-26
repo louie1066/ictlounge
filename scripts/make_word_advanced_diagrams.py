@@ -152,6 +152,47 @@ def section_4():
         sheet(24, 136, 340, 200, True), left(44, 172, "The meeting is in", 20), *field(44, 206, "REF Room", 19, 110), left(164, 206, "room 5.", 20, bold=True), *rows(44, 228, 300, 2), left(44, 280, "Please find", 20), *field(152, 280, "REF Room", 19, 110), left(44, 314, "room 5 before two.", 20, bold=True), *card(24, 354, 288, 104, BLUE, "Fill-in", "one place", "prints your answer"), *card(328, 354, 288, 104, GREEN, "Ask + Ref", "many places", "Ask itself prints nothing")])
 
 
+def section_5():
+    pic("section-5-sums-labels-and-lists", "A sheet of labels, a list of names and a sum: three more things that mail merge can make", [
+        sheet(24, 26, 208, 280, True), *[q for r in range(4) for c in range(2) for q in (rect(38 + c * 92, 42 + r * 63, 86, 56, "#ffffff", PURPLE[1], 2, 6), *rows(48 + c * 92, 58 + r * 63, 62, 2))],
+        sheet(254, 26, 202, 160, True), *[left(270, 60 + k * 34, n, 20) for k, n in enumerate(("Cole, Ben", "Haddad, Dina", "Silva, Ana", "Vuk, Goran"))], box(254, 206, 202, 100, AMBER, rx=9), text(355, 246, "85 - 40", 26, mono=True), text(355, 286, "= \u00a345.00", 26, bold=True)])
+    write("formula-field", "The formula field starts with an equals sign. It takes 40 from 85, and the letter shows 45 pounds", [
+        head("Word can calculate"), *codebox(24, 60, 592, 90, "= { MERGEFIELD Fee } - { MERGEFIELD Paid }", '\\# "\u00a30.00"', size=20, gap=34), arrow(320, 158, 320, 190), box(120, 198, 400, 60, AMBER, rx=9), text(320, 238, "85 - 40 = 45", 27, bold=True, mono=True), arrow(320, 264, 320, 296),
+        sheet(120, 302, 400, 66, True), left(144, 344, "You still owe \u00a345.00.", 23), *[q for k, (a, b) in enumerate((("+", "add"), ("-", "take away"), ("*", "times"), ("/", "divide"))) for q in (box(24 + k * 150, 388, 142, 70, BLUE, rx=8), text(95 + k * 150, 416, a, 25, bold=True, mono=True), text(95 + k * 150, 446, b, 19))]])
+    names = ["Ana", "Ben", "Chloe", "Dina", "Eli", "Fay"]
+    p = [head("One sheet, many labels"), arrow(304, 222, 336, 222)]
+    for x, title, done in ((24, "Your sheet", 0), (340, "The finished sheet", 1)):
+        p += [text(x + 138, 78, title, 21, bold=True), sheet(x, 90, 276, 266, True)]
+        for k in range(6):
+            lx, ly = x + 12 + k % 2 * 128, 102 + k // 2 * 82
+            p += [rect(lx, ly, 122, 74, "#ffffff", PURPLE[1], 2, 6)]
+            if done:
+                p += [left(lx + 12, ly + 32, names[k], 20, bold=True), *rows(lx + 12, ly + 44, 80, 2)]
+            elif k:
+                p += [left(lx + 8, ly + 30, "\u00abNext...\u00bb", 18, fill=PURPLE[1], bold=True), left(lx + 8, ly + 58, "\u00abName\u00bb", 18)]
+            else:
+                p += [left(lx + 8, ly + 44, "\u00abName\u00bb", 18)]
+    write("label-sheet", "On the left, the master document: the first label has the fields, the others have Next Record and the same fields. On the right, six labels with six different people", [*p, *card(24, 374, 592, 84, AMBER, "Fill in only the first label", "Then click Update Labels. Word does the others for you.", tsize=22, size=20)])
+    write("custom-label", "A label sheet with three labels across and four down. Arrows show the height and the width of one label", [
+        head("Measure your own labels"), sheet(150, 66, 300, 290, True), *[rect(166 + c * 91, 82 + r * 66, 84, 58, AMBER[0] if not (r or c) else "#ffffff", PURPLE[1], 2, 5) for r in range(4) for c in range(3)],
+        text(80, 104, "height", 20, bold=True), text(80, 128, "4 cm", 20), arrow(116, 111, 160, 111), text(208, 390, "width 6 cm", 20, bold=True), arrow(208, 372, 208, 344), text(540, 104, "3 across", 21, bold=True), arrow(498, 98, 456, 98), text(540, 300, "4 down", 21, bold=True), arrow(502, 294, 456, 294), *card(24, 408, 592, 54, BLUE, "Height x down and width x across must fit on the page.", tsize=20)])
+    write("directory", "Letters: one page for each record. Directory: all the records on one page", [
+        head("Letters or a directory?"), *card(24, 60, 280, 236, BLUE, "Letters"), *[q for k, n in enumerate(("Ana", "Ben", "Chloe")) for q in (sheet(44 + k * 82, 120, 76, 100), text(82 + k * 82, 160, n, 18, bold=True), *rows(54 + k * 82, 174, 54, 2))], text(164, 262, "one page for each record", 20),
+        *card(336, 60, 280, 236, GREEN, "Directory"), sheet(366, 104, 220, 132, True), *[left(382, 136 + k * 30, n, 19) for k, n in enumerate(("Silva, Ana: 15", "Cole, Ben: 34", "Adeyemi, Chloe: 47"))], text(476, 268, "all the records in one list", 20),
+        *card(24, 314, 592, 144, AMBER, "Two things to remember", "Press Enter after the last field.", "Type the title only in the finished document.", "In the master document, it would come again for every record.", size=20)])
+    write("next-record", "A page with two tickets. Next Record stands between them, so the first ticket is for Ana and the second one for Ben", [
+        head("Next Record stays on the same page"), *[q for x, f in ((24, 0), (356, 1)) for q in (sheet(x, 66, 260, 260, True), rect(x + 16, 84, 228, 78, "#ffffff", PURPLE[1], 2, 8), rect(x + 16, 230, 228, 78, "#ffffff", PURPLE[1], 2, 8), text(x + 130, 132, "Ticket for Ana" if f else "Ticket for \u00abName\u00bb", 21, bold=True), text(x + 130, 278, "Ticket for Ben" if f else "Ticket for \u00abName\u00bb", 21, bold=True))],
+        *field(60, 204, "\u00abNext Record\u00bb", 21, 176), arrow(292, 196, 348, 196), *card(24, 344, 288, 114, BLUE, "Next Record", "always goes on to the", "next person"), *card(328, 344, 288, 114, AMBER, "Next Record If", "goes on only if a", "condition is true")])
+    write("embed-or-link", "Embedded: the table is a copy inside the document. Linked: the table shows what is in the workbook, also after a change", [
+        head("Embedded or linked?"), *card(24, 60, 280, 272, BLUE, "Embedded"), *card(336, 60, 280, 272, GREEN, "Linked"), *[q for x, lk in ((24, 0), (336, 1)) for q in (box(x + 24, 106, 100, 88, ("#dcfce7", "#15803d"), rx=7), text(x + 74, 142, "Excel", 21, bold=True), text(x + 74, 174, "9 \u2192 12", 21), sheet(x + 156, 106, 100, 130, True), text(x + 206, 150, "Word", 21, bold=True), text(x + 206, 192, "12" if lk else "9", 28, bold=True))],
+        arrow(464, 150, 488, 150), text(164, 270, "a copy inside the letter", 20), text(164, 302, "It does not change.", 20), text(476, 270, "a link to the workbook", 20), text(476, 302, "It can be updated.", 20), *card(24, 350, 592, 108, AMBER, "Which one?", "You send the file to other people: embed it.", "The numbers will change and you have the workbook: link it.", size=20)])
+    p = [head("Before you hand in")]
+    for k, (a, b) in enumerate((("Who?", "the right people, and nobody else"), ("Fields?", "spaces, commas and no empty lines"), ("Dates and money?", "the format of the task"), ("Text?", "one letter with each conditional text"), ("Files?", "exact names, in the right folder"))):
+        y = 58 + k * 80
+        p += [box(24, y, 592, 70, GREEN if k % 2 else BLUE, rx=9), tick(52, y + 36), left(84, y + 31, a, 22, bold=True), left(84, y + 58, b, 20)]
+    write("merge-checklist", "A checklist: who, fields, dates and money, text, files", p)
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_") and v.__module__ == __name__]:
         f()
