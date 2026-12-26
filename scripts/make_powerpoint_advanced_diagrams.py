@@ -201,6 +201,64 @@ def section_3():
           [(".png", ["Drawings, logos. The background can be see-through"]), (".jpg", ["Photos. Small files, no see-through background"]), (".gif", ["Only 256 colours. It can move"]), (".svg", ["Drawings that stay sharp at every size"])])
 
 
+def node(x, y, w, h, s, fill="#156082", size=19, rx=10):
+    return [rect(x, y, w, h, fill, INK, 2, rx), text(x + w / 2, y + h / 2 + size * 0.36, s, size=size, bold=True, fill="#ffffff")]
+
+
+def term(x, y, w, h, s, size=19):
+    return node(x, y, w, h, s, "#166534", size, h / 2)
+
+
+def diamond(x, y, w, h, s, size=19):
+    return [path(f"M{x + w / 2} {y}L{x + w} {y + h / 2}L{x + w / 2} {y + h}L{x} {y + h / 2}Z", "#9a3412", INK, 2), text(x + w / 2, y + h / 2 + 7, s, size=size, bold=True, fill="#ffffff")]
+
+
+def section_4():
+    cover("section-4-smartart-and-flowcharts", "A flowchart: start, a question with the answers yes and no, and two next steps", [
+        *term(150, 18, 180, 50, "Start", 22), arrow("M240 70V104", width=5), *diamond(130, 108, 220, 116, "Raining?", 22), path("M130 166H86V240", "none", LINE, 5), path("M350 166H394V240", "none", LINE, 5),
+        path("M76 236L86 254L96 236Z", LINE, LINE, 2), path("M384 236L394 254L404 236Z", LINE, LINE, 2), text(108, 152, "Yes", size=22, bold=True), text(372, 152, "No", size=22, bold=True), *node(16, 256, 150, 60, "Big tent", size=22), *node(314, 256, 150, 60, "Field", size=22)])
+    p = [head("Which diagram do you need?")]
+    for k, (n, s) in enumerate([("Process", "Steps in an order"), ("Cycle", "The last step leads to the first"), ("Hierarchy", "Who is above whom"), ("Pyramid", "The base is the biggest part")]):
+        x, y = 20 + k % 2 * 306, 56 + k // 2 * 212
+        p += [box(x, y, 294, 200, COLS[k]), text(x + 147, y + 158, n, size=22, bold=True), text(x + 147, y + 184, s, size=18)]
+        f = "#156082"
+        if k == 0:
+            p += [rect(x + 24 + i * 90, y + 44, 64, 56, f, INK) for i in range(3)] + [arrow(f"M{x + 90 + i * 90} {y + 72}H{x + 112 + i * 90}", width=4) for i in range(2)]
+        elif k == 1:
+            p += [path(f"M{x + 147} {y + 26}a48 48 0 1 1 -1 0", "none", LINE, 5)] + [circle(x + 147 + a, y + 74 + b, 19, f, INK, 2) for a, b in ((0, -48), (42, 24), (-42, 24))]
+        elif k == 2:
+            p += [path(f"M{x + 147} {y + 50}V{y + 72}M{x + 67} {y + 88}V{y + 72}H{x + 227}V{y + 88}M{x + 147} {y + 72}V{y + 88}", "none", LINE, 3), rect(x + 112, y + 20, 70, 32, f, INK)] + [rect(x + 34 + i * 80, y + 88, 66, 32, f, INK) for i in range(3)]
+        else:
+            p += [path(f"M{x + 147} {y + 14}L{x + 171} {y + 50}H{x + 123}Z", f, "#fff", 3), path(f"M{x + 123} {y + 50}H{x + 171}L{x + 195} {y + 86}H{x + 99}Z", f, "#fff", 3), path(f"M{x + 99} {y + 86}H{x + 195}L{x + 219} {y + 124}H{x + 75}Z", f, "#fff", 3)]
+    write("which-smartart", "Which diagram do you need? Process: steps in an order. Cycle: the last step leads to the first. Hierarchy: who is above whom. Pyramid: the base is the biggest part", p)
+    p = [head("Type on the left, see it on the right"), rect(20, 70, 230, 300, "#f8fafc"), left(38, 104, "Text Pane", 21, bold=True)] + [left(38, 150 + i * 44, "\u2022 " + s, 21) for i, s in enumerate(["Hear it", "Play it", "Share it"])]
+    p += [arrow("M258 200H296", width=5)] + [n for i, s in enumerate(["Hear it", "Play it", "Share it"]) for n in node(306 + i * 112, 160, 96, 80, s, size=18)] + [arrow(f"M{403 + i * 112} 200H{416 + i * 112}", width=3) for i in range(2)]
+    write("text-pane", "The Text Pane on the left has the lines Hear it, Play it and Share it. On the right the diagram has the same three words in three boxes with arrows. Enter makes a new shape, Tab goes one level down, Shift and Tab goes one level up", p + [*lines(320, 410, ["Enter: a new shape. Tab: one level down.", "Shift + Tab: one level up."], 21, 32, "middle")])
+    pair("list-to-smartart", "Before: a slide with three bullets, Come, Listen, Dance. After Convert to SmartArt: the same three words in three boxes with arrows", "Convert to SmartArt",
+         ("A list", ["Three bullets", "Nobody sees that", "the order matters"], lambda x, y: [rect(x, y, 260, 160)] + [left(x + 30, y + 46 + i * 42, "\u2022 " + s, 23) for i, s in enumerate(["Come", "Listen", "Dance"])]),
+         ("A process", ["The arrows show", "the order", "at once"], lambda x, y: [rect(x, y, 260, 160)] + [n for i, s in enumerate(["Come", "Listen", "Dance"]) for n in node(x + 8 + i * 84, y + 50, 72, 60, s, size=18)] + [path(f"M{x + 82 + i * 84} {y + 72}L{x + 90 + i * 84} {y + 80}L{x + 82 + i * 84} {y + 88}", "none", INK, 3) for i in range(2)]))
+    p = [head("Promote and Demote"), *node(240, 62, 160, 54, "Leader"), path("M320 116V140M130 160V140H510V160M320 140V160", "none", LINE, 3), *node(50, 160, 160, 54, "Music"), *node(240, 160, 160, 54, "Food"), *node(430, 160, 160, 54, "Tickets"), path("M130 214V256", "none", LINE, 3), *node(50, 256, 160, 54, "Whistle class", "#6b21a8", 18),
+         arrow("M236 300H226V236", width=4), left(246, 292, "Demote: one level down.", 20), left(246, 320, "It goes under the shape before it.", 20)]
+    write("promote-demote", "An organization chart. Leader is at the top. Under it are Music, Food and Tickets. Whistle class is one level lower, under Music. Demote moves a shape one level down, under the shape before it. Promote moves it one level up", p + [box(60, 366, 520, 84, AMBER), *lines(320, 400, ["Promote: one level up.", "Add Shape After: a new shape on the same level."], 20, 30, "middle")])
+    p = [head("Three shapes are enough")]
+    for k, (n, s) in enumerate([("Terminator", "Start and end"), ("Process", "One step: do something"), ("Decision", "A question: yes or no")]):
+        y = 66 + k * 132
+        p += [box(20, y, 600, 120, COLS[k]), left(280, y + 56, n, 24, bold=True), left(280, y + 88, s, 20)] + (term(50, y + 34, 190, 54, "Start") if k == 0 else node(50, y + 30, 190, 62, "Open the gate", size=20, rx=2) if k == 1 else diamond(45, y + 8, 200, 104, "Ticket?"))
+    write("flowchart-shapes", "Three shapes are enough for a flowchart. Terminator: start and end. Process, a rectangle: one step, do something. Decision, a diamond: a question with yes or no", p)
+    p = [head("Joined, or only near?")]
+    for x, t, on in ((20, "A connector", True), (328, "A free line", False)):
+        p += [box(x, 58, 292, 330, GREEN if on else RED), text(x + 146, 92, t, size=22, bold=True), *node(x + 20, 120, 110, 52, "Gate", size=20), *node(x + 160, 226, 110, 52, "Stage", size=20), path(f"M{x + 160} 252H{x + 150}", "none", "none", 0)]
+        p += [arrow(f"M{x + 75} 172V252H{x + 157}" if on else f"M{x + 75} 200V282H{x + 130}", width=4)] + ([circle(x + 75, 172, 7, "#16a34a", "#fff", 2), circle(x + 160, 252, 7, "#16a34a", "#fff", 2)] if on else [])
+        p += lines(x + 146, 328, ["Move a shape:", "the line follows"] if on else ["Move a shape:", "the line stays behind"], 20, 28, "middle")
+    write("joined-or-near", "On the left a connector: green points show that the line is joined to the boxes Gate and Stage. Move a shape and the line follows. On the right a free line: it ends near the boxes. Move a shape and the line stays behind", p + [text(320, 436, "Green points: the line is joined.", size=21, bold=True)])
+    p = [head("Three kinds of connector")]
+    for k, (n, s) in enumerate([("Straight", "The shortest way"), ("Elbow", "Tidy corners"), ("Curved", "A soft bend")]):
+        x = 20 + k * 206
+        p += [box(x, 60, 188, 330, COLS[k]), rect(x + 16, 90, 70, 44, "#156082", INK), rect(x + 102, 226, 70, 44, "#156082", INK)]
+        p += [arrow(f"M{x + 51} 136L{x + 126} 221", width=4) if k == 0 else arrow(f"M{x + 51} 136V180H{x + 137}V221", width=4) if k == 1 else arrow(f"M{x + 51} 136C{x + 51} 196 {x + 137} 160 {x + 137} 221", width=4), text(x + 94, 320, n, size=23, bold=True), text(x + 94, 352, s, size=18)]
+    write("three-connectors", "Three kinds of connector between the same two boxes. Straight: the shortest way. Elbow: tidy corners. Curved: a soft bend. Use one kind in the whole flowchart", p + [text(320, 436, "Use one kind in the whole flowchart.", size=21, bold=True)])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

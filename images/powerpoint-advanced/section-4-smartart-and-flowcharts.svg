@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart: start, a question with the answers yes and no, and two next steps</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="150" y="18" width="180" height="50" rx="25.0" fill="#166534" stroke="#1e293b" stroke-width="2" />
+  <text x="240.0" y="50.92" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Start</text>
+  <path d="M240 70V104" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M240.0 108L350 166.0L240.0 224L130 166.0Z" fill="#9a3412" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="240.0" y="173.0" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Raining?</text>
+  <path d="M130 166H86V240" fill="none" stroke="#475569" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M350 166H394V240" fill="none" stroke="#475569" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M76 236L86 254L96 236Z" fill="#475569" stroke="#475569" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M384 236L394 254L404 236Z" fill="#475569" stroke="#475569" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="108" y="152" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <text x="372" y="152" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <rect x="16" y="256" width="150" height="60" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="91.0" y="293.92" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Big tent</text>
+  <rect x="314" y="256" width="150" height="60" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="389.0" y="293.92" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Field</text>
+</svg>

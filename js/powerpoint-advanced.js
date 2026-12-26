@@ -17,7 +17,10 @@
       Checks: "ownlayout": "is" the name, "ph", "hb", "slides"; "masters": "is": [["Kids", "meadow"]], "slides": [3, 4], "of": "Kids"; "savedas": "t", "n".
    3. Shapes and pictures (Section 3). Object: "fk" kind of fill, "tr" Transparency, "sh" Shadow, "d3" 3-D effect; a picture: "br" and "ct" (percent), "rc" Recolor; the drawing "fishsvg" (an .svg file): "cv" Convert to Shape, "p1" and "p2" the colours of its parts.
       Presentation: "ds" the default shape, "gl" Gridlines, "gd" Guides, "sp": [["png", "Turtle 1", "turtle"]] objects that were saved as a picture.
-      Lines: "[Format Painter, slide 1: from Rectangle 2 to Oval 3]", "[Set as Default Shape: Rectangle 2, slide 1]", "[Distribute on slide 1: Horizontally, Align to Slide]", "[Save as Picture, slide 1: Fish 1 as fish.png]". Checks: "spread" ("of", "way": h or v), "defshape" ("is"), "savedpic" ("t", "n"). */
+      Lines: "[Format Painter, slide 1: from Rectangle 2 to Oval 3]", "[Set as Default Shape: Rectangle 2, slide 1]", "[Distribute on slide 1: Horizontally, Align to Slide]", "[Save as Picture, slide 1: Fish 1 as fish.png]". Checks: "spread" ("of", "way": h or v), "defshape" ("is"), "savedpic" ("t", "n").
+   4. SmartArt and flowcharts (Section 4). Object {"pic": "smart", "ad": {"sk": "hier", "si": [["Boss", 0], ["Cook", 1]], "sc": colours, "ss": style}}. New shapes: diamond (Decision) and term (Terminator). A line or an arrow: "cn": {"a": [2, "b"], "b": [3, "t"]} is joined to shape 2 at the bottom and to shape 3 at the top, "cs" its type.
+      Lines: "[Insert SmartArt, slide 2: Basic Process; Pick / Wash / Press]", "[Text Pane, slide 2: Boss / - Cook / - Waiter]", "[Convert to SmartArt, slide 2: Basic Cycle]", "[Convert SmartArt to text, slide 2]", "[Connect, slide 2: Rectangle 2 bottom to Decision 3 top, Elbow]", "[Change Arrow 5, slide 2: ... to ..., Straight]".
+      Checks: "smart": "slide", "sk", "items": [["Boss", 0], ...] or ["Pick", ...], "sc", "ss", "none"; "joined": "links": [[of, of, type], ...], "max". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -426,9 +429,10 @@
   };
 
   /* ---------- 3. Shapes and pictures ---------- */
+  var SAY = {};   // SAY[key]: what a screen reader says when an own object has no alt text
   var OWN = {};   // own kinds of object: {name, w, h, draw: function (p, w, h) -> the inside of an svg in a box of w x h cm, or html}
   function own(key, name, w, h, draw) { OWN[key] = draw; M.CLIP_PICS[key] = [name, w, h]; }
-  DRAW.push(function (h, p) { return p.pic && OWN[p.pic] ? h.replace(/<img[^>]*>/, function (img) { return '<span class="ppa-art" role="img" aria-label="' + (/alt="([^"]*)"/.exec(img) || ["", ""])[1] + '">' + OWN[p.pic](p) + "</span>"; }).replace('class="ppt-pic', 'class="ppt-pic ppa-own') : h; });
+  DRAW.push(function (h, p) { return p.pic && OWN[p.pic] ? h.replace(/<img[^>]*>/, function (img) { return '<span class="ppa-art" role="img" aria-label="' + ((/alt="([^"]*)"/.exec(img) || ["", ""])[1] || esc(SAY[p.pic] ? SAY[p.pic](p) : M.CLIP_PICS[p.pic][0])) + '">' + OWN[p.pic](p) + "</span>"; }).replace('class="ppt-pic', 'class="ppt-pic ppa-own') : h; });
   function isShape(p) { return !!p.shape && !M.isLine(p) && p.shape !== "text"; }
   function isPicture(p) { return !!p.pic && !OWN[p.pic]; }
   var COLS = { orange: ["Orange", "#f59e0b"], red: ["Red", "#dc2626"], blue: ["Blue", "#2563eb"], green: ["Green", "#16a34a"], purple: ["Purple", "#7e22ce"], yellow: ["Yellow", "#fde047"], grey: ["Grey", "#94a3b8"] };
@@ -542,6 +546,259 @@
   M.checks.defshape = function (c, st) { var d = get(deckAd(st), "ds"), P = ppt().PAINTS, bad = ""; if (!d) { return "There is no default shape yet"; } Object.keys(c.is).some(function (k) { bad = d[k] !== c.is[k] ? "The default shape has " + (k === "fill" ? "the fill " + (d.fill ? P[d.fill][0] : "none") : "another look") : ""; return !!bad; }); return bad; };
   M.checks.savedpic = function (c, st) { var l = get(deckAd(st), "sp") || [], hit = l.filter(function (x) { return x[0] === c.t && x[1].indexOf(c.of || "") === 0; }), low = function (x) { return String(x).toLowerCase().replace(/[ _-]+/g, " "); }; return !l.length ? "Nothing is saved as a picture yet" : !hit.length ? "The last picture is " + l[l.length - 1][1] + " as ." + l[l.length - 1][0] : hit.some(function (x) { return low(x[2]) === low(c.n); }) ? "" : "The file is called " + hit[hit.length - 1][2]; };
 
-  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get };
+  /* ---------- 4. SmartArt and flowcharts ---------- */
+  Object.assign(M.SHAPES, { diamond: ["Decision", 7, 4.5, [0.22, 0.22, 0.78, 0.78]], term: ["Terminator", 7, 2.4, [0.08, 0, 0.92, 1]] });
+  old.outline = M.outline;
+  M.outline = function (k, w, h, o) {   // ppt_more_outline() in generate.py is the same
+    var r = N(Math.min(h, w) / 2), n = N;
+    if (k === "diamond") { return "M" + n(w / 2) + " 0L" + n(w) + " " + n(h / 2) + "L" + n(w / 2) + " " + n(h) + "L0 " + n(h / 2) + "Z"; }
+    if (k === "term") { return "M" + r + " 0L" + n(w - r) + " 0A" + r + " " + r + " 0 0 1 " + n(w - r) + " " + n(h) + "L" + r + " " + n(h) + "A" + r + " " + r + " 0 0 1 " + r + " 0Z"; }
+    return old.outline(k, w, h, o);
+  };
+  function N(v) { return String(Math.round(v * 100) / 100); }
+  var KIND = { process: "Basic Process", cycle: "Basic Cycle", hier: "Organization Chart", pyramid: "Basic Pyramid", list: "Vertical Box List" };
+  function isSmart(p) { return p.pic === "smart"; }
+  set("object", "sk", "SmartArt layout", { fits: isSmart, v: KIND, d: "process" });
+  set("object", "sc", "Change Colors", { fits: isSmart, v: { accent: "Accent 1", colorful: "Colorful", dark: "Dark" }, d: "accent" });
+  set("object", "ss", "SmartArt Style", { fits: isSmart, v: { simple: "Simple Fill", white: "White Outline", three: "3-D Polished" }, d: "simple" });
+  set("object", "si", "Text Pane", { fits: function () { return false; }, free: true });
+  function itemsOf(p) { return get(p.ad, "si") || [["", 0], ["", 0], ["", 0]]; }
+  function treeOf(items) {   // [{t, kids: [...]}]: the levels of the Text Pane as a tree
+    var top = { kids: [] }, way = [top];
+    items.forEach(function (x) { var lv = Math.min(x[1], way.length - 1), n = { t: x[0], kids: [] }; way = way.slice(0, lv + 1); way[lv].kids.push(n); way.push(n); });
+    return top.kids;
+  }
+  var RAIN = ["#156082", "#9a3412", "#166534", "#6b21a8", "#0f4c81", "#7f1d1d"];
+  function smartLay(p) {   // where everything is, in cm from the top left corner of the diagram. scripts/make_powerpoint_advanced_practice.py draws the same from scripts/dump_powerpoint_advanced.js. b: boxes, l: lines [x, y, x, y, arrow]
+    var k = get(p.ad, "sk"), tree = treeOf(itemsOf(p)), n = tree.length || 1, w = p.w, h = p.h, b = [], l = [];
+    function add(x, y, bw, bh, node, i, more) { b.push(Object.assign({ x: x, y: y, w: bw, h: bh, t: node.t, i: i }, more)); }
+    if (k === "process") {
+      var gap = Math.min(2.2, w * 0.3 / n), bw = (w - gap * (n - 1)) / n, bh = Math.min(h, Math.max(3.5, bw * 0.75)), y = (h - bh) / 2;
+      tree.forEach(function (t, i) { add(i * (bw + gap), y, bw, bh, t, i, { kids: t.kids }); if (i) { l.push([i * (bw + gap) - gap + 0.25, h / 2, i * (bw + gap) - 0.25, h / 2, 1]); } });
+    } else if (k === "list") {
+      var g = 0.35, lh = (h - g * (n - 1)) / n;
+      tree.forEach(function (t, i) { add(0, i * (lh + g), t.kids.length ? w * 0.34 : w, lh, t, i); if (t.kids.length) { add(w * 0.34, i * (lh + g), w * 0.66, lh, { t: "" }, i, { pale: true, kids: t.kids }); } });
+    } else if (k === "pyramid") {
+      var ph = h / n, pw = Math.min(w * 0.62, h * 1.5);
+      tree.forEach(function (t, i) { add((w - pw) / 2, i * ph, pw, ph, t, i, { cut: [0.5 - (i / n) / 2, 0.5 + (i / n) / 2, 0.5 + ((i + 1) / n) / 2, 0.5 - ((i + 1) / n) / 2], room: pw * Math.max(0.42, (i + 0.55) / n) }); });
+    } else if (k === "cycle") {
+      var ch = Math.min(3, h * 0.27), cw = Math.min(w * 0.3, 7.4), rx = Math.min((w - cw) / 2, (h - ch) * 0.85), ry = (h - ch) / 2, at = function (a) { return [w / 2 + rx * Math.sin(a), h / 2 - ry * Math.cos(a)]; };
+      tree.forEach(function (t, i) { var c = at(i * 2 * Math.PI / n); add(c[0] - cw / 2, c[1] - ch / 2, cw, ch, t, i); });
+      if (n > 1) {
+        tree.forEach(function (t, i) {   // a short arrow between two boxes, along the ring
+          var a0 = i * 2 * Math.PI / n, a1 = (i + 1) * 2 * Math.PI / n, s, e, step = (a1 - a0) / 40, free = function (a) { var c = at(a); return b.every(function (q) { return c[0] < q.x - 0.15 || c[0] > q.x + q.w + 0.15 || c[1] < q.y - 0.15 || c[1] > q.y + q.h + 0.15; }); };
+          for (s = a0; s < a1 && !free(s); s += step) { /* the first free place */ }
+          for (e = a1; e > s && !free(e); e -= step) { /* the last one */ }
+          if (e > s) { s = at(s); e = at(e); l.push([s[0], s[1], e[0], e[1], 1]); }
+        });
+      }
+    } else {
+      var deep = function (t) { return 1 + t.reduce(function (m, x) { return Math.max(m, x.kids.length ? deep(x.kids) : 0); }, 0); }, wide = function (t) { return t.kids.length ? t.kids.reduce(function (s, x) { return s + wide(x); }, 0) : 1; }, rows = deep(tree), all = tree.reduce(function (s, t) { return s + wide(t); }, 0) || 1, uw = w / all, hh = Math.min(3.2, h / (rows + (rows - 1) * 0.45)), step = rows > 1 ? (h - hh) / (rows - 1) : 0, nw = Math.min(uw * 0.9, 9), put = function (list, x0, row, up) {
+        list.forEach(function (t) { var mine = wide(t) * uw, cx = x0 + mine / 2, y0 = rows > 1 ? row * step : (h - hh) / 2; add(cx - nw / 2, y0, nw, hh, t, row); if (up) { var mid = (up[1] + y0) / 2; l.push([up[0], up[1], up[0], mid, 0], [up[0], mid, cx, mid, 0], [cx, mid, cx, y0, 0]); } put(t.kids, x0, row + 1, [cx, y0 + hh]); x0 += mine; });
+      };
+      put(tree, 0, 0, null);
+    }
+    var c = get(p.ad, "sc"), size = 32, words = function (q) { return [q.t].concat((q.kids || []).map(function (x) { return "\u2022 " + x.t; })).filter(Boolean); };
+    b.forEach(function (q) {
+      q.col = c === "colorful" ? RAIN[q.i % RAIN.length] : c === "dark" ? "#334155" : "#156082";
+      var room = (q.room || q.w) - 0.6;
+      while (size > 9 && (words(q).some(function (t) { return t.split(" ").some(function (x) { return x.length * size * 0.0353 * 0.58 > room; }); }) || words(q).reduce(function (s, t) { return s + Math.ceil(t.length * size * 0.0353 * 0.54 / room); }, 0) * size * 0.0353 * 1.2 > q.h - 0.3)) { size--; }
+    });
+    return { b: b, l: l, size: size };
+  }
+  function smartHtml(p) {
+    var a = smartLay(p), st = get(p.ad, "ss"), q = function (v) { return Math.round(v / SW * 10000) / 100 + "cqw"; };
+    return '<svg class="ppa-lines" viewBox="0 0 ' + N(p.w) + " " + N(p.h) + '" preserveAspectRatio="none">' + a.l.map(function (x) {
+      var dx = x[2] - x[0], dy = x[3] - x[1], long = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / long, uy = dy / long, s = Math.min(0.7, long * 0.6);
+      return '<path d="M' + N(x[0]) + " " + N(x[1]) + "L" + N(x[2] - (x[4] ? ux * s : 0)) + " " + N(x[3] - (x[4] ? uy * s : 0)) + '" stroke="#64748b" stroke-width="' + (x[4] ? 0.22 : 0.09) + '" fill="none"/>' + (x[4] ? '<path fill="#64748b" d="M' + N(x[2]) + " " + N(x[3]) + "L" + N(x[2] - ux * s - uy * s * 0.6) + " " + N(x[3] - uy * s + ux * s * 0.6) + "L" + N(x[2] - ux * s + uy * s * 0.6) + " " + N(x[3] - uy * s - ux * s * 0.6) + 'Z"/>' : "");
+    }).join("") + "</svg>" + a.b.map(function (b) {
+      var cut = b.cut ? "clip-path:polygon(" + b.cut.map(function (v, i) { return N(v * 100) + "% " + (i < 2 ? "0" : "100%"); }).join(",") + ");" : "";
+      return '<span class="ppa-sa is-' + st + (b.pale ? " is-pale" : "") + (b.cut ? " is-cut" : "") + '" style="left:' + q(b.x) + ";top:" + q(b.y) + ";width:" + q(b.w) + ";height:" + q(b.h) + ";background-color:" + (b.pale ? "#e2e8f0" : b.col) + ";font-size:" + q(a.size * 0.0353) + ";" + cut + '"><span' + (b.room ? ' style="max-width:' + q(b.room) + '"' : "") + ">" + (b.pale ? "" : esc(b.t || "[Text]")) + (b.kids || []).map(function (x) { return '<span class="is-kid">\u2022 ' + esc(x.t || "[Text]") + "</span>"; }).join("") + "</span></span>";
+    }).join("");
+  }
+  SAY.smart = function (p) { return KIND[get(p.ad, "sk")] + ": " + itemsOf(p).map(function (x) { return x[0] || "empty"; }).join(", "); };
+  own("smart", "SmartArt", 29.21, 12.09, smartHtml);
+  function readItems(t) { return t.split(" / ").map(function (x) { var m = /^(-*)\s*(.*)$/.exec(x); return [m[2], m[1].length]; }); }   // "Boss / - Cook / - Waiter"
+  function smartAt(s) { return s.pics.map(isSmart).indexOf(true); }
+  function addSmart(s, kind, items) { var P = ppt(), t = P.insertPic(s, "smart"), i = t.pics.length - 1; return changePic(t, i, { sk: kind, si: items || [["", 0], ["", 0], ["", 0]] }); }
+  function toSmart(s, kind) {
+    var items = [];
+    (s.text.body || "").split("\n").forEach(function (t, i) { var m = /(?:^| )lv:(\d)/.exec(((s.fmt.body || [])[i] || [])[1] || ""); if (t.trim()) { items.push([t.trim(), m ? Number(m[1]) : 0]); } });
+    return items.length ? addSmart(ppt().withText(s, "body", ""), kind, items) : null;
+  }
+  function toText(s) {
+    var i = smartAt(s), items = itemsOf(s.pics[i]), P = ppt(), t = P.withPics(s, s.pics.filter(function (p, k) { return k !== i; }));
+    if (t.lay === "only" || t.lay === "title") { t = P.withLayout(t, "content"); }
+    return P.withText(t, "body", items.map(function (x) { return x[0]; }).join("\n"), items.some(function (x) { return x[1]; }) ? items.map(function (x) { return [0, x[1] ? "lv:" + Math.min(4, x[1]) : ""]; }) : null);
+  }
+  function onSlide(a, fn, words) { var at = a.st().at; a.putSlides(a.st().slides.map(function (s, i) { return i === at ? fn(s) : s; }), words); }
+  pane("smartart", "SmartArt", "SmartArt", {
+    on: "slide",
+    draw: function (a, body) {
+      var s = a.here(), i = smartAt(s), cfg = a.kit.cfg, row, kind;
+      if (i < 0) {
+        kind = a.field(body, "Choose a SmartArt graphic", a.select(Object.keys(KIND).map(function (k) { return [k, KIND[k]]; }), cfg._sk || "process"));
+        kind.setAttribute("data-set", "sakind"); kind.onchange = function () { cfg._sk = kind.value; };
+        row = a.row(body);
+        a.btn(row, "Insert SmartArt", function () { cfg._row = 0; onSlide(a, function (x) { return addSmart(x, kind.value); }, KIND[kind.value] + " is on the slide. Type the words in the Text Pane."); });
+        if ((s.text.body || "").trim()) { a.btn(row, "Convert to SmartArt", function () { cfg._row = 0; onSlide(a, function (x) { return toSmart(x, kind.value); }, "The list is a " + KIND[kind.value] + " now."); }); }
+        return;
+      }
+      var items = itemsOf(s.pics[i]).map(function (x) { return x.slice(); }), at = Math.max(0, Math.min(items.length - 1, cfg._row || 0)), n = a.elx("div", "ppa-textpane ppa-wide");
+      ["sk", "sc", "ss"].forEach(function (k) { a.control(body, k, get(s.pics[i].ad, k), function (v) { var c = {}; c[k] = v; a.obj(i, c, SET[k].n + ": " + wordOf(k, v) + "."); }); });
+      n.appendChild(a.elx("strong", null, "Text Pane"));
+      function put(words, row2) { cfg._row = row2 === undefined ? at : row2; a.obj(i, { si: items }, words); }
+      items.forEach(function (x, k) {
+        var inp = a.input("text", x[0], { maxLength: 60 }), line = a.elx("div", "ppa-tline" + (k === at ? " is-on" : ""));
+        inp.setAttribute("data-set", "row" + k); inp.setAttribute("aria-label", "Line " + (k + 1) + ", level " + (x[1] + 1)); inp.style.marginLeft = x[1] * 1.5 + "rem"; inp.placeholder = "[Text]";
+        inp.onfocus = function () { at = cfg._row = k; n.querySelectorAll(".ppa-tline").forEach(function (e, z) { e.classList.toggle("is-on", z === k); }); tools(); };
+        inp.onchange = function () { items[k][0] = inp.value.replace(/\s+/g, " ").trim(); put("Line " + (k + 1) + ": " + (items[k][0] || "empty") + ".", at); };
+        inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); items[k][0] = inp.value.trim(); items.splice(k + 1, 0, ["", x[1]]); put("There is a new line.", k + 1); setTimeout(function () { var f = a.kit.box.querySelector('[data-set="row' + (k + 1) + '"]'); if (f) { f.focus(); } }, 0); } };
+        line.appendChild(inp); n.appendChild(line);
+      });
+      body.appendChild(n);
+      row = a.row(body);
+      function end(k) { var e = k + 1; while (e < items.length && items[e][1] > items[k][1]) { e++; } return e; }   // a line and the lines under it
+      var B = {
+        "Add Shape After": function () { var e = end(at); items.splice(e, 0, ["", items[at][1]]); put("There is a new shape.", e); },
+        "Promote": function () { for (var k = at, e = end(at); k < e; k++) { items[k][1]--; } put("One level up."); },
+        "Demote": function () { for (var k = at, e = end(at); k < e; k++) { items[k][1]++; } put("One level down."); },
+        "Move Up": function () { var e = end(at), k = at - 1, part; while (k > 0 && items[k][1] > items[at][1]) { k--; } part = items.splice(at, e - at); items.splice.apply(items, [k, 0].concat(part)); put("The shape has moved.", k); },
+        "Move Down": function () { var e = end(at), f = end(e), part = items.splice(at, e - at); items.splice.apply(items, [f - part.length, 0].concat(part)); put("The shape has moved.", f - part.length); },
+        "Delete Shape": function () { var lv = items[at][1]; items.splice(at, 1); for (var k = at; k < items.length && items[k][1] > lv; k++) { items[k][1]--; } put("The shape is gone.", Math.max(0, at - 1)); }
+      }, btns = {};
+      Object.keys(B).forEach(function (k) { btns[k] = a.btn(row, k, B[k]); });
+      function tools() {
+        var up = at - 1; while (up >= 0 && items[up][1] > items[at][1]) { up--; }
+        btns.Promote.disabled = !items[at][1]; btns.Demote.disabled = !at || items[at][1] > items[at - 1][1] || items[at][1] > 2; btns["Move Up"].disabled = up < 0 || items[up][1] !== items[at][1];
+        btns["Move Down"].disabled = end(at) >= items.length || items[end(at)][1] !== items[at][1]; btns["Delete Shape"].disabled = items.length < 2; btns["Add Shape After"].disabled = items.length > 11;
+      }
+      tools();
+      row = a.row(body);
+      a.btn(row, "Convert to Text", function () { onSlide(a, toText, "The diagram is a list now."); });
+      a.btn(row, "Delete SmartArt", function () { onSlide(a, function (x) { return ppt().withPics(x, x.pics.filter(function (p, k) { return k !== i; })); }, "The SmartArt is gone."); });
+    }
+  });
+  M.checks.smart = function (c, st, t) {
+    var s = st.slides[c.slide - 1], i = s ? smartAt(s) : -1, p, bad = "", got, low = function (x) { return t.strict(x).toLowerCase(); };
+    if (i < 0) { return c.none ? "" : "There is no SmartArt on slide " + c.slide + " yet"; }
+    if (c.none) { return "There is still a SmartArt on slide " + c.slide; }
+    p = s.pics[i]; got = itemsOf(p);
+    if (c.sk && [].concat(c.sk).indexOf(get(p.ad, "sk")) < 0) { return "The SmartArt is a " + KIND[get(p.ad, "sk")] + ". It should be " + [].concat(c.sk).map(function (k) { return KIND[k]; }).join(" or "); }
+    if (c.items) {
+      c.items.some(function (x, k) { var y = got[k], at = x.join ? x : [x, 0]; bad = !y ? "The Text Pane has no line for " + at[0] + " yet" : low(y[0]) !== low(at[0]) ? "Line " + (k + 1) + " of the Text Pane is " + (y[0] || "empty") + ". It should be " + at[0] : y[1] !== at[1] ? y[0] + " is on level " + (y[1] + 1) + ". It should be on level " + (at[1] + 1) : ""; return !!bad; });
+      if (!bad && got.length > c.items.length) { bad = "The Text Pane has one line too many: " + (got[c.items.length][0] || "an empty line"); }
+      if (bad) { return bad; }
+    }
+    ["sc", "ss"].some(function (k) { if (c[k] && [].concat(c[k]).indexOf(get(p.ad, k)) < 0) { bad = SET[k].n + " is " + wordOf(k, get(p.ad, k)) + ". It should be " + [].concat(c[k]).map(function (v) { return wordOf(k, v); }).join(" or "); } return !!bad; });
+    return bad;
+  };
+
+  /* Connectors: "cn" is what a line or an arrow is joined to, {a: [id of a shape, side], b: [...]}, side t, r, b or l. Its ends follow the shapes each time a slide is made */
+  var SIDES = { t: "top", r: "right", b: "bottom", l: "left" }, SW = 33.87, nowSlide = null;
+  set("object", "cn", "Joined to", { fits: function () { return false; }, free: true, look: false });
+  set("object", "cs", "Connector type", { fits: M.isLine, v: { straight: "Straight", elbow: "Elbow", curve: "Curved" }, d: "straight" });
+  function site(p, side) { return { x: side === "l" ? p.x : side === "r" ? p.x + p.w : p.x + p.w / 2, y: side === "t" ? p.y : side === "b" ? p.y + p.h : p.y + p.h / 2 }; }
+  function byId(pics, id) { return pics.filter(function (p) { return p.shape && !M.isLine(p) && p.id === id; })[0]; }
+  function endsOf(o) { return [{ x: o.fx ? o.x + o.w : o.x, y: o.fy ? o.y + o.h : o.y }, { x: o.fx ? o.x : o.x + o.w, y: o.fy ? o.y : o.y + o.h }]; }
+  function fromEnds(e) { return { x: Math.min(e[0].x, e[1].x), y: Math.min(e[0].y, e[1].y), w: Math.abs(e[0].x - e[1].x), h: Math.abs(e[0].y - e[1].y), fx: e[0].x > e[1].x, fy: e[0].y > e[1].y }; }
+  TIDY.push(function (pics) {
+    if (!pics.some(function (p) { return p.ad && p.ad.cn; })) { return pics; }
+    return pics.map(function (p) {
+      var c = p.ad && p.ad.cn, e, out = {}, any = false;
+      if (!c || !M.isLine(p)) { return p; }
+      e = endsOf(p);
+      ["a", "b"].forEach(function (k, i) { var o = c[k] && SIDES[c[k][1]] && byId(pics, c[k][0]); if (o) { out[k] = c[k]; e[i] = site(o, c[k][1]); any = true; } });
+      return ppt().picWith(p, Object.assign(fromEnds(e), { ad: Object.assign({}, p.ad, { cn: any ? out : null }) }));
+    });
+  });
+  old.pulled = M.pulled;
+  M.pulled = function (o, d, dx, dy, straight) {   // the end of a line that comes close to the middle of a side joins that shape
+    var to = old.pulled(o, d, dx, dy, straight), was, now, i, best = null, c;
+    if (!M.isLine(o) || !nowSlide || !M.advOn) { return to; }
+    was = endsOf(o); now = endsOf(Object.assign({}, o, to)); i = Math.abs(was[0].x - now[0].x) + Math.abs(was[0].y - now[0].y) > 0.01 ? 0 : 1;
+    nowSlide.pics.forEach(function (p) { if (p.shape && p.shape !== "text" && !M.isLine(p)) { Object.keys(SIDES).forEach(function (k) { var z = site(p, k), far = Math.sqrt(Math.pow(z.x - now[i].x, 2) + Math.pow(z.y - now[i].y, 2)); if (far < 0.9 && (!best || far < best[0])) { best = [far, p.id, k, z]; } }); } });
+    c = Object.assign({}, (o.ad || {}).cn); delete c[i ? "b" : "a"];
+    if (best) { c[i ? "b" : "a"] = [best[1], best[2]]; now[i] = best[3]; }
+    return Object.assign(fromEnds(now), { ad: Object.assign({}, o.ad, { cn: c.a || c.b ? c : null }) });
+  };
+  function routeOf(p) {   // the corners of an elbow or a curved connector, in cm on the slide
+    var e = endsOf(p), c = (p.ad || {}).cn || {}, a = e[0], b = e[1], s = c.a ? c.a[1] : Math.abs(b.x - a.x) >= Math.abs(b.y - a.y) ? "h" : "v", t = c.b ? c.b[1] : s, flat = function (k) { return k === "l" || k === "r" || k === "h"; }, m;
+    if (flat(s) && flat(t)) { m = s === t && s !== "h" ? (s === "r" ? Math.max(a.x, b.x) + 1.2 : Math.min(a.x, b.x) - 1.2) : (a.x + b.x) / 2; return [a, { x: m, y: a.y }, { x: m, y: b.y }, b]; }
+    if (!flat(s) && !flat(t)) { m = s === t && s !== "v" ? (s === "b" ? Math.max(a.y, b.y) + 1.2 : Math.min(a.y, b.y) - 1.2) : (a.y + b.y) / 2; return [a, { x: a.x, y: m }, { x: b.x, y: m }, b]; }
+    return flat(s) ? [a, { x: b.x, y: a.y }, b] : [a, { x: a.x, y: b.y }, b];
+  }
+  function bentPath(p) {   // in cm from the top left corner of the line
+    var r = routeOf(p).map(function (q) { return { x: q.x - p.x, y: q.y - p.y }; }), n = r.length - 1, from = r[n - 1], to = r[n], long = Math.abs(to.x - from.x) + Math.abs(to.y - from.y) || 1, ux = (to.x - from.x) / long, uy = (to.y - from.y) / long, s = Math.min(long, Math.max(p.wt, 2.25) * 4.5 * 0.0353), head = p.hd === undefined ? p.shape === "arrow" : p.hd === "end", z = head ? { x: to.x - ux * s, y: to.y - uy * s } : to, P = function (q) { return N(q.x) + " " + N(q.y); }, d;
+    if (p.ad.cs === "curve") { d = "M" + P(r[0]) + (n === 3 ? "C" + P(r[1]) + " " + P(r[2]) + " " + P(z) : "Q" + P(r[1]) + " " + P(z)); } else { d = "M" + r.slice(0, n).map(P).join("L") + "L" + P(z); }
+    return [d, head ? "M" + P(to) + "L" + N(z.x - uy * s / 2) + " " + N(z.y + ux * s / 2) + "L" + N(z.x + uy * s / 2) + " " + N(z.y - ux * s / 2) + "Z" : ""];
+  }
+  DRAW.push(function (h, p) {
+    var d, a = p.ad || {};
+    if (!M.isLine(p)) { return h; }
+    if (a.cn) { h = h.replace('class="ppt-pic', 'class="ppt-pic ppa-joined' + (a.cn.a && a.cn.b ? "2" : "1")); }
+    if (!a.cs) { return h; }
+    d = bentPath(p);
+    h = h.replace(/<path d="[^"]*" fill="([^"]*)"/, '<path d="' + d[1] + '" fill="$1" stroke="none"/><path d="' + d[0] + '" fill="none"').replace(/(class="ppt-hit" d=")[^"]*"/, '$1' + d[0] + '" style="fill:none"');
+    return h.replace('class="ppt-lineart"', 'class="ppt-lineart" overflow="visible"');
+  });
+  function join(s, i, a, as, b, bs, type) { return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? setObj(p, { cn: { a: [a, as], b: [b, bs] }, cs: type }) : p; })); }
+  function lineBetween(s, a, as, b, bs, type) { var t = ppt().insertShape(s, "arrow"), i = t.pics.length - 1; t = ppt().withPics(t, t.pics.map(function (p, k) { return k === i ? ppt().picWith(p, { wt: 2.25, line: "deep" }) : p; })); return join(t, i, a, as, b, bs, type); }
+  pane("connect", "Connector", "Connector", {
+    on: "slide", hint: "A connector joins the middle of a side of one shape to a side of another shape.",
+    draw: function (a, body) {
+      var s = a.here(), name = function (p) { var t = ppt().objName(p); return p.text ? t + ": " + p.text.slice(0, 18) : t; }, shapes = s.pics.filter(function (p) { return p.shape && p.shape !== "text" && !M.isLine(p); }), cons = s.pics.filter(M.isLine), cfg = a.kit.cfg, now = a.kit.at(), who, p, c, f = {};
+      if (shapes.length < 2) { body.appendChild(a.elx("p", "ppa-hint", "You need two shapes on this slide.")); return; }
+      if (now && M.isLine(now)) { cfg._con = now.id; }
+      p = cons.filter(function (x) { return x.id === cfg._con; })[0];
+      who = a.field(body, "Connector", a.select([["", "New connector"]].concat(cons.map(function (x) { return [x.id, ppt().objName(x) + (x.ad && x.ad.cn && x.ad.cn.a && x.ad.cn.b ? "" : " (not joined)")]; })), p ? p.id : ""));
+      who.setAttribute("data-set", "conwho"); who.onchange = function () { cfg._con = Number(who.value); a.kit.leave(); a.again(); };
+      c = p ? (p.ad || {}).cn || {} : cfg._new || (cfg._new = { a: [shapes[0].id, "b"], b: [shapes[1].id, "t"], cs: "straight" });
+      function change() {
+        var type = f.cs.value;
+        if (!p) { cfg._new = { a: [Number(f.as.value), f.ad.value], b: [Number(f.bs.value), f.bd.value], cs: type }; return; }
+        if (!f.as.value || !f.bs.value) { onSlide(a, function (x) { return ppt().withPics(x, x.pics.map(function (q) { return q.id === p.id && M.isLine(q) ? setObj(q, { cs: type }) : q; })); }, "The connector has changed."); return; }
+        if (f.as.value === f.bs.value) { a.say("Choose two different shapes.", true); return; }
+        onSlide(a, function (x) { return join(x, x.pics.map(function (q) { return M.isLine(q) && q.id === p.id; }).indexOf(true), Number(f.as.value), f.ad.value, Number(f.bs.value), f.bd.value, type); }, "The connector has changed.");
+      }
+      [["as", "From", 0, "a"], ["ad", "Side", 1, "a"], ["bs", "To", 0, "b"], ["bd", "Side", 1, "b"]].forEach(function (x) {
+        var v = c[x[3]] ? c[x[3]][x[2]] : "";
+        f[x[0]] = a.field(body, (x[0] === "ad" ? "Side of the first shape" : x[0] === "bd" ? "Side of the second shape" : x[1]), a.select(x[2] ? Object.keys(SIDES).map(function (k) { return [k, SIDES[k]]; }) : (v ? [] : [["", "Not joined"]]).concat(shapes.map(function (q) { return [q.id, name(q)]; })), v || (x[2] ? "t" : "")));
+        f[x[0]].setAttribute("data-set", "con" + x[0]); f[x[0]].onchange = change;
+      });
+      f.cs = a.field(body, "Type", a.select([["straight", "Straight"], ["elbow", "Elbow"], ["curve", "Curved"]], p ? get(p.ad, "cs") : c.cs)); f.cs.setAttribute("data-set", "contype"); f.cs.onchange = change;
+      if (!p) { a.btn(a.row(body), "Add Connector", function () { change(); var n = cfg._new; if (n.a[0] === n.b[0]) { a.say("Choose two different shapes.", true); return; } cfg._new = null; onSlide(a, function (x) { return lineBetween(x, n.a[0], n.a[1], n.b[0], n.b[1], n.cs); }, "The two shapes are joined."); }); }
+      else { a.btn(a.row(body), "Delete Connector", function () { a.kit.leave(); cfg._con = 0; onSlide(a, function (x) { return ppt().withPics(x, x.pics.filter(function (q) { return !(M.isLine(q) && q.id === p.id); })); }, "The connector is gone."); }); }
+    }
+  });
+  old.deckLook4 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) { nowSlide = s; M.advOn = true; old.deckLook4(root, st, slideEl, s); };
+  function sideOf(w) { return Object.keys(SIDES).filter(function (k) { return SIDES[k] === w; })[0]; }
+  STEPS.push(function (l) {
+    var KN = function (w) { return Object.keys(KIND).filter(function (k) { return KIND[k] === w; })[0]; }, one = function (n, f) { return function (slides) { return slides.map(function (s, i) { return i === n - 1 ? f(s) : s; }); }; }, m;
+    if ((m = /^\[Insert SmartArt, slide (\d+): ([^;]+?)(?:; (.+))?\]$/.exec(l))) { return one(m[1], function (s) { return addSmart(s, KN(m[2]), m[3] ? readItems(m[3]) : null); }); }
+    if ((m = /^\[Text Pane, slide (\d+): (.+)\]$/.exec(l))) { return one(m[1], function (s) { return changePic(s, smartAt(s), { si: readItems(m[2]) }); }); }
+    if ((m = /^\[Convert to SmartArt, slide (\d+): (.+)\]$/.exec(l))) { return one(m[1], function (s) { return toSmart(s, KN(m[2])); }); }
+    if ((m = /^\[Convert SmartArt to text, slide (\d+)\]$/.exec(l))) { return one(m[1], toText); }
+    m = /^\[(Connect|Change (.+?)), slide (\d+): (.+?) (top|right|bottom|left) to (.+?) (top|right|bottom|left), (Straight|Elbow|Curved)\]$/.exec(l);
+    return m && one(m[3], function (s) {
+      var id = function (n) { var p = s.pics.filter(function (q) { return ppt().objName(q) === n; })[0]; if (!p) { throw new Error("Something that is not on the slide: " + n + " in " + l); } return p.id; }, type = m[8] === "Curved" ? "curve" : m[8].toLowerCase();
+      return m[2] ? join(s, s.pics.map(function (q) { return ppt().objName(q) === m[2]; }).indexOf(true), id(m[4]), sideOf(m[5]), id(m[6]), sideOf(m[7]), type) : lineBetween(s, id(m[4]), sideOf(m[5]), id(m[6]), sideOf(m[7]), type);
+    });
+  });
+  M.checks.joined = function (c, st, t) {   // "links": [[from: an "of", to: an "of", type or ""], ...], "loose": true: no connector may be free
+    var s = st.slides[c.slide - 1], cons = s.pics.filter(M.isLine), bad = "", say = function (p) { return p.text || ppt().objName(p); };
+    c.links.some(function (x) {
+      var a = s.pics[t.find(s, x[0])[0]], b = s.pics[t.find(s, x[1])[0]], hit;
+      if (!a || !b) { bad = "A shape of the flowchart is not on slide " + c.slide; return true; }
+      hit = cons.filter(function (p) { var n = p.ad && p.ad.cn; return n && n.a && n.b && n.a[0] === a.id && n.b[0] === b.id; });
+      bad = !hit.length ? cons.some(function (p) { var n = p.ad && p.ad.cn; return n && n.a && n.b && n.a[0] === b.id && n.b[0] === a.id; }) && !c.links.some(function (y) { return y[0].id === x[1].id && y[1].id === x[0].id; }) ? "The connector between " + say(a) + " and " + say(b) + " goes the wrong way" : "There is no connector from " + say(a) + " to " + say(b) + " that is joined at both ends" : x[2] && !hit.some(function (p) { return get(p.ad, "cs") === x[2]; }) ? "The connector from " + say(a) + " to " + say(b) + " is " + wordOf("cs", get(hit[0].ad, "cs")) + ". It should be " + wordOf("cs", x[2]) : "";
+      return !!bad;
+    });
+    if (!bad && c.max && cons.length > c.max) { bad = "There are " + cons.length + " connectors. " + c.max + " are enough"; }
+    return bad;
+  };
+
+  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf };
   if (NODE) { module.exports = M; }
 }());

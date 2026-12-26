@@ -6995,7 +6995,7 @@ PPT_SHAPES = {"text": ("Text Box", (0, 0, 1, 1)), "rect": ("Rectangle", (0, 0, 1
 PPT_PAINTS = {"teal": "#156082", "deep": "#0a3041", "white": "#ffffff", "paleyellow": "#fff6cc", "paleblue": "#dbeafe", "palegreen": "#dcfce7", "grey": "#a6a6a6", "yellow": "#ffff00", "red": "#ff0000", "darkred": "#7f1d1d",
               "darkgreen": "#14532d", "darkblue": "#002060", "purple": "#7030a0", "black": "#000000", "orange": "#ffc000", "blue": "#0070c0", "green": "#00b050"}   # as PAINTS there
 # PowerPoint for IGCSE ICT Section 3 (see part 3 at the top of js/powerpoint-igcse.js): more shapes, as SHAPES there, more keys of shapes, pictures and tables, and the keys of its checks
-PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854)),
+PPT_MORE_SHAPES = {"diamond": ("Decision", (0.22, 0.22, 0.78, 0.78)), "term": ("Terminator", (0.08, 0, 0.92, 1)), "line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854)),
                    "sunny": ("Sun", (0.3, 0.3, 0.7, 0.7)), "abprev": ("Action Button Back", (0, 0, 1, 1)), "abnext": ("Action Button Next", (0, 0, 1, 1)), "abfirst": ("Action Button Beginning", (0, 0, 1, 1)), "ablast": ("Action Button End", (0, 0, 1, 1)), "abhome": ("Action Button Home", (0, 0, 1, 1)), "abblank": ("Action Button Blank", (0, 0, 1, 1))}
 PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "ln", "lt"}
 PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"},
@@ -7018,9 +7018,10 @@ PPT_MORE_CHECKS |= {"timing": {"after", "min", "max", "click", "none", "slides"}
 PPT_WHOLE_CHECKS |= {"tested", "timing", "setup", "printout"}
 SLIDE_CHECK_TYPES |= {"media", "hidden", "moving", "link", "tested", "timing", "setup", "printout", "saynotes", "readable"}
 # PowerPoint Advanced (js/powerpoint-advanced.js): adv (a setting "key", or all those in "want", of a slide, of the object "of", or of the presentation) and the checks of its sections
-PPT_ADV_PICS = {"fishsvg": "Fish drawing"}   # its own kinds of object, such as SmartArt: the name of each one
+PPT_ADV_PICS = {"fishsvg": "Fish drawing", "smart": "SmartArt"}   # its own kinds of object, such as SmartArt: the name of each one
 PPT_ADV_CHECKS = {"adv": {"key", "is", "want", "slides", "of", "who"}, "sections": {"is"},
-                  "ownlayout": {"is", "ph", "hb", "slides"}, "masters": {"is", "of", "slides"}, "savedas": {"t", "n"}, "spread": {"of", "way", "min", "edges"}, "defshape": {"is"}, "savedpic": {"t", "n", "of"}}
+                  "ownlayout": {"is", "ph", "hb", "slides"}, "masters": {"is", "of", "slides"}, "savedas": {"t", "n"}, "spread": {"of", "way", "min", "edges"}, "defshape": {"is"}, "savedpic": {"t", "n", "of"},
+                  "smart": {"sk", "items", "sc", "ss", "none"}, "joined": {"links", "max"}}
 SLIDE_CHECK_TYPES |= set(PPT_ADV_CHECKS)
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
@@ -8240,6 +8241,11 @@ def ppt_more_outline(o):
         return ppt_button_path(o["shape"], o["w"], o["h"])
     n = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"
     kind, w, h = o["shape"], o["w"], o["h"]
+    if kind == "diamond":   # PowerPoint Advanced
+        return f"M{n(w / 2)} 0L{n(w)} {n(h / 2)}L{n(w / 2)} {n(h)}L0 {n(h / 2)}Z"
+    if kind == "term":
+        r = n(min(w, h) / 2)
+        return f"M{r} 0L{n(w - min(w, h) / 2)} 0A{r} {r} 0 0 1 {n(w - min(w, h) / 2)} {n(h)}L{r} {n(h)}A{r} {r} 0 0 1 {r} 0Z"
     if kind in ("line", "arrow"):
         a, b = (w if o.get("fx") else 0, h if o.get("fy") else 0), (0 if o.get("fx") else w, 0 if o.get("fy") else h)
         hd, wt = o.get("hd", "end" if kind == "arrow" else ""), o.get("wt", 1.5)

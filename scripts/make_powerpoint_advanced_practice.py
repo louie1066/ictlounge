@@ -26,7 +26,7 @@ PNS = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmln
 LAYS = {"title": TITLE, "content": CONTENT, "section": SECTION, "two": TWO, "only": ONLY}
 INKS = {"white": "FFFFFF", "darkred": "C00000", "red": "FF0000", "orange": "FFC000", "yellow": "FFFF00", "lightgreen": "92D050", "green": "00B050", "lightblue": "00B0F0", "blue": "0070C0", "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF"}
 PAINTS = {"teal": "156082", "deep": "0A3041", "white": "FFFFFF", "paleyellow": "FFF6CC", "paleblue": "DBEAFE", "palegreen": "DCFCE7", "grey": "A6A6A6", "yellow": "FFFF00", "red": "FF0000", "darkred": "7F1D1D", "darkgreen": "14532D", "darkblue": "002060", "purple": "7030A0", "black": "000000", "orange": "FFC000", "blue": "0070C0", "green": "00B050"}
-SHAPES = {"rect": "RECTANGLE", "round": "ROUNDED_RECTANGLE", "oval": "OVAL", "tri": "ISOSCELES_TRIANGLE", "right": "RIGHT_ARROW", "down": "DOWN_ARROW", "star": "STAR_5_POINT", "bubble": "ROUNDED_RECTANGULAR_CALLOUT", "crect": "RECTANGULAR_CALLOUT", "cround": "ROUNDED_RECTANGULAR_CALLOUT", "coval": "OVAL_CALLOUT", "sunny": "SUN"}
+SHAPES = {"rect": "RECTANGLE", "round": "ROUNDED_RECTANGLE", "oval": "OVAL", "tri": "ISOSCELES_TRIANGLE", "right": "RIGHT_ARROW", "down": "DOWN_ARROW", "star": "STAR_5_POINT", "bubble": "ROUNDED_RECTANGULAR_CALLOUT", "crect": "RECTANGULAR_CALLOUT", "cround": "ROUNDED_RECTANGULAR_CALLOUT", "coval": "OVAL_CALLOUT", "sunny": "SUN", "diamond": "FLOWCHART_DECISION", "term": "FLOWCHART_TERMINATOR"}
 OBJECT, SLIDE, DECK, OWN = [], [], [], {}   # features: f(shape, p, slide, d, all) for an object, f(slide, s, n, d) for a slide, f(d, data) for the file. OWN[pic name]: f(slide, p) -> shape
 
 
@@ -475,6 +475,104 @@ def effects(o, p, s, d, all_):
 
 
 OBJECT.append(effects)
+
+
+# Section 4: a SmartArt diagram is drawn as a group of normal shapes (what Convert to Shapes makes), and connectors are joined to their shapes
+def smart(s, p):
+    a, st = p["lay"], p.get("ad", {}).get("ss", "simple")
+    g = s.shapes.add_group_shape()
+    at = lambda x, y: (Cm(p["x"] + x), Cm(p["y"] + y))   # noqa: E731
+    for x0, y0, x1, y1, head_ in a["l"]:
+        o = g.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, *at(x0, y0), *at(x1, y1))
+        o.line.color.rgb, o.line.width = RGBColor.from_string("64748B"), Pt(4 if head_ else 2)
+        if head_:
+            etree.SubElement(o.line._get_or_add_ln(), qn("a:tailEnd"), type="triangle")
+    for b in a["b"]:
+        x, y = at(b["x"], b["y"])
+        if b.get("cut"):
+            pts = [(b["x"] + b["w"] * c, b["y"] + (0 if k < 2 else b["h"])) for k, c in enumerate(b["cut"])]
+            if pts[0] == pts[1]:
+                pts = pts[1:]
+            f = g.shapes.build_freeform(*at(*pts[0]), scale=1.0)
+            f.add_line_segments([at(*q) for q in pts[1:]], close=True)
+            o = f.convert_to_shape()
+        else:
+            o = g.shapes.add_shape(MSO_SHAPE.RECTANGLE if b.get("pale") else MSO_SHAPE.ROUNDED_RECTANGLE, x, y, Cm(b["w"]), Cm(b["h"]))
+            if not b.get("pale"):
+                o.adjustments[0] = 0.08
+        o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+        o.fill.solid()
+        o.fill.fore_color.rgb = RGBColor.from_string("E2E8F0" if b.get("pale") else b["col"][1:].upper())
+        if st == "white" or b.get("cut"):
+            o.line.color.rgb, o.line.width = RGBColor.from_string("FFFFFF"), Pt(2)
+        else:
+            o.line.fill.background()
+        if st == "three" and not b.get("pale"):
+            o._element.find(qn("p:spPr")).append(etree.fromstring(f'<a:sp3d {PNS}><a:bevelT w="101600" h="63500"/></a:sp3d>'))
+        o.text_frame.word_wrap = not b.get("cut")
+        o.text_frame.text = "\n".join([b["t"]] * bool(b["t"]) + ["\u2022 " + k["t"] for k in b.get("kids") or []])
+        for k, para in enumerate(o.text_frame.paragraphs):
+            para.alignment = PP_ALIGN.LEFT if b.get("pale") or k else PP_ALIGN.CENTER
+            for run in para.runs:
+                run.font.size, run.font.color.rgb = Pt(a["size"]), RGBColor.from_string("1F2937" if b.get("pale") else "FFFFFF")
+                run._r.get_or_add_rPr().set("lang", "en-GB")
+    return g
+
+
+OWN["smart"] = smart
+SITE = {"t": 0, "l": 1, "b": 2, "r": 3}   # the connection points of our shapes, in the order of PowerPoint
+
+
+def connectors(slide, s, shapes, n, d):
+    by_id = {p.get("id"): shapes.get(nm) for p, nm in zip(s["pics"], s["names"]) if p.get("shape") and p["shape"] not in ("line", "arrow", "text")}
+    for p, nm in zip(s["pics"], s["names"]):
+        c = (p.get("ad") or {}).get("cn")
+        if not c:
+            continue
+        el = shapes[nm]._element
+        cp = el.find(".//" + qn("p:cNvCxnSpPr"))
+        for k, tag in (("a", "stCxn"), ("b", "endCxn")):
+            if c.get(k):
+                etree.SubElement(cp, qn("a:" + tag), id=str(by_id[c[k][0]].shape_id), idx=str(SITE[c[k][1]]))
+        if p.get("route"):
+            bend(el, [(q["x"], q["y"]) for q in p["route"]], p["ad"]["cs"], c)
+
+
+def bend(el, r, kind, c):   # the geometry of an elbow or a curved connector, as PowerPoint writes it
+    (x0, y0), (x1, y1) = r[0], r[-1]
+    name = ("bent" if kind == "elbow" else "curved") + f"Connector{len(r) - 1}"   # 2: one corner, 3: two corners
+    flat = abs(r[1][1] - y0) < 0.01
+    w, h, cx, cy = abs(x1 - x0), abs(y1 - y0), (x0 + x1) / 2, (y0 + y1) / 2
+    x = el.find(".//" + qn("a:xfrm"))
+    for k in ("rot", "flipH", "flipV"):
+        x.attrib.pop(k, None)
+    if flat:
+        if x1 < x0:
+            x.set("flipH", "1")
+        if y1 < y0:
+            x.set("flipV", "1")
+        bw, bh = w, h
+        adj = (r[1][0] - x0) / (x1 - x0) if abs(x1 - x0) > 0.01 else (r[1][0] - x0) / 0.0353
+    else:   # the box lies on its side
+        right, down = x1 >= x0, y1 >= y0
+        x.set("rot", "16200000" if right else "5400000")
+        if right == down:
+            x.set("flipH", "1")
+        bw, bh = h, w
+        adj = (r[1][1] - y0) / (y1 - y0) if abs(y1 - y0) > 0.01 else (r[1][1] - y0) / 0.0353
+    bw = max(bw, 0.0353)
+    x.find(qn("a:off")).set("x", str(Cm(cx - bw / 2))), x.find(qn("a:off")).set("y", str(Cm(cy - bh / 2)))
+    x.find(qn("a:ext")).set("cx", str(Cm(bw))), x.find(qn("a:ext")).set("cy", str(Cm(bh)))
+    g = el.find(".//" + qn("a:prstGeom"))
+    g.set("prst", name)
+    av = g.find(qn("a:avLst"))
+    if av is None:
+        av = etree.SubElement(g, qn("a:avLst"))
+    if len(r) == 4:
+        etree.SubElement(av, qn("a:gd"), name="adj1", fmla=f"val {round(adj * 100000)}")
+
+
+SLIDE.append(connectors)
 
 
 def main(n):
