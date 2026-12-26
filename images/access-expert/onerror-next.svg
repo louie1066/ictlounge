@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without OnError the macro stops at a mistake with a hard message. With OnError it goes on, and your own message explains the problem</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="160" y="38" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Without OnError</text>
+  <rect x="20" y="60" width="280" height="80" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="160.0" y="108.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GoToRecord: Next</text>
+  <path d="M160 144V176" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="184" width="280" height="110" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="160.0" y="233.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Action Failed</text>
+  <text x="160.0" y="262.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Error Number 2105</text>
+  <text x="160" y="332" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The macro stops</text>
+  <text x="480" y="38" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With OnError: Next</text>
+  <rect x="340" y="60" width="280" height="80" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="480.0" y="108.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GoToRecord: Next</text>
+  <path d="M480 144V176" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="340" y="184" width="280" height="110" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="480.0" y="233.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If there was an error</text>
+  <text x="480.0" y="262.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">"This is the last job."</text>
+  <text x="480" y="332" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The macro goes on</text>
+  <text x="320" y="410" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">[MacroError].[Number] is 0 when all is well</text>
+</svg>

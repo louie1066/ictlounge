@@ -1,0 +1,299 @@
+{
+ "title": "Section 6 Notes: First Steps in VBA",
+ "summary": "Notes for Access Expert Section 6: the Visual Basic Editor, variables, decisions, functions, events, DoCmd and finding mistakes.",
+ "concepts": [
+  {
+   "id": "the-visual-basic-editor",
+   "lesson": "the-visual-basic-editor",
+   "title": "The Visual Basic Editor",
+   "intro": "<p>Code is text in a module.</p>",
+   "terms": [
+    {
+     "term": "VBA",
+     "say": "Visual Basic for Applications: the programming language inside Office programs."
+    },
+    {
+     "term": "Visual Basic Editor",
+     "say": "The window where you write and read VBA. Press Alt + F11 to open it."
+    },
+    {
+     "term": "Module",
+     "say": "A page with code. A form can also have its own module."
+    },
+    {
+     "term": "Sub",
+     "say": "A named block of code that does something. It ends with End Sub."
+    }
+   ],
+   "steps": [
+    "Press Alt + F11 to open the editor.",
+    "Create > Module makes a new page for code.",
+    "Or convert a macro, and read what Access wrote."
+   ],
+   "images": [
+    {
+     "src": "access-expert/macro-to-vba.svg",
+     "alt": "On the left a macro with OpenForm and MessageBox. On the right the same two steps as lines of VBA",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Deleting the macro at once after you convert it",
+     "why": "The buttons still use the macro.",
+     "right": "Test the code first, and then change the buttons"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A macro is a list of actions. VBA is text. Both can start from the same button."
+   ]
+  },
+  {
+   "id": "variables-and-messages",
+   "lesson": "variables-and-messages",
+   "title": "Variables",
+   "intro": "<p>Keep a value under a name.</p>",
+   "terms": [
+    {
+     "term": "Variable",
+     "say": "A named place in memory that holds a value while the code runs."
+    },
+    {
+     "term": "Dim",
+     "say": "Makes a variable and says its type, such as Dim n As Long."
+    },
+    {
+     "term": "MsgBox",
+     "say": "Shows a message. With vbYesNo it can also ask a question."
+    }
+   ],
+   "steps": [
+    "Write Dim, a name, As and a type.",
+    "Put a value into it with =.",
+    "Join text and values with &."
+   ],
+   "images": [
+    {
+     "src": "access-expert/variables-are-boxes.svg",
+     "alt": "Three boxes with labels. The box Customer holds text, the box Jobs holds a whole number, the box Total holds money",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "MsgBox \"Total\"",
+     "why": "It shows the word Total.",
+     "right": "MsgBox Total"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Give each variable a Dim with a type: String for text, Long for whole numbers, Currency for money, Date for dates."
+   ]
+  },
+  {
+   "id": "if-and-select-case",
+   "lesson": "if-and-select-case",
+   "title": "Decisions",
+   "intro": "<p>Choose what the code does.</p>",
+   "terms": [
+    {
+     "term": "Select Case",
+     "say": "Chooses one of many ways by the value of one thing."
+    }
+   ],
+   "steps": [
+    "Write Select Case and the value.",
+    "Write one Case for each way.",
+    "Write Case Else for all the rest.",
+    "End with End Select."
+   ],
+   "images": [
+    {
+     "src": "access-expert/select-case.svg",
+     "alt": "A signpost for the number of hours: up to 1 is short, up to 4 is normal, more than 4 is long",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Case > 5",
+     "why": "A sign needs the word Is.",
+     "right": "Case Is > 5"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use If for one or two ways. Use Select Case for many ways that look at the same value."
+   ]
+  },
+  {
+   "id": "your-own-function",
+   "lesson": "your-own-function",
+   "title": "Functions",
+   "intro": "<p>Write a rule once, and use it everywhere.</p>",
+   "terms": [
+    {
+     "term": "Function",
+     "say": "A named block of code that gives back an answer."
+    }
+   ],
+   "steps": [
+    "Make a standard module.",
+    "Write Function, its name and its argument.",
+    "Put the answer into the name of the function.",
+    "Use it in a query, like Round or Left."
+   ],
+   "images": [
+    {
+     "src": "access-expert/a-function-machine.svg",
+     "alt": "A machine with the name WithTax. The price 100 goes in, and 110 comes out. A query uses the machine for every record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The function and the module have the same name",
+     "why": "Access cannot find the function.",
+     "right": "Module Prices, function WithTax"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A function gives its answer when you put the answer into its own name."
+   ]
+  },
+  {
+   "id": "events-in-code",
+   "lesson": "events-in-code",
+   "title": "Events",
+   "intro": "<p>Run code at the right moment.</p>",
+   "terms": [
+    {
+     "term": "Event procedure",
+     "say": "A Sub that runs when an event happens. Its name is the control, a line, and the event."
+    },
+    {
+     "term": "Me",
+     "say": "The form that the code belongs to. Me.Cost is the box Cost on this form."
+    },
+    {
+     "term": "Cancel",
+     "say": "In BeforeUpdate: Cancel = True stops Access from saving the record."
+    }
+   ],
+   "steps": [
+    "Open the Property Sheet, tab Event.",
+    "Choose Before Update, and click the three dots.",
+    "Choose Code Builder.",
+    "Show a message, and set Cancel = True."
+   ],
+   "images": [
+    {
+     "src": "access-expert/before-the-record-is-saved.svg",
+     "alt": "Typing, then BeforeUpdate, then saving, then AfterUpdate. BeforeUpdate can turn the record back with Cancel = True",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Only a MsgBox, with no Cancel = True",
+     "why": "The record is saved after the message.",
+     "right": "Both lines"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "BeforeUpdate can stop a bad record. AfterUpdate comes too late for that."
+   ]
+  },
+  {
+   "id": "docmd",
+   "lesson": "docmd",
+   "title": "DoCmd",
+   "intro": "<p>Macro actions in code.</p>",
+   "terms": [
+    {
+     "term": "DoCmd",
+     "say": "Does the same work as macro actions, such as opening a form."
+    }
+   ],
+   "steps": [
+    "Write DoCmd and a dot.",
+    "Choose the method.",
+    "Give the arguments in their order, with commas.",
+    "Build the condition from text and values."
+   ],
+   "images": [
+    {
+     "src": "access-expert/quotes-in-a-condition.svg",
+     "alt": "Building a condition for the text Repair. The pieces are the field with an opening quote, the value, and a closing quote. Together they give Kind equals Repair in quotes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "\"Kind=\" & Me.Kind",
+     "why": "Access reads Kind=Repair and asks what Repair is.",
+     "right": "\"Kind='\" & Me.Kind & \"'\""
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Text in a condition needs quotation marks inside quotation marks. A number does not."
+   ]
+  },
+  {
+   "id": "find-mistakes",
+   "lesson": "find-mistakes",
+   "title": "Finding mistakes",
+   "intro": "<p>Let the tools help you.</p>",
+   "terms": [
+    {
+     "term": "Option Explicit",
+     "say": "The line that makes VBA check that every variable has a Dim."
+    },
+    {
+     "term": "Compile",
+     "say": "Checks the whole code for mistakes in how it is written, before it runs."
+    },
+    {
+     "term": "Breakpoint",
+     "say": "A mark on a line. The code stops there, and you can look at the values."
+    }
+   ],
+   "steps": [
+    "Write Option Explicit at the top.",
+    "Debug > Compile.",
+    "Set a breakpoint with F9.",
+    "Go on with F8, and look at the values."
+   ],
+   "images": [
+    {
+     "src": "access-expert/breakpoint-and-values.svg",
+     "alt": "Five lines of code with a red dot at line 4. The code stops there, and a small window shows the values of the variables i and Total",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Changing lines until it works",
+     "why": "You do not know what the mistake was.",
+     "right": "Look at the values, line by line"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Write Option Explicit at the top of every module. It finds spelling mistakes for you."
+   ]
+  }
+ ]
+}

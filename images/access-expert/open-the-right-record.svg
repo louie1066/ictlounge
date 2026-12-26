@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The customer form shows C104. The button opens the job form with a where condition, and it shows only the jobs of C104</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="16" y="30" width="250" height="210" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M16 68V38q0-8 8-8H258q8 0 8 8V68z" fill="#a4373a"/>
+  <text x="30" y="57" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Customer form</text>
+  <text x="36" y="110" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">CustomerID</text>
+  <rect x="150" y="86" width="96" height="36" rx="3" fill="#fff1b8" stroke="#475569" stroke-width="2"/>
+  <text x="198" y="111" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C104</text>
+  <rect x="56" y="162" width="170" height="42" rx="6" fill="#a4373a" stroke="#a4373a" stroke-width="1"/>
+  <text x="141.0" y="190.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Show jobs</text>
+  <path d="M272 180H366" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="376" y="30" width="250" height="210" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M376 68V38q0-8 8-8H618q8 0 8 8V68z" fill="#a4373a"/>
+  <text x="390" y="57" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Job form</text>
+  <rect x="396" y="90" width="80" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="118.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="476" y="90" width="130" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="485" y="118.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">CustomerID</text>
+  <rect x="396" y="132" width="80" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="160.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="476" y="132" width="130" height="42" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="485" y="160.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C104</text>
+  <rect x="396" y="174" width="80" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="202.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="476" y="174" width="130" height="42" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="485" y="202.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C104</text>
+  <rect x="20" y="290" width="600" height="84" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="26" y="332" width="588" height="33" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="36" y="322.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">[CustomerID]=</text>
+  <text x="36" y="355.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  [Forms]![Customer form]![CustomerID]</text>
+  <text x="140" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">field of the new form</text>
+  <text x="450" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">box of the open form</text>
+</svg>

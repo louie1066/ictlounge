@@ -1,0 +1,23 @@
+' Project, part 3: who changed the price?
+Option Compare Database
+Option Explicit
+
+Private Sub Form_BeforeUpdate( _
+    Cancel As Integer)
+    Dim s As String
+    If Nz(Me.Price, 0) <> _
+        Nz(Me.Price.OldValue, 0) Then
+        s = "INSERT INTO Price_Log" & _
+            " (DriveID, Old_Price, " & _
+            "New_Price, Who, " & _
+            "Changed_At) VALUES (" _
+            & Me.DriveID & ", " _
+            & Nz(Me.Price.OldValue, 0) _
+            & ", " & Nz(Me.Price, 0) _
+            & ", '" & _
+            Environ("USERNAME") _
+            & "', Now())"
+        CurrentDb.Execute s, _
+            dbFailOnError
+    End If
+End Sub

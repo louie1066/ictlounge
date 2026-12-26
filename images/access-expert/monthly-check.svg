@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list with five ticks: backup and restore test, compact, links, slow queries, old records and old users. Under it: time for a database server when there are more than about 20 users, people at home, or a file near 2 gigabytes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="16" width="600" height="300" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="52" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">First Monday of the month</text>
+  <path d="M43 92L52.75 102.4L69 81.6" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="100" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Test a backup</text>
+  <path d="M43 138L52.75 148.4L69 127.6" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="146" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Compact the back end, write down its size</text>
+  <path d="M43 184L52.75 194.4L69 173.6" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="192" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Refresh the links</text>
+  <path d="M43 230L52.75 240.4L69 219.6" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="238" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Look at the slow queries</text>
+  <path d="M43 276L52.75 286.4L69 265.6" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="284" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Delete old records, check the folder rights</text>
+  <rect x="20" y="334" width="600" height="130" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320.0" y="379.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Time for a database server?</text>
+  <text x="320.0" y="409.05" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Many users, people at home,</text>
+  <text x="320.0" y="437.05" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">or a file that comes near 2 GB</text>
+</svg>
