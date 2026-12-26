@@ -429,6 +429,46 @@ def section_9():
     write("a-button-runs-a-macro", "A quiz slide with the question What makes bread rise? The button Salt runs the macro WrongAnswer: MsgBox Try again. The button Yeast runs GoodAnswer: score = score + 1. The button Score runs ShowScore: MsgBox score. The variable score is at the top of the code and keeps its number until you end the show", p)
 
 
+def section_10():
+    cover("section-10-the-final-check", "A checklist with green ticks beside a finished slide", [*slide(20, 40, 250, 180, "Ready?", False, 30), text(145, 160, "\u2713", size=80, bold=True, fill="#166534"), *[q for k, t in enumerate(["For everyone", "Small file", "Right size", "Permission"]) for q in (box(290, 40 + k * 56, 174, 46, GREEN), left(300, 69 + k * 56, "\u2713 " + t, 15.5, bold=True))], text(240, 306, "Five minutes that save your day", size=23, bold=True)])
+    p = [head("Errors, warnings and tips")]
+    for k, (a, b, c, col) in enumerate([("Errors", "Some people cannot use it at all", ["No alt text on a picture", "No title on a slide", "No header row in a table"], RED), ("Warnings", "Hard for many people", ["Weak colours", "A strange reading order", "A video with no captions"], AMBER), ("Tips", "It works, but it can be better", ["The same title on two slides"], BLUE)]):
+        y = [56, 214, 372][k]
+        p += [box(20, y, 600, [148, 148, 88][k], col), left(38, y + 34, a, 24, bold=True), left(170, y + 34, b, 21)] + [left(60, y + 68 + j * 32, "\u2022 " + t, 21) for j, t in enumerate(c)]
+    write("errors-warnings-tips", "The three levels of the Accessibility Checker. Errors: some people cannot use it at all. No alt text on a picture, no title on a slide, no header row in a table. Warnings: hard for many people. Weak colours, a strange reading order, a video with no captions. Tips: it works, but it can be better. The same title on two slides", p)
+    p = [head("A caption file is only text"), rect(20, 56, 300, 250), *[left(36, 88 + k * 27, t, 19) for k, t in enumerate(["WEBVTT", "", "00:00.000 --> 00:04.000", "We roast every morning.", "", "00:04.000 --> 00:09.000", "The beans get brown."])], arrow("M330 180H372", width=5), rect(384, 84, 236, 170, "#292524", INK, 3), cup(500, 140, 1.1), rect(400, 212, 204, 32, "#000000", "#000000", 0), text(502, 234, "We roast every morning.", size=17, fill="#ffffff"), text(502, 284, "Second 0 to 4", size=20)]
+    p += [text(320, 338, "A table with a header row", size=22, bold=True), *table(20, 352, [120, 120], [["Bean", "Price"], ["Peru", "14.50"]], 44, 20), arrow("M270 396H306", width=4), box(316, 352, 304, 88, GREEN), left(332, 388, "The computer reads:", 20, bold=True), left(332, 420, "\u201cBean: Peru. Price: 14.50\u201d", 20)]
+    write("captions-and-header-row", "Left: a caption file with the word WEBVTT, then a time, 0 to 4 seconds, and the words We roast every morning. An arrow goes to a video that shows these words. Below: a table with the header row Bean and Price. The computer reads: Bean: Peru. Price: 14.50", p)
+    p = [head("Two PDFs of the same slide")]
+    for k, (t, rows, col) in enumerate([("A picture of the slide", ["Nobody can search it.", "A screen reader is silent.", "The words are not sharp."], RED), ("A PDF with tags", ["Title: Our coffee", "List: Peru, Rwanda", "Picture: a red cup"], GREEN)]):
+        x = 20 + k * 308
+        p += [box(x, 58, 292, 400, col), text(x + 146, 94, t, size=23, bold=True), *slide(x + 26, 112, 240, 150, "Our coffee", False, 23), *([left(x + 50, 198, "\u2022 Peru", 20), left(x + 50, 230, "\u2022 Rwanda", 20)]), cup(x + 178, 206, 0.8), text(x + 146, 302, "What the computer sees:", size=20, bold=True)] + ([text(x + 146, 334, "one big picture", size=22)] if not k else []) + [left(x + 24, (374 if not k else 340) + j * 32, r, 20) for j, r in enumerate(rows)]
+    write("a-pdf-with-tags", "Two PDFs of the same slide. The first is only a picture of the slide: nobody can search it, a screen reader is silent, and the words are not sharp. The second has tags. The computer sees a title, Our coffee, a list, Peru and Rwanda, and a picture, a red cup", p)
+    p = [head("Why is my file so big?")]
+    for k, (t, a, b, how) in enumerate([("Photos", 340, 100, "Compress Pictures"), ("Cropped parts", 150, 0, "Delete cropped areas"), ("Video", 420, 110, "Compress Media")]):
+        y = 60 + k * 116
+        p += [left(20, y + 24, t, 22, bold=True), left(200, y + 24, how, 20), rect(20, y + 34, a, 26, "#b7472a", "#7f1d1d", 1), left(28 + a, y + 54, "before", 19), rect(20, y + 66, max(b, 5), 26, "#15803d", "#14532d", 1), left(28 + max(b, 5), y + 86, "after", 19)]
+    p += [box(20, 412, 600, 50, AMBER), text(320, 444, "Keep one copy in full quality before you do it", size=21, bold=True)]
+    write("make-a-file-small", "Three things that make a file big, before and after. Photos: Compress Pictures makes them much smaller. Cropped parts: Delete cropped areas takes them out. Video: Compress Media makes it much smaller. Keep one copy in full quality before you do it", p)
+    p = [head("Which size for which screen or paper?")]
+    for k, (t, w, h, c) in enumerate([("16:9", 176, 99, "Screens"), ("4:3", 132, 99, "Old projectors"), ("A4", 140, 99, "Paper")]):
+        x = [20, 236, 420][k]
+        p += [rect(x, 58, w, h, "#ffffff", "#1d4ed8", 4), text(x + w / 2, 116, t, size=26, bold=True), text(x + w / 2, 184, c, size=20)]
+    p += [text(320, 224, "From wide to 4:3: two choices", size=22, bold=True)]
+    for k, (t, a) in enumerate([("Ensure Fit", "Everything is there, but smaller"), ("Maximize", "Big, but the sides are cut off")]):
+        x = 20 + k * 308
+        p += [box(x, 238, 292, 224, [GREEN, AMBER][k]), text(x + 146, 268, t, size=22, bold=True), rect(x + 60, 280, 172, 129, "#ffffff", INK, 3, 0)]
+        p += [*[q for j, w in enumerate(["One", "Two", "Three"]) for q in (rect(x + 66 + j * 54, 326, 50, 36, "#1d4ed8"), text(x + 91 + j * 54, 350, w, size=17, fill="#ffffff", bold=True))]] if not k else [rect(x + 60, 318, 34, 52, "#1d4ed8", INK, 1, 0), rect(x + 108, 318, 76, 52, "#1d4ed8", INK, 1, 0), text(x + 146, 351, "Two", size=24, fill="#ffffff", bold=True), rect(x + 198, 318, 34, 52, "#1d4ed8", INK, 1, 0)]
+        p += [text(x + 146, 440, a, size=18.5)]
+    write("slide-size", "Three slide sizes: 16 to 9 for screens, 4 to 3 for old projectors, and A4 for paper. From wide to 4 to 3 there are two choices. Ensure Fit: everything is there, but smaller. Maximize: big, but the sides are cut off", p)
+    p = [head("May I use this?")]
+    for k, (a, b, c) in enumerate([("I made it", "Use it", GREEN), ("Free licence, such as CC BY", "Use it, and write the credit", GREEN), ("Bought for this use", "Use it, and keep the bill", GREEN), ("Found with a search, no licence", "Do not use it. Ask first", RED), ("A person is in the photo", "Ask the person too", AMBER)]):
+        y = 58 + k * 68
+        p += [box(20, y, 290, 58, BLUE), text(165, y + 36, a, size=18.5, bold=True), arrow(f"M318 {y + 29}H346", width=3), box(354, y, 266, 58, c), text(487, y + 36, b, size=18.5)]
+    p += [rect(20, 408, 600, 54, "#ffffff"), text(320, 442, "Photo: Ines Falk, CC BY 4.0", size=22)]
+    write("may-i-use-this", "May I use this? I made it: use it. A free licence such as CC BY: use it, and write the credit. Bought for this use: use it, and keep the bill. Found with a search, no licence: do not use it, ask first. A person is in the photo: ask the person too. An example of a credit: Photo, Ines Falk, CC BY 4.0", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

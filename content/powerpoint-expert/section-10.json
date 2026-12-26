@@ -1,0 +1,3010 @@
+{
+ "lessons": [
+  {
+   "id": "the-accessibility-checker",
+   "title": "The Accessibility Checker",
+   "summary": "Find errors, warnings and tips, and repair them in the right order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A talk for everybody",
+     "html": "<p>In every big audience, some people do not see well, some do not hear well, and some cannot tell red from green. You often do not know who. Good slides work for all of them, and they are better for everybody else too.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Accessible",
+       "say": "Made so that everybody can use it, also people who cannot see or hear well."
+      },
+      {
+       "word": "Accessibility Checker",
+       "say": "A tool that looks for things that are hard for some people."
+      },
+      {
+       "word": "Screen reader",
+       "say": "A program that reads the screen aloud to people who cannot see it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/errors-warnings-tips.svg",
+      "alt": "The three levels of the Accessibility Checker. Errors: some people cannot use it at all. No alt text on a picture, no title on a slide, no header row in a table. Warnings: hard for many people. Weak colours, a strange reading order, a video with no captions. Tips: it works, but it can be better. The same title on two slides",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Review > Check Accessibility",
+      "note": "A box opens on the right side. Click a problem to go to it. You can also see <strong>Accessibility: Investigate</strong> in the line at the bottom of the window."
+     },
+     "cheat": [
+      {
+       "code": "Errors",
+       "say": "Some people cannot use it at all"
+      },
+      {
+       "code": "Warnings",
+       "say": "Hard for many people"
+      },
+      {
+       "code": "Tips",
+       "say": "It can be better"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The checker shows 2 errors, 3 warnings and 1 tip. Where do you start?",
+     "options": [
+      "With the errors",
+      "With the tip",
+      "With the last slide",
+      "With the colours"
+     ],
+     "answer": 0,
+     "explain": "An error means that some people get nothing at all.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Five problems on three slides",
+     "html": "<p>You know this tool from PowerPoint Basic. Now you use the full list.</p><p>Try it: open <strong>Accessibility</strong> and click each line. Repair everything: alt text, a title, the header row, the colour of the words and the second title. Watch the list get shorter.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee",
+        "body": [
+         "Three kinds of beans"
+        ],
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 22,
+          "y": 6,
+          "w": 9,
+          "h": 10,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "table": [
+           [
+            "Bean",
+            "Price"
+           ],
+           [
+            "Peru",
+            "14.50"
+           ],
+           [
+            "Rwanda",
+            "15.20"
+           ],
+           [
+            "House blend",
+            "12.90"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 18,
+          "hr": false,
+          "ts": 20,
+          "al": "lr"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our coffee",
+        "body": [
+         "Fresh every week"
+        ],
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 3,
+          "y": 11,
+          "w": 12,
+          "h": 3,
+          "text": "Order today!",
+          "fill": "yellow",
+          "line": "",
+          "ts": 20,
+          "tc": "white",
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "tstyle",
+       "look",
+       "reading"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "after": "<p>For the yellow box, choose dark words. White on yellow has a contrast of only 1 : 1.</p>",
+     "remember": [
+      "First the errors, then the warnings, then the tips.",
+      "The checker finds many problems, but not all. Read the slides yourself too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A picture has the alt text “picture1.png”. Does this help people?",
+     "options": [
+      "No, it says nothing about the picture",
+      "Yes, there is some alt text",
+      "Yes, if the picture is small",
+      "No, alt text is never useful"
+     ],
+     "answer": 0,
+     "explain": "In PowerPoint, the checker can find file names. But a sentence like “a nice picture” looks fine to it. Only a person can judge the words.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the list.",
+     "code": [
+      "No alt text: an [[error]]",
+      "Weak colours: a [[warning]]",
+      "Two titles the same: a [[tip]]",
+      "Then [[read]] the slides yourself."
+     ],
+     "extra": [
+      "party",
+      "delete"
+     ],
+     "explain": "The tool counts problems. You decide if people will understand."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the first day",
+     "html": "<p>These slides are for new staff. One of them uses a screen reader.</p><ol><li>Open <strong>Accessibility</strong>. There are two errors.</li><li>Write alt text for the picture: three words or more, with the word <strong>coffee</strong>.</li><li>Give slide 2 the title <strong>Before you start</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Welcome",
+        "body": [
+         "Your first day"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 18,
+          "y": 6,
+          "w": 14,
+          "h": 10,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Ask Tom for your key",
+         "Lunch is at 12"
+        ]
+       }
+      ],
+      "tools": [
+       "alt"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "hint": "Click a line in the list, and you are on the right slide.",
+     "checks": [
+      {
+       "type": "altwords",
+       "label": "The picture has good alt text",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Cup photo",
+       "has": [
+        "coffee"
+       ],
+       "min": 3
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 has a title",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Before you start"
+      },
+      {
+       "type": "a11y",
+       "label": "The checker finds nothing",
+       "fail": "{got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Welcome",
+      "- Your first day",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Before you start",
+      "- Ask Tom for your key",
+      "- Lunch is at 12",
+      "[Description of Cup photo, slide 1: A red cup of coffee]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a day in the café",
+     "html": "<ol><li>Slide 1: write alt text for the picture, with the word <strong>coffee</strong>.</li><li>Slide 2: write the title <strong>Every morning</strong>. The white words on the orange box are hard to read: make them <strong>black</strong>.</li><li>Slide 4 has the same title as slide 3. Change it to <strong>Call us</strong>.</li><li>Check again, until the list is empty.</li><li>Save as <strong>cafe-day</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "A day in the café",
+        "body": [
+         "Open from 7 to 18"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 19,
+          "y": 6,
+          "w": 13,
+          "h": 9,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 12,
+          "h": 3,
+          "text": "First: open the door",
+          "fill": "darkgreen",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 3,
+          "y": 11,
+          "w": 12,
+          "h": 3,
+          "text": "Then: make coffee",
+          "fill": "orange",
+          "line": "",
+          "ts": 20,
+          "tc": "white"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Questions?",
+        "body": [
+         "Ask Mina"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Questions?",
+        "body": [
+         "Call 0555 118"
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "look"
+      ],
+      "adv": [
+       "a11y"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Select the orange box. Then choose another colour for its words.",
+     "checks": [
+      {
+       "type": "altwords",
+       "label": "The picture has alt text",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Cup photo",
+       "has": [
+        "coffee"
+       ],
+       "min": 3
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 has a title",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Every morning"
+      },
+      {
+       "type": "a11y",
+       "label": "All the words are easy to read",
+       "fail": "{got}.",
+       "only": [
+        "Hard to read"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Slide 4 has its own title",
+       "fail": "Now it is {got}.",
+       "slide": 4,
+       "box": "title",
+       "is": "Call us"
+      },
+      {
+       "type": "a11y",
+       "label": "The checker finds nothing",
+       "fail": "{got}."
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cafe-day in the Work folder",
+       "fail": "Save the presentation as cafe-day in the Work folder. Now the file {got}.",
+       "name": "cafe-day",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: A day in the café",
+      "- Open from 7 to 18",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Every morning",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Questions?",
+      "- Ask Mina",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Call us",
+      "- Call 0555 118",
+      "[Description of Cup photo, slide 1: A red cup of coffee]",
+      "[Black words in Rectangle 2, slide 2]",
+      "[Save as cafe-day in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: check early",
+      "note": "Do not wait for the last evening. Leave the checker open while you work, and repair each problem at once."
+     }
+    }
+   ]
+  },
+  {
+   "id": "captions-and-header-rows",
+   "title": "Captions for a Video, Header Rows for a Table",
+   "summary": "Write a caption file, put it into a video, and turn on the header row of a table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A video without a sound",
+     "html": "<p>Watch a video in a bus, without headphones. Do you understand it? This is every day for people who cannot hear. Captions help them, and they help you in the bus.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Caption file",
+       "say": "A text file with the words of a video and their times. Its name ends in .vtt."
+      },
+      {
+       "word": "Header row",
+       "say": "The first row of a table, with the names of the columns."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/captions-and-header-row.svg",
+      "alt": "Left: a caption file with the word WEBVTT, then a time, 0 to 4 seconds, and the words We roast every morning. An arrow goes to a video that shows these words. Below: a table with the header row Bean and Price. The computer reads: Bean: Peru. Price: 14.50",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Playback > Insert Captions",
+      "note": "Select the video first. A caption file is a text file that ends in <strong>.vtt</strong>. The header row of a table is in <strong>Table Design</strong> &gt; <strong>Header Row</strong>."
+     },
+     "cheat": [
+      {
+       "code": "WEBVTT",
+       "say": "Always the first line of a caption file"
+      },
+      {
+       "code": "00:04.000 --> 00:09.000",
+       "say": "From second 4 to second 9"
+      },
+      {
+       "code": "Header Row",
+       "say": "Turns on the header row of a table"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In which kind of file do you keep captions for a video?",
+     "options": [
+      ".vtt",
+      ".pptx",
+      ".jpg",
+      ".mp3"
+     ],
+     "answer": 0,
+     "explain": "You can write it in Notepad. Save it with the ending .vtt.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Look inside the file",
+     "html": "<p>Try it: open <strong>Caption File</strong> and click <strong>Save and Test</strong>. Then delete one empty line, and test again. What does the page say?</p><p>Repair it. Then open <strong>Insert Captions</strong> and put the file into the video.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How we roast",
+        "pics": [
+         {
+          "pic": "roastvideo",
+          "x": 3,
+          "y": 5,
+          "w": 22,
+          "h": 12.4,
+          "alt": "A video of 20 seconds: green coffee beans get brown"
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vttfile",
+       "vttin",
+       "a11y"
+      ],
+      "ad": {
+       "vtx": "WEBVTT\n\n00:00.000 --> 00:04.000\nWe roast every morning.\n\n00:04.000 --> 00:09.000\nThe green beans get brown.\n\n00:09.000 --> 00:14.000\nAfter 12 minutes, they are ready."
+      }
+     },
+     "after": "<p>Each caption has a time line, one or two lines of words, and an empty line before it. Keep it short: people must read it in a few seconds.</p>",
+     "remember": [
+      "A video needs captions.",
+      "A table needs a header row."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why does a table need a header?",
+     "html": "<p>A screen reader reads a table cell by cell: “Peru, 12, Rwanda, 11”. Twelve what? With a header row, it can say: “Minutes: 12”.</p><p>Try it: click the table and turn on <strong>Header Row</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Roasting times",
+        "pics": [
+         {
+          "table": [
+           [
+            "Bean",
+            "Minutes"
+           ],
+           [
+            "Peru",
+            "12"
+           ],
+           [
+            "Rwanda",
+            "11"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 16,
+          "hr": false,
+          "ts": 20,
+          "al": "lr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tstyle"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make the first row blue and bold by hand. Header Row is off. What does a screen reader know?",
+     "options": [
+      "Nothing: for the computer, it is a normal row",
+      "That the row is a header",
+      "That the row is important",
+      "The colour of the row"
+     ],
+     "answer": 0,
+     "explain": "A colour is only for the eyes. Header Row is for the computer too.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the caption file.",
+     "code": [
+      "[[WEBVTT]]",
+      "00:00[[.]]000 [[-->]] 00:03.000",
+      "Hello and [[welcome]]!"
+     ],
+     "extra": [
+      "VIDEO",
+      "=="
+     ],
+     "explain": "In a real file, there is an empty line after the first line."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: captions that do not work",
+     "html": "<p>PowerPoint does not take this caption file.</p><ol><li>Open <strong>Caption File</strong> and click <strong>Save and Test</strong>.</li><li>One time line is wrong. Look at the other one and correct it: from second <strong>4</strong> to second <strong>9</strong>.</li><li>Open <strong>Insert Captions</strong> and insert the file.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How we roast",
+        "pics": [
+         {
+          "pic": "roastvideo",
+          "x": 3,
+          "y": 5,
+          "w": 22,
+          "h": 12.4,
+          "alt": "A video of 20 seconds: green coffee beans get brown"
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vttfile",
+       "vttin",
+       "a11y"
+      ],
+      "ad": {
+       "vtx": "WEBVTT\n\n00:00.000 --> 00:04.000\nWe roast every morning.\n\n00:04 to 00:09\nThe green beans get brown."
+      }
+     },
+     "hint": "A time has a point and three numbers at the end: 00:04.000. Between the two times is an arrow: -->",
+     "checks": [
+      {
+       "type": "vttok",
+       "label": "The caption file works",
+       "fail": "{got}.",
+       "n": 2,
+       "has": [
+        "We roast every morning",
+        "The green beans get brown"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "The video has captions",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Roast video",
+       "key": "vtt",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: How we roast",
+      "[Caption file: WEBVTT ¦ - ¦ 00:00.000 --> 00:04.000 ¦ We roast every morning. ¦ - ¦ 00:04.000 --> 00:09.000 ¦ The green beans get brown.]",
+      "[Set Roast video, slide 1: Captions on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two more captions",
+     "html": "<ol><li>The file has one caption. Add two more:<br>second <strong>5</strong> to <strong>10</strong>: Now it gets very hot.<br>second <strong>10</strong> to <strong>15</strong>: Listen: the beans crack!</li><li>Test the file, and insert it into the video.</li><li>Slide 2: turn on the <strong>header row</strong> of the table.</li><li>Open <strong>Accessibility</strong>: the list should be empty.</li><li>Save as <strong>roasting</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Inside the roaster",
+        "pics": [
+         {
+          "pic": "roastvideo",
+          "x": 3,
+          "y": 5,
+          "w": 22,
+          "h": 12.4,
+          "alt": "A video of 20 seconds: green coffee beans get brown"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Roasting times",
+        "pics": [
+         {
+          "table": [
+           [
+            "Bean",
+            "Minutes"
+           ],
+           [
+            "Peru",
+            "12"
+           ],
+           [
+            "Rwanda",
+            "11"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 16,
+          "hr": false,
+          "ts": 20,
+          "al": "lr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tstyle"
+      ],
+      "adv": [
+       "vttfile",
+       "vttin",
+       "a11y"
+      ],
+      "ad": {
+       "vtx": "WEBVTT\n\n00:00.000 --> 00:05.000\nThese are our green beans."
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Before each new time line, there must be an empty line.",
+     "checks": [
+      {
+       "type": "vttok",
+       "label": "The caption file has three good captions",
+       "fail": "{got}.",
+       "n": 3,
+       "has": [
+        "Now it gets very hot",
+        "the beans crack"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "The video has captions",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Roast video",
+       "key": "vtt",
+       "is": true
+      },
+      {
+       "type": "a11y",
+       "label": "The table has a header row",
+       "fail": "{got}.",
+       "only": [
+        "No header row"
+       ]
+      },
+      {
+       "type": "a11y",
+       "label": "The checker finds nothing",
+       "fail": "{got}."
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as roasting in the Work folder",
+       "fail": "Save the presentation as roasting in the Work folder. Now the file {got}.",
+       "name": "roasting",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Inside the roaster",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Roasting times",
+      "[Caption file: WEBVTT ¦ - ¦ 00:00.000 --> 00:05.000 ¦ These are our green beans. ¦ - ¦ 00:05.000 --> 00:10.000 ¦ Now it gets very hot. ¦ - ¦ 00:10.000 --> 00:15.000 ¦ Listen: the beans crack!]",
+      "[Set Roast video, slide 1: Captions on]",
+      "[Header Row on, slide 2]",
+      "[Save as roasting in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: one step before the captions",
+      "note": "Did you record the talk yourself? Then your notes are already the words of the captions. Copy them, and add the times."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-pdf-for-everyone",
+   "title": "A PDF That Everyone Can Read",
+   "summary": "Make a PDF with tags, so that people can search it and a screen reader can read it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two files that look the same",
+     "html": "<p>Two PDFs look the same on your screen. But in one, a blind person hears every word. In the other, there is silence. The difference is hidden: it is called <strong>tags</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Tags",
+       "say": "Hidden signs in a PDF. They say: this is a title, this is a list, this is a picture."
+      },
+      {
+       "word": "Searchable",
+       "say": "You can look for a word in the file and find it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/a-pdf-with-tags.svg",
+      "alt": "Two PDFs of the same slide. The first is only a picture of the slide: nobody can search it, a screen reader is silent, and the words are not sharp. The second has tags. The computer sees a title, Our coffee, a list, Peru and Rwanda, and a picture, a red cup",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Export > Create PDF/XPS",
+      "note": "Click <strong>Options</strong> and tick <strong>Document structure tags for accessibility</strong>. The names of the buttons are different on a Mac."
+     },
+     "cheat": [
+      {
+       "code": "Create PDF/XPS > Options",
+       "say": "The settings of the PDF"
+      },
+      {
+       "code": "Document structure tags for accessibility",
+       "say": "Leave it on"
+      },
+      {
+       "code": "Print to PDF",
+       "say": "Good for paper, but often without tags"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What do tags in a PDF do?",
+     "options": [
+      "They say what is a title, a list or a picture",
+      "They make the colours brighter",
+      "They show the price",
+      "They lock the file"
+     ],
+     "answer": 0,
+     "explain": "Your titles and your alt text go into the PDF as tags. So good slides make a good PDF.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Choose the options",
+     "html": "<p>Try it: open <strong>PDF Options</strong>. You want to send these slides to customers. Some of them use a screen reader. What do you choose?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee",
+        "body": [
+         "Peru",
+         "Rwanda"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 18,
+          "y": 6,
+          "w": 14,
+          "h": 10,
+          "alt": "A red cup of coffee"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How to order",
+        "body": [
+         "Write to orders@thimblehill.example"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "a11y",
+       "form:pdf"
+      ],
+      "ad": {
+       "fm": {
+        "pdf": {
+         "title": "Create PDF: Options",
+         "label": "PDF Options",
+         "f": [
+          [
+           "how",
+           "How do you make it?",
+           [
+            "Export > Create PDF/XPS",
+            "Print > Microsoft Print to PDF",
+            "A photo of the screen"
+           ]
+          ],
+          [
+           "what",
+           "Publish what",
+           [
+            "Slides",
+            "Notes pages",
+            "Handouts"
+           ]
+          ],
+          [
+           "opt",
+           "Optimize for",
+           [
+            "Standard",
+            "Minimum size"
+           ]
+          ],
+          [
+           "tags",
+           "Document structure tags for accessibility",
+           "tick"
+          ],
+          [
+           "hid",
+           "Include hidden slides",
+           "tick"
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>A good answer: Create PDF/XPS, slides, Standard, tags on. Hidden slides stay out, because you hid them for a reason.</p>",
+     "remember": [
+      "Check the slides first. Then make the PDF.",
+      "Never make a PDF from a photo of the screen."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "In which order does it read?",
+     "html": "<p>A screen reader starts with the title. Then it reads the objects in the order in which they were made. Here, step 3 comes first!</p><p>Try it: open <strong>Reading Order</strong> and move step 3 to the end.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to make coffee",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 13.5,
+          "w": 14,
+          "h": 3,
+          "text": "3. Wait four minutes",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 3,
+          "text": "1. Boil the water",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 3,
+          "y": 9.2,
+          "w": 14,
+          "h": 3,
+          "text": "2. Add the coffee",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "reading"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your slides have no alt text. You make a PDF with tags. What does a screen reader say about the pictures?",
+     "options": [
+      "Nothing useful: the alt text is still missing",
+      "It describes them by itself",
+      "It shows them bigger",
+      "It reads the file name aloud, and that is enough"
+     ],
+     "answer": 0,
+     "explain": "The PDF takes everything from the slides, also the mistakes.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "First [[check]] the slides.",
+      "Export > Create [[PDF]]/XPS",
+      "Options: structure [[tags]]",
+      "Then [[search]] for a word."
+     ],
+     "extra": [
+      "paint",
+      "MP3"
+     ],
+     "explain": "If the search finds the word, the text is real text and not a picture."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a silent PDF",
+     "html": "<p>Tom made a PDF for the website. A customer writes: “My screen reader reads nothing.”</p><ol><li>Open <strong>PDF Options</strong>. Two settings are wrong for this job. Correct them.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee",
+        "body": [
+         "Peru",
+         "Rwanda"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 18,
+          "y": 6,
+          "w": 14,
+          "h": 10,
+          "alt": "A red cup of coffee"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How to order",
+        "body": [
+         "Write to orders@thimblehill.example"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "a11y",
+       "form:pdf"
+      ],
+      "ad": {
+       "fm": {
+        "pdf": {
+         "title": "Create PDF: Options",
+         "label": "PDF Options",
+         "f": [
+          [
+           "how",
+           "How do you make it?",
+           [
+            "Export > Create PDF/XPS",
+            "Print > Microsoft Print to PDF",
+            "A photo of the screen"
+           ]
+          ],
+          [
+           "what",
+           "Publish what",
+           [
+            "Slides",
+            "Notes pages",
+            "Handouts"
+           ]
+          ],
+          [
+           "opt",
+           "Optimize for",
+           [
+            "Standard",
+            "Minimum size"
+           ]
+          ],
+          [
+           "tags",
+           "Document structure tags for accessibility",
+           "tick"
+          ],
+          [
+           "hid",
+           "Include hidden slides",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "pdf": {
+         "how": "A photo of the screen",
+         "what": "Slides",
+         "opt": "Standard"
+        }
+       }
+      }
+     },
+     "hint": "Can you search for a word in a photo?",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The PDF comes from Create PDF/XPS",
+       "fail": "{got}.",
+       "of": "pdf",
+       "want": {
+        "how": "Export > Create PDF/XPS"
+       },
+       "why": {
+        "how": "a photo of the screen has no text in it, and printing often leaves out the tags"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The tags are on",
+       "fail": "{got}.",
+       "of": "pdf",
+       "want": {
+        "tags": true
+       },
+       "why": {
+        "tags": "without tags, a screen reader does not know what is a title"
+       }
+      },
+      {
+       "type": "form",
+       "label": "It still has the slides in Standard quality",
+       "fail": "{got}.",
+       "of": "pdf",
+       "want": {
+        "what": "Slides",
+        "opt": "Standard"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our coffee",
+      "- Peru",
+      "- Rwanda",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: How to order",
+      "- Write to orders@thimblehill.example",
+      "[Form pdf: how = Export > Create PDF/XPS; tags = on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: coffee at home",
+     "html": "<ol><li>Slide 1: write alt text for the picture, with the words <strong>bag of coffee</strong>.</li><li>Slide 2: open <strong>Reading Order</strong>. The order should be 1, 2, 3.</li><li>Open <strong>PDF Options</strong>. People will read it on a phone, with a slow internet connection: choose the small file. Use Create PDF/XPS, slides, and tags. No hidden slides.</li><li>Save as <strong>coffee-at-home</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Coffee at home",
+        "body": [
+         "Four easy steps"
+        ],
+        "pics": [
+         {
+          "pic": "bagphoto",
+          "x": 20,
+          "y": 6,
+          "w": 9,
+          "h": 10,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "How to make coffee",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 13.5,
+          "w": 14,
+          "h": 3,
+          "text": "3. Wait four minutes",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 3,
+          "text": "1. Boil the water",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 3,
+          "y": 9.2,
+          "w": 14,
+          "h": 3,
+          "text": "2. Add the coffee",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "reading"
+      ],
+      "adv": [
+       "a11y",
+       "form:pdf"
+      ],
+      "ad": {
+       "fm": {
+        "pdf": {
+         "title": "Create PDF: Options",
+         "label": "PDF Options",
+         "f": [
+          [
+           "how",
+           "How do you make it?",
+           [
+            "Export > Create PDF/XPS",
+            "Print > Microsoft Print to PDF",
+            "A photo of the screen"
+           ]
+          ],
+          [
+           "what",
+           "Publish what",
+           [
+            "Slides",
+            "Notes pages",
+            "Handouts"
+           ]
+          ],
+          [
+           "opt",
+           "Optimize for",
+           [
+            "Standard",
+            "Minimum size"
+           ]
+          ],
+          [
+           "tags",
+           "Document structure tags for accessibility",
+           "tick"
+          ],
+          [
+           "hid",
+           "Include hidden slides",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "pdf": {
+         "hid": true
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "In the Reading Order box, move “3. Wait four minutes” down two times.",
+     "checks": [
+      {
+       "type": "altwords",
+       "label": "The picture has alt text",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Bag photo",
+       "has": [
+        "bag of coffee"
+       ],
+       "min": 3
+      },
+      {
+       "type": "a11y",
+       "label": "The reading order is right",
+       "fail": "{got}.",
+       "only": [
+        "Check reading order"
+       ]
+      },
+      {
+       "type": "form",
+       "label": "The PDF is small and has tags",
+       "fail": "{got}.",
+       "of": "pdf",
+       "want": {
+        "how": "Export > Create PDF/XPS",
+        "what": "Slides",
+        "opt": "Minimum size",
+        "tags": true
+       },
+       "why": {
+        "opt": "a phone with slow internet needs a small file"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Hidden slides stay out",
+       "fail": "{got}.",
+       "of": "pdf",
+       "want": {
+        "hid": false
+       },
+       "why": {
+        "hid": "you hid them for a reason"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as coffee-at-home in the Work folder",
+       "fail": "Save the presentation as coffee-at-home in the Work folder. Now the file {got}.",
+       "name": "coffee-at-home",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Coffee at home",
+      "- Four easy steps",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: How to make coffee",
+      "[Description of Bag photo, slide 1: A bag of coffee from Thimble Hill]",
+      "[Read Rounded Rectangle 1 last, slide 2]",
+      "[Form pdf: how = Export > Create PDF/XPS; what = Slides; opt = Minimum size; tags = on; hid = off]",
+      "[Save as coffee-at-home in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: send both",
+      "note": "Some people like the PDF. Some need the PowerPoint file, because they want bigger letters. If you can, offer both."
+     }
+    }
+   ]
+  },
+  {
+   "id": "make-a-big-file-small",
+   "title": "Make a Big File Small",
+   "summary": "Find out what is big, and compress pictures and videos without spoiling them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your message is too big",
+     "html": "<p>You want to send your slides, and the email comes back: 90 MB is too much. Words are tiny. The big things are nearly always <strong>photos</strong> and <strong>videos</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Compress",
+       "say": "To make a file smaller. Pictures and videos lose some quality."
+      },
+      {
+       "word": "ppi",
+       "say": "Pixels per inch: how many small points a picture has. More points, more quality."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/make-a-file-small.svg",
+      "alt": "Three things that make a file big, before and after. Photos: Compress Pictures makes them much smaller. Cropped parts: Delete cropped areas takes them out. Video: Compress Media makes it much smaller. Keep one copy in full quality before you do it",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Picture Format > Compress Pictures",
+      "note": "For video and sound: <strong>File</strong> &gt; <strong>Info</strong> &gt; <strong>Compress Media</strong>, only on Windows. Captions inside a video can be lost there, so check them again after it."
+     },
+     "cheat": [
+      {
+       "code": "Compress Pictures",
+       "say": "Smaller photos: 150 ppi for screens, 220 for print"
+      },
+      {
+       "code": "Delete cropped areas of pictures",
+       "say": "The parts that nobody sees leave the file"
+      },
+      {
+       "code": "Compress Media",
+       "say": "A smaller video"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You cropped a photo: one half is gone. Why is the file still big?",
+     "options": [
+      "The hidden half is still in the file",
+      "The photo became sharper",
+      "PowerPoint made a copy of the slide",
+      "Cropping makes files bigger"
+     ],
+     "answer": 0,
+     "explain": "Anybody can bring the hidden part back. So delete it if it is private.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Play with the sizes",
+     "html": "<p>This file has 90 MB. Try it: open <strong>File Size</strong> and change one thing at a time. Which one helps most?</p><p>The numbers here are examples. In your own file, you see the real ones in the folder.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How we roast",
+        "pics": [
+         {
+          "pic": "roastvideo",
+          "x": 3,
+          "y": 5,
+          "w": 22,
+          "h": 12.4,
+          "alt": "A video of 20 seconds: green coffee beans get brown",
+          "ad": {
+           "vtt": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The team",
+        "body": [
+         "Rosa, Emil, Nadia, Tom and Mina"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "squeeze"
+      ],
+      "ad": {
+       "mb": [
+        [
+         "Photo of the roaster",
+         "pic",
+         18,
+         0.5
+        ],
+        [
+         "Photo of the team",
+         "pic",
+         12,
+         0
+        ],
+        [
+         "Roast video",
+         "video",
+         60
+        ]
+       ]
+      }
+     },
+     "after": "<p>HD is enough for a video on half a slide. Below that, you see it.</p>",
+     "remember": [
+      "Keep a copy in full quality.",
+      "150 ppi is enough for most screens."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You compress the pictures to 96 ppi and save. Next month, you want to print a big poster from the same file. What happens?",
+     "options": [
+      "The photos look bad, and you cannot get the quality back",
+      "PowerPoint makes them sharp again",
+      "Nothing, the print is perfect",
+      "The photos are gone"
+     ],
+     "answer": 0,
+     "explain": "So keep one copy in full quality.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the notes.",
+     "code": [
+      "Screen: [[150]] ppi",
+      "Print: [[220]] ppi",
+      "First save a [[copy]].",
+      "Delete [[cropped]] areas."
+     ],
+     "extra": [
+      "coloured",
+      "5"
+     ],
+     "explain": "For an email, 96 ppi can be enough."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too much",
+     "html": "<p>Mina made this file small. Now all the photos look bad on the big screen in the hall.</p><ol><li>Open <strong>File Size</strong>. Choose <strong>150 ppi</strong> for the pictures.</li><li>The file should still have <strong>8 MB or less</strong>. Which tick helps you?</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two in Peru, one in Rwanda"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "squeeze"
+      ],
+      "ad": {
+       "mb": [
+        [
+         "Photo of the farm",
+         "pic",
+         24,
+         0.4
+        ],
+        [
+         "Photo of the beans",
+         "pic",
+         16,
+         0
+        ]
+       ],
+       "cpp": "96"
+      }
+     },
+     "hint": "A part of the first photo is cropped, but it is still in the file.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The pictures have 150 ppi",
+       "fail": "{got}.",
+       "key": "cpp",
+       "is": "150"
+      },
+      {
+       "type": "small",
+       "label": "The file has 8 MB or less",
+       "fail": "{got}.",
+       "max": 8,
+       "ppi": 150
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our farms",
+      "- Two in Peru, one in Rwanda",
+      "[Set presentation: Quality of pictures Web (150 ppi); Delete cropped areas of pictures on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: send it by email",
+     "html": "<p>The client’s mail takes only <strong>40 MB</strong>. She will also print some slides, so the pictures need <strong>220 ppi</strong>. The video should be <strong>HD</strong>.</p><ol><li>Open <strong>File Size</strong>. How big is the file now?</li><li>Set the pictures and the video. Delete the cropped areas.</li><li>The file should have 40 MB or less now.</li><li>Save as <strong>for-email</strong> in the <strong>Work</strong> folder. Your old file stays as it is.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "We open a new café",
+        "body": [
+         "Mill Lane 3",
+         "From 1 May"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "squeeze"
+      ],
+      "ad": {
+       "mb": [
+        [
+         "Photo of the van",
+         "pic",
+         20,
+         0.3
+        ],
+        [
+         "Three photos of cakes",
+         "pic",
+         30,
+         0
+        ],
+        [
+         "Video of the opening",
+         "video",
+         80
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "new-cafe"
+      }
+     },
+     "hint": "Choose the three things that the client needs. Then look at the last line.",
+     "checks": [
+      {
+       "type": "small",
+       "label": "The pictures are good enough for print",
+       "fail": "{got}.",
+       "max": 999,
+       "ppi": 220
+      },
+      {
+       "type": "small",
+       "label": "The video is HD",
+       "fail": "{got}.",
+       "max": 999,
+       "film": "hd"
+      },
+      {
+       "type": "adv",
+       "label": "The cropped areas are deleted",
+       "fail": "{got}.",
+       "key": "cpc",
+       "is": true
+      },
+      {
+       "type": "small",
+       "label": "The file is small enough",
+       "fail": "{got}.",
+       "max": 40
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as for-email in the Work folder",
+       "fail": "Save the presentation as for-email in the Work folder. Now the file {got}.",
+       "name": "for-email",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: We open a new café",
+      "- Mill Lane 3",
+      "- From 1 May",
+      "[Set presentation: Quality of pictures Print (220 ppi); Delete cropped areas of pictures on; Compress Media HD (720p)]",
+      "[Save as for-email in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: or send a link",
+      "note": "You do not have to send a big file at all. Put it on OneDrive and send a link. Then everybody also has the newest version."
+     }
+    }
+   ]
+  },
+  {
+   "id": "slide-size",
+   "title": "Slide Size: Wide, 4:3, A4 and a Poster",
+   "summary": "Choose the right size for a screen or paper, and see what happens to old slides.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Black bars on the wall",
+     "html": "<p>Your wide slides are on an old projector. Above and below there are black bars, and everything is small. Or you print them, and half of the paper stays white. The slides have the wrong <strong>size</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Slide size",
+       "say": "How wide and how high your slides are."
+      },
+      {
+       "word": "Aspect ratio",
+       "say": "The width compared with the height, such as 16:9."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/slide-size.svg",
+      "alt": "Three slide sizes: 16 to 9 for screens, 4 to 3 for old projectors, and A4 for paper. From wide to 4 to 3 there are two choices. Ensure Fit: everything is there, but smaller. Maximize: big, but the sides are cut off",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Design > Slide Size > Custom Slide Size",
+      "note": "Here you can also type your own width and height, and choose Portrait or Landscape."
+     },
+     "cheat": [
+      {
+       "code": "Widescreen (16:9)",
+       "say": "New screens. This is the normal size"
+      },
+      {
+       "code": "Standard (4:3)",
+       "say": "Old projectors"
+      },
+      {
+       "code": "Maximize",
+       "say": "Things stay big, but the sides can be cut off"
+      },
+      {
+       "code": "Ensure Fit",
+       "say": "Everything stays on the slide, but smaller"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you choose the slide size?",
+     "options": [
+      "Before the first slide",
+      "After the last slide",
+      "During the talk",
+      "After printing"
+     ],
+     "answer": 0,
+     "explain": "A new size moves all the objects. With 40 finished slides, that is a lot of repair work.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Change a finished slide",
+     "html": "<p>Try it: open <strong>Slide Size</strong>. Choose <strong>Standard (4:3)</strong>. Then change between <strong>Maximize</strong> and <strong>Ensure Fit</strong>. What happens to the first and the last box?</p><p>Look at A4 and at the poster too.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three steps to good coffee",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 1,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Grind",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 12,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Pour",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 23,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "slidesize"
+      ]
+     },
+     "after": "<p>PowerPoint asks this question only when the new slide is smaller. After it, you still have to move some things by hand.</p>",
+     "remember": [
+      "Choose the size before you make the first slide.",
+      "Ensure Fit cuts nothing off."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change wide slides to 4:3 and choose Maximize. What can happen?",
+     "options": [
+      "The boxes at the sides are cut off",
+      "All the words get smaller",
+      "The slides get wider",
+      "Half of the slides are deleted"
+     ],
+     "answer": 0,
+     "explain": "The things keep their size, but the slide is not so wide any more.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the notes.",
+     "code": [
+      "New screens: 16:[[9]]",
+      "Old projectors: 4:[[3]]",
+      "On paper: [[A4]]",
+      "Nothing cut off: Ensure [[Fit]]"
+     ],
+     "extra": [
+      "100",
+      "Fun"
+     ],
+     "explain": "In the United States and Canada, people print on Letter paper. It is a little wider and shorter than A4."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: “Grind” is cut off",
+     "html": "<p>These slides are for a school with a 4:3 projector. Somebody chose the wrong answer in the last question.</p><ol><li>Open <strong>Slide Size</strong>. The size is right, so leave it.</li><li>Change the other choice, so that people see all three boxes.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three steps to good coffee",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 1,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Grind",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 12,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Pour",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 23,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "slidesize"
+      ],
+      "ad": {
+       "ssz": "std",
+       "ssf": "max"
+      }
+     },
+     "hint": "One choice keeps things big. The other one keeps things on the slide.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "key": "ssf",
+       "is": "fit"
+      },
+      {
+       "type": "adv",
+       "label": "The size is still 4:3",
+       "fail": "{got}.",
+       "key": "ssz",
+       "is": "std"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Three steps to good coffee",
+      "[Set presentation: Old objects Ensure Fit]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: four jobs",
+     "html": "<ol><li>Open <strong>Choose Sizes</strong> and choose a size for each job.</li><li>The first job for today is the guide that people print at home. Open <strong>Slide Size</strong> and set it for these slides, with <strong>Ensure Fit</strong>.</li><li>Save as <strong>coffee-guide</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three steps to good coffee",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 1,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Grind",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 12,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Pour",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 23,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:size",
+       "slidesize"
+      ],
+      "ad": {
+       "fm": {
+        "size": {
+         "title": "Which slide size do you choose?",
+         "label": "Choose Sizes",
+         "f": [
+          [
+           "tv",
+           "A talk on a new big screen",
+           [
+            "Widescreen (16:9)",
+            "Standard (4:3)",
+            "A4 Paper",
+            "Custom size"
+           ]
+          ],
+          [
+           "old",
+           "A talk in a school with an old, nearly square projector",
+           [
+            "Widescreen (16:9)",
+            "Standard (4:3)",
+            "A4 Paper",
+            "Custom size"
+           ]
+          ],
+          [
+           "man",
+           "A guide that people print at home",
+           [
+            "Widescreen (16:9)",
+            "Standard (4:3)",
+            "A4 Paper",
+            "Custom size"
+           ]
+          ],
+          [
+           "pos",
+           "A poster of 60 x 90 cm for the window",
+           [
+            "Widescreen (16:9)",
+            "Standard (4:3)",
+            "A4 Paper",
+            "Custom size"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "What do people have at home: a projector, or paper?",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The new screen: 16:9",
+       "fail": "{got}.",
+       "of": "size",
+       "want": {
+        "tv": "Widescreen (16:9)"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The old projector: 4:3",
+       "fail": "{got}.",
+       "of": "size",
+       "want": {
+        "old": "Standard (4:3)"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The guide: A4",
+       "fail": "{got}.",
+       "of": "size",
+       "want": {
+        "man": "A4 Paper"
+       },
+       "why": {
+        "man": "people have A4 paper at home"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The poster: a custom size",
+       "fail": "{got}.",
+       "of": "size",
+       "want": {
+        "pos": "Custom size"
+       },
+       "why": {
+        "pos": "60 x 90 cm is not in the list, so you type it"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "These slides have the size A4",
+       "fail": "{got}.",
+       "key": "ssz",
+       "is": "a4"
+      },
+      {
+       "type": "adv",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "key": "ssf",
+       "is": "fit"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as coffee-guide in the Work folder",
+       "fail": "Save the presentation as coffee-guide in the Work folder. Now the file {got}.",
+       "name": "coffee-guide",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Three steps to good coffee",
+      "[Form size: tv = Widescreen (16:9); old = Standard (4:3); man = A4 Paper; pos = Custom size]",
+      "[Set presentation: Slide Size A4 Paper; Old objects Ensure Fit]",
+      "[Save as coffee-guide in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: ask about the room",
+      "note": "Before you begin, ask two questions: how big is the screen, and is it wide? Write the answers in your brief."
+     }
+    }
+   ]
+  },
+  {
+   "id": "do-we-have-permission",
+   "title": "Pictures, Fonts and Facts: Do We Have Permission?",
+   "summary": "Check every picture and font, and say where your facts come from.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "It was in the image search",
+     "html": "<p>A café put a nice photo on its menu. It came from an image search. Three weeks later, a letter came: please pay. “I found it on the internet” is not permission. Somebody made the photo, and that person decides.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Licence",
+       "say": "The rules that say how you may use a picture, a font or a text."
+      },
+      {
+       "word": "Credit",
+       "say": "A short line that says who made something."
+      },
+      {
+       "word": "Creative Commons",
+       "say": "Free licences for pictures, music and texts. Some of them ask for a credit."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/may-i-use-this.svg",
+      "alt": "May I use this? I made it: use it. A free licence such as CC BY: use it, and write the credit. Bought for this use: use it, and keep the bill. Found with a search, no licence: do not use it, ask first. A person is in the photo: ask the person too. An example of a credit: Photo, Ines Falk, CC BY 4.0",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Pictures > Stock Images",
+      "note": "These pictures are for people with Microsoft 365. For pictures from <strong>Online Pictures</strong>, open the page of the picture and read its licence."
+     },
+     "cheat": [
+      {
+       "code": "CC0",
+       "say": "Free, no credit needed"
+      },
+      {
+       "code": "CC BY",
+       "say": "Free, but you must write the credit"
+      },
+      {
+       "code": "NC",
+       "say": "Not for business"
+      },
+      {
+       "code": "ND",
+       "say": "You may not change it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A photo has the licence CC BY-NC. Thimble Hill wants it for an advert. Is this allowed?",
+     "options": [
+      "No: NC means not for business",
+      "Yes, with a credit",
+      "Yes, all CC pictures are free for everything",
+      "Only in black and white"
+     ],
+     "answer": 0,
+     "explain": "Read all the letters of a licence. NC is short for non-commercial.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "May we use it?",
+     "html": "<p>Try it: open <strong>Permission</strong> and decide for the three pictures.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Three pictures for our menu",
+        "body": [
+         "A cup",
+         "A farm",
+         "A sunset"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:may"
+      ],
+      "ad": {
+       "fm": {
+        "may": {
+         "title": "May we use it?",
+         "label": "Permission",
+         "f": [
+          [
+           "own",
+           "A photo that you took of your own cup",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "cc",
+           "A photo with the licence CC BY 4.0",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "web",
+           "A photo from an image search. There is no licence",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>Your own photo: use it. CC BY: use it with a credit. No licence: do not use it. A rule for all of them: if people are in the photo, ask them too.</p><p>This lesson gives general help. The law is different in each country. For something important, ask a lawyer or your company.</p>",
+     "remember": [
+      "No licence means no.",
+      "Write the credit near the picture, or on the last slide."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What is a good credit?",
+     "html": "<p>Who made it, and which licence? A good credit is short: <strong>Photo: Ines Falk, CC BY 4.0</strong>. If you can, add a link to the page. Facts need the same: <strong>(till, May 2026)</strong> tells people where the number comes from.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You write under a photo: “Photo: internet”. Is this a good credit?",
+     "options": [
+      "No, it names no person and no licence",
+      "Yes, it says where it is from",
+      "Yes, if the letters are small",
+      "No, a credit must be red"
+     ],
+     "answer": 0,
+     "explain": "Nobody can check it. Name the person and the licence.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the notes.",
+     "code": [
+      "CC [[BY]]: write who made it",
+      "NC: not for [[business]]",
+      "No licence: do [[not]] use it",
+      "People in a photo: [[ask]] them"
+     ],
+     "extra": [
+      "BUY",
+      "always"
+     ],
+     "explain": "When you are not sure, take your own photo."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two wrong answers",
+     "html": "<p>Mina decided about three things. Two answers are wrong.</p><ol><li>Open <strong>Permission</strong> and correct them.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Pictures for our guide",
+        "body": []
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:may"
+      ],
+      "ad": {
+       "fm": {
+        "may": {
+         "title": "May we use it?",
+         "label": "Permission",
+         "f": [
+          [
+           "a",
+           "A drawing by our designer. The company paid for it",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "b",
+           "A photo from a newspaper’s website",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "c",
+           "A map with the licence CC BY-SA 4.0",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "may": {
+         "a": "Use it",
+         "b": "Use it with a credit",
+         "c": "Use it"
+        }
+       }
+      }
+     },
+     "hint": "Is there a licence? Does it have the letters BY?",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The photo from the newspaper: no",
+       "fail": "{got}.",
+       "of": "may",
+       "want": {
+        "b": "Do not use it"
+       },
+       "why": {
+        "b": "a credit is not permission. The newspaper must say yes first"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The map needs a credit",
+       "fail": "{got}.",
+       "of": "may",
+       "want": {
+        "c": "Use it with a credit"
+       },
+       "why": {
+        "c": "BY means that you write who made it"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The drawing is fine",
+       "fail": "{got}.",
+       "of": "may",
+       "want": {
+        "a": "Use it"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Pictures for our guide",
+      "[Form may: b = Do not use it; c = Use it with a credit]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: credits and sources",
+     "html": "<ol><li>Open <strong>Permission</strong> and decide about the four things.</li><li>Slide 1: correct the credit. The photo is by <strong>Ines Falk</strong>, with the licence <strong>CC BY 4.0</strong>.</li><li>Slide 2: nobody knows where this fact comes from. Write: <strong>Our guests buy 640 cups a day (till, May 2026)</strong></li><li>Save as <strong>our-farms</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 20,
+          "y": 5.5,
+          "w": 10,
+          "h": 9,
+          "alt": "Green coffee beans"
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 20,
+          "y": 15,
+          "w": 12,
+          "h": 1.6,
+          "text": "Photo: from the internet",
+          "fill": "",
+          "line": "",
+          "ts": 14
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Coffee is popular",
+        "body": [
+         "Everybody drinks 5 cups a day"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:may"
+      ],
+      "ad": {
+       "fm": {
+        "may": {
+         "title": "May we use it?",
+         "label": "Permission",
+         "f": [
+          [
+           "a",
+           "A photo that Emil took of the empty café",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "b",
+           "A photo with the licence CC BY 4.0, by Ines Falk",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "c",
+           "A cartoon that everybody shares online",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ],
+          [
+           "d",
+           "A font from a website: free only for private use",
+           [
+            "Use it",
+            "Use it with a credit",
+            "Do not use it"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "“Everybody shares it” is not a licence.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "Our own photo: use it",
+       "fail": "{got}.",
+       "of": "may",
+       "want": {
+        "a": "Use it"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The photo by Ines Falk: with a credit",
+       "fail": "{got}.",
+       "of": "may",
+       "want": {
+        "b": "Use it with a credit"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The cartoon and the font: no",
+       "fail": "{got}.",
+       "of": "may",
+       "want": {
+        "c": "Do not use it",
+        "d": "Do not use it"
+       },
+       "why": {
+        "c": "many people share it, but nobody gave permission",
+        "d": "your slides are for a business, not for private use"
+       }
+      },
+      {
+       "type": "says",
+       "label": "The credit has a name and a licence",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "has": [
+        "Ines Falk",
+        "CC BY 4.0"
+       ],
+       "lacks": [
+        "internet"
+       ]
+      },
+      {
+       "type": "says",
+       "label": "The fact has a source",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "640",
+        "till",
+        "2026"
+       ],
+       "lacks": [
+        "everybody"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as our-farms in the Work folder",
+       "fail": "Save the presentation as our-farms in the Work folder. Now the file {got}.",
+       "name": "our-farms",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our farms",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Coffee is popular",
+      "- Our guests buy 640 cups a day (till, May 2026)",
+      "[Words of Text Box 1, slide 1: Photo: Ines Falk, CC BY 4.0]",
+      "[Form may: a = Use it; b = Use it with a credit; c = Do not use it; d = Do not use it]",
+      "[Save as our-farms in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: keep a list",
+      "note": "Make a small table for every presentation: picture, who made it, licence, link. When somebody asks in two years, you have the answer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-10-quiz-and-project",
+   "title": "Section 10 Quiz and Project",
+   "summary": "Test yourself, then do the final check for a bus company.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>find and repair errors, warnings and tips</li><li>write captions and turn on header rows</li><li>make a PDF with tags</li><li>make a file smaller</li><li>choose a slide size</li><li>check permission</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The checker finds nothing. Are the slides perfect for everybody?",
+     "options": [
+      "No, a person must still read them",
+      "Yes, always",
+      "Yes, on Windows",
+      "No, the checker is always wrong"
+     ],
+     "answer": 0,
+     "explain": "It cannot judge if the words are clear or if the alt text is true.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A caption file starts with the word WEBVTT.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Then there is an empty line, and then the first time."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the tick “Document structure tags for accessibility” do?",
+     "options": [
+      "The PDF tells a screen reader what is a title or a list",
+      "It makes the PDF smaller",
+      "It adds a password",
+      "It prints two slides on a page"
+     ],
+     "answer": 0,
+     "explain": "It is in the options of Create PDF/XPS.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file should you keep before you compress pictures?",
+     "options": [
+      "A copy in full quality",
+      "Only the small file",
+      "The PDF",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "Lost quality does not come back.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "From wide to 4:3, nothing should be cut off. What do you choose?",
+     "options": [
+      "Ensure Fit",
+      "Maximize",
+      "Portrait",
+      "Header Row"
+     ],
+     "answer": 0,
+     "explain": "Everything gets a little smaller, but it is all there.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A photo has the licence CC BY. What must you do?",
+     "options": [
+      "Write who made it",
+      "Pay for it",
+      "Make it black and white",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "BY means: by whom?",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table.",
+     "code": [
+      "Reads the screen: screen [[reader]]",
+      "Words of a video: [[captions]]",
+      "Points of a photo: [[ppi]]",
+      "Rules for a photo: [[licence]]"
+     ],
+     "extra": [
+      "mouse",
+      "km"
+     ],
+     "explain": "Four words from this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Greenway Electric Buses",
+     "html": "<p>A bus company shows this file to the town tomorrow. Do the final check.</p><ol><li>Slide 1: write alt text for the bus, with the words <strong>electric bus</strong>. [1] Correct the credit: the photo is by <strong>Leo Marsh</strong>, with the licence <strong>CC BY 4.0</strong>. [2]</li><li>Slide 2: write the title <strong>Three routes</strong>, and turn on the header row. [2]</li><li>Slide 3: make the words in the yellow box <strong>black</strong>. [1]</li><li>Slide 4: the title is the same as on slide 3. Write <strong>When do we start?</strong> [1]</li><li>Open <strong>File Size</strong>: pictures <strong>150 ppi</strong>, no cropped areas, video in <strong>HD</strong>. [2]</li><li>Open <strong>PDF Options</strong>: Create PDF/XPS, slides, Standard, with tags, no hidden slides. [2]</li><li>Save as <strong>greenway</strong> in the <strong>Work</strong> folder. [1]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Greenway Electric Buses",
+        "body": [
+         "Nine quiet buses for our town"
+        ],
+        "pics": [
+         {
+          "pic": "greenbus",
+          "x": 17,
+          "y": 7,
+          "w": 14,
+          "h": 7,
+          "alt": ""
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 17,
+          "y": 14.4,
+          "w": 14,
+          "h": 1.6,
+          "text": "Photo: found online",
+          "fill": "",
+          "line": "",
+          "ts": 14
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "table": [
+           [
+            "Route",
+            "Buses",
+            "Km a day"
+           ],
+           [
+            "1 Harbour",
+            "4",
+            "210"
+           ],
+           [
+            "2 Hospital",
+            "3",
+            "180"
+           ],
+           [
+            "3 School",
+            "2",
+            "95"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 24,
+          "hr": false,
+          "ts": 20,
+          "al": "lrr"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Charging at night",
+        "body": [
+         "Six hours for a full battery",
+         "The electricity comes from wind"
+        ],
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 3,
+          "y": 13,
+          "w": 14,
+          "h": 3,
+          "text": "No smoke, less noise",
+          "fill": "yellow",
+          "line": "",
+          "ts": 20,
+          "tc": "white",
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Charging at night",
+        "body": [
+         "We begin on 1 September",
+         "Questions? info@greenway.example"
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "tstyle",
+       "look"
+      ],
+      "adv": [
+       "a11y",
+       "squeeze",
+       "form:pdf"
+      ],
+      "ad": {
+       "mb": [
+        [
+         "Photo of the bus",
+         "pic",
+         22,
+         0.5
+        ],
+        [
+         "Photo of the driver",
+         "pic",
+         14,
+         0
+        ],
+        [
+         "Video of the first ride",
+         "video",
+         50
+        ]
+       ],
+       "fm": {
+        "pdf": {
+         "title": "Create PDF: Options",
+         "label": "PDF Options",
+         "f": [
+          [
+           "how",
+           "How do you make it?",
+           [
+            "Export > Create PDF/XPS",
+            "Print > Microsoft Print to PDF",
+            "A photo of the screen"
+           ]
+          ],
+          [
+           "what",
+           "Publish what",
+           [
+            "Slides",
+            "Notes pages",
+            "Handouts"
+           ]
+          ],
+          [
+           "opt",
+           "Optimize for",
+           [
+            "Standard",
+            "Minimum size"
+           ]
+          ],
+          [
+           "tags",
+           "Document structure tags for accessibility",
+           "tick"
+          ],
+          [
+           "hid",
+           "Include hidden slides",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "pdf": {
+         "hid": true
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open Accessibility first: it shows you most of the problems.",
+     "checks": [
+      {
+       "type": "altwords",
+       "label": "The bus has alt text",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Bus",
+       "has": [
+        "electric bus"
+       ],
+       "min": 3
+      },
+      {
+       "type": "says",
+       "label": "The credit is right",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "has": [
+        "Leo Marsh",
+        "CC BY 4.0"
+       ],
+       "lacks": [
+        "found"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 has its title",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Three routes"
+      },
+      {
+       "type": "a11y",
+       "label": "The table has a header row",
+       "fail": "{got}.",
+       "only": [
+        "No header row"
+       ]
+      },
+      {
+       "type": "a11y",
+       "label": "The words in the box are easy to read",
+       "fail": "{got}.",
+       "only": [
+        "Hard to read"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Slide 4 has its own title",
+       "fail": "Now it is {got}.",
+       "slide": 4,
+       "box": "title",
+       "is": "When do we start?"
+      },
+      {
+       "type": "small",
+       "label": "The pictures have 150 ppi, and the video is HD",
+       "fail": "{got}.",
+       "max": 999,
+       "ppi": 150,
+       "film": "hd"
+      },
+      {
+       "type": "small",
+       "label": "The file is small",
+       "fail": "{got}.",
+       "max": 17
+      },
+      {
+       "type": "form",
+       "label": "The PDF has tags and no hidden slides",
+       "fail": "{got}.",
+       "of": "pdf",
+       "want": {
+        "how": "Export > Create PDF/XPS",
+        "what": "Slides",
+        "opt": "Standard",
+        "tags": true,
+        "hid": false
+       },
+       "why": {
+        "tags": "a screen reader needs them",
+        "hid": "you hid them for a reason"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as greenway in the Work folder",
+       "fail": "Save the presentation as greenway in the Work folder. Now the file {got}.",
+       "name": "greenway",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Greenway Electric Buses",
+      "- Nine quiet buses for our town",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Three routes",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Charging at night",
+      "- Six hours for a full battery",
+      "- The electricity comes from wind",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: When do we start?",
+      "- We begin on 1 September",
+      "- Questions? info@greenway.example",
+      "[Description of Bus, slide 1: A green electric bus on the road]",
+      "[Words of Text Box 1, slide 1: Photo: Leo Marsh, CC BY 4.0]",
+      "[Header Row on, slide 2]",
+      "[Black words in Rectangle 1, slide 3]",
+      "[Set presentation: Quality of pictures Web (150 ppi); Delete cropped areas of pictures on; Compress Media HD (720p)]",
+      "[Form pdf: how = Export > Create PDF/XPS; what = Slides; opt = Standard; tags = on; hid = off]",
+      "[Save as greenway in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: the last look",
+      "note": "Close the file. Open it again on another computer, or on your phone. You will see things that you never saw before."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>This step is optional.</p><ol><li>Download the practice file and open it.</li><li>Choose <strong>Review</strong> &gt; <strong>Check Accessibility</strong>, and repair everything.</li><li>Choose <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Create PDF/XPS</strong>. Click <strong>Options</strong> and look for the tags.</li><li>Open the PDF, press <strong>Ctrl + F</strong> and look for the word <strong>battery</strong>.</li><li>There is a caption file too. Open it in Notepad, and compare it with Lesson 2.</li></ol>",
+     "after": "<p>Compare your slides with the model answer.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

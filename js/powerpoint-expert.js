@@ -22,7 +22,9 @@
       Lines: "[Set slide 2: Read on]", "[Resolve conflict 1: Changes by Others]", "[Restore version: Monday 16:40]", "[Copy slide 3 of version Monday 16:40 after slide 2]", "[Delete slide 4 at the end of the work]". Checks: "read", "settled", "restored", "cleanname".
    7. Present online and record (Section 7), see part 7. Nothing here uses the camera or the microphone. Objects "cameo" (Camera): "cma" shape, "cmb" blur; "inkart" (Ink): "ink" strokes, "irp" Ink Replay. Presentation: "sbt", "sbl", "sbo", "sbp" subtitles, "cap" and "cpx" caption lines, "rcd" the recording. Views "teams" and "film" for forms.
       Lines: "[Insert Cameo, slide 2]", "[Place Camera, slide 2: 25, 10, 8 x 8 cm]", "[Draw a circle around Rectangle 1, slide 2: Red]", "[Erase all ink, slide 2]", "[Caption 2: words]", "[Record slides 1, 2, with camera]". Checks: "nocover", "captext", "inked", "recorded".
-   8. Designer and Copilot (Section 8), see part 8: ready ideas and ready answers. Lines: "[Designer, slide 2: Photo idea]" (or No Thanks), "[Ask Copilot: request]", "[Correct slide 2, line 1: words]", "[Correct slide 2, title: words]". Checks: "idea", "asked". */
+   8. Designer and Copilot (Section 8), see part 8: ready ideas and ready answers. Lines: "[Designer, slide 2: Photo idea]" (or No Thanks), "[Ask Copilot: request]", "[Correct slide 2, line 1: words]", "[Correct slide 2, title: words]". Checks: "idea", "asked".
+   9. The final check (Section 10), see part 9. Pane "a11y": errors, warnings and tips. Object "vtt": the caption file of a video. Presentation: "vtx" the text of the caption file, "mb" the big things in the file [[name, "pic" or "video" or "font", MB, cropped part from 0 to 1], ...] with "cpp", "cpc", "cpm" how they are compressed, "ssz" and "ssf" Slide Size.
+      Lines: "[Caption file: line \u00a6 line]", "[Set Roast video, slide 1: Captions on]", "[Set presentation: Slide Size A4; ...]", "[Header Row on, slide 2]", "[Words of Text Box 1, slide 1: words]", "[Black words in Rectangle 2, slide 2]", "[Read Rectangle 1 last, slide 2]". Checks: "a11y": "only" or "not" (kinds of problem); "vttok": "n" captions, "has"; "small": "max" MB, "ppi": the smallest quality. */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -1158,6 +1160,128 @@
     if (q) { return function (slides, did) { return didAd(did, { aiq: q[1] }); }; }
     return m && function (slides, did) { var c = copy((did.ad || {}).dgc || {}); c[m[1] - 1] = m[2] === "No Thanks" ? "none" : m[2]; return didAd(did, { dgc: c }); };
   });
+
+  /* ---------- 9. The final check ---------- */
+  set("object", "vtt", "Captions", { fits: function (p) { return p.pic === "roastvideo"; }, tick: true });
+  set("deck", "vtx", "Caption file", { free: true });
+  var LEVEL = [["Errors", "Some people cannot use this at all."], ["Warnings", "This is hard for many people."], ["Tips", "It works, but it can be better."]];
+  var WHERE = { "Missing alt text": 0, "Missing slide title": 0, "No header row": 0, "No captions": 1, "Hard to read": 1, "Check reading order": 1, "Same title on two slides": 2 };
+  var REPAIR = { "Missing alt text": "Describe the picture in Alt Text, or mark it as decorative.", "Missing slide title": "Write a title.", "No header row": "Turn on Header Row.", "No captions": "Insert a caption file.", "Hard to read": "Choose a darker or a lighter colour.", "Check reading order": "Open Reading Order, and move the objects.", "Same title on two slides": "Give each slide its own title." };
+  function accessOf(slides) {   // the checker of PowerPoint Basic, and three more rules: [{kind, slide, what, pic}]
+    var l = ppt().issuesOf(slides).slice(), P = ppt().PAINTS;
+    slides.forEach(function (s, i) {
+      s.pics.forEach(function (p, k) {
+        var ink, back;
+        if (p.table && !p.hr) { l.push({ kind: "No header row", slide: i, what: ppt().objName(p) + ", slide " + (i + 1), pic: k }); }
+        if (p.pic === "roastvideo" && !get(p.ad, "vtt")) { l.push({ kind: "No captions", slide: i, what: ppt().objName(p) + ", slide " + (i + 1), pic: k }); }
+        if (p.shape && !M.isLine(p) && tidy(p.text) && (p.fill || p.shape === "text")) { ink = p.tc ? P[p.tc][1] : p.shape === "text" ? "#111111" : "#ffffff"; back = p.fill ? P[p.fill][1] : "#ffffff"; if (ratio(ink, back) < 4.5) { l.push({ kind: "Hard to read", slide: i, what: ppt().objName(p) + ", slide " + (i + 1) + ": " + ratio(ink, back) + " : 1", pic: k }); } }
+      });
+    });
+    return l.sort(function (a, b) { return WHERE[a.kind] - WHERE[b.kind] || a.slide - b.slide; });
+  }
+  pane("a11y", "Accessibility", "Review > Check Accessibility", {
+    on: "deck", hint: "The list changes while you repair things. Click a line to go there.",
+    draw: function (a, body) {
+      var l = accessOf(a.st().slides);
+      if (!l.length) { body.appendChild(a.elx("p", "ppa-hint", "\u2713 No problems found. Now read the slides once yourself.")); return; }
+      LEVEL.forEach(function (v, n) {
+        var mine = l.filter(function (x) { return WHERE[x.kind] === n; }), box = a.elx("div", "ppa-wide ppx-level ppx-level-" + n), h;
+        if (!mine.length) { return; }
+        h = a.elx("p", null); h.innerHTML = "<strong>" + v[0] + " (" + mine.length + ")</strong> " + v[1]; box.appendChild(h); body.appendChild(box);
+        mine.forEach(function (x, k) { var b = a.btn(box, x.kind + ": " + x.what, function () { a.kit.goTo(x.slide); a.say(REPAIR[x.kind]); a.again(); }, "ac" + n + "-" + k); b.classList.add("ppx-find"); });
+      });
+    }
+  });
+  M.checks.a11y = function (c, st) {
+    var l = accessOf(st.slides).filter(function (x) { return (!c.only || c.only.indexOf(x.kind) >= 0) && (!c.not || c.not.indexOf(x.kind) < 0); });
+    return l.length ? l[0].kind + ": " + l[0].what + (l.length > 1 ? ". There " + (l.length === 2 ? "is 1 more problem" : "are " + (l.length - 1) + " more problems") : "") : "";
+  };
+
+  /* A caption file (WebVTT): WEBVTT, an empty line, then blocks of a time line and words */
+  function readVtt(t) {   // {l: [[start, end, words]], bad: what is wrong, n: the line}
+    var r = String(t || "").replace(/\s+$/, "").split("\n").map(function (x) { return x.replace(/\s+$/, ""); }), l = [], i = 1, m, w, last = 0, T = /^(?:(\d+):)?([0-5]\d):([0-5]\d)\.(\d{3})$/;
+    function sec(x) { var q = T.exec(x); return q ? (q[1] || 0) * 3600 + q[2] * 60 + Number(q[3]) + q[4] / 1000 : null; }
+    function bad(n, x) { return { l: l, bad: x, n: n }; }
+    if (r[0] !== "WEBVTT") { return bad(1, "The first line must be WEBVTT, in capital letters"); }
+    if (r.length > 1 && r[1]) { return bad(2, "After WEBVTT, there must be an empty line"); }
+    while (i < r.length) {
+      if (!r[i]) { i++; continue; }
+      if (/^\d+$/.test(r[i]) && r[i + 1]) { i++; }
+      m = r[i].split("-->");
+      if (m.length !== 2) { return bad(i + 1, "Here a line with two times and the arrow --> must stand. Is there an empty line before each new caption?"); }
+      m = m.map(function (x) { return sec(x.trim()); });
+      if (m[0] === null || m[1] === null) { return bad(i + 1, "A time looks like this: 00:04.000 (minutes, colon, seconds, point, three numbers)"); }
+      if (m[1] <= m[0]) { return bad(i + 1, "The end must be later than the start"); }
+      if (m[0] < last - 0.001) { return bad(i + 1, "This caption starts before the last one ends"); }
+      last = m[1]; w = []; i++;
+      while (i < r.length && r[i]) { w.push(r[i]); i++; }
+      if (!w.length) { return bad(i, "There are no words under this time"); }
+      l.push([m[0], m[1], w.join(" ")]);
+    }
+    return l.length ? { l: l, bad: "" } : bad(2, "There are no captions in the file yet");
+  }
+  pane("vttfile", "Caption File", "Notepad: captions.vtt", {
+    on: "deck", hint: "A caption file is only text. Each caption has a time and some words, with an empty line before it.",
+    draw: function (a, body) {
+      var t = a.elx("textarea", "ppx-ask ppx-vtt"), now = get(a.deck(), "vtx") || "", r = readVtt(now), row, ul;
+      t.rows = 11; t.maxLength = 1500; t.value = now; t.spellcheck = false; t.setAttribute("data-set", "vtx");
+      a.field(body, "captions.vtt", t); t.parentNode.classList.add("ppa-wide");
+      row = a.row(body);
+      t.onblur = function () { setTimeout(function () { if (t.isConnected && !row.contains(document.activeElement)) { keep(); } }, 0); };
+      function keep() { if (t.value !== (get(a.deck(), "vtx") || "")) { a.kit.did({ ad: Object.assign({}, (a.st().did || {}).ad, { vtx: t.value }) }); } }
+      a.btn(row, "Save and Test", function () { var x = readVtt(t.value); a.putDeck({ vtx: t.value }, x.bad ? "The file has a mistake." : "The file is right. It has " + x.l.length + " captions."); }, "vttgo");
+      if (r.bad) { ul = a.elx("p", "ppa-wide ppx-vbad", "Line " + r.n + ". " + r.bad + "."); ul.setAttribute("role", "alert"); body.appendChild(ul); }
+      else { ul = a.elx("ul", "ppa-list ppa-wide"); r.l.forEach(function (x) { ul.appendChild(a.elx("li", null, x[0] + " to " + x[1] + " seconds: " + x[2])); }); body.appendChild(ul); }
+    }
+  });
+  pane("vttin", "Insert Captions", "Playback > Insert Captions", {
+    on: "object", fits: function (p) { return p.pic === "roastvideo"; }, none: "There is no video on this slide.", hint: "Choose the file captions.vtt. It comes with the video from now on.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], r = readVtt(get(a.deck(), "vtx")), on = p && get(p.ad, "vtt");
+      if (!p || p.pic !== "roastvideo") { return; }
+      a.btn(a.row(body), on ? "Remove Captions" : "Insert captions.vtt", function () { if (!on && r.bad) { a.say("The file does not work yet. Line " + r.n + ": " + r.bad + ".", true); return; } a.obj(i, { vtt: !on }, on ? "The video has no captions now." : "The video has captions now."); }, "vttput");
+      if (on) { var u = a.elx("ul", "ppa-list ppa-wide"); r.l.forEach(function (x) { u.appendChild(a.elx("li", null, "At " + x[0] + " s: " + x[2])); }); body.appendChild(u); }
+    }
+  });
+  M.checks.vttok = function (c, st) { var r = readVtt(get(deckAd(st), "vtx")), w; if (r.bad) { return "Line " + r.n + " of the caption file: " + r.bad; } w = (c.has || []).filter(function (x) { return !r.l.some(function (y) { return has(y[2], x); }); })[0]; return c.n && r.l.length !== c.n ? "The caption file has " + r.l.length + " captions. It should have " + c.n : w ? "No caption has the words \u201c" + w + "\u201d" : ""; };
+
+  /* How big is the file? The numbers are examples: a picture gets smaller with the square of its quality */
+  var PPI = { 330: "High fidelity (330 ppi)", 220: "Print (220 ppi)", 150: "Web (150 ppi)", 96: "E-mail (96 ppi)" }, FILM = { fhd: ["Full HD (1080p)", 0.45], hd: ["HD (720p)", 0.22], sd: ["Standard (480p)", 0.09] };
+  set("deck", "mb", "Big things", { free: true });
+  set("deck", "cpp", "Quality of pictures", { v: PPI });
+  set("deck", "cpc", "Delete cropped areas of pictures", { tick: true });
+  set("deck", "cpm", "Compress Media", { v: { fhd: FILM.fhd[0], hd: FILM.hd[0], sd: FILM.sd[0] } });
+  function weights(ad) { return (get(ad, "mb") || []).map(function (x) { var k = 1, q = Number(get(ad, "cpp")), f = get(ad, "cpm"); if (x[1] === "pic") { if (get(ad, "cpc")) { k *= 1 - (x[3] || 0); } if (q) { k *= Math.pow(q / 330, 2); } } if (x[1] === "video" && f) { k *= FILM[f][1]; } return [x[0], Math.max(0.1, Math.round(x[2] * k * 10) / 10), x[2], x[1]]; }); }
+  function total(ad) { return Math.round(weights(ad).reduce(function (n, x) { return n + x[1]; }, 0) * 10) / 10; }
+  pane("squeeze", "File Size", "File > Info: how big is this file?", {
+    on: "deck", hint: "Compress Pictures is on the tab Picture Format. Compress Media is in File > Info (Windows only). The sizes here are examples.",
+    draw: function (a, body) {
+      var ad = a.deck(), w = weights(ad), top = Math.max.apply(null, w.map(function (x) { return x[2]; })), v = a.elx("div", "ppa-wide ppx-bars");
+      ["cpp", "cpc", "cpm"].forEach(function (k) { if (k === "cpm" ? w.some(function (x) { return x[3] === "video"; }) : w.some(function (x) { return x[3] === "pic"; })) { a.control(body, k, get(ad, k), function (z) { var c = {}; c[k] = z; a.putDeck(c, "The file has " + total(Object.assign({}, ad, c)) + " MB now."); }); } });
+      v.innerHTML = w.map(function (x) { return "<p><span>" + esc(x[0]) + '</span><b style="width:' + Math.max(1, Math.round(x[1] / top * 55)) + '%"></b><em>' + x[1] + " MB</em></p>"; }).join("") + "<p><strong>Together: " + total(ad) + " MB</strong></p>";
+      body.appendChild(v);
+    }
+  });
+  M.checks.small = function (c, st) { var ad = deckAd(st), n = total(ad), q = Number(get(ad, "cpp")) || 330; return n > c.max ? "The file still has " + n + " MB. It should have " + c.max + " MB or less" : c.ppi && q < c.ppi ? "The pictures have only " + q + " ppi. That is too weak here: " + c.ppi + " ppi is the smallest" : c.film && (get(ad, "cpm") || "fhd") !== c.film ? "The video should be " + FILM[c.film][0] : ""; };
+
+  /* Slide Size: a drawing of the slide in the new size. The slides in the editor stay wide */
+  var PAGE = { wide: ["Widescreen (16:9)", 33.87, 19.05], std: ["Standard (4:3)", 25.4, 19.05], a4: ["A4 Paper", 27.52, 19.05], poster: ["Custom: poster 60 x 90 cm", 60, 90], square: ["Custom: square 20 x 20 cm", 20, 20] };
+  set("deck", "ssz", "Slide Size", { v: { wide: PAGE.wide[0], std: PAGE.std[0], a4: PAGE.a4[0], poster: PAGE.poster[0], square: PAGE.square[0] }, d: "wide" });
+  set("deck", "ssf", "Old objects", { v: { max: "Maximize", fit: "Ensure Fit" }, d: "fit" });
+  pane("slidesize", "Slide Size", "Design > Slide Size", {
+    on: "deck", keys: ["ssz", "ssf"], hint: "Under the choices, you see the open slide in the new size. The slides in the editor stay as they are.",
+    draw: function (a, body) {
+      var ad = a.deck(), z = PAGE[get(ad, "ssz")], s = a.here(), fit = get(ad, "ssf") !== "max", k = z[1] === 33.87 ? 1 : fit ? Math.min(z[1] / 33.87, z[2] / 19.05) : Math.max(z[1] / 33.87, z[2] / 19.05), dx = (z[1] - 33.87 * k) / 2, dy = (z[2] - 19.05 * k) / 2, v = a.elx("div", "ppa-wide ppx-size");
+      v.innerHTML = '<svg viewBox="0 0 ' + z[1] + " " + z[2] + '" role="img" aria-label="' + esc("The slide as " + z[0]) + '"><rect width="100%" height="100%" fill="#ffffff"/><g transform="translate(' + r2(dx) + " " + r2(dy) + ") scale(" + r2(k) + ')">' + word7(2.4, 3.4, tidy(s.text.title), 1.5, "#1f2937", "start") + (s.text.body || "").split("\n").map(function (t, i) { return t ? word7(2.6, 6.6 + i * 1.7, "\u2022 " + t, 1, "#1f2937", "start") : ""; }).join("") + s.pics.map(function (p) { return '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="' + (p.shape ? hexOf(p.fill || "white") : "#94a3b8") + '" stroke="#334155" stroke-width="0.1"/>' + word7(p.x + p.w / 2, p.y + p.h / 2 + 0.35, tidy(p.text) || ppt().objName(p), 1, p.shape && p.fill ? "#ffffff" : "#111827"); }).join("") + "</g></svg>";
+      body.appendChild(v);
+    }
+  });
+  A.own("greenbus", "Bus", 14, 7, function () { return svgBox('<rect width="140" height="70" fill="#dbeafe"/><rect y="56" width="140" height="14" fill="#64748b"/><rect x="12" y="14" width="112" height="40" rx="6" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>' + [20, 40, 60, 80].map(function (x) { return '<rect x="' + x + '" y="20" width="16" height="14" fill="#f0f9ff" stroke="#14532d"/>'; }).join("") + '<rect x="102" y="20" width="18" height="30" fill="#f0f9ff" stroke="#14532d"/><circle cx="34" cy="55" r="7" fill="#111827"/><circle cx="34" cy="55" r="3" fill="#cbd5e1"/><circle cx="96" cy="55" r="7" fill="#111827"/><circle cx="96" cy="55" r="3" fill="#cbd5e1"/><path d="M62 37l-7 8h6l-3 7 9-9h-6l4-6z" fill="#facc15"/>', 140, 70); });
+  STEPS.push(function (l) { var m = /^\[Words of (.+), slide (\d+): (.+)\]$/.exec(l); return m && here(m[2], function (s) { var i = named(s, m[1]); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? ppt().picWith(p, { text: m[3] }) : p; })); }); });
+  STEPS.push(function (l) { var m = /^\[Black words in (.+), slide (\d+)\]$/.exec(l); return m && here(m[2], function (s) { var i = named(s, m[1]); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? ppt().picWith(p, { tc: "black" }) : p; })); }); });
+  STEPS.push(function (l) { var m = /^\[Read (.+) last, slide (\d+)\]$/.exec(l); return m && here(m[2], function (s) { var i = named(s, m[1]); return ppt().withPics(s, s.pics.filter(function (p, k) { return k !== i; }).concat([s.pics[i]])); }); });
+  STEPS.push(function (l) { var m = /^\[Header Row on, slide (\d+)\]$/.exec(l); return m && here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.table ? ppt().picWith(p, { hr: true }) : p; })); }); });
+  DIDS.push(function (l) { var m = /^\[Caption file: ([\s\S]+)\]$/.exec(l); return m && function (slides, did) { return didAd(did, { vtx: m[1].split(" \u00a6 ").map(function (x) { return x === "-" ? "" : x; }).join("\n") }); }; });
 
   M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook, flat: flat, lineOf: lineOf, photoArt: photoArt, ICONS: ICONS, PHOTO: PHOTO, putOwn: putOwn, named: named, here: here, INKS: INKS, hexOf: hexOf, r2: r2, human: human };
   if (NODE) { module.exports = M; }
