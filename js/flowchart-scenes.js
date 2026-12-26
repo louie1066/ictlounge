@@ -21,6 +21,11 @@
   "use strict";
   const INK = "#1e293b", SKIN = "#fcd9b6", EDGE = 'stroke="' + INK + '" stroke-width="2"';
 
+  const finisher = typeof module !== "undefined" && module.exports ? require("./art-finish.js") : self.ArtFinish;
+  function shaded(art, o) { return finisher ? finisher.finish(art, o) : art; }      // light and shade (js/art-finish.js)
+  // Where a scene takes place, when its colours do not say so (backdrop in js/art-finish.js)
+  const PLACE = { boat: "sea", rink: "off", password: "in", testscore: "in", pass: "in", lockers: "in", score: "out", gymcard: "in", ticket: "in", race: "off", washing: "out", moneybox: "in", ball: "in", prize: "in", hello: "out", frog: "off" };
+
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function short(v, n) { const t = String(typeof v === "number" ? Math.round(v * 100) / 100 : v); return esc(t.length > n ? t.slice(0, n - 1) + "\u2026" : t); }
   function when(rule, art) { return '<g data-when="' + rule + '">' + art + "</g>"; }
@@ -36,12 +41,21 @@
       return '<rect x="' + p[0] + '" y="' + p[1] + '" width="7" height="7" rx="1" fill="' + ["#ef4444", "#facc15", "#22c55e", "#3b82f6", "#ec4899"][k % 5] + '" transform="rotate(' + k * 33 + " " + p[0] + " " + p[1] + ')"/>'; }).join("");
   }
   // A person standing on y, "tall" high. happy: true, false or undefined (waiting)
-  function person(x, y, tall, shirt, happy) {
-    const h = Math.max(24, tall), r = Math.min(11, h * 0.17), top = y - h + r, body = y - h + 2 * r;
-    return line("M" + (x - 5) + " " + y + "V" + (y - h * 0.32) + "M" + (x + 5) + " " + y + "V" + (y - h * 0.32), "#334155", 6) + rect(x - 9, body, 18, h * 0.68 - 2 * r + 2, shirt, 'rx="5" ' + EDGE) +
-      (happy ? line("M" + (x - 9) + " " + (body + 6) + "l-9 -12M" + (x + 9) + " " + (body + 6) + "l9 -12", SKIN, 5) : line("M" + (x - 10) + " " + (body + 5) + "l-4 14M" + (x + 10) + " " + (body + 5) + "l4 14", SKIN, 5)) +
-      dot(x, top, r, SKIN) + line("M" + (x - r) + " " + (top - 1) + "a" + r + " " + r + " 0 0 1 " + 2 * r + " 0z", INK, 1.5, "#7c2d12") + dot(x - r * 0.4, top + 2, 1.3, INK, "") + dot(x + r * 0.4, top + 2, 1.3, INK, "") +
-      line("M" + (x - 3) + " " + (top + r * 0.62) + (happy === false ? "q3 -3 6 0" : happy ? "q3 4 6 0" : "h6"), INK, 1.5);
+  function shadow(x, y, rx) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (rx * 0.16).toFixed(1) + '" fill="#0f172a" opacity=".18"/>'; }      // under something that stands on the floor
+  function person(x, y, tall, shirt, happy, one) {      // one: no right arm, for a picture that draws its own
+    const h = Math.max(24, tall), r = Math.min(11, h * 0.17), top = y - h + r, body = y - h + 2 * r, hem = y - h * 0.32 + 1, w = Math.min(10, h * 0.16), f = function (v) { return +v.toFixed(1); };
+    const HAIR = { "#ef4444": "#1f2937", "#22c55e": "#92400e", "#a855f7": "#4a2c17", "#f59e0b": "#111827" }, hair = HAIR[shirt] || "#7c2d12", hand = 'stroke="#8a5a3a" stroke-width="1.2"', edge = 'stroke="#8a5a3a" stroke-width="1.3"';
+    const legs = "M" + f(x - w * 0.5) + " " + f(y - 3) + "V" + f(hem - 1) + "M" + f(x + w * 0.5) + " " + f(y - 3) + "V" + f(hem - 1);
+    const sleeve = function (side) { const sx = x + side * (w - 1.5), sy = body + 5, ex = x + side * (happy ? w + 4.5 : w + 2), ey = happy ? body - 1.5 : body + 10, hx = x + side * (happy ? w + 8 : w + 3.5), hy = happy ? body - 8 : Math.min(hem - 1, body + 18);
+      const upper = "M" + f(sx) + " " + f(sy) + "L" + f(ex) + " " + f(ey), lower = "M" + f(ex) + " " + f(ey) + "L" + f(hx) + " " + f(hy);
+      return line(lower, "#8a5a3a", 5.6) + line(lower, SKIN, 3.6) + dot(f(hx), f(hy), 2.7, SKIN, hand) + line(upper, INK, 7) + line(upper, shirt, 4.8); };
+    return shadow(x, y, f(w * 1.8)) + line(legs, "#0f172a", 7) + line(legs, "#334155", 5) + line("M" + f(x - 1.5) + " " + y + "h-" + f(w * 0.85) + "q0 -4.5 4.5 -4.5h" + f(w * 0.85 - 4.5 > 0 ? w * 0.85 - 4.5 : 0.5) + "zM" + f(x + 1.5) + " " + y + "h" + f(w * 0.85) + "q0 -4.5 -4.5 -4.5h-" + f(w * 0.85 - 4.5 > 0 ? w * 0.85 - 4.5 : 0.5) + "z", INK, 1.2, "#64748b") +
+      sleeve(-1) + (one ? "" : sleeve(1)) + line("M" + f(x - w) + " " + f(hem) + "V" + f(body + 5) + "q0 -5.5 " + f(w * 0.7) + " -5.5h" + f(w * 0.6) + "q" + f(w * 0.7) + " 0 " + f(w * 0.7) + " 5.5V" + f(hem) + "q-" + w + " 2 -" + f(2 * w) + " 0z", INK, 1.7, shirt) + line("M" + f(x - 3) + " " + f(body - 0.5) + "q3 4 6 0", "#8a5a3a", 1.2, SKIN) +
+      dot(f(x - r + 0.4), f(top + 1.5), f(r * 0.22), SKIN, edge) + dot(f(x + r - 0.4), f(top + 1.5), f(r * 0.22), SKIN, edge) + dot(x, f(top), f(r), SKIN) +
+      '<g fill="#f87171" opacity=".35"><circle cx="' + f(x - r * 0.56) + '" cy="' + f(top + r * 0.42) + '" r="' + f(r * 0.2) + '"/><circle cx="' + f(x + r * 0.56) + '" cy="' + f(top + r * 0.42) + '" r="' + f(r * 0.2) + '"/></g>' +
+      line("M" + f(x - r) + " " + f(top + 0.5) + "A" + f(r) + " " + f(r) + " 0 0 1 " + f(x + r) + " " + f(top + 0.5) + "Q" + f(x + r * 0.62) + " " + f(top - r * 0.2) + " " + f(x + r * 0.3) + " " + f(top - r * 0.52) + "Q" + f(x - r * 0.3) + " " + f(top - r * 0.1) + " " + f(x - r) + " " + f(top + 0.5) + "Z", INK, 1.4, hair) +
+      dot(f(x - r * 0.38), f(top + r * 0.16), f(r * 0.14), INK, "") + dot(f(x + r * 0.38), f(top + r * 0.16), f(r * 0.14), INK, "") +
+      line("M" + f(x - r * 0.3) + " " + f(top + r * (happy === false ? 0.66 : 0.54)) + (happy === false ? "q" + f(r * 0.3) + " -" + f(r * 0.3) + " " + f(r * 0.6) + " 0" : happy ? "q" + f(r * 0.3) + " " + f(r * 0.42) + " " + f(r * 0.6) + " 0" : "h" + f(r * 0.6)), INK, 1.4);
   }
   function num(v, low, high) { return typeof v === "number" ? Math.min(high, Math.max(low, v)) : low; }
 
@@ -69,7 +83,7 @@
   // Wrapping a present. A teddy (46 wide, 58 high) and a box (100 wide, 84 high with its lid). All measured from the top left corner
   function teddy() {
     const fur = "#c68642", pale = "#f3d9b1";
-    return dot(9, 9, 8, fur) + dot(37, 9, 8, fur) + rect(8, 32, 30, 28, fur, 'rx="12" ' + EDGE) + dot(23, 20, 17, fur) + dot(23, 26, 7, pale, "") + dot(23, 23, 2.6, INK, "") + dot(16, 16, 2.2, INK, "") + dot(30, 16, 2.2, INK, "") + line("M19 28q4 4 8 0", INK, 1.8);
+    return dot(9, 9, 8, fur) + dot(9, 9, 4, pale, "") + dot(37, 9, 8, fur) + dot(37, 9, 4, pale, "") + dot(13, 57, 6.5, fur) + dot(33, 57, 6.5, fur) + rect(8, 32, 30, 28, fur, 'rx="13" ' + EDGE) + '<ellipse cx="23" cy="48" rx="8" ry="8.5" fill="' + pale + '"/>' + line("M10 41q-5 4 -3 10M36 41q5 4 3 10", INK, 7) + line("M10 41q-5 4 -3 10M36 41q5 4 3 10", fur, 5) + dot(23, 20, 17, fur) + '<ellipse cx="23" cy="26" rx="8" ry="6.5" fill="' + pale + '"/>' + dot(23, 23, 2.6, INK, "") + dot(16, 16, 2.2, INK, "") + dot(30, 16, 2.2, INK, "") + line("M19 28q4 4 8 0", INK, 1.8);
   }
   // o: toy (inside), lid (closed), wrap, bow
   function present(o) {
@@ -97,7 +111,7 @@
       }
     },
     teeth: {
-      art: sky("#cffafe", "#67e8f9") + dot(120, 66, 62, SKIN) + line("M60 50q8 -50 60 -48q54 -2 60 48q-14 -26 -60 -26q-46 0 -60 26z", INK, 2, "#7c2d12") + dot(98, 50, 4.5, INK, "") + dot(142, 50, 4.5, INK, "") + line("M116 60q4 6 8 0", INK, 2) + slot("mouth") + slot("brush") + when("ON", '<g fill="#facc15" stroke="#a16207" stroke-width="1.5">' + [[62, 96], [180, 98], [206, 30]].map(function (p) { return '<path d="M' + p[0] + " " + (p[1] - 12) + 'l3.5 8.5l8.5 3.5l-8.5 3.5l-3.5 8.5l-3.5 -8.5l-8.5 -3.5l8.5 -3.5z"/>'; }).join("") + "</g>"),
+      art: sky("#cffafe", "#67e8f9") + dot(58, 72, 11, SKIN) + dot(182, 72, 11, SKIN) + line("M55 68q5 3 2 9M185 68q-5 3 -2 9", "#8a5a3a", 1.8) + dot(120, 66, 62, SKIN) + '<g fill="#f87171" opacity=".3"><circle cx="78" cy="76" r="10"/><circle cx="162" cy="76" r="10"/></g>' + line("M60 50q8 -50 60 -48q54 -2 60 48q-14 -26 -60 -26q-46 0 -60 26z", INK, 2, "#7c2d12") + dot(98, 50, 7.4, "#ffffff", 'stroke="#8a5a3a" stroke-width="1.5"') + dot(142, 50, 7.4, "#ffffff", 'stroke="#8a5a3a" stroke-width="1.5"') + dot(98.5, 51, 4.6, "#3f2a1a", 'data-flat=""') + dot(142.5, 51, 4.6, "#3f2a1a", 'data-flat=""') + dot(100, 49, 1.6, "#ffffff", "") + dot(144, 49, 1.6, "#ffffff", "") + line("M114 62q6 7 12 0", "#8a5a3a", 2.4) + slot("mouth") + slot("brush") + when("ON", '<g fill="#facc15" stroke="#a16207" stroke-width="1.5">' + [[62, 96], [180, 98], [206, 30]].map(function (p) { return '<path d="M' + p[0] + " " + (p[1] - 12) + 'l3.5 8.5l8.5 3.5l-8.5 3.5l-3.5 8.5l-3.5 -8.5l-8.5 -3.5l8.5 -3.5z"/>'; }).join("") + "</g>"),
       see: function (m) {
         const s = steps(m), paste = s.at(/toothpaste/i), brush = s.at(/^brush|brush your teeth/i), rinse = s.at(/rinse/i), foamy = brush >= 0 && paste >= 0 && paste < brush, clean = foamy, foam = foamy && !(rinse > brush), good = s.end && clean && !foam;
         const tooth = clean ? "#ffffff" : "#fde68a", now = /rinse/i.test(m.now) ? "rinse" : /^brush|brush your teeth/i.test(m.now) ? "brush" : "";
@@ -138,7 +152,7 @@
         slot("child") + when("BROLLY", line("M146 78V34", INK, 4) + line("M96 40q50 -54 100 0q-12 -9 -25 0q-12 -9 -25 0q-12 -9 -25 0q-12 -9 -25 0z", INK, 2, "#dc2626")) + when("HAT", line("M94 52h52l-10 -4q-2 -15 -16 -15t-16 15z", INK, 2, "#fde047")),
       see: function (m) {
         const s = steps(m), wet = told(m, /rain/i), brolly = s.at(/umbrella/i) >= 0, hat = s.at(/hat|cap/i) >= 0, soaked = wet === true && !brolly && (hat || s.end), fine = wet === true ? brolly : wet === false && !brolly;
-        return { on: wet === false || (s.end && fine), flags: { WET: wet === true, SUN: wet === false, BROLLY: brolly, HAT: hat }, slots: { child: person(120, 120, 78, "#7c3aed", wet === undefined || !(brolly || hat) ? (s.end ? fine : undefined) : fine) + (brolly ? line("M129 82l17 -6", SKIN, 5) : "") },
+        return { on: wet === false || (s.end && fine), flags: { WET: wet === true, SUN: wet === false, BROLLY: brolly, HAT: hat }, slots: { child: person(120, 120, 78, "#7c3aed", wet === undefined || !(brolly || hat) ? (s.end ? fine : undefined) : fine, brolly) + (brolly ? line("M137 79l9 -3", "#8a5a3a", 5.6) + line("M137 79l9 -3", SKIN, 3.6) + dot(147, 75.5, 3, SKIN, 'stroke="#8a5a3a" stroke-width="1.2"') + line("M128 80l9 -1", INK, 7) + line("M128 80l9 -1", "#7c3aed", 4.8) : "") },
           say: wet === undefined ? "Is it wet outside?" : wet ? "It is raining." : "The sun is shining.",
           end: wet === undefined ? "The flowchart will ask." : soaked ? "Oh no! You are getting wet." : brolly ? (wet ? "You are dry under your umbrella." : "You do not need an umbrella today!") : hat ? "Your hat keeps the sun off." : "What do you need?" };
       }
@@ -384,7 +398,7 @@
         when("POUR !DRINK", '<g transform="translate(118 -14) rotate(32 90 80)">' + line("M58 108l6 -56h52l6 56z", INK, 3, "#cbd5e1") + line("M116 66l20 -8l-14 24M64 60q-26 6 -6 38", INK, 5) + "</g>") + when("POUR !DRINK !MILK", line("M234 62V84", "#38bdf8", 5)) +
         '<g data-when="!DRINK">' + rect(204, 82, 50, 36, "#ffffff", 'rx="5" ' + EDGE) + line("M254 90q16 0 14 10t-14 10", INK, 4) + when("!POUR", line("M216 82v-8h-18v12", "#64748b", 2) + rect(190, 86, 14, 12, "#22c55e")) + when("POUR !MILK", rect(208, 86, 42, 8, "#92400e", "")) + when("MILK", rect(208, 86, 42, 8, "#d6a77a", "")) + "</g>" +
         when("MILK !DRINK", rect(284, 74, 22, 44, "#eff6ff") + line("M284 74l11 -14l11 14z", INK, 2, "#3b82f6") + word(295, 102, "Milk", 10)) +
-        when("DRINK", person(210, 120, 96, "#16a34a", true) + rect(236, 44, 26, 20, "#ffffff", 'rx="4" ' + EDGE) + '<g class="fs-steam">' + line("M244 38q-6 -6 0 -12M254 38q-6 -6 0 -12", "#64748b", 3) + "</g>"),
+        when("DRINK", person(210, 120, 96, "#16a34a", true) + line("M261 49q10 0 9 6t-9 6", "#475569", 3.4) + rect(236, 44, 26, 21, "#ffffff", 'rx="5" ' + EDGE) + '<g class="fs-steam">' + line("M244 38q-6 -6 0 -12M254 38q-6 -6 0 -12", "#64748b", 3) + "</g>"),
       see: function (m) {
         function did(r) { return m.did.some(function (s) { return s.type !== "decision" && r.test(s.text); }); }
         const boiled = Object.keys(m.answers).some(function (q) { return /boil/i.test(q) && m.answers[q]; }), f = { FILL: did(/fill/i), ON: did(/switch|turn/i), BOILED: boiled, POUR: did(/pour/i), MILK: did(/milk/i), DRINK: did(/drink/i) };
@@ -626,7 +640,11 @@
     return { slots: { stars: [0, 1, 2, 3, 4].map(function (k) { return star(80 + k * 40, 34, isNum(show) && k + 0.5 <= show ? "#facc15" : "#e2e8f0"); }).join("") + word(160, 72, isNum(t) && isNum(c) ? "Total " + short(t, 5) + "   Count " + short(c, 4) : "", 16) }, say: all.length ? plural(all.length, "person has", "people have") + " voted." : "People vote for a film.",
       end: out !== null ? (same(out, right) ? (all.length ? "The film gets " + short(right, 5) + " stars." : "Nobody voted, so it shows 0.") : "Oh no! The average is " + short(right, 5) + ".") : over ? "-1 means stop. It is not a vote." : isNum(last) ? "This person gives " + plural(last, "star.", "stars.") : "Type 0 to 5, or -1 to stop." };
   });
-  function dog(x, y) { return rect(x, y - 30, 42, 18, "#b45309", 'rx="8" ' + EDGE) + line("M" + (x + 7) + " " + (y - 13) + "v13M" + (x + 15) + " " + (y - 13) + "v13M" + (x + 28) + " " + (y - 13) + "v13M" + (x + 36) + " " + (y - 13) + "v13", "#78350f", 5) + line("M" + (x + 2) + " " + (y - 26) + "q-12 -6 -10 -18", "#78350f", 5) + dot(x + 47, y - 37, 11, "#b45309") + line("M" + (x + 40) + " " + (y - 47) + "q-9 3 -6 16q7 -3 6 -16z", INK, 2, "#78350f") + dot(x + 50, y - 39, 2, INK, "") + dot(x + 58, y - 35, 2.6, INK, ""); }
+  function dog(x, y) {
+    const legs = "M" + (x + 7) + " " + (y - 14) + "V" + (y - 2) + "M" + (x + 15) + " " + (y - 14) + "V" + (y - 2) + "M" + (x + 28) + " " + (y - 14) + "V" + (y - 2) + "M" + (x + 36) + " " + (y - 14) + "V" + (y - 2), tail = "M" + (x + 3) + " " + (y - 25) + "q-12 -4 -11 -18";
+    return shadow(x + 24, y, 28) + line(tail, INK, 7) + line(tail, "#92400e", 4.5) + line(legs, INK, 7) + line(legs, "#92400e", 5) + line("M" + (x + 1) + " " + (y - 21) + "q0 -11 11 -11h18q8 -1 12 -7l7 12q-4 14 -10 15h-28q-10 0 -10 -9z", INK, 1.8, "#b45309") + '<ellipse cx="' + (x + 24) + '" cy="' + (y - 15) + '" rx="13" ry="3.5" fill="#fcd9b6" opacity=".55"/>' +
+      line("M" + (x + 36) + " " + (y - 27) + "l12 6", "#dc2626", 4) + dot(x + 44, y - 20, 2.6, "#facc15", "") + line("M" + (x + 37) + " " + (y - 39) + "q1 -11 11 -11q8 0 10 7l6 3q4 3 1 7q-3 5 -10 5h-8q-9 0 -10 -11z", INK, 1.8, "#b45309") + line("M" + (x + 42) + " " + (y - 48) + "q-10 2 -7 17q8 -1 8 -10z", INK, 1.6, "#78350f") + dot(x + 51, y - 41, 2, INK, "") + dot(x + 51.6, y - 41.7, 0.6, "#ffffff", "") + dot(x + 64, y - 38, 2.7, INK, "") + line("M" + (x + 54) + " " + (y - 31) + "q4 2 8 -1", INK, 1.4);
+  }
   SCENES.walk = scene(sky("#e0f2fe", "#65a30d") + slot("dog"), function (m, out) {      // Lesson 2, the task: walks in km, and 0 to stop
     const all = people(m, 0), right = mean(all), over = m.ins.length > all.length, last = all[all.length - 1], t = m.v("Total"), c = m.v("Count");
     return { slots: { dog: dog(20 + Math.min(4, all.length) * 52, 120) + word(90, 34, isNum(t) ? "Total " + short(t, 6) + " km" : "", 17) + word(236, 34, isNum(c) ? "Walks " + short(c, 4) : "", 17) }, say: all.length ? plural(all.length, "walk", "walks") + " so far." : "The dog is ready.",
@@ -935,7 +953,7 @@
     if (!s) { return null; }
     const box = document.createElement("div"), text = document.createElement("p"), first = document.createTextNode(""), end = document.createElement("strong");
     box.className = "lbs fs";
-    box.innerHTML = '<svg viewBox="0 0 320 140" aria-hidden="true" focusable="false">' + s.art + "</svg>";
+    box.innerHTML = '<svg viewBox="0 0 320 140" aria-hidden="true" focusable="false">' + shaded(s.art, { backdrop: PLACE[name] || true }) + "</svg>";
     text.className = "lbs-text";
     text.setAttribute("aria-live", "polite");
     text.appendChild(first); text.appendChild(end);
@@ -944,7 +962,7 @@
     return { root: box, name: name, set: function (m) {
       const g = s.see(m);
       parts.forEach(function (p) { p.style.display = p.getAttribute("data-when").split(" ").every(function (f) { return f[0] === "!" ? !g.flags[f.slice(1)] : !!g.flags[f]; }) ? "" : "none"; });
-      slots.forEach(function (p) { const k = p.getAttribute("data-slot"), art = (g.slots || {})[k] || ""; if (old[k] !== art) { old[k] = art; p.innerHTML = art; } });
+      slots.forEach(function (p) { const k = p.getAttribute("data-slot"), art = (g.slots || {})[k] || ""; if (old[k] !== art) { old[k] = art; p.innerHTML = shaded(art); } });
       box.classList.toggle("is-on", g.on);
       const say = g.say ? g.say.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&") + " " : "", last = g.end.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
       if (first.data !== say) { first.data = say; }
@@ -952,5 +970,5 @@
     } };
   }
 
-  return { SCENES: SCENES, ART: { teddy: teddy, present: present }, make: makeScene, read: read, fromFrames: fromFrames };
+  return { SCENES: SCENES, PLACE: PLACE, ART: { teddy: teddy, present: present }, make: makeScene, read: read, fromFrames: fromFrames };
 });

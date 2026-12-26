@@ -1,0 +1,2264 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-data-dictionary-is",
+   "title": "What a Data Dictionary Is",
+   "summary": "Plan every field in one table before you build.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A plan for every field",
+     "html": "<p>An ERD shows the big picture. Now you write down the details of each field.</p><!--term--><p>The syllabus names some data types with other words than Access.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Data dictionary",
+       "say": "A table that describes every field of a database: its name, data type, size, key and validation."
+      },
+      {
+       "word": "Alphanumeric",
+       "say": "Text made of letters, digits and signs, such as M101. In Access the data type is Short Text."
+      },
+      {
+       "word": "Boolean",
+       "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Data dictionary",
+       "say": "A table that describes every field of a database: its name, data type, size, key and validation"
+      },
+      {
+       "code": "Alphanumeric",
+       "say": "Text made of letters, digits and signs, such as M101. In Access the data type is Short Text"
+      },
+      {
+       "code": "Boolean",
+       "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No"
+      }
+     ],
+     "remember": [
+      "Write the data dictionary first. Then building the tables is only copying."
+     ],
+     "image": {
+      "src": "access-advanced/a-data-dictionary.svg",
+      "alt": "A data dictionary of the table Members with the columns Field name, Data type, Size, Key and Validation",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is NOT in a data dictionary?",
+     "options": [
+      "The records",
+      "The field sizes",
+      "The data types",
+      "The primary key"
+     ],
+     "answer": 0,
+     "explain": "It describes the fields. The data itself is in the tables.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you write a data dictionary first?",
+     "options": [
+      "Everyone builds the same tables",
+      "Access will not open without it",
+      "It makes the records",
+      "It draws the ERD"
+     ],
+     "answer": 0,
+     "explain": "It is the plan for the whole team.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Finish the dictionary",
+     "html": "<p>Finish the data dictionary of <strong>Workshops</strong>:</p><ul><li><strong>WorkshopID</strong>: Text, size 4, primary key</li><li><strong>Workshop_Name</strong>: Text, size 30</li><li><strong>Fee</strong>: Currency</li><li><strong>Places</strong>: Integer</li></ul><p>Then add the missing field <strong>Outdoors</strong>, which is only yes or no.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "dict",
+       "fixed": true,
+       "tables": [
+        {
+         "name": "Workshops",
+         "fields": [
+          "WorkshopID",
+          "Workshop_Name",
+          "Fee",
+          "Places"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Click a field name. The lists are under the board.",
+     "checks": [
+      {
+       "type": "design_type",
+       "label": "The data types are right",
+       "fail": "{got}.",
+       "table": "Workshops",
+       "is": {
+        "WorkshopID": "Text",
+        "Workshop_Name": "Text",
+        "Fee": "Currency",
+        "Places": "Integer",
+        "Outdoors": "Boolean"
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes are right",
+       "fail": "{got}.",
+       "table": "Workshops",
+       "is": {
+        "WorkshopID": [
+         4,
+         4
+        ],
+        "Workshop_Name": [
+         30,
+         30
+        ]
+       }
+      },
+      {
+       "type": "design_key",
+       "label": "The keys of Workshops are right",
+       "fail": "In Workshops, {got}.",
+       "table": "Workshops",
+       "primary": [
+        "WorkshopID"
+       ],
+       "foreign": []
+      }
+     ],
+     "solution": [
+      "Field Workshops.WorkshopID: Key = P, Type = Text, Size = 4",
+      "Field Workshops.Workshop_Name: Type = Text, Size = 30",
+      "Field Workshops.Fee: Type = Currency",
+      "Field Workshops.Places: Type = Integer",
+      "Fields of Workshops: Outdoors",
+      "Field Workshops.Outdoors: Type = Boolean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose-data-types-and-sizes",
+   "title": "Choose Data Types and Field Sizes",
+   "summary": "Pick the right type for each field, and a size that fits.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look at the data, not at the name",
+     "html": "<p>Read a few values of the field and ask the questions in the picture.</p><p>A phone number is made of digits, but you never add two phone numbers. As a number it also loses the 0 at the start.</p>",
+     "remember": [
+      "Will you calculate with it? Use a number type. If not, use text, also for phone numbers and codes."
+     ],
+     "image": {
+      "src": "access-advanced/choose-the-data-type.svg",
+      "alt": "Questions that lead to a data type: money, Currency; a count, Integer; parts after the point, Decimal; a day or time, Date/Time; two values, Boolean; everything else, Text",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>For the size of a text field, find the longest value and add a little. Too big wastes space, and too small cuts data off.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which data type suits a phone number such as 0161 496 0123?",
+     "options": [
+      "Text",
+      "Integer",
+      "Decimal",
+      "Currency"
+     ],
+     "answer": 0,
+     "explain": "It starts with 0 and has spaces, and you do not calculate with it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which data type suits a discount of 12.5%?",
+     "options": [
+      "Percentage",
+      "Integer",
+      "Text",
+      "Boolean"
+     ],
+     "answer": 0,
+     "explain": "It is a percentage with a part after the point. In Access: Number, with the Format Percent.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The longest town has 14 letters. Which size is the best?",
+     "options": [
+      "20",
+      "14000",
+      "10",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "20 leaves some room for a longer name.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "A dictionary for Members",
+     "html": "<p>Look at these values: MemberID <strong>M101</strong>, Phone <strong>0161 496 0123</strong>, Joined <strong>14-Mar-2025</strong>, Height_m <strong>1.72</strong>, Full_Member <strong>Yes</strong>.</p><p>Choose the data types. Give MemberID the size <strong>5</strong>, and Phone a size from <strong>13 to 20</strong>.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "dict",
+       "fixed": true,
+       "tables": [
+        {
+         "name": "Members",
+         "fields": [
+          [
+           "MemberID",
+           {
+            "key": "P"
+           }
+          ],
+          "Phone",
+          "Joined",
+          "Height_m",
+          "Full_Member"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Height_m has a decimal point.",
+     "checks": [
+      {
+       "type": "design_type",
+       "label": "The data types are right",
+       "fail": "{got}.",
+       "table": "Members",
+       "is": {
+        "MemberID": "Text",
+        "Phone": "Text",
+        "Joined": "Date/Time",
+        "Height_m": "Decimal",
+        "Full_Member": "Boolean"
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes are right",
+       "fail": "{got}.",
+       "table": "Members",
+       "is": {
+        "MemberID": [
+         5,
+         5
+        ],
+        "Phone": [
+         13,
+         20
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Field Members.MemberID: Type = Text, Size = 5",
+      "Field Members.Phone: Type = Text, Size = 15",
+      "Field Members.Joined: Type = Date/Time",
+      "Field Members.Height_m: Type = Decimal",
+      "Field Members.Full_Member: Type = Boolean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "input-masks",
+   "title": "Input Masks",
+   "summary": "Make sure that a code always has the same pattern.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A pattern for typing",
+     "html": "<!--term--><p>An input mask is good for codes, postcodes and phone numbers.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Sign</th><th scope=\"col\">Means</th></tr></thead><tbody><tr><td>0</td><td>a digit that you must type</td></tr><tr><td>9</td><td>a digit or a space that you can leave out</td></tr><tr><td>L</td><td>a letter that you must type</td></tr><tr><td>?</td><td>a letter that you can leave out</td></tr><tr><td>A</td><td>a letter or a digit</td></tr><tr><td>&gt;</td><td>capital letters after this</td></tr><tr><td>\"OM\"</td><td>these letters come by themselves</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Input mask",
+       "say": "A pattern that controls what you can type in a field, one character at a time."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Input mask",
+       "say": "A pattern that controls what you can type in a field, one character at a time"
+      }
+     ],
+     "remember": [
+      "0 is a digit you must type, L is a letter you must type, and > makes the letters after it capital."
+     ],
+     "image": {
+      "src": "access-advanced/parts-of-an-input-mask.svg",
+      "alt": "The mask greater than, L, 0 0 0, semicolon 0, semicolon underscore. You type m101 and Access stores M101. L0a1 does not fit",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Design View > Field Properties > Input Mask",
+      "note": "Click the field first. Then type the mask, or click the button with three dots for the Input Mask Wizard."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which value fits the mask >LL000?",
+     "options": [
+      "AB123",
+      "A1234",
+      "ABC12",
+      "12345"
+     ],
+     "answer": 0,
+     "explain": "Two letters and then three digits.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which mask fits codes such as K7 and B2?",
+     "options": [
+      ">L0",
+      ">00",
+      ">LL",
+      "0L"
+     ],
+     "answer": 0,
+     "explain": "One letter and then one digit.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You type m101 in a field with the mask >L000. What does Access store?",
+     "options": [
+      "M101",
+      "m101",
+      "101",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The sign > makes the letter a capital.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "A mask for MemberID",
+     "html": "<p>Every MemberID is one capital letter and three digits. The sessions have codes such as S201.</p><ol><li>Set the Input Mask of <strong>MemberID</strong> to <strong>&gt;L000;0;_</strong> and save the table.</li><li>Then go to Datasheet View and add this member: <strong>m109</strong>, Nia Webb, from Ottery. Type the m as a small letter.</li></ol>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Members",
+      "design": true,
+      "create": true,
+      "rules": true,
+      "formats": true
+     },
+     "hint": "Open Design View first. Click MemberID, and then Input Mask.",
+     "checks": [
+      {
+       "type": "field_mask",
+       "label": "The mask lets M109 in and stops wrong codes",
+       "fail": "MemberID has {got}.",
+       "table": "Members",
+       "name": "MemberID",
+       "pass": [
+        "M109",
+        "K222"
+       ],
+       "stop": [
+        "1099",
+        "MM10",
+        "M10"
+       ]
+      },
+      {
+       "type": "record",
+       "label": "M109, Nia Webb, is in the table",
+       "fail": "M109: {got}.",
+       "table": "Members",
+       "find": {
+        "MemberID": "M109"
+       },
+       "is": {
+        "First_Name": "Nia",
+        "Last_Name": "Webb",
+        "Town": "Ottery"
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other members are as they were",
+       "fail": "{got} is different.",
+       "table": "Members"
+      }
+     ],
+     "solution": [
+      "[Open Members in Design View]",
+      "Field MemberID: Input Mask = >L000;0;_",
+      "[Save Members]",
+      "[Go to Datasheet View]",
+      "New record: MemberID = m109, First_Name = Nia, Last_Name = Webb, Town = Ottery"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "validation-rules-and-lookup-lists",
+   "title": "Validation Rules and Lookup Lists",
+   "summary": "Choose a check for each field, and set it in Access.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which check?",
+     "html": "<p>You know validation rules from Access Basic. At A Level you also name the check and say why it fits.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Range check",
+       "say": "Validation that lets in only values between a lowest and a highest value."
+      },
+      {
+       "word": "Lookup check",
+       "say": "Validation that lets in only values from a list."
+      },
+      {
+       "word": "Presence check",
+       "say": "Validation that stops an empty field. In Access, set Required to Yes."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Range check",
+       "say": "Validation that lets in only values between a lowest and a highest value"
+      },
+      {
+       "code": "Lookup check",
+       "say": "Validation that lets in only values from a list"
+      },
+      {
+       "code": "Presence check",
+       "say": "Validation that stops an empty field. In Access, set Required to Yes"
+      }
+     ],
+     "remember": [
+      "Choose the check that fits the field: range for numbers and dates, lookup for a short list, format for codes."
+     ],
+     "access": {
+      "path": "Design View > Field Properties > Validation Rule",
+      "note": "Write the message in Validation Text. For a list, choose Lookup Wizard in the column Data Type."
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Check</th><th scope=\"col\">In Access</th></tr></thead><tbody><tr><td>Fee</td><td>range check</td><td>Validation Rule: Between 5 And 60</td></tr><tr><td>Category</td><td>lookup check</td><td>Lookup Wizard with a list</td></tr><tr><td>Last_Name</td><td>presence check</td><td>Required: Yes</td></tr><tr><td>MemberID</td><td>format check</td><td>Input Mask: &gt;L000</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which check suits the field Room, if there are only four rooms?",
+     "options": [
+      "Lookup check",
+      "Range check",
+      "Length check",
+      "No check"
+     ],
+     "answer": 0,
+     "explain": "The user chooses from a short list.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rule is a range check for a fee from 5 to 60?",
+     "options": [
+      "Between 5 And 60",
+      "5 Or 60",
+      "<5 And >60",
+      "Is Not Null"
+     ],
+     "answer": 0,
+     "explain": "Between includes both ends.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you write a Validation Text?",
+     "options": [
+      "The user reads what to type",
+      "The rule needs it to work",
+      "It makes the field longer",
+      "It sorts the records"
+     ],
+     "answer": 0,
+     "explain": "Without it, Access shows a long message of its own.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Three checks for Workshops",
+     "html": "<p>In Design View, set for the table <strong>Workshops</strong>:</p><ul><li><strong>Fee</strong>: a range check that lets in <strong>5 to 60</strong>, with a Validation Text that names both numbers;</li><li><strong>Workshop_Name</strong>: a presence check;</li><li><strong>Category</strong>: a drop-down list with <strong>Wood, Metal, Electronics, Textiles</strong>, limited to the list.</li></ul><p>Save the table.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "view": "design",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "open": "Workshops",
+      "design": true,
+      "create": true,
+      "rules": true,
+      "formats": true
+     },
+     "hint": "Choose Lookup Wizard as the data type of Category. For a presence check, set Required to Yes.",
+     "checks": [
+      {
+       "type": "field",
+       "label": "Fee lets in 5 to 60 and has a message",
+       "fail": "Fee: {got}.",
+       "table": "Workshops",
+       "name": "Fee",
+       "is": {
+        "rule": {
+         "pass": [
+          5,
+          24,
+          60
+         ],
+         "stop": [
+          4,
+          61,
+          0
+         ]
+        },
+        "message": [
+         "5",
+         "60"
+        ]
+       }
+      },
+      {
+       "type": "field",
+       "label": "Workshop_Name cannot be empty",
+       "fail": "Workshop_Name: {got}.",
+       "table": "Workshops",
+       "name": "Workshop_Name",
+       "is": {
+        "required": true
+       }
+      },
+      {
+       "type": "field",
+       "label": "Category has the right list, and nothing else can be typed",
+       "fail": "Category: {got}.",
+       "table": "Workshops",
+       "name": "Category",
+       "is": {
+        "list": [
+         "Wood",
+         "Metal",
+         "Electronics",
+         "Textiles"
+        ],
+        "only": true
+       }
+      }
+     ],
+     "solution": [
+      "Field Fee: Validation Rule = Between 5 And 60, Validation Text = Type a fee from 5 to 60.",
+      "Field Workshop_Name: Required = Yes",
+      "Field Category: List = Wood; Metal; Electronics; Textiles, Limit to List = Yes",
+      "[Save Workshops]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-from-the-dictionary",
+   "title": "Build the Tables; Split One File",
+   "summary": "Import a file in parts and make each table match its dictionary.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From one file to linked tables",
+     "html": "<p>You often get one CSV file with everything in it. You can import it more than once. Each time you keep only the columns that one table needs, and skip the others.</p><p>Then a table such as Workshops has the same record many times. Delete the copies, or Access will not let you set the primary key.</p>",
+     "remember": [
+      "Build the “one” tables first and the “many” tables last. Then every foreign key finds its match."
+     ],
+     "image": {
+      "src": "access-advanced/build-order.svg",
+      "alt": "Build Members and Workshops first, then Sessions, then Bookings, because Bookings needs the keys of the other tables",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "External Data > New Data Source > From File > Text File",
+      "note": "In Field Options, click a column and tick <strong>Do not import field (Skip)</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which table do you build last?",
+     "options": [
+      "The one with the foreign keys",
+      "The one with the longest name",
+      "The one with the fewest fields",
+      "It does not matter at all"
+     ],
+     "answer": 0,
+     "explain": "Its foreign keys need the records of the other tables.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You want WorkshopID as the primary key, and Access says no. What is the most likely reason?",
+     "options": [
+      "The same WorkshopID comes twice",
+      "The name has no spaces",
+      "The table has a date",
+      "The field is text"
+     ],
+     "answer": 0,
+     "explain": "A primary key must be different in every record.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Import the tutors",
+     "html": "<p>The file <strong>tutors.csv</strong> has the tutors and their workshops. Import it as a new table <strong>Tutors</strong>:</p><ul><li><strong>skip</strong> the columns Workshop_Name and Fee;</li><li><strong>Hourly_Pay</strong> is Currency, and <strong>Started</strong> is a date with the day first;</li><li>the primary key is <strong>TutorID</strong>.</li></ul><p>Then make the Field Size of TutorID <strong>3</strong>, as in the dictionary, and save.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [],
+      "open": "",
+      "design": true,
+      "create": true,
+      "rules": true,
+      "formats": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "tutors.csv",
+        "text": "TutorID,Tutor_Name,Hourly_Pay,Started,Workshop_Name,Fee\nT1,Hana Brook,22.50,03/09/2024,Make a stool,24\nT2,Luis Grant,24.00,15/01/2025,First robot,30\nT3,Edie Park,21.75,08/04/2025,Tote bag,10\nT4,Kofi Dale,23.00,22/11/2025,Metal badges,15"
+       }
+      ]
+     },
+     "hint": "In Field Options, choose each column in the list. Tick Skip for the last two.",
+     "checks": [
+      {
+       "type": "fields",
+       "label": "Tutors has 4 fields",
+       "fail": "Tutors has {got} fields.",
+       "table": "Tutors",
+       "is": 4
+      },
+      {
+       "type": "field",
+       "label": "Hourly_Pay is Currency",
+       "fail": "Hourly_Pay: {got}.",
+       "table": "Tutors",
+       "name": "Hourly_Pay",
+       "is": {
+        "type": "money"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Started is a date",
+       "fail": "Started: {got}.",
+       "table": "Tutors",
+       "name": "Started",
+       "is": {
+        "type": "date"
+       }
+      },
+      {
+       "type": "record",
+       "label": "The dates are read with the day first",
+       "fail": "T1: {got}.",
+       "table": "Tutors",
+       "find": {
+        "TutorID": "T1"
+       },
+       "is": {
+        "Started": "2024-09-03"
+       }
+      },
+      {
+       "type": "primary_key",
+       "label": "TutorID is the primary key",
+       "fail": "The primary key is {got}.",
+       "table": "Tutors",
+       "name": "TutorID"
+      },
+      {
+       "type": "field",
+       "label": "TutorID has the size 3",
+       "fail": "TutorID: {got}.",
+       "table": "Tutors",
+       "name": "TutorID",
+       "is": {
+        "size": 3
+       }
+      }
+     ],
+     "solution": [
+      "[Import tutors.csv as Tutors; DMY; Hourly_Pay: Currency; Skip = Workshop_Name; Skip = Fee; Key = TutorID]",
+      "[Open Tutors in Design View]",
+      "Field TutorID: Field Size = 3",
+      "[Save Tutors]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set-a-composite-key",
+   "title": "Set a Composite Key",
+   "summary": "Make two fields the primary key together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Both fields at the same time",
+     "html": "<p>In Bookings, one member with one session can come only once. You planned this key in Section 1. Now you set it.</p><p>If you click Primary Key for one field and then for the other, the first one loses its key. So select both rows first.</p>",
+     "remember": [
+      "For a composite key, select both fields before you click Primary Key."
+     ],
+     "access": {
+      "path": "Table Design > Primary Key",
+      "note": "Click the grey box beside the first field. Hold <kbd>Ctrl</kbd> and click the box beside the second field. Then click <strong>Primary Key</strong>. Both rows show a key."
+     },
+     "after": "<p>On this page, click Primary Key for the first field, and then for the second one. A box asks if you want both together.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Both rows show a key symbol. How many primary keys has the table?",
+     "options": [
+      "One, with two fields",
+      "Two",
+      "None",
+      "One for each record"
+     ],
+     "answer": 0,
+     "explain": "A table can have only one primary key. It can use several fields.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The key is MemberID with SessionID. Which new record does Access stop?",
+     "options": [
+      "M101 with S201, when that pair is there",
+      "M101 with a session that is new for her",
+      "A new member with S201",
+      "A new member with a new session"
+     ],
+     "answer": 0,
+     "explain": "The same pair cannot come twice.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "The key of Bookings",
+     "html": "<p>The table <strong>Bookings</strong> has no primary key yet. Make <strong>MemberID</strong> and <strong>SessionID</strong> the primary key together, and save the table.</p><p>Then add this record: M105, S201, booked on 22-Dec-2026, 1 person, not paid.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "",
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Bookings",
+      "design": true,
+      "create": true,
+      "rules": true,
+      "formats": true
+     },
+     "hint": "Go to Design View. Set the key for MemberID first, and then for SessionID.",
+     "checks": [
+      {
+       "type": "primary_key",
+       "label": "MemberID and SessionID are the key together",
+       "fail": "The primary key is {got}.",
+       "table": "Bookings",
+       "name": [
+        "MemberID",
+        "SessionID"
+       ]
+      },
+      {
+       "type": "record",
+       "label": "The booking of M105 for S201 is there",
+       "fail": "I found: {got}.",
+       "table": "Bookings",
+       "find": {
+        "MemberID": "M105",
+        "SessionID": "S201"
+       },
+       "is": {
+        "Booked_On": "2026-12-22",
+        "People": 1,
+        "Paid": false
+       }
+      },
+      {
+       "type": "records",
+       "label": "There are 17 bookings",
+       "fail": "There are {got}.",
+       "table": "Bookings",
+       "is": 17
+      }
+     ],
+     "solution": [
+      "[Open Bookings in Design View]",
+      "[Primary Key: MemberID + SessionID]",
+      "[Save Bookings]",
+      "[Go to Datasheet View]",
+      "New record: MemberID = M105, SessionID = S201, Booked_On = 22-Dec-2026, People = 1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-to-one-and-one-to-many-links",
+   "title": "Make One to One and One to Many Links",
+   "summary": "Link the tables, with and without referential integrity.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Access looks at the keys",
+     "html": "<p>You do not choose the kind of link. Access looks at the two fields and decides.</p><!--term--><p>Sometimes a task says “do not enforce referential integrity”. Then leave the box empty. The line has no 1 and no ∞.</p>",
+     "terms": [
+      {
+       "word": "One to one relationship",
+       "say": "A link between two fields that are both unique, so each record has at most one partner."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "One to one relationship",
+       "say": "A link between two fields that are both unique, so each record has at most one partner"
+      }
+     ],
+     "remember": [
+      "Two unique fields give one to one. One unique field gives one to many."
+     ],
+     "image": {
+      "src": "access-advanced/one-to-one-and-one-to-many.svg",
+      "alt": "Members and Lockers have MemberID as the primary key in both, so the line has a 1 at both ends. Workshops and Sessions have a 1 and the sign for many",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Database Tools > Relationships > Add Tables",
+      "note": "Drag the key onto the matching field. Read <strong>Relationship Type</strong> at the bottom of the box before you click Create."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The box says “Indeterminate”. What does this mean?",
+     "options": [
+      "Neither field is a unique key",
+      "Both tables are empty",
+      "The link is one to one",
+      "The names are different"
+     ],
+     "answer": 0,
+     "explain": "Set the primary key of one of the tables first.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you leave out referential integrity?",
+     "options": [
+      "When the task says so",
+      "When the table has many records",
+      "When the key is text",
+      "Always, because it is slow"
+     ],
+     "answer": 0,
+     "explain": "For example, when orders can come in for an item that is not in the table yet.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "In Lockers, MemberID is the primary key. What link do Members and Lockers have?",
+     "options": [
+      "One to one",
+      "One to many",
+      "Many to many",
+      "No link"
+     ],
+     "answer": 0,
+     "explain": "MemberID is unique in both tables.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Three links",
+     "html": "<p>Open Relationships and make three links:</p><ul><li>Members to <strong>Lockers</strong> by MemberID, with referential integrity (one to one);</li><li>Workshops to <strong>Sessions</strong> by WorkshopID, <strong>without</strong> referential integrity;</li><li>Sessions to <strong>Bookings</strong> by SessionID, with referential integrity.</li></ul>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Lockers",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "Locker_No",
+          "number"
+         ],
+         [
+          "Locker_Size",
+          "text",
+          {
+           "size": 6
+          }
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          4,
+          "Large"
+         ],
+         [
+          "M103",
+          7,
+          "Small"
+         ],
+         [
+          "M104",
+          2,
+          "Small"
+         ],
+         [
+          "M107",
+          9,
+          "Large"
+         ]
+        ]
+       },
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "relate": true
+     },
+     "hint": "Tick Enforce Referential Integrity for the first and the last one only.",
+     "checks": [
+      {
+       "type": "relationship",
+       "label": "Members and Lockers are linked, with integrity",
+       "fail": "The link is {got}.",
+       "one": "Members",
+       "many": "Lockers",
+       "by": [
+        "MemberID",
+        "MemberID"
+       ],
+       "enforced": true
+      },
+      {
+       "type": "relationship",
+       "label": "Workshops and Sessions are linked",
+       "fail": "The link is {got}.",
+       "one": "Workshops",
+       "many": "Sessions",
+       "by": [
+        "WorkshopID",
+        "WorkshopID"
+       ]
+      },
+      {
+       "type": "relationship",
+       "label": "Sessions and Bookings are linked, with integrity",
+       "fail": "The link is {got}.",
+       "one": "Sessions",
+       "many": "Bookings",
+       "by": [
+        "SessionID",
+        "SessionID"
+       ],
+       "enforced": true
+      }
+     ],
+     "solution": [
+      "[Open Relationships]",
+      "[Add table Members]",
+      "[Add table Lockers]",
+      "[Add table Workshops]",
+      "[Add table Sessions]",
+      "[Add table Bookings]",
+      "[Link Members.MemberID to Lockers.MemberID, Enforce Referential Integrity]",
+      "[Link Workshops.WorkshopID to Sessions.WorkshopID]",
+      "[Link Sessions.SessionID to Bookings.SessionID, Enforce Referential Integrity]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-the-validation",
+   "title": "Test the Validation, Verify the Data",
+   "summary": "Choose good test data, and know what validation cannot do.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Does the rule work?",
+     "html": "<p>A rule is not finished until you test it. Use three kinds of data. For Fee from 5 to 60:</p><!--term--><!--term--><!--term--><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Kind</th><th scope=\"col\">Test</th><th scope=\"col\">What must happen</th></tr></thead><tbody><tr><td>normal</td><td>24</td><td>it goes in</td></tr><tr><td>extreme</td><td>5 and 60</td><td>they go in</td></tr><tr><td>abnormal</td><td>61 or cat</td><td>a message comes</td></tr></tbody></table></div><p>Validation cannot find a wrong value that fits the rule, such as 42 typed for 24. For this you need verification.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Normal test data",
+       "say": "A value that the rule must let in."
+      },
+      {
+       "word": "Extreme test data",
+       "say": "A value at the very edge of the range that the rule must still let in."
+      },
+      {
+       "word": "Abnormal test data",
+       "say": "A value that the rule must stop."
+      },
+      {
+       "word": "Verification",
+       "say": "Checking that data was copied correctly, for example by typing it twice or by comparing it with the source."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Normal test data",
+       "say": "A value that the rule must let in"
+      },
+      {
+       "code": "Extreme test data",
+       "say": "A value at the very edge of the range that the rule must still let in"
+      },
+      {
+       "code": "Abnormal test data",
+       "say": "A value that the rule must stop"
+      },
+      {
+       "code": "Verification",
+       "say": "Checking that data was copied correctly, for example by typing it twice or by comparing it with the source"
+      }
+     ],
+     "remember": [
+      "Test each rule with normal, extreme and abnormal data. Validation cannot tell you that data is true."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Places must be from 1 to 12. Which one is extreme data?",
+     "options": [
+      "12",
+      "13",
+      "6",
+      "-1"
+     ],
+     "answer": 0,
+     "explain": "12 is at the edge, and it must still go in.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A date is typed as 12-Mar instead of 21-Mar. Both are real dates. What finds this mistake?",
+     "options": [
+      "Verification",
+      "A range check",
+      "A lookup check",
+      "The data type"
+     ],
+     "answer": 0,
+     "explain": "Compare the screen with the paper, or type it twice.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which test shows that a rule stops bad data?",
+     "options": [
+      "Abnormal data",
+      "Normal data",
+      "Extreme data",
+      "No data"
+     ],
+     "answer": 0,
+     "explain": "A test plan needs data that must be refused.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Find the broken rule",
+     "html": "<p>The rule for <strong>Places</strong> must let in <strong>1 to 12</strong>. A test shows that 12 is refused, and 0 goes in. Look at the rule in Design View, correct it and save the table.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number",
+          {
+           "rule": ">=0 And <12",
+           "message": "Type 1 to 12 places."
+          }
+         ]
+        ],
+        "key": "WorkshopID",
+        "view": "design",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "open": "Workshops",
+      "design": true,
+      "create": true,
+      "rules": true,
+      "formats": true
+     },
+     "hint": "Use >= and <=, or Between.",
+     "checks": [
+      {
+       "type": "field",
+       "label": "Places lets in 1 to 12, and nothing else",
+       "fail": "Places: {got}.",
+       "table": "Workshops",
+       "name": "Places",
+       "is": {
+        "rule": {
+         "pass": [
+          1,
+          6,
+          12
+         ],
+         "stop": [
+          0,
+          13,
+          -1
+         ]
+        },
+        "message": true
+       }
+      }
+     ],
+     "solution": [
+      "Field Places: Validation Rule = Between 1 And 12",
+      "[Save Workshops]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "old-mill-pottery",
+   "title": "Quiz and Exam Task: Old Mill Pottery",
+   "summary": "Answer the section quiz, then build a database from its data dictionary.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which data type suits Height_cm with values such as 31.5?",
+     "options": [
+      "Decimal",
+      "Integer",
+      "Text",
+      "Boolean"
+     ],
+     "answer": 0,
+     "explain": "In Access: Number, with the Field Size Double.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which mask fits codes such as OM101?",
+     "options": [
+      ">LL000",
+      ">L0000",
+      "00000",
+      ">LLL00"
+     ],
+     "answer": 0,
+     "explain": "Two letters and three digits.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a presence check stop?",
+     "options": [
+      "An empty field",
+      "A wrong letter",
+      "A big number",
+      "A long word"
+     ],
+     "answer": 0,
+     "explain": "In Access, Required is Yes.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> the examiner opens your table in Design View and compares it with the dictionary, line by line: name, data type, size, key, check. Do the same before you save.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Old Mill Pottery",
+     "html": "<p>The table <strong>Potters</strong> is ready. Import <strong>pots.csv</strong> as the table <strong>Pots</strong>, and make it match this dictionary:</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Field</th><th scope=\"col\">Data type</th><th scope=\"col\">Size</th><th scope=\"col\">Validation</th></tr></thead><tbody><tr><td>PotID (primary key)</td><td>Text</td><td>5</td><td>mask: two capital letters, three digits</td></tr><tr><td>PotterID (foreign key)</td><td>Text</td><td>3</td><td></td></tr><tr><td>Glaze</td><td>Text</td><td>10</td><td>list: Blue, Green, Sand, White</td></tr><tr><td>Height_cm</td><td>Decimal</td><td></td><td></td></tr><tr><td>Price</td><td>Currency</td><td></td><td>range: 5 to 200</td></tr><tr><td>Made_On</td><td>Date</td><td></td><td></td></tr></tbody></table></div><p>The dates have the day first. Then link the two tables with referential integrity.</p>",
+     "base": {
+      "file": "old-mill",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Potters",
+        "fields": [
+         [
+          "PotterID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Potter_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ]
+        ],
+        "key": "PotterID",
+        "rows": [
+         [
+          "P01",
+          "Nell Finch"
+         ],
+         [
+          "P02",
+          "Idris Vale"
+         ],
+         [
+          "P03",
+          "Coco Marsh"
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "design": true,
+      "create": true,
+      "rules": true,
+      "formats": true,
+      "importMore": true,
+      "relate": true,
+      "import": [
+       {
+        "name": "pots.csv",
+        "text": "PotID,PotterID,Pot_Name,Glaze,Height_cm,Price,Made_On\nOM101,P01,Tall vase,Blue,31.5,48.00,14/02/2027\nOM102,P03,Soup bowl,Sand,8.2,16.50,02/03/2027\nOM103,P01,Milk jug,White,14.0,22.00,05/03/2027\nOM104,P02,Plant pot,Green,19.8,27.50,11/03/2027\nOM105,P03,Egg cup,White,6.5,7.25,12/03/2027\nOM106,P02,Bread crock,Sand,26.0,55.00,03/04/2027\nOM107,P01,Tea bowl,Blue,7.4,14.00,09/04/2027"
+       }
+      ]
+     },
+     "hint": "Import first, then Design View, then Relationships. The mask is >LL000;0;_",
+     "checks": [
+      {
+       "type": "records",
+       "label": "All 7 pots are there",
+       "fail": "There are {got} pots.",
+       "table": "Pots",
+       "is": 7
+      },
+      {
+       "type": "primary_key",
+       "label": "PotID is the primary key",
+       "fail": "The primary key is {got}.",
+       "table": "Pots",
+       "name": "PotID"
+      },
+      {
+       "type": "field",
+       "label": "PotID has the size 5",
+       "fail": "PotID: {got}.",
+       "table": "Pots",
+       "name": "PotID",
+       "is": {
+        "size": 5
+       }
+      },
+      {
+       "type": "field_mask",
+       "label": "The mask of PotID is right",
+       "fail": "PotID has {got}.",
+       "table": "Pots",
+       "name": "PotID",
+       "pass": [
+        "OM108",
+        "AB999"
+       ],
+       "stop": [
+        "O1108",
+        "12345",
+        "OM10"
+       ]
+      },
+      {
+       "type": "field",
+       "label": "PotterID has the size 3",
+       "fail": "PotterID: {got}.",
+       "table": "Pots",
+       "name": "PotterID",
+       "is": {
+        "size": 3
+       }
+      },
+      {
+       "type": "field",
+       "label": "Glaze has the size 10 and a list",
+       "fail": "Glaze: {got}.",
+       "table": "Pots",
+       "name": "Glaze",
+       "is": {
+        "size": 10,
+        "list": [
+         "Blue",
+         "Green",
+         "Sand",
+         "White"
+        ]
+       }
+      },
+      {
+       "type": "field",
+       "label": "Height_cm keeps its decimals",
+       "fail": "Height_cm: {got}.",
+       "table": "Pots",
+       "name": "Height_cm",
+       "is": {
+        "type": "number",
+        "size": "Double"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Price is Currency, from 5 to 200",
+       "fail": "Price: {got}.",
+       "table": "Pots",
+       "name": "Price",
+       "is": {
+        "type": "money",
+        "rule": {
+         "pass": [
+          5,
+          48,
+          200
+         ],
+         "stop": [
+          4,
+          201
+         ]
+        }
+       }
+      },
+      {
+       "type": "record",
+       "label": "The dates are right",
+       "fail": "OM102: {got}.",
+       "table": "Pots",
+       "find": {
+        "PotID": "OM102"
+       },
+       "is": {
+        "Made_On": "2027-03-02"
+       }
+      },
+      {
+       "type": "relationship",
+       "label": "The tables are linked, with integrity",
+       "fail": "The link is {got}.",
+       "one": "Potters",
+       "many": "Pots",
+       "by": [
+        "PotterID",
+        "PotterID"
+       ],
+       "enforced": true
+      }
+     ],
+     "solution": [
+      "[Import pots.csv as Pots; DMY; Height_cm: Double; Price: Currency; Key = PotID]",
+      "[Open Pots in Design View]",
+      "Field PotID: Field Size = 5",
+      "Field PotID: Input Mask = >LL000;0;_",
+      "Field PotterID: Field Size = 3",
+      "Field Glaze: List = Blue; Green; Sand; White",
+      "Field Glaze: Field Size = 10",
+      "Field Price: Validation Rule = Between 5 And 200",
+      "[Save Pots]",
+      "[Open Relationships]",
+      "[Add table Potters]",
+      "[Add table Pots]",
+      "[Link Potters.PotterID to Pots.PotterID, Enforce Referential Integrity]"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

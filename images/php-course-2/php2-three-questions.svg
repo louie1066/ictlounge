@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Is somebody logged in, is the form ours, and does the message exist? Only then it is deleted</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three questions before you delete</text>
+  <rect x="16" y="64" width="372" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="98" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Is somebody logged in?</text>
+  <text x="34" y="130" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">staff_only()</text>
+  <path d="M394 105H424" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="432" y="64" width="192" height="82" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="528" y="98" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No:</text>
+  <text x="528" y="126" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Go to login.php</text>
+  <rect x="16" y="160" width="372" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="194" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Is the form ours?</text>
+  <text x="34" y="226" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">token_ok()</text>
+  <path d="M394 201H424" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="432" y="160" width="192" height="82" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="528" y="194" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No:</text>
+  <text x="528" y="222" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Delete nothing</text>
+  <rect x="16" y="256" width="372" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="290" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Is there such a message?</text>
+  <text x="34" y="322" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$row === false</text>
+  <path d="M394 297H424" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="432" y="256" width="192" height="82" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="528" y="290" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No:</text>
+  <text x="528" y="318" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Message not found.</text>
+  <path d="M202 340V372" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="380" width="372" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="202" y="425" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three times yes: delete</text>
+</svg>

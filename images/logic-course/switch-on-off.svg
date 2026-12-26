@@ -1,27 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Two light switches. The switch on the left is off, its lamp is dark, and it is written as 0. The switch on the right is on, its lamp is yellow, and it is written as 1.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Two light switches. The switch on the left is off, its lamp is dark, and it is written as 0. The switch on the right is on, its lamp is yellow, and it is written as 1.</title><defs><filter id="fswitchonoff-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fswitchonoff-carde2e8f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f6f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient><linearGradient id="fswitchonoff-box64748b" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#8995a7"/><stop offset="40%" stop-color="#64748b"/><stop offset="100%" stop-color="#546175"/></linearGradient><linearGradient id="fswitchonoff-box94a3b8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#aeb9c9"/><stop offset="40%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#7c899b"/></linearGradient><linearGradient id="fswitchonoff-boxe5e7eb" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#ebedf0"/><stop offset="40%" stop-color="#e5e7eb"/><stop offset="100%" stop-color="#d6dae0"/></linearGradient><linearGradient id="fswitchonoff-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fswitchonoff-box16a34a" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#4eb975"/><stop offset="40%" stop-color="#16a34a"/><stop offset="100%" stop-color="#12893e"/></linearGradient><linearGradient id="fswitchonoff-boxfacc15" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#fbd84d"/><stop offset="40%" stop-color="#facc15"/><stop offset="100%" stop-color="#d2ab12"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Off is 0, on is 1</text>
-  <rect x="20" y="66" width="290" height="392" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="20" y="66" width="290" height="392" rx="12" fill="url(#fswitchonoff-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#fswitchonoff-s)"/>
   <text x="165" y="108" font-size="28" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Off</text>
-  <rect x="56" y="142" width="74" height="110" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
-  <rect x="74" y="197" width="38" height="37" rx="5" fill="#64748b"/>
+  <rect x="56" y="142" width="74" height="110" rx="10" fill="url(#fswitchonoff-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#fswitchonoff-s)"/><circle cx="93.0" cy="150.8" r="2.6" fill="#64748b"/><circle cx="93.0" cy="243.2" r="2.6" fill="#64748b"/><rect x="74" y="160" width="38" height="75" rx="5" fill="#ffffff"/>
+  <rect x="74" y="197" width="38" height="37" rx="5" fill="url(#fswitchonoff-box64748b)"/>
   <rect x="74" y="160" width="38" height="75" rx="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
   <path d="M130 197H192" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="217.0" y="226.5" width="25.9" height="22.3" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
-  <circle cx="230" cy="197" r="36" fill="#e5e7eb" stroke="#6b7280" stroke-width="3.5"/>
+  <rect x="216.3" y="231.2" width="27.4" height="18.0" rx="3.6" fill="url(#fswitchonoff-box94a3b8)" stroke="#363d49" stroke-width="2.5"/><path d="M216.3 237.3h27.4M216.3 243.1h27.4" stroke="#1e293b" stroke-width="1.8"/>
+  <path d="M215.6 233.0Q214.9 227.2 207.7 220.8A33.1 33.1 0 1 1 252.3 220.8Q245.1 227.2 244.4 233.0Z" fill="url(#fswitchonoff-boxe5e7eb)" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/><path d="M208.4 193.4A21.6 21.6 0 0 1 224.6 175.4" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linecap="round" opacity=".8"/>
   <path d="M219.2 215.0L219.2 197L230 206.0L240.8 197L240.8 215.0" fill="none" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/>
   <text x="165" y="414" font-size="130" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">0</text>
-  <rect x="330" y="66" width="290" height="392" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="330" y="66" width="290" height="392" rx="12" fill="url(#fswitchonoff-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fswitchonoff-s)"/>
   <text x="475" y="108" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">On</text>
-  <rect x="366" y="142" width="74" height="110" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
-  <rect x="384" y="160" width="38" height="37" rx="5" fill="#16a34a"/>
+  <rect x="366" y="142" width="74" height="110" rx="10" fill="url(#fswitchonoff-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#fswitchonoff-s)"/><circle cx="403.0" cy="150.8" r="2.6" fill="#64748b"/><circle cx="403.0" cy="243.2" r="2.6" fill="#64748b"/><rect x="384" y="160" width="38" height="75" rx="5" fill="#ffffff"/>
+  <rect x="384" y="160" width="38" height="37" rx="5" fill="url(#fswitchonoff-box16a34a)"/>
   <rect x="384" y="160" width="38" height="75" rx="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
   <path d="M440 197H502" fill="none" stroke="#16a34a" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="540" cy="197" r="45" fill="#fde047" opacity=".35"/>
   <path d="M540.0 153.0L540.0 140.0" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M571.2 165.8L580.5 156.5" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M508.8 165.8L499.5 156.5" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M584.0 197.0L597.0 197.0" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/>
-  <rect x="527.0" y="226.5" width="25.9" height="22.3" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
-  <circle cx="540" cy="197" r="36" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>
+  <rect x="526.3" y="231.2" width="27.4" height="18.0" rx="3.6" fill="url(#fswitchonoff-box94a3b8)" stroke="#363d49" stroke-width="2.5"/><path d="M526.3 237.3h27.4M526.3 243.1h27.4" stroke="#1e293b" stroke-width="1.8"/>
+  <path d="M525.6 233.0Q524.9 227.2 517.7 220.8A33.1 33.1 0 1 1 562.3 220.8Q555.1 227.2 554.4 233.0Z" fill="url(#fswitchonoff-boxfacc15)" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/><path d="M518.4 193.4A21.6 21.6 0 0 1 534.6 175.4" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linecap="round" opacity=".8"/>
   <path d="M529.2 215.0L529.2 197L540 206.0L550.8 197L550.8 215.0" fill="none" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/>
   <text x="475" y="414" font-size="130" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">1</text>
-</svg>
+<!-- finished --></svg>

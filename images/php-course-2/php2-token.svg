@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The shop's form has the same token as the session. The other form has none</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The token shows whose form it is</text>
+  <rect x="16" y="66" width="380" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="102" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Your form</text>
+  <text x="34" y="146" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">add = 5, token = 9c1e...</text>
+  <path d="M402 126H456" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="464" y="86" width="160" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="544" y="120" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same:</text>
+  <text x="544" y="148" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">save</text>
+  <rect x="16" y="206" width="380" height="120" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="34" y="242" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">The form of the other site</text>
+  <text x="34" y="286" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">add = 5</text>
+  <path d="M402 266H456" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="464" y="226" width="160" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="544" y="260" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No token:</text>
+  <text x="544" y="288" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">do nothing</text>
+  <rect x="120" y="350" width="400" height="100" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="388" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">In the session</text>
+  <text x="320" y="424" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">token = 9c1e...</text>
+</svg>

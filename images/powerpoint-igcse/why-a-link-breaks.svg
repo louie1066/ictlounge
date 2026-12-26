@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two folders. In the first one, slides.pptx and menu.docx are together. The link looks for menu.docx and finds it. In the second one, the file has the new name food.docx. The link looks for menu.docx and finds nothing, so it is broken</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The link remembers the name and the place</text>
+  <rect x="14" y="52" width="612" height="196" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path d="M32 82h70l14 16h188v118h-272z" fill="#fde68a" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+  <text x="168" y="122" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">School</text>
+  <rect x="44" y="136" width="116" height="50" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="3"/>
+  <text x="102" y="168" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">slides.pptx</text>
+  <rect x="176" y="136" width="116" height="50" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="234" y="168" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">menu.docx</text>
+  <circle cx="356" cy="92" r="17" fill="#15803d"/><path d="M348 92l6 7l10 -13" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="384" y="99" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Together in one folder</text>
+  <text x="340" y="148" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The link looks for</text>
+  <text x="340" y="178" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">menu.docx</text>
+  <text x="340" y="212" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">and finds it.</text>
+  <rect x="14" y="260" width="612" height="196" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <path d="M32 290h70l14 16h188v118h-272z" fill="#fde68a" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+  <text x="168" y="330" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">School</text>
+  <rect x="44" y="344" width="116" height="50" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="3"/>
+  <text x="102" y="376" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">slides.pptx</text>
+  <rect x="176" y="344" width="116" height="50" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="234" y="376" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">food.docx</text>
+  <circle cx="356" cy="300" r="17" fill="#b91c1c"/><path d="M349 293l14 14m0 -14l-14 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="384" y="307" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The file has a new name</text>
+  <text x="340" y="356" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The link looks for</text>
+  <text x="340" y="386" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">menu.docx</text>
+  <text x="340" y="420" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">and finds nothing.</text>
+</svg>

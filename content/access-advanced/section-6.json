@@ -1,0 +1,1809 @@
+{
+ "lessons": [
+  {
+   "id": "action-queries-stay-safe",
+   "title": "Action Queries: Stay Safe",
+   "summary": "Know the four kinds, and the safe way to run them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A query that changes the tables",
+     "html": "<p>The queries so far only show data. Now you meet four that change it.</p><!--term--><p>Access has no Undo for them. So work in safe steps.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Action query",
+       "say": "A query that changes data when you run it: make table, append, update or delete."
+      },
+      {
+       "word": "Backup copy",
+       "say": "A second copy of the file, made before you change something."
+      },
+      {
+       "word": "Preview",
+       "say": "A look at the records in Datasheet View before you run the query. Nothing changes yet."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Action query",
+       "say": "A query that changes data when you run it: make table, append, update or delete"
+      },
+      {
+       "code": "Backup copy",
+       "say": "A second copy of the file, made before you change something"
+      },
+      {
+       "code": "Preview",
+       "say": "A look at the records in Datasheet View before you run the query. Nothing changes yet"
+      }
+     ],
+     "remember": [
+      "Back up first. Look at the records second. Run the query last, and only once."
+     ],
+     "image": {
+      "src": "access-advanced/safe-steps.svg",
+      "alt": "Four safe steps: back up the file, look at the records in Datasheet View, run the query once, check the table",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Save As > Back Up Database",
+      "note": "To look first, click <strong>View > Datasheet View</strong>. To run, click <strong>Run</strong>."
+     },
+     "after": "<p><strong>Watch out:</strong> a double-click on an action query in the Navigation Pane runs it at once. To change it, right-click and choose Design View.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Datasheet View show for a delete query?",
+     "options": [
+      "The records that it will delete",
+      "The records that stay",
+      "Nothing",
+      "The old backup"
+     ],
+     "answer": 0,
+     "explain": "It is a safe look. Nothing is deleted yet.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You run an update query with [Fee]*1.05 twice by mistake. What happens?",
+     "options": [
+      "The fees go up two times",
+      "The second run does nothing",
+      "The fees go back",
+      "Access stops the second run"
+     ],
+     "answer": 0,
+     "explain": "Each run changes the data again.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is an action query?",
+     "options": [
+      "Append",
+      "Crosstab",
+      "A query with totals",
+      "A query that asks"
+     ],
+     "answer": 0,
+     "explain": "It adds records to a table. The others only show data.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "make-a-new-table",
+   "title": "Make a New Table",
+   "summary": "Put the result of a query in a table of its own.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A copy that stays",
+     "html": "<!--term--><p>The new table is a copy at this moment. It does not change when the old table changes.</p><p>It has no primary key, so set one in Design View if you need it.</p>",
+     "terms": [
+      {
+       "word": "Make table query",
+       "say": "A query that puts its result in a new table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Make table query",
+       "say": "A query that puts its result in a new table"
+      }
+     ],
+     "remember": [
+      "A make table query copies the records. The old table does not change."
+     ],
+     "image": {
+      "src": "access-advanced/make-table-and-append.svg",
+      "alt": "Make table: the result of the query becomes a new table. Append: the result is added at the end of a table that is there",
+      "width": 640,
+      "height": 490
+     },
+     "access": {
+      "path": "Query Design > Query Type > Make Table",
+      "note": "Type the name of the new table. Then click <strong>Run</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A member moves to another town after you made the table Fenwick_Members. What does the new table show?",
+     "options": [
+      "The old town",
+      "The new town",
+      "An empty town",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "It is a copy from the moment when the query ran.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a make table query NOT copy?",
+     "options": [
+      "The primary key",
+      "The records",
+      "The field names",
+      "The data types"
+     ],
+     "answer": 0,
+     "explain": "You set the key yourself.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "A list for the newsletter",
+     "html": "<p>Make a table for the post with the members of <strong>Fenwick</strong>:</p><ol><li>make a query on <strong>Members</strong> with MemberID, First_Name, Last_Name and Town, for Fenwick only;</li><li>change the query type to <strong>Make Table</strong>, with the name <strong>Fenwick_Members</strong>;</li><li>save the query as <strong>Make Fenwick list</strong>, and run it.</li></ol><p>Look at the records first with Datasheet View.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Save before you run. Then click Run and read the warnings.",
+     "checks": [
+      {
+       "type": "query_kind",
+       "label": "It is a make table query for Fenwick_Members",
+       "fail": "This is {got}.",
+       "name": "Make Fenwick list",
+       "is": "make",
+       "into": "Fenwick_Members"
+      },
+      {
+       "type": "records",
+       "label": "The new table has the 3 members of Fenwick",
+       "fail": "I found {got} in Fenwick_Members.",
+       "table": "Fenwick_Members",
+       "is": 3
+      },
+      {
+       "type": "records",
+       "label": "Everyone in it is from Fenwick",
+       "fail": "I found {got}.",
+       "table": "Fenwick_Members",
+       "find": {
+        "Town": "Fenwick"
+       },
+       "is": 3
+      },
+      {
+       "type": "records",
+       "label": "Members still has 8 records",
+       "fail": "I found {got} in Members.",
+       "table": "Members",
+       "is": 8
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Make Fenwick list",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Make Fenwick list"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Members]",
+      "[Add field MemberID]",
+      "[Add field First_Name]",
+      "[Add field Last_Name]",
+      "[Add field Town]",
+      "Column Town: Criteria = \"Fenwick\"",
+      "[Query type: Make Table, Fenwick_Members]",
+      "[Save Query1 as Make Fenwick list]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "append-records",
+   "title": "Append Records",
+   "summary": "Add records from one table to another table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add to the end",
+     "html": "<!--term--><p>The names of the fields can be different in the two tables. You say where each value goes.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Append query",
+       "say": "A query that adds records to the end of a table that is there already."
+      },
+      {
+       "word": "Append To",
+       "say": "The row of the design grid that says in which field each value goes."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Append query",
+       "say": "A query that adds records to the end of a table that is there already"
+      },
+      {
+       "code": "Append To",
+       "say": "The row of the design grid that says in which field each value goes"
+      }
+     ],
+     "remember": [
+      "Append adds records to a table. The primary keys must be new."
+     ],
+     "access": {
+      "path": "Query Design > Query Type > Append",
+      "note": "Choose the table. If the names are the same, Access fills in the row <strong>Append To</strong>."
+     },
+     "after": "<p>Access leaves out a record when its primary key is there already. It tells you how many it cannot add, because of <strong>key violations</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You run the same append query twice. The table has a primary key. What happens the second time?",
+     "options": [
+      "No records are added",
+      "All records are added again",
+      "The table is emptied",
+      "The keys change"
+     ],
+     "answer": 0,
+     "explain": "Every key is there already, so there are key violations.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your new list calls the field Surname, and the table calls it Last_Name. What do you do?",
+     "options": [
+      "Set Append To to Last_Name",
+      "Rename every record",
+      "Delete the field",
+      "Use a crosstab"
+     ],
+     "answer": 0,
+     "explain": "The row Append To connects the two names.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "New members from a sign-up list",
+     "html": "<p>The table <strong>Sign_Up</strong> has new members, but its field names are different. Append them to <strong>Members</strong>:</p><ul><li>Code goes to <strong>MemberID</strong>;</li><li>First to <strong>First_Name</strong>, and Surname to <strong>Last_Name</strong>;</li><li>Home_Town to <strong>Town</strong>.</li></ul><p>Save the query as <strong>Add new members</strong>, and run it <strong>once</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Sign_Up",
+        "key": "Code",
+        "fields": [
+         [
+          "Code",
+          "text"
+         ],
+         [
+          "First",
+          "text"
+         ],
+         [
+          "Surname",
+          "text"
+         ],
+         [
+          "Home_Town",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          "M111",
+          "Ivo",
+          "Grey",
+          "Ottery"
+         ],
+         [
+          "M112",
+          "Tess",
+          "Moor",
+          "Marshgate"
+         ],
+         [
+          "M113",
+          "Raj",
+          "Pillai",
+          "Fenwick"
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Put the four fields of Sign_Up in the grid. Then choose Append and the table Members.",
+     "checks": [
+      {
+       "type": "query_kind",
+       "label": "It is an append query to Members",
+       "fail": "This is {got}.",
+       "name": "Add new members",
+       "is": "append",
+       "into": "Members"
+      },
+      {
+       "type": "records",
+       "label": "Members has 11 records now",
+       "fail": "I found {got} in Members.",
+       "table": "Members",
+       "is": 11
+      },
+      {
+       "type": "record",
+       "label": "Tess Moor is in the right fields",
+       "fail": "M112: {got}.",
+       "table": "Members",
+       "find": {
+        "MemberID": "M112"
+       },
+       "is": {
+        "First_Name": "Tess",
+        "Last_Name": "Moor",
+        "Town": "Marshgate"
+       }
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Add new members",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Add new members"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Sign_Up]",
+      "[Add field Code]",
+      "[Add field First]",
+      "[Add field Surname]",
+      "[Add field Home_Town]",
+      "[Query type: Append, Members]",
+      "Column Code: Append To = MemberID",
+      "Column First: Append To = First_Name",
+      "Column Surname: Append To = Last_Name",
+      "Column Home_Town: Append To = Town",
+      "[Save Query1 as Add new members]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "update-many-records",
+   "title": "Update Many Records at Once",
+   "summary": "Change a value in all the records that fit a rule.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One change for many records",
+     "html": "<!--term--><!--term--><p>The new value can be a word, a number or a calculation. For 5% more, type <strong>[Fee]*1.05</strong>.</p>",
+     "terms": [
+      {
+       "word": "Update query",
+       "say": "A query that changes values in many records at the same time."
+      },
+      {
+       "word": "Update To",
+       "say": "The row of the design grid where you type the new value or the calculation."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Update query",
+       "say": "A query that changes values in many records at the same time"
+      },
+      {
+       "code": "Update To",
+       "say": "The row of the design grid where you type the new value or the calculation"
+      }
+     ],
+     "remember": [
+      "Type the new value in Update To, and the rule in Criteria. With no criteria, every record changes."
+     ],
+     "image": {
+      "src": "access-advanced/an-update-query.svg",
+      "alt": "In the grid, Update To has Fee times 1.05 and the criteria under Category is Wood. The two wood workshops get a new fee, the others stay the same",
+      "width": 640,
+      "height": 490
+     },
+     "access": {
+      "path": "Query Design > Query Type > Update",
+      "note": "The row <strong>Update To</strong> takes the place of Sort and Show."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to raise only the fees of wood workshops. Where does \"Wood\" go?",
+     "options": [
+      "In Criteria, under Category",
+      "In Update To, under Category",
+      "In Update To, under Fee",
+      "In the name of the query"
+     ],
+     "answer": 0,
+     "explain": "Criteria chooses the records. Update To has the new value.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you type in Update To to take 2.00 off a fee?",
+     "options": [
+      "[Fee]-2",
+      "Fee-2.00 off",
+      "-2",
+      "\"Fee\"-2"
+     ],
+     "answer": 0,
+     "explain": "The field name stands in square brackets.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "An update query has no criteria. What does it change?",
+     "options": [
+      "Every record",
+      "The first record",
+      "No record",
+      "Only empty fields"
+     ],
+     "answer": 0,
+     "explain": "Nothing chooses the records, so all of them change.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "New fees and a new room",
+     "html": "<p>Raise the fee of all <strong>Wood</strong> workshops by <strong>5%</strong>. Save the query as <strong>Raise wood fees</strong>, look at the records first, and run it <strong>once</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Fee and Category go in the grid. Update To is [Fee]*1.05.",
+     "checks": [
+      {
+       "type": "query_kind",
+       "label": "It is an update query",
+       "fail": "This is {got}.",
+       "name": "Raise wood fees",
+       "is": "update"
+      },
+      {
+       "type": "record",
+       "label": "Make a stool costs 25.20",
+       "fail": "WK1 has the fee {got}.",
+       "table": "Workshops",
+       "find": {
+        "WorkshopID": "WK1"
+       },
+       "is": {
+        "Fee": 25.2
+       }
+      },
+      {
+       "type": "record",
+       "label": "Spoon carving costs 12.60",
+       "fail": "WK2 has the fee {got}.",
+       "table": "Workshops",
+       "find": {
+        "WorkshopID": "WK2"
+       },
+       "is": {
+        "Fee": 12.6
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other workshops keep their fees",
+       "fail": "{got} has changed.",
+       "table": "Workshops",
+       "except": [
+        {
+         "Category": "Wood"
+        }
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Raise wood fees",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Raise wood fees"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Workshops]",
+      "[Add field Fee]",
+      "[Add field Category]",
+      "[Query type: Update]",
+      "Column Fee: Update To = [Fee]*1.05",
+      "Column Category: Criteria = Wood",
+      "[Save Query1 as Raise wood fees]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delete-many-records",
+   "title": "Delete Records Safely",
+   "summary": "Take out the records that fit a rule, and see what Access protects.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Whole records go",
+     "html": "<!--term--><p>You only need the field with the rule in the grid. The whole record goes, not only this field.</p><p>Referential integrity protects you. Access does not delete a member who still has bookings.</p>",
+     "terms": [
+      {
+       "word": "Delete query",
+       "say": "A query that takes whole records out of a table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Delete query",
+       "say": "A query that takes whole records out of a table"
+      }
+     ],
+     "remember": [
+      "A delete query takes out whole records. To empty one field, use an update query with Null."
+     ],
+     "access": {
+      "path": "Query Design > Query Type > Delete",
+      "note": "The row <strong>Delete</strong> says Where. Type the rule in Criteria."
+     },
+     "after": "<p>In Edit Relationships there is a box <strong>Cascade Delete Related Records</strong>. With it, Access deletes the bookings too. Use it only when the task asks for it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A delete query has only the field Town with \"Ottery\". What goes?",
+     "options": [
+      "The whole records of members in Ottery",
+      "Only the word Ottery in the records",
+      "The field Town",
+      "The whole table"
+     ],
+     "answer": 0,
+     "explain": "Delete works on whole records.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Access says that it cannot delete 2 records because of key violations. Why?",
+     "options": [
+      "Other tables still use them",
+      "They are too long",
+      "They are empty",
+      "They are new"
+     ],
+     "answer": 0,
+     "explain": "Their key is a foreign key in another table.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Unused lockers",
+     "html": "<p>All <strong>Small</strong> lockers are taken away. Make a delete query on <strong>Lockers</strong> that deletes the records with the size Small. Save it as <strong>Remove small lockers</strong>, look first, and run it.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Lockers",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "Locker_No",
+          "number"
+         ],
+         [
+          "Locker_Size",
+          "text",
+          {
+           "size": 6
+          }
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          4,
+          "Large"
+         ],
+         [
+          "M103",
+          7,
+          "Small"
+         ],
+         [
+          "M104",
+          2,
+          "Small"
+         ],
+         [
+          "M107",
+          9,
+          "Large"
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Locker_Size with the criteria Small.",
+     "checks": [
+      {
+       "type": "query_kind",
+       "label": "It is a delete query",
+       "fail": "This is {got}.",
+       "name": "Remove small lockers",
+       "is": "delete"
+      },
+      {
+       "type": "records",
+       "label": "There are no small lockers any more",
+       "fail": "I found {got} in Lockers.",
+       "table": "Lockers",
+       "is": 0,
+       "find": {
+        "Locker_Size": "Small"
+       }
+      },
+      {
+       "type": "records",
+       "label": "The 2 large lockers are still there",
+       "fail": "I found {got} in Lockers.",
+       "table": "Lockers",
+       "is": 2
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Remove small lockers",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Remove small lockers"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Lockers]",
+      "[Add field Locker_Size]",
+      "[Query type: Delete]",
+      "Column Locker_Size: Criteria = Small",
+      "[Save Query1 as Remove small lockers]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-archive-job",
+   "title": "The Archive Job",
+   "summary": "Use two action queries together, in the right order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Copy, check, delete",
+     "html": "<!--term--><p>After a year, the table Sessions has many old dates. Nobody needs them every day, but you must not lose them.</p>",
+     "terms": [
+      {
+       "word": "Archive",
+       "say": "A place for old records that you want to keep but do not need every day."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Archive",
+       "say": "A place for old records that you want to keep but do not need every day"
+      }
+     ],
+     "remember": [
+      "Archive in this order: copy, check, delete."
+     ],
+     "image": {
+      "src": "access-advanced/the-archive-job.svg",
+      "alt": "Old sessions are copied from Sessions to Old_Sessions, then checked, then deleted from Sessions",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Use exactly the <strong>same criteria</strong> in both queries. If one says &lt; and the other one says &lt;=, you lose a day.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you not delete first?",
+     "options": [
+      "Then there is nothing left to copy",
+      "Then the copy is too big",
+      "Access does not let you",
+      "Then the keys are wrong"
+     ],
+     "answer": 0,
+     "explain": "The records are gone, and there is no Undo.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The archive table exists since last year. Which query copies this year's records?",
+     "options": [
+      "Append",
+      "Make table",
+      "Update",
+      "Crosstab"
+     ],
+     "answer": 0,
+     "explain": "Make table would replace the old archive.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Archive the sessions of 2026",
+     "html": "<p>Move all sessions <strong>before 1-Jan-2027</strong> to an archive:</p><ol><li>a make table query <strong>Copy old sessions</strong> puts them in the new table <strong>Old_Sessions</strong>, with all five fields;</li><li>a delete query <strong>Delete old sessions</strong> takes them out of <strong>Sessions</strong>.</li></ol><p>Run both.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S101",
+          "WK2",
+          "2026-10-03",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S102",
+          "WK4",
+          "2026-10-24",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S103",
+          "WK6",
+          "2026-11-14",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true
+     },
+     "hint": "Use <#1-Jan-2027# in both queries.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "Old_Sessions has the 3 sessions of 2026",
+       "fail": "I found {got} in Old_Sessions.",
+       "table": "Old_Sessions",
+       "is": 3
+      },
+      {
+       "type": "records",
+       "label": "Sessions has 8 records left",
+       "fail": "I found {got} in Sessions.",
+       "table": "Sessions",
+       "is": 8
+      },
+      {
+       "type": "query_kind",
+       "label": "Copy old sessions is a make table query",
+       "fail": "This is {got}.",
+       "name": "Copy old sessions",
+       "is": "make",
+       "into": "Old_Sessions"
+      },
+      {
+       "type": "query_kind",
+       "label": "Delete old sessions is a delete query",
+       "fail": "This is {got}.",
+       "name": "Delete old sessions",
+       "is": "delete"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Copy old sessions",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Copy old sessions"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Delete old sessions",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Delete old sessions"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Sessions]",
+      "[Add field SessionID]",
+      "[Add field WorkshopID]",
+      "[Add field Session_Date]",
+      "[Add field Start_Time]",
+      "[Add field Room]",
+      "Column Session_Date: Criteria = <#1-Jan-2027#",
+      "[Query type: Make Table, Old_Sessions]",
+      "[Save Query1 as Copy old sessions]",
+      "[Run]",
+      "[Create a query in Design View]",
+      "[Add table Sessions]",
+      "[Add field Session_Date]",
+      "[Query type: Delete]",
+      "Column Session_Date: Criteria = <#1-Jan-2027#",
+      "[Save Query1 as Delete old sessions]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "green-lane-tree-nursery",
+   "title": "Quiz and Exam Task: Green Lane Tree Nursery",
+   "summary": "Answer the section quiz, then change a database with action queries.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which query gives every record in Room \"Lab\" the new name \"Studio\"?",
+     "options": [
+      "An update query",
+      "An append query",
+      "A make table query",
+      "A delete query"
+     ],
+     "answer": 0,
+     "explain": "It changes a value in records that are there.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which query makes a table that was not there before?",
+     "options": [
+      "Make table",
+      "Append",
+      "Update",
+      "Select"
+     ],
+     "answer": 0,
+     "explain": "Append needs a table that is there.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do before you run any action query?",
+     "options": [
+      "Make a backup",
+      "Delete the indexes",
+      "Close all tables",
+      "Print the design"
+     ],
+     "answer": 0,
+     "explain": "There is no Undo.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> take the screenshot of the design grid <strong>before</strong> you run the query, and a screenshot of the table after it. If you run it twice by mistake, go back to your backup.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: new stock and new prices",
+     "html": "<p>Make and run two queries:</p><ol><li><strong>Add stock</strong> appends the three trees of <strong>New_Stock</strong> to <strong>Trees</strong>: Code to TreeID, Name to Tree_Name, Kind to Kind and Cost to Price;</li><li>then <strong>Fruit prices</strong> raises the price of all <strong>Fruit</strong> trees by <strong>10%</strong>, with the new ones too.</li></ol>",
+     "base": {
+      "file": "green-lane",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Trees",
+        "fields": [
+         [
+          "TreeID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Tree_Name",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Planted",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Sold",
+          "yesno"
+         ]
+        ],
+        "key": "TreeID",
+        "rows": [
+         [
+          "T401",
+          "Silver birch",
+          "Leaf",
+          "2023-03-10",
+          38,
+          false
+         ],
+         [
+          "T402",
+          "Scots pine",
+          "Evergreen",
+          "2022-11-05",
+          45,
+          true
+         ],
+         [
+          "T403",
+          "Wild cherry",
+          "Fruit",
+          "2024-02-18",
+          32,
+          false
+         ],
+         [
+          "T404",
+          "Holly",
+          "Evergreen",
+          "2024-10-01",
+          24,
+          false
+         ],
+         [
+          "T405",
+          "Apple",
+          "Fruit",
+          "2023-11-22",
+          36,
+          true
+         ],
+         [
+          "T406",
+          "Rowan",
+          "Leaf",
+          "2024-03-30",
+          29,
+          false
+         ],
+         [
+          "T407",
+          "Yew",
+          "Evergreen",
+          "2021-10-12",
+          60,
+          true
+         ],
+         [
+          "T408",
+          "Pear",
+          "Fruit",
+          "2024-11-15",
+          40,
+          false
+         ],
+         [
+          "T409",
+          "Beech",
+          "Leaf",
+          "2022-02-02",
+          52,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "New_Stock",
+        "fields": [
+         [
+          "Code",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Name",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "key": "Code",
+        "rows": [
+         [
+          "T410",
+          "Plum",
+          "Fruit",
+          34
+         ],
+         [
+          "T411",
+          "Hazel",
+          "Leaf",
+          22
+         ],
+         [
+          "T412",
+          "Larch",
+          "Leaf",
+          41
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true
+     },
+     "hint": "Run Add stock first, so that the new fruit tree gets the new price.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "Trees has 12 records",
+       "fail": "I found {got} in Trees.",
+       "table": "Trees",
+       "is": 12
+      },
+      {
+       "type": "record",
+       "label": "The plum tree is there with the new price 37.40",
+       "fail": "T410: {got}.",
+       "table": "Trees",
+       "find": {
+        "TreeID": "T410"
+       },
+       "is": {
+        "Tree_Name": "Plum",
+        "Kind": "Fruit",
+        "Price": 37.4
+       }
+      },
+      {
+       "type": "record",
+       "label": "The wild cherry costs 35.20",
+       "fail": "T403: {got}.",
+       "table": "Trees",
+       "find": {
+        "TreeID": "T403"
+       },
+       "is": {
+        "Price": 35.2
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other old trees keep their prices",
+       "fail": "{got} has changed.",
+       "table": "Trees",
+       "except": [
+        {
+         "Kind": "Fruit"
+        }
+       ]
+      },
+      {
+       "type": "query_kind",
+       "label": "Add stock is an append query",
+       "fail": "This is {got}.",
+       "name": "Add stock",
+       "is": "append",
+       "into": "Trees"
+      },
+      {
+       "type": "query_kind",
+       "label": "Fruit prices is an update query",
+       "fail": "This is {got}.",
+       "name": "Fruit prices",
+       "is": "update"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Add stock",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Add stock"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Fruit prices",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Fruit prices"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table New_Stock]",
+      "[Add field Code]",
+      "[Add field Name]",
+      "[Add field Kind]",
+      "[Add field Cost]",
+      "[Query type: Append, Trees]",
+      "Column Code: Append To = TreeID",
+      "Column Name: Append To = Tree_Name",
+      "Column Kind: Append To = Kind",
+      "Column Cost: Append To = Price",
+      "[Save Query1 as Add stock]",
+      "[Run]",
+      "[Create a query in Design View]",
+      "[Add table Trees]",
+      "[Add field Price]",
+      "[Add field Kind]",
+      "[Query type: Update]",
+      "Column Price: Update To = [Price]*1.1",
+      "Column Kind: Criteria = Fruit",
+      "[Save Query1 as Fruit prices]",
+      "[Run]"
+     ],
+     "practice": true
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: archive the sold trees",
+     "html": "<p>Put all <strong>sold</strong> trees in a new table <strong>Sold_Trees</strong>, with TreeID, Tree_Name, Price and Sold. Then delete them from <strong>Trees</strong>. Save the queries as <strong>Copy sold</strong> and <strong>Delete sold</strong>, and run them in the right order.</p>",
+     "base": {
+      "file": "green-lane",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Trees",
+        "fields": [
+         [
+          "TreeID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Tree_Name",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Planted",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Sold",
+          "yesno"
+         ]
+        ],
+        "key": "TreeID",
+        "rows": [
+         [
+          "T401",
+          "Silver birch",
+          "Leaf",
+          "2023-03-10",
+          38,
+          false
+         ],
+         [
+          "T402",
+          "Scots pine",
+          "Evergreen",
+          "2022-11-05",
+          45,
+          true
+         ],
+         [
+          "T403",
+          "Wild cherry",
+          "Fruit",
+          "2024-02-18",
+          32,
+          false
+         ],
+         [
+          "T404",
+          "Holly",
+          "Evergreen",
+          "2024-10-01",
+          24,
+          false
+         ],
+         [
+          "T405",
+          "Apple",
+          "Fruit",
+          "2023-11-22",
+          36,
+          true
+         ],
+         [
+          "T406",
+          "Rowan",
+          "Leaf",
+          "2024-03-30",
+          29,
+          false
+         ],
+         [
+          "T407",
+          "Yew",
+          "Evergreen",
+          "2021-10-12",
+          60,
+          true
+         ],
+         [
+          "T408",
+          "Pear",
+          "Fruit",
+          "2024-11-15",
+          40,
+          false
+         ],
+         [
+          "T409",
+          "Beech",
+          "Leaf",
+          "2022-02-02",
+          52,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true
+     },
+     "hint": "Sold is a Yes/No field, so the criteria is Yes.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "Sold_Trees has the 4 sold trees",
+       "fail": "I found {got} in Sold_Trees.",
+       "table": "Sold_Trees",
+       "is": 4
+      },
+      {
+       "type": "records",
+       "label": "Trees has 5 records left",
+       "fail": "I found {got} in Trees.",
+       "table": "Trees",
+       "is": 5
+      },
+      {
+       "type": "records",
+       "label": "No sold tree is left in Trees",
+       "fail": "I found {got} in Trees.",
+       "table": "Trees",
+       "is": 0,
+       "find": {
+        "Sold": true
+       }
+      },
+      {
+       "type": "query_kind",
+       "label": "Copy sold is a make table query",
+       "fail": "This is {got}.",
+       "name": "Copy sold",
+       "is": "make",
+       "into": "Sold_Trees"
+      },
+      {
+       "type": "query_kind",
+       "label": "Delete sold is a delete query",
+       "fail": "This is {got}.",
+       "name": "Delete sold",
+       "is": "delete"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Copy sold",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Copy sold"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Delete sold",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Delete sold"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Trees]",
+      "[Add field TreeID]",
+      "[Add field Tree_Name]",
+      "[Add field Price]",
+      "[Add field Sold]",
+      "Column Sold: Criteria = Yes",
+      "[Query type: Make Table, Sold_Trees]",
+      "[Save Query1 as Copy sold]",
+      "[Run]",
+      "[Create a query in Design View]",
+      "[Add table Trees]",
+      "[Add field Sold]",
+      "[Query type: Delete]",
+      "Column Sold: Criteria = Yes",
+      "[Save Query1 as Delete sold]",
+      "[Run]"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

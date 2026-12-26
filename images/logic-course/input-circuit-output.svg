@@ -1,29 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>A signal moves from left to right. A switch on the left is the input. An arrow goes to a box called circuit. Another arrow goes to a lamp on the right, which is the output.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>A signal moves from left to right. A switch on the left is the input. An arrow goes to a box called circuit. Another arrow goes to a lamp on the right, which is the output.</title><defs><filter id="ftcircuitoutput-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="ftcircuitoutput-box475569" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#737e8d"/><stop offset="40%" stop-color="#475569"/><stop offset="100%" stop-color="#3c4758"/></linearGradient><linearGradient id="ftcircuitoutput-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="ftcircuitoutput-carde2e8f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f6f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient><linearGradient id="ftcircuitoutput-box16a34a" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#4eb975"/><stop offset="40%" stop-color="#16a34a"/><stop offset="100%" stop-color="#12893e"/></linearGradient><linearGradient id="ftcircuitoutput-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="ftcircuitoutput-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="ftcircuitoutput-box94a3b8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#aeb9c9"/><stop offset="40%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#7c899b"/></linearGradient><linearGradient id="ftcircuitoutput-boxfacc15" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#fbd84d"/><stop offset="40%" stop-color="#facc15"/><stop offset="100%" stop-color="#d2ab12"/></linearGradient></defs><defs><marker id="h475569-23_6-6" viewBox="0 0 10 10" refX="7.46" refY="5" markerWidth="23.6" markerHeight="23.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#ftcircuitoutput-box475569)" stroke="#475569" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A signal goes in, and a signal comes out</text>
-  <rect x="16" y="90" width="170" height="280" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="16" y="90" width="170" height="280" rx="12" fill="url(#ftcircuitoutput-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#ftcircuitoutput-s)"/>
   <text x="101" y="128" font-size="27" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Input</text>
-  <rect x="64" y="160" width="74" height="110" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
-  <rect x="82" y="178" width="38" height="37" rx="5" fill="#16a34a"/>
+  <rect x="64" y="160" width="74" height="110" rx="10" fill="url(#ftcircuitoutput-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#ftcircuitoutput-s)"/><circle cx="101.0" cy="168.8" r="2.6" fill="#64748b"/><circle cx="101.0" cy="261.2" r="2.6" fill="#64748b"/><rect x="82" y="178" width="38" height="75" rx="5" fill="#ffffff"/>
+  <rect x="82" y="178" width="38" height="37" rx="5" fill="url(#ftcircuitoutput-box16a34a)"/>
   <rect x="82" y="178" width="38" height="75" rx="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
   <text x="101" y="312" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">A switch</text>
   <text x="101" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A = 1</text>
-  <path d="M192 215H238" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
-  <rect x="246" y="130" width="148" height="170" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M192 215H238" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#h475569-23_6-6)"/>
+  <rect x="246" y="130" width="148" height="170" rx="12" fill="url(#ftcircuitoutput-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#ftcircuitoutput-s)"/>
   <text x="320" y="208" font-size="27" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Circuit</text>
   <text x="320" y="242" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the signal</text>
   <text x="320" y="266" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">moves along</text>
-  <path d="M400 215H446" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
-  <rect x="454" y="90" width="170" height="280" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <path d="M400 215H446" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#h475569-23_6-6)"/>
+  <rect x="454" y="90" width="170" height="280" rx="12" fill="url(#ftcircuitoutput-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#ftcircuitoutput-s)"/>
   <text x="539" y="128" font-size="27" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Output</text>
+  <circle cx="539" cy="220" r="43" fill="#fde047" opacity=".35"/>
   <path d="M539.0 178.0L539.0 165.0" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M568.8 190.2L578.0 180.9" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M509.2 190.2L499.9 180.9" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M581.0 220.0L594.0 220.0" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/>
-  <rect x="526.8" y="247.9" width="24.5" height="21.1" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
-  <circle cx="539" cy="220" r="34" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>
+  <rect x="526.1" y="252.3" width="25.8" height="17.0" rx="3.4" fill="url(#ftcircuitoutput-box94a3b8)" stroke="#363d49" stroke-width="2.5"/><path d="M526.1 258.1h25.8M526.1 263.5h25.8" stroke="#1e293b" stroke-width="1.8"/>
+  <path d="M525.4 254.0Q524.7 248.6 517.9 242.4A31.3 31.3 0 1 1 560.1 242.4Q553.3 248.6 552.6 254.0Z" fill="url(#ftcircuitoutput-boxfacc15)" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/><path d="M518.6 216.6A20.4 20.4 0 0 1 533.9 199.6" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" opacity=".8"/>
   <path d="M528.8 237.0L528.8 220L539 228.5L549.2 220L549.2 237.0" fill="none" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/>
   <text x="539" y="312" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">A lamp</text>
   <text x="539" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = 1</text>
   <text x="320" y="424" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The input is what you change.</text>
   <text x="320" y="456" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">The output is what happens.</text>
-</svg>
+<!-- finished --></svg>

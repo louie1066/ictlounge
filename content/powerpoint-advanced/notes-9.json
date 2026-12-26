@@ -1,0 +1,1814 @@
+{
+ "title": "Section 9 Notes: Custom Shows and Zoom",
+ "summary": "Detailed notes for PowerPoint Advanced Section 9: custom shows, a menu with links, Zoom, the pen and good speaking.",
+ "concepts": [
+  {
+   "id": "n-make-a-custom-show",
+   "lesson": "make-a-custom-show",
+   "title": "Make a Custom Show",
+   "intro": "<p>A custom show is a named list of slides. It does not copy them.</p>",
+   "terms": [
+    {
+     "term": "Custom show",
+     "say": "A list of slides from your presentation, with its own name and order."
+    },
+    {
+     "term": "Slide order",
+     "say": "The way in which the slides come."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Slide Show</strong> &gt; <strong>Custom Slide Show</strong> &gt; <strong>Custom Shows</strong>.",
+    "Click <strong>New</strong> and type a name.",
+    "Tick the slides and click <strong>Add</strong>.",
+    "Change the order and click <strong>OK</strong>.",
+    "Click <strong>Show</strong> to test it."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Custom Slide Show > Custom Shows",
+    "note": "Click <strong>New</strong>, type a name, tick the slides and click <strong>Add</strong>. The arrows on the right change the order."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/one-file-two-shows.svg",
+     "alt": "One presentation has five slides: Hello, Map, Costs, Otters and Plan. The custom show Kids has Hello, Otters and Map. The custom show Sponsors has Hello, Map, Costs and Plan. The order can be different",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two lists",
+    "intro": "<p>Choose a custom show and click Show.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "For everybody"
+      },
+      {
+       "layout": "content",
+       "title": "Our map",
+       "body": [
+        "Reef, river and pond"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What it costs",
+       "body": [
+        "Food: 900 a month",
+        "Glass: 340 a month"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The otters",
+       "body": [
+        "They sleep hand in hand"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Plans for next year",
+       "body": [
+        "A tunnel under the reef"
+       ]
+      }
+     ],
+     "adv": [
+      "custom"
+     ],
+     "tools": [
+      "show"
+     ],
+     "ad": {
+      "cw": [
+       {
+        "n": "Kids",
+        "s": [
+         "Tidewater Aquarium",
+         "The otters",
+         "Our map"
+        ]
+       },
+       {
+        "n": "Sponsors",
+        "s": [
+         "Tidewater Aquarium",
+         "Our map",
+         "What it costs",
+         "Plans for next year"
+        ]
+       }
+      ]
+     }
+    },
+    "explain": [
+     "Kids has three slides.",
+     "Sponsors has four.",
+     "The presentation still has five."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Saving a new file for each audience",
+     "why": "Every change must be made in every file.",
+     "right": "Use custom shows"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Better titles",
+     "task": "<p>Two slides called News are hard to tell apart in a custom show. Change the title of slide 3 to <strong>News for schools</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "News",
+        "body": [
+         "The otters have a baby"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "News",
+        "body": [
+         "Free tickets in May"
+        ]
+       }
+      ],
+      "adv": [
+       "custom"
+      ],
+      "tools": [
+       "text"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "News",
+        "body": [
+         "The otters have a baby"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "News for schools",
+        "body": [
+         "Free tickets in May"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now you can find it in the list.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A title for every slide",
+     "task": "<p>Slide 2 has no title, so the list cannot show its name. Type the title <strong>Our map</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Reef, river and pond"
+        ]
+       }
+      ],
+      "adv": [
+       "custom"
+      ],
+      "tools": [
+       "text"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>A title also helps people who use a screen reader.</p>"
+    }
+   ],
+   "remember": [
+    "One presentation, many custom shows.",
+    "Give each custom show a clear name."
+   ]
+  },
+  {
+   "id": "n-copy-edit-and-delete-custom-shows",
+   "lesson": "copy-edit-and-delete-custom-shows",
+   "title": "Copy, Edit and Delete Custom Shows",
+   "intro": "<p>Copy, Edit and Remove change your lists. The slides are always safe.</p>",
+   "terms": [
+    {
+     "term": "Copy a show",
+     "say": "Makes a second list that you can change."
+    },
+    {
+     "term": "Remove a show",
+     "say": "Deletes the list, but not the slides."
+    }
+   ],
+   "steps": [
+    "Open <strong>Custom Shows</strong>.",
+    "Click the show.",
+    "Choose <strong>Copy</strong>, <strong>Edit</strong> or <strong>Remove</strong>.",
+    "After a copy, click <strong>Edit</strong> and type a new name."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Custom Slide Show > Custom Shows",
+    "note": "In the same window: <strong>Edit</strong>, <strong>Remove</strong>, <strong>Copy</strong> and <strong>Show</strong>. A copy gets the name Copy of. Click Edit to change it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/copy-a-custom-show.svg",
+     "alt": "The custom show Sponsors has Hello, Map, Costs and Plan. The copy has a new name later, and the slide Plan is taken away. Remove deletes the custom show, not the slides",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Sponsors and a copy",
+    "intro": "<p>Change the copy and play both.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "For everybody"
+      },
+      {
+       "layout": "content",
+       "title": "Our map",
+       "body": [
+        "Reef, river and pond"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What it costs",
+       "body": [
+        "Food: 900 a month",
+        "Glass: 340 a month"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The otters",
+       "body": [
+        "They sleep hand in hand"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Plans for next year",
+       "body": [
+        "A tunnel under the reef"
+       ]
+      }
+     ],
+     "adv": [
+      "custom"
+     ],
+     "tools": [
+      "show"
+     ],
+     "ad": {
+      "cw": [
+       {
+        "n": "Sponsors",
+        "s": [
+         "Tidewater Aquarium",
+         "Our map",
+         "What it costs",
+         "Plans for next year"
+        ]
+       },
+       {
+        "n": "Bank",
+        "s": [
+         "Tidewater Aquarium",
+         "Our map",
+         "What it costs"
+        ]
+       }
+      ]
+     }
+    },
+    "explain": [
+     "Bank is a copy with one slide less.",
+     "The names say who it is for.",
+     "Both use the same slides."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the slide because one audience does not need it",
+     "why": "It is gone for everybody.",
+     "right": "Take it out of the custom show"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New plans",
+     "task": "<p>The plan has changed. On slide 5, change the bullet to <strong>A new home for the otters</strong>. All custom shows get it at once.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ],
+      "adv": [
+       "custom"
+      ],
+      "tools": [
+       "text"
+      ],
+      "ad": {
+       "cw": [
+        {
+         "n": "Sponsors",
+         "s": [
+          "Tidewater Aquarium",
+          "Our map",
+          "What it costs",
+          "Plans for next year"
+         ]
+        }
+       ]
+      },
+      "at": 5
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A new home for the otters"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>One change, and every show is right.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Not for this presentation",
+     "task": "<p>The slide <strong>What it costs</strong> must go completely. Delete it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ],
+      "adv": [
+       "custom"
+      ],
+      "tools": [
+       "delete"
+      ],
+      "ad": {
+       "cw": [
+        {
+         "n": "Sponsors",
+         "s": [
+          "Tidewater Aquarium",
+          "Our map",
+          "What it costs",
+          "Plans for next year"
+         ]
+        }
+       ]
+      },
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For everybody"
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is gone from the custom show too.</p>"
+    }
+   ],
+   "remember": [
+    "Copy a custom show when only a few slides are different.",
+    "Remove deletes the list, never the slides."
+   ]
+  },
+  {
+   "id": "n-a-menu-that-opens-custom-shows",
+   "lesson": "a-menu-that-opens-custom-shows",
+   "title": "A Menu That Opens Custom Shows",
+   "intro": "<p>A button can play a custom show. With Show and return, the menu comes back.</p>",
+   "terms": [
+    {
+     "term": "Menu slide",
+     "say": "A slide with buttons to the parts of a presentation."
+    },
+    {
+     "term": "Show and return",
+     "say": "After the custom show, the menu slide comes back."
+    }
+   ],
+   "steps": [
+    "Make the custom shows first.",
+    "Click a button on the menu slide.",
+    "Choose <strong>Insert</strong> &gt; <strong>Action</strong> &gt; <strong>Hyperlink to</strong> &gt; <strong>Custom Show</strong>.",
+    "Choose the show and tick <strong>Show and return</strong>.",
+    "Test all the buttons."
+   ],
+   "powerpoint": {
+    "path": "Insert > Action > Hyperlink to > Custom Show",
+    "note": "Click the button first. In the window, choose the custom show and tick <strong>Show and return</strong>. With <strong>Insert</strong> &gt; <strong>Link</strong> &gt; <strong>Place in This Document</strong> you find the custom shows at the end of the list."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/show-and-return.svg",
+     "alt": "A menu slide with two buttons, Kids and Staff. A click on Kids opens three slides. After the last one, the show returns to the menu",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Play the menu",
+    "intro": "<p>Play the slide and click a button.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Who are you?",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 3.6,
+         "y": 7,
+         "w": 12,
+         "h": 6,
+         "text": "School group",
+         "fill": "purple",
+         "line": "black",
+         "ts": 28,
+         "b": true,
+         "ad": {
+          "cl": "Kids",
+          "cr": true
+         }
+        },
+        {
+         "shape": "round",
+         "id": 3,
+         "x": 18.2,
+         "y": 7,
+         "w": 12,
+         "h": 6,
+         "text": "Sponsors",
+         "fill": "purple",
+         "line": "black",
+         "ts": 28,
+         "b": true,
+         "ad": {
+          "cl": "Money",
+          "cr": true
+         }
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Our map",
+       "body": [
+        "Reef, river and pond"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What it costs",
+       "body": [
+        "Food: 900 a month",
+        "Glass: 340 a month"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The otters",
+       "body": [
+        "They sleep hand in hand"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Plans for next year",
+       "body": [
+        "A tunnel under the reef"
+       ]
+      }
+     ],
+     "adv": [
+      "customlink"
+     ],
+     "tools": [
+      "show"
+     ],
+     "ad": {
+      "cw": [
+       {
+        "n": "Kids",
+        "s": [
+         "Our map",
+         "The otters"
+        ]
+       },
+       {
+        "n": "Money",
+        "s": [
+         "What it costs",
+         "Plans for next year"
+        ]
+       }
+      ]
+     }
+    },
+    "explain": [
+     "School group plays two slides.",
+     "Then the menu is back.",
+     "Sponsors plays two others."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Small links in the text",
+     "why": "They are hard to hit on a touch screen.",
+     "right": "Use big buttons with clear words"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The other button",
+     "task": "<p>Give <strong>Sponsors</strong> a link to <strong>Money</strong>, with return.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who are you?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3.6,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "School group",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Kids",
+           "cr": true
+          }
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 18.2,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "Sponsors",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ],
+      "adv": [
+       "customlink"
+      ],
+      "tools": [
+       "show"
+      ],
+      "ad": {
+       "cw": [
+        {
+         "n": "Kids",
+         "s": [
+          "Our map",
+          "The otters"
+         ]
+        },
+        {
+         "n": "Money",
+         "s": [
+          "What it costs",
+          "Plans for next year"
+         ]
+        }
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who are you?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3.6,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "School group",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Kids",
+           "cr": true
+          }
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 18.2,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "Sponsors",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Money",
+           "cr": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ],
+      "ad": {
+       "cw": [
+        {
+         "n": "Kids",
+         "s": [
+          "Our map",
+          "The otters"
+         ]
+        },
+        {
+         "n": "Money",
+         "s": [
+          "What it costs",
+          "Plans for next year"
+         ]
+        }
+       ]
+      }
+     },
+     "explain": "<p>Now both work.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Mixed up",
+     "task": "<p>School group opens Money, and Sponsors opens Kids. Correct both.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who are you?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3.6,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "School group",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Money",
+           "cr": true
+          }
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 18.2,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "Sponsors",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Kids",
+           "cr": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ],
+      "adv": [
+       "customlink"
+      ],
+      "tools": [
+       "show"
+      ],
+      "ad": {
+       "cw": [
+        {
+         "n": "Kids",
+         "s": [
+          "Our map",
+          "The otters"
+         ]
+        },
+        {
+         "n": "Money",
+         "s": [
+          "What it costs",
+          "Plans for next year"
+         ]
+        }
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who are you?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3.6,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "School group",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Kids",
+           "cr": true
+          }
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 18.2,
+          "y": 7,
+          "w": 12,
+          "h": 6,
+          "text": "Sponsors",
+          "fill": "purple",
+          "line": "black",
+          "ts": 28,
+          "b": true,
+          "ad": {
+           "cl": "Money",
+           "cr": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our map",
+        "body": [
+         "Reef, river and pond"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "Food: 900 a month",
+         "Glass: 340 a month"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The otters",
+        "body": [
+         "They sleep hand in hand"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Plans for next year",
+        "body": [
+         "A tunnel under the reef"
+        ]
+       }
+      ],
+      "ad": {
+       "cw": [
+        {
+         "n": "Kids",
+         "s": [
+          "Our map",
+          "The otters"
+         ]
+        },
+        {
+         "n": "Money",
+         "s": [
+          "What it costs",
+          "Plans for next year"
+         ]
+        }
+       ]
+      }
+     },
+     "explain": "<p>Read the words on the button, not its number.</p>"
+    }
+   ],
+   "remember": [
+    "Tick Show and return to come back to the menu.",
+    "Test every button before your talk."
+   ]
+  },
+  {
+   "id": "n-jump-with-zoom",
+   "lesson": "jump-with-zoom",
+   "title": "Jump with Zoom",
+   "intro": "<p>A zoom is a live picture of a slide or a section. A click takes you there.</p>",
+   "terms": [
+    {
+     "term": "Summary Zoom",
+     "say": "A new slide with a small picture of each part."
+    },
+    {
+     "term": "Section Zoom",
+     "say": "A picture that plays one section and then comes back."
+    },
+    {
+     "term": "Slide Zoom",
+     "say": "A picture that jumps to one slide."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong> &gt; <strong>Zoom</strong>.",
+    "Choose Summary, Section or Slide Zoom.",
+    "Tick the slides or the sections.",
+    "For a Slide Zoom, tick <strong>Return to Zoom</strong> if you want to come back.",
+    "Test it in the show."
+   ],
+   "powerpoint": {
+    "path": "Insert > Zoom",
+    "note": "Choose <strong>Summary Zoom</strong>, <strong>Section Zoom</strong> or <strong>Slide Zoom</strong>. For a Slide Zoom, <strong>Return to Zoom</strong> is a tick on the tab <strong>Zoom</strong>. For the first pen color: <strong>Slide Show</strong> &gt; <strong>Set Up Slide Show</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/three-kinds-of-zoom.svg",
+     "alt": "Three kinds of zoom. Summary Zoom makes a new slide with a picture of each part. Section Zoom goes to one section, plays all of it and comes back. Slide Zoom goes to one slide",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two pictures",
+    "intro": "<p>Play the slide and click a picture.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "What would you like to see?",
+       "pics": [
+        {
+         "pic": "zoom",
+         "x": 6,
+         "y": 5.6,
+         "w": 8,
+         "h": 4.5,
+         "alt": "",
+         "ad": {
+          "zt": "section",
+          "zn": "Animals"
+         }
+        },
+        {
+         "pic": "zoom",
+         "x": 19,
+         "y": 5.6,
+         "w": 8,
+         "h": 4.5,
+         "alt": "",
+         "ad": {
+          "zn": "Opening times",
+          "zr": true
+         }
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Animals",
+       "body": [
+        "Two stars of the house"
+       ],
+       "ad": {
+        "sec": "Animals"
+       }
+      },
+      {
+       "layout": "content",
+       "title": "The octopus",
+       "body": [
+        "Three hearts"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Tickets",
+       "body": [
+        "Adults 12, children 6"
+       ],
+       "ad": {
+        "sec": "Tickets"
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Opening times",
+       "body": [
+        "Every day from 9 to 6"
+       ]
+      }
+     ],
+     "adv": [
+      "zoom"
+     ],
+     "tools": [
+      "show",
+      "size",
+      "place"
+     ]
+    },
+    "explain": [
+     "Animals plays two slides and comes back.",
+     "Opening times shows one slide.",
+     "The pictures are always up to date."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pasting screenshots of the slides",
+     "why": "When a slide changes, the screenshot is old.",
+     "right": "Use Zoom"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Straight to the times",
+     "task": "<p>Insert a <strong>Slide Zoom</strong> to <strong>Opening times</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What would you like to see?"
+       },
+       {
+        "layout": "content",
+        "title": "Animals",
+        "body": [
+         "Two stars of the house"
+        ],
+        "ad": {
+         "sec": "Animals"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "Three hearts"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12, children 6"
+        ],
+        "ad": {
+         "sec": "Tickets"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "Every day from 9 to 6"
+        ]
+       }
+      ],
+      "adv": [
+       "zoom"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What would you like to see?",
+        "pics": [
+         {
+          "pic": "zoom",
+          "x": 3,
+          "y": 5.6,
+          "w": 8,
+          "h": 4.5,
+          "alt": "",
+          "ad": {
+           "zn": "Opening times"
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Animals",
+        "body": [
+         "Two stars of the house"
+        ],
+        "ad": {
+         "sec": "Animals"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "Three hearts"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12, children 6"
+        ],
+        "ad": {
+         "sec": "Tickets"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "Every day from 9 to 6"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>One click, and the times are there.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two sections",
+     "task": "<p>Insert a <strong>Section Zoom</strong> to Animals and one to Tickets.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What would you like to see?"
+       },
+       {
+        "layout": "content",
+        "title": "Animals",
+        "body": [
+         "Two stars of the house"
+        ],
+        "ad": {
+         "sec": "Animals"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "Three hearts"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12, children 6"
+        ],
+        "ad": {
+         "sec": "Tickets"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "Every day from 9 to 6"
+        ]
+       }
+      ],
+      "adv": [
+       "zoom"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What would you like to see?",
+        "pics": [
+         {
+          "pic": "zoom",
+          "x": 3,
+          "y": 5.6,
+          "w": 8,
+          "h": 4.5,
+          "alt": "",
+          "ad": {
+           "zt": "section",
+           "zn": "Animals"
+          }
+         },
+         {
+          "pic": "zoom",
+          "x": 12.6,
+          "y": 5.6,
+          "w": 8,
+          "h": 4.5,
+          "alt": "",
+          "ad": {
+           "zt": "section",
+           "zn": "Tickets"
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Animals",
+        "body": [
+         "Two stars of the house"
+        ],
+        "ad": {
+         "sec": "Animals"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "Three hearts"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12, children 6"
+        ],
+        "ad": {
+         "sec": "Tickets"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "Every day from 9 to 6"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>This is a menu for the whole presentation.</p>"
+    }
+   ],
+   "remember": [
+    "Summary Zoom makes the slide for you.",
+    "A Section Zoom comes back by itself."
+   ]
+  },
+  {
+   "id": "n-draw-and-pause-during-the-show",
+   "lesson": "draw-and-pause-during-the-show",
+   "title": "Draw and Pause During the Show",
+   "intro": "<p>In the show you can draw, erase and hide the slide with a few keys.</p>",
+   "terms": [
+    {
+     "term": "Pen tool",
+     "say": "Lets you draw on a slide during the show."
+    },
+    {
+     "term": "Eraser",
+     "say": "Takes away what you drew."
+    },
+    {
+     "term": "Black screen",
+     "say": "Hides the slide for a moment. Press B."
+    }
+   ],
+   "steps": [
+    "Start the show.",
+    "Press <kbd>Ctrl</kbd> + <kbd>P</kbd> and draw.",
+    "Press <kbd>E</kbd> to erase it all.",
+    "Press <kbd>Ctrl</kbd> + <kbd>A</kbd> to get the arrow back.",
+    "Press <kbd>B</kbd> for a black screen."
+   ],
+   "powerpoint": {
+    "path": "Slide show: the buttons at the bottom left",
+    "note": "The pen button has a laser pointer, a pen, a highlighter and an eraser. At the end, PowerPoint asks if you want to keep the drawings: <strong>Keep</strong> or <strong>Discard</strong>. The usual pen color is in <strong>Set Up Slide Show</strong>.",
+    "win": "Ctrl + P"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/keys-in-the-show.svg",
+     "alt": "Keys for the show. Ctrl and P: the pen, draw on the slide. Ctrl and A: the arrow, stop drawing. E: erase all the drawings. B or W: a black or white screen. S: stop or start slides that run alone. 5 and Enter: go to slide 5",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try the keys",
+    "intro": "<p>Play from slide 2.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "The secret life of crabs",
+       "subtitle": "A talk by Bruno"
+      },
+      {
+       "layout": "content",
+       "title": "Three facts",
+       "body": [
+        "They walk sideways",
+        "They taste with their feet",
+        "They change their shell"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Your questions",
+       "body": [
+        "Ask me anything"
+       ]
+      }
+     ],
+     "adv": [
+      "pen"
+     ],
+     "tools": [
+      "show"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "Ctrl + P, then draw.",
+     "E erases everything.",
+     "B hides the slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Leaving the show to change the slide",
+     "why": "People see your desktop and your files.",
+     "right": "Draw on the slide, or use a black screen"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Room for a drawing",
+     "task": "<p>You want to draw on slide 3. Delete its text, so that there is space.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The secret life of crabs",
+        "subtitle": "A talk by Bruno"
+       },
+       {
+        "layout": "content",
+        "title": "Three facts",
+        "body": [
+         "They walk sideways",
+         "They taste with their feet",
+         "They change their shell"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": [
+         "Ask me anything"
+        ]
+       }
+      ],
+      "adv": [
+       "pen"
+      ],
+      "tools": [
+       "text"
+      ],
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The secret life of crabs",
+        "subtitle": "A talk by Bruno"
+       },
+       {
+        "layout": "content",
+        "title": "Three facts",
+        "body": [
+         "They walk sideways",
+         "They taste with their feet",
+         "They change their shell"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": []
+       }
+      ]
+     },
+     "explain": "<p>An almost empty slide is a good board.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A clear order",
+     "task": "<p>Move <strong>Your questions</strong> before <strong>Three facts</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The secret life of crabs",
+        "subtitle": "A talk by Bruno"
+       },
+       {
+        "layout": "content",
+        "title": "Three facts",
+        "body": [
+         "They walk sideways",
+         "They taste with their feet",
+         "They change their shell"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": [
+         "Ask me anything"
+        ]
+       }
+      ],
+      "adv": [
+       "pen"
+      ],
+      "tools": [
+       "move"
+      ],
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The secret life of crabs",
+        "subtitle": "A talk by Bruno"
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": [
+         "Ask me anything"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Three facts",
+        "body": [
+         "They walk sideways",
+         "They taste with their feet",
+         "They change their shell"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now you can collect questions first and draw while you answer.</p>"
+    }
+   ],
+   "remember": [
+    "B makes the screen black. Press B again to go on.",
+    "Stop drawing with Ctrl + A or Esc."
+   ]
+  },
+  {
+   "id": "n-speak-well-with-your-slides",
+   "lesson": "speak-well-with-your-slides",
+   "title": "Speak Well with Your Slides",
+   "intro": "<p>Few words on the slide, more in your voice. Start and end with the key message.</p>",
+   "terms": [
+    {
+     "term": "Key message",
+     "say": "The one thing that people should remember."
+    },
+    {
+     "term": "Pause",
+     "say": "A short silence. It gives people time to think."
+    }
+   ],
+   "steps": [
+    "Write your key message in one sentence.",
+    "Choose three points.",
+    "Put short words on the slides and the rest in the notes.",
+    "Practise aloud with a clock.",
+    "In the talk: breathe, look at people, and pause."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Rehearse with Coach",
+    "note": "The coach listens to you and tells you about your speed and your pauses. It needs the internet and a microphone. Without it, use <strong>Rehearse Timings</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/less-text-more-notes.svg",
+     "alt": "On the left a slide full of text, and people read. On the right a slide with three words and a picture, and the rest is in the notes. People look and listen",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Short slides, full notes",
+    "intro": "<p>Read the notes. Then play the slides and speak.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Clean seas",
+       "subtitle": "Five minutes with Amira",
+       "notes": "Clean seas need all of us. Who was at the beach last summer?"
+      },
+      {
+       "layout": "content",
+       "title": "What we found",
+       "body": [
+        "Bags",
+        "Bottles",
+        "Ropes"
+       ],
+       "notes": "We found 40 bags. One of them was inside a fish."
+      }
+     ],
+     "tools": [
+      "show",
+      "notes"
+     ]
+    },
+    "explain": [
+     "The slide has three words.",
+     "The story is in the notes.",
+     "The talk starts with a question."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Standing with your back to the people",
+     "why": "They cannot hear you, and they cannot see your face.",
+     "right": "Look at the notes on your screen, not at the wall"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Shorter",
+     "task": "<p>Change the bullet to <strong>Forty bags</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What we found",
+        "body": [
+         "We found more than forty plastic bags on the beach"
+        ]
+       }
+      ],
+      "tools": [
+       "text"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What we found",
+        "body": [
+         "Forty bags"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Say the rest.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A better title",
+     "task": "<p>Change the title <strong>Summary</strong> to a message: <strong>Every bag counts</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Summary",
+        "body": [
+         "Forty bags in two hours"
+        ]
+       }
+      ],
+      "tools": [
+       "text"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Every bag counts",
+        "body": [
+         "Forty bags in two hours"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>A title can be a message too.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the people, not at the screen.",
+    "Say your key message at the start and at the end."
+   ]
+  }
+ ]
+}
