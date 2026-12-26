@@ -1,0 +1,566 @@
+{
+ "title": "Section 1 notes: From Sheet to Database",
+ "summary": "Step-by-step notes for Section 1: why big data needs a database, tables and keys, SELECT and WHERE, ORDER BY and LIMIT, and COUNT, SUM and AVG, with diagrams, examples, common mistakes and practice tasks on 100,000 bike trips.",
+ "concepts": [
+  {
+   "id": "too-small",
+   "lesson": "when-a-spreadsheet-is-too-small",
+   "title": "When a spreadsheet is too small",
+   "intro": "<p>A spreadsheet is good for a small list. When the data is very big, or many people use it, a <strong>database</strong> is a better tool. You ask it questions in <strong>SQL</strong>, and it sends back the rows that answer them.</p>",
+   "terms": [
+    {
+     "term": "Row limit",
+     "say": "The most rows that one sheet can hold."
+    },
+    {
+     "term": "Database",
+     "say": "An organised store of data that a computer can search quickly."
+    },
+    {
+     "term": "Query",
+     "say": "A question you ask the database, written in SQL."
+    },
+    {
+     "term": "SQL",
+     "say": "Structured Query Language: the language for asking a database questions."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT *</code> to ask for every column.",
+    "Write <code>FROM</code> and the name of the table.",
+    "End the query with a semicolon.",
+    "Press Run, and look at how many rows the query found."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/sheet-or-database.svg",
+     "alt": "A spreadsheet beside a database. One Excel sheet has at most 1,048,576 rows, you scroll through it, and it can get slow before it is full. A database holds many tables, such as trips with 100,000 rows and stations with 11. You ask a question with a query, and it finds the rows."
+    }
+   ],
+   "example": {
+    "title": "every station",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change stations to bikes.</p>",
+    "code": [
+     "SELECT *",
+     "FROM stations;"
+    ],
+    "explain": [
+     "11 rows, one for each station.",
+     "The star means every column."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT *\nFROM station;",
+     "why": "The name of the table must be exactly right.",
+     "right": "SELECT *\nFROM stations;"
+    },
+    {
+     "wrong": "Scroll through all the rows",
+     "why": "Nobody can read 100,000 rows. You would miss something.",
+     "right": "Ask a question with a query."
+    }
+   ],
+   "remember": [
+    "A spreadsheet is good for a small list. Use a database when the data is big or many people use it.",
+    "A big spreadsheet can get slow before it is full."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "All the bikes",
+     "task": "<p>Show the whole bikes table.</p>",
+     "starter": [
+      "-- All the bikes"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM bikes;"
+     ],
+     "explain": "<ul><li>245 rows, one for each bike.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "All the members",
+     "task": "<p>Show the whole members table. How many rows does it find?</p>",
+     "starter": [
+      "-- All the members"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM members;"
+     ],
+     "explain": "<ul><li>2,000 rows. The page shows the first 100.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the query",
+     "task": "<p>This query stops with an error. Fix it so that it shows all the repairs.</p>",
+     "starter": [
+      "SELECT",
+      "FROM repairs;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM repairs;"
+     ],
+     "explain": "<ul><li>SELECT needs a column name or a star after it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "keys-and-schema",
+   "lesson": "tables-keys-and-the-schema",
+   "title": "Tables, keys and the schema",
+   "intro": "<p>The <strong>schema</strong> lists the tables and their columns. A <strong>primary key</strong> is different in every row, so it finds exactly one row. A <strong>foreign key</strong> holds the primary key of a row in another table, so it links the two tables.</p>",
+   "terms": [
+    {
+     "term": "Schema",
+     "say": "The list of a database's tables and their columns."
+    },
+    {
+     "term": "Primary key",
+     "say": "A column whose value is different in every row, so each row can be found."
+    },
+    {
+     "term": "Foreign key",
+     "say": "A column that holds the primary key of a row in another table."
+    }
+   ],
+   "steps": [
+    "Open Tables in this database, and read the names of the tables.",
+    "For each table, say what one row stands for.",
+    "Find the primary key. It is marked with a key.",
+    "Look for the same column name in another table. There, it is a foreign key."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/bikes-schema.svg",
+     "alt": "The schema of the bikes database: six tables with their columns. trips is in the middle. Its station_id leads to stations, its bike_id leads to bikes and its member_id leads to members. repairs also has a bike_id, and the home_station_id of members leads to stations. weather has one row for each day."
+    },
+    {
+     "src": "data-course-2/primary-and-foreign-key.svg",
+     "alt": "Two tables with a key. In stations, station_id is the primary key: 1 Harbour, 2 Castle, 3 Market, and no number comes twice. In trips, station_id is a foreign key, and it can repeat: trips 3, 4 and 5 all have station 1, so an arrow leads from them to Harbour."
+    }
+   ],
+   "example": {
+    "title": "follow a key",
+    "intro": "<p>A trip has station_id 9. Which station is it? Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT *",
+     "FROM stations",
+     "WHERE station_id = 9;"
+    ],
+    "explain": [
+     "Station 9 is Lighthouse.",
+     "One row, because station_id is the primary key of stations."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A foreign key must be different in every row",
+     "why": "Many trips start at the same station.",
+     "right": "Only the primary key is never repeated."
+    },
+    {
+     "wrong": "Use the name as the key",
+     "why": "A name can change, or two things can have the same name.",
+     "right": "Use a number that belongs to one row only."
+    }
+   ],
+   "remember": [
+    "Read the schema first. Ask what one row stands for in each table.",
+    "A primary key is never repeated. A foreign key can repeat: many trips start at one station."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One trip",
+     "task": "<p>Show everything about trip 1000.</p>",
+     "starter": [
+      "-- Trip 1000"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM trips",
+      "WHERE trip_id = 1000;"
+     ],
+     "explain": "<ul><li>trip_id is the primary key, so you get one row.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The repairs of one bike",
+     "task": "<p>Show all the repairs of bike 10.</p>",
+     "starter": [
+      "-- Repairs of bike 10"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM repairs",
+      "WHERE bike_id = 10;"
+     ],
+     "explain": "<ul><li>3 rows. bike_id is a foreign key here, so it can repeat.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "From the trip to the station",
+     "task": "<p>Look at trip 2000, and find its station_id. Then write a second query that shows the row of that station.</p>",
+     "starter": [
+      "SELECT *",
+      "FROM trips",
+      "WHERE trip_id = 2000;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM stations",
+      "WHERE station_id = 8;"
+     ],
+     "explain": "<ul><li>Trip 2000 has station_id 8, which is Hospital.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "select-where",
+   "lesson": "select-and-where",
+   "title": "SELECT and WHERE",
+   "intro": "<p><strong>SELECT</strong> chooses the columns, and <strong>WHERE</strong> chooses the rows. Use <strong>AND</strong> when two conditions must both be true. Text goes in single quotes. Numbers do not.</p>",
+   "terms": [
+    {
+     "term": "SELECT",
+     "say": "Says which columns to show. A star (*) means every column."
+    },
+    {
+     "term": "FROM",
+     "say": "Says which table to look in."
+    },
+    {
+     "term": "WHERE",
+     "say": "Keeps only the rows that match a condition."
+    },
+    {
+     "term": "AND",
+     "say": "Both conditions must be true."
+    }
+   ],
+   "steps": [
+    "Write SELECT and the columns, with commas between them.",
+    "Write FROM and the table.",
+    "Write WHERE and a condition: a column, a sign and a value.",
+    "For a second condition, write AND and the whole condition."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/select-and-where.svg",
+     "alt": "SELECT chooses columns and WHERE chooses rows. In a small trips table, the columns trip_id and minutes are blue, and the rows with more than 60 minutes are green. The result has only the two chosen columns and the two chosen rows: trip 12 with 75 minutes and trip 14 with 90."
+    },
+    {
+     "src": "data-course-2/and-both-true.svg",
+     "alt": "AND needs both conditions. Park has 12 bikes: more than 10 is true, fewer than 30 is true, so it stays. Harbour has 40 bikes: more than 10 is true, fewer than 30 is false, so it goes. Northgate has 10 bikes: more than 10 is false, so it goes."
+    }
+   ],
+   "example": {
+    "title": "cold and wet days",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the 5 to 10.</p>",
+    "code": [
+     "SELECT weather_date, max_temp",
+     "FROM weather",
+     "WHERE max_temp < 5",
+     "  AND rain_mm > 0;"
+    ],
+    "explain": [
+     "26 days pass both tests.",
+     "You can use a column in WHERE without showing it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT name\nFROM stations\nWHERE name = harbour;",
+     "why": "Text needs quotes, and the capital H matters.",
+     "right": "SELECT name\nFROM stations\nWHERE name = 'Harbour';"
+    },
+    {
+     "wrong": "SELECT name\nFROM stations\nWHERE bikes > 10 AND < 30;",
+     "why": "The second condition does not say which column to test.",
+     "right": "SELECT name\nFROM stations\nWHERE bikes > 10\n  AND bikes < 30;"
+    }
+   ],
+   "remember": [
+    "SELECT chooses the columns. WHERE chooses the rows.",
+    "Put text in single quotes. Here, <code>'harbour'</code> does not find <code>'Harbour'</code>.",
+    "A SELECT query only reads the data. It does not change it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big stations",
+     "task": "<p>Show the name and the bikes of the stations with 30 bikes or more.</p>",
+     "starter": [
+      "-- Big stations"
+     ],
+     "solution": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "WHERE bikes >= 30;"
+     ],
+     "explain": "<ul><li>3 stations: Harbour, University and Station Road.</li><li><code>&gt;=</code> means “or more”.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Festival day at Harbour",
+     "task": "<p>15 August 2026 was a festival day. Show the trip_id and the minutes of the trips from station 1 on that day. A date is text, like this: <code>'2026-08-15'</code></p>",
+     "starter": [
+      "-- Festival day"
+     ],
+     "solution": [
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "WHERE station_id = 1",
+      "  AND trip_date =",
+      "    '2026-08-15';"
+     ],
+     "explain": "<ul><li>132 trips.</li><li>Write the date with the year first, in single quotes.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the query",
+     "task": "<p>This query stops with an error. Fix it so that it shows the stations in the area Suburb.</p>",
+     "starter": [
+      "SELECT name area",
+      "FROM stations",
+      "WHERE area = Suburb;"
+     ],
+     "solution": [
+      "SELECT name, area",
+      "FROM stations",
+      "WHERE area = 'Suburb';"
+     ],
+     "explain": "<ul><li>There are two mistakes: the comma between the columns, and the quotes around Suburb.</li><li>Without the comma, SQL thinks that area is a new name for the column name. That gives no error, so it is easy to miss.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "order-limit",
+   "lesson": "order-by-and-limit",
+   "title": "ORDER BY and LIMIT",
+   "intro": "<p><strong>ORDER BY</strong> sorts the result, with the smallest value first. <strong>DESC</strong> puts the biggest first. <strong>LIMIT</strong> keeps only the first rows. For a top 10, sort first and then use LIMIT.</p>",
+   "terms": [
+    {
+     "term": "ORDER BY",
+     "say": "Puts the result rows in order."
+    },
+    {
+     "term": "DESC",
+     "say": "Descending: biggest first, or Z to A."
+    },
+    {
+     "term": "LIMIT",
+     "say": "Sets the most rows the result will show."
+    }
+   ],
+   "steps": [
+    "Decide which column to sort by.",
+    "Decide if the biggest or the smallest must be at the top.",
+    "Write ORDER BY and the column. Add DESC for the biggest first.",
+    "Write LIMIT and a number as the last line."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/sort-then-limit.svg",
+     "alt": "Sort first, then keep the top. Five stations are listed as they are stored. ORDER BY bikes DESC puts the biggest number first: Harbour 40, Station Road 35, University 30, Market 25, Castle 20. LIMIT 3 then keeps only the first three rows."
+    }
+   ],
+   "example": {
+    "title": "the five hottest days",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out DESC.</p>",
+    "code": [
+     "SELECT weather_date, max_temp",
+     "FROM weather",
+     "ORDER BY max_temp DESC",
+     "LIMIT 5;"
+    ],
+    "explain": [
+     "The hottest day was 30 degrees.",
+     "Without DESC, you see the coldest days."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT name, bikes\nFROM stations\nLIMIT 3;",
+     "why": "This shows any three stations, not the biggest three.",
+     "right": "SELECT name, bikes\nFROM stations\nORDER BY bikes DESC\nLIMIT 3;"
+    },
+    {
+     "wrong": "SELECT name\nFROM stations\nORDER BY bikes\nWHERE bikes > 20;",
+     "why": "The parts are in the wrong order, so the query stops.",
+     "right": "SELECT name\nFROM stations\nWHERE bikes > 20\nORDER BY bikes;"
+    }
+   ],
+   "remember": [
+    "LIMIT alone does not give the biggest rows. For a top 10, sort first.",
+    "Write the parts in this order: SELECT, FROM, WHERE, ORDER BY, LIMIT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A to Z",
+     "task": "<p>Show the names of the stations in A to Z order.</p>",
+     "starter": [
+      "-- Stations A to Z"
+     ],
+     "solution": [
+      "SELECT name",
+      "FROM stations",
+      "ORDER BY name;"
+     ],
+     "explain": "<ul><li>Beach is first. ORDER BY sorts text from A to Z.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The 3 wettest days",
+     "task": "<p>Show the weather_date and the rain_mm of the 3 days with the most rain.</p>",
+     "starter": [
+      "-- 3 wettest days"
+     ],
+     "solution": [
+      "SELECT weather_date, rain_mm",
+      "FROM weather",
+      "ORDER BY rain_mm DESC",
+      "LIMIT 3;"
+     ],
+     "explain": "<ul><li>The most rain in one day was 35.7 mm.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Long rides of members",
+     "task": "<p>Show the trip_id and the minutes of the 5 longest trips by a <strong>Member</strong>. Leave out trips over 1000 minutes.</p>",
+     "starter": [
+      "-- Longest member trips"
+     ],
+     "solution": [
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "  AND minutes < 1000",
+      "ORDER BY minutes DESC",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul><li>WHERE comes first, then ORDER BY, then LIMIT.</li><li>If you leave rows out, say so in your report.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "count-sum-avg",
+   "lesson": "count-sum-and-avg",
+   "title": "COUNT, SUM and AVG",
+   "intro": "<p>An <strong>aggregate function</strong> turns many rows into one answer. <strong>COUNT(*)</strong> counts rows, <strong>SUM</strong> adds up, and <strong>AVG</strong> gives the average. An empty value is called NULL. SUM and AVG leave it out.</p>",
+   "terms": [
+    {
+     "term": "Aggregate function",
+     "say": "A function that turns many rows into one answer."
+    },
+    {
+     "term": "COUNT(*)",
+     "say": "Counts the rows that the query finds."
+    },
+    {
+     "term": "SUM",
+     "say": "Adds up all the values in a column."
+    },
+    {
+     "term": "AVG",
+     "say": "Works out the average (mean): the total divided by how many values."
+    },
+    {
+     "term": "AS",
+     "say": "Gives a column a new name in the result."
+    }
+   ],
+   "steps": [
+    "Read the question. “How many” is COUNT, “how much altogether” is SUM, and “how much for one” is AVG.",
+    "Write the function after SELECT, with the column in brackets.",
+    "Add AS and a clear name without spaces.",
+    "Add WHERE if the question is about some of the rows only."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/many-rows-one-answer.svg",
+     "alt": "Many rows become one answer. Four trips have 10, 20, an empty box and 30 minutes. COUNT(*) gives 4 because it counts every row. SUM(minutes) gives 60, and AVG(minutes) gives 20, which is 60 divided by 3, because the empty value is left out."
+    }
+   ],
+   "example": {
+    "title": "one report line",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the station to 4.</p>",
+    "code": [
+     "SELECT COUNT(*) AS trips,",
+     "  AVG(minutes) AS avg_minutes",
+     "FROM trips",
+     "WHERE station_id = 2;"
+    ],
+    "explain": [
+     "Castle had 9,733 trips.",
+     "The average was about 26.9 minutes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT SUM(*)\nFROM trips;",
+     "why": "SUM must know which column to add up. Only COUNT can use the star.",
+     "right": "SELECT SUM(minutes)\nFROM trips;"
+    },
+    {
+     "wrong": "An empty value is 0",
+     "why": "Empty means that we do not know. A zero would make the average too low.",
+     "right": "Say how many values are missing."
+    }
+   ],
+   "remember": [
+    "<code>COUNT(*)</code> counts every row. SUM and AVG leave out empty values.",
+    "WHERE works first, then the function.",
+    "Always say how many values are behind an average."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rainy days",
+     "task": "<p>On how many days did it rain? Count the rows where rain_mm is more than 0.</p>",
+     "starter": [
+      "-- Rainy days"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM weather",
+      "WHERE rain_mm > 0;"
+     ],
+     "explain": "<ul><li>219 of the 699 days.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bikes for hire",
+     "task": "<p>How many bikes are there at all the stations together? Call the answer <code>all_bikes</code>.</p>",
+     "starter": [
+      "-- All the bikes"
+     ],
+     "solution": [
+      "SELECT SUM(bikes) AS all_bikes",
+      "FROM stations;"
+     ],
+     "explain": "<ul><li>255 bikes.</li><li>Use SUM, because the numbers are in a column. COUNT(*) would give 11, the number of stations.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "How many have left?",
+     "task": "<p>In the members table, left_on is empty (NULL) for people who are still members. Show the number of all members and the number who have left, in one query.</p>",
+     "starter": [
+      "-- Members who left"
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS everyone,",
+      "  COUNT(left_on) AS have_left",
+      "FROM members;"
+     ],
+     "explain": "<ul><li>2,000 people, and 456 of them have left.</li><li>COUNT with a column name counts only the values that are not empty.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
