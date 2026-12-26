@@ -220,7 +220,20 @@
   {
    "number": 5,
    "title": "Macros",
-   "summary": "Let Access do several steps for you, with decisions and rules, and no code."
+   "summary": "Let Access do several steps for you, with decisions and rules, and no code.",
+   "picture": {
+    "src": "access-expert/section-5-macros.svg",
+    "alt": "A button starts three actions of a macro: open a form, show a message, print",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "access-expert/section-5-practice.accdb",
+    "answer": "access-expert/section-5-model-answer.pdf",
+    "text": "It has the two tables of the project. First make the forms House form and Visit form, and put a button on House form. Then build the three macros. The file has no macros in it, so nothing is blocked."
+   }
   },
   {
    "number": 6,
