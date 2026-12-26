@@ -289,7 +289,25 @@
   {
    "number": 9,
    "title": "Macros and VBA",
-   "summary": "Read and write short code that checks and changes many slides."
+   "summary": "Read and write short code that checks and changes many slides.",
+   "picture": {
+    "src": "powerpoint-expert/section-9-macros-and-vba.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A few lines of code change three slides at once"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "powerpoint-expert/section-9-practice.pptx",
+    "answer": "powerpoint-expert/section-9-model-answer.pptx",
+    "data": [
+     "powerpoint-expert/section-9-all-macros.txt",
+     "powerpoint-expert/section-9-finished-code.txt",
+     "powerpoint-expert/section-9-project-code.txt"
+    ],
+    "text": "It has the slides of the project in this section, before any change. The code is in a text file. You paste it into PowerPoint yourself."
+   }
   },
   {
    "number": 10,

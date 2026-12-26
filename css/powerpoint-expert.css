@@ -33,3 +33,10 @@
 
 /* 8. Designer and Copilot */
 .ppx-mini { position: relative; width: 100%; margin-bottom: 0.4rem; pointer-events: none; }
+
+/* 9. Macros and VBA (js/powerpoint-vba.js) */
+.ppx-code { display: flex; border: 1px solid #64748b; background: #ffffff; font-family: Consolas, "Courier New", monospace; font-size: 0.95rem; line-height: 1.5; }
+.ppx-lines { flex: none; padding: 0.5rem 0.4rem; background: #e2e8f0; color: #334155; text-align: right; user-select: none; } .ppx-lines span { display: block; } .ppx-lines .is-bad { background: #b91c1c; color: #ffffff; font-weight: 700; }
+.ppx-code textarea { flex: 1; min-width: 0; padding: 0.5rem; border: 0; font: inherit; color: #111827; background: #ffffff; resize: vertical; white-space: pre; overflow-x: auto; }
+.ppx-vbad { margin: 0.4rem 0; padding: 0.5rem 0.7rem; border-left: 5px solid #b91c1c; background: #fee2e2; color: #7f1d1d; }
+.ppx-vrow { align-items: flex-end; }

@@ -1,7 +1,7 @@
 """What the section scripts of PowerPoint Expert share (scripts/make_powerpoint_expert_sectionN.py). It is scripts/powerpoint_advanced_lib.py with other folders and names, a shorter way to write the notes, and the checks of
 js/powerpoint-expert.js. Plan: claude/powerpoint-expert-course-plan.md in the project."""
 import powerpoint_advanced_lib as lib
-from powerpoint_advanced_lib import ROOT, Section, adv, box, chk, deck, fill, first, learn, only, pic, practice, q, same, shape, slide, sol, table, task, two, words  # noqa: F401
+from powerpoint_advanced_lib import ROOT, adv, box, chk, deck, fill, first, learn, only, pic, practice, q, same, shape, slide, sol, table, task, two, words  # noqa: F401
 
 PC = lib.PC = ROOT / "content" / "powerpoint-expert"
 SAVE_IN = {"folders": ["Documents", "Work"], "name": "Presentation1"}
@@ -61,3 +61,23 @@ def note(intro, steps, box_, img_, example, wrong, practices, tip_=None):   # th
 
 def real(html, see):   # an optional step in the real program: every click, and what the learner should see
     return learn("Optional: try it in PowerPoint", html, after=f"<p><strong>What you should see:</strong> {see}</p>")
+
+
+def code(html):   # VBA for a deck or a solution line: a list of lines or a text
+    return "\n".join(html) if isinstance(html, (list, tuple)) else html
+
+
+def run_line(name, src, answers=()):   # a solution line that writes the code and runs it
+    return f"[Run {name}" + (" with answers " + " / ".join(answers) if answers else "") + ": " + code(src).replace("    ", "\u2003").replace("\n", " \u00a6 ") + "]"
+
+
+def code_line(src):   # a solution line that only writes the code
+    return "[Code: " + code(src).replace("    ", "\u2003").replace("\n", " \u00a6 ") + "]"
+
+
+class Section(lib.Section):   # "vba": lines of code that a learn step shows
+    def step(self, s, rem):
+        out = super().step(s, rem)
+        if s.get("vba"):
+            out["vbacode"] = s["vba"]
+        return out

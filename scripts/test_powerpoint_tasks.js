@@ -33,7 +33,7 @@ console.log("quiz letters:", letters, "A B C D".split(" ").map(l => l + letters.
 if (process.argv[3]) for (const c of file(process.argv[3]).concepts) for (const p of c.practice) {
   n++;
   const s = P.startSlides(p.starter), e = P.startSlides(p.solution);
-  if (P.sameDeck(s, e) && !p.starter.save) say("the notes solution is the same as the start:", c.id, p.title);
+  if (P.sameDeck(s, e) && !p.starter.save && JSON.stringify(p.starter.ad) === JSON.stringify(p.solution.ad)) say("the notes solution is the same as the start:", c.id, p.title);
 }
 console.log(n, "tasks,", bad ? bad + " problems" : "all good");
 process.exit(bad ? 1 : 0);
