@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Importing copies the sheet into the database. Linking leaves the data in the Excel file, and the database only shows it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <path d="M20 30H174L200 56V180H20z" fill="#ffffff" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M174 30V56H200" fill="none" stroke="#15803d" stroke-width="3"/>
+  <rect x="20" y="64" width="180" height="36" rx="0" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+  <text x="110.0" y="89" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">stock.xlsx</text>
+  <text x="110.0" y="128" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Pump 14</text>
+  <text x="110.0" y="154" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Valve 9</text>
+  <path d="M212 105H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="256" y="90" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Import</text>
+  <rect x="320" y="24" width="300" height="160" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M320 62V32q0-8 8-8H612q8 0 8 8V62z" fill="#a4373a"/>
+  <text x="334" y="51" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">boiler-care</text>
+  <rect x="345" y="78" width="250" height="84" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="470.0" y="115.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A copy</text>
+  <text x="470.0" y="142.55" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">It never changes by itself</text>
+  <path d="M20 260H174L200 286V410H20z" fill="#ffffff" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M174 260V286H200" fill="none" stroke="#15803d" stroke-width="3"/>
+  <rect x="20" y="294" width="180" height="36" rx="0" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+  <text x="110.0" y="319" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">stock.xlsx</text>
+  <text x="110.0" y="358" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Pump 14</text>
+  <text x="110.0" y="384" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Valve 9</text>
+  <path d="M300 335H212" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="256" y="320" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Link</text>
+  <rect x="320" y="254" width="300" height="160" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M320 292V262q0-8 8-8H612q8 0 8 8V292z" fill="#a4373a"/>
+  <text x="334" y="281" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">boiler-care</text>
+  <rect x="345" y="308" width="250" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470.0" y="345.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A view</text>
+  <text x="470.0" y="372.55" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">It shows the file as it is now</text>
+  <text x="320" y="456" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The arrow shows who asks for the data</text>
+</svg>
