@@ -433,7 +433,10 @@ async def main():
                         if w.startswith("Start "): await press(tab + ".ppt-pb-start"); await choose6(w[6:])
                         else: await press(tab + ".ppt-pb-clipicon")
                 else:
-                    for w in m[4].split(", "): v = re.match(r"([\d.]+) cm (.+)$", w); await cm3(SIDE[v[2]], v[1])
+                    for w in m[4].split(", "):
+                        v = re.match(r"([\d.]+) cm (.+)$", w)
+                        if "exact" in tools: await cm3(SIDE[v[2]], v[1])
+                        else: await pg.fill(CUR + ".wd-cmbox:has-text('Width') input", v[1]); await pg.keyboard.press("Enter")
                 return True
             # PowerPoint for IGCSE ICT, Section 6: links and action buttons
             KINDS.update({"Sun": "sunny", **{"Action Button " + k: "ab" + v for k, v in (("Back", "prev"), ("Next", "next"), ("Beginning", "first"), ("End", "last"), ("Home", "home"), ("Blank", "blank"))}} if "link" in tools else {})
@@ -469,7 +472,31 @@ async def main():
                 else: await opt("to", "s" + to[6:] if to.startswith("slide ") else {"First Slide": "first", "Last Slide": "last"}[to])
                 if m[5]: await pg.fill(CUR + "[data-link=tip]", m[5])
                 await press(CUR + ".ppt-link-ok"); return True
+            # PowerPoint for IGCSE ICT, Section 7: timings, Set Up Slide Show and printing
+            async def show_line(l):
+                m = re.match(r"\[Timing of (?:slide (\d+)|all slides): (.+)\]$", l)
+                if m:
+                    await go(int(m[1] or 1) - 1); w = m[2].split(", "); s = next((x[6:].split()[0] for x in w if x.startswith("After")), None)
+                    if "not On Mouse Click" in w and await pg.is_checked(CUR + ".ppt-t-click"): await press(CUR + ".ppt-t-click")
+                    if s: await pg.fill(CUR + ".ppt-t-secs", s); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(40)
+                    if not m[1]: await press(CUR + ".ppt-mb-tall")
+                    return True
+                m = re.match(r"\[Set Up Slide Show: (.+)\]$", l)
+                if m:
+                    w = m[1].split(", "); await press(CUR + ".ppt-rb-setup"); await press(CUR + f"[data-set={ {'Presented by a speaker': 'speaker', 'Browsed at a kiosk': 'kiosk', 'Browsed by an individual': 'window'}[w[0]]}]")
+                    if await pg.is_checked(CUR + "[data-set=loop]") != ("Loop" in w) and "kiosk" not in w[0]: await press(CUR + "[data-set=loop]")
+                    await press(CUR + f"[data-set={'man' if 'Manually' in w else 'auto'}]"); await press(CUR + ".ppt-setup-ok"); return True
+                if l == "[Watch the loop]": await press(CUR + ".ppt-rb-show"); await pg.wait_for_timeout(3400 * len(want)); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(700); return True
+                m = re.match(r"\[Print (.+?): (all slides|slides? ([\d, ]+))(?:, (Portrait|Landscape))?(, no hidden slides)?\]$", l)
+                if not m: return False
+                if not await pg.is_visible(CUR + ".ppt-ppane"): await press(CUR + ".ppt-rb-print")
+                opt = lambda k, v: pg.select_option(CUR + f"[data-paper={k}]", v)   # noqa: E731
+                await pg.fill(CUR + "[data-paper=r]", (m[3] or "").strip().rstrip(",")); await pg.select_option(CUR + "[data-paper=l]", label=m[1])
+                if m[4]: await opt("o", "p" if m[4] == "Portrait" else "l")
+                if m[5] and await pg.is_checked(CUR + "[data-paper=hd]"): await press(CUR + "[data-paper=hd]")
+                await press(CUR + ".ppt-print-ok"); return True
             for l in extra:
+                if await show_line(l): continue
                 if "link" in tools and await link_line(l) or await clip_line(l) or await more_line(l) or await chart_line(l) or await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
