@@ -8,11 +8,10 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Bonus: Power Pivot and Python", "Build a data model, write your first measures and try a little Python. You need Excel for this section.")]
 COURSE = {
     "title": "Excel Expert: Spreadsheets for Professionals",
     "page_title": "Excel Expert: Free Course for Professionals",
-    "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
+    "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
     "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts, waterfall charts, funnel charts, sunburst charts, macros, absolute and relative recording, macro security, the Visual Basic Editor, VBA code, If statements and loops in VBA, copying a macro to another workbook, and Power Query: Applied Steps, append, merge, unpivot, From Folder and refresh",
@@ -110,7 +109,14 @@ COURSE = {
          "practice": {"name": "Project: Velvet Curtain Cinemas", "file": "excel-expert/VelvetCurtain.xlsx", "answer": "excel-expert/section-11-model-answer.xlsx", "code": "excel-expert/section-11-project-code.txt", "code_name": "Power Query code",
                       "more": [{"name": "Lessons 1 to 6: Bramble Stitch Yarn Shop", "file": "excel-expert/BrambleStitch.xlsx", "answer": "excel-expert/section-11-lesson-code.txt", "data": "excel-expert/BrambleWeeks.zip",
                                 "text": "You make the queries yourself, so the files have none. The model answer is the code of the finished queries as text."}]}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 12)],
+        {"number": 12, "title": "Bonus: Power Pivot and Python", "summary": "Put several tables in one Data Model, link them and make one pivot table from all of them. Write measures that work in every cell, change their filters with CALCULATE, and try a little Python. You need Excel for Windows for most of this section.",
+         "picture": {"src": "excel-expert/section-12-power-pivot-and-python.svg", "width": 480, "height": 340,
+                     "alt": "A table Orders in the middle, linked to the tables Products and Shops. Under them are a measure and a line of Python code"},
+         "file": "section-12.json", "notes": "notes-12.json",
+         "practice": {"name": "Project: Thistledown Ferries", "file": "excel-expert/ThistledownFerries.xlsx", "answer": "excel-expert/section-12-model-answer.xlsx", "code": "excel-expert/section-12-project-code.txt", "code_name": "DAX and Python code",
+                      "more": [{"name": "Lessons 1 to 5: Juniper Soap Works", "file": "excel-expert/JuniperSoap.xlsx", "answer": "excel-expert/section-12-lesson-code.txt",
+                                "text": "You make the Data Model yourself, so the file has none. The model answer is the finished code as text."}]}},
+    ],
 }
 
 

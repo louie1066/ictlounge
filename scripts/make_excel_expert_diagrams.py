@@ -2167,6 +2167,138 @@ def section_11():
     write("one-list-from-a-folder.svg", svg(alt, parts + banner("Add Week3.csv and click Refresh")))
 
 
+def tcard(x, y, w, name, cols, hot=(), h=36, size=21):
+    """A table as a box, as in Diagram View: the name on top and the columns under it."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{44 + len(cols) * h}" rx="6" fill="#ffffff" stroke="{INK}" stroke-width="2.5"/>', f'<path d="M{x} {y + 44}v-38q0 -6 6 -6h{w - 12}q6 0 6 6v38z" fill="{HEAD}" stroke="{INK}" stroke-width="2.5"/>', text(x + w / 2, y + 30, name, size=23, bold=True, fill="#ffffff")]
+    for k, c in enumerate(cols):
+        if k in hot:
+            out.append(f'<rect x="{x + 4}" y="{y + 47 + k * h}" width="{w - 8}" height="{h - 4}" fill="#fde68a"/>')
+        out.append(text(x + 14, y + 44 + k * h + h / 2 + size * 0.35, c, size=size, bold=k in hot, anchor="start"))
+    return out
+
+
+def link(d, one, many):
+    """A relationship line with 1 and * at its ends."""
+    return [f'<path d="{d}" fill="none" stroke="#b45309" stroke-width="5"/>', *(x for (cx, cy), t in ((one, "1"), (many, "*")) for x in (f'<circle cx="{cx}" cy="{cy}" r="16" fill="#ffffff" stroke="#b45309" stroke-width="3"/>', text(cx, cy + (8 if t == "1" else 14), t, size=22 if t == "1" else 30, bold=True, fill="#b45309")))]
+
+
+def section_12():
+    import make_excel_expert_section12 as S
+    P, tot = S.PAID_BY, S.PAID
+    # Course page picture
+    alt = "A table Orders in the middle, linked to the tables Products and Shops. Under them are a measure and a line of Python code"
+    parts = [text(240, 34, "Tables that work together", size=26, bold=True), *link("M136 116H178", (134, 116), (180, 116)), *link("M344 116H302", (346, 116), (300, 116)),
+             *tcard(10, 54, 106, "Products", ["Product", "Price"], h=34, size=20), *tcard(198, 54, 84, "Orders", ["Shop", "Packs"], h=34, size=20), *tcard(364, 54, 106, "Shops", ["Shop", "Manager"], h=34, size=20),
+             box(30, 190, 420, 54, BLUE, rx=10, sw=2), text(240, 225, "=SUM(Orders[Paid])", size=25, bold=True, mono=True), box(30, 262, 420, 54, GREEN, rx=10, sw=2), text(240, 297, 'df["Packs"].sum()', size=25, bold=True, mono=True)]
+    write("section-12-power-pivot-and-python.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. The Data Model
+    alt = "The tables Orders, Products and Shops go into a box called Data Model. One pivot table comes out of it"
+    parts = []
+    for k, t in enumerate(("Orders", "Products", "Shops")):
+        parts += [*pill(20, 60 + k * 104, 150, t, BLUE, h=66, size=25), arrow(f"M174 {93 + k * 104}L222 {(150, 197, 244)[k]}", width=5)]
+    parts += [box(230, 100, 170, 194, AMBER, rx=16, sw=3), text(315, 188, "Data", size=30, bold=True), text(315, 226, "Model", size=30, bold=True), arrow("M404 197H430", width=5), text(531, 64, "Pivot table", size=25, bold=True),
+              *pvt(436, 82, [112, 78], [["Manager", "Packs"], ["Ines", "27"], ["Omar", "10"], ["Total", "37"]], h=58, size=21)]
+    write("three-tables-one-pivot.svg", svg(alt, parts + banner("One pivot table can use them all")))
+
+    # L1, 2. Fact or lookup
+    alt = "Orders is a long fact table with a new row for each sale. Products is a short lookup table with one row for each soap"
+    parts = [*pill(20, 20, 300, "Fact table: Orders", BLUE, h=48, size=23), *tbl(20, 82, [80, 130, 90], [["Order", "ProductID", "Packs"], ["1001", "P1", "4"], ["1002", "P3", "2"], ["1003", "P2", "3"], ["1004", "P1", "4"], ["1005", "P4", "1"], ["...", "...", "..."]], h=38, size=21, arrows=False),
+             *pill(350, 20, 270, "Lookup table: Products", AMBER, h=48, size=22), *tbl(350, 82, [50, 135, 85], [["ID", "Product", "Price"], ["P1", "Lavender", "4"], ["P2", "Oatmeal", "3"], ["P3", "Rose Box", "12"], ["P4", "Citrus Box", "10"]], h=38, size=21, arrows=False),
+             text(485, 304, "one row for each soap", size=22), text(170, 382, "a new row for each sale", size=22)]
+    write("fact-table-or-lookup-table.svg", svg(alt, parts + banner("What happened, and what it is", y=410)))
+
+    # L2, 1. The relationship
+    alt = "The table Orders and the table Products. A line goes from ProductID in Orders to ProductID in Products"
+    parts = [*link("M260 178H380", (376, 178), (264, 178)), *tcard(30, 30, 216, "Orders", ["Order", "Customer", "ProductID", "Shop", "Packs"], hot=(2,), h=42, size=23), *tcard(394, 114, 216, "Products", ["ProductID", "Product", "Kind", "Price"], hot=(0,), h=42, size=23),
+             text(138, 326, "foreign column", size=23, bold=True, fill="#b45309"), text(502, 366, "primary column", size=23, bold=True, fill="#b45309")]
+    write("a-line-between-two-tables.svg", svg(alt, parts + banner("The same ID in both tables")))
+
+    # L2, 2. One to many
+    alt = "One row, P1 Lavender, in Products. Three lines go from it to three orders of P1"
+    parts = [text(150, 50, "Products", size=25, bold=True), text(478, 50, "Orders", size=25, bold=True), *tbl(20, 156, [60, 200], [["ID", "Product"], ["P1", "Lavender"]], h=52, size=24, arrows=False, hot=[(1, 0), (1, 1)]),
+             *tbl(370, 68, [90, 60, 92], [["Order", "ID", "Packs"], ["1001", "P1", "4"], ["1004", "P1", "4"], ["1008", "P1", "2"]], h=74, size=23, arrows=False, hot=[(1, 1), (2, 1), (3, 1)])]
+    parts += [arrow(f"M284 234L362 {180 + k * 74}", width=5) for k in range(3)]
+    write("one-soap-many-orders.svg", svg(alt, parts + banner("One soap, many orders")))
+
+    # L2, 3. Diagram View
+    alt = "Diagram View with Orders in the middle. One line goes to Products and one line goes to Shops"
+    parts = [f'<rect x="10" y="10" width="620" height="376" fill="#f3f4f6" stroke="{INK}" stroke-width="2.5"/>', *link("M190 128H214V206H228", (190, 128), (228, 206)), *link("M450 128H426V242H412", (450, 128), (412, 242)),
+             *tcard(24, 64, 150, "Products", ["ProductID", "Product", "Kind", "Price"], hot=(0,), h=38), *tcard(244, 64, 152, "Orders", ["Order", "Customer", "ProductID", "Shop", "Packs"], hot=(2, 3), h=38), *tcard(466, 64, 150, "Shops", ["Shop", "Manager"], hot=(0,), h=38)]
+    write("diagram-view-three-tables.svg", svg(alt, parts + banner("Every line is one relationship", col=BLUE)))
+
+    # L2, 4. Blank
+    alt = "Orders has the ID P5. The table Products stops at P4. In the pivot table, the packs of P5 are beside (blank)"
+    parts = [text(110, 44, "Orders", size=25, bold=True), *tbl(20, 60, [80, 100], [["ID", "Packs"], ["P4", "1"], ["P5", "4"], ["P5", "6"]], h=42, size=23, arrows=False, hot=[(2, 0), (2, 1), (3, 0), (3, 1)]), text(110, 258, "Who is P5?", size=24, bold=True, fill="#b91c1c"),
+             text(400, 44, "Products", size=25, bold=True), *tbl(290, 60, [70, 160], [["ID", "Product"], ["P3", "Rose Box"], ["P4", "Citrus Box"]], h=50, size=23, arrows=False), f'<rect x="290" y="212" width="230" height="46" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="9 7"/>', text(405, 243, "no P5", size=22, bold=True, fill="#b91c1c"),
+             text(110, 326, "Pivot table", size=25, bold=True), *pvt(200, 276, [220, 100], [["Row Labels", "Packs"], ["(blank)", str(S.PACKS_BY["(blank)"])]], h=50, size=23, hot=[(1, 0), (1, 1)])]
+    write("why-is-there-a-blank-row.svg", svg(alt, parts + banner("Add P5 to Products", col=RED)))
+
+    # L3, 1. RELATED
+    alt = "RELATED follows the line from an order of P3 to Products and brings back the price 12. Then 2 packs times 12 is 24"
+    parts = [text(150, 44, "Orders", size=25, bold=True), *tbl(20, 60, [80, 90, 90], [["ID", "Packs", "Paid"], ["P3", "2", "24"]], h=60, size=24, arrows=False, hot=[(1, 0), (1, 2)]), text(500, 44, "Products", size=25, bold=True), *tbl(380, 60, [80, 160], [["ID", "Price"], ["P2", "3"], ["P3", "12"], ["P4", "10"]], h=60, size=24, arrows=False, hot=[(2, 0), (2, 1)]),
+             arrow("M60 184V210H372", width=5), text(215, 200, "find P3", size=22, bold=True, fill="#b45309"), arrow("M540 304V340H320", width=5), text(430, 330, "price 12", size=22, bold=True, fill="#15803d"), box(24, 300, 288, 74, WHITE_BOX, rx=8, sw=2), text(168, 347, "2 × 12 = 24", size=30, bold=True)]
+    write("related-brings-the-price.svg", svg(alt, parts + banner("RELATED follows the relationship")))
+
+    # L3, 2. A measure
+    alt = f"The measure Total Sales in a pivot table. The row Lavender shows {P['Lavender']}, the row Rose Box shows {P['Rose Box']}, and the Grand Total shows {tot}"
+    parts = [box(20, 16, 600, 54, AMBER, rx=10, sw=2), text(320, 52, "Total Sales =SUM(Orders[Paid])", size=26, bold=True, mono=True), *pvt(20, 88, [170, 130], [["Row Labels", "Total Sales"], *[[k, str(P[k])] for k in sorted(P)], ["Grand Total", str(tot)]], h=42, size=22, hot=[(2, 1), (5, 1), (6, 1)]),
+             *(x for y, t in ((130 + 63 - 8, "orders of Lavender"), (130 + 189 - 8, "orders of Rose Box"), (130 + 231, "all the orders")) for x in (arrow(f"M392 {y - 2}H330", width=4), *pill(400, y - 24, 220, t, GREEN, h=42, size=21)))]
+    write("one-measure-many-cells.svg", svg(alt, parts + banner("One formula, a new answer in each row")))
+
+    # L3, 3. DISTINCTCOUNT
+    alt = "Five orders from Ada, Ben, Ada, Cleo and Dev. COUNT says 5 orders. DISTINCTCOUNT says 4 customers"
+    parts = [*tbl(20, 24, [90, 130], [["Order", "Customer"], ["1001", "Ada"], ["1002", "Ben"], ["1003", "Ada"], ["1004", "Cleo"], ["1005", "Dev"]], h=58, size=24, arrows=False, hot=[(1, 1), (3, 1)]),
+             box(290, 40, 330, 140, GREY_BOX, rx=14, sw=3), text(455, 88, "Count the orders", size=24), text(455, 152, "5", size=54, bold=True), box(290, 214, 330, 140, GREEN, rx=14, sw=3), text(455, 262, "DISTINCTCOUNT", size=26, bold=True), text(455, 326, "4", size=54, bold=True)]
+    write("count-each-customer-once.svg", svg(alt, parts + banner("Ada bought twice, but she is one person", col=AMBER)))
+
+    # L4, 1. Filter context
+    may = S.paid_([r for r in S.SALES if r["Month"] == "May" and r["Product"] == "Lavender"])
+    mays = {k: S.paid_([r for r in S.SALES if r["Month"] == "May" and r["Product"] == k]) for k in sorted(P)}
+    alt = "A pivot table with products in the rows and the slicer set to May. An arrow goes to the cell Lavender. It uses only the orders with Lavender and May"
+    parts = [*slicerbox(12, 24, 180, "Month", ["June", "May"], ["May"]), *pvt(214, 24, [180, 140], [["Row Labels", "Total Sales"], *[[k, str(v)] for k, v in mays.items()], ["Grand Total", str(sum(mays.values()))]], h=42, size=22, hot=[(2, 0), (2, 1)]),
+             *pill(20, 340, 240, "Product: Lavender", AMBER, h=46, size=23), text(285, 371, "+", size=30, bold=True), *pill(310, 340, 160, "Month: May", AMBER, h=46, size=23), text(494, 371, "=", size=30, bold=True), *pill(520, 340, 100, str(may), GREEN, h=46, size=26)]
+    write("the-filters-of-one-cell.svg", svg(alt, parts + banner("The row and the slicer work together", col=BLUE)))
+
+    # L4, 2. CALCULATE in parts
+    alt = "CALCULATE in two parts. The first part, Total Sales, says what to work out. The second part, Kind is Gift, says which rows to use"
+    parts = [text(320, 62, "=CALCULATE(", size=36, bold=True, mono=True), box(60, 90, 520, 66, BLUE, rx=10, sw=3), text(320, 135, "[Total Sales],", size=34, bold=True, mono=True), text(320, 190, "what to work out", size=24, bold=True),
+             box(60, 222, 520, 66, AMBER, rx=10, sw=3), text(320, 266, 'Products[Kind]="Gift"', size=34, bold=True, mono=True), text(320, 322, "which rows to use", size=24, bold=True), text(320, 372, ")", size=36, bold=True, mono=True)]
+    write("the-parts-of-calculate.svg", svg(alt, parts + banner("The same measure, with a new filter")))
+
+    # L4, 3. Replace
+    g, e = S.GIFT, tot - S.GIFT
+    alt = f"A pivot table with Everyday and Gift in the rows. Total Sales shows {e} and {g}. Gift Sales shows {g} in both rows"
+    parts = [*pvt(20, 40, [190, 160, 160], [["Row Labels", "Total Sales", "Gift Sales"], ["Everyday", str(e), str(g)], ["Gift", str(g), str(g)], ["Grand Total", str(tot), str(g)]], h=58, size=25, hot=[(1, 2)]), arrow("M590 316V127H540", width=5),
+             box(20, 318, 600, 64, WHITE_BOX, rx=10, sw=2), text(320, 358, "The row says Everyday. The measure says Gift.", size=22, bold=True)]
+    write("calculate-replaces-the-filter.svg", svg(alt, parts + banner("CALCULATE wins", col=AMBER)))
+
+    # L4, 4. ALL
+    m = P["Mint"]
+    alt = f"Mint sold {m}. All the products sold {tot}. {m} divided by {tot} is {S.SHARE['Mint']} percent"
+    parts = [box(20, 40, 180, 130, BLUE, rx=14, sw=3), text(110, 86, "Mint", size=25), text(110, 146, str(m), size=48, bold=True), text(228, 122, "÷", size=48, bold=True), box(256, 40, 180, 130, AMBER, rx=14, sw=3), text(346, 86, "ALL(Products)", size=23, bold=True, mono=False), text(346, 146, str(tot), size=48, bold=True), text(462, 122, "=", size=48, bold=True), box(488, 40, 132, 130, GREEN, rx=14, sw=3), text(554, 86, "Share", size=25), text(554, 146, f"{S.SHARE['Mint']}%", size=42, bold=True)]
+    x, order = 20, sorted(P, key=P.get, reverse=True)
+    for k, c in zip(order, ("#93c5fd", "#86efac", "#fde68a", "#fdba74", "#ddd6fe")):
+        w = 6 * S.SHARE[k]
+        parts += [f'<rect x="{x}" y="226" width="{w}" height="80" fill="{c}" stroke="{INK}" stroke-width="2"/>', text(x + w / 2, 275, f"{S.SHARE[k]}%", size=22, bold=True)]
+        parts.append(text(min(x + w / 2, 566), 336 if order.index(k) % 2 == 0 else 366, k, size=20))
+        x += w
+    write("a-share-of-the-total.svg", svg(alt, parts + banner("All the shares add up to 100%")))
+
+    # L5, 1. The cloud
+    alt = "A cell with Python code. The code and the table go to a cloud, and the result comes back to the sheet"
+    parts = [text(130, 54, "Your sheet", size=25, bold=True), f'<rect x="20" y="72" width="230" height="270" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', box(36, 92, 198, 60, GREEN, rx=4, sw=2), text(135, 130, "PY  code", size=25, bold=True, mono=True), box(36, 176, 198, 60, BLUE, rx=4, sw=2), text(135, 214, "table Orders", size=24), box(36, 260, 198, 60, AMBER, rx=4, sw=2), text(135, 299, "37", size=28, bold=True),
+             f'<path d="M440 316q-46 0 -46 -44q0 -40 40 -44q4 -62 68 -62q46 0 60 40q56 -2 56 54q0 56 -52 56z" fill="#e0f2fe" stroke="{INK}" stroke-width="3"/>', text(506, 258, "Python runs", size=23, bold=True), text(506, 290, "here", size=23, bold=True), text(506, 140, "Microsoft's cloud", size=24, bold=True),
+             arrow("M256 164H386L412 208", width=5), text(318, 150, "code + table", size=20), arrow("M404 306H342V290H258", width=5), text(328, 334, "result", size=20)]
+    write("python-runs-in-the-cloud.svg", svg(alt, parts + banner("No internet, no Python in Excel", col=RED)))
+
+    # L5, 2. Object or value
+    alt = "On the left, one cell with a card and the word DataFrame. On the right, the same result as an Excel value: shops and packs in normal cells"
+    parts = [*pill(20, 24, 285, "Python object", BLUE, h=54, size=25), *pill(335, 24, 285, "Excel value", GREEN, h=54, size=25), f'<rect x="40" y="150" width="245" height="64" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', f'<rect x="54" y="166" width="32" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/><path d="M60 176h20M60 184h20M60 192h12" stroke="#15803d" stroke-width="2.5"/>', text(100, 191, "DataFrame", size=25, bold=True, anchor="start"),
+             *tbl(375, 104, [120, 90], [["Shop", "Packs"], *[[k, str(S.SHOP_PACKS[k])] for k in ("Market", "Online", "Station")]], h=54, size=25, arrows=False, plain=True), text(162, 356, "for the next Python cell", size=23), text(478, 356, "for charts and formulas", size=23)]
+    write("python-object-or-excel-value.svg", svg(alt, parts + banner("The same result, shown in two ways", col=AMBER)))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -2184,3 +2316,4 @@ if __name__ == "__main__":
     section_9()
     section_10()
     section_11()
+    section_12()
