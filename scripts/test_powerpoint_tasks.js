@@ -3,6 +3,7 @@
 // Usage: node scripts/test_powerpoint_tasks.js content/powerpoint-course/section-1.json [notes-1.json]
 require("../js/powerpoint-igcse.js");   // before the editor: PowerPoint for IGCSE ICT (content/powerpoint-igcse) needs it, and PowerPoint Basic does not notice it
 if (process.argv[2].includes("powerpoint-advanced")) require("../js/powerpoint-advanced.js");   // PowerPoint Advanced only
+if (process.argv[2].includes("powerpoint-expert")) { require("../js/powerpoint-expert.js"); require("../js/powerpoint-vba.js"); }   // PowerPoint Expert only
 const P = require("../js/powerpoint-course.js"), fs = require("fs");
 let bad = 0, n = 0, letters = "";
 const say = (...a) => { bad++; console.log("PROBLEM:", ...a); };
