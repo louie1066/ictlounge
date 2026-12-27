@@ -25,20 +25,32 @@ def section_1():
     return s
 
 
-def kinds():
-    s = Sheet("Five kinds of computer: desktop, all-in-one, laptop, tablet and phone", "blue")
-    for x, y, w, tone in ((14, 14, 300, "blue"), (326, 14, 300, "purple"), (14, 246, 196, "teal"), (222, 246, 196, "amber"), (430, 246, 196, "green")):
-        s.add(panel(x, y, w, 220, tone, 20))
-    # desktop
+def desktops():
+    s = Sheet("A desktop computer with a separate case, and an all-in-one computer", "blue", (640, 248))
+    for x, tone in ((14, "blue"), (326, "purple")):
+        s.add(panel(x, 14, 300, 220, tone, 20))
     s.add(monitor(118, 156, 144, 92), tower(244, 176, 50, 122, 18), keyboard(108, 188, 130, 30), mouse_dev(194, 172, .85), T(164, 219, "Desktop", 24))
     # all-in-one: a thick screen with a chin, on a sloping stand
     s.add(E(462, 162, 62, 7, "#1e2f55", e=' opacity=".18"'), P("M448 130H476L486 160H438Z", v(*METAL)), SH(R(428, 154, 68, 9, v(*METAL), 4)))
     s.add(SH(R(376, 30, 172, 114, v(*DARK), 11)), R(385, 39, 154, 84, v("#7cc3ff", "#d9f0ff"), 4), P("M385 123V100Q420 72 468 102Q500 80 539 96V123Z", v("#7fd389", "#2f9348")), C(510, 60, 9, "#ffe27a"),
           P("M376 124H548V133Q548 144 537 144H387Q376 144 376 133Z", v(*METAL)), C(462, 134, 3, "#64748b"))
     s.add(keyboard(456, 190, 140, 24), mouse_dev(555, 176, .85), T(476, 219, "All-in-one", 24))
-    s.add(laptop_open(112, 394, 150), T(112, 450, "Laptop", 24))
-    s.add(tablet_dev(320, 406, 106, 142), T(320, 450, "Tablet", 24))
-    s.add(phone_dev(528, 402, 66, 128), T(528, 450, "Phone", 24))
+    return s
+
+
+def laptop():
+    s = Sheet("A laptop computer, open", "teal", (640, 360))
+    s.add(panel(14, 14, 612, 332, "teal", 20))
+    s.add(laptop_open(320, 265, 320), T(320, 325, "Laptop", 28))
+    return s
+
+
+def tablet_and_phone():
+    s = Sheet("A tablet and a phone", "amber", (640, 248))
+    for x, tone in ((14, "amber"), (326, "green")):
+        s.add(panel(x, 14, 300, 220, tone, 20))
+    s.add(tablet_dev(164, 174, 106, 142), T(164, 219, "Tablet", 24))
+    s.add(phone_dev(476, 170, 66, 128), T(476, 219, "Phone", 24))
     return s
 
 
@@ -292,7 +304,7 @@ def section_2():
 
 
 # (file, drawing) for every lesson picture, and the section pictures
-LESSON = {"kinds-of-computer.svg": kinds, "hidden-computers.svg": hidden, "kitchen-comparison.svg": kitchen, "input-process-output.svg": flow,
+LESSON = {"desktop-computers.svg": desktops, "laptop.svg": laptop, "tablet-and-phone.svg": tablet_and_phone, "hidden-computers.svg": hidden, "kitchen-comparison.svg": kitchen, "input-process-output.svg": flow,
           "safe-desk.svg": safe_desk, "plugs-side-by-side.svg": plugs, "first-start-screens.svg": first_start, "four-ways-to-stop.svg": ways_to_stop, "calm-checks.svg": calm}
 SECTION = {1: section_1, 2: section_2}
 
