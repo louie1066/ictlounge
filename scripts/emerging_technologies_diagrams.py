@@ -137,15 +137,36 @@ def ar_measure():   # after Mark's original: a phone measuring a window and the 
     screen = f'<g transform="translate(-92 -68)">{wall}{ui}</g>'
     arms = "".join(P(f"M{a} 518 L{b} 542 L{c} 600 H{d} Z", "#1d4ed8", INK, 4) for a, b, c, d in ((14, 72, 70, 0), (786, 728, 730, 800)))
     save("ar-measure-2", 800, 600, wall + arms + phone(92, 68, 616, 400, screen, "h") + thumb(88, 450) + thumb(712, 450, -1) + tag(400, 540, "The sizes appear on the screen", 34))
-def ar_furniture():
-    base = room(800, 600, .62) + window_(180, 120, 130, 130)
-    box = f'<rect x="272" y="130" width="196" height="186" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="14 9"/>' + "".join(R(x - 9, y - 9, 18, 18, "#ffffff", 2, "#1d4ed8", 4) for x in (272, 468) for y in (130, 316))
-    held("ar-furniture", f'<g transform="translate(-120 -84)">{base}</g>' + G(370, 240, 1.15, armchair()) + box + tag(370, 366, "Virtual chair", 34), base)
-def ar_filter():
-    face = lambda extra: B(0, 0, 250, 400, "#ddd6fe") + G(125, 250, 1.75, person("#0f766e")) + extra
-    fun = P("M52 176 L66 104 L98 146 L125 88 L152 146 L184 104 L198 176 Z", "#facc15", INK, 5) + star(94, 252, 34, "#f472b6", 5) + star(156, 252, 34, "#f472b6", 5) + P("M112 252 H138", s=INK, sw=6) + star(34, 60, 22) + star(216, 60, 22) + star(28, 300, 18) + star(224, 310, 18)
-    body = B(0, 0, 800, 600, "#fce7f3") + phone(70, 90, 250, 400, face(""), "f1") + phone(480, 90, 250, 400, face(fun), "f2") + P("M356 290 H416", s="#be123c", sw=14) + P("M446 290 L406 264 V316 Z", "#be123c", "none", 0)
-    save("ar-filter", 800, 600, body + mid(195, 566, "Without a filter", 38, INK, True) + mid(605, 566, "With a filter", 38, INK, True))
+def ar_furniture():   # after Mark's original: a red armchair in a 3D box with its sizes, shown in a real room
+    plant = R(712, 318, 62, 76, "#b45309", 8, INK, 4) + "".join(E(x, y, 16, 44, "#16a34a", INK, 4).replace("/>", f' transform="rotate({t} {x} {y})"/>') for x, y, t in ((716, 282, -36), (770, 282, 36), (743, 262, 0)))
+    sofa = R(56, 268, 230, 96, "#1d5f8a", 26, INK, 4) + R(40, 322, 262, 66, "#2b76a6", 18, INK, 4) + R(28, 298, 44, 98, "#1d5f8a", 18, INK, 4) + R(270, 298, 44, 98, "#1d5f8a", 18, INK, 4) + P("M171 326 V386", s=INK, sw=4) + R(52, 394, 18, 26, "#78350f", 3, INK, 3) + R(272, 394, 18, 26, "#78350f", 3, INK, 3)
+    real = room(800, 600, .58) + window_(330, 90, 170, 160) + sofa + plant
+    legs = P("M446 364 L430 420 M556 364 L572 420 M478 364 L472 400 M524 364 L530 400", s="#111827", sw=12)
+    chair = E(501, 420, 96, 14, "#8a5a33", "none", 0) + legs + P("M444 318 L432 222 Q432 196 462 196 H540 Q570 196 570 222 L558 318 Z", "#dc2626", INK, 4) + "".join(C(x, y, 5, "#991b1b") for x in (474, 501, 528) for y in (228, 260)) + R(430, 316, 142, 54, "#ef4444", 14, INK, 4) + R(404, 276, 40, 94, "#dc2626", 17, INK, 4) + R(558, 276, 40, 94, "#dc2626", 17, INK, 4)
+    box = P("M390 182 H596 V426 H390 Z M426 152 H632 V390 M390 182 L426 152 M596 182 L632 152 M596 426 L632 390", s="#ffffff", sw=11) + P("M390 182 H596 V426 H390 Z M426 152 H632 V390 M390 182 L426 152 M596 182 L632 152 M596 426 L632 390", s="#1d4ed8", sw=5)
+    ui = chair + box + tag(528, 150, "80 cm", 30) + tag(626, 290, "90 cm", 30) + tag(500, 446, "Virtual chair", 32)
+    screen = f'<g transform="translate(-190 -108)">{real}{ui}</g>'
+    arms = "".join(P(f"M{a} 512 L{b} 536 L{c} 600 H{d} Z", "#7c3aed", INK, 4) for a, b, c, d in ((112, 170, 166, 70), (770, 712, 716, 800)))
+    save("ar-furniture-2", 800, 600, real + arms + phone(190, 108, 500, 370, screen, "h") + thumb(186, 444) + thumb(694, 444, -1) + tag(400, 548, "The chair is not really there", 34))
+
+def ar_filter():   # after Mark's original: the same selfie before and after a filter, in a photo app
+    skin, hair = "#e0ac7e", "#4a2c17"
+    def selfie(on):   # the picture area is 290 wide and 310 tall
+        face = B(0, 0, 290, 310, "#99d5c9") + P("M58 250 C30 150 42 34 145 34 C248 34 260 150 232 250 Q200 270 190 220 H100 Q90 270 58 250 Z", hair, INK, 4)
+        face += P("M40 310 C44 252 92 236 145 236 C198 236 246 252 250 310 Z", "#dc2626", INK, 4) + R(124, 200, 42, 46, skin, 10, INK, 4) + E(145, 144, 70, 82, skin, INK, 4)
+        face += P("M74 130 C78 58 130 52 150 66 C172 50 214 74 216 130 C190 106 170 92 150 70 C130 100 104 116 74 130 Z", hair, INK, 3) + E(117, 142, 9, 11 , INK, "none", 0) + E(173, 142, 9, 11, INK, "none", 0) + C(120, 138, 3, "#ffffff") + C(176, 138, 3, "#ffffff")
+        face += P("M102 122 Q117 113 132 121 M158 121 Q173 113 188 122", s=hair, sw=6) + P("M146 150 Q156 172 143 176", s="#a5633f", sw=4)
+        if on:
+            face += E(103, 176, 16, 10, "#f08a7a", "none", 0) + E(187, 176, 16, 10, "#f08a7a", "none", 0) + P("M120 194 Q145 182 170 194 Q145 220 120 194 Z", "#dc2626", INK, 3)
+            face += "".join(star(x, y, r, c) for x, y, r, c in ((40, 48, 24, "#facc15"), (252, 58, 20, "#facc15"), (34, 190, 15, "#f472b6"), (258, 178, 22, "#f472b6"), (210, 22, 13, "#ffffff"), (92, 40, 11, "#ffffff")))
+        else:
+            face += P("M122 195 Q145 212 168 195", s=INK, sw=5) + "".join(C(x, y, r, "#c2413b") for x, y, r in ((100, 168, 6), (112, 184, 4), (186, 170, 6), (176, 186, 4), (130, 96, 5), (196, 158, 4), (150, 224, 4))) + "".join(C(x, y, 2.5, "#a5633f") for x, y in ((92, 180), (104, 156), (120, 172), (170, 170), (182, 156), (196, 180), (139, 164), (154, 158)))
+        return face
+    def app(on):
+        choose = "".join(C(x, 408, 25, c, "#1d4ed8" if (i == 2) == on and i in (0, 2) else "#94a3b8", 6 if (i == 2) == on and i in (0, 2) else 3) for i, (x, c) in enumerate(((48, "#e2e8f0"), (113, "#93c5fd"), (178, "#f472b6"), (243, "#facc15"))))
+        return B(0, 0, 290, 450, "#ffffff") + P("M18 18 L38 38 M38 18 L18 38", s=INK, sw=5) + R(196, 10, 80, 36, "#be185d", 18, "none", 0) + mid(236, 36, "Save", 24, "#ffffff", True) + f'<g transform="translate(0 56)">{selfie(on)}</g>' + choose + star(178, 408, 13, "#ffffff", 2)
+    body = B(0, 0, 800, 600, "#fce7f3") + phone(48, 40, 290, 450, app(False), "f1") + phone(462, 40, 290, 450, app(True), "f2") + P("M360 266 H412", s="#be123c", sw=16) + P("M448 266 L404 236 V296 Z", "#be123c", "none", 0)
+    save("ar-filter-2", 800, 600, body + mid(193, 540, "Before", 40, INK, True) + mid(193, 580, "spots on the skin", 34, INK) + mid(607, 540, "After", 40, INK, True) + mid(607, 580, "clear skin and stars", 34, INK))
 def ar_match():
     pitch = B(0, 0, 560, 400, "#334155") + "".join(C(10 + (i*37) % 550, 14 + (i*23) % 80, 8, ("#fbbf24", "#f87171", "#93c5fd", "#e2e8f0")[i % 4], "none", 0) for i in range(60)) + B(0, 104, 560, 296, "#22c55e") + "".join(B(i*112, 104, 56, 296, "#16a34a") for i in range(5)) + P("M280 104 V400 M0 112 H560", s="#ffffff", sw=5) + E(280, 262, 74, 52, "none", "#ffffff", 5)
     man = lambda x, y, c, n: P(f"M{x - 8} {y} V{y + 34} M{x + 8} {y} V{y + 34}", s=INK, sw=9) + R(x - 19, y - 44, 38, 48, c, 9, INK, 3) + C(x, y - 60, 15, SKIN, INK, 3) + mid(x, y - 10, n, 26, "#ffffff", True)
