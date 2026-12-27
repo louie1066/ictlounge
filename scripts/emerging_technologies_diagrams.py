@@ -128,10 +128,15 @@ def ar_game():
     ui = G(165, 330, 1.05, monster()) + E(165, 396, 84, 20, "none", "#ffffff", 6) + tag(165, 50, "Found one!", 34) + C(165, 440, 28, "#ffffff", INK, 4) + C(165, 440, 16, "#38bdf8", INK, 3)
     body = B(0, 0, 800, 600, "#bae6fd") + B(0, 230, 800, 370, "#86a873") + P("M350 230 H450 L700 600 H100 Z", "#d6c7a1", "none", 0) + "".join(R(x - 13, 160, 26, 96, "#78350f", 2) + C(x, 116, 68, "#15803d", INK, 3) for x in (90, 710)) + phone(235, 52, 330, 480, park + ui, "g")
     save("ar-game", 800, 600, body + thumb(232, 520) + thumb(568, 520, -1))
-def ar_measure():
-    base = room(800, 600, .7) + window_(270, 130, 260, 200)
-    dim = P("M150 24 H410 M150 8 V40 M410 8 V40", s="#b91c1c", sw=6) + tag(280, 32, "1.3 m", 34, edge="#b91c1c") + P("M440 46 V246 M424 46 H456 M424 246 H456", s="#b91c1c", sw=6) + tag(482, 150, "1.0 m", 34, edge="#b91c1c")
-    held("ar-measure", f'<g transform="translate(-120 -84)">{base}</g>' + dim + C(280, 340, 30, "#ffffff", INK, 4) + C(280, 340, 20, "#dc2626", "none", 0), base)
+def ar_measure():   # after Mark's original: a phone measuring a window and the floor under it
+    wall = room(800, 600, .66) + window_(230, 160, 330, 210)
+    def line(x1, y1, x2, y2): return P(f"M{x1} {y1} L{x2} {y2}", s=INK, sw=13) + P(f"M{x1} {y1} L{x2} {y2}", s="#ffffff", sw=6) + C(x1, y1, 11, "#ffffff", INK, 4) + C(x2, y2, 11, "#ffffff", INK, 4)
+    size = lambda x, y, t: tag(x, y, t, 36, "#1f2933", "#ffffff", "#ffffff")
+    ui = line(230, 138, 560, 138) + size(395, 142, "1.3 m") + line(590, 160, 590, 370) + size(590, 268, "1.0 m") + line(180, 428, 600, 428) + size(390, 432, "2.0 m")
+    ui += C(668, 300, 30, "#ffffff", INK, 4) + C(668, 300, 20, "#dc2626", "none", 0) + tag(186, 100, "Measure", 30, "#15803d", "#ffffff", "#15803d")
+    screen = f'<g transform="translate(-92 -68)">{wall}{ui}</g>'
+    arms = "".join(P(f"M{a} 518 L{b} 542 L{c} 600 H{d} Z", "#1d4ed8", INK, 4) for a, b, c, d in ((14, 72, 70, 0), (786, 728, 730, 800)))
+    save("ar-measure-2", 800, 600, wall + arms + phone(92, 68, 616, 400, screen, "h") + thumb(88, 450) + thumb(712, 450, -1) + tag(400, 540, "The sizes appear on the screen", 34))
 def ar_furniture():
     base = room(800, 600, .62) + window_(180, 120, 130, 130)
     box = f'<rect x="272" y="130" width="196" height="186" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="14 9"/>' + "".join(R(x - 9, y - 9, 18, 18, "#ffffff", 2, "#1d4ed8", 4) for x in (272, 468) for y in (130, 316))
@@ -148,11 +153,22 @@ def ar_match():
     stat = R(352, 14, 194, 66, "#1e3a8a", 10, "#ffffff", 3) + mid(449, 59, "Red 1 - 2 Blue", 27, "#ffffff", True)
     stadium = B(0, 0, 800, 600, "#475569") + B(0, 260, 800, 340, "#16a34a") + "".join(C(12 + (i*41) % 790, 20 + (i*29) % 220, 9, ("#fbbf24", "#f87171", "#93c5fd", "#e2e8f0")[i % 4], "none", 0) for i in range(120))
     held("ar-match", pitch + man(270, 300, "#dc2626", "7") + P("M222 200 L252 236", s="#1d4ed8", sw=5) + man(440, 220, "#1d4ed8", "4") + man(490, 330, "#dc2626", "9") + C(330, 346, 11, "#ffffff", INK, 3) + card + stat, stadium)
-def ar_mirror():
-    shirt = P("M-50 54 L-92 84 L-70 126 L-54 116 V200 H54 V116 L70 126 L92 84 L50 54 Q0 84 -50 54 Z", "#f472b6", INK, 4) + "".join(star(x, y, 15, "#facc15", 2) for x, y in ((-26, 104), (22, 112), (-8, 150), (30, 170)))
-    body = B(0, 0, 800, 600, "#fef3c7") + B(0, 520, 800, 80, "#d6a56b") + R(210, 22, 380, 540, "#e0f2fe", 14, "#92400e", 14) + f'<g>{G(400, 226, 1.5, person("#94a3b8") + R(-54, 116, 108, 100, "#94a3b8", 4, INK, 3))}</g>' + G(400, 226, 1.5, shirt)
-    body += "".join(R(24, 120 + i*132, 150, 112, "#ffffff", 12, "#1d4ed8" if i == 0 else "#94a3b8", 6 if i == 0 else 3) + G(99, 128 + i*132, .5, P("M-50 54 L-92 84 L-70 126 L-54 116 V200 H54 V116 L70 126 L92 84 L50 54 Q0 84 -50 54 Z", c, INK, 5)) for i, c in enumerate(("#f472b6", "#38bdf8", "#22c55e")))
-    save("ar-clothes", 800, 600, body + mid(99, 90, "Choose", 36, INK, True) + tag(400, 544, "Virtual top", 34) + mid(694, 230, "Smart", 38, INK, True) + mid(694, 274, "mirror", 38, INK, True))
+def ar_mirror():   # after Mark's original: the shopper (seen from behind) sees herself in the mirror wearing other clothes
+    skin, hair = "#c68a5e", "#2b1d16"
+    body_ = "M-62 56 L-100 150 L-78 158 L-48 100 L-52 196 H52 L48 100 L78 158 L100 150 L62 56 Q30 42 0 42 Q-30 42 -62 56 Z"
+    flowers = lambda pts: "".join(C(x, y, 9, "#f472b6", "none", 0) + C(x, y, 3.5, "#facc15", "none", 0) + C(x + 14, y + 11, 5, "#16a34a", "none", 0) for x, y in pts)
+    shirt = P(body_, "#be123c", INK, 4) + P("M-14 44 L0 70 L14 44 M0 70 V196", s="#ffffff", sw=3) + flowers(((-36, 72), (26, 82), (-24, 118), (32, 132), (-34, 164), (14, 170), (-70, 116), (66, 118)))
+    legs = P("M-24 196 L-28 300 M24 196 L28 300", s=INK, sw=34) + P("M-24 196 L-28 300 M24 196 L28 300", s="#7c5a3c", sw=26) + E(-30, 310, 24, 11, "#1f2933") + E(30, 310, 24, 11, "#1f2933")
+    hands = C(-90, 160, 12, skin, INK, 3) + C(90, 160, 12, skin, INK, 3)
+    front = legs + hands + shirt + R(-11, 24, 22, 24, skin, 5, "none", 0) + C(0, -40, 17, hair, INK, 3) + C(0, 0, 33, skin, INK, 3) + P("M-34 0 C-38 -44 38 -44 34 0 C20 -24 -20 -24 -34 0 Z", hair, "none", 0) + C(-11, 3, 4, INK, "none", 0) + C(11, 3, 4, INK, "none", 0) + P("M-11 15 Q0 25 11 15", s=INK, sw=4)
+    top = "M-50 54 L-80 80 L-64 110 L-48 100 V196 H48 V100 L64 110 L80 80 L50 54 Q0 76 -50 54 Z"
+    choose = "".join(R(418, 110 + i*104, 92, 90, "#ffffff", 10, "#1d4ed8" if i == 0 else "#94a3b8", 6 if i == 0 else 3) + G(464, 100 + i*104, .47, P(top, c, INK, 6)) + (flowers(((450, 160), (470, 178))) if i == 0 else "") for i, c in enumerate(("#be123c", "#38bdf8", "#22c55e")))
+    mirror = R(70, 26, 466, 548, "#e0f2fe", 14, "#1f2933", 18) + B(80, 470, 446, 94, "#cbd5e1") + P("M96 170 L190 44 M96 250 L240 44", s="#ffffff", sw=10) + G(250, 172, 1.02, front) + choose
+    back_arms = "".join(P(d, s=INK, sw=36) + P(d, s=skin, sw=28) for d in ("M-86 90 L-118 250", "M86 90 L118 250"))
+    back = back_arms + P("M-96 330 L-84 80 Q-70 46 -24 40 H24 Q70 46 84 80 L96 330 Z", "#f8fafc", INK, 4) + flowers(((-52, 100), (30, 120), (-20, 180), (46, 220), (-56, 250), (6, 280))) + R(-19, 8, 38, 40, skin, 8, INK, 3) + C(0, -92, 34, hair, INK, 3) + C(0, -20, 58, hair, INK, 3)
+    body = B(0, 0, 800, 600, "#fef3c7") + B(0, 520, 800, 80, "#d6a56b") + mirror + G(660, 296, 1.05, back)
+    body += tag(250, 535, "Virtual top", 36) + tag(670, 74, "Smart mirror", 32) + tag(670, 552, "Real shopper", 32, edge="#92400e")
+    save("ar-clothes-2", 800, 600, body)
 def ar_glasses():
     base = street(800, 600)
     lens = lambda x, i, inside: f'<g>{clip(i, x, 190, 270, 210, B(x, 190, 270, 210, "#ffffff").replace("/>", " opacity=\".3\"/>") + inside, 56)}</g>' + R(x, 190, 270, 210, "none", 56, INK, 16)
