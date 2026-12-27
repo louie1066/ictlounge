@@ -18,6 +18,7 @@
 <button type="button" class="pdf-small" data-clear>New</button>
 <button type="button" class="pdf-small" data-open>Open</button>
 <button type="button" class="pdf-small" data-save>Save</button>
+<button type="button" class="pdf-small" data-wipe-top>Clear</button>
 </div>
 </div>
 <div class="bb-panel" data-mine-save hidden>
@@ -42,17 +43,18 @@
 <button type="button" class="quiz-button" data-general>General knowledge quiz</button>
 </div>
 <p class="bb-size">10 mixed questions in one press. Press the button again to add 10 more, up to 30. The difficulty applies to general knowledge questions only. Or pick your own units below.</p>
+<div data-ready-pick>
 <div class="bb-filters">
 <div class="np-field"><label for="bb-level">Level</label>
 <select id="bb-level" class="pdf-text" data-ready-level><option value="">Any level</option><option value="ks3">KS3</option><option value="gcse">GCSE / IGCSE</option><option value="alevel" disabled>A Level (coming later)</option></select></div>
 <div class="np-field"><label for="bb-subject">Subject</label>
 <select id="bb-subject" class="pdf-text" data-ready-subject><option value="">Any subject</option><option value="computing">Computing and ICT</option><option value="science">Science</option><option value="biology">Biology</option><option value="geography">Geography</option><option value="history">History</option><option value="general">General knowledge</option></select></div>
-<div class="np-field"><label for="bb-ready">Part of the site</label>
-<select id="bb-ready" class="pdf-text" data-ready-part><option value="">Any part</option>{{quiz_sets}}</select></div>
+<div class="np-field"><label for="bb-ready">Course</label>
+<select id="bb-ready" class="pdf-text" data-ready-part><option value="">Any course</option>{{quiz_sets}}</select></div>
 <div class="np-field"><label for="bb-ready-find">Find a topic</label>
 <input type="search" id="bb-ready-find" class="pdf-text" data-ready-find placeholder="For example, storage" autocomplete="off" maxlength="60"></div>
 </div>
-<p class="bb-size" data-ready-note role="status" aria-live="polite">Choose a level, subject or part of the site, or type a word. Then tick one or more units.</p>
+<p class="bb-size" data-ready-note role="status" aria-live="polite">Choose a level, subject or course, or type a word. Then tick one or more units.</p>
 <label class="bb-check" data-ready-core-row hidden><input type="checkbox" data-ready-core> Core only: leave out Biology Supplement (Extended) questions</label>
 <div class="bb-units" data-ready-units role="group" aria-label="Units" hidden></div>
 <div class="bb-chosen" data-ready-chosen role="group" aria-label="Units you ticked" hidden></div>
@@ -60,6 +62,7 @@
 <div class="np-field bb-time"><label for="bb-ready-n">How many?</label>
 <select id="bb-ready-n" class="pdf-text" data-ready-count><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
 <button type="button" class="quiz-button" data-ready>Add these questions</button>
+</div>
 </div>
 </div>
 <div id="bb-pane-file" class="bb-pane" role="tabpanel" aria-labelledby="bb-tab-file" data-pane="file" hidden>
@@ -191,7 +194,7 @@
 
 <h2>Good to know</h2>
 <ul>
-<li>Your quiz stays in your browser until you launch it. Press <strong>Save</strong> to keep a copy on your computer, including its pictures.</li>
+<li>Your quiz stays in your browser until you launch it. A refresh starts a new quiz, and <strong>Bring back my last quiz</strong> restores the old one. Press <strong>Save</strong> to keep a copy on your computer, including its pictures.</li>
 <li>While a game is running, the questions, nicknames and answers are held on our game server so every screen stays in step. They are deleted when you close the game, or after 2 hours at the latest. Download the results first if you want them.</li>
 <li>Players do not need an account or an email address. Ask them to use a first name or nickname, or turn on made-up names.</li>
 <li>The answers are mixed every time you launch, so the letters change from game to game. True or false questions, and answers such as "All of the above", keep their order. Untick <strong>Mix up the answers</strong> to keep your own order.</li>

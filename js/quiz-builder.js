@@ -22,6 +22,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       if (BQ.quizChanged) BQ.quizChanged();   // js/quiz-teacher.js shows "Saved" or "Not saved"
+      if (quiz.questions.every(empty)) return;   // the last real quiz stays stored, so it can be brought back after a refresh
       try { localStorage.setItem(DRAFT, JSON.stringify(quiz)); } catch (e) {
         try { localStorage.setItem(DRAFT, JSON.stringify({ title: quiz.title, questions: quiz.questions.map((q) => Object.assign({}, q, { img: "" })) })); } catch (e2) { /* storage is off or full */ }
       }
@@ -260,7 +261,9 @@
       g.querySelectorAll("option").forEach((o) => { if (!fits(o.dataset.level, o.dataset.subject)) o.remove(); });
       if (g.children.length) partBox.appendChild(g);
     });
-    partBox.value = [...partBox.options].some((o) => o.value === was) ? was : "";
+    const choice = partBox.options.length > 2;   // "Any course" and at least two courses, or there is nothing to choose
+    partBox.closest(".np-field").hidden = !choice;
+    partBox.value = choice && [...partBox.options].some((o) => o.value === was) ? was : "";
   }
   async function filterUnits() {   // shows only the units that match the chosen part and every typed word
     const words = $("[data-ready-find]").value.toLowerCase().split(/\s+/).filter(Boolean), note = $("[data-ready-note]");
@@ -272,7 +275,7 @@
       return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => '<label class="bb-check"><input type="checkbox" value="' + esc(u.id) + '"' + (ticked.has(u.id) ? " checked" : "") + "><span>" + esc(u.name) + " <small>(" + u.n + ")</small></span></label>").join("") : "";
     }).join("");
     unitBox.hidden = !shown.length; unitBox.scrollTop = 0;
-    note.textContent = !ask ? "Choose a level, subject or part of the site, or type a word. Then tick one or more units." : shown.length ? BQ.plural(shown.length, "unit") + " found. The number of questions is in brackets." : "No units found. Try another word, or choose Any level, Any subject and Any part of the site.";
+    note.textContent = !ask ? "Choose a level, subject or course, or type a word. Then tick one or more units." : shown.length ? BQ.plural(shown.length, "unit") + " found. The number of questions is in brackets." : "No units found. Try another word, or choose Any level, Any subject and Any course.";
     drawChosen();
   }
   function drawChosen() {   // the ticked units stay in view, whatever the filter shows
@@ -324,14 +327,23 @@
   $("[data-general]").addEventListener("click", async (e) => {   // 10 questions shared across every general knowledge topic
     try { parts = parts || await getJson("units"); } catch (err) { return say("The questions could not be loaded. Check your internet connection.", true); }
     const p = parts.find((x) => x.k === "general-knowledge");
-    addReady(e.target, p.u.map((u, i) => unitOf(p.k + "/" + i)), 10, "General knowledge quiz");
+    await addReady(e.target, p.u.map((u, i) => unitOf(p.k + "/" + i)), 10, "General knowledge quiz");
+    if (quiz.questions.some((q) => !empty(q))) $("[data-ready-pick]").hidden = true;   // Clear or a refresh brings them back
   });
-  $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;
   $("[data-save-low]").addEventListener("click", () => $("[data-save]").click());   // the same Save as at the top
-  $("[data-wipe]").addEventListener("click", () => {   // empties the quiz and goes back to the top of the builder
-    undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw(); say("Quiz cleared."); $("[data-undo-all]").hidden = false;
-    $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+  function resetFilters() {   // puts every ready-made menu and tick box back to how the page first loads
+    levelBox.value = subjectBox.value = partBox.value = $("[data-difficulty]").value = $("[data-ready-find]").value = "";
+    $("[data-ready-count]").value = "10"; coreBox.checked = false; ticked.clear(); $("[data-ready-pick]").hidden = false; listParts(); filterUnits();
+  }
+  function clearQuiz() {   // empties the quiz and the filters. An empty quiz never replaces the one kept for undo.
+    if (!BQ.builder.isEmpty()) undoAll = quiz;
+    quiz = { title: "", questions: [] }; open = 0; draw(); resetFilters(); say("Quiz cleared."); $("[data-undo-all]").hidden = !undoAll;
+  }
+  $("[data-clear]").addEventListener("click", clearQuiz);
+  $("[data-wipe-top]").addEventListener("click", clearQuiz);
+  $("[data-wipe]").addEventListener("click", () => {   // the lower button also goes back to the top of the builder
+    clearQuiz(); $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
@@ -382,7 +394,13 @@
     e.target.disabled = false; say(error, !!error);
   });
 
-  try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; } else { open = -1; draw(); } } catch (e) { open = -1; draw(); }
+  // A refresh starts again from nothing. The last quiz is not lost: "Bring back my last quiz" puts it back.
+  root.querySelectorAll("select, input[type=checkbox], input[type=search]").forEach((el) => { if (el.options) el.value = ([...el.options].find((o) => o.defaultSelected) || el.options[0]).value; else if (el.type === "checkbox") el.checked = el.defaultChecked; else el.value = ""; });
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT));
+    if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; undoAll = quiz; quiz = { title: "", questions: [] }; $("[data-undo-all]").hidden = false; }
+  } catch (e) { /* storage is off or the draft is broken */ }
+  open = -1; draw(); listParts();
   // For js/quiz-teacher.js. quiz.saved says which saved quiz this is ({ id, updated, mark }). It travels with the draft and with
   // "Bring back my last quiz", but a new quiz or a quiz file starts without it, so it can never overwrite the wrong one.
   BQ.builder = { room: room, addToCheck: addToCheck, quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };
