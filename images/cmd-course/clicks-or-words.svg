@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to do the same job: click or type</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="154" y="40" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">click</text>
+  <text x="486" y="40" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">type</text>
+  <rect x="14" y="62" width="280" height="260" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M15.5 92V71a7.5 7.5 0 0 1 7.5 -7.5H285a7.5 7.5 0 0 1 7.5 7.5V92Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M14 92H294" stroke="#475569" stroke-width="2"/>
+  <circle cx="28" cy="77.0" r="4.5" fill="#ef4444"/>
+  <circle cx="44" cy="77.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="60" cy="77.0" r="4.5" fill="#22c55e"/>
+  <path d="M42 190V124Q42 120 46 120H76.56L84.24000000000001 131H134Q138 131 138 135V190Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M164 190V124Q164 120 168 120H198.56L206.24 131H256Q260 131 260 135V190Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 288V222Q42 218 46 218H76.56L84.24000000000001 229H134Q138 229 138 233V288Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M164 288V222Q164 218 168 218H198.56L206.24 229H256Q260 229 260 233V288Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="218.0,160.0 218.0,205.0 228.5,194.5 237.5,212.5 246.5,208.0 237.5,191.5 252.5,191.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="346" y="62" width="280" height="260" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <path d="M347.5 92V70a6.5 6.5 0 0 1 6.5 -6.5H618a6.5 6.5 0 0 1 6.5 6.5V92Z" fill="#2b2b2b"/>
+  <text x="360" y="126" font-size="24" text-anchor="start" fill="#cccccc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">C:\&gt;dir</text>
+  <rect x="466" y="108" width="12" height="26" rx="0" fill="#cccccc" stroke="#cccccc" stroke-width="0"/>
+  <text x="154" y="366" font-size="22" text-anchor="middle" fill="#1e293b">Point at a folder</text>
+  <text x="154" y="396" font-size="22" text-anchor="middle" fill="#1e293b">and click it</text>
+  <text x="486" y="366" font-size="22" text-anchor="middle" fill="#1e293b">Type the command</text>
+  <text x="486" y="396" font-size="22" text-anchor="middle" fill="#1e293b">dir and press Enter</text>
+  <text x="320" y="448" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Same job, two ways</text>
+</svg>

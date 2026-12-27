@@ -1,0 +1,1008 @@
+{
+ "lessons": [
+  {
+   "id": "wildcards",
+   "title": "Wildcards: * and ?",
+   "summary": "Use two special signs to name many files at once, and test them safely with dir.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One name for many files",
+     "html": "<p>Imagine 200 songs. You do not want to type 200 names. A <strong>wildcard</strong> is a sign that stands for other letters.</p><!--term--><p>The star <code>*</code> stands for <strong>any number</strong> of letters and numbers, even none. So <code>*.mp3</code> means: every name that ends in <code>.mp3</code>.</p>",
+     "terms": [
+      {
+       "word": "Wildcard",
+       "say": "A sign in a name that stands for other letters.",
+       "eg": "*.mp3"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/wildcard-star.svg",
+      "alt": "The pattern *.wav points to news.wav and weather.wav, which match, and not to readme.txt, which does not match.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "*.mp3",
+       "say": "Every name that ends in .mp3"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try the star with dir",
+     "html": "<p><code>dir</code> only looks. It changes nothing, so it is the safe place to test a pattern.</p>",
+     "code": [
+      "dir /b Logs\\*.log",
+      "dir /b Music\\p*",
+      "dir /b Shows\\Breakfast\\*day.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<ul><li><code>*.log</code>: every name ending in <code>.log</code>.</li><li><code>p*</code>: every name starting with p.</li><li><code>*day.txt</code>: every name ending in <code>day.txt</code>.</li></ul><p>Add <code>/s</code> to look in all the folders below as well.</p>",
+     "cheat": [
+      {
+       "code": "p*",
+       "say": "Every name that starts with p"
+      },
+      {
+       "code": "dir /s /b *.log",
+       "say": "Finds all .log files here and below"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pattern means every file that starts with the letters news?",
+     "options": [
+      "news*",
+      "*news",
+      "news?",
+      "*.news"
+     ],
+     "answer": 0,
+     "explain": "The star comes after news, so anything can follow those four letters.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The question mark",
+     "html": "<p>The sign <code>?</code> stands for <strong>one</strong> letter or number in that place.</p>",
+     "code": [
+      "dir /b Jingles\\beep?.wav",
+      "dir /b Jingles\\beep*.wav"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Jingles\\beep1.wav": {
+        "size": 90000
+       },
+       "C:\\Users\\Sam\\Comet\\Jingles\\beep2.wav": {
+        "size": 90000
+       },
+       "C:\\Users\\Sam\\Comet\\Jingles\\beep10.wav": {
+        "size": 90000
+       }
+      }
+     },
+     "after": "<p><code>beep?.wav</code> finds beep1 and beep2, but not beep10, which has two numbers. The star finds all three.</p><p>One more fact: just before the dot, <code>?</code> can also stand for nothing, so <code>beep?.wav</code> would find <code>beep.wav</code> too.</p>",
+     "cheat": [
+      {
+       "code": "beep?.wav",
+       "say": "beep, then one letter or number, then .wav"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "monday.log",
+      "monday.log and tuesday.log",
+      "All three log files",
+      "File Not Found"
+     ],
+     "answer": 0,
+     "explain": "The pattern needs a name that starts with m, then anything, then .log. Only monday.log fits.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "dir /b Logs\\m*.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the patterns: every .txt file, and every name that starts with w.",
+     "code": [
+      "dir [[*]].txt",
+      "dir w[[*]]"
+     ],
+     "extra": [
+      "?",
+      "/"
+     ],
+     "explain": "The star stands for any number of letters, so it fits names of every length."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find all the logs",
+     "html": "<p>You are in <code>Comet</code>. Find every file that ends in <code>.log</code>, in Comet and in all the folders below it, with names only.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Searches for *.log in all folders",
+       "fail": "Use dir with /s and /b, then the pattern *.log",
+       "pattern": "^dir(?=.*\\s\\\"?\\*\\.log\\\"?(\\s|/|$))(?=.*/s)(?=.*/b)"
+      }
+     ],
+     "solution": [
+      "dir /s /b *.log"
+     ],
+     "hint": "You need two switches: one for the folders below, one for names only."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can describe a whole group of files with a few signs.</p>",
+     "remember": [
+      "<code>*</code> stands for any number of letters and numbers.",
+      "<code>?</code> stands for one letter or number.",
+      "Test a pattern with <code>dir</code> before you use it to change anything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copy-and-move-many",
+   "title": "Copy and Move Many Files",
+   "summary": "Copy and move whole groups of files with one command, and avoid the joining trap.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One command, many files",
+     "html": "<p><code>copy</code> and <code>move</code> understand wildcards. The names of the files are listed as the PC works.</p>",
+     "code": [
+      "mkdir D:\\Logs",
+      "copy Logs\\*.log D:\\Logs",
+      "dir /b D:\\Logs"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "copy *.log D:\\Logs",
+       "say": "Copies every .log file into the folder D:\\Logs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The trap: a folder that is not there",
+     "html": "<p>The destination folder must <strong>already exist</strong>. If it does not, <code>copy</code> thinks that you gave a <strong>file</strong> name. Then it joins all the text into <strong>one</strong> file:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: copy Logs\\*.log Backup; dir /b\"><code>C:\\Users\\Sam\\Comet&gt;<b>copy Logs\\*.log Backup</b>\nLogs\\monday.log\nLogs\\tuesday.log\nLogs\\wednesday.log\n        1 file(s) copied.\n\nC:\\Users\\Sam\\Comet&gt;<b>dir /b</b>\nBackup\nJingles\nLogs\nMusic\nOld Stuff\nreadme.txt\nShows</code></pre><p><code>Backup</code> is now one file, not a folder with three logs. Songs joined like this would be useless. So make the folder first with <code>mkdir</code>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You type copy *.mp3 Party, and there is no folder called Party. What do you get?",
+     "options": [
+      "One file called Party with the songs joined",
+      "A new folder called Party with every song",
+      "An empty folder called Party and no songs",
+      "A list of questions about every single song"
+     ],
+     "answer": 0,
+     "explain": "copy does not make folders. Make the folder with mkdir before you copy many files into it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Move a group",
+     "html": "<p>First look, then move. Use the <strong>same pattern</strong> in both commands.</p>",
+     "code": [
+      "dir /b Inbox\\*.txt",
+      "move Inbox\\*.txt Shows",
+      "dir /b Inbox"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Inbox\\ideas.txt": "Ideas\n",
+       "C:\\Users\\Sam\\Comet\\Inbox\\rota.txt": "Rota\n",
+       "C:\\Users\\Sam\\Comet\\Inbox\\cover.jpg": {
+        "size": 90000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\intro.wav": {
+        "size": 90000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\outro.wav": {
+        "size": 90000
+       }
+      }
+     },
+     "after": "<p>Only the <code>.txt</code> files moved. The other files stayed in Inbox.</p>",
+     "cheat": [
+      {
+       "code": "move *.txt Shows",
+       "say": "Moves every .txt file into the folder Shows"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Make a folder, then copy all the .wav files into it.",
+     "code": [
+      "[[mkdir]] D:\\Sounds",
+      "copy Jingles\\[[*.wav]] D:\\Sounds"
+     ],
+     "extra": [
+      "ren",
+      "?.wav"
+     ],
+     "explain": "The folder is made first. *.wav stands for every name that ends in .wav."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: move the new jingles",
+     "html": "<p>Two new jingles wait in <code>Inbox</code>.</p><ol><li>Look in Inbox for files ending in <code>.wav</code>.</li><li>Move them all to <code>Jingles</code> with one command.</li><li>Leave the other files in Inbox.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Inbox\\ideas.txt": "Ideas\n",
+       "C:\\Users\\Sam\\Comet\\Inbox\\rota.txt": "Rota\n",
+       "C:\\Users\\Sam\\Comet\\Inbox\\cover.jpg": {
+        "size": 90000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\intro.wav": {
+        "size": 90000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\outro.wav": {
+        "size": 90000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "intro.wav is in Jingles",
+       "fail": "Move Inbox\\*.wav into the folder Jingles.",
+       "path": "Jingles\\intro.wav"
+      },
+      {
+       "type": "exists",
+       "label": "outro.wav is in Jingles",
+       "fail": "Use the star, so that both files move.",
+       "path": "Jingles\\outro.wav"
+      },
+      {
+       "type": "gone",
+       "label": "No jingle is left in Inbox",
+       "fail": "Use move, not copy.",
+       "path": "Inbox\\intro.wav"
+      },
+      {
+       "type": "exists",
+       "label": "The other files stayed in Inbox",
+       "fail": "Too much moved. Press Start again and move only the .wav files.",
+       "path": "Inbox\\cover.jpg",
+       "given": true
+      }
+     ],
+     "solution": [
+      "dir /b Inbox\\*.wav",
+      "move Inbox\\*.wav Jingles"
+     ],
+     "hint": "The pattern for the files is Inbox\\*.wav."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: copy the Breakfast scripts",
+     "html": "<ol><li>Make a folder <code>D:\\Breakfast</code>.</li><li>Copy every <code>.txt</code> file from <code>Shows\\Breakfast</code> into it.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "D:\\Breakfast is a folder",
+       "fail": "Make it first: mkdir D:\\Breakfast. If a file with that name is there now, press Start again.",
+       "path": "D:\\Breakfast",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "monday.txt was copied",
+       "fail": "Copy Shows\\Breakfast\\*.txt into D:\\Breakfast.",
+       "path": "D:\\Breakfast\\monday.txt"
+      },
+      {
+       "type": "exists",
+       "label": "guests.txt was copied",
+       "fail": "Use *.txt, so that every text file is copied.",
+       "path": "D:\\Breakfast\\guests.txt"
+      }
+     ],
+     "solution": [
+      "mkdir D:\\Breakfast",
+      "copy Shows\\Breakfast\\*.txt D:\\Breakfast"
+     ],
+     "hint": "Two commands: first the folder, then the copy."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One line can now do the work of many.</p>",
+     "remember": [
+      "<code>copy</code> and <code>move</code> work with <code>*</code> and <code>?</code>.",
+      "Make the destination folder first, or copy may join the files into one.",
+      "Look with <code>dir</code> and the same pattern first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rename-and-delete-many",
+   "title": "Rename and Delete Many Files",
+   "summary": "Change the endings of many files at once, and delete a group with great care.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change many endings",
+     "html": "<p><code>ren</code> can use a star in both names. This gives every <code>.txt</code> file the ending <code>.bak</code>, which people use for a spare copy (backup).</p><p>The part that the star stands for stays the same.</p>",
+     "code": [
+      "ren Shows\\Breakfast\\*.txt *.bak",
+      "dir /b Shows\\Breakfast"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Only the names changed. The text inside each file is the same. Changing an ending does not turn a file into another kind of file.</p>",
+     "cheat": [
+      {
+       "code": "ren *.txt *.bak",
+       "say": "Changes the ending of every .txt file to .bak"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command changes every .jpeg ending to .jpg?",
+     "options": [
+      "ren *.jpeg *.jpg",
+      "ren *.jpg *.jpeg",
+      "ren .jpeg .jpg",
+      "ren *jpeg jpg"
+     ],
+     "answer": 0,
+     "explain": "The old pattern comes first, then the new one. The star keeps each name.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "del with a star: be very careful",
+     "html": "<p><strong>Danger:</strong> one short <code>del</code> line can remove hundreds of files. They do not go to the Recycle Bin. A pattern such as <code>*.txt</code> does <strong>not</strong> ask you first.</p><ol><li>Type <code>dir</code> with the pattern.</li><li>Read every name in the list.</li><li>Press the up arrow, change <code>dir</code> to <code>del</code>, and press Enter.</li></ol>",
+     "code": [
+      "dir /b \"Old Stuff\\*.txt\"",
+      "del \"Old Stuff\\*.txt\"",
+      "dir \"Old Stuff\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "del *.tmp",
+       "say": "Deletes every .tmp file here, without asking"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Spaces and questions",
+     "html": "<p>A space in the wrong place changes the meaning. <code>del *.tmp</code> is one pattern. <code>del * .tmp</code> is <strong>two</strong> names, and the first one is <code>*</code>: everything.</p><p>For <code>*</code> or <code>*.*</code>, the PC asks <code>Are you sure (Y/N)?</code>. If you see this and did not expect it, type <code>n</code>.</p><p>The switch <code>/p</code> asks about each file. It is slow, but safe:</p>",
+     "code": [
+      "del /p Logs\\*.log",
+      "n",
+      "n",
+      "n",
+      "dir /b Logs"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Here the answer was <code>n</code> three times, so all three logs are still there.</p>",
+     "cheat": [
+      {
+       "code": "del /p *.log",
+       "say": "Asks before it deletes each file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The PC shows: C:\\Users\\Sam\\Comet\\Music\\*, Are you sure (Y/N)? You wanted to delete only .tmp files. What do you type?",
+     "options": [
+      "n",
+      "y",
+      "/y",
+      "*.tmp"
+     ],
+     "answer": 0,
+     "explain": "The path ends in a single star, which means every file. Answer n and check your line.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fix the endings",
+     "html": "<p>Two sports scripts in <code>Shows\\Sports</code> end in <code>.text</code>.</p><ol><li>Change both endings to <code>.txt</code> with <strong>one</strong> command.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Shows\\Sports\\monday.text": "Sports Hour, Monday\n",
+       "C:\\Users\\Sam\\Comet\\Shows\\Sports\\tuesday.text": "Sports Hour, Tuesday\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Renames with a star",
+       "fail": "Use ren with *.text and *.txt",
+       "pattern": "^ren(ame)?\\s.*\\*\\.text\\\"?\\s+\\\"?\\*\\.txt"
+      },
+      {
+       "type": "exists",
+       "label": "monday.txt is there",
+       "fail": "The old pattern is Shows\\Sports\\*.text and the new one is *.txt",
+       "path": "Shows\\Sports\\monday.txt"
+      },
+      {
+       "type": "exists",
+       "label": "tuesday.txt is there",
+       "fail": "Use the star, so that both files change.",
+       "path": "Shows\\Sports\\tuesday.txt"
+      }
+     ],
+     "solution": [
+      "ren Shows\\Sports\\*.text *.txt"
+     ],
+     "hint": "Only the old pattern needs the folder path."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clear out the .tmp files",
+     "html": "<p>Some old <code>.tmp</code> (temporary) files are in <code>Music</code>.</p><ol><li>List them with <code>dir</code> and a pattern.</li><li>Delete them with the same pattern. Keep the songs.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Music\\edit1.tmp": "a\n",
+       "C:\\Users\\Sam\\Comet\\Music\\edit2.tmp": "b\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks with dir and the pattern first",
+       "fail": "Run dir Music\\*.tmp before you delete.",
+       "pattern": "^dir\\b.*\\*\\.tmp"
+      },
+      {
+       "type": "gone",
+       "label": "edit1.tmp is deleted",
+       "fail": "Use del with Music\\*.tmp",
+       "path": "Music\\edit1.tmp"
+      },
+      {
+       "type": "gone",
+       "label": "edit2.tmp is deleted",
+       "fail": "Use the star, so that both files go.",
+       "path": "Music\\edit2.tmp"
+      },
+      {
+       "type": "exists",
+       "label": "The songs are still there",
+       "fail": "A song is missing. Press Start again and delete only the .tmp files.",
+       "path": "Music\\neon-rain.mp3",
+       "given": true
+      }
+     ],
+     "solution": [
+      "dir /b Music\\*.tmp",
+      "del Music\\*.tmp"
+     ],
+     "hint": "Type the dir line, read it, then use the same pattern after del."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Wildcards are powerful. Your habit of looking first keeps you safe.</p>",
+     "remember": [
+      "<code>ren *.old *.new</code> changes many endings.",
+      "Run <code>dir</code> with the same pattern before every <code>del</code>.",
+      "A stray space can turn a small job into deleting everything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-and-hide",
+   "title": "Sort Lists and Hidden Files",
+   "summary": "Sort a list by size, date or name, and find, hide and lock files.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Put the list in order",
+     "html": "<p>The switch <code>/o</code> (order) sorts the list of <code>dir</code>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Switch</th><th scope=\"col\">Order</th></tr></thead><tbody><tr><td><code>/o:n</code></td><td>By name, A to Z</td></tr><tr><td><code>/o:s</code></td><td>By size, smallest first</td></tr><tr><td><code>/o:d</code></td><td>By date, oldest first</td></tr></tbody></table></div><p>A minus sign turns the order round: <code>/o:-s</code> puts the biggest first.</p>",
+     "code": [
+      "dir /o:s Music",
+      "dir /o:-d Logs"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "dir /o:n",
+       "say": "Sorts by name"
+      },
+      {
+       "code": "dir /o:s",
+       "say": "Sorts by size, smallest first"
+      },
+      {
+       "code": "dir /o:d",
+       "say": "Sorts by date, oldest first"
+      },
+      {
+       "code": "dir /o:-s",
+       "say": "A minus turns the order round"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command puts the biggest file at the top of the list?",
+     "options": [
+      "dir /o:-s",
+      "dir /o:s",
+      "dir /o:-n",
+      "dir /o:d"
+     ],
+     "answer": 0,
+     "explain": "s means size, smallest first. The minus sign turns it round.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Hidden files",
+     "html": "<p>A file can be marked as <strong>hidden</strong>. A plain <code>dir</code> does not show it. The command <code>attrib</code> changes such marks, which are called <strong>attributes</strong>.</p><!--term--><p><code>+h</code> hides a file and <code>-h</code> shows it again. <code>dir /a:h</code> lists only hidden files.</p><p>Hidden does not mean secret. Anyone can find these files.</p>",
+     "terms": [
+      {
+       "word": "Attribute",
+       "say": "A mark on a file, such as hidden or read-only.",
+       "eg": "H, R"
+      }
+     ],
+     "code": [
+      "attrib +h Shows\\Breakfast\\guests.txt",
+      "dir /b Shows\\Breakfast",
+      "dir /a:h /b Shows\\Breakfast",
+      "attrib -h Shows\\Breakfast\\guests.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "attrib +h file",
+       "say": "Hides a file"
+      },
+      {
+       "code": "attrib -h file",
+       "say": "Shows it again"
+      },
+      {
+       "code": "dir /a:h",
+       "say": "Lists hidden files"
+      },
+      {
+       "code": "dir /a",
+       "say": "Lists all files, hidden ones too"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read-only files",
+     "html": "<p>A <strong>read-only</strong> file can be opened and read, but not changed by mistake. <code>+r</code> sets the mark and <code>-r</code> takes it away. <code>attrib</code> with only a name shows the marks.</p>",
+     "code": [
+      "attrib +r readme.txt",
+      "attrib readme.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Now <code>del</code> refuses:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: attrib +r readme.txt; del readme.txt\"><code>C:\\Users\\Sam\\Comet&gt;<b>attrib +r readme.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>del readme.txt</b>\nC:\\Users\\Sam\\Comet\\readme.txt\nAccess is denied.</code></pre><p>This is a safety catch, not strong protection.</p>",
+     "cheat": [
+      {
+       "code": "attrib +r file",
+       "say": "Makes a file read-only"
+      },
+      {
+       "code": "attrib -r file",
+       "say": "Lets you change it again"
+      },
+      {
+       "code": "attrib file",
+       "say": "Shows the marks of a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "After attrib +h notes.txt, a plain dir does not list notes.txt. Is the file deleted?",
+     "options": [
+      "No, it is only hidden",
+      "Yes, it is gone for good",
+      "Yes, it is in the Recycle Bin",
+      "No, it moved to another drive"
+     ],
+     "answer": 0,
+     "explain": "The hidden mark only changes what dir shows. attrib -h brings it back into the list.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: protect two files",
+     "html": "<ol><li>Hide the guest list, <code>Shows\\Breakfast\\guests.txt</code>.</li><li>Make <code>readme.txt</code> read-only.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "attr",
+       "label": "guests.txt is hidden",
+       "fail": "Use attrib +h and the path of guests.txt.",
+       "path": "Shows\\Breakfast\\guests.txt",
+       "has": "H"
+      },
+      {
+       "type": "attr",
+       "label": "readme.txt is read-only",
+       "fail": "Use attrib +r readme.txt",
+       "path": "readme.txt",
+       "has": "R"
+      }
+     ],
+     "solution": [
+      "attrib +h Shows\\Breakfast\\guests.txt",
+      "attrib +r readme.txt"
+     ],
+     "hint": "One attrib command for each file: +h for hidden, +r for read-only."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now ask better questions about a folder, and see what a plain <code>dir</code> leaves out.</p>",
+     "remember": [
+      "<code>/o:n</code>, <code>/o:s</code>, <code>/o:d</code> sort by name, size and date. A minus turns it round.",
+      "<code>dir /a:h</code> shows hidden files.",
+      "<code>attrib</code> sets <code>+h</code> and <code>+r</code>, and removes them with a minus."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-backup",
+   "title": "Make a Backup",
+   "summary": "Copy whole folders with robocopy, check before you run it, and know the danger of /mir.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why back up?",
+     "html": "<p>A <strong>backup</strong> is a spare copy that you keep in case the first one is lost or broken.</p><!--term--><p>A good rule is called <strong>3-2-1</strong>:</p><ul><li>Keep <strong>3</strong> copies of important files: the one you use and two spares.</li><li>Keep them on <strong>2</strong> different things, such as the PC and a USB drive.</li><li>Keep <strong>1</strong> of them in another place, or online.</li></ul><p>A copy on the same disk does not help if the disk breaks.</p>",
+     "terms": [
+      {
+       "word": "Backup",
+       "say": "A spare copy of your files, kept somewhere else.",
+       "eg": "D:\\Comet-backup"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/backup-3-2-1.svg",
+      "alt": "Three copies of the station files: one on the PC, one on a USB drive, and one in another building or online. Labels: 3 copies, 2 kinds of storage, 1 in another place.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "robocopy copies whole folders",
+     "html": "<p><code>robocopy</code> (robust file copy) takes two <strong>folders</strong>: from, then to. The switch <code>/e</code> takes all the folders inside as well, even empty ones. It makes the destination folder if it is not there.</p><p>In our lessons, drive <code>D:</code> is the spare drive. On your own PC, check which letter your USB drive has. It may not be D:.</p>",
+     "code": [
+      "robocopy Comet D:\\Comet-backup /e"
+     ],
+     "after": "<p>Read the table at the end. <strong>Total</strong> is what it found, <strong>Copied</strong> is what it copied, <strong>Skipped</strong> was already there, and <strong>FAILED</strong> should be 0. <strong>Extras</strong> are in the destination only.</p><p>A real PC shows more lines, such as bytes and times. There is also an older command, <code>xcopy</code>, but use robocopy for backups.</p>",
+     "cheat": [
+      {
+       "code": "robocopy from to /e",
+       "say": "Copies a folder and everything inside it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You ran robocopy with /e to make a backup. You run the same line again, and nothing has changed. What happens?",
+     "options": [
+      "The files are skipped, not copied again",
+      "Every file is copied a second time",
+      "A second backup folder is made",
+      "The first backup is deleted"
+     ],
+     "answer": 0,
+     "explain": "robocopy compares the files and copies only new or changed ones. A second backup is quick.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Only the changes, and a preview",
+     "html": "<p>Run the same line again tomorrow, and only new and changed files are copied. A changed file replaces the old copy in the backup, without a question.</p><p>Add <code>/l</code> (list only) to see what <strong>would</strong> happen. Nothing is copied.</p>",
+     "code": [
+      "robocopy Comet D:\\Comet-backup /e",
+      "echo New jingle idea > Comet\\idea.txt",
+      "robocopy Comet D:\\Comet-backup /e /l"
+     ],
+     "after": "<p>In the last table, one file is listed to be copied and the others are skipped.</p>",
+     "cheat": [
+      {
+       "code": "robocopy from to /e /l",
+       "say": "Only lists what it would do"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Danger: /mir",
+     "html": "<p>The switch <code>/mir</code> (mirror) makes the destination look <strong>exactly</strong> like the source. That means it <strong>deletes</strong> files and folders in the destination that are not in the source. No question, no Recycle Bin.</p><p>If you type the wrong destination, or swap the two folders, you can lose many files. Always run it with <code>/l</code> first and look for <code>*EXTRA</code>:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: robocopy Comet D:\\Comet-backup /mir /l\"><code>C:\\Users\\Sam&gt;<b>robocopy Comet D:\\Comet-backup /mir /l</b>\n\n------------------------------------------------------------------------------\n   ROBOCOPY     ::     Robust File Copy for Windows\n------------------------------------------------------------------------------\n\n  Started : 14/09/2026 10:24\n   Source : C:\\Users\\Sam\\Comet\\\n     Dest : D:\\Comet-backup\\\n\n    Files : *.*\n\n  Options : /MIR /L\n\n------------------------------------------------------------------------------\n\n\t                  1\tC:\\Users\\Sam\\Comet\\\n\t  *EXTRA File \t  812000\tteam-photo.jpg\n\t    New File  \t     104\treadme.txt\n\t  New Dir         3\tC:\\Users\\Sam\\Comet\\Jingles\\\n\t    New File  \t  839997\tgood-morning.wav\n\t    New File  \t  624957\tnews.wav\n\t    New File  \t  604477\tweather.wav\n\t  New Dir         3\tC:\\Users\\Sam\\Comet\\Logs\\\n\t    New File  \t     261\tmonday.log\n\t    New File  \t     164\ttuesday.log\n\t    New File  \t     198\twednesday.log\n\t  New Dir         4\tC:\\Users\\Sam\\Comet\\Music\\\n\t    New File  \t 5335357\tneon-rain.mp3\n\t    New File  \t 3983677\tpaper-moon.mp3\n\t    New File  \t 4219197\trocket-ride.mp3\n\t    New File  \t 6179133\tslow-tide.mp3\n\t  New Dir         2\tC:\\Users\\Sam\\Comet\\Old Stuff\\\n\t    New File  \t      21\tposter draft.txt\n\t    New File  \t      34\tsong-list-2024.txt\n\t  New Dir         0\tC:\\Users\\Sam\\Comet\\Shows\\\n\t  New Dir         3\tC:\\Users\\Sam\\Comet\\Shows\\Breakfast\\\n\t    New File  \t      22\tguests.txt\n\t    New File  \t      64\tmonday.txt\n\t    New File  \t      65\ttuesday.txt\n\t  New Dir         1\tC:\\Users\\Sam\\Comet\\Shows\\Sports\\\n\t    New File  \t      58\tfriday.txt\n\n------------------------------------------------------------------------------\n\n               Total    Copied   Skipped  Mismatch    FAILED    Extras\n    Dirs :         8         7         1         0         0         0\n   Files :        17        17         0         0         0         1\n   Ended : 14/09/2026 10:24</code></pre><p>The line <code>*EXTRA File</code> shows that <code>team-photo.jpg</code> would be deleted. While you are learning, use <code>/e</code>. It never deletes.</p>",
+     "image": {
+      "src": "cmd-course/mirror-danger.svg",
+      "alt": "A mirror copy from the folder Comet to the backup folder. The file team-photo.jpg, which is only in the backup, is crossed out and marked deleted.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "/mir",
+       "say": "Mirror: also DELETES extra files in the destination"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does robocopy /mir do with a file that is only in the destination folder?",
+     "options": [
+      "It deletes the file",
+      "It keeps the file as it is",
+      "It copies it back to the source",
+      "It asks you what to do"
+     ],
+     "answer": 0,
+     "explain": "A mirror matches the source. Anything extra in the destination is removed.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: back up the shows",
+     "html": "<p>Back up the folder <code>Shows</code>, with its folders inside, to <code>D:\\Shows-backup</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "The Breakfast scripts are in the backup",
+       "fail": "Use robocopy Shows D:\\Shows-backup with /e",
+       "path": "D:\\Shows-backup\\Breakfast\\monday.txt"
+      },
+      {
+       "type": "exists",
+       "label": "The Sports script is in the backup",
+       "fail": "Add /e, so that the folders inside are copied too.",
+       "path": "D:\\Shows-backup\\Sports\\friday.txt"
+      }
+     ],
+     "solution": [
+      "robocopy Shows D:\\Shows-backup /e"
+     ],
+     "hint": "robocopy needs the folder to copy, then the backup folder, then a switch."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: preview, then copy",
+     "html": "<p>There is an old, small backup in <code>D:\\Comet-backup</code>. You are in <code>Comet</code>. The dot <code>.</code> means this folder.</p><ol><li>First list what a backup with <code>/e</code> would copy from <code>.</code> to <code>D:\\Comet-backup</code>.</li><li>Then run the backup for real.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "D:\\Comet-backup\\readme.txt": "An old copy.\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Previews with /l first",
+       "fail": "Run robocopy . D:\\Comet-backup /e /l before the real copy.",
+       "pattern": "^robocopy\\b.*\\s/l\\b"
+      },
+      {
+       "type": "exists",
+       "label": "The logs are in the backup",
+       "fail": "Run the same robocopy line again without /l.",
+       "path": "D:\\Comet-backup\\Logs\\monday.log"
+      }
+     ],
+     "solution": [
+      "robocopy . D:\\Comet-backup /e /l",
+      "robocopy . D:\\Comet-backup /e"
+     ],
+     "hint": "Both lines are the same, except that the first one ends with /l."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can protect the station's work with one line.</p>",
+     "remember": [
+      "<code>robocopy from to /e</code> backs up a whole folder, and next time copies only what changed.",
+      "<code>/l</code> shows what would happen, without doing it.",
+      "<code>/mir</code> deletes extra files. Preview it first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know, then run the Friday backup at Comet FM.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which pattern fits show1.txt and show2.txt, but not show10.txt?",
+     "options": [
+      "show?.txt",
+      "show*.txt",
+      "*show.txt",
+      "show.*"
+     ],
+     "answer": 0,
+     "explain": "The question mark stands for one letter or number. 10 has two.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you do before del *.bak?",
+     "options": [
+      "Run dir *.bak and read the list",
+      "Run cls to clear the screen",
+      "Run ver to check Windows",
+      "Run tree to see the folders"
+     ],
+     "answer": 0,
+     "explain": "dir with the same pattern shows exactly which files would be deleted.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which switch lets you see what robocopy would do, without doing it?",
+     "options": [
+      "/l",
+      "/e",
+      "/mir",
+      "/b"
+     ],
+     "answer": 0,
+     "explain": "/l means list only.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command lists hidden files only?",
+     "options": [
+      "dir /a:h",
+      "dir /o:n",
+      "attrib +h",
+      "dir /b"
+     ],
+     "answer": 0,
+     "explain": "/a chooses files by attribute, and h means hidden.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: the Friday backup",
+     "html": "<p>It is Friday. Clean up, then back up Comet to drive D:. You are in <code>Comet</code>.</p><ol><li>Look for <code>.tmp</code> files in <code>Music</code>, then delete them. Keep the songs.</li><li>List what a backup with <code>/e</code> from <code>.</code> to <code>D:\\Friday</code> would copy.</li><li>Run the backup for real.</li><li>Check it: list the backup with names only, with all folders inside.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Music\\mix1.tmp": "a\n",
+       "C:\\Users\\Sam\\Comet\\Music\\mix2.tmp": "b\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks for .tmp files with dir first",
+       "fail": "Run dir Music\\*.tmp before you delete.",
+       "pattern": "^dir\\b.*\\*\\.tmp"
+      },
+      {
+       "type": "gone",
+       "label": "The .tmp files are deleted",
+       "fail": "Use del Music\\*.tmp",
+       "path": "Music\\mix1.tmp"
+      },
+      {
+       "type": "exists",
+       "label": "The songs are still there",
+       "fail": "A song is missing. Press Start again and delete only the .tmp files.",
+       "path": "Music\\rocket-ride.mp3",
+       "given": true
+      },
+      {
+       "type": "typed",
+       "label": "Previews the backup with /l",
+       "fail": "Run robocopy . D:\\Friday /e /l before the real copy.",
+       "pattern": "^robocopy\\b.*\\s/l\\b"
+      },
+      {
+       "type": "exists",
+       "label": "The songs are in the backup",
+       "fail": "Run robocopy . D:\\Friday /e without /l.",
+       "path": "D:\\Friday\\Music\\rocket-ride.mp3"
+      },
+      {
+       "type": "exists",
+       "label": "The scripts are in the backup",
+       "fail": "Use /e, so that all the folders inside are copied.",
+       "path": "D:\\Friday\\Shows\\Breakfast\\monday.txt"
+      },
+      {
+       "type": "gone",
+       "label": "No .tmp file went into the backup",
+       "fail": "Delete the .tmp files before you run the backup. Press Start again and try again.",
+       "path": "D:\\Friday\\Music\\mix1.tmp",
+       "given": true
+      },
+      {
+       "type": "typed",
+       "label": "Lists the backup with all its folders",
+       "fail": "Use dir with /s and /b on D:\\Friday",
+       "pattern": "^dir(?=.*d:\\\\friday)(?=.*/s)(?=.*/b)"
+      }
+     ],
+     "solution": [
+      "dir /b Music\\*.tmp",
+      "del Music\\*.tmp",
+      "robocopy . D:\\Friday /e /l",
+      "robocopy . D:\\Friday /e",
+      "dir /s /b D:\\Friday"
+     ],
+     "hint": "Work in this order: dir, del, robocopy with /l, robocopy without it, then dir /s /b.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The station is safe",
+     "html": "<p>You tidied Comet FM and made a backup. These are real skills that IT helpers use.</p><p>Remember the 3-2-1 rule: one spare on D: is a good start, not the whole job.</p><p>Next, you will search inside files and join commands together. That is Section 6.</p>"
+    }
+   ]
+  }
+ ]
+}

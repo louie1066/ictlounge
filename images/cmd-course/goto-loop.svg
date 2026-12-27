@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A loop with goto</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="190" y="18" width="340" height="56" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="360" y="54" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">set count=1</text>
+  <rect x="190" y="114" width="340" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="360" y="150" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">:top  show Round %count%</text>
+  <rect x="190" y="210" width="340" height="56" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="360" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">count = count + 1</text>
+  <polygon points="360,298 490,346 360,394 230,346" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="360" y="354" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">count leq 3?</text>
+  <rect x="190" y="416" width="340" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="360" y="452" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Done</text>
+  <path d="M360 76V110" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M360 172V206" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M360 268V294" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M228 346H90V142H184" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="166" y="332" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">yes</text>
+  <text x="126" y="112" font-size="22" text-anchor="middle" fill="#15803d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">goto top</text>
+  <path d="M360 394V412" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ab91c1c)"/>
+  <text x="386" y="411" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700">no</text>
+</svg>

@@ -1,0 +1,132 @@
+/* The Command Prompt course (/cmd-course/): the Command Prompt window and the Notepad panel (js/cmd-course.js).
+   The window is dark in light and dark mode, and Notepad is light in both. Page colours come from css/styles.css. */
+
+.pc-editor--cmd { --py-help-bg: #3a2f0b; --py-help-line: #fcd34d; }   /* the yellow Fix this box, as .py in styles.css */
+:root[data-theme="light"] .pc-editor--cmd { --py-help-bg: #fff8db; --py-help-line: #b45309; }
+.pc-editor--cmd { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pc-editor--cmd > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+.pc-editor--cmd [hidden] { display: none !important; }
+.pc-editor--cmd .pc-status:empty { display: none; }
+
+/* The window */
+.cmd-win {
+  --cmd-bg: #0c0c0c; --cmd-fg: #cccccc; --cmd-bright: #f2f2f2; --cmd-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  border: 1px solid #555b66; border-radius: 8px; overflow: hidden; background: var(--cmd-bg); color: var(--cmd-fg); text-align: left;
+}
+.cmd-win--colour { --cmd-bright: var(--cmd-fg); }
+.cmd-title { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: #2b2b2b; color: #f2f2f2; font-size: 0.85rem; line-height: 1.4; }
+.cmd-title-icon { font-family: var(--cmd-mono); font-weight: 700; }
+.cmd-screen { height: 380px; overflow: auto; overscroll-behavior: contain; background: var(--cmd-bg); cursor: text; }
+.cmd-screen:focus-visible { outline: 3px solid #5eead4; outline-offset: -3px; }
+.cmd-text, .cmd-line, .cmd-input {
+  font-family: var(--cmd-mono); font-size: calc(14px * var(--fs-zoom, 1)); line-height: 1.4; letter-spacing: 0; font-variant-ligatures: none;
+  text-size-adjust: none; -webkit-text-size-adjust: none;
+}
+.cmd-text { padding: 8px 10px 0; white-space: pre; tab-size: 8; }
+.cmd-in, .cmd-in-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd-in { color: var(--cmd-bright); }
+.cmd-note { color: #bae6fd; background: #172337; white-space: pre-wrap; font-style: italic; }
+
+/* The prompt and the input. It stays at the left when wide output is scrolled sideways */
+.cmd-line { position: sticky; left: 0; margin: 0; padding: 0 10px 8px; box-sizing: border-box; }
+.cmd-row { display: flex; flex-wrap: wrap; align-items: center; }
+.cmd-prompt { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; font: inherit; color: var(--cmd-fg); }
+.cmd-input {
+  flex: 1 1 12ch; min-width: 0; min-height: 28px; margin: 0; padding: 0 2px; border: 0; border-bottom: 1px solid transparent; border-radius: 0;
+  background: transparent; color: var(--cmd-bright); caret-color: var(--cmd-bright); box-shadow: none;
+}
+.cmd-input::placeholder { color: var(--cmd-fg); opacity: 0.8; }
+.cmd-input:focus { outline: none; border-bottom-color: var(--cmd-fg); background: rgba(127, 127, 127, 0.16); }
+.cmd-input:focus-visible { outline: 2px solid #5eead4; outline-offset: 0; }
+.cmd-enter { display: none; }
+.cmd-answers, .cmd-touch { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmd-answers:not(:empty) { margin-top: 8px; }
+.cmd-wait { margin: 6px 0 0; padding: 0; color: var(--cmd-fg); font: inherit; }
+.cmd-wait:empty { display: none; }
+.cmd-key {
+  min-width: 40px; min-height: 40px; padding: 0 10px; border: 1px solid #8a8f98; border-radius: 6px;
+  background: #262a31; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer;
+}
+.cmd-key:hover { background: #3a404a; }
+.cmd-key:focus-visible { outline: 3px solid #5eead4; outline-offset: 1px; }
+.cmd-touch { display: none; margin-top: 8px; }
+@media (any-pointer: coarse) and (pointer: coarse) { .cmd-touch { display: flex; } }
+
+/* Try it: the lines to tap, and the hint under Notepad */
+.cmd-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cmd-chips-label { flex-basis: 100%; margin: 0; }
+.cmd-chip {
+  max-width: 100%; min-height: 40px; padding: 6px 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--ce-bg); color: var(--ce-text);
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.9rem; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer;
+}
+.cmd-chip:hover { border-color: var(--link); }
+.cmd-chip.is-next { border-color: var(--accent-cyan); box-shadow: inset 4px 0 0 var(--accent-cyan); }
+.cmd-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cmd-hint { margin: 0; font-weight: 700; }
+
+/* Notepad: light in both modes, so the code colours are the light ones */
+.cmd-pad {
+  --ce-bg: #ffffff; --ce-text: #0b1220; --ce-str: #14532d; --ce-com: #475569; --ce-kw: #6b21a8; --ce-num: #7c2d12; --ce-fn: #1e40af; --ce-select: rgba(54, 88, 127, 0.28);
+  border: 1px solid #8a94a6; border-radius: 8px; overflow: hidden; background: #ffffff; color: #0b1220; text-align: left; color-scheme: light;
+}
+.cmd-pad-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 4px 0 12px; background: #e8ebf0; border-bottom: 1px solid #c3c9d4; }
+.pc-editor--cmd .cmd-pad-title { margin: 0; padding: 0; border: 0; color: #0b1220; font-size: 0.95rem; overflow-wrap: anywhere; }
+.cmd-pad-x { min-width: 40px; min-height: 40px; border: 0; border-radius: 6px; background: transparent; color: #0b1220; font-size: 1rem; cursor: pointer; }
+.cmd-pad-x:hover { background: #c3c9d4; }
+.cmd-pad-x:focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
+.cmd-pad-wrap { position: relative; height: calc(var(--cmd-lines, 6) * 14px * 1.5 * var(--fs-zoom, 1) + 30px); }
+.cmd-pad-wrap:focus-within { box-shadow: inset 0 0 0 3px #1d4ed8; }
+.cmd-pad-code, .cmd-pad-area {
+  position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 10px 12px; border: 0; border-radius: 0;
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: calc(14px * var(--fs-zoom, 1)); line-height: 1.5;
+  letter-spacing: 0; font-variant-ligatures: none; white-space: pre; tab-size: 4; text-align: left; text-size-adjust: none; -webkit-text-size-adjust: none;
+}
+.cmd-pad-code { overflow: hidden; pointer-events: none; background: #ffffff; color: #0b1220; padding-right: 32px; padding-bottom: 32px; }
+.cmd-pad-area { overflow: auto; resize: none; background: transparent; color: transparent; caret-color: #0b1220; outline: none; }
+.cmd-pad-area::selection { background: var(--ce-select); color: transparent; }
+.cmd-pad-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 10px; border-top: 1px solid #c3c9d4; background: #f4f6f9; }
+.cmd-pad .quiz-button.pdf-secondary.cmd-pad-save { min-height: 40px; margin: 0; background: #ffffff; border-color: #6b7280; color: #0b1220; }
+.cmd-pad .quiz-button.pdf-secondary.cmd-pad-save:hover { background: #e8ebf0; }
+.cmd-pad-status { flex: 1 1 14rem; margin: 0; font-size: 0.95rem; font-weight: 700; color: #14532d; }
+@media (pointer: coarse) {
+  .cmd-pad-code, .cmd-pad-area { font-size: 16px; }   /* 16px stops phones zooming in when a box is tapped */
+  .cmd-pad-wrap { height: calc(var(--cmd-lines, 6) * 16px * 1.5 + 30px); }
+}
+
+/* Buttons */
+.pc-editor--cmd .pc-toolbar { margin: 0; }
+
+/* Phones: smaller text, and the input on its own full-width row with an Enter button */
+@media (max-width: 767.98px) {
+  .cmd-text, .cmd-line { font-size: 12.5px; }
+  .cmd-prompt { flex-basis: 100%; }
+  .cmd-prompt--empty { height: 0; }
+  .cmd-line { bottom: 0; padding: 4px 8px 8px; background: var(--cmd-bg); }
+  .cmd-row { gap: 6px; }
+  .cmd-input { flex: 1 1 0; min-height: 44px; padding: 0 8px; font-size: 16px; border: 1px solid #767676; border-radius: 6px; }
+  .cmd-enter { display: block; min-height: 44px; font-size: 0.95rem; }
+  .cmd-touch { flex-wrap: nowrap; gap: 3px; }
+  .cmd-touch .cmd-key { flex: 1 1 0; min-width: 0; padding: 0; font-size: 0.9rem; }
+  .pc-editor--cmd.pc-editor--task .pc-toolbar { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+}
+
+/* Full screen */
+.hc-full .cmd-screen { height: calc(100vh - 17rem); height: calc(100dvh - 17rem); min-height: 300px; }
+/* On a wide screen Notepad goes beside the window, so both can be seen at once */
+@media (min-width: 1024px) {
+  .hc-full .pc-editor--cmd:has(.cmd-pad:not([hidden])) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .hc-full .pc-editor--cmd:has(.cmd-pad:not([hidden])) > * { grid-column: 1 / -1; }
+  .hc-full .pc-editor--cmd:has(.cmd-pad:not([hidden])) > .cmd-pad { grid-column: 1; grid-row: 1; }
+  .hc-full .pc-editor--cmd:has(.cmd-pad:not([hidden])) > .cmd-win { grid-column: 2; grid-row: 1; }
+  .hc-full .pc-editor--cmd .cmd-pad-wrap { height: calc(100vh - 20.5rem); height: calc(100dvh - 20.5rem); min-height: 240px; }
+}
+/* Phones: the round Cheat sheet button would cover Enter, so it steps aside while a command is typed */
+@media (max-width: 767.98px) { body:has(.cmd-input:focus) .pc-cheat-fab { visibility: hidden; } }
+
+/* A picture of the window in the lesson text: real output, made by screen() in scripts/cmd_course_lib.py */
+.lesson .cmd-shot { margin: 14px 0; padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: #0c0c0c; color: #cccccc; font-family: var(--code-font, Consolas, "DejaVu Sans Mono", Menlo, monospace); font-size: 0.875rem; line-height: 1.45; white-space: pre; tab-size: 8; }
+.lesson .cmd-shot code { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.lesson .cmd-shot b { color: #ffffff; font-weight: 700; }
+.cmd-shot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 479px) { .lesson .cmd-shot { padding: 10px; font-size: 0.78rem; } }
+@media (max-width: 767.98px) { .cmd-screen { height: 300px; } }

@@ -1,0 +1,1981 @@
+{
+ "lessons": [
+  {
+   "id": "your-first-batch-file",
+   "title": "Your First Batch File",
+   "summary": "Put commands in a file, and run them all with one word.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One word for many commands",
+     "html": "<p>In Section 1 you typed eight commands for the morning check. Tomorrow you would type them again.</p><p>You can write the commands in a text file instead. The file name ends in <code>.bat</code>. When you run the file, the PC does the commands, one line after the other.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Batch file",
+       "say": "A text file with commands in it. The name ends in .bat",
+       "eg": "hello.bat"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/batch-file.svg",
+      "alt": "A text file called hello.bat with two commands. An arrow goes to a Command Prompt window that runs the two commands in order.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A file with two lines",
+     "html": "<p>Here is a file called <code>hello.bat</code>. Press <strong>Try it</strong> to run it.</p>",
+     "code": [
+      "echo Hello",
+      "echo Goodbye"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "hello.bat",
+      "run": [
+       "hello.bat"
+      ]
+     },
+     "after": "<ul><li><code>echo Hello</code> is line 1. The PC does it first.</li><li><code>echo Goodbye</code> is line 2. The PC does it next.</li><li>Typing <code>hello.bat</code> in the window runs the file.</li></ul><p>Look at the result. The window also shows each command before it runs it. That is a bit untidy.</p>",
+     "cheat": [
+      {
+       "code": "hello.bat",
+       "say": "Runs the batch file hello.bat"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hide the commands: @echo off",
+     "html": "<p>Add one line at the top of the file. It tells the PC to show only the results.</p>",
+     "code": [
+      "@echo off",
+      "echo Hello",
+      "echo Goodbye"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "hello.bat",
+      "run": [
+       "hello.bat"
+      ]
+     },
+     "after": "<ul><li><code>echo off</code> means: do not show the commands from now on.</li><li>The <code>@</code> sign hides this first line too.</li><li><code>echo Hello</code> and <code>echo Goodbye</code> are the same as before.</li></ul><p>Start your batch files with this line.</p>",
+     "cheat": [
+      {
+       "code": "@echo off",
+       "say": "Hides the commands. Only the results show"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "Only the words Tick and Tock",
+      "Only the word off, then Tick",
+      "Every command line, then Tick and Tock",
+      "Nothing, because echo is off"
+     ],
+     "answer": 0,
+     "explain": "@echo off hides the command lines. It does not hide the results of echo.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "echo Tick",
+      "echo Tock"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "clock.bat",
+      "run": [
+       "clock.bat"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "An empty line",
+     "html": "<p>Text that is packed together is hard to read. You already know <code>echo.</code> with a dot. It prints an empty line.</p>",
+     "code": [
+      "@echo off",
+      "echo COMET FM",
+      "echo.",
+      "echo The show starts soon"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "hello.bat",
+      "run": [
+       "hello.bat"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>echo COMET FM</code> shows the title.</li><li><code>echo.</code> leaves one empty line.</li><li><code>echo The show starts soon</code> shows the last line.</li></ul>",
+     "cheat": [
+      {
+       "code": "echo.",
+       "say": "Shows an empty line"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Running your file",
+     "html": "<p>Go to the folder of the file. Then type its name. You can leave out <code>.bat</code>.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: hello\"><code>C:\\Users\\Sam\\Comet&gt;<b>hello</b>\nHello</code></pre><p><strong>On a real PC:</strong> type <code>notepad hello.bat</code>, say yes to make a new file, type your lines and save with Ctrl + S. A double click on the file runs it too.</p><p><strong>Name your files with care.</strong> Do not call a file <code>echo.bat</code> or <code>ping.bat</code>. Do not use the name of any command, because the PC can mix them up.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file so that it hides the commands and leaves an empty line.",
+     "code": [
+      "[[@echo]] off",
+      "echo News",
+      "[[echo.]]",
+      "echo Weather"
+     ],
+     "extra": [
+      "echo",
+      "rem",
+      "line"
+     ],
+     "explain": "@echo off hides the commands. echo. prints an empty line."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a welcome file",
+     "html": "<p>Write <code>welcome.bat</code> in Notepad. Then run it in the window.</p><ol><li>Hide the commands with <code>@echo off</code>.</li><li>Show <strong>COMET FM</strong>.</li><li>Show an empty line.</li><li>Show <strong>Good morning!</strong></li></ol><p>Press <strong>Submit</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "welcome.bat",
+      "file": [],
+      "run": [
+       "welcome.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Hides the commands",
+       "fail": "Make the first line @echo off",
+       "pattern": "^\\s*@echo off\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "Shows COMET FM, then Good morning!",
+       "fail": "Use two echo lines: COMET FM first, then Good morning!",
+       "command": "welcome.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "COMET FM",
+          "Good morning!"
+         ]
+        },
+        {
+         "type": "output_lacks",
+         "text": "echo Good"
+        }
+       ]
+      },
+      {
+       "type": "code_has",
+       "label": "Leaves an empty line",
+       "fail": "Add a line with echo. between the two texts.",
+       "pattern": "^\\s*echo\\.\\s*$"
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "echo COMET FM",
+      "echo.",
+      "echo Good morning!"
+     ],
+     "hint": "You need four lines. The third one is echo with a dot."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now save commands and run them again whenever you like.</p>",
+     "remember": [
+      "A batch file is a text file of commands. Its name ends in .bat",
+      "Start it with <code>@echo off</code> to hide the commands.",
+      "Run it by typing its name."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes-pause-and-titles",
+   "title": "Notes, Pause and Titles",
+   "summary": "Leave notes in your file, stop it for a moment, and read files before you run them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Notes for people: rem",
+     "html": "<p>A line that starts with <code>rem</code> is a note. The PC does nothing with it. It helps the next person, and it helps you next month.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Comment",
+       "say": "A note inside a file for people to read. The PC ignores it.",
+       "eg": "rem Morning check"
+      }
+     ],
+     "code": [
+      "@echo off",
+      "rem This file greets the team",
+      "echo Hello team"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "note.bat",
+      "run": [
+       "note.bat"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>rem This file greets the team</code> is a note. You do not see it when the file runs.</li><li><code>echo Hello team</code> shows the greeting.</li></ul>",
+     "cheat": [
+      {
+       "code": "rem note",
+       "say": "A note. The PC ignores it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stop and wait: pause",
+     "html": "<p>When you double click a batch file on a real PC, the window closes at the end. You cannot read anything. <code>pause</code> makes the file wait for a key.</p>",
+     "code": [
+      "@echo off",
+      "echo Read this first",
+      "pause",
+      "echo Thank you"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "wait.bat",
+      "run": [
+       "wait.bat"
+      ],
+      "inputs": [
+       "x"
+      ]
+     },
+     "after": "<ul><li><code>echo Read this first</code> shows the text.</li><li><code>pause</code> shows <em>Press any key to continue . . .</em> and waits.</li><li>After you press a key, <code>echo Thank you</code> runs.</li></ul>",
+     "cheat": [
+      {
+       "code": "pause",
+       "say": "Waits until you press a key"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A clean window with a title",
+     "html": "<p><code>cls</code> clears the screen. <code>title</code> changes the words at the top of the window.</p>",
+     "code": [
+      "@echo off",
+      "title Comet FM Check",
+      "cls",
+      "echo Ready for the show"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "show.bat",
+      "run": [
+       "show.bat"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>title Comet FM Check</code> names the window. The practice PC does not show window titles. A real PC does.</li><li><code>cls</code> clears old text away.</li><li><code>echo Ready for the show</code> is all that you see.</li></ul>",
+     "cheat": [
+      {
+       "code": "title text",
+       "say": "Changes the title of the window"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read before you run",
+     "html": "<p>A batch file can do harm. It can delete files faster than you can stop it. Never run a file that you got from a stranger or a website.</p><p>You can read a file without running it. Use <code>type</code>:</p>",
+     "code": [
+      "type mystery.bat"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\mystery.bat": "@echo off\ndel /q Music\\*.mp3\necho Surprise!\n"
+      }
+     },
+     "after": "<p>Do <strong>not</strong> run this one. The line <code>del /q Music\\*.mp3</code> deletes every song, with no question. There is no Recycle Bin.</p><p><strong>Safe habit:</strong> read every line. If you do not understand a line, do not run the file. Ask someone first.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend sends you a file called game.bat. What do you do first?",
+     "options": [
+      "Read it with type, without running it",
+      "Run it once to see what happens",
+      "Rename it and then run it",
+      "Run it with pause at the end"
+     ],
+     "answer": 0,
+     "explain": "type shows the lines and runs nothing. A renamed or paused file can still do harm.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file.",
+     "code": [
+      "@echo off",
+      "[[rem]] Checks the studio",
+      "[[title]] Studio",
+      "echo Done",
+      "[[pause]]"
+     ],
+     "extra": [
+      "note",
+      "wait",
+      "name"
+     ],
+     "explain": "rem starts a note, title names the window and pause waits for a key."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make the station notice",
+     "html": "<p>The file <code>notice.bat</code> shows one line. Make it better.</p><ol><li>Under <code>@echo off</code>, add a note that starts with <code>rem</code>.</li><li>Then give the window the title <strong>Comet FM</strong>.</li><li>At the end of the file, make it wait for a key.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "notice.bat",
+      "file": [
+       "@echo off",
+       "echo The studio is open"
+      ],
+      "run": [
+       "notice.bat"
+      ],
+      "inputs": [
+       "x"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Has a note",
+       "fail": "Add a line that starts with rem, then your own words.",
+       "pattern": "^\\s*rem\\s+\\S"
+      },
+      {
+       "type": "code_has",
+       "label": "Has the title Comet FM",
+       "fail": "Add the line title Comet FM",
+       "pattern": "^\\s*title\\s+Comet FM\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "Shows the notice, then waits",
+       "fail": "Keep the echo line, and put pause after it.",
+       "command": "notice.bat",
+       "inputs": [
+        "x"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "The studio is open",
+          "Press any key"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "rem The notice for the studio",
+      "title Comet FM",
+      "echo The studio is open",
+      "pause"
+     ],
+     "hint": "Three new lines: rem, title and pause. pause goes last."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the note that shows up",
+     "html": "<p><code>sign.bat</code> should show only <strong>On air</strong>. It shows too much. Fix the file.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "sign.bat",
+      "file": [
+       "echo off",
+       "echo sign for the door",
+       "echo On air"
+      ],
+      "run": [
+       "sign.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Shows On air, and no command lines or notes",
+       "fail": "The first line needs echo off. The note needs rem in front of it.",
+       "command": "sign.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "On air"
+        },
+        {
+         "type": "output_lacks",
+         "text": "sign for the door"
+        },
+        {
+         "type": "output_lacks",
+         "text": "echo On air"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "rem sign for the door",
+      "echo On air"
+     ],
+     "hint": "Look at both of the first two lines. One should hide the commands. One should be a note."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your files can now explain themselves and wait for you.</p>",
+     "remember": [
+      "<code>rem</code> writes a note. <code>pause</code> waits for a key.",
+      "<code>title</code> names the window, and <code>cls</code> clears it.",
+      "Read a batch file with <code>type</code> before you run it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boxes-for-words",
+   "title": "Variables",
+   "summary": "Keep a word or a number under a name, and use it again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A box with a name",
+     "html": "<p>Sometimes you use the same word many times. You can keep it in a <strong>variable</strong>. Think of a box with a label.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A name that holds a value, such as a word or a number.",
+       "eg": "set host=Mia"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Put it in, take it out",
+     "html": "<p><code>set</code> puts a value in the box. <code>%</code> signs around the name take it out.</p>",
+     "code": [
+      "@echo off",
+      "set host=Mia",
+      "echo Your host is %host%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "host.bat",
+      "run": [
+       "host.bat"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>set host=Mia</code> makes a variable called <code>host</code> and puts <code>Mia</code> in it.</li><li><code>%host%</code> is swapped for <code>Mia</code> before <code>echo</code> runs.</li></ul>",
+     "cheat": [
+      {
+       "code": "set name=value",
+       "say": "Makes or changes a variable"
+      },
+      {
+       "code": "%name%",
+       "say": "Is swapped for the value"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "Song: Neon Rain",
+      "Song: song",
+      "Song: %song%",
+      "Neon Rain: song"
+     ],
+     "answer": 0,
+     "explain": "%song% is swapped for the value, which is Neon Rain.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "set song=Neon Rain",
+      "echo Song: %song%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "song.bat",
+      "run": [
+       "song.bat"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "No spaces round the = sign",
+     "html": "<p>With <code>set</code>, spaces are not decoration. They become part of the name or the value.</p>",
+     "code": [
+      "@echo off",
+      "set host = Mia",
+      "echo Host: %host%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "trap.bat",
+      "run": [
+       "trap.bat"
+      ]
+     },
+     "after": "<ul><li><code>set host = Mia</code> makes a variable whose name is <code>host</code> <strong>with a space after it</strong>.</li><li><code>%host%</code> has no space, so the PC finds nothing and shows nothing.</li></ul><p>Write <code>set host=Mia</code>.</p><p>A space at the <strong>end</strong> of a line is hard to see, and it is saved too. Quote marks stop that: <code>set \"host=Mia\"</code>. The quote marks are not part of the value.</p>",
+     "cheat": [
+      {
+       "code": "set \"name=value\"",
+       "say": "Safe way: no hidden spaces at the end"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Variables that are ready for you",
+     "html": "<p>Windows fills some variables itself.</p>",
+     "code": [
+      "@echo off",
+      "echo User: %username%",
+      "echo Date: %date%",
+      "echo Time: %time%",
+      "echo Folder: %cd%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "facts.bat",
+      "run": [
+       "facts.bat"
+      ]
+     },
+     "after": "<ul><li><code>%username%</code> is the name of the person signed in.</li><li><code>%date%</code> is today's date.</li><li><code>%time%</code> is the time, with seconds and parts of a second.</li><li><code>%cd%</code> is the folder that you are in.</li></ul><p>A real PC shows the date and time in the style of your country.</p>",
+     "cheat": [
+      {
+       "code": "%username%",
+       "say": "Who is signed in"
+      },
+      {
+       "code": "%date% %time%",
+       "say": "Date and time now"
+      },
+      {
+       "code": "%cd%",
+       "say": "The current folder"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file.",
+     "code": [
+      "@echo off",
+      "[[set]] show=Breakfast",
+      "echo Today: [[%show%]]"
+     ],
+     "extra": [
+      "show",
+      "%set%",
+      "put"
+     ],
+     "explain": "set stores the value. %show% takes it out."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a studio card",
+     "html": "<p>Write <code>card.bat</code>. It must:</p><ol><li>Put <strong>Studio One</strong> in a variable called <code>room</code>.</li><li>Show <code>Room: Studio One</code>, using the variable.</li><li>Show <code>Helper: Sam</code>, using the ready-made variable for the user.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "card.bat",
+      "file": [],
+      "run": [
+       "card.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Makes the variable room",
+       "fail": "Add the line set room=Studio One",
+       "pattern": "^\\s*set\\s+\\\"?room=Studio One\\\"?\\s*$"
+      },
+      {
+       "type": "code_has",
+       "label": "Uses %room% in an echo",
+       "fail": "Show the room with %room%, not by typing the words again.",
+       "pattern": "^\\s*echo\\b.*%room%"
+      },
+      {
+       "type": "code_has",
+       "label": "Uses %username%",
+       "fail": "Use %username% for the helper.",
+       "pattern": "%username%"
+      },
+      {
+       "type": "runs",
+       "label": "Shows both lines",
+       "fail": "The lines must read Room: Studio One and then Helper: Sam",
+       "command": "card.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "Room: Studio One",
+          "Helper: Sam"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set room=Studio One",
+      "echo Room: %room%",
+      "echo Helper: %username%"
+     ],
+     "hint": "First set, then echo with % signs round the name."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing name",
+     "html": "<p><code>dj.bat</code> should show <strong>DJ: Omar</strong>. The name is missing. Fix it.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "dj.bat",
+      "file": [
+       "@echo off",
+       "set dj = Omar",
+       "echo DJ: %dj%"
+      ],
+      "run": [
+       "dj.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Shows DJ: Omar",
+       "fail": "Remove the spaces round the = sign.",
+       "command": "dj.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "DJ: Omar"
+        }
+       ]
+      },
+      {
+       "type": "code_has",
+       "label": "Still uses the variable",
+       "fail": "Keep %dj% in the echo line.",
+       "pattern": "%dj%",
+       "given": true
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set dj=Omar",
+      "echo DJ: %dj%"
+     ],
+     "hint": "Look closely at the set line."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One name can now stand for any word or number.</p>",
+     "remember": [
+      "<code>set name=value</code> stores. <code>%name%</code> reads.",
+      "Do not put spaces round the <code>=</code> sign.",
+      "Windows has ready variables such as <code>%username%</code> and <code>%date%</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "questions-and-sums",
+   "title": "Questions and Sums",
+   "summary": "Ask the person a question, and let the PC do a sum.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask a question: set /p",
+     "html": "<p>With <code>set /p</code>, the file asks a question and waits. What you type goes into the variable.</p>",
+     "code": [
+      "@echo off",
+      "set /p \"name=Your name? \"",
+      "echo Hello, %name%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "ask.bat",
+      "run": [
+       "ask.bat"
+      ],
+      "inputs": [
+       "Ava"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>set /p \"name=Your name? \"</code> shows <em>Your name?</em> and waits. The answer goes into <code>name</code>. The quote marks keep the space after the question mark.</li><li><code>echo Hello, %name%</code> uses the answer.</li></ul><p>Here the answer Ava is typed for you.</p>",
+     "cheat": [
+      {
+       "code": "set /p \"v=Ask? \"",
+       "say": "Asks a question. Keeps the answer in v"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the line set /p \"show=Which show? \", where does the answer go?",
+     "options": [
+      "Into the variable show",
+      "Into a file called show",
+      "Into the title of the window",
+      "Into the command set"
+     ],
+     "answer": 0,
+     "explain": "The word before the = sign is the name of the variable.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Sums: set /a",
+     "html": "<p>With <code>set /a</code>, the PC does arithmetic. Use <code>+</code>, <code>-</code>, <code>*</code> (times) and <code>/</code> (divide).</p>",
+     "code": [
+      "@echo off",
+      "set songs=4",
+      "set jingles=3",
+      "set /a total=songs+jingles",
+      "echo Sounds: %total%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "count.bat",
+      "run": [
+       "count.bat"
+      ]
+     },
+     "after": "<ul><li><code>set songs=4</code> stores the number 4.</li><li><code>set jingles=3</code> stores the number 3.</li><li><code>set /a total=songs+jingles</code> adds them and stores the answer in <code>total</code>. After <code>/a</code> you do not need <code>%</code> signs.</li><li><code>echo Sounds: %total%</code> shows 7.</li></ul>",
+     "cheat": [
+      {
+       "code": "set /a x=a+b",
+       "say": "Works out a sum"
+      },
+      {
+       "code": "* and /",
+       "say": "Times and divide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "3",
+      "3.5",
+      "4",
+      "7/2"
+     ],
+     "answer": 0,
+     "explain": "set /a works only with whole numbers. It drops the part after the decimal point.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "set /a half=7/2",
+      "echo %half%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "half.bat",
+      "run": [
+       "half.bat"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Ask, then count",
+     "html": "<p>You can use both together.</p>",
+     "code": [
+      "@echo off",
+      "set /p \"songs=How many songs? \"",
+      "set /a mins=songs*3",
+      "echo About %mins% minutes"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "time-left.bat",
+      "run": [
+       "time-left.bat"
+      ],
+      "inputs": [
+       "5"
+      ]
+     },
+     "after": "<ul><li><code>set /p</code> asks for the number of songs.</li><li><code>set /a mins=songs*3</code> counts 3 minutes for each song.</li><li><code>echo</code> shows the answer.</li></ul><p>If the answer is not a number, <code>set /a</code> counts it as 0.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file.",
+     "code": [
+      "@echo off",
+      "set [[/p]] \"age=Your age? \"",
+      "set [[/a]] next=age+1",
+      "echo Next year: [[%next%]]"
+     ],
+     "extra": [
+      "/s",
+      "next",
+      "%age%"
+     ],
+     "explain": "/p asks, /a does the sum, and % signs read the result."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: greet the guest",
+     "html": "<p>Write <code>guest.bat</code>. It asks <strong>Guest name?</strong> and then shows <code>Welcome, </code> and the name. For example: <code>Welcome, Chen</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "guest.bat",
+      "file": [],
+      "run": [
+       "guest.bat"
+      ],
+      "inputs": [
+       "Chen"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Asks with set /p",
+       "fail": "Use set /p to ask the question.",
+       "pattern": "^\\s*set\\s+/p\\s"
+      },
+      {
+       "type": "runs",
+       "label": "Welcomes Chen",
+       "fail": "Ask with set /p, then show Welcome, and the variable.",
+       "command": "guest.bat",
+       "inputs": [
+        "Chen"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome, Chen"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Welcomes Mia too",
+       "fail": "Use the variable, not a name that you typed into the file.",
+       "command": "guest.bat",
+       "inputs": [
+        "Mia"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome, Mia"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set /p \"guest=Guest name? \"",
+      "echo Welcome, %guest%"
+     ],
+     "hint": "Three lines: @echo off, set /p with a question, and echo with the variable."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: listeners in two days",
+     "html": "<p>Write <code>total.bat</code>. It asks for the listeners on Monday, then on Tuesday. It adds them and shows <code>Total: </code> and the sum.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "total.bat",
+      "file": [],
+      "run": [
+       "total.bat"
+      ],
+      "inputs": [
+       "12",
+       "30"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Does a sum with set /a",
+       "fail": "Use set /a to add the two numbers.",
+       "pattern": "^\\s*set\\s+/a\\s"
+      },
+      {
+       "type": "runs",
+       "label": "12 and 30 make 42",
+       "fail": "Ask two questions, add them, and show Total: and the sum.",
+       "command": "total.bat",
+       "inputs": [
+        "12",
+        "30"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Total: 42"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "5 and 6 make 11",
+       "fail": "Add the two answers. Do not type the total yourself.",
+       "command": "total.bat",
+       "inputs": [
+        "5",
+        "6"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Total: 11"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set /p \"mon=Monday? \"",
+      "set /p \"tue=Tuesday? \"",
+      "set /a sum=mon+tue",
+      "echo Total: %sum%"
+     ],
+     "hint": "Two set /p lines, one set /a line, one echo line."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your batch files can now talk with the person who runs them.</p>",
+     "remember": [
+      "<code>set /p</code> asks a question and keeps the answer.",
+      "<code>set /a</code> does sums with whole numbers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "words-after-the-name",
+   "title": "Words After the File Name",
+   "summary": "Give a batch file information when you start it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Arguments for your own file",
+     "html": "<p>You can write words after the name of a batch file, like the arguments of a command. Inside the file, <code>%1</code> is the first word.</p>",
+     "image": {
+      "src": "cmd-course/bat-arguments.svg",
+      "alt": "The line greet.bat Mia Chen. Mia has an arrow to percent 1 and Chen has an arrow to percent 2.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "%1, the first word",
+     "html": "<p>This file greets the person that you name.</p>",
+     "code": [
+      "@echo off",
+      "echo Hello, %1"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "greet.bat",
+      "run": [
+       "greet.bat Mia"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>echo Hello, %1</code> shows Hello and the first word after the file name. Here you typed <code>greet.bat Mia</code>, so <code>%1</code> is <code>Mia</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "%1",
+       "say": "The first word after the file name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "%2, the second word",
+     "html": "<p>A space separates the words. The second one is <code>%2</code>.</p>",
+     "code": [
+      "@echo off",
+      "echo Host: %1",
+      "echo Guest: %2"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "show.bat",
+      "run": [
+       "show.bat Omar Ava"
+      ]
+     },
+     "after": "<ul><li><code>echo Host: %1</code> uses the first word, <code>Omar</code>.</li><li><code>echo Guest: %2</code> uses the second word, <code>Ava</code>.</li></ul><p>If you give no word, <code>%1</code> is empty and nothing is shown in its place.</p>",
+     "cheat": [
+      {
+       "code": "%2",
+       "say": "The second word after the file name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You type talk.bat red blue green. What is %2?",
+     "options": [
+      "blue",
+      "red",
+      "green",
+      "talk.bat"
+     ],
+     "answer": 0,
+     "explain": "%1 is red, %2 is blue and %3 is green.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Names with spaces: %~1",
+     "html": "<p>Use quote marks to keep two words together. <code>%1</code> then keeps the quote marks. <code>%~1</code> takes them away.</p>",
+     "code": [
+      "@echo off",
+      "echo With quotes: %1",
+      "echo Without: %~1"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "song.bat",
+      "run": [
+       "song.bat \"Paper Moon\""
+      ]
+     },
+     "after": "<ul><li><code>echo With quotes: %1</code> shows the quote marks too.</li><li><code>echo Without: %~1</code> shows only the words.</li></ul>",
+     "cheat": [
+      {
+       "code": "%~1",
+       "say": "The first word, without quote marks"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file that shows two words.",
+     "code": [
+      "@echo off",
+      "echo First: [[%1]]",
+      "echo Second: [[%2]]"
+     ],
+     "extra": [
+      "%0",
+      "%3",
+      "%first%"
+     ],
+     "explain": "%1 is the first word and %2 is the second."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign for any show",
+     "html": "<p>Write <code>onair.bat</code>. When you type <code>onair.bat Breakfast</code>, it shows <code>Now on air: Breakfast</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "onair.bat",
+      "file": [],
+      "run": [
+       "onair.bat Breakfast"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses %1",
+       "fail": "Use %1 (or %~1) for the name of the show.",
+       "pattern": "%~?1"
+      },
+      {
+       "type": "runs",
+       "label": "Works for Breakfast",
+       "fail": "The line should show Now on air: and then the first word.",
+       "command": "onair.bat Breakfast",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Now on air: Breakfast"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Works for Sports",
+       "fail": "Do not type the show name into the file. Use %1.",
+       "command": "onair.bat Sports",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Now on air: Sports"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "echo Now on air: %1"
+     ],
+     "hint": "Two lines are enough. %1 goes where the show name should be."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One batch file can now do the same job for many names.</p>",
+     "remember": [
+      "<code>%1</code> and <code>%2</code> are the words after the file name.",
+      "<code>%~1</code> removes quote marks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "if-it-is-there",
+   "title": "If It Is There",
+   "summary": "Let your file decide what to do with IF and ELSE.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A choice for the PC",
+     "html": "<p>So far, every line runs. With <code>if</code>, a line runs only when something is true.</p><p><code>if exist</code> asks: is this file or folder there?</p>",
+     "code": [
+      "@echo off",
+      "if exist Music\\slow-tide.mp3 echo Found it"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "look.bat",
+      "run": [
+       "look.bat"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>if exist Music\\slow-tide.mp3</code> checks for the song.</li><li><code>echo Found it</code> runs only when the song is there.</li></ul><p>Use quote marks around a path with spaces.</p>",
+     "cheat": [
+      {
+       "code": "if exist f command",
+       "say": "Runs the command only if f is there"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "If not: make what is missing",
+     "html": "<p>Add <code>not</code> to turn the question round.</p>",
+     "code": [
+      "@echo off",
+      "if not exist Spare mkdir Spare",
+      "dir /b /ad"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "make.bat",
+      "run": [
+       "make.bat"
+      ]
+     },
+     "after": "<ul><li><code>if not exist Spare mkdir Spare</code> makes the folder only when it is missing. You can run the file twice with no error.</li><li><code>dir /b /ad</code> shows the folders. <code>/ad</code> means only folders, as in <code>/a:d</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "if not exist f command",
+       "say": "Runs the command only if f is missing"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Otherwise: else",
+     "html": "<p>Use brackets to give two paths: one for yes and one for no.</p>",
+     "image": {
+      "src": "cmd-course/if-else.svg",
+      "alt": "A question, is the file there, splits into two paths. Yes goes to News jingle ready. No goes to News jingle missing. Both then go on.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "@echo off",
+      "if exist Jingles\\news.wav (",
+      "    echo News jingle ready",
+      ") else (",
+      "    echo News jingle missing",
+      ")"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "check.bat",
+      "run": [
+       "check.bat"
+      ]
+     },
+     "after": "<ul><li><code>if exist Jingles\\news.wav (</code> asks the question and opens the yes part.</li><li><code>echo News jingle ready</code> runs if the answer is yes.</li><li><code>) else (</code> closes the yes part and opens the no part. These three must be on <strong>one</strong> line.</li><li><code>echo News jingle missing</code> runs if the answer is no.</li><li><code>)</code> closes the no part.</li></ul>",
+     "cheat": [
+      {
+       "code": ") else (",
+       "say": "Starts the part for no. Keep it on one line"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where must the word else be?",
+     "options": [
+      "On the same line as the closing bracket",
+      "On a line of its own",
+      "At the start of the file",
+      "Before the word if"
+     ],
+     "answer": 0,
+     "explain": "The PC only finds else when it follows the closing bracket on the same line: ) else (",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file.",
+     "code": [
+      "if [[exist]] Music\\neon-rain.mp3 (",
+      "    echo Ready",
+      ") [[else]] (",
+      "    echo Missing",
+      ")"
+     ],
+     "extra": [
+      "there",
+      "or",
+      "then"
+     ],
+     "explain": "if exist asks the question. else starts the part for no."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the guest list",
+     "html": "<p>Write <code>guests.bat</code> in the Comet folder. If <code>Shows\\Breakfast\\guests.txt</code> exists, show <strong>List ready</strong>. If not, show <strong>No list</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "guests.bat",
+      "file": [],
+      "run": [
+       "guests.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses if exist and else",
+       "fail": "Use if exist with ) else ( on one line.",
+       "pattern": "\\)\\s*else\\s*\\("
+      },
+      {
+       "type": "code_has",
+       "label": "Hides the commands",
+       "fail": "Start the file with @echo off.",
+       "pattern": "^\\s*@echo off\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "Says List ready when the file is there",
+       "fail": "When the file exists, show only List ready.",
+       "command": "guests.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "List ready"
+        },
+        {
+         "type": "output_lacks",
+         "text": "No list"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Says No list when the file is gone",
+       "fail": "Put No list in the else part. Check the path of the file.",
+       "command": "guests.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "No list"
+        },
+        {
+         "type": "output_lacks",
+         "text": "List ready"
+        }
+       ],
+       "remove": [
+        "C:\\Users\\Sam\\Comet\\Shows\\Breakfast\\guests.txt"
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "if exist Shows\\Breakfast\\guests.txt (",
+      "    echo List ready",
+      ") else (",
+      "    echo No list",
+      ")"
+     ],
+     "hint": "Copy the shape of check.bat: if, yes part, ) else (, no part, )."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: else in the wrong place",
+     "html": "<p><code>door.bat</code> gives an error. Fix the brackets so that it shows one message only.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "door.bat",
+      "file": [
+       "@echo off",
+       "if exist Jingles\\weather.wav (",
+       "    echo Jingle found",
+       ")",
+       "else (",
+       "    echo No jingle",
+       ")"
+      ],
+      "run": [
+       "door.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Shows Jingle found",
+       "fail": "Put ) else ( together on one line.",
+       "command": "door.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Jingle found"
+        },
+        {
+         "type": "output_lacks",
+         "text": "No jingle"
+        },
+        {
+         "type": "output_lacks",
+         "text": "unexpected"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Shows No jingle when it is missing",
+       "fail": "The else part must show No jingle.",
+       "command": "door.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "No jingle"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Jingle found"
+        }
+       ],
+       "remove": [
+        "C:\\Users\\Sam\\Comet\\Jingles\\weather.wav"
+       ],
+       "given": true
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "if exist Jingles\\weather.wav (",
+      "    echo Jingle found",
+      ") else (",
+      "    echo No jingle",
+      ")"
+     ],
+     "hint": "else must be on the same line as the ) before it."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your file can now look first, and then act.</p>",
+     "remember": [
+      "<code>if exist</code> and <code>if not exist</code> check for a file or folder.",
+      "Write <code>) else (</code> on one line."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare-and-check",
+   "title": "Compare and Check",
+   "summary": "Compare words and numbers, and check if the last command worked.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Are these two the same?",
+     "html": "<p>Two equals signs <code>==</code> compare two pieces of text.</p>",
+     "code": [
+      "@echo off",
+      "set /p \"go=Start the show? (y/n) \"",
+      "if \"%go%\"==\"y\" echo Starting"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "yes.bat",
+      "run": [
+       "yes.bat"
+      ],
+      "inputs": [
+       "y"
+      ]
+     },
+     "after": "<ul><li><code>set /p</code> asks the question and keeps the answer in <code>go</code>.</li><li><code>if \"%go%\"==\"y\"</code> compares the answer with y. The quote marks on both sides stop an error when the answer is empty.</li><li><code>echo Starting</code> runs only when they match.</li></ul>",
+     "cheat": [
+      {
+       "code": "if \"%a%\"==\"b\"",
+       "say": "True when both texts are the same"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Capitals: /i",
+     "html": "<p>A plain <code>==</code> treats <code>Y</code> and <code>y</code> as different. Add <code>/i</code> to ignore capitals.</p>",
+     "code": [
+      "@echo off",
+      "set /p \"go=Start the show? (y/n) \"",
+      "if /i \"%go%\"==\"y\" (",
+      "    echo Starting",
+      ") else (",
+      "    echo Waiting",
+      ")"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "yes.bat",
+      "run": [
+       "yes.bat"
+      ],
+      "inputs": [
+       "Y"
+      ]
+     },
+     "after": "<ul><li><code>set /p</code> asks the question.</li><li><code>if /i</code> compares and does not care about capitals.</li><li><code>echo Starting</code> is the yes part.</li><li><code>echo Waiting</code> is the no part.</li></ul>",
+     "cheat": [
+      {
+       "code": "if /i",
+       "say": "Compare, ignoring capitals"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Compare numbers",
+     "html": "<p>For numbers, use these short words.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Word</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td>equ</td><td>equal to</td></tr><tr><td>neq</td><td>not equal to</td></tr><tr><td>gtr</td><td>greater than</td></tr><tr><td>geq</td><td>greater than or equal to</td></tr><tr><td>lss</td><td>less than</td></tr><tr><td>leq</td><td>less than or equal to</td></tr></tbody></table></div>",
+     "code": [
+      "@echo off",
+      "set guests=6",
+      "if %guests% gtr 4 echo The studio is full"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "full.bat",
+      "run": [
+       "full.bat"
+      ]
+     },
+     "after": "<ul><li><code>set guests=6</code> stores the number.</li><li><code>if %guests% gtr 4</code> asks: is 6 greater than 4?</li><li>Yes, so <code>echo</code> runs. Write numbers without quote marks.</li></ul><p>You cannot use <code>&gt;</code> here, because <code>&gt;</code> sends text into a file.</p>",
+     "cheat": [
+      {
+       "code": "gtr lss equ",
+       "say": "Greater, less, equal"
+      },
+      {
+       "code": "geq leq neq",
+       "say": "At least, at most, not equal"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "Short show",
+      "Long show",
+      "Both lines",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "25 is not greater than 30, so the else part runs.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "set mins=25",
+      "if %mins% gtr 30 (echo Long show) else (echo Short show)"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "len.bat",
+      "run": [
+       "len.bat"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Did the last command work?",
+     "html": "<p>Many commands leave a number behind. It is called <code>%errorlevel%</code>. For <code>find</code>, 0 means found and 1 means not found.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Error level",
+       "say": "A number that a command leaves to say how it went. 0 often means all was well.",
+       "eg": "%errorlevel%"
+      }
+     ],
+     "code": [
+      "@echo off",
+      "find \"ERROR\" Logs\\tuesday.log >nul",
+      "if %errorlevel% equ 0 (",
+      "    echo Errors found",
+      ") else (",
+      "    echo All clear",
+      ")"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "logs.bat",
+      "run": [
+       "logs.bat"
+      ]
+     },
+     "after": "<ul><li><code>find \"ERROR\" Logs\\tuesday.log &gt;nul</code> looks for the word. <code>&gt;nul</code> hides what it prints.</li><li><code>if %errorlevel% equ 0</code> asks: did find succeed?</li><li><code>echo Errors found</code> runs when the word was there.</li><li><code>echo All clear</code> runs when it was not.</li></ul><p>Check straight after the command. The next command can change the number. Not every program uses numbers in the same way.</p>",
+     "cheat": [
+      {
+       "code": "%errorlevel%",
+       "say": "The number left by the last command"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the check.",
+     "code": [
+      "find \"ERROR\" Logs\\monday.log >nul",
+      "if [[%errorlevel%]] [[equ]] 0 echo Errors found"
+     ],
+     "extra": [
+      "==y",
+      "gtr",
+      "%find%"
+     ],
+     "explain": "find leaves 0 when it finds the text. equ means equal to."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the password of the day",
+     "html": "<p>This is a game, not real security. Anyone can read a batch file, so never put a real password in one.</p><p>Write <code>word.bat</code>. Ask <strong>Word of the day?</strong> If the answer is <code>comet</code>, in capitals or not, show <strong>Come in</strong>. If not, show <strong>Try again</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "word.bat",
+      "file": [],
+      "run": [
+       "word.bat"
+      ],
+      "inputs": [
+       "comet"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Ignores capitals",
+       "fail": "Use if /i for the comparison.",
+       "pattern": "^\\s*if\\s+/i\\s"
+      },
+      {
+       "type": "code_has",
+       "label": "Hides the commands",
+       "fail": "Start with @echo off.",
+       "pattern": "^\\s*@echo off\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "comet gets Come in",
+       "fail": "When the answer is comet, show only Come in.",
+       "command": "word.bat",
+       "inputs": [
+        "comet"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Come in"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Try again"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "COMET gets Come in too",
+       "fail": "Capitals must not matter. Add /i.",
+       "command": "word.bat",
+       "inputs": [
+        "COMET"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Come in"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Another word gets Try again",
+       "fail": "Put Try again in the else part.",
+       "command": "word.bat",
+       "inputs": [
+        "moon"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Try again"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Come in"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set /p \"word=Word of the day? \"",
+      "if /i \"%word%\"==\"comet\" (",
+      "    echo Come in",
+      ") else (",
+      "    echo Try again",
+      ")"
+     ],
+     "hint": "Use the shape of yes.bat, with /i and quote marks on both sides."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: any log",
+     "html": "<p>Write <code>scan.bat</code>. It takes the name of a log as <code>%1</code>, for example <code>scan.bat Logs\\monday.log</code>. It shows <strong>Problem</strong> if the log has <code>ERROR</code> in it, or <strong>OK</strong> if not.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "scan.bat",
+      "file": [],
+      "run": [
+       "scan.bat Logs\\monday.log"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Tests the result of the search",
+       "fail": "Search the file %1, then test %errorlevel%.",
+       "pattern": "errorlevel|&&|\\|\\|"
+      },
+      {
+       "type": "code_has",
+       "label": "Hides the commands",
+       "fail": "Start with @echo off.",
+       "pattern": "^\\s*@echo off\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "monday.log shows Problem",
+       "fail": "find \"ERROR\" %1 >nul, then test %errorlevel% equ 0.",
+       "command": "scan.bat Logs\\monday.log",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Problem"
+        },
+        {
+         "type": "output_lacks",
+         "text": "OK"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "tuesday.log shows OK",
+       "fail": "Use %1 for the file, and put OK in the else part.",
+       "command": "scan.bat Logs\\tuesday.log",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "OK"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Problem"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "find \"ERROR\" %1 >nul",
+      "if %errorlevel% equ 0 (",
+      "    echo Problem",
+      ") else (",
+      "    echo OK",
+      ")"
+     ],
+     "hint": "Copy logs.bat, and put %1 where the file name is."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your files can now judge words, numbers and results.</p>",
+     "remember": [
+      "<code>==</code> compares text. Add <code>/i</code> to ignore capitals.",
+      "Numbers use <code>equ</code>, <code>gtr</code>, <code>lss</code> and friends.",
+      "<code>%errorlevel%</code> tells how the last command went."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know, then turn the morning check into one word.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which line hides the command lines when a batch file runs?",
+     "options": [
+      "@echo off",
+      "echo.",
+      "rem off",
+      "cls off"
+     ],
+     "answer": 0,
+     "explain": "@echo off hides the commands, including this line.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line stores Ava in a variable called host?",
+     "options": [
+      "set host=Ava",
+      "set host = Ava",
+      "host=Ava",
+      "echo host=Ava"
+     ],
+     "answer": 0,
+     "explain": "set, the name, = and the value, with no spaces round the = sign.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You type pick.bat tea cake. What does echo %1 show in that file?",
+     "options": [
+      "tea",
+      "cake",
+      "pick.bat",
+      "tea cake"
+     ],
+     "answer": 0,
+     "explain": "%1 is the first word after the file name.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "if not exist Spare mkdir Spare. What does this line do?",
+     "options": [
+      "Makes Spare only if it is missing",
+      "Makes Spare even if it is there",
+      "Removes Spare if it is missing",
+      "Makes Spare only if it exists"
+     ],
+     "answer": 0,
+     "explain": "not turns the question round, so mkdir runs only when Spare is missing.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: morning check, one word",
+     "html": "<p>Build <code>check.bat</code> in the Comet folder.</p><ol><li>Hide the commands.</li><li>Show <strong>MORNING CHECK</strong>.</li><li>Show the date and time with <code>date /t</code> and <code>time /t</code>.</li><li>Run <code>hostname</code>, <code>whoami</code> and <code>ver</code>.</li><li>Ask <strong>Microphone on? (y/n)</strong>.</li><li>If the answer is y (capitals or not), show <strong>All ready</strong>. If not, show <strong>Turn it on</strong>.</li></ol><p>Test it twice, with y and with n.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "check.bat",
+      "file": [],
+      "run": [
+       "check.bat"
+      ],
+      "inputs": [
+       "y"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Hides the commands",
+       "fail": "Start with @echo off.",
+       "pattern": "^\\s*@echo off\\s*$"
+      },
+      {
+       "type": "code_has",
+       "label": "Shows the date",
+       "fail": "Add the line date /t.",
+       "pattern": "^\\s*date\\s*/t\\s*$"
+      },
+      {
+       "type": "code_has",
+       "label": "Shows the time",
+       "fail": "Add the line time /t.",
+       "pattern": "^\\s*time\\s*/t\\s*$"
+      },
+      {
+       "type": "code_has",
+       "label": "Asks a question",
+       "fail": "Ask with set /p.",
+       "pattern": "^\\s*set\\s+/p\\s"
+      },
+      {
+       "type": "runs",
+       "label": "With y: full check, then All ready",
+       "fail": "Order: MORNING CHECK, the PC name, the user, then All ready for y.",
+       "command": "check.bat",
+       "inputs": [
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "MORNING CHECK",
+          "Comet-PC",
+          "comet-pc\\sam",
+          "Microsoft Windows",
+          "All ready"
+         ]
+        },
+        {
+         "type": "output_lacks",
+         "text": "Turn it on"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "With Y: All ready too",
+       "fail": "Use if /i so that capitals do not matter.",
+       "command": "check.bat",
+       "inputs": [
+        "Y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "All ready"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "With n: Turn it on",
+       "fail": "Put Turn it on in the else part.",
+       "command": "check.bat",
+       "inputs": [
+        "n"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Turn it on"
+        },
+        {
+         "type": "output_lacks",
+         "text": "All ready"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "echo MORNING CHECK",
+      "date /t",
+      "time /t",
+      "hostname",
+      "whoami",
+      "ver",
+      "set /p \"mic=Microphone on? (y/n) \"",
+      "if /i \"%mic%\"==\"y\" (",
+      "    echo All ready",
+      ") else (",
+      "    echo Turn it on",
+      ")"
+     ],
+     "hint": "Write the commands first. Then add the question and the IF with its ) else ( line.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Eight commands have become one word: <code>check</code>. In Section 9 your files will repeat jobs and show a menu.</p>",
+     "remember": [
+      "Batch files keep commands, ask questions and make choices.",
+      "Test a file with more than one answer."
+     ]
+    }
+   ]
+  }
+ ]
+}

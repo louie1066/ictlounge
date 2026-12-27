@@ -3147,11 +3147,13 @@ select,
    .lesson-figure--phone: the original position; hidden on desktop. Each is hidden with its figure-group wrapper. */
 @media (max-width: 1023.98px) {
   .figure-group:has(> .lesson-figure--desktop:only-child) { display: none; }
-  .lesson-figure--desktop { display: none; }
+  .lesson-figure--desktop,
+  .figure-group > .lesson-figure.lesson-figure--cropped.lesson-figure--desktop { display: none; }
 }
 @media (min-width: 1024px) {
   .figure-group:has(> .lesson-figure--phone:only-child) { display: none; }
-  .lesson-figure--phone { display: none; }
+  .lesson-figure--phone,
+  .figure-group > .lesson-figure.lesson-figure--cropped.lesson-figure--phone { display: none; }
 }
 
 /* Desktop: boxes and lists beside a floated picture stop at the picture, with the 24px gap (the float's margin).

@@ -1,0 +1,671 @@
+{
+ "lessons": [
+  {
+   "id": "talk-to-your-computer",
+   "title": "Talk to Your Computer",
+   "summary": "Find out what the Command Prompt is, why people still use it, and type your first command.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Clicks or words?",
+     "html": "<p>You usually tell a computer what to do with clicks and taps. You open a window, press a button or drag a picture. This is called a <strong>graphical user interface</strong>, or GUI.</p><p>There is another way. You can <strong>type</strong> what you want. In Windows, you do this in the <strong>Command Prompt</strong>. You type a command, press Enter, and the computer answers with text.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Command",
+       "say": "A word that tells the computer to do one job.",
+       "eg": "dir"
+      },
+      {
+       "word": "Command Prompt",
+       "say": "A Windows program where you type commands. Its short name is cmd.",
+       "eg": "C:\\>"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/clicks-or-words.svg",
+      "alt": "Two ways to do the same job. On the left, a window with folders and a mouse pointer: click. On the right, a dark window with the command dir: type.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "cmd",
+       "say": "The short name of the Command Prompt"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why type when you can click?",
+     "html": "<p>Clicking is easy to learn. So why do people still type commands?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Reason</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>It is fast</td><td>Rename 200 photos with one line.</td></tr><tr><td>It shows more</td><td>See why your internet does not work.</td></tr><tr><td>It can repeat a job</td><td>Save your commands in a file. Run them all again tomorrow.</td></tr><tr><td>It works from far away</td><td>Look after a computer in another city that has no screen.</td></tr></tbody></table></div><p>IT helpers, game makers and website builders use commands every day.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You must change the names of 200 files. Why could the Command Prompt be the better tool?",
+     "options": [
+      "One command can change all the names",
+      "It has bigger buttons",
+      "It makes the files smaller",
+      "It needs no keyboard"
+     ],
+     "answer": 0,
+     "explain": "In a window you often change names one by one. A single command can do them all. You will do this in Section 5.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Your job at Comet FM",
+     "html": "<p>In this course you are <strong>Sam</strong>, the new computer helper at <strong>Comet FM</strong>, a school radio station. The station's PC is a mess. Files are in the wrong places, there is no backup, and something keeps going wrong during the show.</p><p>You will fix it all with commands.</p><p><strong>It is safe to try things.</strong> The black windows in these lessons are a <strong>practice PC</strong>. It lives only on this page. It cannot see or change anything on your own computer.</p>",
+     "image": {
+      "src": "cmd-course/comet-fm.svg",
+      "alt": "A small radio studio with a microphone, a computer and a sign that says Comet FM, on air.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Your first command",
+     "html": "<p>The command <code>echo</code> says your words back to you, like an echo in the mountains.</p>",
+     "code": [
+      "echo Hello, Comet FM!",
+      "echo I am the new helper"
+     ],
+     "after": "<ul><li>First comes the command: <code>echo</code>.</li><li>Then a space.</li><li>Then the words to show.</li></ul><p>Nothing happens until you press <strong>Enter</strong>.</p>",
+     "cheat": [
+      {
+       "code": "echo Hello",
+       "say": "Shows the word Hello"
+      },
+      {
+       "code": "Enter",
+       "say": "Sends your command"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say good morning",
+     "html": "<ol><li>Click in the black window, or tap the typing box.</li><li>Type <code>echo Good morning, Comet FM</code> and press Enter.</li><li>Then use <code>echo</code> once more, with words of your own.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows Good morning, Comet FM",
+       "fail": "Type echo, a space, and then Good morning, Comet FM",
+       "text": "Good morning, Comet FM"
+      },
+      {
+       "type": "typed",
+       "label": "Uses echo again with your own words",
+       "fail": "Use echo a second time, with different words.",
+       "pattern": "^echo\\s+(?!good morning,? comet fm\\W*$)\\S"
+      }
+     ],
+     "solution": [
+      "echo Good morning, Comet FM",
+      "echo The show starts soon"
+     ],
+     "hint": "Type the word echo first, then one space, then the words. Press Enter after each command."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now give a computer an order with words. Next, you will find out what the parts of a command are called.</p>",
+     "remember": [
+      "In the Command Prompt, you type a command and press Enter.",
+      "<code>echo</code> shows your words on the screen.",
+      "The practice PC is safe. It never touches your own computer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parts-of-a-command",
+   "title": "The Parts of a Command",
+   "summary": "Read the prompt, and learn what goes after the command: names and switches.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The prompt is waiting for you",
+     "html": "<p>Look at the start of each line in the window:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: hostname\"><code>C:\\Users\\Sam&gt;<b>hostname</b>\nComet-PC</code></pre><p><code>C:\\Users\\Sam&gt;</code> is the <strong>prompt</strong>. It means \"I am ready. What shall I do?\" It also shows the folder that you are in.</p><!--term--><p>You do not type the prompt. You type after the <code>&gt;</code> sign.</p>",
+     "terms": [
+      {
+       "word": "Prompt",
+       "say": "The text that shows the PC is ready for a command.",
+       "eg": "C:\\Users\\Sam>"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Commands that tell you about the PC",
+     "html": "<p>These commands are only one word. They change nothing. They only tell you something.</p>",
+     "code": [
+      "whoami",
+      "hostname",
+      "ver"
+     ],
+     "after": "<ul><li><code>whoami</code> (who am I) shows the computer and the person who is signed in.</li><li><code>hostname</code> shows the name of the computer.</li><li><code>ver</code> shows the version of Windows.</li></ul>",
+     "cheat": [
+      {
+       "code": "whoami",
+       "say": "Shows who is signed in"
+      },
+      {
+       "code": "hostname",
+       "say": "Shows the name of the PC"
+      },
+      {
+       "code": "ver",
+       "say": "Shows the version of Windows"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Switches change how a command works",
+     "html": "<p>Type only <code>date</code>, and the PC shows the date and then asks you for a new one. Press Enter to keep the old date. Add <code>/t</code>, and it only shows the date.</p><p>The part that starts with <code>/</code> is called a <strong>switch</strong>. It turns something on or off, like a light switch.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Switch",
+       "say": "A letter or word after / that changes how a command works.",
+       "eg": "/t"
+      },
+      {
+       "word": "Argument",
+       "say": "What the command works with, such as a name or a text.",
+       "eg": "echo Hello"
+      }
+     ],
+     "code": [
+      "date /t",
+      "time /t"
+     ],
+     "image": {
+      "src": "cmd-course/command-parts.svg",
+      "alt": "The command dir /b Music in three coloured parts: dir is the command, /b is the switch and Music is the argument.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "date /t",
+       "say": "Shows the date"
+      },
+      {
+       "code": "time /t",
+       "say": "Shows the time"
+      },
+      {
+       "code": "/",
+       "say": "Starts a switch"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at this command: echo Hello Mia. Which part is the argument?",
+     "options": [
+      "Hello Mia",
+      "echo",
+      "The space",
+      "There is no argument"
+     ],
+     "answer": 0,
+     "explain": "echo is the command. Hello Mia is what it works with, so that is the argument.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Capitals and spaces",
+     "html": "<p>Capital letters do not matter in commands. <code>HOSTNAME</code>, <code>Hostname</code> and <code>hostname</code> are the same.</p><p>Spaces do matter. Put a space between the command and the next part.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: ECHO Hello; echoHello\"><code>C:\\Users\\Sam&gt;<b>ECHO Hello</b>\nHello\n\nC:\\Users\\Sam&gt;<b>echoHello</b>\n'echoHello' is not recognized as an internal or external command,\noperable program or batch file.</code></pre>",
+     "cheat": [
+      {
+       "code": "ECHO = echo",
+       "say": "Capitals do not matter in commands"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask for help with /?",
+     "html": "<p>Nobody knows every switch. Add <code>/?</code> to a command, and it explains itself.</p>",
+     "code": [
+      "cls /?",
+      "date /?"
+     ],
+     "after": "<p>The practice PC gives short help. A real PC gives you more.</p><p>The command <code>help</code> shows a list of many commands.</p>",
+     "cheat": [
+      {
+       "code": "date /?",
+       "say": "Explains the command date"
+      },
+      {
+       "code": "help",
+       "say": "Lists many commands"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands.",
+     "code": [
+      "[[hostname]]",
+      "date [[/t]]",
+      "ver [[/?]]"
+     ],
+     "extra": [
+      "\\t",
+      "?/"
+     ],
+     "explain": "hostname shows the name of the PC. /t only shows the date. /? asks for help. A switch starts with the / sign."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fill in the station card",
+     "html": "<p>The station manager needs a card with facts about this PC. Find them with commands.</p><ol><li>Show the name of the PC.</li><li>Show who is signed in.</li><li>Show the date, without the question for a new date.</li><li>Ask the command <code>time</code> for help.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows the name of the PC",
+       "fail": "Use the command hostname.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows who is signed in",
+       "fail": "Use the command whoami. It has no spaces.",
+       "pattern": "^whoami$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows only the date",
+       "fail": "Type date, a space, and the switch /t",
+       "pattern": "^date\\s*/t$"
+      },
+      {
+       "type": "typed",
+       "label": "Asks for help about time",
+       "fail": "Type time, a space, and /?",
+       "pattern": "^time\\s*/\\?$|^help time$"
+      }
+     ],
+     "solution": [
+      "hostname",
+      "whoami",
+      "date /t",
+      "time /?"
+     ],
+     "hint": "The first two commands are one word each. For the date, add /t. For help, add /?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Every command in this course has the same shape: the command first, then switches and arguments.</p>",
+     "remember": [
+      "The prompt shows where you are. You type after the <code>&gt;</code> sign.",
+      "A switch starts with <code>/</code> and changes how the command works.",
+      "Add <code>/?</code> to a command to see its help."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-it-goes-wrong",
+   "title": "When Something Goes Wrong",
+   "summary": "Read error messages without fear, and fix a mistake with a few keys.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The most famous error message",
+     "html": "<p>Everybody makes typing mistakes. This is what happens:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: hostnmae\"><code>C:\\Users\\Sam&gt;<b>hostnmae</b>\n'hostnmae' is not recognized as an internal or external command,\noperable program or batch file.</code></pre><p>In simple words: \"I looked for <code>hostnmae</code>, but there is no command or program with that name.\"</p><p>Nothing is broken. Check the spelling and try again.</p>",
+     "cheat": [
+      {
+       "code": "not recognized",
+       "say": "The first word is not a command. Check its spelling"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three questions to ask",
+     "html": "<p>When you see an error, ask yourself:</p><ol><li>Is the <strong>first word</strong> spelled correctly?</li><li>Is there a <strong>space</strong> after it?</li><li>Does the message name a part of my line? Look at that part.</li></ol><p>In our practice window, a yellow <strong>Fix this</strong> box also helps you. A real PC does not have this box, so read the message first.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You type who ami and you see an error. What is the problem?",
+     "options": [
+      "There is a space in the middle of the command",
+      "Capitals are missing",
+      "The PC is locked",
+      "The switch is missing"
+     ],
+     "answer": 0,
+     "explain": "whoami is one word. With a space, the PC looks for a command called who, and there is none.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Keys that save you time",
+     "html": "<p>Good users do not type everything twice.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Up arrow</td><td>Brings back the last command. Press it again to go further back.</td></tr><tr><td>Down arrow</td><td>Goes forward again.</td></tr><tr><td>Left and right arrows</td><td>Move through the line, so you can fix one letter.</td></tr><tr><td>Esc</td><td>Clears the line that you are typing.</td></tr><tr><td>Ctrl + C</td><td>Stops a command that is still working.</td></tr></tbody></table></div><p>On a phone, use the small buttons under the window.</p>",
+     "cheat": [
+      {
+       "code": "Up arrow",
+       "say": "Brings back the last command"
+      },
+      {
+       "code": "Esc",
+       "say": "Clears the line"
+      },
+      {
+       "code": "Ctrl + C",
+       "say": "Stops a command that is still working"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Clean the window",
+     "html": "<p>After many commands the window is full. The command <code>cls</code> (clear screen) makes it empty.</p>",
+     "code": [
+      "ver",
+      "cls"
+     ],
+     "after": "<p><code>cls</code> only clears the text. It does not delete any files.</p>",
+     "cheat": [
+      {
+       "code": "cls",
+       "say": "Clears the screen"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "cls deletes your files.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "False. cls only clears the text in the window. Your files stay where they are."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: three bad commands",
+     "html": "<p>The last helper left a note with three commands. Each one has a mistake:</p><ul><li><code>hostnane</code></li><li><code>who ami</code></li><li><code>time \\t</code></li></ul><p>Type the three commands <strong>correctly</strong>, so that the PC shows its name, the user and the time. Then clear the screen.</p>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows the name of the PC",
+       "fail": "The first word should be hostname, with an m.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the user",
+       "fail": "whoami is one word, with no space.",
+       "pattern": "^whoami$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows only the time",
+       "fail": "A switch starts with /, not with \\. Type time /t",
+       "pattern": "^time\\s*/t$"
+      },
+      {
+       "type": "typed",
+       "label": "Clears the screen",
+       "fail": "Use the command cls.",
+       "pattern": "^cls$"
+      }
+     ],
+     "solution": [
+      "hostname",
+      "whoami",
+      "time /t",
+      "cls"
+     ],
+     "hint": "Look at the letters, the spaces and the signs. There are two signs that look alike: / and \\."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Errors are messages, not punishments. Read them, fix one thing and try again.</p>",
+     "remember": [
+      "\"Not recognized\" means that the first word is not a command. Check its spelling.",
+      "Press the up arrow to bring back a command and fix it.",
+      "<code>cls</code> clears the screen, not your files."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "on-your-own-pc",
+   "title": "Open It on Your Own PC",
+   "summary": "Open the real Command Prompt in Windows, and learn the rules that keep you safe.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Open the Command Prompt",
+     "html": "<p>You need a computer with Windows for this step. No Windows? Use the practice PC in these lessons for everything.</p><ol><li>Press the <strong>Windows key</strong>.</li><li>Type <strong>cmd</strong>.</li><li>Click <strong>Command Prompt</strong>.</li></ol><p>In Windows 11, it usually opens inside an app called <strong>Terminal</strong>. The commands are the same.</p><p>To close it, type <code>exit</code> and press Enter.</p><p><strong>At school,</strong> the Command Prompt may be switched off. Ask your teacher. Do not try to get round it.</p>",
+     "image": {
+      "src": "cmd-course/open-cmd.svg",
+      "alt": "Three steps: press the Windows key, type cmd, click Command Prompt.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "exit",
+       "say": "Closes the Command Prompt"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Command Prompt, PowerShell or Terminal?",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td>Command Prompt</td><td>The program in this course. Its prompt looks like <code>C:\\Users\\Sam&gt;</code></td></tr><tr><td>PowerShell</td><td>A newer program with more powerful commands. Its prompt starts with <code>PS</code>.</td></tr><tr><td>Terminal</td><td>The window around them. It can show both, each in its own tab.</td></tr></tbody></table></div><p>If your prompt starts with <code>PS</code>, you are in PowerShell. Some commands work differently there. Type <code>cmd</code> and press Enter to change to the Command Prompt.</p><p>Mac and Linux computers have their own terminal, with other commands.</p>",
+     "cheat": [
+      {
+       "code": "PS C:\\>",
+       "say": "This is PowerShell. Type cmd to change"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your prompt says PS C:\\Users\\Mia>. What does this tell you?",
+     "options": [
+      "You are in PowerShell",
+      "You are in the Command Prompt",
+      "The PC has an error",
+      "The PC is asking for a password"
+     ],
+     "answer": 0,
+     "explain": "A prompt that starts with PS belongs to PowerShell. Type cmd to go to the Command Prompt.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Stay safe: four rules",
+     "html": "<ol><li><strong>Never run a command that you do not understand.</strong> Look it up first with <code>/?</code>.</li><li><strong>Never paste a command because a website, a message or a caller tells you to.</strong> Some fake web pages say \"Prove that you are human: paste this\". It is a trick to put harmful software on your PC.</li><li><strong>Deleted means gone.</strong> The command to delete files does not use the Recycle Bin.</li><li><strong>Only work on computers that are yours,</strong> or when the owner says yes.</li></ol>",
+     "image": {
+      "src": "cmd-course/paste-trick.svg",
+      "alt": "A fake web page says: Prove you are human, copy this and paste it. A red warning sign says stop.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A web page says: \"Press the Windows key and R, then paste this text to prove that you are human.\" What do you do?",
+     "options": [
+      "Close the page and do not paste anything",
+      "Paste it, because it is only text",
+      "Paste it, but only once",
+      "Send it to a friend to try"
+     ],
+     "answer": 0,
+     "explain": "Real websites never ask for this. The text is a command that can harm your PC. Close the page, and tell an adult or your IT helper.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Try it on a real PC (optional)",
+     "html": "<p>These commands only show things. They are safe on your own computer:</p><ul><li><code>ver</code></li><li><code>whoami</code></li><li><code>hostname</code></li><li><code>date /t</code></li></ul><p>The date can look different. Your PC uses the date style of your country.</p>",
+     "remember": [
+      "Open it: Windows key, type cmd, press Enter.",
+      "A prompt that starts with PS is PowerShell, not the Command Prompt.",
+      "Never paste a command that a stranger or a web page gives you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Check what you know, then do the morning check at Comet FM.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does the prompt show?",
+     "options": [
+      "That the PC is ready, and the folder you are in",
+      "That the PC has an error",
+      "The name of the last command",
+      "How much power is left"
+     ],
+     "answer": 0,
+     "explain": "The prompt, such as C:\\Users\\Sam>, shows that the PC is ready and which folder you are in.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command shows only the time, with no question after it?",
+     "options": [
+      "time /t",
+      "time",
+      "time \\t",
+      "/t time"
+     ],
+     "answer": 0,
+     "explain": "The switch /t comes after the command. It starts with /, not with \\.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You see: 'eco' is not recognized as an internal or external command. What do you do?",
+     "options": [
+      "Check the spelling: it should be echo",
+      "Restart the PC",
+      "Type it again in capitals",
+      "Delete a file"
+     ],
+     "answer": 0,
+     "explain": "The first word has a spelling mistake. Capitals make no difference.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What is /? for?",
+     "options": [
+      "It shows the help of a command",
+      "It asks the PC a question about you",
+      "It finds a lost file",
+      "It deletes a mistake"
+     ],
+     "answer": 0,
+     "explain": "Add /? to a command to see what it does and which switches it has.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which key brings back your last command?",
+     "options": [
+      "The up arrow",
+      "Esc",
+      "The space bar",
+      "The left arrow"
+     ],
+     "answer": 0,
+     "explain": "The up arrow brings back the last command. Then you can change it or run it again.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: the morning check",
+     "html": "<p>Every morning, the helper checks the station's PC before the show. Do the check now:</p><ol><li>Clear the screen.</li><li>Show the text <strong>MORNING CHECK</strong>.</li><li>Show the date and the time, without questions.</li><li>Show the name of the PC, and who is signed in.</li><li>Show the version of Windows.</li><li>Show the text <strong>All ready</strong>.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Clears the screen",
+       "fail": "Start with cls.",
+       "pattern": "^cls$"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows MORNING CHECK, and later All ready",
+       "fail": "Use echo for both texts: MORNING CHECK first, All ready at the end.",
+       "text": [
+        "MORNING CHECK",
+        "All ready"
+       ]
+      },
+      {
+       "type": "typed",
+       "label": "Shows the date",
+       "fail": "Use date /t",
+       "pattern": "^date\\s*/t$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the time",
+       "fail": "Use time /t",
+       "pattern": "^time\\s*/t$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the name of the PC",
+       "fail": "Use hostname.",
+       "pattern": "^hostname$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows who is signed in",
+       "fail": "Use whoami.",
+       "pattern": "^whoami$"
+      },
+      {
+       "type": "typed",
+       "label": "Shows the version of Windows",
+       "fail": "Use ver.",
+       "pattern": "^ver$"
+      }
+     ],
+     "solution": [
+      "cls",
+      "echo MORNING CHECK",
+      "date /t",
+      "time /t",
+      "hostname",
+      "whoami",
+      "ver",
+      "echo All ready"
+     ],
+     "hint": "You know all these commands: cls, echo, date, time, hostname, whoami and ver. Two of them need /t.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Eight commands every morning?",
+     "html": "<p>You typed eight commands. Tomorrow you would have to type them all again. In Section 8, you will put them in one file and run them with <strong>one</strong> word.</p><p>First, you need to find your way around the folders. That is Section 2.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>^ is the start of a line and $ is the end</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a6d28d9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d28d9"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="109.17499999999998" y="110" width="421.65000000000003" height="70" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="121.17499999999998" y="156" font-size="30" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">08:00 PLAY weather.wav</text>
+  <circle cx="130.17499999999998" cy="50" r="28" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="130.17499999999998" y="66" font-size="32" text-anchor="middle" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">^</text>
+  <path d="M130 80V128" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <circle cx="509.82500000000005" cy="50" r="28" fill="#6d28d9" stroke="#6d28d9" stroke-width="3"/>
+  <text x="509.82500000000005" y="61" font-size="32" text-anchor="middle" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$</text>
+  <path d="M510 80V128" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a6d28d9)"/>
+  <text x="158" y="228" font-size="25" text-anchor="middle" fill="#1d4ed8" font-weight="700">^ start of the line</text>
+  <text x="482" y="228" font-size="25" text-anchor="middle" fill="#6d28d9" font-weight="700">$ end of the line</text>
+  <rect x="150" y="262" width="340" height="58" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="300" font-size="26" text-anchor="middle" fill="#cccccc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">findstr "^08"</text>
+  <text x="320" y="348" font-size="22" text-anchor="middle" fill="#1e293b">finds lines that start with 08</text>
+  <rect x="150" y="362" width="340" height="58" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="400" font-size="26" text-anchor="middle" fill="#cccccc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">findstr "wav$"</text>
+  <text x="320" y="448" font-size="22" text-anchor="middle" fill="#1e293b">finds lines that end with wav</text>
+</svg>

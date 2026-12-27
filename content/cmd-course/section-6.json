@@ -1,0 +1,939 @@
+{
+ "lessons": [
+  {
+   "id": "find-text-in-files",
+   "title": "Find a Word in a File",
+   "summary": "Use find to pull out only the lines that you need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too many lines to read",
+     "html": "<p>Comet FM keeps a <strong>log</strong> for each day. Something goes wrong during the show, and you want to know when. You could read every line. It is quicker to let the PC search.</p><!--term--><p>The command <code>find</code> shows only the lines that contain your text. The text goes in <strong>quote marks</strong>. Then comes the file name.</p>",
+     "terms": [
+      {
+       "word": "Log",
+       "say": "A file where a program writes what happened, one line at a time.",
+       "eg": "monday.log"
+      }
+     ],
+     "code": [
+      "type Logs\\monday.log",
+      "find \"ERROR\" Logs\\monday.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The line with dashes shows which file was searched. Under it are the lines with <code>ERROR</code>.</p>",
+     "cheat": [
+      {
+       "code": "find \"ERROR\" monday.log",
+       "say": "Shows the lines that contain ERROR"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Capitals matter, unless you say so",
+     "html": "<p><code>find</code> looks at capital letters. <code>error</code> and <code>ERROR</code> are not the same to it. Add the switch <code>/i</code> to ignore capitals.</p><p>Add <code>/n</code> to see the line number in front of each line.</p>",
+     "code": [
+      "find \"error\" Logs\\monday.log",
+      "find /i \"error\" Logs\\monday.log",
+      "find /n \"ERROR\" Logs\\monday.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The first command finds nothing: only the file name appears. The second one finds the lines. In the third, the number in <code>[ ]</code> is the line number.</p>",
+     "cheat": [
+      {
+       "code": "find /i \"error\" file",
+       "say": "Ignores capital letters"
+      },
+      {
+       "code": "find /n \"ERROR\" file",
+       "say": "Shows line numbers"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Count, or turn it round",
+     "html": "<p>Two more switches are very useful:</p><ul><li><code>/c</code> only <strong>counts</strong> the lines that match.</li><li><code>/v</code> turns the search round. It shows the lines that do <strong>not</strong> contain the text.</li></ul>",
+     "code": [
+      "find /c \"ERROR\" Logs\\monday.log",
+      "find /v \"PLAY\" Logs\\monday.log",
+      "find /c \"ERROR\" Logs\\*.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The last command uses the wildcard <code>*</code> from Section 5. You get one count for every log.</p>",
+     "cheat": [
+      {
+       "code": "find /c \"ERROR\" file",
+       "say": "Counts the matching lines"
+      },
+      {
+       "code": "find /v \"PLAY\" file",
+       "say": "Shows the lines without PLAY"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "The number 2 after the file name",
+      "All the lines of the log",
+      "The two ERROR lines",
+      "The number of letters in ERROR"
+     ],
+     "answer": 0,
+     "explain": "/c only counts. Two lines of the Monday log contain ERROR.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "find /c \"ERROR\" Logs\\monday.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want every line that does not contain OPEN. Which switch do you need?",
+     "options": [
+      "/v",
+      "/c",
+      "/n",
+      "/i"
+     ],
+     "answer": 0,
+     "explain": "/v turns the search round: it shows the lines without the text.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: when did it go wrong on Wednesday?",
+     "html": "<p>The manager asks about Wednesday. The prompt is in the <strong>Comet</strong> folder.</p><ol><li>Show the lines with <code>ERROR</code> in <code>Logs\\wednesday.log</code>, <strong>with line numbers</strong>.</li><li>Then count the lines that contain <code>PLAY</code> in the same file.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Shows the errors with line numbers",
+       "fail": "Use find /n, then \"ERROR\" in quote marks, then Logs\\wednesday.log",
+       "text": [
+        "[3]07:30 ERROR News file missing",
+        "[5]08:10 ERROR Playlist is empty"
+       ]
+      },
+      {
+       "type": "output_has",
+       "label": "Counts the PLAY lines",
+       "fail": "Use find /c with \"PLAY\" and the same file.",
+       "text": "WEDNESDAY.LOG: 3"
+      }
+     ],
+     "solution": [
+      "find /n \"ERROR\" Logs\\wednesday.log",
+      "find /c \"PLAY\" Logs\\wednesday.log"
+     ],
+     "hint": "The shape is: find, the switch, the word in quote marks, the file."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p><code>find</code> searches inside files, so you do not have to read them line by line.</p>",
+     "remember": [
+      "Put the text to find in quote marks.",
+      "<code>/i</code> ignores capitals, <code>/n</code> numbers the lines, <code>/c</code> counts them.",
+      "<code>/v</code> shows the lines without the text."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-with-findstr",
+   "title": "Search More with findstr",
+   "summary": "Look for several words, whole phrases and many folders at once.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The bigger search tool",
+     "html": "<p><code>findstr</code> (find string) is like <code>find</code>, but it can do more. A <strong>string</strong> is a piece of text.</p><p>If you give it several words with spaces between them, it shows every line that contains <strong>at least one</strong> of them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "String",
+       "say": "A row of letters, numbers or signs: a piece of text.",
+       "eg": "\"News file\""
+      }
+     ],
+     "code": [
+      "findstr \"Mia Omar\" Shows\\Breakfast\\*.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>You see each line that has Mia or Omar. When you search several files, the file name comes first, then a colon, then the line.</p>",
+     "cheat": [
+      {
+       "code": "findstr \"Mia Omar\" file",
+       "say": "Lines with Mia or Omar"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One phrase with spaces",
+     "html": "<p>What if you want the two words <strong>together</strong>? Use <code>/c:</code> before the quote marks. Then <code>findstr</code> looks for the whole text, spaces and all.</p><p>Like <code>find</code>, it takes <code>/i</code> to ignore capitals and <code>/n</code> to show line numbers.</p>",
+     "code": [
+      "findstr \"News file\" Logs\\monday.log",
+      "findstr /n /c:\"News file\" Logs\\monday.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Without <code>/c:</code>, the PC looks for News <strong>or</strong> file. With <code>/c:</code>, it looks for <strong>News file</strong>. On a busy log, this makes a big difference.</p>",
+     "cheat": [
+      {
+       "code": "findstr /c:\"News file\" file",
+       "say": "Looks for the whole phrase"
+      },
+      {
+       "code": "findstr /i /n word file",
+       "say": "Ignores capitals and numbers the lines"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does findstr \"good night\" notes.txt look for?",
+     "options": [
+      "Lines with good or night",
+      "Only the phrase good night",
+      "Lines with neither word",
+      "A file called good night"
+     ],
+     "answer": 0,
+     "explain": "Without /c:, the space separates two words. A line with one of them is enough.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Search in all folders",
+     "html": "<p>Add <code>/s</code> to search the folder you are in <strong>and every folder below it</strong>. Add <code>/m</code> to see only the <strong>names</strong> of the files, not the lines.</p><p>This is how you find the file that talks about something, when you do not know where it is.</p>",
+     "code": [
+      "findstr /s /i /m \"rocket\" *.txt *.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The PC lists each file that mentions rocket. <code>*.txt *.log</code> means: look in text files and logs.</p>",
+     "cheat": [
+      {
+       "code": "findstr /s word *.txt",
+       "say": "Searches this folder and all folders inside"
+      },
+      {
+       "code": "findstr /m word *.txt",
+       "say": "Shows only the file names"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Start of a line, end of a line",
+     "html": "<p>Two signs tell <code>findstr</code> <strong>where</strong> the text must be:</p><ul><li><code>^</code> in front means: the line <strong>starts</strong> with this.</li><li><code>$</code> at the end means: the line <strong>ends</strong> with this.</li></ul><p>Write them inside the quote marks. Do not use them together with <code>/c:</code> here, because <code>/c:</code> reads them as normal letters.</p>",
+     "code": [
+      "findstr \"^08\" Logs\\monday.log",
+      "findstr \"wav$\" Logs\\monday.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The first shows what happened in the 8 o'clock hour. The second shows lines that end in <code>wav</code>. <code>find</code> cannot do this.</p>",
+     "image": {
+      "src": "cmd-course/findstr-anchors.svg",
+      "alt": "A log line with an arrow from the sign ^ to the start of the line and an arrow from the sign $ to the end of the line.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "findstr \"^08\" file",
+       "say": "Lines that start with 08"
+      },
+      {
+       "code": "findstr \"wav$\" file",
+       "say": "Lines that end with wav"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who is the host?",
+     "html": "<p>The prompt is in the <strong>Comet</strong> folder. Search <strong>all the folders inside it</strong> for lines that <strong>start</strong> with <code>Host</code>. Look in <code>*.txt</code> files.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Searches all the folders",
+       "fail": "Add the switch /s to findstr.",
+       "pattern": "^findstr\\b(?=.*\\s/s\\b)"
+      },
+      {
+       "type": "typed",
+       "label": "Looks only at the start of the line",
+       "fail": "Put the sign ^ in front of the word: \"^Host\"",
+       "pattern": "^findstr\\b(.*\\^\\^?host|(?=.*\\s/b\\b).*host)"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the three hosts",
+       "fail": "Search *.txt files for Host.",
+       "text": [
+        "Host: Mia",
+        "Host: Omar",
+        "Host: Ava"
+       ]
+      }
+     ],
+     "solution": [
+      "findstr /s \"^Host\" *.txt"
+     ],
+     "hint": "You need findstr, the switch for all folders, a word with ^ in front, and *.txt"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which show mentions the swimming team?",
+     "html": "<p>One file mentions the <strong>swimming team</strong>. Ask <code>findstr</code> for the <strong>file name only</strong>. Search all folders, and treat <code>swimming team</code> as one phrase.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks for the whole phrase",
+       "fail": "Use /c:\"swimming team\" so that the two words stay together.",
+       "pattern": "^findstr\\b.*/c:\"swimming team\""
+      },
+      {
+       "type": "typed",
+       "label": "Shows only file names",
+       "fail": "Add the switch /m",
+       "pattern": "^findstr\\b(?=.*\\s/m\\b)"
+      },
+      {
+       "type": "output_has",
+       "label": "Finds the file",
+       "fail": "Search all folders with /s, in *.txt files.",
+       "text": "friday.txt"
+      }
+     ],
+     "solution": [
+      "findstr /s /m /c:\"swimming team\" *.txt"
+     ],
+     "hint": "Three switches: /s for all folders, /m for names only, /c: for the phrase."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Use <code>find</code> for one simple text. Use <code>findstr</code> when you need more.</p>",
+     "remember": [
+      "Several words mean \"one of these\". <code>/c:\"...\"</code> means the whole phrase.",
+      "<code>/s</code> searches all folders below, <code>/m</code> shows only file names.",
+      "<code>^</code> is the start of a line, <code>$</code> is the end."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-lines",
+   "title": "Put Lines in Order",
+   "summary": "Sort a list from A to Z or Z to A, and save the result.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From A to Z",
+     "html": "<p>The command <code>sort</code> shows the lines of a file in order. It does not change the file. It only shows a sorted copy.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Sort",
+       "say": "To put things in order, for example from A to Z.",
+       "eg": "sort guests.txt"
+      }
+     ],
+     "code": [
+      "type Shows\\Breakfast\\guests.txt",
+      "sort Shows\\Breakfast\\guests.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Compare the two lists. The second one is in ABC order.</p>",
+     "cheat": [
+      {
+       "code": "sort guests.txt",
+       "say": "Shows the lines from A to Z"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The other way round",
+     "html": "<p>Add <code>/r</code> (reverse) to sort from Z to A.</p><p>One thing to know: <code>sort</code> compares letter by letter, even with numbers. So the line <code>10</code> comes before the line <code>9</code>. Write <code>09</code> and <code>10</code>, and the order is right.</p>",
+     "code": [
+      "sort /r Shows\\Breakfast\\guests.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "sort /r guests.txt",
+       "say": "Shows the lines from Z to A"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file has three lines: pear, apple, mango. What does sort show first?",
+     "options": [
+      "apple",
+      "pear",
+      "mango",
+      "Nothing, because sort only works with numbers"
+     ],
+     "answer": 0,
+     "explain": "sort puts lines in ABC order, so apple comes first.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Keep the sorted list",
+     "html": "<p>The sorted list goes to the window. You already know how to send it to a file instead: use <code>&gt;</code> from Section 3.</p><p>Remember: <code>&gt;</code> replaces a file that is already there, without asking. Choose a new name.</p>",
+     "code": [
+      "sort Shows\\Breakfast\\guests.txt > guests-abc.txt",
+      "type guests-abc.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Now you have two files: the old list and the sorted one.</p>",
+     "cheat": [
+      {
+       "code": "sort list.txt > new.txt",
+       "say": "Saves the sorted lines in a new file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "sort guests.txt changes the order of the lines inside guests.txt.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "False. sort only shows a sorted copy. Use > to save that copy in another file."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an ABC song list",
+     "html": "<p>In the <strong>Comet</strong> folder there is a file <code>songs.txt</code>. Save its lines, sorted from A to Z, in a new file called <code>songs-abc.txt</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\songs.txt": "slow-tide\nrocket-ride\npaper-moon\nneon-rain\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "songs-abc.txt is in ABC order",
+       "fail": "Type sort songs.txt, then > and the new name.",
+       "path": "songs-abc.txt",
+       "text": [
+        "neon-rain",
+        "paper-moon",
+        "rocket-ride",
+        "slow-tide"
+       ]
+      },
+      {
+       "type": "file_has",
+       "label": "songs.txt is still there",
+       "fail": "Keep the old file. Save into the new name.",
+       "path": "songs.txt",
+       "text": "slow-tide",
+       "given": true
+      }
+     ],
+     "solution": [
+      "sort songs.txt > songs-abc.txt"
+     ],
+     "hint": "First the sort command, then the > sign, then the new name."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong order",
+     "html": "<p>The last helper wanted the guests from <strong>Z to A</strong> in <code>guests-za.txt</code>, and typed this:</p><p><code>sort Shows\\Breakfast\\guests.txt &gt; guests-za.txt</code></p><p>Something is missing. Type the command correctly.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "guests-za.txt goes from Z to A",
+       "fail": "Add the switch that turns the order round: /r",
+       "path": "guests-za.txt",
+       "text": [
+        "Omar",
+        "Mia",
+        "Chen",
+        "Ava"
+       ]
+      }
+     ],
+     "solution": [
+      "sort /r Shows\\Breakfast\\guests.txt > guests-za.txt"
+     ],
+     "hint": "Which switch means reverse?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Sorting makes a long list easy to read.</p>",
+     "remember": [
+      "<code>sort file</code> shows the lines from A to Z. The file does not change.",
+      "<code>/r</code> sorts from Z to A.",
+      "Use <code>&gt;</code> and a new name to keep the result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "join-commands-with-a-pipe",
+   "title": "Join Commands with a Pipe",
+   "summary": "Send what one command says straight into the next command.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A pipe between two commands",
+     "html": "<p>The sign <code>|</code> is called a <strong>pipe</strong>. It takes the text that the command on the left would show, and gives it to the command on the right.</p><!--term--><p>On many keyboards you find <code>|</code> with Shift and the key with <code>\\</code>.</p>",
+     "terms": [
+      {
+       "word": "Pipe",
+       "say": "The sign | that passes the result of one command to the next.",
+       "eg": "dir | find \"mp3\""
+      }
+     ],
+     "code": [
+      "dir /b Music | find \"moon\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p><code>dir /b Music</code> makes a list of names. You do not see it. <code>find</code> gets the list and shows only the lines with <code>moon</code>. There is no file name after <code>find</code>: its text comes from the pipe.</p>",
+     "image": {
+      "src": "cmd-course/pipe.svg",
+      "alt": "Water-pipe drawing: the list of names from dir flows through a pipe into find, and only the line with moon comes out.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "command | find \"x\"",
+       "say": "Searches in the result of a command"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Count with a pipe",
+     "html": "<p>Put <code>/c</code> after <code>find</code>, and it counts the lines that come through the pipe.</p>",
+     "code": [
+      "dir /b Music | find /c \"mp3\"",
+      "dir /b Jingles | find /c \"wav\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Each answer is just a number: how many names contain that text.</p>",
+     "cheat": [
+      {
+       "code": "dir /b | find /c \"mp3\"",
+       "say": "Counts the names that contain mp3"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "The number of names with wav in them",
+      "A list of all the wav files",
+      "The size of the wav files",
+      "The text inside the wav files"
+     ],
+     "answer": 0,
+     "explain": "dir /b makes the list, and find /c counts the lines that contain wav.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "dir /b Jingles | find /c \"wav\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pipes can be longer",
+     "html": "<p>You can use more than one pipe. Read the line from left to right.</p><p>Do you remember <code>more</code>? It shows a long text one screen at a time. It is useful as the last part of a pipe.</p>",
+     "code": [
+      "type Shows\\Breakfast\\guests.txt | sort",
+      "type Shows\\Breakfast\\guests.txt | sort /r | more"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>In the second line, <code>type</code> reads the file, <code>sort</code> turns it round from Z to A, and <code>more</code> shows it. The list is short, so <code>more</code> does not stop here.</p>",
+     "cheat": [
+      {
+       "code": "type file | sort | more",
+       "say": "Sorts a file and shows it page by page"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the pipe",
+     "ask": "Complete the line that counts the ERROR lines of all the logs together.",
+     "code": [
+      "type Logs\\*.log [[|]] find [[/c]] \"ERROR\""
+     ],
+     "extra": [
+      ">",
+      "/n"
+     ],
+     "explain": "The pipe passes the text of the logs to find, and /c counts the lines. A real PC also shows the file names while type reads them, above the answer."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: search the folder list",
+     "html": "<p>The prompt is in the <strong>Comet</strong> folder. Use a pipe to <strong>count</strong> how many names in the <code>Music</code> folder contain <code>ro</code>. Use <code>dir /b</code> and <code>find</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Uses dir and find with a pipe",
+       "fail": "Start with dir /b Music, then type | and the find command.",
+       "pattern": "^dir\\b.*\\|\\s*find\\b"
+      },
+      {
+       "type": "typed",
+       "label": "Counts instead of showing",
+       "fail": "Add /c after find.",
+       "pattern": "\\|\\s*find\\b.*/c.*\"ro\"|\\|\\s*find\\b.*\"ro\".*/c"
+      }
+     ],
+     "solution": [
+      "dir /b Music | find /c \"ro\""
+     ],
+     "hint": "The left side lists the names. The right side is find with /c and \"ro\"."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A pipe lets small commands work as a team. Each one does one job.</p>",
+     "remember": [
+      "<code>A | B</code> sends the result of A into B.",
+      "<code>find /c</code> after a pipe counts lines.",
+      "Read a long line from left to right."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "errors-and-joining-signs",
+   "title": "Errors, && and ||",
+   "summary": "Hide or save error messages, and run a second command only when you should.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three channels",
+     "html": "<p>A command has three <strong>channels</strong>, like three hoses. Each has a number.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Channel</th><th scope=\"col\">What travels on it</th></tr></thead><tbody><tr><td>0</td><td>Input</td><td>Text that goes into the command</td></tr><tr><td>1</td><td>Output</td><td>The normal answer</td></tr><tr><td>2</td><td>Errors</td><td>Error messages</td></tr></tbody></table></div><p>Output and errors both appear in the window, so they look the same. But you can send them to different places.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Channel",
+       "say": "A path that text takes into or out of a command.",
+       "eg": "2 is the error channel"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/three-channels.svg",
+      "alt": "A command box with one arrow going in, labelled 0 input, and two arrows coming out, labelled 1 output and 2 errors.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "> file",
+       "say": "Sends the normal answer to a file"
+      },
+      {
+       "code": "2> file",
+       "say": "Sends error messages to a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Catch the errors, or throw them away",
+     "html": "<p><code>2&gt;</code> sends only the error messages to a file. Write the <code>2</code> right against the <code>&gt;</code>, with no space between them.</p><p><code>nul</code> is a special name for \"nowhere\". Text that you send to <code>nul</code> disappears.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: type lost.txt; type lost.txt 2&gt; problem.txt; type problem.txt; type lost.txt 2&gt;nul\"><code>C:\\Users\\Sam\\Comet&gt;<b>type lost.txt</b>\nThe system cannot find the file specified.\n\nC:\\Users\\Sam\\Comet&gt;<b>type lost.txt 2&gt; problem.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>type problem.txt</b>\nThe system cannot find the file specified.\n\nC:\\Users\\Sam\\Comet&gt;<b>type lost.txt 2&gt;nul</b></code></pre>",
+     "after": "<p>Hide errors only when you understand them. A hidden error is still an error.</p>",
+     "cheat": [
+      {
+       "code": "2>nul",
+       "say": "Hides error messages"
+      },
+      {
+       "code": ">nul",
+       "say": "Hides the normal answer"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does 2>nul do?",
+     "options": [
+      "It hides the error messages",
+      "It deletes the second file",
+      "It saves errors in a file called 2",
+      "It runs the command twice"
+     ],
+     "answer": 0,
+     "explain": "2 is the error channel, and nul is nowhere. So error messages disappear.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Only if it worked: && and ||",
+     "html": "<p>You can put two commands on one line, with a sign between them.</p><ul><li><code>A &amp;&amp; B</code> runs B <strong>only if A worked</strong>.</li><li><code>A || B</code> runs B <strong>only if A failed</strong>.</li></ul><p>For <code>find</code> and <code>findstr</code>, \"worked\" means that something was found.</p>",
+     "code": [
+      "find \"ERROR\" Logs\\tuesday.log >nul && echo Problems found",
+      "find \"ERROR\" Logs\\tuesday.log >nul || echo A good day"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Tuesday has no errors. So the first line says nothing, and the second says <strong>A good day</strong>. You can use both signs on one line:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: find &quot;ERROR&quot; Logs\\monday.log &gt;nul &amp;&amp; echo Problems found || echo A good day\"><code>C:\\Users\\Sam\\Comet&gt;<b>find \"ERROR\" Logs\\monday.log &gt;nul &amp;&amp; echo Problems found || echo A good day</b>\nProblems found</code></pre>",
+     "cheat": [
+      {
+       "code": "A && B",
+       "say": "Runs B only if A worked"
+      },
+      {
+       "code": "A || B",
+       "say": "Runs B only if A failed"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The single & always goes on",
+     "html": "<p><code>A &amp; B</code> runs A, then B. It does <strong>not</strong> check if A worked.</p><p><strong>Take care.</strong> If A is <code>cd</code> and it fails, you are still in the old folder. A <code>del</code> after <code>&amp;</code> would then delete files in the <strong>wrong folder</strong>, and they do not go to the Recycle Bin. Use <code>&amp;&amp;</code>, so the second command runs only when the first one worked. Better still, type one command at a time and look.</p>",
+     "code": [
+      "ver & echo Done"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "A & B",
+       "say": "Runs A and then B, whatever happens"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The folder Backup is already there. What does mkdir Backup || echo It is already there show?",
+     "options": [
+      "The error message and then It is already there",
+      "Nothing at all",
+      "Only the word Backup",
+      "Only the error message"
+     ],
+     "answer": 0,
+     "explain": "mkdir fails, so the command after || runs. The error message still appears.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: answer yes or no",
+     "html": "<p>The prompt is in the <strong>Comet</strong> folder. Write <strong>one line</strong> that searches <code>Logs\\wednesday.log</code> for <code>ERROR</code> and hides the lines. If something is found, show <code>Check the studio</code>. If nothing is found, show <code>All clear</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Uses && and ||",
+       "fail": "Join the parts: find, then && echo, then || echo.",
+       "pattern": "^find(str)?\\b.*&&.*echo check the studio.*\\|\\|.*echo all clear"
+      },
+      {
+       "type": "typed",
+       "label": "Hides the found lines",
+       "fail": "Write >nul right after the file name.",
+       "pattern": "^find(str)?\\b.*>\\s*nul"
+      },
+      {
+       "type": "output_has",
+       "label": "Shows Check the studio",
+       "fail": "Search Logs\\wednesday.log for ERROR.",
+       "text": "Check the studio"
+      }
+     ],
+     "solution": [
+      "find \"ERROR\" Logs\\wednesday.log >nul && echo Check the studio || echo All clear"
+     ],
+     "hint": "The order is: search >nul && echo first text || echo second text"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now decide where messages go, and when the next command runs.</p>",
+     "remember": [
+      "<code>2&gt;</code> is for errors, and <code>nul</code> throws text away.",
+      "<code>&amp;&amp;</code> means \"if it worked\", <code>||</code> means \"if it failed\".",
+      "<code>&amp;</code> runs the next command whatever happens, so take care with it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check your search skills, then find out what went wrong at Comet FM.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which command counts the lines with ERROR in monday.log?",
+     "options": [
+      "find /c \"ERROR\" monday.log",
+      "find /v \"ERROR\" monday.log",
+      "find /n \"ERROR\" monday.log",
+      "sort /c \"ERROR\" monday.log"
+     ],
+     "answer": 0,
+     "explain": "/c counts. /n numbers the lines and /v shows the other lines.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does findstr \"^PLAY\" list.txt show?",
+     "options": [
+      "Lines that start with PLAY",
+      "Lines that end with PLAY",
+      "Lines without PLAY",
+      "Only the name of the file"
+     ],
+     "answer": 0,
+     "explain": "^ means the start of a line. $ means the end.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the pipe | do?",
+     "options": [
+      "It gives the result of one command to the next",
+      "It saves the result in a file",
+      "It hides the error messages",
+      "It runs a command twice"
+     ],
+     "answer": 0,
+     "explain": "A pipe passes text from the left command to the right command. > saves to a file.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "In A || B, when does B run?",
+     "options": [
+      "Only if A failed",
+      "Only if A worked",
+      "Always, after A",
+      "Never, because A replaces it"
+     ],
+     "answer": 0,
+     "explain": "|| means or else. B is the plan for when A fails.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: the log detective",
+     "html": "<p>The manager says: \"Too many things go wrong. Give me one list of all the errors.\" The logs for four days are in the <code>Logs</code> folder. The prompt is in <strong>Comet</strong>.</p><ol><li>Find every line with <code>ERROR</code> in all the <code>.log</code> files. Ignore capitals, because one helper wrote <code>error</code>.</li><li>Save the result in <code>errors.txt</code>, in the Comet folder.</li><li>Count the lines in <code>errors.txt</code> that contain <code>News file</code>.</li><li>Show the list on the screen, sorted from Z to A.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Logs\\thursday.log": "07:00 OPEN Station on air\n07:05 PLAY paper-moon.mp3\n07:40 error Printer has no paper\n08:15 ERROR Studio door left open\n08:16 PLAY weather.wav\n09:00 CLOSE Station off air\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "errors.txt has the errors of all four days",
+       "fail": "Use findstr /i \"ERROR\" Logs\\*.log and send the result to errors.txt with >",
+       "path": "errors.txt",
+       "text": [
+        "News file missing",
+        "Printer has no paper",
+        "Studio door left open",
+        "Playlist is empty"
+       ]
+      },
+      {
+       "type": "file_lacks",
+       "label": "errors.txt has only error lines",
+       "fail": "Save only the lines that the search finds, not the whole logs.",
+       "path": "errors.txt",
+       "text": "PLAY rocket-ride"
+      },
+      {
+       "type": "typed",
+       "label": "Counts the News file lines",
+       "fail": "Use find /c \"News file\" errors.txt",
+       "pattern": "^find\\b(?=.*\\s/c\\b).*\"news file\".*errors\\.txt|^type errors\\.txt\\s*\\|\\s*find\\b(?=.*\\s/c\\b).*\"news file\""
+      },
+      {
+       "type": "typed",
+       "label": "Shows the list from Z to A",
+       "fail": "Use sort with the switch /r on errors.txt.",
+       "pattern": "^sort\\b(?=.*/r\\b).*errors\\.txt|^type errors\\.txt\\s*\\|\\s*sort\\s*/r"
+      }
+     ],
+     "solution": [
+      "findstr /i \"ERROR\" Logs\\*.log > errors.txt",
+      "find /c \"News file\" errors.txt",
+      "sort /r errors.txt"
+     ],
+     "hint": "Do one step at a time: search and save, then count, then sort. findstr puts the log name in front of each line.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Case closed",
+     "html": "<p>You turned four logs into one short list. With the same steps you could search four hundred logs.</p><p>Next, you look at the PC itself and at its network.</p>"
+    }
+   ]
+  }
+ ]
+}
