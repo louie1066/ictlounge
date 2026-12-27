@@ -102,7 +102,9 @@
     return p;
   }());
   var saveTimer = null;
+  var resetting = false;   // set by restartLesson: stops an editor saving the old answers back while the page reloads
   function writeProgress() {
+    if (resetting) { return; }
     clearTimeout(saveTimer);
     saveTimer = null;
     try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* private browsing: progress lasts until the page closes */ }
@@ -114,6 +116,25 @@
     saveTimer = setTimeout(writeProgress, 400);
   }
   window.addEventListener("pagehide", function () { if (saveTimer) { writeProgress(); } });
+
+  // "Go through the lesson again": delete this lesson's saved answers, then reload so every step starts empty.
+  // The lesson's tick (progress.done) is kept.
+  function restartLesson(lesson, id) {
+    lesson.querySelectorAll("[data-pc-task]").forEach(function (box) {
+      var taskId = box.getAttribute("data-pc-task");
+      Object.keys(progress.code).forEach(function (k) { if (k === taskId || k.indexOf(taskId + "|") === 0) { delete progress.code[k]; } });
+      delete progress.help[taskId];
+      var cad = JSON.parse(box.getAttribute("data-task")).cad;
+      if (cad && cad.stand) { delete progress.code["cad-stand-" + cad.stand]; }
+    });
+    delete progress.code["exam|" + id];
+    progress.reached[id] = 0;
+    writeProgress();
+    resetting = true;
+    lesson.querySelectorAll("form").forEach(function (f) { f.reset(); });   // some browsers keep ticked answers over a reload
+    history.scrollRestoration = "manual";
+    window.location.reload();
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1461,7 +1482,7 @@
       window.scrollTo({ top: Math.max(0, y), behavior: REDUCE ? "auto" : "smooth" });   // top of the "Well done" screen
       markLinks();
     }
-    lesson.querySelector("[data-pc-restart]").addEventListener("click", function () { show(0, true); });
+    lesson.querySelector("[data-pc-restart]").addEventListener("click", function () { restartLesson(lesson, id); });
 
     steps.forEach(function (step, i) {
       var kind = step.getAttribute("data-pc-step");
