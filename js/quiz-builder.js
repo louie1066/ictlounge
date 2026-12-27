@@ -127,6 +127,8 @@
   });
 
   // Selecting several questions to delete at once. Each card becomes one big tick box, and a bar with the buttons stays in view.
+  $("[data-host-plays]").addEventListener("change", (e) => { $("[data-host-name-box]").hidden = !e.target.checked; });
+  $("[data-host-name-box]").hidden = !$("[data-host-plays]").checked;   // a browser can keep the tick after a reload
   $("[data-shuffle]").addEventListener("click", () => {
     const before = quiz.questions.slice();
     do quiz.questions = mix(before); while (quiz.questions.every((q, i) => q === before[i]));   // never the same order again
@@ -390,7 +392,7 @@
   $("[data-launch]").addEventListener("click", async (e) => {
     const qs = readyToPlay(); if (!qs) return;
     e.target.disabled = true; say("Starting your game...");
-    const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, questions: qs });
+    const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, hostName: $("[data-host-plays]").checked ? $("[data-host-name]").value.trim() || "Host" : "", questions: qs });
     e.target.disabled = false; say(error, !!error);
   });
 

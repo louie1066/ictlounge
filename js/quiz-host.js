@@ -5,6 +5,7 @@
   "use strict";
   const BQ = window.BQ, esc = BQ.esc, KEEP = "bq-host";
   let box, stage, foot, link = null, code = "", hostKey = "", players = [], locked = false, stopTimer = null, phase = "", last = null, before = {}, finalData = null, quizTitle = "";
+  let mine = null, myName = "", saved = {};   // the host as a player too, when "Play too" is ticked
   const $ = (s) => box.querySelector(s);
   const joinUrl = () => location.origin + "/play/?code=" + code;
 
@@ -19,6 +20,8 @@
     [...document.body.children].forEach((el) => { if (el !== box && el.tagName !== "SCRIPT") el.inert = true; });   // the page behind cannot be reached with the keyboard
     stage = $("[data-stage]"); foot = $("[data-foot]");
     BQ.stars(box); BQ.soundButton($("[data-sound]"));
+    box.addEventListener("keydown", keys);
+    box.addEventListener("click", (e) => { const li = e.target.closest(".bq-answers.is-mine > li"); if (li) pick([...li.parentNode.children].indexOf(li)); });
     $("[data-full]").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen(); });
     $("[data-exit]").addEventListener("click", () => { if (phase === "end" || !players.length) return quit(); ask("End the game for everyone?", "End the game", quit); });
     box.focus();
@@ -29,6 +32,7 @@
   }
   function shut() {
     if (stopTimer) stopTimer();
+    if (mine) { mine.link.stop(); mine = null; }
     BQ.sound.music(null);
     try { sessionStorage.removeItem(KEEP); } catch (e) { /* storage is off */ }
     if (document.fullscreenElement) document.exitFullscreen();
@@ -78,17 +82,62 @@
     foot.querySelector("[data-lock]").textContent = locked ? "Open the doors" : "Close the doors";
   }
 
+  /* ---------- The host as a player: a second, ordinary player connection, so the server marks and ranks it like any other ---------- */
+  const keep = () => { try { sessionStorage.setItem(KEEP, JSON.stringify(saved)); } catch (e) { /* storage is off */ } };
+  function joinMe() {
+    if (!myName || mine) return;
+    const me = mine = { n: -1, done: -1, open: false, result: null };
+    me.link = BQ.connect(code, () => ({ t: "resume", id: (saved.me || {}).id || "", token: (saved.me || {}).token || "" }), (m) => {
+      if (!box || mine !== me) return;
+      if (m.t === "rejoin") me.link.send({ t: "join", name: myName, ship: BQ.randomShip() });
+      else if (m.t === "no" && m.why !== "full" && m.why !== "locked" && myName !== "Host") { myName = "Host"; me.link.send({ t: "join", name: myName, ship: BQ.randomShip() }); }   // a name the server refuses
+      else if (m.t === "you") { saved.me = { id: m.id, token: m.token }; keep(); }
+      else if (m.t === "q") me.n = m.n;
+      else if (m.t === "locked") me.done = me.n;
+      else if (m.t === "result") me.result = m;
+      else if (m.t === "bye") { if (m.why === "kicked") { myName = saved.name = ""; keep(); mine = null; const el = box.querySelector("[data-you]"); if (el) el.remove(); const list = stage.querySelector(".bq-answers"); if (list) list.classList.remove("is-mine"); } return; }
+      else return;
+      paintMine();
+    }, () => {});
+  }
+  function paintMine() {
+    const el = box && box.querySelector("[data-you]");
+    if (!el || !mine || !last) return;
+    const r = mine.result;
+    if (phase === "question") {
+      const done = mine.done === last.n, can = mine.open && !done, list = stage.querySelector(".bq-answers");
+      el.textContent = done ? "Your answer is in." : can ? "Your turn: press A to D (stays hidden) or tap." : "You are playing too.";
+      list.classList.toggle("is-mine", can);
+      [...list.children].forEach((li) => { if (can) { li.tabIndex = 0; li.setAttribute("role", "button"); } else { li.removeAttribute("tabindex"); li.removeAttribute("role"); } });
+    } else if (r && r.n === last.n) el.textContent = "You: " + (r.right ? "correct" : r.answered ? "not this time" : "no answer") + ", " + (r.gain > 0 ? "+" : "") + BQ.points(r.gain) + " points. " + BQ.place(r.rank) + " of " + r.of + ".";
+  }
+  // Nothing on the screen shows which answer was picked, because the class can see it.
+  function pick(i) {
+    if (!mine || phase !== "question" || !mine.open || mine.done === last.n || i < 0 || i >= last.options.length || box.querySelector(".bq-ask")) return;
+    mine.link.send({ t: "answer", n: last.n, c: i, boost: false });
+    if (document.activeElement) document.activeElement.blur();   // a focus ring would give the choice away
+    box.focus();
+  }
+  function keys(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const li = e.target.closest(".bq-answers.is-mine > li"), k = e.key.toLowerCase();
+    if (li && (k === "enter" || k === " ")) { e.preventDefault(); return pick([...li.parentNode.children].indexOf(li)); }
+    if (k.length === 1) pick("abcd".indexOf(k) >= 0 ? "abcd".indexOf(k) : "1234".indexOf(k));
+  }
+
   /* ---------- Question ---------- */
   const answers = (options, extra) => '<ol class="bq-answers">' + options.map((o, i) => '<li class="bq-answer bq-a' + i + " " + (extra ? extra(i).cls : "") + '"><b>' + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span>" + (extra ? extra(i).html : "") + "</li>").join("") + "</ol>";
   function ask1(m) {
     last = m;
     show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q">' + esc(m.q) + "</h2>" + (m.img ? '<img class="bq-img" src="' + esc(m.img) + '" alt="' + esc(m.alt || "Picture for this question") + '">' : "") + '<p class="bq-ready" role="status"></p><div class="bq-live" hidden><div class="bq-fuel bq-fuel--big"><i></i><span class="bq-secs"></span></div>' + answers(m.options) + "</div>", "question",
-      '<p class="bq-answered"><b data-a>0</b> of <span data-of>' + players.length + '</span> answered</p><button type="button" class="bq-btn bq-btn--plain" data-main>Show the answer now</button>');
+      '<p class="bq-answered"><b data-a>0</b> of <span data-of>' + players.length + '</span> answered</p>' + (mine ? '<p class="bq-you" data-you role="status"></p>' : "") + '<button type="button" class="bq-btn bq-btn--plain" data-main>Show the answer now</button>');
     press("[data-main]", () => link.send({ t: "show", n: m.n }));
     BQ.sound.music(null);
+    if (mine) { mine.open = false; paintMine(); }
     let shown = -1;
     const open = () => {
       $(".bq-ready").remove(); $(".bq-live").hidden = false; BQ.sound.play("go"); BQ.sound.music("think");
+      if (mine) { mine.open = true; paintMine(); }
       const fuel = $(".bq-fuel"), bar = fuel.querySelector("i"), secs = $(".bq-secs"); shown = -1;
       stopTimer = BQ.timer(m.left - m.wait, m.secs * 1000, (s, share) => { bar.style.transform = "scaleX(" + share + ")"; if (s !== shown) { shown = s; secs.textContent = s; fuel.classList.toggle("is-low", s <= 5); if (s <= 5 && s > 0) BQ.sound.play("tick"); } });
     };
@@ -100,9 +149,10 @@
     last = m; BQ.sound.music(null); BQ.sound.play("reveal");
     const none = m.players - m.counts.reduce((a, b) => a + b, 0);
     show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q bq-q--small">' + esc(m.q) + '</h2><ol class="bq-answers"><li class="bq-answer is-right bq-a' + m.correct + '"><b>' + BQ.LETTERS[m.correct] + "</b><span>" + esc(m.options[m.correct]) + "</span></li></ol>" +
-      (m.explain ? '<p class="bq-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bq-facts">' + m.counts[m.correct] + " of " + m.players + " right" + (none ? ", " + none + " did not answer" : "") + (m.boosted ? ", " + BQ.plural(m.boosted, "booster") + " used" : "") + "</p>", "reveal",
+      (m.explain ? '<p class="bq-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bq-facts">' + m.counts[m.correct] + " of " + m.players + " right" + (none ? ", " + none + " did not answer" : "") + (m.boosted ? ", " + BQ.plural(m.boosted, "booster") + " used" : "") + "</p>" + (mine ? '<p class="bq-facts" data-you role="status"></p>' : ""), "reveal",
       '<button type="button" class="bq-btn bq-btn--go" data-main>' + "Flight map</button>");
     press("[data-main]", () => map(m));
+    paintMine();
   }
 
   /* ---------- Flight map: ships fly up as they score, and the class fills one fuel tank together ---------- */
@@ -122,6 +172,7 @@
     const hard = played.map((q, i) => ({ q: q, i: i })).filter((x) => x.q.right < n).sort((a, b) => a.q.right - b.q.right).slice(0, 3);
     show('<div class="bq-final ' + (won ? "is-won" : "is-lost") + '"><div class="bq-launch" aria-hidden="true"><span class="bq-moon"></span><span class="bq-rocket">' + BQ.ship(0) + '</span></div><h2 class="bq-mission">' + (won ? "Mission complete!" : "So close to the Moon!") + "</h2><p>The class got " + Math.round(m.fuel * 100) + "% of answers right. " + (won ? "That is enough fuel to reach the Moon." : "The Moon needs " + Math.round(m.mission * 100) + "%. Try again to get there.") + "</p>" +
       '<ol class="bq-podium">' + m.results.slice(0, 3).map((p, i) => '<li class="bq-p' + (i + 1) + '">' + BQ.ship(p.ship) + "<b>" + esc(p.name) + "</b><span>" + BQ.points(p.score) + '</span><i>' + BQ.place(i + 1) + "</i></li>").join("") + "</ol>" +
+      (saved.me ? m.results.map((p, i) => (p.id === saved.me.id ? "<p>You finished <b>" + BQ.place(i + 1) + "</b> of " + n + ".</p>" : "")).join("") : "") +
       (hard.length ? '<section class="bq-hard"><h3>Worth going over again</h3><ul>' + hard.map((x) => "<li><b>" + x.q.right + " of " + n + " right</b> " + esc(x.q.q) + "<br>Answer: " + esc(x.q.options[x.q.correct]) + "</li>").join("") + "</ul></section>" : "") + "</div>", "end",
       '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--go" data-main>Close the game</button>');
     press("[data-save]", save); press("[data-main]", quit);
@@ -150,7 +201,7 @@
         link.send({ t: "quiz", madeUp: quiz.madeUp, quiz: { title: quiz.title, questions: quiz.questions.map((q) => ({ q: q.q, options: q.options, correct: q.correct, secs: q.secs, explain: q.explain, alt: q.alt })) } });
         quiz.questions.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); });
         link.send({ t: "ready" });
-      } else if (m.phase === "lobby") lobby();
+      } else { if (m.phase === "lobby") lobby(); if (m.phase !== "end") joinMe(); }
     } else if (m.t === "crew") { players = m.players; locked = m.locked; if (phase === "lobby") crew(); }
     else if (m.t === "q") ask1(m);
     else if (m.t === "count") { if (phase === "question") { $("[data-a]").textContent = m.a; $("[data-of]").textContent = m.of; } }
@@ -168,11 +219,11 @@
     if (r.status === 429) return "Too many games were started in the last minute. Wait a minute, then try again.";
     if (!r.ok) return "The game server is not available right now. Please try again later.";
     const d = await r.json(); code = d.code; hostKey = d.hostKey; players = []; before = {}; last = null; locked = false;
-    try { sessionStorage.setItem(KEEP, JSON.stringify(d)); } catch (e) { /* storage is off */ }
+    myName = quiz.hostName || ""; saved = { code: code, hostKey: hostKey, name: myName }; keep();
     build(); show('<p class="bq-message">Fuelling up...</p>', "setup"); connect(quiz);
     return "";
   };
   // If the host reloads the page in the middle of a game, the builder offers to go back to it.
   BQ.hostSaved = () => { try { return JSON.parse(sessionStorage.getItem(KEEP)); } catch (e) { return null; } };
-  BQ.hostResume = () => { const d = BQ.hostSaved(); if (!d) return; BQ.sound.wake(); code = d.code; hostKey = d.hostKey; players = []; before = {}; build(); show('<p class="bq-message">Going back to your game...</p>', "setup"); connect(null); };
+  BQ.hostResume = () => { const d = BQ.hostSaved(); if (!d) return; BQ.sound.wake(); code = d.code; hostKey = d.hostKey; saved = d; myName = d.name || ""; players = []; before = {}; build(); show('<p class="bq-message">Going back to your game...</p>', "setup"); connect(null); };
 })();
