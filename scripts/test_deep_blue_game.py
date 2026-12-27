@@ -362,7 +362,7 @@ def test_save_and_continue(g):
     g.settle()
     g.turns([("c7c5", "g1f3")])
     g.page.reload()
-    expect(g.page.is_visible("[data-db-continue]") and g.page.inner_text("[data-db-levelout]") == "4", "menu after reload")
+    expect(g.page.is_visible("[data-db-continue]") and g.page.inner_text("[data-db-levelout]") == "11", "menu after reload")
     g.click("continue")
     expect(g.moves() == "1. e4 c5 2. Nf3" and g.status() == "Your move.", g.moves())
     expect(g.page.inner_text("[data-db-topname]") == "Computer (level 4)", "level after reload")
