@@ -253,31 +253,14 @@
   const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); const at = id.slice(cut + 1); return at === "all" ? { part: p, name: p.p, at } : { part: p, name: p.u[at][0], at: Number(at) }; };
   const box = (id, name, n) => '<label class="bb-check"><input type="checkbox" value="' + esc(id) + '"' + (ticked.has(id) ? " checked" : "") + "><span>" + esc(name) + " <small>(" + n + ")</small></span></label>";
   const chipName = (u) => u.at === "all" ? u.name : u.part.p + ": " + u.name;
-  const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), courseBox = $("[data-ready-courses]"), courseList = $("[data-ready-course-list]"), courses = new Set(), coreBox = $("[data-ready-core]");
-  const allGroups = [...$("[data-ready-part]").content.querySelectorAll("optgroup")];
+  const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), coreBox = $("[data-ready-core]");
   const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value || (subjectBox.value === "science" && subject === "biology"));   // Science takes in Biology too
-  function listParts() {   // a tick box for each course that matches the level and subject
-    const offered = [];
-    courseList.innerHTML = allGroups.map((g) => {
-      const rows = [...g.querySelectorAll("option")].filter((o) => fits(o.dataset.level, o.dataset.subject));
-      rows.forEach((o) => offered.push(o.value));
-      return rows.length ? "<strong>" + esc(g.label) + "</strong>" + rows.map((o) => '<label class="bb-check"><input type="checkbox" value="' + esc(o.value) + '"' + (courses.has(o.value) ? " checked" : "") + "><span>" + esc(o.textContent) + "</span></label>").join("") : "";
-    }).join("");
-    const choice = offered.length > 1;   // with only one course there is nothing to choose
-    courseBox.closest(".np-field").hidden = !choice;
-    courses.forEach((k) => { if (!choice || !offered.includes(k)) courses.delete(k); });
-    nameCourses();
-  }
-  function nameCourses() {   // the closed box says what is chosen
-    const chosen = [...courseList.querySelectorAll("input:checked")];
-    $("[data-ready-course-name]").textContent = !chosen.length ? "Any course" : chosen.length > 1 ? chosen.length + " courses" : chosen[0].nextElementSibling.textContent;
-  }
   async function filterUnits() {   // shows only the units that match the chosen part and every typed word
     const words = $("[data-ready-find]").value.toLowerCase().split(/\s+/).filter(Boolean), note = $("[data-ready-note]");
     if (!parts) { try { parts = await getJson("units"); } catch (e) { note.textContent = "The list of units could not be loaded. Check your internet connection."; return; } return filterUnits(); }
-    const ask = courses.size || levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
+    const ask = levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
     let heading = "";
-    unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s) && (!courses.size || courses.has(p.k))).map((p) => {
+    unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s)).map((p) => {
       if (p.h) {   // one tick box for the whole course; a typed word can match the course or any lesson in it
         const all = (p.p + " " + p.u.map((u) => u[0]).join(" ")).toLowerCase(), first = p.h !== heading;
         if (!words.every((w) => all.includes(w))) return "";
@@ -289,7 +272,7 @@
       return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => box(u.id, u.name, u.n)).join("") : "";
     }).join("");
     unitBox.hidden = !shown.length; unitBox.scrollTop = 0;
-    note.textContent = !ask ? "Choose a level, subject or course, or type a word. Then tick one or more boxes." : shown.length ? "Tick one or more. The number of questions is in brackets." : "Nothing found. Try another word, or choose Any level, Any subject and Any course.";
+    note.textContent = !ask ? "Choose a level or subject, or type a word. Then tick one or more boxes." : shown.length ? "Tick one or more. The number of questions is in brackets." : "Nothing found. Try another word, or choose Any level and Any subject.";
     drawChosen();
   }
   function drawChosen() {   // the ticked units stay in view, whatever the filter shows
@@ -300,9 +283,7 @@
     // "Core only" shows when a subject with Core and Supplement questions is listed or ticked.
     $("[data-ready-core-row]").hidden = !shown.concat([...ticked]).some((id) => unitOf(id).part.u.some((x) => x[2] < x[1]));
   }
-  [levelBox, subjectBox].forEach((box) => box.addEventListener("change", () => { listParts(); filterUnits(); }));
-  courseList.addEventListener("change", (e) => { if (e.target.checked) courses.add(e.target.value); else courses.delete(e.target.value); nameCourses(); filterUnits(); });
-  document.addEventListener("click", (e) => { if (!courseBox.contains(e.target)) courseBox.open = false; });   // a press anywhere else closes the list
+  [levelBox, subjectBox].forEach((box) => box.addEventListener("change", filterUnits));
   coreBox.addEventListener("change", filterUnits);
   $("[data-ready-find]").addEventListener("input", filterUnits);
   unitBox.addEventListener("change", (e) => { if (e.target.checked) ticked.add(e.target.value); else ticked.delete(e.target.value); drawChosen(); });
@@ -351,7 +332,7 @@
   $("[data-save-low]").addEventListener("click", () => $("[data-save]").click());   // the same Save as at the top
   function resetFilters() {   // puts every ready-made menu and tick box back to how the page first loads
     levelBox.value = subjectBox.value = $("[data-difficulty]").value = $("[data-ready-find]").value = "";
-    $("[data-ready-count]").value = "10"; coreBox.checked = false; ticked.clear(); courses.clear(); courseBox.open = false; $("[data-ready-pick]").hidden = false; listParts(); filterUnits();
+    $("[data-ready-count]").value = "10"; coreBox.checked = false; ticked.clear(); $("[data-ready-pick]").hidden = false; filterUnits();
   }
   function clearQuiz() {   // empties the quiz and the filters. An empty quiz never replaces the one kept for undo.
     if (!BQ.builder.isEmpty()) undoAll = quiz;
@@ -419,7 +400,7 @@
     const d = JSON.parse(localStorage.getItem(DRAFT));
     if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; undoAll = quiz; quiz = { title: "", questions: [] }; $("[data-undo-all]").hidden = false; }
   } catch (e) { /* storage is off or the draft is broken */ }
-  open = -1; draw(); listParts();
+  open = -1; draw();
   // For js/quiz-teacher.js. quiz.saved says which saved quiz this is ({ id, updated, mark }). It travels with the draft and with
   // "Bring back my last quiz", but a new quiz or a quiz file starts without it, so it can never overwrite the wrong one.
   BQ.builder = { room: room, addToCheck: addToCheck, quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };
