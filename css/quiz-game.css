@@ -234,7 +234,8 @@ html.bq-open { overflow: hidden; }
 /* Single player (js/quiz-solo.js): the answers are buttons */
 .bq-solo button.bq-answer { width: 100%; font-family: inherit; cursor: pointer; }
 .bq-solo button.bq-answer:disabled { cursor: default; }
-.bq-solo .bq-answer em { width: auto; font-size: 0.75em; font-weight: 700; }
+.bq-solo .bq-answer { position: relative; }
+.bq-solo .bq-answer em { position: absolute; top: -0.7em; right: 10px; width: auto; padding: 1px 8px; border-radius: 8px; background: #fff; color: #1b1057; font-size: 0.7em; font-weight: 700; }   /* sits on the edge, so the answer does not grow */
 
 /* ---------- The players' page ---------- */
 body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; font-size: 1.05rem; line-height: 1.45; }
