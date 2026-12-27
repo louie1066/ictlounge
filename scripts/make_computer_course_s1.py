@@ -5,8 +5,9 @@ from computer_course_lib import *
 # text 20px or more, no real logos. "section-1" is the 480x340 section picture.
 PICTURES = {
     "section-1": "A friendly desk in a garden shed office: an open laptop, a phone and a tablet beside a potted plant and a small watering can. A window shows garden beds outside. No words.",
-    "kinds-of-computer.svg": "Five computers on a plain background in two rows, each with one label under it: 'Desktop' (a monitor, a separate tall case, a keyboard and a mouse), "
-        "'All-in-one' (a thick screen on a stand with a keyboard and mouse, no case), 'Laptop' (open, with keyboard and touchpad), 'Tablet' (a flat screen held upright) and 'Phone' (a small flat screen).",
+    "desktop-computers.svg": "Two panels side by side, labelled Desktop and All-in-one.",
+    "laptop.svg": "One open laptop, labelled Laptop.",
+    "tablet-and-phone.svg": "Two panels side by side, labelled Tablet and Phone.",
     "hidden-computers.svg": "Four equal cards in a 2x2 grid, each with a simple drawing and a label: 'Washing machine', 'Microwave', 'Car' and 'Watering timer' (a timer on a garden tap with a hose). "
         "In each drawing a small glowing chip symbol sits near the control panel or dashboard. Title at the top: 'A computer hides inside'.",
     "kitchen-comparison.svg": "One kitchen scene in three clear areas, no arrows. A cook following a recipe card, labelled 'Cook = processor'. A worktop in front of the cook with a few ingredients and a bowl, "
@@ -96,18 +97,20 @@ L = [
               "<p>You will often see the letters <strong>PC</strong>. They stand for <strong>personal computer</strong>: a computer made for one person to use at a time.</p>"
               "<!--term--><p>A desktop usually has a box called the case, with a separate screen, keyboard and mouse.</p>"
               "<p>An <strong>all-in-one</strong> is a desktop with the working parts built in behind the screen, so there is no separate box.</p>",
-              image=pic("kinds-of-computer.svg", "Five kinds of computer side by side: desktop, all-in-one, laptop, tablet and phone."),
+              image=pic("desktop-computers.svg", "A desktop computer with a separate case, next to an all-in-one computer.", h=248),
               terms=[term("Desktop computer", "A computer that stays in one place and plugs into the wall.")]),
         learn("The laptop",
               "<!--term--><p>The screen is in the lid. The keyboard and a touchpad are in the bottom half.</p>"
               "<p>A laptop has a <strong>battery</strong>, which stores electricity. That means you can use it for a while without a plug. When the battery runs low, you connect the charger.</p>"
               "<p>Tess likes the idea of carrying a laptop from the shed to a garden bench.</p>",
+              image=pic("laptop.svg", "An open laptop with its screen, keyboard and touchpad.", h=360),
               terms=[term("Laptop", "A computer that folds shut like a book, so you can carry it.")]),
         learn("Tablets and phones",
               "<!--term--><p>You use a tablet by touching the glass. Some tablets can have a keyboard added.</p>"
               "<p>A <strong>smartphone</strong>, usually called a phone, is a small computer that fits in a pocket and can also make calls.</p>"
               "<p>So if you use a smartphone, you have used a computer already. Some ideas in this course will feel familiar.</p>"
               "<p>Very large computers called <strong>servers</strong> store websites and send them to other computers.</p>",
+              image=pic("tablet-and-phone.svg", "A tablet next to a smartphone.", h=248),
               terms=[term("Tablet", "A flat computer that is mostly screen.")]),
         match_task("Help Tess sort them out",
                    "<p>Put each description in the right box. Choose a card first, then choose its box.</p>",
