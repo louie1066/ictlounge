@@ -1,0 +1,1298 @@
+{
+ "lessons": [
+  {
+   "id": "look-around-file-explorer",
+   "title": "Look Around File Explorer",
+   "summary": "Open the app that shows your files and move between folders.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Omar's cabinet",
+     "html": "<p>Omar, who runs the snack bar, keeps everything in one folder called <strong>Cabinet</strong>. He cannot find anything. You are going to sort it out.</p><p>A <strong>file</strong> is one saved thing, such as a note or a photo. A <strong>folder</strong> is a box that holds files and other folders.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "File",
+       "say": "One saved thing on a PC, with its own name.",
+       "eg": "Price list"
+      },
+      {
+       "word": "Folder",
+       "say": "A named box for files and other folders.",
+       "eg": "Documents"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The file window",
+     "html": "<p><strong>File Explorer</strong> shows what is in your folders. Open it from the taskbar, or with <strong>Win + E</strong> (under <strong>Keys</strong> on the practice PC).</p><!--term--><!--term--><!--term--><p>The list on the left takes you to main places. The strip at the top shows where you are now. On a phone, the left list hides behind a button.</p>",
+     "terms": [
+      {
+       "word": "File Explorer",
+       "say": "The app for looking at and tidying your files.",
+       "eg": "Win + E"
+      },
+      {
+       "word": "Navigation pane",
+       "say": "The list of places at the left of File Explorer."
+      },
+      {
+       "word": "Address bar",
+       "say": "The strip that shows which folder you are in.",
+       "eg": "Documents > Cabinet"
+      }
+     ],
+     "image": {
+      "src": "windows-course/explorer-parts.svg",
+      "alt": "A File Explorer window with its address bar, buttons, navigation pane and file list labelled.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Win + E",
+       "say": "Opens File Explorer"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "In and out of folders",
+     "html": "<p>Double-click a folder to go inside. On a touch screen, tap it once to select it and tap it again.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Button</th><th scope=\"col\">Takes you</th></tr></thead><tbody><tr><td>Back</td><td>To where you were before</td></tr><tr><td>Up</td><td>To the folder that holds this one</td></tr><tr><td>A name in the address bar</td><td>Straight to that folder</td></tr></tbody></table></div><p>A file opens in its own app when you double-click it.</p>",
+     "cheat": [
+      {
+       "code": "Double-click a folder",
+       "say": "Goes inside"
+      },
+      {
+       "code": "Alt + Up",
+       "say": "Up one folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: go for a walk",
+     "html": "<p>Explore. You cannot break anything here.</p><ol><li>Open <strong>File Explorer</strong> from the taskbar.</li><li>Choose <strong>Documents</strong>, then open <strong>Cabinet</strong>.</li><li>Open <strong>Deliveries</strong>.</li><li>Use <strong>Up</strong>, then <strong>Back</strong>.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Deliveries/Week 1.txt": "Popcorn kernels arrive on Tuesday.\n",
+       "Documents/Cabinet/Deliveries/Week 2.txt": "Lemonade arrives on Thursday.\n",
+       "Documents/Cabinet/Deliveries/Week 3.txt": "Paper cups arrive on Friday.\n",
+       "Documents/Cabinet/Photos": null,
+       "Documents/Cabinet/Photos/Foyer.jpg": {
+        "kb": 900
+       }
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You are inside a folder and want the folder that holds it. Which button do you press?",
+     "options": [
+      "The Up arrow",
+      "The New button",
+      "The Delete bin",
+      "The Sort button"
+     ],
+     "answer": 0,
+     "explain": "Up goes one level out. Back returns to the last place you looked at, which may be somewhere else.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Find out: when is the lemonade?",
+     "html": "<p>Omar asks which day the <strong>lemonade</strong> arrives. The answer is in the <strong>Deliveries</strong> folder inside Cabinet. Open the right file.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Deliveries/Week 1.txt": "Popcorn kernels arrive on Tuesday.\n",
+       "Documents/Cabinet/Deliveries/Week 2.txt": "Lemonade arrives on Thursday.\n",
+       "Documents/Cabinet/Deliveries/Week 3.txt": "Paper cups arrive on Friday.\n",
+       "Documents/Cabinet/Photos": null,
+       "Documents/Cabinet/Photos/Foyer.jpg": {
+        "kb": 900
+       }
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "explorer",
+         "path": "Documents/Cabinet/Deliveries"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Cabinet/Deliveries/Week 2.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The file about lemonade is open",
+       "fail": "Open each file in Deliveries and read it. Stop at the one that mentions lemonade.",
+       "app": "notepad",
+       "path": "Documents/Cabinet/Deliveries/Week 2.txt"
+      }
+     ],
+     "solution": [
+      "Open File Explorer.",
+      "Click Documents, then open Cabinet.",
+      "Open Deliveries.",
+      "Double-click the file that mentions lemonade."
+     ],
+     "hint": "Documents first, then two folders deeper."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show Omar the photos",
+     "html": "<p>Omar is looking over your shoulder. Show him the <strong>Photos</strong> folder inside Cabinet.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Deliveries/Week 1.txt": "Popcorn kernels arrive on Tuesday.\n",
+       "Documents/Cabinet/Deliveries/Week 2.txt": "Lemonade arrives on Thursday.\n",
+       "Documents/Cabinet/Deliveries/Week 3.txt": "Paper cups arrive on Friday.\n",
+       "Documents/Cabinet/Photos": null,
+       "Documents/Cabinet/Photos/Foyer.jpg": {
+        "kb": 900
+       }
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "explorer",
+         "path": "Documents/Cabinet/Photos"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "File Explorer shows the Photos folder in Cabinet",
+       "fail": "Go to Documents, then Cabinet, then Photos. The Pictures place on the left is a different folder.",
+       "app": "explorer",
+       "path": "Documents/Cabinet/Photos"
+      }
+     ],
+     "solution": [
+      "Open File Explorer.",
+      "Click Documents.",
+      "Open Cabinet.",
+      "Open Photos."
+     ],
+     "hint": "The folder you want is inside Cabinet, not Pictures. Read the address bar."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can get to any folder.</p>",
+     "remember": [
+      "Files hold things. Folders hold files.",
+      "Double-click to go in, Up to go out.",
+      "The address bar tells you where you are."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-and-name-folders",
+   "title": "Make and Name Folders",
+   "summary": "Create new folders, and give them names that make sense later.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A home for each kind of thing",
+     "html": "<p>Before you move anything, make the boxes. Think which groups of files Omar has: orders, photos, rotas. Give each its own folder.</p><p>A folder inside another folder is a <strong>subfolder</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Subfolder",
+       "say": "A folder that sits inside another folder.",
+       "eg": "Orders inside Cabinet"
+      }
+     ],
+     "image": {
+      "src": "windows-course/folder-tree.svg",
+      "alt": "Cabinet holds the subfolders Orders and Photos, each with files inside.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make one",
+     "html": "<ol><li>Go to the place where the folder should live.</li><li>Press <strong>New</strong> and choose <strong>Folder</strong>.</li><li>Type the name while it is highlighted.</li><li>Press Enter.</li></ol><p>On a keyboard, <strong>Ctrl + Shift + N</strong> does it in one go.</p>",
+     "cheat": [
+      {
+       "code": "New > Folder",
+       "say": "Makes a folder"
+      },
+      {
+       "code": "Ctrl + Shift + N",
+       "say": "New folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Names Windows will not take",
+     "html": "<p>Some signs are banned in names: <strong>\\ / : * ? \" &lt; &gt; |</strong>. Dates with slashes are a common trap, so use dashes: <strong>16-10</strong>.</p><p>Two things in the same folder cannot share a name. A good name says what is inside: <strong>Orders</strong> beats <strong>Stuff</strong>.</p>",
+     "cheat": [
+      {
+       "code": "\\ / : * ? \" < > |",
+       "say": "Signs you cannot use in a name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: make a folder",
+     "html": "<p>Experiment in Documents.</p><ol><li>Open File Explorer and go to <strong>Documents</strong>.</li><li>Make a folder called <strong>Test</strong>.</li><li>Try to make another one called <strong>16/10</strong> and read the message.</li><li>Delete Test when you are done.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these names will Windows accept for a folder?",
+     "options": [
+      "Film night 16-10",
+      "Film night 16/10",
+      "Film night: Friday",
+      "Film night? Friday"
+     ],
+     "answer": 0,
+     "explain": "The slash, the colon and the question mark are not allowed. A dash is fine.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two new boxes",
+     "html": "<p>Inside <strong>Documents > Cabinet</strong>, make two folders called <strong>Orders</strong> and <strong>Photos</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Cups order.txt": "200 paper cups\n",
+       "Documents/Cabinet/Foyer photo.jpg": {
+        "kb": 900
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "mkdir",
+        {
+         "path": "Documents/Cabinet/Orders"
+        }
+       ],
+       [
+        "mkdir",
+        {
+         "path": "Documents/Cabinet/Photos"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "There is an Orders folder in Cabinet",
+       "fail": "In Cabinet, press New, choose Folder and name it Orders.",
+       "path": "Documents/Cabinet/Orders",
+       "is": "dir"
+      },
+      {
+       "type": "file",
+       "label": "There is a Photos folder in Cabinet",
+       "fail": "Make the second folder in Cabinet and name it Photos.",
+       "path": "Documents/Cabinet/Photos",
+       "is": "dir"
+      }
+     ],
+     "solution": [
+      "Press New and choose Folder.",
+      "Type Orders and press Enter.",
+      "Press New and choose Folder again.",
+      "Type Photos and press Enter."
+     ],
+     "hint": "Make sure the address bar says Cabinet first."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: film night",
+     "html": "<p>Noor is planning a film night on <strong>16 October</strong>. In <strong>Documents</strong>, make a folder called <strong>Film night 16-10</strong>.</p>",
+     "win": {
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "mkdir",
+        {
+         "path": "Documents/Film night 16-10"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The film night folder is in Documents",
+       "fail": "Make it in Documents and type the name with a dash between the numbers.",
+       "path": "Documents/Film night 16-10",
+       "is": "dir"
+      }
+     ],
+     "solution": [
+      "Press New and choose Folder.",
+      "Type Film night 16-10.",
+      "Press Enter."
+     ],
+     "hint": "A slash is not allowed. What can stand in for it?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>The cabinet has drawers now.</p>",
+     "remember": [
+      "New > Folder makes a box.",
+      "Choose names that say what is inside.",
+      "Signs such as / : ? are not allowed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-and-copy-files",
+   "title": "Move and Copy Files",
+   "summary": "Put files where they belong, or make a spare copy to keep safe.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Move or copy?",
+     "html": "<p><strong>Moving</strong> takes a file to a new place. <strong>Copying</strong> makes a twin and leaves the first one alone.</p><!--term--><!--term--><p>Move a file when it is in the wrong folder. Copy it when you want a spare, or want to change one and keep the other.</p>",
+     "terms": [
+      {
+       "word": "Move",
+       "say": "Send a file to another folder. It leaves the old one."
+      },
+      {
+       "word": "Copy",
+       "say": "Make a second file just like the first."
+      }
+     ],
+     "image": {
+      "src": "windows-course/move-and-copy.svg",
+      "alt": "Moving a file empties the old folder; copying leaves a file in both folders.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The buttons and the keys",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">To</th><th scope=\"col\">Steps</th><th scope=\"col\">Keys</th></tr></thead><tbody><tr><td>Move</td><td>Select, Cut, open the other folder, Paste</td><td>Ctrl + X, Ctrl + V</td></tr><tr><td>Copy</td><td>Select, Copy, open the other folder, Paste</td><td>Ctrl + C, Ctrl + V</td></tr></tbody></table></div><p>Cut and Copy are the small buttons at the top of File Explorer, and in the right-click menu. Select several files with Ctrl and click, or by ticking the small boxes.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + X then Ctrl + V",
+       "say": "Move files"
+      },
+      {
+       "code": "Ctrl + C then Ctrl + V",
+       "say": "Copy files"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Drag, or choose from a list",
+     "html": "<p>With a mouse you can drag a file onto a folder. On a touch screen, press and hold the file and choose <strong>Move to... (for touch)</strong> or <strong>Copy to... (for touch)</strong>. Those two belong to this practice PC.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try it: shuffle some files",
+     "html": "<p>Cabinet is open, with an empty Orders folder.</p><ol><li>Drag one order onto <strong>Orders</strong>, or cut and paste it.</li><li>Press <strong>Undo</strong> in the three-dot <strong>See more</strong> menu, or Ctrl + Z.</li><li>Copy the photo and paste it in the same folder.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Cups order.txt": "200 paper cups\n",
+       "Documents/Cabinet/Popcorn order.txt": "5 sacks of kernels\n",
+       "Documents/Cabinet/Foyer photo.jpg": {
+        "kb": 900
+       },
+       "Documents/Cabinet/Orders": null
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to change a price list but keep the old one as well. What do you do first?",
+     "options": [
+      "Copy it and change the copy",
+      "Move it to another folder",
+      "Cut it and do not paste it",
+      "Delete it and start again"
+     ],
+     "answer": 0,
+     "explain": "A copy gives you two files. You can change one and the old one stays as it was.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: file the orders",
+     "html": "<p>Move <strong>Cups order</strong> and <strong>Popcorn order</strong> into the <strong>Orders</strong> folder. Leave the photo where it is.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Cups order.txt": "200 paper cups\n",
+       "Documents/Cabinet/Popcorn order.txt": "5 sacks of kernels\n",
+       "Documents/Cabinet/Foyer photo.jpg": {
+        "kb": 900
+       },
+       "Documents/Cabinet/Orders": null
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "move",
+        {
+         "paths": [
+          "Documents/Cabinet/Cups order.txt",
+          "Documents/Cabinet/Popcorn order.txt"
+         ],
+         "to": "Documents/Cabinet/Orders"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Cups order is in Orders",
+       "fail": "Select Cups order and move it into Orders.",
+       "path": "Documents/Cabinet/Orders/Cups order.txt"
+      },
+      {
+       "type": "file",
+       "label": "Popcorn order is in Orders",
+       "fail": "Popcorn order still needs to go into Orders.",
+       "path": "Documents/Cabinet/Orders/Popcorn order.txt"
+      },
+      {
+       "type": "gone",
+       "label": "No cups order is left lying loose",
+       "fail": "Use Cut or drag, so the file does not stay behind.",
+       "path": "Documents/Cabinet/Cups order.txt"
+      },
+      {
+       "type": "gone",
+       "label": "No popcorn order is left lying loose",
+       "fail": "Use Cut or drag, so the file does not stay behind.",
+       "path": "Documents/Cabinet/Popcorn order.txt"
+      },
+      {
+       "type": "file",
+       "label": "The photo has stayed in Cabinet",
+       "fail": "Only the two orders go. Put the photo back.",
+       "path": "Documents/Cabinet/Foyer photo.jpg",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click Cups order.",
+      "Hold Ctrl and click Popcorn order.",
+      "Press Cut.",
+      "Open Orders.",
+      "Press Paste."
+     ],
+     "hint": "Two files can travel together if you select both."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a spare price list",
+     "html": "<p>Noor wants a safe spare. Put a <strong>copy</strong> of <strong>Price list</strong> in the <strong>Backup</strong> folder. The first one must stay.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Price list.txt": "Small popcorn: 3 pounds\nLarge popcorn: 5 pounds\n",
+       "Documents/Cabinet/Backup": null
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "copy",
+        {
+         "paths": [
+          "Documents/Cabinet/Price list.txt"
+         ],
+         "to": "Documents/Cabinet/Backup"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Backup has a price list",
+       "fail": "Copy Price list, open Backup and paste.",
+       "path": "Documents/Cabinet/Backup/Price list.txt",
+       "has": "popcorn"
+      },
+      {
+       "type": "file",
+       "label": "The first price list is still in Cabinet",
+       "fail": "You moved it. Press Start again and use Copy, not Cut.",
+       "path": "Documents/Cabinet/Price list.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click Price list.",
+      "Press Copy.",
+      "Open Backup.",
+      "Press Paste."
+     ],
+     "hint": "Which of Cut and Copy leaves the file behind?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Files go where they should.</p>",
+     "remember": [
+      "Cut and paste moves a file.",
+      "Copy and paste makes a twin.",
+      "Ctrl + Z undoes a move made by mistake."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-rename-files",
+   "title": "Rename Files",
+   "summary": "Give files clear names, so you know what is inside at a glance.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why names matter",
+     "html": "<p>Omar has files called <strong>untitled</strong> and <strong>IMG_0771</strong>. Which holds the lemonade order? Nobody knows without opening them.</p><p>To <strong>rename</strong> a file is to give it a new name. What is inside does not change.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Rename",
+       "say": "Give a file or folder a new name.",
+       "eg": "F2"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three ways to rename",
+     "html": "<ul><li>Select the file and press <strong>F2</strong>.</li><li>Select it and press the <strong>Rename</strong> button.</li><li>Right-click it (or press and hold) and choose <strong>Rename</strong>.</li></ul><p>Type the new name and press Enter. Press Esc to keep the old one.</p>",
+     "cheat": [
+      {
+       "code": "F2",
+       "say": "Rename the selected file"
+      },
+      {
+       "code": "Esc",
+       "say": "Cancel a rename"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The part after the dot",
+     "html": "<p>Many names end with a dot and a few letters, such as <strong>.txt</strong> or <strong>.jpg</strong>. This <strong>file extension</strong> tells Windows which app should open it.</p><!--term--><p>Windows often hides it. If you can see it, leave it alone when you rename.</p>",
+     "terms": [
+      {
+       "word": "File extension",
+       "say": "The letters after the last dot that show the type of file.",
+       "eg": ".jpg is a picture"
+      }
+     ],
+     "image": {
+      "src": "windows-course/file-name-parts.svg",
+      "alt": "A file name split into the name and the ending, with examples of endings.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it: play with names",
+     "html": "<p>Rename these two however you like.</p><ol><li>Select <strong>untitled</strong> and press <strong>Rename</strong>.</li><li>Type a silly name and press Enter.</li><li>Try to give the second file the same name and read what happens.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/untitled.txt": "Lemonade order: 24 bottles\n",
+       "Documents/Cabinet/IMG_0771.jpg": {
+        "kb": 1400
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the ending .jpg on a file name tell you?",
+     "options": [
+      "It is a picture file",
+      "It is a very old file",
+      "It is locked to one user",
+      "It is kept on a stick"
+     ],
+     "answer": 0,
+     "explain": "The ending shows the type of file. Windows uses it to pick an app.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clear names",
+     "html": "<p>Rename <strong>untitled</strong> to <strong>Lemonade order</strong>, and <strong>IMG_0771</strong> to <strong>Poster photo</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/untitled.txt": "Lemonade order: 24 bottles\n",
+       "Documents/Cabinet/IMG_0771.jpg": {
+        "kb": 1400
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "rename",
+        {
+         "path": "Documents/Cabinet/untitled.txt",
+         "to": "Lemonade order"
+        }
+       ],
+       [
+        "rename",
+        {
+         "path": "Documents/Cabinet/IMG_0771.jpg",
+         "to": "Poster photo"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Lemonade order is there",
+       "fail": "Select untitled, press F2 and type Lemonade order.",
+       "path": "Documents/Cabinet/Lemonade order.txt",
+       "has": "Lemonade"
+      },
+      {
+       "type": "file",
+       "label": "Poster photo is there",
+       "fail": "Rename the photo to Poster photo.",
+       "path": "Documents/Cabinet/Poster photo.jpg"
+      },
+      {
+       "type": "gone",
+       "label": "untitled has gone",
+       "fail": "Rename the old file, do not make a new one.",
+       "path": "Documents/Cabinet/untitled.txt"
+      },
+      {
+       "type": "gone",
+       "label": "IMG_0771 has gone",
+       "fail": "Rename the old photo, do not copy it.",
+       "path": "Documents/Cabinet/IMG_0771.jpg"
+      }
+     ],
+     "solution": [
+      "Click untitled and press F2.",
+      "Type Lemonade order and press Enter.",
+      "Click IMG_0771 and press F2.",
+      "Type Poster photo and press Enter."
+     ],
+     "hint": "Spell the names as shown."
+    },
+    {
+     "type": "code",
+     "title": "Find out, then name",
+     "html": "<p><strong>Note 1</strong> and <strong>Note 2</strong> say nothing about themselves. Open each one. Then rename the cleaning one <strong>Cleaning rota</strong> and the one with numbers <strong>Phone list</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Note 1.txt": "Monday: sweep the foyer. Friday: clean the screen room.\n",
+       "Documents/Cabinet/Note 2.txt": "Staff phone numbers. Noor: 100. Omar: 101.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "rename",
+        {
+         "path": "Documents/Cabinet/Note 1.txt",
+         "to": "Cleaning rota"
+        }
+       ],
+       [
+        "rename",
+        {
+         "path": "Documents/Cabinet/Note 2.txt",
+         "to": "Phone list"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Cleaning rota holds the cleaning jobs",
+       "fail": "Read both notes. Give the one about sweeping the name Cleaning rota.",
+       "path": "Documents/Cabinet/Cleaning rota.txt",
+       "has": "sweep"
+      },
+      {
+       "type": "file",
+       "label": "Phone list holds the numbers",
+       "fail": "Give the note with phone numbers the name Phone list.",
+       "path": "Documents/Cabinet/Phone list.txt",
+       "has": "numbers"
+      }
+     ],
+     "solution": [
+      "Double-click Note 1 and read it.",
+      "Double-click Note 2 and read it.",
+      "Rename Note 1 to Cleaning rota.",
+      "Rename Note 2 to Phone list."
+     ],
+     "hint": "Read before you name."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Good names save you from opening file after file.</p>",
+     "remember": [
+      "F2 or Rename changes a name.",
+      "Leave the ending after the dot alone.",
+      "Name files after what is inside."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delete-and-get-back",
+   "title": "Delete and Get Back",
+   "summary": "Clear out old files, and rescue one that went by mistake.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Into the bin first",
+     "html": "<p>Select a file and press the <strong>Delete</strong> key, or the bin button in File Explorer. The file goes to the <strong>Recycle Bin</strong>, not away for good.</p><!--term--><p>That gives you a second chance.</p>",
+     "terms": [
+      {
+       "word": "Recycle Bin",
+       "say": "Where deleted files wait until the bin is emptied."
+      }
+     ],
+     "image": {
+      "src": "windows-course/recycle-bin-journey.svg",
+      "alt": "Delete sends a file to the Recycle Bin, Restore brings it back, and Shift plus Delete removes it for good.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Delete",
+       "say": "Sends a file to the Recycle Bin"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Bringing it back",
+     "html": "<ol><li>Double-click the <strong>Recycle Bin</strong> on the desktop.</li><li>Select the file.</li><li>Press <strong>Restore</strong>.</li></ol><p>It returns to the folder it came from. <!--term-->Pressing <strong>Ctrl + Z</strong> straight after deleting works too.</p>",
+     "terms": [
+      {
+       "word": "Restore",
+       "say": "Put a deleted file back where it was."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Restore",
+       "say": "Returns a file from the Recycle Bin"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When there is no way back",
+     "html": "<p><strong>Shift + Delete</strong> skips the bin. So does <strong>Empty Recycle Bin</strong> for everything inside it. Windows asks first: read before you say yes.</p><p>Files deleted from a USB stick usually skip the bin as well.</p>",
+     "cheat": [
+      {
+       "code": "Shift + Delete",
+       "say": "Deletes for good"
+      },
+      {
+       "code": "Empty Recycle Bin",
+       "say": "Removes everything in the bin"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: delete and rescue",
+     "html": "<p>Practise on old junk.</p><ol><li>Delete <strong>Old menu</strong>.</li><li>Open the <strong>Recycle Bin</strong> and restore it.</li><li>Delete it again, then press Ctrl + Z in File Explorer.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Old menu.txt": "Last year's snacks\n",
+       "Documents/Cabinet/Old photo.jpg": {
+        "kb": 700
+       },
+       "Documents/Cabinet/Price list.txt": "Small popcorn: 3 pounds\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these removes a file without stopping in the Recycle Bin?",
+     "options": [
+      "Shift + Delete",
+      "The Delete key",
+      "Ctrl + Z",
+      "The F2 key"
+     ],
+     "answer": 0,
+     "explain": "Shift + Delete deletes for good. The Delete key alone uses the bin.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clear the old stuff",
+     "html": "<p>Delete <strong>Old menu</strong> and <strong>Old photo</strong> so they wait in the Recycle Bin. Keep the price list.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Old menu.txt": "Last year's snacks\n",
+       "Documents/Cabinet/Old photo.jpg": {
+        "kb": 700
+       },
+       "Documents/Cabinet/Price list.txt": "Small popcorn: 3 pounds\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "delete",
+        {
+         "paths": [
+          "Documents/Cabinet/Old menu.txt",
+          "Documents/Cabinet/Old photo.jpg"
+         ]
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "in_bin",
+       "label": "Old menu is in the Recycle Bin",
+       "fail": "Select Old menu and press Delete. Do not use Shift.",
+       "name": "Old menu.txt"
+      },
+      {
+       "type": "in_bin",
+       "label": "Old photo is in the Recycle Bin",
+       "fail": "Old photo needs deleting too.",
+       "name": "Old photo.jpg"
+      },
+      {
+       "type": "file",
+       "label": "The price list is safe",
+       "fail": "Restore Price list from the Recycle Bin.",
+       "path": "Documents/Cabinet/Price list.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click Old menu.",
+      "Hold Ctrl and click Old photo.",
+      "Press Delete."
+     ],
+     "hint": "Leave the bin full this time."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: Omar's lost numbers",
+     "html": "<p>Omar deleted <strong>Phone list</strong> this morning and now needs it. Bring it back to Cabinet.</p>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Phone list.txt": "Popcorn man: 204. Cup shop: 318.\n",
+       "Documents/Cabinet/Price list.txt": "Small popcorn: 3 pounds\n"
+      },
+      "before": [
+       [
+        "delete",
+        {
+         "paths": [
+          "Documents/Cabinet/Phone list.txt"
+         ]
+        }
+       ]
+      ],
+      "do": [
+       [
+        "bin_restore",
+        {
+         "path": "Documents/Cabinet/Phone list.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Phone list is back in Cabinet",
+       "fail": "Open the Recycle Bin, select Phone list and press Restore.",
+       "path": "Documents/Cabinet/Phone list.txt",
+       "has": "318"
+      }
+     ],
+     "solution": [
+      "Double-click the Recycle Bin.",
+      "Click Phone list.",
+      "Press Restore."
+     ],
+     "hint": "Where do deleted files wait?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can tidy without fear, as long as you know which deletes can be undone.</p>",
+     "remember": [
+      "Delete goes to the Recycle Bin.",
+      "Restore puts a file back.",
+      "Shift + Delete and emptying the bin are for good."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know, then sort out Omar's cabinet.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What is a folder?",
+     "options": [
+      "A named box that holds files and folders",
+      "A single saved note, photo or music clip",
+      "A list of the windows that are open now",
+      "A place where copied words are being held"
+     ],
+     "answer": 0,
+     "explain": "Folders group things. A file is one saved item.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys open File Explorer?",
+     "options": [
+      "Win + E",
+      "Win + D",
+      "Win + L",
+      "Win + A"
+     ],
+     "answer": 0,
+     "explain": "E is for Explorer. D shows the desktop, L locks and A opens quick settings.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You cut a file and paste it into another folder. What happens to it?",
+     "options": [
+      "It moves to the new folder",
+      "It stays in both folders",
+      "It goes to the Recycle Bin",
+      "It gets a new file ending"
+     ],
+     "answer": 0,
+     "explain": "Cut and paste is a move. Copy and paste would leave it in both.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which key starts renaming the file you have selected?",
+     "options": [
+      "F2",
+      "F4",
+      "Esc",
+      "Tab"
+     ],
+     "answer": 0,
+     "explain": "F2 lets you type a new name. Enter keeps it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You deleted a file an hour ago by mistake. Where do you look first?",
+     "options": [
+      "In the Recycle Bin",
+      "In the Start menu",
+      "In quick settings",
+      "In the clipboard"
+     ],
+     "answer": 0,
+     "explain": "Deleted files wait in the Recycle Bin, where you can restore them.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is 'Orders' a better folder name than 'New folder'?",
+     "options": [
+      "It tells you what is kept inside",
+      "It takes up less room on the drive",
+      "It makes the folder open much faster",
+      "It stops anyone from deleting it"
+     ],
+     "answer": 0,
+     "explain": "A name that describes the contents helps you find things later.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project: tidy the cabinet",
+     "html": "<p>Time to finish Omar's Cabinet.</p><ol><li>Make folders called <strong>Orders</strong> and <strong>Photos</strong>.</li><li>Move both orders into Orders and both photos into Photos.</li><li><strong>untitled</strong> is a list of suppliers. Rename it <strong>Supplier list</strong>.</li><li>Delete <strong>Old menu</strong>.</li><li>Omar binned <strong>Cleaning rota</strong> by mistake. Bring it back.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Cabinet/Popcorn order.txt": "5 sacks of kernels\n",
+       "Documents/Cabinet/Cups order.txt": "200 paper cups\n",
+       "Documents/Cabinet/Foyer photo.jpg": {
+        "kb": 900
+       },
+       "Documents/Cabinet/Snack bar photo.jpg": {
+        "kb": 1100
+       },
+       "Documents/Cabinet/untitled.txt": "Suppliers: Popcorn man 204, Cup shop 318.\n",
+       "Documents/Cabinet/Old menu.txt": "Last year's snacks\n",
+       "Documents/Cabinet/Cleaning rota.txt": "Monday: Riley. Friday: Omar.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Cabinet"
+        }
+       ]
+      ],
+      "before": [
+       [
+        "delete",
+        {
+         "paths": [
+          "Documents/Cabinet/Cleaning rota.txt"
+         ]
+        }
+       ]
+      ],
+      "do": [
+       [
+        "mkdir",
+        {
+         "path": "Documents/Cabinet/Orders"
+        }
+       ],
+       [
+        "mkdir",
+        {
+         "path": "Documents/Cabinet/Photos"
+        }
+       ],
+       [
+        "move",
+        {
+         "paths": [
+          "Documents/Cabinet/Popcorn order.txt",
+          "Documents/Cabinet/Cups order.txt"
+         ],
+         "to": "Documents/Cabinet/Orders"
+        }
+       ],
+       [
+        "move",
+        {
+         "paths": [
+          "Documents/Cabinet/Foyer photo.jpg",
+          "Documents/Cabinet/Snack bar photo.jpg"
+         ],
+         "to": "Documents/Cabinet/Photos"
+        }
+       ],
+       [
+        "rename",
+        {
+         "path": "Documents/Cabinet/untitled.txt",
+         "to": "Supplier list"
+        }
+       ],
+       [
+        "delete",
+        {
+         "paths": [
+          "Documents/Cabinet/Old menu.txt"
+         ]
+        }
+       ],
+       [
+        "bin_restore",
+        {
+         "path": "Documents/Cabinet/Cleaning rota.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "count",
+       "label": "Orders holds the two orders",
+       "fail": "Make Orders in Cabinet and move both order files into it.",
+       "path": "Documents/Cabinet/Orders",
+       "n": 2
+      },
+      {
+       "type": "file",
+       "label": "The popcorn order is in Orders",
+       "fail": "Move Popcorn order into Orders.",
+       "path": "Documents/Cabinet/Orders/Popcorn order.txt"
+      },
+      {
+       "type": "file",
+       "label": "The cups order is in Orders",
+       "fail": "Move Cups order into Orders.",
+       "path": "Documents/Cabinet/Orders/Cups order.txt"
+      },
+      {
+       "type": "file",
+       "label": "The foyer photo is in Photos",
+       "fail": "Make Photos in Cabinet and move both photos into it.",
+       "path": "Documents/Cabinet/Photos/Foyer photo.jpg"
+      },
+      {
+       "type": "file",
+       "label": "The snack bar photo is in Photos",
+       "fail": "Move Snack bar photo into Photos.",
+       "path": "Documents/Cabinet/Photos/Snack bar photo.jpg"
+      },
+      {
+       "type": "file",
+       "label": "Supplier list has a clear name",
+       "fail": "Rename untitled to Supplier list, and keep it in Cabinet.",
+       "path": "Documents/Cabinet/Supplier list.txt",
+       "has": "Suppliers"
+      },
+      {
+       "type": "in_bin",
+       "label": "Old menu is in the Recycle Bin",
+       "fail": "Delete Old menu with the Delete key.",
+       "name": "Old menu.txt"
+      },
+      {
+       "type": "file",
+       "label": "Cleaning rota is back",
+       "fail": "Open the Recycle Bin and restore Cleaning rota.",
+       "path": "Documents/Cabinet/Cleaning rota.txt"
+      }
+     ],
+     "solution": [
+      "Make the Orders and Photos folders.",
+      "Select the two orders, Cut, open Orders and Paste.",
+      "Go Up, select the two photos, Cut, open Photos and Paste.",
+      "Go Up and rename untitled to Supplier list.",
+      "Delete Old menu.",
+      "Open the Recycle Bin and restore Cleaning rota."
+     ],
+     "hint": "Folders first, then fill them.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 3 done",
+     "html": "<p>Omar can find everything again. In Section 4 you will change settings to get the PC ready for the evening show.</p><p>On your own PC, try one folder in Documents for schoolwork or a hobby.</p>",
+     "remember": [
+      "Make folders, then move files into them.",
+      "Name things so you can find them.",
+      "Check the Recycle Bin before you panic."
+     ]
+    }
+   ]
+  }
+ ]
+}

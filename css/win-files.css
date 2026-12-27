@@ -1,0 +1,186 @@
+/* The Windows 11 course: the file apps (js/win-files.js), class prefix .wf-. Colours come from the practice PC's variables.
+   Parts: shared buttons and bars, File Explorer (tabs, address, commands, panes, views), dialogs, Notepad, Recycle Bin, Photos. */
+
+/* ---------- shared ---------- */
+.win-desk .wf-ex, .win-desk .wf-np, .win-desk .wf-bin, .win-desk .wf-photos { position: absolute; inset: 0; display: flex; flex-direction: column; min-width: 0; font-size: 13px; }
+.win-desk .wf-ex { min-height: 320px; container: wf / inline-size; }
+.win-desk .wf-tool { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: 36px; min-height: 36px; padding: 0 8px; }
+.win-desk .wf-tool:hover, .win-desk .wf-menu:hover { background: var(--w-hover); }
+.win-desk .wf-tool[aria-disabled="true"] { color: var(--w-muted); opacity: 0.45; cursor: default; }
+.win-desk .wf-tool[aria-disabled="true"]:hover { background: transparent; }
+.win-desk .wf-tool[aria-pressed="true"] { background: var(--w-hover); box-shadow: inset 0 -3px 0 var(--w-accent); }
+.win-desk .wf-tool .win-ico { width: 18px; height: 18px; }
+.win-desk .wf-cmd { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px 6px; border-bottom: 1px solid var(--w-line); }
+.win-desk .wf-gap { flex: none; width: 1px; height: 24px; margin: 0 4px; background: var(--w-line); }
+.win-desk .wf-status { display: flex; flex: none; flex-wrap: wrap; gap: 2px 18px; padding: 3px 12px; border-top: 1px solid var(--w-line); background: var(--w-panel); color: var(--w-muted); font-size: 13px; }
+.win-desk .wf-muted { color: var(--w-muted); }
+.win-desk p.wf-none { padding: 20px 16px; color: var(--w-muted); text-align: center; }
+.win-desk .wf-plug { align-self: flex-start; margin: 8px 16px; min-height: 40px; gap: 8px; display: inline-flex; align-items: center; }
+.win-desk .wf-plug[hidden] { display: none; }
+@media (pointer: coarse) { .win-desk .wf-tool { min-width: 40px; min-height: 40px; } }
+
+/* ---------- Explorer: tabs, address, search ---------- */
+.win-desk .wf-tabs { display: flex; flex: none; align-items: flex-end; gap: 3px; min-width: 0; overflow-x: auto; padding: 3px 6px 0; background: var(--w-panel); scrollbar-width: thin; }
+.win-desk .wf-tab { display: flex; flex: 0 1 180px; align-items: center; min-width: 108px; border-radius: 8px 8px 0 0; }
+.win-desk .wf-tab.is-on { background: var(--w-card); }
+.win-desk .wf-tab-go { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 0 4px 0 10px; text-align: left; }
+.win-desk .wf-tab-go .wf-lab { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.win-desk .wf-tab-x { min-width: 32px; padding: 0; }
+.win-desk .wf-tab-x .win-ico { width: 12px; height: 12px; }
+@media (pointer: coarse) { .win-desk .wf-tab-go { min-height: 40px; } .win-desk .wf-tab-x { min-width: 40px; } }
+.win-desk .wf-addr { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px 6px; border-bottom: 1px solid var(--w-line); }
+.win-desk .wf-crumbs { display: flex; flex: 1 1 160px; align-items: center; min-width: 0; min-height: 36px; overflow-x: auto; margin: 0 4px; padding: 0 8px; border: 1px solid var(--w-line); border-radius: 6px; white-space: nowrap; scrollbar-width: none; }
+.win-desk .wf-crumbs > .win-ico { width: 16px; height: 16px; }
+.win-desk .wf-crumb { flex: none; min-width: 32px; min-height: 34px; padding: 0 6px; }
+.win-desk .wf-crumb:hover { background: var(--w-hover); }
+.win-desk .wf-search { display: flex; flex: 0 1 190px; min-width: 110px; }
+.win-desk .wf-search .win-input { width: 100%; }
+.win-desk .wf-navbtn { display: none; }
+
+/* ---------- Explorer: panes and status ---------- */
+.win-desk .wf-mid { position: relative; display: flex; flex: 1 1 0; min-height: 0; }
+.win-desk .wf-nav { display: flex; flex: none; flex-direction: column; gap: 1px; width: 160px; overflow: auto; padding: 6px 4px; border-right: 1px solid var(--w-line); }
+.win-desk .wf-navrow { display: flex; flex: none; align-items: center; }
+.win-desk .wf-navitem { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; min-height: 34px; padding: 2px 8px; text-align: left; }
+@media (pointer: coarse) { .win-desk .wf-navitem { min-height: 40px; } }
+.win-desk .wf-navitem .win-ico { width: 18px; height: 18px; }
+.win-desk .wf-navitem:hover { background: var(--w-hover); }
+.win-desk .wf-navitem[aria-current="page"] { background: var(--w-hover); box-shadow: inset 3px 0 0 var(--w-accent); font-weight: 700; }
+.win-desk .wf-sep { flex: none; height: 1px; margin: 4px 8px; background: var(--w-line); }
+.win-desk .wf-shade { display: none; }
+.win-desk .wf-main { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+.win-desk .wf-pane { display: flex; flex: none; flex-direction: column; gap: 8px; width: 190px; overflow: auto; padding: 8px 10px; border-left: 1px solid var(--w-line); background: var(--w-panel); }
+.win-desk .wf-pane-close { align-self: flex-end; }
+.win-desk .wf-pane-pic { display: flex; flex: none; justify-content: center; }
+.win-desk .wf-pane-pic svg { display: block; width: 100%; height: auto; margin: 0; }
+.win-desk .wf-pane-pic .win-ico { width: 72px; height: 72px; }
+.win-desk .wf-pane-pic .win-ico svg { height: 100%; }
+.win-desk .wf-pane-text { width: 100%; max-height: 110px; overflow: hidden; margin: 0; padding: 8px; border: 1px solid var(--w-line); border-radius: 6px; background: var(--w-card); color: var(--w-text); font: 13px/1.35 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.win-desk .wf-pane-name { font-weight: 700; overflow-wrap: anywhere; }
+.win-desk .wf-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; font-size: 13px; }
+.win-desk .wf-facts dt { margin: 0; color: var(--w-muted); font-weight: 400; }
+.win-desk .wf-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- the list and its views ---------- */
+.win-desk .wf-list { flex: 0 0 auto; padding: 6px; min-height: 40px; }
+.win-desk .wf-group + .wf-group { margin-top: 10px; }
+.win-desk p.wf-group-name { grid-column: 1 / -1; flex-basis: 100%; width: 100%; padding: 2px 6px 4px; font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--w-line); margin-bottom: 4px; }
+.win-desk .wf-item { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 32px; padding: 3px 8px; border: 1px solid transparent; border-radius: 6px; cursor: default; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+@media (pointer: coarse) { .win-desk .wf-item { min-height: 44px; } }
+.win-desk .wf-item:hover { background: var(--w-hover); }
+.win-desk .wf-item[aria-selected="true"] { background: var(--w-hover); border-color: var(--w-accent); }
+.win-desk .wf-item.is-cut > .win-ico, .win-desk .wf-item.is-cut .wf-name { opacity: 0.55; }
+.win-desk .wf-item > .win-ico { width: 22px; height: 22px; }
+.win-desk .wf-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.win-desk .wf-name { max-width: 100%; overflow-wrap: anywhere; line-height: 1.3; }
+.win-desk .wf-sub { color: var(--w-muted); font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+.win-desk .wf-rename { width: 100%; min-width: 90px; min-height: 30px; padding: 2px 4px; font-size: 13px; user-select: text; -webkit-user-select: text; }
+.win-desk .wf-od { width: 16px !important; height: 16px !important; }
+
+/* check boxes: always on touch, else only when more than one can be seen to be chosen */
+.win-desk .wf-check { display: none; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; border: 2px solid var(--w-muted); border-radius: 5px; background: var(--w-card); color: transparent; }
+.win-desk .wf-check .win-ico { width: 14px; height: 14px; }
+.win-desk [aria-selected="true"] > .wf-check { border-color: var(--w-accent); background: var(--w-accent); color: var(--w-accent-text); }
+@media (pointer: coarse) {
+  .win-desk .wf-check { display: flex; }
+  .win-desk .wf-check::after { content: ""; position: absolute; inset: -9px; }
+  .win-desk .wf-check { position: relative; }
+}
+
+.win-desk :is(.wf-list--xl, .wf-list--large, .wf-list--medium), .win-desk :is(.wf-list--xl, .wf-list--large, .wf-list--medium) .wf-group { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 4px; }
+.win-desk :is(.wf-list--xl, .wf-list--large, .wf-list--medium) .wf-item { flex-direction: column; justify-content: flex-start; gap: 4px; width: 92px; padding: 8px 4px; text-align: center; }
+.win-desk :is(.wf-list--xl, .wf-list--large, .wf-list--medium) .wf-text { flex: none; width: 100%; align-items: center; }
+.win-desk :is(.wf-list--xl, .wf-list--large, .wf-list--medium) .wf-check { position: absolute; top: 4px; left: 4px; }
+.win-desk :is(.wf-list--xl, .wf-list--large, .wf-list--medium) .wf-od { position: absolute; top: 4px; right: 4px; }
+.win-desk .wf-list--xl .wf-item { width: 160px; }
+.win-desk .wf-list--xl .wf-item > .win-ico:not(.wf-od) { width: 112px; height: 112px; }
+.win-desk .wf-list--large .wf-item { width: 116px; }
+.win-desk .wf-list--large .wf-item > .win-ico:not(.wf-od) { width: 72px; height: 72px; }
+.win-desk .wf-list--medium .wf-item > .win-ico:not(.wf-od) { width: 44px; height: 44px; }
+.win-desk .wf-list--small, .win-desk .wf-list--small .wf-group, .win-desk .wf-list--tiles, .win-desk .wf-list--tiles .wf-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 3px; align-content: start; }
+.win-desk .wf-list--tiles .wf-item > .win-ico:not(.wf-od) { width: 44px; height: 44px; }
+.win-desk .wf-list--small .wf-item > .win-ico:not(.wf-od) { width: 18px; height: 18px; }
+.win-desk .wf-list--list, .win-desk .wf-list--list .wf-group { display: flex; flex-direction: column; gap: 1px; align-items: stretch; }
+
+/* details view and its headings */
+.win-desk .wf-head, .win-desk .wf-list--details .wf-item { display: grid; grid-template-columns: 22px minmax(110px, 1fr) 44px 122px 110px 76px; align-items: center; column-gap: 8px; }
+@media (pointer: coarse) { .win-desk .wf-head, .win-desk .wf-list--details .wf-item { grid-template-columns: 22px 22px minmax(90px, 1fr) 44px 122px 110px 76px; } }
+.win-desk .wf-head { position: sticky; top: 0; z-index: 2; flex: none; padding: 0 15px; border-bottom: 1px solid var(--w-line); background: var(--w-card); color: var(--w-muted); }
+.win-desk .wf-head-lead { grid-column: span 1; }
+@media (pointer: coarse) { .win-desk .wf-head-lead { grid-column: span 2; } }
+.win-desk .wf-head .wf-col { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 34px; padding: 0; overflow: hidden; border-radius: 0; font-size: 13px; text-align: left; white-space: nowrap; }
+@media (pointer: coarse) { .win-desk .wf-head .wf-col { min-height: 40px; } }
+.win-desk .wf-head button.wf-col:hover { background: var(--w-hover); }
+.win-desk .wf-head .win-ico { width: 14px; height: 14px; }
+.win-desk .wf-flip { transform: rotate(180deg); }
+.win-desk .wf-list--details .wf-col { overflow: hidden; color: var(--w-muted); white-space: nowrap; text-overflow: ellipsis; }
+.win-desk .wf-list--details .wf-col-size { text-align: right; }
+.win-desk .wf-list--details .wf-col-od .win-ico { width: 18px; height: 18px; }
+.win-desk .wf-list--details .wf-col-od { display: flex; justify-content: center; }
+
+/* a window that is not wide */
+@container wf (max-width: 640px) {
+  .win-desk .wf-pane { position: absolute; top: 0; bottom: 0; right: 0; z-index: 4; box-shadow: var(--w-shadow); }
+  .win-desk .wf-head, .win-desk .wf-list--details .wf-item { grid-template-columns: 22px minmax(90px, 1fr) 44px 112px; }
+  .win-desk .wf-col-type, .win-desk .wf-col-size { display: none !important; }
+}
+@container wf (max-width: 640px) {
+  .win-desk .wf-nav { position: absolute; top: 0; bottom: 0; left: 0; z-index: 5; display: none; width: min(230px, 82%); background: var(--w-panel); box-shadow: var(--w-shadow); }
+  .win-desk .wf-ex.is-navopen .wf-nav { display: flex; }
+  .win-desk .wf-ex.is-navopen .wf-shade { position: absolute; inset: 0; z-index: 4; display: block; border-radius: 0; background: rgba(8, 12, 28, 0.4); }
+  .win-desk .wf-navbtn { display: inline-flex; }
+  .win-desk .wf-search { flex: 1 1 100%; }
+  .win-desk .wf-crumbs { flex-basis: 140px; }
+}
+@container wf (max-width: 460px) {
+  .win-desk .wf-head, .win-desk .wf-list--details .wf-item { grid-template-columns: 22px minmax(0, 1fr) 24px 96px; column-gap: 6px; }
+  .win-desk .wf-list--details .wf-col-date { font-size: 13px; white-space: normal; }
+  .win-desk .wf-head .wf-col-od { visibility: hidden; }
+}
+@media (pointer: coarse) {
+  @container wf (max-width: 640px) { .win-desk .wf-head, .win-desk .wf-list--details .wf-item { grid-template-columns: 22px 22px minmax(0, 1fr) 24px 96px; column-gap: 6px; } .win-desk .wf-list--details .wf-col-date { white-space: normal; } }
+}
+
+@media (pointer: coarse) {
+  @container wf (max-width: 460px) { .win-desk .wf-cmd { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } }
+}
+
+/* dragging */
+.win-desk .wf-ghost { position: absolute; z-index: 970; max-width: 260px; padding: 6px 10px; border: 1px solid var(--w-accent); border-radius: 6px; background: var(--w-panel); color: var(--w-text); box-shadow: var(--w-shadow); font-size: 13px; pointer-events: none; }
+.win-desk .wf-drop { outline: 3px dashed var(--w-focus); outline-offset: -3px; }
+
+/* ---------- inside dialogs ---------- */
+.win-desk .wf-form { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.win-desk .wf-pick { position: relative; flex: 0 1 auto; max-height: 200px; min-height: 90px; overflow: auto; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-card); }
+.win-desk label.wf-pick-row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding-right: 8px; overflow-wrap: anywhere; }
+.win-desk .wf-pick-row:hover { background: var(--w-hover); }
+.win-desk .wf-pick-row input, .win-desk .wf-tick input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--w-accent); }
+.win-desk .wf-pick-row .win-ico { width: 18px; height: 18px; }
+.win-desk label.wf-field { display: flex; flex-direction: column; gap: 4px; }
+.win-desk label.wf-tick { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+
+/* ---------- Notepad ---------- */
+.win-desk .wf-np { min-height: 180px; }
+.win-desk .wf-menubar { display: flex; flex: none; align-items: center; gap: 2px; padding: 2px 6px; border-bottom: 1px solid var(--w-line); }
+.win-desk .wf-menu { min-width: 48px; min-height: 36px; padding: 0 10px; }
+@media (pointer: coarse) { .win-desk .wf-menu { min-height: 40px; } }
+.win-desk .wf-np-save { margin-left: auto; }
+.win-desk .wf-np-text { flex: 1 1 0; width: 100%; min-height: 0; margin: 0; padding: 10px 12px; border: 0; border-radius: 0; background: var(--w-card); color: var(--w-text); font: 14px/1.5 Consolas, "Cascadia Mono", "Liberation Mono", monospace; resize: none; box-shadow: none; }
+.win-desk .wf-np-text:focus-visible { outline: 2px solid var(--w-focus); outline-offset: -2px; }
+@media (pointer: coarse) { .win-desk .wf-np-text { font-size: 16px; } }
+
+/* ---------- Recycle Bin ---------- */
+.win-desk .wf-bin { min-height: 220px; }
+.win-desk .wf-list--bin { flex: 1 1 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.win-desk .wf-list--bin .wf-item { flex: none; }
+.win-desk .wf-bin p.wf-none { flex: 0 0 auto; }
+.win-desk .wf-bin .wf-status { margin-top: auto; }
+
+/* ---------- Photos ---------- */
+.win-desk .wf-photos { min-height: 200px; }
+.win-desk .wf-photo-name { flex: 1; min-width: 0; padding-left: 6px; overflow-wrap: anywhere; font-weight: 700; }
+.win-desk .wf-stage { display: flex; flex: 1 1 0; align-items: center; gap: 2px; min-height: 0; padding: 6px 2px; background: #14161d; color: #ffffff; }
+.win-desk .wf-pic { flex: 1; align-self: stretch; min-width: 0; min-height: 0; }
+.win-desk .wf-pic svg { display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.win-desk .wf-stage .wf-tool:hover { background: #2d3242; }
+.win-desk .wf-arrow[aria-disabled="true"]:hover { background: transparent; }

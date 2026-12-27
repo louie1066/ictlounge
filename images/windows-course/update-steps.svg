@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Check, download and install, restart, up to date</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="6" y="80" width="136" height="188" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <svg x="46" y="106" width="56" height="56" color="#1d4ed8" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.500 15.500L21 21'/></svg>
+  <text x="74" y="220" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Check</text>
+  <path d="M145 174h22" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <rect x="170" y="80" width="136" height="188" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <svg x="210" y="106" width="56" height="56" color="#1d4ed8" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.500v11.500M7 10.500l5 5 5-5M4 20h16'/></svg>
+  <text x="238" y="208" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Download</text>
+  <text x="238" y="235" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">and install</text>
+  <path d="M309 174h22" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <rect x="334" y="80" width="136" height="188" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <svg x="374" y="106" width="56" height="56" color="#b45309" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.400-5.700M5.500 2.500L6 7l4.500-.3'/><circle cx='12' cy='12' r='2' fill='currentColor' stroke='none'/></svg>
+  <text x="402" y="220" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Restart</text>
+  <path d="M473 174h22" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <rect x="498" y="80" width="136" height="188" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <svg x="538" y="106" width="56" height="56" color="#15803d" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M7.500 12.500l3 3 6-6.500'/></svg>
+  <text x="566" y="220" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Up to date</text>
+  <path d="M402 276V316" fill="none" stroke="#b45309" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ab45309)"/>
+  <svg x="372" y="322" width="60" height="60" color="#b45309" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5.500l3.500 2'/></svg>
+  <text x="402" y="420" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Choose a quiet time</text>
+</svg>

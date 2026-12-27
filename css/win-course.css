@@ -1,0 +1,371 @@
+/* The Windows 11 course (/windows-course/): the screen of the practice PC (js/win-course.js).
+   Parts: editor, practice themes, reset, desktop and icons, windows, taskbar, Start, menus and dialogs, flyouts,
+   power screens, keys row, full screen. The practice PC has its own light and dark theme (data-theme on .win-desk);
+   the rest of the page follows css/styles.css. App files: start selectors with .win-desk. */
+
+.pc-editor--win { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pc-editor--win > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+.pc-editor--win [hidden] { display: none !important; }
+.pc-editor--win .pc-status:empty { display: none; }
+.pc-editor--win .pc-toolbar { margin: 0; }
+.pc-editor--win .win-msg { margin: 0; padding: 8px 12px; border-left: 5px solid var(--panel-red-border); border-radius: 0 6px 6px 0; background: var(--panel-red-bg); font-weight: 700; }
+.pc-editor--win .win-note { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+/* ---------- practice themes ---------- */
+.win-desk {
+  --w-bg: #dfe6f3; --w-panel: #f3f4f9; --w-card: #ffffff; --w-text: #191c24; --w-muted: #4d5466; --w-line: #c5cad8;
+  --w-accent: #1f5bc4; --w-accent-text: #ffffff; --w-hover: #e3e7f2; --w-focus: #1f5bc4; --w-shadow: 0 8px 28px rgba(10, 16, 40, 0.28); --w-bar: rgba(240, 242, 249, 0.96);
+  color-scheme: light;
+}
+.win-desk[data-theme="dark"] {
+  --w-bg: #10131c; --w-panel: #20242f; --w-card: #2a2f3c; --w-text: #eef0f7; --w-muted: #b3bacd; --w-line: #454c5e;
+  --w-accent: #8ab4ff; --w-accent-text: #0b1530; --w-hover: #363c4d; --w-focus: #a9c8ff; --w-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); --w-bar: rgba(30, 34, 45, 0.96);
+  color-scheme: dark;
+}
+.win-desk[data-accent="teal"] { --w-accent: #0b6b66; --w-focus: #0b6b66; }
+.win-desk[data-accent="purple"] { --w-accent: #6a3fc0; --w-focus: #6a3fc0; }
+.win-desk[data-accent="orange"] { --w-accent: #9a4a08; --w-focus: #9a4a08; }
+.win-desk[data-accent="green"] { --w-accent: #24702f; --w-focus: #24702f; }
+.win-desk[data-accent="pink"] { --w-accent: #a8246a; --w-focus: #a8246a; }
+.win-desk[data-theme="dark"][data-accent="teal"] { --w-accent: #6fd8cd; --w-focus: #6fd8cd; }
+.win-desk[data-theme="dark"][data-accent="purple"] { --w-accent: #c3a6ff; --w-focus: #c3a6ff; }
+.win-desk[data-theme="dark"][data-accent="orange"] { --w-accent: #ffb377; --w-focus: #ffb377; }
+.win-desk[data-theme="dark"][data-accent="green"] { --w-accent: #8fdc98; --w-focus: #8fdc98; }
+.win-desk[data-theme="dark"][data-accent="pink"] { --w-accent: #ff9ecb; --w-focus: #ff9ecb; }
+
+.win-desk {
+  position: relative; box-sizing: border-box; width: 100%; height: 560px; overflow: hidden; isolation: isolate; border: 1px solid #6c7385; border-radius: 12px;
+  background: var(--w-bg); color: var(--w-text); font: 14px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+  letter-spacing: 0; text-align: left; -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 767.98px) { .win-desk { height: min(78vh, 620px); min-height: 420px; } }
+
+/* ---------- reset: the lesson's own text rules stop here ---------- */
+.win-desk *, .win-desk *::before, .win-desk *::after { box-sizing: border-box; }
+.win-desk.win-desk :where(h1, h2, h3, h4, p, ul, ol, li, figure, form, label) { margin: 0; padding: 0; border: 0; color: inherit; font-family: inherit; line-height: 1.4; letter-spacing: 0; text-align: left; }
+.win-desk.win-desk :where(h1, h2) { font-size: 16px; font-weight: 700; }
+.win-desk.win-desk :where(h3, h4) { font-size: 14px; font-weight: 700; }
+.win-desk.win-desk :where(p, li, label) { font-size: 14px; }
+.win-desk :where(button) { margin: 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; line-height: 1.4; cursor: pointer; touch-action: manipulation; }
+.win-desk :focus-visible { outline: 3px solid var(--w-focus); outline-offset: -3px; }
+.win-desk:focus { outline: none; }
+.win-desk [hidden] { display: none !important; }
+.win-desk .win-ico { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; }
+.win-desk .win-ico svg { display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.win-desk .win-lab { min-width: 0; }
+.win-desk .win-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.win-desk .win-empty { padding: 16px; color: var(--w-muted); }
+.win-desk .win-input {
+  min-width: 0; min-height: 40px; margin: 0; padding: 6px 10px; border: 1px solid var(--w-line); border-bottom: 2px solid var(--w-accent); border-radius: 6px;
+  background: var(--w-card); color: var(--w-text); font: inherit; box-shadow: none; -webkit-appearance: none; appearance: none;
+}
+@media (pointer: coarse) { .win-desk .win-input { font-size: 16px; } }
+.win-desk .win-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 16px; border: 1px solid var(--w-line); background: var(--w-card); }
+.win-desk .win-btn:hover { background: var(--w-hover); }
+.win-desk .win-btn--main { border-color: var(--w-accent); background: var(--w-accent); color: var(--w-accent-text); font-weight: 600; }
+.win-desk .win-btn--main:hover { background: var(--w-accent); filter: brightness(1.1); }
+.win-desk .win-chip { min-height: 40px; padding: 4px 12px; border: 1px solid var(--w-line); border-radius: 20px; background: var(--w-card); text-align: left; }
+.win-desk .win-chip:hover { background: var(--w-hover); }
+.win-desk .win-chip[aria-pressed="true"] { border-color: var(--w-accent); background: var(--w-accent); color: var(--w-accent-text); }
+
+/* ---------- desktop and icons ---------- */
+.win-desk .win-main { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.win-desk[data-side="top"] .win-main { flex-direction: column-reverse; }
+.win-desk[data-side="left"] .win-main { flex-direction: row-reverse; }
+.win-desk[data-side="right"] .win-main { flex-direction: row; }
+.win-desk .win-area { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; }
+.win-desk .win-wall, .win-desk .win-icons, .win-desk .win-wins { position: absolute; inset: 0; }
+.win-desk .win-wall svg { display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.win-desk .win-icons { display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 4px; padding: 8px; overflow: auto; }
+.win-desk .win-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 86px; padding: 6px 2px; border: 1px solid transparent; border-radius: 8px;
+  color: #ffffff; cursor: default; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.win-desk .win-icon:hover { background: rgba(255, 255, 255, 0.14); }
+.win-desk .win-icon[aria-selected="true"] { background: rgba(150, 190, 255, 0.34); border-color: rgba(255, 255, 255, 0.55); }
+.win-desk .win-icon:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; box-shadow: 0 0 0 2px #000000 inset; }
+.win-desk .win-icon .win-ico { width: 40px; height: 40px; }
+.win-desk .win-icon-name { max-width: 100%; font-size: 13px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; text-shadow: 0 1px 3px #000000, 0 0 2px #000000; }
+.win-desk .win-icons--large .win-icon { width: 104px; }
+.win-desk .win-icons--large .win-ico { width: 56px; height: 56px; }
+.win-desk .win-icons--small .win-icon { width: 80px; }
+.win-desk .win-icons--small .win-ico { width: 24px; height: 24px; }
+.win-desk .win-rename { width: 100%; min-height: 32px; padding: 2px 4px; font-size: 13px; text-align: center; }
+
+/* ---------- windows ---------- */
+.win-desk .win-wins { pointer-events: none; }
+.win-desk .win-window {
+  position: absolute; display: flex; flex-direction: column; min-width: min(240px, 100%); min-height: 140px; border: 1px solid var(--w-line); border-radius: 10px;
+  background: var(--w-card); color: var(--w-text); box-shadow: 0 3px 12px rgba(10, 16, 40, 0.22); pointer-events: auto; animation: win-in 0.14s ease-out;
+}
+.win-desk .win-window.is-front { box-shadow: var(--w-shadow); }
+.win-desk .win-window:focus-visible { outline: 2px solid var(--w-focus); outline-offset: -2px; }
+.win-desk .win-window.is-max { border-radius: 0; border-width: 0; }
+.win-desk .win-window.is-snapped { border-radius: 4px; }
+.win-desk .win-title {
+  display: flex; flex: none; align-items: center; gap: 2px; min-height: 40px; padding: 0 2px; border-radius: 9px 9px 0 0; background: var(--w-panel);
+  border-bottom: 1px solid var(--w-line); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default;
+}
+.win-desk .is-max .win-title, .win-desk .is-snapped .win-title { border-radius: 0; }
+.win-desk .win-window:not(.is-front) .win-title-text { color: var(--w-muted); }
+.win-desk .win-title-icon, .win-desk .win-cap { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 38px; }
+.win-desk .win-cap .win-ico { width: 16px; height: 16px; }
+.win-desk .win-title-icon:hover, .win-desk .win-cap:hover { background: var(--w-hover); }
+.win-desk .win-cap-close:hover { background: #b3261e; color: #ffffff; }
+.win-desk .win-title-text { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.win-desk .win-body { position: relative; flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border-radius: 0 0 9px 9px; }
+.win-desk .is-stuck .win-body { opacity: 0.5; }
+.win-desk .win-size { position: absolute; z-index: 2; touch-action: none; }
+.win-desk .win-size--n, .win-desk .win-size--s { left: 12px; right: 12px; height: 8px; cursor: ns-resize; }
+.win-desk .win-size--e, .win-desk .win-size--w { top: 12px; bottom: 12px; width: 8px; cursor: ew-resize; }
+.win-desk .win-size--n { top: -3px; height: 6px; }
+.win-desk .win-size--s { bottom: -4px; }
+.win-desk .win-size--w { left: -4px; }
+.win-desk .win-size--e { right: -4px; }
+.win-desk .win-size--ne, .win-desk .win-size--nw, .win-desk .win-size--se, .win-desk .win-size--sw { width: 16px; height: 16px; }
+.win-desk .win-size--ne { top: -4px; right: -4px; width: 10px; height: 10px; cursor: nesw-resize; }
+.win-desk .win-size--nw { top: -4px; left: -4px; width: 10px; height: 10px; cursor: nwse-resize; }
+.win-desk .win-size--se { right: -4px; bottom: -4px; cursor: nwse-resize; }
+.win-desk .win-size--sw { left: -4px; bottom: -4px; cursor: nesw-resize; }
+.win-desk .is-max .win-size, .win-desk .is-snapped .win-size, .win-desk.is-narrow .win-size { display: none; }
+.win-desk .win-ghost { position: absolute; z-index: 900; border: 2px solid #ffffff; border-radius: 10px; background: rgba(140, 180, 255, 0.35); box-shadow: 0 0 0 1px #10131c; pointer-events: none; }
+.win-desk .win-hint {
+  position: absolute; z-index: 950; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px;
+  border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-panel); box-shadow: var(--w-shadow);
+}
+@keyframes win-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- taskbar ---------- */
+.win-desk .win-bar { position: relative; z-index: 5; display: flex; flex: none; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; min-height: 0; height: 52px; padding: 4px 6px; background: var(--w-bar); border-top: 1px solid var(--w-line); }
+.win-desk[data-side="top"] .win-bar { border-top: 0; border-bottom: 1px solid var(--w-line); }
+.win-desk .win-bar-main { display: flex; flex: 1 1 0; align-items: center; gap: 2px; min-width: 0; min-height: 0; }
+.win-desk .win-bar-apps { display: flex; flex: 0 1 auto; align-items: center; gap: 2px; min-width: 0; min-height: 0; overflow: auto; scrollbar-width: none; }
+.win-desk .win-bar-apps::-webkit-scrollbar { display: none; }
+.win-desk[data-align="center"] .win-bar-main { justify-content: center; }
+.win-desk .win-tb { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 4px; min-width: 42px; height: 42px; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.win-desk .win-tb:hover, .win-desk .win-tb[aria-expanded="true"] { background: var(--w-hover); }
+.win-desk .win-tb > .win-ico { width: 26px; height: 26px; }
+.win-desk .win-tb.is-running::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 8px; height: 3px; margin-left: -4px; border-radius: 2px; background: var(--w-muted); }
+.win-desk .win-tb.is-front { background: var(--w-hover); }
+.win-desk .win-tb.is-front::after { width: 18px; margin-left: -9px; background: var(--w-accent); }
+.win-desk .win-tray { display: flex; flex: none; align-items: center; gap: 2px; }
+.win-desk .win-tray .win-ico, .win-desk .win-tray .win-tb > .win-ico { width: 18px; height: 18px; }
+.win-desk .win-tb-quick { padding: 0 8px; }
+.win-desk .win-tb-clock { padding: 0 6px; }
+.win-desk .win-clock { display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; line-height: 1.25; white-space: nowrap; }
+.win-desk .win-bell { display: inline-flex; }
+.win-desk .win-badge { position: absolute; top: 1px; right: 0; min-width: 17px; padding: 0 4px; border-radius: 9px; background: var(--w-accent); color: var(--w-accent-text); font-size: 13px; font-weight: 700; line-height: 17px; text-align: center; }
+.win-desk.is-small-bar .win-bar { height: 42px; padding-top: 1px; padding-bottom: 1px; }
+.win-desk.is-small-bar .win-tb { height: 39px; }
+.win-desk.is-small-bar .win-bar-main .win-tb > .win-ico { width: 20px; height: 20px; }
+.win-desk.is-small-bar .win-date { display: none; }
+
+/* left and right: an upright bar */
+.win-desk[data-side="left"] .win-bar, .win-desk[data-side="right"] .win-bar { flex-direction: column; width: 56px; height: auto; padding: 6px 4px; border-top: 0; border-right: 1px solid var(--w-line); }
+.win-desk[data-side="right"] .win-bar { border-right: 0; border-left: 1px solid var(--w-line); }
+.win-desk[data-side="left"] .win-bar-main, .win-desk[data-side="right"] .win-bar-main,
+.win-desk[data-side="left"] .win-bar-apps, .win-desk[data-side="right"] .win-bar-apps,
+.win-desk[data-side="left"] .win-tray, .win-desk[data-side="right"] .win-tray { flex-direction: column; }
+.win-desk[data-side="left"] .win-bar-main, .win-desk[data-side="right"] .win-bar-main { justify-content: flex-start; }
+.win-desk[data-side="left"] .win-tb, .win-desk[data-side="right"] .win-tb { width: 46px; padding: 0; }
+.win-desk[data-side="left"] .win-tb-quick, .win-desk[data-side="right"] .win-tb-quick { flex-direction: column; gap: 2px; height: auto; min-height: 42px; padding: 4px 0; }
+.win-desk[data-side="left"] .win-clock, .win-desk[data-side="right"] .win-clock { align-items: center; }
+.win-desk[data-side="left"] .win-date, .win-desk[data-side="right"] .win-date, .win-desk[data-side="left"] .win-bell, .win-desk[data-side="right"] .win-bell { display: none; }
+
+/* phones */
+.win-desk.is-narrow .win-bar { padding-left: 2px; padding-right: 2px; }
+.win-desk.is-narrow .win-date, .win-desk.is-narrow .win-bell { display: none; }
+.win-desk.is-narrow .win-tb-quick { padding: 0 4px; }
+.win-desk.is-tiny .win-tb-quick .win-ico:not(:first-child) { display: none; }
+.win-desk.is-tiny .win-tb { min-width: 40px; }
+
+/* hide automatically */
+.win-desk.is-autohide .win-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 920; visibility: hidden; opacity: 0; transform: translateY(100%); transition: transform 0.18s, opacity 0.18s, visibility 0.18s; }
+.win-desk.is-autohide[data-side="top"] .win-bar { top: 0; bottom: auto; transform: translateY(-100%); }
+.win-desk.is-autohide[data-side="left"] .win-bar { top: 0; right: auto; transform: translateX(-100%); }
+.win-desk.is-autohide[data-side="right"] .win-bar { top: 0; left: auto; transform: translateX(100%); }
+.win-desk.is-autohide.is-peek .win-bar, .win-desk.is-autohide .win-bar:has(:focus-visible), .win-desk.is-autohide .win-bar:hover,
+.win-desk.is-autohide .win-peek:hover ~ .win-bar, .win-desk.is-autohide .win-main:has(.win-peek:hover) .win-bar { visibility: visible; opacity: 1; transform: none; }
+.win-desk .win-peek { position: absolute; z-index: 910; left: 30%; right: 30%; bottom: 0; height: 14px; border-radius: 6px 6px 0 0; background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 1px #10131c; }
+.win-desk[data-side="top"] .win-peek { top: 0; bottom: auto; }
+.win-desk[data-side="left"] .win-peek, .win-desk[data-side="right"] .win-peek { top: 30%; bottom: 30%; left: 0; right: auto; width: 14px; height: auto; }
+.win-desk[data-side="right"] .win-peek { left: auto; right: 0; }
+
+/* ---------- Start ---------- */
+.win-desk .win-layer { position: absolute; inset: 0; z-index: 940; pointer-events: none; }
+.win-desk .win-layer > * { pointer-events: auto; }
+.win-desk .win-fly { position: absolute; display: flex; flex-direction: column; border: 1px solid var(--w-line); border-radius: 12px; background: var(--w-panel); color: var(--w-text); box-shadow: var(--w-shadow); animation: win-in 0.14s ease-out; }
+.win-desk .win-fly-head { flex: none; font-weight: 700; }
+.win-desk .win-start, .win-desk .win-panel, .win-desk .win-clip, .win-desk .win-voice { bottom: 58px; max-height: calc(100% - 66px); max-width: calc(100% - 12px); }
+.win-desk[data-side="top"] :is(.win-start, .win-panel, .win-clip, .win-voice) { top: 58px; bottom: auto; }
+.win-desk[data-side="left"] :is(.win-start, .win-panel, .win-clip, .win-voice), .win-desk[data-side="right"] :is(.win-start, .win-panel, .win-clip, .win-voice) { bottom: 6px; max-height: calc(100% - 12px); max-width: calc(100% - 68px); }
+.win-desk .win-start { left: 50%; width: 480px; height: 500px; overflow: hidden; translate: -50% 0; }
+.win-desk .win-start[data-size="small"] { width: 360px; height: 430px; }
+.win-desk .win-start[data-size="large"] { width: 640px; height: 100%; }
+.win-desk[data-align="left"] .win-start { left: 6px; translate: none; }
+.win-desk[data-side="left"] .win-start { left: 62px; translate: none; }
+.win-desk[data-side="right"] .win-start { left: auto; right: 62px; translate: none; }
+.win-desk.is-narrow .win-start { left: 6px; right: 6px; width: auto; max-width: none; height: 100%; translate: none; }
+.win-desk.is-narrow[data-side="left"] .win-start { left: 62px; }
+.win-desk.is-narrow[data-side="right"] .win-start { right: 62px; }
+.win-desk .win-start-search { display: flex; flex: none; align-items: center; gap: 8px; padding: 12px 14px 8px; }
+.win-desk .win-start-search .win-input { flex: 1; border-radius: 20px; padding-left: 14px; }
+.win-desk .win-start-body { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 10px 10px; }
+.win-desk .win-start-foot { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--w-line); }
+.win-desk .win-who { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; }
+.win-desk .win-power-btn2 { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 40px; }
+.win-desk .win-who:hover, .win-desk .win-power-btn2:hover { background: var(--w-hover); }
+.win-desk .win-sec { margin-top: 10px; }
+.win-desk .win-sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 0 4px 6px; }
+.win-desk .win-views { display: flex; gap: 4px; }
+.win-desk .win-views .win-chip { font-size: 13px; padding: 4px 10px; }
+.win-desk .win-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 2px; }
+.win-desk .win-app { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 2px; font-size: 13px; line-height: 1.25; text-align: center; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.win-desk .win-app .win-ico { width: 32px; height: 32px; }
+.win-desk .win-app .win-lab { max-width: 100%; overflow-wrap: break-word; }
+.win-desk .win-app:hover, .win-desk .win-row:hover { background: var(--w-hover); }
+.win-desk .win-recent { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2px; }
+.win-desk .win-list { display: flex; flex-direction: column; gap: 2px; }
+.win-desk .win-row { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 42px; padding: 4px 8px; text-align: left; -webkit-touch-callout: none; }
+.win-desk .win-row .win-ico { width: 24px; height: 24px; }
+.win-desk .win-row .win-lab { flex: 1; overflow-wrap: anywhere; }
+.win-desk .win-row-sub { color: var(--w-muted); font-size: 13px; }
+.win-desk .win-row.is-best { background: var(--w-hover); box-shadow: inset 3px 0 0 var(--w-accent); }
+.win-desk .win-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.win-desk .win-cat { padding: 8px; border: 1px solid var(--w-line); border-radius: 10px; background: var(--w-card); }
+.win-desk .win-cat h3 { padding: 0 4px; font-size: 13px; color: var(--w-muted); }
+.win-desk .win-cat .win-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
+
+/* ---------- menus, dialogs, notices ---------- */
+.win-desk .win-menu { position: absolute; z-index: 5; display: flex; flex-direction: column; gap: 1px; width: max-content; min-width: 200px; max-width: calc(100% - 8px); max-height: calc(100% - 8px); overflow: auto; padding: 4px; border: 1px solid var(--w-line); border-radius: 10px; background: var(--w-card); box-shadow: var(--w-shadow); }
+.win-desk .win-menu-item { display: flex; flex: none; align-items: center; gap: 10px; min-height: 36px; padding: 4px 10px; text-align: left; }
+@media (pointer: coarse) { .win-desk .win-menu-item { min-height: 40px; } }
+.win-desk .win-menu-item .win-ico { width: 18px; height: 18px; }
+.win-desk .win-menu-item .win-lab { flex: 1; }
+.win-desk .win-menu-item:hover, .win-desk .win-menu-item:focus-visible { background: var(--w-hover); }
+.win-desk .win-menu-item[aria-disabled="true"] { color: var(--w-muted); opacity: 0.65; cursor: default; }
+.win-desk .win-menu-key { color: var(--w-muted); font-size: 13px; }
+.win-desk .win-menu-sep { flex: none; height: 1px; margin: 3px 6px; background: var(--w-line); }
+.win-desk .win-modal { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(8, 12, 28, 0.45); }
+.win-desk .win-dialog { display: flex; flex-direction: column; gap: 12px; width: 360px; max-width: 100%; max-height: 100%; overflow: auto; padding: 18px; border: 1px solid var(--w-line); border-radius: 12px; background: var(--w-panel); box-shadow: var(--w-shadow); }
+.win-desk .win-dialog-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.win-desk .win-choices { display: flex; flex-direction: column; gap: 4px; }
+.win-desk .win-choice { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.win-desk .win-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--w-accent); }
+.win-desk .win-dialog-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.win-desk .win-toasts { position: absolute; z-index: 925; right: 8px; bottom: 60px; display: flex; flex-direction: column; gap: 8px; width: 280px; max-width: calc(100% - 16px); pointer-events: none; }
+.win-desk[data-side="top"] .win-toasts { top: 60px; bottom: auto; }
+.win-desk .win-toast { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--w-line); border-left: 4px solid var(--w-accent); border-radius: 10px; background: var(--w-panel); box-shadow: var(--w-shadow); animation: win-in 0.18s ease-out; }
+
+/* ---------- flyouts: panels, Snap, Task View, Alt+Tab, clipboard, voice ---------- */
+.win-desk .win-panel { right: 6px; width: 340px; overflow: hidden; }
+.win-desk[data-side="left"] :is(.win-panel, .win-clip) { left: 62px; right: auto; }
+.win-desk[data-side="right"] :is(.win-panel, .win-clip) { right: 62px; }
+.win-desk .win-panel-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; border-radius: 12px; }
+.win-desk .win-snaps { z-index: 2; width: 232px; padding: 10px; gap: 8px; }
+.win-desk .win-layouts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.win-desk .win-layout { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 40px 40px; gap: 3px; }
+.win-desk .win-zone { border: 1px solid var(--w-muted); border-radius: 4px; background: var(--w-card); }
+.win-desk .win-zone:hover, .win-desk .win-zone:focus-visible { background: var(--w-accent); }
+.win-desk .win-zone--left { grid-column: 1; grid-row: 1 / 3; }
+.win-desk .win-zone--right { grid-column: 2; grid-row: 1 / 3; }
+.win-desk .win-zone--tl { grid-column: 1; grid-row: 1; }
+.win-desk .win-zone--tr { grid-column: 2; grid-row: 1; }
+.win-desk .win-zone--bl { grid-column: 1; grid-row: 2; }
+.win-desk .win-zone--br { grid-column: 2; grid-row: 2; }
+.win-desk .win-assist { align-items: center; gap: 8px; padding: 10px; overflow: auto; }
+.win-desk .win-assist-item { display: flex; flex: none; align-items: center; gap: 10px; width: 100%; max-width: 320px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--w-line); background: var(--w-card); text-align: left; }
+.win-desk .win-assist-item:hover { background: var(--w-hover); }
+.win-desk .win-taskview { inset: 0 0 52px 0; gap: 10px; padding: 12px; border: 0; border-radius: 0; background: rgba(12, 16, 30, 0.9); color: #ffffff; }
+.win-desk .win-cards { display: flex; flex: 1 1 0; flex-wrap: wrap; align-content: safe center; justify-content: center; gap: 12px; min-height: 0; overflow: auto; }
+.win-desk.is-narrow .win-card-pic { height: 56px; }
+.win-desk.is-tiny .win-cards .win-card { width: 100%; }
+.win-desk .win-taskview .win-empty { color: #ffffff; }
+.win-desk[data-side="top"] .win-taskview { inset: 52px 0 0 0; }
+.win-desk[data-side="left"] .win-taskview { inset: 0 0 0 56px; }
+.win-desk[data-side="right"] .win-taskview { inset: 0 56px 0 0; }
+.win-desk .win-card { position: relative; flex: none; width: 210px; max-width: 100%; overflow: hidden; border: 1px solid var(--w-line); border-radius: 10px; background: var(--w-panel); color: var(--w-text); }
+.win-desk .win-card-main { display: flex; flex-direction: column; width: 100%; border-radius: 9px; text-align: left; }
+.win-desk .win-card-head { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; min-height: 40px; padding: 0 84px 0 8px; }
+.win-desk .win-card-head span:last-child { overflow: hidden; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.win-desk .win-card-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 100px; background: var(--w-card); border-top: 1px solid var(--w-line); }
+.win-desk .win-card-pic .win-ico { width: 48px; height: 48px; }
+.win-desk .win-card-main:focus-visible .win-card-pic { background: var(--w-hover); }
+.win-desk .win-card-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+.win-desk .win-card-btn:hover { background: var(--w-hover); }
+.win-desk .win-card-x:hover { background: #b3261e; color: #ffffff; }
+.win-desk .win-card > .win-card-btn { position: absolute; top: 0; right: 42px; }
+.win-desk .win-card > .win-card-x { right: 0; }
+.win-desk .win-desks { display: flex; flex: none; flex-wrap: wrap; justify-content: center; gap: 8px; max-height: 45%; overflow: auto; }
+.win-desk .win-deskbox { display: flex; align-items: center; border: 2px solid transparent; border-radius: 10px; background: var(--w-panel); color: var(--w-text); }
+.win-desk .win-deskbox.is-on { border-color: var(--w-accent); box-shadow: 0 0 0 1px #ffffff; }
+.win-desk .win-deskgo, .win-desk .win-desknew { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; }
+.win-desk .win-desknew { background: var(--w-panel); color: var(--w-text); }
+.win-desk .win-switch { inset: 0; align-items: center; justify-content: center; padding: 12px; border: 0; border-radius: 0; background: rgba(12, 16, 30, 0.7); }
+.win-desk .win-switch-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-height: 100%; overflow: auto; padding: 14px; border-radius: 12px; background: var(--w-panel); }
+.win-desk .win-switch .win-card { width: 150px; }
+.win-desk .win-switch .win-card-head { padding-right: 8px; }
+.win-desk .win-switch .win-card-pic { height: 70px; }
+.win-desk .win-switch-help { flex-basis: 100%; color: var(--w-muted); text-align: center; font-size: 13px; }
+.win-desk .win-clip { right: 6px; width: 320px; padding: 12px; gap: 8px; }
+.win-desk .win-clip-body { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
+.win-desk .win-clip-item { display: flex; flex: none; align-items: stretch; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-card); }
+.win-desk .win-clip-item.is-pinned { border-color: var(--w-accent); border-left-width: 4px; }
+.win-desk .win-clip-use { flex: 1; min-width: 0; min-height: 44px; max-height: 76px; overflow: hidden; padding: 6px 10px; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+.win-desk .win-clip-use:hover { background: var(--w-hover); }
+.win-desk .win-voice { left: 50%; width: 360px; gap: 8px; padding: 10px 12px; overflow: auto; translate: -50% 0; }
+.win-desk .win-voice-head { display: flex; align-items: center; gap: 8px; }
+.win-desk .win-voice-head h2 { flex: 1; }
+.win-desk .win-voice-note { color: var(--w-muted); font-size: 13px; }
+.win-desk .win-voice-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.win-desk .win-voice-row { display: flex; gap: 8px; }
+.win-desk .win-voice-row .win-input { flex: 1; }
+
+/* ---------- clock app ---------- */
+.win-desk .win-clockapp { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+.win-desk .win-clockapp-time { font-size: 40px; font-weight: 300; line-height: 1.1; }
+.win-desk .win-clockapp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- power screens ---------- */
+.win-desk .win-power { position: absolute; inset: 0; z-index: 930; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: auto; background: #05070c; color: #ffffff; text-align: center; }
+.win-desk .win-power-pic { position: absolute; inset: 0; }
+.win-desk .win-power-pic svg { display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.win-desk .win-power-pic::after { content: ""; position: absolute; inset: 0; background: rgba(4, 8, 22, 0.42); }
+.win-desk .win-power :focus-visible { outline-color: #ffffff; }
+.win-desk .win-power-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 96px; padding: 16px; border: 2px solid #8b93a8; border-radius: 16px; }
+.win-desk .win-power-btn .win-ico { width: 36px; height: 36px; }
+.win-desk .win-power-btn:hover { background: #222a3d; }
+.win-desk .win-power-wake { position: absolute; inset: 0; width: 100%; padding: 20px; border-radius: 0; color: #9aa3b8; }
+.win-desk .win-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; width: 100%; padding: 56px 16px 64px; border-radius: 0; text-shadow: 0 1px 4px #000000; touch-action: none; }
+.win-desk .win-lock-time { font-size: 68px; font-weight: 300; line-height: 1.1; }
+.win-desk .win-lock-date { font-size: 20px; }
+.win-desk .win-lock-hint { margin-top: auto; padding: 6px 12px; border-radius: 20px; background: rgba(0, 0, 0, 0.55); }
+.win-desk .win-signin { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; padding: 16px; text-shadow: 0 1px 4px #000000; }
+.win-desk .win-face { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.win-desk .win-face .win-ico { width: 48px; height: 48px; }
+.win-desk .win-signin .win-signin-name { font-size: 22px; text-align: center; }
+.win-desk .win-signin-row { display: flex; gap: 6px; }
+.win-desk .win-pin { width: 160px; -webkit-text-security: disc; text-shadow: none; }
+.win-desk .win-pin::placeholder { -webkit-text-security: none; color: var(--w-muted); }
+.win-desk .win-signin-msg { min-height: 1.4em; font-weight: 700; text-align: center; }
+.win-desk .win-signin-hint { padding: 4px 12px; border-radius: 20px; background: rgba(0, 0, 0, 0.55); }
+.win-desk .win-power-corner { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: rgba(0, 0, 0, 0.55); }
+.win-desk .win-cover { position: absolute; inset: 0; z-index: 960; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #101b3d; color: #ffffff; }
+.win-desk .win-spin { width: 34px; height: 34px; border: 4px solid rgba(255, 255, 255, 0.25); border-top-color: #ffffff; border-radius: 50%; animation: win-spin 0.9s linear infinite; }
+@keyframes win-spin { to { transform: rotate(360deg); } }
+
+/* ---------- on-screen keys ---------- */
+.win-keys { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.win-keys-toggle, .win-key { min-width: 44px; min-height: 40px; margin: 0; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.win-keys-toggle:hover, .win-key:hover { border-color: var(--link); }
+.win-keys-toggle:focus-visible, .win-key:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.win-keys-toggle[aria-expanded="true"] { border-color: var(--accent-cyan); box-shadow: inset 0 -3px 0 var(--accent-cyan); }
+.win-keyrow { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- full screen ---------- */
+.hc-full .win-desk { height: calc(100vh - 13rem); height: calc(100dvh - 13rem); min-height: 420px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .win-desk *, .win-desk *::before, .win-desk *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 767.98px) { .pc-editor--win.pc-editor--task .pc-toolbar { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); } }

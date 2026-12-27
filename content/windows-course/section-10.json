@@ -1,0 +1,1502 @@
+{
+ "lessons": [
+  {
+   "id": "stuck-apps-and-task-manager",
+   "title": "Stuck Apps and Task Manager",
+   "summary": "End an app that has stopped answering, and see what is using the PC.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Premiere night is coming",
+     "html": "<p>Tonight is the big premiere, and everything seems to be going wrong at once. Stay calm. Most problems have a simple first step.</p><p>A window that will not move or close is often marked <strong>Not responding</strong>. Wait a moment first, because it may just be busy.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Not responding",
+       "say": "An app that has stopped answering you."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Task Manager",
+     "html": "<p><strong>Task Manager</strong> lists what is running. Press <strong>Ctrl + Shift + Esc</strong>, or search Start for it.</p><!--term--><!--term--><ol><li>On <strong>Processes</strong>, select the stuck app.</li><li>Select <strong>End task</strong>.</li><li>Open the app again.</li></ol><p>Ending a task throws away unsaved work in that app. Do not end things you do not recognise.</p>",
+     "terms": [
+      {
+       "word": "Task Manager",
+       "say": "A tool that shows and ends running programs."
+      },
+      {
+       "word": "Process",
+       "say": "A program that is running now."
+      }
+     ],
+     "image": {
+      "src": "windows-course/task-manager-parts.svg",
+      "alt": "Task Manager lists running programs; select the stuck one and choose End task.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + Shift + Esc",
+       "say": "Opens Task Manager"
+      },
+      {
+       "code": "End task",
+       "say": "Forces a stuck app to close"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look inside",
+     "html": "<p>Have a look at a healthy PC.</p><ol><li>Open a couple of apps.</li><li>Press <strong>Keys</strong>, then <strong>Ctrl + Shift + Esc</strong>.</li><li>Sort by <strong>Memory</strong> and by <strong>CPU</strong>.</li><li>Open the <strong>Performance</strong> page.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "An app has frozen and you have not saved your notes in it. What should you try first?",
+     "options": [
+      "Wait a moment to see whether it recovers",
+      "End the task at once without waiting",
+      "Reset the PC and remove all your files",
+      "Pull out the power cable and plug it back"
+     ],
+     "answer": 0,
+     "explain": "A busy app often comes back. Ending it loses unsaved work, so try patience first.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Fix it: the browser is frozen",
+     "html": "<p>The browser has stopped answering while the seating plan loads. Close it with Task Manager. Keep <strong>Notepad</strong> open.</p>",
+     "win": {
+      "state": {
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Browser",
+         "app": "browser",
+         "cpu": 88,
+         "mem": 2400,
+         "stuck": true
+        },
+        {
+         "name": "Notepad",
+         "app": "notepad",
+         "cpu": 0,
+         "mem": 90,
+         "stuck": false
+        }
+       ]
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Snack list.txt"
+        }
+       ],
+       "browser"
+      ],
+      "do": [
+       [
+        "end_task",
+        {
+         "name": "Browser"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The frozen Browser is closed",
+       "fail": "Open Task Manager, select the app marked Not responding and end it.",
+       "app": "browser"
+      },
+      {
+       "type": "window",
+       "label": "Notepad is still open",
+       "fail": "Notepad was fine. Press Start again and end only the stuck app.",
+       "app": "notepad",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Press Keys, then Ctrl + Shift + Esc.",
+      "Select Browser.",
+      "Select End task."
+     ],
+     "hint": "The stuck app is marked. End only that one."
+    },
+    {
+     "type": "code",
+     "title": "Find out: what is using the memory?",
+     "html": "<p>The PC feels slow. Use Task Manager to find which app uses the most <strong>memory</strong>. Type the app's name in Notepad and save it in Documents as <strong>Slow app</strong>.</p>",
+     "win": {
+      "state": {
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Calculator",
+         "app": "calc",
+         "cpu": 1,
+         "mem": 40,
+         "stuck": false
+        },
+        {
+         "name": "Media Player",
+         "app": "player",
+         "cpu": 3,
+         "mem": 120,
+         "stuck": false
+        },
+        {
+         "name": "Browser",
+         "app": "browser",
+         "cpu": 12,
+         "mem": 2900,
+         "stuck": false
+        },
+        {
+         "name": "Notepad",
+         "app": "notepad",
+         "cpu": 0,
+         "mem": 90,
+         "stuck": false
+        }
+       ]
+      },
+      "open": [
+       "calc",
+       "player",
+       "browser",
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Browser"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Slow app.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Slow app holds the right name",
+       "fail": "Sort the Memory column in Task Manager and type the top app into a note saved as Slow app in Documents.",
+       "path": "Documents/Slow app.txt",
+       "has": "Browser"
+      }
+     ],
+     "solution": [
+      "Open Task Manager.",
+      "Select Memory to sort.",
+      "Read the name at the top.",
+      "Type its name in Notepad.",
+      "Save it in Documents as Slow app."
+     ],
+     "hint": "Click the column heading to sort from biggest to smallest."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A frozen app no longer means a frozen evening.</p>",
+     "remember": [
+      "Wait, then Ctrl + Shift + Esc.",
+      "Select the stuck app and End task.",
+      "Save often, so there is less to lose."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "free-up-space",
+   "title": "Free Up Space",
+   "summary": "See what fills the drive and clear it without losing anything you need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A full drive",
+     "html": "<p>A drive with little free room makes the PC slow and can stop updates. Look at <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>.</p><!--term--><!--term--><ul><li><strong>Temporary files</strong> are leftovers that are safe to remove in most cases.</li><li><strong>Downloads</strong> may hold things you still need. Check first.</li><li>Emptying the <strong>Recycle Bin</strong> deletes for good.</li></ul>",
+     "terms": [
+      {
+       "word": "Storage",
+       "say": "The space on the drive where files are kept."
+      },
+      {
+       "word": "Temporary files",
+       "say": "Leftovers that apps no longer need."
+      }
+     ],
+     "image": {
+      "src": "windows-course/storage-space.svg",
+      "alt": "A drive bar showing used and free space, with the kinds of file you can clear.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Settings > System > Storage",
+       "say": "See space and clean up"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Let Windows help",
+     "html": "<p><strong>Storage Sense</strong> can tidy temporary files and old Recycle Bin items for you. By default it leaves Downloads and OneDrive alone.</p><!--term--><p>On the Storage page you can also open <strong>Temporary files</strong>, tick what to remove and remove it yourself. Read each tick box.</p>",
+     "terms": [
+      {
+       "word": "Storage Sense",
+       "say": "Windows tidying temporary files for you."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look at storage",
+     "html": "<p>Look before you remove.</p><ol><li>Open <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>.</li><li>Turn <strong>Storage Sense</strong> on.</li><li>Open <strong>Temporary files</strong> and read each line.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "The drive is nearly full. Which item should you check carefully before removing it?",
+     "options": [
+      "The Downloads folder, which may hold needed files",
+      "The thumbnails, which are small preview pictures",
+      "The temporary files, which apps left behind",
+      "The free space, which is shown on the bar"
+     ],
+     "answer": 0,
+     "explain": "Downloads is where many real files land, such as tickets and forms.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Choose well: make room",
+     "html": "<p>The drive needs at least <strong>18 GB</strong> free for tonight's video files. But Noor wants <strong>Season passes</strong>, which is sitting in the Recycle Bin, and the files in Downloads must stay.</p><ol><li><strong>Restore</strong> Season passes first.</li><li>Free up space without touching Downloads.</li></ol>",
+     "win": {
+      "state": {
+       "store": {
+        "free": 12,
+        "temp": {
+         "downloads": 4,
+         "recycle": 2,
+         "temp": 3,
+         "thumbs": 1
+        }
+       }
+      },
+      "before": [
+       [
+        "new_file",
+        {
+         "path": "Documents/Season passes.txt"
+        }
+       ],
+       [
+        "delete",
+        {
+         "paths": [
+          "Documents/Season passes.txt"
+         ]
+        }
+       ]
+      ],
+      "do": [
+       [
+        "bin_restore",
+        {
+         "path": "Documents/Season passes.txt"
+        }
+       ],
+       [
+        "cleanup",
+        {
+         "items": [
+          "temp",
+          "thumbs",
+          "recycle"
+         ]
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Season passes is back in Documents",
+       "fail": "Restore it from the Recycle Bin before you empty anything. Press Start again if it is gone.",
+       "path": "Documents/Season passes.txt"
+      },
+      {
+       "type": "is",
+       "label": "At least 18 GB is free",
+       "fail": "Tick Recycle Bin, Temporary files and Thumbnails. Leave Downloads unticked.",
+       "what": "store.free",
+       "min": 18
+      },
+      {
+       "type": "file",
+       "label": "The film times are still in Downloads",
+       "fail": "Downloads had to stay. Press Start again and leave it unticked.",
+       "path": "Downloads/film-times.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Open the Recycle Bin and restore Season passes.",
+      "Open Settings, System, Storage.",
+      "Open Temporary files.",
+      "Tick Recycle Bin, Temporary files and Thumbnails only.",
+      "Select Remove files, then Continue."
+     ],
+     "hint": "Order matters: rescue what you need, then clear."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can make room without throwing away the wrong thing.</p>",
+     "remember": [
+      "Check Downloads before you delete.",
+      "Rescue files from the bin before emptying it.",
+      "Storage Sense can tidy for you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-internet",
+   "title": "No Internet?",
+   "summary": "Check the simple causes one by one and get back online.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Work along the chain",
+     "html": "<p>The internet reaches your PC through a chain: your PC, Wi-Fi, the router, then the internet. Check one link at a time.</p><!--term--><ol><li>Is <strong>airplane mode</strong> off?</li><li>Is <strong>Wi-Fi</strong> on?</li><li>Are you joined to the <strong>right network</strong>?</li><li>Does the <strong>router</strong> need turning off and on?</li></ol>",
+     "terms": [
+      {
+       "word": "Router",
+       "say": "The box that shares the internet around a building."
+      }
+     ],
+     "image": {
+      "src": "windows-course/internet-path.svg",
+      "alt": "PC, Wi-Fi, router and internet in a chain, with a check for each link.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Help built in",
+     "html": "<p>A <strong>troubleshooter</strong> runs checks and fixes common faults. On the practice PC, find it at <strong>Settings</strong>, <strong>System</strong>, <strong>Troubleshoot</strong>. Real PCs often use the <strong>Get Help</strong> app.</p><!--term--><p><strong>Network reset</strong>, under Advanced network settings, is the last resort. You will have to join Wi-Fi again and type the password.</p>",
+     "terms": [
+      {
+       "word": "Troubleshooter",
+       "say": "A tool that checks for faults and tries to fix them."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "System > Troubleshoot",
+       "say": "Run a checker"
+      },
+      {
+       "code": "Network & internet > Advanced network settings",
+       "say": "Network reset, last resort"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: break it and mend it",
+     "html": "<p>Cut the connection yourself and bring it back.</p><ol><li>Open <strong>quick settings</strong> with <strong>Win + A</strong>.</li><li>Turn on <strong>Airplane mode</strong> and look at the system tray.</li><li>Turn it off again.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "Other people in the building have internet, but your PC does not. What is the best first check?",
+     "options": [
+      "Look at airplane mode and Wi-Fi on your PC",
+      "Reset your PC and remove every single file",
+      "Buy a new router for the whole building",
+      "Empty the Recycle Bin and restart it twice"
+     ],
+     "answer": 0,
+     "explain": "Start small and close to you. If others are online, the router is probably fine.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Fix it: nothing loads",
+     "html": "<p>The ticket page will not load. Get back online. Two things are wrong, one at the PC and one at the router. This practice PC has a <strong>Restart router</strong> button. In real life you turn the router off and on yourself, after asking its owner. Then open the browser to check.</p>",
+     "win": {
+      "set": {
+       "airplane": true
+      },
+      "state": {
+       "net": {
+        "router": "stuck"
+       }
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "airplane",
+         "value": false
+        }
+       ],
+       [
+        "router_restart",
+        {}
+       ],
+       [
+        "open",
+        {
+         "app": "browser"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Airplane mode is off",
+       "fail": "Look in quick settings or the Network page.",
+       "what": "set.airplane",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The internet is working",
+       "fail": "Open the Wi-Fi page and look for a button for the router.",
+       "what": "net.online",
+       "is": true
+      },
+      {
+       "type": "window",
+       "label": "The browser is open",
+       "fail": "Open the Browser to see the page load.",
+       "app": "browser"
+      }
+     ],
+     "solution": [
+      "Press Win + A and turn Airplane mode off.",
+      "Open Settings, Network & internet, Wi-Fi.",
+      "Select Restart router.",
+      "Open the Browser."
+     ],
+     "hint": "Fix the nearest link first, then read what the Wi-Fi page says."
+    },
+    {
+     "type": "code",
+     "title": "Choose the right network",
+     "html": "<p>The PC has joined <strong>Cafe-Free</strong>, an open network that anyone nearby can use. Join <strong>Moonlight-Staff</strong> instead. Noor's password is <strong>popcorn2026</strong>.</p>",
+     "win": {
+      "state": {
+       "net": {
+        "wifi": "Cafe-Free",
+        "last": "Cafe-Free"
+       }
+      },
+      "do": [
+       [
+        "wifi_join",
+        {
+         "name": "Moonlight-Staff",
+         "pass": "popcorn2026"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You are on Moonlight-Staff",
+       "fail": "Open the Wi-Fi list, choose the staff network and type the password.",
+       "what": "net.wifi",
+       "is": "Moonlight-Staff"
+      }
+     ],
+     "solution": [
+      "Press Win + A.",
+      "Open the Wi-Fi list.",
+      "Select Moonlight-Staff.",
+      "Type popcorn2026 and select Connect."
+     ],
+     "hint": "An open network has no password, so it is the less private choice."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find the broken link instead of guessing.</p>",
+     "remember": [
+      "Airplane mode, Wi-Fi, network, router.",
+      "Troubleshooters can help.",
+      "Network reset is the last step."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "back-up-your-pc",
+   "title": "Back Up Your PC",
+   "summary": "Keep a second copy of your work and get a lost file back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A second copy",
+     "html": "<p>Drives fail and people delete things. A <strong>backup</strong> is a spare copy kept somewhere else.</p><!--term--><ul><li><strong>Online</strong>: Windows Backup or OneDrive folder backup. You need a Microsoft account and the internet.</li><li><strong>On a drive</strong>: copy files to a USB stick or external drive.</li></ul><p>OneDrive is not the whole story: if you delete a synced file, it goes from your other devices too.</p>",
+     "terms": [
+      {
+       "word": "Backup",
+       "say": "A spare copy of your files, kept somewhere else."
+      }
+     ],
+     "image": {
+      "src": "windows-course/backup-copies.svg",
+      "alt": "Files on a PC copied to an online store and to a USB drive.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Windows Backup",
+       "say": "Saves copies of chosen folders"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Back up and restore",
+     "html": "<p>On the practice PC, open <strong>Windows Backup</strong>. Choose the folders and select <strong>Back up</strong>. The <strong>Restore files</strong> page brings them back. That page is only on the practice PC.</p><p>On your own PC, Windows Backup keeps the folders you choose in OneDrive, and it needs a personal Microsoft account. You get files back by signing in to OneDrive.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try it: make a backup",
+     "html": "<p>Back up and look at what is there.</p><ol><li>Open <strong>Windows Backup</strong> from Start.</li><li>Choose the folders and select <strong>Back up</strong>.</li><li>Open <strong>Restore files</strong> and read the list.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "Your only copy of the season passes is on one PC. Which plan keeps it safest?",
+     "options": [
+      "Back it up to another place as well",
+      "Keep it on the desktop so you can see it",
+      "Rename it so that nobody can find it",
+      "Make a second copy in the same folder"
+     ],
+     "answer": 0,
+     "explain": "A copy in the same folder is lost with the drive. Keep one somewhere else.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: back up the cinema",
+     "html": "<p>Before the premiere, back up <strong>Documents</strong>, <strong>Desktop</strong> and <strong>Pictures</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "backup_run",
+        {
+         "folders": [
+          "Desktop",
+          "Documents",
+          "Pictures"
+         ]
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Documents is backed up",
+       "fail": "Open Windows Backup, include Documents and select Back up.",
+       "what": "backup.folders",
+       "has": "Documents"
+      },
+      {
+       "type": "is",
+       "label": "Desktop is backed up",
+       "fail": "Include the Desktop folder too.",
+       "what": "backup.folders",
+       "has": "Desktop"
+      },
+      {
+       "type": "is",
+       "label": "Pictures is backed up",
+       "fail": "Include the Pictures folder too.",
+       "what": "backup.folders",
+       "has": "Pictures"
+      }
+     ],
+     "solution": [
+      "Open Windows Backup.",
+      "Check that Desktop, Documents and Pictures are on.",
+      "Select Back up."
+     ],
+     "hint": "Check every switch before you press the button."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: the rota is gone",
+     "html": "<p>The rota was deleted for good, so it is not in the Recycle Bin. A backup was made earlier. Get the <strong>Rota</strong> file back. (The Restore files page is a practice PC shortcut.)</p>",
+     "win": {
+      "before": [
+       [
+        "backup_run",
+        {
+         "folders": [
+          "Documents"
+         ]
+        }
+       ],
+       [
+        "delete_forever",
+        {
+         "paths": [
+          "Documents/Rota.txt"
+         ]
+        }
+       ]
+      ],
+      "do": [
+       [
+        "restore_file",
+        {
+         "path": "Documents/Rota.txt",
+         "from": "cloud"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The rota is back in Documents",
+       "fail": "Open Windows Backup and use the Restore files page.",
+       "path": "Documents/Rota.txt",
+       "has": "Monday"
+      }
+     ],
+     "solution": [
+      "Open Windows Backup.",
+      "Select Restore files.",
+      "Select Restore next to Rota."
+     ],
+     "hint": "The Recycle Bin cannot help here. Which app keeps the spare copy?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>With a backup, a lost file is an annoyance, not a disaster.</p>",
+     "remember": [
+      "Two places are safer than one.",
+      "Check that your backup is up to date.",
+      "Practise restoring before you need it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recovery-options",
+   "title": "Recovery Options",
+   "summary": "Try the mildest fix first and know what each reset removes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start small",
+     "html": "<p>When Windows misbehaves, climb the ladder one step at a time.</p><ol><li><strong>Restart</strong> the PC.</li><li><strong>Undo the last change</strong>, such as removing an app you just added.</li><li>Go back to an <strong>earlier restore point</strong>.</li><li><strong>Reset</strong> the PC.</li></ol><p>Back up first, and ask a trusted adult or the PC's owner before any restore or reset.</p>",
+     "image": {
+      "src": "windows-course/recovery-ladder.svg",
+      "alt": "A ladder of fixes from restart to removing everything, mildest first.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Going back in time",
+     "html": "<p>Open <strong>Settings</strong>, <strong>System</strong>, <strong>Recovery</strong>. Newer PCs may offer <strong>Point-in-time restore</strong>, which takes the whole PC, your files too, back to a recent automatic point.</p><p>On your own PC it starts from the recovery screens: <strong>Troubleshoot</strong>, then <strong>Point-in-time restore</strong>. Windows makes the points by itself. The Restore buttons in this course are a practice PC shortcut.</p><!--term--><p>Work done since then is lost, and points are only kept for a few days. An older tool, <strong>System Restore</strong>, rolls back system files and settings but leaves your own files alone.</p><!--term--><p>On the practice PC you make a restore point yourself, and restoring it puts back the apps.</p>",
+     "terms": [
+      {
+       "word": "Point-in-time restore",
+       "say": "Takes the whole PC, files too, back to an earlier time."
+      },
+      {
+       "word": "System Restore",
+       "say": "Rolls back system files and settings, not your files."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "System > Recovery",
+       "say": "Restore and reset choices"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Reset this PC",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Your files</th><th scope=\"col\">Your apps and settings</th></tr></thead><tbody><tr><td>Keep my files</td><td>Stay</td><td>Removed</td></tr><tr><td>Remove everything</td><td>Deleted</td><td>Removed</td></tr></tbody></table></div><!--term--><p><strong>Remove everything</strong> is for giving a PC away, or when nothing else works. Some PCs ask for a BitLocker recovery key, so keep it safe.</p><p>Only practise a reset on the practice PC.</p>",
+     "terms": [
+      {
+       "word": "Reset this PC",
+       "say": "Sets Windows up afresh, with or without your files."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Keep my files",
+       "say": "Apps and settings go, files stay"
+      },
+      {
+       "code": "Remove everything",
+       "say": "Files go too"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A new app has made the PC act strangely since this morning. What should you try before anything bigger?",
+     "options": [
+      "Uninstall the app and restart the PC",
+      "Reset the PC and remove everything on it",
+      "Reset the PC and keep only your files",
+      "Delete the files in your Documents folder"
+     ],
+     "answer": 0,
+     "explain": "Undo the last change first. It is quick and it loses nothing else.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Fix it: go back to Monday morning",
+     "html": "<p>A strange app arrived after this morning's restore point. Noor, the owner, says to go back to <strong>Monday morning</strong>. Restore it and sign in again.</p>",
+     "win": {
+      "before": [
+       [
+        "point_make",
+        {
+         "name": "Monday morning"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "smartscreen",
+         "value": false
+        }
+       ],
+       [
+        "install",
+        {
+         "app": "free-codec-pack",
+         "from": "web"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "smartscreen",
+         "value": true
+        }
+       ]
+      ],
+      "do": [
+       [
+        "point_use",
+        {
+         "name": "Monday morning"
+        }
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You restored the Monday morning point",
+       "fail": "Look on the Recovery page under System.",
+       "act": "point_use"
+      },
+      {
+       "type": "is",
+       "label": "The strange app is gone",
+       "fail": "Restoring the point removes apps added after it.",
+       "what": "apps.free-codec-pack.on",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "You are signed in again",
+       "fail": "The PC restarts. Sign in with your PIN.",
+       "what": "power",
+       "given": true,
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Open Settings, System, Recovery.",
+      "Select Restore next to Monday morning.",
+      "Confirm with Restore.",
+      "Sign in with 2580."
+     ],
+     "hint": "Restore points are listed lower on the Recovery page."
+    },
+    {
+     "type": "code",
+     "title": "Practise the big one: reset and keep files",
+     "html": "<p>Nothing else has worked, and Noor agrees to a reset. <strong>Back up Documents</strong> first, then reset the PC, keeping your files. Sign in again.</p>",
+     "win": {
+      "do": [
+       [
+        "backup_run",
+        {
+         "folders": [
+          "Documents"
+         ]
+        }
+       ],
+       [
+        "reset_pc",
+        {
+         "keep": true
+        }
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Documents was backed up first",
+       "fail": "Use Windows Backup and include Documents before the reset.",
+       "what": "backup.folders",
+       "has": "Documents"
+      },
+      {
+       "type": "did",
+       "label": "You reset the PC and kept your files",
+       "fail": "On the Recovery page choose Reset PC, then the choice that keeps your files.",
+       "act": "reset_pc",
+       "args": {
+        "keep": true
+       }
+      },
+      {
+       "type": "file",
+       "label": "The rota is still there",
+       "fail": "Press Start again and choose Keep my files.",
+       "path": "Documents/Rota.txt",
+       "given": true
+      },
+      {
+       "type": "is",
+       "label": "You are signed in again",
+       "fail": "Sign in after the PC restarts.",
+       "what": "power",
+       "given": true,
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Open Windows Backup and back up Documents.",
+      "Open Settings, System, Recovery.",
+      "Select Reset PC.",
+      "Choose Keep my files, then Next.",
+      "Select Reset.",
+      "Sign in with 2580."
+     ],
+     "hint": "Read each screen before you agree. One choice deletes your files."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know the order to try things, and what each step costs.</p>",
+     "remember": [
+      "Mildest first: restart, undo, restore, reset.",
+      "Keep my files still removes apps.",
+      "Back up and ask the owner before a reset."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-final-project",
+   "title": "Final Project",
+   "summary": "Rescue premiere night with skills from all ten sections.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Premiere night",
+     "html": "<p>It is 15:40. The premiere is tonight, and the front desk PC is locked, offline and grumpy. Noor trusts you to sort it out.</p><p>The project has two parts. <strong>Part one</strong> fixes what is broken. <strong>Part two</strong> gets the show ready. Each starts fresh, so finish one, then move on.</p><p>Read each list twice. Tick off jobs as you go.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Plan before you click",
+     "html": "<p>Good helpers fix things in a sensible order.</p><ol><li>Get in.</li><li>Stop anything frozen.</li><li>Get online.</li><li>Check safety.</li><li>Tidy up and back up.</li></ol><p>Choose the smallest fix that works, and look before you delete.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A PC is offline with a frozen app and a scam email waiting. Which job would you leave until last?",
+     "options": [
+      "Locking the PC when everything else is done",
+      "Signing in with your PIN at the start",
+      "Ending the app that is not responding",
+      "Turning off airplane mode to get online"
+     ],
+     "answer": 0,
+     "explain": "Locking comes last, or you will only have to sign in again.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Final project, part one: rescue the desk",
+     "html": "<p>The PC is locked.</p><ol><li>Sign in.</li><li>Media Player is frozen. End it.</li><li>Get back online.</li><li>Report the scam email.</li><li>Make at least <strong>16 GB</strong> free. Do not remove Downloads.</li></ol>",
+     "win": {
+      "power": "lock",
+      "set": {
+       "airplane": true
+      },
+      "state": {
+       "store": {
+        "free": 12,
+        "temp": {
+         "downloads": 4,
+         "recycle": 2,
+         "temp": 3,
+         "thumbs": 1
+        }
+       },
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Media Player",
+         "app": "player",
+         "cpu": 90,
+         "mem": 2100,
+         "stuck": true
+        }
+       ]
+      },
+      "open": [
+       "player"
+      ],
+      "do": [
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ],
+       [
+        "end_task",
+        {
+         "name": "Media Player"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "airplane",
+         "value": false
+        }
+       ],
+       [
+        "mail_report",
+        {
+         "id": "m4"
+        }
+       ],
+       [
+        "cleanup",
+        {
+         "items": [
+          "temp",
+          "thumbs"
+         ]
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You signed in",
+       "fail": "Open the lock screen and type your PIN.",
+       "act": "signin"
+      },
+      {
+       "type": "closed",
+       "label": "The frozen Media Player is closed",
+       "fail": "Open Task Manager and end the app that is not responding.",
+       "app": "player"
+      },
+      {
+       "type": "is",
+       "label": "The PC is online",
+       "fail": "Check the wireless switches in quick settings.",
+       "what": "net.online",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The scam email is reported",
+       "fail": "Open Mail and find the message that rushes you for a password.",
+       "what": "mail[id=m4].state",
+       "is": "reported"
+      },
+      {
+       "type": "is",
+       "label": "At least 16 GB is free",
+       "fail": "Clean up temporary files in Storage.",
+       "what": "store.free",
+       "min": 16
+      },
+      {
+       "type": "file",
+       "label": "The downloaded film times are still there",
+       "fail": "Press Start again and leave Downloads unticked.",
+       "path": "Downloads/film-times.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click the lock screen.",
+      "Type 2580 and press Enter.",
+      "Press Ctrl + Shift + Esc, select Media Player and select End task.",
+      "Press Win + A and turn Airplane mode off.",
+      "Open Mail and report the pay office email.",
+      "Open Settings, System, Storage, Temporary files.",
+      "Tick Temporary files and Thumbnails, then remove them."
+     ],
+     "hint": "Follow the order in the list. Read what each screen says.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Final project, part two: show time",
+     "html": "<p>Finish getting ready.</p><ol><li>In <strong>Documents</strong>, the folder <strong>Premiere</strong> holds the Programme. Add a line <strong>Snacks by Omar</strong> and save it.</li><li>Make a <strong>ZIP</strong> of the Premiere folder, called <strong>Premiere pack</strong>, in Documents.</li><li>Print <strong>1 copy</strong> of the Programme on the Box office printer.</li><li>Turn on <strong>live captions</strong> and set the volume between <strong>20 and 40</strong>.</li><li>Back up Documents, then <strong>lock</strong> the PC.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Premiere/Programme.txt": "Premiere night\n19:00 Doors open\n19:30 Star Harbour\n"
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Premiere/Programme.txt"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Premiere night\n19:00 Doors open\n19:30 Star Harbour\nSnacks by Omar\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ],
+       [
+        "zip",
+        {
+         "paths": [
+          "Documents/Premiere"
+         ],
+         "to": "Documents/Premiere pack.zip"
+        }
+       ],
+       [
+        "print",
+        {
+         "file": "Documents/Premiere/Programme.txt",
+         "copies": 1,
+         "printer": "Box office printer"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "captions",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "volume",
+         "value": 30
+        }
+       ],
+       [
+        "backup_run",
+        {
+         "folders": [
+          "Documents"
+         ]
+        }
+       ],
+       [
+        "lock",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The programme has the snack line",
+       "fail": "Open the Programme in the Premiere folder, add the line and save.",
+       "path": "Documents/Premiere/Programme.txt",
+       "has": "Snacks by Omar"
+      },
+      {
+       "type": "file",
+       "label": "Premiere pack is in Documents",
+       "fail": "Right-click the Premiere folder, compress it to ZIP and name it Premiere pack.",
+       "path": "Documents/Premiere pack.zip"
+      },
+      {
+       "type": "did",
+       "label": "The programme was sent to print",
+       "fail": "Open the Programme and print it from the File menu.",
+       "act": "print"
+      },
+      {
+       "type": "is",
+       "label": "Live captions are on",
+       "fail": "Use quick settings.",
+       "what": "set.captions",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Volume is between 20 and 40",
+       "fail": "Move the volume slider in quick settings.",
+       "what": "set.volume",
+       "min": 20,
+       "max": 40
+      },
+      {
+       "type": "is",
+       "label": "Documents is backed up",
+       "fail": "Use Windows Backup and include Documents.",
+       "what": "backup.folders",
+       "has": "Documents"
+      },
+      {
+       "type": "is",
+       "label": "The PC is locked",
+       "fail": "Finish with Win + L.",
+       "what": "power",
+       "is": "lock"
+      }
+     ],
+     "solution": [
+      "Open File Explorer, Documents, Premiere and double-click Programme.",
+      "Add the line Snacks by Omar and save with Ctrl + S.",
+      "Choose File, then Print, and print 1 copy.",
+      "In Documents, right-click Premiere and choose Compress to ZIP file.",
+      "Name it Premiere pack.",
+      "Press Win + A, turn on Live captions and set the volume to 30.",
+      "Open Windows Backup and back up Documents.",
+      "Press Win + L."
+     ],
+     "hint": "Do the file jobs first. Lock last.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The show goes on",
+     "html": "<p>The lights are down and the film is rolling. You fixed, tidied, protected and prepared a real day's worth of problems.</p><p>One quiz remains, and then your certificate.</p>",
+     "remember": [
+      "Smallest fix first.",
+      "Look before you delete.",
+      "Back up, then lock."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Twelve questions about the whole course, your certificate and what to learn next.",
+   "certificate": true,
+   "certificate_text": "and can use and look after a Windows 11 PC.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which keys lock the PC at once?",
+     "options": [
+      "Win + L",
+      "Win + E",
+      "Win + A",
+      "Alt + F4"
+     ],
+     "answer": 0,
+     "explain": "L is for lock.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a window to fill exactly half of the screen. What is the feature called?",
+     "options": [
+      "Snap",
+      "Scale",
+      "Sleep",
+      "Search"
+     ],
+     "answer": 0,
+     "explain": "Snap fits windows into parts of the screen.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You delete a file with the Delete key in File Explorer. Where does it usually go?",
+     "options": [
+      "To the Recycle Bin",
+      "Straight to nowhere",
+      "Into your Downloads",
+      "Onto the taskbar"
+     ],
+     "answer": 0,
+     "explain": "From the Recycle Bin you can restore it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which app do you use to look through folders and files?",
+     "options": [
+      "File Explorer",
+      "Task Manager",
+      "Media Player",
+      "Snipping Tool"
+     ],
+     "answer": 0,
+     "explain": "File Explorer shows your folders.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a ZIP file do?",
+     "options": [
+      "Packs several files into one",
+      "Locks a file with a password",
+      "Prints a file on two sides",
+      "Turns a picture into text"
+     ],
+     "answer": 0,
+     "explain": "A ZIP file holds other files, often using less space.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys open clipboard history?",
+     "options": [
+      "Win + V",
+      "Win + H",
+      "Win + N",
+      "Win + Tab"
+     ],
+     "answer": 0,
+     "explain": "Win + V shows things you copied, once history is on.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where is the safest place to get a new app from?",
+     "options": [
+      "The Microsoft Store or the maker's own site",
+      "A pop-up that says your PC needs it now",
+      "A link in an email from someone unknown",
+      "A free download page covered in adverts"
+     ],
+     "answer": 0,
+     "explain": "Trusted sources lower the chance of getting harmful software.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor cannot hear a video. Which feature shows the speech as words?",
+     "options": [
+      "Live captions",
+      "Night light",
+      "Sticky keys",
+      "Dark mode"
+     ],
+     "answer": 0,
+     "explain": "Live captions write out speech.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What is phishing?",
+     "options": [
+      "A fake message that tries to get your secrets",
+      "A way of finding files by typing their names",
+      "A tool that tidies temporary files for you",
+      "A second desktop for your open windows"
+     ],
+     "answer": 0,
+     "explain": "Phishing pretends to be someone you trust.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "One app has stopped answering. Which tool can end just that app?",
+     "options": [
+      "Task Manager",
+      "Windows Backup",
+      "Disk Storage",
+      "Calculator"
+     ],
+     "answer": 0,
+     "explain": "Select the app and choose End task.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Reset this PC with Keep my files remove?",
+     "options": [
+      "Your apps and settings",
+      "Your documents only",
+      "Your pictures only",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "Your own files stay, but apps and settings go.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why keep a backup somewhere other than your PC?",
+     "options": [
+      "The copy survives if the PC fails or is lost",
+      "The PC starts faster when files are copied",
+      "The screen looks clearer with a second copy",
+      "The internet stops working without one"
+     ],
+     "answer": 0,
+     "explain": "A copy on the same drive can be lost with the drive.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Where next",
+     "html": "<p>Well done, Riley. You started by signing in and ended by rescuing premiere night.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Next</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td>Command Prompt</td><td>Do jobs by typing commands. It has its own course here.</td></tr><tr><td>Office apps</td><td>Documents, spreadsheets and slides.</td></tr><tr><td>Your own PC</td><td>Try the safe skills: shortcuts, Snap, backup and updates.</td></tr></tbody></table></div><p>A real PC may look a little different, and a school or work PC may block some settings. That is normal.</p><p>Practise once more below, if you like.</p>",
+     "win": {},
+     "remember": [
+      "Mildest fix first.",
+      "Stop and check before you click.",
+      "Keep a backup."
+     ]
+    }
+   ]
+  }
+ ]
+}

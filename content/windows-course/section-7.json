@@ -1,0 +1,1135 @@
+{
+ "lessons": [
+  {
+   "id": "windows-get-apps-safely",
+   "title": "Get Apps Safely",
+   "summary": "Add new apps from a trusted place and spot a risky download.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "New jobs, new apps",
+     "html": "<p>The festival brought new equipment and new jobs to the front desk. Noor wants a seat plan and nicer posters, so the PC needs new <strong>apps</strong>.</p><p>Get apps from the <strong>Microsoft Store</strong> when you can. It checks the apps it offers.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Microsoft Store",
+       "say": "The Windows shop where you find and add apps."
+      }
+     ],
+     "image": {
+      "src": "windows-course/safe-app-sources.svg",
+      "alt": "The Microsoft Store offers checked apps, while a flashing download on an unknown website is a risk.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Install from the Store",
+     "html": "<ol><li>Open <strong>Microsoft Store</strong> from the taskbar or Start.</li><li>Search for a name, or click an app's card.</li><li>Read who made it and what it may use.</li><li>Press <strong>Install</strong>, or <strong>Get</strong> on some PCs.</li></ol><!--term--><p>Ask a grown-up before you install on a PC that is not yours. Free is fine, but check what the app asks for.</p>",
+     "terms": [
+      {
+       "word": "Install",
+       "say": "Add an app to the PC so it can run."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Install",
+       "say": "Adds the app to your PC"
+      },
+      {
+       "code": "Open",
+       "say": "Starts an installed app"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look around the Store",
+     "html": "<p>Have a look. Installing here harms nothing.</p><ol><li>Open <strong>Microsoft Store</strong>.</li><li>Click <strong>Film Quiz</strong> and read its details.</li><li>Go back and search for <strong>poster</strong>.</li></ol>",
+     "win": {
+      "open": [
+       "store"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Danger: downloads from the web",
+     "html": "<p>A web page can shout <strong>Download now</strong> or say you need a special player. Often it wants to put harmful software on your PC.</p><!--term--><!--term--><p><strong>SmartScreen</strong> warns you about unsafe sites and files. If you see a warning, stop and choose not to run it. Never turn SmartScreen off to get an app.</p>",
+     "terms": [
+      {
+       "word": "Download",
+       "say": "Copy a file from the internet to your PC."
+      },
+      {
+       "word": "SmartScreen",
+       "say": "A Windows safety check that warns about risky sites and downloads."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A website says you must install its free player to see a film clip. What is the safest thing to do?",
+     "options": [
+      "Close the page and get a player from the Store",
+      "Turn SmartScreen off and then run the file",
+      "Install it, and remove it again tomorrow",
+      "Ask a friend to click the button instead"
+     ],
+     "answer": 0,
+     "explain": "Unknown players are a common trick. Use an app you already have, or one from the Store.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the seat planner",
+     "html": "<p>Noor needs <strong>Seat Planner</strong> for opening night. Get it from the Store and open it.</p>",
+     "win": {
+      "do": [
+       [
+        "install",
+        {
+         "app": "seat-planner",
+         "from": "store"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "seat-planner"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Seat Planner is installed",
+       "fail": "Open Microsoft Store, find Seat Planner and press Install.",
+       "what": "apps.seat-planner.on",
+       "is": true
+      },
+      {
+       "type": "window",
+       "label": "Seat Planner is open",
+       "fail": "When it is ready, press Open.",
+       "app": "seat-planner"
+      }
+     ],
+     "solution": [
+      "Open Microsoft Store.",
+      "Click Seat Planner.",
+      "Press Install.",
+      "Press Open."
+     ],
+     "hint": "Search for the name in the Store."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: posters, the safe way",
+     "html": "<p>Omar says a website offers a <strong>free codec pack</strong> that will make posters and videos better. Noor just wants posters. Get <strong>Poster Maker</strong> from a safe place, and leave the codec pack alone.</p>",
+     "win": {
+      "do": [
+       [
+        "install",
+        {
+         "app": "poster-maker",
+         "from": "store"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Poster Maker is installed",
+       "fail": "Look in the Microsoft Store for Poster Maker.",
+       "what": "apps.poster-maker.on",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The codec pack is not installed",
+       "fail": "Do not download the free codec pack. Press Start again.",
+       "what": "apps.free-codec-pack.on",
+       "given": true,
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Microsoft Store.",
+      "Click Poster Maker.",
+      "Press Install."
+     ],
+     "hint": "Where does Windows offer apps that have been checked?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Think before you install: who made it, where is it from, and do you need it?</p>",
+     "remember": [
+      "Use the Microsoft Store when you can.",
+      "Never ignore a SmartScreen warning.",
+      "Do not install what you do not need."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-remove-and-update-apps",
+   "title": "Remove and Update Apps",
+   "summary": "Take off apps you do not use and keep the others up to date.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tidy your apps",
+     "html": "<p>Old apps take up space and may run when you do not need them. To <strong>uninstall</strong> one is to remove it from the PC. That is not the same as unpinning it, which only removes a shortcut.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Uninstall",
+       "say": "Remove an app and its settings from the PC."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to remove one",
+     "html": "<ol><li>Open <strong>Settings</strong>, <strong>Apps</strong>, <strong>Installed apps</strong>.</li><li>Find the app and click the <strong>More</strong> button (three dots).</li><li>Choose <strong>Uninstall</strong> and confirm.</li></ol><p>You can also right-click the app in <strong>Start</strong> and choose <strong>Uninstall</strong> (press and hold on touch). Some built-in apps cannot be removed, because Windows needs them.</p>",
+     "cheat": [
+      {
+       "code": "Installed apps > More > Uninstall",
+       "say": "Removes an app"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep apps up to date",
+     "html": "<p>Updates fix faults and close holes that attackers could use. Open the <strong>Microsoft Store</strong>, choose <strong>Downloads</strong>, then <strong>Check for updates</strong>.</p><!--term--><p>Press <strong>Update all</strong>, or update one app at a time.</p>",
+     "terms": [
+      {
+       "word": "Downloads page",
+       "say": "The Store page that lists waiting app updates."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Store > Downloads > Check for updates",
+       "say": "Finds newer versions of your apps"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look at your apps",
+     "html": "<p>Look around.</p><ol><li>Open <strong>Settings</strong>, <strong>Apps</strong>, <strong>Installed apps</strong>.</li><li>Search for <strong>calc</strong> in the box.</li><li>Open the <strong>More</strong> button and see which choices appear.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "apps/installed"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is it a good idea to keep your apps updated?",
+     "options": [
+      "Updates fix faults and safety holes",
+      "Updates make your files disappear",
+      "Updates stop you from using Wi-Fi",
+      "Updates remove your screen settings"
+     ],
+     "answer": 0,
+     "explain": "Many updates fix security problems, so it helps to install them.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one app too many",
+     "html": "<p>The <strong>Film Quiz</strong> app was for one party last year. Uninstall it. Keep the other apps.</p>",
+     "win": {
+      "state": {
+       "apps": {
+        "film-quiz": {
+         "on": true
+        }
+       }
+      },
+      "do": [
+       [
+        "uninstall",
+        {
+         "app": "film-quiz"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Film Quiz is uninstalled",
+       "fail": "Go to Installed apps and uninstall Film Quiz.",
+       "what": "apps.film-quiz.on",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Calculator is still there",
+       "fail": "Only Film Quiz should go. Press Start again.",
+       "what": "apps.calc.on",
+       "given": true,
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Settings, Apps, Installed apps.",
+      "Click More beside Film Quiz.",
+      "Choose Uninstall and confirm."
+     ],
+     "hint": "Look under Settings, Apps."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: update before opening",
+     "html": "<p>Some apps have updates waiting. Get them all up to date in the Store.</p>",
+     "win": {
+      "do": [
+       [
+        "update_app",
+        {
+         "app": "all"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Photos is up to date",
+       "fail": "Open the Store, choose Downloads and update.",
+       "what": "apps.photos.update",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Notepad is up to date",
+       "fail": "Update all the apps that are waiting, not just one.",
+       "what": "apps.notepad.update",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Microsoft Store.",
+      "Choose Downloads.",
+      "Press Update all."
+     ],
+     "hint": "The Downloads page lists what is waiting."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A PC with fewer, newer apps is easier to look after.</p>",
+     "remember": [
+      "Unpin removes a shortcut. Uninstall removes the app.",
+      "Update from the Store.",
+      "Do not remove what Windows needs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-default-and-startup-apps",
+   "title": "Default and Startup Apps",
+   "summary": "Choose which app opens a file, and which apps start when you sign in.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which app opens it?",
+     "html": "<p>Double-click a music file and one app opens it. That is the <strong>default app</strong> for that type of file. The type is shown by the ending of the name, such as <strong>.mp3</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Default app",
+       "say": "The app that opens a type of file unless you pick another."
+      },
+      {
+       "word": "File type",
+       "say": "What kind of file it is, shown by the ending of its name.",
+       "eg": ".jpg"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Change a default",
+     "html": "<p>Go to <strong>Settings</strong>, <strong>Apps</strong>, <strong>Default apps</strong>. Choose the app for the file type. On your own PC, you search for the type or pick the app first, so the screen looks different.</p>",
+     "cheat": [
+      {
+       "code": "Settings > Apps > Default apps",
+       "say": "Choose the app for a file type"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Apps that start by themselves",
+     "html": "<p>Some apps start when you sign in. That is a <strong>startup app</strong>. Too many make the PC slow to get ready.</p><!--term--><p>Open <strong>Settings</strong>, <strong>Apps</strong>, <strong>Startup</strong> and switch off the ones you do not need. Turning one off does not uninstall it. Leave your safety software on.</p>",
+     "terms": [
+      {
+       "word": "Startup app",
+       "say": "An app that opens by itself when you sign in."
+      }
+     ],
+     "image": {
+      "src": "windows-course/startup-apps.svg",
+      "alt": "Apps queuing to start at sign in, some switched on and some switched off.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Settings > Apps > Startup",
+       "say": "Switch startup apps on or off"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look at both pages",
+     "html": "<p>Look, and change what you like.</p><ol><li>Open <strong>Settings</strong>, <strong>Apps</strong>, <strong>Startup</strong>.</li><li>Switch something off and on again.</li><li>Go back, then open <strong>Default apps</strong>.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "apps"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You switch Media Player off in the Startup list. What has changed?",
+     "options": [
+      "It no longer opens when you sign in",
+      "It has been removed from the PC",
+      "Your music files have been deleted",
+      "It will not open even when you click it"
+     ],
+     "answer": 0,
+     "explain": "The app is still installed. You can open it whenever you want.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: music opens the right way",
+     "html": "<p>Music files open in the web browser at the moment. Make <strong>Media Player</strong> the default app for <strong>.mp3</strong> files.</p>",
+     "win": {
+      "set": {
+       "default_mp3": "browser"
+      },
+      "do": [
+       [
+        "default_app",
+        {
+         "ext": "mp3",
+         "app": "player"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Media Player opens .mp3 files",
+       "fail": "Open Settings, Apps, Default apps and change the choice for .mp3.",
+       "what": "set.default_mp3",
+       "is": "player"
+      }
+     ],
+     "solution": [
+      "Open Settings, Apps, Default apps.",
+      "Find .mp3 files.",
+      "Choose Media Player."
+     ],
+     "hint": "Default apps is under Apps."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: a slow start",
+     "html": "<p>Signing in takes too long. Mail must still start by itself, because orders come by email. Turn <strong>Media Player</strong> and <strong>Photos</strong> off at startup.</p>",
+     "win": {
+      "state": {
+       "apps": {
+        "photos": {
+         "startup": true
+        }
+       }
+      },
+      "do": [
+       [
+        "startup",
+        {
+         "app": "player",
+         "on": false
+        }
+       ],
+       [
+        "startup",
+        {
+         "app": "photos",
+         "on": false
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Media Player does not start at sign in",
+       "fail": "Find Media Player in the Startup list and switch it off.",
+       "what": "apps.player.startup",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Photos does not start at sign in",
+       "fail": "Switch Photos off too.",
+       "what": "apps.photos.startup",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Mail still starts by itself",
+       "fail": "Mail needs to stay on. Switch it back.",
+       "what": "apps.mail.startup",
+       "given": true,
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Settings, Apps, Startup.",
+      "Switch Media Player off.",
+      "Switch Photos off."
+     ],
+     "hint": "Find the list of apps that start at sign in."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You decide what opens your files and what starts with Windows.</p>",
+     "remember": [
+      "Default app: opens a file type.",
+      "Startup apps run at sign in.",
+      "Switching off startup does not uninstall."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-printers",
+   "title": "Printers",
+   "summary": "Add a printer, choose your main one and manage what is waiting to print.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new office printer",
+     "html": "<p>There is a new printer in the office. Windows must <strong>add</strong> it before you can print on it. Find printers in <strong>Settings</strong>, <strong>Bluetooth &amp; devices</strong>, <strong>Printers &amp; scanners</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Printer",
+       "say": "A machine that puts your document on paper."
+      },
+      {
+       "word": "Default printer",
+       "say": "The printer Windows picks first when you print."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Add it and set it",
+     "html": "<ol><li>Open <strong>Printers &amp; scanners</strong> and press <strong>Add device</strong>.</li><li>Choose the printer when it is found.</li><li>Click the printer and press <strong>Set as default</strong> if you want it first. If your own PC does not show that button, turn off <strong>Let Windows manage my default printer</strong>.</li><li>Press <strong>Print test page</strong> to check it works.</li></ol>",
+     "cheat": [
+      {
+       "code": "Add device",
+       "say": "Finds a new printer"
+      },
+      {
+       "code": "Set as default",
+       "say": "Makes it your first choice"
+      },
+      {
+       "code": "Ctrl + P",
+       "say": "Opens print in many apps"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Printing and the queue",
+     "html": "<p>In Notepad, choose <strong>File</strong>, <strong>Print</strong>. Pick the printer and how many <strong>copies</strong> you want.</p><p>Files wait in the <strong>print queue</strong>. If printing stops, open it from the printer's page. You can <strong>pause</strong>, <strong>resume</strong> or <strong>cancel</strong> a job.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Print queue",
+       "say": "The list of files waiting to be printed."
+      }
+     ],
+     "image": {
+      "src": "windows-course/print-path.svg",
+      "alt": "A file goes to the print queue, where it waits, and then to the printer.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it: add the office printer",
+     "html": "<p>Try the whole path.</p><ol><li>Press <strong>Add device</strong> and add the <strong>Office printer</strong>.</li><li>Open it and print a test page.</li><li>Open the <strong>print queue</strong>.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "bluetooth/printers"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You pressed Print twice by mistake. Where can you stop the extra copy?",
+     "options": [
+      "In the print queue for that printer",
+      "In the Start menu under Pinned apps",
+      "In the Recycle Bin on the desktop",
+      "In the Downloads folder of your PC"
+     ],
+     "answer": 0,
+     "explain": "The queue lists waiting jobs, so you can cancel one.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set up the office printer",
+     "html": "<p>Add the <strong>Office printer</strong> and make it the <strong>default</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "printer_add",
+        {
+         "name": "Office printer"
+        }
+       ],
+       [
+        "printer_default",
+        {
+         "name": "Office printer"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Office printer is added and is the default",
+       "fail": "Add the printer, open it and set it as default.",
+       "what": "dev.printers[name=Office printer].def",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Settings, Bluetooth & devices, Printers & scanners.",
+      "Press Add device and add Office printer.",
+      "Click it and press Set as default."
+     ],
+     "hint": "Add first, then open the printer."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: a stuck job",
+     "html": "<p>An old poster is stuck in the <strong>Box office printer</strong> queue. Cancel it. Then print <strong>2 copies</strong> of the <strong>Door sign</strong> (in Documents, Front desk).</p>",
+     "win": {
+      "files": {
+       "Documents/Front desk/Door sign.txt": "Moonlight Festival\nDoors open at 6 pm\n"
+      },
+      "state": {
+       "dev": {
+        "queue": [
+         {
+          "id": 1,
+          "file": "Documents/Posters/Old poster.txt",
+          "printer": "Box office printer",
+          "state": "paused"
+         }
+        ]
+       }
+      },
+      "do": [
+       [
+        "queue_cancel",
+        {
+         "id": 1
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Front desk/Door sign.txt"
+        }
+       ],
+       [
+        "print",
+        {
+         "file": "Documents/Front desk/Door sign.txt",
+         "copies": 2,
+         "printer": "Box office printer"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The old poster has left the queue",
+       "fail": "Open the print queue from the Box office printer and cancel the old job.",
+       "what": "dev.queue",
+       "lacks": {
+        "file": "Documents/Posters/Old poster.txt"
+       }
+      },
+      {
+       "type": "is",
+       "label": "Two copies of the door sign are printing",
+       "fail": "Open Door sign, choose File, Print and set Copies to 2.",
+       "what": "prints",
+       "has": {
+        "file": "Documents/Front desk/Door sign.txt",
+        "copies": 2
+       }
+      }
+     ],
+     "solution": [
+      "Open the Box office printer's queue.",
+      "Cancel the old poster.",
+      "Open Door sign in Notepad.",
+      "Choose File, Print, set 2 copies and print."
+     ],
+     "hint": "Clear the queue first."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>If nothing prints, check the printer is on and has paper, then look at the queue.</p>",
+     "remember": [
+      "Add a printer in Bluetooth & devices.",
+      "The default printer is picked first.",
+      "The queue shows what is waiting."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-bluetooth-and-second-screens",
+   "title": "Bluetooth and Second Screens",
+   "summary": "Connect wireless headphones and speakers, and use a second screen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "No cables needed",
+     "html": "<p><strong>Bluetooth</strong> links nearby devices without a cable, such as headphones, speakers and mice. To link one for the first time is to <strong>pair</strong> it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Bluetooth",
+       "say": "Short-range wireless links between devices."
+      },
+      {
+       "word": "Pair",
+       "say": "Join a Bluetooth device to your PC for the first time."
+      }
+     ],
+     "image": {
+      "src": "windows-course/bluetooth-pairing.svg",
+      "alt": "A laptop linked without cables to headphones and a speaker in three steps.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pair a device",
+     "html": "<ol><li>Turn the device on and put it in <strong>pairing mode</strong> (its booklet says how).</li><li>Open <strong>Settings</strong>, <strong>Bluetooth &amp; devices</strong>, <strong>Devices</strong>.</li><li>Turn <strong>Bluetooth</strong> on and press <strong>Add device</strong>.</li><li>Choose the device and press <strong>Pair</strong>.</li></ol><p>Not every PC has Bluetooth. Press <strong>Remove</strong> to forget a device you no longer use.</p>",
+     "cheat": [
+      {
+       "code": "Add device",
+       "say": "Starts looking for new devices"
+      },
+      {
+       "code": "Remove",
+       "say": "Forgets a paired device"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A second screen",
+     "html": "<p>Plug a screen in, then press <strong>Win + P</strong>, or use the <strong>Project</strong> button in quick settings. Choose how to use it.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">What you see</th></tr></thead><tbody><tr><td>PC screen only</td><td>The second screen is off</td></tr><tr><td>Duplicate</td><td>Both show the same</td></tr><tr><td>Extend</td><td>One big desktop across two</td></tr><tr><td>Second screen only</td><td>Only the new screen</td></tr></tbody></table></div><p>In <strong>Settings</strong>, <strong>System</strong>, <strong>Display</strong> you can also set how big things look (<strong>Scale</strong>).</p><!--term-->",
+     "terms": [
+      {
+       "word": "Project",
+       "say": "Send your picture to another screen or a projector."
+      },
+      {
+       "word": "Scale",
+       "say": "How large words and icons look on a screen."
+      }
+     ],
+     "image": {
+      "src": "windows-course/screen-modes.svg",
+      "alt": "Four ways to use two screens: PC only, duplicate, extend and second only.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Win + P",
+       "say": "Choose how to use a second screen"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: screens",
+     "html": "<p>A second screen is plugged in.</p><ol><li>Press <strong>Keys</strong>, then <strong>Win + P</strong>.</li><li>Try <strong>Duplicate</strong>, then <strong>Extend</strong>.</li><li>Choose <strong>PC screen only</strong> again.</li></ol>",
+     "win": {
+      "state": {
+       "dev": {
+        "screen2": true
+       }
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The foyer screen should show trailers while you keep selling tickets on your own screen. Which choice fits?",
+     "options": [
+      "Extend",
+      "Duplicate",
+      "PC screen only",
+      "Second screen only"
+     ],
+     "answer": 0,
+     "explain": "Extend gives you two different areas, one for trailers and one for your work.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Riley's headphones",
+     "html": "<p>Bluetooth is off. Turn it on and pair <strong>Riley's headphones</strong>.</p>",
+     "win": {
+      "set": {
+       "bluetooth": false
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "bluetooth",
+         "value": true
+        }
+       ],
+       [
+        "bt_pair",
+        {
+         "name": "Riley's headphones"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Bluetooth is on",
+       "fail": "Turn Bluetooth on in Settings or quick settings.",
+       "what": "set.bluetooth",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The headphones are paired",
+       "fail": "In Devices, press Add device and pair the headphones.",
+       "what": "dev.bt",
+       "has": {
+        "name": "Riley's headphones"
+       }
+      }
+     ],
+     "solution": [
+      "Open Settings, Bluetooth & devices, Devices.",
+      "Switch Bluetooth on.",
+      "Press Add device.",
+      "Press Pair beside Riley's headphones."
+     ],
+     "hint": "Nothing can be found while Bluetooth is off."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the foyer screen",
+     "html": "<p>A second screen is plugged in by the door. It should show <strong>different things</strong> from your screen. Choose the right way to use it.</p>",
+     "win": {
+      "state": {
+       "dev": {
+        "screen2": true
+       }
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "display_mode",
+         "value": "extend"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The second screen extends the desktop",
+       "fail": "Press Win + P or use Project and pick the choice that gives two different areas.",
+       "what": "set.display_mode",
+       "is": "extend"
+      }
+     ],
+     "solution": [
+      "Press Keys, then Win + P.",
+      "Choose Extend."
+     ],
+     "hint": "Which choice makes one large desktop across both screens?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Wireless devices and screens save cables and give you room. Turn Bluetooth off if you do not use it, to save battery.</p>",
+     "remember": [
+      "Turn Bluetooth on, then Add device.",
+      "Win + P chooses the screen mode.",
+      "Extend means two different views."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know, then set up the festival front desk.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where is the best place to get a new app?",
+     "options": [
+      "The Microsoft Store",
+      "A flashing web advert",
+      "A stick found outside",
+      "A link in a strange email"
+     ],
+     "answer": 0,
+     "explain": "The Store checks its apps.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does uninstall do?",
+     "options": [
+      "Removes the app from the PC",
+      "Takes the app off the taskbar only",
+      "Stops the app from starting at sign in",
+      "Moves the app to a new desktop"
+     ],
+     "answer": 0,
+     "explain": "Unpinning and startup switches leave the app on the PC.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which page chooses the app that opens a .jpg file?",
+     "options": [
+      "Default apps",
+      "Startup",
+      "Installed apps",
+      "Printers & scanners"
+     ],
+     "answer": 0,
+     "explain": "Default apps sets which app opens each file type.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A print job is stuck. Where do you look first?",
+     "options": [
+      "The print queue",
+      "The Start menu",
+      "The Recycle Bin",
+      "The clipboard list"
+     ],
+     "answer": 0,
+     "explain": "The queue shows each waiting job and lets you cancel it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What must be on before you can pair headphones?",
+     "options": [
+      "Bluetooth",
+      "Night light",
+      "Snap windows",
+      "Airplane mode"
+     ],
+     "answer": 0,
+     "explain": "Bluetooth has to be on. Airplane mode turns it off.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys choose how to use a second screen?",
+     "options": [
+      "Win + P",
+      "Win + L",
+      "Win + V",
+      "Win + N"
+     ],
+     "answer": 0,
+     "explain": "P is for Project.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project: the front desk is ready",
+     "html": "<p>Noor hands you a list before the doors open.</p><ol><li>Install <strong>Seat Planner</strong> from the Store.</li><li>Add the <strong>Office printer</strong> and make it the default.</li><li>Print <strong>1 copy</strong> of the Door sign (Documents, Front desk) on it.</li><li>Pair the <strong>Foyer speaker</strong>.</li><li>Turn <strong>Media Player</strong> off at startup.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Front desk/Door sign.txt": "Moonlight Festival\nDoors open at 6 pm\n"
+      },
+      "do": [
+       [
+        "install",
+        {
+         "app": "seat-planner",
+         "from": "store"
+        }
+       ],
+       [
+        "printer_add",
+        {
+         "name": "Office printer"
+        }
+       ],
+       [
+        "printer_default",
+        {
+         "name": "Office printer"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Front desk/Door sign.txt"
+        }
+       ],
+       [
+        "print",
+        {
+         "file": "Documents/Front desk/Door sign.txt",
+         "copies": 1,
+         "printer": "Office printer"
+        }
+       ],
+       [
+        "bt_pair",
+        {
+         "name": "Foyer speaker"
+        }
+       ],
+       [
+        "startup",
+        {
+         "app": "player",
+         "on": false
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Seat Planner is installed",
+       "fail": "Get it from the Microsoft Store.",
+       "what": "apps.seat-planner.on",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Office printer is the default",
+       "fail": "Add it, then open it and press Set as default.",
+       "what": "dev.printers[name=Office printer].def",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The door sign was sent to the office printer",
+       "fail": "Open Door sign, choose File, Print and pick the Office printer.",
+       "what": "prints",
+       "has": {
+        "file": "Documents/Front desk/Door sign.txt",
+        "printer": "Office printer"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The foyer speaker is paired",
+       "fail": "Pair it in Bluetooth & devices.",
+       "what": "dev.bt",
+       "has": {
+        "name": "Foyer speaker"
+       }
+      },
+      {
+       "type": "is",
+       "label": "Media Player does not start at sign in",
+       "fail": "Switch it off in the Startup list.",
+       "what": "apps.player.startup",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Install Seat Planner from the Store.",
+      "Add Office printer and set it as default.",
+      "Open Door sign and print 1 copy on the Office printer.",
+      "Pair Foyer speaker.",
+      "Switch Media Player off in Startup."
+     ],
+     "hint": "Work down the list. Add the printer before you print.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 7 done",
+     "html": "<p>You can add and remove apps, set what opens files, print, and connect devices and screens. That finishes the Intermediate part.</p>",
+     "remember": [
+      "Get apps from a safe place.",
+      "Check settings pages before you guess.",
+      "Printers, Bluetooth and screens live in Settings."
+     ]
+    }
+   ]
+  }
+ ]
+}

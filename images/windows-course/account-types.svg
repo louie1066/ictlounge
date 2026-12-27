@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Administrator and standard user accounts</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="12" y="16" width="300" height="448" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/>
+  <circle cx="162" cy="108" r="66" fill="#ffffff" stroke="#6d28d9" stroke-width="3"/>
+  <svg x="116" y="62" width="92" height="92" color="#6d28d9" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='4.2'/><path d='M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7'/></svg>
+  <circle cx="224" cy="156" r="32" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <svg x="202" y="134" width="44" height="44" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='7.5' cy='15.5' r='4.5'/><path d='M10.800 12.200L20.500 2.500M16.500 6.500l3 3M14 9l2.500 2.500'/></svg>
+  <text x="162" y="232" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700">Administrator</text>
+  <text x="162" y="288" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Can change</text>
+  <text x="162" y="318" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">the whole PC</text>
+  <path d="M62 346H262" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="162" y="390" font-size="23" text-anchor="middle" fill="#1e293b">Adds and</text>
+  <text x="162" y="420" font-size="23" text-anchor="middle" fill="#1e293b">removes people</text>
+  <rect x="328" y="16" width="300" height="448" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="478" cy="108" r="66" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <svg x="432" y="62" width="92" height="92" color="#1d4ed8" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='4.2'/><path d='M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7'/></svg>
+  <text x="478" y="232" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700">Standard user</text>
+  <text x="478" y="288" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Uses apps</text>
+  <text x="478" y="318" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">and own files</text>
+  <path d="M378 346H578" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="478" y="390" font-size="23" text-anchor="middle" fill="#1e293b">Cannot change</text>
+  <text x="478" y="420" font-size="23" text-anchor="middle" fill="#1e293b">things for others</text>
+</svg>

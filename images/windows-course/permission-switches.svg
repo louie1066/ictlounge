@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Switches for camera, microphone and location</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="30" y="16" width="580" height="108" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="58" y="42" width="56" height="56" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.500a2 2 0 0 1 2-2h2.500L9 4h6l1.500 2.500H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><circle cx='12' cy='13' r='3.8'/></svg>
+  <text x="146" y="80" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">Camera</text>
+  <rect x="420" y="46" width="96" height="48" rx="24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="492" cy="70" r="17" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="558" y="80" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">On</text>
+  <rect x="30" y="140" width="580" height="108" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="58" y="166" width="56" height="56" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='2.5' width='6' height='12' rx='3'/><path d='M5 11a7 7 0 0 0 14 0M12 18v3.500M8.500 21.500h7'/></svg>
+  <text x="146" y="204" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">Microphone</text>
+  <rect x="420" y="170" width="96" height="48" rx="24" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+  <circle cx="444" cy="194" r="17" fill="#64748b" stroke="#64748b" stroke-width="0"/>
+  <text x="558" y="204" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Off</text>
+  <rect x="30" y="264" width="580" height="108" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="58" y="290" width="56" height="56" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21.500s7-6.300 7-12a7 7 0 0 0-14 0c0 5.700 7 12 7 12z'/><circle cx='12' cy='9.5' r='2.5'/></svg>
+  <text x="146" y="328" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">Location</text>
+  <rect x="420" y="294" width="96" height="48" rx="24" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="492" cy="318" r="17" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <text x="558" y="328" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">On</text>
+  <text x="320" y="420" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">You choose which apps</text>
+  <text x="320" y="451" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">may use them</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Clipboard history</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="14" y="14" width="348" height="452" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
+  <svg x="34" y="30" width="32" height="32" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='4.5' width='14' height='17' rx='2'/><rect x='9' y='2.5' width='6' height='4' rx='1'/><path d='M9 12h6M9 16h6'/></svg>
+  <text x="76" y="54" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700">Clipboard</text>
+  <rect x="30" y="80" width="316" height="108" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="48" y="142" font-size="22" text-anchor="start" fill="#1e293b">Night Train 19:00</text>
+  <rect x="30" y="206" width="316" height="108" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="48" y="268" font-size="22" text-anchor="start" fill="#1e293b">Popcorn two for one</text>
+  <rect x="30" y="332" width="316" height="108" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="48" y="394" font-size="22" text-anchor="start" fill="#1e293b">Enjoy the show!</text>
+  <svg x="298" y="342" width="36" height="36" color="#1d4ed8" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3h8l-1.200 6 3.200 3.500V14H6v-1.500L9.200 9zM12 14v7'/></svg>
+  <text x="502" y="120" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Newest at</text>
+  <text x="502" y="151" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">the top</text>
+  <path d="M430 134H354" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <text x="502" y="364" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Pinned: stays</text>
+  <text x="502" y="395" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">after restart</text>
+  <path d="M420 420Q386 420 332 384" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+</svg>
