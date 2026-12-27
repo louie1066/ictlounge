@@ -1,0 +1,341 @@
+/* The Artificial Intelligence course (/ai-course/): Nibble's chat window and labs (js/ai-course.js), and the "Real AI" boxes.
+   All colours come from css/styles.css, so light and dark follow the site. The layout follows the width of the window itself
+   (container queries), not of the screen, because the lesson column is narrower than the screen. */
+
+.aic {
+  --py-help-bg: #3a2f0b; --py-help-line: #fcd34d;   /* the yellow Fix this box, as .py in styles.css */
+  --aic-line: var(--border); --aic-edge: var(--btn-extra-border, #8a94a6); --aic-soft: var(--current-row); --aic-good: #86efac; --aic-bad: #fca5a5;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; text-align: left; container: aic / inline-size;
+}
+:root[data-theme="light"] .aic { --py-help-bg: #fff8db; --py-help-line: #b45309; --aic-soft: #edf1f6; --aic-good: #166534; --aic-bad: #b91c1c; }
+.aic > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+.aic [hidden], .aic[hidden] { display: none !important; }
+.aic .pc-status:empty { display: none; }
+.aic *, .aic *::before, .aic *::after { box-sizing: border-box; }
+.aic p, .aic h3, .aic ul, .aic ol, .aic li, .aic pre, .aic figure { margin: 0; padding: 0; }
+/* the lesson's square bullets and indents are for lesson text, not for the lists that lay out the tool */
+.lesson .aic ul:not(.aic-list) { list-style: none; margin: 0; padding-left: 0; }
+.lesson .aic ul.aic-list { list-style: disc; margin: 0; padding-left: 1.4em; }
+.aic button { font: inherit; cursor: pointer; }
+.aic button:disabled, .aic button[aria-disabled="true"] { cursor: default; }
+.aic button:focus-visible, .aic textarea:focus-visible, .aic input:focus-visible, .aic summary:focus-visible, .aic [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- The window ---------- */
+.aic-win { border: 1px solid var(--aic-edge); border-radius: 16px; overflow: hidden; background: var(--surface); color: var(--text); font-size: 1rem; line-height: 1.55; }
+.aic-title { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--aic-line); }
+.aic-name { font-weight: 700; font-size: 1.05rem; }
+.aic-badge { padding: 1px 10px; border: 1px solid var(--aic-edge); border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.aic-face { display: inline-flex; flex: none; }
+.aic-face svg { width: 100%; height: 100%; }
+.aic-face-body { fill: var(--accent-cyan); }
+.aic-face-eye { fill: var(--surface); }
+.aic-face--small { width: 28px; height: 28px; }
+.aic-face--big { width: 64px; height: 64px; }
+.aic-icon { display: inline-flex; width: 20px; height: 20px; flex: none; }
+.aic-icon svg { width: 100%; height: 100%; }
+
+/* ---------- The chat ---------- */
+.aic-chat { display: flex; min-width: 0; height: 540px; }
+.aic--chat .aic-chat:has(.aic-meter) { height: 640px; }
+.aic-main { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; min-height: 0; }
+.aic-scroll { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; }
+.aic .aic-scroll:focus-visible { outline-offset: -3px; }
+.aic-empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; text-align: center; }
+.aic .aic-hello { font-size: 1.35rem; font-weight: 700; line-height: 1.3; color: var(--title); }
+.aic .aic-hello-sub { color: var(--text-muted); font-size: 0.95rem; }
+.aic-log { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 720px; margin: 0 auto; }
+.aic-msg { display: flex; gap: 10px; min-width: 0; }
+.aic-msg--you { justify-content: flex-end; }
+.aic-bubble { max-width: 85%; padding: 9px 16px; border-radius: 20px 20px 4px 20px; background: var(--aic-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.aic-answer { flex: 1 1 0; min-width: 0; }
+.aic-reply { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.aic .aic-p { white-space: pre-line; }
+.aic .aic-why { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+.aic .aic-list { padding-left: 1.4em; }
+.aic .aic-list li { margin: 0 0 4px; }
+.aic-word--off, .aic-later { visibility: hidden; }
+.aic-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.aic .aic-tool { min-height: 32px; padding: 2px 12px; border: 1px solid var(--aic-line); border-radius: 8px; background: transparent; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; }
+.aic .aic-tool:hover { background: var(--aic-soft); color: var(--text); }
+.aic-swap { display: inline-grid; justify-items: center; }
+.aic-swap > span { grid-area: 1 / 1; }
+.aic-swap-off { visibility: hidden; }
+
+/* composer */
+.aic-form { width: 100%; max-width: 752px; margin: 0 auto; padding: 6px 16px 8px; display: flex; flex-direction: column; gap: 8px; }
+.aic-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 92px; overflow-y: auto; padding: 3px; margin: -3px; }
+.aic .aic-chip { max-width: 100%; min-height: 36px; padding: 5px 14px; border: 1px solid var(--aic-edge); border-radius: 18px; background: var(--surface); color: var(--text); font-size: 0.9rem; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
+.aic .aic-chip:hover { background: var(--aic-soft); }
+.aic-box { display: flex; align-items: flex-end; gap: 8px; padding: 6px 6px 6px 16px; border: 2px solid var(--aic-edge); border-radius: 28px; background: var(--bg); }
+.aic-box:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.aic .aic-input, .aic .aic-input:focus-visible { flex: 1 1 0; min-width: 0; height: 40px; max-height: 132px; margin: 0; padding: 8px 0; border: 0; outline: none; resize: none; background: transparent; color: var(--text); font: inherit; font-size: 1rem; line-height: 24px; box-shadow: none; }
+.aic .aic-input::placeholder { color: var(--text-muted); opacity: 1; }
+.aic .aic-send { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; min-width: 0; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--btn-main-bg); color: var(--btn-main-text); }
+.aic .aic-send:hover { background: var(--btn-main-hover); }
+.aic .aic-foot { font-size: 0.78rem; line-height: 1.35; text-align: center; color: var(--text-muted); }
+
+/* once the chat has begun, the examples take one row, so the messages have more room */
+.aic-chat.has-msgs .aic-chips { flex-wrap: nowrap; overflow-x: auto; max-height: none; }
+.aic-chat.has-msgs .aic-chip { flex: 0 0 auto; max-width: 85%; }
+
+/* prompt parts meter */
+.aic-meter { display: flex; flex-direction: column; gap: 5px; }
+.aic .aic-meter-head { font-size: 0.85rem; font-weight: 700; line-height: 1.35; }
+.aic-meter-note { font-weight: 400; color: var(--text-muted); }
+.aic .aic-meter-list { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; }
+.aic .aic-light { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 1px 9px 1px 6px; border: 1px dashed var(--aic-edge); border-radius: 999px; font-size: 0.8rem; color: var(--text-muted); }
+.aic .aic-light::before { content: none; }
+.aic-light-tick { display: inline-block; width: 1em; text-align: center; }
+.aic-light-tick::before { content: "○"; }
+.aic .aic-light.is-on { border-style: solid; border-color: var(--accent-cyan); background: var(--aic-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent-cyan); }
+.aic-light.is-on .aic-light-tick::before { content: "✓"; }
+
+/* temperature */
+.aic-temp { display: flex; align-items: center; gap: 10px; }
+.aic .aic-temp-label { margin: 0; font-size: 0.9rem; font-weight: 700; }
+.aic .aic-range { flex: 1 1 0; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent-cyan); }
+.aic-temp-out { min-width: 2.2em; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.aic .aic-temp-ends { display: flex; justify-content: space-between; gap: 8px; margin-top: -8px; font-size: 0.8rem; color: var(--text-muted); }
+
+/* chats list, on wide windows */
+.aic-side { display: none; flex: none; width: 190px; flex-direction: column; gap: 8px; min-height: 0; padding: 12px 10px; border-right: 1px solid var(--aic-line); background: var(--bg); }
+.aic .aic-side-title { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); padding: 4px 8px 0; }
+.aic .aic-side-list { list-style: none; overflow-y: auto; min-height: 0; padding: 3px; margin: -3px; }
+.aic .aic-side-list li { margin: 0 0 2px; }
+.aic .aic-side-list li::before { content: none; }
+.aic .aic-side-item { display: block; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font-size: 0.9rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aic .aic-side-item:hover, .aic .aic-side-item[aria-current] { background: var(--aic-soft); }
+.aic .aic-side-item[aria-current] { font-weight: 700; }
+.aic .aic-new { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--aic-edge); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 0.9rem; font-weight: 700; }
+.aic .aic-new:hover { background: var(--aic-soft); }
+.aic-bar { display: flex; justify-content: flex-end; padding: 8px 12px 0; }
+.aic .aic-new--bar { min-height: 36px; border-radius: 22px; }
+.aic-past { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--aic-line); background: var(--aic-soft); font-size: 0.9rem; font-weight: 700; }
+
+/* side panel, on wide windows */
+.aic-panel { display: none; flex: 0 0 44%; min-width: 0; min-height: 0; flex-direction: column; border-left: 1px solid var(--aic-line); background: var(--bg); }
+.aic-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 4px 6px 4px 16px; border-bottom: 1px solid var(--aic-line); }
+.aic .aic-panel-title { padding: 0; border: 0; font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.aic .aic-x { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font-size: 1rem; }
+.aic .aic-x:hover { background: var(--aic-soft); }
+.aic-panel-body { flex: 1 1 0; min-height: 0; overflow: auto; padding: 14px; }
+.aic .aic-panel-body .aic-frame { height: 100%; min-height: 300px; }
+
+/* things made by Nibble */
+.aic-picture { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--aic-line); }
+.aic-inline { max-width: 420px; }
+.aic-inline--page, .aic-inline--doc { max-width: 100%; }
+.aic-frame { display: block; width: 100%; height: 260px; border: 1px solid var(--aic-edge); border-radius: 12px; background: #ffffff; color-scheme: light; }
+.aic-doc { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--aic-line); border-radius: 12px; background: var(--surface); }
+.aic .aic-doc-title { font-size: 1.2rem; font-weight: 700; color: var(--title); line-height: 1.3; }
+.aic .aic-doc-h { font-weight: 700; }
+.aic .aic-madecard { display: none; width: 100%; max-width: 360px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 8px 14px; border: 1px solid var(--aic-edge); border-radius: 12px; background: var(--bg); color: var(--text); text-align: left; }
+.aic .aic-madecard:hover { background: var(--aic-soft); }
+.aic-madecard-kind { font-size: 0.8rem; color: var(--text-muted); }
+.aic-madecard-title { grid-column: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aic-madecard-open { grid-column: 2; grid-row: 1 / span 2; color: var(--link); font-weight: 700; }
+
+.aic-tablewrap { max-width: 100%; overflow-x: auto; }
+.aic .aic-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.95rem; overflow-wrap: normal; }
+.aic .aic-table th, .aic .aic-table td { padding: 6px 10px; border: 1px solid var(--aic-line); text-align: left; vertical-align: top; }
+.aic .aic-table th { background: var(--table-head); color: var(--text); }
+
+.aic-mindmap-scroll { overflow-x: auto; max-width: 560px; border-radius: 12px; }
+.aic .aic-mindmap-img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; border-radius: 12px; }
+.aic .aic-mindmap.is-big .aic-mindmap-img { width: 620px; max-width: none; }
+.aic .aic-mindmap-zoom { display: none; margin-top: 6px; }
+
+.aic-quiz { display: flex; flex-direction: column; gap: 14px; }
+.aic-q { display: flex; flex-direction: column; gap: 6px; }
+.aic .aic-q-title { font-weight: 700; }
+.aic-q-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 6px; }
+.aic .aic-option { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--aic-edge); border-radius: 10px; background: var(--surface); color: var(--text); text-align: left; line-height: 1.35; }
+.aic .aic-option:not([aria-disabled]):hover { background: var(--aic-soft); }
+.aic-option-mark { flex: none; width: 1.1em; font-weight: 700; text-align: center; }
+.aic-option-mark:empty::before { content: "○"; color: var(--text-muted); }
+.aic .aic-option.is-right { border: 2px solid var(--aic-good); }
+.aic .aic-option.is-right .aic-option-mark { color: var(--aic-good); }
+.aic .aic-option.is-wrong { border: 2px solid var(--aic-bad); }
+.aic .aic-option.is-wrong .aic-option-mark { color: var(--aic-bad); }
+.aic .aic-q-why { font-size: 0.95rem; }
+.aic .aic-q-why:empty, .aic .aic-quiz-score:empty { display: none; }
+.aic .aic-quiz-score { font-weight: 700; }
+
+.aic-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 8px; }
+.aic .aic-card { display: grid; min-height: 116px; padding: 10px 12px; border: 1px solid var(--aic-edge); border-radius: 12px; background: var(--surface); color: var(--text); text-align: center; line-height: 1.4; }
+.aic .aic-card[aria-pressed="true"] { background: var(--aic-soft); border-color: var(--accent-cyan); box-shadow: inset 0 0 0 1px var(--accent-cyan); }
+.aic-card-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.aic-card-face--off { visibility: hidden; }
+.aic-card-kind { font-size: 0.75rem; color: var(--text-muted); }
+.aic-card-text { margin: auto 0; font-weight: 700; font-size: 0.95rem; }
+
+.aic-sound { display: flex; flex-direction: column; gap: 8px; max-width: 420px; padding: 12px 14px; border: 1px solid var(--aic-edge); border-radius: 12px; }
+.aic-sound-label { font-weight: 700; }
+.aic-sound-notes { display: flex; align-items: flex-end; gap: 2px; height: 36px; overflow: hidden; }
+.aic-sound-notes i { flex: 1 1 0; min-width: 2px; border-radius: 2px; background: var(--accent-cyan); opacity: 0.55; }
+.aic-sound.is-playing .aic-sound-notes i { opacity: 1; }
+.aic-sound-buttons { display: flex; gap: 8px; }
+
+.aic-code { border: 1px solid var(--aic-line); border-radius: 12px; overflow: hidden; }
+.aic-code-lang { display: block; padding: 4px 12px; font-size: 0.8rem; font-weight: 700; background: var(--table-head); }
+.aic .aic-code pre { overflow-x: auto; padding: 10px 12px; border: 0; border-radius: 0; background: var(--ce-bg); color: var(--ce-text); font: 0.9rem/1.5 ui-monospace, Consolas, "DejaVu Sans Mono", Menlo, monospace; }
+
+/* ---------- Labs ---------- */
+.aic-lab { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px 16px 16px; }
+.aic-lab-head { display: flex; flex-direction: column; gap: 2px; }
+.aic .aic-lab-title { padding: 0; border: 0; font-size: 1.1rem; line-height: 1.35; }
+.aic .aic-lab-hint { font-size: 0.92rem; color: var(--text-muted); }
+.aic .aic-lab-state { font-size: 0.92rem; font-weight: 700; }
+.aic .aic-sub { font-size: 0.9rem; font-weight: 700; margin-bottom: -6px; }
+.aic-lab-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.aic .aic-btn { min-height: 40px; padding: 6px 16px; border: 1px solid var(--aic-edge); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 0.92rem; font-weight: 700; }
+.aic .aic-btn:hover { background: var(--aic-soft); }
+.aic .aic-btn:disabled { opacity: 0.55; }
+.aic .aic-btn--main { border-color: var(--btn-main-bg); background: var(--btn-main-bg); color: var(--btn-main-text); }
+.aic .aic-btn--main:hover { background: var(--btn-main-hover); border-color: var(--btn-main-hover); }
+.aic .aic-text { width: 100%; min-width: 0; min-height: 40px; margin: 0; padding: 6px 10px; border: 1px solid var(--aic-edge); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+.aic .aic-text::placeholder { color: var(--text-muted); opacity: 1; font-style: italic; }
+.aic-track { display: block; height: 12px; border-radius: 6px; background: var(--aic-soft); overflow: hidden; box-shadow: inset 0 0 0 1px var(--aic-line); }
+.aic-track i { display: block; height: 100%; background: var(--accent-cyan); transition: width 0.2s; }
+.aic-score { display: grid; grid-template-columns: minmax(64px, 28%) minmax(0, 1fr) 3.2em; align-items: center; gap: 10px; }
+.aic-score-name { font-weight: 700; overflow-wrap: anywhere; font-size: 0.92rem; }
+.aic-score-pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+
+/* rules: the rules beside the test chat on wide windows */
+.aic--rules .aic-chat { height: 420px; border-top: 1px solid var(--aic-line); }
+.aic .aic-rules { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.aic .aic-rules li::before { content: none; }
+.aic .aic-rule { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 4px 6px 12px; border: 1px solid var(--aic-line); border-radius: 10px; }
+.aic-rule-no { font-weight: 700; color: var(--text-muted); }
+.aic .aic-rule-text { flex: 1 1 0; min-width: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.aic-rule-word { padding: 0 5px; border-radius: 4px; background: var(--aic-soft); }
+.aic .aic-none { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.aic-rule-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: end; }
+.aic .aic-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin: 0; font-size: 0.88rem; font-weight: 700; }
+.aic .aic-field .aic-text { font-weight: 400; font-size: 1rem; }
+
+/* train and sort */
+.aic-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.aic-item { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px dashed var(--aic-edge); border-radius: 12px; }
+.aic-item.is-tagged { border-style: solid; background: var(--bg); }
+.aic .aic-item-name { font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.aic .aic-item-facts { font-size: 0.82rem; color: var(--text-muted); }
+.aic-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.aic .aic-choice { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 2px; min-height: 36px; padding: 4px 10px 4px 4px; border: 1px solid var(--aic-edge); border-radius: 22px; background: var(--surface); color: var(--text); font-size: 0.88rem; line-height: 1.3; }
+.aic .aic-choice:hover { background: var(--aic-soft); }
+.aic .aic-choice[aria-pressed="true"] { background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); }
+.aic-choice-tick { display: inline-block; width: 1.2em; flex: none; }
+.aic-choice[aria-pressed="true"] .aic-choice-tick::before { content: "✓"; font-weight: 700; }
+.aic-result-box { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--aic-edge); border-radius: 12px; }
+.aic .aic-result-head { font-weight: 700; }
+.aic .aic-rows { list-style: none; font-size: 0.92rem; }
+.aic .aic-rows li { display: flex; gap: 8px; margin: 0; padding: 3px 0; border-top: 1px solid var(--aic-line); }
+.aic .aic-rows li::before { content: none; }
+.aic-row-mark { font-weight: 700; width: 1em; flex: none; color: var(--aic-good); }
+.aic .is-wrong .aic-row-mark { color: var(--aic-bad); }
+
+/* next word */
+.aic-linebox { height: 92px; overflow-y: auto; padding: 10px 14px; border: 1px solid var(--aic-edge); border-radius: 12px; background: var(--bg); }
+.aic .aic-line { font-size: 1.15rem; line-height: 1.55; overflow-wrap: anywhere; }
+.aic-caret { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 4px; vertical-align: text-bottom; background: var(--accent-cyan); border-radius: 2px; }
+.aic-bars { display: flex; flex-direction: column; gap: 4px; min-height: 262px; }
+.aic .aic-bar-row { display: grid; grid-template-columns: minmax(64px, 24%) minmax(0, 1fr) 3.2em; align-items: center; gap: 10px; min-height: 36px; padding: 2px 10px; border: 1px solid var(--aic-line); border-radius: 8px; background: transparent; color: var(--text); text-align: left; }
+.aic .aic-bar-row:hover { background: var(--aic-soft); border-color: var(--aic-edge); }
+.aic-bar-word { font-weight: 700; overflow-wrap: anywhere; }
+.aic .aic-bars-more { font-size: 0.82rem; color: var(--text-muted); }
+.aic-data summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; min-height: 32px; }
+.aic .aic-data p { padding: 8px 12px; border-left: 3px solid var(--aic-edge); font-size: 0.95rem; }
+
+/* spot */
+.aic .aic-sentences { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.aic .aic-sentences li { margin: 0; }
+.aic .aic-sentences li::before { content: none; }
+.aic .aic-sentence { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid var(--aic-line); border-radius: 10px; background: transparent; color: var(--text); text-align: left; line-height: 1.45; }
+.aic .aic-sentence:hover { background: var(--aic-soft); }
+.aic-flag { flex: none; width: 1.1em; color: var(--text-muted); opacity: 0.35; }
+.aic .aic-sentence[aria-pressed="true"] { border-color: var(--aic-bad); background: var(--panel-red-bg); }
+.aic-sentence[aria-pressed="true"] .aic-flag { color: var(--aic-bad); opacity: 1; }
+.aic .aic-sentence-why { padding: 4px 10px 6px 38px; font-size: 0.9rem; color: var(--text-muted); }
+
+/* Python */
+.aic .aic-py-area { display: block; width: 100%; margin: 0; padding: 10px 12px; border: 1px solid var(--aic-edge); border-radius: 10px; resize: vertical; background: var(--ce-bg); color: var(--ce-text); font: 15px/1.5 ui-monospace, Consolas, "DejaVu Sans Mono", Menlo, monospace; white-space: pre; tab-size: 4; }
+.aic .aic-py-tip { font-size: 0.8rem; margin-top: -8px; }
+.aic .aic-py-out { height: 9.5em; overflow: auto; padding: 8px 12px; border: 1px solid var(--aic-line); border-radius: 10px; background: #0c0c0c; color: #e5e7eb; font: 0.9rem/1.45 ui-monospace, Consolas, "DejaVu Sans Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.aic-py-ask { display: flex; gap: 8px; }
+
+/* ---------- My answer ---------- */
+.aic-answerbox { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--aic-edge); border-radius: 12px; }
+.aic .aic-answer-label { margin: 0; font-weight: 700; }
+.aic .aic-answer-area { width: 100%; margin: 0; padding: 8px 10px; border: 1px solid var(--aic-edge); border-radius: 8px; resize: vertical; background: var(--bg); color: var(--text); font: inherit; line-height: 1.5; }
+.aic .aic-answer-count { font-size: 0.82rem; color: var(--text-muted); text-align: right; }
+
+.aic .pc-toolbar { margin: 0; }
+.aic .pc-result { margin: 0; }
+
+/* ---------- Widths of the window ---------- */
+@container aic (min-width: 640px) {
+  .aic-side { display: flex; }
+  .aic-bar { display: none; }
+  .aic-rule-form { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; }
+  .aic-rule-form--else { grid-template-columns: minmax(0, 1fr) auto; }
+  /* the side panel: the chats list steps aside until the window is wide enough for all three */
+  .aic-chat--app.has-panel .aic-panel { display: flex; }
+  .aic-chat--app.has-panel .aic-side { display: none; }
+  .aic-chat--app.has-panel .aic-bar { display: flex; }
+  .aic .aic-chat--app .aic-madecard { display: grid; }
+  .aic-chat--app.has-panel .aic-inline { display: none; }
+  .aic-chat--app:not(.has-panel) .aic-inline { margin-top: 8px; }
+}
+@container aic (min-width: 880px) {
+  .aic-chat--app.has-panel .aic-side { display: flex; width: 170px; }
+  .aic-chat--app.has-panel .aic-bar { display: none; }
+}
+@container aic (min-width: 820px) {
+  .aic--rules .aic-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .aic--rules .aic-chat { height: auto; min-height: 460px; border-top: 0; border-left: 1px solid var(--aic-line); contain: size; }
+  .aic--rules .aic-lab { min-height: 460px; }
+  .aic--rules .aic-rule-form { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .aic--rules .aic-rule-form .aic-field { justify-self: stretch; }
+}
+@container aic (max-width: 619.98px) { .aic .aic-mindmap-zoom { display: inline-block; } }
+@container aic (max-width: 439.98px) {
+  .aic-scroll, .aic-lab { padding-left: 10px; padding-right: 10px; }
+  .aic-form { padding-left: 8px; padding-right: 8px; }
+  .aic-msg--ai .aic-face--small { display: none; }
+  .aic-meter-note { display: block; }
+  .aic .aic-bar-row { gap: 6px; padding: 2px 6px; }
+}
+
+/* Phones and touch: 44px buttons, 16px text in boxes (stops zooming) */
+@media (max-width: 767.98px), (pointer: coarse) {
+  .aic .aic-tool, .aic .aic-chip, .aic .aic-btn, .aic .aic-choice, .aic .aic-new, .aic .aic-new--bar, .aic .aic-side-item, .aic .aic-bar-row, .aic .aic-text { min-height: 44px; }
+  .aic .aic-send, .aic .aic-x { width: 44px; height: 44px; }
+  .aic .aic-input, .aic .aic-input:focus-visible { height: 44px; padding: 10px 0; font-size: 16px; }
+  .aic .aic-text, .aic .aic-py-area, .aic .aic-answer-area { font-size: 16px; }
+}
+@media (max-width: 767.98px) {
+  .aic-chat { height: 480px; }
+  .aic--chat .aic-chat:has(.aic-meter) { height: 600px; }
+  .aic-chips { flex-wrap: nowrap; overflow-x: auto; max-height: none; }
+  .aic .aic-chip { flex: 0 0 auto; max-width: 85%; }
+  .aic .pc-toolbar .quiz-button { margin: 0; }
+  .aic.pc-editor--task .pc-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body:has(.aic-input:focus) .pc-cheat-fab, body:has(.aic-text:focus) .pc-cheat-fab, body:has(.aic-py-area:focus) .pc-cheat-fab, body:has(.aic-answer-area:focus) .pc-cheat-fab { visibility: hidden; }
+}
+/* While the phone keyboard is open the screen is short, so the window is too */
+@media (max-width: 767.98px) and (max-height: 560px) {
+  .aic-chat, .aic--chat .aic-chat:has(.aic-meter) { height: 380px; }
+  .aic-foot { display: none; }
+}
+
+/* Full screen */
+.hc-full .aic-chat, .hc-full .aic--chat .aic-chat:has(.aic-meter) { height: calc(100vh - 17rem); height: calc(100dvh - 17rem); min-height: 420px; }
+.hc-full .aic--rules .aic-chat { height: auto; }
+@media (prefers-reduced-motion: reduce) { .aic *, .aic *::before, .aic *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- "Real AI" boxes in the lesson text ---------- */
+.lesson .ai-real { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--border); border-left: 5px solid var(--accent-cyan); border-radius: 0 10px 10px 0; }
+.lesson .ai-real > :first-child { margin-top: 0; }
+.lesson .ai-real > :last-child { margin-bottom: 0; }
+.lesson .ai-real .ai-real-prompt { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-real button { min-height: 44px; }

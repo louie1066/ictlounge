@@ -1,0 +1,8 @@
+/* AI course lesson pages: chat pictures made by scripts/ai_course_lib.py (.ai-shot, .ai-compare). .ai-real is in ai-course.css. */
+.lesson .ai-shot { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); }
+.lesson .ai-shot p { margin: 0; max-width: 92%; padding: 9px 13px; border: 1px solid var(--border); border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson .ai-shot .ai-you { align-self: flex-end; border-bottom-right-radius: 4px; border-color: var(--accent-cyan); }
+.lesson .ai-shot .ai-nib { align-self: flex-start; border-bottom-left-radius: 4px; }
+.lesson .ai-compare { display: grid; gap: 14px; margin: 14px 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.lesson .ai-compare .ai-shot { margin: 6px 0 0; }
+.lesson .ai-compare-head { margin: 0; font-weight: 700; }

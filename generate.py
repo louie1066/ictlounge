@@ -63,7 +63,9 @@ HIDDEN_COURSES = {"igcse-cs",
                   # Command Prompt (27 Dec 2026)
                   "cmd-course",
                   # Windows 11 (27 Dec 2026)
-                  "windows-course"}
+                  "windows-course",
+                  # Artificial Intelligence (27 Dec 2026)
+                  "ai-course"}
 SOON_COURSES = HIDDEN_COURSES - {"igcse-cs"}   # listed in the menus as "Coming soon", with no link (27 Dec 2026)
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
@@ -1046,6 +1048,8 @@ SKILLS_CARDS = {
                    "M3 4h18v16H3zM7 9l3 3-3 3M12.5 15H17"),
     "windows-course": ("Windows 11", "Know your PC",
                        "M3 4h18v12H3zM12 16v4M8 20h8M7 7h8v6H7zM7 9h8"),
+    "ai-course": ("AI Basics", "Think, prompt, check",
+                  "M4 4h16v12H10l-5 4v-4H4zM9 8.5v3M15 8.5v3"),
 }
 SKILLS_GROUPS = [
     ("Spreadsheets", ("excel-course", "excel-igcse", "excel-advanced", "excel-expert"), "Excel"),
@@ -1056,13 +1060,14 @@ SKILLS_GROUPS = [
     ("3D Design", ("cad-course",), "CAD"),
     ("Windows", ("windows-course",), "Windows"),
     ("Command Prompt", ("cmd-course",), "Command Prompt"),
+    ("Artificial Intelligence", ("ai-course",), "AI"),
 ]
 SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "cmd-course": CMDCOURSE, "windows-course": WINCOURSE}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "cmd-course": CMDCOURSE, "windows-course": WINCOURSE, "ai-course": AICOURSE}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)) and key not in HIDDEN_COURSES,) for key in keys]
@@ -2620,6 +2625,7 @@ HOME_COURSE_LINES = {
     "cad-course": "Design a phone stand and other objects in 3D, then get them ready for a 3D printer. Ages 11 and up.",
     "cmd-course": "Type commands to find, organise and check files, then write your own batch files.",
     "windows-course": "Use the desktop, files, settings and apps with confidence, and fix common problems.",
+    "ai-course": "Learn how AI works, write clear prompts and check the answers. Practise with a pretend AI. Ages 12 and up.",
     "data-course": "Clean, sort and chart real-looking data in a spreadsheet, and answer questions with it. Ages 13 and up.",
     "data-course-2": "Ask a database of 100,000 bike trips clear questions with SQL, then check your answers with statistics. Ages 13 and up.",
 }
@@ -2667,7 +2673,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("word-advanced", WORDCOURSE3), ("word-expert", WORDCOURSE4), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("powerpoint-advanced", PPTCOURSE3), ("powerpoint-expert", PPTCOURSE4), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3), ("access-expert", ACCESSCOURSE4), ("cad-course", CADCOURSE), ("cmd-course", CMDCOURSE), ("windows-course", WINCOURSE), ("data-course", DATACOURSE), ("data-course-2", DATACOURSE2)) if course and key not in HIDDEN_COURSES]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("word-advanced", WORDCOURSE3), ("word-expert", WORDCOURSE4), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("powerpoint-advanced", PPTCOURSE3), ("powerpoint-expert", PPTCOURSE4), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3), ("access-expert", ACCESSCOURSE4), ("cad-course", CADCOURSE), ("cmd-course", CMDCOURSE), ("windows-course", WINCOURSE), ("ai-course", AICOURSE), ("data-course", DATACOURSE), ("data-course-2", DATACOURSE2)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -2694,7 +2700,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "cmd-course": CMDCOURSE, "windows-course": WINCOURSE}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "cmd-course": CMDCOURSE, "windows-course": WINCOURSE, "ai-course": AICOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -3033,6 +3039,7 @@ FOOTER_EXPLORE = [
         ("3D Design Basic", "cad-course/index.html"),
         ("Windows 11", "windows-course/index.html"),
         ("Command Prompt", "cmd-course/index.html"),
+        ("Artificial Intelligence", "ai-course/index.html"),
     ]),
     ("News and Blog", [
         ("Tech News", "news/index.html"),
@@ -3362,7 +3369,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "word-expert": "Word Expert, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "powerpoint-expert": "PowerPoint Expert, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "cad-course": "3D Design Basic, ", "cmd-course": "Command Prompt, ", "windows-course": "Windows 11, ", "data-course": "Data Analysis Basic, ", "data-course-2": "Data Analysis Intermediate, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "word-expert": "Word Expert, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "powerpoint-expert": "PowerPoint Expert, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "cad-course": "3D Design Basic, ", "cmd-course": "Command Prompt, ", "windows-course": "Windows 11, ", "ai-course": "Artificial Intelligence, ", "data-course": "Data Analysis Basic, ", "data-course-2": "Data Analysis Intermediate, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -7020,6 +7027,9 @@ CMDCOURSE = {}
 # Windows 11 (/windows-course/, 27 Dec 2026): "lang" "win". js/win-run.js is the practice PC, js/win-course.js (with win-files, win-settings and
 # win-apps) the desktop and checks (WIN_CHECK_TYPES below). "win" on a step: how the practice PC starts; a task also has "do" (the solution).
 WINCOURSE = {}
+# Artificial Intelligence "Think, Prompt, Check" (/ai-course/, 27 Dec 2026): "lang" "ai". js/ai-run.js (with js/ai-topics.js) is Nibble, the scripted practice
+# AI; js/ai-course.js the chat window, labs and checks (AI_CHECK_TYPES below). "ai" on a step: how Nibble or the lab starts.
+AICOURSE = {}
 # Data Analysis Basic "Find Answers with Excel" (/data-course/, 26 Dec 2026): the same player and spreadsheet as the Excel courses ("lang" "sheet"). Its pages load the files in DATA_SCRIPTS:
 # pivot tables with slicers, histograms and scatter charts, and js/data-sheet.js (MEDIAN, MODE.SNGL, PROPER, TEXT). scripts/data_course_lib.py writes the lessons.
 DATACOURSE = {}
@@ -7028,7 +7038,7 @@ DATACOURSE = {}
 # (files/sql-course/bikes-messy.db, bikes-survey.db and bikes-etl.db, scripts/make_bikes_small_dbs.py). Learn steps can have a "demo": a picture to change (js/data-stats.js).
 DATACOURSE2 = {}
 DATA_SCRIPTS = ("excel-pivot.js", "excel-charts.js", "excel-goalseek.js", "excel-pivot-plus.js", "excel-pivot-dash.js", "excel-expert-charts.js", "data-sheet.js", "excel-advanced.js")
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, DATACOURSE, DATACOURSE2, CMDCOURSE, WINCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, DATACOURSE, DATACOURSE2, CMDCOURSE, WINCOURSE, AICOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -7106,6 +7116,8 @@ PC_COURSE_SETUP = {
                    "app": "computelounge-cmd-course", "script_course": "cmd-course", "lang": "cmd"},
     "windows-course": {"nav": "windows-course", "crumb": "Windows 11", "store": "computelounge-windowscourse-v1",
                        "app": "computelounge-windows-course", "script_course": "windows-course", "lang": "win"},
+    "ai-course": {"nav": "ai-course", "crumb": "Artificial Intelligence", "store": "computelounge-aicourse-v1",
+                  "app": "computelounge-ai-course", "script_course": "ai-course", "lang": "ai"},
     "data-course": {"nav": "data-course", "crumb": "Data Analysis Basic", "store": "computelounge-datacourse-v1",
                     "app": "computelounge-data-course", "script_course": "data-course", "lang": "sheet"},
     "data-course-2": {"nav": "data-course-2", "crumb": "Data Analysis Intermediate", "store": "computelounge-datacourse2-v1",
@@ -7342,6 +7354,10 @@ CAD_CHECK_TYPES = {"part", "cut", "pieces", "on_base", "overall", "words", "thic
 CAD_DEMOS = {"dims", "layers"}
 # Command Prompt tasks (js/cmd-course.js and js/cmd-run.js)
 CMD_CHECK_TYPES = {"typed", "cwd", "exists", "gone", "file_is", "file_has", "file_lacks", "attr", "output_has", "output_lacks", "var", "code_has", "code_lacks", "runs"}
+# Artificial Intelligence tasks (js/ai-run.js, mark): what each check type cannot do without
+AI_CHECK_TYPES = {"prompt_has": ("pattern",), "prompt_lacks": ("pattern",), "prompt_part": ("parts",), "reply_kind": ("part",), "reply_has": ("text",),
+                  "turns": ("min",), "used": ("act",), "rules": ("tests",), "accuracy": ("min",), "temp": (), "wrote": ("min",), "flagged": ("all",),
+                  "sorted": (), "answer_has": ("pattern",), "own_words": ("max",), "code_has": ("pattern",), "code_lacks": ("pattern",), "output_has": ()}
 # Windows 11 tasks (js/win-run.js, mark): the key each check type cannot do without
 WIN_CHECK_TYPES = {"file": "path", "gone": "path", "in_bin": "name", "count": "path", "window": "app", "closed": "app", "is": "what", "did": "act"}
 LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
@@ -7363,9 +7379,9 @@ BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "mo
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks", "again",
                      "at", "colour", "notes", "lasts", "picture", "drawn", "endless"}   # listed at the top of js/basic-course.js
-PC_CHECK_TYPES_BY_LANG = {"cmd": CMD_CHECK_TYPES, "win": set(WIN_CHECK_TYPES), "cad": CAD_CHECK_TYPES, "basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS | WORD_MERGE_CHECKS | WORD_EXPERT_CHECKS, "slides": SLIDE_CHECK_TYPES}
-PC_TASK_NOUN = {"cmd": "work", "win": "work", "cad": "design", "html": "page", "md": "page", "php": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit", "flow": "flowchart"}
-PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "php": "PHP", "sql": "SQL", "basic": "BASIC", "cmd": "Command Prompt"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
+PC_CHECK_TYPES_BY_LANG = {"ai": set(AI_CHECK_TYPES), "cmd": CMD_CHECK_TYPES, "win": set(WIN_CHECK_TYPES), "cad": CAD_CHECK_TYPES, "basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS | WORD_MERGE_CHECKS | WORD_EXPERT_CHECKS, "slides": SLIDE_CHECK_TYPES}
+PC_TASK_NOUN = {"ai": "work", "cmd": "work", "win": "work", "cad": "design", "html": "page", "md": "page", "php": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit", "flow": "flowchart"}
+PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "php": "PHP", "sql": "SQL", "basic": "BASIC", "cmd": "Command Prompt", "ai": "Prompt"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -7575,7 +7591,7 @@ def load_pycourse(slug):
                 for check in step.get("checks", []):
                     if check.get("type") not in allowed:
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
-                    if course["lang"] in ("html", "md", "logo", "js", "php", "sheet", "sql", "word", "slides", "database", "basic", "cmd", "win") and not (check.get("label") and check.get("fail")):
+                    if course["lang"] in ("html", "md", "logo", "js", "php", "sheet", "sql", "word", "slides", "database", "basic", "cmd", "win", "ai") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
                     if check["type"] in ("shape", "shapes", "row", "group") and course["lang"] == "slides" and not (check.get("slide") and check.get("of") is not None and set(check) - {"type", "label", "fail", "slide", "of", "is", "min", "max", "how", "gaps", "order"} <= PPT_SHAPE_KEYS):
                         sys.exit(f"{where}: a {check['type']} check needs \"slide\", \"of\" and some of {', '.join(sorted(PPT_SHAPE_KEYS))}")
@@ -7754,13 +7770,13 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a validation check needs a sheet with \"valid\": true and \"is\" with type list and items, or type whole or decimal with op, a and b")
                     if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
                         sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
-                    if check["type"] == "sorted" and not (re.fullmatch(r"[A-Z]", str(check.get("by", ""))) and check.get("order") in ("asc", "desc")):
+                    if course["lang"] != "ai" and check["type"] == "sorted" and not (re.fullmatch(r"[A-Z]", str(check.get("by", ""))) and check.get("order") in ("asc", "desc")):
                         sys.exit(f"{where}: a sorted check needs \"by\" (a column letter) and \"order\" (\"asc\" or \"desc\")")
                     if check["type"] == "filtered" and "where" in check and check["where"] != "all" and not all(
                             isinstance(w, dict) and re.fullmatch(r"[A-Z]", str(w.get("col", ""))) and (isinstance(w.get("in"), list) or w.get("op") in SHEET_FILTER_OPS and isinstance(w.get("value"), (int, float, str)))
                             for w in (check["where"] if isinstance(check["where"], list) else [check["where"]])):
                         sys.exit(f"{where}: a filtered check's \"where\" is \"all\", {{\"col\", \"in\": [values]}} or {{\"col\", \"op\", \"value\"}}")
-                    if check["type"] in ("sorted", "filtered") and not (step.get("sheet") or {}).get("sort"):
+                    if course["lang"] != "ai" and check["type"] in ("sorted", "filtered") and not (step.get("sheet") or {}).get("sort"):
                         sys.exit(f"{where}: a {check['type']} check needs a sheet with \"sort\": true")
                     if check["type"] == "absolute_ref" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("ref", ""))):
                         sys.exit(f"{where}: an absolute_ref check needs \"ref\", such as E1 (written without $ signs)")
@@ -7893,6 +7909,17 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a \"{check.get('type')}\" check needs {', '.join(need) or 'a known type'}")
                     if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a Command Prompt task needs \"checks\" and \"solution\"")
+                if course["lang"] == "ai":   # Artificial Intelligence: what each check needs
+                    for check in step.get("checks", []):
+                        need = AI_CHECK_TYPES[check["type"]]
+                        if any(check.get(k) is None or check.get(k) is False or check.get(k) in ("", []) for k in need):   # 0 is a real value
+                            sys.exit(f"{where}: a \"{check['type']}\" check needs {', '.join(need)}")
+                        if check["type"] == "temp" and check.get("min") is None and check.get("max") is None:
+                            sys.exit(f"{where}: a \"temp\" check needs min, max or both")
+                        if check["type"] == "output_has" and not (check.get("text") or check.get("pattern")):
+                            sys.exit(f"{where}: an \"output_has\" check needs text or pattern")
+                    if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
+                        sys.exit(f"{where}: an AI task needs \"checks\" and \"solution\"")
                 if course["lang"] == "win":   # Windows 11: what each check needs, and what a task needs
                     for check in step.get("checks", []):
                         need = WIN_CHECK_TYPES[check["type"]]
@@ -8059,11 +8086,12 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=Fal
             f'<p class="pc-file-label">{main}</p><pre class="pc-code"><code>{esc(code)}</code></pre>{blocks}</div>\n')
 
 
-def pc_cmd_example(body, cmd):
-    """Command Prompt: give the example its pretend PC (data-cmd, for Try it), with the file name above the code of a batch file."""
+def pc_cmd_example(body, cmd, lang="cmd"):
+    """Command Prompt: give the example its pretend PC (data-cmd, for Try it), with the file name above the code of a batch file.
+    Artificial Intelligence uses it too: data-ai says how Nibble starts."""
     start = body.rfind('<div class="ce pc-example')
     label = f'<p class="pc-file-label">{esc(cmd["edit"])}</p>' if cmd and cmd.get("edit") else ""
-    return body[:start] + label + body[start:].replace('<div class="ce pc-example', f'<div data-cmd="{esc(json.dumps(cmd or {}))}" class="ce pc-example', 1)
+    return body[:start] + label + body[start:].replace('<div class="ce pc-example', f'<div data-{lang}="{esc(json.dumps(cmd or {}))}" class="ce pc-example', 1)
 
 
 def pc_fill_code(lines):
@@ -9332,7 +9360,7 @@ def pc_step_html(lesson, number, step):
         body += (pc_code(step["code"], tryit=True, files=step.get("files"), address=step.get("address", "")) if step.get("files") or step.get("address") else
                  pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
-        body = pc_cmd_example(body, step.get("cmd")) if lesson.get("lang") == "cmd" and step.get("code") else body
+        body = pc_cmd_example(body, step.get(lesson["lang"]), lesson["lang"]) if lesson.get("lang") in ("cmd", "ai") and step.get("code") else body
         if lesson.get("lang") == "win" and step.get("win") is not None:   # Windows 11: a practice desktop to try (js/py-course.js, initTry)
             body += (f'<div class="pc-example pc-example--win" data-win=\'{esc(json.dumps(step["win"]))}\' data-pc-try></div>\n'
                      '<noscript><p class="tool-noscript">The practice desktop needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>\n')
@@ -9364,7 +9392,7 @@ def pc_step_html(lesson, number, step):
         body += (pc_code(step["code"], later=bool(step.get("predict")), files=step.get("files"), address=step.get("address", "")) if (step.get("files") or step.get("address")) and step.get("code") else   # HTML Course 2: a website of several files
                  pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
-        body = pc_cmd_example(body, step.get("cmd")) if lesson.get("lang") == "cmd" and step.get("predict") and step.get("code") else body
+        body = pc_cmd_example(body, step.get(lesson["lang"]), lesson["lang"]) if lesson.get("lang") in ("cmd", "ai") and step.get("predict") and step.get("code") else body
         letters = "ABCD"
         # The content lists the right answer first, so the order is shuffled here (the same order on every build)
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
@@ -9412,7 +9440,7 @@ def pc_step_html(lesson, number, step):
         tests = step.get("tests")
         checks = "".join(
             f'<li data-pc-check="{k}">{esc(c["label"])}'
-            + (f' <span class="pc-check-looks">Looks for <code>{esc(c["text"])}</code></span>' if c["type"] == "output_has" and lesson.get("lang") != "cmd" else "")
+            + (f' <span class="pc-check-looks">Looks for <code>{esc(c["text"])}</code></span>' if c["type"] == "output_has" and lesson.get("lang") not in ("cmd", "ai") else "")
             + '</li>' for k, c in enumerate(step_checks))
         given = [str(a) for a in step.get("inputs", [])]
         if len(given) == 1:
@@ -9477,12 +9505,14 @@ def pc_step_html(lesson, number, step):
                 task["done"] = step["done"]
         if step.get("cmd"):   # Command Prompt: how the pretend PC starts (js/cmd-course.js)
             task["cmd"] = step["cmd"]
+        if lesson.get("lang") == "ai":   # Artificial Intelligence: how Nibble or the lab starts (js/ai-course.js)
+            task["ai"] = step.get("ai") or {}
         if step.get("win"):   # Windows 11: how the practice PC starts, and the solution's actions (js/win-course.js)
             task["win"] = step["win"]
         if step.get("db") or PC_SQL_DB[0]:   # SQL Basic: the database the task starts from (the step's, the section's, or shop-small)
             task["db"] = step.get("db") or PC_SQL_DB[0]
         if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
-            task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
+            task["solution"] = step["solution"] if lesson.get("lang") == "ai" else "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])   # AI: kept as a list (prompts and lab actions)
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
             task["showOutput"] = True   # Logo Course 2: the Output panel shows from the start, as the task is about printed text
         if step.get("trace"):   # Logo: the dotted target drawing, shown unless "outline" is "off"
@@ -9504,7 +9534,7 @@ def pc_step_html(lesson, number, step):
                  + (pc_tests_table(tests) if tests else "") +
                  f'{loose}'
                  f'{hint}<div data-pc-editor></div>'
-                 f'<noscript><p class="tool-noscript">The {"practice spreadsheet" if lesson.get("lang") == "sheet" else "practice page" if lesson.get("lang") == "word" else "slide editor" if lesson.get("lang") == "slides" else "practice database" if lesson.get("lang") == "database" else "circuit board" if lesson.get("lang") == "logic" else "flowchart board" if lesson.get("lang") == "flow" else "3D tool" if lesson.get("lang") == "cad" else "practice Command Prompt" if lesson.get("lang") == "cmd" else "practice desktop" if lesson.get("lang") == "win" else "code editor"} needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
+                 f'<noscript><p class="tool-noscript">The {"practice spreadsheet" if lesson.get("lang") == "sheet" else "practice page" if lesson.get("lang") == "word" else "slide editor" if lesson.get("lang") == "slides" else "practice database" if lesson.get("lang") == "database" else "circuit board" if lesson.get("lang") == "logic" else "flowchart board" if lesson.get("lang") == "flow" else "3D tool" if lesson.get("lang") == "cad" else "practice Command Prompt" if lesson.get("lang") == "cmd" else "practice desktop" if lesson.get("lang") == "win" else "practice AI" if lesson.get("lang") == "ai" else "code editor"} needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
     if kind != "learn" and step.get("remember"):   # a quiz: the box can give the answer away, so css .pc-remember-later shows it only after the right answer
         body += f'<div class="pc-remember-later">{pc_remember(step["remember"])}</div>\n'
@@ -9591,17 +9621,18 @@ def pc_cheat_sheet(section, lesson):
             groups.append(f'<section class="pc-cheat-group" data-pc-cheat-group>'
                           f'<h3 class="pc-cheat-head">Section {sec["number"]}: {esc(sec["title"])}</h3>'
                           f'<ul class="pc-cheat-list">{"".join(rows)}</ul></section>')
+    name = "Prompt cards" if section["course"]["lang"] == "ai" else "Cheat sheet"
     return (
         f'<button type="button" class="calc-fab pc-cheat-fab" aria-controls="pc-cheat" aria-expanded="false" '
-        f'aria-label="Cheat sheet" title="Cheat sheet">{PC_CHEAT_ICON}<span class="calc-fab-label">Cheat sheet</span></button>\n'
+        f'aria-label="{name}" title="{name}">{PC_CHEAT_ICON}<span class="calc-fab-label">{name}</span></button>\n'
         '<div class="unit-box calc-panel pc-cheat-panel" id="pc-cheat" role="region" aria-labelledby="pc-cheat-title" hidden>\n'
-        '<div class="calc-panel-head"><h2 class="unit-box-title" id="pc-cheat-title">Cheat sheet</h2>'
-        '<button type="button" class="calc-close" aria-label="Close the cheat sheet">×</button></div>\n'
+        f'<div class="calc-panel-head"><h2 class="unit-box-title" id="pc-cheat-title">{name}</h2>'
+        f'<button type="button" class="calc-close" aria-label="Close the {name.lower()}">×</button></div>\n'
         '<div class="pc-cheat-body ce">\n'
-        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The Word keys and tools" if section["course"]["lang"] == "word" else "The PowerPoint keys and tools" if section["course"]["lang"] == "slides" else "The Access keys and tools" if section["course"]["lang"] == "database" else "The logic gates, symbols and rules" if section["course"]["lang"] == "logic" else "The flowchart symbols and rules" if section["course"]["lang"] == "flow" else "The 3D design words and tools" if section["course"]["lang"] == "cad" else "The commands" if section["course"]["lang"] == "cmd" else "The Windows 11 keys and tools" if section["course"]["lang"] == "win" else "The Markdown" if section["course"]["lang"] == "md" else "The code"} you have learned so far, up to this screen.</p>\n'
+        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The Word keys and tools" if section["course"]["lang"] == "word" else "The PowerPoint keys and tools" if section["course"]["lang"] == "slides" else "The Access keys and tools" if section["course"]["lang"] == "database" else "The logic gates, symbols and rules" if section["course"]["lang"] == "logic" else "The flowchart symbols and rules" if section["course"]["lang"] == "flow" else "The 3D design words and tools" if section["course"]["lang"] == "cad" else "The commands" if section["course"]["lang"] == "cmd" else "The Windows 11 keys and tools" if section["course"]["lang"] == "win" else "The Markdown" if section["course"]["lang"] == "md" else "The prompt patterns" if section["course"]["lang"] == "ai" else "The code"} you have learned so far, up to this screen.</p>\n'
         + (f'<p class="pc-cheat-notes">{pc_notes_button(section)}<span>Explanations, diagrams and extra practice</span></p>\n'
            if section.get("notes_data") else "") +
-        f'<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New {"gates and rules appear" if section["course"]["lang"] == "logic" else "symbols and rules appear" if section["course"]["lang"] == "flow" else "keys and tools appear" if section["course"]["lang"] in ("word", "slides", "database") else "words and tools appear" if section["course"]["lang"] == "cad" else "commands appear" if section["course"]["lang"] == "cmd" else "keys and tools appear" if section["course"]["lang"] == "win" else "code appears"} here as you learn {"them" if section["course"]["lang"] in ("word", "slides", "database", "logic", "flow", "cad", "cmd", "win") else "it"}.</p>\n'
+        f'<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New {"gates and rules appear" if section["course"]["lang"] == "logic" else "symbols and rules appear" if section["course"]["lang"] == "flow" else "keys and tools appear" if section["course"]["lang"] in ("word", "slides", "database") else "words and tools appear" if section["course"]["lang"] == "cad" else "commands appear" if section["course"]["lang"] == "cmd" else "keys and tools appear" if section["course"]["lang"] == "win" else "prompt cards appear" if section["course"]["lang"] == "ai" else "code appears"} here as you learn {"them" if section["course"]["lang"] in ("word", "slides", "database", "logic", "flow", "cad", "cmd", "win", "ai") else "it"}.</p>\n'
         f'{"".join(groups)}\n</div>\n</div>\n')
 
 
@@ -9746,7 +9777,7 @@ def pycourse_index_content(course):
         + pc_before_you_start(course) + pc_booklet_card(course) +   # Excel for IGCSE ICT: what to know first, and a short self-check
         # Save progress / Load progress: js/py-course.js downloads the progress as a file and reads it back
         '<h2 class="section-title" id="your-progress">Your progress</h2>'
-        '<aside class="callout callout-red pc-progress-warning"><p><strong>Warning:</strong> your progress and your ' + ("designs" if course["lang"] == "cad" else "circuits" if course["lang"] == "logic" else "flowcharts" if course["lang"] == "flow" else "work" if course["lang"] in ("cmd", "win") else "code") + ' are saved only in this web browser, on this device. '
+        '<aside class="callout callout-red pc-progress-warning"><p><strong>Warning:</strong> your progress and your ' + ("designs" if course["lang"] == "cad" else "circuits" if course["lang"] == "logic" else "flowcharts" if course["lang"] == "flow" else "work" if course["lang"] in ("cmd", "win", "ai") else "code") + ' are saved only in this web browser, on this device. '
         'They will be lost if you clear your browser\'s cache, cookies or history, or use private browsing. They do not move to another device or browser.</p></aside>'
         '<p>Click <strong>Save progress</strong> now and then to download a progress file. To get your progress back, or to carry on using another device, click <strong>Load progress</strong> and choose that file. The course then opens the lesson you were last on.</p>'
         '<div class="pc-progress-tools" data-pc-progress-tools>'
@@ -10022,7 +10053,7 @@ MD_SCRIPTS = ("vendor/markdown-it/markdown-it-15.2.0.umd.min.js", "vendor/markdo
 def pc_scripts(course, start=False):
     """The two scripts of a course page (start: the start page, which can have a "Check what you know" quiz). py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
-    helper = {"html": "html-course.js", "md": "html-course.js", "js": "html-course.js", "php": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js", "database": "access-course.js", "logic": "logic-course.js", "flow": "flowchart-course.js", "basic": "basic-course.js", "cad": "cad-course.js", "cmd": "cmd-course.js", "win": "win-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
+    helper = {"html": "html-course.js", "md": "html-course.js", "js": "html-course.js", "php": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js", "database": "access-course.js", "logic": "logic-course.js", "flow": "flowchart-course.js", "basic": "basic-course.js", "cad": "cad-course.js", "cmd": "cmd-course.js", "win": "win-course.js", "ai": "ai-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
     runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
               '<script src="../js/sql-run.js" defer></script>\n  ' + ('<link rel="stylesheet" href="../css/data-stats.css">\n  <script src="../js/data-stats.js" defer></script>\n  ' if course["slug"] == "data-course-2" else "") if course["lang"] == "sql" else
               ('<script src="../js/sql-run.js" defer></script>\n  ' if course["slug"] == "php-course-2" else "") + '<script src="../js/php-run.js" defer></script>\n  ' if course["lang"] == "php" else   # PHP Basic: PHP in a worker
@@ -10030,6 +10061,7 @@ def pc_scripts(course, start=False):
               '<link rel="stylesheet" href="../css/cmd-course.css">\n  <script src="../js/cmd-run.js" defer></script>\n  ' if course["lang"] == "cmd" else
               "".join(f'<link rel="stylesheet" href="../css/{name}.css">\n  ' for name in ("win-course", "win-files", "win-settings", "win-apps"))
               + '<script src="../js/win-run.js" defer></script>\n  <script src="../js/win-icons.js" defer></script>\n  ' if course["lang"] == "win" else
+              '<link rel="stylesheet" href="../css/ai-course.css">\n  <link rel="stylesheet" href="../css/ai-course-lessons.css">\n  <script src="../js/ai-topics.js" defer></script>\n  <script src="../js/ai-run.js" defer></script>\n  ' if course["lang"] == "ai" else
               '<link rel="stylesheet" href="../css/cad-course.css">\n  ' if course["lang"] == "cad" else   # 3D Design: js/cad-course.js loads the 3D tool when a task needs it
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
               '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  <script src="../js/excel-exam.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
@@ -10094,7 +10126,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('cad-course', 0) + sections.get('cmd-course', 0) + sections.get('windows-course', 0) + sections.get('data-course', 0) + sections.get('data-course-2', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('cad-course', 0) + sections.get('cmd-course', 0) + sections.get('windows-course', 0) + sections.get('ai-course', 0) + sections.get('data-course', 0) + sections.get('data-course-2', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -10170,6 +10202,7 @@ def main():
     CADCOURSE.update(load_pycourse("cad-course"))
     CMDCOURSE.update(load_pycourse("cmd-course"))
     WINCOURSE.update(load_pycourse("windows-course"))
+    AICOURSE.update(load_pycourse("ai-course"))
     DATACOURSE.update(load_pycourse("data-course"))
     DATACOURSE2.update(load_pycourse("data-course-2"))
     LOGICCOURSE.update(load_pycourse("logic-course"))
