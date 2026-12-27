@@ -31,3 +31,11 @@ images/gaming/2026-12-13-gta6-awards.svg, 2026-12-13-bioshock-timeline.svg, 2026
 images/gaming/2026-12-20-ea-headquarters.webp | https://commons.wikimedia.org/wiki/File:Electronic_Arts_Redwood_City_May_2011.jpg | King of Hearts | CC BY-SA 3.0 | 2026-12-20
 images/gaming/2026-12-20-xbox-controller.webp | https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-controller.jpg | Evan-Amos | Public domain | 2026-12-20
 images/gaming/2026-12-20-bond-sequel.svg, 2026-12-20-xbox-app-memory.svg, 2026-12-20-halod-known.svg and 2026-12-20-psplus-window.svg are drawn in code (no photo): no free, relevant Commons photo exists for a 007 game sequel, the Xbox PC app, a satirical film about Bungie, or a PS Plus catalogue change (the one PS5 controller photo found was already used on 2026-11-29). The SVGs have no logos or characters.
+
+images/gaming/2026-12-27-ps5-pad.webp | https://unsplash.com/photos/a-playstation-5-console-with-its-controller--8xeF0LeUtI | User_Pascal | Unsplash License | 2026-12-27
+images/gaming/2026-12-27-xbox-series-x.webp | https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller.jpg | Der. Bellemer | CC BY-SA 4.0 | 2026-12-27
+images/gaming/2026-12-27-nintendo-museum.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg | Nagomijirap | CC BY-SA 4.0 | 2026-12-27
+images/gaming/2026-12-27-switch2-screen.webp | https://unsplash.com/photos/the-nintendo-switch-2-with-a-red-screen-M2Y8KrVGRqI | Kamil Switalski | Unsplash License | 2026-12-27
+images/gaming/2026-12-27-activision-hq.webp | https://commons.wikimedia.org/wiki/File:Activisionheadquarters.jpg | Coolcaesar | CC BY-SA 3.0 | 2026-12-27
+images/gaming/2026-12-27-team-cherry-office.webp | https://commons.wikimedia.org/wiki/File:Team_Cherry_office_inside_the_Epworth_Building,_Adelaide_on_22_September_2025.jpg | Yu Chu Chin | CC BY-SA 4.0 | 2026-12-27
+images/gaming/2026-12-27-nintendo-hq.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg | Insightwm | CC BY-SA 4.0 | 2026-12-27
