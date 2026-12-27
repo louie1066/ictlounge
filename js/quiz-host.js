@@ -95,18 +95,18 @@
       else if (m.t === "q") me.n = m.n;
       else if (m.t === "locked") me.done = me.n;
       else if (m.t === "result") me.result = m;
-      else if (m.t === "bye") { if (m.why === "kicked") { myName = saved.name = ""; keep(); } return; }
+      else if (m.t === "bye") { if (m.why === "kicked") { myName = saved.name = ""; keep(); mine = null; const el = box.querySelector("[data-you]"); if (el) el.remove(); const list = stage.querySelector(".bq-answers"); if (list) list.classList.remove("is-mine"); } return; }
       else return;
       paintMine();
     }, () => {});
   }
   function paintMine() {
-    const el = box && box.querySelector("[data-mine]");
+    const el = box && box.querySelector("[data-you]");
     if (!el || !mine || !last) return;
     const r = mine.result;
     if (phase === "question") {
       const done = mine.done === last.n, can = mine.open && !done, list = stage.querySelector(".bq-answers");
-      el.textContent = done ? "Your answer is in." : can ? "Your turn: press A, B, C or D, or tap an answer. Keys keep your choice hidden." : "You are playing too.";
+      el.textContent = done ? "Your answer is in." : can ? "Your turn: press A to D (stays hidden) or tap." : "You are playing too.";
       list.classList.toggle("is-mine", can);
       [...list.children].forEach((li) => { if (can) { li.tabIndex = 0; li.setAttribute("role", "button"); } else { li.removeAttribute("tabindex"); li.removeAttribute("role"); } });
     } else if (r && r.n === last.n) el.textContent = "You: " + (r.right ? "correct" : r.answered ? "not this time" : "no answer") + ", " + (r.gain > 0 ? "+" : "") + BQ.points(r.gain) + " points. " + BQ.place(r.rank) + " of " + r.of + ".";
@@ -130,7 +130,7 @@
   function ask1(m) {
     last = m;
     show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q">' + esc(m.q) + "</h2>" + (m.img ? '<img class="bq-img" src="' + esc(m.img) + '" alt="' + esc(m.alt || "Picture for this question") + '">' : "") + '<p class="bq-ready" role="status"></p><div class="bq-live" hidden><div class="bq-fuel bq-fuel--big"><i></i><span class="bq-secs"></span></div>' + answers(m.options) + "</div>", "question",
-      '<p class="bq-answered"><b data-a>0</b> of <span data-of>' + players.length + '</span> answered</p>' + (mine ? '<p class="bq-mine" data-mine role="status"></p>' : "") + '<button type="button" class="bq-btn bq-btn--plain" data-main>Show the answer now</button>');
+      '<p class="bq-answered"><b data-a>0</b> of <span data-of>' + players.length + '</span> answered</p>' + (mine ? '<p class="bq-you" data-you role="status"></p>' : "") + '<button type="button" class="bq-btn bq-btn--plain" data-main>Show the answer now</button>');
     press("[data-main]", () => link.send({ t: "show", n: m.n }));
     BQ.sound.music(null);
     if (mine) { mine.open = false; paintMine(); }
@@ -149,7 +149,7 @@
     last = m; BQ.sound.music(null); BQ.sound.play("reveal");
     const none = m.players - m.counts.reduce((a, b) => a + b, 0);
     show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q bq-q--small">' + esc(m.q) + '</h2><ol class="bq-answers"><li class="bq-answer is-right bq-a' + m.correct + '"><b>' + BQ.LETTERS[m.correct] + "</b><span>" + esc(m.options[m.correct]) + "</span></li></ol>" +
-      (m.explain ? '<p class="bq-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bq-facts">' + m.counts[m.correct] + " of " + m.players + " right" + (none ? ", " + none + " did not answer" : "") + (m.boosted ? ", " + BQ.plural(m.boosted, "booster") + " used" : "") + "</p>" + (mine ? '<p class="bq-facts" data-mine role="status"></p>' : ""), "reveal",
+      (m.explain ? '<p class="bq-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bq-facts">' + m.counts[m.correct] + " of " + m.players + " right" + (none ? ", " + none + " did not answer" : "") + (m.boosted ? ", " + BQ.plural(m.boosted, "booster") + " used" : "") + "</p>" + (mine ? '<p class="bq-facts" data-you role="status"></p>' : ""), "reveal",
       '<button type="button" class="bq-btn bq-btn--go" data-main>' + "Flight map</button>");
     press("[data-main]", () => map(m));
     paintMine();
