@@ -244,7 +244,7 @@
   const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); return { part: p, name: p.u[id.slice(cut + 1)][0], at: Number(id.slice(cut + 1)) }; };
   const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), partBox = $("[data-ready-part]"), coreBox = $("[data-ready-core]");
   const allGroups = [...partBox.querySelectorAll("optgroup")].map((g) => g.cloneNode(true));
-  const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value);
+  const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value || (subjectBox.value === "science" && subject === "biology"));   // Science takes in Biology too
   function listParts() {   // the part list offers only what matches the level and subject (rebuilt, because iPhones cannot hide an option)
     const was = partBox.value;
     partBox.querySelectorAll("optgroup").forEach((g) => g.remove());

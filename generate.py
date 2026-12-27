@@ -6749,6 +6749,7 @@ def quiz_set_course(slug):
 # Subjects with their own question bank (content/quiz-banks/<key>.txt): (key, name, level, subject, syllabus and exam years).
 # General knowledge has no level or syllabus, so those two are empty.
 QUIZ_BANKS = [("igcse-biology", "IGCSE Biology", "gcse", "biology", "Cambridge 0610, exams 2026 to 2028"),
+              ("ks3-science", "KS3 Science", "ks3", "science", ""),
               ("general-knowledge", "General knowledge", "", "general", "")]
 
 
