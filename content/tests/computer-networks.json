@@ -146,14 +146,14 @@
       "lesson": "setting-up-a-network"
     },
     {
-      "q": "A hacker sets up a fake banking website that looks like the real one to collect passwords. What is this called?",
+      "q": "A hacker changes the address lookup, so a real bank web address opens a fake website. What is this called?",
       "correct": "DNS spoofing",
       "wrong": [
         "Keylogging",
         "Password cracking",
         "Shoulder surfing"
       ],
-      "explain": "Spoofing creates a site that looks genuine. Logging in hands your password to the hacker.",
+      "explain": "DNS spoofing sends you to a fake site that looks genuine. Logging in hands your password to the hacker.",
       "lesson": "network-security-issues"
     },
     {
@@ -208,7 +208,7 @@
         "Brute force cracking",
         "Keylogging"
       ],
-      "explain": "Passwords are masked with asterisks so that shoulder surfers cannot read them on screen.",
+      "explain": "Passwords are masked with dots so that shoulder surfers cannot read them on screen.",
       "lesson": "using-passwords"
     },
     {
@@ -224,7 +224,7 @@
     },
     {
       "tf": true,
-      "q": "An advantage of biometric login is that body parts cannot be lost, forgotten or stolen like passwords and cards.",
+      "q": "An advantage of biometric login is that body features cannot be lost, forgotten or stolen like passwords and cards.",
       "explain": "Features such as fingerprints and irises are unique to each person, even identical twins.",
       "lesson": "authentication-techniques"
     },
@@ -448,7 +448,7 @@
       "lesson": "preventing-viruses"
     },
     {
-      "q": "Why are passwords shown as asterisks (*) when they are typed?",
+      "q": "Why are passwords shown as dots when they are typed?",
       "correct": "So people nearby cannot read them",
       "wrong": [
         "To make the password stronger",
