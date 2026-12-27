@@ -27,7 +27,7 @@
      });
 
    Optional in the definition: title as function (win) -> text; focus(win, body, ui) (called when the window is opened);
-   close(win, body, ui) (the window has gone); menuFor(path, ui) -> extra menu items for a file, added to the desktop
+   close(win, body, ui) (the window has gone); beforeClose(win, body, ui) (false keeps the window open, to ask about unsaved work); menuFor(path, ui) -> extra menu items for a file, added to the desktop
    icon menu (not for the "explorer" app: it builds its own menus).
    win is the object in ui.pc.s.wins; it changes, so always use the one you are given.
    body is the window's content box (position: relative; it scrolls). Keep your own CSS selectors starting with ".win-desk".
@@ -250,6 +250,15 @@
       hooks.message(r.ok ? "" : r.message);
       if (!r.ok) { announce(r.message); render(); }
       return r;
+    }
+    // Every way to close a window comes here: an app with unsaved work can ask first (def.beforeClose gives false)
+    function closeWin(args) {
+      var v = views[args.id], w = pc.s.wins.filter(function (x) { return x.id === args.id; })[0], def = w && APPS[w.app];
+      if (def && def.beforeClose && v) {
+        closeMenu(); closeFly();
+        if (def.beforeClose(w, v.body, ui) === false) { return; }
+      }
+      act("close", args);
     }
     function toast(title, text) {
       var t = el("div", "win-toast");
@@ -837,7 +846,7 @@
         { label: "Snap layouts", icon: "snap", items: snaps },
         pc.s.desks.length > 1 ? { label: "Move to desktop", icon: "taskview", items: moveToDesk(id) } : null,
         { sep: true },
-        { label: "Close", icon: "close", key: "Alt+F4", fn: function () { act("close", { id: id, app: w.app }); } }
+        { label: "Close", icon: "close", key: "Alt+F4", fn: function () { closeWin({ id: id, app: w.app }); } }
       ];
       menu(items, at);
     }
@@ -1149,7 +1158,7 @@
       var items = pinItems(app, false);
       if (list.length) {
         items.push({ label: list.length > 1 ? "Close all windows" : "Close window", icon: "close", fn: function () {
-          list.forEach(function (w) { act("close", { id: w.id, app: app }); });
+          list.forEach(function (w) { closeWin({ id: w.id, app: app }); });
         } });
       }
       menu(items, node);
@@ -1179,6 +1188,8 @@
         b.setAttribute("aria-label", appName(app) + (n ? (on ? ", open, in front" : ", open") : ""));
         if (app === "bin") { b.firstChild.innerHTML = svg(appIcon(app, s)); }
       });
+      var lit = barApps.querySelector(".is-front");   // narrow screens: the button of the window in front stays in view
+      if (lit && barApps.scrollWidth > barApps.clientWidth) { barApps.scrollLeft = lit.offsetLeft - barApps.offsetLeft - barApps.clientWidth + lit.offsetWidth + 8; }
       usbBtn.hidden = !s.dev.usb;
       var net = s.set.airplane ? "airplane" : s.net.online ? "wifi" : "wifi-off", vol = set.mute || !set.volume ? "volume-mute" : "volume";
       var qsig = net + vol;
@@ -1391,10 +1402,10 @@
             var more = iconButton("win-card-btn", "more", "Move " + titleOf(w) + " to another desktop", function () {
               menu([{ label: "Move to", icon: "taskview", items: moveToDesk(w.id).concat([{ label: "New desktop", icon: "plus", off: s.desks.length >= 8, fn: function () {
                 if (act("desk_new").ok) { act("desk_move", { id: w.id, app: w.app, n: pc.s.desks.length - 1 }); }
-              } }]) }, { label: "Close", icon: "close", fn: function () { act("close", { id: w.id, app: w.app }); } }], more);
+              } }]) }, { label: "Close", icon: "close", fn: function () { closeWin({ id: w.id, app: w.app }); } }], more);
             });
             keyed(more, "m:" + w.id);
-            var x = iconButton("win-card-btn win-card-x", "close", "Close " + titleOf(w), function () { act("close", { id: w.id, app: w.app }); });
+            var x = iconButton("win-card-btn win-card-x", "close", "Close " + titleOf(w), function () { closeWin({ id: w.id, app: w.app }); });
             keyed(x, "x:" + w.id);
             onMenu(main2, function () { more.click(); });
             card.appendChild(main2); card.appendChild(more); card.appendChild(x);
@@ -1516,6 +1527,7 @@
         return;
       }
       if (!panels[combo]) { closeMenu(); closeFly(); }
+      if (combo === "alt+f4" && on && f && APPS[f.app] && APPS[f.app].beforeClose && APPS[f.app].beforeClose(f, views[f.id].body, ui) === false) { return; }
       act("key", { combo: combo });
     }
     function panelKey(combo) {

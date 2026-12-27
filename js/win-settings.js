@@ -1226,7 +1226,7 @@
   WC.effect(function (s, desk, ui) {
     var fx = desk.wsFx || setup(desk, ui), set = s.set, on = s.power === "on";
 
-    var dim = (100 - set.brightness) / 100 * 0.65;   // never darker than 35 percent visible
+    var dim = Math.max(0, 60 - set.brightness) / 60 * 0.65;   // no dark layer from 60 up, and never darker than 35 percent visible
     fx.dim.style.opacity = dim;
     fx.dim.hidden = !dim || s.power === "off" || s.power === "sleep";
     fx.night.hidden = !set.night_light || s.power === "off" || s.power === "sleep";
