@@ -325,9 +325,11 @@
     add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
     if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in the units you ticked." : "A quiz can have " + MAX + " at most."));
   }
-  $("[data-ready]").addEventListener("click", (e) => {
+  $("[data-ready]").addEventListener("click", async (e) => {
     if (!ticked.size) return say("Tick at least one unit first.", true);
-    addReady(e.target, [...ticked].map(unitOf), Number($("[data-ready-count]").value));
+    const before = BQ.builder.filled().length;
+    await addReady(e.target, [...ticked].map(unitOf), Number($("[data-ready-count]").value));
+    if (BQ.builder.filled().length > before) list.querySelector(".bb-card").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });   // down to the first question
   });
   $("[data-general]").addEventListener("click", async (e) => {   // 10 questions shared across every general knowledge topic
     try { parts = parts || await getJson("units"); } catch (err) { return say("The questions could not be loaded. Check your internet connection.", true); }
