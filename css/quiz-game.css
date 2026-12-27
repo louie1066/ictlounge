@@ -213,6 +213,7 @@ html.bq-open { overflow: hidden; }
 .bq-tank-tube span { position: absolute; left: 0; right: 0; border-bottom: 3px dashed #fff; font-size: 0.75em; font-weight: 700; text-shadow: 0 0 4px #1b1057, 0 0 4px #1b1057; }
 .bq-final { position: relative; display: grid; justify-items: center; gap: clamp(8px, 1.6vh, 18px); width: 100%; max-width: 1200px; }
 .bq-launch { position: absolute; inset: 0; z-index: -1; pointer-events: none; } .bq-launch .bq-moon { top: 0; right: 2%; }
+@media (max-width: 900px) { .bq-final { padding-top: 100px; } .bq-launch .bq-moon { width: 90px; height: 90px; } }   /* the Moon sits above the words, not behind them */
 .bq-rocket { position: absolute; left: 5%; bottom: 0; width: 110px; animation: bq-launch 3.4s cubic-bezier(0.5, 0, 0.3, 1) both; }
 @keyframes bq-launch { 0% { left: 5%; bottom: 0; } 15% { left: 5.6%; bottom: 1%; } 100% { left: calc(98% - 125px); bottom: calc(100% - 90px); transform: rotate(40deg) scale(0.7); } }
 .is-lost .bq-rocket { animation-name: bq-stall; }
