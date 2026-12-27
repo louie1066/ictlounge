@@ -9630,14 +9630,22 @@ def pc_cheat_sheet(section, lesson):
         if sec["number"] > section["number"]:
             break
         rows = []
+        ai = section["course"]["lang"] == "ai"
         for les in sec["lessons"]:
             here = les["id"] == lesson["id"]
+            # Artificial Intelligence has few prompt cards, so its sheet also lists each screen's key words,
+            # and the Remember points of a lesson that has neither.
+            plain = ai and not any(step.get("cheat") or step.get("terms") for step in les["steps"])
             for n, step in enumerate(les["steps"]):
-                for entry in step.get("cheat", []):
+                entries = [(t["word"], t["say"]) for t in step.get("terms", [])] if ai else []
+                entries += [(e["code"], esc(e["say"])) for e in step.get("cheat", [])]
+                if plain:
+                    entries += [(None, point) for point in step.get("remember", [])]
+                for code, say in entries:
                     attrs = f' class="is-new" data-pc-cheat-at="{n}"' if here else ""
                     new = '<span class="pc-cheat-new">New</span>' if here else ""
-                    rows.append(f'<li{attrs}><code class="pc-cheat-code">{esc(entry["code"])}</code>'
-                                f'<span class="pc-cheat-say">{new}{esc(entry["say"])}</span></li>')
+                    box = f'<code class="pc-cheat-code">{esc(code)}</code>' if code else ""
+                    rows.append(f'<li{attrs}>{box}<span class="pc-cheat-say">{new}{say}</span></li>')
             if here:
                 break
         if rows:
@@ -9652,7 +9660,7 @@ def pc_cheat_sheet(section, lesson):
         f'<div class="calc-panel-head"><h2 class="unit-box-title" id="pc-cheat-title">{name}</h2>'
         f'<button type="button" class="calc-close" aria-label="Close the {name.lower()}">×</button></div>\n'
         '<div class="pc-cheat-body ce">\n'
-        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The Word keys and tools" if section["course"]["lang"] == "word" else "The PowerPoint keys and tools" if section["course"]["lang"] == "slides" else "The Access keys and tools" if section["course"]["lang"] == "database" else "The logic gates, symbols and rules" if section["course"]["lang"] == "logic" else "The flowchart symbols and rules" if section["course"]["lang"] == "flow" else "The 3D design words and tools" if section["course"]["lang"] == "cad" else "The commands" if section["course"]["lang"] == "cmd" else "The Windows 11 keys and tools" if section["course"]["lang"] == "win" else "The Markdown" if section["course"]["lang"] == "md" else "The prompt patterns" if section["course"]["lang"] == "ai" else "The code"} you have learned so far, up to this screen.</p>\n'
+        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The Word keys and tools" if section["course"]["lang"] == "word" else "The PowerPoint keys and tools" if section["course"]["lang"] == "slides" else "The Access keys and tools" if section["course"]["lang"] == "database" else "The logic gates, symbols and rules" if section["course"]["lang"] == "logic" else "The flowchart symbols and rules" if section["course"]["lang"] == "flow" else "The 3D design words and tools" if section["course"]["lang"] == "cad" else "The commands" if section["course"]["lang"] == "cmd" else "The Windows 11 keys and tools" if section["course"]["lang"] == "win" else "The Markdown" if section["course"]["lang"] == "md" else "The key words and prompt patterns" if section["course"]["lang"] == "ai" else "The code"} you have learned so far, up to this screen.</p>\n'
         + (f'<p class="pc-cheat-notes">{pc_notes_button(section)}<span>Explanations, diagrams and extra practice</span></p>\n'
            if section.get("notes_data") else "") +
         f'<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New {"gates and rules appear" if section["course"]["lang"] == "logic" else "symbols and rules appear" if section["course"]["lang"] == "flow" else "keys and tools appear" if section["course"]["lang"] in ("word", "slides", "database") else "words and tools appear" if section["course"]["lang"] == "cad" else "commands appear" if section["course"]["lang"] == "cmd" else "keys and tools appear" if section["course"]["lang"] == "win" else "prompt cards appear" if section["course"]["lang"] == "ai" else "code appears"} here as you learn {"them" if section["course"]["lang"] in ("word", "slides", "database", "logic", "flow", "cad", "cmd", "win", "ai") else "it"}.</p>\n'

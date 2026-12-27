@@ -24,7 +24,11 @@ SORT = {"mode": "sort", "title": "AI or just a program?", "boxes": ["AI", "Just 
     {"id": "lamp", "text": "A lamp timer that turns on at 7 o'clock", "box": "Just a program"},
     {"id": "spam", "text": "A spam filter that learns from emails people mark as junk", "box": "AI"},
     {"id": "door", "text": "A door that opens when something breaks a light beam", "box": "Just a program"},
-    {"id": "chat", "text": "A chatbot that writes a new answer to almost any question", "box": "AI"}]}
+    {"id": "chat", "text": "A chatbot that writes a new answer to almost any question", "box": "AI"},
+    {"id": "login", "text": "A website that checks your password matches the saved one", "box": "Just a program"},
+    {"id": "coins", "text": "A game that adds 10 points for each coin you collect", "box": "Just a program"},
+    {"id": "voice", "text": "A voice assistant that understands spoken questions", "box": "AI"},
+    {"id": "sign", "text": "An app that reads a photo of a sign and translates it", "box": "AI"}]}
 
 SAFE = {"mode": "sort", "title": "Safe to type?", "boxes": ["Safe to type", "Keep private"], "cards": [
     {"id": "bees", "text": "A question about how bees live", "box": "Safe to type"},
@@ -75,6 +79,13 @@ L = [
               image=pic("program-or-ai-2.svg", "On the left, a person writes a rule for a lamp timer. On the right, software studies many photos of cats and dogs and finds a pattern.")),
         learn("Two questions to ask", "<p>A clever-looking machine is not always AI. Ask:</p>" + steps("Could I write every step as a short, simple rule? If so, it is probably <strong>just a program</strong>.",
               "Does it cope with things that are different every time, such as faces, speech or new questions? If so, it is probably <strong>AI</strong>.")
+              + "<p>Here are some more examples:</p>"
+              + table(["Ordinary program (fixed rules)", "AI (learned from examples)"],
+                      ["An alarm clock rings at the set time", "A phone keyboard guesses your next word"],
+                      ["A till adds up a shopping bill", "A photo app finds pictures of dogs"],
+                      ["A vending machine drops a drink when you have paid enough", "A video app suggests what to watch"],
+                      ["A website checks that your password matches", "A voice assistant understands a spoken question"])
+              + "<p>In ordinary programming, a person writes each rule. For example: <strong>IF the score is 100, THEN show a gold star</strong>.</p>"
               + "<p>The line is not always sharp. People sometimes argue about where it goes.</p>"),
         quiz("A junk mail filter gets better as people mark more emails as junk. What is it doing?", ["Learning from examples", "Following one timer", "Adding numbers", "Waiting for a button press"],
              "Each marked email is an example. The filter finds patterns in them."),
