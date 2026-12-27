@@ -105,6 +105,14 @@ def dac_out():
     save("dac-headphones", 1000, 350, body + label(140, 320, "Computer") + label(350, 62, "Digital") + label(735, 62, "Analogue") + label(886, 320, "Headphones"))
 
 # ---------- 6. A digital music player ----------
+def music_player_steps():
+    body = B(10, 10, 300, 440, "#dbe7f7", 16) + B(350, 10, 300, 440, "#fde68a", 16) + B(690, 10, 300, 440, "#cde8c4", 16)
+    body += G(160, 118, 1.2, player()) + bits(160, 270, "10010011", 48) + label(160, 334, "1. The music file", "is stored as", "digital data")
+    body += box(500, 118, 190, 130, "DAC", 56) + wave(410, 252, 180, 26, 3) + label(500, 334, "2. The DAC in the", "player makes an", "analogue signal")
+    body += G(840, 118, 1.15, person("#7c3aed", True)) + note(736, 98) + note(934, 98, "#be123c") + label(840, 334, "3. Headphones", "turn the signal", "into sound waves")
+    save("music-player", 1000, 460, body + "".join(P(f"M{x} 204 L{x + 32} 230 L{x} 256 Z", INK, "#ffffff", 4) for x in (314, 654)))
+
+
 def music_player():   # same layout as Mark's original slide: 1s and 0s on the player, a listener, and the wave she hears
     skin, hair, cup = "#c98d5e", "#1f2937", "#0d9488"
     limb = lambda d, w=34: P(d, s=INK, sw=w + 10) + P(d, s=skin, sw=w)
@@ -158,4 +166,4 @@ def sound_card_ports():
     save("sound-card-connections", 1400, 720, body + step(440, 36, 1, ("The microphone plugs", "into the ADC port"), 420) + step(490, 588, 2, ("The speakers plug", "into the DAC port"), 360))
 
 if __name__ == "__main__":
-    for draw in (binary, ear, clock_jump, typed_text, adc, dac, mic_adc, dac_out, music_player, sound_card_steps, sound_card_ports): draw()
+    for draw in (binary, ear, clock_jump, typed_text, adc, dac, mic_adc, dac_out, music_player_steps, music_player, sound_card_steps, sound_card_ports): draw()
