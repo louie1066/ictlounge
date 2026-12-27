@@ -1788,7 +1788,7 @@ def load_tests(lessons):
             "short": f"{len(questions)} questions on the lessons in this unit. Choose one answer for each, then press Submit to see your score.",
             "summary": (f"A {len(questions)}-question multiple choice test on {first['unit_title']} for {first['course']}, "
                         "with your score and feedback on every answer."),
-            "questions": questions, "sets": sets, "lessons": ids,
+            "questions": questions, "sets": sets, "lessons": ids, "intro": data.get("intro", ""),
         })
     return tests
 
@@ -1951,6 +1951,7 @@ def test_body(test):
     return (
         '<div class="quiz-page">\n'
         '<div class="quiz-intro">\n<h2>How the test works</h2>\n'
+        + (f'<p>{esc(test["intro"])}</p>\n' if test.get("intro") else "") +
         f'<p>There are {total} questions, taken from the lessons in this unit. Most have four possible answers and '
         'some are True or False. Only one answer is correct for each question.</p>\n'
         '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, '
