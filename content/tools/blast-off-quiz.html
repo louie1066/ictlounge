@@ -11,48 +11,63 @@
 <ul class="bb-mine-list" data-mine-list></ul>
 </section>
 
+<div class="bb-top">
 <div class="np-field"><label for="bb-title">Quiz name</label>
 <input type="text" id="bb-title" class="pdf-text" data-title maxlength="80" placeholder="For example, Storage devices" autocomplete="off"></div>
+<div class="bb-group" role="group" aria-label="Quiz file">
+<button type="button" class="pdf-small" data-clear>New</button>
+<button type="button" class="pdf-small" data-open>Open</button>
+<button type="button" class="pdf-small" data-save>Save</button>
+</div>
+</div>
+<div class="bb-panel" data-mine-save hidden>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-mine-put>Save to My quizzes</button>
+<button type="button" class="quiz-button pdf-secondary" data-mine-copy>Save as a copy</button>
+</div>
+<p class="bb-saved" data-mine-state role="status" aria-live="polite"></p>
+</div>
 
-<div class="bb-panel">
-<h3>Add questions quickly</h3>
+<section class="bb-panel" aria-labelledby="bb-step1">
+<h3 id="bb-step1">1. Add questions</h3>
+<div class="bb-tabs" role="tablist" aria-label="Where the questions come from">
+<button type="button" role="tab" id="bb-tab-ready" aria-controls="bb-pane-ready" aria-selected="true" tabindex="0" data-tab="ready">Ready-made</button>
+<button type="button" role="tab" id="bb-tab-file" aria-controls="bb-pane-file" aria-selected="false" tabindex="-1" data-tab="file">Import a file</button>
+<button type="button" role="tab" id="bb-tab-notes" aria-controls="bb-pane-notes" aria-selected="false" tabindex="-1" data-tab="notes" hidden>From notes</button>
+</div>
+<div id="bb-pane-ready" class="bb-pane" role="tabpanel" aria-labelledby="bb-tab-ready" data-pane="ready">
 <div class="nt-buttons">
 <button type="button" class="quiz-button" data-general>General knowledge quiz</button>
 </div>
-<p class="bb-size">Adds 10 mixed questions in one press. Or choose your own units below.</p>
-<div class="bb-row">
+<p class="bb-size">10 mixed questions in one press. Or pick your own units below.</p>
+<div class="bb-filters">
 <div class="np-field"><label for="bb-level">Level</label>
 <select id="bb-level" class="pdf-text" data-ready-level><option value="">Any level</option><option value="ks3">KS3</option><option value="gcse">GCSE / IGCSE</option><option value="alevel" disabled>A Level (coming later)</option></select></div>
 <div class="np-field"><label for="bb-subject">Subject</label>
 <select id="bb-subject" class="pdf-text" data-ready-subject><option value="">Any subject</option><option value="computing">Computing and ICT</option><option value="biology">Biology</option><option value="general">General knowledge</option></select></div>
-</div>
-<div class="bb-row">
-<div class="np-field"><label for="bb-ready">Ready-made questions from</label>
-<select id="bb-ready" class="pdf-text" data-ready-part><option value="">Any part of the site</option>{{quiz_sets}}</select></div>
-<div class="np-field"><label for="bb-ready-find">Find a unit or topic</label>
+<div class="np-field"><label for="bb-ready">Part of the site</label>
+<select id="bb-ready" class="pdf-text" data-ready-part><option value="">Any part</option>{{quiz_sets}}</select></div>
+<div class="np-field"><label for="bb-ready-find">Find a topic</label>
 <input type="search" id="bb-ready-find" class="pdf-text" data-ready-find placeholder="For example, storage" autocomplete="off" maxlength="60"></div>
 </div>
 <p class="bb-size" data-ready-note role="status" aria-live="polite">Choose a level, subject or part of the site, or type a word. Then tick one or more units.</p>
 <label class="bb-check" data-ready-core-row hidden><input type="checkbox" data-ready-core> Core only: leave out Biology Supplement (Extended) questions</label>
 <div class="bb-units" data-ready-units role="group" aria-label="Units" hidden></div>
 <div class="bb-chosen" data-ready-chosen role="group" aria-label="Units you ticked" hidden></div>
-<div class="bb-row">
+<div class="bb-row bb-addrow">
 <div class="np-field bb-time"><label for="bb-ready-n">How many?</label>
 <select id="bb-ready-n" class="pdf-text" data-ready-count><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
 <button type="button" class="quiz-button" data-ready>Add these questions</button>
 </div>
+</div>
+<div id="bb-pane-file" class="bb-pane" role="tabpanel" aria-labelledby="bb-tab-file" data-pane="file" hidden>
+<p>Add your own questions from a spreadsheet saved as CSV.</p>
 <div class="nt-buttons">
 <button type="button" class="quiz-button" data-csv>Import a CSV file</button>
 <button type="button" class="quiz-button pdf-secondary" data-template>Download the CSV template</button>
-<button type="button" class="quiz-button pdf-secondary" data-open>Open a saved quiz</button>
 </div>
-<input type="file" data-csv-file accept=".csv,.tsv,.txt,.xls,.xlsx,text/csv,text/plain" hidden aria-label="Import questions from a CSV file">
-<input type="file" data-open-file accept=".json,application/json" hidden aria-label="Open a saved quiz file">
-<input type="file" data-pic-file accept="image/*" hidden aria-label="Choose a picture for this question">
 </div>
-
-<section class="bb-panel" data-notes aria-labelledby="bb-notes" hidden>
-<h3 id="bb-notes">Make questions from notes</h3>
+<div id="bb-pane-notes" class="bb-pane" role="tabpanel" aria-labelledby="bb-tab-notes" data-pane="notes" data-notes hidden>
 <p>Choose a PDF or paste some text, and AI writes the questions. Use notes you wrote yourself, with no student names. Only the text in the box is sent to Cloudflare, which runs the AI.</p>
 <div class="bb-row">
 <button type="button" class="quiz-button pdf-secondary" data-notes-pdf>Choose a PDF</button>
@@ -72,11 +87,17 @@
 </div>
 <div class="bb-bar" data-notes-bar hidden></div>
 <p data-notes-note role="status" aria-live="polite"></p>
+</div>
+<input type="file" data-csv-file accept=".csv,.tsv,.txt,.xls,.xlsx,text/csv,text/plain" hidden aria-label="Import questions from a CSV file">
+<input type="file" data-open-file accept=".json,application/json" hidden aria-label="Open a saved quiz file">
+<input type="file" data-pic-file accept="image/*" hidden aria-label="Choose a picture for this question">
 </section>
-
 <p class="bb-message" data-message role="status" aria-live="polite"></p>
 <div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-undo hidden>Put the question back</button><button type="button" class="quiz-button pdf-secondary" data-undo-all hidden>Bring back my last quiz</button></div>
 
+<section class="bb-panel" aria-labelledby="bb-step2">
+<h3 id="bb-step2">2. Check your questions</h3>
+<p class="bb-size">Press a question to change it, or write your own.</p>
 <button type="button" class="quiz-button pdf-secondary bb-start" data-select hidden>Select questions to delete</button>
 <div class="bb-listbox">
 <ol class="bb-list" data-list></ol>
@@ -84,20 +105,13 @@
 </div>
 <p class="bb-count" data-count></p>
 <div class="nt-buttons">
-<button type="button" class="quiz-button" data-add>Add a question</button>
-<button type="button" class="quiz-button pdf-secondary" data-save>Save the quiz to my computer</button>
-<button type="button" class="quiz-button pdf-secondary" data-clear>Start a new quiz</button>
+<button type="button" class="quiz-button" data-add>+ Add a question</button>
 </div>
-<div class="bb-panel" data-mine-save hidden>
-<div class="nt-buttons">
-<button type="button" class="quiz-button" data-mine-put>Save to My quizzes</button>
-<button type="button" class="quiz-button pdf-secondary" data-mine-copy>Save as a copy</button>
-</div>
-<p class="bb-saved" data-mine-state role="status" aria-live="polite"></p>
-</div>
-
-<div class="bb-panel">
-<h3>Game settings</h3>
+</section>
+<section class="bb-panel" aria-labelledby="bb-step3">
+<h3 id="bb-step3">3. Play</h3>
+<details class="bb-settings">
+<summary>Game settings: time, mixing and names</summary>
 <div class="np-field bb-time"><label for="bb-secs">Time for every question</label>
 <select id="bb-secs" class="pdf-text" data-secs><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select></div>
 <div>
@@ -105,13 +119,14 @@
 <label class="bb-check"><input type="checkbox" data-mix-a checked> Mix up the answers, so the right ones are spread evenly from A to D</label>
 <label class="bb-check"><input type="checkbox" data-made-up> Give players made-up names, such as Turbo Otter</label>
 </div>
+</details>
 <button type="button" class="bb-launch" data-launch>Launch the game</button>
-</div>
+</section>
 
 <button type="button" class="bb-signin-link" data-signin-open aria-expanded="false">Teacher sign in</button>
 <form class="bb-panel" data-signin hidden>
 <h3>Teacher sign in</h3>
-<p>This is only for the teacher who runs ComputeLounge. Everyone else can keep a quiz with <strong>Save the quiz to my computer</strong>.</p>
+<p>This is only for the teacher who runs ComputeLounge. Everyone else can keep a quiz with the <strong>Save</strong> button.</p>
 <div class="np-field"><label for="bb-pass">Password</label>
 <input type="password" id="bb-pass" class="pdf-text" data-pass autocomplete="current-password" maxlength="200" required></div>
 <label class="bb-check"><input type="checkbox" data-stay> Keep me signed in for 30 days (only on your own computer)</label>
@@ -123,7 +138,7 @@
 
 <h2>How to play</h2>
 <ol>
-<li>Make your questions, or add some with the buttons above. Each question needs 2 to 4 answers, with one marked as right.</li>
+<li>Make your questions, or add ready-made ones under <strong>1. Add questions</strong>. Each question needs 2 to 4 answers, with one marked as right.</li>
 <li>Press <strong>Launch the game</strong> and show your screen to the class. It shows a 6-number code and a QR code.</li>
 <li>Players go to <strong>computelounge.com/play</strong> on a phone, tablet or computer, type the code and choose a nickname and a ship. Up to 50 can play.</li>
 <li>Press <strong>Start the countdown</strong>. Everyone gets 4 seconds to read each question before the answers appear.</li>
@@ -153,11 +168,11 @@
 
 <h2>Good to know</h2>
 <ul>
-<li>Your quiz stays in your browser until you launch it. Press <strong>Save the quiz to my computer</strong> to keep a copy, including its pictures.</li>
+<li>Your quiz stays in your browser until you launch it. Press <strong>Save</strong> to keep a copy on your computer, including its pictures.</li>
 <li>While a game is running, the questions, nicknames and answers are held on our game server so every screen stays in step. They are deleted when you close the game, or after 2 hours at the latest. Download the results first if you want them.</li>
 <li>Players do not need an account or an email address. Ask them to use a first name or nickname, or turn on made-up names.</li>
 <li>The answers are mixed every time you launch, so the letters change from game to game. True or false questions, and answers such as "All of the above", keep their order. Untick <strong>Mix up the answers</strong> to keep your own order.</li>
-<li>For mixed revision, tick several units under <strong>Add questions quickly</strong>. The questions are picked at random and shared evenly between the units.</li>
+<li>For mixed revision, tick several units under <strong>1. Add questions</strong>. The questions are picked at random and shared evenly between the units.</li>
 <li>The Biology questions are original questions for Cambridge IGCSE Biology 0610, exams 2026 to 2028. Tick <strong>Core only</strong> for students who are not taking the Extended course.</li>
 <li><strong>General knowledge quiz</strong> picks questions from eight topics: science, geography, history, sport, music and film, food, nature, and computers and gaming. They are written for ages 11 and over.</li>
 <li>To delete several questions at once, press <strong>Select questions to delete</strong>, tick the ones you do not want and press <strong>Delete selected</strong>. A button then lets you put them back.</li>

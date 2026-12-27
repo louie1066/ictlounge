@@ -49,7 +49,7 @@ CATEGORIES = {
     "igcse-cs": ("IGCSE Computer Science", "Cambridge IGCSE Computer Science 0478: the syllabus topics, one at a time"),
 }
 # Courses hidden from visitors while Mark checks them. Their pages still build, so the direct address works (with noindex),
-# but no menu, home page link, search, site map or Blast Off Quiz points to them. Empty the set to show them again.
+# but no menu, home page link, search, site map or Live Quiz Maker points to them. Empty the set to show them again.
 HIDDEN_COURSES = {"igcse-cs",
                   # Non-basic coding courses (25 Dec 2026)
                   "logo-course-2", "html-course-2", "sql-course-2", "sql-course-3", "php-course-2", "python-course-2",
@@ -6425,7 +6425,7 @@ def timeline_index_json_ld(tl):
 TOOLS_DIR = ROOT / "content" / "tools"
 TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", "summary", "description", "body"}]
 TOOLS_INTRO = ("Free tools for working with PDF files, for converting numbers, such as binary, hexadecimal and text codes, for writing web pages and Python programs, and for making practice data. "
-               "Each one runs in your own browser, so your files and numbers are never uploaded. The one exception is Blast Off Quiz, which holds a live game on our server until it ends.")
+               "Each one runs in your own browser, so your files and numbers are never uploaded. The one exception is Live Quiz Maker, which holds a live game on our server until it ends.")
 
 # One small line icon for each tool (24 x 24, drawn with strokes like the Edit PDF toolbar). A tool without an entry here is shown without an icon.
 TOOL_ICONS = {
@@ -6676,14 +6676,14 @@ SHARE_ICON = ('<svg class="tool-share-ico" viewBox="0 0 24 24" aria-hidden="true
               '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
 
 
-# Course questions that only make sense beside their lesson. Blast Off Quiz leaves them out.
+# Course questions that only make sense beside their lesson. Live Quiz Maker leaves them out.
 QUIZ_SET_SKIP = re.compile(r"\b(this (course|site|case)|than by 100 here|(the|this) shop|shop database|yellow Fix this box|Where does the language name go|"
                            r"Why is total = 0 inside|The question and the buttons are empty|"
                            r"(games|customers|orders|order_items|flat_orders|staff|visits) table|(FROM|points at the) games)\b", re.I)
 
 
 def quiz_set_row(ask, right, wrong, explain, secs=0):
-    """One ready-made question for Blast Off Quiz, or None if it does not fit on the game screen.
+    """One ready-made question for Live Quiz Maker, or None if it does not fit on the game screen.
     q = question, c = right answer, w = wrong answers (none for True or False), e = why, s = seconds, for questions that need working out."""
     row = {"q": ask, "c": right, "e": explain or ""}
     if {right, *wrong} != {"True", "False"}:
@@ -6776,7 +6776,7 @@ def quiz_set_bank(key):
 
 
 def write_blast_off(template_dir):
-    """Blast Off Quiz: the players' page (/play/, from content/play/index.html) and the ready-made questions, one JSON file for
+    """Live Quiz Maker: the players' page (/play/, from content/play/index.html) and the ready-made questions, one JSON file for
     each part of the site (tools/quiz-sets/<part>.json): [{"n": unit, lesson or section, "qs": [quiz_set_row, ...]}, ...].
     A part is listed on the page as soon as it has questions, so KS3 ICT appears with its first unit test."""
     write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))

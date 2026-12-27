@@ -216,7 +216,7 @@
     importCsv(await readText(f));
   });
   function download(text, name, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-  $("[data-template]").addEventListener("click", () => download("\ufeffQuestion,Answer 1,Answer 2,Answer 3,Answer 4,Correct,Time,Explanation\r\nWhich device moves data between two networks?,Router,Monitor,Scanner,Printer,1,20,A router joins networks together and sends data the right way.\r\nHow many bits are in one byte?,4,8,,,B,15,One byte is 8 bits.\r\nRAM keeps its data when the power is off.,True,False,,,False,15,\"RAM is volatile, so it loses its data without power.\"\r\n", "Blast Off Quiz template.csv", "text/csv"));
+  $("[data-template]").addEventListener("click", () => download("\ufeffQuestion,Answer 1,Answer 2,Answer 3,Answer 4,Correct,Time,Explanation\r\nWhich device moves data between two networks?,Router,Monitor,Scanner,Printer,1,20,A router joins networks together and sends data the right way.\r\nHow many bits are in one byte?,4,8,,,B,15,One byte is 8 bits.\r\nRAM keeps its data when the power is off.,True,False,,,False,15,\"RAM is volatile, so it loses its data without power.\"\r\n", "Quiz template.csv", "text/csv"));
 
   /* ---------- 5. Quiz files and ready-made quizzes ---------- */
   $("[data-save]").addEventListener("click", () => {
@@ -228,7 +228,7 @@
     try {
       const d = JSON.parse(await f.text()); if (d.app !== "computelounge-blast-off-quiz" || !Array.isArray(d.questions)) throw new Error("file");
       load(d); say("Opened " + (quiz.title || "your quiz") + ".");
-    } catch (err) { say("That is not a Blast Off Quiz file. Quiz files end in .quiz.json.", true); }
+    } catch (err) { say("That is not a Live Quiz Maker file. Quiz files end in .quiz.json.", true); }
   });
   function load(d) {   // copies only the parts it knows, with the right types, because a file could hold anything
     const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
@@ -322,6 +322,18 @@
   let undoAll = null;
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
+  // The tabs in "Add questions": one source of questions shows at a time. Left and right arrow keys move between the tabs.
+  const tabs = [...root.querySelectorAll("[data-tab]")];
+  function showTab(tab) {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("[data-pane=" + t.dataset.tab + "]").hidden = !on; });
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => showTab(t)));
+  $("[role=tablist]").addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!step) return;
+    const seen = tabs.filter((t) => !t.hidden), next = seen[(seen.indexOf(e.target) + step + seen.length) % seen.length];
+    e.preventDefault(); showTab(next); next.focus();
+  });
+
   /* ---------- 6. Launch ---------- */
   // Mixes the answers and spreads the right ones evenly over A to D. The places are dealt like cards: all four letters are used
   // once, in a random order, before any is used again. Some questions keep their order: True/False, Yes/No, and any with an
@@ -351,7 +363,7 @@
     e.target.disabled = false; say(error, !!error);
   });
 
-  try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; } else draw(); } catch (e) { draw(); }
+  try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; } else { open = -1; draw(); } } catch (e) { open = -1; draw(); }
   // For js/quiz-teacher.js. quiz.saved says which saved quiz this is ({ id, updated, mark }). It travels with the draft and with
   // "Bring back my last quiz", but a new quiz or a quiz file starts without it, so it can never overwrite the wrong one.
   BQ.builder = { room: room, addToCheck: addToCheck, quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };
