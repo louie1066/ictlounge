@@ -5,15 +5,18 @@ from computer_system_types_diagram import tower
 save = saver("sensors")
 BG = "#f0f7fc"
 
-# Every sensor picture has the same layout: what is measured, the sensor, the CPU, then the two results.
+# Every sensor picture has the same square layout: what is measured and the sensor on top, the CPU, then the two results.
+def results(yes, no, art_yes, art_no, cols=("#fee2e2", "#dcfce7")):
+    b = ""
+    for x, ls, a, col in ((180, yes, art_yes, cols[0]), (540, no, art_no, cols[1])):
+        b += R(x - 165, 410, 330, 296, col, 16, INK, 3) + mid(x, 456, ls[0], 36 if len(ls[0]) < 14 else 31, INK, True) + mid(x, 494, f"({ls[1]})", 31 if len(ls[1]) < 18 else 28) + G(x, 604, 1.1, a)
+    return b
 def two_way(name, source, src_label, yes, no, art_yes, art_no, cpu=True):
-    b = G(150, 130, 1, source) + "".join(mid(150, 252 + i*34, t, 29, INK, True) for i, t in enumerate(src_label)) + ar(268, 130, 322, 130, INK, 8, 22) + G(404, 130, 1.05, sensor()) + mid(404, 252, "Sensor", 29, INK, True)
-    if cpu: b += ar(486, 130, 546, 130, INK, 8, 22) + G(640, 130, 1.12, chip())
-    x0 = 640 if cpu else 404; fx, fy = (596, 226) if cpu else (380, 270)
-    b += ar(fx, fy, 330, 336, INK, 8, 22) + ar(664 if cpu else 440, 226 if cpu else 270, 632 if cpu else 560, 328, INK, 8, 22)
-    for x, ls, a, col in ((210, yes, art_yes, "#fee2e2" if cpu else "#dbeafe"), (590, no, art_no, "#dcfce7" if cpu else "#dbeafe")):
-        b += R(x - 182, 344, 364, 244, col, 16, INK, 3) + mid(x, 386, ls[0], 33, INK, True) + mid(x, 422, f"({ls[1]})", 29) + G(x, 510, 1, a)
-    save(name, 800, 600, b, BG)
+    b = G(130, 112, .9, source) + "".join(mid(130, 232 + i*34, t, 31 if len(t) < 14 else 28, INK, True) for i, t in enumerate(src_label))
+    b += ar(238, 112, 276, 112, INK, 8, 22) + G(360, 112, 1.15, sensor()) + mid(505, 123, "Sensor", 31, INK, True)
+    if cpu: b += ar(360, 172, 360, 214, INK, 8, 22) + G(360, 310, 1.15, chip()) + ar(282, 334, 196, 398, INK, 8, 22) + ar(438, 334, 524, 398, INK, 8, 22)
+    else: b += ar(322, 182, 196, 398, INK, 8, 22) + ar(398, 182, 524, 398, INK, 8, 22)
+    save(name + "-square", 720, 720, b + results(yes, no, art_yes, art_no, ("#fee2e2", "#dcfce7") if cpu else ("#dbeafe", "#dbeafe")), BG)
 
 def temperature_graph():
     data = [0, 1, 1, 2, 2, 3, 3, 2, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 8, 10, 10, 11, 11, 12, 13, 13, 14, 14, 14]; X = lambda i: 110 + i*22.6; Y = lambda v: 480 - v*25
@@ -43,9 +46,9 @@ def motion():
     # two types of sensor: a beam that the burglar breaks, and one that only picks up body heat (it sends nothing out)
     beam = G(-24, 6, .86, burglar()) + G(86, -74, .7, sensor(False)) + P("M70 -66 L18 -52 M70 -62 L24 -30 M74 -56 L30 -8", s="#dc2626", sw=6)
     heat = G(-24, 6, .86, burglar()) + G(100, -88, .7, sensor(False)) + "".join(P(f"M{42 + i*15} {-22 - i*10} q10 -8 4 -18 t4 -18", s="#ea580c", sw=6) for i in range(3))
-    b = G(95, 122, .7, beam) + G(256, 122, .7, heat) + mid(84, 246, "Breaks", 26, INK, True) + mid(84, 276, "a beam", 26, INK, True) + mid(168, 262, "or", 26) + mid(254, 246, "Gives off", 26, INK, True) + mid(254, 276, "body heat", 26, INK, True) + block(440, 130, 180, 90, "#38bdf8", "Sensor data", 23) + G(650, 130, 1.12, chip()) + ar(596, 226, 330, 336, INK, 8, 22) + ar(664, 226, 632, 328, INK, 8, 22)
-    for x, ls, a, col in ((210, ("Intruder present", "sound the alarm"), siren(), "#fee2e2"), (590, ("Nobody present", "keep the alarm off"), siren(False), "#dcfce7")): b += R(x - 182, 344, 364, 244, col, 16, INK, 3) + mid(x, 386, ls[0], 33, INK, True) + mid(x, 422, f"({ls[1]})", 29) + G(x, 518, 1, a)
-    save("motion", 800, 600, b, BG)
+    b = G(128, 112, .95, beam) + G(575, 112, .95, heat) + mid(360, 120, "or", 34) + "".join(mid(x, 248 + i*34, t, 30, INK, True) for x, ls in ((115, ("Breaks", "a beam")), (605, ("Gives off", "body heat"))) for i, t in enumerate(ls))
+    b += ar(200, 260, 272, 296, INK, 8, 22) + ar(520, 260, 448, 296, INK, 8, 22) + G(360, 310, 1.15, chip()) + ar(282, 334, 196, 398, INK, 8, 22) + ar(438, 334, 524, 398, INK, 8, 22)
+    save("motion-square", 720, 720, b + results(("Intruder present", "sound the alarm"), ("Nobody present", "keep the alarm off"), siren(), siren(False)), BG)
 def burglar_steps():
     w = P("M-44 0 q11 -28 22 0 t22 0 t22 0", s=INK, sw=4)
     b = G(130, 280, 1.12, burglar()) + G(270, 110, 1, sensor(False)) + P("M250 118 L186 150 M250 124 L190 186 M256 134 L206 220", s="#dc2626", sw=8)
@@ -69,32 +72,14 @@ def campic(): return P("M-20 -22 H-8 M-20 -22 V-10 M20 -22 H8 M20 -22 V-10 M-20 
 def beep(on): return P("M-66 -14 H-44 L-16 -40 V40 L-44 14 H-66 Z", INK, "none", 0) + (P("M0 -20 Q14 0 0 20 M16 -34 Q40 0 16 34", s="#b45309", sw=8) + mid(84, 14, "BEEP", 38, "#b91c1c", True) if on else P("M4 -22 L48 22 M48 -22 L4 22", s="#6b7280", sw=10))
 def flow():
     air = "".join(P(f"M20 {80 + i*36} H{120 + (i % 2)*24} q26 0 26 -18 q0 -16 -18 -14", s="#38bdf8", sw=9) for i in range(3))
-    eng = G(664, 128, 1.25, R(-60, -26, 120, 74, "#64748b", 8, INK, 4) + R(-44, -62, 34, 38, "#94a3b8", 4, INK, 4) + R(10, -62, 34, 38, "#94a3b8", 4, INK, 4) + P("M-38 -52 H-16 M-38 -42 H-16 M16 -52 H38 M16 -42 H38", s=INK, sw=3) + C(0, 12, 22, "#374151", INK, 4) + C(0, 12, 8, "#d1d5db", "none", 0))
-    b = air + ar(210, 128, 290, 128, INK, 8, 22) + G(390, 128, 1.15, sensor()) + ar(486, 128, 566, 128, INK, 8, 22) + eng + mid(100, 238, "Air", 34, INK, True) + mid(390, 238, "Flow sensor", 34, INK, True) + mid(664, 238, "Engine", 34, INK, True)
-    pump = G(150, 420, 1.15, P("M-50 -36 H18 L46 -14 L80 18 L70 28 L36 4 L20 14 H-6 L-14 52 H-44 L-38 6 Z", "#0d9488", INK, 4) + drop(86, 56, .55, "#f59e0b"))
-    save("flow", 800, 600, b + ar(620, 262, 620, 334, INK, 8, 22) + pump + ar(262, 420, 330, 420, INK, 8, 22) + G(590, 420, 1.35, car("#dc2626")) + P("M336 392 H416 M352 420 H412 M336 448 H416", s="#94a3b8", sw=8) + mid(400, 544, "The computer works out how much", 32, INK, True) + mid(400, 582, "fuel to mix with the air", 32, INK, True), BG)
+    air = f'<g transform="translate(0 30)">{air}</g>'
+    eng = G(664, 158, 1.25, R(-60, -26, 120, 74, "#64748b", 8, INK, 4) + R(-44, -62, 34, 38, "#94a3b8", 4, INK, 4) + R(10, -62, 34, 38, "#94a3b8", 4, INK, 4) + P("M-38 -52 H-16 M-38 -42 H-16 M16 -52 H38 M16 -42 H38", s=INK, sw=3) + C(0, 12, 22, "#374151", INK, 4) + C(0, 12, 8, "#d1d5db", "none", 0))
+    b = air + ar(210, 158, 290, 158, INK, 8, 22) + G(390, 158, 1.15, sensor()) + ar(486, 158, 566, 158, INK, 8, 22) + eng + mid(100, 282, "Air", 34, INK, True) + mid(390, 282, "Flow sensor", 34, INK, True) + mid(664, 282, "Engine", 34, INK, True)
+    pump = G(150, 500, 1.15, P("M-50 -36 H18 L46 -14 L80 18 L70 28 L36 4 L20 14 H-6 L-14 52 H-44 L-38 6 Z", "#0d9488", INK, 4) + drop(86, 56, .55, "#f59e0b"))
+    save("flow-square", 800, 780, b + ar(620, 310, 620, 416, INK, 8, 22) + pump + ar(262, 500, 330, 500, INK, 8, 22) + G(590, 500, 1.35, car("#dc2626")) + P("M336 472 H416 M352 500 H412 M336 528 H416", s="#94a3b8", sw=8) + mid(400, 690, "The computer works out how much", 32, INK, True) + mid(400, 732, "fuel to mix with the air", 32, INK, True), BG)
 def pump(col): return R(-34, -52, 54, 98, col, 6, INK, 4) + R(-24, -42, 34, 26, "#ffffff", 3, INK, 3) + R(-42, 46, 70, 12, INK, 2) + P("M20 -20 H34 Q42 -20 42 -10 V24 Q42 36 52 34 Q60 32 58 20 V-22 L44 -38", s=INK, sw=6)
 def gauge(v=.12):
     a = pi*(1 - v); return P("M-84 40 A84 84 0 0 1 84 40 Z", "#1f2933", INK, 4) + "".join(P(f"M{70*cos(pi*i/6):.0f} {36 - 70*sin(pi*i/6):.0f} L{58*cos(pi*i/6):.0f} {36 - 58*sin(pi*i/6):.0f}", s="#ffffff", sw=5) for i in range(7)) + mid(-66, 68, "E", 26, "#b91c1c", True) + mid(66, 68, "F", 26, INK, True) + P(f"M0 34 L{56*cos(a):.0f} {34 - 56*sin(a):.0f}", s="#ef4444", sw=7) + C(0, 34, 9, "#ef4444", "none", 0)
-
-def light_flow():            # laid out like Mark's slide: sensor, CPU, then a lit and an unlit bulb, top to bottom
-    def waves(side): return "".join(P(f"M{220+side*r*.79:.0f} {100-r*.6:.0f} Q{220+side*(r+16):.0f} 100 {220+side*r*.79:.0f} {100+r*.6:.0f}", s="#b4860b", sw=8) for r in (74, 95, 116))
-    def lamp(x, on):
-        glass = "#fbf15a" if on else "#d1d5db"
-        neck = P(f"M{x-30} 648 C{x-32} 622 {x-58} 610 {x-58} 572 C{x-58} 538 {x-32} 514 {x} 514 C{x+32} 514 {x+58} 538 {x+58} 572 C{x+58} 610 {x+32} 622 {x+30} 648 Z", glass, "#a16207" if on else "#6b7280", 3)
-        shine = P(f"M{x-40} 568 C{x-40} 548 {x-26} 534 {x-10} 531", s="#ffffff", sw=10)
-        cap = "".join(R(x-28, 650+i*13, 56, 11, "#4b5563", 5) for i in range(3)) + R(x-16, 689, 32, 12, "#1f2933", 5)
-        return neck + shine + cap
-    b = R(163, 43, 114, 114, "#90e9e9", 24, "#000000", 7) + waves(-1) + waves(1)
-    b += C(220, 100, 34, "none", "#000000", 8) + C(220, 100, 18, "none", "#000000", 7) + C(220, 100, 11, "#f5c451", "none", 0)
-    b += ar(220, 164, 220, 207, "#000000", 8, 22)
-    for i in range(7): b += R(177+i*13, 214, 8, 26, "#e67e22", 4) + R(177+i*13, 334, 8, 26, "#e67e22", 4)
-    for i in range(6): b += R(147, 248+i*16, 26, 8, "#e67e22", 4) + R(267, 248+i*16, 26, 8, "#e67e22", 4)
-    b += R(163, 230, 114, 114, "#4a4a4a", 22) + R(187, 254, 66, 66, "#b7e4c7", 12, "#15803d", 8) + mid(220, 298, "CPU", 29, INK, True)
-    b += ar(164, 362, 108, 410, "#000000", 9, 24) + ar(276, 362, 318, 414, "#000000", 9, 24)
-    for x, t, on in ((95, "Too dark", True), (335, "Not too dark", False)):
-        b += mid(x, 448, t, 30, INK) + ar(x, 462, x, 504, "#000000", 8, 22) + lamp(x, on)
-    save("light-flow", 440, 712, b, BG)
 
 def window_sensor():         # the two halves of a magnetism sensor on a window: together when closed, apart when open
     def half(x, y, c, wave=False): return R(x - 28, y - 62, 56, 124, "#f8fafc", 10, INK, 5) + R(x - 12, y - 40, 24, 80, c, 5, INK, 3)
@@ -108,7 +93,9 @@ def window_sensor():         # the two halves of a magnetism sensor on a window:
 
 if __name__ == "__main__":
     save("input-device", 1200, 390, io_flow("in"))
-    for f in (temperature_graph, to_digital, devices, motion, burglar_steps, pressure, flow, window_sensor, light_flow): f()
+    for f in (temperature_graph, to_digital, devices, motion, burglar_steps, pressure, flow, window_sensor): f()
+    sky = C(0, 0, 74, "#1e3a8a", INK, 4) + P("M14 -44 A46 46 0 1 0 40 28 A38 38 0 0 1 14 -44 Z", "#fde68a", "none", 0)
+    two_way("light", sky, ["Outside light"], ("Too dark", "light on"), ("Not too dark", "light off"), G(0, 6, .95, bulb()), G(0, 6, .95, bulb(False)))
     two_way("temperature", G(0, 6, 1.25, thermometer("#1d4ed8", .3)), ["Room", "temperature"], ("Too cold", "heating on"), ("Too warm", "heating off"), G(0, 20, .95, heater()), G(0, 12, .95, heater(False)))
     two_way("moisture", G(0, 14, 1, plants()), ["Soil"], ("Soil too dry", "sprinkler on"), ("Soil moist enough", "sprinkler off"), G(0, 10, .95, sprinkler(True)), G(0, 10, .95, sprinkler(False)))
     two_way("ph", drop(-30, 14, 1.8, "#dc2626") + drop(38, 24, 1.3, "#dc2626") + drop(24, -46, 1, "#dc2626"), ["Blood"], ("Acidity too high", "sound the alarm"), ("Acidity fine", "keep the alarm off"), G(0, 8, 1, siren()), G(0, 8, 1, siren(False)))
