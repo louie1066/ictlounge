@@ -273,7 +273,7 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 }
 
 /* The builder's layout: the quiz name with its file buttons, then three numbered steps. */
-.bb-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.bb-top { scroll-margin-top: 90px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
 .bb-top .np-field { flex: 1 1 14rem; margin: 0; }
 .bb-group { display: flex; }
 .bb-group .pdf-small { min-height: 44px; min-width: 4.5rem; border-radius: 0; margin-left: -1px; }
