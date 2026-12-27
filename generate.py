@@ -685,7 +685,7 @@ HEADER_TIPS = {
     "Courses": "School lessons for KS3, IGCSE ICT and IGCSE Computer Science",
     "Coding Courses": "Step by step coding courses, from block coding to Python",
     "Computer Skills": "Excel, Word, PowerPoint and Access courses, step by step",
-    "News": "Weekly technology and gaming news",
+    "News": "Weekly technology, AI and gaming news",
     "Blog": "Articles on computing history, gaming history and best-selling games",
     "Tools": "Free online tools for PDFs, numbers, code, images, video and colour",
     "Game Vault": "Open source games you can play in your browser",
@@ -2400,6 +2400,8 @@ def explore_groups(here="", inside="", root="../"):
     groups = []
     for heading, links in FOOTER_EXPLORE:
         links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES - SOON_COURSES]
+        links = [(label, href) for label, href in links   # a news section is linked only once it has a weekly page
+                 if href.split("/")[0] not in NEWS_SECTIONS or href.split("/")[0] in LIVE_SECTIONS]
         rows = "".join(
             f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
             else soon_row(label) if href.split("/")[0] in SOON_COURSES
@@ -2784,7 +2786,7 @@ def home_content(lessons=(), news=()):
         '<p>Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.</p>'
         f'<a class="lx-btn lx-btn--solid" href="tools/index.html">See all {tool_count} tools</a></div><div class="tool-links">{tool_html}</div></div></section>'
         '<section class="lx-sec lx-sec--paper" aria-labelledby="home-latest"><div class="lx-in"><div class="lx-head"><h2 id="home-latest">New on Compute Lounge</h2>'
-        '<p>Weekly tech and gaming news, and longer stories about how computers and video games began.</p></div>'
+        '<p>Weekly tech, AI and gaming news, and longer stories about how computers and video games began.</p></div>'
         f'{home_latest(news)}</div></section>'
         '<section class="lx-sec" aria-labelledby="home-who"><div class="lx-in"><div class="lx-head"><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
         f'<div class="auds">{audience_html}</div></div></section>'
@@ -3043,6 +3045,7 @@ FOOTER_EXPLORE = [
     ]),
     ("News and Blog", [
         ("Tech News", "news/index.html"),
+        ("AI News", "ai-news/index.html"),
         ("Gaming News", "gaming/index.html"),
         ("Blog", "blog/index.html"),
     ]),
@@ -3340,7 +3343,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     # Information pages (About us, Contact us and so on) can be found by name, but have no filter button.
     for slug_, title, description in PAGES:
         records.append(record("Page", "pages", title, f"{slug_}.html", description))
-    # News sections: the index page and each weekly page. The area is the section key (news or gaming).
+    # News sections: the index page and each weekly page. The area is the section key (news, ai-news or gaming).
     for key, items in news:
         records.append(record("News", key, NEWS_SECTIONS[key]["label"], f"{key}/index.html", NEWS_SECTIONS[key]["search"]))
         for item in items:
@@ -3916,7 +3919,7 @@ NEWS_META = re.compile(r"\A\s*<!--news\s*(\{.*?\})\s*-->", re.S)
 NEWS_STORY = re.compile(r'<section class="news-story">(.*?)</section>', re.S)
 NEWS_FIGURE = re.compile(r'<figure class="lesson-figure">.*?</figure>', re.S)
 NEWS_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-# Tech News and Gaming News use the same file format and the same layout. Each has its own folder, address and wording.
+# Tech News, AI News and Gaming News use the same file format and the same layout. Each has its own folder, address and wording.
 NEWS_SECTIONS = {
     "news": {
         "dir": ROOT / "content" / "news", "label": "Tech News", "folder": "content/news",
@@ -3926,6 +3929,15 @@ NEWS_SECTIONS = {
         "image": "images/news/section-tech-sycamore.webp",
         "image_alt": "A Google Sycamore quantum processor chip in its silver metal holder, with the Google and Sycamore names engraved on it",
         "image_caption": 'Photo: Coldupnorth, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Sycamore_Quantum_Chip.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
+    },
+    "ai-news": {
+        "dir": ROOT / "content" / "ai-news", "label": "AI News", "folder": "content/ai-news",
+        "description": "A short weekly summary of the main artificial intelligence stories, written in plain English, with a link to the original report for every story.",
+        "intro": "A short weekly summary of the main artificial intelligence stories, written in plain English. Each week covers new AI models and tools, research, AI in education, safety and law, business and chips, and everyday uses. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every week.",
+        "search": "A short weekly summary of the main artificial intelligence stories, with a link to the original source for each one.",
+        "image": "images/ai-news/section-ai-news.webp",
+        "image_alt": "Server racks in a data centre behind mesh doors, with orange and blue network cables and rows of green lights",
+        "image_caption": 'Photo: <a href="https://unsplash.com/@tvick" target="_blank" rel="noopener noreferrer">Taylor Vick<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://unsplash.com/photos/cable-network-M5tzZtFCOfs" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
     "gaming": {
         "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
@@ -3938,7 +3950,7 @@ NEWS_SECTIONS = {
         "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
-LIVE_SECTIONS = {"news"}   # sections shown in menus, on the home page and in the site map. Gaming joins once its first page exists.
+LIVE_SECTIONS = {"news"}   # sections shown in menus, on the home page and in the site map. AI News and Gaming join once their first page exists.
 
 
 def long_date(day):
@@ -3947,7 +3959,7 @@ def long_date(day):
 
 
 def load_news(key="news"):
-    """The weekly pages of one news section (content/news or content/gaming), newest first.
+    """The weekly pages of one news section (content/news, content/ai-news or content/gaming), newest first.
     The build stops with a message if a file is wrong."""
     section = NEWS_SECTIONS[key]
     items = []
@@ -4011,7 +4023,7 @@ def news_side(items, current=None, stories=(), label="Tech News", index=False, o
        .unit-box), so it stays in view while the reader moves down the page. A sticky card must be the last one in the
        column, otherwise the cards after it slide up underneath it.
     index=True is the section landing page: the archive is the only card, so it is the sticky one, and its last line links to
-    the other news section (`others`: (href, name) pairs)."""
+    the other news sections (`others`: (href, name) pairs)."""
     def row(item):
         d = item["date"]
         label = esc(f"{d.day} {d.strftime('%B')}")   # the month heading above gives the year
@@ -4142,7 +4154,7 @@ def news_index_content(items, key="news", year=None):
             + (story_grid(cards, NEWS_INDEX_LATEST, "Show more weeks", "Show fewer weeks") if cards else "") + year_links + '</div></section>')
     others = [(f"../{k}/index.html", NEWS_SECTIONS[k]["label"]) for k in NEWS_SECTIONS if k in LIVE_SECTIONS and k != key]
     return landing_page(crumb, f'{landing_band(crumb, label, section["intro"], section["image"], section["image_alt"], section["image_caption"], whole=section.get("image_whole", False))}'
-                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others), "" if year else landing_pager(NEWS_PAGERS.get(key, ())))
+                        f'{tabs}', body, news_side(items, None, (), label, index=True, others=others), "" if year else landing_pager(news_pager(key)))
 
 
 def news_json_ld(item, key="news"):
@@ -4301,10 +4313,15 @@ def vga_crumb_mid(key):
 
 
 # Previous / Next on the section landing pages, in header menu order: (rel, label, title, href from that page).
-NEWS_PAGERS = {
-    "news": [("prev", "Previous", "Home", "../index.html"), ("next", "Next", "Gaming News", "../gaming/index.html")],
-    "gaming": [("prev", "Previous", "Tech News", "../news/index.html"), ("next", "Next", "Blog", "../blog/index.html")],
-}
+def news_pager(key):
+    """Previous / next on a news section page: Home, then each news section that is live (NEWS_SECTIONS order), then Blog."""
+    chain = ([("Home", "../index.html")]
+             + [(NEWS_SECTIONS[k]["label"], f"../{k}/index.html") for k in NEWS_SECTIONS if k in LIVE_SECTIONS]
+             + [("Blog", "../blog/index.html")])
+    at = chain.index((NEWS_SECTIONS[key]["label"], f"../{key}/index.html"))
+    return [("prev", "Previous", *chain[at - 1]), ("next", "Next", *chain[at + 1])]
+
+
 BLOG_PAGER = [("prev", "Previous", "Gaming News", "../gaming/index.html"), ("next", "Next", "Computing History", "computing-history/index.html")]
 HISTORY_PAGERS = {
     "computing-history": [("prev", "Previous", "Blog", "../index.html"), ("next", "Next", "Gaming History", "../gaming-history/index.html")],
@@ -4422,8 +4439,9 @@ BLOG_ICONS = {
     "gaming-history-timeline": "M2 20h20M6 20v-2M12 20v2M18 20v-2M7 5h10a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 1-4.6 1.4L14.5 10h-5l-.9 0.9A2.5 2.5 0 0 1 4 9.5V8a3 3 0 0 1 3-3zM8.5 6.5v3M7 8h3M15.5 7.5h.01M17 9h.01",
     "video-game-articles": "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
-    # The News menu cards: a chip for Tech News, the same game controller as Gaming History for Gaming News.
+    # The News menu cards: a chip for Tech News, a spark for AI News, the same game controller as Gaming History for Gaming News.
     "news": "M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z",
+    "ai-news": "M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 15v6M15 18h6",
     "gaming": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
 }
 
@@ -4508,16 +4526,17 @@ def blog_drawer_group(root, nav_active):
     return drawer_main("blog", "Blog", "".join(inner))
 
 
-# One line under each News menu name (the Tech News and Gaming News cards in the header panel).
+# One line under each News menu name (the Tech News, AI News and Gaming News cards in the header panel).
 NEWS_MENU_BLURBS = {
     "news": "Weekly technology stories in plain English",
+    "ai-news": "Weekly AI stories in plain English",
     "gaming": "Weekly gaming stories in plain English",
 }
 
 
 def news_nav_group(root, nav_active):
     """The News entry in the tablet and larger header: a button that opens a panel with a card for each news section
-    (Tech News, Gaming News), in the same style as the Blog panel."""
+    (Tech News, AI News, Gaming News), in the same style as the Blog panel."""
     current = " is-current" if nav_active in NEWS_SECTIONS else ""
     panel = [blog_card(f"{root}{key}/index.html", key, NEWS_SECTIONS[key]["label"], NEWS_MENU_BLURBS[key])
              for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
@@ -10132,6 +10151,7 @@ def fill_site_stats(out_dir):
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
         "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('cad-course', 0) + sections.get('cmd-course', 0) + sections.get('windows-course', 0) + sections.get('ai-course', 0) + sections.get('data-course', 0) + sections.get('data-course-2', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
+        "ai_news": f"{sections.get('ai-news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
         "alt": f"{round(100 * described / uses) if uses else 0}% ({described:,} of {uses:,})",
@@ -10163,7 +10183,7 @@ def main():
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
     lessons = sorted(lessons + load_summaries(lessons) + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
-    # News sections: Tech News is always built. Gaming News is built and linked only once it has a weekly page.
+    # News sections: Tech News is always built. AI News and Gaming News are built and linked only once they have a weekly page.
     news = []   # [(section key, weekly pages, newest first)]
     for key in NEWS_SECTIONS:
         items = load_news(key)
