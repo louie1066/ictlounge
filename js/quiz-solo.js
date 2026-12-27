@@ -25,6 +25,7 @@
 
     function ask() {
       const q = quiz.questions[n];
+      stage.style.paddingTop = stage.style.alignContent = "";   // centred again for the new question
       $("[data-score]").innerHTML = "Score: <b>" + score + "</b>";
       stage.innerHTML = '<p class="bq-n">Question ' + (n + 1) + " of " + total + '</p><h2 class="bq-q bq-q--small">' + esc(q.q) + "</h2>" +
         (q.img ? '<img class="bq-img" src="' + esc(q.img) + '" alt="' + esc(q.alt || "Picture for this question") + '">' : "") +
@@ -35,6 +36,9 @@
     function answer(pick) {
       const q = quiz.questions[n], right = pick === q.correct;
       if (right) score++; else missed.push(q);
+      // The screen is centred, so the feedback added below would push everything up. Hold the question where it is first.
+      const first = stage.firstElementChild;
+      stage.style.paddingTop = first.offsetTop + "px"; stage.style.alignContent = "start"; first.style.marginTop = "0";
       BQ.sound.play("reveal");
       stage.querySelectorAll("[data-pick]").forEach((b, i) => {
         b.disabled = true; b.classList.add(i === q.correct ? "is-right" : "is-wrong");
@@ -48,6 +52,7 @@
     }
     function end() {
       BQ.sound.music(null);
+      stage.style.paddingTop = stage.style.alignContent = "";
       const share = Math.round(score / total * 100);
       $("[data-score]").innerHTML = "";
       stage.innerHTML = '<h2 class="bq-mission">' + score + " out of " + total + "</h2><p>You got " + share + "% right.</p>" +

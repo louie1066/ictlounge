@@ -63,7 +63,8 @@
     if (open >= 0 || quiz.questions.every(empty)) picking = false;   // something else opened a card, so selecting is over
     if (undo && undo.quiz !== quiz) undo = null;   // deleted questions only go back into the quiz they came from
     $("[data-undo]").hidden = !undo;
-    list.innerHTML = quiz.questions.map(card).join(""); $("[data-title]").value = quiz.title;
+    const none = open < 0 && quiz.questions.length === 1 && empty(quiz.questions[0]);   // nothing written yet: show no card
+    list.innerHTML = none ? "" : quiz.questions.map(card).join(""); $("[data-title]").value = quiz.title;
     count(); keep();
     if (focus) { const el = list.querySelector(".is-open " + focus) || list.querySelector(".is-open textarea"); if (el) el.focus(); }
   }
@@ -71,6 +72,7 @@
     const n = quiz.questions.filter((q) => !empty(q)).length, ok = quiz.questions.filter((q) => !problem(q)).length, look = quiz.questions.filter((q) => q.check).length;
     $("[data-count]").textContent = BQ.plural(n, "question") + (ok < n ? ", " + (n - ok) + " not finished" : "") + (look ? ", " + look + " to check" : "") + ". The most is " + MAX + ".";
     $("[data-add]").disabled = quiz.questions.length >= MAX;
+    $("[data-play-bar]").hidden = !n || picking; $("[data-play-count]").textContent = BQ.plural(n, "question");
     $("[data-wipe]").hidden = $("[data-save-low]").hidden = quiz.questions.every(empty);
     $("[data-shuffle]").hidden = $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
     if (!picking) return;
@@ -105,7 +107,7 @@
       qs[i].check = ""; const n = toCheck(i); open = n; draw(".bb-open");
       say(n < 0 ? "All the questions are checked." : "Accepted. Now check question " + (n + 1) + "."); return n < 0 ? $("[data-add]").focus() : undefined;
     }
-    if (does === "delete") { const q = remove([i]); const n = q.check ? toCheck(i) : -1; open = n < 0 ? Math.max(0, i - 1) : n; draw(n < 0 ? "textarea" : ".bb-open"); say("Question deleted."); }
+    if (does === "delete") { const q = remove([i]); const n = q.check ? toCheck(i) : -1; open = quiz.questions.every(empty) ? -1 : n < 0 ? Math.max(0, i - 1) : n; draw(n < 0 ? "textarea" : ".bb-open"); say("Question deleted."); }
   });
   const toCheck = (i) => { const next = quiz.questions.findIndex((q, k) => k >= i && q.check); return next < 0 ? quiz.questions.findIndex((q) => q.check) : next; };   // the next question to check, or -1
   let picFor = 0;
@@ -138,7 +140,7 @@
     remove(places); picking = false; picked.clear(); open = -1; draw();
     say(BQ.plural(places.length, "question") + " deleted."); $("[data-undo]").focus();   // moves the page up to the message, with the undo button ready
   });
-  $("[data-add]").addEventListener("click", () => { quiz.questions.push(blank()); open = quiz.questions.length - 1; draw("textarea"); });
+  $("[data-add]").addEventListener("click", () => { if (!(quiz.questions.length === 1 && empty(quiz.questions[0]))) quiz.questions.push(blank()); open = quiz.questions.length - 1; draw("textarea"); });
   $("[data-title]").addEventListener("input", (e) => { quiz.title = e.target.value; keep(); });
   $("[data-secs]").addEventListener("change", (e) => { quiz.questions.forEach((q) => { q.secs = Number(e.target.value); }); draw(); say("Every question now has " + e.target.value + " seconds."); });
 
@@ -202,7 +204,6 @@
   function add(good, bad) {
     quiz.questions = quiz.questions.filter((q) => !empty(q));
     const room = MAX - quiz.questions.length, used = good.slice(0, room); open = -1; quiz.questions = quiz.questions.concat(used);
-    if (!quiz.questions.length) open = 0;
     draw();
     say(BQ.plural(used.length, "question") + " added." + (good.length > room ? " A quiz can have " + MAX + " at most, so " + (good.length - room) + " did not fit." : "") + (bad.length ? " " + BQ.plural(bad.length, "row") + " left out. " + bad.slice(0, 4).join(" ") + (bad.length > 4 ? " And more." : "") : ""), bad.length || !used.length);
   }
@@ -345,12 +346,14 @@
   }
   function clearQuiz() {   // empties the quiz and the filters. An empty quiz never replaces the one kept for undo.
     if (!BQ.builder.isEmpty()) undoAll = quiz;
-    quiz = { title: "", questions: [] }; open = 0; draw(); resetFilters(); say("Quiz cleared."); $("[data-undo-all]").hidden = !undoAll;
+    quiz = { title: "", questions: [] }; open = -1; draw(); resetFilters(); say("Quiz cleared."); $("[data-undo-all]").hidden = !undoAll;
   }
-  $("[data-clear]").addEventListener("click", clearQuiz);
   $("[data-wipe-top]").addEventListener("click", clearQuiz);
   $("[data-wipe]").addEventListener("click", () => {   // the lower button also goes back to the top of the builder
     clearQuiz(); $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+  });
+  $("[data-to-play]").addEventListener("click", () => {   // the bar's Play button goes down to "3. Play"
+    $("[data-launch]").focus({ preventScroll: true }); $(".bb-play").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
