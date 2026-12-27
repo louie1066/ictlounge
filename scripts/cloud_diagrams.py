@@ -31,7 +31,7 @@ def exabyte():   # one video call that starts in the Stone Age and is still goin
     b += bubble(222, 104, 152, "M244 156 L222 196 L284 156 Z", "Hello!") + bubble(552, 104, 214, "M590 156 L578 196 L630 156 Z", "Still here!")
     b += P("M60 456 H716", s=BAD, sw=12) + P("M708 434 L748 456 L708 478 Z", BAD, BAD, 4) + C(60, 456, 13, "#ffffff", BAD, 7)
     b += mid(206, 514, "100,000 years ago", 36, INK, True) + mid(700, 514, "Today", 36, INK, True) + mid(400, 574, "1 exabyte holds a video call this long", 38, INK)
-    save("one-exabyte-video-call", 800, 600, b)
+    save("one-exabyte-video-call-2", 800, 600, b)
 def sync():
     b = R(30, 380, 740, 200, "#e0f2fe", 20, "#0369a1", 5) + G(290, 470, 1, cloud(190)) + G(510, 470, 1, cloud(190)) + G(290, 478, .6, page()) + G(510, 478, .6, page()) + name(400, 566, "Cloud storage", size=38)
     for x, t, a in ((140, "Office", client()), (400, "Moving", phone()), (660, "Home", laptop())): b += R(x - 112, 20, 224, 220, "#ffffff", 16, INK, 4) + G(x, 104, 1, a) + name(x, 226, t, size=38) + ar(x - 18, 252, x - 18, 366, OK, 9, 22) + ar(x + 18, 368, x + 18, 254, OK, 9, 22)
