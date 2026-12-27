@@ -287,6 +287,14 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 .bb-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .bb-filters .np-field { margin: 0; }
 .bb-filters .pdf-text { width: 100%; min-width: 0; }
+/* Course: a box that opens into tick boxes, so several can be chosen. It takes the full width while open. */
+.bb-course-field:has(.bb-courses[open]) { grid-column: 1 / -1; }
+.bb-course-label { display: block; margin-bottom: 6px; font-weight: 600; }
+.bb-courses summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+.bb-courses summary::-webkit-details-marker { display: none; }
+.bb-courses summary::after { content: "\25BE" / ""; }
+.bb-courses[open] summary::after { content: "\25B4" / ""; }
+.bb-courses .bb-units { margin-top: 6px; }
 .bb-row.bb-addrow { flex-wrap: nowrap; }
 .bb-addrow .bb-time { flex: 0 1 7rem; margin: 0; }
 .bb-settings summary { display: list-item; min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }

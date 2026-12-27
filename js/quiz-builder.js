@@ -250,26 +250,30 @@
   let parts = null, shown = [];
   const getJson = async (name) => { const r = await fetch("quiz-sets/" + name + ".json"); if (!r.ok) throw new Error("load"); return r.json(); };
   const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); return { part: p, name: p.u[id.slice(cut + 1)][0], at: Number(id.slice(cut + 1)) }; };
-  const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), partBox = $("[data-ready-part]"), coreBox = $("[data-ready-core]");
-  const allGroups = [...partBox.querySelectorAll("optgroup")].map((g) => g.cloneNode(true));
+  const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), courseBox = $("[data-ready-courses]"), courseList = $("[data-ready-course-list]"), courses = new Set(), coreBox = $("[data-ready-core]");
+  const allGroups = [...$("[data-ready-part]").content.querySelectorAll("optgroup")];
   const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value || (subjectBox.value === "science" && subject === "biology"));   // Science takes in Biology too
-  function listParts() {   // the part list offers only what matches the level and subject (rebuilt, because iPhones cannot hide an option)
-    const was = partBox.value;
-    partBox.querySelectorAll("optgroup").forEach((g) => g.remove());
-    allGroups.forEach((group) => {
-      const g = group.cloneNode(true);
-      g.querySelectorAll("option").forEach((o) => { if (!fits(o.dataset.level, o.dataset.subject)) o.remove(); });
-      if (g.children.length) partBox.appendChild(g);
-    });
-    const choice = partBox.options.length > 2;   // "Any course" and at least two courses, or there is nothing to choose
-    partBox.closest(".np-field").hidden = !choice;
-    partBox.value = choice && [...partBox.options].some((o) => o.value === was) ? was : "";
+  function listParts() {   // a tick box for each course that matches the level and subject
+    const offered = [];
+    courseList.innerHTML = allGroups.map((g) => {
+      const rows = [...g.querySelectorAll("option")].filter((o) => fits(o.dataset.level, o.dataset.subject));
+      rows.forEach((o) => offered.push(o.value));
+      return rows.length ? "<strong>" + esc(g.label) + "</strong>" + rows.map((o) => '<label class="bb-check"><input type="checkbox" value="' + esc(o.value) + '"' + (courses.has(o.value) ? " checked" : "") + "><span>" + esc(o.textContent) + "</span></label>").join("") : "";
+    }).join("");
+    const choice = offered.length > 1;   // with only one course there is nothing to choose
+    courseBox.closest(".np-field").hidden = !choice;
+    courses.forEach((k) => { if (!choice || !offered.includes(k)) courses.delete(k); });
+    nameCourses();
+  }
+  function nameCourses() {   // the closed box says what is chosen
+    const chosen = [...courseList.querySelectorAll("input:checked")];
+    $("[data-ready-course-name]").textContent = !chosen.length ? "Any course" : chosen.length > 1 ? chosen.length + " courses" : chosen[0].nextElementSibling.textContent;
   }
   async function filterUnits() {   // shows only the units that match the chosen part and every typed word
     const words = $("[data-ready-find]").value.toLowerCase().split(/\s+/).filter(Boolean), note = $("[data-ready-note]");
     if (!parts) { try { parts = await getJson("units"); } catch (e) { note.textContent = "The list of units could not be loaded. Check your internet connection."; return; } return filterUnits(); }
-    const part = partBox.value, ask = part || levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
-    unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s) && (!part || p.k === part)).map((p) => {
+    const ask = courses.size || levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
+    unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s) && (!courses.size || courses.has(p.k))).map((p) => {
       const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: core && u.length > 2 ? u[2] : u[1] })).filter((u) => words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
       shown = shown.concat(rows.map((u) => u.id));
       return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => '<label class="bb-check"><input type="checkbox" value="' + esc(u.id) + '"' + (ticked.has(u.id) ? " checked" : "") + "><span>" + esc(u.name) + " <small>(" + u.n + ")</small></span></label>").join("") : "";
@@ -287,7 +291,8 @@
     $("[data-ready-core-row]").hidden = !shown.concat([...ticked]).some((id) => unitOf(id).part.u.some((x) => x[2] < x[1]));
   }
   [levelBox, subjectBox].forEach((box) => box.addEventListener("change", () => { listParts(); filterUnits(); }));
-  partBox.addEventListener("change", filterUnits);
+  courseList.addEventListener("change", (e) => { if (e.target.checked) courses.add(e.target.value); else courses.delete(e.target.value); nameCourses(); filterUnits(); });
+  document.addEventListener("click", (e) => { if (!courseBox.contains(e.target)) courseBox.open = false; });   // a press anywhere else closes the list
   coreBox.addEventListener("change", filterUnits);
   $("[data-ready-find]").addEventListener("input", filterUnits);
   unitBox.addEventListener("change", (e) => { if (e.target.checked) ticked.add(e.target.value); else ticked.delete(e.target.value); drawChosen(); });
@@ -333,8 +338,8 @@
   let undoAll = null;
   $("[data-save-low]").addEventListener("click", () => $("[data-save]").click());   // the same Save as at the top
   function resetFilters() {   // puts every ready-made menu and tick box back to how the page first loads
-    levelBox.value = subjectBox.value = partBox.value = $("[data-difficulty]").value = $("[data-ready-find]").value = "";
-    $("[data-ready-count]").value = "10"; coreBox.checked = false; ticked.clear(); $("[data-ready-pick]").hidden = false; listParts(); filterUnits();
+    levelBox.value = subjectBox.value = $("[data-difficulty]").value = $("[data-ready-find]").value = "";
+    $("[data-ready-count]").value = "10"; coreBox.checked = false; ticked.clear(); courses.clear(); courseBox.open = false; $("[data-ready-pick]").hidden = false; listParts(); filterUnits();
   }
   function clearQuiz() {   // empties the quiz and the filters. An empty quiz never replaces the one kept for undo.
     if (!BQ.builder.isEmpty()) undoAll = quiz;
