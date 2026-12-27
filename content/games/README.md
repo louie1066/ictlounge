@@ -16,5 +16,11 @@ in `generate.py` (`GAME_VAULT_NAME`, `GAME_VAULT_DIR`, `GAME_VAULT_INTRO`), so r
 - The player block's `data-gv` names the engine (default `ColossalCave`), `data-save` sets the saved-game key and
   `data-join="off"` is for games that do not wrap their own text. A `data-status` line (two spans) shows place, score and moves.
 
+- `play-against-deep-blue` is a chess game against a computer at about Deep Blue's strength. Its files are
+  `js/deep-blue-engine.js` (engine wrapper), `js/deep-blue-board.js` (board), `js/deep-blue-game.js` (controller),
+  `css/deep-blue.css` (styles), `js/vendor/stockfish/` (the Stockfish engine, unmodified, GPL v3) and `js/vendor/chess-js/`
+  (chess rules). A game lists its stylesheets under the `"styles"` key in `games.json`; `generate.py` loads them before the scripts.
+  Test with `python3 scripts/test_deep_blue_engine.py` and `python3 scripts/test_deep_blue_game.py`.
+
 To add a game: add an entry to `games.json`, write `<id>.html`, and add its engine script to `js/`.
 The games pages are built by `generate.py` into `games/`.
