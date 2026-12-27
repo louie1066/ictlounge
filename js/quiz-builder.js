@@ -349,15 +349,21 @@
       return Object.assign({}, q, { options: options, correct: place });
     });
   }
-  $("[data-launch]").addEventListener("click", async (e) => {
+  // The questions ready to play (mixed as ticked), or null after showing what still needs doing. Used by both ways of playing.
+  function readyToPlay() {
     const used = quiz.questions.filter((q) => !empty(q)), bad = quiz.questions.findIndex((q) => !empty(q) && problem(q));
-    if (!used.length) { open = 0; draw("textarea"); return say("Add at least one question first.", true); }
-    if (bad >= 0) { open = bad; draw("textarea"); return say("Question " + (bad + 1) + " is not finished. " + problem(quiz.questions[bad]), true); }
+    if (!used.length) { open = 0; draw("textarea"); say("Add at least one question first.", true); return null; }
+    if (bad >= 0) { open = bad; draw("textarea"); say("Question " + (bad + 1) + " is not finished. " + problem(quiz.questions[bad]), true); return null; }
     const look = quiz.questions.findIndex((q) => q.check);
-    if (look >= 0) { open = look; draw(".bb-open"); return say("Question " + (look + 1) + " still needs checking. Accept or delete it, then launch.", true); }
+    if (look >= 0) { open = look; draw(".bb-open"); say("Question " + (look + 1) + " still needs checking. Accept or delete it, then play.", true); return null; }
     let qs = used.map(tidy);
     if ($("[data-mix-q]").checked) qs = mix(qs);
     if ($("[data-mix-a]").checked) qs = spread(qs);
+    return qs;
+  }
+  $("[data-solo]").addEventListener("click", () => { const qs = readyToPlay(); if (qs) { say(""); BQ.solo({ questions: qs }); } });
+  $("[data-launch]").addEventListener("click", async (e) => {
+    const qs = readyToPlay(); if (!qs) return;
     e.target.disabled = true; say("Starting your game...");
     const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, questions: qs });
     e.target.disabled = false; say(error, !!error);
