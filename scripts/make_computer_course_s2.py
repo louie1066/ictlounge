@@ -282,7 +282,7 @@ L = [
              "One choice closes everything and then starts again."),
         learn("If the PC is frozen", warn(FROZEN_WARNING)
               + "<p><strong>Frozen</strong> means nothing answers: the pointer or the screen is stuck. First, wait a minute. It may catch up.</p>"
-              "<p>If it is still stuck, press and <strong>hold</strong> the power button until the PC turns off. This is often about 10 seconds, "
+              "<p>If it is still stuck, press and <strong>hold</strong> the power button until the PC turns off. This is usually 5 to 10 seconds, "
               "but it differs between makes. Then wait a moment and press it once to start.</p>"),
         fill("Choose the right word for each gap.",
              ["For a short break, choose [[Sleep]].", "When you have finished, choose [[Shut down]].", "If the PC behaves oddly, choose [[Restart]]."],
@@ -324,7 +324,7 @@ L = [
         learn("Waiting, then holding", warn(FROZEN_WARNING)
               + "<p>A black screen can be an update at work. Wait at least 5 minutes, and longer if it says it is updating.</p>"
               "<p>A frozen PC ignores the mouse and keyboard. Give it a minute. If nothing changes, hold the power button until it turns off, "
-              "often about 10 seconds. Then press it once.</p>"),
+              "usually 5 to 10 seconds. Then press it once.</p>"),
         task("Fault 4: the PC is frozen", warn("Unsaved work will be lost. Never do this during an update.")
              + "<p>You have waited, and this PC still will not answer. It is not updating. Turn it off the last-resort way, then start it again. "
              "On the practice bench there is a button called <strong>Hold the power button</strong>.</p>",

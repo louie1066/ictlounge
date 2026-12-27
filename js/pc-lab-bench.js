@@ -167,7 +167,7 @@
       var was = s.stuck;
       s.on.pc = false;
       settle(s);
-      return "You held the button for about 10 seconds. The PC is off." + (was ? " Press it once to start again." : " Only do this when a PC is frozen, as unsaved work is lost.");
+      return "You held the button until the PC turned off." + (was ? " Press it once to start again." : " Only do this when a PC is frozen, as unsaved work is lost.");
     },
     input: function (s, a) {
       if (lap(s)) { no("A laptop screen has no input button."); }
