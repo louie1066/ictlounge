@@ -1,0 +1,988 @@
+{
+ "lessons": [
+  {
+   "id": "find-your-way-in-settings",
+   "title": "Find Your Way in Settings",
+   "summary": "Open Settings, move between its pages and search for what you need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The control room",
+     "html": "<p>The doors open at 7. The front desk PC has to be ready for the <strong>evening show</strong>, so you will change some settings.</p><p><strong>Settings</strong> is the app where you change how the PC works and looks. Open it from Start, or press <strong>Win + I</strong> (under <strong>Keys</strong> on the practice PC).</p><!--term-->",
+     "terms": [
+      {
+       "word": "Settings",
+       "say": "The app where you change how Windows looks and behaves.",
+       "eg": "Win + I"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Win + I",
+       "say": "Opens Settings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Groups, then pages",
+     "html": "<p>The left side lists <strong>categories</strong>. Click one to see its pages, then click a page. The back arrow takes you out again.</p><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Look there for</th></tr></thead><tbody><tr><td>System</td><td>Screen, sound, notifications, storage</td></tr><tr><td>Network & internet</td><td>Wi-Fi and airplane mode</td></tr><tr><td>Personalization</td><td>Background, colours, taskbar</td></tr><tr><td>Accessibility</td><td>Making the PC easier to see and hear</td></tr></tbody></table></div><p>On a narrow screen the list of categories is a page of its own.</p>",
+     "terms": [
+      {
+       "word": "Category",
+       "say": "A group of related settings.",
+       "eg": "System"
+      },
+      {
+       "word": "Back arrow",
+       "say": "The button that returns you to the previous page."
+      }
+     ],
+     "image": {
+      "src": "windows-course/settings-layout.svg",
+      "alt": "The Settings window with search and categories on the left and pages on the right.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Or just search",
+     "html": "<p>Not sure where something lives? Type a word such as <strong>mouse</strong> in <strong>Find a setting</strong> at the top left, then pick a result. You can also type it into Start.</p>",
+     "cheat": [
+      {
+       "code": "Find a setting",
+       "say": "Searches all of Settings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: explore",
+     "html": "<p>Look round. Nothing here can hurt a real PC.</p><ol><li>Open <strong>Settings</strong>.</li><li>Visit <strong>System</strong>, then <strong>Display</strong>.</li><li>Go back.</li><li>Search for <strong>mouse</strong> and open the result.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to change the desktop background. Which category do you open?",
+     "options": [
+      "Personalization",
+      "Accounts",
+      "Apps",
+      "Network & internet"
+     ],
+     "answer": 0,
+     "explain": "Personalization is about looks: background, colours, Start and the taskbar.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Find out: about this PC",
+     "html": "<p>Noor needs the name of this PC for a label. Open the page that shows it: <strong>System</strong>, then <strong>About</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/about"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The About page is open",
+       "fail": "Open Settings, choose System and look at the bottom of the list.",
+       "what": "wins[app=settings].data.page",
+       "is": "system/about"
+      }
+     ],
+     "solution": [
+      "Open Start and click Settings.",
+      "Click System.",
+      "Click About."
+     ],
+     "hint": "It is the last page under System."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy up by itself",
+     "html": "<p>The PC is short of space. Turn on <strong>Storage Sense</strong>, which clears leftover files by itself. Try finding it with the search box.</p>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "storage_sense",
+         "value": true
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Storage Sense is on",
+       "fail": "Search for storage in Find a setting, open the Storage page and switch Storage Sense on.",
+       "what": "set.storage_sense",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Settings.",
+      "Type storage in Find a setting.",
+      "Open Storage.",
+      "Switch Storage Sense on."
+     ],
+     "hint": "It lives on the Storage page, under System."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find any setting, even one you have never seen.</p>",
+     "remember": [
+      "Win + I opens Settings.",
+      "Categories on the left, pages on the right.",
+      "Find a setting saves hunting."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wi-fi-sound-and-brightness",
+   "title": "Wi-Fi, Sound and Brightness",
+   "summary": "Get online and set the volume and screen for a dark cinema foyer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Quick settings",
+     "html": "<p>You do not always need the Settings app. Click the network and speaker symbols on the taskbar, or press <strong>Win + A</strong>, to open <strong>quick settings</strong>.</p><!--term--><p>There are buttons for things you switch often, and sliders for <strong>volume</strong> and <strong>brightness</strong>. A desktop PC with a separate screen may have no brightness slider.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Quick settings",
+       "say": "A small panel for the things you change often.",
+       "eg": "Win + A"
+      },
+      {
+       "word": "Volume",
+       "say": "How loud the sound is."
+      },
+      {
+       "word": "Brightness",
+       "say": "How much light the screen gives out."
+      }
+     ],
+     "image": {
+      "src": "windows-course/quick-settings-panel.svg",
+      "alt": "Quick settings panel with buttons and sliders, opened from the right end of the taskbar.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Win + A",
+       "say": "Opens quick settings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Join a network",
+     "html": "<p><strong>Wi-Fi</strong> connects a PC to the internet without a cable. In quick settings, press the small arrow beside Wi-Fi, choose your network, type the password and press <strong>Connect</strong>.</p><!--term--><p>A network with no password is open to anyone. Do not send private things over it.</p>",
+     "terms": [
+      {
+       "word": "Wi-Fi",
+       "say": "A wireless way to connect to a network and the internet."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Network security key",
+       "say": "Another name for the Wi-Fi password"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: slide and switch",
+     "html": "<p>Experiment with the panel.</p><ol><li>Open quick settings from the taskbar.</li><li>Drag the <strong>volume</strong> slider, then press the speaker button to mute.</li><li>Drag the <strong>brightness</strong> slider.</li><li>Open the Wi-Fi arrow and look at the list.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "You are offered a network with no password in a cafe. What is the safest idea?",
+     "options": [
+      "Do not send anything private over it",
+      "Type your own PC PIN in to protect it",
+      "Turn the brightness down while using it",
+      "Tell the other customers your password"
+     ],
+     "answer": 0,
+     "explain": "An open network is not private. Keep bank details and passwords for a network you trust.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: foyer levels",
+     "html": "<p>For the foyer, set the <strong>volume</strong> between <strong>20 and 40</strong> and the <strong>brightness</strong> to <strong>85 or more</strong>. Use quick settings or the Settings app, whichever you like.</p>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "volume",
+         "value": 30
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "brightness",
+         "value": 90
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The volume is between 20 and 40",
+       "fail": "Move the volume slider until the number is from 20 to 40.",
+       "what": "set.volume",
+       "min": 20,
+       "max": 40
+      },
+      {
+       "type": "is",
+       "label": "The brightness is 85 or more",
+       "fail": "Drag the brightness slider further to the right.",
+       "what": "set.brightness",
+       "min": 85
+      }
+     ],
+     "solution": [
+      "Open quick settings.",
+      "Drag the volume slider to about 30.",
+      "Drag the brightness slider to about 90."
+     ],
+     "hint": "The sliders are at the bottom of the panel."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: wrong network, no sound",
+     "html": "<p>Someone joined the open network <strong>Cafe-Free</strong> and muted the PC. Join <strong>Moonlight-Staff</strong> and turn sound back on. The password is in Noor's message.</p>",
+     "win": {
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "mail",
+         "title": "Noor",
+         "text": "Staff Wi-Fi is Moonlight-Staff. The password is popcorn2026."
+        }
+       ],
+       "net": {
+        "wifi": "Cafe-Free",
+        "last": "Cafe-Free"
+       }
+      },
+      "set": {
+       "mute": true
+      },
+      "do": [
+       [
+        "wifi_join",
+        {
+         "name": "Moonlight-Staff",
+         "pass": "popcorn2026"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "mute",
+         "value": false
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You are on the staff network",
+       "fail": "Read Noor's message behind the clock, then join Moonlight-Staff from quick settings.",
+       "what": "net.wifi",
+       "is": "Moonlight-Staff"
+      },
+      {
+       "type": "is",
+       "label": "The sound is no longer muted",
+       "fail": "Press the speaker button in quick settings.",
+       "what": "set.mute",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Click the clock and read the password.",
+      "Open quick settings and press the Wi-Fi arrow.",
+      "Choose Moonlight-Staff, type the password and press Connect.",
+      "Go back and press the speaker button."
+     ],
+     "hint": "Type the password exactly, with no capital letters."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>The PC is online and at a sensible volume.</p>",
+     "remember": [
+      "Win + A opens quick settings.",
+      "Join Wi-Fi with the arrow beside its button.",
+      "Open networks are not private."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "background-colours-and-dark-mode",
+   "title": "Background, Colours and Dark Mode",
+   "summary": "Give the PC a look that suits you and the room.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your picture",
+     "html": "<p>The <strong>background</strong> is the picture behind your desktop icons. Change it in <strong>Settings</strong>, then <strong>Personalization</strong>, then <strong>Background</strong>. Or right-click the desktop and choose <strong>Personalize</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Background",
+       "say": "The picture behind everything on the desktop.",
+       "eg": "Stars"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Right-click desktop > Personalize",
+       "say": "Opens the looks settings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Light or dark",
+     "html": "<p>On the <strong>Colors</strong> page, <strong>Choose your mode</strong> switches between <strong>Light</strong> and <strong>Dark</strong>. Dark mode gives a calmer glow in a dim foyer.</p><!--term--><!--term--><p>You can also pick an <strong>accent colour</strong>. Windows uses it for some buttons and highlights.</p>",
+     "terms": [
+      {
+       "word": "Dark mode",
+       "say": "A look with dark windows and light writing."
+      },
+      {
+       "word": "Accent colour",
+       "say": "The colour used for highlights and some buttons."
+      }
+     ],
+     "image": {
+      "src": "windows-course/light-and-dark.svg",
+      "alt": "A light desktop and a dark desktop side by side, with accent colour dots below.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Colors > Choose your mode",
+       "say": "Light or Dark"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: a new look",
+     "html": "<p>Play with the looks.</p><ol><li>Right-click the desktop and choose <strong>Personalize</strong>.</li><li>Open <strong>Background</strong> and try each picture.</li><li>Open <strong>Colors</strong> and try Dark.</li><li>Pick an accent colour.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "Which setting changes windows to dark colours with light writing?",
+     "options": [
+      "Choose your mode, on the Colors page",
+      "Brightness, on the quick settings panel",
+      "Night light, on the quick settings panel",
+      "Background, on the Background page"
+     ],
+     "answer": 0,
+     "explain": "Dark mode changes the colours of windows. Brightness only changes how much light the screen gives.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show night",
+     "html": "<p>Make the desk PC look right for the show: turn on <strong>Dark</strong> mode and use the <strong>Stars</strong> background.</p>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "theme",
+         "value": "dark"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "background",
+         "value": "stars"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Dark mode is on",
+       "fail": "Open Colors under Personalization and choose Dark.",
+       "what": "set.theme",
+       "is": "dark"
+      },
+      {
+       "type": "is",
+       "label": "The background is Stars",
+       "fail": "Open Background under Personalization and choose Stars.",
+       "what": "set.background",
+       "is": "stars"
+      }
+     ],
+     "solution": [
+      "Right-click the desktop and choose Personalize.",
+      "Open Background and choose Stars.",
+      "Go back, open Colors and choose Dark."
+     ],
+     "hint": "Both are under Personalization."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Omar's colours",
+     "html": "<p>Omar likes <strong>purple</strong>. Set that as the accent colour. Also give the <strong>lock screen</strong> the <strong>Popcorn</strong> picture.</p>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "accent",
+         "value": "purple"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "lock_picture",
+         "value": "popcorn"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The accent colour is purple",
+       "fail": "On the Colors page, choose the purple dot.",
+       "what": "set.accent",
+       "is": "purple"
+      },
+      {
+       "type": "is",
+       "label": "The lock screen shows popcorn",
+       "fail": "Under Personalization, open Lock screen, not Background.",
+       "what": "set.lock_picture",
+       "is": "popcorn"
+      }
+     ],
+     "solution": [
+      "Open Settings, then Personalization.",
+      "Open Colors and click purple.",
+      "Go back, open Lock screen and choose Popcorn."
+     ],
+     "hint": "The lock screen has a page of its own."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>The PC has a look of its own.</p>",
+     "remember": [
+      "Personalization holds background and colours.",
+      "Dark mode is under Colors.",
+      "The lock screen picture is separate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notifications-and-do-not-disturb",
+   "title": "Notifications and Do Not Disturb",
+   "summary": "Keep pop-ups from interrupting, without missing anything.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Little messages",
+     "html": "<p>Apps and Windows send notifications. A banner appears for a moment, and then the message waits behind the clock. Clear the ones you have dealt with, one at a time or with <strong>Clear all</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Win + N",
+       "say": "Opens notifications"
+      },
+      {
+       "code": "Clear all",
+       "say": "Removes every notification"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hush during the film",
+     "html": "<p><strong>Do not disturb</strong> stops banners popping up. Messages still collect in the list, so you lose nothing.</p><!--term--><!--term--><p>Switch it on with the bell at the top of the notifications panel, or under <strong>Settings</strong>, <strong>System</strong>, <strong>Notifications</strong>.</p><p>A <strong>focus session</strong> at the bottom of the panel turns it on for a set number of minutes.</p>",
+     "terms": [
+      {
+       "word": "Do not disturb",
+       "say": "Holds back pop-ups. The messages still arrive."
+      },
+      {
+       "word": "Focus session",
+       "say": "A timed spell of quiet so you can concentrate.",
+       "eg": "30 minutes"
+      }
+     ],
+     "image": {
+      "src": "windows-course/do-not-disturb.svg",
+      "alt": "Normally a banner pops up; with do not disturb the messages wait quietly in the list.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Do not disturb",
+       "say": "No banners, messages still kept"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Silence one app",
+     "html": "<p>If only one app is noisy, you do not need to quieten everything. On the <strong>Notifications</strong> settings page, each app has its own switch.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try it: quiet, please",
+     "html": "<p>Three messages are waiting.</p><ol><li>Click the clock.</li><li>Close one message with its X.</li><li>Press the bell to turn on do not disturb, and press it again.</li><li>Start a <strong>Focus</strong> session, then stop it.</li></ol>",
+     "win": {
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "store",
+         "title": "Updates ready",
+         "text": "Some apps have updates."
+        },
+        {
+         "id": 2,
+         "app": "mail",
+         "title": "Omar",
+         "text": "We need more cups."
+        },
+        {
+         "id": 3,
+         "app": "store",
+         "title": "New game",
+         "text": "Try something new today."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Do not disturb is on and a message arrives. What happens to it?",
+     "options": [
+      "It waits quietly in the list",
+      "It is deleted straight away",
+      "It plays twice as loudly",
+      "It is sent back to the sender"
+     ],
+     "answer": 0,
+     "explain": "Only the pop-up is held back. You can read the message later.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show is starting",
+     "html": "<p>Turn on <strong>Do not disturb</strong> and clear <strong>all</strong> the waiting messages.</p>",
+     "win": {
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "store",
+         "title": "Updates ready",
+         "text": "Some apps have updates."
+        },
+        {
+         "id": 2,
+         "app": "mail",
+         "title": "Omar",
+         "text": "We need more cups."
+        },
+        {
+         "id": 3,
+         "app": "store",
+         "title": "New game",
+         "text": "Try something new today."
+        }
+       ]
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "dnd",
+         "value": true
+        }
+       ],
+       [
+        "note_clear",
+        {
+         "id": "all"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Do not disturb is on",
+       "fail": "Open notifications and press the bell button, or use the Notifications page in Settings.",
+       "what": "set.dnd",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "No messages are waiting",
+       "fail": "Use Clear all in the notifications panel.",
+       "what": "notes",
+       "len": 0
+      }
+     ],
+     "solution": [
+      "Click the clock.",
+      "Press the bell button.",
+      "Press Clear all."
+     ],
+     "hint": "Both are in the panel behind the clock."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only the shop is noisy",
+     "html": "<p>The <strong>Microsoft Store</strong> keeps sending adverts. Turn off notifications for that app only. Mail must still get through.</p>",
+     "win": {
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "store",
+         "title": "Updates ready",
+         "text": "Some apps have updates."
+        },
+        {
+         "id": 2,
+         "app": "mail",
+         "title": "Omar",
+         "text": "We need more cups."
+        },
+        {
+         "id": 3,
+         "app": "store",
+         "title": "New game",
+         "text": "Try something new today."
+        }
+       ]
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "notify_store",
+         "value": false
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Microsoft Store notifications are off",
+       "fail": "Open Settings, System, Notifications and switch off the Store's own switch.",
+       "what": "set.notify_store",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Mail can still send notifications",
+       "fail": "Turn the Mail switch back on.",
+       "what": "set.notify_mail",
+       "given": true,
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Notifications as a whole are still on",
+       "fail": "Only the Store's switch should be off. Turn the main one back on.",
+       "what": "set.notify",
+       "given": true,
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Settings.",
+      "Click System, then Notifications.",
+      "Switch off Microsoft Store."
+     ],
+     "hint": "Each app has its own switch further down the page."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You decide what may interrupt you.</p>",
+     "remember": [
+      "Messages wait behind the clock.",
+      "Do not disturb hides pop-ups only.",
+      "Each app can be switched off on its own."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know, then get the PC ready for the evening show.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which keys open the Settings app?",
+     "options": [
+      "Win + I",
+      "Win + A",
+      "Win + N",
+      "Win + E"
+     ],
+     "answer": 0,
+     "explain": "Win + I opens Settings. A is quick settings, N is notifications and E is File Explorer.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You do not know which page a setting is on. What is the best thing to do?",
+     "options": [
+      "Type a word in Find a setting",
+      "Open every page one at a time",
+      "Restart the PC and look again",
+      "Change the desktop background"
+     ],
+     "answer": 0,
+     "explain": "Search goes through all the pages for you.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where can you change volume and brightness quickly?",
+     "options": [
+      "In the quick settings panel",
+      "In the Recycle Bin window",
+      "In the File Explorer list",
+      "In the Notepad File menu"
+     ],
+     "answer": 0,
+     "explain": "Quick settings has sliders for both, if your PC can change its brightness.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does dark mode change?",
+     "options": [
+      "The colours of windows and menus",
+      "The speed of the internet link",
+      "The number of files you can keep",
+      "The length of your sign-in PIN"
+     ],
+     "answer": 0,
+     "explain": "Dark mode is only a look. It does not change your files or your network.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A network has no password. What does that mean?",
+     "options": [
+      "Anyone nearby can join it",
+      "Only staff are able to join it",
+      "It cannot reach the internet",
+      "It keeps everything you do secret"
+     ],
+     "answer": 0,
+     "explain": "Open networks are not private, so be careful what you send.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between clearing a message and Do not disturb?",
+     "options": [
+      "Clearing removes it; do not disturb only hides pop-ups",
+      "Clearing hides pop-ups; do not disturb deletes messages",
+      "Both of them delete the app that sent the message",
+      "Both of them turn off the Wi-Fi until you sign in again"
+     ],
+     "answer": 0,
+     "explain": "Clearing gets rid of a message you have finished with. Do not disturb keeps new ones quiet.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project: ready for the show",
+     "html": "<p>Get the front desk PC ready for tonight.</p><ol><li>Join <strong>Moonlight-Staff</strong>. Noor's message has the password.</li><li>Set the volume between <strong>20 and 40</strong> and the brightness between <strong>40 and 60</strong>.</li><li>Turn on <strong>Dark</strong> mode and use the <strong>Stars</strong> background.</li><li>Turn on <strong>Do not disturb</strong>.</li><li>Clear all the messages.</li></ol>",
+     "win": {
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "mail",
+         "title": "Noor",
+         "text": "Staff Wi-Fi is Moonlight-Staff. The password is popcorn2026."
+        }
+       ],
+       "net": {
+        "wifi": "Moonlight-Guest",
+        "last": "Moonlight-Guest"
+       }
+      },
+      "do": [
+       [
+        "wifi_join",
+        {
+         "name": "Moonlight-Staff",
+         "pass": "popcorn2026"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "volume",
+         "value": 30
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "brightness",
+         "value": 50
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "theme",
+         "value": "dark"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "background",
+         "value": "stars"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "dnd",
+         "value": true
+        }
+       ],
+       [
+        "note_clear",
+        {
+         "id": "all"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The PC is on Moonlight-Staff",
+       "fail": "Read the password in Noor's message, then join the staff network.",
+       "what": "net.wifi",
+       "is": "Moonlight-Staff"
+      },
+      {
+       "type": "is",
+       "label": "The volume is between 20 and 40",
+       "fail": "Set the volume slider again.",
+       "what": "set.volume",
+       "min": 20,
+       "max": 40
+      },
+      {
+       "type": "is",
+       "label": "The brightness is between 40 and 60",
+       "fail": "Set the brightness slider near the middle.",
+       "what": "set.brightness",
+       "min": 40,
+       "max": 60
+      },
+      {
+       "type": "is",
+       "label": "Dark mode is on",
+       "fail": "Look on the Colors page.",
+       "what": "set.theme",
+       "is": "dark"
+      },
+      {
+       "type": "is",
+       "label": "The background is Stars",
+       "fail": "Look on the Background page.",
+       "what": "set.background",
+       "is": "stars"
+      },
+      {
+       "type": "is",
+       "label": "Do not disturb is on",
+       "fail": "Use the bell button behind the clock.",
+       "what": "set.dnd",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "All messages are cleared",
+       "fail": "Clear them last, after you have the password.",
+       "what": "notes",
+       "len": 0
+      }
+     ],
+     "solution": [
+      "Click the clock and note the password.",
+      "Open quick settings, join Moonlight-Staff and set both sliders.",
+      "Open Settings, Personalization and set Stars and Dark.",
+      "Click the clock, press the bell, then Clear all."
+     ],
+     "hint": "Read the message before you clear it.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 4 done",
+     "html": "<p>The lights go down and the desk PC is ready. That is the end of the Basic level: you can use Windows for everyday jobs. In Section 5 you will find and organise things faster.</p><p>On your own PC, try dark mode and see which you like.</p>",
+     "remember": [
+      "Settings and quick settings change how the PC works.",
+      "Search finds a setting fast.",
+      "Do not disturb keeps a show quiet."
+     ]
+    }
+   ]
+  }
+ ]
+}

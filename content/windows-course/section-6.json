@@ -1,0 +1,1587 @@
+{
+ "lessons": [
+  {
+   "id": "windows-snap-windows",
+   "title": "Snap Windows Side by Side",
+   "summary": "Fit two or more windows neatly on the screen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A busy night",
+     "html": "<p>The festival starts tonight. Noor asks you to write the programme while you read the film notes. That means two files on screen <strong>at once</strong>.</p><p>You could drag and size each window by hand. <strong>Snap</strong> does it for you in a moment.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Snap",
+       "say": "Fit a window into a set part of the screen, such as the left half."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ways to snap",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Way</th><th scope=\"col\">Do this</th></tr></thead><tbody><tr><td>Mouse drag</td><td>Drag the title bar to the left or right edge</td></tr><tr><td>Maximise button</td><td>Rest the pointer on it and pick a layout</td></tr><tr><td>Keys</td><td>Win + Z for layouts, Win + Left or Right to push a window</td></tr></tbody></table></div><p>On a touch screen, press and hold the title bar and choose <strong>Snap layouts</strong>. After one half, Windows offers your other windows for the space left: that is <strong>Snap Assist</strong>. On a small phone, snapped windows are stacked one above the other.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Snap layout",
+       "say": "A ready-made plan of zones for your windows."
+      }
+     ],
+     "image": {
+      "src": "windows-course/snap-layouts.svg",
+      "alt": "Snap layouts: two halves, four quarters and two mixed plans.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Win + Z",
+       "say": "Shows snap layouts"
+      },
+      {
+       "code": "Win + Left or Right",
+       "say": "Snaps the front window to a side"
+      },
+      {
+       "code": "Win + Up",
+       "say": "Maximises the window"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: two halves",
+     "html": "<p>Two windows are open.</p><ol><li>Rest the pointer on the front window's maximise button and choose a half.</li><li>Pick the other window when Snap Assist offers it.</li><li>Use <strong>Keys</strong>, then <strong>Win + Right</strong>, and watch the front window move.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want one window on the left and another on the right. Which tool is quickest?",
+     "options": [
+      "Snap the first window, then choose the second",
+      "Minimise both and then open them in turn",
+      "Make two more desktops for the two windows",
+      "Close one and copy its words into the other"
+     ],
+     "answer": 0,
+     "explain": "Snap puts one window on a side and then offers to fill the other side.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: notes on the left",
+     "html": "<p>Put <strong>Film notes</strong> on the <strong>left half</strong> and <strong>Programme</strong> on the <strong>right half</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "front",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "snap",
+        {
+         "app": "notepad",
+         "to": "right"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "snap",
+        {
+         "app": "notepad",
+         "to": "left"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Film notes is on the left",
+       "fail": "Snap the Film notes window to the left half.",
+       "app": "notepad",
+       "path": "Documents/Programme/Film notes.txt",
+       "snap": "left"
+      },
+      {
+       "type": "window",
+       "label": "Programme is on the right",
+       "fail": "Snap the Programme window to the right half.",
+       "app": "notepad",
+       "path": "Documents/Programme/Programme.txt",
+       "snap": "right"
+      }
+     ],
+     "solution": [
+      "Snap Programme to the right.",
+      "Choose Film notes in Snap Assist."
+     ],
+     "hint": "Start with either window. The other side is offered next."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the first line",
+     "html": "<p>Snap <strong>Programme</strong> to the <strong>right</strong> and <strong>Film notes</strong> to the left. Then copy the line for <strong>Night Train</strong> from the notes into the programme and <strong>save</strong> the programme.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "snap",
+        {
+         "app": "notepad",
+         "to": "right"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Moonlight Festival programme\nNight Train 19:00\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The programme has the Night Train time and is saved",
+       "fail": "Add the Night Train line to Programme, then choose File and Save.",
+       "path": "Documents/Programme/Programme.txt",
+       "has": [
+        "Moonlight Festival programme",
+        "Night Train 19:00"
+       ]
+      },
+      {
+       "type": "window",
+       "label": "The programme is snapped to a side",
+       "fail": "Snap the programme window to a half so you can read both.",
+       "app": "notepad",
+       "path": "Documents/Programme/Programme.txt",
+       "snap": "right"
+      }
+     ],
+     "solution": [
+      "Snap Programme to the right and Film notes to the left.",
+      "Select the Night Train line and copy it.",
+      "Paste it under the heading in Programme.",
+      "Save."
+     ],
+     "hint": "Put the programme on the right. Keep its heading."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: a pile of windows",
+     "html": "<p>Omar left three windows on top of each other. Set them out: <strong>Programme</strong> on the <strong>left</strong>, <strong>Calculator</strong> in the <strong>top right</strong> and <strong>Photos</strong> in the <strong>bottom right</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ],
+       "calc",
+       "photos"
+      ],
+      "do": [
+       [
+        "snap",
+        {
+         "app": "notepad",
+         "to": "left"
+        }
+       ],
+       [
+        "snap",
+        {
+         "app": "calc",
+         "to": "tr"
+        }
+       ],
+       [
+        "snap",
+        {
+         "app": "photos",
+         "to": "br"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Programme fills the left half",
+       "fail": "Use a layout with one half on the left.",
+       "app": "notepad",
+       "snap": "left"
+      },
+      {
+       "type": "window",
+       "label": "Calculator is top right",
+       "fail": "Put Calculator into the top right quarter.",
+       "app": "calc",
+       "snap": "tr"
+      },
+      {
+       "type": "window",
+       "label": "Photos is bottom right",
+       "fail": "Put Photos into the bottom right quarter.",
+       "app": "photos",
+       "snap": "br"
+      }
+     ],
+     "solution": [
+      "Open the title bar menu or Win + Z on each window.",
+      "Choose the left half for Programme.",
+      "Choose top right for Calculator and bottom right for Photos."
+     ],
+     "hint": "One layout has a half on the left and two quarters on the right."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Snapping saves dragging and keeps both files in view. Drag a window away from its place to free it.</p>",
+     "remember": [
+      "Drag to an edge, or use the maximise button.",
+      "Win + Z shows the layouts.",
+      "Snap Assist offers the other side."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-more-than-one-desktop",
+   "title": "More Than One Desktop",
+   "summary": "Give each job its own screen space.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A second desk",
+     "html": "<p>Ticket sales and the programme are two different jobs. Windows can give each one its own <strong>virtual desktop</strong>: another screen full of windows on the same PC.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Virtual desktop",
+       "say": "An extra desktop on the same PC, with its own open windows."
+      }
+     ],
+     "image": {
+      "src": "windows-course/two-desktops.svg",
+      "alt": "Desktop 1 holds the programme and film notes, and a second desktop named Tickets holds the calculator.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Task View",
+     "html": "<p>The <strong>Task View</strong> button on the taskbar shows your windows and your desktops. There you can make a new desktop, give it a name, or close it.</p><!--term--><p>To move a window, right-click its title bar (press and hold) and choose <strong>Move to desktop</strong>. This choice appears once you have two desktops. Closing a desktop does not close its windows: they move to another one.</p>",
+     "terms": [
+      {
+       "word": "Task View",
+       "say": "The view of your open windows and desktops."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Win + Ctrl + D",
+       "say": "Makes a new desktop"
+      },
+      {
+       "code": "Win + Ctrl + Left or Right",
+       "say": "Moves between desktops"
+      },
+      {
+       "code": "Win + Ctrl + F4",
+       "say": "Closes the current desktop"
+      },
+      {
+       "code": "Win + Tab",
+       "say": "Opens Task View"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: build a second desk",
+     "html": "<p>Make your own space.</p><ol><li>Open <strong>Task View</strong> and choose <strong>New desktop</strong>.</li><li>Click the new desktop, then open <strong>Calculator</strong>.</li><li>Go back to Desktop 1 and see that your files are still there.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You close Desktop 2, which has a window open on it. What happens to the window?",
+     "options": [
+      "It moves to another desktop and stays open",
+      "It closes and all of its work is lost",
+      "It is sent to the Recycle Bin to wait",
+      "It is hidden until you restart the PC"
+     ],
+     "answer": 0,
+     "explain": "Closing a desktop only removes the space. The apps move to the desktop beside it.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a desk for tickets",
+     "html": "<p>Make a second desktop, <strong>name it Tickets</strong> and open <strong>Calculator</strong> there. Leave the programme on the first desktop.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "desk_new",
+        {}
+       ],
+       [
+        "desk_name",
+        {
+         "n": 1,
+         "name": "Tickets"
+        }
+       ],
+       [
+        "desk_go",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "calc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "There is a desktop named Tickets",
+       "fail": "Make a new desktop in Task View and rename it Tickets.",
+       "what": "desks",
+       "has": "Tickets"
+      },
+      {
+       "type": "window",
+       "label": "Calculator is on the Tickets desktop",
+       "fail": "Go to the Tickets desktop first, then open Calculator, or move it there.",
+       "app": "calc",
+       "desk": 1
+      },
+      {
+       "type": "window",
+       "label": "The programme stays on Desktop 1",
+       "fail": "Keep the programme on the first desktop.",
+       "app": "notepad",
+       "desk": 0,
+       "given": true
+      }
+     ],
+     "solution": [
+      "Open Task View and choose New desktop.",
+      "Press the rename button beside Desktop 2 and type Tickets.",
+      "Click Tickets.",
+      "Open Calculator."
+     ],
+     "hint": "Calculator has to be opened while you are on the new desktop."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: one crowded desktop",
+     "html": "<p>Films, pictures and writing are all muddled together. Make a <strong>new desktop</strong> and move <strong>Media Player</strong> and <strong>Photos</strong> onto it. The programme stays where it is.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ],
+       "player",
+       "photos"
+      ],
+      "do": [
+       [
+        "desk_new",
+        {}
+       ],
+       [
+        "desk_move",
+        {
+         "app": "player",
+         "n": 1
+        }
+       ],
+       [
+        "desk_move",
+        {
+         "app": "photos",
+         "n": 1
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Media Player is on the new desktop",
+       "fail": "Use Move to desktop on the Media Player window.",
+       "app": "player",
+       "desk": 1
+      },
+      {
+       "type": "window",
+       "label": "Photos is on the new desktop",
+       "fail": "Move Photos to the same new desktop.",
+       "app": "photos",
+       "desk": 1
+      },
+      {
+       "type": "window",
+       "label": "The programme stays on Desktop 1",
+       "fail": "Leave Notepad on the first desktop.",
+       "app": "notepad",
+       "desk": 0,
+       "given": true
+      }
+     ],
+     "solution": [
+      "Open Task View and choose New desktop.",
+      "Right-click the Media Player title bar, Move to desktop, Desktop 2.",
+      "Do the same for Photos."
+     ],
+     "hint": "Make the desktop first, then move the two windows."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Use one desktop for each job. It is a quick way to hide what you are not working on, but it is not a way to keep secrets: anyone at your PC can switch.</p>",
+     "remember": [
+      "Task View shows windows and desktops.",
+      "Move to desktop sends a window across.",
+      "Closing a desktop keeps its windows."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-keyboard-shortcuts",
+   "title": "Keyboard Shortcuts",
+   "summary": "Do common jobs with two or three keys.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Keys that save time",
+     "html": "<p>A <strong>keyboard shortcut</strong> is a few keys pressed together to do a job. Hold the first key, press the second, then let go.</p><!--term--><!--term--><p>On the practice PC, your own computer takes the Windows key ones, so use the <strong>Keys</strong> button under the screen. It works by touch too.</p>",
+     "terms": [
+      {
+       "word": "Keyboard shortcut",
+       "say": "Keys pressed together that do a job at once.",
+       "eg": "Ctrl + C"
+      },
+      {
+       "word": "Windows key",
+       "say": "The key with the Windows symbol, written as Win."
+      }
+     ],
+     "image": {
+      "src": "windows-course/shortcut-keys.svg",
+      "alt": "Common shortcuts: Win + E, Win + D, Alt + Tab, Ctrl + Z and Ctrl + S.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A short list worth learning",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Keys</th><th scope=\"col\">Does</th></tr></thead><tbody><tr><td>Win + E</td><td>Opens File Explorer</td></tr><tr><td>Win + D</td><td>Shows the desktop, or brings windows back</td></tr><tr><td>Win + I</td><td>Opens Settings</td></tr><tr><td>Alt + Tab</td><td>Switches between open windows</td></tr><tr><td>Alt + F4</td><td>Closes the front window</td></tr><tr><td>Ctrl + Z</td><td>Undoes your last change</td></tr><tr><td>Ctrl + S</td><td>Saves</td></tr><tr><td>Ctrl + Shift + Esc</td><td>Opens Task Manager</td></tr></tbody></table></div><p>Learn two at a time. You will soon stop thinking about them.</p>",
+     "cheat": [
+      {
+       "code": "Win + E",
+       "say": "File Explorer"
+      },
+      {
+       "code": "Win + D",
+       "say": "Show the desktop"
+      },
+      {
+       "code": "Win + I",
+       "say": "Settings"
+      },
+      {
+       "code": "Alt + Tab",
+       "say": "Switch windows"
+      },
+      {
+       "code": "Ctrl + Z",
+       "say": "Undo"
+      },
+      {
+       "code": "Ctrl + S",
+       "say": "Save"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: press the keys",
+     "html": "<p>Open the <strong>Keys</strong> panel and try these.</p><ol><li><strong>Win + E</strong>.</li><li><strong>Win + D</strong>, then <strong>Win + D</strong> again.</li><li><strong>Alt + Tab</strong>, then pick a window.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You typed a line into the wrong place a moment ago. Which keys take the change back?",
+     "options": [
+      "Ctrl + Z",
+      "Ctrl + S",
+      "Win + D",
+      "Alt + F4"
+     ],
+     "answer": 0,
+     "explain": "Ctrl + Z undoes the last change. Ctrl + S saves, which keeps the mistake.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find and show",
+     "html": "<p>Noor shouts from the foyer: \"Open the file window, then show me the desktop!\" Use <strong>two keyboard shortcuts</strong> from the Keys panel.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "key",
+        {
+         "combo": "win+e"
+        }
+       ],
+       [
+        "key",
+        {
+         "combo": "win+d"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You opened File Explorer with a shortcut",
+       "fail": "Press Keys, then the shortcut that opens File Explorer.",
+       "act": "key",
+       "args": {
+        "combo": "win+e"
+       }
+      },
+      {
+       "type": "did",
+       "label": "You showed the desktop with a shortcut",
+       "fail": "Press the shortcut that shows the desktop.",
+       "act": "key",
+       "args": {
+        "combo": "win+d"
+       }
+      }
+     ],
+     "solution": [
+      "Press Keys, then Win + E.",
+      "Press Win + D."
+     ],
+     "hint": "E is for Explorer. D is for Desktop."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy up with keys",
+     "html": "<p>Add the line <strong>Enjoy the show!</strong> to the programme and save it. Then close <strong>Calculator</strong>, which is covering it.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ],
+       "calc"
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Moonlight Festival programme\nEnjoy the show!\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The programme ends with a welcome line and is saved",
+       "fail": "Type the line in Programme, then save with Ctrl + S or the Save button.",
+       "path": "Documents/Programme/Programme.txt",
+       "has": "Enjoy the show!"
+      },
+      {
+       "type": "closed",
+       "label": "Calculator is closed",
+       "fail": "Switch to Calculator, then close it, for example with Alt + F4.",
+       "app": "calc"
+      }
+     ],
+     "solution": [
+      "Alt + Tab to Calculator, then Alt + F4.",
+      "Type Enjoy the show! in Programme.",
+      "Press Ctrl + S."
+     ],
+     "hint": "Alt + F4 closes whichever window is in front."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Shortcuts work in many apps, not only here. If one does nothing in your app, look for the same job in its menu.</p>",
+     "remember": [
+      "Hold, press, let go.",
+      "Win shortcuts are under Keys on the practice PC.",
+      "Ctrl + Z is your safety net."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-clipboard-history",
+   "title": "Clipboard History",
+   "summary": "Copy several things, then paste any of them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than the last copy",
+     "html": "<p>Normally copying something new replaces what you copied before. <strong>Clipboard history</strong> keeps a list, so you can paste an older item. It is <strong>off</strong> until you turn it on.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Clipboard",
+       "say": "The hidden holding place for what you copy or cut."
+      },
+      {
+       "word": "Clipboard history",
+       "say": "A list of your recent copies that you can paste again."
+      }
+     ],
+     "image": {
+      "src": "windows-course/clipboard-list.svg",
+      "alt": "The clipboard panel with three copied items, one of them pinned.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Turn it on and use it",
+     "html": "<p>Press <strong>Win + V</strong> and choose <strong>Turn on</strong>, or go to <strong>Settings</strong>, <strong>System</strong>, <strong>Clipboard</strong>. After that, Win + V shows the list. Click an item to paste it.</p><ul><li>It keeps up to <strong>25</strong> items.</li><li>A restart clears the list, except <strong>pinned</strong> items.</li><li>Press the pin on an item you use again and again.</li></ul><p>Do not copy passwords: they could sit in the list for someone else to see.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Pin an item",
+       "say": "Keep a copy in the list, even after a restart."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Win + V",
+       "say": "Opens clipboard history"
+      },
+      {
+       "code": "Turn on",
+       "say": "Starts keeping the list"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: collect and paste",
+     "html": "<p>Copy a few things and see the list grow.</p><ol><li>Press <strong>Keys</strong>, <strong>Win + V</strong> and turn it on.</li><li>In the notes, select a line and copy it, then copy another.</li><li>Press Win + V again and click the older one.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "After a restart, which items are still in clipboard history?",
+     "options": [
+      "Only the ones you pinned",
+      "Every one that you copied",
+      "The five that were newest",
+      "None, not even pinned ones"
+     ],
+     "answer": 0,
+     "explain": "Pinned items stay. The rest are cleared at a restart.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: switch it on",
+     "html": "<p>Turn on clipboard history, so the programme can be built from several copies.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "set",
+        {
+         "key": "clip_history",
+         "value": true
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Clipboard history is on",
+       "fail": "Press Win + V and choose Turn on, or use Settings, System, Clipboard.",
+       "what": "set.clip_history",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Win + V.",
+      "Choose Turn on."
+     ],
+     "hint": "The keys are Win + V."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: build the programme",
+     "html": "<p>You already copied three lines. Paste the <strong>film time</strong>, the <strong>snack offer</strong> and <strong>Enjoy the show!</strong> into the programme from the clipboard list, then save.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "before": [
+       [
+        "set",
+        {
+         "key": "clip_history",
+         "value": true
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Night Train 19:00"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Popcorn two for one before the first film"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Enjoy the show!"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "Moonlight Festival programme\nNight Train 19:00\nPopcorn two for one before the first film\nEnjoy the show!\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The programme has the film time",
+       "fail": "Open Win + V and pick the film line, then save.",
+       "path": "Documents/Programme/Programme.txt",
+       "has": "Night Train 19:00"
+      },
+      {
+       "type": "file",
+       "label": "It has the snack offer",
+       "fail": "Pick the popcorn line from the list, then save.",
+       "path": "Documents/Programme/Programme.txt",
+       "has": "Popcorn two for one before the first film"
+      },
+      {
+       "type": "file",
+       "label": "It has the goodbye line",
+       "fail": "Pick Enjoy the show! from the list, then save.",
+       "path": "Documents/Programme/Programme.txt",
+       "has": "Enjoy the show!"
+      }
+     ],
+     "solution": [
+      "Click at the end of the programme.",
+      "Press Win + V and click each line in turn.",
+      "Save."
+     ],
+     "hint": "All three lines are already waiting in Win + V."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: keep the sign-off",
+     "html": "<p>Noor ends every programme with <strong>Enjoy the show!</strong> <strong>Pin</strong> that item so a restart will not lose it.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "before": [
+       [
+        "set",
+        {
+         "key": "clip_history",
+         "value": true
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Night Train 19:00"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Popcorn two for one before the first film"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Enjoy the show!"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "clip_pin",
+        {
+         "id": 14
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Enjoy the show! is pinned",
+       "fail": "Open Win + V and press the pin next to that line.",
+       "what": "clip.items",
+       "has": {
+        "text": "Enjoy the show!",
+        "pin": true
+       }
+      }
+     ],
+     "solution": [
+      "Press Win + V.",
+      "Press the pin beside Enjoy the show!"
+     ],
+     "hint": "Only one item needs a pin."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Clipboard history is great for building a page from many places.</p>",
+     "remember": [
+      "Off until you turn it on.",
+      "Win + V shows the list.",
+      "Pinned items survive a restart. Never copy passwords."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-screenshots",
+   "title": "Screenshots",
+   "summary": "Take a picture of the screen and save it where you can find it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A picture of the screen",
+     "html": "<p>A <strong>screenshot</strong> is a picture of what is on your screen. Use it to show Noor a problem, or to keep a poster proof. The <strong>Snipping Tool</strong> takes them.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Screenshot",
+       "say": "A saved picture of what is on the screen."
+      },
+      {
+       "word": "Snipping Tool",
+       "say": "The Windows app that takes screenshots."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Choose what to take",
+     "html": "<p>Press <strong>Win + Shift + S</strong>, or open Snipping Tool and press <strong>New</strong>. Then choose a mode:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Takes</th></tr></thead><tbody><tr><td>Rectangle</td><td>A box you drag</td></tr><tr><td>Window</td><td>One whole window</td></tr><tr><td>Full screen</td><td>Everything</td></tr><tr><td>Freeform</td><td>A shape you draw</td></tr></tbody></table></div><p>On your own PC, image snips are saved by themselves in <strong>Pictures</strong>, <strong>Screenshots</strong>. There, <strong>PrtScn</strong> may copy the screen or open the tool, and <strong>Win + PrtScn</strong> saves the whole screen (not on the practice PC). On the practice PC, choose <strong>Save</strong> or <strong>Save as</strong> yourself.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Markup",
+       "say": "Drawing on a screenshot, for example to circle something."
+      }
+     ],
+     "image": {
+      "src": "windows-course/snip-shapes.svg",
+      "alt": "The four snip modes: rectangle, window, full screen and freeform.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Win + Shift + S",
+       "say": "Starts a snip"
+      },
+      {
+       "code": "Pen",
+       "say": "Draws on your snip"
+      },
+      {
+       "code": "Save as",
+       "say": "Lets you choose the name and folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: take a snip",
+     "html": "<p>Snip a window.</p><ol><li>Open <strong>Snipping Tool</strong> from Start.</li><li>Choose <strong>Window</strong> and press <strong>New</strong>, then pick a window.</li><li>Press <strong>Pen</strong> and draw a circle.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You need a picture of only the Calculator window, with nothing around it. Which mode is best?",
+     "options": [
+      "Window",
+      "Full screen",
+      "Freeform",
+      "Rectangle"
+     ],
+     "answer": 0,
+     "explain": "Window takes one whole window exactly, so you do not have to drag a box.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: proof for the printer",
+     "html": "<p>Noor wants a picture of the <strong>programme window</strong> only. Take a <strong>Window</strong> snip and save it in Pictures as <strong>Proof</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "snip"
+        }
+       ],
+       [
+        "snip",
+        {
+         "mode": "window"
+        }
+       ],
+       [
+        "snip_save",
+        {
+         "path": "Pictures/Proof.png"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You took a Window snip",
+       "fail": "Choose Window before you press New.",
+       "what": "shots.mode",
+       "is": "window"
+      },
+      {
+       "type": "file",
+       "label": "Proof is saved in Pictures",
+       "fail": "Use Save as, choose Pictures and name it Proof.",
+       "path": "Pictures/Proof.png"
+      }
+     ],
+     "solution": [
+      "Open Snipping Tool.",
+      "Choose Window and press New.",
+      "Pick the Programme window.",
+      "Press Save as and type Proof."
+     ],
+     "hint": "Plain Save picks a name for you. Save as lets you type one."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mark the whole screen",
+     "html": "<p>Omar wants to see how the screen looked. Take a <strong>Full screen</strong> snip, <strong>draw on it</strong> with the pen, and save it in Pictures as <strong>Stall plan</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Snack offers.txt"
+        }
+       ],
+       "calc"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "snip"
+        }
+       ],
+       [
+        "snip",
+        {
+         "mode": "full"
+        }
+       ],
+       [
+        "snip_mark",
+        {}
+       ],
+       [
+        "snip_save",
+        {
+         "path": "Pictures/Stall plan.png"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "It is a full screen snip",
+       "fail": "Choose Full screen, then press New.",
+       "what": "shots.mode",
+       "is": "full"
+      },
+      {
+       "type": "is",
+       "label": "You drew on it",
+       "fail": "Press Pen and draw on the picture.",
+       "what": "shots.marked",
+       "is": true
+      },
+      {
+       "type": "file",
+       "label": "Stall plan is saved in Pictures",
+       "fail": "Use Save as, choose Pictures and type Stall plan.",
+       "path": "Pictures/Stall plan.png"
+      }
+     ],
+     "solution": [
+      "Open Snipping Tool.",
+      "Choose Full screen and press New.",
+      "Press Pen and draw.",
+      "Press Save as and name it Stall plan."
+     ],
+     "hint": "Draw first, then save."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Before you send a screenshot, check what else is in it. Names, emails or messages could be showing.</p>",
+     "remember": [
+      "Win + Shift + S starts a snip.",
+      "Pick the mode that fits.",
+      "Check for private things before you share."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check your speed skills and finish the programme.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which keys show a list of snap layouts?",
+     "options": [
+      "Win + Z",
+      "Win + V",
+      "Win + D",
+      "Win + E"
+     ],
+     "answer": 0,
+     "explain": "Win + Z opens the layouts for the front window.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Task View show?",
+     "options": [
+      "Your open windows and desktops",
+      "Your deleted files and folders",
+      "Your saved Wi-Fi passwords list",
+      "Your apps that start at sign in"
+     ],
+     "answer": 0,
+     "explain": "Task View is where you switch windows and manage desktops.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys show the desktop?",
+     "options": [
+      "Win + D",
+      "Win + L",
+      "Win + A",
+      "Ctrl + S"
+     ],
+     "answer": 0,
+     "explain": "D is for desktop.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does a new screenshot go straight away?",
+     "options": [
+      "On to the clipboard",
+      "In to the Recycle Bin",
+      "On to the Start menu",
+      "In to the Downloads list"
+     ],
+     "answer": 0,
+     "explain": "You can paste a snip at once. Save it to keep a file.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you open clipboard history?",
+     "options": [
+      "Win + V",
+      "Win + C",
+      "Ctrl + V",
+      "Win + H"
+     ],
+     "answer": 0,
+     "explain": "Win + V shows the list. Ctrl + V pastes only the newest item.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You close a desktop. What happens to its apps?",
+     "options": [
+      "They move to another desktop",
+      "They are uninstalled from the PC",
+      "They close without asking you",
+      "They are moved to the taskbar"
+     ],
+     "answer": 0,
+     "explain": "Nothing closes. The windows move across.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project: the festival programme",
+     "html": "<p>Doors open soon. Finish the programme.</p><ol><li>Snap <strong>Programme</strong> to the <strong>right</strong> half and <strong>Film notes</strong> to the left.</li><li>Add both film lines from the notes to the programme and <strong>save</strong>.</li><li>Make a second desktop and open <strong>Calculator</strong> on it.</li><li>Back on the first desktop, take a <strong>Window</strong> snip and save it in Pictures as <strong>Proof</strong>.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
+       "Documents/Programme/Film notes.txt": "Night Train 19:00\nThe Red Kite 21:00\n",
+       "Documents/Programme/Snack offers.txt": "Popcorn two for one before the first film\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "snap",
+        {
+         "app": "notepad",
+         "to": "right"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Programme/Film notes.txt"
+        }
+       ],
+       [
+        "snap",
+        {
+         "app": "notepad",
+         "to": "left"
+        }
+       ],
+       [
+        "front",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Programme/Programme.txt"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Moonlight Festival programme\nNight Train 19:00\nThe Red Kite 21:00\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ],
+       [
+        "desk_new",
+        {}
+       ],
+       [
+        "desk_go",
+        {
+         "n": 1
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "desk_go",
+        {
+         "n": 0
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "snip"
+        }
+       ],
+       [
+        "snip",
+        {
+         "mode": "window"
+        }
+       ],
+       [
+        "snip_save",
+        {
+         "path": "Pictures/Proof.png"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The programme lists both films and is saved",
+       "fail": "Add the two film lines and save the programme.",
+       "path": "Documents/Programme/Programme.txt",
+       "has": [
+        "Night Train 19:00",
+        "The Red Kite 21:00"
+       ]
+      },
+      {
+       "type": "window",
+       "label": "Programme is snapped",
+       "fail": "Snap the programme to the right or left half.",
+       "app": "notepad",
+       "path": "Documents/Programme/Programme.txt",
+       "snap": "right"
+      },
+      {
+       "type": "window",
+       "label": "Calculator is on a second desktop",
+       "fail": "Make a desktop and open Calculator there.",
+       "app": "calc",
+       "desk": 1
+      },
+      {
+       "type": "is",
+       "label": "The snip is of a window",
+       "fail": "Choose Window mode before New.",
+       "what": "shots.mode",
+       "is": "window"
+      },
+      {
+       "type": "file",
+       "label": "The proof is in Pictures",
+       "fail": "Save the snip in Pictures with the name Proof.",
+       "path": "Pictures/Proof.png"
+      }
+     ],
+     "solution": [
+      "Snap Programme to the right and Film notes to the left.",
+      "Copy both film lines into Programme and save.",
+      "Make a new desktop and open Calculator on it.",
+      "Go back to Desktop 1.",
+      "Take a Window snip and Save as Proof."
+     ],
+     "hint": "Put the programme on the right. Do the jobs in the order given.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 6 done",
+     "html": "<p>You can arrange windows, split jobs across desktops, use shortcuts, reuse copies and take screenshots. Next: apps and devices.</p>",
+     "remember": [
+      "Snap to see two things.",
+      "Desktops keep jobs apart.",
+      "Shortcuts and history save time."
+     ]
+    }
+   ]
+  }
+ ]
+}

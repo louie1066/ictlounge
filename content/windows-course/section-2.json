@@ -1,0 +1,1262 @@
+{
+ "lessons": [
+  {
+   "id": "move-and-resize-a-window",
+   "title": "Move and Resize a Window",
+   "summary": "Put a window where you want it, at the size you want.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Move it by the top",
+     "html": "<p>Noor wants a <strong>notice for the foyer</strong>, so you will be working in windows all afternoon. First, learn to push them around.</p><p>To move a window, point at its title bar, hold the mouse button, move, then let go. That is called <strong>dragging</strong>. On a tablet, drag with your finger.</p><!--term--><p>A phone screen is too small for this, so there every window fills the screen. The other buttons still work.</p>",
+     "terms": [
+      {
+       "word": "Drag",
+       "say": "Hold the button (or your finger) on something, move it, then let go.",
+       "eg": "Drag a window by its title bar"
+      }
+     ],
+     "image": {
+      "src": "windows-course/window-move-resize.svg",
+      "alt": "A window being dragged by its title bar, and resized by its bottom right corner.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pull an edge to resize",
+     "html": "<p>Move the pointer to an edge or a corner of a window until it becomes a double arrow. Now drag. A corner changes the width and the height together.</p><p>Without a mouse, click the small app picture at the left of the title bar. Choose <strong>Move</strong> or <strong>Size</strong>, use the arrow keys and press Enter.</p>",
+     "cheat": [
+      {
+       "code": "Drag the title bar",
+       "say": "Moves a window"
+      },
+      {
+       "code": "Drag an edge or corner",
+       "say": "Changes the size"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Full screen and back",
+     "html": "<p>The square button, <strong>Maximize</strong> (maximise), makes a window fill the screen. The same button then says <strong>Restore</strong> and puts the old size back.</p><!--term--><!--term--><p>Double-clicking the title bar does the same. <strong>Win + Up</strong> maximises too. On the practice PC, find it under the <strong>Keys</strong> button.</p>",
+     "terms": [
+      {
+       "word": "Maximise",
+       "say": "Make a window fill the screen.",
+       "eg": "The square button"
+      },
+      {
+       "word": "Minimise",
+       "say": "Hide a window on the taskbar without closing it.",
+       "eg": "The short line button"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Double-click the title bar",
+       "say": "Maximise or restore"
+      },
+      {
+       "code": "Win + Up",
+       "say": "Maximise the window"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: push a window about",
+     "html": "<p>Calculator and Notepad are open.</p><ol><li>Drag <strong>Notepad</strong> by its title bar.</li><li>Drag its bottom right corner to make it bigger.</li><li>Press its <strong>Maximize</strong> button, then <strong>Restore</strong>.</li><li>Right-click the title bar and look at the list.</li></ol>",
+     "win": {
+      "open": [
+       "calc",
+       "notepad"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A window fills the whole screen. Which button gives you back the smaller window?",
+     "options": [
+      "Restore, the middle button at the top",
+      "Close, the cross button at the far end",
+      "Minimise, the button with a short line",
+      "Start, the button at the middle below"
+     ],
+     "answer": 0,
+     "explain": "When a window is maximised, the middle button changes to Restore. It puts the window back to its old size.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: room to write",
+     "html": "<p>Noor wants a long notice. Make <strong>Notepad</strong> fill the screen. You will need <strong>Calculator</strong> later, so hide it without closing it.</p>",
+     "win": {
+      "open": [
+       "calc",
+       "notepad"
+      ],
+      "do": [
+       [
+        "max",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "min",
+        {
+         "app": "calc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Notepad fills the screen",
+       "fail": "Use the square button at the top of the Notepad window.",
+       "app": "notepad",
+       "state": "max"
+      },
+      {
+       "type": "window",
+       "label": "Calculator is hidden but still open",
+       "fail": "Bring Calculator to the front and use the button that hides it. Do not use the cross.",
+       "app": "calc",
+       "state": "min"
+      }
+     ],
+     "solution": [
+      "Click Maximize on Notepad.",
+      "Click Calculator on the taskbar if it is hidden.",
+      "Click Minimize on Calculator."
+     ],
+     "hint": "Three buttons: one hides, one fills the screen, one closes."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: the giant window",
+     "html": "<p>Omar left File Explorer filling the whole screen. Put it back to its <strong>smaller size</strong>. Then bring the <strong>Notepad</strong> window to the front.</p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Snack list.txt"
+        }
+       ],
+       "explorer"
+      ],
+      "before": [
+       [
+        "max",
+        {
+         "app": "explorer"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "restore",
+        {
+         "app": "explorer"
+        }
+       ],
+       [
+        "front",
+        {
+         "app": "notepad"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "File Explorer is its smaller size again",
+       "fail": "Look at the top right of File Explorer. The middle button now has a different job.",
+       "app": "explorer",
+       "state": "normal"
+      },
+      {
+       "type": "window",
+       "label": "Notepad is in front",
+       "fail": "Click the Notepad button on the taskbar.",
+       "app": "notepad",
+       "front": true
+      }
+     ],
+     "solution": [
+      "Click Restore on File Explorer.",
+      "Click Notepad on the taskbar."
+     ],
+     "hint": "The square button can also undo what it did."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Windows go where you put them.</p>",
+     "remember": [
+      "Drag the title bar to move, an edge to resize.",
+      "Maximise fills the screen. Restore puts it back.",
+      "Minimise hides but keeps your work."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "switch-between-windows",
+   "title": "Switch Between Windows",
+   "summary": "Jump from one window to another and clear the screen in one go.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The one in front",
+     "html": "<p>You can have lots of windows open, but you type into only one: the <strong>active window</strong>. It sits on top of the others.</p><!--term--><p>Click any part of a window to bring it forward. If it is completely covered, click its app button on the taskbar. When an app has two or more windows, a list appears: pick one.</p>",
+     "terms": [
+      {
+       "word": "Active window",
+       "say": "The window in front. Your typing goes into it."
+      }
+     ],
+     "image": {
+      "src": "windows-course/switch-windows.svg",
+      "alt": "Three overlapping windows with one in front, above a taskbar with a button for each app.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Taskbar button",
+       "say": "Brings that app to the front"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two quick switchers",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Way</th><th scope=\"col\">How</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>Task View</td><td>Click its taskbar button, or Win + Tab</td><td>Seeing every window as a small picture</td></tr><tr><td>Alt + Tab</td><td>Hold Alt and press Tab</td><td>Jumping back to the last window</td></tr><tr><td>Show desktop</td><td>Win + D</td><td>Hiding everything at once</td></tr></tbody></table></div><!--term--><p>Your own PC takes these keys, so on the practice PC press <strong>Keys</strong> and choose from the list.</p>",
+     "terms": [
+      {
+       "word": "Task View",
+       "say": "A screen that shows your open windows side by side so you can pick one.",
+       "eg": "Win + Tab"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Win + Tab",
+       "say": "Opens Task View"
+      },
+      {
+       "code": "Alt + Tab",
+       "say": "Switches to another window"
+      },
+      {
+       "code": "Win + D",
+       "say": "Shows the desktop"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: jump around",
+     "html": "<p>Three apps are open.</p><ol><li>Click each taskbar button in turn.</li><li>Click the <strong>Task View</strong> button and pick a window.</li><li>Press <strong>Keys</strong>, then <strong>Alt+Tab</strong>.</li><li>Press <strong>Win+D</strong> from the Keys list, then press it again.</li></ol>",
+     "win": {
+      "open": [
+       "calc",
+       "explorer",
+       "mail"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to see all your open windows together and choose one. What should you use?",
+     "options": [
+      "Task View, from the taskbar or Win + Tab",
+      "The Start menu, from the Windows key",
+      "The Close button on the front window",
+      "The clock at the right end of the taskbar"
+     ],
+     "answer": 0,
+     "explain": "Task View lays out your open windows as small pictures. Click the one you want.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Find out: the trailer time",
+     "html": "<p>Three notes are open. One of them says when the <strong>trailer</strong> starts. Find it and leave that window in front. Keep the other two open.</p>",
+     "win": {
+      "files": {
+       "Documents/Note A.txt": "Order 200 paper cups.\n",
+       "Documents/Note B.txt": "The trailer starts at 7.45 pm.\n",
+       "Documents/Note C.txt": "Omar is bringing the lemons.\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Note B.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Note A.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Note C.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Note B.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The note about the trailer is in front",
+       "fail": "Look through the notes one at a time. Stop on the one that talks about the trailer.",
+       "app": "notepad",
+       "path": "Documents/Note B.txt",
+       "front": true
+      },
+      {
+       "type": "window",
+       "label": "The cups note is still open",
+       "fail": "Do not close any note. Press Start again and only switch.",
+       "app": "notepad",
+       "path": "Documents/Note A.txt",
+       "given": true
+      },
+      {
+       "type": "window",
+       "label": "The lemons note is still open",
+       "fail": "Do not close any note. Press Start again and only switch.",
+       "app": "notepad",
+       "path": "Documents/Note C.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click Notepad on the taskbar.",
+      "Pick a note from the list and read it.",
+      "Stop on the note about the trailer."
+     ],
+     "hint": "Notepad has one taskbar button for all three windows."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a clear desk",
+     "html": "<p>Noor wants to see the desktop. <strong>Hide all the windows</strong>, but close none of them.</p>",
+     "win": {
+      "open": [
+       "calc",
+       "explorer",
+       "mail"
+      ],
+      "do": [
+       [
+        "show_desktop",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Calculator is hidden, not closed",
+       "fail": "Minimise Calculator, or use one key press that hides everything.",
+       "app": "calc",
+       "state": "min"
+      },
+      {
+       "type": "window",
+       "label": "File Explorer is hidden, not closed",
+       "fail": "File Explorer still needs hiding.",
+       "app": "explorer",
+       "state": "min"
+      },
+      {
+       "type": "window",
+       "label": "Mail is hidden, not closed",
+       "fail": "Mail still needs hiding.",
+       "app": "mail",
+       "state": "min"
+      }
+     ],
+     "solution": [
+      "Press the Keys button.",
+      "Choose Win+D."
+     ],
+     "hint": "There is a shortcut with D for desktop. Minimising one by one works too."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>No window can hide from you now.</p>",
+     "remember": [
+      "The window in front gets your typing.",
+      "Taskbar, Task View and Alt + Tab all switch windows.",
+      "Win + D shows the desktop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "type-and-save-in-notepad",
+   "title": "Type and Save in Notepad",
+   "summary": "Write a note, give it a name and find a place to keep it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Plain words, nothing fancy",
+     "html": "<p><strong>Notepad</strong> is for simple text. It suits lists, short notes and the first draft of our foyer notice.</p><!--term--><!--term--><p>The blinking line is the <strong>cursor</strong>. Letters appear where it is. Click to move it. Press Enter for a new line and Backspace to rub out.</p>",
+     "terms": [
+      {
+       "word": "Notepad",
+       "say": "A simple app for writing plain text."
+      },
+      {
+       "word": "Cursor",
+       "say": "The blinking line that shows where your typing will go."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Enter",
+       "say": "Starts a new line"
+      },
+      {
+       "code": "Backspace",
+       "say": "Deletes the letter before the cursor"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Save it, or lose it",
+     "html": "<p>What you type lives only in the window until you <strong>save</strong> it. A star before the name in the title bar means there are unsaved changes.</p><!--term--><!--term--><ol><li>Open the <strong>File</strong> menu and choose <strong>Save as</strong>.</li><li>Pick a folder, such as <strong>Documents</strong>.</li><li>Type a name in <strong>File name</strong>.</li><li>Press <strong>Save</strong>.</li></ol><p>After that, <strong>File</strong> then <strong>Save</strong> (or <strong>Ctrl + S</strong>) keeps your newest changes.</p>",
+     "terms": [
+      {
+       "word": "Save",
+       "say": "Keep your work on the PC so you can open it again."
+      },
+      {
+       "word": "File name",
+       "say": "What you call a saved file so you can find it.",
+       "eg": "Foyer notice"
+      }
+     ],
+     "image": {
+      "src": "windows-course/notepad-save.svg",
+      "alt": "An unsaved note with a star in its title, and the Save as box with a folder and a file name.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "File > Save as",
+       "say": "Saves with a new name"
+      },
+      {
+       "code": "Ctrl + S",
+       "say": "Saves changes"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: your first save",
+     "html": "<p>Practise on a spare note.</p><ol><li>Open <strong>Notepad</strong> from Start.</li><li>Type your favourite film.</li><li>Use <strong>File</strong>, then <strong>Save as</strong>, and name it <strong>My film</strong>.</li><li>Watch the title change.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "The title of a Notepad window starts with a star. What does that tell you?",
+     "options": [
+      "Some changes have not been saved yet",
+      "The file is a favourite of the staff",
+      "The window has been set to fill up",
+      "The note can be read but not changed"
+     ],
+     "answer": 0,
+     "explain": "The star warns you about unsaved changes. Save and it goes away.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tonight's notice",
+     "html": "<p>Write a notice with the film <strong>The Paper Boat</strong> and the words <strong>Doors open at 7 pm</strong>. Save it in <strong>Documents</strong> with the name <strong>Foyer notice</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Tonight: The Paper Boat\nDoors open at 7 pm\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Foyer notice.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Foyer notice is saved in Documents",
+       "fail": "Use File, then Save as. Choose Documents and type the name exactly.",
+       "path": "Documents/Foyer notice.txt",
+       "is": "file"
+      },
+      {
+       "type": "file",
+       "label": "The notice has the film and the time",
+       "fail": "Type both The Paper Boat and 7 pm, then save again.",
+       "path": "Documents/Foyer notice.txt",
+       "has": [
+        "The Paper Boat",
+        "7 pm"
+       ]
+      }
+     ],
+     "solution": [
+      "Open Start and click Notepad.",
+      "Type the two lines.",
+      "Open File and choose Save as.",
+      "Click Documents.",
+      "Type Foyer notice and press Save."
+     ],
+     "hint": "Type first, then look in the File menu."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: the wrong time",
+     "html": "<p>Omar typed <strong>6 pm</strong> by mistake. The film starts at <strong>8 pm</strong>. Correct the open note and save it.</p>",
+     "win": {
+      "files": {
+       "Documents/Show times.txt": "Tonight at Moonlight\nThe Paper Boat starts at 6 pm.\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Show times.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "Tonight at Moonlight\nThe Paper Boat starts at 8 pm.\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The saved note says 8 pm",
+       "fail": "Change the time, then use File and Save.",
+       "path": "Documents/Show times.txt",
+       "has": "8 pm"
+      },
+      {
+       "type": "file",
+       "label": "The wrong time is gone",
+       "fail": "The saved file still says 6 pm. Remove it and save.",
+       "path": "Documents/Show times.txt",
+       "lacks": "6 pm"
+      }
+     ],
+     "solution": [
+      "Click just after the 6.",
+      "Press Backspace and type 8.",
+      "Open File and choose Save."
+     ],
+     "hint": "Changing the words is only half the job."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can write something and keep it for later.</p>",
+     "remember": [
+      "Save as gives a file its name and folder.",
+      "A star in the title means unsaved.",
+      "Ctrl + S saves often and fast."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copy-cut-paste-undo",
+   "title": "Copy, Cut, Paste, Undo",
+   "summary": "Reuse words instead of typing them again, and take back mistakes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Select first",
+     "html": "<p>Before you can copy anything, you must <strong>select</strong> it. Drag across the words so they are highlighted. On a touch screen, press and hold a word, then move the handles.</p><!--term--><p><strong>Ctrl + A</strong> selects everything in the note.</p>",
+     "terms": [
+      {
+       "word": "Select",
+       "say": "Highlight something so the next command works on it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Ctrl + A",
+       "say": "Selects everything"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Copy or cut, then paste",
+     "html": "<p>Both put a copy on the <strong>clipboard</strong>, a hidden holding place. The difference is what stays behind.</p><!--term--><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Command</th><th scope=\"col\">Keys</th><th scope=\"col\">What happens</th></tr></thead><tbody><tr><td>Copy</td><td>Ctrl + C</td><td>The words stay where they were.</td></tr><tr><td>Cut</td><td>Ctrl + X</td><td>The words leave.</td></tr><tr><td>Paste</td><td>Ctrl + V</td><td>The words appear at the cursor.</td></tr></tbody></table></div><p>No keyboard? The same commands are in Notepad's <strong>Edit</strong> menu.</p>",
+     "terms": [
+      {
+       "word": "Clipboard",
+       "say": "Where Windows holds what you copied or cut."
+      },
+      {
+       "word": "Cut",
+       "say": "Take something away, ready to paste it elsewhere."
+      },
+      {
+       "word": "Paste",
+       "say": "Put in what is on the clipboard."
+      }
+     ],
+     "image": {
+      "src": "windows-course/clipboard-journey.svg",
+      "alt": "A line is copied to the clipboard from one page and pasted into another.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + C",
+       "say": "Copy"
+      },
+      {
+       "code": "Ctrl + X",
+       "say": "Cut"
+      },
+      {
+       "code": "Ctrl + V",
+       "say": "Paste"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The take-back button",
+     "html": "<p><strong>Undo</strong> reverses your last change. Press it again to go back further. It is in the <strong>Edit</strong> menu, or press <strong>Ctrl + Z</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Undo",
+       "say": "Take back the last thing you did.",
+       "eg": "Ctrl + Z"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Ctrl + Z",
+       "say": "Undo"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: copy and undo",
+     "html": "<p>Play with the snack list.</p><ol><li>Select one snack. Choose <strong>Edit</strong>, then <strong>Copy</strong>.</li><li>Click at the end and choose <strong>Paste</strong>.</li><li>Cut another snack.</li><li>Choose <strong>Undo</strong> until the list is as before.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Snack list.txt"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the same line in two places. Which pair of commands do you use?",
+     "options": [
+      "Copy the line, then paste it",
+      "Cut the line, then undo it",
+      "Select the line, then close it",
+      "Save the line, then delete it"
+     ],
+     "answer": 0,
+     "explain": "Copy leaves the line where it is and lets you paste it somewhere else.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: move an offer",
+     "html": "<p>The popcorn offer is in the wrong note. <strong>Cut</strong> the line <strong>Free popcorn refill tonight.</strong> from <strong>Offers</strong>, paste it into <strong>Foyer notice</strong> and save <strong>both</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Foyer notice.txt": "Tonight: The Paper Boat\nDoors open at 7 pm.\n",
+       "Documents/Offers.txt": "Offers\nHalf price lemonade on Friday.\nFree popcorn refill tonight.\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Foyer notice.txt"
+        }
+       ],
+       [
+        "notepad",
+        {
+         "path": "Documents/Offers.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "cut_text",
+        {
+         "text": "Free popcorn refill tonight."
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Foyer notice.txt"
+        }
+       ],
+       [
+        "paste_text",
+        {}
+       ],
+       [
+        "note_save",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The notice now has the offer",
+       "fail": "Paste the line into Foyer notice and save that window.",
+       "path": "Documents/Foyer notice.txt",
+       "has": "Free popcorn refill tonight."
+      },
+      {
+       "type": "file",
+       "label": "The offer has left Offers",
+       "fail": "Cut the line in Offers, do not copy it, and save that window too.",
+       "path": "Documents/Offers.txt",
+       "lacks": "Free popcorn refill tonight."
+      },
+      {
+       "type": "file",
+       "label": "The rest of the notice is still there",
+       "fail": "Keep the film line. Use Undo, or press Start again.",
+       "path": "Documents/Foyer notice.txt",
+       "has": "The Paper Boat",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Select the popcorn line in Offers.",
+      "Press Ctrl + X.",
+      "Press Ctrl + S.",
+      "Switch to Foyer notice with the taskbar.",
+      "Click at the end and press Ctrl + V.",
+      "Press Ctrl + S."
+     ],
+     "hint": "Each window needs its own save."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: a cat on the keys",
+     "html": "<p>The cinema cat walked across the keyboard and the foyer rules vanished. Get them back. There is no need to type them again.</p>",
+     "win": {
+      "files": {
+       "Documents/Foyer rules.txt": "Rules for the foyer\nNo drinks near the ticket machine.\nKeep the doors clear."
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Foyer rules.txt"
+        }
+       ]
+      ],
+      "before": [
+       [
+        "note_type",
+        {
+         "text": "Rules for the foyer\njjjjjjkkkk"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "jjjjjjkkkkkkkkppp"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "undo",
+        {}
+       ],
+       [
+        "undo",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The three rules are back as they were",
+       "fail": "Use Undo more than once, until all the rules show.",
+       "what": "wins[app=notepad].data.text",
+       "is": "Rules for the foyer\nNo drinks near the ticket machine.\nKeep the doors clear."
+      }
+     ],
+     "solution": [
+      "Open the Edit menu and choose Undo.",
+      "Choose Undo again."
+     ],
+     "hint": "One step back may not be enough."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Less typing, fewer mistakes.</p>",
+     "remember": [
+      "Select, then copy or cut, then paste.",
+      "Cut moves. Copy repeats.",
+      "Ctrl + Z takes back a mistake."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-right-click-menu",
+   "title": "The Right-Click Menu",
+   "summary": "Open the short list of things you can do with whatever you point at.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A menu that fits the thing",
+     "html": "<p>Point at something and press the <strong>right</strong> mouse button. A small <strong>menu</strong> appears with choices for that thing only.</p><!--term--><!--term--><p>On a touch screen, press and hold. With a keyboard, press <strong>Shift + F10</strong>. Press <strong>Esc</strong> to shut the menu without choosing.</p>",
+     "terms": [
+      {
+       "word": "Right-click",
+       "say": "Press the right mouse button to see choices.",
+       "eg": "Press and hold on touch"
+      },
+      {
+       "word": "Menu",
+       "say": "A list of choices you can pick from."
+      }
+     ],
+     "image": {
+      "src": "windows-course/right-click-menu.svg",
+      "alt": "A right mouse button, or a long press, opens a menu with Open, Cut, Copy, Rename and Delete.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Shift + F10",
+       "say": "Opens the right-click menu"
+      },
+      {
+       "code": "Esc",
+       "say": "Closes a menu"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "On a file, or on empty space",
+     "html": "<p>The list changes with where you click.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Right-click on</th><th scope=\"col\">You find</th></tr></thead><tbody><tr><td>A file</td><td>Open, Cut, Copy, Rename, Delete</td></tr><tr><td>Empty desktop</td><td>View, Sort by, Paste, New, Display settings, Personalize</td></tr><tr><td>A taskbar button</td><td>Pin and close choices</td></tr></tbody></table></div><p>On your own PC the menu may show a few of these as small picture buttons at the top.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look before you pick",
+     "html": "<p>Explore the menus. Esc closes any of them.</p><ol><li>Right-click an empty part of the desktop and open <strong>View</strong>.</li><li>Try <strong>Large icons</strong>.</li><li>Right-click the <strong>Welcome</strong> file.</li><li>Right-click the <strong>Recycle Bin</strong>.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "You are using a tablet with no mouse. How do you open the right-click menu for a file?",
+     "options": [
+      "Press on it and keep your finger still",
+      "Tap it twice as fast as you possibly can",
+      "Drag it down to the bottom of the screen",
+      "Tap the clock and then tap on the file"
+     ],
+     "answer": 0,
+     "explain": "A long press does the job of the right mouse button.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new note",
+     "html": "<p>Omar wants a shopping list right on the desktop. Use the right-click menu to make a <strong>new text document</strong> called <strong>Shopping</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "new_file",
+        {
+         "path": "Desktop/Shopping.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Shopping is on the desktop",
+       "fail": "Right-click empty desktop, choose New, then Text Document, and type the name Shopping before pressing Enter.",
+       "path": "Desktop/Shopping.txt",
+       "is": "file"
+      }
+     ],
+     "solution": [
+      "Right-click an empty part of the desktop.",
+      "Choose New, then Text Document.",
+      "Type Shopping and press Enter."
+     ],
+     "hint": "Look under New."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: messy desktop",
+     "html": "<p>Two files need attention. <strong>asdf</strong> is empty rubbish: delete it. <strong>posterz</strong> is badly named: rename it <strong>Poster ideas</strong>.</p>",
+     "win": {
+      "files": {
+       "Desktop/asdf.txt": "",
+       "Desktop/posterz.txt": "A big moon over the title.\n"
+      },
+      "do": [
+       [
+        "delete",
+        {
+         "paths": [
+          "Desktop/asdf.txt"
+         ]
+        }
+       ],
+       [
+        "rename",
+        {
+         "path": "Desktop/posterz.txt",
+         "to": "Poster ideas"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "gone",
+       "label": "asdf has gone",
+       "fail": "Right-click asdf and choose Delete.",
+       "path": "Desktop/asdf.txt"
+      },
+      {
+       "type": "file",
+       "label": "Poster ideas is on the desktop",
+       "fail": "Right-click posterz, choose Rename and type Poster ideas.",
+       "path": "Desktop/Poster ideas.txt",
+       "has": "moon"
+      },
+      {
+       "type": "gone",
+       "label": "The old name has gone",
+       "fail": "Rename the old file rather than making a new one.",
+       "path": "Desktop/posterz.txt"
+      }
+     ],
+     "solution": [
+      "Right-click asdf and choose Delete.",
+      "Right-click posterz and choose Rename.",
+      "Type Poster ideas and press Enter."
+     ],
+     "hint": "Both jobs start on the right mouse button."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>When you wonder what you can do with something, ask it.</p>",
+     "remember": [
+      "Right-click, or press and hold, for choices.",
+      "The menu depends on what you point at.",
+      "Esc closes a menu safely."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know, then finish the foyer notice.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "How do you move a window with a mouse?",
+     "options": [
+      "Drag it by its title bar",
+      "Drag it by its close button",
+      "Double-click its title bar",
+      "Right-click its taskbar button"
+     ],
+     "answer": 0,
+     "explain": "Hold the button on the title bar, move and let go. Double-clicking the title bar maximises instead.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which key press hides every window so you can see the desktop?",
+     "options": [
+      "Win + D",
+      "Alt + F4",
+      "Ctrl + S",
+      "Ctrl + A"
+     ],
+     "answer": 0,
+     "explain": "D stands for desktop. Alt + F4 closes a window, Ctrl + S saves and Ctrl + A selects everything.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the clipboard?",
+     "options": [
+      "The place that holds what you cut or copied",
+      "The list of files that you saved most lately",
+      "The strip that shows your open apps and clock",
+      "The folder where deleted files wait for you"
+     ],
+     "answer": 0,
+     "explain": "Copy and cut put things on the clipboard. Paste takes them from there.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You deleted a paragraph by mistake. What is the quickest fix?",
+     "options": [
+      "Press Ctrl + Z",
+      "Press Ctrl + V",
+      "Press Ctrl + A",
+      "Press Ctrl + X"
+     ],
+     "answer": 0,
+     "explain": "Ctrl + Z is Undo. It brings back what you just removed.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you use Save as instead of Save?",
+     "options": [
+      "When you want to choose a name or place",
+      "When you want to close without any change",
+      "When you want to paste words into a note",
+      "When you want to make the window bigger"
+     ],
+     "answer": 0,
+     "explain": "Save as asks for a name and a folder. Save just keeps the changes in the same file.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you see the choices for one particular file?",
+     "options": [
+      "Right-click the file",
+      "Minimise the window",
+      "Click the clock once",
+      "Drag the title bar"
+     ],
+     "answer": 0,
+     "explain": "The right-click menu belongs to the thing you point at.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project: the foyer notice",
+     "html": "<p>Noor has left the offer in a note. Make the finished notice.</p><ol><li>Open a second Notepad window with <strong>File</strong>, then <strong>New window</strong>.</li><li>Type <strong>Tonight at Moonlight</strong> and <strong>The Paper Boat, 8 pm</strong>.</li><li>Copy the offer line from <strong>Noor notes</strong> and paste it under your words.</li><li>Save it in <strong>Documents</strong> as <strong>Tonight</strong>.</li><li>Close Noor's notes. Make your notice fill the screen.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Noor notes.txt": "For the foyer notice:\nFree popcorn refill after 8 pm.\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Noor notes.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Tonight at Moonlight\nThe Paper Boat, 8 pm\n"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "Free popcorn refill after 8 pm."
+        }
+       ],
+       [
+        "paste_text",
+        {}
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Tonight.txt"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Noor notes.txt"
+        }
+       ],
+       [
+        "close",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Tonight.txt"
+        }
+       ],
+       [
+        "max",
+        {
+         "app": "notepad"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Tonight has your heading and the film",
+       "fail": "Type both lines and save the file in Documents as Tonight.",
+       "path": "Documents/Tonight.txt",
+       "has": [
+        "Tonight at Moonlight",
+        "The Paper Boat",
+        "8 pm"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The offer is in your notice",
+       "fail": "Copy the whole offer line from Noor notes, paste it into your notice and save again.",
+       "path": "Documents/Tonight.txt",
+       "has": "Free popcorn refill after 8 pm."
+      },
+      {
+       "type": "file",
+       "label": "Noor's notes still hold the offer",
+       "fail": "Copy the line, do not cut it.",
+       "path": "Documents/Noor notes.txt",
+       "has": "Free popcorn refill after 8 pm.",
+       "given": true
+      },
+      {
+       "type": "window",
+       "label": "Noor's notes are closed",
+       "fail": "Switch to Noor notes and close that window.",
+       "app": "notepad",
+       "path": "Documents/Noor notes.txt",
+       "open": false
+      },
+      {
+       "type": "window",
+       "label": "The notice fills the screen",
+       "fail": "Maximise the window that holds Tonight.",
+       "app": "notepad",
+       "path": "Documents/Tonight.txt",
+       "state": "max"
+      }
+     ],
+     "solution": [
+      "Choose File, then New window.",
+      "Type the two lines and press Enter.",
+      "Switch to Noor notes, select the offer and press Ctrl + C.",
+      "Switch back and press Ctrl + V.",
+      "Choose File, Save as, Documents, name it Tonight and save.",
+      "Close Noor notes.",
+      "Click Maximize on your notice."
+     ],
+     "hint": "Take the steps in order, and save after you paste.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 2 done",
+     "html": "<p>The foyer has its notice, and you handled windows and words like a pro. In Section 3 you will sort out Omar's files.</p><p>On your own PC, try making a shopping list in Notepad and saving it.</p>",
+     "remember": [
+      "Move, resize, switch and tidy your windows.",
+      "Copy, cut, paste and undo save typing.",
+      "Save your work with a clear name."
+     ]
+    }
+   ]
+  }
+ ]
+}

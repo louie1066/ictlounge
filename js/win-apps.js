@@ -65,7 +65,9 @@
   function sync(box, sig, fill) {
     if (box.waSig === sig) { return; }
     box.waSig = sig;
-    var a = DOC.activeElement, had = !!a && box.contains(a), k = had ? a.getAttribute("data-key") : null, top = box.scrollTop;
+    var home = box.closest(".win-window"), a = DOC.activeElement;
+    /* never pull the focus back into a window that has just gone behind: the shell would bring it to the front again */
+    var had = !!a && box.contains(a) && (!home || home.classList.contains("is-front")), k = had ? a.getAttribute("data-key") : null, top = box.scrollTop;
     empty(box);
     fill();
     box.scrollTop = top;
@@ -581,7 +583,7 @@
     }) };
   }
   function snipSvg(p, marked, strokes) {
-    var W = p.size[0], H = p.size[1], a = p.area, clip = "", open = "", close = "";
+    var W = p.size[0], H = p.size[1], a = p.area, clip, open, close;
     var o = "<rect width='" + W + "' height='" + H + "' class='wa-pic-bg'/><circle cx='" + W * 0.82 + "' cy='" + H * 0.2 + "' r='" + H * 0.09 + "' class='wa-pic-moon'/>";
     p.wins.forEach(function (w) {
       o += "<rect x='" + w[1] + "' y='" + w[2] + "' width='" + w[3] + "' height='" + w[4] + "' rx='10' class='wa-pic-win'/>" +
@@ -593,10 +595,10 @@
       o += "<rect x='" + p.bar[0] + "' y='" + p.bar[1] + "' width='" + p.bar[2] + "' height='" + p.bar[3] + "' class='wa-pic-title'/>";
       [-2, -1, 0, 1, 2].forEach(function (i) { o += "<circle cx='" + (p.bar[0] + p.bar[2] / 2 + i * Math.min(36, p.bar[2] / 8)) + "' cy='" + (p.bar[1] + p.bar[3] / 2) + "' r='" + Math.min(p.bar[2], p.bar[3]) * 0.26 + "' class='wa-pic-dot'/>"; });
     }
-    if (p.path) {
-      clip = "<clipPath id='wa-free'><polygon points='" + p.path.join(" ") + "'/></clipPath>";
-      open = "<g clip-path='url(#wa-free)'>"; close = "</g>";
-    }
+    /* only what was inside the chosen part shows */
+    var id = "wa-clip-" + (++formNum);
+    clip = "<clipPath id='" + id + "'>" + (p.path ? "<polygon points='" + p.path.join(" ") + "'/>" : "<rect x='" + a[0] + "' y='" + a[1] + "' width='" + a[2] + "' height='" + a[3] + "'/>") + "</clipPath>";
+    open = "<g clip-path='url(#" + id + ")'>"; close = "</g>";
     var unit = Math.max(a[2], a[3]) / 100, pen = "";
     if (marked && !strokes.length) { pen = "<ellipse cx='" + (a[0] + a[2] / 2) + "' cy='" + (a[1] + a[3] / 2) + "' rx='" + a[2] * 0.32 + "' ry='" + a[3] * 0.26 + "' class='wa-pic-pen' stroke-width='" + unit + "'/>"; }
     strokes.forEach(function (s) { pen += "<polyline points='" + s.join(" ") + "' class='wa-pic-pen' stroke-width='" + unit + "'/>"; });
@@ -950,14 +952,15 @@
       var ui = c.ui, st = c.st, root = c.root;
       var screen = el("div", "wa-calc-screen"), out = el("output", "wa-calc-out", st.d);
       out.setAttribute("aria-live", "polite");
-      add(screen, el("span", "wa-muted", st.line || " "), out);
+      var copy = btn(ui, "Copy", "copy", function () { if (ui.act("copy_text", { text: st.d }).ok) { ui.toast("Copied", st.d); } });
+      add(screen, copy, add(el("div", "wa-calc-num"), el("span", "wa-muted", st.line || " "), out));
       var pad = el("div", "wa-calc-pad");
       KEYS.forEach(function (k) {
         var b = key(ui.button("wa-calc-key" + (/^\d$|^\.$|±/.test(k[0]) ? " is-num" : k[0] === "=" ? " is-eq" : ""), k[0], function () { press(st, k[0]); c.redraw(); }), "k" + k[0]);
         if (k[1]) { b.setAttribute("aria-label", k[1]); }
         pad.appendChild(b);
       });
-      add(root, screen, add(el("div", "wa-ctl"), btn(ui, "Copy", "copy", function () { if (ui.act("copy_text", { text: st.d }).ok) { ui.toast("Copied", st.d); } })), pad);
+      add(root, screen, pad);
     }
   });
 

@@ -1,0 +1,1488 @@
+{
+ "lessons": [
+  {
+   "id": "windows-search-the-pc",
+   "title": "Search the PC",
+   "summary": "Find apps, settings and files by typing, without opening folder after folder.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A festival and a muddle",
+     "html": "<p>Moonlight Cinema is holding a film festival. Noor needs old lists, pictures and clips from the <strong>archive</strong>, the place where old things are kept. Some are buried deep in folders.</p><p>You do not need to remember where a file is. You can <strong>search</strong> for part of its name.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Search",
+       "say": "Ask the PC to find things that match the words you type."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Search from Start",
+     "html": "<p>Open <strong>Start</strong> and type. The <strong>results</strong> are sorted into <strong>Apps</strong>, <strong>Settings</strong> and <strong>Files</strong>. Click the one you want.</p><!--term--><ol><li>Open <strong>Start</strong> and type <strong>bright</strong>. A setting appears.</li><li>Clear the box and type <strong>rota</strong>. Files appear, with the folder under each name.</li></ol>",
+     "win": {},
+     "terms": [
+      {
+       "word": "Result",
+       "say": "One thing that a search has found."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Start, then type",
+       "say": "Searches apps, settings and files"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Search inside a folder",
+     "html": "<p>File Explorer has its own <strong>search box</strong>, at the top right. It looks in the folder you are in, and in all the folders inside it. Open <strong>Documents</strong> first to search just your documents.</p><p>Type a part of the name and wait a moment, or press Enter. Each result shows where the file lives. Clear the box to see the folder again.</p>",
+     "image": {
+      "src": "windows-course/two-search-boxes.svg",
+      "alt": "Start search looks across the whole PC. The search box in a folder looks only in that folder and the folders inside it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You remember that a file has the word guests in its name, but not where you saved it. What should you do?",
+     "options": [
+      "Type guests in the Start search box",
+      "Open every folder and read each file name",
+      "Restart the PC and look in Recent again",
+      "Make a new file and give it the same name"
+     ],
+     "answer": 0,
+     "explain": "Start searches for the word across your files, so you do not have to know the folder.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find the guest list",
+     "html": "<p>Mr Lee is on the phone and asks if his name is on the festival guest list. Find the list and open it.</p>",
+     "win": {
+      "files": {
+       "Documents/Archive/Films 1960s.txt": "The Red Kite\nHarbour Lights\n",
+       "Documents/Archive/Films 1970s.txt": "Night Train\nThe Paper Boat\n",
+       "Documents/Archive/Old reels/Festival guests.txt": {
+        "t": "Festival guests\nMrs Ahmed, film collector\nMr Lee, projectionist\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Archive/Old reels/Reel repairs.txt": "Harbour Lights reel 2 has a torn corner.\n"
+      },
+      "do": [
+       [
+        "search",
+        {
+         "text": "guests",
+         "where": "start"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Documents/Archive/Old reels/Festival guests.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The guest list is open",
+       "fail": "Search for a word that the file name would have, then open the result.",
+       "app": "notepad",
+       "path": "Documents/Archive/Old reels/Festival guests.txt"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Type guests.",
+      "Click Festival guests under Files."
+     ],
+     "hint": "Think of a word that a list of visitors might have in its name."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the torn reel",
+     "html": "<p>A note about a damaged reel is somewhere in <strong>Documents</strong>. Its name has the word <strong>repairs</strong>. Put a <strong>copy</strong> of it on the <strong>Desktop</strong>, so Noor sees it.</p>",
+     "win": {
+      "files": {
+       "Documents/Archive/Films 1960s.txt": "The Red Kite\nHarbour Lights\n",
+       "Documents/Archive/Films 1970s.txt": "Night Train\nThe Paper Boat\n",
+       "Documents/Archive/Old reels/Festival guests.txt": {
+        "t": "Festival guests\nMrs Ahmed, film collector\nMr Lee, projectionist\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Archive/Old reels/Reel repairs.txt": "Harbour Lights reel 2 has a torn corner.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "search",
+        {
+         "text": "repairs",
+         "where": "files"
+        }
+       ],
+       [
+        "copy",
+        {
+         "paths": [
+          "Documents/Archive/Old reels/Reel repairs.txt"
+         ],
+         "to": "Desktop"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "A copy is on the Desktop",
+       "fail": "Search in Documents, then copy the file you find and paste it on the Desktop.",
+       "path": "Desktop/Reel repairs.txt"
+      },
+      {
+       "type": "file",
+       "label": "The first copy is still in the archive",
+       "fail": "The task says copy, not move. Put the file back in Old reels.",
+       "path": "Documents/Archive/Old reels/Reel repairs.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Type repairs in the search box of the Documents window.",
+      "Right-click Reel repairs and choose Copy.",
+      "Right-click the empty desktop and choose Paste. On a touch screen, press and hold the file and use Copy to..."
+     ],
+     "hint": "Use the search box at the top right of the window. Then copy and paste as you did before."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Searching is often faster than clicking through folders. Good file names make it work well, so name files with words you would search for.</p>",
+     "remember": [
+      "Start search: apps, settings and files.",
+      "Folder search: this folder and the folders inside it.",
+      "Clear the search box to see the folder again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-sort-group-and-view",
+   "title": "Sort, Group and View",
+   "summary": "Change how a folder looks so the file you want stands out.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three buttons, three jobs",
+     "html": "<p>A long folder is easier to read when you arrange it. File Explorer has <strong>Sort</strong> and <strong>View</strong> buttons, and <strong>Group by</strong> sits inside the Sort menu. None of them changes your files.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "View",
+       "say": "How files are drawn: big pictures, a list or details."
+      },
+      {
+       "word": "Sort",
+       "say": "Put files in order, such as by name or size."
+      },
+      {
+       "word": "Group",
+       "say": "Split a list under headings, such as by type."
+      }
+     ],
+     "image": {
+      "src": "windows-course/sort-group-view.svg",
+      "alt": "The same files shown three ways: as large pictures, sorted by size and grouped by type.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pick a view",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">View</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>Large icons</td><td>Finding a picture by looking</td></tr><tr><td>List</td><td>Fitting many names on screen</td></tr><tr><td>Details</td><td>Comparing dates, types and sizes</td></tr></tbody></table></div><p>In <strong>Details</strong> view you can click a column heading, such as <strong>Size</strong>, to sort by it. Click it again to turn the order round.</p>",
+     "cheat": [
+      {
+       "code": "View > Details",
+       "say": "Shows date, type and size"
+      },
+      {
+       "code": "Sort > Size",
+       "say": "Orders files by how big they are"
+      },
+      {
+       "code": "Sort > Group by > Type",
+       "say": "Puts files under type headings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: move the files around",
+     "html": "<p>This is the festival folder. Nothing here can be harmed.</p><ol><li>Choose <strong>View</strong>, then <strong>Large icons</strong>.</li><li>Go back to <strong>Details</strong> and click the <strong>Date modified</strong> heading twice.</li><li>Choose <strong>Sort</strong>, <strong>Group by</strong>, <strong>Type</strong>.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Archive/Opening night.mp4": {
+        "kb": 91000,
+        "date": "2026-08-20 19:00"
+       },
+       "Documents/Archive/Kite trailer.mp4": {
+        "kb": 12400,
+        "date": "2026-10-09 11:00"
+       },
+       "Documents/Archive/Harbour still.jpg": {
+        "kb": 2200,
+        "date": "2026-09-30 15:00"
+       },
+       "Documents/Archive/Train still.jpg": {
+        "kb": 3100,
+        "date": "2026-10-02 09:30"
+       },
+       "Documents/Archive/Film list.txt": {
+        "t": "The Red Kite\nHarbour Lights\nNight Train\n",
+        "date": "2026-10-11 16:00"
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Archive"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the newest file in a long folder to be at the top. What do you do?",
+     "options": [
+      "Sort by date modified, in descending order",
+      "Sort by name, in ascending order from A to Z",
+      "Change the view to extra large icons only",
+      "Group by type and open the first heading"
+     ],
+     "answer": 0,
+     "explain": "Descending date order puts the latest date first. Ascending would put the oldest first.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make room",
+     "html": "<p>The archive is taking too much space. Find the <strong>biggest</strong> file in it and delete that one file.</p>",
+     "win": {
+      "files": {
+       "Documents/Archive/Opening night.mp4": {
+        "kb": 91000,
+        "date": "2026-08-20 19:00"
+       },
+       "Documents/Archive/Kite trailer.mp4": {
+        "kb": 12400,
+        "date": "2026-10-09 11:00"
+       },
+       "Documents/Archive/Harbour still.jpg": {
+        "kb": 2200,
+        "date": "2026-09-30 15:00"
+       },
+       "Documents/Archive/Train still.jpg": {
+        "kb": 3100,
+        "date": "2026-10-02 09:30"
+       },
+       "Documents/Archive/Film list.txt": {
+        "t": "The Red Kite\nHarbour Lights\nNight Train\n",
+        "date": "2026-10-11 16:00"
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Archive"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "sort",
+        {
+         "by": "size",
+         "desc": true
+        }
+       ],
+       [
+        "delete",
+        {
+         "paths": [
+          "Documents/Archive/Opening night.mp4"
+         ]
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "in_bin",
+       "label": "The biggest file is in the Recycle Bin",
+       "fail": "Sort by Size so the largest number is easy to spot, then delete that file.",
+       "name": "Opening night.mp4"
+      },
+      {
+       "type": "count",
+       "label": "The other files are still there",
+       "fail": "Only one file should go. Restore the others from the Recycle Bin.",
+       "path": "Documents/Archive",
+       "n": 4,
+       "given": false
+      }
+     ],
+     "solution": [
+      "Click the Size heading until the largest file is at the top.",
+      "Click that file.",
+      "Press the Delete button."
+     ],
+     "hint": "Which column tells you how big a file is?"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set up the folder for Noor",
+     "html": "<p>Noor wants to see the archive in <strong>Details</strong> view, <strong>newest first</strong>, with the files <strong>grouped by type</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Archive/Opening night.mp4": {
+        "kb": 91000,
+        "date": "2026-08-20 19:00"
+       },
+       "Documents/Archive/Kite trailer.mp4": {
+        "kb": 12400,
+        "date": "2026-10-09 11:00"
+       },
+       "Documents/Archive/Harbour still.jpg": {
+        "kb": 2200,
+        "date": "2026-09-30 15:00"
+       },
+       "Documents/Archive/Train still.jpg": {
+        "kb": 3100,
+        "date": "2026-10-02 09:30"
+       },
+       "Documents/Archive/Film list.txt": {
+        "t": "The Red Kite\nHarbour Lights\nNight Train\n",
+        "date": "2026-10-11 16:00"
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Archive"
+        }
+       ]
+      ],
+      "before": [
+       [
+        "view",
+        {
+         "mode": "large"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "view",
+        {
+         "mode": "details"
+        }
+       ],
+       [
+        "sort",
+        {
+         "by": "date",
+         "desc": true
+        }
+       ],
+       [
+        "group",
+        {
+         "by": "type"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The view is Details",
+       "fail": "Open the View menu and pick the view that shows columns.",
+       "what": "wins[app=explorer].data.view",
+       "is": "details"
+      },
+      {
+       "type": "is",
+       "label": "Files are sorted by date",
+       "fail": "Open the Sort menu and pick Date modified.",
+       "what": "wins[app=explorer].data.sort",
+       "is": "date"
+      },
+      {
+       "type": "is",
+       "label": "Newest comes first",
+       "fail": "In the Sort menu, choose Descending.",
+       "what": "wins[app=explorer].data.desc",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Files are grouped by type",
+       "fail": "Open Sort, then Group by, and pick the right one.",
+       "what": "wins[app=explorer].data.group",
+       "is": "type"
+      }
+     ],
+     "solution": [
+      "Choose View, then Details.",
+      "Choose Sort, then Date modified.",
+      "Choose Sort, then Descending.",
+      "Choose Sort, Group by, Type."
+     ],
+     "hint": "Three things to set: the view, the order and the groups."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Arrange a folder to answer a question: Which is biggest? Which is newest? Which are the pictures?</p>",
+     "remember": [
+      "View changes the look.",
+      "Sort changes the order.",
+      "Group by adds headings. Your files stay the same."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-tabs-in-file-explorer",
+   "title": "Tabs in File Explorer",
+   "summary": "Keep several folders open in one window.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One window, several folders",
+     "html": "<p>Copying between two folders can mean a lot of going back and forth. A <strong>tab</strong> keeps each folder ready in the same window.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Tab",
+       "say": "A page inside a window. Each tab can show its own folder."
+      }
+     ],
+     "image": {
+      "src": "windows-course/explorer-tabs.svg",
+      "alt": "A File Explorer window with three tabs, a plus button for a new tab and a cross to close each one.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Open, switch, close",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">To do this</th><th scope=\"col\">Do this</th></tr></thead><tbody><tr><td>Open a new tab</td><td>Click the <strong>+</strong> beside the tabs</td></tr><tr><td>Open a folder in its own tab</td><td>Right-click the folder, <strong>Open in new tab</strong></td></tr><tr><td>Change tab</td><td>Click the tab</td></tr><tr><td>Close a tab</td><td>Click its cross</td></tr></tbody></table></div><p>On a touch screen, press and hold a folder to get the menu. On your own PC, <strong>Ctrl + T</strong> opens a tab. On this page your browser may take those keys, so use the + button.</p>",
+     "cheat": [
+      {
+       "code": "+ button",
+       "say": "Opens a new tab in File Explorer"
+      },
+      {
+       "code": "Open in new tab",
+       "say": "Right-click choice for a folder"
+      },
+      {
+       "code": "Ctrl + T",
+       "say": "New tab on your own PC"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: three tabs",
+     "html": "<p>Try the buttons.</p><ol><li>Right-click <strong>Archive</strong> and choose <strong>Open in new tab</strong>.</li><li>Click <strong>+</strong> and choose <strong>Pictures</strong> in the list at the side.</li><li>Click between the tabs, then close one.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Archive/Films 1960s.txt": "The Red Kite\nHarbour Lights\n",
+       "Documents/Archive/Films 1970s.txt": "Night Train\nThe Paper Boat\n",
+       "Documents/Archive/Old reels/Festival guests.txt": {
+        "t": "Festival guests\nMrs Ahmed, film collector\nMr Lee, projectionist\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Archive/Old reels/Reel repairs.txt": "Harbour Lights reel 2 has a torn corner.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A window has two tabs. You close one of them with its cross. What happens?",
+     "options": [
+      "The other tab stays open in the window",
+      "Both tabs close and the window goes away",
+      "The folder shown in that tab is deleted",
+      "The files in the tab move to the other"
+     ],
+     "answer": 0,
+     "explain": "Closing a tab only closes that view. The folder and its files stay where they are.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two folders at hand",
+     "html": "<p>Noor wants both the <strong>Archive</strong> folder and the <strong>Pictures</strong> folder open in tabs of one window.</p>",
+     "win": {
+      "files": {
+       "Documents/Archive/Films 1960s.txt": "The Red Kite\nHarbour Lights\n",
+       "Documents/Archive/Films 1970s.txt": "Night Train\nThe Paper Boat\n",
+       "Documents/Archive/Old reels/Festival guests.txt": {
+        "t": "Festival guests\nMrs Ahmed, film collector\nMr Lee, projectionist\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Archive/Old reels/Reel repairs.txt": "Harbour Lights reel 2 has a torn corner.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Archive"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "tab_new",
+        {
+         "path": "Pictures"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A tab shows the Archive folder",
+       "fail": "Keep one tab on Documents, Archive.",
+       "what": "wins[app=explorer].data.tabs",
+       "has": "Documents/Archive",
+       "given": true
+      },
+      {
+       "type": "is",
+       "label": "A tab shows Pictures",
+       "fail": "Open a new tab, then pick Pictures in the list at the side.",
+       "what": "wins[app=explorer].data.tabs",
+       "has": "Pictures"
+      }
+     ],
+     "solution": [
+      "Click the + button.",
+      "Click Pictures in the list at the side."
+     ],
+     "hint": "Do not change the folder in your first tab. Make a second one."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: borrow a picture",
+     "html": "<p>The festival poster needs <strong>Foyer.jpg</strong>, from Pictures. Put a <strong>copy</strong> in <strong>Documents/Archive</strong>. Use a tab for each folder.</p>",
+     "win": {
+      "files": {
+       "Documents/Archive/Films 1960s.txt": "The Red Kite\nHarbour Lights\n",
+       "Documents/Archive/Films 1970s.txt": "Night Train\nThe Paper Boat\n",
+       "Documents/Archive/Old reels/Festival guests.txt": {
+        "t": "Festival guests\nMrs Ahmed, film collector\nMr Lee, projectionist\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Archive/Old reels/Reel repairs.txt": "Harbour Lights reel 2 has a torn corner.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Pictures"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "file_copy",
+        {
+         "paths": [
+          "Pictures/Foyer.jpg"
+         ]
+        }
+       ],
+       [
+        "tab_new",
+        {
+         "path": "Documents/Archive"
+        }
+       ],
+       [
+        "file_paste",
+        {
+         "to": "Documents/Archive"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "A copy is in the Archive",
+       "fail": "Copy Foyer in Pictures, open the Archive in a tab and paste there.",
+       "path": "Documents/Archive/Foyer.jpg"
+      },
+      {
+       "type": "file",
+       "label": "The picture is still in Pictures",
+       "fail": "Use Copy, not Cut. Put the picture back in Pictures.",
+       "path": "Pictures/Foyer.jpg",
+       "given": true
+      },
+      {
+       "type": "is",
+       "label": "The window has two tabs or more",
+       "fail": "Use a second tab for the Archive.",
+       "what": "wins[app=explorer].data.tabs",
+       "has": "Documents/Archive"
+      }
+     ],
+     "solution": [
+      "Right-click Foyer and choose Copy.",
+      "Click + and open Documents, then Archive.",
+      "Click Paste."
+     ],
+     "hint": "Copy in one tab, then paste in the other."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Tabs keep your screen tidy: one window can hold every folder for a job.</p>",
+     "remember": [
+      "+ opens a new tab.",
+      "Open in new tab works on a folder.",
+      "Closing a tab does not delete anything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-zip-files",
+   "title": "ZIP Files",
+   "summary": "Pack several files into one, and unpack a ZIP you have been sent.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One parcel for many files",
+     "html": "<p>A <strong>ZIP file</strong> packs files and folders into one file, which can take less space. It is handy when you send a set of files.</p><!--term--><p>To <strong>compress</strong> is to pack. To <strong>extract</strong> is to unpack.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "ZIP file",
+       "say": "One file that holds other files, often made smaller."
+      },
+      {
+       "word": "Compress",
+       "say": "Pack files into a ZIP file."
+      },
+      {
+       "word": "Extract",
+       "say": "Take the files out of a ZIP file."
+      }
+     ],
+     "image": {
+      "src": "windows-course/zip-and-extract.svg",
+      "alt": "Compress packs several files into one ZIP file. Extract all unpacks them into a normal folder.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make one and open one",
+     "html": "<p>To pack: select the files or folder, right-click and choose <strong>Compress to ZIP file</strong>. The new ZIP appears beside them, and you can type a name. On your own PC the choice may be worded <strong>Compress to...</strong> and then ZIP.</p><p>To unpack: right-click the ZIP and choose <strong>Extract all</strong>. You can look inside a ZIP by opening it, but extract before you work on a file.</p>",
+     "cheat": [
+      {
+       "code": "Compress to ZIP file",
+       "say": "Packs the selected items"
+      },
+      {
+       "code": "Extract all",
+       "say": "Unpacks a ZIP into a folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look inside",
+     "html": "<p>Downloads holds a ZIP with ticket prices.</p><ol><li>Double-click <strong>tickets</strong> to look inside.</li><li>Go back, right-click <strong>tickets</strong> and choose <strong>Extract all</strong>.</li><li>Choose <strong>Extract</strong> and see the new folder.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Downloads"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Noor emails you a ZIP file and asks you to change one of the lists inside. What do you do first?",
+     "options": [
+      "Extract the files, then edit the extracted list",
+      "Rename the ZIP file so that it ends in txt",
+      "Delete the ZIP and ask for the files again",
+      "Print the ZIP file and write on the paper"
+     ],
+     "answer": 0,
+     "explain": "Extract first. Then you have normal files that you can open, change and save.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pack the festival folder",
+     "html": "<p>Noor wants to send the <strong>Festival pack</strong> folder (in Documents) to the printer's shop as one file. Make a ZIP of that folder.</p>",
+     "win": {
+      "files": {
+       "Documents/Festival pack/Running order.txt": "1 Welcome\n2 First film\n",
+       "Documents/Festival pack/Poster words.txt": "Moonlight Film Festival\nFriday to Sunday\nOld films on the big screen\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "zip",
+        {
+         "paths": [
+          "Documents/Festival pack"
+         ]
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Documents has a ZIP of the folder",
+       "fail": "In Documents, right-click the Festival pack folder itself and choose the Compress choice. Keep the name it suggests.",
+       "what": "fs",
+       "is": {
+        "Documents/Festival pack.zip": {
+         "zip": {
+          "Festival pack/Running order.txt": {},
+          "Festival pack/Poster words.txt": {}
+         }
+        }
+       }
+      },
+      {
+       "type": "file",
+       "label": "The folder is still there",
+       "fail": "Compressing leaves the folder in place. Get it back if you removed it.",
+       "path": "Documents/Festival pack",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Right-click Festival pack.",
+      "Choose Compress to ZIP file.",
+      "Press Enter to keep the name."
+     ],
+     "hint": "Pack the folder, not the files one by one."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what is the deadline?",
+     "html": "<p>Mrs Ahmed, who lends old films, sent <strong>Film loan.zip</strong>. It is in Downloads. Extract it, then open the <strong>Loan form</strong> from the new folder to find out when the reels must go back.</p>",
+     "win": {
+      "files": {
+       "Downloads/Film loan.zip": {
+        "kb": 3,
+        "date": "2026-10-12 10:00",
+        "zip": {
+         "Loan form.txt": {
+          "t": "Film loan form\nReturn all reels by 30 October.\n",
+          "kb": 1
+         },
+         "Reel list.txt": {
+          "t": "Reel 1: The Red Kite\nReel 2: Harbour Lights\n",
+          "kb": 1
+         }
+        }
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Downloads"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "unzip",
+        {
+         "path": "Downloads/Film loan.zip"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Downloads/Film loan/Loan form.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The files are extracted",
+       "fail": "Right-click Film loan and choose Extract all. Keep the folder it suggests.",
+       "path": "Downloads/Film loan/Loan form.txt"
+      },
+      {
+       "type": "window",
+       "label": "The extracted loan form is open",
+       "fail": "Open the new Film loan folder and double-click the loan form.",
+       "app": "notepad",
+       "path": "Downloads/Film loan/Loan form.txt"
+      }
+     ],
+     "solution": [
+      "Right-click Film loan and choose Extract all.",
+      "Choose Extract.",
+      "Double-click Loan form."
+     ],
+     "hint": "Looking inside the ZIP is not enough. Unpack it first."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>ZIP files are common for downloads and email. Only open one if you know who sent it, because a ZIP can hide a harmful file.</p>",
+     "remember": [
+      "Compress packs. Extract all unpacks.",
+      "Extract before you edit.",
+      "Do not open a ZIP from a stranger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-usb-sticks",
+   "title": "USB Sticks",
+   "summary": "Copy files to and from a USB stick, and eject it safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A pocket drive",
+     "html": "<p>A <strong>USB stick</strong> is a small drive you plug into the PC. It moves files between computers without the internet.</p><!--term--><p>When it is in, File Explorer shows <strong>USB Drive (E:)</strong> in the list at the side. The letter may differ on your PC.</p><!--term-->",
+     "terms": [
+      {
+       "word": "USB stick",
+       "say": "A small drive that plugs into the PC and stores files."
+      },
+      {
+       "word": "Drive",
+       "say": "A place that stores files. The PC's own is often C:."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Copy, then eject",
+     "html": "<p>Copy files to the stick as you copy to any folder: <strong>Copy</strong> and <strong>Paste</strong>, drag them, or on a touch screen choose <strong>Copy to...</strong>.</p><p>Before you pull it out, <strong>eject</strong> it. Click the USB symbol at the right end of the taskbar and choose <strong>Eject USB stick</strong>. Pulling it out while it is writing can spoil your files.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Eject",
+       "say": "Tell the PC to finish with a drive, so you can safely take it out."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Eject",
+       "say": "Do this before pulling out a USB stick"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: visit the stick",
+     "html": "<p>A stick is already in this practice PC.</p><ol><li>Open <strong>USB Drive (E:)</strong> from the list at the side.</li><li>Copy a file from Documents onto it.</li><li>Eject it with the USB symbol on the taskbar.</li></ol>",
+     "win": {
+      "files": {
+       "USB/Mrs Ahmed films.txt": "Films on loan from Mrs Ahmed\nThe Red Kite\nHarbour Lights\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You have copied the programme to a USB stick. What should you do before you take it out?",
+     "options": [
+      "Eject it and wait for the safe message",
+      "Delete the copy that is still on the PC",
+      "Shut the File Explorer window and pull",
+      "Press the power button to sleep the PC"
+     ],
+     "answer": 0,
+     "explain": "Eject lets the PC finish writing. Closing a window does not do that.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a stick for the projectionist",
+     "html": "<p>Mr Lee needs the <strong>Festival pack</strong> folder (in Documents) on his USB stick. Copy the whole folder to the stick, then eject it.</p>",
+     "win": {
+      "files": {
+       "Documents/Festival pack/Running order.txt": "1 Welcome\n2 First film\n",
+       "Documents/Festival pack/Poster words.txt": "Moonlight Film Festival\nFriday to Sunday\nOld films on the big screen\n",
+       "USB/Mrs Ahmed films.txt": "Films on loan from Mrs Ahmed\nThe Red Kite\nHarbour Lights\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "copy",
+        {
+         "paths": [
+          "Documents/Festival pack"
+         ],
+         "to": "USB"
+        }
+       ],
+       [
+        "usb_eject",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The folder and its files are on the stick",
+       "fail": "Copy the Festival pack folder onto the stick itself. If it has gone already, press Start again.",
+       "what": "stick",
+       "is": {
+        "USB/Festival pack/Running order.txt": {},
+        "USB/Festival pack/Poster words.txt": {}
+       }
+      },
+      {
+       "type": "file",
+       "label": "The PC still has its own copy",
+       "fail": "Copy the folder, do not move it.",
+       "path": "Documents/Festival pack/Poster words.txt",
+       "given": true
+      },
+      {
+       "type": "is",
+       "label": "The stick is safely ejected",
+       "fail": "Use the USB symbol on the taskbar.",
+       "what": "dev.usb",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Right-click Festival pack and choose Copy.",
+      "Open USB Drive (E:).",
+      "Click Paste.",
+      "Click the USB symbol and choose Eject USB stick."
+     ],
+     "hint": "Copy first, eject last."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: films on loan",
+     "html": "<p>Mrs Ahmed's stick is in the PC. Copy her list, <strong>Mrs Ahmed films</strong>, into <strong>Documents</strong>. Then eject the stick so she can have it back.</p>",
+     "win": {
+      "files": {
+       "USB/Mrs Ahmed films.txt": "Films on loan from Mrs Ahmed\nThe Red Kite\nHarbour Lights\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "USB"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "copy",
+        {
+         "paths": [
+          "USB/Mrs Ahmed films.txt"
+         ],
+         "to": "Documents"
+        }
+       ],
+       [
+        "usb_eject",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The list is in Documents",
+       "fail": "Copy the file from the stick and paste it in Documents. If the stick is out already, press Start again.",
+       "path": "Documents/Mrs Ahmed films.txt"
+      },
+      {
+       "type": "is",
+       "label": "The stick is safely ejected",
+       "fail": "Eject it with the USB symbol on the taskbar.",
+       "what": "dev.usb",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Right-click Mrs Ahmed films and choose Copy.",
+      "Open Documents and click Paste.",
+      "Eject the stick."
+     ],
+     "hint": "Her file must be on the PC before the stick leaves."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A stick is easy to lose, so do not keep your only copy or private files on one. Never plug in a stick you found lying about: it can carry harmful software.</p>",
+     "remember": [
+      "Copy to the stick like any folder.",
+      "Eject before you pull it out.",
+      "Do not plug in a stick you found."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-onedrive",
+   "title": "OneDrive",
+   "summary": "Keep files online, and choose which stay on the PC.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Files in the cloud",
+     "html": "<p><strong>OneDrive</strong> is Microsoft's online storage. Files in your OneDrive folder are copied to it, so you can reach them from other devices. You sign in with a Microsoft account.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "OneDrive",
+       "say": "Online storage from Microsoft that shows up as a folder."
+      },
+      {
+       "word": "Cloud",
+       "say": "Computers elsewhere that keep your files, reached over the internet."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The little symbols",
+     "html": "<p>Windows marks each OneDrive file to show where it is. An <strong>online only</strong> file takes hardly any space but needs the internet to open.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Status</th><th scope=\"col\">What it means</th></tr></thead><tbody><tr><td>Cloud: Online only</td><td>Needs the internet to open</td></tr><tr><td>Tick: On this device</td><td>Downloaded, and may go online only again</td></tr><tr><td>Filled tick: Always keep</td><td>Stays on this PC, even with no internet</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Online only",
+       "say": "Kept in the cloud and not saved on this PC."
+      }
+     ],
+     "image": {
+      "src": "windows-course/cloud-status.svg",
+      "alt": "Three status symbols: online only, on this device and always keep on this device.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Choose where it lives",
+     "html": "<p>Right-click a file or folder in OneDrive (press and hold on touch) and choose:</p><ul><li><strong>Always keep on this device</strong>: for things you need with no internet</li><li><strong>Free up space</strong>: keep it online only</li></ul><ol><li>Open <strong>OneDrive</strong>.</li><li>Right-click <strong>Prices</strong> and choose <strong>Always keep on this device</strong>.</li><li>Watch its symbol change.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "OneDrive"
+        }
+       ]
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Always keep on this device",
+       "say": "Downloads it and keeps it"
+      },
+      {
+       "code": "Free up space",
+       "say": "Removes the PC copy, keeps the online one"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You will give a talk in a hall with no internet. What should you do to your OneDrive notes first?",
+     "options": [
+      "Choose Always keep on this device for them",
+      "Choose Free up space to make them lighter",
+      "Rename them so they are easy to find again",
+      "Leave them as online only and hope for Wi-Fi"
+     ],
+     "answer": 0,
+     "explain": "Always keep saves a copy on the PC, so it opens without the internet.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: talk in the town hall",
+     "html": "<p>Noor will talk about the festival in a hall with <strong>no internet</strong>. In OneDrive, make the <strong>Festival talk</strong> folder stay on the PC. The <strong>Last summer</strong> folder is not needed, so free up its space.</p>",
+     "win": {
+      "files": {
+       "OneDrive/Festival talk/Speech.txt": {
+        "t": "Welcome to the Moonlight Film Festival.\n",
+        "od": "online"
+       },
+       "OneDrive/Festival talk/Running order.txt": {
+        "t": "1 Welcome\n2 First film\n",
+        "od": "online"
+       },
+       "OneDrive/Last summer/Summer rota.txt": {
+        "t": "Summer rota\n",
+        "od": "local"
+       },
+       "OneDrive/Last summer/Summer sales.txt": {
+        "t": "Summer sales\n",
+        "od": "local"
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "OneDrive"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "keep",
+        {
+         "path": "OneDrive/Festival talk",
+         "how": "always"
+        }
+       ],
+       [
+        "keep",
+        {
+         "path": "OneDrive/Last summer",
+         "how": "online"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Festival talk is always kept on this PC",
+       "fail": "Right-click the folder that Noor needs and pick the choice that keeps it on the device.",
+       "what": "fs",
+       "is": {
+        "OneDrive/Festival talk": {
+         "od": "always"
+        },
+        "OneDrive/Festival talk/Speech.txt": {
+         "od": "always"
+        }
+       }
+      },
+      {
+       "type": "is",
+       "label": "Last summer is online only",
+       "fail": "Right-click the old folder and pick the choice that makes room.",
+       "what": "fs",
+       "is": {
+        "OneDrive/Last summer": {
+         "od": "online"
+        }
+       }
+      },
+      {
+       "type": "file",
+       "label": "Nothing was deleted",
+       "fail": "Freeing space is not deleting. Restore the folder from the Recycle Bin.",
+       "path": "OneDrive/Last summer/Summer sales.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Right-click Festival talk and choose Always keep on this device.",
+      "Right-click Last summer and choose Free up space."
+     ],
+     "hint": "One folder needs to be on the PC. The other only needs to be online."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>OneDrive can also back up your Desktop, Documents and Pictures folders if you turn that on. Deleting a OneDrive file deletes it online too, so free up space instead when you only want room.</p>",
+     "remember": [
+      "Online only needs the internet.",
+      "Always keep works offline.",
+      "Free up space is not the same as delete."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know, then prepare the festival pack.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where does the search box in a File Explorer window look?",
+     "options": [
+      "In that folder and the folders inside it",
+      "Only in the files that you opened today",
+      "Only in the apps that are pinned to Start",
+      "In the Recycle Bin and nowhere else at all"
+     ],
+     "answer": 0,
+     "explain": "Open a bigger folder first if you want a wider search.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these changes the order of files in a folder?",
+     "options": [
+      "Sort",
+      "View",
+      "Extract all",
+      "Eject"
+     ],
+     "answer": 0,
+     "explain": "Sort puts them in order. View changes how they are drawn.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Extract all do to a ZIP file?",
+     "options": [
+      "Copies its files out into a normal folder",
+      "Packs more files into the same ZIP file",
+      "Deletes the ZIP and everything inside it",
+      "Sends the ZIP file to your email address"
+     ],
+     "answer": 0,
+     "explain": "The ZIP stays where it is, and you get normal copies of what was inside.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A OneDrive file shows a cloud symbol. What does that tell you?",
+     "options": [
+      "It is online only and needs the internet",
+      "It is broken and cannot be opened again",
+      "It is stored on the USB stick at present",
+      "It is always kept on this computer offline"
+     ],
+     "answer": 0,
+     "explain": "The cloud means the file is not saved on this PC yet.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you eject a USB stick?",
+     "options": [
+      "So the PC can finish writing to it",
+      "So the files on it become smaller",
+      "So the stick is copied to OneDrive",
+      "So the PC forgets the file names"
+     ],
+     "answer": 0,
+     "explain": "Ejecting makes sure nothing is half written.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want two folders ready in one window. What do you use?",
+     "options": [
+      "A second tab",
+      "A ZIP file",
+      "A Recycle Bin",
+      "A taskbar pin"
+     ],
+     "answer": 0,
+     "explain": "Each tab keeps its own folder.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project: the festival pack",
+     "html": "<p>Mr Lee collects the festival pack at six. Get it ready.</p><ol><li>Search for the <strong>guests</strong> list and put a copy in <strong>Documents/Festival pack</strong>.</li><li>Make a <strong>ZIP</strong> of the Festival pack folder.</li><li>Copy the Festival pack folder to the <strong>USB stick</strong>.</li><li><strong>Eject</strong> the stick.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Festival pack/Running order.txt": "1 Welcome\n2 First film\n",
+       "Documents/Festival pack/Poster words.txt": "Moonlight Film Festival\nFriday to Sunday\nOld films on the big screen\n",
+       "Documents/Archive/Films 1960s.txt": "The Red Kite\nHarbour Lights\n",
+       "Documents/Archive/Films 1970s.txt": "Night Train\nThe Paper Boat\n",
+       "Documents/Archive/Old reels/Festival guests.txt": {
+        "t": "Festival guests\nMrs Ahmed, film collector\nMr Lee, projectionist\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Archive/Old reels/Reel repairs.txt": "Harbour Lights reel 2 has a torn corner.\n",
+       "USB/Mrs Ahmed films.txt": "Films on loan from Mrs Ahmed\nThe Red Kite\nHarbour Lights\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "search",
+        {
+         "text": "guests",
+         "where": "files"
+        }
+       ],
+       [
+        "copy",
+        {
+         "paths": [
+          "Documents/Archive/Old reels/Festival guests.txt"
+         ],
+         "to": "Documents/Festival pack"
+        }
+       ],
+       [
+        "zip",
+        {
+         "paths": [
+          "Documents/Festival pack"
+         ]
+        }
+       ],
+       [
+        "copy",
+        {
+         "paths": [
+          "Documents/Festival pack"
+         ],
+         "to": "USB"
+        }
+       ],
+       [
+        "usb_eject",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The guest list is in the pack",
+       "fail": "Search Documents for the guest list, then copy it into Festival pack.",
+       "path": "Documents/Festival pack/Festival guests.txt"
+      },
+      {
+       "type": "is",
+       "label": "The ZIP holds the whole pack",
+       "fail": "Add the guest list first, then compress the Festival pack folder.",
+       "what": "fs",
+       "is": {
+        "Documents/Festival pack.zip": {
+         "zip": {
+          "Festival pack/Festival guests.txt": {},
+          "Festival pack/Running order.txt": {}
+         }
+        }
+       }
+      },
+      {
+       "type": "is",
+       "label": "The stick has the pack with the guest list",
+       "fail": "Copy the finished folder to the stick before you eject. Press Start again if the stick has gone.",
+       "what": "stick",
+       "is": {
+        "USB/Festival pack/Festival guests.txt": {},
+        "USB/Festival pack/Poster words.txt": {}
+       }
+      },
+      {
+       "type": "is",
+       "label": "The stick is safely ejected",
+       "fail": "Eject it from the taskbar.",
+       "what": "dev.usb",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Search Documents for guests.",
+      "Copy the list and paste it into Festival pack.",
+      "Right-click Festival pack and compress it.",
+      "Copy Festival pack to USB Drive (E:).",
+      "Eject the stick."
+     ],
+     "hint": "The order matters: fill the folder first, then pack it and copy it.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 5 done",
+     "html": "<p>You can find files, arrange them, pack them and take them with you. Next you will learn to work faster with windows, desktops and shortcuts.</p>",
+     "remember": [
+      "Search instead of hunting.",
+      "Extract before you edit a ZIP.",
+      "Eject before you unplug."
+     ]
+    }
+   ]
+  }
+ ]
+}
