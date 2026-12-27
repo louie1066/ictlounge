@@ -176,7 +176,7 @@
   box-shadow: 0 0 0 1px #43474d, inset 0 0 0 2px #08090a, inset 0 0 22px rgba(20, 3, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.35);
   background-origin: border-box;
 }
-.db-menu-photo, .db-menu-story, .db-menu-last, .db-menu-options { min-width: 0; margin: 0; padding: 14px; background: var(--surface); border: 1px solid var(--db-line); border-radius: 8px; box-shadow: 0 3px 10px rgba(20, 3, 0, 0.45); }
+.db-menu-setup, .db-menu-photo, .db-menu-story, .db-menu-last { min-width: 0; margin: 0; padding: 14px; background: var(--surface); border: 1px solid var(--db-line); border-radius: 8px; box-shadow: 0 3px 10px rgba(20, 3, 0, 0.45); }
 .db-menu-photo { padding: 6px; }
 .db-menu-photo img { display: block; width: 100%; height: auto; max-height: 45vh; object-fit: cover; margin: 0; border: 0; border-radius: 4px; }
 .db-menu-photo figcaption { padding: 6px 4px 0; font-size: 0.82rem; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
@@ -189,23 +189,33 @@
 .db-menu-last p { flex: 1 1 10rem; margin: 0; font-size: 0.95rem; line-height: 1.5; }
 .db-board--small { flex: 0 1 15rem; width: 100%; max-width: 15rem; min-width: 11rem; margin: 4px; }
 .db-board--small .db-grid { box-shadow: 0 0 0 4px var(--db-wood), 0 0 0 5px var(--db-line); }
-/* "Start game" stays at the bottom of the screen while the menu is being read, so it is never far away. */
-.db-menu-go { position: -webkit-sticky; position: sticky; bottom: 6px; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 8px; background: rgba(28, 12, 8, 0.88); border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
-.db-menu input, .db-menu button, .db-menu a { scroll-margin-bottom: 90px; }   /* focused controls are not left under the Start bar */
-.db .db-btn--start { flex: 2 1 10rem; max-width: 24rem; min-height: 52px; font-size: 1.2rem; }
-.db .db-menu-go .db-btn { box-shadow: 0 0 0 2px #ffffff; }
-.db .db-menu-go .db-btn:focus-visible { outline: 3px solid #ffd400; outline-offset: 4px; }
-.db .db-menu-go .db-btn:not(.db-btn--start) { flex: 1 1 8rem; min-height: 52px; line-height: 1.2; color: var(--text); background: var(--surface); border-color: var(--border); }
+/* The settings come first. The story of the match is folded away underneath. */
+.db-menu-setup { display: grid; gap: 12px; width: 100%; max-width: 34rem; margin: 0 auto; }
+.db-menu-msg, .db-join { margin: 0; }
+.db-mode { flex-direction: column; }
+.db-check { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.db-check input { width: 20px; height: 20px; flex: none; margin: 0; }
+.db-menu-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.db .db-btn--start { flex: 2 1 10rem; min-height: 52px; font-size: 1.2rem; }
+.db .db-menu-go .db-btn:not(.db-btn--start) { flex: 1 1 8rem; min-height: 52px; line-height: 1.2; }
+.db-join { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.db-join label { flex: 1 1 100%; font-weight: 700; color: var(--title); }
+.db-join input { flex: 1 1 8rem; min-width: 0; min-height: 44px; padding: 6px 10px; font: inherit; font-size: 1.2rem; letter-spacing: 0.15em; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 6px; }
+.db-menu-msg:empty { display: none; }
+.db-menu-msg { font-weight: 700; }
+.db-menu-about { min-width: 0; background: var(--surface); border: 1px solid var(--db-line); border-radius: 8px; }
+.db-menu-about > summary { min-height: 48px; padding: 12px 14px; font-weight: 700; color: var(--title); cursor: pointer; }
+.db-menu-aboutgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 10px 10px; }
+.db-code { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface); border: 2px solid var(--accent-cyan); border-radius: 8px; }
+.db-code p { margin: 0; }
+.db-code strong { display: block; font-size: 2rem; letter-spacing: 0.15em; color: var(--title); }
 @media (min-width: 760px) {
-  /* Photo on the left; the story, the options and Start game on the right, so the button is near the top. */
-  .db-menu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "photo story" "photo options" "last go"; gap: 14px; padding: 16px; }
-  .db-menu-photo { grid-area: photo; align-self: stretch; display: flex; flex-direction: column; }
+  .db-menu { gap: 14px; padding: 16px; }
+  .db-menu-aboutgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "photo story" "last last"; }
+  .db-menu-photo { grid-area: photo; display: flex; flex-direction: column; }
   .db-menu-photo img { flex: 1 1 16rem; height: 16rem; max-height: none; min-height: 0; }
   .db-menu-story { grid-area: story; }
-  .db-menu-options { grid-area: options; }
-  .db-menu-last { grid-area: last; align-self: stretch; }
-  .db-menu-go { grid-area: go; position: static; align-self: center; flex-direction: column; align-items: stretch; background: transparent; box-shadow: none; }
-  .db .db-menu-go .db-btn, .db .db-menu-go .db-btn:not(.db-btn--start) { flex: none; width: 100%; max-width: none; }
+  .db-menu-last { grid-area: last; }
 }
 
 /* ---------- Full screen: the game covers the page and the board fits both ways ---------- */

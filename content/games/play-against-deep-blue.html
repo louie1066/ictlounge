@@ -1,7 +1,7 @@
 <noscript><p class="tool-noscript">This game needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="db" id="play" data-db hidden>
 <div class="db-bar">
-<p class="db-bar-title" id="db-title">Play Against Deep Blue</p>
+<p class="db-bar-title" id="db-title">Play Chess Against Deep Blue</p>
 <div class="db-bar-buttons">
 <button type="button" class="quiz-button pdf-secondary db-btn" data-db-menubtn>Menu</button>
 <button type="button" class="quiz-button pdf-secondary db-btn" data-db-full>&#9974; Full screen</button>
@@ -9,6 +9,29 @@
 </div>
 </div>
 <div class="db-menu" data-db-menu>
+<div class="db-menu-setup">
+<fieldset class="db-colour db-mode">
+<legend>Who is playing?</legend>
+<label><input type="radio" name="db-mode" value="cpu" checked> Me against the computer</label>
+<label><input type="radio" name="db-mode" value="two"> Two players, this device</label>
+<label><input type="radio" name="db-mode" value="online"> Two players, two devices (join code)</label>
+</fieldset>
+<div class="db-menu-go">
+<button type="button" class="quiz-button db-btn db-btn--start" data-db-start>Start game</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-continue hidden>Continue saved game</button>
+</div>
+<div class="db-menu-options" data-db-menuoptions></div>
+<label class="db-check" data-db-autobox hidden><input type="checkbox" data-db-auto> Turn the board to face the player whose turn it is</label>
+<form class="db-join" data-db-join hidden>
+<label for="db-code">Or join a friend&rsquo;s game with their code</label>
+<input type="text" id="db-code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="6 digits" data-db-code>
+<button type="submit" class="quiz-button db-btn">Join game</button>
+</form>
+<p class="db-menu-msg" data-db-menumsg role="status" aria-live="polite"></p>
+</div>
+<details class="db-menu-about">
+<summary>The story of the 1997 match: Kasparov against Deep Blue</summary>
+<div class="db-menu-aboutgrid">
 <figure class="db-menu-photo">
 <img src="../images/games/deep-blue-computer.webp" width="640" height="853" alt="A tall black IBM computer cabinet in a museum, next to a display about Deep Blue's chess chip" loading="eager">
 <figcaption>A museum display about Deep Blue with an IBM computer cabinet. This shows the machine in a museum, not the match itself. Photo: <a href="https://commons.wikimedia.org/wiki/File:Say_hello_to_Deep_Blue_(2586059148).jpg" rel="noopener">Erik Pitti</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a>, resized.</figcaption>
@@ -31,13 +54,11 @@
 <div class="db-board db-board--small" data-db-lastboard></div>
 <p>The end of game 6, 11 May 1997. Deep Blue (White) played 19.&nbsp;c4 and Kasparov (Black) resigned, which means he gave up.</p>
 </div>
-<div class="db-menu-options" data-db-menuoptions></div>
-<div class="db-menu-go">
-<button type="button" class="quiz-button db-btn db-btn--start" data-db-start>Start game</button>
-<button type="button" class="quiz-button pdf-secondary db-btn" data-db-continue hidden>Continue saved game</button>
 </div>
+</details>
 </div>
 <div class="db-main" hidden>
+<div class="db-code" data-db-codebox hidden><p>Game code <strong data-db-codeout></strong></p><button type="button" class="quiz-button pdf-secondary db-btn" data-db-copy>Copy invite link</button></div>
 <div class="db-tv">
 <div class="db-player db-player--top"><span data-db-topname></span><span class="db-taken" data-db-toptaken></span></div>
 <div class="db-frame">
@@ -81,7 +102,7 @@
 <p>Play chess against the computer, on a board inspired by the one television viewers saw in 1997. Pick a level, from one that makes plenty of mistakes to one that is far stronger than any human.</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--facts">
 <tbody>
-<tr><th scope="row">Type of game</th><td>Chess, one player against the computer</td></tr>
+<tr><th scope="row">Type of game</th><td>Chess, one player against the computer, or two players</td></tr>
 <tr><th scope="row">Based on</th><td>Garry Kasparov against IBM&rsquo;s Deep Blue, New York, May 1997</td></tr>
 <tr><th scope="row">Chess engine</th><td>Stockfish 19 (an engine is the program that chooses the computer&rsquo;s moves)</td></tr>
 <tr><th scope="row">Starting level</th><td>11 on a scale of 0 to 20</td></tr>
@@ -104,9 +125,11 @@
 <li><strong>Mouse or touch:</strong> tap a piece and then tap the square you want, or drag the piece there.</li>
 <li><strong>Keyboard:</strong> move around the board with the arrow keys. Press Enter or Space to pick up a piece and again to put it down. Press Escape to cancel.</li>
 <li><strong>Undo</strong> takes back a move. <strong>Hint</strong> suggests one. <strong>Turn board</strong> looks from the other side.</li>
+<li><strong>Two players, this device:</strong> take turns on one screen.</li>
+<li><strong>Two players, two devices:</strong> one player chooses a colour and starts the game, then gives the 6 digit code (or the invite link) to the other player. It works on the same Wi-Fi or anywhere with an internet connection. Hint and Undo are only for one screen games.</li>
 <li><strong>Resign</strong> gives up the game. <strong>Menu</strong> takes you back to the start screen.</li>
 </ul>
-<p>Your game is saved in this browser on this device only. If you clear your browser data or use another device, it will not be there.</p>
+<p>Games on one device are saved in this browser only. If you clear your browser data or use another device, they will not be there. A two device game is kept on our server while you play (moves only, no names) and is deleted 2 hours after the last move.</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--facts">
 <thead><tr><th scope="col">Piece or rule</th><th scope="col">How it moves</th></tr></thead>
 <tbody>
