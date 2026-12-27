@@ -43,8 +43,8 @@ def hops():
     save("three-hops", w, round(h) + 66, b + stop(us, "Hop 1: USA", "168.99.0.0", -20, 128) + stop(uk, "Hop 2: UK", "80.247.16.0", 245, -36) + stop(au, "Hop 3: Australia", "110.33.122.75", -20, 112), "#e0f2fe")
 def ip_types():
     b = R(20, 20, 560, 220, "#ffedd5", 14, "#c2410c", 5) + name(300, 70, "Public IP address", size=42) + G(130, 160, 1.1, router(True)) + T(270, 172, "202.86.188.147", 38, "#9a3412", True) + R(20, 264, 560, 516, "#ede9fe", 14, "#6d28d9", 5) + name(300, 318, "Private IP addresses", size=42)
-    for i, (a, t, ip) in enumerate(((client(), "Desktop PC", "1"), (laptop(), "Laptop", "2"), (printer(), "Printer", "3"))): b += G(120, 402 + i*140, 1, a) + T(230, 388 + i*140, t, 34) + T(230, 432 + i*140, f"192.168.0.{ip}", 40, "#5b21b6", True)
-    save("public-and-private-ip", 600, 800, b)
+    for i, (a, t, ip) in enumerate(((client(), "Desktop PC", "2"), (laptop(), "Laptop", "3"), (printer(), "Printer", "4"))): b += G(120, 402 + i*140, 1, a) + T(230, 388 + i*140, t, 34) + T(230, 432 + i*140, f"192.168.0.{ip}", 40, "#5b21b6", True)
+    save("public-private-addresses", 600, 800, b)
 def ip_devices():
     p = lambda x, y, t, pub=False: R(x - 132, y - 25, 264, 50, "#ffedd5" if pub else "#ede9fe", 8, "#c2410c" if pub else "#6d28d9", 4) + mid(x, y + 12, t, 34, INK, True)
     b = "".join(link(x, y, 560, 370) for x, y in ((210, 340), (900, 130), (930, 370), (820, 610))) + waves(545, 262, -90, 3, 1.4) + waves(450, 440, 125, 4, 1.4)
