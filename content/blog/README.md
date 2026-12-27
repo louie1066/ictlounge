@@ -59,3 +59,6 @@ Rules shared by every timeline:
 - The same fact, paraphrase and per-claim checks as articles apply before the PR is opened.
 - Layout checks: entry pages at 1280, 768 and 390px; the index at 1440, 1280, 1024, 768 and 390px (no clipped text, no
   label or card clashes, no stacked cards).
+
+## No first person (Mark, 28 Dec 2026)
+The site describes what it offers. Articles and pages never refer to the writer or site owner (no "I", "my", "a teacher").
