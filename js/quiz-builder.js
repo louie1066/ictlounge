@@ -302,7 +302,8 @@
     catch (err) { return say("The questions could not be loaded. Check your internet connection.", true); } finally { button.disabled = false; }
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
-    let piles = mix(units).map((u) => mix(sets[u.part.k][u.at].qs.filter((q) => !(coreBox.checked && q.x))));
+    const hard = $("[data-difficulty]").value;   // only general knowledge questions have a level (q.l); the rest always pass
+    let piles = mix(units).map((u) => mix(sets[u.part.k][u.at].qs.filter((q) => !(coreBox.checked && q.x) && !(hard && q.l && q.l !== hard))));
     while (some.length < n && piles.length) {
       piles = piles.filter((pile) => {
         while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
