@@ -61,7 +61,7 @@ def page_html(fake):
         scripts += ["<script>%s</script>" % FEN_HOOK, "<script>%s</script>" % FAKE]
     else:
         scripts += ['<script src="../js/deep-blue-engine.js"></script>']
-    scripts += ['<script src="../js/deep-blue-board.js"></script>', '<script src="../js/deep-blue-game.js"></script>']
+    scripts += ['<script src="../js/deep-blue-board.js"></script>', '<script src="../js/deep-blue-online.js"></script>', '<script src="../js/deep-blue-game.js"></script>']
     return ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Test</title>'
             '<link rel="icon" href="data:,">'
