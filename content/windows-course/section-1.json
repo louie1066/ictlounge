@@ -1,0 +1,1129 @@
+{
+ "lessons": [
+  {
+   "id": "windows-start-and-sign-in",
+   "title": "Start Up and Sign In",
+   "summary": "Switch the PC on, get past the lock screen and sign in with a PIN.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your first day",
+     "html": "<p>Today you start work as <strong>Riley</strong>, the new helper at <strong>Moonlight Cinema</strong>. The cinema has one computer at the front desk. It sells the tickets, keeps the staff rota and prints the posters.</p><p>It runs <strong>Windows 11</strong>. Windows is the program that starts first and runs everything else.</p><!--term--><p>You will learn on a <strong>practice PC</strong> on this page. It cannot see or change your own computer, so click anything you like. Where we say click, tap if you have a touch screen.</p>",
+     "terms": [
+      {
+       "word": "Windows",
+       "say": "The main program of a PC. It starts the computer and runs your apps.",
+       "eg": "Windows 11"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three screens on the way in",
+     "html": "<p>A PC that is off shows nothing. Press its <strong>power button</strong> and wait. Then you pass through three screens.</p><ol><li>The <strong>lock screen</strong> shows a picture, the time and the date. Click it, or press any key. On a real touch screen, swipe up.</li><li>The <strong>sign-in screen</strong> asks who you are.</li><li>The <strong>desktop</strong> appears. You are in.</li></ol><!--term--><!--term--><p>Why lock a PC at all? So that a visitor at the front desk cannot read your files.</p>",
+     "terms": [
+      {
+       "word": "Lock screen",
+       "say": "The screen with the time that covers the PC until you sign in."
+      },
+      {
+       "word": "Sign in",
+       "say": "Show the PC who you are, so it opens your own files."
+      }
+     ],
+     "image": {
+      "src": "windows-course/three-screens.svg",
+      "alt": "Three screens in order: the lock screen with the time, the sign-in screen with a PIN box, and the desktop.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Your PIN",
+     "html": "<p>Most people sign in with a <strong>PIN</strong>: a short secret number for that one PC. Some PCs can also use your face or a finger.</p><!--term--><p>Riley's practice PIN is <strong>2580</strong>. A real PIN should be harder to guess, and nobody else should know it.</p><p>If you forget a real PIN, look for <strong>I forgot my PIN</strong> under the PIN box.</p>",
+     "terms": [
+      {
+       "word": "PIN",
+       "say": "A secret number that signs you in on one PC."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "PIN",
+       "say": "Your secret sign-in number for one PC"
+      },
+      {
+       "code": "I forgot my PIN",
+       "say": "The link under the PIN box if you cannot remember it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor asks for your PIN so they can quickly check the film times. What should you do?",
+     "options": [
+      "Keep it secret and look up the times for them",
+      "Tell them, then change it some time next week",
+      "Write it on a note and stick it on the screen",
+      "Say it quietly so that only they can hear it"
+     ],
+     "answer": 0,
+     "explain": "A PIN opens your files and everything you can do. Help the visitor yourself and keep the PIN to yourself.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Try it: get to the desktop",
+     "html": "<p>This practice PC is switched off. Bring it to life.</p><ol><li>Press the <strong>power button</strong> on the dark screen.</li><li>Click the lock screen.</li><li>Type <strong>2580</strong> and press Enter.</li><li>Curious about a wrong PIN? Press <strong>Start again</strong> and type 1111 first. Nothing bad happens.</li></ol>",
+     "win": {
+      "power": "off"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: open up the front desk",
+     "html": "<p>It is 15:40 and the first film starts soon. The front desk PC is off. Get to the desktop.</p>",
+     "win": {
+      "power": "off",
+      "do": [
+       [
+        "power_on",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You are signed in and the desktop shows",
+       "fail": "Switch the PC on, open the lock screen, then type Riley's PIN.",
+       "what": "power",
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Press the power button.",
+      "Click the lock screen.",
+      "Type 2580 in the PIN box.",
+      "Press Enter."
+     ],
+     "hint": "The PIN is in this lesson. There are three screens to pass."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can get into a Windows PC. Next, you will learn what you are looking at.</p>",
+     "remember": [
+      "Power button, lock screen, sign in, desktop.",
+      "A PIN is secret. Do not share it or write it on the PC.",
+      "<strong>I forgot my PIN</strong> is under the PIN box."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-desktop-and-taskbar",
+   "title": "The Desktop and Taskbar",
+   "summary": "Name the parts of the screen, and read messages beside the clock.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The desktop",
+     "html": "<p>The big area you see after signing in is the <strong>desktop</strong>. Think of a real desk: you keep a few things on it that you use a lot.</p><!--term--><p>The small pictures with names are <strong>icons</strong>. An icon can be a file, a folder or an app. <strong>Double-click</strong> an icon to open it. On a touch screen, double-tap.</p><!--term--><p>One icon is the <strong>Recycle Bin</strong>. Deleted files wait there.</p>",
+     "terms": [
+      {
+       "word": "Desktop",
+       "say": "The main screen of Windows, behind all your windows."
+      },
+      {
+       "word": "Icon",
+       "say": "A small picture that stands for a file, folder or app."
+      }
+     ],
+     "image": {
+      "src": "windows-course/desktop-parts.svg",
+      "alt": "A Windows desktop with icons at the top left, a taskbar along the bottom and the system tray at its right end.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Double-click",
+       "say": "Opens an icon on the desktop"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The taskbar",
+     "html": "<p>The strip along the bottom is the <strong>taskbar</strong>. It stays there while you work, so you can always reach your apps.</p><!--term--><p>From the middle you will usually find <strong>Start</strong>, <strong>Search</strong> and a few app buttons. One click on an app button opens it. A small mark under a button means that the app is open.</p><p>The taskbar can be moved and changed, so another PC may look different.</p><ol><li>Rest the mouse pointer on each taskbar button to see its name.</li><li>Double-click the <strong>Welcome</strong> file on the desktop.</li><li>Look for the small mark under a new button on the taskbar.</li></ol>",
+     "win": {},
+     "terms": [
+      {
+       "word": "Taskbar",
+       "say": "The strip with Start, your apps and the clock."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The right end of the taskbar",
+     "html": "<p>At the right end is the <strong>system tray</strong>. It shows the network, the sound, the battery (on a laptop) and the clock.</p><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Click this</th><th scope=\"col\">You get</th><th scope=\"col\">Keys</th></tr></thead><tbody><tr><td>The network and sound symbols</td><td>Quick settings, such as Wi-Fi and volume</td><td>Win + A</td></tr><tr><td>The clock and date</td><td>Your notifications and a calendar</td><td>Win + N</td></tr></tbody></table></div><p><strong>Win</strong> is the Windows key on a keyboard. Your own PC grabs that key, so on the practice PC press the <strong>Keys</strong> button under the screen and choose from there.</p>",
+     "terms": [
+      {
+       "word": "System tray",
+       "say": "The right end of the taskbar, with small status symbols and the clock."
+      },
+      {
+       "word": "Notification",
+       "say": "A short message from an app or from Windows."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Win + A",
+       "say": "Opens quick settings"
+      },
+      {
+       "code": "Win + N",
+       "say": "Opens notifications and the calendar"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know today's date. Which part of the screen do you look at first?",
+     "options": [
+      "The right end of the taskbar",
+      "The icon of the Recycle Bin",
+      "The Start button on its own",
+      "The top edge of the desktop"
+     ],
+     "answer": 0,
+     "explain": "The clock and date sit in the system tray at the right end of the taskbar. Click them to see a whole calendar.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a message from Noor",
+     "html": "<p>Noor has sent you a notification. Find it, do what it asks, and then clear Noor's message so the list stays tidy.</p>",
+     "win": {
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "mail",
+         "title": "Noor",
+         "text": "Welcome! Please open the Welcome file on your desktop."
+        },
+        {
+         "id": 2,
+         "app": "store",
+         "title": "Updates ready",
+         "text": "Some apps have updates."
+        }
+       ]
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Desktop/Welcome.txt"
+        }
+       ],
+       [
+        "note_clear",
+        {
+         "id": 1
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The file Noor asked for is open",
+       "fail": "Read Noor's message again. The file it names is on the desktop. Double-click it.",
+       "app": "notepad",
+       "path": "Desktop/Welcome.txt"
+      },
+      {
+       "type": "is",
+       "label": "Noor's notification is cleared",
+       "fail": "Open the notifications again and close Noor's message with its X.",
+       "what": "notes",
+       "lacks": {
+        "title": "Noor"
+       }
+      }
+     ],
+     "solution": [
+      "Click the clock on the taskbar.",
+      "Read the message from Noor.",
+      "Double-click Welcome on the desktop.",
+      "Open the notifications again.",
+      "Click the X on Noor's message."
+     ],
+     "hint": "Messages are behind the clock. Win + N does the same."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can name the parts of the screen, so when someone says \"look in the system tray\" you know where to go.</p>",
+     "remember": [
+      "Desktop: the main screen. Icons: the small pictures on it.",
+      "Taskbar: Start, Search and your apps.",
+      "System tray: status symbols and the clock. Click the clock for notifications."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-start-menu",
+   "title": "The Start Menu",
+   "summary": "Find any app, and keep your favourites where one click reaches them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The door to everything",
+     "html": "<p>The <strong>Start</strong> button opens the <strong>Start menu</strong>. On the practice PC it is drawn as four round dots. You can also press the Windows key.</p><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What it is for</th></tr></thead><tbody><tr><td>Search</td><td>Type a name to find it.</td></tr><tr><td>Pinned</td><td>Apps you want close at hand.</td></tr><tr><td>Recent</td><td>Things you used or added lately. Older PCs call it Recommended.</td></tr><tr><td>All</td><td>Every app on the PC. Scroll down to reach it.</td></tr><tr><td>Power</td><td>Lock, sleep, shut down or restart.</td></tr></tbody></table></div><p>A big screen shows more at once, and you can switch some parts off.</p>",
+     "terms": [
+      {
+       "word": "Start menu",
+       "say": "The panel that lists your apps and the power choices."
+      },
+      {
+       "word": "App",
+       "say": "A program that does one kind of job.",
+       "eg": "Calculator"
+      }
+     ],
+     "image": {
+      "src": "windows-course/start-menu-parts.svg",
+      "alt": "The Start menu with its parts labelled: Search, Pinned, Recent, All and Power.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Windows key",
+       "say": "Opens or closes Start"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The fastest way: type its name",
+     "html": "<p>You do not need to hunt through lists. Open Start, type the first letters, and click the app that appears.</p><ol><li>Open <strong>Start</strong>.</li><li>Type <strong>calc</strong>.</li><li>Click <strong>Calculator</strong>, or press Enter.</li><li>Open Start again and scroll to <strong>All</strong> to see the whole list.</li></ol>",
+     "win": {},
+     "cheat": [
+      {
+       "code": "Start, then type",
+       "say": "Finds an app by name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You need an app but you cannot see it under Pinned. What is the quickest way to find it?",
+     "options": [
+      "Open Start and type the first letters of its name",
+      "Restart the PC and wait for the app to appear",
+      "Open each icon on the desktop until you see it",
+      "Ask somebody to install the same app once more"
+     ],
+     "answer": 0,
+     "explain": "Start searches as you type. An app does not have to be pinned to be on the PC.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: music for the foyer",
+     "html": "<p>Noor wants quiet music in the foyer. The PC has an app for playing music, but it is not under Pinned. Find it and open it.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "player"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The music app is open",
+       "fail": "Open Start and look under All, or search for the word media.",
+       "app": "player"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Type media.",
+      "Click Media Player."
+     ],
+     "hint": "Look through All. Its name has the word Player in it."
+    },
+    {
+     "type": "learn",
+     "title": "Pin and unpin",
+     "html": "<p>To <strong>pin</strong> an app is to give it a fixed place. <strong>Right-click</strong> the app (on a touch screen, press and hold) and choose:</p><!--term--><ul><li><strong>Pin to Start</strong> or <strong>Unpin from Start</strong></li><li><strong>Pin to taskbar</strong> or <strong>Unpin from taskbar</strong></li></ul><p>Unpinning does <strong>not</strong> delete the app. It only takes away the shortcut.</p>",
+     "terms": [
+      {
+       "word": "Pin",
+       "say": "Fix an app to Start or the taskbar so you can reach it fast.",
+       "eg": "Pin to Start"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Right-click > Pin to Start",
+       "say": "Keeps an app in Start"
+      },
+      {
+       "code": "Right-click > Pin to taskbar",
+       "say": "Keeps an app on the taskbar"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Fix it: Omar's Start menu",
+     "html": "<p>Omar used the PC at lunch and changed the pinned apps. Put things right:</p><ol><li>Staff write notes all day, so <strong>Notepad</strong> must be pinned to Start again.</li><li>Nobody at the desk uses the <strong>Clock</strong> app. Unpin it from Start.</li><li>Sales need sums. Pin <strong>Calculator</strong> to the taskbar.</li></ol>",
+     "win": {
+      "state": {
+       "start": [
+        "explorer",
+        "browser",
+        "mail",
+        "store",
+        "photos",
+        "settings",
+        "calc",
+        "clock",
+        "snip"
+       ]
+      },
+      "do": [
+       [
+        "pin",
+        {
+         "app": "notepad",
+         "to": "start"
+        }
+       ],
+       [
+        "unpin",
+        {
+         "app": "clock",
+         "from": "start"
+        }
+       ],
+       [
+        "pin",
+        {
+         "app": "calc",
+         "to": "taskbar"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Notepad is pinned to Start",
+       "fail": "Find Notepad under All or by search, then right-click it and choose Pin to Start.",
+       "what": "start",
+       "has": "notepad"
+      },
+      {
+       "type": "is",
+       "label": "Clock is not pinned to Start",
+       "fail": "Right-click Clock under Pinned and choose Unpin from Start.",
+       "what": "start",
+       "lacks": "clock"
+      },
+      {
+       "type": "is",
+       "label": "Calculator is on the taskbar",
+       "fail": "Right-click Calculator and choose Pin to taskbar.",
+       "what": "taskbar",
+       "has": "calc"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Right-click Notepad under All and choose Pin to Start.",
+      "Right-click Clock under Pinned and choose Unpin from Start.",
+      "Right-click Calculator and choose Pin to taskbar."
+     ],
+     "hint": "All three jobs start with a right-click on the app."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Any app is now a few seconds away.</p>",
+     "remember": [
+      "Open Start and type to find an app.",
+      "<strong>All</strong> lists every app.",
+      "Pin your favourites. Unpinning does not delete anything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-and-close-apps",
+   "title": "Open and Close Apps",
+   "summary": "Start apps three ways, use the buttons on a window and close what you finish.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three ways to open an app",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">From</th><th scope=\"col\">Do this</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>Desktop icon</td><td>Double-click</td><td>Files and apps you left there</td></tr><tr><td>Taskbar</td><td>One click</td><td>Apps you use all day</td></tr><tr><td>Start menu</td><td>One click</td><td>Every other app</td></tr></tbody></table></div><p>An open app appears in a <strong>window</strong>. You can have many windows open at once, such as the rota and a calculator side by side.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Window",
+       "say": "The box on the screen that an open app works in."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three buttons, top right",
+     "html": "<p>The strip at the top of a window is the <strong>title bar</strong>. At its right end are three buttons.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Button</th><th scope=\"col\">Name</th><th scope=\"col\">What happens</th></tr></thead><tbody><tr><td>A short line</td><td>Minimise</td><td>Hides the window. Click its taskbar button to bring it back.</td></tr><tr><td>A square</td><td>Maximise</td><td>Makes the window fill the screen.</td></tr><tr><td>A cross (X)</td><td>Close</td><td>Ends your work in that window.</td></tr></tbody></table></div><p>On a small screen, such as a phone, windows always fill the practice screen.</p>",
+     "terms": [
+      {
+       "word": "Title bar",
+       "say": "The top strip of a window, with its name and buttons."
+      }
+     ],
+     "image": {
+      "src": "windows-course/window-buttons.svg",
+      "alt": "A Notepad window with its title bar and the three buttons: minimise, maximise and close.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "X",
+       "say": "Closes a window"
+      },
+      {
+       "code": "Alt + F4",
+       "say": "Closes the window in front"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: open, hide, close",
+     "html": "<p>Practise the three buttons.</p><ol><li>Open <strong>Calculator</strong> from Start.</li><li>Minimise it. Then click its taskbar button to bring it back.</li><li>Maximise it, then click the same button again to make it smaller.</li><li>Close it with the <strong>X</strong>.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "You are halfway through a sum and want to see the desktop for a moment. Which button keeps the sum?",
+     "options": [
+      "Minimise, the button with a short line",
+      "Close, the button with the cross on it",
+      "Power, the button inside the Start menu",
+      "Unpin, the choice in the right-click list"
+     ],
+     "answer": 0,
+     "explain": "Minimise only hides the window. The app keeps running, and your sum is still there when you bring it back.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ticket desk ready",
+     "html": "<p>Before the doors open you need two apps: <strong>Calculator</strong> for change, and <strong>Notepad</strong> for quick notes. Have both open.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Calculator is open",
+       "fail": "Open Calculator from Start. Do not close it.",
+       "app": "calc"
+      },
+      {
+       "type": "window",
+       "label": "Notepad is open",
+       "fail": "Open Notepad from Start. Do not close it.",
+       "app": "notepad"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Click Calculator.",
+      "Open Start.",
+      "Click Notepad."
+     ],
+     "hint": "Open one, then go back to Start for the other."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: too many windows",
+     "html": "<p>Omar left the PC full of windows. Close <strong>Calculator</strong>, <strong>Mail</strong> and <strong>Media Player</strong>. Keep <strong>Notepad</strong> open, because Omar's note is in it.</p>",
+     "win": {
+      "files": {
+       "Documents/Omar note.txt": "Riley, please order more cups. Omar"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Omar note.txt"
+        }
+       ],
+       "mail",
+       "player",
+       "calc"
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "close",
+        {
+         "app": "player"
+        }
+       ],
+       [
+        "close",
+        {
+         "app": "mail"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "Calculator is closed",
+       "fail": "Find the Calculator window and use its X.",
+       "app": "calc"
+      },
+      {
+       "type": "closed",
+       "label": "Mail is closed",
+       "fail": "Mail is still open. Click its taskbar button, then use its X.",
+       "app": "mail"
+      },
+      {
+       "type": "closed",
+       "label": "Media Player is closed",
+       "fail": "Media Player may be behind another window. Its taskbar button brings it to the front.",
+       "app": "player"
+      },
+      {
+       "type": "window",
+       "label": "Notepad is still open",
+       "fail": "Notepad had to stay. Press Start again and leave it open.",
+       "app": "notepad",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click the X on Calculator.",
+      "Click the X on Media Player.",
+      "Click the X on Mail."
+     ],
+     "hint": "Minimise is not the same as close. Look for the X."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A tidy screen helps you find the window you need, and closed apps leave the PC more room to work.</p>",
+     "remember": [
+      "Open from the desktop, the taskbar or Start.",
+      "Minimise hides. Close ends.",
+      "Alt + F4 closes the window in front."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sleep-restart-shut-down",
+   "title": "Sleep, Restart or Shut Down?",
+   "summary": "Choose the right way to leave the PC, and use a restart to fix trouble.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four ways to step away",
+     "html": "<p>Open <strong>Start</strong> and select the <strong>Power</strong> button. All four choices are there.</p><!--term--><!--term--><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Your open apps</th><th scope=\"col\">Use it when</th></tr></thead><tbody><tr><td>Lock</td><td>Stay open</td><td>You walk away for a few minutes.</td></tr><tr><td>Sleep</td><td>Wait for you</td><td>You stop for a while and want to carry on fast.</td></tr><tr><td>Shut down</td><td>Close</td><td>You finish for the day.</td></tr><tr><td>Restart</td><td>Close, then the PC starts again</td><td>Something is stuck or an update is waiting.</td></tr></tbody></table></div><p>Save your work before you shut down or restart.</p>",
+     "terms": [
+      {
+       "word": "Lock",
+       "say": "Cover the screen until somebody signs in. Nothing closes."
+      },
+      {
+       "word": "Sleep",
+       "say": "Rest the PC on very little power and keep your work ready."
+      },
+      {
+       "word": "Shut down",
+       "say": "Close everything and turn the PC off."
+      },
+      {
+       "word": "Restart",
+       "say": "Turn the PC off and straight back on."
+      }
+     ],
+     "image": {
+      "src": "windows-course/power-choices.svg",
+      "alt": "Four choices: Lock keeps apps open, Sleep uses little power, Shut down closes everything and Restart starts the PC again.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Lock it with two keys",
+     "html": "<p><strong>Win + L</strong> locks the PC at once. Make it a habit: stand up, lock up.</p><ol><li>Open an app, such as Calculator.</li><li>Press <strong>Keys</strong> under the screen, then <strong>Win + L</strong>.</li><li>Sign in again with <strong>2580</strong>. Your app is still there.</li></ol>",
+     "win": {},
+     "cheat": [
+      {
+       "code": "Win + L",
+       "say": "Locks the PC"
+      },
+      {
+       "code": "Start > Power",
+       "say": "Lock, sleep, shut down and restart"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: popcorn break",
+     "html": "<p>You are going to help Omar at the snack bar for ten minutes. The rota is open and you want it there when you get back. Protect the PC.</p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Rota.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "lock",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The PC is locked",
+       "fail": "Choose the way that hides your work but closes nothing. Win + L does it.",
+       "what": "power",
+       "is": "lock"
+      },
+      {
+       "type": "window",
+       "label": "The rota is still open",
+       "fail": "Shutting down or restarting closes the rota. Press Start again and lock instead.",
+       "app": "notepad",
+       "path": "Documents/Rota.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Press Win + L."
+     ],
+     "hint": "You will be back soon, so keep everything open."
+    },
+    {
+     "type": "code",
+     "title": "Fix it: Notepad will not answer",
+     "html": "<p>Omar says: \"Notepad is stuck. It does nothing when I click it.\" An update is waiting too. One choice fixes both. Use it, then sign in again.</p>",
+     "win": {
+      "state": {
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Notepad",
+         "app": "notepad",
+         "cpu": 0,
+         "mem": 90,
+         "stuck": true
+        }
+       ],
+       "upd": {
+        "list": [
+         {
+          "name": "Security update, October 2026",
+          "state": "restart"
+         }
+        ]
+       }
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Snack list.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "restart",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The PC restarted",
+       "fail": "Open Start, select Power and choose the option that turns the PC off and on again.",
+       "act": "restart"
+      },
+      {
+       "type": "closed",
+       "label": "The stuck Notepad is gone",
+       "fail": "A restart closes the stuck app.",
+       "app": "notepad"
+      },
+      {
+       "type": "is",
+       "label": "You are signed in again",
+       "fail": "After the restart, click the lock screen and type the PIN.",
+       "what": "power",
+       "given": true,
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Select Power.",
+      "Choose Restart.",
+      "Click the lock screen.",
+      "Type 2580 and press Enter."
+     ],
+     "hint": "Which choice closes everything and then starts again by itself?"
+    },
+    {
+     "type": "quiz",
+     "ask": "The last film is over and nobody will use the PC until tomorrow. What is the best choice?",
+     "options": [
+      "Shut down, after saving your work",
+      "Lock, and leave your files all open",
+      "Minimise all of the open windows",
+      "Restart, and then walk straight out"
+     ],
+     "answer": 0,
+     "explain": "Shut down closes everything and turns the PC off. A restart would turn it on again with nobody there.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Under the lid",
+     "html": "<p>Updates are fixes and improvements that Windows downloads. Some of them finish only during a restart, so a restart is often the first thing a helper tries.</p><p>A laptop may also go to sleep when you close its lid. You can change that, so check what yours does.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Update",
+       "say": "A newer piece of Windows or of an app that fixes or improves it."
+      }
+     ],
+     "remember": [
+      "Short break: lock with Win + L.",
+      "End of the day: shut down.",
+      "Something stuck or an update waiting: restart."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Check what you know, then open the front desk on your own.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "In what order do you reach your files on a PC that is off?",
+     "options": [
+      "Power button, lock screen, PIN, desktop",
+      "PIN, power button, desktop, lock screen",
+      "Lock screen, desktop, PIN, power button",
+      "Power button, desktop, PIN, lock screen"
+     ],
+     "answer": 0,
+     "explain": "Switch on, open the lock screen, sign in, and the desktop appears.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the taskbar?",
+     "options": [
+      "The strip with Start, apps and the clock",
+      "The box that an open app does its work in",
+      "The picture that covers the whole screen",
+      "The place where deleted files are waiting"
+     ],
+     "answer": 0,
+     "explain": "The taskbar stays at the edge of the screen, usually the bottom, so your apps are always in reach.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You unpin an app from Start. What happens to the app?",
+     "options": [
+      "It stays on the PC and you can still find it",
+      "It is deleted and you must download it again",
+      "It moves to the Recycle Bin on the desktop",
+      "It closes and will not open until tomorrow"
+     ],
+     "answer": 0,
+     "explain": "Pinning and unpinning only change shortcuts. The app is still under All, and search still finds it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys lock the PC?",
+     "options": [
+      "Win + L",
+      "Win + A",
+      "Win + N",
+      "Alt + F4"
+     ],
+     "answer": 0,
+     "explain": "L is for lock. Win + A is quick settings, Win + N is notifications and Alt + F4 closes a window.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A window is hidden but its app still has a mark on the taskbar. What happened?",
+     "options": [
+      "It was minimised",
+      "It was deleted",
+      "It was closed",
+      "It was unpinned"
+     ],
+     "answer": 0,
+     "explain": "A minimised app keeps running. Click its taskbar button to show it again.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "An app is frozen and will not close. Which power choice clears it?",
+     "options": [
+      "Restart",
+      "Lock",
+      "Sleep",
+      "Minimise"
+     ],
+     "answer": 0,
+     "explain": "A restart closes everything and starts Windows again. Lock and sleep keep the stuck app just as it is.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: open the front desk",
+     "html": "<p>Noor is running late. Get the desk ready by yourself. The PC is off.</p><ol><li>Switch on and sign in.</li><li>Read Noor's message, do what it asks and clear the message.</li><li>Pin <strong>Calculator</strong> to the taskbar.</li><li>Open <strong>Calculator</strong>.</li><li>Noor is at the door. Leave your work open and <strong>lock</strong> the PC while you let Noor in.</li></ol>",
+     "win": {
+      "power": "off",
+      "state": {
+       "notes": [
+        {
+         "id": 1,
+         "app": "mail",
+         "title": "Noor",
+         "text": "Welcome! Please open the Welcome file on your desktop."
+        },
+        {
+         "id": 2,
+         "app": "store",
+         "title": "Updates ready",
+         "text": "Some apps have updates."
+        }
+       ]
+      },
+      "do": [
+       [
+        "power_on",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "Desktop/Welcome.txt"
+        }
+       ],
+       [
+        "note_clear",
+        {
+         "id": 1
+        }
+       ],
+       [
+        "pin",
+        {
+         "app": "calc",
+         "to": "taskbar"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "lock",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You signed in",
+       "fail": "Switch the PC on, open the lock screen and type the PIN.",
+       "act": "signin"
+      },
+      {
+       "type": "window",
+       "label": "The file from Noor's message is open",
+       "fail": "Read the message behind the clock. Open the file it names and leave it open.",
+       "app": "notepad",
+       "path": "Desktop/Welcome.txt"
+      },
+      {
+       "type": "is",
+       "label": "Noor's message is cleared",
+       "fail": "Open the notifications and close Noor's message.",
+       "what": "notes",
+       "lacks": {
+        "title": "Noor"
+       }
+      },
+      {
+       "type": "is",
+       "label": "Calculator is on the taskbar",
+       "fail": "Right-click Calculator in Start and pin it to the taskbar.",
+       "what": "taskbar",
+       "has": "calc"
+      },
+      {
+       "type": "window",
+       "label": "Calculator is open",
+       "fail": "Open Calculator and leave it open.",
+       "app": "calc"
+      },
+      {
+       "type": "did",
+       "label": "You locked the PC yourself",
+       "fail": "When the rest is done, lock the PC with Win + L.",
+       "act": "lock"
+      },
+      {
+       "type": "is",
+       "label": "The PC is locked at the end",
+       "fail": "Finish by locking the PC, and leave it locked.",
+       "what": "power",
+       "is": "lock"
+      }
+     ],
+     "solution": [
+      "Press the power button and click the lock screen.",
+      "Type 2580 and press Enter.",
+      "Click the clock and read Noor's message.",
+      "Double-click Welcome on the desktop.",
+      "Clear Noor's message.",
+      "Right-click Calculator in Start and choose Pin to taskbar.",
+      "Click Calculator on the taskbar.",
+      "Press Win + L."
+     ],
+     "hint": "Do the jobs in the order of the list. Locking comes last.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 1 done",
+     "html": "<p>You can sign in, find your way round, open and close apps and leave the PC safely. In Section 2 you will move windows about and write your first notes.</p><p>If you have a Windows PC of your own, try Start, typing an app name and Win + L there. It may look a little different, but the ideas are the same.</p>",
+     "remember": [
+      "Sign in with a secret PIN.",
+      "Start finds every app.",
+      "Lock when you step away."
+     ]
+    }
+   ]
+  }
+ ]
+}
