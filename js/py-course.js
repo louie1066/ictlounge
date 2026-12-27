@@ -325,7 +325,10 @@
   /* Where to scroll so rectangle r is in view, or null if it already is. coverBottom: pixels hidden at the bottom (the floating button bar). */
   function scrollFor(r, coverBottom) {
     var v = visibleBox(coverBottom);
-    if (r.top < v.top || r.height > v.bottom - v.top) { return window.scrollY + r.top - v.top; }   // above the screen, or taller than it: show its top
+    if (r.top < v.top || r.height > v.bottom - v.top) {
+      var head = r.top < v.top ? document.querySelector(".site-header") : null;   // moving up brings a hidden header back, so leave room for all of it
+      return window.scrollY + r.top - Math.max(v.top, head ? head.offsetHeight + 12 : 0);
+    }   // above the screen, or taller than it: show its top
     if (r.bottom > v.bottom) { return window.scrollY + r.bottom - v.bottom; }                     // below the screen: show its bottom edge
     return null;
   }
@@ -386,6 +389,22 @@
       window.scrollTo({ top: Math.min(yButton, yPreview), behavior: REDUCE ? "auto" : "smooth" });
     };
     if (keyboardOpen()) { waitForViewport(go, 120); } else { setTimeout(go, 120); }
+  }
+
+  /* After a passed Submit (Artificial Intelligence): the result is shown first, stays for a moment to be read, then the page glides on to
+     the Continue / Finish lesson button. Nothing moves if the learner scrolls or taps in between. */
+  function resultThenContinue(result) {
+    reveal(result, false).then(function () {
+      var moved = false, t = setTimeout(go, 1200);
+      function stop() { moved = true; clearTimeout(t); off(); }
+      function off() { ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (n) { window.removeEventListener(n, stop); }); }
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (n) { window.addEventListener(n, stop, { passive: true }); });
+      function go() {
+        off();
+        var btn = document.querySelector(".pc-continue");
+        if (!moved && btn && !btn.hidden) { scrollToNow(btn, 12); }
+      }
+    });
   }
 
   /* Runs one program. o = { code, fast, inputs (array or null), strict, write(text), ask(prompt) -> Promise, turtle (element) }.
@@ -705,7 +724,7 @@
   /* opts: { code, taskId, task: { checks, inputs, starter }, fileName, onPass, vfiles } (vfiles: starting virtual files, as task.vfiles) — without task it is a Try it editor (Run only). */
   function Editor(mount, opts) {
     if (EDITOR_COURSE) {   // the HTML or Logo course's own editor (js/html-course.js, js/logo-course.js); it uses these helpers from this file
-      return H.editor(mount, opts, { el: el, progress: progress, saveProgress: saveProgress, reveal: reveal, revealFinish: revealFinish,
+      return H.editor(mount, opts, { el: el, progress: progress, saveProgress: saveProgress, reveal: reveal, resultThenContinue: resultThenContinue, revealFinish: revealFinish,
         closeKeyboard: closeKeyboard, waitForSettle: waitForSettle, scrollFor: scrollFor, keyboardOpen: keyboardOpen,
         download: download, PHONE: PHONE, COARSE: COARSE, REDUCE: REDUCE, course: COURSE,
         refreshNext: function () { if (refreshNext) { refreshNext(); } } });
@@ -1458,7 +1477,7 @@
           if (step.hasAttribute("data-pc-choice") && steps[i + 1] && steps[i + 1].hasAttribute("data-pc-choice")) { complete(i + 1); }   // a choice of two projects: one is enough
         });
       }
-      step.querySelectorAll("[data-pc-try]").forEach(initTry);
+      step.querySelectorAll("[data-pc-try]").forEach(function (box) { initTry(box); });
     });
 
     if (lesson.hasAttribute("data-exam") && window.ExcelExam) {
@@ -1470,7 +1489,7 @@
     show(progress.done[id] ? 0 : resume, false);
   }
 
-  function initTry(box) {
+  function initTry(box, later) {   // later: a "predict, then run" example, which keeps its button
     if (box.hasAttribute("data-win")) { initWinTry(box); return; }
     var given = box.querySelector(".pc-given-html code");   // CSS Basic: index.html is folded under the CSS, not the first code block
     var code = (given || box.querySelector("code")).textContent;
@@ -1481,7 +1500,7 @@
     btn.type = "button";
     bar.appendChild(btn);
     box.appendChild(bar);
-    btn.addEventListener("click", function () {
+    function open(glide) {
       bar.remove();
       box.querySelector("pre").hidden = true;
       box.querySelectorAll(".pc-file-block, .pc-example--files > .pc-file-label, .pc-given-html").forEach(function (b) { b.hidden = true; });
@@ -1492,10 +1511,13 @@
       var cmd = box.getAttribute("data-cmd") ? { cmd: JSON.parse(box.getAttribute("data-cmd")) } : {};   // Command Prompt: how the pretend PC starts
       var ai = box.getAttribute("data-ai") ? { ai: JSON.parse(box.getAttribute("data-ai")) } : {};   // Artificial Intelligence: how Nibble starts
       var editor = new Editor(box, Object.assign(files ? { code: code, files: files, unlock: box.hasAttribute("data-unlock") } : vfiles ? { code: code, vfiles: vfiles } : { code: code, db: box.getAttribute("data-db") || "" }, box.getAttribute("data-address") ? { address: box.getAttribute("data-address") } : {}, cmd, ai));
+      if (!glide) { return; }
       // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
       var runBtn = box.querySelector(".py-run");
       Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });
-    });
+    }
+    if (AI && !later) { open(false); return; }   // Artificial Intelligence: the practice window is open from the start, with no button to press
+    btn.addEventListener("click", function () { open(true); });
   }
 
   // Windows 11: a learn step with a practice desktop has no code, only data-win (how the practice PC starts).
@@ -1512,8 +1534,36 @@
     });
   }
 
+  /* Quiz options are put in a new random order on every page load, in all courses. nextPlace() deals the place of the right answer
+     (0 = A) from a shuffled set, so each letter comes up about equally and never twice in a row, also from one lesson to the next.
+     Each option keeps its value, so marking does not change. True / False questions keep True first. */
+  var places = [], lastPlace = -1;
+  try { lastPlace = Number(sessionStorage.getItem("pc-quiz-place") || -1); } catch (e) { /* storage is off */ }
+  function mixed(list) {   // a shuffled copy (Fisher-Yates)
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function nextPlace(count) {
+    if (count !== 4) { return Math.floor(Math.random() * count); }
+    if (!places.length) { do { places = mixed([0, 1, 2, 3]); } while (places[0] === lastPlace); }
+    lastPlace = places.shift();
+    try { sessionStorage.setItem("pc-quiz-place", String(lastPlace)); } catch (e) { /* storage is off */ }
+    return lastPlace;
+  }
+  function shuffleQuiz(field) {
+    var ul = field.querySelector(".quiz-options"), answer = field.getAttribute("data-answer"), right = null, rest = [];
+    if (!ul || ul.children.length < 3) { return; }
+    Array.prototype.forEach.call(ul.children, function (li) { if (li.querySelector("input").value === answer) { right = li; } else { rest.push(li); } });
+    if (!right) { return; }
+    rest = mixed(rest);
+    rest.splice(nextPlace(rest.length + 1), 0, right);
+    rest.forEach(function (li, k) { li.querySelector(".quiz-letter").textContent = "ABCDEF".charAt(k); ul.appendChild(li); });
+  }
+
   function initQuiz(step, onPass) {
     var field = step.querySelector("[data-pc-quiz]");
+    shuffleQuiz(field);
     var answer = Number(field.getAttribute("data-answer"));
     var feedback = step.querySelector("[data-pc-feedback]");
     var verdict = feedback.querySelector("[data-pc-verdict]");
@@ -1551,7 +1601,7 @@
         verdict.innerHTML = "<strong>Correct!</strong>" + (later ? " Click <strong>Try it</strong> to run the program and see for yourself." : "");
         if (later) {
           later.removeAttribute("data-pc-try-later");
-          initTry(later);
+          initTry(later, true);
           var tryBtn = later.querySelector(".pc-try");   // Try it is the next button to press, then Continue
           tryBtn.setAttribute("data-pc-suggest", "");
           tryBtn.addEventListener("click", function () { tryBtn.removeAttribute("data-pc-suggest"); refreshNext(); });
@@ -2201,7 +2251,7 @@
      so the printout has them, and closes them again afterwards. */
   var notesEl = document.querySelector("[data-pc-notes]");
   if (notesEl) {
-    notesEl.querySelectorAll("[data-pc-try]").forEach(initTry);
+    notesEl.querySelectorAll("[data-pc-try]").forEach(function (box) { initTry(box); });
     notesEl.querySelectorAll("[data-pc-notes-trace]").forEach(function (t) { initTrace(t, function () {}); });   // trace tables to fill in
     var printBtn = notesEl.querySelector("[data-pc-print]");
     var opened = [];

@@ -79,7 +79,7 @@ L = [
               terms=[term("Language model", "Software that has learned which words tend to follow others.", "Suggests the next word as you type"),
                      term("Large language model (LLM)", "A very big language model trained on huge amounts of text.", "The model behind a chat app")]),
         learn("A tiny model", "<p>Our <strong>next-word maker</strong> learned from only the few words below. It simply counts which word followed which.</p>"
-              "<p>A real model is far bigger and looks at much more than the last word. Click <strong>Try it</strong>, then press <strong>Add next word</strong> a few times.</p>",
+              "<p>A real model is far bigger and looks at much more than the last word. Press <strong>Add next word</strong> a few times.</p>",
               code=STORY, ai=STORY_AI, unknown_ok=True,
               cheat=cheat(("Add next word", "The model chooses a word"), ("Tap a word", "You choose the word"))),
         quiz("Our tiny model only saw \"sleeps on\" in its text. What is likely after \"sleeps\"?", ["on", "under", "banana", "Tuesday"],
@@ -103,10 +103,10 @@ L = [
         learn("Like a dice", "<p>Picture a dice with 3 faces marked cat, 2 marked dog and 1 marked mouse. Roll it to choose the next word.</p>"
               + table(["Word", "Faces", "Chance"], ["cat", "3 of 6", "50%"], ["dog", "2 of 6", "33%"], ["mouse", "1 of 6", "17%"])
               + "<p>Cat is the <strong>most likely</strong>, but dog and mouse can still come up.</p>",
-              image=pic("s3-dice.svg", "After the word the: cat has a 50% chance, dog 33% and mouse 17%, like a dice with three cat faces, two dog faces and one mouse face.")),
+              image=pic("s3-dice-2.svg", "After the word the: cat has a 50% chance, dog 33% and mouse 17%, like a dice with three cat faces, two dog faces and one mouse face.")),
         quiz("A word has a 50% chance. What does that mean?", ["It should come up about half the time", "It will come up every single time", "It can never be chosen", "It is half spelled correctly"],
              "50% means half. Over many tries you would expect about half, though not exactly."),
-        learn("See the bars", "<p>Click <strong>Try it</strong>. Compare the bars with the table.</p>",
+        learn("See the bars", "<p>Compare the bars below with the table.</p>",
               code=DICE, ai=DICE_AI, unknown_ok=True, cheat=cheat(("Longest bar", "The most likely next word"))),
         task("Your turn: likely and unlikely", "<p>Choose two different endings.</p>"
              + steps("Tap the <strong>most likely</strong> word after \"the\".", "Press <strong>Clear sentence</strong>.", "Tap the <strong>least likely</strong> word after \"the\".", "Press <strong>Submit</strong>."),
@@ -122,9 +122,9 @@ L = [
               + table(["Temperature", "What you get", "Good for"], ["Low", "Likely words, much the same each time", "Facts, instructions"], ["High", "More surprising words", "Story ideas, silly names"])
               + "<p>Low temperature does not make an answer true. It only makes it more predictable.</p>",
               terms=[term("Temperature", "A setting that controls how surprising a model's word choices are.", "0 always picks the top word here")],
-              image=pic("s3-temperature.svg", "A temperature scale: low is like a thermometer near zero with the same answer each time, high gives many different words.")),
+              image=pic("s3-temperature-2.svg", "A temperature scale: low is like a thermometer near zero with the same answer each time, high gives many different words.")),
         learn("Hidden in many apps", "<p>Many chat apps do not show this setting. The people who build the app choose it. You can still ask for \"a plain answer\" or \"surprising ideas\".</p>"
-              "<p>Click <strong>Try it</strong> and move the slider. Watch the bars change.</p>",
+              "<p>Move the slider. Watch the bars change.</p>",
               code=STORY, ai=WARM_AI, unknown_ok=True, cheat=cheat(("Temperature 0", "Safe and the same"), ("Temperature 2", "More surprising"))),
         quiz("Which job suits a low temperature best?", ["Giving the library opening hours", "Inventing silly monster names", "Finding odd ideas for a story", "Writing many different slogans"],
              "Opening hours should not change from one reply to the next."),
@@ -146,7 +146,7 @@ L = [
               "<p>Your messages and its replies all fill it. In a very long chat, early parts may be left out. So the AI may seem to forget.</p>"
               "<p>Some apps also save notes between chats. Check the settings, and do not rely on either kind of memory.</p>",
               terms=[term("Context window", "The amount of text a model can use at one time.", "Your chat so far")],
-              image=pic("s3-window.svg", "A long chat in a column. A frame around the newest messages is the context window, and older messages fall outside it.")),
+              image=pic("s3-window-2.svg", "A long chat in a column. A frame around the newest messages is the context window, and older messages fall outside it.")),
         quiz("In a very long chat, the AI forgets something you said at the start. What is a likely reason?", ["It no longer fits in the context window", "It was upset by one of your messages", "Your keyboard deleted the words", "Old words turn into pictures"],
              "Only so much text can be used at once."),
         fill("Complete the desk note.", ["Text is cut into [[tokens]].", "The model has a [[window]].", "Repeat in [[long]] chats."], ["doors", "silent"],
@@ -167,7 +167,7 @@ L = [
         learn("Start with speckles", "<p>Many AI picture makers use a method called <strong>diffusion</strong>. They begin with <strong>noise</strong>: random coloured dots.</p><!--term-->"
               "<p>Then they clear a little noise away, again and again, until a picture appears. Your words guide which picture.</p>",
               terms=[term("Diffusion", "Making a picture by removing noise step by step.", "Speckles slowly becoming a cat")],
-              image=pic("s3-noise.svg", "Four squares in order: random dots, a faint shape, a clearer house and a finished picture of a house with a sun.")),
+              image=pic("s3-noise-2.svg", "Four squares in order: random dots, a faint shape, a clearer house and a finished picture of a house with a sun.")),
         learn("How it learned", "<p>In training, noise is added to many real pictures, a bit at a time. The model learns to work backwards and take noise away.</p>"
               "<p>It does not normally paste together pieces of saved photos. It builds a new picture from patterns it learned. It can still make mistakes, such as a hand with too many fingers.</p>"),
         quiz("What does a diffusion model usually start with when it makes a picture?", ["Random noise", "A finished photo", "A blank sheet of lined paper", "A list of prices"],
@@ -210,7 +210,7 @@ L = [
     lesson("check-an-answer", "Check an Answer in Three Steps", "Find the claims, check them somewhere else and fix what is wrong.",
         learn("The three steps", steps("<strong>Find the claims:</strong> names, numbers, dates and \"facts\".", "<strong>Check</strong> each one in a second place you trust, such as a library book or an expert website.", "<strong>Fix or remove</strong> anything wrong or unproven.")
               + "<p>Asking the same AI \"Are you sure?\" is not a second place.</p>",
-              image=pic("s3-check.svg", "Three steps in order: find the claims, check them in a second place, then fix or remove.")),
+              image=pic("s3-check-2.svg", "Three steps in order: find the claims, check them in a second place, then fix or remove.")),
         quiz("Which is the best way to check a date an AI gave you?", ["Look it up in a trusted book or website", "Ask the same AI whether it is sure", "Read the reply again more slowly", "See whether the date looks neat"],
              "A separate, trusted source is the real check."),
         learn("For important things", "<p>For health, money, safety or the law, do not act on an AI answer alone. Ask an adult or an expert.</p>"

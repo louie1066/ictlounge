@@ -67,7 +67,7 @@ L = [
         learn("Start with a problem", "<p>Imani says: \"Visitors queue just to ask simple things.\" A good project starts with a <strong>problem</strong>, not with a tool.</p>"
               "<p>Ask: who has the problem, and what would help them? A <strong>user</strong> is a person who uses what you build.</p><!--term-->",
               terms=[term("User", "A person who uses the thing you build.", "A visitor at the desk")],
-              image=pic("s10-plan.svg", "A project plan in a circle: find the problem, plan, build, test and improve, then start again.")),
+              image=pic("s10-plan-2.svg", "A project plan in a circle: find the problem, plan, build, test and improve, then start again.")),
         learn("Four planning questions", table(["Question", "For a help bot"], ["Who does it help?", "Visitors with quick questions"], ["What does it need?", "Correct opening hours and club days"],
               ["How will we test it?", "Try odd questions and check answers"], ["What could go wrong?", "A wrong time, or a question it misses"])
               + "<p>Also plan a way for people to reach a human. And do not collect personal data you do not need.</p>"),
@@ -90,10 +90,10 @@ L = [
         learn("What is Python?", "<p><strong>Python</strong> is a language for giving a computer instructions. The instructions are called <strong>code</strong>.</p><!--term-->"
               "<p>You will not write it from nothing. You will change small parts and press <strong>Run</strong> to see what happens.</p>",
               terms=[term("Code", "Instructions written for a computer.", 'print("Hello")')],
-              image=pic("s10-if.svg", "Python checks whether the word open is in the message. If yes it prints the opening time, otherwise it says ask at the desk.")),
+              image=pic("s10-if-2.svg", "Python checks whether the word open is in the message. If yes it prints the opening time, otherwise it says ask at the desk.")),
         learn("if and in", "<p>Read this example line by line.</p>" + bullets("<strong>msg</strong> is a name that holds the message.", "<strong>lower()</strong> makes all letters small.",
               "<strong>if \"open\" in msg</strong> asks: is open inside the message?", "<strong>else</strong> runs when it is not.", "The spaces at the start of a line matter.")
-              + "<p>Click <strong>Try it</strong>, press <strong>Run</strong>, then change the message.</p>",
+              + "<p>Press <strong>Run</strong>, then change the message and run it again.</p>",
               code=IF_EXAMPLE, ai={"mode": "python"}, cheat=cheat(('if "open" in msg:', "Do this if the word is there"), ("else:", "Otherwise do this"))),
         quiz("What does lower() help with?", ["Matching words typed in capitals", "Making the reply much shorter", "Turning numbers into pictures", "Stopping the program at once"],
              "OPEN becomes open, so the rule can still find it."),
@@ -111,7 +111,7 @@ L = [
         learn("A list of replies", "<p>A bot that always says the same hello is dull. Put several replies in a <strong>list</strong>. A list holds items in order, inside square brackets.</p><!--term-->",
               terms=[term("List", "Several items kept together in order.", '["Ha!", "Ho!"]')]),
         learn("Pick one by chance", "<p><strong>import random</strong> gets Python's tools for chance. <strong>random.choice(jokes)</strong> picks one item from the list.</p>"
-              "<p>Click <strong>Try it</strong> and press <strong>Run</strong> a few times.</p>",
+              "<p>Press <strong>Run</strong> a few times.</p>",
               code=RANDOM_EXAMPLE, ai={"mode": "python"}, cheat=cheat(("random.choice(jokes)", "Pick one item from a list"))),
         quiz("You press Run twice and get the same reply both times. Is the code broken?", ["No, chance can pick the same item twice", "Yes, random never repeats anything", "Yes, the list has been deleted", "No, Python always picks the first"],
              "With three items, a repeat is quite likely."),
@@ -130,7 +130,7 @@ L = [
         learn("A dictionary of followers", "<p>Remember the next-word maker? We can build a tiny one. A Python <strong>dictionary</strong> stores pairs: something to look up, and what belongs to it.</p><!--term-->"
               "<p>Here each word is stored with the words that may follow it.</p>",
               terms=[term("Dictionary", "A store where you look up one thing to get another.", '"the": ["cat", "dog"]')],
-              image=pic("s10-dictionary.svg", "A table of words and followers: the leads to cat or dog, cat leads to sat or ran, and dog leads to ran.")),
+              image=pic("s10-dictionary-2.svg", "A table of words and followers: the leads to cat or dog, cat leads to sat or ran, and dog leads to ran.")),
         learn("Look up, then pick", "<p><strong>after[\"the\"]</strong> gets the list for \"the\". Then <strong>random.choice</strong> picks from it.</p>",
               code=NEXT_EXAMPLE, ai={"mode": "python"}, cheat=cheat(('after["the"]', "Look up the list for the"))),
         quiz("In this dictionary, what does the entry for \"the\" hold?", ["Words that may follow it", "The meaning of the word", "How to spell the word", "Every sentence ever written"],
@@ -191,8 +191,8 @@ L = [
         learn("Four steps", "<p>AI can write code, but the code may have a <strong>bug</strong>, which is a mistake that makes it go wrong.</p><!--term-->"
               + steps("<strong>Ask</strong> for what you need.", "<strong>Read</strong> the code.", "<strong>Test</strong> it by running it.", "<strong>Fix</strong> it, then test again."),
               terms=[term("Bug", "A mistake in code.", "A list that loses its last item")],
-              image=pic("s10-code-loop.svg", "Four steps in a loop: ask, read, test and fix.")),
-        learn("Ask for code", "<p>This lesson gives Nibble a ready-written answer. Click <strong>Try it</strong> and send the request. Read the code before you move on.</p>",
+              image=pic("s10-code-loop-2.svg", "Four steps in a loop: ask, read, test and fix.")),
+        learn("Ask for code", "<p>This lesson gives Nibble a ready-written answer. Send the request. Read the code before you move on.</p>",
               code=["Write Python code for 3 books"], ai=CODE_AI, cheat=cheat(("Write Python code for 3 books", "Say the language and the job"))),
         quiz("Code runs with no error message. What do you know?", ["It ran, but it may still do the wrong thing", "It is certainly correct in every way", "Nobody ever needs to test it again", "The computer has understood your aim"],
              "Compare the output with what you wanted."),

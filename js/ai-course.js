@@ -116,6 +116,7 @@
   /* ---------- 3. Helpers ---------- */
 
   var editorCount = 0, uid = 0;
+  var TOUCH = window.matchMedia ? window.matchMedia("(hover: none) and (pointer: coarse)") : { matches: false };
   var REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
   function el(tag, cls, text) {
@@ -627,9 +628,23 @@
       var text = input.value;
       input.value = ""; grow(); light();
       o.m().send(text);
+      var typing = kit.keyboardOpen();
       update(true);
       o.changed();
-      keepRow();
+      toTop(typing);
+    }
+    // After Send: on a phone or tablet the keyboard closes, then the page glides so the top of the chat window is under the header
+    function toTop(typing) {
+      if (!TOUCH.matches && !kit.PHONE.matches) { return; }
+      input.blur();
+      if (root.closest(".hc-full")) { return; }
+      var go = function () {
+        var win = root.closest(".aic-win") || root, head = document.querySelector(".site-header");
+        toEnd();
+        var y = window.scrollY + win.getBoundingClientRect().top - (head ? head.offsetHeight : 0) - 12;   // the whole header: it slides back in when the page moves up
+        window.scrollTo({ top: Math.max(0, y), behavior: REDUCED.matches ? "auto" : "smooth" });
+      };
+      if (typing) { kit.waitForSettle(go); } else { setTimeout(go, 30); }
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
     // Buttons beside the box must not take the focus, or the phone keyboard closes
@@ -1199,7 +1214,7 @@
       if (passed && opts.onPass) { opts.onPass(); }
       var go = function () {
         if (fullBox.classList.contains("hc-full")) { result.scrollIntoView({ block: "nearest" }); }
-        else if (passed && kit.PHONE.matches) { kit.revealFinish(result); }
+        else if (passed) { kit.resultThenContinue(result); }
         else { kit.reveal(result, false); }
       };
       if (typing) { kit.waitForSettle(go); } else { go(); }

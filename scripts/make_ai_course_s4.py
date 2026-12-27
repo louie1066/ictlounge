@@ -20,7 +20,7 @@ L = [
         learn("Your words steer the AI", "<p>Theo runs events at Harbour Library. They type one word, <em>bees</em>, and get a reply that asks what they would like to know.</p>"
               + chat("bees") + "<p>The AI had to guess. A <strong>prompt</strong> is all you give it to work with, so your words steer the reply.</p>"),
         learn("Two kinds of prompt", "<p>A <strong>question prompt</strong> asks for an answer. An <strong>instruction prompt</strong> tells the AI to make something.</p><!--term--><!--term-->"
-              "<p>Click <strong>Try it</strong> and test one of each.</p>",
+              "<p>Test one of each below.</p>",
               terms=[term("Question prompt", "A prompt that asks something.", "What is a volcano?"),
                      term("Instruction prompt", "A prompt that tells the AI what to do.", "Write 3 facts about bees")],
               code=["What is a volcano?", "Write 3 facts about bees"], ai={},
@@ -40,7 +40,7 @@ L = [
         learn("Same topic, different result", "<p>Both prompts are about bees. Read the two replies.</p>"
               + compare("Tell me about bees", "Write 3 facts about bees for a 9 year old as a list")
               + "<p>The strong prompt says <strong>how many</strong>, <strong>who for</strong> and <strong>what shape</strong>.</p>",
-              image=pic("s4-weak-strong.svg", "A vague prompt with one detail gives a vague reply. A clear prompt with several details gives a useful reply.")),
+              image=pic("s4-weak-strong-2.svg", "A vague prompt with one detail gives a vague reply. A clear prompt with several details gives a useful reply.")),
         learn("Vague in, vague out", "<p>Computer people say <strong>garbage in, garbage out</strong>. It means poor input gives poor results.</p><!--term-->"
               "<p>A <strong>vague</strong> prompt leaves big gaps, and the AI fills them with guesses.</p>",
               terms=[term("Vague", "Not clear, with details missing.", "Tell me about bees")]),
@@ -64,7 +64,7 @@ L = [
     lesson("prompt-recipe", "The Prompt Recipe", "Build a prompt from six parts: task, topic, audience, format, length and tone.",
         learn("Six helpful parts", "<p>A cook follows a recipe. You can follow one for prompts.</p>" + RECIPE
               + "<p>You do not need all six every time. Add the ones that matter.</p>",
-              image=pic("s4-prompt-recipe.svg", "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.")),
+              image=pic("s4-prompt-recipe-2.svg", "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.")),
         learn("Format and tone", "<p>Two words are new here.</p><!--term--><!--term-->",
               terms=[term("Format", "The shape of the reply.", "a table"), term("Tone", "The way the words sound.", "friendly")]),
         fill("Label the parts of this prompt: Explain volcanoes to a 10 year old as a friendly list.",
@@ -130,7 +130,7 @@ L = [
         learn("The first reply is a draft", "<p>You rarely need a perfect first prompt. Send a <strong>follow-up</strong> to change the reply.</p><!--term-->"
               + chat("Give me 6 ideas for a book club", "shorter", "Now as a mind map"),
               terms=[term("Follow-up", "A later message that changes the earlier reply.", "Make it shorter")],
-              image=pic("s4-improve-in-turns.svg", "A loop: send a prompt, read the reply, say what to change, and get a better reply.")),
+              image=pic("s4-improve-in-turns-2.svg", "A loop: send a prompt, read the reply, say what to change, and get a better reply.")),
         learn("Useful follow-ups", "<p>Say <strong>what to change</strong>:</p>" + bullets("Make it shorter.", "Make it simpler.", "Turn it into a table.", "Add an example.")
               + "<p>Nibble also has a <strong>Try again</strong> button. It gives another version of the same request.</p>",
               code=["5 facts about volcanoes", "Make it simpler", "Turn it into a table"], ai={},
@@ -153,7 +153,7 @@ L = [
               + table(["Weak prompt", "What is missing"], ["bees", "Task, length, audience"], ["Tell me about sleep", "Length, audience"], ["Moon stuff", "Task, length, audience"])),
         learn("One fix, worked through", "<p>Start with the weak prompt, then add what is missing.</p>"
               + compare("bees", "Give me 4 facts about bees for a 7 year old"),
-              image=pic("s4-prompt-recipe.svg", "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.")),
+              image=pic("s4-prompt-recipe-2.svg", "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.")),
         quiz("What is the best fix for: Moon stuff?", ["Write 3 facts about the Moon for children", "Moon stuff now please", "Say something about space things", "Moon moon moon"],
              "It has a task, a topic, a length and an audience."),
         task("Your turn: repair all three", "<p>Send three better prompts, one for each topic: <strong>bees</strong>, <strong>sleep</strong> and <strong>the Moon</strong>.</p>"

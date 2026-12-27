@@ -1,83 +1,52 @@
 """Pictures of the AI course, Section 7: AI in the Wider World. Run through make_ai_diagrams.py."""
-from make_ai_diagrams import Art, H, W, AMBER, BLUE, GREEN, GREY, INK, LINE, PURPLE, RED, WHITE
+from ai_art_lib import *
+
+
+def xray(): return SH(R(-62, -74, 124, 148, v("#1d3557", "#0b1a30"), 10, "#dfe6f0", 5)) + L("M0 -56V58", "#d9ecff", 9, ' opacity=".9"') + "".join(L(f"M-4 {-38 + i * 19}Q{-44 - i} {-44 + i * 19} {-42 + i} {-14 + i * 18}M4 {-38 + i * 19}Q{44 + i} {-44 + i * 19} {42 - i} {-14 + i * 18}", "#a9d2f7", 5, ' opacity=".85"') for i in range(4)) + C(26, 8, 17, "#ffd34d", "#ffc23c", 4, ' fill-opacity=".25"')
+def crops(w=250): return "".join(P(f"M{-w / 2 + i * 6} {-14 + i * 20}Q0 {-26 + i * 20} {w / 2 - i * 6} {-14 + i * 20}V{6 + i * 20}H{-w / 2 + i * 6}Z", v("#b98250", "#8a5a30")) + "".join(G(-w / 2 + 22 + k * 34, -26 + i * 20, .5, plant()) for k in range(int(w / 34) - 0)) for i in range(3))
 
 
 def wider():
-    a = Art("Four places AI is used: a hospital X-ray, a car on a road, a video with captions and a field of crops")
-    for x, y, col in ((14, 14, BLUE), (326, 14, AMBER), (14, 246, PURPLE), (326, 246, GREEN)):
-        a.rect(x, y, 300, 220, col, 14, 3)
-    # X-ray
-    a.rect(100, 30, 128, 148, GREY, 8)
-    a.path("M164 46V164", "#475569", sw=9)
-    for k in range(4):
-        y = 62 + k * 24
-        a.path(f"M164 {y}q-34 -4 -46 18M164 {y}q34 -4 46 18", "#475569", sw=5)
-    a.circle(192, 108, 18, ("none", RED[1]), 4)
-    a.text(164, 216, "Health", 22, True)
-    # car
-    a.path("M350 160H600", LINE, sw=6)
-    a.poly([(392, 132), (420, 132), (444, 96), (510, 96), (540, 132), (568, 138), (568, 156), (392, 156)], WHITE, 4)
-    a.circle(424, 156, 16, GREY, 5); a.circle(534, 156, 16, GREY, 5)
-    a.path("M522 80q20 -10 34 6M532 62q34 -14 56 16", AMBER[1], sw=5)
-    a.text(476, 216, "Transport", 22, True)
-    # captions
-    a.rect(54, 262, 220, 142, WHITE, 10)
-    a.poly([(144, 292), (144, 342), (190, 317)], PURPLE, 3)
-    a.rect(70, 364, 188, 30, GREY, 6); a.text(164, 386, "Welcome, all", 19)
-    a.text(164, 448, "Captions", 22, True)
-    # field
-    for k in range(3):
-        y = 300 + k * 44
-        a.path(f"M346 {y + 14}H606", AMBER[1], sw=5)
-        for i in range(6):
-            x = 366 + i * 44
-            a.path(f"M{x} {y + 12}v-20M{x} {y - 2}q-12 -2 -14 -14M{x} {y - 2}q12 -2 14 -14", GREEN[1], sw=4)
-    a.text(476, 448, "Farming", 22, True)
-    a.save("s7-wider-world.svg")
+    s = Sheet("Four places AI is used: a hospital X-ray, a car on a road, a video with captions and a field of crops")
+    for x, y, tone, name in ((16, 16, "blue", "Health"), (326, 16, "amber", "Transport"), (16, 246, "purple", "Captions"), (326, 246, "green", "Farming")):
+        s.add(panel(x, y, 298, 218, tone), pill(x + 149, y + 192, name, tone, 21))
+    s.add(G(106, 104, 1, xray()), G(228, 116, .72, clip("", R(-80, -80, 160, 165, "#fff"), bust("b", "black", "long", "#ffffff") + L("M-20 58Q-22 84 -4 86M20 58Q22 80 12 84", "#334155", 4) + C(12, 87, 6, "#7c8aa2"))))
+    s.add(clip("", R(330, 20, 290, 160, "#fff", 18), R(330, 20, 290, 160, v("#bfe3ff", "#eef8ff")) + C(580, 52, 16, "#ffd34d") + E(400, 132, 110, 34, "#8fd694") + E(560, 134, 120, 40, "#74c67d") + R(330, 128, 290, 60, v("#66738a", "#47536a")) + L("M340 160H620", "#ffffff", 4, ' stroke-dasharray="22 16"')), G(440, 112, 1.05, car()))
+    s.add("".join(L(f"M{526 + i * 16} {94 - i * 7}q12 {16 + i * 7} 0 {32 + i * 14}", "#b45309", 5, f' opacity="{1 - i * .25}"') for i in range(3)), G(590, 116, .74, peep("#c92a2a")))
+    s.add(G(165, 326, .98, tv(clip("", R(-91, -53, 182, 106, "#fff", 5), R(-91, -53, 182, 106, v("#d9ccff", "#b79af0")) + G(0, -4, .74, bust("d", "black", "short", "#0f766e", "talk"))) + R(-74, 24, 148, 26, "#0f172a", 6, e=' opacity=".88"') + T(0, 43, "Welcome, all", 18, True, "#ffffff"), 206, 122)))
+    s.add(clip("", R(330, 250, 290, 158, "#fff", 18), R(330, 250, 290, 158, v("#bfe3ff", "#f3fbff")) + C(368, 284, 17, "#ffd34d") + E(430, 352, 130, 30, "#9bdc9f") + E(580, 352, 110, 34, "#7fcf88") + G(475, 358, 1.12, crops(270))), G(520, 294, 1, SH(R(-22, -8, 44, 17, v("#5b6b86", "#1f2937"), 8) + L("M-20 -4L-42 -12M20 -4L42 -12", "#334155", 4) + C(0, 9, 6, "#5b9bf0", "#ffffff", 2)) + E(-42, -15, 18, 3.5, "#7c8aa2") + E(42, -15, 18, 3.5, "#7c8aa2") + P("M-6 14L-26 48H26L6 14Z", "#5b9bf0", e=' opacity=".22"')))
+    s.save("s7-wider-world-2.svg")
 
 
 def recommend():
-    a = Art("What you and many others watched goes into software that finds patterns, and a suggestion comes out")
-    for y, col, t in ((30, BLUE, "What you watched"), (130, PURPLE, "What many others watched")):
-        a.rect(40, y, 560, 70, col, 12)
-        a.text(320, y + 43, t, 23, True)
-    a.line("M230 206V236"); a.line("M410 206V236")
-    a.rect(170, 246, 300, 70, AMBER, 35); a.text(320, 289, "Finds patterns", 23, True)
-    a.line("M320 322V360")
-    a.rect(90, 370, 460, 84, GREEN, 14)
-    a.text(320, 404, "You might also like:", 21)
-    a.text(320, 436, "a film about bees", 23, True)
-    a.save("s7-recommend.svg")
+    s = Sheet("What you watched and what others watched go into a pattern finder, and a film about bees comes out", "purple")
+    s.add(panel(16, 16, 298, 160, "blue"), panel(326, 16, 298, 160, "purple"), pill(165, 42, "What you watched", "blue", 21), pill(475, 42, "What others watched", "purple", 20))
+    s.add(G(68, 116, .68, face(learner(), 56, "blue")), G(158, 118, 1, scene(82, 58, True)), G(254, 118, 1, R(-41, -29, 82, 58, v("#ffe9a8", "#ffd06a"), 6) + G(4, 0, .72, bee())))
+    for i, (t, sk, hr) in enumerate((("#e8772e", "a", "brown"), ("#0f8a80", "c", "black"), ("#2a7de1", "d", "fair"), ("#c92a2a", "b", "black"), ("#6d35d9", "a", "red"))):
+        s.add(G(366 + i * 54, 120, 1.15, peep(t, sk, hr)))
+    s.add(arrow(200, 180, 252, 222, "blue"), arrow(440, 180, 388, 222, "purple"), SH(R(206, 218, 228, 80, v("#ffb347", "#b45309"), 40, "#ffffff", 4)), G(250, 258, .8, gear(24)), G(281, 274, .5, gear(24)), T(362, 253, "Finds", 22, True, "#ffffff"), T(362, 279, "patterns", 22, True, "#ffffff"), arrow(320, 302, 320, 330, "green"))
+    s.add(panel(76, 336, 488, 128, "green"), G(172, 392, .72, tv(R(-91, -53, 182, 106, v("#9fdcff", "#e8f8ff"), 5) + E(0, 50, 90, 16, "#62c46f") + G(-14, -2, 1.15, bee()) + G(56, 28, .9, plant()), 200, 122)), T(268, 386, "You might also like:", 22, False, INK, "start"), T(268, 420, "a film about bees", 26, True, TONES["green"][3], "start"))
+    s.save("s7-recommend-2.svg")
 
 
-def balance():
-    a = Art("A balance scale: benefits such as time saved and wider access, and costs such as electricity, water and mistakes")
-    a.text(320, 46, "Is this use worth it?", 26, True)
-    a.path("M320 110V400", LINE, sw=10); a.rect(240, 400, 160, 24, GREY, 8)
-    a.path("M130 110H510", LINE, sw=8); a.circle(320, 110, 14, AMBER)
-    for cx, col, head, items in ((150, GREEN, "Benefits", ("Time saved", "Easier access", "New ideas")),
-                                 (490, RED, "Costs and risks", ("Electricity", "Water", "Mistakes"))):
-        a.path(f"M{cx - 20} 110L{cx - 116} 170M{cx - 20} 110L{cx + 76} 170", LINE, sw=3)
-        a.rect(cx - 124, 170, 248, 204, col, 14)
-        a.text(cx, 206, head, 23, True)
-        for i, t in enumerate(items):
-            a.rect(cx - 104, 224 + i * 48, 208, 38, WHITE, 8)
-            a.text(cx, 250 + i * 48, t, 20)
-    a.text(320, 456, "Weigh both sides", 20)
-    a.save("s7-benefit-risk.svg")
+def benefit():
+    s = Sheet("A balance scale with benefits on one side and costs on the other", "blue")
+    s.add(pill(320, 34, "Is this use worth it?", "blue", 24), floor(320, 456, 110), SH(R(311, 92, 18, 340, h("#dfe6f0", "#7c8aa2"), 6) + P("M250 452Q254 424 320 420Q386 424 390 452Z", v("#8391a8", "#475569"))), SH(R(128, 92, 384, 13, v("#dfe6f0", "#7c8aa2"), 6)), SH(C(320, 98, 17, rad("#fff3b0", "#f5b431", "#b86a04"))))
+    for x, tone, head, rows_ in ((158, "green", "Benefits", (("Time saved", clock(26)), ("Easier access", face(learner(), 28, "green")), ("New ideas", bulb()))), (482, "red", "Costs and risks", (("Electricity", bolt()), ("Water", drop()), ("Mistakes", cross(26))))):
+        s.add(L(f"M{x} 104L{x - 118} 158M{x} 104L{x + 118} 158", "#64748b", 3.5), panel(x - 140, 152, 280, 250, tone, 18), pill(x, 178, head, tone, 21))
+        for i, (t, art) in enumerate(rows_):
+            s.add(card(x - 124, 204 + i * 62, 248, 54), G(x - 92, 231 + i * 62, .66, art), T(x - 56, 239 + i * 62, t, 22, True, INK, "start"))
+        s.add(P(f"M{x - 128} 402H{x + 128}Q{x + 92} 432 {x} 432Q{x - 92} 432 {x - 128} 402Z", v("#ffd76a", "#c9780a")))
+    s.save("s7-benefit-risk-2.svg")
 
 
 def draw():
-    wider(); recommend(); balance()
+    wider(); recommend(); benefit()
 
 
 def section_picture(add):
-    s = Art("A globe with a heart, a bus and a leaf around it, showing AI used in many places", (W, H))
-    s.circle(240, 170, 92, BLUE, 5)
-    s.path("M148 170H332M240 78V262M164 118q76 34 152 0M164 222q76 -34 152 0", BLUE[1], sw=3)
-    s.path("M240 78q-80 92 0 184q80 -92 0 -184", BLUE[1], sw=3)
-    s.rect(26, 30, 100, 90, RED, 16); s.path("M76 100q-34 -22 -34 -42a17 17 0 0 1 34 -6a17 17 0 0 1 34 6q0 20 -34 42Z", RED[1], "#ffffff", 4)
-    s.rect(354, 30, 100, 90, AMBER, 16); s.rect(370, 50, 68, 44, WHITE, 8); s.path("M370 70h68M404 50v20", AMBER[1]); s.circle(386, 98, 7, GREY); s.circle(422, 98, 7, GREY)
-    s.rect(26, 220, 100, 90, GREEN, 16); s.path("M48 292q0 -54 58 -56q4 56 -58 56ZM48 292l34 -32", GREEN[1], "none", 5)
-    s.nibble(362, 214, 0.95)
-    add(7, "section-7-wider-world.svg", s)
+    s = Sheet("A globe with a heart, a bus, a leaf and Nibble around it", "green", (W, H))
+    bus = SH(R(-40, -28, 80, 48, v("#ffd76a", "#e09112"), 8)) + "".join(R(-33 + i * 23, -20, 19, 17, v("#e8f6ff", "#9ccdf5"), 3) for i in range(3)) + R(-40, 4, 80, 5, "#b45309") + "".join(C(x, 21, 9, "#1f2937") + C(x, 21, 4, "#cbd5e1") for x in (-22, 22))
+    heart = SH(P("M0 30Q-42 2 -34 -18Q-24 -38 0 -18Q24 -38 34 -18Q42 2 0 30Z", v("#ff8a8a", "#c92a2a"))) + L("M-26 0H-12L-5 -12L4 12L10 0H26", "#ffffff", 4)
+    s.add(C(240, 168, 158, halo("#ffffff", 1)), G(240, 168, 1.75, globe()), G(72, 82, 1.2, card(-44, -42, 88, 84, 20) + heart), G(406, 82, 1.2, card(-52, -42, 104, 84, 20) + bus), G(74, 252, 1.2, card(-44, -42, 88, 84, 20) + G(0, 2, 1.1, plant())), G(404, 250, 1.12, nibble()), spark(146, 36), spark(330, 300, 1.2), spark(144, 312, .8))
+    add(7, "section-7-wider-world-2.svg", s)
