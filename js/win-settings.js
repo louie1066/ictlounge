@@ -24,7 +24,7 @@
 
   /* ---------- 1. Helpers and rows ---------- */
 
-  var PC_NAME = "MOONLIGHT-PC";
+  function pcName(s) { return WC.own(s, "pcName") || "MOONLIGHT-PC"; }
   function empty(n) { while (n.firstChild) { n.removeChild(n.firstChild); } }
   function keyed(n, key) { n.setAttribute("data-key", key); return n; }
   function focus(n) { if (n && n.focus) { n.focus({ preventScroll: true }); } }
@@ -148,6 +148,7 @@
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   var MINUTES = [[1, "1 minute"], [3, "3 minutes"], [5, "5 minutes"], [10, "10 minutes"], [15, "15 minutes"], [30, "30 minutes"], [60, "1 hour"], [0, "Never"]];
   var PICS = [["moon", "Moon"], ["popcorn", "Popcorn"], ["stars", "Stars"], ["plain", "Plain colour"], ["photo", "Photo"]];
+  function pics(s) { return WC.own(s, "pcName") ? PICS.filter(function (p) { return p[0] !== "popcorn"; }) : PICS; }   // popcorn belongs to the cinema
   var ACCENTS = ["blue", "teal", "purple", "orange", "green", "pink"];
   var MODES = [["pc", "PC screen only"], ["duplicate", "Duplicate"], ["extend", "Extend"], ["second", "Second screen only"]];
   var FILTERS = [["none", "Off"], ["grey", "Greyscale"], ["redgreen", "Red-green"]];
@@ -232,7 +233,7 @@
   CATS.forEach(function (c) { page(c[0], c[1], c[2], "", "", function () { return kidLinks(c[0]); }); });
 
   PAGES.home.rows = function (x) {
-    return [R.note(PC_NAME + " · " + x.s.user), R.link("Bluetooth & devices", "bluetooth", onOff(x.s.set.bluetooth), "bluetooth"),
+    return [R.note(pcName(x.s) + " · " + x.s.user), R.link("Bluetooth & devices", "bluetooth", onOff(x.s.set.bluetooth), "bluetooth"),
       R.link("Wi-Fi", "network/wifi", netStatus(x.s), x.s.net.online ? "wifi" : "wifi-off"),
       R.link("Personalization", "personalisation", "Background, colors, Start, taskbar", "palette"),
       R.link("Windows Update", "update", x.s.upd.paused ? "Updates are paused" : "Keep this PC up to date", "update")];
@@ -337,7 +338,7 @@
     }));
   });
   page("system/about", "About", "info", "PC name, Windows version", "about pc name version windows specifications", function (x) {
-    return [R.info("Device name", PC_NAME), R.info("Edition", "Windows 11 Home (practice)"), R.info("Version", "26H2"), R.info("Storage", x.s.store.total + " GB")];
+    return [R.info("Device name", pcName(x.s)), R.info("Edition", "Windows 11 Home (practice)"), R.info("Version", "26H2"), R.info("Storage", x.s.store.total + " GB")];
   });
 
   /* Bluetooth & devices */
@@ -428,7 +429,7 @@
   });
 
   /* Personalization */
-  page("personalisation/background", "Background", "file-image", "Desktop picture", "background wallpaper picture desktop", function () { return [R.choice("Personalize your background", "background", PICS)]; });
+  page("personalisation/background", "Background", "file-image", "Desktop picture", "background wallpaper picture desktop", function (x) { return [R.choice("Personalize your background", "background", pics(x.s))]; });
   page("personalisation/colors", "Colors", "palette", "Light or dark, accent colour", "colors colours color colour dark light mode accent theme", function (x) {
     return [R.choice("Choose your mode", "theme", [["light", "Light"], ["dark", "Dark"]]), R.row("Accent color", cap(x.s.set.accent), function () {
       var g = x.ui.el("div", "ws-swatches");
@@ -443,7 +444,7 @@
       return g;
     })];
   });
-  page("personalisation/lockscreen", "Lock screen", "lock", "Picture when the PC is locked", "lock screen picture", function () { return [R.choice("Personalize your lock screen", "lock_picture", PICS)]; });
+  page("personalisation/lockscreen", "Lock screen", "lock", "Picture when the PC is locked", "lock screen picture", function (x) { return [R.choice("Personalize your lock screen", "lock_picture", pics(x.s))]; });
   page("personalisation/start", "Start", "start", "Size and sections", "start menu size pinned recent all sections", function () {
     return [R.choice("Start menu size", "start_size", [["auto", "Automatic (default)"], ["small", "Small"], ["large", "Large"]]),
       R.sw("Pinned", "start_pinned", "Show the Pinned section"), R.sw("Recent", "start_recent", "Show the Recent section"), R.sw("All", "start_all", "Show the All section")];
@@ -454,7 +455,7 @@
       R.sw("Small taskbar size", "taskbar_small"), R.sw("Automatically hide the taskbar", "taskbar_hide", "Point at or tap the edge to show it")];
   });
   page("personalisation/themes", "Themes", "palette", "Ready-made looks", "themes look", function (x) {
-    var themes = [["Moonlight (light)", "light", "blue", "moon"], ["Night show (dark)", "dark", "purple", "stars"], ["Snack bar", "light", "orange", "popcorn"]];
+    var themes = WC.own(x.s, "themes") || [["Moonlight (light)", "light", "blue", "moon"], ["Night show (dark)", "dark", "purple", "stars"], ["Snack bar", "light", "orange", "popcorn"]];
     return themes.map(function (t) {
       return R.button(t[0], "Use", function () {
         [["theme", t[1]], ["accent", t[2]], ["background", t[3]]].forEach(function (c) { if (x.ui.pc.s.set[c[0]] !== c[1]) { setKey(x.ui, c[0], c[1]); } });
@@ -601,13 +602,13 @@
   page("time/typing", "Typing", "keyboard", "Spelling help", "typing spelling spell check autocorrect", function () { return [R.sw("Highlight misspelled words", "spell")]; });
   page("time/speech", "Speech", "microphone", "Voice typing", "speech voice typing microphone", function () { return [R.note("Press Win+H to open voice typing. On this practice PC your microphone is never used.")]; });
 
-  PAGES.gaming.rows = function () { return [R.note("Game Mode and controller settings live here on a real PC. There is nothing to change on the work PC at Moonlight Cinema.")]; };
+  PAGES.gaming.rows = function (x) { return [R.note(WC.own(x.s, "gaming") || "Game Mode and controller settings live here on a real PC. There is nothing to change on the work PC at Moonlight Cinema.")]; };
 
   /* Accessibility */
   page("accessibility/textsize", "Text size", "view", "Make words bigger", "text size bigger larger font", function (x) {
     var cur = x.s.set.text_size, want = x.body.textSize === undefined ? cur : x.body.textSize;
     return [function (y) {
-      var p = y.ui.el("p", "ws-card ws-sample", "Sample: The film starts at eight o'clock.");
+      var p = y.ui.el("p", "ws-card ws-sample", WC.own(x.s, "sample") || "Sample: The film starts at eight o'clock.");
       p.style.fontSize = (14 * (1 + (want - 100) / 200) / (1 + (cur - 100) / 200)) + "px";
       x.body.sample = p;
       return p;

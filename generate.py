@@ -10126,9 +10126,9 @@ def pc_scripts(course, start=False):
               '<script src="../js/word-igcse.js" defer></script>\n  ' + ('<script src="../js/word-advanced.js" defer></script>\n  ' if course["slug"] in ("word-advanced", "word-expert") else "") + ('<link rel="stylesheet" href="../css/word-expert.css">\n  <script src="../js/word-expert.js" defer></script>\n  <script src="../js/word-vba.js" defer></script>\n  <script src="../js/excel-exam.js" defer></script>\n  ' if course["slug"] == "word-expert" else "") if course["slug"] in WORD_FLOW_COURSES else "")   # SQL Basic: SQLite in a worker
     quiz = '<script src="../js/self-check.js" defer></script>\n  ' if start and course.get("selfcheck") else ""
     apps = "".join(f'<script src="../js/{name}.js" defer></script>\n  ' for name in ("win-files", "win-settings", "win-apps")) if course["lang"] == "win" else ""   # after win-course.js
-    if course["slug"] == "computer-course":   # Computer Basics: the garden world, then the activities (every js/pc-lab-*.js, sorted)
+    if course["slug"] == "computer-course":   # Computer Basics: the garden web, the garden world, then the activities (every js/pc-lab-*.js, sorted)
         lab = sorted(p.name for p in (ROOT / "js").glob("pc-lab-*.js"))
-        apps += "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ["pc-world.js", "pc-lab.js"] + lab)
+        apps += "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ["pc-web.js", "pc-world.js", "pc-lab.js"] + lab)
     return f'{runner}<script src="../js/{helper}" defer></script>\n  {apps}<script src="../js/py-course.js"{mark} defer></script>\n  {quiz}'
 
 

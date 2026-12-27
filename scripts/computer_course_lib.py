@@ -8,6 +8,7 @@ Change the words in those scripts and run them again (or run make_computer_cours
 import json
 import os
 import pathlib
+import re
 
 from win_course_lib import *   # noqa: F401,F403  (term, cheat, learn, quiz, fill, task, check, steps, bullets, table, lesson, ROOT, POS)
 
@@ -15,7 +16,12 @@ OUT = pathlib.Path(os.environ.get("WIN_OUT", ROOT / "content" / "computer-course
 
 
 def pic(name, alt, w=640, h=480):
-    """A picture in images/computer-course/ (its own drawings only). The alt text is for screen readers and search."""
+    """A picture in images/computer-course/ (its own drawings only). The alt text is for screen readers and search.
+    The size comes from the drawing itself once it is there (run make_computer_diagrams.py before make_computer_course.py)."""
+    drawn = ROOT / "images" / "computer-course" / name
+    box = re.search(r'viewBox="0 0 (\d+) (\d+)"', drawn.read_text(encoding="utf-8")) if name.endswith(".svg") and drawn.exists() else None
+    if box:
+        w, h = int(box[1]), int(box[2])
     return {"src": f"computer-course/{name}", "alt": alt, "width": w, "height": h}
 
 

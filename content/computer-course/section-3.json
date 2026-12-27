@@ -1,0 +1,1596 @@
+{
+ "lessons": [
+  {
+   "id": "use-a-mouse",
+   "title": "Use a Mouse",
+   "summary": "Move, click, double click, drag and scroll.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Hold it gently",
+     "html": "<p>Tess is ready to use her new PC. A <strong>mouse</strong> is a small device that you move on the desk. An arrow on the screen, called the <strong>pointer</strong>, moves with it.</p><!--term--><p>Rest your hand on the mouse, with the cable or front end pointing away from you. Your first finger sits on the left button. Your next finger sits on the right button. Many mice have a wheel between them. No mouse? The next lesson covers touch.</p>",
+     "terms": [
+      {
+       "word": "Pointer",
+       "say": "The arrow or other shape on the screen that you move to choose things."
+      }
+     ],
+     "image": {
+      "src": "computer-course/mouse-in-a-hand.svg",
+      "alt": "A right hand resting on a mouse, with labels for the left button, right button and wheel.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Move, and lift back",
+     "html": "<p>Slide the mouse on a flat surface. Push it away from you and the pointer goes up. Pull it towards you and the pointer goes down.</p><p>Running out of space on the desk? Lift the mouse, put it back in the middle and carry on. On most mice the pointer stays still while the mouse is in the air.</p><p>Move from your wrist and arm, and hold the mouse lightly.</p>",
+     "image": {
+      "src": "computer-course/lift-and-move.svg",
+      "alt": "Slide the mouse, lift it back to the middle, then set it down again.",
+      "width": 640,
+      "height": 350
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pointer shapes",
+     "html": "<p>The pointer changes shape to tell you what you can do.</p><ul><li>An <strong>arrow</strong> points at things.</li><li>A <strong>hand</strong> means you are over a link. A link is words or a picture that takes you somewhere.</li><li>A thin <strong>upright line</strong> means you can type or select text there.</li><li>A <strong>turning circle</strong> means the PC is busy. Wait a moment before you try again.</li></ul>",
+     "image": {
+      "src": "computer-course/pointer-shapes.svg",
+      "alt": "Four pointer shapes: arrow, hand, text line and turning circle.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Left, right and double",
+     "html": "<p>To <strong>click</strong> is to press a button once and let go. A <strong>left click</strong> chooses something. A <strong>right click</strong> (or press and hold on a touch screen) opens a short list of extra actions, called a <strong>menu</strong>.</p><!--term--><p>A <strong>double click</strong> is two quick left clicks while the mouse stays still. It opens things such as the small pictures, called icons, on the desktop. The desktop is the main screen.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Menu",
+       "say": "A list of choices that opens on the screen."
+      },
+      {
+       "word": "Double click",
+       "say": "Two quick clicks of the left button, often used to open something."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Drag and scroll",
+     "html": "<p>To <strong>drag</strong>, point at something, hold the left button down, move the mouse, then let go. You use this to move things about.</p><!--term--><p>To <strong>scroll</strong> is to move up or down a page that is too long to fit on the screen. Roll the wheel with one finger. If your mouse has no wheel, drag the bar at the side of the page.</p>",
+     "terms": [
+      {
+       "word": "Drag",
+       "say": "Hold the button, move the pointer, then let go."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Left-handed?",
+     "html": "<p>A mouse can sit on the left of the keyboard. You can also swap its buttons, so your first finger still does the choosing.</p><ol><li>Open <strong>Start</strong>, then <strong>Settings</strong>.</li><li>Choose <strong>Bluetooth &amp; devices</strong>, then <strong>Mouse</strong>.</li><li>Change <strong>Primary mouse button</strong> to <strong>Right</strong>.</li></ol><p>After that, where these lessons say left click, you use the right button.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: point, click, open",
+     "html": "<p>Practise in Tess's pretend garden. Click, or tap, each thing the game asks for. There are three short games: point, click once, then open each seed box with two quick clicks or taps.</p>",
+     "win": {
+      "lab": "mouse",
+      "drills": [
+       "move",
+       "click",
+       "double"
+      ],
+      "do": [
+       [
+        "finish",
+        {
+         "drill": "move"
+        }
+       ],
+       [
+        "finish",
+        {
+         "drill": "click"
+        }
+       ],
+       [
+        "finish",
+        {
+         "drill": "double"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You have moved the pointer onto the garden things",
+       "fail": "Rest the pointer on each of the three things, or tap each one.",
+       "act": "finish",
+       "args": {
+        "drill": "move"
+       }
+      },
+      {
+       "type": "did",
+       "label": "You have clicked the three watering cans",
+       "fail": "Choose each can once.",
+       "act": "finish",
+       "args": {
+        "drill": "click"
+       }
+      },
+      {
+       "type": "is",
+       "label": "All three seed boxes are open",
+       "fail": "Make your two clicks or taps quicker, and keep still between them.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Point at each of the three things, or tap each one.",
+      "Click or tap each watering can once.",
+      "Double click each seed box, or tap it twice."
+     ],
+     "hint": "For a double click, keep the mouse still and press twice, close together."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: water, plant, scroll",
+     "html": "<p>Now try three harder moves. Click, tap or press as the words above each game tell you. Water each plant from its menu: right click, or press and hold. Then drag the pots to the flower bed, and scroll down the path to find three flowers.</p>",
+     "win": {
+      "lab": "mouse",
+      "drills": [
+       "right",
+       "drag",
+       "scroll"
+      ],
+      "do": [
+       [
+        "finish",
+        {
+         "drill": "right"
+        }
+       ],
+       [
+        "finish",
+        {
+         "drill": "drag"
+        }
+       ],
+       [
+        "finish",
+        {
+         "drill": "scroll"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The three plants are watered",
+       "fail": "Open a plant's menu with a right click, or press and hold, then choose Water.",
+       "act": "finish",
+       "args": {
+        "drill": "right"
+       }
+      },
+      {
+       "type": "did",
+       "label": "The three pots are planted",
+       "fail": "Keep holding a pot until it is over the flower bed, then let go.",
+       "act": "finish",
+       "args": {
+        "drill": "drag"
+       }
+      },
+      {
+       "type": "is",
+       "label": "All three flowers are found",
+       "fail": "Move further down the path and choose each flower.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Right click each plant, or press and hold it, and choose Water.",
+      "Drag each pot to the flower bed.",
+      "Scroll down and choose each flower."
+     ],
+     "hint": "Read the line above the game. It says which move to use."
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess wants to open a small picture on the desktop with a mouse. What should Tess do?",
+     "options": [
+      "Click the left button twice, quickly",
+      "Click the right button twice, slowly",
+      "Roll the wheel up and down over it",
+      "Hold the left button and move it away"
+     ],
+     "answer": 0,
+     "explain": "A double click of the left button opens desktop icons. Two slow clicks are read as two separate clicks.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Choose the right word for each gap.",
+     "code": [
+      "To choose something, [[left]] click it, or tap it.",
+      "To see extra actions, [[right]] click it, or press and hold.",
+      "To open a desktop icon, [[double]] click it, or tap it twice."
+     ],
+     "extra": [
+      "slow",
+      "scroll"
+     ],
+     "explain": "Left chooses, right opens a menu of extra actions and two quick clicks open an icon."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can point, click, open, drag and scroll. These moves work all over the PC, in almost every app you will use. At first your hand may feel slow or unsure. That is normal. Each time you practise, it takes less thought.</p>",
+     "remember": [
+      "Left click chooses. Right click, or press and hold, shows a menu.",
+      "Double click opens desktop icons.",
+      "Lift the mouse to get more room."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use-a-touchpad",
+   "title": "Use a Touchpad or Touch Screen",
+   "summary": "Tap, scroll and zoom with your fingers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The touchpad",
+     "html": "<p>Most laptops have a <strong>touchpad</strong>, a flat panel below the keyboard. It does the job of a mouse.</p><!--term--><p>Slide <strong>one finger</strong> across it and the pointer moves the same way. If you run out of room, lift your finger, put it down again and keep going.</p><p>Use a dry finger and a light touch. You can plug in a mouse as well if you find it more comfortable.</p>",
+     "terms": [
+      {
+       "word": "Touchpad",
+       "say": "A flat panel on a laptop that you slide your finger on to move the pointer."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Tap and two-finger tap",
+     "html": "<p>A <strong>tap</strong> is a quick, light touch.</p><!--term--><ul><li>Tap with <strong>one finger</strong> to choose, like a left click.</li><li>Tap with <strong>two fingers</strong> to open the menu, like a right click (or press and hold on a touch screen).</li><li>Tap twice with one finger to open an icon.</li></ul><p>On many touchpads you can also press the lower right corner to open the menu.</p>",
+     "terms": [
+      {
+       "word": "Tap",
+       "say": "A quick, light touch with a finger."
+      }
+     ],
+     "image": {
+      "src": "computer-course/touchpad-finger-moves.svg",
+      "alt": "Touchpad moves: one-finger tap, two-finger tap, two-finger scroll and zoom.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Scroll and zoom",
+     "html": "<p>On most laptops, slide <strong>two fingers</strong> together up or down the touchpad to scroll. Which way the page goes is a setting, so try a small slide first.</p><p>To <strong>zoom</strong> is to make what you see bigger or smaller. Move two fingers apart to make it bigger. Bring them together, called a <strong>pinch</strong>, to make it smaller.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Pinch",
+       "say": "Bring two fingers together on a screen or touchpad to make things smaller."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The touch screen",
+     "html": "<p>A <strong>touch screen</strong> is a screen that you work by touching it. Phones and tablets have one, and so do some laptops.</p><ul><li><strong>Tap</strong> to choose something.</li><li><strong>Press and hold</strong> (keep your finger still) to see more actions, like a right click.</li><li><strong>Swipe</strong>, which means slide a finger across the screen, to scroll.</li><li>Use two fingers to pinch or spread and zoom.</li></ul><p>A clean, dry finger works best. Do not press hard.</p>",
+     "image": {
+      "src": "computer-course/touch-screen-moves.svg",
+      "alt": "Touch screen moves: tap, press and hold, and swipe.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Which one should you use?",
+     "html": "<p>A mouse, a touchpad and a touch screen can all do the same main jobs. Use whichever feels comfortable. Many people change between them.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Job</th><th scope=\"col\">Mouse</th><th scope=\"col\">Touchpad</th><th scope=\"col\">Touch screen</th></tr></thead><tbody><tr><td>Choose</td><td>Left click</td><td>One-finger tap</td><td>Tap</td></tr><tr><td>Extra actions</td><td>Right click, or press and hold</td><td>Two-finger tap</td><td>Press and hold</td></tr><tr><td>Move down a page</td><td>Wheel</td><td>Two-finger slide</td><td>Swipe</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two new moves",
+     "html": "<p>Use your touchpad or touch screen if you have one, and a mouse if you do not. First water three plants from their menus: two-finger tap, press and hold, or right click. Then scroll down the garden path for three flowers.</p>",
+     "win": {
+      "lab": "mouse",
+      "drills": [
+       "right",
+       "scroll"
+      ],
+      "do": [
+       [
+        "finish",
+        {
+         "drill": "right"
+        }
+       ],
+       [
+        "finish",
+        {
+         "drill": "scroll"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The plants are watered using their menus",
+       "fail": "Open each plant's menu, then choose Water.",
+       "act": "finish",
+       "args": {
+        "drill": "right"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The flowers further down the path are found",
+       "fail": "Slide two fingers, swipe or roll the wheel until you see them all.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Two-finger tap each plant, or press and hold, and choose Water.",
+      "Scroll down and tap each flower."
+     ],
+     "hint": "A menu opens with two fingers on a touchpad, or by holding on a touch screen."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which finger move?",
+     "html": "<p>Ivan has mixed up the cards. Click, or tap, a card, then choose the box that says what the move does.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "pick",
+        "label": "Choose something"
+       },
+       {
+        "id": "menu",
+        "label": "Show more actions"
+       },
+       {
+        "id": "scroll",
+        "label": "Move down a page"
+       },
+       {
+        "id": "zoom",
+        "label": "Make it bigger or smaller"
+       }
+      ],
+      "cards": [
+       {
+        "id": "tap1",
+        "label": "One-finger tap on a touchpad",
+        "box": "pick",
+        "why": "One finger, one tap chooses something."
+       },
+       {
+        "id": "tapscreen",
+        "label": "Tap on a touch screen",
+        "box": "pick",
+        "why": "A tap chooses, like a left click."
+       },
+       {
+        "id": "tap2",
+        "label": "Two-finger tap on a touchpad",
+        "box": "menu",
+        "why": "Two fingers open the menu of extra actions."
+       },
+       {
+        "id": "hold",
+        "label": "Press and hold on a screen",
+        "box": "menu",
+        "why": "Holding a finger still shows more actions."
+       },
+       {
+        "id": "slide2",
+        "label": "Two-finger slide on a touchpad",
+        "box": "scroll",
+        "why": "Two fingers sliding together move the page."
+       },
+       {
+        "id": "swipe",
+        "label": "Swipe on a touch screen",
+        "box": "scroll",
+        "why": "Swiping moves you along the page."
+       },
+       {
+        "id": "pinch",
+        "label": "Pinch two fingers together",
+        "box": "zoom",
+        "why": "A pinch makes things smaller."
+       },
+       {
+        "id": "spread",
+        "label": "Move two fingers apart",
+        "box": "zoom",
+        "why": "Moving fingers apart makes things bigger."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "tap1",
+         "box": "pick"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "tapscreen",
+         "box": "pick"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "tap2",
+         "box": "menu"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "hold",
+         "box": "menu"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "slide2",
+         "box": "scroll"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "swipe",
+         "box": "scroll"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "pinch",
+         "box": "zoom"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "spread",
+         "box": "zoom"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every finger move is with its job",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the one-finger tap and the screen tap in Choose something.",
+      "Put the two-finger tap and press and hold in Show more actions.",
+      "Put the two-finger slide and swipe in Move down a page.",
+      "Put both two-finger zoom moves in Make it bigger or smaller."
+     ],
+     "hint": "Each box takes two cards."
+    },
+    {
+     "type": "quiz",
+     "ask": "On a laptop touchpad, how do you usually open the menu of extra actions?",
+     "options": [
+      "Tap once with two fingers together",
+      "Tap once with one finger in the middle",
+      "Slide two fingers from top to bottom",
+      "Move two fingers apart from each other"
+     ],
+     "answer": 0,
+     "explain": "A two-finger tap on a touchpad does the job of a right click, or a press and hold on a screen.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can use your fingers instead of a mouse, on a touchpad or a touch screen. If a move does not work, lift your fingers, rest a moment and try again, a little more slowly. Later lessons say click, and a tap does the same job.</p>",
+     "remember": [
+      "One-finger tap chooses. Two-finger tap, or press and hold, shows more.",
+      "Two fingers scroll on a touchpad.",
+      "Pinch to make smaller, spread to make bigger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meet-the-keyboard",
+   "title": "Meet the Keyboard",
+   "summary": "Find the main keys and learn what each one does.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Letters, numbers and Space",
+     "html": "<p>The <strong>keyboard</strong> is the set of keys you press to type. A <strong>key</strong> is one button on it.</p><!--term--><p>Letter keys are in the middle. Number keys run along the top. The long bar at the bottom is the <strong>Space bar</strong>. It puts a gap between words.</p><p>Press a key and let go at once. If you hold it down, the same letter can repeat many times.</p>",
+     "terms": [
+      {
+       "word": "Key",
+       "say": "One button on a keyboard."
+      }
+     ],
+     "image": {
+      "src": "computer-course/keyboard-key-map.svg",
+      "alt": "A laptop keyboard with letters, numbers, Space, Enter and other main keys labelled.",
+      "width": 640,
+      "height": 462
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Enter, Backspace and Delete",
+     "html": "<p><strong>Enter</strong> starts a new line, or says yes to a box on the screen.</p><p>The <strong>cursor</strong> is a blinking upright line that shows where your typing will go. Two keys rub things out, one on each side of it:</p><!--term--><ul><li><strong>Backspace</strong> removes the letter to the <strong>left</strong> of the cursor.</li><li><strong>Delete</strong> removes the letter to the <strong>right</strong>.</li></ul>",
+     "terms": [
+      {
+       "word": "Cursor",
+       "say": "The blinking line that shows where typed letters will appear."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Capital letters",
+     "html": "<p>Hold <strong>Shift</strong> and press a letter to get a capital. Let go of Shift and you get small letters again. Shift also gives the top symbol on a key, such as ! above 1.</p><p><strong>Caps Lock</strong> is different. Press it once and every letter is a capital until you press it again. On many keyboards a small light shows that it is on.</p><p>A touch keyboard has an arrow key that works as Shift.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Helper keys",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Jumps to the next box on a form</td></tr><tr><td>Esc</td><td>Often closes a menu or leaves something</td></tr><tr><td>Ctrl</td><td>Works with another key for a quick command, called a <strong>shortcut</strong></td></tr><tr><td>Windows key</td><td>Opens Start, the menu of apps (programs)</td></tr><tr><td>Arrow keys</td><td>Move the cursor one step</td></tr></tbody></table></div><p>Many laptops have an <strong>Fn</strong> key. It changes what some other keys do, and this differs between makes.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Shortcut",
+       "say": "Keys pressed together to do a job quickly."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: capitals and spaces",
+     "html": "<p>Click, or tap, the typing box. Copy each line, then press Enter. Capitals and spaces must match. On a real keyboard, hold Shift for each capital. The drawn keyboard shows where the keys are.</p>",
+     "win": {
+      "lab": "keys",
+      "lines": [
+       "beans and peas",
+       "Tess and Ivan"
+      ],
+      "keyboard": true,
+      "do": [
+       [
+        "type",
+        {
+         "text": "beans and peas"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ],
+       [
+        "type",
+        {
+         "text": "Tess and Ivan"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Both lines are typed exactly as shown",
+       "fail": "Copy each line with the same capitals and gaps, then press Enter.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type beans and peas, then press Enter.",
+      "Type Tess and Ivan, then press Enter."
+     ],
+     "hint": "Only the two names start with a capital."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what does each key do?",
+     "html": "<p>Tess wants a key guide to pin above the desk. Click, or tap, a card, then choose its box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "rub",
+        "label": "Rubs out"
+       },
+       {
+        "id": "caps",
+        "label": "Makes capitals"
+       },
+       {
+        "id": "move",
+        "label": "Moves you along"
+       },
+       {
+        "id": "command",
+        "label": "Menus and shortcuts"
+       }
+      ],
+      "cards": [
+       {
+        "id": "back",
+        "label": "Backspace",
+        "box": "rub",
+        "why": "Backspace removes the letter to the left of the cursor."
+       },
+       {
+        "id": "del",
+        "label": "Delete",
+        "box": "rub",
+        "why": "Delete removes the letter to the right of the cursor."
+       },
+       {
+        "id": "shift",
+        "label": "Shift",
+        "box": "caps",
+        "why": "Holding Shift gives a capital letter."
+       },
+       {
+        "id": "capslock",
+        "label": "Caps Lock",
+        "box": "caps",
+        "why": "Caps Lock keeps capitals on until you press it again."
+       },
+       {
+        "id": "tab",
+        "label": "Tab",
+        "box": "move",
+        "why": "Tab jumps to the next box."
+       },
+       {
+        "id": "arrows",
+        "label": "Arrow keys",
+        "box": "move",
+        "why": "The arrows move the cursor."
+       },
+       {
+        "id": "ctrl",
+        "label": "Ctrl",
+        "box": "command",
+        "why": "Ctrl works with another key for a shortcut."
+       },
+       {
+        "id": "win",
+        "label": "Windows key",
+        "box": "command",
+        "why": "The Windows key opens the Start menu."
+       },
+       {
+        "id": "esc",
+        "label": "Esc",
+        "box": "command",
+        "why": "Esc often closes a menu."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "back",
+         "box": "rub"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "del",
+         "box": "rub"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "shift",
+         "box": "caps"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "capslock",
+         "box": "caps"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "tab",
+         "box": "move"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "arrows",
+         "box": "move"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "ctrl",
+         "box": "command"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "win",
+         "box": "command"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "esc",
+         "box": "command"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every key is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put Backspace and Delete in Rubs out.",
+      "Put Shift and Caps Lock in Makes capitals.",
+      "Put Tab and Arrow keys in Moves you along.",
+      "Put Ctrl, Windows key and Esc in Menus and shortcuts."
+     ],
+     "hint": "Three cards go in the last box."
+    },
+    {
+     "type": "quiz",
+     "ask": "The cursor is in the middle of a word. Which key removes the letter to its left?",
+     "options": [
+      "The Backspace key",
+      "The Delete key",
+      "The Caps Lock key",
+      "The Enter key"
+     ],
+     "answer": 0,
+     "explain": "Backspace removes what is before the cursor. Delete removes what comes after it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know where the main keys are and what they do. Speed comes later, so take your time and look at the keys. You do not need to remember all of them today. Come back to this lesson whenever a key puzzles you.</p>",
+     "remember": [
+      "Space makes a gap. Enter starts a new line.",
+      "Shift for one capital. Caps Lock stays on.",
+      "Backspace removes left, Delete removes right."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "type-your-first-note",
+   "title": "Type Your First Note",
+   "summary": "Write in Notepad, start new lines and fix mistakes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Open Notepad",
+     "html": "<p><strong>Notepad</strong> is a simple app for writing plain text. An <strong>app</strong> is a program that does a job.</p><!--term--><ol><li>Click, or tap, <strong>Start</strong>. On the practice PC it is the four round dots at the bottom.</li><li>Choose <strong>Notepad</strong>. If you cannot see it, type its name in the search box.</li><li>Click, or tap, in the white space and begin typing.</li></ol><p>The blinking <strong>cursor</strong> shows where the letters will go.</p>",
+     "terms": [
+      {
+       "word": "Notepad",
+       "say": "A simple Windows app for typing plain text."
+      }
+     ],
+     "image": {
+      "src": "computer-course/cursor-in-a-note.svg",
+      "alt": "A note with a cursor after the last letter, showing where typing appears.",
+      "width": 640,
+      "height": 400
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The touch keyboard",
+     "html": "<p>On a Windows touch screen, a <strong>touch keyboard</strong> can open when you tap where text goes. It is a picture of a keyboard that you type on.</p><!--term--><p>You can add its button near the clock. Press and hold the <strong>taskbar</strong> (the bar along the bottom), or right click it. Choose Taskbar settings and turn on the touch keyboard icon.</p><p>Phone keyboards are similar. A separate key shows numbers and symbols.</p>",
+     "terms": [
+      {
+       "word": "Touch keyboard",
+       "say": "A keyboard drawn on a screen that you type on by tapping."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Capitals and punctuation",
+     "html": "<p>A sentence starts with a capital letter. So does a name, such as Ivan or Monday.</p><p><strong>Punctuation</strong> means marks such as the full stop, comma and question mark. Type the mark straight after the word, then press Space once.</p><!--term--><p>You do not need to press Enter at the end of each line. A long line carries on by itself or runs across the window. Press Enter when you want a new line.</p>",
+     "terms": [
+      {
+       "word": "Punctuation",
+       "say": "Marks such as . , ? and ! that make writing clear."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Fix a mistake, or undo",
+     "html": "<p>To change one word, click, or tap, straight after the wrong letter. Press <strong>Backspace</strong>, then type the right one. The arrow keys can also move the cursor.</p><p><strong>Undo</strong> takes back your last change. In Notepad, open the <strong>Edit</strong> menu and choose Undo. On a keyboard you can hold <strong>Ctrl</strong> and press <strong>Z</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Undo",
+       "say": "Take back the last change you made.",
+       "eg": "Ctrl+Z"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: type two sentences",
+     "html": "<p>Click, or tap, the typing box. Copy each sentence exactly and press Enter at the end of each one.</p>",
+     "win": {
+      "lab": "keys",
+      "lines": [
+       "The beans need water.",
+       "Can you help on Monday?"
+      ],
+      "keyboard": true,
+      "do": [
+       [
+        "type",
+        {
+         "text": "The beans need water."
+        }
+       ],
+       [
+        "enter",
+        {}
+       ],
+       [
+        "type",
+        {
+         "text": "Can you help on Monday?"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Both sentences are typed with the right capitals and marks",
+       "fail": "Check the capital at the start, the name of the day and the mark at the end.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type The beans need water. and press Enter.",
+      "Type Can you help on Monday? and press Enter."
+     ],
+     "hint": "The question mark needs Shift on most keyboards."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a list for the shed",
+     "html": "<p>Tess needs a list of things to sow. Click, or tap, Start and open Notepad. Type these three words, each on its own line. Press Enter after the first and the second.</p><p><strong>Beans<br>Peas<br>Carrots</strong></p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Beans\nPeas\nCarrots"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Notepad is open",
+       "fail": "Open Start and choose Notepad.",
+       "app": "notepad"
+      },
+      {
+       "type": "is",
+       "label": "The three things to sow are typed",
+       "fail": "Type Beans, Peas and Carrots, with nothing else in the note.",
+       "what": "wins[app=notepad].data.text",
+       "is": "Beans\nPeas\nCarrots"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Choose Notepad.",
+      "Type Beans and press Enter.",
+      "Type Peas and press Enter.",
+      "Type Carrots."
+     ],
+     "hint": "One word on each line."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fix Ivan's reminder",
+     "html": "<p>Ivan typed this note in a hurry and it has three spelling mistakes. Click, or tap, in the note and fix them so that it reads: <strong>Water the beans on Monday.</strong></p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Reminder.txt"
+        }
+       ]
+      ],
+      "files": {
+       "Documents/Reminder.txt": "Waterr the beens on Munday."
+      },
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "Water the beans on Monday."
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The reminder is spelt correctly",
+       "fail": "Compare each word with the sentence in the task. Fix one mistake at a time.",
+       "what": "wins[app=notepad].data.text",
+       "is": "Water the beans on Monday."
+      }
+     ],
+     "solution": [
+      "Remove the extra r in the first word.",
+      "Change beens to beans.",
+      "Change Munday to Monday."
+     ],
+     "hint": "One word has a letter too many. Two have a wrong letter."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: bring it back",
+     "html": "<p>Tess's open day note is on the screen. Click, or tap, in it, remove some of the words on purpose, then get them back with <strong>Undo</strong> from the Edit menu.</p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Garden/Open day.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "Open day\n"
+        }
+       ],
+       [
+        "undo",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You changed the note",
+       "fail": "Click in the note and rub out a word with Backspace.",
+       "act": "note_type"
+      },
+      {
+       "type": "did",
+       "label": "You used Undo",
+       "fail": "Open the Edit menu at the top of Notepad and choose Undo.",
+       "act": "undo"
+      },
+      {
+       "type": "is",
+       "label": "All the words of the note are back",
+       "fail": "Choose Undo again until the note looks as it did at first.",
+       "what": "wins[app=notepad].data.text",
+       "is": "Open day\nSunday at 2 pm\nTea, cake and seeds\n",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Click at the end of the note.",
+      "Press Backspace several times.",
+      "Open Edit and choose Undo until the words return."
+     ],
+     "hint": "If some letters are still missing, use Undo again."
+    },
+    {
+     "type": "quiz",
+     "ask": "You have rubbed out a whole line by mistake. What is the quickest way to get it back?",
+     "options": [
+      "Use Undo, or hold Ctrl and press Z",
+      "Press the Enter key two or three times",
+      "Press Caps Lock and type the line again",
+      "Close Notepad and then open it once more"
+     ],
+     "answer": 0,
+     "explain": "Undo takes back your last change. Closing Notepad could lose your writing.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can write a short note and put mistakes right. Saving a note, so that it is kept, comes in Section 5. Until then, try writing a few lines of your own about something you like. Do not use private details.</p>",
+     "remember": [
+      "The cursor shows where typing goes.",
+      "Capital at the start, mark at the end.",
+      "Undo, or Ctrl+Z, takes back a change."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouse-or-keyboard-trouble",
+   "title": "Something Went Wrong?",
+   "summary": "Fix common mouse, touchpad and keyboard problems.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The mouse does nothing",
+     "html": "<p>If the pointer will not move, check these, one at a time.</p><ul><li>Is the cable or USB plug pushed fully in? Use dry hands.</li><li>Try a different USB port.</li><li>For a wireless mouse (one with no cable), change or charge the battery.</li><li>Look under the mouse for an on and off switch.</li></ul><p>A laptop touchpad can still work while you sort out the mouse.</p>",
+     "image": {
+      "src": "computer-course/dead-mouse-checks.svg",
+      "alt": "Checks for a mouse that does nothing: plug, another port, battery and switch.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The touchpad does nothing",
+     "html": "<p>A touchpad can be turned off by accident. Plug in a mouse, then open <strong>Start</strong>, <strong>Settings</strong>, <strong>Bluetooth &amp; devices</strong> and <strong>Touchpad</strong>. Check that it is on.</p><p>If your laptop has a touch screen, you can tap your way there instead.</p><p>Many laptops also turn the touchpad off with <strong>Fn</strong> and another key. Look for a small touchpad symbol.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Typing goes wrong",
+     "html": "<aside class=\"callout callout-blue\"><p><strong>Something went wrong?</strong></p><ul><li><strong>Every letter is a capital:</strong> press Caps Lock once.</li><li><strong>Nothing appears, or it goes elsewhere:</strong> click, or tap, inside the box where you want to type.</li><li><strong>Number pad keys do not type numbers:</strong> press Num Lock. The number pad is the block of numbers at the right. Not every keyboard has one.</li><li><strong>Wrong letters or symbols:</strong> hold the Windows key and press Space to change the keyboard layout (which letter each key types). If nothing happens, only one layout is installed.</li></ul></aside>"
+    },
+    {
+     "type": "learn",
+     "title": "A Sticky Keys box",
+     "html": "<p>A box may appear about <strong>Sticky Keys</strong>. This helper lets you press shortcut keys one at a time, not all together. Some people need it.</p><!--term--><p>Pressing <strong>Shift five times</strong> turns it on or off. If you do not want it, choose <strong>No</strong> in the box. You can also switch it off in Settings, under <strong>Accessibility</strong> and then <strong>Keyboard</strong>. Accessibility means features that make a PC easier for people to use.</p>",
+     "terms": [
+      {
+       "word": "Sticky Keys",
+       "say": "A helper that lets you press shortcut keys one after another."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Fault 1: what should Tess try?",
+     "html": "<p>Friends at the garden have all sorts of trouble. Click, or tap, a card, then choose the first thing to try.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "plug",
+        "label": "Check the plug or battery"
+       },
+       {
+        "id": "key",
+        "label": "Press one key once"
+       },
+       {
+        "id": "inside",
+        "label": "Click or tap in the box"
+       },
+       {
+        "id": "settings",
+        "label": "Look in Settings"
+       }
+      ],
+      "cards": [
+       {
+        "id": "usb",
+        "label": "A USB mouse has stopped",
+        "box": "plug",
+        "why": "A loose plug is a common cause."
+       },
+       {
+        "id": "wireless",
+        "label": "A wireless mouse has stopped",
+        "box": "plug",
+        "why": "Its battery may be flat or its switch off."
+       },
+       {
+        "id": "caps",
+        "label": "EVERY LETTER IS A CAPITAL",
+        "box": "key",
+        "why": "Press Caps Lock once."
+       },
+       {
+        "id": "num",
+        "label": "The number pad types no numbers",
+        "box": "key",
+        "why": "Press Num Lock once."
+       },
+       {
+        "id": "nowhere",
+        "label": "Typing does not appear",
+        "box": "inside",
+        "why": "Choose the box first, so the cursor is in it."
+       },
+       {
+        "id": "pad",
+        "label": "The touchpad was turned off",
+        "box": "settings",
+        "why": "Turn it on again under Bluetooth and devices."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "usb",
+         "box": "plug"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "wireless",
+         "box": "plug"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "caps",
+         "box": "key"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "num",
+         "box": "key"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "nowhere",
+         "box": "inside"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "pad",
+         "box": "settings"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Each problem has a first thing to try",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put both stopped mice in Check the plug or battery.",
+      "Put the capitals and number pad cards in Press one key once.",
+      "Put Typing does not appear in Click or tap in the box.",
+      "Put the touchpad card in Look in Settings."
+     ],
+     "hint": "Think about whether it is power, one key, the cursor or a setting."
+    },
+    {
+     "type": "code",
+     "title": "Fault 2: stuck in capitals",
+     "html": "<p>Tess's message came out as BEANS NEED WATER. Click, or tap, the typing box and type it properly, with one capital at the start and a full stop. On a real keyboard, press Caps Lock once first. On a touch keyboard, check that the Shift arrow is not locked on.</p>",
+     "win": {
+      "lab": "keys",
+      "lines": [
+       "Beans need water."
+      ],
+      "keyboard": true,
+      "do": [
+       [
+        "type",
+        {
+         "text": "Beans need water."
+        }
+       ],
+       [
+        "enter",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The message has one capital at the start, not all capitals",
+       "fail": "Turn Caps Lock off, then use Shift for the first letter only.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Caps Lock if it is on.",
+      "Type Beans need water.",
+      "Press Enter."
+     ],
+     "hint": "If small letters come out as capitals, press Caps Lock."
+    },
+    {
+     "type": "code",
+     "title": "Fault 3: the buttons are swapped",
+     "html": "<p>Ivan borrowed the PC and left the mouse set for left-handed use. Now Tess, who is right-handed, gets a menu with every click. Click, or tap, <strong>Start</strong> and open Settings. Choose Bluetooth &amp; devices, then Mouse, and set the primary button back to <strong>Left</strong>.</p><p>On a real PC in this state, the other button does the choosing until you fix it.</p>",
+     "win": {
+      "set": {
+       "mouse_main": "right"
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "bluetooth/mouse"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "mouse_main",
+         "value": "left"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The left button is the main one again",
+       "fail": "Look for Primary mouse button on the Mouse page and choose Left.",
+       "what": "set.mouse_main",
+       "is": "left"
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Choose Settings.",
+      "Choose Bluetooth & devices.",
+      "Choose Mouse.",
+      "Set Primary mouse button to Left."
+     ],
+     "hint": "The setting is on the Mouse page."
+    },
+    {
+     "type": "code",
+     "title": "Fault 4: Sticky Keys is on",
+     "html": "<p>Tess pressed Shift many times and said yes to a box by mistake. Click, or tap, <strong>Start</strong> and open Settings. Choose Accessibility, then Keyboard, and turn Sticky Keys off.</p>",
+     "win": {
+      "set": {
+       "sticky": true
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "accessibility/keyboard"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "sticky",
+         "value": false
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Sticky Keys is off",
+       "fail": "Find the Sticky keys switch on the Keyboard page under Accessibility.",
+       "what": "set.sticky",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Choose Settings.",
+      "Choose Accessibility.",
+      "Choose Keyboard.",
+      "Turn Sticky keys off."
+     ],
+     "hint": "Look under Accessibility, not under Bluetooth & devices."
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess presses the number pad keys but no numbers appear. What should Tess try first?",
+     "options": [
+      "Press the Num Lock key once",
+      "Press the Caps Lock key once",
+      "Hold down the Shift key hard",
+      "Plug in a second keyboard"
+     ],
+     "answer": 0,
+     "explain": "Num Lock turns the number pad's numbers on and off. Some keyboards have no number pad.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Most mouse and keyboard problems have a small cause. Check one thing, then try again. If it still fails, ask someone for help. Tell them what happened, what you were doing and what you have already tried. That saves time.</p>",
+     "remember": [
+      "Dead mouse: plug, port, battery, switch.",
+      "All capitals: Caps Lock. No numbers: Num Lock.",
+      "Click or tap in the box before you type."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know, then type a notice for the garden.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does a right click, or a press and hold, usually do?",
+     "options": [
+      "It opens a menu of extra actions",
+      "It opens the item straight away",
+      "It moves the page further down",
+      "It removes the item from the PC"
+     ],
+     "answer": 0,
+     "explain": "The menu lists things you can do with the item. Nothing happens until you choose one.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "On a laptop, how do you usually scroll with the touchpad?",
+     "options": [
+      "Slide two fingers up or down",
+      "Tap once with three fingers",
+      "Press hard with your thumb",
+      "Draw a circle with one finger"
+     ],
+     "answer": 0,
+     "explain": "Two fingers sliding together move the page on most laptops.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the turning circle pointer mean?",
+     "options": [
+      "The PC is busy, so wait a moment",
+      "You can type some text at that spot",
+      "You are pointing at a link to follow",
+      "The mouse needs a new battery soon"
+     ],
+     "answer": 0,
+     "explain": "Give the PC time to finish. Clicking again and again can make things slower.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between Shift and Caps Lock?",
+     "options": [
+      "Shift works while held, Caps Lock stays on",
+      "Shift stays on, Caps Lock works while held",
+      "Shift makes gaps, Caps Lock makes new lines",
+      "Shift removes left, Caps Lock removes right"
+     ],
+     "answer": 0,
+     "explain": "Use Shift for one capital. Caps Lock keeps capitals on until you press it again.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You start to type but no words appear in your note. What should you check first?",
+     "options": [
+      "That you clicked or tapped inside the note",
+      "That the speakers are turned up loud enough",
+      "That the printer has some paper in its tray",
+      "That the screen has been wiped with a cloth"
+     ],
+     "answer": 0,
+     "explain": "Typing goes to the place with the cursor, so choose the note first.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project: seed labels",
+     "html": "<p>Tess is labelling seed trays. Click, or tap, the typing box, copy each label exactly, and press Enter after each.</p>",
+     "win": {
+      "lab": "keys",
+      "lines": [
+       "Tray 1: Peas",
+       "Tray 2: Basil",
+       "Sow on Friday!"
+      ],
+      "keyboard": true,
+      "do": [
+       [
+        "type",
+        {
+         "text": "Tray 1: Peas"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ],
+       [
+        "type",
+        {
+         "text": "Tray 2: Basil"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ],
+       [
+        "type",
+        {
+         "text": "Sow on Friday!"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "All three labels are typed",
+       "fail": "Copy the capitals, numbers and marks, and press Enter after each label.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type Tray 1: Peas and press Enter.",
+      "Type Tray 2: Basil and press Enter.",
+      "Type Sow on Friday! and press Enter."
+     ],
+     "hint": "The colon and the exclamation mark both need Shift on most keyboards.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project: the open day notice",
+     "html": "<p>Tess needs a notice for the gate. Click, or tap, <strong>Start</strong> and open Notepad. Type these three lines, pressing Enter after the first and the second. Fix any mistakes before you finish.</p><p><strong>Seed swap<br>Saturday at 10 am<br>Everyone is welcome.</strong></p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Seed swap\nSaturday at 10 am\nEveryone is welcome."
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "Notepad is open",
+       "fail": "Open Start and choose Notepad.",
+       "app": "notepad"
+      },
+      {
+       "type": "is",
+       "label": "The notice is typed correctly",
+       "fail": "Compare your words, numbers and full stop with the notice in the task.",
+       "what": "wins[app=notepad].data.text",
+       "is": "Seed swap\nSaturday at 10 am\nEveryone is welcome."
+      }
+     ],
+     "solution": [
+      "Open Start and choose Notepad.",
+      "Type Seed swap and press Enter.",
+      "Type Saturday at 10 am and press Enter.",
+      "Type Everyone is welcome."
+     ],
+     "hint": "Check the spaces around 10 and the full stop at the end.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can point, tap, scroll and type, and you know what to try when something stops working. Well done. Practise a little each day and your hands will learn where things are. Short, regular practice works better than one long session.</p><p>Want more? The <a href=\"../windows-course/index.html\">Windows 11 course</a> goes further with keyboard shortcuts and mouse settings.</p>",
+     "remember": [
+      "Click to choose, right click or press and hold for a menu.",
+      "Tap and two-finger moves work on touchpads.",
+      "Shift for capitals, Backspace to fix, Undo to take back."
+     ]
+    }
+   ]
+  }
+ ]
+}

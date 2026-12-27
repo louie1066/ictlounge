@@ -13,12 +13,12 @@ SECTIONS = [
     ("Mouse, Touchpad and Keyboard", "How to point, click, drag and scroll, and how to type with the keyboard."),
     ("Your Desktop", "The parts of the desktop: icons, the taskbar, the Start menu and the clock."),
     ("Files and Folders", "How files and folders keep your work in order, and how to save, find and move them."),
-    ("Get Online", "How to connect to the internet, open a web page and use a search engine safely."),
+    ("Get Online", "How to connect to the internet, open web pages, search, judge what you read and send email."),
     ("Apps", "What an app is, how to open and close one, and how to add or remove apps."),
-    ("Stay Safe", "How to guard your password, spot scam messages and keep your PC protected."),
-    ("Everyday Life Online", "How to send email, make video calls and use online services in a sensible way."),
-    ("Print, Scan and Create", "How to print and scan a page, and how to make a document or a picture on the PC."),
-    ("Look After Your PC", "Simple care for your PC: cleaning the hardware, keeping the software up to date and making backups."),
+    ("Stay Safe", "How to guard your passwords, spot scams and fake support calls, and keep your PC protected."),
+    ("Everyday Life Online", "How to fill in forms, shop and pay safely, make video calls, and be kind and fair online."),
+    ("Print, Scan and Create", "How to print and scan a page, write a short letter and make the screen easier to use."),
+    ("Look After Your PC", "How to clean your PC, tidy and back up your files, install updates and recycle an old PC."),
 ]
 COURSE = {
     "title": "Computer Basics: Start from Zero",

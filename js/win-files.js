@@ -443,7 +443,7 @@
         return;
       }
       var pic = el("div", "wf-pane-pic");
-      if (one.path && !one.node.d && /^(jpe?g|png)$/.test(ext(one.path))) { pic.innerHTML = picture(one.path).svg; }
+      if (one.path && !one.node.d && /^(jpe?g|png)$/.test(ext(one.path))) { pic.innerHTML = picture(one.path, ui.pc.s).svg; }
       else if (one.node.t !== undefined) { pic.appendChild(el("pre", "wf-pane-text", one.node.t.slice(0, 300) || "(empty)")); }
       else { pic.appendChild(ui.icon(one.icon)); }
       pane.appendChild(pic);
@@ -1350,7 +1350,9 @@
       return rect(0, 0, 320, 200, "#8fc0e8") + dot(246, 52, 24, "#fff6cf") + "<path d='M0 150 90 76l70 62 62-40 98 66v36H0Z' fill='#4f8a5b'/><path d='M0 170q90-30 180 0t140-6v36H0Z' fill='#356b45'/>";
     } }
   };
-  function picture(path) {
+  function picture(path, s) {
+    var other = WC.own(s, "picture");   // another world's own pictures
+    if (other) { return other(base(path)); }
     var n = low(base(path)), k = /foyer|ticket|lobby/.test(n) ? "foyer" : /popcorn|snack/.test(n) ? "popcorn" : /screen \d|cinema|seat/.test(n) ? "screen" : "other";
     return { svg: svg(SCENES[k].draw()), alt: SCENES[k].alt };
   }
@@ -1392,7 +1394,7 @@
       if (now === shown) { return; }
       shown = now;
       if (path) {
-        var p = picture(path);
+        var p = picture(path, s);
         pic.innerHTML = p.svg;
         pic.setAttribute("aria-label", p.alt);
       } else { pic.innerHTML = ""; pic.setAttribute("aria-label", "No picture"); }

@@ -77,8 +77,12 @@
     }
   }
 
+  /* Another world's own screens and words (WC.worlds, js/win-course.js). A whole app: {state, watch, draw, after, stop}. */
+  function own(s, what) { return WC.own(s, what); }
+
   /* def: {title, w, h, state(), watch(s, win), draw(c), setup(c), focus}. c: {s, win, st, ui, root, redraw, later} */
-  function define(id, def) {
+  function define(id, usual) {
+    function defOf(s) { return own(s, "app-" + id) || usual; }
     function context(body) {
       var w = body.wa, c = { ui: w.ui, s: w.ui.pc.s, st: w.st, root: w.root, win: latest(w.ui, w.id), redraw: null, later: null, box: w };
       c.redraw = function () { run(body); };
@@ -88,21 +92,22 @@
     function run(body) {
       var c = context(body);
       if (!c.win) { return; }
+      var def = defOf(c.s);
       sync(c.root, JSON.stringify([def.watch ? def.watch(c.s, c.win) : null, c.st, c.win.data.page, c.win.data.path]), function () { def.draw(c); });
       if (def.after) { def.after(c); }
     }
     WC.app(id, {
-      title: def.title || Run.APPS[id].name, icon: id, w: def.w, h: def.h,
+      title: usual.title || Run.APPS[id].name, icon: id, w: usual.w, h: usual.h,
       make: function (win, body, ui) {
-        var root = el("div", "wa-app wa-" + id);
+        var def = defOf(ui.pc.s), root = el("div", "wa-app wa-" + id);
         root.tabIndex = -1;
         body.appendChild(root);
         body.wa = { ui: ui, id: win.id, root: root, st: def.state ? def.state() : {}, timers: [] };
         if (def.setup) { def.setup(context(body)); }
       },
       update: function (win, body) { run(body); },
-      focus: function (win, body) { if (!body.contains(DOC.activeElement)) { focus((def.focus && body.querySelector(def.focus)) || body.wa.root); } },
-      close: function (win, body) { body.wa.timers.forEach(function (t) { G.clearTimeout(t); G.clearInterval(t); }); if (def.stop) { def.stop(body.wa); } }
+      focus: function (win, body) { if (!body.contains(DOC.activeElement)) { focus((usual.focus && body.querySelector(usual.focus)) || body.wa.root); } },
+      close: function (win, body) { body.wa.timers.forEach(function (t) { G.clearTimeout(t); G.clearInterval(t); }); if (usual.stop) { usual.stop(body.wa); } }
     });
   }
   /* open{app, page} chooses a page inside an app; the learner can then move about */
@@ -189,13 +194,14 @@
   };
   var SHOP_IDS = ["seat-planner", "poster-maker", "film-quiz", "paint"];
   function name(id) { return Run.APPS[id].name; }
+  function shopOf(s) { return own(s, "shop") || { title: "Apps for film night", ids: SHOP_IDS, items: SHOP }; }
 
   define("store", {
     w: 640, h: 460,
     state: function () { return { view: "home", item: null, q: "", busy: null, checked: false }; },
     watch: function (s) { return [s.apps, s.net.online]; },
     draw: function (c) {
-      var ui = c.ui, s = c.s, st = c.st, root = c.root;
+      var ui = c.ui, s = c.s, st = c.st, root = c.root, shop = shopOf(s);
       followPage(c, ["home", "updates"]);
       function go(view, item) { st.view = view; st.item = item || null; c.redraw(); focus(c.root); }
       var nav = el("nav", "wa-nav");
@@ -232,8 +238,8 @@
         b.disabled = !!st.busy;
         return b;
       }
-      if (st.view === "app" && SHOP[st.item]) {
-        var a = SHOP[st.item], page = el("div", "wa-page"), head = el("div", "wa-shop-head"), who = el("div");
+      if (st.view === "app" && shop.items[st.item]) {
+        var a = shop.items[st.item], page = el("div", "wa-page"), head = el("div", "wa-shop-head"), who = el("div");
         add(who, el("h2", "", name(st.item)), el("p", "wa-muted", a.by + " · " + a.cat));
         add(head, ui.icon(st.item), who);
         var facts = el("dl", "wa-facts");
@@ -261,12 +267,12 @@
         return;
       }
       var home = el("div", "wa-page"), q = st.q.trim().toLowerCase();
-      var hits = SHOP_IDS.filter(function (id) { return (name(id) + " " + SHOP[id].cat + " " + SHOP[id].text).toLowerCase().indexOf(q) >= 0; });
-      add(home, el("h2", "", q ? "Search results" : "Apps for film night"));
+      var hits = shop.ids.filter(function (id) { return (name(id) + " " + shop.items[id].cat + " " + shop.items[id].text).toLowerCase().indexOf(q) >= 0; });
+      add(home, el("h2", "", q ? "Search results" : shop.title));
       var grid = el("div", "wa-grid");
       hits.forEach(function (id) {
         var card = key(ui.button("wa-card", "", function () { go("app", id); }), "app-" + id);
-        add(card, ui.icon(id), el("strong", "", name(id)), el("span", "wa-muted", SHOP[id].stars + " stars · " + (s.apps[id].on ? "Installed" : "Free")));
+        add(card, ui.icon(id), el("strong", "", name(id)), el("span", "wa-muted", shop.items[id].stars + " stars · " + (s.apps[id].on ? "Installed" : "Free")));
         grid.appendChild(card);
       });
       home.appendChild(grid);
@@ -278,7 +284,7 @@
   /* ---------- 4. Browser ---------- */
 
   var HOME = "moonlight.example", CODEC = "free-codecs.example", SCARE = "pc-alert.example";
-  function address(u) { return String(u || "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/\/+$/, ""); }
+  var address = Run.tools.address;
   function isScamUrl(s, u) { var a = address(u); return s.mail.some(function (m) { return m.scam && m.link && address(m.link) === a; }); }
 
   define("browser", {
@@ -969,6 +975,7 @@
     "Moonlight intro.mp4": ["The lights go down.", "A crescent moon rises over the town.", "Welcome to Moonlight Cinema.", "Please take your seats."]
   };
   var FILM = "<svg viewBox='0 0 320 160' aria-hidden='true' focusable='false'><rect width='320' height='160' fill='#141a33'/><circle cx='40' cy='30' r='1.5' fill='#fff'/><circle cx='110' cy='18' r='1.5' fill='#fff'/><circle cx='190' cy='40' r='1.5' fill='#fff'/><circle cx='290' cy='22' r='1.5' fill='#fff'/><g class='wa-film-moon'><circle cx='240' cy='56' r='26' fill='#ffe9a3'/><circle cx='252' cy='48' r='23' fill='#141a33'/></g><path d='M0 160V120h40v-24h34v30h30V84h46v44h40V104h40v26h36v-18h54v48z' fill='#05070f'/><g fill='#ffd76a'><rect x='48' y='106' width='7' height='9'/><rect x='116' y='94' width='7' height='9'/><rect x='134' y='112' width='7' height='9'/><rect x='204' y='114' width='7' height='9'/></g></svg>";
+  var CINEMA = { tracks: TRACKS, picture: FILM, alt: "Drawn film: a moon over a town" };
   var LENGTH = 24;
   define("player", {
     w: 440, h: 400,
@@ -977,21 +984,21 @@
     setup: function (c) { c.box.playing = false; c.box.t = 0; },
     stop: function (w) { G.clearInterval(w.tick); },
     draw: function (c) {
-      var ui = c.ui, st = c.st, root = c.root, box = c.box;
+      var ui = c.ui, st = c.st, root = c.root, box = c.box, look = own(c.s, "player") || CINEMA;
       var files = Object.keys(c.s.fs).filter(function (k) { return /\.(mp3|mp4)$/i.test(k); });
       if (c.win.data.path !== st.asked) { st.asked = c.win.data.path; if (files.indexOf(st.asked) >= 0) { st.track = st.asked; halt(); box.t = 0; } }
       if (files.indexOf(st.track) < 0) { st.track = files[0] || null; halt(); box.t = 0; }
       function halt() { G.clearInterval(box.tick); box.playing = false; }
       if (!st.track) { root.appendChild(el("p", "wa-muted", "There is no music or video on this PC.")); return; }
       var video = ext(st.track) === "mp4", stage = el("div", "wa-stage" + (box.playing ? " is-playing" : ""));
-      if (video) { stage.innerHTML = FILM; } else { stage.appendChild(ui.icon("player")); }
+      if (video) { stage.innerHTML = look.picture; } else { stage.appendChild(ui.icon("player")); }
       stage.setAttribute("role", "img");
-      stage.setAttribute("aria-label", video ? "Drawn film: a moon over a town" : "Music");
+      stage.setAttribute("aria-label", video ? look.alt : "Music");
       var prog = key(el("div", "wa-bar wa-bar--play"), "prog"), fill = el("span"), time = el("span", "wa-muted");
       prog.setAttribute("role", "progressbar"); prog.setAttribute("aria-label", "Position"); prog.setAttribute("aria-valuemin", "0"); prog.setAttribute("aria-valuemax", String(LENGTH));
       prog.appendChild(fill);
       function show() {
-        var lines = TRACKS[base(st.track)] || ["Music is playing."];
+        var lines = look.tracks[base(st.track)] || ["Music is playing."];
         fill.style.width = box.t / LENGTH * 100 + "%";
         prog.setAttribute("aria-valuenow", String(Math.round(box.t)));
         time.textContent = "0:" + ("0" + Math.floor(box.t)).slice(-2) + " / 0:" + LENGTH;
@@ -1117,12 +1124,12 @@
     ["What is the written story of a film called?", ["A recipe", "A script", "A map"], 1],
     ["Who tells the actors how to play a scene?", ["The usher", "The director", "The baker"], 1]
   ];
-  define("film-quiz", {
+  function quizApp(title, QUIZ) { return {
     w: 400, h: 380,
     state: function () { return { n: 0, score: 0, picked: null }; },
     draw: function (c) {
       var ui = c.ui, st = c.st, root = c.root;
-      root.appendChild(el("h2", "", "Film Quiz"));
+      root.appendChild(el("h2", "", title));
       if (st.n >= QUIZ.length) {
         add(root, el("p", "wa-big", "You scored " + st.score + " out of " + QUIZ.length + "."), btn(ui, "Play again", "again", function () { st.n = 0; st.score = 0; st.picked = null; c.redraw(); }, true));
         return;
@@ -1143,16 +1150,17 @@
         add(root, say, btn(ui, "Next", "next", function () { st.n++; st.picked = null; c.redraw(); }, true));
       }
     }
-  });
+  }; }
+  define("film-quiz", quizApp("Film Quiz", QUIZ));
 
-  define("free-codec-pack", {
+  function adverts(id) { return {
     w: 480, h: 400,
     state: function () { return {}; },
     draw: function (c) {
       var ui = c.ui, root = c.root;
       var warn = el("div", "wa-alert");
       add(warn, ui.icon("warning"), el("strong", "", "This app is full of adverts. You should remove it."),
-        btn(ui, "Uninstall", "remove", function () { ui.act("uninstall", { app: "free-codec-pack" }); }, true),
+        btn(ui, "Uninstall", "remove", function () { ui.act("uninstall", { app: id }); }, true),
         btn(ui, "Open Windows Security", "sec", function () { ui.act("open", { app: "security", page: "virus" }); }));
       root.appendChild(warn);
       var ads = el("div", "wa-ads");
@@ -1163,5 +1171,9 @@
       });
       root.appendChild(ads);
     }
-  });
+  }; }
+  define("free-codec-pack", adverts("free-codec-pack"));
+
+  /* for the files of other worlds (js/pc-web.js) */
+  WC.kit = { el: el, add: add, focus: focus, key: key, btn: btn, chip: chip, row: row, bar: bar, field: field, select: select, define: define, quizApp: quizApp, adverts: adverts };
 }(typeof window !== "undefined" ? window : globalThis));

@@ -33,6 +33,8 @@
    body is the window's content box (position: relative; it scrolls). Keep your own CSS selectors starting with ".win-desk".
 
    WinCourse.panel("quick" | "notices", { make: function (body, ui), update: function (body, ui) })
+   WinCourse.worlds.garden = {...}   the words and screens of another world (win.world, js/pc-world.js); WinCourse.own(s, "shop") reads one,
+     or gives undefined on the Moonlight PC. Names: "app-<id>" (a whole screen, js/win-apps.js), shop, player, picture, sayings, pcName, themes, gaming, sample.
    WinCourse.effect(function (s, desk, ui))   runs after every change (night light, text size, contrast and so on).
      The desk also carries data-set-<key> attributes for every on/off and choice setting.
 
@@ -62,7 +64,8 @@
 
   /* ---------- 1. Registry ---------- */
 
-  var APPS = {}, PANELS = {}, EFFECTS = [];
+  var APPS = {}, PANELS = {}, EFFECTS = [], OWN = {};
+  function own(s, what) { return s.world && OWN[s.world] ? OWN[s.world][what] : undefined; }
   function addApp(id, def) { APPS[id] = def; }
   function addPanel(id, def) { PANELS[id] = def; }
   function addEffect(fn) { EFFECTS.push(fn); }
@@ -292,6 +295,12 @@
 
     /* ---- menus (right-click, long press, Shift+F10) ---- */
     function pointOf(node) { var r = node.getBoundingClientRect(); return { x: r.left + Math.min(24, r.width / 2), y: r.top + Math.min(24, r.height / 2) }; }
+    var menuHeld = false;   // true while the finger that opened a menu is still down: letting go must not choose the item under it
+    function holdMenu() {
+      menuHeld = true;
+      function up() { G.removeEventListener("pointerup", up, true); G.removeEventListener("pointercancel", up, true); G.setTimeout(function () { menuHeld = false; }, 60); }
+      G.addEventListener("pointerup", up, true); G.addEventListener("pointercancel", up, true);
+    }
     function onMenu(node, fn) {
       var timer = null, held = 0, x = 0, y = 0;
       function stop() { if (timer) { G.clearTimeout(timer); timer = null; } }
@@ -311,7 +320,7 @@
         e.winMenu = true;
         x = e.clientX; y = e.clientY;
         stop();
-        timer = G.setTimeout(function () { timer = null; held = Date.now(); fn({ x: x, y: y }, e); }, 550);
+        timer = G.setTimeout(function () { timer = null; held = Date.now(); holdMenu(); fn({ x: x, y: y }, e); }, 550);
       });
       node.addEventListener("pointermove", function (e) { if (timer && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 10) { stop(); } });
       node.addEventListener("pointerup", stop);
@@ -355,7 +364,7 @@
         focus(first || node.querySelector("button"));
         function row(it) {
           var b = button("win-menu-item", "", function () {
-            if (it.off) { return; }
+            if (it.off || menuHeld) { return; }
             if (it.back) { var prev = stack.pop(); draw(prev.list, prev.title); return; }
             if (it.items) { stack.push({ list: list, title: title }); draw(it.items, it.label); return; }
             closeMenu(true);
@@ -1329,7 +1338,7 @@
           if (startView === "category") {
             var cats = el("div", "win-cats");
             CATEGORIES.forEach(function (c) {
-              var have = c[1].filter(installed);
+              var have = c[1].concat(Object.keys(Run.APPS).filter(function (a) { return Run.APPS[a].group === c[0]; })).filter(installed);
               if (!have.length) { return; }
               var box = el("div", "win-cat"), g = el("div", "win-grid");
               box.appendChild(el("h3", "", c[0]));
@@ -1504,7 +1513,7 @@
       f.node.appendChild(el("p", "win-voice-note", "Practice only: your microphone is not used. Pick or type what you would say."));
       function say(text) { if (text.trim()) { act("voice_type", { text: text }); } }
       var list = el("div", "win-voice-list");
-      SAYINGS.forEach(function (t) { list.appendChild(button("win-chip", t, function () { say(t + " "); })); });
+      (own(pc.s, "sayings") || SAYINGS).forEach(function (t) { list.appendChild(button("win-chip", t, function () { say(t + " "); })); });
       f.node.appendChild(list);
       var row = el("form", "win-voice-row"), input = el("input", "win-input");
       input.type = "text"; input.placeholder = "Type what you say"; input.setAttribute("aria-label", "Words to say");
@@ -1860,5 +1869,5 @@
     }
   });
 
-  G.WinCourse = { app: addApp, panel: addPanel, effect: addEffect, editor: makeEditor, apps: APPS, panels: PANELS };
+  G.WinCourse = { app: addApp, panel: addPanel, effect: addEffect, editor: makeEditor, apps: APPS, panels: PANELS, worlds: OWN, own: own };
 }(typeof window !== "undefined" ? window : globalThis));
