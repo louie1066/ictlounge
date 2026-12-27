@@ -1,80 +1,56 @@
 """Pictures of the AI course, Section 8: Bias and Misinformation. Run through make_ai_diagrams.py."""
-from make_ai_diagrams import Art, H, W, AMBER, BLUE, GREEN, GREY, INK, LINE, PURPLE, RED, WHITE
+from ai_art_lib import *
 
-BROWN = "#7c4a12"
+GREENA = ("#b6ec96", "#3d9a35")
 
 
-def apple(a, x, y, col, r=26):
-    k = r / 26
-    a.path(f"M{x} {y - 17 * k}C{x + 40 * k} {y - 38 * k} {x + 42 * k} {y + 34 * k} {x + 8 * k} {y + 27 * k}Q{x} {y + 23 * k} {x - 8 * k} {y + 27 * k}"
-           f"C{x - 42 * k} {y + 34 * k} {x - 40 * k} {y - 38 * k} {x} {y - 17 * k}Z", col[1], col[0], 4)
-    a.path(f"M{x} {y - 17 * k}q0 {-12 * k} {9 * k} {-18 * k}", BROWN, sw=4)
+def belt(x, y, w): return SH(R(x, y, w, 24, v("#5b6b86", "#263247"), 12)) + "".join(C(x + 14 + i * 30, y + 12, 7, "#aab8cc") for i in range(int((w - 10) / 30)))
 
 
 def unequal():
-    a = Art("A sorter trained only on red apples marks a red apple as good but a good green apple as bruised")
-    a.rect(14, 14, 612, 130, GREY, 14)
-    a.text(320, 46, "Learned from red apples only", 23, True)
-    for k in range(6):
-        apple(a, 120 + k * 80, 102, RED, 22)
-    a.line("M320 152V188")
-    a.rect(220, 196, 200, 56, PURPLE, 14); a.text(320, 232, "The sorter", 23, True)
-    a.line("M230 260L170 298"); a.line("M410 260L470 298")
-    apple(a, 170, 340, RED, 32); apple(a, 470, 340, GREEN, 32)
-    a.rect(70, 394, 200, 62, GREEN, 12); a.tick(108, 425, 16); a.text(184, 433, "Good", 24, True)
-    a.rect(370, 394, 200, 62, RED, 12); a.path("M392 413l26 26M418 413l-26 26", RED[1], sw=6); a.text(490, 433, "Bruised?", 24, True)
-    a.save("s8-unequal-data.svg")
+    s = Sheet("A sorter trained only on red apples marks a red apple as good but a good green apple as bruised")
+    s.add(panel(16, 14, 608, 148, "red"), pill(320, 40, "Learned from red apples only", "red", 22), belt(40, 124, 560), *(G(92 + k * 91, 94, .84, apple()) for k in range(6)))
+    s.add(arrow(320, 166, 320, 190, "grey"), SH(R(206, 196, 228, 84, v("#6ba3ea", "#244f8c"), 18, "#ffffff", 4)), R(222, 212, 74, 52, "#0f1f3d", 10), C(243, 238, 8, "#7fe0ff"), C(275, 238, 8, "#7fe0ff"), T(364, 232, "The", 22, True, "#fff"), T(364, 258, "sorter", 22, True, "#fff"))
+    s.add(L("M206 240H164V268", TONES["green"][2], 8), head_at(164, 288, 90, "green"), L("M434 240H476V268", TONES["red"][2], 8), head_at(476, 288, 90, "red"))
+    for x, col, t, tone, art in ((164, None, "Good", "green", tick(21)), (476, GREENA, "Bruised?", "red", cross(21))):
+        s.add(panel(x - 132, 294, 264, 172, tone), G(x, 350, 1.3, apple(*([col] if col else []))), pill(x, 432, " ", tone, 25, 216, 48), T(x + 20, 441, t, 26, True, "#ffffff"), G(x - 80, 432, .85, art))
+    s.save("s8-unequal-data-2.svg")
 
 
 def sources():
-    a = Art("Four ways bias gets into AI: missing examples, old unfairness, unfair labels and the wrong goal")
-    boxes = ((14, 14, BLUE, "Missing examples", "Some groups", "are not there"), (326, 14, AMBER, "Old unfairness", "Past choices", "get copied"),
-             (14, 246, PURPLE, "Unfair labels", "People's views", "slip in"), (326, 246, RED, "Wrong goal", "Clicks matter", "more than truth"))
-    for x, y, col, head, l1, l2 in boxes:
-        a.rect(x, y, 300, 220, col, 14, 3)
-        a.text(x + 150, y + 40, head, 23, True)
-        a.text(x + 150, y + 180, l1, 20); a.text(x + 150, y + 206, l2, 20)
-    for i in range(3):
-        a.circle(100 + i * 50, 108, 18, GREEN)
-    a.circle(250, 108, 18, WHITE, 3); a.text(250, 116, "?", 22, True)
-    a.circle(476, 108, 40, WHITE, 4); a.path("M476 84v24l18 12", AMBER[1], sw=5)
-    a.poly([(104, 314), (184, 314), (222, 344), (184, 374), (104, 374)], WHITE, 4); a.circle(182, 344, 7, PURPLE)
-    for r, c in ((44, WHITE), (27, RED), (10, WHITE)):
-        a.circle(476, 340, r, c, 4)
-    a.save("s8-where-bias.svg")
+    s = Sheet("Four ways bias gets into AI: missing examples, old unfairness, unfair labels and the wrong goal")
+    for x, y, tone, a, b, c in ((16, 16, "blue", "Missing examples", "Some groups", "are not there"), (326, 16, "amber", "Old unfairness", "Past choices", "get copied"), (16, 246, "purple", "Unfair labels", "People's views", "slip in"), (326, 246, "red", "Wrong goal", "Clicks matter", "more than truth")):
+        s.add(panel(x, y, 298, 218, tone), pill(x + 149, y + 28, a, tone, 21), T(x + 149, y + 176, b, 20, False), T(x + 149, y + 202, c, 20, False))
+    for i, (t, sk, hr) in enumerate((("#2a7de1", "a", "brown"), ("#0f8a80", "a", "fair"), ("#e8772e", "a", "red"))):
+        s.add(G(62 + i * 58, 122, 1.35, peep(t, sk, hr)))
+    s.add(P("M224 162Q224 126 252 126Q280 126 280 162Z", "#ffffff", "#2360d8", 3, ' stroke-dasharray="7 6"'), C(252, 107, 18, "#ffffff", "#2360d8", 3, ' stroke-dasharray="7 6"'), T(252, 116, "?", 26, True, "#2360d8"))
+    s.add(G(422, 120, .92, openbook()), G(552, 122, .94, clock(34, 10, 10)), L("M516 92A48 48 0 0 1 586 90", "#b45309", 6), head_at(511, 99, 125, "amber", .8))
+    for x, y, t, rot, tone in ((106, 326, "neat", -10, "green"), (224, 336, "messy", 9, "red")):
+        s.add(G(x, y, 1, SH(P("M-56 -24H34L58 0L34 24H-56Q-62 24 -62 18V-18Q-62 -24 -56 -24Z", v("#ffffff", "#e9ddff"), TONES[tone][2], 3)) + C(36, 0, 6, "#6d35d9") + T(-14, 8, t, 23, True, TONES[tone][3]), rot))
+    s.add(SH(C(446, 344, 44, v("#ffffff", "#e3eaf4"))), *(C(446, 344, r, c) for r, c in ((39, "#e0454a"), (29, "#ffffff"), (19, "#e0454a"), (8, "#ffffff"))), L("M446 344L508 310", "#5f3a1c", 6), P("M502 305L532 291L524 310L514 322Z", "#2360d8"), pill(556, 352, "+1 click", "red", 17, 96, 32))
+    s.save("s8-where-bias-2.svg")
 
 
 def check_share():
-    a = Art("Four checks before you share, in order: stop, source, other sources and date")
-    a.text(320, 40, "Check before you share", 26, True)
-    rows = (("Stop", "Am I being rushed or upset?", RED), ("Source", "Who made it? How do they know?", BLUE),
-            ("Other sources", "Do trusted places agree?", PURPLE), ("Date", "When is it from?", AMBER))
-    for i, (head, ask, col) in enumerate(rows):
-        y = 66 + i * 100
-        a.rect(40, y, 560, 76, col, 14)
-        a.circle(88, y + 38, 24, WHITE); a.text(88, y + 46, str(i + 1), 23, True)
-        a.text(132, y + 32, head, 23, True, anchor="start")
-        a.text(132, y + 62, ask, 20, anchor="start")
-        if i < 3:
-            a.line(f"M320 {y + 78}V{y + 96}")
-    a.save("s8-check-share.svg")
+    s = Sheet("Four checks before you share, in order: stop, source, other sources and date")
+    s.add(pill(320, 32, "Check before you share", "blue", 25))
+    items = ((stop_(), .92, "Stop", "Am I being rushed or upset?", "red"), (face(theo(), 32, "blue") + G(18, 18, .5, magnifier()), .82, "Source", "Who made it? How do they know?", "blue"),
+             (G(-16, 0, .74, book("#6d35d9")) + G(12, 4, .74, book("#0f766e")), .88, "Other sources", "Do trusted places agree?", "purple"), (calendar("17"), .86, "Date", "When is it from?", "amber"))
+    rows(s, items, 58, 90, 14)
+    s.save("s8-check-share-2.svg")
 
 
 def draw():
     unequal(); sources(); check_share()
 
 
+def balance(k=0, l="", r=""):   # a small balance; k: how far the left side is down, in pixels
+    return floor(0, 104, 60) + SH(R(-6, -84, 12, 176, h("#dfe6f0", "#7c8aa2"), 4) + P("M-44 104Q-40 88 0 86Q40 88 44 104Z", v("#8391a8", "#475569")) + L(f"M-82 {-76 + k}L82 {-76 - k}", "#8391a8", 9) + C(0, -76, 12, rad("#fff3b0", "#f5b431", "#b86a04"))) + "".join(L(f"M{x} {y}l-30 62M{x} {y}l30 62", "#64748b", 3) + SH(P(f"M{x - 38} {y + 62}H{x + 38}Q{x + 28} {y + 88} {x} {y + 88}Q{x - 28} {y + 88} {x - 38} {y + 62}Z", v("#ffd76a", "#c9780a"))) + G(x, y + 44, 1, a) for x, y, a in ((-82, -76 + k, l), (82, -76 - k, r)))
+
+
 def section_picture(add):
-    s = Art("A magnifying glass checking a post, beside a balance that leans to one side", (W, H))
-    s.rect(34, 40, 210, 240, WHITE, 16)
-    s.circle(72, 80, 20, BLUE)
-    for y, w in ((72, 100), (92, 70), (130, 160), (154, 140), (178, 160), (202, 100)):
-        x = 102 if y < 110 else 58
-        s.path(f"M{x} {y}h{w}", "#94a3b8", sw=8)
-    s.circle(178, 210, 52, ("none", INK), 8); s.path("M216 248l44 44", INK, sw=16)
-    s.path("M374 90V282M328 284h92", LINE, sw=8)
-    s.path("M300 62L448 118", LINE, sw=7)
-    s.circle(374, 90, 10, AMBER)
-    s.path("M300 62l-28 56M300 62l28 56M448 118l-28 56M448 118l28 56", LINE)
-    s.path("M268 118h64q-10 28 -32 28t-32 -28Z", GREEN[1], GREEN[0]); s.path("M416 174h64q-10 28 -32 28t-32 -28Z", RED[1], RED[0])
-    add(8, "section-8-bias-misinformation.svg", s)
+    s = Sheet("A magnifying glass checks a post with a warning sign, beside a balance that leans to one side", "red", (W, H))
+    warn = SH(P("M0 -30L34 28H-34Z", v("#ffe27a", "#f5a90b"), "#b86a04", 3)) + L("M0 -10V9", "#5b3504", 6) + C(0, 19, 3.6, "#5b3504")
+    s.add(G(134, 166, 1, card(-106, -136, 212, 272, 18) + G(-66, -96, .56, face(theo(), 40, "blue")) + lines(-30, -106, (100, 66), 20, "#b6c2d4", 9) + G(0, -8, 1.85, scene(98, 60)) + lines(-84, 76, (168, 132, 96), 20, "#b6c2d4", 9), -3), G(62, 188, .8, warn), G(204, 230, 1.7, magnifier()),
+          G(368, 190, .88, balance(20, G(0, 0, .5, apple()) + G(-20, 4, .5, apple()) + G(20, 4, .5, apple()), G(0, 2, .5, apple(GREENA)))))
+    add(8, "section-8-bias-misinformation-2.svg", s)

@@ -182,7 +182,7 @@
     {
      "type": "learn",
      "title": "A tiny model",
-     "html": "<p>Our <strong>next-word maker</strong> learned from only the few words below. It simply counts which word followed which.</p><p>A real model is far bigger and looks at much more than the last word. Click <strong>Try it</strong>, then press <strong>Add next word</strong> a few times.</p>",
+     "html": "<p>Our <strong>next-word maker</strong> learned from only the few words below. It simply counts which word followed which.</p><p>A real model is far bigger and looks at much more than the last word. Press <strong>Add next word</strong> a few times.</p>",
      "code": [
       "the library cat sleeps on",
       "the chair. the library cat",
@@ -326,7 +326,7 @@
      "title": "Like a dice",
      "html": "<p>Picture a dice with 3 faces marked cat, 2 marked dog and 1 marked mouse. Roll it to choose the next word.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Word</th><th scope=\"col\">Faces</th><th scope=\"col\">Chance</th></tr></thead><tbody><tr><td>cat</td><td>3 of 6</td><td>50%</td></tr><tr><td>dog</td><td>2 of 6</td><td>33%</td></tr><tr><td>mouse</td><td>1 of 6</td><td>17%</td></tr></tbody></table></div><p>Cat is the <strong>most likely</strong>, but dog and mouse can still come up.</p>",
      "image": {
-      "src": "ai-course/s3-dice.svg",
+      "src": "ai-course/s3-dice-2.svg",
       "alt": "After the word the: cat has a 50% chance, dog 33% and mouse 17%, like a dice with three cat faces, two dog faces and one mouse face.",
       "width": 640,
       "height": 480
@@ -348,7 +348,7 @@
     {
      "type": "learn",
      "title": "See the bars",
-     "html": "<p>Click <strong>Try it</strong>. Compare the bars with the table.</p>",
+     "html": "<p>Compare the bars below with the table.</p>",
      "code": [
       "the cat sat. the cat ran.",
       "the cat slept. the dog ran.",
@@ -465,7 +465,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s3-temperature.svg",
+      "src": "ai-course/s3-temperature-2.svg",
       "alt": "A temperature scale: low is like a thermometer near zero with the same answer each time, high gives many different words.",
       "width": 640,
       "height": 480
@@ -474,7 +474,7 @@
     {
      "type": "learn",
      "title": "Hidden in many apps",
-     "html": "<p>Many chat apps do not show this setting. The people who build the app choose it. You can still ask for \"a plain answer\" or \"surprising ideas\".</p><p>Click <strong>Try it</strong> and move the slider. Watch the bars change.</p>",
+     "html": "<p>Many chat apps do not show this setting. The people who build the app choose it. You can still ask for \"a plain answer\" or \"surprising ideas\".</p><p>Move the slider. Watch the bars change.</p>",
      "code": [
       "the library cat sleeps on",
       "the chair. the library cat",
@@ -649,7 +649,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s3-window.svg",
+      "src": "ai-course/s3-window-2.svg",
       "alt": "A long chat in a column. A frame around the newest messages is the context window, and older messages fall outside it.",
       "width": 640,
       "height": 480
@@ -772,7 +772,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s3-noise.svg",
+      "src": "ai-course/s3-noise-2.svg",
       "alt": "Four squares in order: random dots, a faint shape, a clearer house and a finished picture of a house with a sun.",
       "width": 640,
       "height": 480
@@ -1072,7 +1072,7 @@
      "title": "The three steps",
      "html": "<ol><li><strong>Find the claims:</strong> names, numbers, dates and \"facts\".</li><li><strong>Check</strong> each one in a second place you trust, such as a library book or an expert website.</li><li><strong>Fix or remove</strong> anything wrong or unproven.</li></ol><p>Asking the same AI \"Are you sure?\" is not a second place.</p>",
      "image": {
-      "src": "ai-course/s3-check.svg",
+      "src": "ai-course/s3-check-2.svg",
       "alt": "Three steps in order: find the claims, check them in a second place, then fix or remove.",
       "width": 640,
       "height": 480

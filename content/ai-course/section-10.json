@@ -17,7 +17,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s10-plan.svg",
+      "src": "ai-course/s10-plan-2.svg",
       "alt": "A project plan in a circle: find the problem, plan, build, test and improve, then start again.",
       "width": 640,
       "height": 480
@@ -133,7 +133,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s10-if.svg",
+      "src": "ai-course/s10-if-2.svg",
       "alt": "Python checks whether the word open is in the message. If yes it prints the opening time, otherwise it says ask at the desk.",
       "width": 640,
       "height": 480
@@ -142,7 +142,7 @@
     {
      "type": "learn",
      "title": "if and in",
-     "html": "<p>Read this example line by line.</p><ul><li><strong>msg</strong> is a name that holds the message.</li><li><strong>lower()</strong> makes all letters small.</li><li><strong>if \"open\" in msg</strong> asks: is open inside the message?</li><li><strong>else</strong> runs when it is not.</li><li>The spaces at the start of a line matter.</li></ul><p>Click <strong>Try it</strong>, press <strong>Run</strong>, then change the message.</p>",
+     "html": "<p>Read this example line by line.</p><ul><li><strong>msg</strong> is a name that holds the message.</li><li><strong>lower()</strong> makes all letters small.</li><li><strong>if \"open\" in msg</strong> asks: is open inside the message?</li><li><strong>else</strong> runs when it is not.</li><li>The spaces at the start of a line matter.</li></ul><p>Press <strong>Run</strong>, then change the message and run it again.</p>",
      "code": [
       "msg = \"When do you open?\"",
       "msg = msg.lower()",
@@ -270,7 +270,7 @@
     {
      "type": "learn",
      "title": "Pick one by chance",
-     "html": "<p><strong>import random</strong> gets Python's tools for chance. <strong>random.choice(jokes)</strong> picks one item from the list.</p><p>Click <strong>Try it</strong> and press <strong>Run</strong> a few times.</p>",
+     "html": "<p><strong>import random</strong> gets Python's tools for chance. <strong>random.choice(jokes)</strong> picks one item from the list.</p><p>Press <strong>Run</strong> a few times.</p>",
      "code": [
       "import random",
       "",
@@ -385,7 +385,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s10-dictionary.svg",
+      "src": "ai-course/s10-dictionary-2.svg",
       "alt": "A table of words and followers: the leads to cat or dog, cat leads to sat or ran, and dog leads to ran.",
       "width": 640,
       "height": 480
@@ -919,7 +919,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s10-code-loop.svg",
+      "src": "ai-course/s10-code-loop-2.svg",
       "alt": "Four steps in a loop: ask, read, test and fix.",
       "width": 640,
       "height": 480
@@ -928,7 +928,7 @@
     {
      "type": "learn",
      "title": "Ask for code",
-     "html": "<p>This lesson gives Nibble a ready-written answer. Click <strong>Try it</strong> and send the request. Read the code before you move on.</p>",
+     "html": "<p>This lesson gives Nibble a ready-written answer. Send the request. Read the code before you move on.</p>",
      "code": [
       "Write Python code for 3 books"
      ],

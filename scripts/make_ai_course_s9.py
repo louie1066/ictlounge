@@ -46,7 +46,7 @@ L = [
         learn("Think before you paste", "<p>A visitor wants an AI to improve a letter. The letter has their address in it.</p>"
               "<p>What you type into a real AI goes to a company. It may be saved, and people may see it. So take private things out before you paste.</p><!--term-->",
               terms=[term("Personal data", "Facts that show who someone is or how to reach them.", "A name with a home address")],
-              image=pic("s9-remove-first.svg", "A letter with the name and address covered by black bars before it is pasted into an AI.")),
+              image=pic("s9-remove-first-2.svg", "A letter with the name and address covered by black bars before it is pasted into an AI.")),
         learn("Swap, do not send", "<p>You can still get help. Put a <strong>placeholder</strong> where the private detail was, such as [name] or [town]. Add the real detail later on your own computer.</p><!--term-->"
               "<p>Photos, voice recordings and files can hold personal data too.</p>",
               terms=[term("Placeholder", "A stand-in that marks where a detail will go.", "[name]")],
@@ -65,7 +65,7 @@ L = [
               terms=[term("Plagiarism", "Using someone else's words or ideas and presenting them as your own.", "Copying a paragraph into your homework")]),
         learn("Four steps", steps("Read until you understand.", "Close or hide the text.", "Say the main idea the way you would tell a friend.", "Check the facts, and say where you got help.")
               + "<p>Changing a few words is not enough. If you use someone's exact words, put them in quotation marks and name the source.</p>",
-              image=pic("s9-own-words.svg", "Four steps: read, hide the text, say it your way, then check facts and say where you got help.")),
+              image=pic("s9-own-words-2.svg", "Four steps: read, hide the text, say it your way, then check facts and say where you got help.")),
         quiz("Which of these is plagiarism?", ["Copying an AI reply and calling it yours", "Quoting a line and naming who wrote it", "Explaining an idea after you understand it", "Saying that AI helped you to plan a talk"],
              "Presenting copied words as your own is plagiarism."),
         learn("Say how you used AI", "<p>A short note is enough. For example: <em>I asked an AI for facts about bees. I checked them in a library book and wrote the talk myself.</em></p>"
@@ -131,7 +131,7 @@ L = [
         learn("If it happens to you", "<p>If someone makes or shares a fake of you, or tricks you, it is <strong>not your fault</strong>.</p>"
               + steps("<strong>Tell</strong> an adult you trust.", "<strong>Keep</strong> evidence, such as messages, names of accounts and dates. Do not pass a fake picture around.", "<strong>Report</strong> it to the app or website. An adult can help you contact the school or the police.")
               + "<p>If someone is in danger now, call your local emergency number.</p>",
-              image=pic("s9-get-help.svg", "Three steps if something bad happens: tell an adult, keep evidence and report it.")),
+              image=pic("s9-get-help-2.svg", "Three steps if something bad happens: tell an adult, keep evidence and report it.")),
         task("Your turn: what would you do?", "<p>Sort these actions. Then press <strong>Submit</strong>.</p>",
              [check("sorted", "Every card is in the right box", "Check again. Good steps are to tell, keep, report and check. Do not pay or spread fakes.")],
              put(HARM), "Never pay, pass a fake on or fight back with another fake.", ai=HARM),

@@ -17,7 +17,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s2-rules.svg",
+      "src": "ai-course/s2-rules-2.svg",
       "alt": "A rule bot checks a message. If it has the word open, the bot says it opens at 9. If not, it says please ask at the desk.",
       "width": 640,
       "height": 480
@@ -26,7 +26,7 @@
     {
      "type": "learn",
      "title": "What the ELSE line does",
-     "html": "<p>What if no rule fits? The bot needs a spare answer. This is the <strong>ELSE</strong> answer.</p><p>The bot checks its rules from the top. The first rule that fits answers. A comma in a rule means \"or\", so <em>open, hours</em> matches either word.</p><p>Click <strong>Try it</strong> and send these messages.</p>",
+     "html": "<p>What if no rule fits? The bot needs a spare answer. This is the <strong>ELSE</strong> answer.</p><p>The bot checks its rules from the top. The first rule that fits answers. A comma in a rule means \"or\", so <em>open, hours</em> matches either word.</p><p>Tap a message to pick it, then send it. Try them all.</p>",
      "code": [
       "When do you open?",
       "What are your hours?",
@@ -933,7 +933,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s2-three-ways.svg",
+      "src": "ai-course/s2-three-ways-2.svg",
       "alt": "Three ways to learn: from labelled examples, by finding groups without labels and by earning rewards for good moves.",
       "width": 640,
       "height": 480
@@ -1117,7 +1117,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s2-network.svg",
+      "src": "ai-course/s2-network-2.svg",
       "alt": "A neural network with an input layer, two middle layers and an output layer that says whether the picture is a cat or a dog.",
       "width": 640,
       "height": 480
@@ -1215,7 +1215,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s2-sort-or-make.svg",
+      "src": "ai-course/s2-sort-or-make-2.svg",
       "alt": "One kind of AI takes an email and sorts it as junk or not junk. Generative AI takes a short request and makes a new story.",
       "width": 640,
       "height": 480

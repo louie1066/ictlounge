@@ -61,7 +61,7 @@ L = [
     lesson("what-is-bias", "What Is Bias?", "Watch a sorter treat one group worse because of the examples it learned from.",
         learn("A sorter with a problem", "<p>A fruit shop near the library uses an AI apple sorter. It works well on red apples. Then the green apples arrive, and it throws good ones out.</p>"
               "<p>The sorter is not being mean. It has no feelings. It learned from red apples only.</p>",
-              image=pic("s8-unequal-data.svg", "A sorter trained only on red apples marks a good red apple as good but a good green apple as bruised.")),
+              image=pic("s8-unequal-data-2.svg", "A sorter trained only on red apples marks a good red apple as good but a good green apple as bruised.")),
         learn("The word for it", "<!--term--><p>Bias in AI often affects people, not only apples. A voice tool may understand some accents worse than others. A photo tool may work worse for some faces.</p>",
               terms=[term("Bias", "A lean that makes results unfair to some people or things, again and again.", "Good green apples are rejected")]),
         quiz("A voice helper learned mostly from adult voices. Who may it understand worse?", ["Young children", "The adults it learned from", "Nobody, as voices are all alike", "Only people who type to it"],
@@ -80,7 +80,7 @@ L = [
         learn("Four ways in", "<p>Theo asks: \"Who put the bias there?\" Often nobody meant to. It can creep in like this:</p>"
               + bullets("<strong>Missing examples:</strong> some groups are hardly in the data.", "<strong>Old unfairness:</strong> the data records choices that were unfair, and the AI copies them.",
                         "<strong>Unfair labels:</strong> the people who labelled the examples had their own views.", "<strong>The wrong goal:</strong> the AI aims for the wrong thing, such as clicks instead of truth."),
-              image=pic("s8-where-bias.svg", "Four ways bias gets into AI: missing examples, old unfairness, unfair labels and the wrong goal.")),
+              image=pic("s8-where-bias-2.svg", "Four ways bias gets into AI: missing examples, old unfairness, unfair labels and the wrong goal.")),
         learn("A real example", "<p>In 2019, NIST, a science agency in the USA, tested many face recognition programs. It found that many of them made more mistakes for some groups of people than for others. The size of the gap was different from program to program.</p>"
               "<p><strong>Face recognition</strong> means software that tries to tell who someone is from their face.</p>"),
         quiz("A club used AI to pick players, trained on past teams that left some people out unfairly. What may happen?", ["The AI copies the unfair pattern", "The AI puts the past right by itself", "The AI ignores the past teams", "The AI feels sorry and stops"],
@@ -144,7 +144,7 @@ L = [
         learn("Four quick checks", table(["Check", "Ask yourself"], ["<strong>Stop</strong>", "Is this trying to rush me or upset me?"], ["<strong>Source</strong>", "Who made it, and how would they know?"],
                                           ["<strong>Other sources</strong>", "Do trusted places say the same?"], ["<strong>Date</strong>", "When is it from? Is it old news?"])
               + "<p>A <strong>source</strong> is where information comes from. If you cannot check something, do not share it.</p>",
-              image=pic("s8-check-share.svg", "Four checks in order: stop, source, other sources and date."),
+              image=pic("s8-check-share-2.svg", "Four checks in order: stop, source, other sources and date."),
               cheat=cheat(("Stop. Source. Others. Date.", "Four checks before you share"))),
         quiz("A real photo of a flood is shared today, but it was taken long ago. Which check finds this?", ["Date", "Stop", "Spelling", "Colour"],
              "The photo is real, but the date shows it is not about today."),

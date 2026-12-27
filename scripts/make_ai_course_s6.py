@@ -38,7 +38,7 @@ L = [
         learn("Two ways to use AI", "<p>A <strong>study partner</strong> helps you understand. A <strong>ghostwriter</strong> does the writing and lets someone else take the credit.</p><!--term-->"
               "<p>Homework is there to train your own mind. If the AI does it all, you skip the training.</p>",
               terms=[term("Ghostwriter", "Someone or something that writes work for another person to claim.", "An essay you did not write")],
-              image=pic("s6-study-partner.svg", "On the left, a learner and an AI work together and the learner writes. On the right, the AI writes and the learner only hands it in.")),
+              image=pic("s6-study-partner-2.svg", "On the left, a learner and an AI work together and the learner writes. On the right, the AI writes and the learner only hands it in.")),
         learn("Good things to ask for", bullets("Explain this in simple words.", "Give me an example.", "Quiz me.", "Give me feedback on my draft.")
               + "<p>Schools have different rules about AI. Find out yours and follow them. If you are not sure, ask your teacher.</p>"),
         quiz("Which use keeps the learning yours?", ["Asking for a quiz and answering it", "Copying a reply and handing it in", "Using AI where it is banned", "Saying a reply was your own idea"],
@@ -143,8 +143,8 @@ L = [
     lesson("quiz-me", "Quiz Me", "Test yourself, which helps you remember more than reading again.",
         learn("Remembering builds memory", "<p>Trying to bring a fact back from memory helps you keep it. This works better than only reading it again.</p>"
               "<p>So ask the AI to quiz you, and answer before you look.</p>",
-              image=pic("s6-test-yourself.svg", "A loop for revision: read a little, cover it, answer from memory, check, then come back another day.")),
-        learn("Try it", "<p>Answer each question before you check.</p>", code=["Quiz me on bees", "Make 4 flash cards on sleep"], ai={},
+              image=pic("s6-test-yourself-2.svg", "A loop for revision: read a little, cover it, answer from memory, check, then come back another day.")),
+        learn("Be quizzed", "<p>Answer each question before you check.</p>", code=["Quiz me on bees", "Make 4 flash cards on sleep"], ai={},
               cheat=cheat(("Quiz me on bees", "Questions"), ("4 flash cards on sleep", "Cards to flip"))),
         quiz("You get a quiz question wrong. What is a good next step?", ["Find out why, then try again later", "Stop studying that topic", "Change your answer and pretend", "Skip all hard questions"],
              "A wrong answer shows you what to practise."),

@@ -46,7 +46,7 @@ L = [
         learn("A second pair of eyes", "<p>Imani is making a display called <strong>AI in the Wider World</strong>. She starts with health.</p>"
               "<p>A doctor looks at many X-rays in a day. AI that has learned from thousands of labelled pictures can mark places that need a closer look. This is <strong>machine learning</strong>: software that finds patterns in examples.</p>"
               "<p>The <strong>benefit</strong> is that it can help people spot problems sooner. The <strong>risk</strong> is that it can miss a problem, or mark one that is not there.</p>",
-              image=pic("s7-wider-world.svg", "Four places AI is used: a hospital X-ray, a car on a road, a video with captions and a field of crops.")),
+              image=pic("s7-wider-world-2.svg", "Four places AI is used: a hospital X-ray, a car on a road, a video with captions and a field of crops.")),
         learn("Benefit and risk", "<p>In every lesson of this section you will ask two questions.</p><!--term--><!--term-->"
               "<p>A tool can have a large benefit and still have a real risk. A fair judge looks at both.</p>",
               terms=[term("Benefit", "A good thing that something brings.", "Problems are found sooner"),
@@ -79,7 +79,7 @@ L = [
         learn("You might also like", "<p>A video app suggests another video. A shop suggests another item. These are <strong>recommendations</strong>.</p><!--term-->"
               "<p>Large apps often use machine learning. It looks for patterns: people who watched what you watched also enjoyed these other things.</p>",
               terms=[term("Recommendation", "A suggestion of something you might like.", "Because you watched a film about bees")],
-              image=pic("s7-recommend.svg", "What you watched goes into software that finds patterns from many people, and a suggestion comes out.")),
+              image=pic("s7-recommend-2.svg", "What you watched goes into software that finds patterns from many people, and a suggestion comes out.")),
         learn("Good and not so good", "<p><strong>Benefit:</strong> you find things you like without searching for hours.</p>"
               "<p><strong>Risk:</strong> you may see more and more of the same thing. The app may also be built to keep you watching longer, or to sell you more. It learns from what you do, so it holds information about you.</p>"),
         quiz("An app only shows you videos like the ones you watched. What is a risk?", ["You may miss other ideas and views", "You will find videos you enjoy", "The videos will play without sound", "The app will forget what you watched"],
@@ -168,7 +168,7 @@ L = [
               terms=[term("Data centre", "A building full of computers that store data and do work for people far away.", "Where an online AI runs")]),
         learn("A fair view", "<p>One person's question is small. Millions of people asking all day adds up.</p>"
               "<p>AI may also help to save energy, for example by helping to plan when a building needs heating. So the fair question is: <strong>is this use worth it?</strong></p>",
-              image=pic("s7-benefit-risk.svg", "A balance scale with benefits on one side, such as time saved and wider access, and costs on the other, such as electricity, water and mistakes.")),
+              image=pic("s7-benefit-risk-2.svg", "A balance scale with benefits on one side, such as time saved and wider access, and costs on the other, such as electricity, water and mistakes.")),
         quiz("Which usually takes the most computer work?", ["Making a video with AI", "Asking a short question", "Reading a saved reply", "Closing the chat window"],
              "A video has many pictures to make. A short text reply is much less work."),
         fill("Complete the display card.", ["A data [[centre]] runs AI.", "It uses [[electricity]].", "Is the use [[worth]] it?"], ["paper", "farm"],

@@ -1,54 +1,34 @@
-"""Pictures of the AI course, Section 9: Privacy, Honesty and the Law. Run through make_ai_diagrams.py."""
-from make_ai_diagrams import Art, H, W, AMBER, BLUE, GREEN, GREY, INK, LINE, PURPLE, RED, WHITE
+"""Pictures of the AI course, Section 9: Privacy, Law and Honesty. Run through make_ai_diagrams.py."""
+from ai_art_lib import *
 
 
 def remove_first():
-    a = Art("A letter with the name and address covered by black bars before it is pasted into an AI")
-    a.rect(30, 30, 370, 420, WHITE, 12)
-    a.text(56, 76, "Dear club,", 23, anchor="start")
-    a.text(56, 130, "My name is", 21, anchor="start"); a.rect(180, 110, 150, 28, (INK, INK), 4)
-    a.text(56, 176, "I live at", 21, anchor="start"); a.rect(146, 156, 200, 28, (INK, INK), 4)
-    a.text(56, 238, "I would like to join", 21, anchor="start")
-    a.text(56, 270, "your drawing club.", 21, anchor="start")
-    a.text(56, 332, "I can come once", 21, anchor="start")
-    a.text(56, 364, "a week.", 21, anchor="start")
-    a.line("M410 220H466")
-    a.nibble(494, 158, 1.15)
-    a.text(552, 310, "Private bits", 20, True); a.text(552, 336, "stay out", 20, True)
-    a.save("s9-remove-first.svg")
+    s = Sheet("A letter with the name and address covered by black bars before it goes to an AI", "green")
+    s.add(G(212, 240, 1, card(-188, -218, 376, 436, 14) + P("M-188 -204Q-188 -218 -174 -218H174Q188 -218 188 -204V-196H-188Z", v("#5b9bf0", "#1f55b5")), -1))
+    for y, t in ((82, "Dear club,"), (130, "My name is"), (176, "I live at"), (240, "I would like to join"), (272, "your drawing club."), (336, "I can come once"), (368, "a week.")):
+        s.add(T(54, y, t, 24, False, INK, "start"))
+    s.add(SH(R(184, 106, 178, 34, v("#2b3850", "#0f172a"), 5)), SH(R(150, 152, 220, 34, v("#2b3850", "#0f172a"), 5)), G(382, 196, 1.2, G(0, 0, 1, SH(R(-14, -16, 28, 66, v("#3b4a63", "#141c2b"), 6) + P("M-9 -16L-5 -32H5L9 -16Z", "#8391a8") + R(-14, 0, 28, 10, "#5b9bf0")), -38)), L("M54 412q14 -22 26 -4t24 -4t22 2", "#8391a8", 3.5))
+    s.add(arrow(412, 288, 452, 288, "green", 10), G(536, 288, 1.36, nibble()), G(536, 98, .92, shield(G(0, -2, .86, lock()))), card(436, 374, 196, 78), T(534, 406, "Private bits", 22), T(534, 434, "stay out", 22))
+    s.save("s9-remove-first-2.svg")
 
 
 def own_words():
-    a = Art("Four steps: read, hide the text, say it your way, then check facts and say where you got help")
-    a.text(320, 40, "In your own words", 26, True)
-    rows = (("1. Read", "until you understand it", BLUE), ("2. Hide", "close or cover the text", PURPLE),
-            ("3. Say it", "the way you would to a friend", GREEN), ("4. Check", "facts, and say what helped", AMBER))
-    for i, (head, more, col) in enumerate(rows):
-        y = 66 + i * 100
-        a.rect(40, y, 560, 76, col, 14)
-        a.text(70, y + 47, head, 25, True, anchor="start")
-        a.text(230, y + 46, more, 21, anchor="start")
-        if i < 3:
-            a.line(f"M320 {y + 78}V{y + 96}")
-    a.save("s9-own-words.svg")
+    s = Sheet("Four steps to use your own words: read, hide, say it and check")
+    s.add(pill(320, 32, "In your own words", "purple", 25))
+    say = G(-16, 6, .62, face(learner(), 46, "green")) + G(0, 0, 1, bubble(6, -34, 34, 28, [], "left", f="#15803d")) + lines(13, -25, (20, 14), 9, "#ffffff", 4)
+    say = G(-2, 2, .8, say)
+    rows(s, ((openbook(), .5, "Read", "until you understand it", "blue"), (book("#6d35d9", G(2, -8, .55, eyeoff())), .9, "Hide", "close or cover the text", "purple"), (say, .94, "Say it", "the way you would to a friend", "green"), (clipboard(), .8, "Check", "facts, and say what helped", "amber")), 58, 90, 14)
+    s.save("s9-own-words-2.svg")
 
 
 def get_help():
-    a = Art("Three steps if something bad happens: tell an adult, keep evidence and report it")
-    a.text(320, 44, "It is not your fault", 28, True)
-    for i, (head, l1, l2, col) in enumerate((("Tell", "an adult", "you trust", GREEN), ("Keep", "messages", "and dates", BLUE), ("Report", "to the app", "or website", AMBER))):
-        x = 24 + i * 202
-        a.rect(x, 76, 188, 368, col, 16)
-        a.text(x + 94, 290, head, 28, True)
-        a.text(x + 94, 340, l1, 22); a.text(x + 94, 372, l2, 22)
-    for cx, r, top in ((96, 22, 138), (146, 16, 160)):
-        a.circle(cx, top, r, WHITE, 4)
-        a.path(f"M{cx - r - 8} 238v-20q0 -28 {r + 8} -28t{r + 8} 28v20Z", GREEN[1], "#ffffff", 4)
-    a.rect(276, 132, 88, 110, WHITE, 8)
-    a.path("M292 160h56M292 184h56M292 208h36", BLUE[1], sw=6)
-    a.path("M490 120V244", LINE, sw=7)
-    a.poly([(494, 126), (568, 142), (494, 178)], WHITE, 4)
-    a.save("s9-get-help.svg")
+    s = Sheet("Three things to do: tell an adult you trust, keep the messages and report it", "blue")
+    s.add(pill(320, 38, "It is not your fault", "blue", 26))
+    shot = G(0, 0, .8, phone(R(-34, -52, 52, 26, "#ffcfcf", 8) + R(-14, -18, 50, 22, "#cfe1ff", 8) + R(-34, 12, 58, 26, "#ffcfcf", 8) + lines(-28, -39, (38,), 9, "#c92a2a", 4) + lines(-8, -7, (36,), 9, "#2360d8", 4) + lines(-28, 25, (44,), 9, "#c92a2a", 4), 88, 150))
+    for i, (tone, a, b, c, art) in enumerate((("green", "Tell", "an adult", "you trust", clip("", R(-94, -92, 188, 164, "#fff"), G(-34, -10, .84, bust("b", "grey", "short", "#0f766e")) + G(42, 20, .66, learner("worry")))), ("blue", "Keep", "messages", "and dates", G(-24, -6, 1, shot) + G(44, 34, .98, folder())), ("amber", "Report", "to the app", "or website", G(-6, 14, 1, laptop(lines(-56, -36, (60, 44), 16, "#b6c2d4", 7) + pill(0, 22, "Report", "red", 17, 84, 30))) + G(50, -46, 1.05, flag())))):
+        x = 16 + i * 206
+        s.add(panel(x, 72, 196, 392, tone), G(x + 98, 194, .86 if i == 2 else 1, art), num(x + 26, 98, i + 1, tone, 18), pill(x + 98, 322, a, tone, 27, 150, 50), T(x + 98, 390, b, 22, False), T(x + 98, 420, c, 22, False))
+    s.save("s9-get-help-2.svg")
 
 
 def draw():
@@ -56,12 +36,7 @@ def draw():
 
 
 def section_picture(add):
-    s = Art("A shield with a padlock, beside a page marked with the copyright sign and a set of scales", (W, H))
-    s.poly([(52, 56), (222, 56), (222, 178), (137, 286), (52, 178)], BLUE, 6)
-    s.rect(98, 142, 78, 64, AMBER, 10); s.path("M113 142v-20a24 24 0 0 1 48 0v20", AMBER[1], sw=10); s.circle(137, 172, 9, (INK, INK), 1)
-    s.rect(262, 38, 112, 140, WHITE, 10)
-    s.circle(318, 108, 34, ("none", PURPLE[1]), 7); s.path("M332 96a18 18 0 1 0 0 24", PURPLE[1], sw=7)
-    s.path("M368 196V296M326 298h84M304 212h128", LINE, sw=7)
-    s.path("M304 212l-24 46M304 212l24 46M432 212l-24 46M432 212l24 46", LINE)
-    s.path("M276 258h56q-8 24 -28 24t-28 -24Z", GREEN[1], GREEN[0]); s.path("M404 258h56q-8 24 -28 24t-28 -24Z", GREEN[1], GREEN[0])
-    add(9, "section-9-privacy-law.svg", s)
+    from make_ai_diagrams_s8 import balance
+    s = Sheet("A shield with a lock, a page with a copyright sign and a level balance", "amber", (W, H))
+    s.add(C(140, 170, 150, halo("#ffffff", 1)), G(140, 176, 2.15, shield(G(0, -4, .98, lock()))), G(306, 90, 1.3, paper(art=C(0, 2, 23, "none", "#6d35d9", 5) + T(0, 13, "C", 32, True, "#6d35d9")), 5), G(366, 224, .88, balance(0, G(0, 0, .5, book("#2360d8")), G(0, 0, .5, paper()))), spark(248, 40), spark(442, 74, 1.2), spark(40, 60))
+    add(9, "section-9-privacy-law-2.svg", s)

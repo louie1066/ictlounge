@@ -643,7 +643,7 @@
       "=SUMIFS(E2:E11,\"Mon\",\"Food\")"
      ],
      "answer": 0,
-     "explain": "In SUMIFS the sum range (Income, column E) comes first. Then each condition is a range followed by its criteria. The last option has no ranges for the criteria.",
+     "explain": "In SUMIFS the sum range (Income, column E) comes first. Then each condition is a range followed by its criteria. The option that lists only E2:E11 has no ranges for the criteria.",
      "pos": 0
     },
     {
