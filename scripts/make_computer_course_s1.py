@@ -51,11 +51,11 @@ L = [
               terms=[term("Scroll", "Move the page up or down to see more of it."),
                      term("Click", "Put the pointer on something and press the left mouse button once.")]),
         task("Try it: move and click",
-             "<p>Practise in the garden below. First move the pointer onto each thing. Then click each watering can.</p>"
+             "<p>Practise in the garden below. First move the pointer onto each thing. Then click each watering can. On a phone or tablet, tap each one with your finger instead.</p>"
              "<p>When both games are finished, click <strong>Submit</strong> under them to have your work checked. Then click <strong>Continue</strong>.</p>",
              {"lab": "mouse", "drills": ["move", "click"]}, [("finish", {"drill": "move"}), ("finish", {"drill": "click"})],
              [check("is", "Both mouse games are finished", "Finish the two games in the garden. The words above them say what to do.", what="done", is_=True)],
-             ["Move the pointer onto each thing and rest there.", "Click each watering can once.", "Click Submit."],
+             ["Move the pointer onto each thing and rest there, or tap it.", "Click or tap each watering can once.", "Click or tap Submit."],
              "Slide the mouse slowly on the table. Press the left button once, then let go."),
         learn("Meet Tess",
               "<p>In this course you help <strong>Tess</strong>. Tess has just bought her first computer, to help run <strong>Green Lane Community Garden</strong>.</p>"
