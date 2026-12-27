@@ -294,16 +294,20 @@ class Driver:
             if not (found and all(win.locator('.wf-item[data-key="%s"]' % p).count() for p in paths)):
                 win = self.goto(parent(paths[0]))
             locs = [win.locator('.wf-item[data-key="%s"]' % p) for p in paths]
-        for i, loc in enumerate(locs):
-            if PHONE:
-                if i == 0 and len(locs) == 1:
-                    if loc.get_attribute("aria-selected") != "true":
-                        self.tap(loc)
-                elif self.on_desktop(paths[0]):
-                    loc.click(modifiers=["Control"] if i else [])
-                else:
+        if PHONE and len(locs) > 1 and not self.on_desktop(paths[0]):   # tick boxes: untick anything else first
+            win = self.node(self.app_window("explorer"))
+            keys = win.locator('.wf-item[aria-selected="true"]').evaluate_all("l=>l.map(e=>e.getAttribute('data-key'))")
+            for k in keys:
+                if k not in paths:
+                    self.tap(win.locator('.wf-item[data-key="%s"] .wf-check' % k))
+            for k, loc in zip(paths, locs):
+                if loc.get_attribute("aria-selected") != "true":
                     self.tap(loc.locator(".wf-check"))
-            else:
+        elif PHONE and len(locs) == 1:
+            if locs[0].get_attribute("aria-selected") != "true":
+                self.tap(locs[0])
+        else:
+            for i, loc in enumerate(locs):
                 loc.click(modifiers=["Control"] if i else [])
                 self.harvest()
         return locs[-1]
@@ -1000,9 +1004,7 @@ class Driver:
             if want:
                 over = self.desk.locator('.wa-over-win[aria-label*="%s"]' % APP_NAMES.get(want, want))
             box = over.last
-            box.wait_for(timeout=4000)
-            box.focus()
-            self.press("Enter")
+            self.tap(box)   # the middle of the window on the overlay
         elif a["mode"] in ("rect", "free"):
             r = self.desk.bounding_box()
             self.pg.mouse.move(r["x"] + 60, r["y"] + 60)
