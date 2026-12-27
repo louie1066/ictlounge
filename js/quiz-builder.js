@@ -250,7 +250,9 @@
   const unitBox = $("[data-ready-units]"), chosenBox = $("[data-ready-chosen]"), ticked = new Set(), sets = {};
   let parts = null, shown = [];
   const getJson = async (name) => { const r = await fetch("quiz-sets/" + name + ".json"); if (!r.ok) throw new Error("load"); return r.json(); };
-  const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); return { part: p, name: p.u[id.slice(cut + 1)][0], at: Number(id.slice(cut + 1)) }; };
+  const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); const at = id.slice(cut + 1); return at === "all" ? { part: p, name: p.p, at } : { part: p, name: p.u[at][0], at: Number(at) }; };
+  const box = (id, name, n) => '<label class="bb-check"><input type="checkbox" value="' + esc(id) + '"' + (ticked.has(id) ? " checked" : "") + "><span>" + esc(name) + " <small>(" + n + ")</small></span></label>";
+  const chipName = (u) => u.at === "all" ? u.name : u.part.p + ": " + u.name;
   const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), courseBox = $("[data-ready-courses]"), courseList = $("[data-ready-course-list]"), courses = new Set(), coreBox = $("[data-ready-core]");
   const allGroups = [...$("[data-ready-part]").content.querySelectorAll("optgroup")];
   const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value || (subjectBox.value === "science" && subject === "biology"));   // Science takes in Biology too
@@ -274,18 +276,25 @@
     const words = $("[data-ready-find]").value.toLowerCase().split(/\s+/).filter(Boolean), note = $("[data-ready-note]");
     if (!parts) { try { parts = await getJson("units"); } catch (e) { note.textContent = "The list of units could not be loaded. Check your internet connection."; return; } return filterUnits(); }
     const ask = courses.size || levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
+    let heading = "";
     unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s) && (!courses.size || courses.has(p.k))).map((p) => {
+      if (p.h) {   // one tick box for the whole course; a typed word can match the course or any lesson in it
+        const all = (p.p + " " + p.u.map((u) => u[0]).join(" ")).toLowerCase(), first = p.h !== heading;
+        if (!words.every((w) => all.includes(w))) return "";
+        heading = p.h; shown.push(p.k + "/all");
+        return (first ? "<strong>" + esc(p.h) + "</strong>" : "") + box(p.k + "/all", p.p, p.u.reduce((n, u) => n + u[1], 0));
+      }
       const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: core && u.length > 2 ? u[2] : u[1] })).filter((u) => words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
       shown = shown.concat(rows.map((u) => u.id));
-      return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => '<label class="bb-check"><input type="checkbox" value="' + esc(u.id) + '"' + (ticked.has(u.id) ? " checked" : "") + "><span>" + esc(u.name) + " <small>(" + u.n + ")</small></span></label>").join("") : "";
+      return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => box(u.id, u.name, u.n)).join("") : "";
     }).join("");
     unitBox.hidden = !shown.length; unitBox.scrollTop = 0;
-    note.textContent = !ask ? "Choose a level, subject or course, or type a word. Then tick one or more units." : shown.length ? BQ.plural(shown.length, "unit") + " found. The number of questions is in brackets." : "No units found. Try another word, or choose Any level, Any subject and Any course.";
+    note.textContent = !ask ? "Choose a level, subject or course, or type a word. Then tick one or more boxes." : shown.length ? "Tick one or more. The number of questions is in brackets." : "Nothing found. Try another word, or choose Any level, Any subject and Any course.";
     drawChosen();
   }
   function drawChosen() {   // the ticked units stay in view, whatever the filter shows
     const more = shown.filter((id) => !ticked.has(id)).length;
-    chosenBox.innerHTML = [...ticked].map((id) => { const u = unitOf(id); return '<button type="button" class="pdf-small" data-untick="' + esc(id) + '" aria-label="Remove ' + esc(u.part.p + ", " + u.name) + '">' + esc(u.part.p + ": " + u.name) + ' <span aria-hidden="true">&times;</span></button>'; }).join("") +
+    chosenBox.innerHTML = [...ticked].map((id) => { const u = unitOf(id); return '<button type="button" class="pdf-small" data-untick="' + esc(id) + '" aria-label="Remove ' + esc(chipName(u)) + '">' + esc(chipName(u)) + ' <span aria-hidden="true">&times;</span></button>'; }).join("") +
       (shown.length > 1 && more ? '<button type="button" class="pdf-small" data-tick-all>Tick all ' + shown.length + " shown</button>" : "") + (ticked.size > 1 ? '<button type="button" class="pdf-small" data-untick-all>Untick all</button>' : "");
     chosenBox.hidden = !chosenBox.innerHTML;
     // "Core only" shows when a subject with Core and Supplement questions is listed or ticked.
@@ -312,7 +321,7 @@
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
     const hard = $("[data-difficulty]").value;   // only general knowledge questions have a level (q.l); the rest always pass
-    let piles = mix(units).map((u) => mix(sets[u.part.k][u.at].qs.filter((q) => !(coreBox.checked && q.x) && !(hard && q.l && q.l !== hard))));
+    let piles = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(coreBox.checked && q.x) && !(hard && q.l && q.l !== hard))));
     while (some.length < n && piles.length) {
       piles = piles.filter((pile) => {
         while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
@@ -321,13 +330,13 @@
         return true;
       });
     }
-    if (!some.length) return say("All of these questions are already in your quiz. Tick another unit.", true);
+    if (!some.length) return say("All of these questions are already in your quiz. Tick something else.", true);
     if (!quiz.title) quiz.title = title || (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
     add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
-    if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in the units you ticked." : "A quiz can have " + MAX + " at most."));
+    if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in what you ticked." : "A quiz can have " + MAX + " at most."));
   }
   $("[data-ready]").addEventListener("click", async (e) => {
-    if (!ticked.size) return say("Tick at least one unit first.", true);
+    if (!ticked.size) return say("Tick at least one box first.", true);
     const before = BQ.builder.filled().length;
     await addReady(e.target, [...ticked].map(unitOf), Number($("[data-ready-count]").value));
     if (BQ.builder.filled().length > before) list.querySelector(".bb-card").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });   // down to the first question

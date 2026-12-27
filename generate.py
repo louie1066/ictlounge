@@ -6841,6 +6841,8 @@ def write_blast_off(template_dir):
                 level, subject = tags.get(key, ("", "computing"))
                 listed += f'<option value="{key}" data-level="{level}" data-subject="{subject}">{esc(label)}</option>'
                 part = {"k": key, "p": label, "l": level, "s": subject, "u": [[u["n"], len(u["qs"])] for u in units]}
+                if key not in tags:   # an online or computer skills course is ticked whole, under this heading
+                    part["h"] = heading
                 if key in notes:   # the syllabus is shown, and each unit also says how many of its questions are Core
                     part["note"] = notes[key]
                     part["u"] = [[u["n"], len(u["qs"]), sum("x" not in q for q in u["qs"])] for u in units]
