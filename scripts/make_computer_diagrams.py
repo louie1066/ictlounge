@@ -315,7 +315,10 @@ def photos():
         if not (ROOT / "scripts" / f"make_computer_course_s{n}.py").exists():
             continue
         for name, source in importlib.import_module(f"make_computer_course_s{n}").__dict__.get("PHOTOS", {}).items():
+            source, box, turn = source if isinstance(source, tuple) else (source, None, 0)
             im = Image.open(ROOT / "content" / "image-library" / source).convert("RGB")
+            if box:   # fractions of the width and height: left, top, right, bottom
+                im = im.crop(tuple(int(f * im.size[k % 2]) for k, f in enumerate(box))).rotate(turn, expand=True)
             im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(PICS / name, quality=85)
 
 
