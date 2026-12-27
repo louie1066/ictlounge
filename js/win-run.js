@@ -843,6 +843,13 @@
     mail_delete: function (s, a) { mailOf(s, a.id).state = "deleted"; },
     mail_report: function (s, a) { mailOf(s, a.id).state = "reported"; },
 
+    perm: function (s, a) {   // app permissions: {what: "camera"|"microphone"|"location", app?, on}
+      var p = s.perm[a.what]; if (!p) { no("Choose Camera, Microphone or Location."); }
+      if (!a.app) { p.on = !!a.on; return; }
+      if (!has(p.apps, a.app)) { no("That app does not ask for this."); }
+      if (!p.on) { no("Turn on the access switch at the top first."); }
+      p.apps[a.app] = !!a.on;
+    },
     end_task: function (s, a) {
       var r = s.run.filter(function (x) { return same(x.name, a.name) || (x.app && same(x.app, a.name)); })[0];
       if (!r) { no("That program is not running."); }
@@ -944,7 +951,7 @@
       return [name, a];
     }
     switch (c) {
-      case "win": case "win+v": case "win+a": case "win+n": case "win+tab": case "win+z": case "win+h": case "win+.":
+      case "win": case "win+v": case "win+a": case "win+n": case "win+tab": case "win+z": case "win+h": case "win+s": case "win+p": case "win+.":
       case "ctrl+a": case "ctrl+c": case "ctrl+x": case "f2": case "delete": case "enter": return null;
       case "win+e": return ["open", { app: "explorer" }];
       case "win+i": return ["open", { app: "settings" }];

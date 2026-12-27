@@ -64,7 +64,7 @@ def check(ok, name):
 
 def shot(page, name):
     if SHOTS:
-        page.locator(".pc-editor--win").screenshot(path=os.path.join(SHOTS, name + ".png"))
+        page.locator(".pc-editor--win").screenshot(path=os.path.join(SHOTS, name + ".png"), animations="disabled")
 
 
 def url(win=None, **extra):
@@ -99,7 +99,8 @@ def mouse(browser):
     page = browser.new_page(viewport={"width": 1024, "height": 800})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.on("console", lambda m: m.type == "error" and "404" not in m.text and errors.append(m.text))
+    page.on("response", lambda r: r.status >= 400 and not r.url.endswith("favicon.ico") and errors.append(r.url))
 
     # power screens
     page.goto(url({"power": "off"}))
@@ -252,6 +253,7 @@ def mouse(browser):
 
     # taskbar
     calc = page.locator(".win-tb-app[data-app=calc]")
+    page.evaluate("ed.ui.act('front',{app:'mail'})")
     calc.click()
     check(S(page, "s.wins[s.wins.length-1].app") == "calc", "taskbar brings to front")
     calc.click()
@@ -295,6 +297,7 @@ def mouse(browser):
     front = S(page, "s.wins[s.wins.length-1].id")
     key(page, "Alt+Tab")
     shot(page, "alttab")
+    check(page.locator(".win-switch").count() == 1, "switcher opens")
     page.keyboard.press("Enter")
     check(S(page, "s.wins[s.wins.length-1].id") != front, "Alt+Tab switches")
 
@@ -302,6 +305,8 @@ def mouse(browser):
     key(page, "Win+V")
     page.locator(".win-clip button", has_text="Turn on").click()
     check(S(page, "s.set.clip_history"), "clipboard on")
+    page.keyboard.press("Escape")
+    check(page.locator(".win-clip").count() == 0, "Esc closes clipboard")
     page.evaluate("ed.ui.act('copy_text',{text:'popcorn'})")
     page.evaluate("ed.ui.act('open',{app:'notepad'})")
     key(page, "Win+V")

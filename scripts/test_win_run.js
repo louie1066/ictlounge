@@ -1,6 +1,6 @@
 /* Tests js/win-run.js, the practice PC of the Windows 11 course: every action (good and bad), every check type (pass and
    fail), save and load, the start options and the on-screen shortcuts. Expected: 0 problems. Run: node scripts/test_win_run.js */
-const W = require("../js/win-run.js");
+const R = require("../js/win-run.js"), W = require("../js/win-run.js");
 let bad = 0, count = 0;
 const say = (...a) => { bad++; console.log("PROBLEM", ...a); };
 const ok = (v, what) => { count++; if (!v) { say(what); } };
@@ -203,6 +203,7 @@ good(pc, "mail_link", { id: "m4" }, (s) => front(s).app === "browser" && front(s
 good(pc, "mail_report", { id: "m4" }, (s) => s.mail[3].state === "reported"); no(pc, "mail_report", { id: "m4" });
 good(pc, "mail_delete", { id: "m2" }, (s) => s.mail[1].state === "deleted"); no(pc, "mail_delete", { id: "m2" });
 pc = pcWith({ open: ["calc"], state: { run: [{ name: "System", app: null, cpu: 1, mem: 9, stuck: false }, { name: "Calculator", app: "calc", cpu: 99, mem: 900, stuck: true }] } });
+{ const q = R.machine(); good(q, "perm", { what: "camera", app: "browser", on: false }, (s) => s.perm.camera.apps.browser === false); good(q, "perm", { what: "camera", on: false }, (s) => !s.perm.camera.on); no(q, "perm", { what: "camera", app: "browser", on: true }); no(q, "perm", { what: "fish", on: true }); }
 good(pc, "end_task", { name: "Calculator" }, (s) => !s.wins.length && s.run.length === 1); no(pc, "end_task", { name: "Calculator" }); no(pc, "end_task", { name: "System" });
 pc = pcWith();
 good(pc, "cleanup", { items: ["temp", "downloads"] }, (s) => s.store.free === 19 && s.store.temp.temp === 0 && !F(s, "Downloads/film-times.txt")); no(pc, "cleanup", { items: ["temp"] }); no(pc, "cleanup", { items: [] }); no(pc, "cleanup", { items: ["x"] });
