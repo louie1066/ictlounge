@@ -1,5 +1,5 @@
 // js/ui/player.js
-// Owner: task 7. C.Player: owns the running program, the animation loop and the keys, and tells the bus what happens.
+// C.Player: owns the running program, the animation loop and the keys, and tells the bus what happens.
 (function (C) {
   'use strict';
 
@@ -19,6 +19,7 @@
   let slowTimer = null;
   let refreshWaiting = 0;
   let drawWaiting = 0;
+  let staleStage = false;    // a sprite was added or put back during the run: draw the project when it ends
   let pointer = [0, 0];
   const frameListeners = [];
   const changedVars = new Map();
@@ -67,6 +68,7 @@
       flushVars();
       setState('idle');
       C.Bus.emit('run:end', detail);
+      if (staleStage) refreshSoon();
       requestDraw();
     }
   }
@@ -124,10 +126,12 @@
       if (mine !== generation) return false;
       starting = null;
       cancelRefresh();
+      staleStage = false;
       rt = makeRuntime(project);
       C.Bus.emit('run:start', {});
       if (mine !== generation) return false;
       rt.start({ paused: paused });
+      matchSprites();        // one may have been deleted while the pictures were loading
       setState(rt.state);
       flushVars();
       draw();
@@ -239,6 +243,7 @@
   function refresh() {
     cancelRefresh();
     if (rt && rt.state !== 'idle') return;
+    staleStage = false;
     const project = C.Store.getProject();
     if (!project) return;
     pen.clear();
@@ -252,6 +257,20 @@
   function refreshSoon() {
     if (rt && rt.state !== 'idle') return;
     if (!refreshWaiting) refreshWaiting = window.requestAnimationFrame(function () { refreshWaiting = 0; refresh(); });
+  }
+
+  // A sprite deleted during a run leaves the stage and its scripts end at once.
+  // One that is added or put back joins in at the next Go.
+  function matchSprites() {
+    if (!rt || rt.state === 'idle') return;
+    const wanted = new Set(C.Store.getProject().sprites.map(function (s) { return s.id; }));
+    const inRun = new Set(rt.targets.map(function (t) { return t.spriteId; }));
+    let removed = false;
+    inRun.forEach(function (id) { if (!wanted.has(id) && rt.removeSprite(id)) removed = true; });
+    if (Array.from(wanted).some(function (id) { return !inRun.has(id); })) staleStage = true;
+    if (!removed) return;
+    afterInput();
+    draw();
   }
 
   // ---------- keys, pointer, answers ----------
@@ -329,6 +348,7 @@
     });
     C.Bus.on('project:changed', function (detail) {
       // Editing blocks or the title leaves the stage as the last run left it.
+      if (detail.what === 'sprites') matchSprites();
       if (detail.what !== 'blocks' && detail.what !== 'title') refreshSoon();
     });
     if (C.Store.getProject()) refresh();

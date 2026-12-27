@@ -1,5 +1,5 @@
 // js/ui/dialogs.js
-// Owner: task 5. C.Dialogs: dialogs built on <dialog>, a small pop-up menu and toasts.
+// C.Dialogs: dialogs built on <dialog>, a small pop-up menu and toasts.
 (function (C) {
   'use strict';
 

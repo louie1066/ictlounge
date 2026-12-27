@@ -1,5 +1,5 @@
 // js/ui/theme.js
-// Owner: task 5. C.Theme: light or dark. Follows the device until the learner chooses with #btn-theme.
+// C.Theme: light or dark. Follows the device until the learner chooses with #btn-theme.
 (function (C) {
   'use strict';
 

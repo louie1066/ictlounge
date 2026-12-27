@@ -1,5 +1,5 @@
 // content/examples/game.js
-// Owner: task 19. Example: "Gem dash". Catch falling gems, dodge the ink blots.
+// Example: "Gem dash". Catch falling gems, dodge the ink blots.
 (function (C) {
   'use strict';
 

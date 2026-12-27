@@ -1,5 +1,5 @@
 // js/blocks/shadows.js
-// Owner: task 4. The four shadow blocks that fill value slots: numbers, text, colours and notes.
+// The four shadow blocks that fill value slots: numbers, text, colours and notes.
 // A shadow is shown in an empty slot and replaced when a block is plugged in. Headless.
 (function (C) {
   'use strict';

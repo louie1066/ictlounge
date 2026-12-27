@@ -1,5 +1,5 @@
 // js/blocks/sound.js
-// Owner: task 4. Sound blocks, as in BLOCKS.md. Headless.
+// Sound blocks, as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 
@@ -19,7 +19,7 @@
 
   C.Blocks.define({
     type: 'sn_note', cat: 'sound', shape: 'stack',
-    rows: ['play note {NOTE} for {SECS} seconds'],
+    rows: ['play note {NOTE} for {SECS} sec'],
     args: { NOTE: { kind: 'note', value: '60' }, SECS: { kind: 'num', value: 0.5 } },
     tip: 'Plays a musical note, and waits until it has finished.'
   });

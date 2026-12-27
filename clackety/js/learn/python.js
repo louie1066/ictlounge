@@ -1,5 +1,5 @@
 // js/learn/python.js
-// Owner: task 14. C.Python: writes one sprite's blocks as Python, for reading (docs/BLOCKS.md, "Python rules").
+// C.Python: writes one sprite's blocks as Python, for reading (docs/BLOCKS.md, "Python rules").
 // Works from the compiled tree (C.Compiler), not from Blockly. Headless. The templates for the blocks are in
 // python-templates.js. generate() also says which line each block is on.
 (function (C) {

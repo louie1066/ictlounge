@@ -1,5 +1,5 @@
 // js/blocks/theme.js
-// Owner: task 4. C.BlockTheme: the Blockly theme for light and dark mode. Category colours are the
+// C.BlockTheme: the Blockly theme for light and dark mode. Category colours are the
 // same in both modes; only the workspace and its parts change. Browser only (needs Blockly).
 (function (C) {
   'use strict';

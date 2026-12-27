@@ -1,5 +1,5 @@
 // content/examples/quiz.js
-// Owner: task 19. Example: a five-question computing quiz.
+// Example: a five-question computing quiz.
 (function (C) {
   'use strict';
 

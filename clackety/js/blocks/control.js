@@ -1,11 +1,11 @@
 // js/blocks/control.js
-// Owner: task 4. Control blocks, as in BLOCKS.md. Headless.
+// Control blocks, as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 
   C.Blocks.define({
     type: 'ct_wait', cat: 'control', shape: 'stack',
-    rows: ['wait for {SECS} seconds'],
+    rows: ['wait for {SECS} sec'],
     args: { SECS: { kind: 'num', value: 1 } },
     tip: 'Waits for that many seconds before the next block.'
   });

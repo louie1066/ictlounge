@@ -1,5 +1,5 @@
 // js/core/bus.js
-// Owner: task 2. C.Bus: a small synchronous event bus. Events are listed in docs/ARCHITECTURE.md section 5.
+// C.Bus: a small synchronous event bus. Events are listed in docs/ARCHITECTURE.md section 5.
 (function (C) {
   'use strict';
 

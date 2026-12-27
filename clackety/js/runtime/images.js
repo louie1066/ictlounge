@@ -1,5 +1,5 @@
 // js/runtime/images.js
-// Owner: task 7. C.Images: loads costume pictures once, and draws a sprite the way every part of the stage needs it.
+// C.Images: loads costume pictures once, and draws a sprite the way every part of the stage needs it.
 (function (C) {
   'use strict';
 

@@ -1,5 +1,5 @@
 // js/blocks/fields.js
-// Owner: task 4. Custom Blockly fields: variable and list names, and the pick fields for costumes,
+// Custom Blockly fields: variable and list names, and the pick fields for costumes,
 // sounds and other sprites. Browser only (needs Blockly). C.Fields.install(Blockly) once, then C.Fields.make.
 (function (C) {
   'use strict';

@@ -1,5 +1,5 @@
 // js/learn/python-templates.js
-// Owner: task 14. One Python template for every block (docs/BLOCKS.md, Python column). Headless.
+// One Python template for every block (docs/BLOCKS.md, Python column). Headless.
 // A template is fn(g, node). Statements give a line, or lines and arms; values give text or {code, prec};
 // starting blocks give the name of their function.
 (function (C) {

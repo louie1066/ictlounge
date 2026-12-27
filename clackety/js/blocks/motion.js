@@ -1,5 +1,5 @@
 // js/blocks/motion.js
-// Owner: task 4. Motion blocks, as in BLOCKS.md. Not offered for the stage (stage:false). Headless.
+// Motion blocks, as in BLOCKS.md. Not offered for the stage (stage:false). Headless.
 (function (C) {
   'use strict';
 
@@ -63,7 +63,7 @@
 
   C.Blocks.define({
     type: 'mo_slide_xy', cat: 'motion', shape: 'stack', stage: STAGE,
-    rows: ['slide to x {X} y {Y} over {SECS} seconds'],
+    rows: ['slide to x {X} y {Y} over {SECS} sec'],
     args: { X: { kind: 'num', value: 0 }, Y: { kind: 'num', value: 0 }, SECS: { kind: 'num', value: 1 } },
     tip: 'Moves me smoothly to that place in the time you give. The next block waits until I get there.'
   });

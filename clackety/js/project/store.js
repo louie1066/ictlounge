@@ -1,5 +1,5 @@
 // js/project/store.js
-// Owner: task 5. C.Store: the one source of truth for the saved project (docs/PROJECT-FORMAT.md). Headless.
+// C.Store: the one source of truth for the saved project (docs/PROJECT-FORMAT.md). Headless.
 (function (C) {
   'use strict';
 
@@ -313,7 +313,7 @@
     if (!target) return false;
     const blocks = data && data.blocks ? clone(data.blocks) : emptyBlocks();
     const comments = data && data.comments ? clone(data.comments) : [];
-    if (JSON.stringify([blocks, comments]) === JSON.stringify([target.blocks, target.comments])) return false;
+    if (C.util.toJson([blocks, comments]) === C.util.toJson([target.blocks, target.comments])) return false;
     target.blocks = blocks;
     target.comments = comments;
     emit('blocks', id, opts);

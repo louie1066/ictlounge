@@ -1,5 +1,5 @@
 // js/editor/my-blocks.js
-// Owner: task 9. C.MyBlocks: make and change the learner's own blocks. The my_define block in a sprite's
+// C.MyBlocks: make and change the learner's own blocks. The my_define block in a sprite's
 // workspace is the only record of a definition. A change rewrites the saved form of each stack that uses
 // it and loads the stack again in one undo group, so that undo puts back exactly what was there.
 (function (C) {
@@ -106,10 +106,10 @@
     const api = Blockly.serialization.blocks;
     tops.forEach(function (top) {
       const state = api.save(top, { addCoordinates: true, addNextBlocks: true });
-      const before = JSON.stringify(state);
+      const before = C.util.toJson(state);
       const loose = [];
       const after = apply(state, oldId, def, loose);
-      if (after && !loose.length && JSON.stringify(after) === before) return;
+      if (after && !loose.length && C.util.toJson(after) === before) return;
       const at = top.getRelativeToSurfaceXY();
       top.dispose(false);
       if (after) api.append(after, ws, { recordUndo: true });

@@ -1,5 +1,5 @@
 // js/blocks/looks.js
-// Owner: task 4. Looks blocks, as in BLOCKS.md. Headless.
+// Looks blocks, as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 
@@ -12,7 +12,7 @@
 
   C.Blocks.define({
     type: 'lo_say_for', cat: 'looks', shape: 'stack', stage: false,
-    rows: ['say {TEXT} and hold for {SECS} seconds'],
+    rows: ['say {TEXT} and hold for {SECS} sec'],
     args: { TEXT: { kind: 'text', value: 'Good day!' }, SECS: { kind: 'num', value: 2 } },
     tip: 'Shows a speech bubble for that many seconds, then takes it away.'
   });

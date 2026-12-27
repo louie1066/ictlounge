@@ -1,5 +1,5 @@
 // js/blocks/operators.js
-// Owner: task 4. Operators blocks, as in BLOCKS.md. Headless.
+// Operators blocks, as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 

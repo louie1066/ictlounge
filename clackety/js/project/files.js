@@ -1,5 +1,5 @@
 // js/project/files.js
-// Owner: task 10. C.Files: saving a project or challenge to a file and opening one again.
+// C.Files: saving a project or challenge to a file and opening one again.
 (function (C) {
   'use strict';
 
@@ -39,7 +39,7 @@
     if (!project) return false;
     const name = fileName(project.title, '.clackety.json');
     try {
-      const text = JSON.stringify(project);
+      const text = C.util.toJson(project);
       download(name, text, 'application/json');
       if (text.length > C.Validate.maxFileSize) {
         toast('This project is very big. Clackety may not be able to open the file. Remove some pictures and save again.', 'error');
@@ -57,7 +57,7 @@
 
   function saveChallenge(challenge) {
     const name = fileName(challenge.title, '.challenge.json');
-    download(name, JSON.stringify(challenge), 'application/json');
+    download(name, C.util.toJson(challenge), 'application/json');
     toast('Saved a file called ' + name + '. Look in your downloads.');
     return true;
   }

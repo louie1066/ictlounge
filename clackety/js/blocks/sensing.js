@@ -1,5 +1,5 @@
 // js/blocks/sensing.js
-// Owner: task 4. Sensing blocks, as in BLOCKS.md. Headless.
+// Sensing blocks, as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 

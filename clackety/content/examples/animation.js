@@ -1,5 +1,5 @@
 // content/examples/animation.js
-// Owner: task 19. Example: a short animated story, "The rocket trip".
+// Example: a short animated story, "The rocket trip".
 (function (C) {
   'use strict';
 

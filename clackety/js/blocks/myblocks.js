@@ -1,5 +1,5 @@
 // js/blocks/myblocks.js
-// Owner: task 4. My Blocks: the definition (my_define), its calls (my_call) and the parameter blocks
+// My Blocks: the definition (my_define), its calls (my_call) and the parameter blocks
 // (my_arg, my_arg_bool). Their shape comes from extraState, so this file supplies install(Blockly),
 // which registers all four types once. Headless at load time; install is called from installAll.
 (function (C) {

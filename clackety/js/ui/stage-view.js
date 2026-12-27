@@ -1,5 +1,5 @@
 // js/ui/stage-view.js
-// Owner: task 7. C.StageView: draws the stage, its bubbles, variable boxes and ask box, and handles the pointer on it.
+// C.StageView: draws the stage, its bubbles, variable boxes and ask box, and handles the pointer on it.
 (function (C) {
   'use strict';
 

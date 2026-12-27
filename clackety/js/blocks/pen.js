@@ -1,5 +1,5 @@
 // js/blocks/pen.js
-// Owner: task 4. Pen blocks, as in BLOCKS.md. Not offered for the stage (stage:false). Headless.
+// Pen blocks, as in BLOCKS.md. Not offered for the stage (stage:false). Headless.
 (function (C) {
   'use strict';
 

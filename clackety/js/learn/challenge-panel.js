@@ -182,7 +182,7 @@
 
   // A short number that changes when the starting project does (its title does not count).
   function stamp(challenge) {
-    const text = JSON.stringify(Object.assign({}, challenge.starter, { title: '' }));
+    const text = C.util.toJson(Object.assign({}, challenge.starter, { title: '' }));
     let hash = 5381;
     for (let i = 0; i < text.length; i++) hash = (Math.imul(hash, 33) ^ text.charCodeAt(i)) >>> 0;
     return hash.toString(36);
@@ -203,7 +203,7 @@
     if (!challenge || !challenge.starter) return false;
     const mine = ++opening;
     C.Player.stop();
-    if (current && C.Store.slot === slotOf(challenge) && JSON.stringify(current) === JSON.stringify(challenge)) {
+    if (current && C.Store.slot === slotOf(challenge) && C.util.toJson(current) === C.util.toJson(challenge)) {
       C.Shell.openPanel('challenge');
       return true;
     }

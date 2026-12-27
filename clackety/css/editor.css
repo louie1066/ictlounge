@@ -1,5 +1,5 @@
 /* css/editor.css
- * Owner: task 9. Category tabs, Blockly overrides, highlight styles and the editor's dialogs.
+ * Category tabs, Blockly overrides, highlight styles and the editor's dialogs.
  */
 
 /* ---------- category tabs: an icon on a key cap of the category's colour, over its name ---------- */
@@ -12,14 +12,14 @@
   justify-content: center;
   gap: 1px;
   min-width: 56px;
-  max-width: 96px;
-  height: 52px;
+  max-width: 6rem;
+  min-height: 52px;
   padding: 2px var(--s1);
   background: transparent;
   border: 1px solid transparent;
   border-bottom: 4px solid transparent;
   border-radius: var(--radius);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
@@ -109,3 +109,6 @@ body .blocklyDropDownArrow { background-color: var(--surface) !important; border
 .mb-params { margin: var(--s2) 0; }
 .mb-param { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5em) 44px; gap: var(--s2); margin-bottom: var(--s2); }
 .cl-dialog-body .hint-text { margin-top: var(--s3); }
+
+/* The arrow on a drop-down inside a white slot (a note) is as dark as its words, not white on white. */
+#workspace .blocklyShadow .blocklyDropdownText tspan { fill: inherit !important; }

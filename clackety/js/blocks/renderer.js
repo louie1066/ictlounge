@@ -1,5 +1,5 @@
 // js/blocks/renderer.js
-// Owner: task 4. The 'clackety' block renderer: square corners, small notches, and a pointed tab
+// The 'clackety' block renderer: square corners, small notches, and a pointed tab
 // for true/false inputs. Browser only (needs Blockly). C.Renderer.install(Blockly) once.
 (function (C) {
   'use strict';

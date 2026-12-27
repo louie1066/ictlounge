@@ -1,5 +1,5 @@
 // js/ui/stage-controls.js
-// Owner: task 7. C.StageControls: Go, Stop, full screen and the pointer position.
+// C.StageControls: Go, Stop, full screen and the pointer position.
 (function (C) {
   'use strict';
 

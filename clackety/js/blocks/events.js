@@ -1,5 +1,5 @@
 // js/blocks/events.js
-// Owner: task 4. Events blocks, as in BLOCKS.md. Headless.
+// Events blocks, as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 

@@ -55,7 +55,6 @@
       buttons.forEach(function (button) {
         const on = button.dataset.kind === chosen.kind;
         button.setAttribute('aria-selected', String(on));
-        button.setAttribute('aria-pressed', String(on));
         button.tabIndex = on ? 0 : -1;
       });
       const items = C.Content.list(chosen.kind);

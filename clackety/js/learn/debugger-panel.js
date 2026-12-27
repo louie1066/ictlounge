@@ -1,5 +1,5 @@
 // js/learn/debugger-panel.js
-// Owner: task 15. C.DebuggerPanel: Step, Run slowly, Pause and Stop; which block just ran and which is next;
+// C.DebuggerPanel: Step, Run slowly, Pause and Stop; which block just ran and which is next;
 // every variable and list; and the warnings. It reads the running program (C.Player.rt) and never changes
 // it except through C.Player.
 (function (C) {

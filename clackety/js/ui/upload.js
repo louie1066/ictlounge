@@ -1,5 +1,5 @@
 // js/ui/upload.js
-// Owner: task 11. C.Upload: turns a picture file from this device into a costume or backdrop.
+// C.Upload: turns a picture file from this device into a costume or backdrop.
 // The picture is redrawn on a canvas, so hidden details in the file (place, camera, date) are left behind.
 (function (C) {
   'use strict';

@@ -1,5 +1,5 @@
 // js/ui/costume-editor.js
-// Owner: task 11. C.CostumeEditor: draw and manage a sprite's costumes or the stage's backdrops.
+// C.CostumeEditor: draw and manage a sprite's costumes or the stage's backdrops.
 // Everything happens on a copy; the Store changes only when Done is pressed.
 (function (C) {
   'use strict';

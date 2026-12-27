@@ -1,5 +1,5 @@
 // js/blocks/data.js
-// Owner: task 4. Data blocks (variables and lists), as in BLOCKS.md. Headless.
+// Data blocks (variables and lists), as in BLOCKS.md. Headless.
 (function (C) {
   'use strict';
 

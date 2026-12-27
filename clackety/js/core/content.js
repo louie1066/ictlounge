@@ -1,5 +1,5 @@
 // js/core/content.js
-// Owner: task 2. C.Content: registry for challenges, bug hunts and examples (ids are unique across kinds).
+// C.Content: registry for challenges, bug hunts and examples (ids are unique across kinds).
 (function (C) {
   'use strict';
 

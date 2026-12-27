@@ -1,5 +1,5 @@
 // js/learn/teacher.js
-// Owner: task 17. C.Teacher: the Teacher tools dialog. A challenge is made from the project on screen:
+// C.Teacher: the Teacher tools dialog. A challenge is made from the project on screen:
 // a title, a goal, hints, which blocks learners get, and checks. It can be tested, tried, saved as a file
 // or copied as a link. The form is kept, so that trying the challenge and coming back loses nothing.
 (function (C) {
@@ -202,7 +202,8 @@
         for (const [prop, value] of [['x', x], ['y', y]]) {
           runChecks.push({
             type: 'sprite', sprite: c.sprite, prop, op: '=', value, tol,
-            fail: c.sprite + ' did not finish in the right place: ' + prop + ' was {got}.'
+            fail: c.sprite + ' did not finish in the right place: ' + prop + ' was {got}.',
+            pass: c.sprite + ' finished with the right ' + prop + '.'
           });
         }
       } else if (c.kind === 'variable') {
@@ -670,7 +671,9 @@
           if (!yes) return;
           state = blank();
           remember();
-          shown.close();
+          const old = shown;
+          old.close();
+          await old.closed;     // until then the old form still counts as open
           open();
         }),
         button('tch-open', 'upload', 'Open a challenge file', function () {

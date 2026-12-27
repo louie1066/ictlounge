@@ -1,5 +1,5 @@
 /* css/learn-debugger.css
- * Owner: task 15. The debugger panel. Colours come from the tokens in base.css only.
+ * The debugger panel. Colours come from the tokens in base.css only.
  */
 
 #panel-debugger { padding-top: 0; container-type: inline-size; }
@@ -26,7 +26,7 @@
   align-items: center;
   gap: 0 var(--s2);
   flex: 1 1 260px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .dbg-speed input { flex: 1 1 80px; max-width: 200px; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); }
 .dbg-speed span { font-family: var(--mono); min-width: 11ch; }
@@ -36,7 +36,7 @@
   .dbg-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 .dbg-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
-.dbg-col h3 { font-size: 16px; }
+.dbg-col h3 { font-size: 1rem; }
 
 .dbg-what { display: flex; flex-direction: column; gap: var(--s2); overflow-wrap: anywhere; }
 #dbg-now {
@@ -50,7 +50,7 @@
 .dbg-status { font-weight: 700; }
 .dbg-views { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
-#dbg-vars { width: 100%; border-collapse: collapse; font-size: 14px; }
+#dbg-vars { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 #dbg-vars th, #dbg-vars td {
   padding: 6px var(--s2);
   text-align: left;
@@ -78,5 +78,5 @@
 .dbg-warning { width: 100%; justify-content: flex-start; text-align: left; font-weight: 400; }
 .dbg-warning .icon { color: var(--danger); }
 .dbg-message { display: block; font-weight: 700; }
-.dbg-about { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.dbg-about { display: block; font-size: 0.875rem; overflow-wrap: anywhere; }
 .dbg-about:empty { display: none; }

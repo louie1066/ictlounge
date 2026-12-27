@@ -599,6 +599,18 @@
       this._emit('clone', { targetId: target.id, made: false });
     }
 
+    // Takes a sprite that has been deleted from the project, and its clones, out of the run at once.
+    removeSprite(spriteId) {
+      const gone = this.targets.filter(t => t.spriteId === spriteId && !t.isStage);
+      for (const target of gone) {
+        if (target.isClone) { this.removeClone(target); continue; }
+        this.endThreadsOf(target);
+        this.targets.splice(this.targets.indexOf(target), 1);
+        this.redraw = true;
+      }
+      return gone.length > 0;
+    }
+
     // ----- Records, warnings, events -----
 
     // Called for every block that runs.

@@ -1,5 +1,5 @@
 // js/runtime/collision.js
-// Owner: task 7. C.Collision: exact, pixel by pixel touching tests, at one pixel per stage unit.
+// C.Collision: exact, pixel by pixel touching tests, at one pixel per stage unit.
 (function (C) {
   'use strict';
 

@@ -1,5 +1,5 @@
 // js/runtime/pen.js
-// Owner: task 7. C.PenLayer: the sheet the pen draws on, twice the stage's size so lines stay sharp.
+// C.PenLayer: the sheet the pen draws on, twice the stage's size so lines stay sharp.
 (function (C) {
   'use strict';
 

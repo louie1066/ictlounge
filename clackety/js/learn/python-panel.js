@@ -1,5 +1,5 @@
 // js/learn/python-panel.js
-// Owner: task 14. C.PythonPanel: the selected sprite's blocks as Python, in the bottom panel. It follows every
+// C.PythonPanel: the selected sprite's blocks as Python, in the bottom panel. It follows every
 // edit, marks the line of the chosen block and of the block that last ran, and a chosen line chooses its block.
 (function (C) {
   'use strict';
@@ -39,10 +39,12 @@
   }
 
   function lineNode(line, index) {
-    return el('li', { class: 'py-line', role: 'option', 'data-line': index, tabindex: '-1', 'aria-selected': 'false' }, [
+    const node = el('li', { class: 'py-line', role: 'option', 'data-line': index, tabindex: '-1', 'aria-selected': 'false' }, [
       el('span', { class: 'py-num', 'aria-hidden': 'true', text: String(index + 1) }),
       el('span', { class: 'py-code-text' }, line.text ? colourLine(line.text) : [' '])
     ]);
+    if (!line.text) node.setAttribute('aria-label', (index + 1) + ', empty line');
+    return node;
   }
 
   function generate() {

@@ -1,5 +1,5 @@
 // js/ui/shell.js
-// Owner: task 5. C.Shell: views, bottom panel, full screen, help, shortcuts and the screen reader messages.
+// C.Shell: views, bottom panel, full screen, help, shortcuts and the screen reader messages.
 (function (C) {
   'use strict';
 
@@ -359,7 +359,9 @@
     $('skip-link').addEventListener('click', function (event) {
       event.preventDefault();
       setView('blocks');
-      $('workspace').focus();
+      // Blockly's own keys only work once it has the focus itself, not the box round it.
+      if (C.Editor && C.Editor.ws && window.Blockly.getFocusManager) window.Blockly.getFocusManager().focusTree(C.Editor.ws);
+      else $('workspace').focus();
     });
 
     initPanel();

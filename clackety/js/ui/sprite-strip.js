@@ -1,5 +1,5 @@
 // js/ui/sprite-strip.js
-// Owner: task 5. C.SpriteStrip: the row of sprite tiles, the stage tile and the details form, drawn from the Store.
+// C.SpriteStrip: the row of sprite tiles, the stage tile and the details form, drawn from the Store.
 (function (C) {
   'use strict';
 

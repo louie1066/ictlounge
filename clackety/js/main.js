@@ -1,5 +1,4 @@
 // js/main.js
-// Owner: task 5, finished by task 13.
 // Runs each module's init() in order (missing modules are skipped), then sets C.ready and emits app:ready.
 (function (C) {
   'use strict';

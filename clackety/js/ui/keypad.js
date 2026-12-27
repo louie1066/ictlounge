@@ -1,5 +1,5 @@
 // js/ui/keypad.js
-// Owner: task 7. C.Keypad: on-screen keys for projects that use keys, so they work on a touch screen.
+// C.Keypad: on-screen keys for projects that use keys, so they work on a touch screen.
 (function (C) {
   'use strict';
 

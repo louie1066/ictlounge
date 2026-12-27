@@ -1,5 +1,5 @@
 // js/project/validate.js
-// Owner: task 10. C.Validate: checks and safely repairs project and challenge files
+// C.Validate: checks and safely repairs project and challenge files
 // (docs/PROJECT-FORMAT.md sections 2 and 4). Headless.
 // Nothing from the file is copied wholesale: a new object is built from the parts that are known.
 (function (C) {
@@ -12,6 +12,7 @@
     newer: 'This file was made with a newer Clackety. Use the newest version to open it.',
     missing: 'Part of this file is missing, so it can\'t be opened. Your current project has not changed.',
     tooBig: 'This project is too big to open.',
+    tooLong: 'This project has a script that is too long to open: Clackety can join 1,200 blocks in one script. The file has not been changed.',
     newCheck: 'This challenge uses a check Clackety does not know. Use the newest version to open it.'
   };
 
@@ -22,8 +23,10 @@
   const MAX_COSTUMES = 40;
   const MAX_COMMENTS = 500;
   const MAX_NESTING = 500; // blocks inside blocks
-  // Blocks deep, counting the ones joined underneath too. Browsers cannot copy data nested much deeper.
-  const MAX_DEPTH = 800;
+  // Blocks from the top of a script to its end, along `next` and into inputs. Blockly draws a script with
+  // functions that call themselves, and Chrome runs out of room soon after this. The editor does not let a
+  // script grow past it (C.Blocks.installAll), so it is only met in files made in other ways.
+  const MAX_PATH = 1200;
   const MAX_TEXT = 10000;
   const NAME_MAX = 24;
   const RESERVED = ['__proto__', 'constructor', 'prototype'];
@@ -60,7 +63,7 @@
 
   const FLAG_TEXT = {
     shape: 'Some blocks did not fit together and were left out.',
-    deep: 'Some blocks were stacked too deeply and were left out.',
+    deep: 'Some blocks were inside too many other blocks and were left out.',
     myblock: 'A My Block that had no steps was left out.',
     number: 'Some numbers were out of range and were changed.',
     setting: 'Some settings were not valid and were reset.',
@@ -414,7 +417,7 @@
     }
     const child = own(raw, 'block');
     if (child !== undefined) {
-      if (nesting >= MAX_NESTING || depth >= MAX_DEPTH) at.ctx.log.flags.add('deep');
+      if (nesting >= MAX_NESTING) at.ctx.log.flags.add('deep');
       else {
         // A number or text slot takes a true/false block too; a true/false slot takes nothing else.
         const made = block(child, kind === 'bool' ? 'bool' : 'value', at, depth + 1, nesting + 1);
@@ -433,8 +436,8 @@
     let next = raw;
     let steps = 0;
     while (next !== undefined && next !== null) {
-      if (depth + steps >= MAX_DEPTH) { log.flags.add('deep'); break; }
-      if (++steps > MAX_BLOCKS) refuse(MSG.tooBig);
+      if (depth + steps >= MAX_PATH) refuse(MSG.tooLong);
+      steps += 1;
       if (!isObject(next)) { log.flags.add('shape'); break; }
       const below = own(own(next, 'next'), 'block');
       const made = block(next, last ? 'stack' : want, at, depth + steps - 1, nesting);
@@ -638,7 +641,7 @@
       const type = own(c, 'type');
       if (typeof type !== 'string' || !has(CHECKS, type)) refuse(MSG.newCheck);
       const out = { type: type };
-      CHECKS[type].concat('fail').forEach(function (key) {
+      CHECKS[type].concat('fail', 'pass').forEach(function (key) {
         const value = plain(own(c, key), 0);
         if (value !== undefined) out[key] = value;
       });

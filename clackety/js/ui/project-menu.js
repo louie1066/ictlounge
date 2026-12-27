@@ -1,5 +1,5 @@
 // js/ui/project-menu.js
-// Owner: task 10. C.ProjectMenu: the Project button, the project name box and the "Saved" note.
+// C.ProjectMenu: the Project button, the project name box and the "Saved" note.
 (function (C) {
   'use strict';
 

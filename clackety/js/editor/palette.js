@@ -1,5 +1,5 @@
 // js/editor/palette.js
-// Owner: task 9. C.Palette: our own category tabs, and what each one puts in Blockly's flyout.
+// C.Palette: our own category tabs, and what each one puts in Blockly's flyout.
 (function (C) {
   'use strict';
 
@@ -12,6 +12,7 @@
   let waiting = false;
   let force = false;
   let wasPhone = false;
+  let swiped = false;       // the last touch on the workspace moved: it scrolled, and pressed nothing
 
   const ws = function () { return C.Editor && C.Editor.ws; };
   const isPhone = function () { return !!(C.Shell && C.Shell.isPhone()); };
@@ -32,7 +33,7 @@
 
   function button(text, key, fn) {
     // Put off until the flyout has finished handling the press, as fn may rebuild it.
-    ws().registerButtonCallback(key, function () { setTimeout(fn, 0); });
+    ws().registerButtonCallback(key, function () { setTimeout(function () { if (!swiped) fn(); }, 0); });
     return { kind: 'button', text: text, callbackKey: key };
   }
 
@@ -267,9 +268,19 @@
     };
     // A slightly smaller palette on medium screens leaves more room to build in.
     const flyout = ws().getFlyout();
+    const finger = window.matchMedia('(pointer: coarse)');
     flyout.getFlyoutScale = function () {
-      return ws().scale * (!isPhone() && isNarrow() ? 0.8 : 1);
+      return ws().scale * (!isPhone() && isNarrow() && !finger.matches ? 0.8 : 1);
     };
+    // A swipe that scrolls the palette may start on one of its buttons: that is not a press.
+    let from = null;
+    $('workspace').addEventListener('pointerdown', function (event) {
+      from = [event.clientX, event.clientY];
+      swiped = false;
+    }, true);
+    $('workspace').addEventListener('pointermove', function (event) {
+      if (from && event.pointerType === 'touch' && Math.hypot(event.clientX - from[0], event.clientY - from[1]) > 12) swiped = true;
+    }, true);
     build();
     wasPhone = isPhone();
     open = !wasPhone;

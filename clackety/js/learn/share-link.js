@@ -1,5 +1,5 @@
 // js/learn/share-link.js
-// Owner: task 17. C.ShareLink: a challenge packed into the part of the address after '#', which is never sent
+// C.ShareLink: a challenge packed into the part of the address after '#', which is never sent
 // to a server (docs/PROJECT-FORMAT.md section 5). A link can come from anyone, so it is unpacked with a size
 // limit and then checked exactly like a file. Headless: only openFromLocation and listen touch the page.
 (function (C) {
@@ -17,7 +17,7 @@
   const PICTURES_MESSAGE = 'This challenge has your own pictures in it, so share it as a file.';
 
   function encode(challenge) {
-    return PREFIX + globalThis.LZString.compressToEncodedURIComponent(JSON.stringify(challenge));
+    return PREFIX + globalThis.LZString.compressToEncodedURIComponent(C.util.toJson(challenge));
   }
 
   // LZString's own unpacking, but it gives up (null) once the text passes `limit`: a short hostile link
@@ -123,7 +123,7 @@
   function ownId(challenge) {
     const built = C.Content.get(challenge.id);
     if (!built || !built.starter) return challenge;
-    const text = JSON.stringify(challenge);
+    const text = C.util.toJson(challenge);
     let sum = 0;
     for (let i = 0; i < text.length; i++) sum = (Math.imul(sum, 31) + text.charCodeAt(i)) >>> 0;
     return Object.assign({}, challenge, { id: 'my-' + sum.toString(36) });
@@ -142,7 +142,7 @@
     const challenge = ownId(found.challenge);
     const open = C.ChallengePanel.current;
     // The panel keeps the challenge it has when the id is the same, so a changed one is closed first.
-    if (open && open.id === challenge.id && JSON.stringify(open) !== JSON.stringify(challenge)) {
+    if (open && open.id === challenge.id && C.util.toJson(open) !== C.util.toJson(challenge)) {
       await C.ChallengePanel.close();
     }
     const done = await C.ChallengePanel.open(challenge);

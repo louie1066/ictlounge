@@ -1,5 +1,5 @@
 // js/ui/asset-picker.js
-// Owner: task 5. C.AssetPicker: choose a sprite, costume or backdrop from the built-in library.
+// C.AssetPicker: choose a sprite, costume or backdrop from the built-in library.
 (function (C) {
   'use strict';
 

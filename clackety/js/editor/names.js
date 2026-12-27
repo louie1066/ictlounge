@@ -1,5 +1,5 @@
 // js/editor/names.js
-// Owner: task 9. C.Names: the dialogs that make, rename and delete variables, lists and messages.
+// C.Names: the dialogs that make, rename and delete variables, lists and messages.
 // Changes are made in the workspace, so that undo knows them; C.Editor.save() copies them to the Store.
 (function (C) {
   'use strict';

@@ -1,5 +1,5 @@
 // js/blocks/registry.js
-// Owner: task 4. C.Blocks: the block definitions (BLOCKS.md), the categories, the value lists for pick
+// C.Blocks: the block definitions (BLOCKS.md), the categories, the value lists for pick
 // fields, the palette state, and installAll(Blockly). Headless: no DOM and no Blockly at load time.
 (function (C) {
   'use strict';

@@ -1,5 +1,5 @@
 // js/core/namespace.js
-// Owner: task 2. Creates the global Clackety object: version, stage size, ready flag and C.util helpers.
+// Creates the global Clackety object: version, stage size, ready flag and C.util helpers.
 (function (C) {
   'use strict';
 
@@ -24,9 +24,66 @@
     },
 
     // Deep copy of plain data (objects, arrays, strings, numbers, booleans, null).
+    // A loop, not recursion and not structuredClone: a long script is saved as blocks inside blocks, and
+    // Chrome's structuredClone gives back null, with no error, for data nested about 1,000 blocks deep.
     clone: function (obj) {
-      if (typeof structuredClone === 'function') return structuredClone(obj);
-      return JSON.parse(JSON.stringify(obj));
+      const copies = new Map();
+      const todo = [];
+      const copy = function (value) {
+        if (value === null || typeof value !== 'object') return value;
+        if (!copies.has(value)) {
+          copies.set(value, Array.isArray(value) ? [] : {});
+          todo.push(value);
+        }
+        return copies.get(value);
+      };
+      const out = copy(obj);
+      while (todo.length) {
+        const from = todo.pop();
+        const to = copies.get(from);
+        if (Array.isArray(from)) {
+          for (let i = 0; i < from.length; i++) to.push(copy(from[i]));
+        } else {
+          Object.keys(from).forEach(function (key) {
+            if (key !== '__proto__') to[key] = copy(from[key]);
+          });
+        }
+      }
+      return out;
+    },
+
+    // JSON.stringify for plain data, however deep it is.
+    toJson: function (obj) {
+      try {
+        return JSON.stringify(obj);
+      } catch (err) {
+        if (!(err instanceof RangeError)) throw err;
+      }
+      // Too deep for the browser: the same text, made with a loop. A string on the list is text to write.
+      const out = [];
+      const todo = [{ value: obj }];
+      while (todo.length) {
+        const item = todo.pop();
+        if (typeof item === 'string') { out.push(item); continue; }
+        const value = item.value;
+        if (value === null || typeof value !== 'object') {
+          const text = JSON.stringify(value);
+          out.push(text === undefined ? 'null' : text);
+          continue;
+        }
+        const list = Array.isArray(value);
+        const parts = [];
+        (list ? value : Object.keys(value)).forEach(function (entry) {
+          if (!list && value[entry] === undefined) return;
+          if (parts.length) parts.push(',');
+          if (!list) parts.push(JSON.stringify(entry) + ':');
+          parts.push({ value: list ? entry : value[entry] });
+        });
+        parts.push(list ? ']' : '}');
+        out.push(list ? '[' : '{');
+        while (parts.length) todo.push(parts.pop());
+      }
+      return out.join('');
     },
 
     // Returns a function that waits `ms` after the last call, then runs fn with the last arguments.

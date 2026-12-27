@@ -1,5 +1,5 @@
 // js/editor/editor.js
-// Owner: task 9. C.Editor: the Blockly workspace. The Store is the truth; the workspace holds one sprite
+// C.Editor: the Blockly workspace. The Store is the truth; the workspace holds one sprite
 // at a time. Blockly sends its events a frame late, so nothing here applies an event to the Store: events
 // only say "look again", and save() reads the whole workspace as it is now.
 (function (C) {
@@ -134,7 +134,7 @@
     if (C.MyBlocks && C.MyBlocks.fix) C.MyBlocks.fix();
     syncNames();
     const data = serialise();
-    const text = JSON.stringify(data);
+    const text = C.util.toJson(data);
     if (text === baseline) return;
     baseline = text;
     C.Store.setBlocks(loadedId, data, { source: 'editor' });
@@ -194,7 +194,7 @@
     loadedId = id;
     ws.clearUndo();
     known = snapshot();
-    baseline = JSON.stringify(serialise());
+    baseline = C.util.toJson(serialise());
     if (C.MyBlocks && C.MyBlocks.reset) C.MyBlocks.reset();
     if (C.Palette && C.Palette.refresh) C.Palette.refresh(true);
     place();
@@ -379,11 +379,13 @@
     if (!window.Blockly || ws) return;
     C.Blocks.installAll(Blockly);
     Blockly.ContextMenuItems.registerCommentOptions();
+    C.BlockMenu.install(Blockly);
     // Flyout buttons tall enough for a finger.
     Blockly.FlyoutButton.TEXT_MARGIN_X = 14;
-    Blockly.FlyoutButton.TEXT_MARGIN_Y = 15;
+    Blockly.FlyoutButton.TEXT_MARGIN_Y = 20;
     ws = Blockly.inject($('workspace'), {
       renderer: 'clackety',
+      plugins: { connectionChecker: C.BlockLimits.makeChecker(Blockly) },
       theme: theme(),
       toolbox: { kind: 'flyoutToolbox', contents: [] },
       media: 'vendor/blockly/media/',
@@ -392,6 +394,14 @@
       move: { scrollbars: true, drag: true, wheel: true }
     });
     ws.addChangeListener(onEvent);
+    // A block dragged out of the palette is made at 0, 0 and then put under the pointer. Blockly measures the
+    // workspace in between, which made every other block jump up to 36 pixels as the drag began, so the
+    // block missed the one it was aimed at. No measuring until the drag ends: Blockly turns it on again then.
+    const newBlock = ws.newBlock;
+    ws.newBlock = function () {
+      if (Blockly.Gesture.inProgress()) ws.setResizesEnabled(false);
+      return newBlock.apply(ws, arguments);
+    };
 
     const tools = {
       'btn-undo': function () { undo(false); },

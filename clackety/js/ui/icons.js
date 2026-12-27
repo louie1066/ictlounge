@@ -1,5 +1,5 @@
 // js/ui/icons.js
-// Owner: task 5. C.Icons: every icon, drawn here as 24×24 line art (2px strokes, round ends, currentColor).
+// C.Icons: every icon, drawn here as 24×24 line art (2px strokes, round ends, currentColor).
 (function (C) {
   'use strict';
 
