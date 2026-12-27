@@ -24,7 +24,7 @@ def swipe():
     save("swiping-a-card", 800, 600, b + tag(600, 50, 330, ["*Magnetic stripe*"], 36) + lead(520, 76, 470, 144) + name(400, 564, "Magnetic stripe reader", size=44))
 def rejected():
     s = B(140, 60, 520, 300, "#ffffff") + G(260, 210, 1.4, stop()) + name(500, 190, "Card not", "accepted", size=54, col="#b91c1c")
-    save("card-not-accepted", 800, 600, big_screen(140, 60, 520, 300, s) + R(40, 480, 250, 90, "#374151", 8, INK, 4) + C(262, 525, 11, BAD, INK, 2) + turn(-10, R(80, 430, 150, 80, "#ffffff", 8, INK, 4) + B(82, 442, 146, 18, "#111827"), 155, 470), "#fecaca")
+    save("card-not-accepted-2", 800, 600, big_screen(140, 60, 520, 300, s) + R(40, 480, 250, 90, "#374151", 8, INK, 4) + C(262, 525, 11, BAD, INK, 2) + turn(-10, R(80, 430, 150, 80, "#ffffff", 8, INK, 4) + B(82, 442, 146, 18, "#111827"), 155, 470), "#fecaca")
 def copier():
     b = B(0, 0, 800, 600, "#e0f2fe") + B(0, 540, 800, 60, "#cbd5e1") + R(60, 200, 420, 350, "#e5e7eb", 10, INK, 6) + P("M40 200 L70 110 H470 L500 200 Z", "#94a3b8", INK, 6) + "".join(R(90, 320 + i*76, 360, 62, "#cbd5e1", 4, INK, 4) + R(230, 340 + i*76, 80, 14, "#475569", 5) for i in range(3)) + P("M480 210 H740 L720 300 H480 Z", "#1f2937", INK, 6) + P("M500 222 H620 L612 288 H500 Z", "#38bdf8", INK, 3) + R(636, 226, 80, 56, "#374151", 5, "#94a3b8", 3) + waves(676, 232, -90, 3, 1)
     b += turn(-14, R(560, 66, 210, 130, "#ffffff", 12, INK, 5) + R(580, 100, 44, 36, "#fbbf24", 5, INK, 3) + G(706, 118, .62, people("#1d4ed8")) + P("M580 164 H670 M580 180 H640", s="#94a3b8", sw=7), 665, 130)

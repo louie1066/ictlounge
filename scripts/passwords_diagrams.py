@@ -2,9 +2,9 @@
 Uses the shared drawings in unit_4_drawings.py. Run: python3 scripts/passwords_diagrams.py"""
 from unit_4_drawings import *
 save = saver("passwords")
-stop = lambda: C(0, 0, 62, "#ffffff", BAD, 13) + G(0, 6, .62, person("#475569")) + P("M-44 -44 L44 44", s=BAD, sw=13)
+stop = lambda: C(0, 0, 62, "#ffffff", BAD, 13) + '<clipPath id="stop"><circle r="58"/></clipPath><g clip-path="url(#stop)">' + G(0, -4, .66, person("#475569")) + "</g>" + P("M-44 -44 L44 44", s=BAD, sw=13)
 
-def denied(): save("access-denied", 800, 600, big_laptop(140, 80, 520, 320, B(140, 80, 520, 320, "#ffffff") + G(260, 240, 1.45, stop()) + name(500, 226, "Access", "denied", size=64, col="#b91c1c")), "#fecaca")
+def denied(): save("access-denied-2", 800, 600, big_laptop(140, 80, 520, 320, B(140, 80, 520, 320, "#ffffff") + G(260, 240, 1.45, stop()) + name(500, 226, "Access", "denied", size=64, col="#b91c1c")), "#fecaca")
 def log_on():
     b = B(0, 0, 800, 600, "#155e75") + C(400, 150, 98, "#e0f2fe", INK, 6) + '<clipPath id="c"><circle cx="400" cy="150" r="95"/></clipPath><g clip-path="url(#c)">' + G(400, 150, 1, person()) + "</g>"
     save("log-on-screen", 800, 600, b + T(190, 304, "Username", 36, "#ffffff", True) + field(190, 318, 420, 62, "sam.lee", 38) + T(190, 424, "Password", 36, "#ffffff", True) + field(190, 438, 420, 62, 9, dots=True) + button(300, 522, 200, 60, "Log on", OK, 36))
