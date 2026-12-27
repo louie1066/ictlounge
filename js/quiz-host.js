@@ -99,7 +99,7 @@
   function reveal(m) {
     last = m; BQ.sound.music(null); BQ.sound.play("reveal");
     const most = Math.max(1, ...m.counts), none = m.players - m.counts.reduce((a, b) => a + b, 0);
-    show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q bq-q--small">' + esc(m.q) + "</h2>" + answers(m.options, (i) => ({ cls: i === m.correct ? "is-right" : "is-wrong", html: '<em><i style="width:' + Math.round(m.counts[i] / most * 100) + '%"></i><strong>' + m.counts[i] + "</strong></em>" })) +
+    show('<p class="bq-n">Question ' + (m.n + 1) + " of " + m.total + '</p><h2 class="bq-q bq-q--small">' + esc(m.q) + "</h2>" + answers(m.options, (i) => ({ cls: i === m.correct ? "is-right" : "is-wrong" + (m.counts[i] ? " is-bad-pick" : ""), html: '<em><i style="width:' + Math.round(m.counts[i] / most * 100) + '%"></i><strong>' + m.counts[i] + "</strong></em>" })) +
       (m.explain ? '<p class="bq-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bq-facts">' + m.counts[m.correct] + " of " + m.players + " right" + (none ? ", " + none + " did not answer" : "") + (m.boosted ? ", " + BQ.plural(m.boosted, "booster") + " used" : "") + "</p>", "reveal",
       '<button type="button" class="bq-btn bq-btn--go" data-main>' + "Flight map</button>");
     press("[data-main]", () => map(m));

@@ -185,6 +185,7 @@ html.bq-open { overflow: hidden; }
 .bq-answers .bq-answer:nth-child(2) { animation-delay: 0.08s; } .bq-answers .bq-answer:nth-child(3) { animation-delay: 0.16s; } .bq-answers .bq-answer:nth-child(4) { animation-delay: 0.24s; }
 .bq-answer.is-right { outline: 5px solid var(--mint); outline-offset: 3px; } .bq-answer.is-right > b { background: var(--mint); }
 .bq-answer.is-wrong { filter: saturate(0.45) brightness(0.72); }
+.bq-answer.is-bad-pick { filter: none; outline: 5px solid #ff3b30; outline-offset: 3px; }   /* a wrong answer that someone chose */
 .bq-answer em { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 6em; font-style: normal; }
 .bq-answer em i { display: block; height: 0.8em; border-radius: 99px; background: #fff; }
 .bq-game .bq-explain { max-width: 48em; padding: 12px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.15); }
