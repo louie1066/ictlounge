@@ -19,8 +19,8 @@ PICTURES = {
 # Real photos: file name in images/computer-course/ -> file in content/image-library (scaled to 640 wide). Credits are in library.json.
 PHOTOS = {
     "computer-part-motherboard.jpg": "motherboard-1.jpg",
-    "computer-part-processor.jpg": "cpu-3.jpg",
-    "computer-part-memory.jpg": "ram-1.jpg",
+    "computer-part-processor.jpg": "cpu-1.jpg",
+    "computer-part-memory.jpg": ("ram-3.jpg", (.06, .03, .22, .97), 90),   # one module, cut out and turned flat
     "computer-part-storage-drives.jpg": "ssd-and-hard-disk-1.jpg",
 }
 
@@ -202,13 +202,13 @@ L = [
               "<!--term--><p>The processor is also called the CPU, short for central processing unit.</p>"
               "<p>It is a small flat chip. A <strong>chip</strong> is a tiny set of electronic circuits.</p>"
               "<p>When Tess adds up the plant sale money, the processor does the sum. It sits on the motherboard, usually under something that carries its heat away.</p>",
-              image=pic("computer-part-processor.jpg", "A hand holding a small square computer processor in a plastic holder.", 640, 427),
+              image=pic("computer-part-processor.jpg", "The front and back of a computer processor: a flat square chip with a metal top and many small contacts underneath.", 640, 540),
               terms=[term("Processor", "The part that follows the instructions in your programs and does the working out.")]),
         learn("Memory",
               "<!--term-->"
               "<p>It is very fast, but it is emptied when the power goes off. That is why you <strong>save</strong> your work, which means keeping a copy that stays.</p>"
               "<p>Size is measured in <strong>gigabytes (GB)</strong>. Many PCs sold today have about 8 to 32 GB of memory. More room lets you have more things open comfortably.</p>",
-              image=pic("computer-part-memory.jpg", "The front and back of a long green memory module (RAM) with black chips and gold contacts.", 640, 398),
+              image=pic("computer-part-memory.jpg", "A long blue memory module (RAM) with a row of black chips and gold contacts along the bottom edge.", 640, 166),
               terms=[term("Memory (RAM)", "Holds what the computer is using right now.", "Your open programs and the work on the screen")]),
         learn("Storage",
               "<!--term--><p>A <strong>file</strong> is one saved thing, such as a photo or a letter.</p>"
