@@ -1,0 +1,2111 @@
+{
+ "lessons": [
+  {
+   "id": "labels-and-goto",
+   "title": "Jumps and Loops with GOTO",
+   "summary": "Jump to another line, and repeat lines until a count is done.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Signposts in your file",
+     "html": "<p>A batch file runs from top to bottom. You can change that. A line that starts with <code>:</code> is a <strong>label</strong>, a signpost. <code>goto</code> jumps to it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Label",
+       "say": "A name on its own line, starting with a colon. You can jump to it.",
+       "eg": ":end"
+      }
+     ],
+     "code": [
+      "@echo off",
+      "goto end",
+      "echo You never see this",
+      ":end",
+      "echo The end"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "jump.bat",
+      "run": [
+       "jump.bat"
+      ]
+     },
+     "after": "<ul><li><code>goto end</code> jumps to the label <code>:end</code>.</li><li><code>echo You never see this</code> is jumped over.</li><li><code>:end</code> is only the signpost. It shows nothing.</li><li><code>echo The end</code> runs.</li></ul>",
+     "cheat": [
+      {
+       "code": ":name",
+       "say": "A label, a place to jump to"
+      },
+      {
+       "code": "goto name",
+       "say": "Jumps to the label"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Jump back: a loop",
+     "html": "<p>Jump <strong>back</strong> to a label and lines run again. This is a <strong>loop</strong>. A counter and an <code>if</code> decide when to stop.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Loop",
+       "say": "Lines that run again and again."
+      }
+     ],
+     "image": {
+      "src": "cmd-course/goto-loop.svg",
+      "alt": "A loop. Set count to 1, show the round, add 1, ask if count is 3 or less. Yes goes back up, no goes to Done.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "@echo off",
+      "set count=1",
+      ":top",
+      "echo Round %count%",
+      "set /a count=count+1",
+      "if %count% leq 3 goto top",
+      "echo Done"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "rounds.bat",
+      "run": [
+       "rounds.bat"
+      ]
+     },
+     "after": "<ul><li><code>set count=1</code> starts the counter at 1.</li><li><code>:top</code> marks the start of the loop.</li><li><code>echo Round %count%</code> shows the round number.</li><li><code>set /a count=count+1</code> adds 1.</li><li><code>if %count% leq 3 goto top</code> jumps back while the count is 3 or less.</li><li><code>echo Done</code> runs when the loop ends.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "5, then 4, then 3",
+      "5, then 4, then 3, then 2",
+      "5 only",
+      "5 for ever"
+     ],
+     "answer": 0,
+     "explain": "After showing 3, the count becomes 2. 2 geq 3 is not true, so the loop ends.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "set n=5",
+      ":top",
+      "echo %n%",
+      "set /a n=n-1",
+      "if %n% geq 3 goto top"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "down.bat",
+      "run": [
+       "down.bat"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A loop that never ends",
+     "html": "<p>If nothing stops the loop, it runs for ever. Two lines are enough:</p><pre><code>:again\ngoto again</code></pre><p>On a real PC, press <strong>Ctrl + C</strong>. It asks <em>Terminate batch job (Y/N)?</em> Type <code>Y</code> and press Enter. The practice PC stops an endless loop for you.</p><p><strong>Before you run a loop,</strong> check that something changes and that the <code>if</code> can become false.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + C",
+       "say": "Stops a loop on a real PC"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Leaving early: exit /b",
+     "html": "<p><code>exit /b</code> ends the batch file at once. <code>goto :eof</code> does the same. <code>eof</code> means <em>end of file</em>, and you do not write this label yourself.</p>",
+     "code": [
+      "@echo off",
+      "echo Start",
+      "exit /b",
+      "echo Never shown"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "early.bat",
+      "run": [
+       "early.bat"
+      ]
+     },
+     "after": "<ul><li><code>echo Start</code> runs.</li><li><code>exit /b</code> ends the file here.</li><li><code>echo Never shown</code> is never reached.</li></ul><p>Do not leave out <code>/b</code>. Plain <code>exit</code> closes the whole window.</p>",
+     "cheat": [
+      {
+       "code": "exit /b",
+       "say": "Ends the batch file"
+      },
+      {
+       "code": "goto :eof",
+       "say": "Jumps to the end of the file"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the loop that counts to 3.",
+     "code": [
+      "@echo off",
+      "set n=1",
+      "[[:top]]",
+      "echo %n%",
+      "set /a n=n+1",
+      "if %n% [[leq]] 3 [[goto]] top"
+     ],
+     "extra": [
+      "top:",
+      "gtr",
+      "call"
+     ],
+     "explain": "The label starts with a colon. leq means less than or equal."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: countdown to air",
+     "html": "<p>Write <code>count.bat</code> with a <code>goto</code> loop. It shows <strong>3</strong>, <strong>2</strong>, <strong>1</strong> and then <strong>On air</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "count.bat",
+      "file": [],
+      "run": [
+       "count.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Jumps back with goto",
+       "fail": "Use a label and goto to make the loop.",
+       "pattern": "goto\\s+:?(?!eof)\\w"
+      },
+      {
+       "type": "code_has",
+       "label": "Counts down with set /a",
+       "fail": "Take 1 away with set /a.",
+       "pattern": "set\\s+/a\\s"
+      },
+      {
+       "type": "runs",
+       "label": "Shows 3, 2, 1, On air",
+       "fail": "Each number on its own line, then On air after the loop.",
+       "command": "count.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "3\n2\n1\nOn air"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set n=3",
+      ":top",
+      "echo %n%",
+      "set /a n=n-1",
+      "if %n% geq 1 goto top",
+      "echo On air"
+     ],
+     "hint": "Start at 3, take 1 away, and go back while the number is 1 or more."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the loop that does not stop",
+     "html": "<p><code>stuck.bat</code> should show <strong>Check 1</strong>, <strong>Check 2</strong>, <strong>Check 3</strong>. It never stops. Add the missing line.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "stuck.bat",
+      "file": [
+       "@echo off",
+       "set n=1",
+       ":top",
+       "echo Check %n%",
+       "if %n% leq 3 goto top"
+      ],
+      "run": [
+       "stuck.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Shows three checks and stops",
+       "fail": "The counter must grow inside the loop. Add set /a n=n+1",
+       "command": "stuck.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Check 1\nCheck 2\nCheck 3\n"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Check 4"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set n=1",
+      ":top",
+      "echo Check %n%",
+      "set /a n=n+1",
+      "if %n% leq 3 goto top"
+     ],
+     "hint": "Ask yourself: does n ever change?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your files can now repeat work.</p>",
+     "remember": [
+      "<code>goto</code> jumps to a <code>:label</code>.",
+      "A loop needs a way to stop. Ctrl + C stops one that does not.",
+      "<code>exit /b</code> ends the batch file."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice-and-menus",
+   "title": "Menus with CHOICE",
+   "summary": "Let the person press one key to choose what happens.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One key: choice",
+     "html": "<p><code>set /p</code> needs Enter and accepts any words. <code>choice</code> waits for <strong>one</strong> key from your list.</p>",
+     "code": [
+      "@echo off",
+      "choice /c YN /m \"Start the show\"",
+      "echo Number: %errorlevel%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "yesno.bat",
+      "run": [
+       "yesno.bat"
+      ],
+      "inputs": [
+       "y"
+      ]
+     },
+     "after": "<ul><li><code>choice /c YN</code> allows only the keys Y and N.</li><li><code>/m \"Start the show\"</code> is the question. The window adds <em>[Y,N]?</em></li><li><code>%errorlevel%</code> is the <strong>place</strong> of the key in the list: Y is 1, N is 2.</li></ul>",
+     "cheat": [
+      {
+       "code": "choice /c YN /m \"text\"",
+       "say": "Waits for one of the keys"
+      },
+      {
+       "code": "%errorlevel%",
+       "say": "After choice: the place of the key, from 1"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The line is choice /c ABC. You press C. What is %errorlevel%?",
+     "options": [
+      "3",
+      "C",
+      "1",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "The number is the place of the key in the list. A is 1, B is 2 and C is 3.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "A menu",
+     "html": "<p>Show the choices, wait for a key, and jump to the right label. <code>/n</code> hides the list in square brackets.</p>",
+     "image": {
+      "src": "cmd-course/menu-choice.svg",
+      "alt": "A menu with 1 Hello, 2 Bye. Pressing 1 jumps to label hello, pressing 2 jumps to label bye.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "@echo off",
+      "echo 1 Hello",
+      "echo 2 Bye",
+      "choice /c 12 /n /m \"Press 1 or 2: \"",
+      "if %errorlevel% equ 1 goto hello",
+      "if %errorlevel% equ 2 goto bye",
+      "",
+      ":hello",
+      "echo Hello!",
+      "exit /b",
+      "",
+      ":bye",
+      "echo Bye!"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "menu.bat",
+      "run": [
+       "menu.bat"
+      ],
+      "inputs": [
+       "2"
+      ]
+     },
+     "after": "<ul><li>The two <code>echo</code> lines show the menu.</li><li><code>choice /c 12 /n /m</code> waits for 1 or 2.</li><li>The two <code>if</code> lines jump to <code>:hello</code> or <code>:bye</code>.</li><li><code>exit /b</code> stops the Hello part. Without it, the file would run on into <code>:bye</code>.</li><li>Empty lines only make the file easier to read.</li></ul>",
+     "cheat": [
+      {
+       "code": "choice /n",
+       "say": "Hides the list of keys"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "An older way: if errorlevel",
+     "html": "<p>You will also see <code>if errorlevel 2</code> in other people's files. Take care: it means <strong>2 or higher</strong>. So <code>if errorlevel 1</code> is true for 1, 2 and 3.</p><p>That is why such lines test the highest number first:</p><pre><code>if errorlevel 2 goto bye\nif errorlevel 1 goto hello</code></pre><p>Writing <code>%errorlevel% equ 2</code> means exactly 2, so the order does not matter. Use that in this course.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "After choice, you pressed the third key in the list. Is if errorlevel 1 true?",
+     "options": [
+      "Yes, because 3 is 1 or higher",
+      "No, because 3 is not 1",
+      "No, because choice does not set it",
+      "Yes, but only with /n"
+     ],
+     "answer": 0,
+     "explain": "if errorlevel N is true when the number is N or higher.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the menu.",
+     "code": [
+      "choice /c [[12]] /n /m \"Press 1 or 2: \"",
+      "if [[%errorlevel%]] equ 1 goto first",
+      "if %errorlevel% equ 2 [[goto]] second"
+     ],
+     "extra": [
+      "YN",
+      "%choice%",
+      "call"
+     ],
+     "explain": "/c lists the keys. %errorlevel% holds the place of the key."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pick a jingle",
+     "html": "<p>Write <code>pick.bat</code>. It shows <strong>1 News</strong> and <strong>2 Weather</strong>, waits with <code>choice</code>, and then shows <strong>Playing news</strong> or <strong>Playing weather</strong>. Show only one.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "pick.bat",
+      "file": [],
+      "run": [
+       "pick.bat"
+      ],
+      "inputs": [
+       "1"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses choice with keys 1 and 2",
+       "fail": "Use choice /c 12",
+       "pattern": "^\\s*choice\\b.*/c(\\s+|:)\\\"?12\\\"?"
+      },
+      {
+       "type": "code_has",
+       "label": "Hides the commands",
+       "fail": "Start with @echo off.",
+       "pattern": "^\\s*@echo off\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "Key 1 plays the news",
+       "fail": "For key 1, show only Playing news. Do not let the file run on into the other part.",
+       "command": "pick.bat",
+       "inputs": [
+        "1"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Playing news"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Playing weather"
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Key 2 plays the weather",
+       "fail": "For key 2, show only Playing weather.",
+       "command": "pick.bat",
+       "inputs": [
+        "2"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Playing weather"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Playing news"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "echo 1 News",
+      "echo 2 Weather",
+      "choice /c 12 /n /m \"Your choice: \"",
+      "if %errorlevel% equ 1 echo Playing news",
+      "if %errorlevel% equ 2 echo Playing weather"
+     ],
+     "hint": "For a short job, you can put echo straight after the if."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can build a menu that needs only one key.</p>",
+     "remember": [
+      "<code>choice /c</code> waits for one key from your list.",
+      "<code>%errorlevel%</code> is the place of that key: 1, 2, 3.",
+      "<code>if errorlevel 2</code> means 2 or higher."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "for-each-file",
+   "title": "For Each File",
+   "summary": "Do the same job for every file that matches a pattern.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One command, many files",
+     "html": "<p>A <strong>for</strong> loop takes a list and does a command once for each item. Type this in the window:</p>",
+     "image": {
+      "src": "cmd-course/for-loop.svg",
+      "alt": "A list of three mp3 files. A loop takes one at a time into a letter box f and runs echo on it.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "for %f in (Music\\*.mp3) do echo %f"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<ul><li><code>for %f</code> makes a box named <code>f</code> for one item.</li><li><code>in (Music\\*.mp3)</code> is the list: every mp3 in Music.</li><li><code>do echo %f</code> runs once for each file.</li></ul><p>A real PC also shows each command that it builds. The practice PC shows only the results.</p>",
+     "cheat": [
+      {
+       "code": "for %f in (list) do command",
+       "say": "Does the command for each item"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Inside a file: two % signs",
+     "html": "<p>In a batch file, write <code>%%f</code> with two signs. In the window, write <code>%f</code> with one.</p>",
+     "code": [
+      "@echo off",
+      "for %%f in (Jingles\\*.wav) do echo %%f"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "list.bat",
+      "run": [
+       "list.bat"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>for %%f in (Jingles\\*.wav) do echo %%f</code> shows every jingle, one line each.</li></ul>",
+     "cheat": [
+      {
+       "code": "%%f",
+       "say": "The loop letter inside a batch file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In a batch file, which line shows every log file name?",
+     "options": [
+      "for %%f in (*.log) do echo %%f",
+      "for %f in (*.log) do echo %f",
+      "for %%f in (*.log) echo %%f",
+      "for f in (*.log) do echo f"
+     ],
+     "answer": 0,
+     "explain": "A batch file needs two % signs, and the word do comes before the command.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Only the name: %%~nf",
+     "html": "<p>The list gives <code>Jingles\\news.wav</code>. Often you want only <code>news</code>. Add <code>~n</code>.</p>",
+     "code": [
+      "@echo off",
+      "for %%f in (Jingles\\*.wav) do echo %%~nf"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "names.bat",
+      "run": [
+       "names.bat"
+      ]
+     },
+     "after": "<ul><li><code>%%~nf</code> means the <strong>name</strong> part of <code>%%f</code>, without the folder and without <code>.wav</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "%%~nf",
+       "say": "The file name without folder or ending"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look before you change",
+     "html": "<p>A <code>for</code> loop can move or delete many files at once. A mistake happens many times too.</p><p><strong>Safe habit:</strong> first run the loop with <code>echo</code> in front of the command. Read the list. Then take the <code>echo</code> away.</p>",
+     "code": [
+      "for %f in (Jingles\\*.wav) do echo del \"%f\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<ul><li>This shows the <code>del</code> commands. It deletes nothing.</li><li>The quote marks round <code>%f</code> keep names with spaces together.</li></ul>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the line in a batch file.",
+     "code": [
+      "for [[%%f]] in (*.txt) [[do]] echo [[%%~nf]]"
+     ],
+     "extra": [
+      "%f",
+      "then",
+      "%%~f"
+     ],
+     "explain": "%%f is the loop letter and %%~nf is only the name."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the show list",
+     "html": "<p>Write <code>shows.bat</code> in the Comet folder. It uses a <code>for</code> loop on <code>Logs\\*.log</code> and shows only the name of each file, such as <strong>monday</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "shows.bat",
+      "file": [],
+      "run": [
+       "shows.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses a for loop with two % signs",
+       "fail": "In a file, write for %%f in (...) do ...",
+       "pattern": "^\\s*for\\s+%%\\w\\s+in\\s*\\("
+      },
+      {
+       "type": "runs",
+       "label": "Shows monday, tuesday and wednesday",
+       "fail": "Use %%~nf so that the folder and .log are left out.",
+       "command": "shows.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "monday\ntuesday\nwednesday"
+        },
+        {
+         "type": "output_lacks",
+         "text": ".log"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "for %%f in (Logs\\*.log) do echo %%~nf"
+     ],
+     "hint": "Copy names.bat and change the pattern."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one % too few",
+     "html": "<p><code>songs.bat</code> should list the songs in Music. It gives an error. Fix it.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "songs.bat",
+      "file": [
+       "@echo off",
+       "for %f in (Music\\*.mp3) do echo %f"
+      ],
+      "run": [
+       "songs.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Lists the songs",
+       "fail": "Inside a batch file, the loop letter needs two % signs, in both places.",
+       "command": "songs.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "neon-rain.mp3",
+          "slow-tide.mp3"
+         ]
+        },
+        {
+         "type": "output_lacks",
+         "text": "unexpected"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "for %%f in (Music\\*.mp3) do echo %%f"
+     ],
+     "hint": "Count the % signs."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>One line can now handle a whole folder.</p>",
+     "remember": [
+      "<code>for %f</code> in the window, <code>for %%f</code> in a file.",
+      "<code>%%~nf</code> gives only the name.",
+      "Test with <code>echo</code> before you move or delete."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "counting-loops-and-blocks",
+   "title": "Counting Loops and Blocks",
+   "summary": "Count with for /l, and learn a trap that catches many people.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Counting: for /l",
+     "html": "<p><code>for /l</code> counts for you. The three numbers are: start, step and end.</p>",
+     "code": [
+      "@echo off",
+      "for /l %%n in (1,1,3) do echo Take %%n"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "three.bat",
+      "run": [
+       "three.bat"
+      ]
+     },
+     "after": "<ul><li><code>/l</code> means: count.</li><li><code>(1,1,3)</code> starts at 1, adds 1 each time, and stops at 3.</li><li><code>echo Take %%n</code> runs for each number.</li></ul>",
+     "cheat": [
+      {
+       "code": "for /l %%n in (1,1,5) do",
+       "say": "Counts from 1 to 5"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Several commands: a block",
+     "html": "<p>Brackets put several commands in one <strong>block</strong>. The loop runs all of them each time.</p>",
+     "code": [
+      "@echo off",
+      "for /l %%n in (3,-1,1) do (",
+      "    echo %%n",
+      "    echo tick",
+      ")"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "block.bat",
+      "run": [
+       "block.bat"
+      ]
+     },
+     "after": "<ul><li><code>(3,-1,1)</code> counts down: 3, 2, 1. The step is <code>-1</code>.</li><li><code>do (</code> opens the block.</li><li>The two <code>echo</code> lines run in every round.</li><li><code>)</code> closes the block.</li></ul>",
+     "cheat": [
+      {
+       "code": "do ( ... )",
+       "say": "Runs several commands in each round"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "0 three times",
+      "1, then 2, then 3",
+      "3 three times",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "The PC fills in %total% once, when it reads the whole block. At that moment total is 0.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "set total=0",
+      "for /l %%n in (1,1,3) do (",
+      "    set /a total=total+1",
+      "    echo %total%",
+      ")"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "trap.bat",
+      "run": [
+       "trap.bat"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The trap, explained",
+     "html": "<p>The PC reads a whole block <strong>before</strong> it runs it. While it reads, it swaps every <code>%total%</code> for the value at that moment. The adding does happen, but the <code>echo</code> line was already filled in.</p>",
+     "code": [
+      "@echo off",
+      "set total=0",
+      "for /l %%n in (1,1,3) do (",
+      "    set /a total=total+1",
+      ")",
+      "echo %total%"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "trap2.bat",
+      "run": [
+       "trap2.bat"
+      ]
+     },
+     "after": "<ul><li>The block only adds. It runs three times.</li><li><code>echo %total%</code> is <strong>after</strong> the block, so it is read later. It shows 3.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "The fix: call a label",
+     "html": "<p>Another way is to move the work to a label and use <code>call</code>. Lines there are read one at a time, so <code>%total%</code> is fresh. (Some people use a setting called <em>delayed expansion</em> instead. We do not need it.)</p>",
+     "code": [
+      "@echo off",
+      "set total=0",
+      "for /l %%n in (1,1,3) do call :add",
+      "goto :eof",
+      "",
+      ":add",
+      "set /a total=total+1",
+      "echo %total%",
+      "goto :eof"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "fix.bat",
+      "run": [
+       "fix.bat"
+      ]
+     },
+     "after": "<ul><li><code>call :add</code> runs the lines at <code>:add</code>, then comes back to the loop.</li><li><code>goto :eof</code> in the middle stops the main part before it runs into <code>:add</code>.</li><li><code>set /a</code> adds 1, and <code>echo %total%</code> shows the new number.</li><li>The last <code>goto :eof</code> goes back to the loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "call :name",
+       "say": "Runs the lines at a label, then comes back"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the loop that shows 1 to 5.",
+     "code": [
+      "for [[/l]] %%n in (1,[[1]],5) do echo [[%%n]]"
+     ],
+     "extra": [
+      "/r",
+      "0",
+      "%n%"
+     ],
+     "explain": "/l counts. The middle number is the step."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: five microphone tests",
+     "html": "<p>Write <code>mics.bat</code>. Use <code>for /l</code> to show <strong>Mic test 1</strong> up to <strong>Mic test 5</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "mics.bat",
+      "file": [],
+      "run": [
+       "mics.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses for /l",
+       "fail": "Use for /l %%n in (start,step,end) do ...",
+       "pattern": "^\\s*for\\s+/l\\s"
+      },
+      {
+       "type": "runs",
+       "label": "Shows Mic test 1 to 5",
+       "fail": "Count from 1 to 5 and show Mic test and the number.",
+       "command": "mics.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Mic test 1\nMic test 2\nMic test 3\nMic test 4\nMic test 5"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Mic test 6"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "for /l %%n in (1,1,5) do echo Mic test %%n"
+     ],
+     "hint": "The numbers in the brackets are 1,1,5."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the count stays 0",
+     "html": "<p><code>songs.bat</code> counts the songs. It should show <strong>Songs: 4</strong>, but it shows 0. Move the last <code>echo</code> so that it runs after the loop.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "songs.bat",
+      "file": [
+       "@echo off",
+       "set total=0",
+       "for %%f in (Music\\*.mp3) do (",
+       "    set /a total=total+1",
+       "    echo Songs: %total%",
+       ")"
+      ],
+      "run": [
+       "songs.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Shows Songs: 4 once",
+       "fail": "Put the echo line under the closing bracket.",
+       "command": "songs.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Songs: 4"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Songs: 0"
+        }
+       ]
+      },
+      {
+       "type": "code_has",
+       "label": "Still counts in a for loop",
+       "fail": "Keep the for loop with set /a.",
+       "pattern": "set\\s+/a\\s",
+       "given": true
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "set total=0",
+      "for %%f in (Music\\*.mp3) do (",
+      "    set /a total=total+1",
+      ")",
+      "echo Songs: %total%"
+     ],
+     "hint": "The closing bracket ends the block."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can count, and you know the block trap.</p>",
+     "remember": [
+      "<code>for /l</code> uses start, step and end.",
+      "<code>%name%</code> inside a block is filled in before the block runs.",
+      "Show the result after the block, or use <code>call :label</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "small-jobs-and-call",
+   "title": "Small Jobs with CALL",
+   "summary": "Split a big job into small parts, and use one file from another.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A file can use a file",
+     "html": "<p><code>call</code> runs another batch file and then <strong>comes back</strong>. Here <code>hello.bat</code> already exists.</p>",
+     "code": [
+      "@echo off",
+      "echo Start",
+      "call hello.bat",
+      "echo Back again"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "main.bat",
+      "run": [
+       "main.bat"
+      ],
+      "add": {
+       "C:\\Users\\Sam\\Comet\\hello.bat": "@echo off\necho Hello from hello.bat\n"
+      }
+     },
+     "after": "<ul><li><code>echo Start</code> runs first.</li><li><code>call hello.bat</code> runs the other file.</li><li><code>echo Back again</code> runs after it.</li></ul>",
+     "cheat": [
+      {
+       "code": "call file.bat",
+       "say": "Runs another file, then comes back"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "Start, then Hello from hello.bat",
+      "Start, Hello, then Back again",
+      "Only Start",
+      "Only Back again"
+     ],
+     "answer": 0,
+     "explain": "Without call, the PC goes to hello.bat and never returns.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "@echo off",
+      "echo Start",
+      "hello.bat",
+      "echo Back again"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "main.bat",
+      "run": [
+       "main.bat"
+      ],
+      "add": {
+       "C:\\Users\\Sam\\Comet\\hello.bat": "@echo off\necho Hello from hello.bat\n"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Small jobs inside one file",
+     "html": "<p>You used <code>call :label</code> in a loop. It is also good for any job that you need more than once. Such a job is often called a <strong>subroutine</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Subroutine",
+       "say": "A small named job inside a file that you can call again and again.",
+       "eg": "call :line"
+      }
+     ],
+     "code": [
+      "@echo off",
+      "call :line",
+      "echo COMET FM",
+      "call :line",
+      "exit /b",
+      "",
+      ":line",
+      "echo ----------",
+      "exit /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "sign.bat",
+      "run": [
+       "sign.bat"
+      ]
+     },
+     "after": "<ul><li><code>call :line</code> runs the job at <code>:line</code> and comes back.</li><li><code>echo COMET FM</code> sits between two lines.</li><li><code>exit /b</code> ends the main part.</li><li><code>:line</code> is the job.</li><li>Its own <code>exit /b</code> goes back to the line after the <code>call</code>.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Give the job a word",
+     "html": "<p>Words after the label go into <code>%1</code>, just like words after a file name.</p>",
+     "code": [
+      "@echo off",
+      "call :greet Mia",
+      "call :greet Omar",
+      "exit /b",
+      "",
+      ":greet",
+      "echo Hello, %1",
+      "exit /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "hi.bat",
+      "run": [
+       "hi.bat"
+      ]
+     },
+     "after": "<ul><li><code>call :greet Mia</code> sends the word Mia to <code>:greet</code>.</li><li><code>call :greet Omar</code> does the same job with Omar.</li><li><code>echo Hello, %1</code> uses the word.</li></ul>",
+     "cheat": [
+      {
+       "code": "call :name word",
+       "say": "The job gets the word as %1"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the file.",
+     "code": [
+      "@echo off",
+      "[[call]] :show News",
+      "[[exit /b]]",
+      ":show",
+      "echo Next: [[%1]]",
+      "exit /b"
+     ],
+     "extra": [
+      "goto",
+      "pause",
+      "%0"
+     ],
+     "explain": "call comes back. exit /b ends the main part. %1 is the word that was sent."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: use the bell",
+     "html": "<p>The file <code>bell.bat</code> is ready. It shows <strong>Ding</strong>. Write <code>opening.bat</code> so that it shows <strong>Get ready</strong>, calls <code>bell.bat</code>, then shows <strong>Go</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "opening.bat",
+      "file": [],
+      "run": [
+       "opening.bat"
+      ],
+      "add": {
+       "C:\\Users\\Sam\\Comet\\bell.bat": "@echo off\necho Ding\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses call for bell.bat",
+       "fail": "Run the other file with call bell.bat",
+       "pattern": "^\\s*call\\s+\\\"?(\\.\\\\)?bell(\\.bat)?\\\"?\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "Shows Get ready, Ding, Go",
+       "fail": "Echo Get ready, call bell.bat, then echo Go.",
+       "command": "opening.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "Get ready",
+          "Ding",
+          "Go"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "echo Get ready",
+      "call bell.bat",
+      "echo Go"
+     ],
+     "hint": "Without call, the last line never runs."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a job for two shows",
+     "html": "<p>Write <code>rota.bat</code>. Make a job <code>:show</code> that shows <code>Show: </code> and the word sent to it. Call it with <strong>Breakfast</strong>, then with <strong>Sports</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "rota.bat",
+      "file": [],
+      "run": [
+       "rota.bat"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Calls :show twice",
+       "fail": "Use call :show two times.",
+       "pattern": "^\\s*call\\s+:show\\s",
+       "min": 2
+      },
+      {
+       "type": "code_has",
+       "label": "Has the label :show",
+       "fail": "Add a line :show for the job.",
+       "pattern": "^\\s*:show\\s*$"
+      },
+      {
+       "type": "code_has",
+       "label": "Uses %1 in the job",
+       "fail": "Show the word with %1.",
+       "pattern": "%~?1"
+      },
+      {
+       "type": "runs",
+       "label": "Shows both shows once",
+       "fail": "End the main part with exit /b, so that the job does not run a third time.",
+       "command": "rota.bat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Show: Breakfast\nShow: Sports"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Sports\nShow:"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "@echo off",
+      "call :show Breakfast",
+      "call :show Sports",
+      "exit /b",
+      "",
+      ":show",
+      "echo Show: %1",
+      "exit /b"
+     ],
+     "hint": "Use the shape of hi.bat."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Big jobs are easier in small parts.</p>",
+     "remember": [
+      "<code>call</code> runs a file or a label and comes back.",
+      "End the main part with <code>exit /b</code>, before the jobs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "station-manager-part-1",
+   "title": "Project Part 1: The Station Manager",
+   "summary": "Plan and build a menu that runs the station's daily jobs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>Good programmers plan first. Your file <code>station.bat</code> shows a menu:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">Job</th><th scope=\"col\">Commands</th></tr></thead><tbody><tr><td>1</td><td>Morning check</td><td>date /t, time /t, hostname</td></tr><tr><td>2</td><td>Backup</td><td>robocopy . D:\\Comet-Backup /e</td></tr><tr><td>3</td><td>Count errors in the logs</td><td>find /c \"ERROR\" Logs\\*.log</td></tr><tr><td>Q</td><td>Quit</td><td>goto :eof</td></tr></tbody></table></div><p>Build one part at a time and test each part.</p><p>Run <code>station.bat</code> from the Comet folder, because its paths start there. <code>.</code> means the folder that you are in.</p><p>The backup goes to drive D: of the practice PC. On a real PC, use a drive that you really have, and check the folder name first.</p>",
+     "image": {
+      "src": "cmd-course/station-menu.svg",
+      "alt": "A menu with four keys. Each key leads to its job, and each job except Quit leads back to the menu.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The frame of a menu",
+     "html": "<p>Start small: a menu with only Quit. This runs, so you can build on it.</p>",
+     "code": [
+      "@echo off",
+      ":menu",
+      "echo.",
+      "echo COMET FM STATION MANAGER",
+      "echo Q Quit",
+      "choice /c Q /n /m \"Your choice: \"",
+      "goto :eof"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "station.bat",
+      "run": [
+       "station.bat"
+      ],
+      "inputs": [
+       "q"
+      ]
+     },
+     "after": "<ul><li><code>@echo off</code> hides the commands.</li><li><code>:menu</code> is the place to come back to.</li><li><code>echo.</code> leaves a gap.</li><li>The two <code>echo</code> lines show the title and the choices.</li><li><code>choice /c Q /n /m \"Your choice: \"</code> waits for Q. Small q works too.</li><li><code>goto :eof</code> ends the file.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Build it: key 1, the morning check",
+     "html": "<p>Add key <code>1</code> to the menu. Do it in three places:</p><ol><li>Add <code>echo 1 Morning check</code> above <code>echo Q Quit</code>.</li><li>Change the keys to <code>/c 1Q</code>, and add <code>if %errorlevel% equ 1 goto check</code> under the <code>choice</code> line.</li><li>At the bottom, add the label <code>:check</code>, then <code>date /t</code>, <code>time /t</code>, <code>hostname</code> and <code>goto menu</code>.</li></ol><p>Q must still quit.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "station.bat",
+      "file": [
+       "@echo off",
+       ":menu",
+       "echo.",
+       "echo COMET FM STATION MANAGER",
+       "echo Q Quit",
+       "choice /c Q /n /m \"Your choice: \"",
+       "goto :eof"
+      ],
+      "run": [
+       "station.bat"
+      ],
+      "inputs": [
+       "1",
+       "q"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Choice has keys 1 and Q",
+       "fail": "Change the line to choice /c 1Q ...",
+       "pattern": "^\\s*choice\\b.*/c\\s+1Q\\b"
+      },
+      {
+       "type": "code_has",
+       "label": "Has the label :check",
+       "fail": "Add the line :check",
+       "pattern": "^\\s*:check\\s*$"
+      },
+      {
+       "type": "code_has",
+       "label": "Jumps back to the menu",
+       "fail": "End the job with goto menu",
+       "pattern": "^\\s*goto\\s+:?menu\\s*$"
+      },
+      {
+       "type": "runs",
+       "label": "Key 1 shows the check, then Q quits",
+       "fail": "Key 1 should show the PC name and return to the menu.",
+       "command": "station.bat",
+       "inputs": [
+        "1",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "1 Morning check",
+          "Comet-PC",
+          "1 Morning check"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Q quits without a check",
+       "fail": "With Q, the check must not run. Keep goto :eof above the :check part.",
+       "command": "station.bat",
+       "inputs": [
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Q Quit"
+        },
+        {
+         "type": "output_lacks",
+         "text": "Comet-PC"
+        }
+       ],
+       "given": true
+      }
+     ],
+     "solution": [
+      "@echo off",
+      ":menu",
+      "echo.",
+      "echo COMET FM STATION MANAGER",
+      "echo 1 Morning check",
+      "echo Q Quit",
+      "choice /c 1Q /n /m \"Your choice: \"",
+      "if %errorlevel% equ 1 goto check",
+      "goto :eof",
+      "",
+      ":check",
+      "date /t",
+      "time /t",
+      "hostname",
+      "goto menu"
+     ],
+     "hint": "Copy the shape of menu.bat from the CHOICE lesson."
+    },
+    {
+     "type": "learn",
+     "title": "Add a job in three places",
+     "html": "<p>Every new menu item needs the same three changes:</p><ol><li>A new <code>echo</code> line in the menu.</li><li>A new key in <code>/c</code>, and a new <code>if</code> line.</li><li>A new label with its commands, ending in <code>goto menu</code>.</li></ol><p>Keys count from 1 in the order of the <code>/c</code> list. Put Q last.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Build it: backup and error count",
+     "html": "<p>Add key <code>2</code> (Backup) and key <code>3</code> (Count errors in the logs). Use the commands from the plan. The labels are <code>:backup</code> and <code>:errors</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "station.bat",
+      "file": [
+       "@echo off",
+       ":menu",
+       "echo.",
+       "echo COMET FM STATION MANAGER",
+       "echo 1 Morning check",
+       "echo Q Quit",
+       "choice /c 1Q /n /m \"Your choice: \"",
+       "if %errorlevel% equ 1 goto check",
+       "goto :eof",
+       "",
+       ":check",
+       "date /t",
+       "time /t",
+       "hostname",
+       "goto menu"
+      ],
+      "run": [
+       "station.bat"
+      ],
+      "inputs": [
+       "3",
+       "q"
+      ]
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Choice has keys 123Q",
+       "fail": "The list of keys is /c 123Q",
+       "pattern": "^\\s*choice\\b.*/c\\s+123Q\\b"
+      },
+      {
+       "type": "runs",
+       "label": "Key 2 makes the backup",
+       "fail": "Under :backup, use robocopy . D:\\Comet-Backup /e and then goto menu.",
+       "command": "station.bat",
+       "inputs": [
+        "2",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "D:\\Comet-Backup\\Music\\neon-rain.mp3"
+        }
+       ],
+       "remove": [
+        "D:\\Comet-Backup"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Key 3 counts the errors",
+       "fail": "Under :errors, use find /c \"ERROR\" Logs\\*.log and then goto menu.",
+       "command": "station.bat",
+       "inputs": [
+        "3",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": [
+          "monday.log: 2",
+          "tuesday.log: 0",
+          "wednesday.log: 2"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Key 1 still works",
+       "fail": "Key 1 should still run the morning check.",
+       "command": "station.bat",
+       "inputs": [
+        "1",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Comet-PC"
+        }
+       ],
+       "given": true
+      }
+     ],
+     "solution": [
+      "@echo off",
+      ":menu",
+      "echo.",
+      "echo COMET FM STATION MANAGER",
+      "echo 1 Morning check",
+      "echo 2 Backup",
+      "echo 3 Count errors in the logs",
+      "echo Q Quit",
+      "choice /c 123Q /n /m \"Your choice: \"",
+      "if %errorlevel% equ 1 goto check",
+      "if %errorlevel% equ 2 goto backup",
+      "if %errorlevel% equ 3 goto errors",
+      "goto :eof",
+      "",
+      ":check",
+      "date /t",
+      "time /t",
+      "hostname",
+      "goto menu",
+      "",
+      ":backup",
+      "robocopy . D:\\Comet-Backup /e",
+      "goto menu",
+      "",
+      ":errors",
+      "find /c \"ERROR\" Logs\\*.log",
+      "goto menu"
+     ],
+     "hint": "Do the three changes for key 2, test it, and then do them for key 3."
+    },
+    {
+     "type": "quiz",
+     "ask": "The keys are /c 123Q. What is %errorlevel% after Q?",
+     "options": [
+      "4",
+      "Q",
+      "0",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "Q is the fourth key in the list. None of the if lines match 4, so the file goes on to goto :eof.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have a working station manager. In part 2 you add a tidy-up job and a log.</p>",
+     "remember": [
+      "Build a program in small parts and test each one.",
+      "Each menu item needs a line, a key with its test, and a labelled job."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "station-manager-part-2",
+   "title": "Project Part 2: Tidy Up and Log",
+   "summary": "Add a tidy-up job and a log line, then test your program.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The tidy-up job",
+     "html": "<p>New files arrive in the <code>Inbox</code> folder. The <code>.wav</code> files are jingles. The <code>.mp3</code> files are music. Look first, with <code>echo</code> in front of <code>move</code>:</p><p><strong>Take care:</strong> in a batch file, <code>move</code> replaces a file with the same name <strong>without asking</strong>. The old file is gone.</p>",
+     "code": [
+      "for %f in (Inbox\\*.wav) do echo move \"%f\" Jingles"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Inbox\\bell.wav": {
+        "size": 310000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\drum roll.wav": {
+        "size": 420000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\fresh-beat.mp3": {
+        "size": 4100000
+       }
+      }
+     },
+     "after": "<ul><li>The loop takes each <code>.wav</code> file in Inbox.</li><li><code>echo</code> shows the <code>move</code> command and moves nothing.</li><li>The quote marks keep <code>drum roll.wav</code> as one name.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Build it: key 4, tidy the Inbox",
+     "html": "<p>Add key <code>4</code> with the text <strong>4 Tidy the Inbox</strong>, and the label <code>:tidy</code>. It uses two <code>for</code> loops: <code>.wav</code> files go to <code>Jingles</code>, and <code>.mp3</code> files go to <code>Music</code>. Put each <code>move</code> in a block <code>( )</code>, so that the lines stay short.</p><p>The keys are now <code>1234Q</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "station.bat",
+      "file": [
+       "@echo off",
+       ":menu",
+       "echo.",
+       "echo COMET FM STATION MANAGER",
+       "echo 1 Morning check",
+       "echo 2 Backup",
+       "echo 3 Count errors in the logs",
+       "echo Q Quit",
+       "choice /c 123Q /n /m \"Your choice: \"",
+       "if %errorlevel% equ 1 goto check",
+       "if %errorlevel% equ 2 goto backup",
+       "if %errorlevel% equ 3 goto errors",
+       "goto :eof",
+       "",
+       ":check",
+       "date /t",
+       "time /t",
+       "hostname",
+       "goto menu",
+       "",
+       ":backup",
+       "robocopy . D:\\Comet-Backup /e",
+       "goto menu",
+       "",
+       ":errors",
+       "find /c \"ERROR\" Logs\\*.log",
+       "goto menu"
+      ],
+      "run": [
+       "station.bat"
+      ],
+      "inputs": [
+       "4",
+       "q"
+      ],
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Inbox\\bell.wav": {
+        "size": 310000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\drum roll.wav": {
+        "size": 420000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\fresh-beat.mp3": {
+        "size": 4100000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Choice has keys 1234Q",
+       "fail": "The list of keys is /c 1234Q",
+       "pattern": "^\\s*choice\\b.*/c\\s+1234Q\\b"
+      },
+      {
+       "type": "code_has",
+       "label": "Uses for loops to move",
+       "fail": "Write two loops: for %%f in (Inbox\\*.wav) do and one for *.mp3.",
+       "pattern": "^\\s*for\\s+%%\\w\\s+in\\s*\\(\\s*\\\"?Inbox\\\\",
+       "min": 2
+      },
+      {
+       "type": "runs",
+       "label": "Key 4 moves every file to its folder",
+       "fail": "Move wav files to Jingles and mp3 files to Music. Quote \"%%f\" for names with spaces.",
+       "command": "station.bat",
+       "inputs": [
+        "4",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "C:\\Users\\Sam\\Comet\\Jingles\\bell.wav"
+        },
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "C:\\Users\\Sam\\Comet\\Jingles\\drum roll.wav"
+        },
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "C:\\Users\\Sam\\Comet\\Music\\fresh-beat.mp3"
+        }
+       ],
+       "add": {
+        "C:\\Users\\Sam\\Comet\\Inbox\\bell.wav": {
+         "size": 310000
+        },
+        "C:\\Users\\Sam\\Comet\\Inbox\\drum roll.wav": {
+         "size": 420000
+        },
+        "C:\\Users\\Sam\\Comet\\Inbox\\fresh-beat.mp3": {
+         "size": 4100000
+        }
+       }
+      },
+      {
+       "type": "runs",
+       "label": "Key 1 still works",
+       "fail": "Keep the morning check on key 1.",
+       "command": "station.bat",
+       "inputs": [
+        "1",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Comet-PC"
+        }
+       ],
+       "given": true
+      }
+     ],
+     "solution": [
+      "@echo off",
+      ":menu",
+      "echo.",
+      "echo COMET FM STATION MANAGER",
+      "echo 1 Morning check",
+      "echo 2 Backup",
+      "echo 3 Count errors in the logs",
+      "echo 4 Tidy the Inbox",
+      "echo Q Quit",
+      "choice /c 1234Q /n /m \"Your choice: \"",
+      "if %errorlevel% equ 1 goto check",
+      "if %errorlevel% equ 2 goto backup",
+      "if %errorlevel% equ 3 goto errors",
+      "if %errorlevel% equ 4 goto tidy",
+      "goto :eof",
+      "",
+      ":check",
+      "date /t",
+      "time /t",
+      "hostname",
+      "goto menu",
+      "",
+      ":backup",
+      "robocopy . D:\\Comet-Backup /e",
+      "goto menu",
+      "",
+      ":errors",
+      "find /c \"ERROR\" Logs\\*.log",
+      "goto menu",
+      "",
+      ":tidy",
+      "for %%f in (Inbox\\*.wav) do (",
+      "    move \"%%f\" Jingles",
+      ")",
+      "for %%f in (Inbox\\*.mp3) do (",
+      "    move \"%%f\" Music",
+      ")",
+      "goto menu"
+     ],
+     "hint": "Do the three changes: menu line, key with if line, and a labelled job that ends in goto menu."
+    },
+    {
+     "type": "learn",
+     "title": "A line in the log",
+     "html": "<p>A log tells you later what happened and when. <code>&gt;&gt;</code> adds a line to the end of a file.</p>",
+     "code": [
+      "@echo off",
+      "echo %date% %time% Test >> station-log.txt",
+      "type station-log.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "note.bat",
+      "run": [
+       "note.bat"
+      ]
+     },
+     "after": "<ul><li><code>echo %date% %time% Test</code> builds a line with the date, the time and a word.</li><li><code>&gt;&gt; station-log.txt</code> adds it to the file, and makes the file if needed. Leave a space before <code>&gt;&gt;</code>.</li><li><code>type</code> shows the log.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Build it: log every tidy-up",
+     "html": "<p>In the <code>:tidy</code> part, after the two loops, add a line to <code>station-log.txt</code>. It has the date, the time and the word <strong>Tidy</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "station.bat",
+      "file": [
+       "@echo off",
+       ":menu",
+       "echo.",
+       "echo COMET FM STATION MANAGER",
+       "echo 1 Morning check",
+       "echo 2 Backup",
+       "echo 3 Count errors in the logs",
+       "echo 4 Tidy the Inbox",
+       "echo Q Quit",
+       "choice /c 1234Q /n /m \"Your choice: \"",
+       "if %errorlevel% equ 1 goto check",
+       "if %errorlevel% equ 2 goto backup",
+       "if %errorlevel% equ 3 goto errors",
+       "if %errorlevel% equ 4 goto tidy",
+       "goto :eof",
+       "",
+       ":check",
+       "date /t",
+       "time /t",
+       "hostname",
+       "goto menu",
+       "",
+       ":backup",
+       "robocopy . D:\\Comet-Backup /e",
+       "goto menu",
+       "",
+       ":errors",
+       "find /c \"ERROR\" Logs\\*.log",
+       "goto menu",
+       "",
+       ":tidy",
+       "for %%f in (Inbox\\*.wav) do (",
+       "    move \"%%f\" Jingles",
+       ")",
+       "for %%f in (Inbox\\*.mp3) do (",
+       "    move \"%%f\" Music",
+       ")",
+       "goto menu"
+      ],
+      "run": [
+       "station.bat"
+      ],
+      "inputs": [
+       "4",
+       "q"
+      ],
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Inbox\\bell.wav": {
+        "size": 310000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\drum roll.wav": {
+        "size": 420000
+       },
+       "C:\\Users\\Sam\\Comet\\Inbox\\fresh-beat.mp3": {
+        "size": 4100000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Uses %date% and %time%",
+       "fail": "Start the line with echo %date% %time%",
+       "pattern": "%date%.*%time%"
+      },
+      {
+       "type": "runs",
+       "label": "Key 4 writes Tidy in station-log.txt",
+       "fail": "Use >> station-log.txt, inside the :tidy part before goto menu.",
+       "command": "station.bat",
+       "inputs": [
+        "4",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "file_has",
+         "label": "",
+         "fail": "",
+         "path": "station-log.txt",
+         "text": "Tidy"
+        },
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "C:\\Users\\Sam\\Comet\\Jingles\\bell.wav"
+        },
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "C:\\Users\\Sam\\Comet\\Jingles\\drum roll.wav"
+        },
+        {
+         "type": "exists",
+         "label": "",
+         "fail": "",
+         "path": "C:\\Users\\Sam\\Comet\\Music\\fresh-beat.mp3"
+        }
+       ],
+       "add": {
+        "C:\\Users\\Sam\\Comet\\Inbox\\bell.wav": {
+         "size": 310000
+        },
+        "C:\\Users\\Sam\\Comet\\Inbox\\drum roll.wav": {
+         "size": 420000
+        },
+        "C:\\Users\\Sam\\Comet\\Inbox\\fresh-beat.mp3": {
+         "size": 4100000
+        }
+       },
+       "remove": [
+        "C:\\Users\\Sam\\Comet\\station-log.txt"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Adds a new line each time",
+       "fail": "Use two > signs, so that old lines stay.",
+       "command": "station.bat",
+       "inputs": [
+        "4",
+        "q"
+       ],
+       "checks": [
+        {
+         "type": "file_has",
+         "label": "",
+         "fail": "",
+         "path": "station-log.txt",
+         "text": [
+          "Old line",
+          "Tidy"
+         ]
+        }
+       ],
+       "add": {
+        "C:\\Users\\Sam\\Comet\\Inbox\\bell.wav": {
+         "size": 310000
+        },
+        "C:\\Users\\Sam\\Comet\\Inbox\\drum roll.wav": {
+         "size": 420000
+        },
+        "C:\\Users\\Sam\\Comet\\Inbox\\fresh-beat.mp3": {
+         "size": 4100000
+        },
+        "C:\\Users\\Sam\\Comet\\station-log.txt": "Old line\n"
+       }
+      }
+     ],
+     "solution": [
+      "@echo off",
+      ":menu",
+      "echo.",
+      "echo COMET FM STATION MANAGER",
+      "echo 1 Morning check",
+      "echo 2 Backup",
+      "echo 3 Count errors in the logs",
+      "echo 4 Tidy the Inbox",
+      "echo Q Quit",
+      "choice /c 1234Q /n /m \"Your choice: \"",
+      "if %errorlevel% equ 1 goto check",
+      "if %errorlevel% equ 2 goto backup",
+      "if %errorlevel% equ 3 goto errors",
+      "if %errorlevel% equ 4 goto tidy",
+      "goto :eof",
+      "",
+      ":check",
+      "date /t",
+      "time /t",
+      "hostname",
+      "goto menu",
+      "",
+      ":backup",
+      "robocopy . D:\\Comet-Backup /e",
+      "goto menu",
+      "",
+      ":errors",
+      "find /c \"ERROR\" Logs\\*.log",
+      "goto menu",
+      "",
+      ":tidy",
+      "for %%f in (Inbox\\*.wav) do (",
+      "    move \"%%f\" Jingles",
+      ")",
+      "for %%f in (Inbox\\*.mp3) do (",
+      "    move \"%%f\" Music",
+      ")",
+      "echo %date% %time% Tidy >> station-log.txt",
+      "goto menu"
+     ],
+     "hint": "One echo line with >> goes just above the goto menu of the tidy job."
+    },
+    {
+     "type": "learn",
+     "title": "Test like a programmer",
+     "html": "<p>Try every path through your program:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Test</th><th scope=\"col\">What you expect</th></tr></thead><tbody><tr><td>Press 1</td><td>Date, time and PC name, then the menu</td></tr><tr><td>Press 2</td><td>A robocopy report</td></tr><tr><td>Press 3</td><td>A count for each log</td></tr><tr><td>Press 4</td><td>Files leave the Inbox, and the log grows</td></tr><tr><td>Press 4 again</td><td>Nothing to move, but no error</td></tr><tr><td>Press Q</td><td>The program ends</td></tr></tbody></table></div><p>A real <code>robocopy</code> report is longer than the one on the practice PC.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The Inbox is empty and you press 4. What happens to the for loops?",
+     "options": [
+      "They do nothing and the file goes on",
+      "They stop with an error and quit",
+      "They wait until a file arrives",
+      "They repeat for ever"
+     ],
+     "answer": 0,
+     "explain": "With no matching file, the list is empty, so the command runs no times.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You built a real tool: a menu, a backup, an error count, a tidy-up and a log.</p>",
+     "remember": [
+      "Look with <code>echo</code> before a loop changes files.",
+      "<code>&gt;&gt;</code> with <code>%date%</code> and <code>%time%</code> makes a simple log.",
+      "Test every menu key."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Nine questions about the whole course, your certificate and what to learn next.",
+   "certificate": true,
+   "certificate_text": "and built a station manager with batch files.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which command shows the files in the folder you are in?",
+     "options": [
+      "dir",
+      "cd",
+      "tree",
+      "type"
+     ],
+     "answer": 0,
+     "explain": "dir lists the files and folders.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to go up one folder. What do you type?",
+     "options": [
+      "cd ..",
+      "cd \\",
+      "cd up",
+      "dir .."
+     ],
+     "answer": 0,
+     "explain": "Two dots mean the folder above. cd \\ goes to the top of the drive.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does > do in echo Hello > note.txt?",
+     "options": [
+      "Puts Hello in the file, replacing old text",
+      "Adds Hello to the end of the old text",
+      "Shows Hello and then opens the file",
+      "Compares Hello with the file"
+     ],
+     "answer": 0,
+     "explain": "One > replaces. Two, >>, add to the end.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is true about del?",
+     "options": [
+      "The files do not go to the Recycle Bin",
+      "It asks before every single file",
+      "It only deletes empty files",
+      "You can undo it with cls"
+     ],
+     "answer": 0,
+     "explain": "Files removed with del are gone, so check the names with dir first.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does *.log stand for?",
+     "options": [
+      "Every name that ends in .log",
+      "A file whose name is a star",
+      "Only the newest log file",
+      "Every file that has log inside"
+     ],
+     "answer": 0,
+     "explain": "The * stands for any text.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the sign | do?",
+     "options": [
+      "Sends the output of one command into the next",
+      "Saves the output of a command in a file",
+      "Runs the second command only after an error",
+      "Puts two files into one file"
+     ],
+     "answer": 0,
+     "explain": "This is called a pipe.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command asks another computer for a reply?",
+     "options": [
+      "ping",
+      "find",
+      "tasklist",
+      "tree"
+     ],
+     "answer": 0,
+     "explain": "ping sends a small message and waits for the answer.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "In a batch file, which line asks a question and keeps the answer?",
+     "options": [
+      "set /p \"name=Name? \"",
+      "set /a name=Name",
+      "echo %name%",
+      "choice /c name"
+     ],
+     "answer": 0,
+     "explain": "set /p puts what you type into a variable.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a loop with goto need an if or another way out?",
+     "options": [
+      "Or else it runs again and again for ever",
+      "Or else it runs only one time",
+      "Or else the label is deleted",
+      "Or else the window changes colour"
+     ],
+     "answer": 0,
+     "explain": "A jump back with nothing to stop it never ends. Ctrl + C stops it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Where next",
+     "html": "<p>Well done. You can find your way, work with many files, check a PC and write your own tools.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Next</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td>PowerShell</td><td>A newer command program. It is good for bigger jobs.</td></tr><tr><td>Windows Terminal</td><td>A window with tabs for Command Prompt, PowerShell and more.</td></tr><tr><td>Task Scheduler</td><td>A Windows tool that can run your .bat file by itself at a set time.</td></tr></tbody></table></div><p>For real programming, try <a href=\"../python-course/index.html\">Python Basic</a>.</p><p>Remember your safety habits: read before you run, look before you delete, and only work on computers that you may use.</p>",
+     "remember": [
+      "Practise on copies of files.",
+      "Use <code>/?</code> when you forget a switch."
+     ]
+    }
+   ]
+  }
+ ]
+}

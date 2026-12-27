@@ -1,0 +1,1011 @@
+{
+ "lessons": [
+  {
+   "id": "copy-a-file",
+   "title": "Copy a File",
+   "summary": "Make a second copy of a file, in the same folder or another one, and answer the Overwrite question.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One file becomes two",
+     "html": "<p>Before you change an important file, make a <strong>copy</strong>. If something goes wrong, you still have the first one.</p><p>The command is <code>copy</code>. It needs two things: <strong>what</strong> to copy, and <strong>where to</strong>.</p><p><code>copy</code> what where</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Source",
+       "say": "The file that you copy from.",
+       "eg": "readme.txt"
+      },
+      {
+       "word": "Destination",
+       "say": "The place or name that you copy to.",
+       "eg": "D:\\"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "copy a.txt b.txt",
+       "say": "Copies a.txt and calls the copy b.txt"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A new name, the same folder",
+     "html": "<p>Give a new file name as the destination. The copy lands in the folder where you are.</p>",
+     "code": [
+      "copy readme.txt readme-copy.txt",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The message <code>1 file(s) copied.</code> means that it worked. Now there are two files with the same text.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Into another folder",
+     "html": "<p>Give a <strong>folder</strong> as the destination, and the copy keeps its name. Give a folder and a file name, and the copy gets the new name there.</p>",
+     "code": [
+      "copy readme.txt \"Old Stuff\"",
+      "copy readme.txt Shows\\welcome.txt",
+      "dir /b \"Old Stuff\"",
+      "dir /b Shows"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>A name with a space needs quote marks, such as <code>\"Old Stuff\"</code>. The folder must already exist.</p><p><code>copy</code> copies files. It does not copy the folders inside a folder. You will learn a command for that in Section 5.</p>",
+     "cheat": [
+      {
+       "code": "copy a.txt D:\\",
+       "say": "Copies a.txt to drive D:, with the same name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in Comet. You type: copy readme.txt Logs. What happens?",
+     "options": [
+      "A copy called readme.txt is made in Logs",
+      "The file readme.txt moves into Logs",
+      "The file readme.txt is renamed to Logs",
+      "The folder Logs is copied into Comet"
+     ],
+     "answer": 0,
+     "explain": "Logs is a folder, so copy puts a second readme.txt inside it. The first one stays where it is.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Overwrite?",
+     "html": "<p>What if a file with that name is already there? Windows asks you first:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: copy Shows\\Breakfast\\guests.txt D:\\; n\"><code>C:\\Users\\Sam\\Comet&gt;<b>copy Shows\\Breakfast\\guests.txt D:\\</b>\nOverwrite D:\\guests.txt? (Yes/No/All): n\n        0 file(s) copied.</code></pre><p>To <strong>overwrite</strong> means to replace the old file with the new one. The old text is lost.</p><!--term--><p>Type one letter and press Enter: <code>y</code> for yes, <code>n</code> for no, or <code>a</code> for yes to all.</p><p>If you are not sure, answer <code>n</code>. Then look at both files with <code>type</code>.</p><p>The switch <code>/y</code> turns the question off. Do not use it until you are sure.</p>",
+     "terms": [
+      {
+       "word": "Overwrite",
+       "say": "To replace a file with another one of the same name.",
+       "eg": "Overwrite x.txt? (Yes/No/All):"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "y / n / a",
+       "say": "Answers Yes, No or All to Overwrite?"
+      },
+      {
+       "code": "copy /y",
+       "say": "Overwrites without asking"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Make a copy of friday.txt on drive D:.",
+     "code": [
+      "[[copy]] Shows\\Sports\\friday.txt [[D:\\]]"
+     ],
+     "extra": [
+      "move",
+      "C:\\Windows\\"
+     ],
+     "explain": "copy comes first, then the source, then the destination."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe copy",
+     "html": "<p>You want to change the Monday script, but keep the old one safe.</p><ol><li>Go to the folder <code>Shows\\Breakfast</code> with <code>cd</code>, or use the path in your command.</li><li>Copy <code>monday.txt</code> to a new file called <code>monday-old.txt</code> in the same folder.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "Shows\\Breakfast\\monday-old.txt is a copy of monday.txt",
+       "fail": "Use copy, then monday.txt, then the new name monday-old.txt. Both belong in Shows\\Breakfast.",
+       "path": "Shows\\Breakfast\\monday-old.txt",
+       "text": "First song: rocket-ride.mp3"
+      },
+      {
+       "type": "exists",
+       "label": "monday.txt is still there",
+       "fail": "Copy the file. Do not move or rename it.",
+       "path": "Shows\\Breakfast\\monday.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "cd Shows\\Breakfast",
+      "copy monday.txt monday-old.txt"
+     ],
+     "hint": "copy needs the old name first, then the new name."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: send the guest list to D:",
+     "html": "<p>Drive D: has an <strong>old</strong> guest list. Put the new one there.</p><ol><li>Copy <code>Shows\\Breakfast\\guests.txt</code> to <code>D:\\</code>.</li><li>When the PC asks, answer yes.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "D:\\guests.txt": "Mia\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "D:\\guests.txt has the new list",
+       "fail": "Copy Shows\\Breakfast\\guests.txt to D:\\ and answer y to the question.",
+       "path": "D:\\guests.txt",
+       "text": [
+        "Mia",
+        "Omar",
+        "Chen",
+        "Ava"
+       ]
+      }
+     ],
+     "solution": [
+      "copy Shows\\Breakfast\\guests.txt D:\\",
+      "y"
+     ],
+     "hint": "The destination is D:\\. Read the question, then type y and press Enter."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A copy gives you a second file and leaves the first one alone.</p>",
+     "remember": [
+      "<code>copy</code> needs the source first and the destination second.",
+      "A folder as destination keeps the name. A file name gives a new one.",
+      "At the Overwrite question, answer <code>n</code> if you are not sure."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-a-file",
+   "title": "Move a File",
+   "summary": "Move files to the right folder, and know how moving is different from copying.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Move: it leaves the old place",
+     "html": "<p>A file is in the wrong folder. You do not want two copies. You want it <strong>in another place</strong>. The command is <code>move</code>.</p><p>It has the same shape as <code>copy</code>: first what, then where to.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Move",
+       "say": "To take a file from one place and put it in another.",
+       "eg": "move a.txt D:\\"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/copy-or-move.svg",
+      "alt": "Two drawings. Copy: the file stays in the first folder and a second one appears in the other folder. Move: the file leaves the first folder and appears in the other folder.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "move a.txt Logs",
+       "say": "Moves a.txt into the folder Logs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch a file move",
+     "html": "<p>Look in both folders before and after:</p>",
+     "code": [
+      "move readme.txt \"Old Stuff\"",
+      "dir /b",
+      "dir /b \"Old Stuff\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p><code>readme.txt</code> is gone from Comet. It is now in Old Stuff.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You need a file on D: and you also want to keep it on C:. Which command do you use?",
+     "options": [
+      "copy",
+      "move",
+      "cd",
+      "type"
+     ],
+     "answer": 0,
+     "explain": "copy keeps the first file and makes a second one. move would take the file away from C:.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Move and rename in one step",
+     "html": "<p>If the destination ends with a new file name, the file moves <strong>and</strong> gets that name.</p>",
+     "code": [
+      "move \"Old Stuff\\poster draft.txt\" Shows\\poster.txt",
+      "dir /b Shows"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p><code>move</code> also asks <code>Overwrite</code> if a file with that name is already there. Answer in the same way as for <code>copy</code>.</p><p><strong>Check the folder name.</strong> If you type the name of a folder that does not exist, <code>move</code> does not make a folder. It gives your file that name instead.</p>",
+     "cheat": [
+      {
+       "code": "move a.txt Logs\\b.txt",
+       "say": "Moves a.txt into Logs and calls it b.txt"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will the last command show?",
+     "options": [
+      "friday.txt",
+      "File Not Found",
+      "Two copies of friday.txt",
+      "sports.txt"
+     ],
+     "answer": 0,
+     "explain": "move took friday.txt from Shows\\Sports to D:. It is now on D: only.",
+     "pos": 2,
+     "predict": true,
+     "code": [
+      "move Shows\\Sports\\friday.txt D:\\",
+      "dir /b D:\\"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: put the jingle where it belongs",
+     "html": "<p>A jingle is in the music folder by mistake.</p><ol><li>Move <code>station-id.wav</code> from <code>Music</code> to <code>Jingles</code>.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Music\\station-id.wav": {
+        "size": 402000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "station-id.wav is in Jingles",
+       "fail": "Use move with the path Music\\station-id.wav, then the folder Jingles.",
+       "path": "Jingles\\station-id.wav"
+      },
+      {
+       "type": "gone",
+       "label": "It is no longer in Music",
+       "fail": "Use move, not copy. The file must leave the Music folder.",
+       "path": "Music\\station-id.wav"
+      }
+     ],
+     "solution": [
+      "move Music\\station-id.wav Jingles"
+     ],
+     "hint": "First the file with its folder, then the folder where it should go."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: move it and give it a better name",
+     "html": "<p>The old song list is still useful for the shows.</p><ol><li>Move <code>song-list-2024.txt</code> from <code>Old Stuff</code> to <code>Shows</code>.</li><li>Its new name there is <code>old-songs.txt</code>.</li><li>Do it with one command. The folder name has a space.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "Shows\\old-songs.txt is there",
+       "fail": "End your command with Shows\\old-songs.txt",
+       "path": "Shows\\old-songs.txt"
+      },
+      {
+       "type": "gone",
+       "label": "The old file has left Old Stuff",
+       "fail": "Use move. Put quote marks round the path that has a space.",
+       "path": "Old Stuff\\song-list-2024.txt"
+      }
+     ],
+     "solution": [
+      "move \"Old Stuff\\song-list-2024.txt\" Shows\\old-songs.txt"
+     ],
+     "hint": "Start with move \"Old Stuff\\... and close the quote marks after the file name."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now put files where they belong.</p>",
+     "remember": [
+      "<code>copy</code> keeps the old file. <code>move</code> takes it away from the old place.",
+      "<code>move</code> can change the folder and the name at the same time.",
+      "Make sure that the folder exists before you move a file into it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rename-files-and-folders",
+   "title": "Rename Files and Folders",
+   "summary": "Give a file or a folder a better name with ren.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new name, the same place",
+     "html": "<p>Good names save time. <code>ren</code> (rename) changes the name of a file or a folder. First the old name, then the new name.</p><p><code>ren</code> old new</p>",
+     "code": [
+      "ren readme.txt about.txt",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>A command that works shows no message. Use <code>dir</code> to check.</p>",
+     "cheat": [
+      {
+       "code": "ren old.txt new.txt",
+       "say": "Changes the name of a file or folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep the ending",
+     "html": "<p>The part after the last dot, such as <code>.txt</code> or <code>.mp3</code>, is the <strong>extension</strong>. Windows uses it to choose a program. Keep it when you rename.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Command</th><th scope=\"col\">Good or bad?</th></tr></thead><tbody><tr><td><code>ren news.wav news-old.wav</code></td><td>Good. It is still a sound file.</td></tr><tr><td><code>ren news.wav news-old</code></td><td>Bad. Windows no longer knows what it is.</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command renames photo.jpg in a safe way?",
+     "options": [
+      "ren photo.jpg studio.jpg",
+      "ren photo.jpg studio",
+      "ren studio.jpg photo.jpg",
+      "ren photo studio.jpg"
+     ],
+     "answer": 0,
+     "explain": "The old name comes first, then the new name. Both keep the ending .jpg.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "ren is not move",
+     "html": "<p><code>ren</code> never changes the folder. The new name must be a name only, without a path. This gives an error:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: ren readme.txt Shows\\readme.txt\"><code>C:\\Users\\Sam\\Comet&gt;<b>ren readme.txt Shows\\readme.txt</b>\nThe syntax of the command is incorrect.</code></pre><p>To change the folder, use <code>move</code>. The <strong>old</strong> name in <code>ren</code> can have a path. The file then stays in that folder.</p>",
+     "code": [
+      "ren Music\\paper-moon.mp3 paper-sun.mp3",
+      "dir /b Music"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Folders can get new names too",
+     "html": "<p>Use <code>ren</code> on a folder in the same way. Everything inside stays inside.</p>",
+     "code": [
+      "ren Logs \"Show Logs\"",
+      "dir /b",
+      "dir /b \"Show Logs\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>A new name with a space needs quote marks. You cannot rename the folder that you are in. Go up first with <code>cd ..</code></p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Rename the folder Jingles to Sounds.",
+     "code": [
+      "[[ren]] [[Jingles]] Sounds"
+     ],
+     "extra": [
+      "move",
+      "Sounds"
+     ],
+     "explain": "ren takes the old name first and the new name second."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fix a spelling mistake",
+     "html": "<p>Someone typed <strong>wendsday</strong> instead of wednesday.</p><ol><li>In <code>Shows\\Breakfast</code>, rename <code>wendsday.txt</code> to <code>wednesday.txt</code>.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Shows\\Breakfast\\wendsday.txt": "Breakfast Show, Wednesday\nHost: Chen\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "wednesday.txt is in Shows\\Breakfast",
+       "fail": "Use ren with the old name Shows\\Breakfast\\wendsday.txt and the new name wednesday.txt.",
+       "path": "Shows\\Breakfast\\wednesday.txt"
+      },
+      {
+       "type": "gone",
+       "label": "wendsday.txt is no longer there",
+       "fail": "Rename the file. Do not copy it.",
+       "path": "Shows\\Breakfast\\wendsday.txt"
+      }
+     ],
+     "solution": [
+      "ren Shows\\Breakfast\\wendsday.txt wednesday.txt"
+     ],
+     "hint": "Only the old name needs a path. The new name is just the file name."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rename a folder",
+     "html": "<p>\"Old Stuff\" is not a good name.</p><ol><li>Rename the folder <code>Old Stuff</code> to <code>Archive</code>.</li></ol><p>An <strong>archive</strong> is a place where you keep old things.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "There is a folder called Archive",
+       "fail": "Use ren, then \"Old Stuff\" in quote marks, then Archive.",
+       "path": "Archive",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "The old files are inside Archive",
+       "fail": "Rename the folder itself, so that its files go with it.",
+       "path": "Archive\\poster draft.txt"
+      },
+      {
+       "type": "gone",
+       "label": "Old Stuff is gone",
+       "fail": "Rename the old folder. Do not make a second one.",
+       "path": "Old Stuff"
+      }
+     ],
+     "solution": [
+      "ren \"Old Stuff\" Archive"
+     ],
+     "hint": "The old name has a space, so it needs quote marks."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Renaming is quick, and the file stays where it was.</p>",
+     "remember": [
+      "<code>ren</code> old new: the old name first.",
+      "The new name has no path. Use <code>move</code> to change the folder.",
+      "Keep the ending, such as <code>.txt</code> or <code>.mp3</code>."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delete-with-care",
+   "title": "Delete With Care",
+   "summary": "Delete files and folders, and learn the safe habit that stops mistakes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stop and read first",
+     "html": "<p>The command <code>del</code> (delete) removes files. In the Command Prompt, deleted files do <strong>not</strong> go to the Recycle Bin. There is no undo.</p><!--term--><p>So use this safe habit every time:</p><ol><li>Run <code>dir</code> with the same name that you want to delete.</li><li>Read the list. Is it really what you want to lose?</li><li>Only then run <code>del</code>.</li></ol>",
+     "terms": [
+      {
+       "word": "Recycle Bin",
+       "say": "The place where Windows keeps files that you delete with the mouse, so you can get them back."
+      }
+     ],
+     "image": {
+      "src": "cmd-course/no-recycle-bin.svg",
+      "alt": "A file deleted with the mouse goes into the Recycle Bin and can come back. A file deleted with del is gone, and does not reach the Recycle Bin.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "del a.txt",
+       "say": "Deletes a.txt for good"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look, then delete",
+     "html": "<p>Look with <code>dir</code>, delete, then look again:</p>",
+     "code": [
+      "dir /b \"Old Stuff\"",
+      "del \"Old Stuff\\poster draft.txt\"",
+      "dir /b \"Old Stuff\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p><code>del</code> shows no message when it works.</p><p><strong>Watch out:</strong> <code>del</code> with the name of a <strong>folder</strong> deletes the files inside that folder. It asks <code>Are you sure (Y/N)?</code> first. Read the path in that question, and answer <code>n</code> if it is not what you meant.</p>",
+     "cheat": [
+      {
+       "code": "dir a.txt",
+       "say": "Shows what del would delete. Run it first"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best thing to do just before del report.txt?",
+     "options": [
+      "Run dir report.txt and read the result",
+      "Run cls so that the window is clean",
+      "Rename the file and then rename it back",
+      "Close the window and open it again"
+     ],
+     "answer": 0,
+     "explain": "dir shows you exactly which file you are about to delete, and in which folder you are.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Remove a folder",
+     "html": "<p>The command <code>rmdir</code> (remove directory, short name <code>rd</code>) removes a folder. On its own, it only removes an <strong>empty</strong> one. That protects you:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: rmdir &quot;Old Stuff&quot;\"><code>C:\\Users\\Sam\\Comet&gt;<b>rmdir \"Old Stuff\"</b>\nThe directory is not empty.</code></pre>",
+     "code": [
+      "mkdir Empty",
+      "rmdir Empty",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "rmdir Name",
+       "say": "Removes an empty folder"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "rmdir /s: the whole folder",
+     "html": "<p><strong>Danger:</strong> the switch <code>/s</code> removes the folder <strong>and everything in it</strong>, with all the folders inside. There is no undo.</p><p>Before you use it, look inside with <code>dir /s</code>. Then read the question and the folder name in it.</p>",
+     "code": [
+      "dir /s /b \"Old Stuff\"",
+      "rmdir /s \"Old Stuff\"",
+      "y",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>You will also see <code>/q</code> (quiet) in other places. It removes the question. Do not use it while you are learning.</p>",
+     "cheat": [
+      {
+       "code": "rmdir /s Name",
+       "say": "Removes a folder and all that is in it, after a question"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "rmdir /s Music can be undone from the Recycle Bin.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "False. rmdir does not use the Recycle Bin. The folder and its files are gone."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: delete one test file",
+     "html": "<p>A test recording is taking up space in <code>Music</code>. The songs must stay.</p><ol><li>Use <code>dir</code> to look in <code>Music</code>.</li><li>Delete only <code>test-recording.wav</code>.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Music\\test-recording.wav": {
+        "size": 1204000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks with dir first",
+       "fail": "Run dir on the Music folder or on the file before you delete.",
+       "pattern": "^dir\\b"
+      },
+      {
+       "type": "gone",
+       "label": "test-recording.wav is deleted",
+       "fail": "Use del with the path Music\\test-recording.wav",
+       "path": "Music\\test-recording.wav"
+      },
+      {
+       "type": "exists",
+       "label": "The songs are still there",
+       "fail": "A song is missing. Press Start again and delete only the test file.",
+       "path": "Music\\rocket-ride.mp3",
+       "given": true
+      }
+     ],
+     "solution": [
+      "dir /b Music",
+      "del Music\\test-recording.wav"
+     ],
+     "hint": "Give del the folder and the whole file name."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: remove an old folder",
+     "html": "<p>The folder <code>Temp</code> holds old tests. You do not need any of it.</p><ol><li>Look inside <code>Temp</code> with <code>dir</code>.</li><li>Remove the folder and everything in it.</li><li>Answer the question.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Temp\\notes.txt": "Old notes\n",
+       "C:\\Users\\Sam\\Comet\\Temp\\trial.wav": {
+        "size": 90000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks with dir first",
+       "fail": "Run dir Temp first, so that you know what is inside.",
+       "pattern": "^dir\\b"
+      },
+      {
+       "type": "gone",
+       "label": "The folder Temp is gone",
+       "fail": "Use rmdir with /s and the name Temp, then answer y.",
+       "path": "Temp"
+      },
+      {
+       "type": "exists",
+       "label": "The other folders are still there",
+       "fail": "A folder that you need is missing. Press Start again and remove only Temp.",
+       "path": "Shows",
+       "given": true
+      }
+     ],
+     "solution": [
+      "dir /b Temp",
+      "rmdir /s Temp",
+      "y"
+     ],
+     "hint": "The switch /s removes a folder with its contents."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Deleting is easy. Checking first is the skill.</p>",
+     "remember": [
+      "<code>del</code> and <code>rmdir</code> do not use the Recycle Bin.",
+      "Run <code>dir</code> first, then delete.",
+      "<code>rmdir /s</code> removes everything inside. Read the question before you answer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "read-the-messages",
+   "title": "Read the Messages",
+   "summary": "Understand the messages that file commands give, and fix a plan that does not work.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "File not found",
+     "html": "<p>A message tells you what to check. This one means that there is no file with that name <strong>in that place</strong>:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: copy monday.log D:\\\"><code>C:\\Users\\Sam\\Comet&gt;<b>copy monday.log D:\\</b>\nThe system cannot find the file specified.\n        0 file(s) copied.</code></pre><p><code>monday.log</code> is in the folder <code>Logs</code>, not in Comet. Check the spelling, the ending, and the folder that you are in.</p>",
+     "cheat": [
+      {
+       "code": "cannot find the file",
+       "say": "Check the name and the folder with dir"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Access is denied",
+     "html": "<p>Some folders belong to Windows and to programs, such as <code>C:\\Windows</code> and <code>C:\\Program Files</code>. Windows protects them.</p><!--term--><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: copy readme.txt C:\\Windows\"><code>C:\\Users\\Sam\\Comet&gt;<b>copy readme.txt C:\\Windows</b>\nAccess is denied.\n        0 file(s) copied.</code></pre><p>This is good. It stops mistakes that could break the PC. On a school PC, <strong>never try to get round it</strong>. Work in your own folders, or ask the IT helper.</p>",
+     "terms": [
+      {
+       "word": "Access is denied",
+       "say": "Windows says that you are not allowed to do this here."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Access is denied",
+       "say": "You may not change this. Work in your own folders"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You see Access is denied while you try to delete a file in C:\\Program Files. What do you do?",
+     "options": [
+      "Leave the file alone and ask the IT helper",
+      "Look for a way to get round the protection",
+      "Delete the whole folder with rmdir /s",
+      "Type the same command again and again"
+     ],
+     "answer": 0,
+     "explain": "Program folders are protected for a good reason. An IT helper knows what is safe to remove.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Messages about names",
+     "html": "<p>Two more messages that you will meet:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: ren Music\\neon-rain.mp3 slow-tide.mp3; copy Old Stuff\\poster draft.txt D:\\\"><code>C:\\Users\\Sam\\Comet&gt;<b>ren Music\\neon-rain.mp3 slow-tide.mp3</b>\nA duplicate file name exists, or the file\ncannot be found.\n\nC:\\Users\\Sam\\Comet&gt;<b>copy Old Stuff\\poster draft.txt D:\\</b>\nThe syntax of the command is incorrect.</code></pre><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Message</th><th scope=\"col\">What to check</th></tr></thead><tbody><tr><td>A duplicate file name exists, or the file cannot be found.</td><td>Is the new name already in use? Is the old name right?</td></tr><tr><td>The syntax of the command is incorrect.</td><td>Something is wrong in the shape of the line. Often a name with a space has no quote marks.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "duplicate file name",
+       "say": "Choose a name that is not in use"
+      },
+      {
+       "code": "syntax is incorrect",
+       "say": "Check spaces, quote marks and the order"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Fix one thing at a time",
+     "html": "<p>When a plan has many steps, run them one by one. Read the answer after each step. The first error is often the cause of the others.</p>",
+     "code": [
+      "mkdir Reports",
+      "copy Logs\\monday.log Reports",
+      "dir /b Reports"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Here the folder is made first. Without it, the copy would become a file called <code>Reports</code>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What message will the ren command give?",
+     "options": [
+      "A duplicate file name exists",
+      "Access is denied",
+      "The directory is not empty",
+      "No message at all"
+     ],
+     "answer": 0,
+     "explain": "news.wav is already in Jingles, so another file cannot take that name.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "ren Jingles\\weather.wav news.wav"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "error_ok": true
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the mixed-up plan",
+     "html": "<p>The last helper wrote three commands. Each one has <strong>one</strong> mistake:</p><ul><li><code>copy monday.log D:\\</code> (run from Comet)</li><li><code>ren Shows\\Sports\\friday.txt Shows\\Sports\\friday-old.txt</code></li><li><code>move Old Stuff\\poster draft.txt Shows</code></li></ul><p>Do all three jobs with correct commands: copy the Monday log to D:, rename the Friday file to <code>friday-old.txt</code>, and move the poster into <code>Shows</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "monday.log is on D:",
+       "fail": "The log is in the folder Logs. Put that folder in front of the name.",
+       "path": "D:\\monday.log"
+      },
+      {
+       "type": "exists",
+       "label": "The Friday file is called friday-old.txt",
+       "fail": "In ren, the new name is only a name, without a path.",
+       "path": "Shows\\Sports\\friday-old.txt"
+      },
+      {
+       "type": "exists",
+       "label": "poster draft.txt is in Shows",
+       "fail": "The path has spaces, so it needs quote marks.",
+       "path": "Shows\\poster draft.txt"
+      },
+      {
+       "type": "gone",
+       "label": "The poster has left Old Stuff",
+       "fail": "Use move for the poster, not copy.",
+       "path": "Old Stuff\\poster draft.txt"
+      }
+     ],
+     "solution": [
+      "copy Logs\\monday.log D:\\",
+      "ren Shows\\Sports\\friday.txt friday-old.txt",
+      "move \"Old Stuff\\poster draft.txt\" Shows"
+     ],
+     "hint": "Look for a missing folder, a path where there should be none, and missing quote marks."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now read what the PC says and decide what to check.</p>",
+     "remember": [
+      "\"Cannot find\": check the name and the folder.",
+      "\"Access is denied\": the place is protected. Do not try to get round it.",
+      "Run the steps of a plan one at a time and read each answer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know, then tidy the station's folders.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which command leaves you with two files?",
+     "options": [
+      "copy a.txt b.txt",
+      "move a.txt b.txt",
+      "ren a.txt b.txt",
+      "del a.txt"
+     ],
+     "answer": 0,
+     "explain": "copy makes a second file. move and ren leave you with one, and del removes it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does rmdir /s do?",
+     "options": [
+      "Removes a folder and everything in it",
+      "Removes a folder only when it is empty",
+      "Shows the size of a folder before removing",
+      "Saves a folder and then removes it"
+     ],
+     "answer": 0,
+     "explain": "The switch /s removes all the files and folders inside too. There is no undo.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Copy asks: Overwrite report.txt? You are not sure. What do you type?",
+     "options": [
+      "n",
+      "y",
+      "a",
+      "/y"
+     ],
+     "answer": 0,
+     "explain": "n keeps the old file. You can then look at both files before you decide.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command can put a file into another folder?",
+     "options": [
+      "move",
+      "ren",
+      "rmdir",
+      "type"
+     ],
+     "answer": 0,
+     "explain": "move changes the folder. ren only changes the name.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project: tidy the station",
+     "html": "<p>The station's folders are a mess. Make them tidy. You are in <code>Comet</code>.</p><ol><li>Move <code>neon-beat.mp3</code> from <code>Shows</code> to <code>Music</code>.</li><li>Move <code>station-id.wav</code> from <code>Music</code> to <code>Jingles</code>.</li><li>Look in <code>Logs</code> with <code>dir</code>, then delete <code>test.tmp</code>.</li><li>Rename the folder <code>Old Stuff</code> to <code>Archive</code>.</li><li>Copy <code>readme.txt</code> to drive <code>D:\\</code>.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Shows\\neon-beat.mp3": {
+        "size": 4100000
+       },
+       "C:\\Users\\Sam\\Comet\\Music\\station-id.wav": {
+        "size": 402000
+       },
+       "C:\\Users\\Sam\\Comet\\Logs\\test.tmp": "test\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "neon-beat.mp3 is in Music",
+       "fail": "Move Shows\\neon-beat.mp3 into the folder Music.",
+       "path": "Music\\neon-beat.mp3"
+      },
+      {
+       "type": "gone",
+       "label": "neon-beat.mp3 has left Shows",
+       "fail": "Use move, not copy, for the song.",
+       "path": "Shows\\neon-beat.mp3"
+      },
+      {
+       "type": "exists",
+       "label": "station-id.wav is in Jingles",
+       "fail": "Move Music\\station-id.wav into the folder Jingles.",
+       "path": "Jingles\\station-id.wav"
+      },
+      {
+       "type": "gone",
+       "label": "station-id.wav has left Music",
+       "fail": "Use move, not copy, for the jingle.",
+       "path": "Music\\station-id.wav"
+      },
+      {
+       "type": "gone",
+       "label": "test.tmp is deleted",
+       "fail": "Use del with the path Logs\\test.tmp",
+       "path": "Logs\\test.tmp"
+      },
+      {
+       "type": "exists",
+       "label": "The logs are still there",
+       "fail": "A log is missing. Press Start again and delete only test.tmp.",
+       "path": "Logs\\monday.log",
+       "given": true
+      },
+      {
+       "type": "exists",
+       "label": "Archive holds the old files",
+       "fail": "Rename Old Stuff to Archive with ren. The name with a space needs quote marks.",
+       "path": "Archive\\poster draft.txt"
+      },
+      {
+       "type": "gone",
+       "label": "Old Stuff is gone",
+       "fail": "Rename the old folder. Do not make a second one.",
+       "path": "Old Stuff"
+      },
+      {
+       "type": "exists",
+       "label": "readme.txt is on D:",
+       "fail": "Use copy, then readme.txt, then D:\\",
+       "path": "D:\\readme.txt"
+      },
+      {
+       "type": "exists",
+       "label": "readme.txt is still in Comet",
+       "fail": "Copy readme.txt. Do not move it.",
+       "path": "readme.txt",
+       "given": true
+      }
+     ],
+     "solution": [
+      "move Shows\\neon-beat.mp3 Music",
+      "move Music\\station-id.wav Jingles",
+      "dir /b Logs",
+      "del Logs\\test.tmp",
+      "ren \"Old Stuff\" Archive",
+      "copy readme.txt D:\\"
+     ],
+     "hint": "Do one step at a time, and check each one with dir. You need move, del, ren and copy.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "One file at a time is slow",
+     "html": "<p>Well done. The station is tidy.</p><p>But what if there were 200 songs to move? In Section 5, one command handles many files at once.</p>"
+    }
+   ]
+  }
+ ]
+}

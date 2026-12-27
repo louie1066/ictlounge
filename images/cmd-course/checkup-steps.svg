@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four steps of a network check-up</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="5" y="80" width="116" height="270" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="63.0" cy="112" r="21" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="63.0" y="121" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+  <rect x="27.0" y="154" width="72.0" height="46.8" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="31.8" y="158.8" width="62.4" height="37.199999999999996" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="57.599999999999994" y="200.8" width="10.799999999999999" height="8.4" rx="1" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="45.0" y="209.2" width="36.0" height="5.3999999999999995" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="63.0" y="250" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">This PC</text>
+  <text x="63.0" y="274" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700"></text>
+  <text x="63.0" y="306" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ipconfig</text>
+  <text x="63.0" y="330" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <path d="M123 215h24" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="149" y="80" width="128" height="270" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="213.0" cy="112" r="21" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="213.0" y="121" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+  <path d="M190.2 186V165.6M235.8 186V165.6" fill="none" stroke="#475569" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="177.0" y="186" width="72.0" height="25.2" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="191.4" cy="198.6" r="2.4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="203.4" cy="198.6" r="2.4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="215.4" cy="198.6" r="2.4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="227.4" cy="198.6" r="2.4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="213.0" y="250" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Router</text>
+  <text x="213.0" y="274" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700"></text>
+  <text x="213.0" y="306" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ping</text>
+  <text x="213.0" y="330" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">192.168.1.1</text>
+  <path d="M279 215h24" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="305" y="80" width="138" height="270" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="374.0" cy="112" r="21" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="374.0" y="121" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+  <path d="M349.3 202.3C329.8 201.0 332.4 176.3 354.5 178.9C357.1 158.1 389.6 156.8 393.5 176.3C416.9 173.7 418.2 202.3 397.4 202.3Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="374.0" y="250" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Internet</text>
+  <text x="374.0" y="274" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">address</text>
+  <text x="374.0" y="306" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ping</text>
+  <text x="374.0" y="330" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">203.0.113.10</text>
+  <path d="M445 215h24" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="471" y="80" width="164" height="270" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="553.0" cy="112" r="21" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="553.0" y="121" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="700">4</text>
+  <rect x="513.0" y="154" width="80" height="62" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M514.5 174V163a7.5 7.5 0 0 1 7.5 -7.5H584.0a7.5 7.5 0 0 1 7.5 7.5V174Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M513.0 174H593.0" stroke="#475569" stroke-width="2"/>
+  <circle cx="527.0" cy="164.0" r="4.5" fill="#ef4444"/>
+  <circle cx="543.0" cy="164.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="559.0" cy="164.0" r="4.5" fill="#22c55e"/>
+  <text x="553.0" y="202" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">www</text>
+  <text x="553.0" y="250" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Website</text>
+  <text x="553.0" y="274" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">name</text>
+  <text x="553.0" y="306" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ping</text>
+  <text x="553.0" y="330" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">www.example.com</text>
+  <path d="M60 396H580" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <text x="320" y="436" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Start close, move outwards</text>
+</svg>
