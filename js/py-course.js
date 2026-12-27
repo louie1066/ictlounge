@@ -1486,8 +1486,10 @@
 
     steps.forEach(function (step, i) {
       var kind = step.getAttribute("data-pc-step");
-      if (kind === "quiz") { initQuiz(step, function () { complete(i); }); }
-      if (kind === "fill") { initFill(step, function () { complete(i); }); }
+      // Artificial Intelligence: after a right answer, show the feedback, then glide on to Continue
+      function answered() { complete(i); if (AI) { resultThenContinue(step.querySelector("[data-pc-feedback]")); } }
+      if (kind === "quiz") { initQuiz(step, AI ? answered : function () { complete(i); }); }
+      if (kind === "fill") { initFill(step, AI ? answered : function () { complete(i); }); }
       if (kind === "trace") { initTrace(step, function () { complete(i); }); }
       if (kind === "table" && H.initTable) { H.initTable(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: a truth table to tap in
       if (kind === "write" && H.initWrite) { H.initWrite(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: an expression to type or tap

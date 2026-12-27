@@ -393,7 +393,7 @@
     var past = el("div", "aic-past"), back = button("aic-btn", "Back to this chat");
     add(past, el("span", "", "An earlier chat (read only)"), back);
     past.hidden = true;
-    var shown = [], viewing = null, finishing = null, panelPart = null, opener = null;
+    var shown = [], viewing = null, finishing = null, nudge = false, panelPart = null, opener = null;
 
     scroll.tabIndex = 0;
     scroll.setAttribute("role", "region");
@@ -415,7 +415,7 @@
 
     (o.chips || []).forEach(function (line) {
       var c = button("aic-chip", line);
-      c.addEventListener("click", function () { type(line); });
+      c.addEventListener("click", function () { pick(line); });
       chipBox.appendChild(c);
     });
     var hasChips = chipBox.childNodes.length > 0;
@@ -606,6 +606,7 @@
         finishing = reveal(fresh.node.querySelector(".aic-reply"), function () {
           finishing = null;
           live.textContent = "Nibble: " + fresh.msg.text;
+          if (nudge) { nudge = false; toContinue(); }
         });
         if (REDUCED.matches) { finishing = null; }
       }
@@ -618,6 +619,12 @@
       input.setSelectionRange(text.length, text.length);
       keepRow();
     }
+    // A tapped example: on a phone or tablet the text goes into the box and the keyboard closes (Send is one tap away)
+    function pick(line) {
+      if (!TOUCH.matches && !kit.PHONE.matches) { type(line); return; }
+      input.value = line; grow(); light();
+      input.blur();
+    }
     function grow() {
       input.style.height = "";
       if (input.value && input.scrollHeight > input.clientHeight) { input.style.height = Math.min(input.scrollHeight, 132) + "px"; }
@@ -627,11 +634,30 @@
       viewing = null;
       var text = input.value;
       input.value = ""; grow(); light();
+      nudge = !o.isTask;   // a practice window on a learn screen: move on to Continue once the reply is in
       o.m().send(text);
       var typing = kit.keyboardOpen();
       update(true);
       o.changed();
       toTop(typing);
+    }
+    // Learn screens: a moment after the reply, glide down until Continue shows, but never past the learner's message.
+    // Nothing moves if the learner scrolls, taps or types first.
+    function toContinue() {
+      var events = ["wheel", "touchstart", "keydown", "mousedown"];
+      var t = setTimeout(go, 2000);
+      function off() { events.forEach(function (n) { window.removeEventListener(n, stop); }); }
+      function stop() { clearTimeout(t); off(); }
+      events.forEach(function (n) { window.addEventListener(n, stop, { passive: true }); });
+      function go() {
+        off();
+        var btn = document.querySelector(".pc-continue"), head = document.querySelector(".site-header");
+        var mine = log.querySelector(".aic-msg--you:nth-last-child(2)") || log;
+        if (!btn || btn.disabled || !btn.getClientRects().length || !root.getClientRects().length || root.closest(".hc-full")) { return; }
+        var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        var move = Math.min(btn.getBoundingClientRect().bottom - view + 16, mine.getBoundingClientRect().top - (head ? head.offsetHeight : 0) - 12);
+        if (move > 0) { window.scrollBy({ top: move, behavior: REDUCED.matches ? "auto" : "smooth" }); }
+      }
     }
     // After Send: on a phone or tablet the keyboard closes, then the page glides so the top of the chat window is under the header
     function toTop(typing) {

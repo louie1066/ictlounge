@@ -153,7 +153,7 @@
     {
      "type": "learn",
      "title": "Two questions to ask",
-     "html": "<p>A clever-looking machine is not always AI. Ask:</p><ol><li>Could I write every step as a short, simple rule? If so, it is probably <strong>just a program</strong>.</li><li>Does it cope with things that are different every time, such as faces, speech or new questions? If so, it is probably <strong>AI</strong>.</li></ol><p>The line is not always sharp. People sometimes argue about where it goes.</p>"
+     "html": "<p>A clever-looking machine is not always AI. Ask:</p><ol><li>Could I write every step as a short, simple rule? If so, it is probably <strong>just a program</strong>.</li><li>Does it cope with things that are different every time, such as faces, speech or new questions? If so, it is probably <strong>AI</strong>.</li></ol><p>Here are some more examples:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Ordinary program (fixed rules)</th><th scope=\"col\">AI (learned from examples)</th></tr></thead><tbody><tr><td>An alarm clock rings at the set time</td><td>A phone keyboard guesses your next word</td></tr><tr><td>A till adds up a shopping bill</td><td>A photo app finds pictures of dogs</td></tr><tr><td>A vending machine drops a drink when you have paid enough</td><td>A video app suggests what to watch</td></tr><tr><td>A website checks that your password matches</td><td>A voice assistant understands a spoken question</td></tr></tbody></table></div><p>In ordinary programming, a person writes each rule. For example: <strong>IF the score is 100, THEN show a gold star</strong>.</p><p>The line is not always sharp. People sometimes argue about where it goes.</p>"
     },
     {
      "type": "quiz",
@@ -210,6 +210,26 @@
         "id": "chat",
         "text": "A chatbot that writes a new answer to almost any question",
         "box": "AI"
+       },
+       {
+        "id": "login",
+        "text": "A website that checks your password matches the saved one",
+        "box": "Just a program"
+       },
+       {
+        "id": "coins",
+        "text": "A game that adds 10 points for each coin you collect",
+        "box": "Just a program"
+       },
+       {
+        "id": "voice",
+        "text": "A voice assistant that understands spoken questions",
+        "box": "AI"
+       },
+       {
+        "id": "sign",
+        "text": "An app that reads a photo of a sign and translates it",
+        "box": "AI"
        }
       ]
      },
@@ -260,6 +280,34 @@
        "act": "put",
        "data": {
         "card": "chat",
+        "box": "AI"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "login",
+        "box": "Just a program"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "coins",
+        "box": "Just a program"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "voice",
+        "box": "AI"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "sign",
         "box": "AI"
        }
       }
