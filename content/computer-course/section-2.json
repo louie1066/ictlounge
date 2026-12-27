@@ -1,0 +1,1638 @@
+{
+ "lessons": [
+  {
+   "id": "a-good-place-for-your-pc",
+   "title": "A Good Place for Your PC",
+   "summary": "Choose a safe spot, sit comfortably and wipe a screen safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tess has a new PC",
+     "html": "<p>Tess runs Green Lane Community Garden and has bought her first computer. Where should it go?</p><p>A computer gets warm while it works. It lets the heat out through <strong>vents</strong>, which are small slots or holes. If they are covered, the PC can get too hot.</p><!--term--><ul><li>Put it on a hard, flat surface, such as a desk.</li><li>Leave space around the vents.</li><li>Do not use it on a bed, sofa, cushion or carpet.</li><li>Do not shut it inside a cupboard.</li></ul>",
+     "terms": [
+      {
+       "word": "Vents",
+       "say": "Slots or holes that let warm air out of a computer."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Water, sun and power",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Keep drinks away. A spill can damage the PC and can be dangerous with electricity. Have dry hands when you touch plugs. Never use a damaged cable, and never plug too many things into one socket.</p></aside><p>Pick a dry, airy room, out of direct sun and not too hot or cold. A <strong>surge protector</strong> is a good place to plug in. If a laptop comes in from the cold, let it warm up and dry before you switch it on.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Surge protector",
+       "say": "A block of sockets that helps to guard against sudden jumps in the electricity."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sit comfortably",
+     "html": "<p>A good seat saves aches later. Check these from the top down.</p><ul><li>The screen is about an arm's length away.</li><li>The top of the screen is level with your eyes.</li><li>Your shoulders are relaxed and your back is supported.</li><li>The keyboard is a little below elbow height, and your wrists are straight.</li><li>Your feet are flat on the floor or a footrest.</li></ul><p>Take a short break often: 5 to 10 minutes away from the screen each hour.</p>",
+     "image": {
+      "src": "computer-course/safe-desk.svg",
+      "alt": "A person sitting well at a computer desk, with the screen at eye level, straight wrists and flat feet.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A laptop needs care too",
+     "html": "<p>A laptop screen and keyboard are joined, so it is hard to get both at a good height. For long work, raise the laptop on a stand and add a separate keyboard and mouse.</p><p>A hot laptop resting on your legs for a long time can burn your skin. A table is better for you and for the laptop, because air can move around it.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a clean screen",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Always shut down and unplug before cleaning. Never spray liquid onto a computer.</p></aside><p>Tess's screen has fingerprints on it. Make it safe, clean all four marks, then get the PC working again.</p><p>Use a soft <strong>microfibre cloth</strong>, the kind often used for glasses. Wipe gently in one direction. If a real mark will not shift, dampen the cloth very slightly with water. Do not use window cleaner or paper towels.</p>",
+     "win": {
+      "lab": "clean",
+      "item": "screen",
+      "do": [
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "tool",
+        {
+         "id": "cloth"
+        }
+       ],
+       [
+        "use",
+        {
+         "spot": 1
+        }
+       ],
+       [
+        "use",
+        {
+         "spot": 2
+        }
+       ],
+       [
+        "use",
+        {
+         "spot": 3
+        }
+       ],
+       [
+        "use",
+        {
+         "spot": 4
+        }
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The PC was turned off first",
+       "fail": "Turn the PC off before anything touches the screen.",
+       "act": "off"
+      },
+      {
+       "type": "did",
+       "label": "The PC was unplugged",
+       "fail": "With the PC off, take its plug out.",
+       "act": "unplug"
+      },
+      {
+       "type": "is",
+       "label": "The screen is clean, dry and working again",
+       "fail": "Remove every mark, make sure nothing is wet, then plug in and turn on.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Turn off the PC.",
+      "Unplug it.",
+      "Pick the dry microfibre cloth.",
+      "Wipe the first mark.",
+      "Wipe the second mark.",
+      "Wipe the third mark.",
+      "Wipe the fourth mark.",
+      "Plug the PC in.",
+      "Turn it on."
+     ],
+     "hint": "Make it safe before you pick up a cloth."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where is the best place for Tess's computer?",
+     "options": [
+      "On a dry desk with space around its vents",
+      "On a soft bed where it cannot fall very far",
+      "Inside a closed cupboard to keep off dust",
+      "On a sunny windowsill next to the plants"
+     ],
+     "answer": 0,
+     "explain": "A hard, dry, flat surface with free space lets the warm air get away. Soft places and cupboards trap heat.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can pick a safe home for a computer and look after your body while you use it.</p>",
+     "remember": [
+      "Hard, dry, flat, with space for air. No drinks nearby.",
+      "Screen at arm's length, top at eye level. Take short breaks.",
+      "Before cleaning: shut down and unplug."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cables-and-ports",
+   "title": "Cables and Ports",
+   "summary": "Match each plug to its socket, without forcing anything.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is a port?",
+     "html": "<p>A <strong>cable</strong> is a covered wire with a <strong>plug</strong> on the end. A <strong>port</strong> is the socket on the computer that the plug fits into. Each shape has its own job.</p><!--term--><p>On a desktop PC, most ports are on the back of the case. A laptop has them along its sides.</p>",
+     "terms": [
+      {
+       "word": "Port",
+       "say": "A socket on a computer where a cable or device plugs in.",
+       "eg": "USB port"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Know the shapes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Plug</th><th scope=\"col\">Looks like</th><th scope=\"col\">Used for</th></tr></thead><tbody><tr><td>USB-A</td><td>Flat rectangle, one way up</td><td>Mouse, keyboard, memory stick</td></tr><tr><td>USB-C</td><td>Small oval, either way up</td><td>Many jobs, on newer devices</td></tr><tr><td>HDMI</td><td>Wide, two slanted corners</td><td>Picture and sound to a screen</td></tr><tr><td>DisplayPort</td><td>Wide, one slanted corner</td><td>Picture and sound to a screen</td></tr><tr><td>Network (Ethernet)</td><td>Chunky, with a clip</td><td>Internet by cable</td></tr></tbody></table></div><p>If a plug will not go in, <strong>stop</strong>. Check the shape and turn it the right way round. Never force it.</p>",
+     "image": {
+      "src": "computer-course/plugs-side-by-side.svg",
+      "alt": "Six computer plugs side by side: USB-A, USB-C, HDMI, DisplayPort, network and sound.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Sound and power",
+     "html": "<p>Round sound sockets are small. Where they have colours, <strong>lime green</strong> is for speakers or headphones, <strong>pink</strong> for a microphone and <strong>light blue</strong> for sound coming in. Many PCs have one shared headset socket, so look for the little symbols.</p><p>A desktop power socket takes a lead with a three-pin end. Beside it there is often a switch marked <strong>I</strong> for on and <strong>O</strong> for off.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find the ports",
+     "html": "<p>This is the back of a desktop PC. Click, or tap, each socket that the game asks for.</p>",
+     "win": {
+      "lab": "point",
+      "scene": "back",
+      "find": [
+       "powersocket",
+       "usb",
+       "hdmi",
+       "network",
+       "audio"
+      ],
+      "do": [
+       [
+        "tap",
+        {
+         "part": "powersocket"
+        }
+       ],
+       [
+        "tap",
+        {
+         "part": "usb"
+        }
+       ],
+       [
+        "tap",
+        {
+         "part": "hdmi"
+        }
+       ],
+       [
+        "tap",
+        {
+         "part": "network"
+        }
+       ],
+       [
+        "tap",
+        {
+         "part": "audio"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "All five kinds of socket are found",
+       "fail": "Read which socket is wanted, and compare the shapes with the table.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Click the power socket.",
+      "Click the USB ports.",
+      "Click the HDMI port.",
+      "Click the network port.",
+      "Click the audio sockets."
+     ],
+     "hint": "HDMI has two cut corners. DisplayPort has only one."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what is each cable for?",
+     "html": "<p>Ivan has emptied a box of cables onto the table. Put each one in the box that says what it does.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "picture",
+        "label": "Picture to a screen"
+       },
+       {
+        "id": "sound",
+        "label": "Sound"
+       },
+       {
+        "id": "net",
+        "label": "Internet by cable"
+       },
+       {
+        "id": "power",
+        "label": "Power"
+       }
+      ],
+      "cards": [
+       {
+        "id": "hdmi",
+        "label": "HDMI cable",
+        "box": "picture",
+        "why": "HDMI carries the picture, and sound with it, to a screen."
+       },
+       {
+        "id": "dp",
+        "label": "DisplayPort cable",
+        "box": "picture",
+        "why": "DisplayPort joins a computer to a screen."
+       },
+       {
+        "id": "green",
+        "label": "Speakers with a round green plug",
+        "box": "sound",
+        "why": "The lime green plug is for speakers or headphones."
+       },
+       {
+        "id": "ethernet",
+        "label": "Network cable with a clip",
+        "box": "net",
+        "why": "The network cable joins the PC to the router for the internet."
+       },
+       {
+        "id": "lead",
+        "label": "Three-pin power lead",
+        "box": "power",
+        "why": "This lead brings electricity to the PC."
+       },
+       {
+        "id": "charger",
+        "label": "Laptop charger",
+        "box": "power",
+        "why": "The charger brings electricity to fill the battery."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "hdmi",
+         "box": "picture"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "dp",
+         "box": "picture"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "green",
+         "box": "sound"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "ethernet",
+         "box": "net"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "lead",
+         "box": "power"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "charger",
+         "box": "power"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every cable is with its job",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put HDMI cable in Picture to a screen.",
+      "Put DisplayPort cable in Picture to a screen.",
+      "Put the green plug in Sound.",
+      "Put the network cable in Internet by cable.",
+      "Put the power lead in Power.",
+      "Put the laptop charger in Power."
+     ],
+     "hint": "Two cards go to the screen box and two to the power box."
+    },
+    {
+     "type": "learn",
+     "title": "Two screen sockets?",
+     "html": "<p>Some desktop PCs have an extra part called a <strong>graphics card</strong>, which makes the picture. Then there can be screen ports in two places on the back.</p><p>Plug the screen into the ports on the <strong>graphics card</strong>. On many tall PCs, these sit sideways, lower down. The upright ports higher up are often switched off.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A plug will not slide into a port. What should you do?",
+     "options": [
+      "Stop and check its shape and way round",
+      "Push much harder until it clicks into place",
+      "Trim the plug a little so that it can fit",
+      "Wiggle it firmly from side to side until in"
+     ],
+     "answer": 0,
+     "explain": "A plug that fits goes in without a fight. Forcing it can bend pins and break the port.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can tell the plugs apart, so the back of a PC is no longer a mystery.</p>",
+     "remember": [
+      "Each port has its own shape.",
+      "Never force a plug.",
+      "With a graphics card, plug the screen into the card."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connect-a-desktop-pc",
+   "title": "Connect a Desktop PC",
+   "summary": "Join up the cables in a safe order, then switch on.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A safe order",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Use dry hands and undamaged cables. Do not overload a socket. Never open the computer case or the power supply.</p></aside><p>Set out the monitor and case where they will stay. Then work in this order, with the power <strong>off</strong>:</p><ol><li>Screen cable, from the monitor to the PC.</li><li>Keyboard and mouse, into USB ports.</li><li>Speakers and network cable, if you have them.</li><li>Power leads, <strong>last</strong>.</li></ol><p>Saving power until last means nothing is live while you fiddle.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "How the practice bench works",
+     "html": "<p>Below, you connect a pretend PC. Pick a cable from the list, then pick the port where it goes. A wrong port is refused and you are told why, so you can safely try.</p><p>To take a cable out, pick it in the list again.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the cables first",
+     "html": "<p>Connect everything except the two power leads: the HDMI cable, keyboard, mouse, speakers and network cable.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "do": [
+       [
+        "plug",
+        {
+         "cable": "video",
+         "port": "hdmi"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "keyboard",
+         "port": "usb1"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "mouse",
+         "port": "usb2"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "speakers",
+         "port": "audio"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "network",
+         "port": "network"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The screen cable is in",
+       "fail": "Find the wide port with two slanted corners for the HDMI cable.",
+       "what": "plugged.video",
+       "is": "hdmi"
+      },
+      {
+       "type": "did",
+       "label": "The keyboard is connected",
+       "fail": "The keyboard needs a flat rectangle port.",
+       "act": "plug",
+       "args": {
+        "cable": "keyboard"
+       }
+      },
+      {
+       "type": "did",
+       "label": "The mouse is connected",
+       "fail": "The mouse needs a flat rectangle port too.",
+       "act": "plug",
+       "args": {
+        "cable": "mouse"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The speakers are connected",
+       "fail": "The speakers have a thin round plug.",
+       "what": "plugged.speakers",
+       "is": "audio"
+      },
+      {
+       "type": "is",
+       "label": "The network cable is connected",
+       "fail": "Look for the port that takes a chunky plug with a clip.",
+       "what": "plugged.network",
+       "is": "network"
+      }
+     ],
+     "solution": [
+      "Put the HDMI cable in the HDMI port.",
+      "Put the keyboard in a USB port.",
+      "Put the mouse in another USB port.",
+      "Put the speakers in the round green port.",
+      "Put the network cable in the network port."
+     ],
+     "hint": "Match the shape of each plug to the shape of a port."
+    },
+    {
+     "type": "learn",
+     "title": "Power, then switches",
+     "html": "<p>Now the power leads go in: one to the PC and one to the monitor, each to the wall or surge protector. Then switch on in this order:</p><ol><li>The switch on the back of the PC, if it has one (<strong>I</strong> is on).</li><li>The wall socket, if it has a switch.</li><li>The monitor button.</li><li>The PC's power button.</li></ol><p>A small light usually shows that a device has power.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: bring it to life",
+     "html": "<p>The other cables are in. Add both power leads, then switch everything on until the desktop, the main screen with small pictures and a bar, shows.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "plugged": {
+       "video": "hdmi",
+       "keyboard": "usb1",
+       "mouse": "usb2",
+       "speakers": "audio",
+       "network": "network"
+      },
+      "do": [
+       [
+        "plug",
+        {
+         "cable": "pcpower",
+         "port": "pcsocket"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "monitorpower",
+         "port": "monitorsocket"
+        }
+       ],
+       [
+        "flip",
+        {
+         "what": "psu"
+        }
+       ],
+       [
+        "flip",
+        {
+         "what": "wall"
+        }
+       ],
+       [
+        "press",
+        {
+         "what": "monitor"
+        }
+       ],
+       [
+        "press",
+        {
+         "what": "pc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The PC has its power lead",
+       "fail": "The thick three-pin lead goes into the socket on the PC.",
+       "what": "plugged.pcpower",
+       "is": "pcsocket"
+      },
+      {
+       "type": "is",
+       "label": "The monitor has its power lead",
+       "fail": "The monitor needs a power lead of its own.",
+       "what": "plugged.monitorpower",
+       "is": "monitorsocket"
+      },
+      {
+       "type": "is",
+       "label": "The desktop is showing",
+       "fail": "Check the switch on the back, the wall switch, the monitor button and the PC button.",
+       "what": "ready",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Plug in the PC power lead.",
+      "Plug in the monitor power lead.",
+      "Turn on the switch on the back.",
+      "Turn on the wall switch.",
+      "Press the monitor button.",
+      "Press the PC power button."
+     ],
+     "hint": "There are two leads, two switches and two buttons."
+    },
+    {
+     "type": "quiz",
+     "ask": "When you set up a desktop PC, which cables should go in last?",
+     "options": [
+      "The power leads for the PC and the monitor",
+      "The cables for the keyboard and for the mouse",
+      "The screen cable from the monitor to the PC",
+      "The speaker cable and also the network cable"
+     ],
+     "answer": 0,
+     "explain": "With the power left until last, nothing is live while you connect the other parts.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have connected a whole desktop PC. On a real one, look at each plug and port before you push.</p>",
+     "remember": [
+      "Power off while you connect. Power leads go in last.",
+      "Monitor and PC each need power and their own button.",
+      "Never open the case or the power supply."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connect-a-laptop",
+   "title": "Connect a Laptop",
+   "summary": "Charge the battery, open the lid and switch on.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Less to plug in",
+     "html": "<p>A laptop has its screen, keyboard and touchpad built in. It also has a <strong>battery</strong>, a store of power inside it, so it can work away from a socket.</p><!--term--><p>Its <strong>charger</strong> fills the battery. It usually has a small block on the lead. One end goes into the laptop and the other into the wall. Plug in with dry hands. A mouse is optional.</p>",
+     "terms": [
+      {
+       "word": "Battery",
+       "say": "A part that stores power so a device can work unplugged."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Charger safety",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not use a charger or lead that is cracked, bare or burnt. Use the charger made for your laptop, or one its maker approves. If the battery or case looks swollen, stop using it and ask for help. Never try to open it.</p></aside><p>While charging or working, keep the laptop on a hard surface so the vents stay clear. Do not leave it charging on a bed or under a cushion.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Opening, closing and starting",
+     "html": "<p>The <strong>lid</strong> is the half with the screen. Open it gently, holding the middle of its edge. Then press the power button.</p><p>On many laptops, closing the lid does <strong>not</strong> turn it off. It goes to <strong>sleep</strong>, a low power rest. Open it again and you can usually carry on.</p><p>A very flat battery may need to charge for at least 30 minutes before the laptop will start.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: start Tess's laptop",
+     "html": "<p>The battery is nearly empty. Connect the charger and the mouse, turn on the wall switch and start the laptop.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "laptop",
+      "battery": 15,
+      "do": [
+       [
+        "plug",
+        {
+         "cable": "charger",
+         "port": "chargeport"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "mouse",
+         "port": "usb1"
+        }
+       ],
+       [
+        "flip",
+        {
+         "what": "wall"
+        }
+       ],
+       [
+        "press",
+        {
+         "what": "pc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The charger is connected",
+       "fail": "The charger's small round plug goes into the laptop.",
+       "what": "plugged.charger",
+       "is": "chargeport"
+      },
+      {
+       "type": "is",
+       "label": "The wall socket is on",
+       "fail": "A charger gives nothing while the wall switch is off.",
+       "what": "on.wall",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The laptop is on, with its mouse ready",
+       "fail": "Connect the mouse to a USB port and press the power button.",
+       "what": "ready",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Plug in the charger.",
+      "Plug the mouse into a USB port.",
+      "Turn on the wall switch.",
+      "Press the power button."
+     ],
+     "hint": "Give it power first. The mouse goes in any USB port."
+    },
+    {
+     "type": "quiz",
+     "ask": "You close the lid of a laptop. On many laptops, what happens?",
+     "options": [
+      "It goes to sleep and keeps your place",
+      "It shuts down fully and closes your apps",
+      "It restarts itself ready for next morning",
+      "It empties the battery to protect the PC"
+     ],
+     "answer": 0,
+     "explain": "Closing the lid often means sleep. Laptops can be set differently, so check what yours does.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can get a laptop ready, whether it is on the desk or has been away from power for a while.</p>",
+     "remember": [
+      "The charger joins the laptop to the wall and fills the battery.",
+      "Closing the lid often means sleep, not off.",
+      "Never use a damaged charger or a swollen battery."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "switch-on-and-sign-in",
+   "title": "Switch On and Sign In",
+   "summary": "See what a first start asks, then sign in with a PIN.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The first start",
+     "html": "<p>The first time a new PC starts, Windows asks some questions. This is called <strong>setup</strong>. The usual order is below, but it can vary.</p><ol><li>Language, country or region, and keyboard.</li><li>The internet, usually by <strong>Wi-Fi</strong>.</li><li>Updates (fixes and improvements), then the <strong>licence terms</strong> (rules to read and accept).</li><li>Sometimes a name for the PC.</li><li>Your account, then a PIN.</li><li>Privacy choices and extra offers.</li></ol><p>A PC set up by a shop, school or family may skip all of this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Wi-Fi",
+       "say": "A way to reach the internet without a cable, using radio signals."
+      }
+     ],
+     "image": {
+      "src": "computer-course/first-start-screens.svg",
+      "alt": "The usual first start screens in order: language and country, keyboard, Wi-Fi, account, then PIN and privacy.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Accounts and choices",
+     "html": "<p>An <strong>account</strong> is your own space on a PC or service. Windows 11 Home needs the internet to finish setup, and usually asks for a <strong>Microsoft account</strong>: an email address and a password.</p><!--term--><p>Keep the password private. You may need to type a little here. If that is new, sit with someone you trust and do the typing yourself.</p><p>Read each privacy choice and extra offer. Some offers cost money, and you can look for a way to say no.</p>",
+     "terms": [
+      {
+       "word": "Account",
+       "say": "Your own name and password, which keep your things separate from other people's."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Your PIN",
+     "html": "<p>A <strong>PIN</strong> is a short secret number that signs you in on one PC. You choose it during setup.</p><!--term--><p>The practice PIN here is <strong>2580</strong>. A real PIN must be harder to guess, so avoid patterns, birthdays and <strong>1234</strong>. Tell nobody.</p><p>If you forget it and use a Microsoft account, look for <strong>I forgot my PIN</strong> under the PIN box.</p>",
+     "terms": [
+      {
+       "word": "PIN",
+       "say": "A secret number that signs you in on one PC."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "First, type some numbers",
+     "html": "<p>Before signing in, practise the number keys. They are in a row near the top of the keyboard. <strong>Enter</strong> is a large key to the right of the letters. It tells the PC you have finished.</p><p>Click the typing box, type each number, then press Enter. If you make a mistake, the <strong>Backspace</strong> key rubs it out. The drawn keyboard shows where to find each key.</p>",
+     "win": {
+      "lab": "keys",
+      "lines": [
+       "2580",
+       "1937"
+      ],
+      "keyboard": true,
+      "do": [
+       [
+        "type",
+        {
+         "text": "2580"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ],
+       [
+        "type",
+        {
+         "text": "1937"
+        }
+       ],
+       [
+        "enter",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Both numbers are typed and entered",
+       "fail": "Type the number on the screen, then press Enter. Do this for both lines.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type 2580.",
+      "Press Enter.",
+      "Type 1937.",
+      "Press Enter."
+     ],
+     "hint": "Watch which key lights up on the drawn keyboard."
+    },
+    {
+     "type": "learn",
+     "title": "Try it: three steps to get in",
+     "html": "<p>This practice PC is off. It is already set up, so it asks only for the PIN.</p><ol><li>Press the <strong>Power</strong> button.</li><li>Click the <strong>lock screen</strong>, the picture with the time.</li><li>Type <strong>2580</strong>. If nothing happens, press Enter.</li></ol><p>A wrong PIN here does no harm.</p>",
+     "win": {
+      "power": "off",
+      "world": "garden"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sign in for Tess",
+     "html": "<p>Tess wants to see the desktop, the main screen you reach after signing in. Start the PC and sign in.</p>",
+     "win": {
+      "power": "off",
+      "do": [
+       [
+        "power_on",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Tess is signed in and the desktop shows",
+       "fail": "Switch on, get past the picture with the time, then enter the PIN.",
+       "what": "power",
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Press the Power button.",
+      "Click the lock screen.",
+      "Type 2580.",
+      "Press Enter if the desktop has not appeared."
+     ],
+     "hint": "The PIN is 2580."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is the best idea for a real PIN?",
+     "options": [
+      "A number that is hard to guess and kept private",
+      "The year you were born, so that it is not forgotten",
+      "The numbers 1234, which are very quick to type",
+      "A number written on a note stuck to the screen"
+     ],
+     "answer": 0,
+     "explain": "A PIN protects your files. Others can guess birthdays and simple patterns, and anyone can read a note.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know what a first start may ask, and you can sign in.</p>",
+     "remember": [
+      "Setup asks about language, internet, account and PIN. The order can vary.",
+      "A PIN is secret and hard to guess.",
+      "Power button, lock screen, PIN, desktop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "switch-off-the-right-way",
+   "title": "Switch Off the Right Way",
+   "summary": "Choose sleep, restart or shut down, and know what to do if the PC freezes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three good ways to stop",
+     "html": "<p>On the practice PC, the <strong>Start</strong> button is the four round dots at the bottom. Click it, then click the <strong>Power</strong> symbol in the panel that opens.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">What happens</th><th scope=\"col\">Use it when</th></tr></thead><tbody><tr><td>Sleep</td><td>Rests on little power and keeps your place</td><td>You will be back soon</td></tr><tr><td>Shut down</td><td>Closes things and turns off</td><td>You have finished</td></tr><tr><td>Restart</td><td>Turns off, then starts again</td><td>Something is behaving oddly</td></tr></tbody></table></div><p><strong>Save</strong> your work first, which means storing it as a file so it is kept. Section 5 shows how.</p>",
+     "image": {
+      "src": "computer-course/four-ways-to-stop.svg",
+      "alt": "Four ways to stop: sleep for a short break, shut down when finished, restart for odd behaviour and hold the button only when frozen.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Why not pull the plug?",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not switch off at the wall or pull the lead while a PC is running. You can lose work and damage files.</p></aside><p>Shut down first, and wait until the screen and lights go off. The exception is danger, such as smoke or a spill, if you can reach the switch safely.</p><p>Pressing the power button or closing a laptop lid often means <strong>sleep</strong>, so use the Start menu when you want to shut down.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try it: sleep and wake",
+     "html": "<p>Explore as much as you like. This pretend PC cannot harm your own computer, and nothing here can be lost for good.</p><ol><li>Click <strong>Start</strong>, then <strong>Power</strong>, then <strong>Sleep</strong>.</li><li>Click the dark screen to wake the PC.</li><li>Click the lock screen and type <strong>2580</strong>.</li></ol>",
+     "win": {
+      "world": "garden"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finished for the day",
+     "html": "<p>Tess has finished at the computer and is going home. Turn the PC off properly.</p>",
+     "win": {
+      "do": [
+       [
+        "shutdown",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The PC is shut down",
+       "fail": "Choose the option that turns the PC off, not the one that rests it.",
+       "what": "power",
+       "is": "off"
+      }
+     ],
+     "solution": [
+      "Click Start.",
+      "Click Power.",
+      "Click Shut down."
+     ],
+     "hint": "The choices are inside the Start menu."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: behaving oddly",
+     "html": "<p>The PC has started to behave strangely. Give it a fresh start, then sign in again.</p>",
+     "win": {
+      "do": [
+       [
+        "restart",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The PC has restarted",
+       "fail": "Pick the choice that turns the PC off and on again by itself.",
+       "act": "restart"
+      },
+      {
+       "type": "is",
+       "label": "You are signed in again",
+       "fail": "After the restart, open the lock screen and enter 2580.",
+       "what": "power",
+       "given": true,
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Click Start.",
+      "Click Power.",
+      "Click Restart.",
+      "Click the lock screen.",
+      "Type 2580."
+     ],
+     "hint": "One choice closes everything and then starts again."
+    },
+    {
+     "type": "learn",
+     "title": "If the PC is frozen",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Holding the power button throws away any work that was not saved. Use it only when a PC is frozen. <strong>Never cut the power while the PC is updating</strong>, because this can stop Windows from starting.</p></aside><p><strong>Frozen</strong> means nothing answers: the pointer or the screen is stuck. First, wait a minute. It may catch up.</p><p>If it is still stuck, press and <strong>hold</strong> the power button until the PC turns off. This is often about 10 seconds, but it differs between makes. Then wait a moment and press it once to start.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Choose the right word for each gap.",
+     "code": [
+      "For a short break, choose [[Sleep]].",
+      "When you have finished, choose [[Shut down]].",
+      "If the PC behaves oddly, choose [[Restart]]."
+     ],
+     "extra": [
+      "Hold",
+      "Unplug"
+     ],
+     "explain": "Sleep keeps your place, shut down turns the PC off and restart gives it a fresh start."
+    },
+    {
+     "type": "quiz",
+     "ask": "The PC is showing a message that it is installing updates. What should you do?",
+     "options": [
+      "Leave the power on and wait for it",
+      "Hold the power button until it is dark",
+      "Switch it off at the wall straight away",
+      "Pull out the lead and then plug it in"
+     ],
+     "answer": 0,
+     "explain": "Cutting the power during an update can stop Windows from starting. Updates can take a while, so wait.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can leave a PC safely, whatever the reason.</p>",
+     "remember": [
+      "Sleep for a break, shut down when done, restart for odd behaviour.",
+      "Never cut the power during an update.",
+      "Frozen: wait first, then hold the power button."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pc-something-went-wrong",
+   "title": "Something Went Wrong?",
+   "summary": "A calm order of checks for a dark screen, no sound, a frozen PC or a flat laptop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stay calm and check in order",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> If you smell burning or see smoke or sparks, stop. Get away and call for help. After a spill, switch off at the wall only if it is dry and safe there. Never open the case or power supply.</p></aside><ol><li><strong>Power:</strong> sockets, switches and lights.</li><li><strong>Cables:</strong> with dry hands, check they are fully in and not damaged.</li><li><strong>Screen:</strong> on, with the right input.</li><li><strong>Sound:</strong> volume up, speakers on.</li><li><strong>Wait</strong> a few minutes.</li><li><strong>Hold the power button</strong>, only if frozen. Unsaved work is lost. Never during an update.</li><li><strong>Ask for help.</strong></li></ol><p>Change one thing at a time, then look again.</p>",
+     "image": {
+      "src": "computer-course/calm-checks.svg",
+      "alt": "Seven checks in order: power, cables, screen, sound, wait, hold the power button, ask for help.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Fault 1: the screen is black",
+     "html": "<p>Tess says: \"The screen is black, and the PC shows no light!\" Start with the first check, power. Find the cause and get the desktop back.</p><p>On a real PC, check the power leads and the switch on the back too. If only the screen is dark, check the monitor's own power button.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "fault": "wall",
+      "do": [
+       [
+        "flip",
+        {
+         "what": "wall"
+        }
+       ],
+       [
+        "press",
+        {
+         "what": "pc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Electricity is reaching the PC again",
+       "fail": "Look at the wall socket and its switch.",
+       "what": "on.wall",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The desktop is back",
+       "fail": "Once there is power, the PC still needs its own button pressed.",
+       "what": "ready",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Turn on the wall switch.",
+      "Press the PC power button."
+     ],
+     "hint": "Is the wall switch on?"
+    },
+    {
+     "type": "code",
+     "title": "Fault 2: \"No signal\"",
+     "html": "<p>The monitor is on but says <strong>No signal</strong>. That means no picture is reaching it. Check the cable from the PC.</p><p>On a real PC, also check that the monitor's <strong>Input</strong> or <strong>Source</strong> button is set to the socket you used.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "fault": "video",
+      "do": [
+       [
+        "plug",
+        {
+         "cable": "video",
+         "port": "hdmi"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The picture is back",
+       "fail": "One cable between the PC and the screen is loose. Connect it.",
+       "what": "ready",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Plug the HDMI cable into the HDMI port."
+     ],
+     "hint": "Look at the list of cables. Which one is not in?"
+    },
+    {
+     "type": "code",
+     "title": "Fault 3: no sound",
+     "html": "<p>Ivan plays a video about beans, but hears nothing. Get some sound.</p><p>On a real PC, check that the speakers are plugged in and switched on, that the sound is not <strong>muted</strong> (silenced), and that headphones are unplugged. Then try a restart.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "fault": "sound",
+      "do": [
+       [
+        "volume",
+        {
+         "to": 50
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The PC is making sound",
+       "fail": "The speakers are connected, so check how loud the PC is set to be.",
+       "what": "sound",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Louder."
+     ],
+     "hint": "Look at the volume number under the picture."
+    },
+    {
+     "type": "learn",
+     "title": "Waiting, then holding",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Holding the power button throws away any work that was not saved. Use it only when a PC is frozen. <strong>Never cut the power while the PC is updating</strong>, because this can stop Windows from starting.</p></aside><p>A black screen can be an update at work. Wait at least 5 minutes, and longer if it says it is updating.</p><p>A frozen PC ignores the mouse and keyboard. Give it a minute. If nothing changes, hold the power button until it turns off, often about 10 seconds. Then press it once.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Fault 4: the PC is frozen",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Unsaved work will be lost. Never do this during an update.</p></aside><p>You have waited, and this PC still will not answer. It is not updating. Turn it off the last-resort way, then start it again. On the practice bench there is a button called <strong>Hold the power button</strong>.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "fault": "frozen",
+      "do": [
+       [
+        "hold",
+        {}
+       ],
+       [
+        "press",
+        {
+         "what": "pc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The frozen PC was turned off with the power button",
+       "fail": "Use the long hold on the power button, not the wall switch.",
+       "act": "hold"
+      },
+      {
+       "type": "is",
+       "label": "The PC is working again",
+       "fail": "When it is off, press the power button once.",
+       "what": "ready",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Hold the power button.",
+      "Press the power button once."
+     ],
+     "hint": "A short press does nothing on a frozen PC."
+    },
+    {
+     "type": "code",
+     "title": "Fault 5: the flat laptop",
+     "html": "<p>Tess left the laptop unplugged all weekend and now it will not start. Bring it back. The practice bench speeds up time, but a real flat battery may need at least 30 minutes.</p>",
+     "win": {
+      "lab": "bench",
+      "pc": "laptop",
+      "fault": "battery",
+      "do": [
+       [
+        "plug",
+        {
+         "cable": "charger",
+         "port": "chargeport"
+        }
+       ],
+       [
+        "wait",
+        {}
+       ],
+       [
+        "press",
+        {
+         "what": "pc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The charger is connected",
+       "fail": "A flat battery needs the charger.",
+       "what": "plugged.charger",
+       "is": "chargeport"
+      },
+      {
+       "type": "is",
+       "label": "The laptop is working again",
+       "fail": "Let the battery charge for a while, then press the power button.",
+       "what": "ready",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Plug in the charger.",
+      "Press Wait a few minutes.",
+      "Press the power button."
+     ],
+     "hint": "Power first, then patience."
+    },
+    {
+     "type": "quiz",
+     "ask": "A desktop PC will not start and shows no lights. What should you check first?",
+     "options": [
+      "That it has power at the socket and switches",
+      "That the speakers are turned up loud enough",
+      "That the monitor shows the correct input",
+      "That the network cable is pushed right in"
+     ],
+     "answer": 0,
+     "explain": "With no lights at all, start with power: the lead, the wall switch and the switch on the back.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Many scary problems have small causes. If your checks do not help, asking someone is the right step. Tell them what you saw and what you have tried.</p>",
+     "remember": [
+      "Power, cables, screen, sound, wait, hold the button, ask.",
+      "Never open the case or power supply.",
+      "Never cut the power during an update."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know, then set up a PC on your own.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Why should the vents of a computer be left uncovered?",
+     "options": [
+      "So that warm air can get out of it",
+      "So that the sound can be much louder",
+      "So that the Wi-Fi signal can get in",
+      "So that the battery can fill by itself"
+     ],
+     "answer": 0,
+     "explain": "Computers make heat. Covered vents trap it, and a hot computer can slow down, switch off or be damaged.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which plug is wide and has two slanted lower corners?",
+     "options": [
+      "HDMI, for picture and sound",
+      "USB-A, for a mouse or keyboard",
+      "Ethernet, for a network cable",
+      "USB-C, the small oval one"
+     ],
+     "answer": 0,
+     "explain": "HDMI carries picture and sound to a screen. DisplayPort looks similar but has one slanted corner.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "How should you clean a computer screen?",
+     "options": [
+      "Shut down, unplug and wipe with a soft cloth",
+      "Leave it on and spray window cleaner over it",
+      "Shut down and scrub it with a dry paper towel",
+      "Leave it on and use a vacuum cleaner on it"
+     ],
+     "answer": 0,
+     "explain": "Make it safe first, then wipe gently with a microfibre cloth that is dry or only slightly damp.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You are stopping for a short break and want to carry on quickly. What do you choose?",
+     "options": [
+      "Sleep",
+      "Shut down",
+      "Restart",
+      "Unplug"
+     ],
+     "answer": 0,
+     "explain": "Sleep uses little power and keeps your place.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A PC has been frozen for a while and is not updating. What is the last-resort step?",
+     "options": [
+      "Hold the power button until it turns off",
+      "Press the monitor button several times over",
+      "Open the case and check the parts inside",
+      "Pull the keyboard out and put it back in"
+     ],
+     "answer": 0,
+     "explain": "Holding the power button forces the PC off. Unsaved work is lost, so wait first.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project: the garden office PC",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Dry hands, undamaged cables, and never open the case.</p></aside><p>Set up the PC in Tess's new office from nothing.</p><ol><li>Connect all the cables, leaving power until last.</li><li>Switch everything on and see the desktop.</li></ol>",
+     "win": {
+      "lab": "bench",
+      "pc": "desktop",
+      "do": [
+       [
+        "plug",
+        {
+         "cable": "video",
+         "port": "hdmi"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "keyboard",
+         "port": "usb1"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "mouse",
+         "port": "usb2"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "speakers",
+         "port": "audio"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "network",
+         "port": "network"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "pcpower",
+         "port": "pcsocket"
+        }
+       ],
+       [
+        "plug",
+        {
+         "cable": "monitorpower",
+         "port": "monitorsocket"
+        }
+       ],
+       [
+        "flip",
+        {
+         "what": "psu"
+        }
+       ],
+       [
+        "flip",
+        {
+         "what": "wall"
+        }
+       ],
+       [
+        "press",
+        {
+         "what": "monitor"
+        }
+       ],
+       [
+        "press",
+        {
+         "what": "pc"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The screen is connected to the PC",
+       "fail": "Connect the HDMI cable.",
+       "what": "plugged.video",
+       "is": "hdmi"
+      },
+      {
+       "type": "did",
+       "label": "The keyboard is connected",
+       "fail": "Give the keyboard a USB port.",
+       "act": "plug",
+       "args": {
+        "cable": "keyboard"
+       }
+      },
+      {
+       "type": "did",
+       "label": "The mouse is connected",
+       "fail": "Give the mouse a USB port.",
+       "act": "plug",
+       "args": {
+        "cable": "mouse"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The speakers are connected",
+       "fail": "The speakers use the round green port.",
+       "what": "plugged.speakers",
+       "is": "audio"
+      },
+      {
+       "type": "is",
+       "label": "The network cable is connected",
+       "fail": "Find the port for the plug with a clip.",
+       "what": "plugged.network",
+       "is": "network"
+      },
+      {
+       "type": "is",
+       "label": "The PC has power connected",
+       "fail": "The PC needs its three-pin lead.",
+       "what": "plugged.pcpower",
+       "is": "pcsocket"
+      },
+      {
+       "type": "is",
+       "label": "The monitor has power connected",
+       "fail": "The monitor needs its own lead.",
+       "what": "plugged.monitorpower",
+       "is": "monitorsocket"
+      },
+      {
+       "type": "is",
+       "label": "The switch on the back is on",
+       "fail": "Check the switch beside the PC's power socket.",
+       "what": "on.psu",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The monitor is on",
+       "fail": "The screen has its own button.",
+       "what": "on.monitor",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The desktop is showing",
+       "fail": "With the power on everywhere, press the PC's own button.",
+       "what": "screen",
+       "is": "desktop"
+      }
+     ],
+     "solution": [
+      "Connect the HDMI cable, keyboard, mouse, speakers and network cable.",
+      "Plug in both power leads.",
+      "Turn on the switch on the back and the wall switch.",
+      "Press the monitor button.",
+      "Press the PC power button."
+     ],
+     "hint": "Cables, power, switches, then buttons.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project: Tess's first evening",
+     "html": "<p>The new PC is ready, and Tess wants to see it work. Start it, sign in with the practice PIN, <strong>2580</strong>, and then turn it off the right way for the night.</p>",
+     "win": {
+      "power": "off",
+      "do": [
+       [
+        "power_on",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ],
+       [
+        "shutdown",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You signed in",
+       "fail": "Press Power, click the lock screen, then type the PIN.",
+       "act": "signin"
+      },
+      {
+       "type": "did",
+       "label": "You shut the PC down properly",
+       "fail": "Click Start, then Power, then Shut down.",
+       "act": "shutdown"
+      }
+     ],
+     "solution": [
+      "Press the Power button.",
+      "Click the lock screen.",
+      "Type 2580.",
+      "Click Start, then Power.",
+      "Click Shut down."
+     ],
+     "hint": "There are three steps to get in. The way out is in the Start menu.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can set up a computer, start it, stop it and deal with common trouble. Well done. Tess is ready to begin.</p><p>Want more? Later, the <a href=\"../windows-course/index.html\">Windows 11 course</a> goes further with signing in and power choices.</p>",
+     "remember": [
+      "Safe place, correct ports, power last.",
+      "Stop the right way: sleep, restart or shut down.",
+      "When something fails, check calmly and in order."
+     ]
+    }
+   ]
+  }
+ ]
+}

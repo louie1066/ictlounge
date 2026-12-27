@@ -1,0 +1,13 @@
+/* The frame around every activity of the Computer Basics courses (js/pc-lab.js). Each activity's own look: css/pc-lab-*.css. */
+.pc-editor--lab { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pc-editor--lab > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
+.pc-editor--lab [hidden] { display: none !important; }
+.pc-editor--lab .pc-toolbar { margin: 0; }
+.pc-editor--lab .pc-status:empty { display: none; }
+.pc-editor--lab .lab:focus { outline: none; }
+.pc-editor--lab .lab-say { box-sizing: border-box; min-height: 3.2em; margin: 0; padding: 8px 12px; border-left: 5px solid var(--panel-green-border); border-radius: 0 6px 6px 0; background: var(--panel-green-bg); color: var(--text); }
+.pc-editor--lab .lab-say.is-bad { border-left-color: var(--panel-red-border); background: var(--panel-red-bg); }
+.pc-editor--lab .lab-say:empty { visibility: hidden; }
+.pc-editor.pc-editor--lab .lab ul, .pc-editor.pc-editor--lab .lab ol, .pc-editor.pc-editor--lab .lab ul > li { margin-left: 0; margin-right: 0; list-style: none; }
+.pc-editor.pc-editor--lab .lab ul, .pc-editor.pc-editor--lab .lab ol { padding-left: 0; }   /* the lesson's own list spacing stops here */
+@media (max-width: 767.98px) { .pc-editor--lab.pc-editor--task .pc-toolbar { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); } }
