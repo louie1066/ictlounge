@@ -106,7 +106,7 @@
   function norm(s) { return str(s).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9\u00c0-\u024f]+/g, " ").trim(); }
   function copy(x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function low(s) { return /^[A-Z][a-z]/.test(s) && !/^(Ancient|Egypt|Moon|Earth|I\b|Imani|Theo|Harbour|Nile)/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+  function low(s) { return /^[A-Z][a-z]/.test(s) && !/^(Ancient|Egypt|Moon|Earth|I|Imani|Theo|Harbour|Nile)\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
   function esc(s) { return str(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function words(s) { return str(s).split(/\s+/).filter(function (w) { return /[A-Za-z0-9]/.test(w); }); }
   function sentencesOf(s) { return (str(s).replace(/\s+/g, " ").match(/[^.!?]+(?:[.!?]+["')\]]*(?=\s|$)|$)|[^.!?]+[.!?]+/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
@@ -405,7 +405,7 @@
     return out;
   }
   function comparison(q, prev) {
-    var m = /\b(?:compare|comparison (?:of|between)|differences? between)\b(.*)$/.exec(q), text = m ? m[1] : /\b(vs|versus)\b/.test(q) ? q : null;
+    var m = /\b(?:compare|comparing|comparison (?:of|between)|differences? between)\b(.*)$/.exec(q), text = m ? m[1] : /\b(vs|versus)\b/.test(q) ? q : null;
     if (text === null) { return null; }
     var sides = text.split(/\b(?:and|with|to|versus|vs)\b\.?/).map(function (x) { return x.trim(); }).filter(Boolean);
     if (sides.length < 2) { return null; }
@@ -453,7 +453,7 @@
   }
 
   function pirate(s) { return s.replace(/\bYou are\b/g, "Ye be").replace(/\byou are\b/g, "ye be").replace(/\bYou\b/g, "Ye").replace(/\byou\b/g, "ye").replace(/\byour\b/g, "yer").replace(/\bYour\b/g, "Yer").replace(/\b(is|are)\b/g, "be").replace(/\bmy\b/g, "me").replace(/\bof\b/g, "o'"); }
-  function meansLine(t) { var m = str(t.means).trim(); if (!m) { return ""; } if (!/[.!?]$/.test(m)) { m += "."; } return /^[A-Z]/.test(m) && /\b(is|are|means|has|have|can|shows?|lets?|helps?|moves?|makes?|keeps?|happens?|goes|works)\b/i.test(m) ? m : "This topic is about " + low(m); }
+  function meansLine(t) { var m = str(t.means).trim(); if (!m) { return ""; } if (!/[.!?]$/.test(m)) { m += "."; } return /^[A-Z]/.test(m) && /\b(is|are|means|has|have|can|shows?|lets?|helps?|moves?|makes?|keeps?|happens?|goes|works|was|were|grew|began)\b/i.test(m) ? m : "This topic is about " + low(m); }
   function sentenceForm(s) { s = str(s).trim(); return /[.!?]$/.test(s) ? s : s + "."; }
   function factList(t, level) { return (level === "easy" ? t.easy : t.teen).map(sentenceForm); }
   function topicWords(t) { return str(t.name); }
@@ -1123,7 +1123,8 @@
     x = /\b(piano|flute|retro|8 ?bit|video game|game)\b/.exec(q); if (x) { spec.instrument = /piano|flute/.test(x[0]) ? x[0] : "retro game"; }
     x = /\bbutton (?:that says|saying|called|labelled|with the words?|that reads)\s+(?:"([^"]{1,40})"|([^.,;!?"]{1,30}?)(?= and\b| with\b|[.,;!?]|$))/i.exec(p.raw); if (x) { spec.button = (x[1] || x[2]).trim(); }
     var raw = x ? p.raw.replace(x[0], " ") : p.raw;
-    x = /\b(?:title|heading)(?: (?:that says|saying|called|is|of))?\s*:?\s+(?:"([^"]{1,60})"|([^.,;!?"]{2,40}?)(?= and\b| with\b|[.,;!?]|$))/i.exec(raw) || /\b(?:page|website|site) (?:called|named|titled)\s+(?:"([^"]{1,60})"|([^.,;!?"]{2,40}?)(?= and\b| with\b|[.,;!?]|$))/i.exec(raw);
+    raw = raw.replace(new RegExp("\\b(?:title|heading) (?:in )?(?=(?:" + COLOURS + "|bigger|smaller)\\b)", "gi"), "");   // "make the title yellow" is a colour
+    x = /\b(?:web ?page|website)\b[^.!?"]*?\b(?:called|named)\s+(?:"([^"]{1,60})"|([^.,;!?"]{2,40}?)(?= and\b| with\b| about\b| for\b|[.,;!?]|$))/i.exec(raw) || /\b(?:title|heading)(?: (?:that says|saying|called|is|of))?\s*:?\s+(?:"([^"]{1,60})"|([^.,;!?"]{2,40}?)(?= and\b| with\b|[.,;!?]|$))/i.exec(raw) || /\b(?:page|website|site) titled\s+(?:"([^"]{1,60})"|([^.,;!?"]{2,40}?)(?= and\b| with\b|[.,;!?]|$))/i.exec(raw);
     if (x) { spec.title = cap((x[1] || x[2]).trim()); }
     else if (!p.topic) { x = /\b(?:web ?page|website) (?:for|about) (?:a |an |the |my |our )?([a-z][a-z' ]{2,30}?)(?= and\b| with\b| in\b|[.,;!?]|$)/i.exec(raw); if (x) { spec.title = cap(x[1].trim()); } }
   }
@@ -1158,10 +1159,11 @@
     var about = /\b(?:about|on|regarding) (?!(?:it|that|this|them|the same|a table|one|each|top)\b)(?:a |an |the )?([a-z][a-z' -]{2,30}?)(?= (?:for|in|as|with|to|please|and|that|which)\b|[.,!?;:]|$)/.exec(q);
     var spec, follow = false;
 
+    if (!p.pasted && prev && prev.pasted && !p.topic && !about && !/^(image|sound|page)$/.test(fmt || "") && (fmt || p.shortWord || c.count !== undefined || c.sentences !== undefined || c.wmax !== undefined)) { p.pasted = prev.pasted; }
     if (p.pasted) {
       var n = c.sentences || c.count || (p.shortWord ? 2 : 3), got = summarise(p.pasted, n, c.wmax), listy = fmt === "list" || (c.count !== undefined && c.sentences === undefined);
       var head = c.sentences !== undefined || c.wmax !== undefined || c.count !== undefined ? [] : [P("Here are the main points from your text.")];
-      m.spec = null;
+      m.spec = { pasted: p.pasted, format: "summary", banned: [] };
       return { parts: head.concat([listy ? { type: "list", items: got } : P(got.join(" "))]), picked: "summary" };
     }
     if (/summar|sum up/.test(q) && /:\s*\S/.test(p.raw) && !p.topic) { return { parts: [P("That text is very short. Paste at least 40 words after the colon, and I will pick out the main points.")], picked: "ask" }; }

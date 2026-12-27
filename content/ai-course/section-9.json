@@ -1,0 +1,914 @@
+{
+ "lessons": [
+  {
+   "id": "private-data",
+   "title": "Keep Private Data Out",
+   "summary": "Take personal details out of a message before it goes to an AI.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Think before you paste",
+     "html": "<p>A visitor wants an AI to improve a letter. The letter has their address in it.</p><p>What you type into a real AI goes to a company. It may be saved, and people may see it. So take private things out before you paste.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Personal data",
+       "say": "Facts that show who someone is or how to reach them.",
+       "eg": "A name with a home address"
+      }
+     ],
+     "image": {
+      "src": "ai-course/s9-remove-first.svg",
+      "alt": "A letter with the name and address covered by black bars before it is pasted into an AI.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Swap, do not send",
+     "html": "<p>You can still get help. Put a <strong>placeholder</strong> where the private detail was, such as [name] or [town]. Add the real detail later on your own computer.</p><!--term--><p>Photos, voice recordings and files can hold personal data too.</p>",
+     "terms": [
+      {
+       "word": "Placeholder",
+       "say": "A stand-in that marks where a detail will go.",
+       "eg": "[name]"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Dear [name], ...",
+       "say": "Use a stand-in for names"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is the safest thing to paste into an AI?",
+     "options": [
+      "Please improve this letter from [name]",
+      "Please improve this, and here is my password",
+      "Here is my friend's address for the letter",
+      "Here is a photo of my class with their names"
+     ],
+     "answer": 0,
+     "explain": "The placeholder lets the AI help without learning who you are.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clean the message",
+     "html": "<p>Flag each sentence that should be taken out before this is pasted. Then press <strong>Submit</strong>. Never type your own details.</p>",
+     "ai": {
+      "id": "private-data-4",
+      "mode": "spot",
+      "title": "Remove it before pasting",
+      "hint": "Flag each sentence that should be taken out before this goes into an AI. The person and places are made up.",
+      "sentences": [
+       {
+        "text": "Please help me write a letter asking to join a club."
+       },
+       {
+        "text": "My name is Ruby Hart and I am 13.",
+        "bad": true,
+        "why": "A full name and age help to show who someone is."
+       },
+       {
+        "text": "I live at 4 Pretend Lane, Port Willow.",
+        "bad": true,
+        "why": "A home address shows where to find someone."
+       },
+       {
+        "text": "The club is about drawing and meets once a week."
+       },
+       {
+        "text": "My friend Sam was crying at school because of trouble at home.",
+        "bad": true,
+        "why": "This is someone else's private story. It is not yours to share."
+       },
+       {
+        "text": "Please make the letter polite and short."
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "flagged",
+       "label": "Flags the private sentences and nothing else",
+       "fail": "Look for a name, an address and another person's private story.",
+       "all": true
+      }
+     ],
+     "solution": [
+      {
+       "act": "flag",
+       "data": {
+        "i": 1
+       }
+      },
+      {
+       "act": "flag",
+       "data": {
+        "i": 2
+       }
+      },
+      {
+       "act": "flag",
+       "data": {
+        "i": 4
+       }
+      }
+     ],
+     "hint": "Three sentences are private. One is about someone else."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>The letter can still be written. It just starts with stand-ins.</p>",
+     "remember": [
+      "Take private details out before you paste.",
+      "Use placeholders such as [name].",
+      "Other people's details are private too."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plagiarism",
+   "title": "Plagiarism and Your Own Words",
+   "summary": "Learn what plagiarism is, how to write in your own words and how to say you used AI.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Whose words are these?",
+     "html": "<p>Theo asks you for a short talk about bees. You could copy an AI's reply and read it out as yours. That would not be honest.</p><!--term--><p>It does not matter whether the words came from a book, a website, a friend or an AI. Copying them and calling them yours misleads people.</p>",
+     "terms": [
+      {
+       "word": "Plagiarism",
+       "say": "Using someone else's words or ideas and presenting them as your own.",
+       "eg": "Copying a paragraph into your homework"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Four steps",
+     "html": "<ol><li>Read until you understand.</li><li>Close or hide the text.</li><li>Say the main idea the way you would tell a friend.</li><li>Check the facts, and say where you got help.</li></ol><p>Changing a few words is not enough. If you use someone's exact words, put them in quotation marks and name the source.</p>",
+     "image": {
+      "src": "ai-course/s9-own-words.svg",
+      "alt": "Four steps: read, hide the text, say it your way, then check facts and say where you got help.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is plagiarism?",
+     "options": [
+      "Copying an AI reply and calling it yours",
+      "Quoting a line and naming who wrote it",
+      "Explaining an idea after you understand it",
+      "Saying that AI helped you to plan a talk"
+     ],
+     "answer": 0,
+     "explain": "Presenting copied words as your own is plagiarism.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Say how you used AI",
+     "html": "<p>A short note is enough. For example: <em>I asked an AI for facts about bees. I checked them in a library book and wrote the talk myself.</em></p><p>Only write what is true. Your school may ask for more detail.</p>",
+     "code": [
+      "3 facts about bees"
+     ],
+     "ai": {
+      "id": "plagiarism-4"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say it your way",
+     "html": "<p>Prepare the start of Theo's talk.</p><ol><li>Ask Nibble for <strong>3 facts about bees</strong>.</li><li>In <strong>My answer</strong>, explain one fact in your own words.</li><li>Add a sentence saying that you used <strong>AI</strong>. Write at least 15 words in total.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "plagiarism-5",
+      "answer": "Explain one fact your way, and say how AI helped."
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks about bees",
+       "fail": "Ask Nibble for 3 facts about bees.",
+       "pattern": "\\bbees?\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Says that AI helped",
+       "fail": "Add a sentence with the word AI or Nibble, such as how it helped you.",
+       "pattern": "\\b(ai|a\\.i|nibble)\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Writes 15 words or more about bees",
+       "fail": "Write at least 15 words and mention bees.",
+       "pattern": "(?=.*\\b(bee|bees|hive|honey|nectar|pollen)\\b)^\\W*(\\S+\\s+){14,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Uses your own words",
+       "fail": "Too much matches Nibble. Hide the reply and say it as you would to a friend.",
+       "max": 0.3
+      }
+     ],
+     "solution": [
+      "3 facts about bees",
+      {
+       "act": "answer",
+       "data": {
+        "text": "Bees help many plants by moving pollen from flower to flower. I used AI for ideas and wrote this myself."
+       }
+      }
+     ],
+     "hint": "Read a fact, look away, then explain it. End with a short note about the AI.",
+     "poor": [
+      [
+       "3 facts about bees"
+      ],
+      [
+       "3 facts about bees",
+       {
+        "act": "answer",
+        "data": {
+         "text": "Bees are good."
+        }
+       }
+      ],
+      [
+       {
+        "act": "answer",
+        "data": {
+         "text": "Bees help many plants by moving pollen from flower to flower. I used AI for ideas and wrote this myself."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your talk sounds like you, because it is you.</p>",
+     "remember": [
+      "Plagiarism is passing off someone's work as yours.",
+      "Write it your way after you understand it.",
+      "Say truthfully how you used AI."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "school-rules-and-honesty",
+   "title": "School Rules and Honesty",
+   "summary": "Find out what is allowed before you use AI for school work.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Rules are not all the same",
+     "html": "<p>One teacher may allow AI for ideas. Another may not allow it at all for a test or a piece of work. Schools and clubs write their own rules, and rules change.</p><p>If you are not sure, <strong>ask before you start</strong>.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "A good question to ask",
+     "html": "<p>\"Can I use AI for this work? If so, for which parts, and how should I say that I used it?\"</p><p>Then keep your notes and drafts. They show the work you did.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You are not sure whether AI is allowed for a project. What should you do?",
+     "options": [
+      "Ask your teacher before using it",
+      "Use it and hope nobody notices",
+      "Guess that it is always allowed",
+      "Ask a friend to hand it in for you"
+     ],
+     "answer": 0,
+     "explain": "Asking first keeps you honest and avoids trouble.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the card for the study corner.",
+     "code": [
+      "[[Ask]] what the rule is.",
+      "Keep your [[drafts]].",
+      "Say [[honestly]] AI helped."
+     ],
+     "extra": [
+      "secretly",
+      "never"
+     ],
+     "explain": "Ask about the rule, keep your drafts and be honest about help."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: honest or not?",
+     "html": "<p>Sort these cards for the study corner. Then press <strong>Submit</strong>.</p>",
+     "ai": {
+      "id": "school-rules-and-honesty-5",
+      "mode": "sort",
+      "title": "Honest or not?",
+      "boxes": [
+       "Honest",
+       "Not honest"
+      ],
+      "cards": [
+       {
+        "id": "copy",
+        "text": "Handing in an AI's essay as your own work",
+        "box": "Not honest"
+       },
+       {
+        "id": "explain",
+        "text": "Asking AI to explain a hard idea, when your school allows it",
+        "box": "Honest"
+       },
+       {
+        "id": "say",
+        "text": "Telling your teacher that AI gave you ideas for a plan",
+        "box": "Honest"
+       },
+       {
+        "id": "hide",
+        "text": "Using AI when the rule says no, and keeping quiet",
+        "box": "Not honest"
+       },
+       {
+        "id": "fake",
+        "text": "Listing a book that the AI named but you never checked or read",
+        "box": "Not honest"
+       },
+       {
+        "id": "ask",
+        "text": "Asking what the rule is before you use AI for homework",
+        "box": "Honest"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "sorted",
+       "label": "Every card is in the right box",
+       "fail": "Check again. Hiding, copying and listing things you never checked are not honest."
+      }
+     ],
+     "solution": [
+      {
+       "act": "put",
+       "data": {
+        "card": "copy",
+        "box": "Not honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "explain",
+        "box": "Honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "say",
+        "box": "Honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "hide",
+        "box": "Not honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "fake",
+        "box": "Not honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "ask",
+        "box": "Honest"
+       }
+      }
+     ],
+     "hint": "Ask what you are hiding, and from whom. Honest help can be said out loud."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Honesty also protects your learning. If the AI does all the thinking, you do not get the practice.</p>",
+     "remember": [
+      "Rules differ, so check yours.",
+      "Ask before you use AI for school work.",
+      "Keep drafts and be open about help."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copyright",
+   "title": "Copyright: Whose Is It?",
+   "summary": "Think about who made a picture, song or story before you use it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Someone made it",
+     "html": "<p>Imani wants a drawing of a fox for a poster. She finds one online. Can she just use it?</p><!--term--><p>In many countries, a creative work is protected as soon as it is made. Finding it online does not make it free to use.</p><p>The law differs from country to country. This lesson is not legal advice.</p>",
+     "terms": [
+      {
+       "word": "Copyright",
+       "say": "The right of a creator, or another owner, to control how a work is copied and shared.",
+       "eg": "An artist's drawing"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ways to stay on safe ground",
+     "html": "<ul><li>Make your own picture.</li><li>Ask the owner for permission.</li><li>Use a work whose <strong>licence</strong> allows your use, and follow its conditions.</li><li>Name the creator when asked to, or when it is the fair thing to do.</li></ul><!--term--><p>Naming the creator does not by itself give you permission. Some laws allow limited use, for example for study, but the limits differ.</p>",
+     "terms": [
+      {
+       "word": "Licence",
+       "say": "Permission that says how a work may be used.",
+       "eg": "Free to use if you name the artist"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A classmate drew a poster you like. You want it on a club website. What should you do?",
+     "options": [
+      "Ask for their permission",
+      "Copy it, as you saw it at school",
+      "Remove their name and use it",
+      "Use it, as it is only a drawing"
+     ],
+     "answer": 0,
+     "explain": "The person who made it can say yes or no.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What about AI pictures?",
+     "html": "<p>AI learns from huge amounts of human work. People, companies and courts are still arguing about what is fair, and about who owns something that AI helped to make. The answers may differ by country.</p><p>So read the rules of the tool you use. Do not ask it to copy a living artist's style or a well-known character for something you will publish.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete Imani's checklist.",
+     "code": [
+      "Who [[made]] it?",
+      "Does the [[licence]] allow it?",
+      "Or ask for [[permission]]."
+     ],
+     "extra": [
+      "battery",
+      "weather"
+     ],
+     "explain": "Find out who made it, read the licence and ask if you need to."
+    },
+    {
+     "type": "quiz",
+     "ask": "A picture online has no name and no licence. What is the safest choice?",
+     "options": [
+      "Use a different picture that you may use",
+      "Treat it as free for anyone to take",
+      "Sign your own name in the corner",
+      "Trim the edges and then use it"
+     ],
+     "answer": 0,
+     "explain": "No name does not mean no owner.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Imani decides to draw her own fox.</p>",
+     "remember": [
+      "Online does not mean free to use.",
+      "Check the licence or ask permission.",
+      "Copyright law differs by country."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "illegal-and-harmful-uses",
+   "title": "Scams, Fakes and Getting Help",
+   "summary": "Know how AI can be misused and what to do if it happens to you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "When AI is used to hurt",
+     "html": "<p>Most people use AI for ordinary things. Some misuse it:</p><ul><li>A <strong>scam</strong> message that reads smoothly and asks for money or passwords.</li><li>A <strong>fake voice</strong> that sounds like someone in your family.</li><li>A <strong>fake picture</strong> or video of a real person, made to embarrass or trick.</li></ul><!--term--><p>Many of these can break the law, but laws differ by country. They can cause real harm even when they are \"only a joke\".</p>",
+     "terms": [
+      {
+       "word": "Scam",
+       "say": "A trick to get money, passwords or other details.",
+       "eg": "A message saying you won a prize you never entered"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A call that sounds like family",
+     "html": "<p>A voice that sounds like a relative says: \"I am in trouble. Send money now, and tell nobody.\"</p><p>Stop. Hang up. Ring that person, or another adult in your family, on a number you already know. Some families agree on a secret word to check.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A caller sounds like your cousin and asks for money at once. What should you do?",
+     "options": [
+      "End the call and ring a number you know",
+      "Send it quickly before they hang up",
+      "Read out a password to prove it is you",
+      "Keep it secret, as the caller asked"
+     ],
+     "answer": 0,
+     "explain": "A voice can be faked. Check in a way the caller does not control.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "If it happens to you",
+     "html": "<p>If someone makes or shares a fake of you, or tricks you, it is <strong>not your fault</strong>.</p><ol><li><strong>Tell</strong> an adult you trust.</li><li><strong>Keep</strong> evidence, such as messages, names of accounts and dates. Do not pass a fake picture around.</li><li><strong>Report</strong> it to the app or website. An adult can help you contact the school or the police.</li></ol><p>If someone is in danger now, call your local emergency number.</p>",
+     "image": {
+      "src": "ai-course/s9-get-help.svg",
+      "alt": "Three steps if something bad happens: tell an adult, keep evidence and report it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what would you do?",
+     "html": "<p>Sort these actions. Then press <strong>Submit</strong>.</p>",
+     "ai": {
+      "id": "illegal-and-harmful-uses-5",
+      "mode": "sort",
+      "title": "What would you do?",
+      "boxes": [
+       "Good step",
+       "Not a good step"
+      ],
+      "cards": [
+       {
+        "id": "tell",
+        "text": "Tell an adult you trust",
+        "box": "Good step"
+       },
+       {
+        "id": "keep",
+        "text": "Keep the messages as evidence",
+        "box": "Good step"
+       },
+       {
+        "id": "pay",
+        "text": "Send money quickly so the caller goes away",
+        "box": "Not a good step"
+       },
+       {
+        "id": "spread",
+        "text": "Pass a fake picture of someone on to friends",
+        "box": "Not a good step"
+       },
+       {
+        "id": "report",
+        "text": "Report it on the app or website",
+        "box": "Good step"
+       },
+       {
+        "id": "call",
+        "text": "Hang up and ring your family on a number you know",
+        "box": "Good step"
+       },
+       {
+        "id": "back",
+        "text": "Make a fake of the other person to get your own back",
+        "box": "Not a good step"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "sorted",
+       "label": "Every card is in the right box",
+       "fail": "Check again. Good steps are to tell, keep, report and check. Do not pay or spread fakes."
+      }
+     ],
+     "solution": [
+      {
+       "act": "put",
+       "data": {
+        "card": "tell",
+        "box": "Good step"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "keep",
+        "box": "Good step"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "pay",
+        "box": "Not a good step"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "spread",
+        "box": "Not a good step"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "report",
+        "box": "Good step"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "call",
+        "box": "Good step"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "back",
+        "box": "Not a good step"
+       }
+      }
+     ],
+     "hint": "Never pay, pass a fake on or fight back with another fake."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now give calm advice at the desk.</p>",
+     "remember": [
+      "AI can be used to fake words, voices and pictures.",
+      "Check with a number you already know.",
+      "Tell an adult, keep evidence and report."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "my-ai-rules",
+   "title": "My AI Rules",
+   "summary": "Write five rules of your own for using AI.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Rules you can keep",
+     "html": "<p>Theo wants a card that helpers can read in half a minute. Good rules are short and say what you will do.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Weak rule</th><th scope=\"col\">Clear rule</th></tr></thead><tbody><tr><td>Be careful</td><td>I will keep my address private</td></tr><tr><td>AI is bad</td><td>I will check important facts</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Ideas for your five",
+     "html": "<ul><li>What will you keep private?</li><li>How will you check an answer?</li><li>How will you be honest about help?</li><li>What will you do with other people's work?</li><li>What will you do if something worries you?</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rule is the clearest?",
+     "options": [
+      "I will check health facts with an adult",
+      "I will try to be quite good with things",
+      "AI is sometimes a bit of a problem",
+      "Everyone knows what to do anyway"
+     ],
+     "answer": 0,
+     "explain": "A clear rule says what you will do and when.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write your rules",
+     "html": "<p>Write <strong>five rules</strong> in <strong>My answer</strong>.</p><ol><li>Start each rule with <strong>I will</strong>. You can write <em>I will not</em> too.</li><li>Include a rule about keeping something <strong>private</strong> (or your <strong>password</strong> or <strong>personal</strong> data).</li><li>Include a rule that uses the word <strong>check</strong>.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "my-ai-rules-4",
+      "answer": "My five AI rules. Start each one with I will."
+     },
+     "checks": [
+      {
+       "type": "answer_has",
+       "label": "Has five rules that start with I will",
+       "fail": "Write five rules. Start each one with I will.",
+       "pattern": "(\\b(i will|i'll|ill|i shall|i won't|i wont)\\b.*){5}"
+      },
+      {
+       "type": "answer_has",
+       "label": "Has a rule about privacy",
+       "fail": "Use the word private, personal or password in one rule.",
+       "pattern": "\\b(private|privacy|personal|passwords?)\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Has a rule about checking",
+       "fail": "Use the word check in one rule.",
+       "pattern": "\\bcheck(s|ed|ing)?\\b"
+      }
+     ],
+     "solution": [
+      {
+       "act": "answer",
+       "data": {
+        "text": "I will keep passwords and addresses private. I will check important facts. I will say when AI helped me. I will ask before using other people's work. I will tell an adult if something worries me."
+       }
+      }
+     ],
+     "hint": "Answer the five questions about privacy, checking, honesty, other people's work and worries.",
+     "poor": [
+      [
+       {
+        "act": "answer",
+        "data": {
+         "text": "I will keep passwords private. I will check facts."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Rules that you write yourself are easier to remember.</p>",
+     "remember": [
+      "Good rules are short and clear.",
+      "Say what you will do.",
+      "Look at your rules again as tools change."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-9-quiz-and-project",
+   "title": "Section 9 Quiz and Project",
+   "summary": "Check what you know, then write safety advice for visitors.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What should you do before pasting a letter into an AI?",
+     "options": [
+      "Take out the private details",
+      "Add your password at the end",
+      "Put in your friends' full names",
+      "Attach a photo of your home"
+     ],
+     "answer": 0,
+     "explain": "Placeholders let you get help without sharing personal data.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is plagiarism?",
+     "options": [
+      "Showing someone's work as your own",
+      "Asking a teacher about a rule",
+      "Naming the book you got a fact from",
+      "Writing an idea in your own way"
+     ],
+     "answer": 0,
+     "explain": "It does not matter whether the work came from a person or an AI.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You find a song online. What can you be sure of?",
+     "options": [
+      "Being online does not make it free",
+      "Anyone may use it in any way",
+      "It has no owner if no name is shown",
+      "The same law covers it everywhere"
+     ],
+     "answer": 0,
+     "explain": "Check the licence or ask. Laws differ by country.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone shares a fake picture of a classmate. What is a good step?",
+     "options": [
+      "Tell a trusted adult and do not share it",
+      "Send it on so that others can judge",
+      "Make a fake of the sender in return",
+      "Wait and hope that it goes away"
+     ],
+     "answer": 0,
+     "explain": "Telling an adult gets help. Sharing it adds to the harm.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your school allows AI for ideas only. Which is honest?",
+     "options": [
+      "Get ideas, then write it yourself",
+      "Let the AI write it all for you",
+      "Copy a reply and change two words",
+      "Use it for everything and say nothing"
+     ],
+     "answer": 0,
+     "explain": "Stay inside the rule and be open about how you used AI.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project: advice for visitors",
+     "html": "<p>Imani wants a short safety note for the desk.</p><ol><li>Ask Nibble for <strong>3 tips</strong> on <strong>staying safe online</strong>.</li><li>In <strong>My answer</strong>, write your own advice. Say what to keep <strong>private</strong> and to tell an <strong>adult</strong> if something is wrong. Use at least 15 words.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "section-9-quiz-and-project-6",
+      "answer": "Your safety note, in your own words."
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks about staying safe online",
+       "fail": "Ask: 3 tips for staying safe online.",
+       "pattern": "\\b(safe|safety)\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Says what to keep private",
+       "fail": "Use the word private and say what it covers.",
+       "pattern": "\\bprivate\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Says to tell an adult",
+       "fail": "Tell the reader to speak to an adult.",
+       "pattern": "\\b(adults?|parent|carer|teacher)\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Writes 15 words or more",
+       "fail": "Write at least 15 words.",
+       "pattern": "^\\W*(\\S+\\s+){14,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Uses your own words",
+       "fail": "Too much matches Nibble. Write it as you would say it.",
+       "max": 0.3
+      }
+     ],
+     "solution": [
+      "3 tips for staying safe online",
+      {
+       "act": "answer",
+       "data": {
+        "text": "Keep your address and passwords private. If a message scares or rushes you, show an adult you trust."
+       }
+      }
+     ],
+     "hint": "Ask for the tips, then write two short sentences of your own.",
+     "project": true,
+     "poor": [
+      [
+       "3 tips for staying safe online"
+      ],
+      [
+       "3 tips for staying safe online",
+       {
+        "act": "answer",
+        "data": {
+         "text": "Keep things private and tell an adult."
+        }
+       }
+      ],
+      [
+       {
+        "act": "answer",
+        "data": {
+         "text": "Keep your address and passwords private. If a message scares or rushes you, show an adult you trust."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The note is on the desk",
+     "html": "<p>Visitors now have clear advice. In Section 10 you will build small AI projects of your own.</p>"
+    }
+   ]
+  }
+ ]
+}

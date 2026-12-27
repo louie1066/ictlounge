@@ -2,6 +2,7 @@
 the section pictures in content/ai-course/course.json (or in $AI_OUT/course.json). Run it after make_ai_course.py.
 Never edit the SVG files: change this script and run it again, then python3 scripts/fix_arrows.py --fix images/ai-course/*.svg
 Nibble is drawn as a small square chat bubble with two eyes (nibble())."""
+import importlib
 import json
 import os
 import pathlib
@@ -124,7 +125,7 @@ def private():
 
 
 def section_pictures():
-    """{section number: the "picture" entry for course.json}. Sections 2 to 10 are added here as they are written."""
+    """{section number: the "picture" entry for course.json}. Sections 2 to 10 are in their own modules."""
     out = {}
 
     def add(number, name, pic):
@@ -138,13 +139,23 @@ def section_pictures():
     s.rect(352, 176, 110, 86, WHITE, 8); s.circle(432, 200, 11, AMBER); s.poly([(362, 250), (394, 212), (416, 236), (430, 224), (452, 250)], GREEN, 3)
     s.rect(60, 282, 360, 44, PURPLE, 22); s.text(240, 312, "What is AI?", 24, True)
     add(1, "section-1-what-is-ai.svg", s)
+    for module in section_modules():
+        module.section_picture(add)
     return out
+
+
+def section_modules():
+    """make_ai_diagrams_s2.py to _s10.py: each has draw() (its lesson pictures) and section_picture(add)."""
+    here = pathlib.Path(__file__).resolve().parent
+    return [importlib.import_module(f"make_ai_diagrams_s{n}") for n in range(2, 11) if (here / f"make_ai_diagrams_s{n}.py").exists()]
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for draw in (around, program_or_ai, timeline, private):
         draw()
+    for module in section_modules():
+        module.draw()
     pictures = section_pictures()
     path = COURSE_DIR / "course.json"
     data = json.loads(path.read_text(encoding="utf-8"))

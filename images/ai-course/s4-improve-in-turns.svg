@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A loop: send a prompt, read the reply, say what to change and get a better reply</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="180" y="26" width="280" height="84" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="76.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">1. Send a prompt</text>
+  <rect x="380" y="198" width="240" height="84" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="500.0" y="234.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">2. Read the</text>
+  <text x="500.0" y="262.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">reply</text>
+  <rect x="180" y="370" width="280" height="84" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320.0" y="406.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">3. Say what</text>
+  <text x="320.0" y="434.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">to change</text>
+  <rect x="20" y="198" width="240" height="84" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="140.0" y="234.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">4. Get a better</text>
+  <text x="140.0" y="262.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">reply</text>
+  <path d="M466 68Q550 90 530 190" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M520 290Q530 390 468 412" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M172 412Q100 390 116 290" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M130 190Q120 90 172 68" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#a)"/>
+  <g transform="translate(270 190) scale(1.0)"><path d="M14 4H86Q96 4 96 14V68Q96 78 86 78H46L24 96V78H14Q4 78 4 68V14Q4 4 14 4Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/><rect x="27" y="28" width="14" height="24" rx="7" fill="#1e293b"/><rect x="59" y="28" width="14" height="24" rx="7" fill="#1e293b"/></g>
+</svg>

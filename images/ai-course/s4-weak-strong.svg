@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A vague prompt gives a vague reply, but a clear prompt gives a useful reply</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="14" y="14" width="300" height="452" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="326" y="14" width="300" height="452" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="52" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">Weak prompt</text>
+  <text x="476" y="52" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700">Strong prompt</text>
+  <rect x="34" y="76" width="260" height="130" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="164" y="148" font-size="26" text-anchor="middle" fill="#1e293b">bees</text>
+  <rect x="346" y="76" width="260" height="130" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="476" y="112" font-size="22" text-anchor="middle" fill="#1e293b">3 facts about bees</text>
+  <text x="476" y="146" font-size="22" text-anchor="middle" fill="#1e293b">for a 9 year old</text>
+  <text x="476" y="180" font-size="22" text-anchor="middle" fill="#1e293b">as a list</text>
+  <path d="M164 214V252" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M476 214V252" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <g transform="translate(122 258) scale(0.85)"><path d="M14 4H86Q96 4 96 14V68Q96 78 86 78H46L24 96V78H14Q4 78 4 68V14Q4 4 14 4Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/><rect x="27" y="28" width="14" height="24" rx="7" fill="#1e293b"/><rect x="59" y="28" width="14" height="24" rx="7" fill="#1e293b"/></g>
+  <g transform="translate(434 258) scale(0.85)"><path d="M14 4H86Q96 4 96 14V68Q96 78 86 78H46L24 96V78H14Q4 78 4 68V14Q4 4 14 4Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/><rect x="27" y="28" width="14" height="24" rx="7" fill="#1e293b"/><rect x="59" y="28" width="14" height="24" rx="7" fill="#1e293b"/></g>
+  <rect x="34" y="356" width="260" height="92" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="164" y="394" font-size="21" text-anchor="middle" fill="#1e293b">What would you</text>
+  <text x="164" y="424" font-size="21" text-anchor="middle" fill="#1e293b">like to know?</text>
+  <rect x="346" y="356" width="260" height="92" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="368" cy="378" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M386 378H560" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="368" cy="402" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M386 402H534" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="368" cy="426" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M386 426H508" fill="none" stroke="#475569" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,981 @@
+{
+ "lessons": [
+  {
+   "id": "what-is-a-prompt",
+   "title": "What Is a Prompt?",
+   "summary": "Ask questions and give instructions, and see that the words you choose matter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your words steer the AI",
+     "html": "<p>Theo runs events at Harbour Library. They type one word, <em>bees</em>, and get a reply that asks what they would like to know.</p><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: bees\"><p class=\"ai-you\"><strong>You:</strong> bees</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about bees. Bees are flying insects that feed on nectar and pollen from flowers. There are many things to say about this topic. What would you like to know?</p></div><p>The AI had to guess. A <strong>prompt</strong> is all you give it to work with, so your words steer the reply.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Two kinds of prompt",
+     "html": "<p>A <strong>question prompt</strong> asks for an answer. An <strong>instruction prompt</strong> tells the AI to make something.</p><!--term--><!--term--><p>Click <strong>Try it</strong> and test one of each.</p>",
+     "terms": [
+      {
+       "word": "Question prompt",
+       "say": "A prompt that asks something.",
+       "eg": "What is a volcano?"
+      },
+      {
+       "word": "Instruction prompt",
+       "say": "A prompt that tells the AI what to do.",
+       "eg": "Write 3 facts about bees"
+      }
+     ],
+     "code": [
+      "What is a volcano?",
+      "Write 3 facts about bees"
+     ],
+     "ai": {
+      "id": "what-is-a-prompt-2"
+     },
+     "cheat": [
+      {
+       "code": "What is a volcano?",
+       "say": "A question gets an answer"
+      },
+      {
+       "code": "Write 3 facts about bees",
+       "say": "An instruction gets a result"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is an instruction prompt?",
+     "options": [
+      "Give me 3 tips about sleep",
+      "Why does the Moon shine?",
+      "What do bees collect?",
+      "Where does rain come from?"
+     ],
+     "answer": 0,
+     "explain": "It tells the AI what to do. The others ask a question.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask, then instruct",
+     "html": "<p>Imani wants material for a volcano display, or any topic Nibble knows.</p><ol><li>Send a <strong>question</strong> prompt. Start with What, Why or How.</li><li>Send an <strong>instruction</strong> prompt. Start with Write, Give, List, Make, Tell or Explain.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "what-is-a-prompt-4"
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks a question",
+       "fail": "Send a question that starts with What, Why or How.",
+       "pattern": "^\\W*(what|whats|why|how|where|when|who|which)\\b"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Gives an instruction",
+       "fail": "Send an instruction that starts with Write, Give, List, Make, Tell or Explain.",
+       "pattern": "^\\W*(please )?(write|give|list|make|tell|explain)\\b"
+      }
+     ],
+     "solution": [
+      "What is a volcano?",
+      "Write 3 facts about volcanoes"
+     ],
+     "hint": "For example: What is a volcano? Then: Write 3 facts about volcanoes.",
+     "poor": [
+      [
+       "What is a volcano?"
+      ],
+      [
+       "Write 3 facts about volcanoes"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Theo now says what they want, not only one word.</p>",
+     "remember": [
+      "A prompt is all the AI has to work from.",
+      "A question asks for an answer. An instruction asks for something to be made."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garbage-in",
+   "title": "Weak Prompts and Strong Prompts",
+   "summary": "Compare a vague prompt with a clear one on the same topic.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same topic, different result",
+     "html": "<p>Both prompts are about bees. Read the two replies.</p><div class=\"ai-compare\"><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Weak prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Tell me about bees</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about bees. Bees are flying insects that feed on nectar and pollen from flowers. There are many things to say about this topic. What would you like to know?</p></div></div><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Strong prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Write 3 facts about bees for a 9 year old as a list</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 3 points about bees for a 9-year-old.\n• Bees are insects that visit flowers for food.\n• Bees carry pollen from one flower to another.\n• There are over 20,000 kinds of bee in the world.</p></div></div></div><p>The strong prompt says <strong>how many</strong>, <strong>who for</strong> and <strong>what shape</strong>.</p>",
+     "image": {
+      "src": "ai-course/s4-weak-strong.svg",
+      "alt": "A vague prompt with one detail gives a vague reply. A clear prompt with several details gives a useful reply.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Vague in, vague out",
+     "html": "<p>Computer people say <strong>garbage in, garbage out</strong>. It means poor input gives poor results.</p><!--term--><p>A <strong>vague</strong> prompt leaves big gaps, and the AI fills them with guesses.</p>",
+     "terms": [
+      {
+       "word": "Vague",
+       "say": "Not clear, with details missing.",
+       "eg": "Tell me about bees"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a vague prompt a problem?",
+     "options": [
+      "The AI has to guess what you want",
+      "The AI becomes much slower",
+      "The AI forgets the topic for good",
+      "The computer may switch off"
+     ],
+     "answer": 0,
+     "explain": "Missing details are filled by guesses, which may not match what you need.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Watch the lights",
+     "html": "<p>Nibble has a <strong>prompt parts meter</strong>. Lights come on as you type. Real chat apps do not have this, but the same parts help there too.</p><p>Try both lines and watch.</p>",
+     "code": [
+      "Tell me about sleep",
+      "3 tips on sleep for teenagers"
+     ],
+     "ai": {
+      "id": "garbage-in-4",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: weak, then strong",
+     "html": "<p>Theo wants a volcano sheet for young visitors.</p><ol><li>First send this weak prompt: <strong>Tell me about volcanoes</strong>.</li><li>Then send a strong one about volcanoes. Say <strong>who it is for</strong> and <strong>how many</strong> facts or sentences you want.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "garbage-in-5",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ]
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Sends the weak prompt",
+       "fail": "First send: Tell me about volcanoes.",
+       "pattern": "^\\W*(tell me about (the )?)?volcanoe?s\\W*$"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Strong prompt about volcanoes says who it is for and how many",
+       "fail": "Send one message about volcanoes with an audience and a number, such as for a 9 year old and 3 facts.",
+       "pattern": "(?=.*volcano)(?=.*(\\bfor\\b|simple|year old))(?=.*\\b(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\b.*\\b(facts?|points?|sentences?|words?|tips?)\\b)"
+      }
+     ],
+     "solution": [
+      "Tell me about volcanoes",
+      "Write 3 facts about volcanoes for a 9 year old"
+     ],
+     "hint": "Try: Write 3 facts about volcanoes for a 9 year old.",
+     "poor": [
+      [
+       "Tell me about volcanoes"
+      ],
+      [
+       "Tell me about volcanoes",
+       "Volcanoes please"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it on a real AI",
+     "html": "<p>You can compare the same two prompts elsewhere.</p><div class=\"ai-real\"><p><strong>Real AI box (optional)</strong></p><p>Want to try a real AI? Check the age rules first, in the lesson <a href=\"using-real-ai-safely.html\">Using Real AI Safely</a>. Then paste this:</p><pre class=\"ai-real-prompt\">Write 3 facts about bees for a 9 year old, as a list.</pre><p><strong>Look for:</strong> Are there 3 facts? Are the words easy enough for a 9 year old?</p><p>Real replies are different every time.</p></div>"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A few extra words changed the reply a lot.</p>",
+     "remember": [
+      "Vague prompts make the AI guess.",
+      "Say who it is for and how much you want."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prompt-recipe",
+   "title": "The Prompt Recipe",
+   "summary": "Build a prompt from six parts: task, topic, audience, format, length and tone.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Six helpful parts",
+     "html": "<p>A cook follows a recipe. You can follow one for prompts.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">It answers</th><th scope=\"col\">Example words</th></tr></thead><tbody><tr><td>Task</td><td>What should the AI do?</td><td>Explain, list, write</td></tr><tr><td>Topic</td><td>What is it about?</td><td>the water cycle</td></tr><tr><td>Audience</td><td>Who is it for?</td><td>for a 10 year old</td></tr><tr><td>Format</td><td>What shape should it have?</td><td>a list, a table</td></tr><tr><td>Length</td><td>How much?</td><td>4 facts, 3 sentences</td></tr><tr><td>Tone</td><td>How should it sound?</td><td>friendly, formal, funny</td></tr></tbody></table></div><p>You do not need all six every time. Add the ones that matter.</p>",
+     "image": {
+      "src": "ai-course/s4-prompt-recipe.svg",
+      "alt": "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Format and tone",
+     "html": "<p>Two words are new here.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Format",
+       "say": "The shape of the reply.",
+       "eg": "a table"
+      },
+      {
+       "word": "Tone",
+       "say": "The way the words sound.",
+       "eg": "friendly"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Name the parts",
+     "ask": "Label the parts of this prompt: Explain volcanoes to a 10 year old as a friendly list.",
+     "code": [
+      "Explain: the [[task]]",
+      "volcanoes: the [[topic]]",
+      "10 year old: the [[audience]]",
+      "list: the [[format]]",
+      "friendly: the [[tone]]"
+     ],
+     "extra": [
+      "length",
+      "password"
+     ],
+     "explain": "Explain is the job, volcanoes is the subject, the age tells who it is for, list is the shape and friendly is how it sounds."
+    },
+    {
+     "type": "learn",
+     "title": "Light them all",
+     "html": "<p>Watch the meter as Nibble reads each line.</p>",
+     "code": [
+      "Explain bees in a list",
+      "3 funny facts about bees"
+     ],
+     "ai": {
+      "id": "prompt-recipe-4",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "3 facts about bees",
+       "say": "Topic and length"
+      },
+      {
+       "code": "...for a 10 year old",
+       "say": "Audience"
+      },
+      {
+       "code": "...as a table",
+       "say": "Format"
+      },
+      {
+       "code": "...in a friendly way",
+       "say": "Tone"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: all six lights",
+     "html": "<p>Imani needs a water cycle handout. Write <strong>one</strong> message that lights all six parts, then press <strong>Submit</strong>.</p><p>Include: a task word, the water cycle, who it is for, a format, how much and a tone such as <strong>friendly</strong>.</p>",
+     "ai": {
+      "id": "prompt-recipe-5",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ]
+     },
+     "checks": [
+      {
+       "type": "prompt_part",
+       "label": "All six parts in one message",
+       "fail": "One message needs all six parts. Watch for the light that stays off.",
+       "parts": [
+        "task",
+        "topic",
+        "audience",
+        "format",
+        "length",
+        "tone"
+       ],
+       "same": true
+      },
+      {
+       "type": "prompt_has",
+       "label": "Is about the water cycle",
+       "fail": "Make the message about the water cycle.",
+       "pattern": "water ?cycle"
+      }
+     ],
+     "solution": [
+      "Write a friendly list of 4 facts about the water cycle for a 10 year old"
+     ],
+     "hint": "Try: Write a friendly list of 4 facts about the water cycle for a 10 year old.",
+     "poor": [
+      [
+       "Tell me about the water cycle"
+      ],
+      [
+       "Write a list about the water cycle"
+      ],
+      [
+       "4 facts about the water cycle for a 10 year old"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have a recipe you can use on any AI.</p>",
+     "remember": [
+      "Task and topic say what to do.",
+      "Audience, format, length and tone shape the reply."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "context-and-examples",
+   "title": "Context and Examples",
+   "summary": "Give background information and ask for, or show, an example.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tell it why",
+     "html": "<p><strong>Context</strong> is background about your situation: why you want the reply or where you will use it.</p><!--term--><div class=\"ai-compare\"><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Weak prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Explain volcanoes</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about volcanoes. A volcano is an opening in the ground where melted rock, ash and gas can escape. There are many things to say about this topic. What would you like to know?</p></div></div><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Strong prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> I am making a library display. Explain volcanoes with an example.</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here is some information about volcanoes.\nA volcano is a vent in the Earth's crust where molten rock, ash and gas can escape. Molten rock stored below the surface is called magma, and it rises because it is lighter than solid rock. Once magma erupts onto the surface, scientists call it lava. As lava cools it becomes solid igneous rock, often with small crystals inside.\nExample: Kilauea in Hawaii is one of the most active volcanoes on Earth.</p></div></div></div><p>A real AI can use context to choose words and details. Nibble is simpler: it notices your context but changes little because of it.</p>",
+     "terms": [
+      {
+       "word": "Context",
+       "say": "Background about you or your job that helps the reply fit.",
+       "eg": "I am making a display"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Examples work both ways",
+     "html": "<p>You can <strong>ask</strong> for an example: <em>with an example</em>.</p><p>You can also <strong>give</strong> one to show the style you want: <em>Write it like this: Bees are busy. They love flowers.</em> Many real AI tools can copy the style. Nibble cannot.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence gives the AI context?",
+     "options": [
+      "It is for our club display",
+      "Write three short facts",
+      "Make it into a table",
+      "Use a friendly tone"
+     ],
+     "answer": 0,
+     "explain": "It explains the situation. The others set length, format and tone.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Ask for an example",
+     "html": "<p>Try these and look for the line that starts with <strong>Example</strong>.</p>",
+     "code": [
+      "Explain bees with an example",
+      "Explain sleep with an example"
+     ],
+     "ai": {
+      "id": "context-and-examples-4",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "It is for our display.",
+       "say": "Context"
+      },
+      {
+       "code": "...with an example",
+       "say": "Ask for an example"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: context and an example",
+     "html": "<p>Theo is preparing a talk about the Moon.</p><p>Write one message with <strong>context</strong> (start with <em>I am</em> or <em>It is for</em>) that also asks <strong>with an example</strong>. Then press <strong>Submit</strong>.</p>",
+     "ai": {
+      "id": "context-and-examples-5",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ]
+     },
+     "checks": [
+      {
+       "type": "prompt_part",
+       "label": "Context and example in one message",
+       "fail": "One message needs both: I am..., and with an example.",
+       "parts": [
+        "topic",
+        "context",
+        "example"
+       ],
+       "same": true
+      },
+      {
+       "type": "prompt_has",
+       "label": "Is about the Moon",
+       "fail": "Make the message about the Moon.",
+       "pattern": "\\bmoon\\b"
+      }
+     ],
+     "solution": [
+      "I am giving a talk. Explain the Moon with an example."
+     ],
+     "hint": "Try: I am giving a talk. Explain the Moon with an example.",
+     "poor": [
+      [
+       "Explain the Moon"
+      ],
+      [
+       "Explain the Moon with an example"
+      ],
+      [
+       "I am giving a talk about the Moon"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Context tells the AI about your job. Never put private details in it.</p>",
+     "remember": [
+      "Context says why or where you need the reply.",
+      "You can ask for an example or show one.",
+      "Keep personal data out of your context."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limits-and-roles",
+   "title": "Limits and Roles",
+   "summary": "Set rules for the reply and ask the AI to speak in a role.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Set a limit",
+     "html": "<p>A <strong>limit</strong> is a rule the reply must keep.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Explain the Moon in under 40 words. Do not use the word Earth.\"><p class=\"ai-you\"><strong>You:</strong> Explain the Moon in under 40 words. Do not use the word Earth.</p><p class=\"ai-nib\"><strong>Nibble:</strong> Moonlight is sunlight reflected from the surface, because the Moon makes no light of its own. The phases happen because we see different amounts of the sunlit half as the Moon orbits.</p></div><p>Always check that the AI kept your limit. Real AI tools sometimes miss one.</p>",
+     "terms": [
+      {
+       "word": "Limit",
+       "say": "A rule about what to leave out or how long to be.",
+       "eg": "under 40 words"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Give it a role",
+     "html": "<p>A <strong>role</strong> asks the AI to write as a certain kind of person.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: You are a tour guide. Tell me about Ancient Egypt in 3 sentences.\"><p class=\"ai-you\"><strong>You:</strong> You are a tour guide. Tell me about Ancient Egypt in 3 sentences.</p><p class=\"ai-nib\"><strong>Nibble:</strong> As a tour guide would say, Ancient Egyptian civilisation developed along the Nile, which flows north into the Mediterranean Sea. The yearly Nile flood left rich soil on the fields, which made farming possible in a desert land. Pharaohs ruled Egypt and were seen as having a special link with the gods.</p></div><p>A role changes the voice. It does not turn the AI into a real expert.</p><p>Apps often give the AI hidden instructions before you type. This is called a <strong>system prompt</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Role",
+       "say": "A part you ask the AI to play.",
+       "eg": "You are a tour guide"
+      },
+      {
+       "word": "System prompt",
+       "say": "Instructions the app gives the AI before you type.",
+       "eg": "Be polite and keep it short"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An AI is told: You are a doctor. What is true?",
+     "options": [
+      "It may sound like one but can still be wrong",
+      "It now has real medical training",
+      "Its advice is certain to be safe",
+      "It can examine you through the screen"
+     ],
+     "answer": 0,
+     "explain": "A role only changes how the reply sounds. For health, ask a real adult or doctor.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a role and a limit",
+     "html": "<p>Imani wants a short online safety message for young visitors.</p><p>Write one message that starts with <strong>You are a</strong> librarian (or another role), asks about <strong>online safety</strong> and sets a limit such as <strong>under 40 words</strong>. Then press <strong>Submit</strong>.</p>",
+     "ai": {
+      "id": "limits-and-roles-4",
+      "meter": true
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Gives a role",
+       "fail": "Start with You are a, then a job such as librarian.",
+       "pattern": "\\b(you are|youre|act as|pretend|imagine you are)\\b"
+      },
+      {
+       "type": "prompt_part",
+       "label": "Sets a limit",
+       "fail": "Add a limit such as under 40 words, or Do not use the word password.",
+       "parts": [
+        "limits"
+       ]
+      },
+      {
+       "type": "prompt_has",
+       "label": "One message has the role, the topic and a limit",
+       "fail": "Put the role, online safety and the limit in the same message.",
+       "pattern": "(?=.*\\b(you are|youre|act as|pretend|imagine you are)\\b)(?=.*(safe|online))(?=.*(under|fewer than|less than|no more than|at most|do not|dont|without|never))"
+      }
+     ],
+     "solution": [
+      "You are a librarian. Explain online safety in under 40 words."
+     ],
+     "hint": "Try: You are a librarian. Explain online safety in under 40 words.",
+     "poor": [
+      [
+       "You are a librarian. Explain online safety."
+      ],
+      [
+       "Explain online safety in under 40 words"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now fence a reply in and choose its voice.</p>",
+     "remember": [
+      "Limits set rules, such as a word count.",
+      "A role changes the voice, not the facts.",
+      "Check that the limit was kept."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "follow-up",
+   "title": "Improve It in Turns",
+   "summary": "Change a reply with short follow-up messages instead of starting again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The first reply is a draft",
+     "html": "<p>You rarely need a perfect first prompt. Send a <strong>follow-up</strong> to change the reply.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Give me 6 ideas for a book club; shorter; Now as a mind map\"><p class=\"ai-you\"><strong>You:</strong> Give me 6 ideas for a book club</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 6 ideas for a library book club.\n• Vote for the next book from a short list.\n• Invite members to bring a favourite line.\n• Try a month of mystery stories.\n• Design a new cover for the book.\n• Hold a short debate about a character's choice.\n• Make a wall of short reader reviews.</p><p class=\"ai-you\"><strong>You:</strong> shorter</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 3 ideas for a library book club.\n• Vote for the next book from a short list.\n• Invite members to bring a favourite line.\n• Try a month of mystery stories.</p><p class=\"ai-you\"><strong>You:</strong> Now as a mind map</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here is a mind map about a library book club.\nLibrary book club\n- Planning: Meeting time, Quiet space, Poster\n- Books: Mix of styles, Enough copies, Member votes\n- Meetings: Welcome, Open questions, Next choice</p></div>",
+     "terms": [
+      {
+       "word": "Follow-up",
+       "say": "A later message that changes the earlier reply.",
+       "eg": "Make it shorter"
+      }
+     ],
+     "image": {
+      "src": "ai-course/s4-improve-in-turns.svg",
+      "alt": "A loop: send a prompt, read the reply, say what to change, and get a better reply.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Useful follow-ups",
+     "html": "<p>Say <strong>what to change</strong>:</p><ul><li>Make it shorter.</li><li>Make it simpler.</li><li>Turn it into a table.</li><li>Add an example.</li></ul><p>Nibble also has a <strong>Try again</strong> button. It gives another version of the same request.</p>",
+     "code": [
+      "5 facts about volcanoes",
+      "Make it simpler",
+      "Turn it into a table"
+     ],
+     "ai": {
+      "id": "follow-up-2"
+     },
+     "cheat": [
+      {
+       "code": "Make it shorter",
+       "say": "Change the length"
+      },
+      {
+       "code": "Make it simpler",
+       "say": "Change the level"
+      },
+      {
+       "code": "Turn it into a table",
+       "say": "Change the shape"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The reply is good but too hard to read. What should you send?",
+     "options": [
+      "Make it simpler",
+      "Start a new topic",
+      "Say it is wrong",
+      "Make it longer"
+     ],
+     "answer": 0,
+     "explain": "Ask for the one change you need. The topic can stay the same.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two changes",
+     "html": "<p>Theo wants volcano facts that children can read.</p><ol><li>Ask for <strong>5 facts about volcanoes</strong>.</li><li>Send a follow-up to make it <strong>simpler</strong>.</li><li>Press the <strong>Try again</strong> button under the reply.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "follow-up-4"
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks for facts about volcanoes",
+       "fail": "Ask for facts about volcanoes.",
+       "pattern": "volcano"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Follows up to make it simpler",
+       "fail": "Then send: Make it simpler.",
+       "pattern": "\\b(simpler|simple|easier|easy)\\b"
+      },
+      {
+       "type": "turns",
+       "label": "Sends at least two messages",
+       "fail": "Send the request first, then the follow-up.",
+       "min": 2
+      },
+      {
+       "type": "used",
+       "label": "Uses Try again",
+       "fail": "Press Try again under the last reply.",
+       "act": "again"
+      }
+     ],
+     "solution": [
+      "5 facts about volcanoes",
+      "Make it simpler",
+      {
+       "act": "again",
+       "data": {}
+      }
+     ],
+     "hint": "Ask for 5 facts about volcanoes, send Make it simpler, then press Try again.",
+     "poor": [
+      [
+       "5 facts about volcanoes in simple words"
+      ],
+      [
+       "5 facts about volcanoes",
+       "Make it simpler"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Improving a reply is normal. People often do it several times.</p>",
+     "remember": [
+      "Treat the first reply as a draft.",
+      "Change one or two things at a time.",
+      "Read the new reply again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fix-the-prompt",
+   "title": "Fix the Prompt",
+   "summary": "Repair three weak prompts from the desk.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three notes on the desk",
+     "html": "<p>Visitors left these prompts. Each one gives too little to work with.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Weak prompt</th><th scope=\"col\">What is missing</th></tr></thead><tbody><tr><td>bees</td><td>Task, length, audience</td></tr><tr><td>Tell me about sleep</td><td>Length, audience</td></tr><tr><td>Moon stuff</td><td>Task, length, audience</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "One fix, worked through",
+     "html": "<p>Start with the weak prompt, then add what is missing.</p><div class=\"ai-compare\"><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Weak prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> bees</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about bees. Bees are flying insects that feed on nectar and pollen from flowers. There are many things to say about this topic. What would you like to know?</p></div></div><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Strong prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Give me 4 facts about bees for a 7 year old</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 4 points about bees for a 7-year-old.\n• Bees are insects that visit flowers for food.\n• Bees carry pollen from one flower to another.\n• There are over 20,000 kinds of bee in the world.\n• Many kinds of bee live alone, not in a hive.</p></div></div></div>",
+     "image": {
+      "src": "ai-course/s4-prompt-recipe.svg",
+      "alt": "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best fix for: Moon stuff?",
+     "options": [
+      "Write 3 facts about the Moon for children",
+      "Moon stuff now please",
+      "Say something about space things",
+      "Moon moon moon"
+     ],
+     "answer": 0,
+     "explain": "It has a task, a topic, a length and an audience.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair all three",
+     "html": "<p>Send three better prompts, one for each topic: <strong>bees</strong>, <strong>sleep</strong> and <strong>the Moon</strong>.</p><p>In each, give a <strong>number</strong> (such as 3 facts) and <strong>who it is for</strong> (start that part with <em>for</em>). Then press <strong>Submit</strong>.</p>",
+     "ai": {
+      "id": "fix-the-prompt-4",
+      "meter": true
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Fixes the bees prompt",
+       "fail": "Send a message about bees with a number and for someone.",
+       "pattern": "(?=.*\\bbees?\\b)(?=.*\\b(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\b.*\\b(facts?|points?|tips?|sentences?|words?)\\b)(?=.*\\bfor\\b)"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Fixes the sleep prompt",
+       "fail": "Send a message about sleep with a number and for someone.",
+       "pattern": "(?=.*\\bsleep)(?=.*\\b(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\b.*\\b(facts?|points?|tips?|sentences?|words?)\\b)(?=.*\\bfor\\b)"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Fixes the Moon prompt",
+       "fail": "Send a message about the Moon with a number and for someone.",
+       "pattern": "(?=.*\\bmoon\\b)(?=.*\\b(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\b.*\\b(facts?|points?|tips?|sentences?|words?)\\b)(?=.*\\bfor\\b)"
+      }
+     ],
+     "solution": [
+      "3 facts about bees for children",
+      "3 tips about sleep for teenagers",
+      "3 facts about the Moon for children"
+     ],
+     "hint": "Pattern: 3 facts about bees for children.",
+     "poor": [
+      [
+       "bees",
+       "Tell me about sleep",
+       "Moon stuff"
+      ],
+      [
+       "3 facts about bees for children",
+       "3 tips about sleep for teenagers"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Fixing a prompt means asking: what did I leave out?</p>",
+     "remember": [
+      "Look for the missing parts.",
+      "Add them in plain words."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know, then write a strong prompt for a real job at the desk.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which prompt is the strongest?",
+     "options": [
+      "List 3 facts about bees for a 9 year old",
+      "Tell me some things",
+      "Bees please, thank you",
+      "Say a lot about insects"
+     ],
+     "answer": 0,
+     "explain": "It has a task, a topic, a length and an audience.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "In a prompt, what does the audience part tell the AI?",
+     "options": [
+      "Who the reply is for",
+      "What shape it should be",
+      "How long it should be",
+      "Which job to do"
+     ],
+     "answer": 0,
+     "explain": "Audience is the reader or listener.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part is: as a table?",
+     "options": [
+      "Format",
+      "Tone",
+      "Context",
+      "Topic"
+     ],
+     "answer": 0,
+     "explain": "A table is a shape for the reply.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is context?",
+     "options": [
+      "Background about your situation",
+      "The number of words you want",
+      "A button that repeats the reply",
+      "The name of the AI"
+     ],
+     "answer": 0,
+     "explain": "Context helps the reply fit your job.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The reply is too long. What is a good next step?",
+     "options": [
+      "Send a follow-up asking for less",
+      "Close the app and give up",
+      "Send the same prompt ten times",
+      "Accept it without reading"
+     ],
+     "answer": 0,
+     "explain": "A short follow-up changes just what you need.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: a safety leaflet",
+     "html": "<p>Imani needs a leaflet text about <strong>staying safe online</strong> for young visitors.</p><ol><li>Write one message about online safety with an <strong>audience</strong>, a <strong>format</strong>, a <strong>length</strong> and a <strong>tone</strong>.</li><li>Send one <strong>follow-up</strong> to improve it, such as Make it shorter.</li><li>In <strong>My answer</strong>, say in at least 8 words why your first prompt was a good one.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "section-4-quiz-and-project-6",
+      "meter": [
+       "task",
+       "topic",
+       "audience",
+       "format",
+       "length",
+       "tone"
+      ],
+      "answer": "Why was your first prompt a good one?"
+     },
+     "checks": [
+      {
+       "type": "prompt_part",
+       "label": "Audience, format, length and tone in one message",
+       "fail": "One message needs who it is for, a shape, how much and a tone.",
+       "parts": [
+        "topic",
+        "audience",
+        "format",
+        "length",
+        "tone"
+       ],
+       "same": true
+      },
+      {
+       "type": "prompt_has",
+       "label": "Is about staying safe online",
+       "fail": "Make it about staying safe online.",
+       "pattern": "online safety|safe(ty)? online|staying safe|password"
+      },
+      {
+       "type": "turns",
+       "label": "Sends a follow-up",
+       "fail": "Send one more message to improve the reply.",
+       "min": 2
+      },
+      {
+       "type": "answer_has",
+       "label": "Explains the choice in 8 words or more",
+       "fail": "Write at least 8 words in My answer about your prompt.",
+       "pattern": "^\\W*(\\S+\\s+){7,}\\S+"
+      }
+     ],
+     "solution": [
+      "Write a friendly list of 3 tips about online safety for young children",
+      "Make it shorter",
+      {
+       "act": "answer",
+       "data": {
+        "text": "It was good because I said who it was for and how many."
+       }
+      }
+     ],
+     "hint": "Try: Write a friendly list of 3 tips about online safety for young children. Then: Make it shorter.",
+     "project": true,
+     "poor": [
+      [
+       "Tell me about online safety",
+       "shorter",
+       {
+        "act": "answer",
+        "data": {
+         "text": "It was good because I said who it was for and how many."
+        }
+       }
+      ],
+      [
+       "Write a friendly list of 3 tips about online safety for young children"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Leaflet done",
+     "html": "<p>Imani prints the leaflet. In Section 5 you will ask for pictures, pages and sound.</p>"
+    }
+   ]
+  }
+ ]
+}

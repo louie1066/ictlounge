@@ -1,0 +1,196 @@
+"""AI course, Section 5: Prompts for Pictures, Pages, Sound and More. See ai_course_lib.py."""
+from ai_course_lib import *
+
+PARTS = table(["Part", "Question to answer", "Words Nibble knows"],
+              ["Subject", "What is in it?", "cat, dog, robot, rocket, castle, tree, boat, dragon, owl, lighthouse"],
+              ["Place", "Where is it?", "beach, forest, space, city, library, mountains"],
+              ["Light", "What time of day?", "day, sunset, night"],
+              ["Style", "How is it made?", "cartoon, watercolour, pencil sketch, pixel art"],
+              ["Mood", "How does it feel?", "happy, calm, scary, sad, mysterious, exciting"],
+              ["View", "How near are we?", "close up, far away"])
+
+OUTPUTS = {"mode": "sort", "title": "Which kind of result?", "boxes": ["Picture", "Table", "Tune", "Flash cards"], "cards": [
+    {"id": "cover", "text": "A front cover showing a dragon for the story club", "box": "Picture"},
+    {"id": "two", "text": "Bees and the Moon set side by side, point by point", "box": "Table"},
+    {"id": "door", "text": "Something gentle to hear at the start of story time", "box": "Tune"},
+    {"id": "words", "text": "A way to practise new words and their meanings", "box": "Flash cards"},
+    {"id": "wall", "text": "A scene of a lighthouse for the reading corner wall", "box": "Picture"},
+    {"id": "facts", "text": "Facts about two topics lined up in rows and columns", "box": "Table"}]}
+
+
+def put(cards):
+    return [act("put", card=c["id"], box=c["box"]) for c in cards["cards"]]
+
+
+L = [
+    lesson("picture-prompts", "Picture Prompts", "Ask for a picture by naming the subject, place, light, style, mood and view.",
+        learn("Words make the picture", "<p>Theo wants artwork for the story corner. They ask for <em>a cat</em>, and the AI picks everything else.</p>"
+              + chat("Draw a cat") + "<p>To get the picture you imagine, describe it.</p>"),
+        learn("Six parts of a picture prompt", "<p>Think about these before you ask.</p>" + PARTS
+              + "<p>Nibble draws only the subjects in the first row. Real picture tools can draw many more things.</p>",
+              image=pic("s5-picture-parts.svg", "A picture of an owl with labels for the subject, place, light, style, mood and view.")),
+        quiz("Which part of a picture prompt is: pixel art?", ["Style", "Place", "Light", "Subject"], "Style is how the picture is made."),
+        learn("Compare two pictures", "<p>Try the short line, then the long one. Watch which choices are yours.</p>",
+              code=["Draw a cat", "Draw a cat on a beach at night"], ai={},
+              cheat=cheat(("Draw a cat in a forest", "Subject and place"), ("...at sunset", "Light"), ("...as a watercolour", "Style"), ("...close up", "View"))),
+        task("Your turn: describe it fully", "<p>Make a picture for the story corner. In one message give a <strong>subject</strong>, a <strong>place</strong>, a <strong>light</strong> (day, sunset or night) and a <strong>style</strong>. Add <strong>close up</strong> or <strong>far away</strong>. Then press <strong>Submit</strong>.</p>",
+             [check("reply_kind", "Gets a picture", "Start your message with Draw, such as Draw a dragon.", part="image"),
+              check("reply_has", "Chooses the subject, place, light and style", "Name all four: subject, place, day, sunset or night, and a style.", text="made from your details"),
+              check("prompt_has", "Chooses the view", "Add close up or far away.", pattern=r"close ?up|far away|in the distance|zoomed in|wide view")],
+             ["Draw a dragon in the mountains at sunset, watercolour, far away"],
+             "Try: Draw a dragon in the mountains at sunset, watercolour, far away.",
+             poor=[["Draw a cat"], ["Draw a dragon in the mountains"], ["Draw a dragon in the mountains at sunset, watercolour"]]),
+        learn("What you know now", "<p>You now choose the picture instead of leaving it to chance.</p>",
+              remember=["Name the subject, place, light and style.", "Add a mood and a view if they matter."]),
+    ),
+    lesson("improve-a-picture", "Improve a Picture", "Change one detail at a time with follow-up messages.",
+        learn("Change one thing", "<p>You do not need to describe it all again. Say only what to change.</p>"
+              + chat("Draw a dog on a beach in the day, cartoon", "Make the dog blue", "Make it far away")),
+        learn("Why one at a time?", "<p>If you change one thing, you can see what that word did. If you change five, you cannot tell which word helped.</p>"
+              "<p>Some real tools redraw the whole picture, so other details may change too. Check each new version.</p>"),
+        quiz("A picture is right except that it is too bright. Which follow-up fits best?", ["Make it night", "Draw something else", "Make it a dragon", "Start a new chat"],
+             "It changes only the light and keeps the rest."),
+        learn("Try some changes", "<p>Run these in order and compare.</p>", code=["Draw an owl in a library", "Make it a watercolour", "Make it far away"], ai={},
+              cheat=cheat(("Make it far away", "Change the view"), ("Make the dog blue", "Change a colour"), ("Make it night", "Change the light"))),
+        task("Your turn: three changes", "<p>Theo likes dogs, but wants a different look.</p>"
+             + steps("Send <strong>Draw a dog on a beach</strong>.", "Make the dog <strong>blue</strong>.", "Change the light to <strong>night</strong>.", "Make it <strong>far away</strong>.", "Press <strong>Submit</strong>."),
+             [check("reply_has", "Makes the dog blue", "Send: Make the dog blue.", text="of a blue dog"),
+              check("prompt_has", "Changes the light to night", "Send: Make it night.", pattern=r"\bnight\b"),
+              check("prompt_has", "Moves the view far away", "Send: Make it far away.", pattern=r"far away|in the distance|wide view|from far"),
+              check("turns", "Uses follow-ups", "Send the first request and then three changes.", min=3)],
+             ["Draw a dog on a beach", "Make the dog blue", "Make it night", "Make it far away"],
+             "Send one change per message: Make the dog blue. Make it night. Make it far away.",
+             poor=[["Draw a dog on a beach"], ["Draw a blue dog on a beach at night, far away"]]),
+        learn("What you know now", "<p>Small steps make it easy to steer.</p>",
+              remember=["Change one detail per message.", "Check that nothing else changed."]),
+    ),
+    lesson("documents-and-tables", "Documents and Tables", "Ask for a document, a poster, an email or a table.",
+        learn("Name the shape", "<p>Imani needs a handout. Say the <strong>format</strong> and the AI shapes the reply to match.</p>"
+              + chat("Make a document about healthy lunches")
+              + "<p>A <strong>document</strong> has a title and headings. A <strong>poster</strong> is short and bold.</p>"),
+        learn("When a table helps", "<p>A <strong>table</strong> puts facts in rows and columns. It is good for comparing things.</p><!--term-->",
+              terms=[term("Table", "Facts set out in rows and columns.", "Compare bees and the Moon")],
+              code=["Compare bees and the Moon", "A poster about the Moon"], ai={},
+              cheat=cheat(("A document about bees", "Headings and facts"), ("A poster about bees", "Short and bold"), ("Compare bees and the Moon", "A table"))),
+        quiz("You want to compare two topics point by point. What should you ask for?", ["A table", "A tune", "A story", "A picture"],
+             "Rows and columns make differences easy to spot."),
+        task("Your turn: a handout and a table", "<p>Imani wants two things for the desk.</p>"
+             + steps("Ask for a <strong>document</strong> about a topic, such as healthy lunches.", "Then ask to <strong>compare</strong> two topics, such as <strong>Compare bees and volcanoes</strong>.", "Press <strong>Submit</strong>."),
+             [check("reply_kind", "Gets a document", "Ask: Make a document about healthy lunches.", part="doc"),
+              check("reply_kind", "Gets a table", "Ask: Compare bees and volcanoes.", part="table")],
+             ["Make a document about healthy lunches", "Compare bees and volcanoes"],
+             "Ask: Make a document about healthy lunches. Then: Compare bees and volcanoes.",
+             poor=[["Make a document about healthy lunches"], ["Compare bees and volcanoes"]]),
+        learn("What you know now", "<p>You choose the shape, and then you check the facts inside it.</p>",
+              remember=["Say the format you want.", "Use a table to compare.", "A tidy layout does not prove the facts are right."]),
+    ),
+    lesson("web-pages", "Web Pages", "Ask for a simple web page and change its colours and button.",
+        learn("A page from a prompt", "<p>A <strong>web page</strong> is written in a language called <strong>HTML</strong>. An AI can write it for you.</p><!--term-->"
+              "<p>Nibble shows a preview of the page it makes.</p>",
+              terms=[term("HTML", "The language used to build web pages.", "A heading or a button")],
+              image=pic("s5-web-page.svg", "A simple web page with a title, a list of facts and a button.")),
+        learn("Make and change a page", "<p>Ask for a page, then change it.</p>", code=["Make a web page about bees", "Make the background yellow", "Add a button that says Join us"], ai={},
+              cheat=cheat(("A web page about bees", "A new page"), ("...yellow background", "Page colour"), ("...button that says Join us", "Button words"))),
+        learn("Check before you use it", "<p>A page made by AI still needs you. Read every word and check the facts. Make sure the text is easy to read against the background.</p>"
+              "<p>Nibble's button is only for show. It does nothing when clicked.</p>"),
+        quiz("Before you publish a page an AI made, what should you do?", ["Read it and check the facts", "Trust it because it looks neat", "Add more colours at once", "Delete the title"],
+             "A neat layout can still hold mistakes."),
+        task("Your turn: a club page", "<p>Theo wants a page for the book club.</p>"
+             + steps("Ask for a <strong>web page</strong> about a <strong>book club</strong>.", "Make the background <strong>yellow</strong>.", "Make the button say <strong>Join us</strong>.", "Press <strong>Submit</strong>."),
+             [check("reply_kind", "Gets a web page", "Ask: Make a web page about a book club.", part="page"),
+              check("reply_has", "Page is about a book club", "Make the page about a book club.", text="book club"),
+              check("reply_has", "Background is yellow", "Send: Make the background yellow.", text="background: #f6cd2f"),
+              check("reply_has", "Button says Join us", "Send: Add a button that says Join us.", text="<button type=\"button\">Join us")],
+             ["Make a web page about a book club", "Make the background yellow", "Add a button that says Join us"],
+             "You can do it in one message or in three. Use the words background yellow and button that says Join us.",
+             poor=[["Make a web page about a book club"], ["Make a web page about a book club with a yellow background"]]),
+        learn("What you know now", "<p>You can describe a page in words and then adjust it.</p>",
+              remember=["Say the topic, colours and button words.", "Read and check the page before using it."]),
+    ),
+    lesson("sound-and-music", "Sound and Music", "Ask for a short tune with a mood, speed and instrument.",
+        learn("Describe a sound", "<p>You cannot point at a sound, so describe it with words.</p>"
+              + bullets("<strong>Mood:</strong> happy, sad, calm or scary.", "<strong>Speed:</strong> slow or fast.", "<strong>Instrument:</strong> piano, flute or retro game.", "<strong>Length:</strong> a number of seconds.")
+              + "<p>Not every real AI app can make sound.</p>"),
+        learn("Listen and compare", "<p>Click <strong>Try it</strong>, then press <strong>Play</strong> on each reply.</p>", code=["Play a calm tune", "Play a happy tune on the flute", "Make it slower"], ai={},
+              cheat=cheat(("Play a calm tune", "Mood"), ("...on the flute", "Instrument"), ("...for 10 seconds", "Length"), ("Make it slower", "Change the speed"))),
+        quiz("Which prompt says the most about the sound you want?", ["A slow calm flute tune, 10 seconds", "Some nice music please", "Make a noise for me", "Play anything you like"],
+             "It gives mood, speed, instrument and length."),
+        task("Your turn: story time music", "<p>Theo needs music for story time.</p>"
+             + steps("Ask for a <strong>happy</strong> tune on the <strong>flute</strong>.", "Send a follow-up to make it <strong>slower</strong>.", "Press <strong>Play</strong> on a tune.", "Press <strong>Submit</strong>."),
+             [check("reply_has", "Gets a happy flute tune", "Ask: Play a happy tune on the flute.", text="happy tune, flute"),
+              check("reply_has", "Makes it slower", "Then send: Make it slower.", text="slow happy tune, flute"),
+              check("used", "Plays a tune", "Press the Play button on a tune.", act="play")],
+             ["Play a happy tune on the flute", "Make it slower", act("play")], "Ask for a happy tune on the flute, then send Make it slower, then press Play.",
+             poor=[["Play a happy tune on the flute", "Make it slower"], ["Play a happy tune on the flute", act("play")]]),
+        learn("What you know now", "<p>Sound needs describing just as pictures do.</p>",
+              remember=["Say the mood, speed, instrument and length.", "Listen, then change one thing."]),
+    ),
+    lesson("quizzes-and-cards", "Quizzes and Cards", "Turn a topic into a quiz or a set of flash cards.",
+        learn("From facts to practice", "<p>Imani wants visitors to have fun learning. Ask for a <strong>quiz</strong> or <strong>flash cards</strong>.</p><!--term-->"
+              + chat("Make 3 flash cards about bees"),
+              terms=[term("Flash card", "A card with a word or question on the front and the answer on the back.", "Nectar, then its meaning")]),
+        learn("Say how many", "<p>Give a number and a topic. Then try answering before you look.</p>", code=["Quiz me on the Moon", "Make 5 flash cards about bees"], ai={},
+              cheat=cheat(("Quiz me on the Moon", "Questions to answer"), ("5 flash cards about bees", "Words and meanings"))),
+        quiz("You made a quiz with AI for other people. What should you do first?", ["Check that the answers are right", "Make it as long as possible", "Hide the questions from yourself", "Hand it out without reading"],
+             "An AI can mark a wrong answer as right, so check before sharing."),
+        fill("Complete the prompts.", ["4 flash [[cards]] about bees", "[[Quiz]] me on the Moon", "5 [[questions]] on sleep"], ["colours", "tunes"],
+             "Flash cards, quiz and questions are words that tell the AI what kind of practice you want.", title="Ask for practice"),
+        task("Your turn: a quiz and cards", "<p>Make two activities for the children's table.</p>"
+             + steps("Ask for a quiz with <strong>4 questions</strong> about the Moon.", "Ask for <strong>5 flash cards</strong> about bees.", "Press <strong>Submit</strong>."),
+             [check("reply_kind", "Gets a quiz", "Ask: Make a quiz about the Moon with 4 questions.", part="quiz"),
+              check("reply_kind", "Gets flash cards", "Ask: Make 5 flash cards about bees.", part="cards"),
+              check("prompt_has", "Says how many questions", "Ask for 4 questions.", pattern=r"\b(4|four)\b.*questions?|questions?.*\b(4|four)\b"),
+              check("prompt_has", "Says how many cards", "Ask for 5 flash cards.", pattern=r"\b(5|five)\b.*cards?")],
+             ["Make a quiz about the Moon with 4 questions", "Make 5 flash cards about bees"],
+             "Ask: Make a quiz about the Moon with 4 questions. Then: Make 5 flash cards about bees.",
+             poor=[["Quiz me on the Moon", "Flash cards about bees"], ["Make a quiz about the Moon with 4 questions"]]),
+        learn("What you know now", "<p>One topic can become several kinds of practice.</p>",
+              remember=["Say the number and the topic.", "Check the answers before you share."]),
+    ),
+    lesson("choose-the-output", "Choose the Output", "Pick the kind of result that suits the job.",
+        learn("Start with the job", "<p>Before you type, ask: <strong>what will this be used for?</strong></p>"
+              "<p>Some AI tools are <strong>multimodal</strong>. They can take in or make more than one kind of thing, such as words and pictures.</p><!--term-->"
+              + table(["Job", "Good choice"], ["Show what something looks like", "Picture"], ["Compare things", "Table"], ["Set a mood", "Tune"], ["Practise words", "Flash cards"], ["Share news on a wall", "Poster"]),
+              terms=[term("Multimodal", "Able to use more than one kind of input or output.", "Send a photo, ask about it in words")],
+              image=pic("s5-choose-output.svg", "Four jobs matched to four results: show a scene with a picture, compare with a table, set a mood with a tune and practise with flash cards.")),
+        quiz("Visitors need to see opening days lined up beside closing times. What fits best?", ["A table", "A tune", "A story", "A picture of a cat"],
+             "Rows and columns keep days and times easy to read."),
+        task("Your turn: match the job", "<p>Sort each job into the best kind of result, then press <strong>Submit</strong>.</p>",
+             [check("sorted", "Every card is in the right box", "Ask what each job needs: something to see, to compare, to hear or to practise.")],
+             put(OUTPUTS), "Scenes need pictures, side by side facts need tables, sounds need tunes and practice needs cards.", ai=OUTPUTS),
+        learn("Then write the prompt", "<p>Once you know the result you need, name it in your prompt.</p>",
+              code=["Make a poster about bees", "Draw a lighthouse at night"], ai={}),
+        learn("Try it on a real AI", "<p>Ask a real AI to help you choose.</p>"
+              + real("I want to show how two animals are different. Should I use a table or a paragraph? Say why in 2 sentences.", "Does it pick one and give a reason you agree with?")),
+        learn("What you know now", "<p>The job decides the format.</p>",
+              remember=["Decide what the result is for.", "Then name that format in your prompt."]),
+    ),
+    lesson("section-5-quiz-and-project", "Section 5 Quiz and Project", "Check what you know, then make a poster pack for the library.",
+        quiz("Which part of a picture prompt is: at sunset?", ["Light", "Style", "Subject", "View"], "Sunset sets the time of day and the light."),
+        quiz("A picture is good but too close. What should you send?", ["Make it far away", "Make it a new topic", "Play a tune", "Make a table"],
+             "It changes the view and nothing else."),
+        quiz("Which request gives rows and columns?", ["Compare bees and volcanoes", "Draw a bee on a tree", "Play a calm tune", "Write a story opening"],
+             "A comparison comes back as a table."),
+        quiz("What is HTML used for?", ["Building web pages", "Drawing with a pencil", "Playing a flute", "Printing money"], "Web pages are written in HTML."),
+        quiz("An AI picture shows something odd, such as a boat in a tree. What should you do?", ["Change the prompt and check again", "Use it without looking", "Say it must be correct", "Blame the screen"],
+             "You are the checker. Ask again or choose another picture."),
+        task("Project: a poster pack", "<p>Harbour Library is starting a book club. Make a pack with three things.</p>"
+             + steps("A <strong>poster</strong> about a book club.", "A <strong>picture</strong> with a subject, place and style, such as an owl in a library.", "A <strong>calm tune</strong> for the first meeting.",
+                     "In <strong>My answer</strong>, say in at least 8 words which one you would change and why.", "Press <strong>Submit</strong>."),
+             [check("prompt_has", "Asks for a book club poster", "Ask: Make a poster about a library book club.", pattern=r"(?=.*(poster|flyer|leaflet))(?=.*(book ?club|reading))"),
+              check("reply_kind", "Gets the poster", "Ask for a poster about a library book club.", part="doc"),
+              check("reply_kind", "Gets a picture", "Ask Nibble to draw something.", part="image"),
+              check("reply_has", "Gets a calm tune", "Ask: Play a calm tune.", text="calm tune"),
+              check("answer_has", "Says what you would change", "Write at least 8 words in My answer.", pattern=r"^\W*(\S+\s+){7,}\S+")],
+             ["Make a poster about a library book club", "Draw an owl in a library at night, watercolour", "Play a calm tune",
+              act("answer", text="I would make the picture brighter so it stands out.")],
+             "Ask for a poster about a library book club, then a picture, then a calm tune. Then write your answer.",
+             ai={"answer": "Which one would you change, and why?"}, project=True,
+             poor=[["Make a poster about a library book club", "Draw an owl in a library", "Play a calm tune"],
+                   ["Make a poster about a library book club", act("answer", text="I would make the picture brighter so it stands out.")]]),
+        learn("Pack delivered", "<p>Theo pins up the poster. In Section 6 you will use AI to help you study.</p>"),
+    ),
+]
+
+if __name__ == "__main__":
+    write(5, L)

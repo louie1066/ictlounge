@@ -1,0 +1,1199 @@
+{
+ "lessons": [
+  {
+   "id": "study-partner-not-ghostwriter",
+   "title": "Study Partner, Not Ghostwriter",
+   "summary": "Use AI to help you learn, and keep the work your own.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two ways to use AI",
+     "html": "<p>A <strong>study partner</strong> helps you understand. A <strong>ghostwriter</strong> does the writing and lets someone else take the credit.</p><!--term--><p>Homework is there to train your own mind. If the AI does it all, you skip the training.</p>",
+     "terms": [
+      {
+       "word": "Ghostwriter",
+       "say": "Someone or something that writes work for another person to claim.",
+       "eg": "An essay you did not write"
+      }
+     ],
+     "image": {
+      "src": "ai-course/s6-study-partner.svg",
+      "alt": "On the left, a learner and an AI work together and the learner writes. On the right, the AI writes and the learner only hands it in.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Good things to ask for",
+     "html": "<ul><li>Explain this in simple words.</li><li>Give me an example.</li><li>Quiz me.</li><li>Give me feedback on my draft.</li></ul><p>Schools have different rules about AI. Find out yours and follow them. If you are not sure, ask your teacher.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which use keeps the learning yours?",
+     "options": [
+      "Asking for a quiz and answering it",
+      "Copying a reply and handing it in",
+      "Using AI where it is banned",
+      "Saying a reply was your own idea"
+     ],
+     "answer": 0,
+     "explain": "You do the thinking when you answer the questions.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: honest or not?",
+     "html": "<p>Sort each card, then press <strong>Submit</strong>.</p>",
+     "ai": {
+      "id": "study-partner-not-ghostwriter-4",
+      "mode": "sort",
+      "title": "Honest study help?",
+      "boxes": [
+       "Study partner",
+       "Not honest"
+      ],
+      "cards": [
+       {
+        "id": "explain",
+        "text": "You ask for a hard idea to be explained, then try it yourself",
+        "box": "Study partner"
+       },
+       {
+        "id": "hand",
+        "text": "You hand in writing from an AI and call it your own",
+        "box": "Not honest"
+       },
+       {
+        "id": "quiz",
+        "text": "You ask for a quiz and answer it from memory",
+        "box": "Study partner"
+       },
+       {
+        "id": "test",
+        "text": "You use AI in a test where it is not allowed",
+        "box": "Not honest"
+       },
+       {
+        "id": "feed",
+        "text": "You ask for feedback and make the changes yourself",
+        "box": "Study partner"
+       },
+       {
+        "id": "hide",
+        "text": "Your teacher asks if you used AI and you say no, but you did",
+        "box": "Not honest"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "sorted",
+       "label": "Every card is in the right box",
+       "fail": "Ask: who is doing the learning, and is anyone being misled?"
+      }
+     ],
+     "solution": [
+      {
+       "act": "put",
+       "data": {
+        "card": "explain",
+        "box": "Study partner"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "hand",
+        "box": "Not honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "quiz",
+        "box": "Study partner"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "test",
+        "box": "Not honest"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "feed",
+        "box": "Study partner"
+       }
+      },
+      {
+       "act": "put",
+       "data": {
+        "card": "hide",
+        "box": "Not honest"
+       }
+      }
+     ],
+     "hint": "Help with understanding and practice is fine. Hiding, copying or breaking a rule is not."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: learn, then tell",
+     "html": "<p>Visitor June asks why bees matter.</p><ol><li>Ask Nibble: <strong>Tell me 3 facts about bees</strong>.</li><li>In <strong>My answer</strong>, explain in your own words (at least 8) why bees matter.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "study-partner-not-ghostwriter-5",
+      "answer": "Why do bees matter? Use your own words."
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks about bees",
+       "fail": "Ask Nibble for facts about bees.",
+       "pattern": "\\bbees?\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Writes 8 words or more about bees",
+       "fail": "Write at least 8 words. Use the word bees.",
+       "pattern": "(?=.*\\bbees?\\b)^\\W*(\\S+\\s+){7,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Uses your own words",
+       "fail": "Do not copy Nibble. Say it as you would to a friend.",
+       "max": 0.5
+      }
+     ],
+     "solution": [
+      "Tell me 3 facts about bees",
+      {
+       "act": "answer",
+       "data": {
+        "text": "Bees help lots of plants grow, so we would miss some food without them."
+       }
+      }
+     ],
+     "hint": "Read the facts, look away, and write what you remember.",
+     "poor": [
+      [
+       "Tell me 3 facts about bees"
+      ],
+      [
+       "Tell me 3 facts about bees",
+       {
+        "act": "answer",
+        "data": {
+         "text": "Bees are insects that collect nectar for energy and pollen for protein."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You are the learner. The AI is the helper.</p>",
+     "remember": [
+      "Use AI to understand and practise.",
+      "Write your own work and follow your school's rules."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "summarise-notes",
+   "title": "Summarise Notes",
+   "summary": "Shorten a long text and check what was left out.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Paste and shorten",
+     "html": "<p>A <strong>summary</strong> is a short version of the main points. Type your request, then a colon, then <strong>paste</strong> the text.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Summarise this in 2 sentences: Imani runs a reading club in the library. Members meet in the small room after school. This month they are reading a mystery story. Each member brings one question to the meeting. New members are welcome at any time, and they do not need to have read the whole book before they come.\"><p class=\"ai-you\"><strong>You:</strong> Summarise this in 2 sentences: Imani runs a reading club in the library. Members meet in the small room after school. This month they are reading a mystery story. Each member brings one question to the meeting. New members are welcome at any time, and they do not need to have read the whole book before they come.</p><p class=\"ai-nib\"><strong>Nibble:</strong> Imani runs a reading club in the library. New members are welcome at any time, and they do not need to have read the whole book before they come.</p></div><p>Nibble needs at least 40 words to summarise.</p>",
+     "terms": [
+      {
+       "word": "Summary",
+       "say": "A short version that keeps the main points.",
+       "eg": "3 points from a long notice"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Something is always missing",
+     "html": "<p>A summary drops details. Some may matter to you, such as a date or who to contact.</p><p>So <strong>compare</strong> the summary with the original. Also check that nothing new or wrong has crept in.</p><p>With a real AI, never paste private information, or other people's writing without permission.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why compare a summary with the original?",
+     "options": [
+      "Important details may be missing",
+      "A summary is always longer",
+      "The original may have vanished",
+      "It makes the screen brighter"
+     ],
+     "answer": 0,
+     "explain": "Shortening means leaving things out, so check what went.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find what is missing",
+     "html": "<p>Read this notice:</p><p><em>The school library is planning a new quiet corner for readers. It will have soft chairs, a low shelf of short books and a lamp near the window. Pupils voted for the colours, and most chose blue. The corner will open after the spring holiday. Helpers are needed to sort the books and to paint the shelf. Anyone who wants to help should speak to the librarian.</em></p><ol><li>Tap the example message under the chat to type it, then send it.</li><li>In <strong>My answer</strong>, name one detail that the summary left out.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "summarise-notes-4",
+      "chips": [
+       "Summarise this in 3 points: The school library is planning a new quiet corner for readers. It will have soft chairs, a low shelf of short books and a lamp near the window. Pupils voted for the colours, and most chose blue. The corner will open after the spring holiday. Helpers are needed to sort the books and to paint the shelf. Anyone who wants to help should speak to the librarian."
+      ],
+      "answer": "Which detail did the summary leave out?"
+     },
+     "checks": [
+      {
+       "type": "reply_has",
+       "label": "Summarises the notice",
+       "fail": "Send the example message, which starts Summarise this in 3 points and includes the notice.",
+       "text": "quiet corner"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Asks for 3 points",
+       "fail": "Ask for 3 points.",
+       "pattern": "\\b(3|three)\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Names a missing detail",
+       "fail": "Name the colour vote, the opening time or who to speak to.",
+       "pattern": "\\b(blue|colou?rs?|vot\\w+|holiday|spring|open\\w*|speak|librarian)\\b"
+      }
+     ],
+     "solution": [
+      "Summarise this in 3 points: The school library is planning a new quiet corner for readers. It will have soft chairs, a low shelf of short books and a lamp near the window. Pupils voted for the colours, and most chose blue. The corner will open after the spring holiday. Helpers are needed to sort the books and to paint the shelf. Anyone who wants to help should speak to the librarian.",
+      {
+       "act": "answer",
+       "data": {
+        "text": "It left out that the corner opens after the spring holiday."
+       }
+      }
+     ],
+     "hint": "Look for the colour, the opening time and who to speak to.",
+     "poor": [
+      [
+       "Summarise this in 3 points: The school library is planning a new quiet corner for readers. It will have soft chairs, a low shelf of short books and a lamp near the window. Pupils voted for the colours, and most chose blue. The corner will open after the spring holiday. Helpers are needed to sort the books and to paint the shelf. Anyone who wants to help should speak to the librarian."
+      ],
+      [
+       "Summarise this in 3 points: The school library is planning a new quiet corner for readers. It will have soft chairs, a low shelf of short books and a lamp near the window. Pupils voted for the colours, and most chose blue. The corner will open after the spring holiday. Helpers are needed to sort the books and to paint the shelf. Anyone who wants to help should speak to the librarian.",
+       {
+        "act": "answer",
+        "data": {
+         "text": "It left out something."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A summary is a shortcut, not the whole text.</p>",
+     "remember": [
+      "Put your request before the text.",
+      "Compare the summary with the original."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind-maps",
+   "title": "Mind Maps",
+   "summary": "See how a topic breaks into branches.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A picture of a topic",
+     "html": "<p>A <strong>mind map</strong> puts the topic in the middle. <strong>Branches</strong> lead out to smaller ideas.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Make a mind map about the water cycle\"><p class=\"ai-you\"><strong>You:</strong> Make a mind map about the water cycle</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here is a mind map about the water cycle.\nWater cycle\n- Going up: Evaporation, Transpiration, Sun's heat\n- In the sky: Water vapour, Condensation, Clouds\n- Coming down: Rain, Snow, Hail\n- On the land: Rivers, Groundwater, Oceans</p></div>",
+     "terms": [
+      {
+       "word": "Mind map",
+       "say": "A diagram with a topic in the middle and ideas branching out.",
+       "eg": "The water cycle and its stages"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try one",
+     "html": "<p>Ask for a map, and say how many branches if you like.</p>",
+     "code": [
+      "Make a mind map about bees",
+      "A mind map on sleep"
+     ],
+     "ai": {
+      "id": "mind-maps-2"
+     },
+     "cheat": [
+      {
+       "code": "A mind map about bees",
+       "say": "A map of a topic"
+      },
+      {
+       "code": "...with 3 branches",
+       "say": "Number of branches"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What goes in the middle of a mind map?",
+     "options": [
+      "The main topic",
+      "The smallest detail",
+      "Your name",
+      "A page number"
+     ],
+     "answer": 0,
+     "explain": "Every branch grows out from the main topic.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: map and explain",
+     "html": "<p>Theo needs a plan for a talk about the sea.</p><ol><li>Ask for a mind map about <strong>plastic in the sea</strong> with <strong>3 branches</strong>.</li><li>In <strong>My answer</strong>, pick one branch and explain it in your own words (at least 8).</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "mind-maps-4",
+      "answer": "Explain one branch of the map."
+     },
+     "checks": [
+      {
+       "type": "reply_kind",
+       "label": "Gets a mind map",
+       "fail": "Ask: Make a mind map about plastic in the sea.",
+       "part": "mindmap"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Asks for 3 branches",
+       "fail": "Add: with 3 branches.",
+       "pattern": "\\b(3|three)\\b.*branch|branch\\w*.*\\b(3|three)\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Explains a branch in 8 words or more",
+       "fail": "Write at least 8 words in My answer.",
+       "pattern": "^\\W*(\\S+\\s+){7,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Uses your own words",
+       "fail": "Do not copy the map. Explain it your way.",
+       "max": 0.5
+      }
+     ],
+     "solution": [
+      "Make a mind map about plastic in the sea with 3 branches",
+      {
+       "act": "answer",
+       "data": {
+        "text": "Rubbish dropped in towns can travel down rivers and end up at sea."
+       }
+      }
+     ],
+     "hint": "Ask: Make a mind map about plastic in the sea with 3 branches.",
+     "poor": [
+      [
+       "Make a mind map about plastic in the sea with 3 branches"
+      ],
+      [
+       "Make a mind map about plastic in the sea",
+       {
+        "act": "answer",
+        "data": {
+         "text": "Rubbish dropped in towns can travel down rivers and end up at sea."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A mind map helps you see the shape of a topic before you study it.</p>",
+     "remember": [
+      "The topic sits in the middle.",
+      "Branches are the main ideas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brainstorm",
+   "title": "Brainstorm Ideas",
+   "summary": "Collect many ideas, then choose with your own judgement.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many ideas first",
+     "html": "<p>To <strong>brainstorm</strong> is to collect lots of ideas before judging them. AI is quick at making a starting list.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Give me 4 ideas for a book club\"><p class=\"ai-you\"><strong>You:</strong> Give me 4 ideas for a book club</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 4 ideas for a library book club.\n• Vote for the next book from a short list.\n• Invite members to bring a favourite line.\n• Try a month of mystery stories.\n• Design a new cover for the book.</p></div>",
+     "terms": [
+      {
+       "word": "Brainstorm",
+       "say": "To think of many ideas, then choose later.",
+       "eg": "Ten ideas for a display"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "You choose",
+     "html": "<p>Some ideas will not suit you. Keep the good ones, change them or mix them with your own.</p><p>Press <strong>Try again</strong> to see the ideas in a new order or get different ones.</p>",
+     "code": [
+      "6 ideas about bees",
+      "6 ideas about sleep"
+     ],
+     "ai": {
+      "id": "brainstorm-2"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you do with ideas from an AI?",
+     "options": [
+      "Pick and adapt the ones that suit you",
+      "Use every one without reading",
+      "Assume they are the only ideas",
+      "Hand in the list as your plan"
+     ],
+     "answer": 0,
+     "explain": "The list is a starting point. The choice is yours.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pick an idea",
+     "html": "<p>Harbour Library wants an event about plastic in the sea.</p><ol><li>Ask for <strong>6 ideas</strong> about plastic in the sea.</li><li>Press <strong>Try again</strong>.</li><li>In <strong>My answer</strong>, say which idea you would use and why (at least 8 words).</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "brainstorm-4",
+      "answer": "Which idea would you use, and why?"
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks for ideas about plastic",
+       "fail": "Ask: Give me 6 ideas about plastic in the sea.",
+       "pattern": "(?=.*ideas?)(?=.*plastic)"
+      },
+      {
+       "type": "used",
+       "label": "Uses Try again",
+       "fail": "Press Try again under the reply.",
+       "act": "again"
+      },
+      {
+       "type": "answer_has",
+       "label": "Chooses an idea and says why",
+       "fail": "Write at least 8 words in My answer.",
+       "pattern": "^\\W*(\\S+\\s+){7,}\\S+"
+      }
+     ],
+     "solution": [
+      "Give me 6 ideas about plastic in the sea",
+      {
+       "act": "again",
+       "data": {}
+      },
+      {
+       "act": "answer",
+       "data": {
+        "text": "I would run a litter pick because everyone can join in."
+       }
+      }
+     ],
+     "hint": "Ask for 6 ideas about plastic in the sea, press Try again, then write your choice.",
+     "poor": [
+      [
+       "Give me 6 ideas about plastic in the sea",
+       {
+        "act": "answer",
+        "data": {
+         "text": "I would run a litter pick because everyone can join in."
+        }
+       }
+      ],
+      [
+       "Give me 6 ideas about plastic in the sea",
+       {
+        "act": "again",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>AI can get you past a blank page.</p>",
+     "remember": [
+      "Collect first, judge after.",
+      "Add ideas of your own."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "study-guide-and-plan",
+   "title": "Study Guide and Plan",
+   "summary": "Make a one page guide and a plan of what to do first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Guide and plan",
+     "html": "<p>A <strong>study guide</strong> gathers the key facts. A <strong>study plan</strong> lists what to do, step by step.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Study guide",
+       "say": "A short page of the main facts on a topic.",
+       "eg": "A document about bees"
+      },
+      {
+       "word": "Study plan",
+       "say": "A list of what you will do and in what order.",
+       "eg": "Learn, draw, test"
+      }
+     ],
+     "code": [
+      "Make a study plan for sleep",
+      "Make a document about bees"
+     ],
+     "ai": {
+      "id": "study-guide-and-plan-1"
+     },
+     "cheat": [
+      {
+       "code": "A study plan for sleep",
+       "say": "Steps to follow"
+      },
+      {
+       "code": "A document about bees",
+       "say": "A guide to read"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Make the plan fit you",
+     "html": "<p>Spread your study over several days instead of doing it all the night before. This usually helps you remember more.</p><p>Change the plan to fit your own time. An AI does not know your week unless you tell it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which plan is likely to help you remember most?",
+     "options": [
+      "A little study on several days",
+      "Everything late on the last night",
+      "Reading once very quickly",
+      "Waiting until after the test"
+     ],
+     "answer": 0,
+     "explain": "Returning to a topic on different days helps memory.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a guide and a plan",
+     "html": "<p>A visitor has a project on the water cycle.</p><ol><li>Ask for a <strong>study plan</strong> about the water cycle.</li><li>Ask for a <strong>document</strong> about it to use as the guide.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "study-guide-and-plan-4"
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks for a study plan",
+       "fail": "Ask: Make a study plan for the water cycle.",
+       "pattern": "study (plan|guide|timetable)|revision (plan|timetable)|plan to (learn|study)"
+      },
+      {
+       "type": "reply_kind",
+       "label": "Gets steps to follow",
+       "fail": "Ask: Make a study plan for the water cycle.",
+       "part": "steps"
+      },
+      {
+       "type": "reply_kind",
+       "label": "Gets a guide",
+       "fail": "Ask: Make a document about the water cycle.",
+       "part": "doc"
+      }
+     ],
+     "solution": [
+      "Make a study plan for the water cycle",
+      "Make a document about the water cycle"
+     ],
+     "hint": "Ask: Make a study plan for the water cycle. Then: Make a document about the water cycle.",
+     "poor": [
+      [
+       "Make a study plan for the water cycle"
+      ],
+      [
+       "Make a document about the water cycle"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A guide tells you what to know. A plan tells you what to do.</p>",
+     "remember": [
+      "Ask for a guide and a plan.",
+      "Spread study over several days."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quiz-me",
+   "title": "Quiz Me",
+   "summary": "Test yourself, which helps you remember more than reading again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Remembering builds memory",
+     "html": "<p>Trying to bring a fact back from memory helps you keep it. This works better than only reading it again.</p><p>So ask the AI to quiz you, and answer before you look.</p>",
+     "image": {
+      "src": "ai-course/s6-test-yourself.svg",
+      "alt": "A loop for revision: read a little, cover it, answer from memory, check, then come back another day.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it",
+     "html": "<p>Answer each question before you check.</p>",
+     "code": [
+      "Quiz me on bees",
+      "Make 4 flash cards on sleep"
+     ],
+     "ai": {
+      "id": "quiz-me-2"
+     },
+     "cheat": [
+      {
+       "code": "Quiz me on bees",
+       "say": "Questions"
+      },
+      {
+       "code": "4 flash cards on sleep",
+       "say": "Cards to flip"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You get a quiz question wrong. What is a good next step?",
+     "options": [
+      "Find out why, then try again later",
+      "Stop studying that topic",
+      "Change your answer and pretend",
+      "Skip all hard questions"
+     ],
+     "answer": 0,
+     "explain": "A wrong answer shows you what to practise.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test yourself",
+     "html": "<p>See what you know about the Moon.</p><ol><li>Ask for a <strong>quiz</strong> about the Moon.</li><li>Answer the questions on screen.</li><li>In <strong>My answer</strong>, write one thing you now know about the Moon (at least 8 words).</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "quiz-me-4",
+      "answer": "One thing you know about the Moon."
+     },
+     "checks": [
+      {
+       "type": "reply_kind",
+       "label": "Gets a quiz",
+       "fail": "Ask: Quiz me on the Moon.",
+       "part": "quiz"
+      },
+      {
+       "type": "prompt_has",
+       "label": "Quiz is about the Moon",
+       "fail": "Make the quiz about the Moon.",
+       "pattern": "\\bmoon\\b"
+      },
+      {
+       "type": "answer_has",
+       "label": "Writes one fact about the Moon",
+       "fail": "Write at least 8 words and use the word Moon.",
+       "pattern": "(?=.*\\bmoon\\b)^\\W*(\\S+\\s+){7,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Uses your own words",
+       "fail": "Write it from memory in your own way.",
+       "max": 0.5
+      }
+     ],
+     "solution": [
+      "Quiz me on the Moon",
+      {
+       "act": "answer",
+       "data": {
+        "text": "The Moon has no light of its own, it only bounces sunlight."
+       }
+      }
+     ],
+     "hint": "Ask: Quiz me on the Moon. After answering, write one fact from memory.",
+     "poor": [
+      [
+       "Quiz me on the Moon"
+      ],
+      [
+       "Quiz me on bees",
+       {
+        "act": "answer",
+        "data": {
+         "text": "The Moon has no light of its own, it only bounces sunlight."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Testing is practice, not a mark against you.</p>",
+     "remember": [
+      "Answer from memory first.",
+      "Practise what you got wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explain-it-again",
+   "title": "Explain It Again",
+   "summary": "Ask for a simpler version, an example or steps until it makes sense.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Not clear? Ask again",
+     "html": "<p>A good study partner never minds repeating. Say <strong>what would help</strong>.</p><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Explain the water cycle; In simple words\"><p class=\"ai-you\"><strong>You:</strong> Explain the water cycle</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about the water cycle. The water cycle is the constant movement of water between the land, sea and sky. There are many things to say about this topic. What would you like to know?</p><p class=\"ai-you\"><strong>You:</strong> In simple words</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here is some information about the water cycle in simple words.\nWater keeps moving between the land, the sea and the sky. The Sun warms water and turns some into an invisible gas. Water gas cools high up and forms tiny drops in clouds. Water falls from clouds as rain, snow or hail.</p></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Three ways to ask",
+     "html": "<ul><li><strong>In simple words.</strong></li><li><strong>Give an example.</strong></li><li><strong>Step by step.</strong></li></ul>",
+     "code": [
+      "Explain the water cycle",
+      "In simple words",
+      "Give an example",
+      "Step by step"
+     ],
+     "ai": {
+      "id": "explain-it-again-2"
+     },
+     "cheat": [
+      {
+       "code": "In simple words",
+       "say": "Easier language"
+      },
+      {
+       "code": "Give an example",
+       "say": "Something to picture"
+      },
+      {
+       "code": "Step by step",
+       "say": "One thing at a time"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You understand the words but cannot picture the idea. What should you ask for?",
+     "options": [
+      "An example",
+      "A louder reply",
+      "A longer title",
+      "A new topic"
+     ],
+     "answer": 0,
+     "explain": "An example shows the idea in a real case.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Ask again",
+     "ask": "Complete the follow-ups.",
+     "code": [
+      "In [[simple]] words",
+      "Give an [[example]]",
+      "[[Step]] by step"
+     ],
+     "extra": [
+      "faster",
+      "colour"
+     ],
+     "explain": "These three follow-ups ask for easier words, a real case and one thing at a time."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: keep asking",
+     "html": "<p>A visitor does not understand the water cycle. Help them.</p><ol><li>Ask Nibble to <strong>explain the water cycle</strong>.</li><li>Ask for <strong>simple words</strong>.</li><li>Ask for an <strong>example</strong>.</li><li>Ask for it <strong>step by step</strong>.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "explain-it-again-5"
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks about the water cycle",
+       "fail": "Ask: Explain the water cycle.",
+       "pattern": "water ?cycle"
+      },
+      {
+       "type": "reply_has",
+       "label": "Gets simple words",
+       "fail": "Send: In simple words.",
+       "text": "Water keeps moving"
+      },
+      {
+       "type": "reply_has",
+       "label": "Gets an example",
+       "fail": "Send: Give an example.",
+       "text": "Example: A puddle"
+      },
+      {
+       "type": "reply_kind",
+       "label": "Gets steps",
+       "fail": "Send: Step by step.",
+       "part": "steps"
+      }
+     ],
+     "solution": [
+      "Explain the water cycle",
+      "In simple words",
+      "Give an example",
+      "Step by step"
+     ],
+     "hint": "Send four short messages, one at a time.",
+     "poor": [
+      [
+       "Explain the water cycle"
+      ],
+      [
+       "Explain the water cycle in simple words"
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it on a real AI",
+     "html": "<p>Follow-ups work elsewhere too.</p><div class=\"ai-real\"><p><strong>Real AI box (optional)</strong></p><p>Want to try a real AI? Check the age rules first, in the lesson <a href=\"using-real-ai-safely.html\">Using Real AI Safely</a>. Then paste this:</p><pre class=\"ai-real-prompt\">Explain the water cycle in simple words, step by step, with one example. Then ask me one question to check I understand.</pre><p><strong>Look for:</strong> Is it easy to follow? Does it ask you a question? Check one step in a book or on a trusted website.</p><p>Real replies are different every time.</p></div>"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Keep asking until you can explain it yourself.</p>",
+     "remember": [
+      "Say what would make it clearer.",
+      "Check that you can now explain it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feedback-on-my-work",
+   "title": "Feedback on My Work",
+   "summary": "Ask for comments on your draft and make the changes yourself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask for comments, not a rewrite",
+     "html": "<p><strong>Feedback</strong> is comments that help you improve. Ask what is good and what to fix.</p><!--term--><div class=\"ai-shot\" role=\"group\" aria-label=\"A chat with Nibble, the practice AI: Give me feedback: Bees is very importnt. They helps flowers.\"><p class=\"ai-you\"><strong>You:</strong> Give me feedback: Bees is very importnt. They helps flowers.</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here is some feedback. I have not rewritten it, so the writing stays yours.\n• Good: your main idea is clear.\n• Check the verbs. More than one bee needs are, and they needs help.\n• Check the spelling of your longest word.\n• Add how they help. Think about pollen.</p></div><p>Then <strong>you</strong> make the changes.</p>",
+     "terms": [
+      {
+       "word": "Feedback",
+       "say": "Comments on what works and what to improve.",
+       "eg": "Add an example"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Judge the feedback",
+     "html": "<p>Feedback can be wrong. Keep the advice that makes your work better, and check it if you are unsure.</p><p>Nibble can only give set comments. A real AI can read your draft more closely. Take out names and other private details first.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which request helps you learn to write better?",
+     "options": [
+      "Tell me two things to improve",
+      "Write it all again for me",
+      "Do the whole task instead",
+      "Make it sound like someone else"
+     ],
+     "answer": 0,
+     "explain": "You learn when you make the changes yourself.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: improve a draft",
+     "html": "<p>Theo's draft has mistakes: <em>Bees is very importnt. They helps flowers.</em></p><ol><li>Tap the example message under the chat and send it.</li><li>Read the feedback.</li><li>In <strong>My answer</strong>, write a better version yourself. Use at least 8 words, including <strong>bees</strong> and <strong>pollen</strong>.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "feedback-on-my-work-4",
+      "replies": [
+       {
+        "when": [
+         "feedback",
+         "bees is",
+         "they helps"
+        ],
+        "not": "@|password|address|phone",
+        "parts": [
+         {
+          "type": "p",
+          "text": "Here is some feedback. I have not rewritten it, so the writing stays yours."
+         },
+         {
+          "type": "list",
+          "items": [
+           "Good: your main idea is clear.",
+           "Check the verbs. More than one bee needs are, and they needs help.",
+           "Check the spelling of your longest word.",
+           "Add how they help. Think about pollen."
+          ]
+         }
+        ]
+       },
+       {
+        "when": "feedback|check my work|improve my",
+        "not": "@|password|address|phone",
+        "parts": [
+         {
+          "type": "p",
+          "text": "I am a practice AI, so I cannot judge your writing closely. Check these yourself:"
+         },
+         {
+          "type": "list",
+          "items": [
+           "Is your main idea clear in the first sentence?",
+           "Is there a reason or an example?",
+           "Are the spelling and verbs right?",
+           "Is each sentence short enough to read in one breath?"
+          ]
+         }
+        ]
+       }
+      ],
+      "chips": [
+       "Give me feedback: Bees is very importnt. They helps flowers."
+      ],
+      "answer": "Your improved version of the draft."
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks for feedback",
+       "fail": "Send the example message that starts Give me feedback.",
+       "pattern": "feedback|check my|improve my"
+      },
+      {
+       "type": "answer_has",
+       "label": "Writes a better version",
+       "fail": "Use at least 8 words with bees and pollen. Fix the verbs.",
+       "pattern": "(?=.*\\bbees\\b)(?=.*\\bpollen\\b)(?!.*\\b(bees is|they helps|importnt)\\b)^\\W*(\\S+\\s+){7,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Writes it yourself",
+       "fail": "Do not copy Nibble's comments.",
+       "max": 0.5
+      }
+     ],
+     "solution": [
+      "Give me feedback: Bees is very importnt. They helps flowers.",
+      {
+       "act": "answer",
+       "data": {
+        "text": "Bees are very important because they carry pollen between flowers."
+       }
+      }
+     ],
+     "hint": "Say Bees are, not Bees is. Then add what bees carry.",
+     "poor": [
+      [
+       "Give me feedback: Bees is very importnt. They helps flowers."
+      ],
+      [
+       "Give me feedback: Bees is very importnt. They helps flowers.",
+       {
+        "act": "answer",
+        "data": {
+         "text": "Bees is very importnt. They helps flowers with pollen a lot."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>The draft is still yours, and now it is better.</p>",
+     "remember": [
+      "Ask for comments, not a rewrite.",
+      "Decide which advice to use."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check what you know, then build a study pack for one topic.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What makes AI a study partner?",
+     "options": [
+      "It helps you understand while you do the work",
+      "It writes everything you hand in",
+      "It sits your tests for you",
+      "It hides that you used it"
+     ],
+     "answer": 0,
+     "explain": "You stay in charge of the learning.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What can happen to details in a summary?",
+     "options": [
+      "Some are left out",
+      "They are all kept",
+      "They become longer",
+      "They turn into pictures"
+     ],
+     "answer": 0,
+     "explain": "Always compare with the original.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which helps memory most?",
+     "options": [
+      "Answering questions from memory",
+      "Looking at the page once",
+      "Colouring the whole page",
+      "Saving the file twice"
+     ],
+     "answer": 0,
+     "explain": "Bringing a fact back from memory strengthens it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "An explanation is too hard. What should you send?",
+     "options": [
+      "In simple words",
+      "Make it formal",
+      "Make it harder",
+      "Play a tune"
+     ],
+     "answer": 0,
+     "explain": "Ask for the change you need.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you do about school rules on AI?",
+     "options": [
+      "Find out and follow them",
+      "Guess and hope for the best",
+      "Ignore them at home",
+      "Ask the AI to decide"
+     ],
+     "answer": 0,
+     "explain": "Rules differ, so check with your school or teacher.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: a study pack",
+     "html": "<p>Pick one topic Nibble knows, such as bees, sleep or the Moon. Make a study pack for a visitor.</p><ol><li>Ask for an explanation <strong>in simple words</strong>.</li><li>Ask for a <strong>mind map</strong>.</li><li>Ask for a <strong>quiz</strong>.</li><li>In <strong>My answer</strong>, explain the topic in your own words (at least 15).</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "ai": {
+      "id": "section-6-quiz-and-project-6",
+      "answer": "Explain your topic for a visitor, in your own words."
+     },
+     "checks": [
+      {
+       "type": "prompt_has",
+       "label": "Asks for simple words",
+       "fail": "Ask: Explain it in simple words, and name your topic.",
+       "pattern": "simple|simply|easy|easier"
+      },
+      {
+       "type": "reply_kind",
+       "label": "Has a mind map",
+       "fail": "Ask for a mind map about your topic.",
+       "part": "mindmap"
+      },
+      {
+       "type": "reply_kind",
+       "label": "Has a quiz",
+       "fail": "Ask for a quiz about your topic.",
+       "part": "quiz"
+      },
+      {
+       "type": "answer_has",
+       "label": "Explains the topic in 15 words or more",
+       "fail": "Write at least 15 words in My answer.",
+       "pattern": "^\\W*(\\S+\\s+){14,}\\S+"
+      },
+      {
+       "type": "own_words",
+       "label": "Uses your own words",
+       "fail": "Do not copy Nibble. Explain it your way.",
+       "max": 0.4
+      }
+     ],
+     "solution": [
+      "Explain bees in simple words",
+      "Make a mind map about bees",
+      "Quiz me on bees",
+      {
+       "act": "answer",
+       "data": {
+        "text": "Bees go from flower to flower for food, and while they do it they help many plants to make new seeds."
+       }
+      }
+     ],
+     "hint": "Ask for simple words, then a mind map, then a quiz. Then write from memory.",
+     "project": true,
+     "poor": [
+      [
+       "Explain bees in simple words",
+       "Make a mind map about bees",
+       "Quiz me on bees"
+      ],
+      [
+       "Make a mind map about bees",
+       {
+        "act": "answer",
+        "data": {
+         "text": "Bees go from flower to flower for food, and while they do it they help many plants to make new seeds."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Pack ready",
+     "html": "<p>The visitor thanks you. In Section 7 you will see how AI is used in the wider world.</p>"
+    }
+   ]
+  }
+ ]
+}
