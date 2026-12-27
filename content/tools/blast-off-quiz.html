@@ -36,10 +36,12 @@
 <button type="button" role="tab" id="bb-tab-notes" aria-controls="bb-pane-notes" aria-selected="false" tabindex="-1" data-tab="notes" hidden>From notes</button>
 </div>
 <div id="bb-pane-ready" class="bb-pane" role="tabpanel" aria-labelledby="bb-tab-ready" data-pane="ready">
+<div class="np-field"><label for="bb-difficulty">General knowledge difficulty</label>
+<select id="bb-difficulty" class="pdf-text" data-difficulty><option value="">Any difficulty</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select></div>
 <div class="nt-buttons">
 <button type="button" class="quiz-button" data-general>General knowledge quiz</button>
 </div>
-<p class="bb-size">10 mixed questions in one press. Press the button again to add 10 more, up to 30. Or pick your own units below.</p>
+<p class="bb-size">10 mixed questions in one press. Press the button again to add 10 more, up to 30. The difficulty applies to general knowledge questions only. Or pick your own units below.</p>
 <div class="bb-filters">
 <div class="np-field"><label for="bb-level">Level</label>
 <select id="bb-level" class="pdf-text" data-ready-level><option value="">Any level</option><option value="ks3">KS3</option><option value="gcse">GCSE / IGCSE</option><option value="alevel" disabled>A Level (coming later)</option></select></div>
@@ -110,6 +112,7 @@
 <p class="bb-count" data-count></p>
 <div class="nt-buttons">
 <button type="button" class="quiz-button" data-add>+ Add a question</button>
+<button type="button" class="quiz-button pdf-secondary" data-save-low hidden>Save the quiz</button>
 <button type="button" class="quiz-button pdf-secondary" data-wipe hidden>Clear the quiz</button>
 </div>
 </section>
@@ -150,7 +153,7 @@
 <li><strong>Science:</strong> KS3 Science in Biology, Chemistry and Physics, and Cambridge IGCSE Biology 0610.</li>
 <li><strong>Geography:</strong> KS3 Geography and Cambridge IGCSE Geography 0460.</li>
 <li><strong>History:</strong> KS3 History, from Britain before 1066 to the modern world, with some world history.</li>
-<li><strong>General knowledge:</strong> eight topics for ages 11 and over, ready in one press.</li>
+<li><strong>General knowledge:</strong> 800 questions in eight topics for ages 11 and over, with easy, medium and hard levels.</li>
 </ul>
 
 <h2>How to play</h2>
@@ -197,7 +200,7 @@
 <li>The KS3 Science questions are original questions in Biology, Chemistry and Physics for ages 11 to 14. Choose <strong>Science</strong> under Subject to see them with the IGCSE Biology questions.</li>
 <li>The Geography questions are original questions for KS3 (ages 11 to 14) and Cambridge IGCSE Geography 0460, exams 2027 to 2029.</li>
 <li>The KS3 History questions are original questions for ages 11 to 14, following the topics of the England National Curriculum.</li>
-<li><strong>General knowledge quiz</strong> picks questions from eight topics: science, geography, history, sport, music and film, food, nature, and computers and gaming. They are written for ages 11 and over.</li>
+<li><strong>General knowledge quiz</strong> picks questions from eight topics: science, geography, history, sport, music and film, food, nature, and computers and gaming. They are written for ages 11 and over. Choose Easy, Medium or Hard first, or leave it on <strong>Any difficulty</strong>.</li>
 <li>To put your questions in a random order, press <strong>Shuffle the questions</strong>.</li>
 <li>To start again, press <strong>Clear the quiz</strong>. A button then lets you bring the old quiz back.</li>
 <li>To delete several questions at once, press <strong>Select questions to delete</strong>, tick the ones you do not want and press <strong>Delete selected</strong>. A button then lets you put them back.</li>

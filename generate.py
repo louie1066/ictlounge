@@ -6790,6 +6790,7 @@ def quiz_set_bank(key):
             out.append((line[2:].replace(" ", ". ", 1), []))
         elif line and not line.startswith(";"):
             fields = line.split("|")
+            level = fields.pop() if len(fields) == 8 and fields[-1] in ("E", "M", "H") else ""   # difficulty, if the bank has it
             if len(fields) == 7:   # no syllabus: the line has no Core or Supplement letter and no syllabus point
                 fields = ["C", fields[0][:50], *fields]
             tier, point, ask, *options, letter, explain = fields
@@ -6801,6 +6802,8 @@ def quiz_set_bank(key):
                 sys.exit(f"Quiz bank {key}: too long or two answers the same: {ask}")
             if tier == "S":
                 row["x"] = 1
+            if level:
+                row["l"] = level
             out[-1][1].append(row)
     return out
 

@@ -1,411 +1,811 @@
 ; Blast Off Quiz: general knowledge, ages 11 and over. Original questions.
 ; "# topic" starts a topic. One question per line:
-; question | A | B | C | D | right letter | explanation
+; question | A | B | C | D | right letter | explanation | level (E easy, M medium, H hard)
 # 1 Science
-What is the chemical symbol for gold?|Go|Au|Ag|Gd|B|It comes from aurum, the Latin word for gold. Ag is the symbol for silver.
-Which planet is closest to the Sun?|Earth|Mercury|Venus|Mars|B|Mercury is the closest, but Venus is hotter because its thick air traps heat.
-Which gas makes up most of the air around us?|Nitrogen|Carbon dioxide|Hydrogen|Oxygen|A|Dry air is about 78% nitrogen and 21% oxygen.
-Which force pulls a dropped ball towards the ground?|Gravity|Air resistance|Friction|Magnetism|A|Gravity pulls objects towards the centre of the Earth. Air resistance pushes against a falling ball.
-How many bones does an adult human usually have?|106|406|306|206|D|Babies are born with more, but some of their bones join together as they grow.
-Which is the largest organ of the human body?|Stomach|Heart|Skin|Brain|C|Skin covers the whole body. The largest organ inside the body is the liver.
-Through which of these does sound travel fastest?|Water|Empty space|Air|Steel|D|The particles in steel are close together and tightly joined. Sound cannot travel through empty space at all.
-Which unit is used to measure electric current?|Watt|Volt|Ampere|Ohm|C|It is often shortened to amp. Volts measure voltage, ohms measure resistance and watts measure power.
-What is the pH of pure water at 25 °C?|14|1|4|7|D|A pH of 7 is neutral. Lower numbers are acidic and higher numbers are alkaline.
-What does a light year measure?|Brightness|Time|Distance|Speed|C|It is how far light travels in one year, about 9.5 trillion kilometres.
-Which of these minerals is the hardest?|Quartz|Diamond|Talc|Topaz|B|Diamond scores 10 on the Mohs scale of hardness. Talc is the softest and scores 1.
-Which scientist created the general theory of relativity?|Albert Einstein|Galileo Galilei|Isaac Newton|Charles Darwin|A|Einstein completed it in 1915. It explains gravity as the bending of space and time.
-What is it called when a solid turns straight into a gas?|Evaporation|Condensation|Melting|Sublimation|D|Dry ice (frozen carbon dioxide) does this. It never becomes a liquid at normal air pressure.
-Which metal is a liquid at room temperature?|Aluminium|Copper|Mercury|Iron|C|Mercury melts at about -39 °C, so it is already liquid in a normal room.
-Which type of rock forms when hot, melted rock cools?|Sedimentary|Igneous|Metamorphic|Limestone|B|Granite and basalt are igneous rocks. Limestone is a sedimentary rock.
-Which part of an atom has a negative charge?|Neutron|Proton|Electron|Nucleus|C|Protons have a positive charge, and neutrons have no charge.
-About how long does sunlight take to reach the Earth?|8 minutes|8 seconds|8 days|8 hours|A|Light travels about 300,000 km every second, and the Sun is about 150 million km away.
-Which cells in the blood help to fight infection?|White blood cells|Muscle cells|Nerve cells|Red blood cells|A|Red blood cells have a different job. They carry oxygen around the body.
-What is the chemical name for table salt?|Sodium bicarbonate|Calcium carbonate|Potassium nitrate|Sodium chloride|D|Its formula is NaCl. Sodium bicarbonate is baking soda, and calcium carbonate is found in chalk.
-Which planet has a giant storm called the Great Red Spot?|Jupiter|Saturn|Mars|Neptune|A|Jupiter is the largest planet in the Solar System. The storm has been watched since the 1800s.
-Which instrument measures air pressure?|Anemometer|Thermometer|Speedometer|Barometer|D|A falling barometer often means bad weather is coming. An anemometer measures wind speed.
-Who was the first woman to win a Nobel Prize?|Rosalind Franklin|Florence Nightingale|Marie Curie|Ada Lovelace|C|She shared the physics prize in 1903 and won the chemistry prize in 1911.
-What did Alexander Fleming discover in 1928?|X-rays|Penicillin|Gravity|Radium|B|Penicillin is an antibiotic. He noticed that a mould was stopping bacteria from growing.
-Why can we see the Moon at night?|It is hot enough to glow|It reflects light from the Sun|It burns gas on its surface|It stores light during the day|B|The Moon makes no light of its own. We see the part that is lit by the Sun.
-White light passes through a glass prism. Which colour bends the most?|Yellow|Red|Green|Violet|D|Violet bends the most and red bends the least, so the colours spread out.
-What is the chemical symbol for silver?|Sr|Sv|Ag|Si|C|It comes from argentum, the Latin word for silver. Si is silicon and Sr is strontium.
-Which planet is known for its large, bright rings?|Saturn|Mercury|Mars|Venus|A|Saturn's rings are made mostly of pieces of ice. Jupiter, Uranus and Neptune have faint rings.
-Which layer of the atmosphere blocks most of the Sun's harmful ultraviolet rays?|Water vapour layer|Cloud layer|Ozone layer|Dust layer|C|Ozone is a form of oxygen. The layer is high above the clouds where most weather happens.
-Which organ pumps blood around the body?|Lungs|Liver|Kidneys|Heart|D|The heart is a muscle that beats about 100,000 times a day.
-What is the hardest substance made by the human body?|Fingernail|Tooth enamel|Bone|Cartilage|B|Enamel covers the outer part of each tooth.
-Which vitamin does the skin make in sunlight?|Vitamin A|Vitamin B12|Vitamin C|Vitamin D|D|Vitamin D helps the body take in calcium for bones.
-What is dry ice made of?|Frozen water with no air|Frozen oxygen|Frozen carbon dioxide|Frozen nitrogen|C|It is about -78 °C and should not be touched with bare hands.
-Which is the most common element in the Universe?|Hydrogen|Carbon|Iron|Oxygen|A|Hydrogen is the lightest element and is the main fuel of stars.
-Which scientist is famous for three laws of motion?|Louis Pasteur|Isaac Newton|Gregor Mendel|Michael Faraday|B|Newton published them in 1687.
-What is the study of earthquakes called?|Meteorology|Ecology|Astronomy|Seismology|D|A seismometer records the shaking of the ground.
-What does a geologist mainly study?|Stars and planets|Insects|Rocks and the Earth|Old languages|C|Geologists study what the Earth is made of and how it has changed.
-How many planets are in our Solar System?|10|9|7|8|D|Pluto was reclassified as a dwarf planet in 2006.
-Which is often called the Red Planet?|Mars|Venus|Jupiter|Mercury|A|Iron oxide, or rust, in its soil gives Mars its colour.
-What type of animal is studied in entomology?|Insects|Fish|Birds|Reptiles|A|The word comes from the Greek for insect. Fish are studied in ichthyology.
-Which scientist is famous for studying inheritance in pea plants?|Michael Faraday|Joseph Lister|Gregor Mendel|Louis Pasteur|C|His experiments in the 1800s showed patterns in how features are passed on.
-Which metal is attracted by a magnet?|Iron|Gold|Aluminium|Copper|A|Iron, nickel and cobalt are magnetic metals.
-What is the natural satellite of the Earth?|The Sun|The International Space Station|Venus|The Moon|D|A satellite orbits something. The space station orbits the Earth but was built by people.
-Which scientist developed an early vaccine against smallpox in 1796?|Alexander Fleming|Charles Darwin|Joseph Lister|Edward Jenner|D|Jenner used material from cowpox, a similar but milder disease.
-Which of these is the longest bone in the human body?|Thigh bone|Collar bone|Upper arm bone|Shin bone|A|The thigh bone is also called the femur.
-Which colour of visible light has the longest wavelength?|Red|Violet|Blue|Green|A|Violet has the shortest wavelength of the colours we can see.
-What is the main gas in the atmosphere of Mars?|Nitrogen|Carbon dioxide|Oxygen|Hydrogen|B|The air on Mars is very thin and mostly carbon dioxide.
-Which organs filter waste from the blood to make urine?|Heart|Lungs|Stomach|Kidneys|D|Most people have two kidneys.
-What do we call an animal that eats both plants and meat?|Decomposer|Omnivore|Carnivore|Herbivore|B|Bears, pigs and humans are omnivores.
-What is the centre of an atom called?|Shell|Molecule|Electron|Nucleus|D|The nucleus contains protons and, in most atoms, neutrons.
-Which material is diamond made of?|Iron|Silicon|Calcium|Carbon|D|Diamond and graphite are both forms of carbon with different structures.
+What is the chemical symbol for gold?|Go|Au|Ag|Gd|B|It comes from aurum, the Latin word for gold. Ag is the symbol for silver.|M
+Which planet is closest to the Sun?|Earth|Mercury|Venus|Mars|B|Mercury is the closest, but Venus is hotter because its thick air traps heat.|E
+Which gas makes up most of the air around us?|Nitrogen|Carbon dioxide|Hydrogen|Oxygen|A|Dry air is about 78% nitrogen and 21% oxygen.|E
+Which force pulls a dropped ball towards the ground?|Gravity|Air resistance|Friction|Magnetism|A|Gravity pulls objects towards the centre of the Earth. Air resistance pushes against a falling ball.|E
+How many bones does an adult human usually have?|106|406|306|206|D|Babies are born with more, but some of their bones join together as they grow.|M
+Which is the largest organ of the human body?|Stomach|Heart|Skin|Brain|C|Skin covers the whole body. The largest organ inside the body is the liver.|M
+Through which of these does sound travel fastest?|Water|Empty space|Air|Steel|D|The particles in steel are close together and tightly joined. Sound cannot travel through empty space at all.|H
+Which unit is used to measure electric current?|Watt|Volt|Ampere|Ohm|C|It is often shortened to amp. Volts measure voltage, ohms measure resistance and watts measure power.|M
+What is the pH of pure water at 25 °C?|14|1|4|7|D|A pH of 7 is neutral. Lower numbers are acidic and higher numbers are alkaline.|M
+What does a light year measure?|Brightness|Time|Distance|Speed|C|It is how far light travels in one year, about 9.5 trillion kilometres.|M
+Which of these minerals is the hardest?|Quartz|Diamond|Talc|Topaz|B|Diamond scores 10 on the Mohs scale of hardness. Talc is the softest and scores 1.|M
+Which scientist created the general theory of relativity?|Albert Einstein|Galileo Galilei|Isaac Newton|Charles Darwin|A|Einstein completed it in 1915. It explains gravity as the bending of space and time.|M
+What is it called when a solid turns straight into a gas?|Evaporation|Condensation|Melting|Sublimation|D|Dry ice (frozen carbon dioxide) does this. It never becomes a liquid at normal air pressure.|H
+Which metal is a liquid at room temperature?|Aluminium|Copper|Mercury|Iron|C|Mercury melts at about -39 °C, so it is already liquid in a normal room.|M
+Which type of rock forms when hot, melted rock cools?|Sedimentary|Igneous|Metamorphic|Limestone|B|Granite and basalt are igneous rocks. Limestone is a sedimentary rock.|M
+Which part of an atom has a negative charge?|Neutron|Proton|Electron|Nucleus|C|Protons have a positive charge, and neutrons have no charge.|M
+About how long does sunlight take to reach the Earth?|8 minutes|8 seconds|8 days|8 hours|A|Light travels about 300,000 km every second, and the Sun is about 150 million km away.|E
+Which cells in the blood help to fight infection?|White blood cells|Muscle cells|Nerve cells|Red blood cells|A|Red blood cells have a different job. They carry oxygen around the body.|M
+What is the chemical name for table salt?|Sodium bicarbonate|Calcium carbonate|Potassium nitrate|Sodium chloride|D|Its formula is NaCl. Sodium bicarbonate is baking soda, and calcium carbonate is found in chalk.|M
+Which planet has a giant storm called the Great Red Spot?|Jupiter|Saturn|Mars|Neptune|A|Jupiter is the largest planet in the Solar System. The storm has been watched since the 1800s.|M
+Which instrument measures air pressure?|Anemometer|Thermometer|Speedometer|Barometer|D|A falling barometer often means bad weather is coming. An anemometer measures wind speed.|M
+Who was the first woman to win a Nobel Prize?|Rosalind Franklin|Florence Nightingale|Marie Curie|Ada Lovelace|C|She shared the physics prize in 1903 and won the chemistry prize in 1911.|M
+What did Alexander Fleming discover in 1928?|X-rays|Penicillin|Gravity|Radium|B|Penicillin is an antibiotic. He noticed that a mould was stopping bacteria from growing.|M
+Why can we see the Moon at night?|It is hot enough to glow|It reflects light from the Sun|It burns gas on its surface|It stores light during the day|B|The Moon makes no light of its own. We see the part that is lit by the Sun.|E
+White light passes through a glass prism. Which colour bends the most?|Yellow|Red|Green|Violet|D|Violet bends the most and red bends the least, so the colours spread out.|H
+What is the chemical symbol for silver?|Sr|Sv|Ag|Si|C|It comes from argentum, the Latin word for silver. Si is silicon and Sr is strontium.|M
+Which planet is known for its large, bright rings?|Saturn|Mercury|Mars|Venus|A|Saturn's rings are made mostly of pieces of ice. Jupiter, Uranus and Neptune have faint rings.|E
+Which layer of the atmosphere blocks most of the Sun's harmful ultraviolet rays?|Water vapour layer|Cloud layer|Ozone layer|Dust layer|C|Ozone is a form of oxygen. The layer is high above the clouds where most weather happens.|M
+Which organ pumps blood around the body?|Lungs|Liver|Kidneys|Heart|D|The heart is a muscle that beats about 100,000 times a day.|E
+What is the hardest substance made by the human body?|Fingernail|Tooth enamel|Bone|Cartilage|B|Enamel covers the outer part of each tooth.|H
+Which vitamin does the skin make in sunlight?|Vitamin A|Vitamin B12|Vitamin C|Vitamin D|D|Vitamin D helps the body take in calcium for bones.|M
+What is dry ice made of?|Frozen water with no air|Frozen oxygen|Frozen carbon dioxide|Frozen nitrogen|C|It is about -78 °C and should not be touched with bare hands.|H
+Which is the most common element in the Universe?|Hydrogen|Carbon|Iron|Oxygen|A|Hydrogen is the lightest element and is the main fuel of stars.|E
+Which scientist is famous for three laws of motion?|Louis Pasteur|Isaac Newton|Gregor Mendel|Michael Faraday|B|Newton published them in 1687.|M
+What is the study of earthquakes called?|Meteorology|Ecology|Astronomy|Seismology|D|A seismometer records the shaking of the ground.|M
+What does a geologist mainly study?|Stars and planets|Insects|Rocks and the Earth|Old languages|C|Geologists study what the Earth is made of and how it has changed.|M
+How many planets are in our Solar System?|10|9|7|8|D|Pluto was reclassified as a dwarf planet in 2006.|H
+Which is often called the Red Planet?|Mars|Venus|Jupiter|Mercury|A|Iron oxide, or rust, in its soil gives Mars its colour.|E
+What type of animal is studied in entomology?|Insects|Fish|Birds|Reptiles|A|The word comes from the Greek for insect. Fish are studied in ichthyology.|H
+Which scientist is famous for studying inheritance in pea plants?|Michael Faraday|Joseph Lister|Gregor Mendel|Louis Pasteur|C|His experiments in the 1800s showed patterns in how features are passed on.|E
+Which metal is attracted by a magnet?|Iron|Gold|Aluminium|Copper|A|Iron, nickel and cobalt are magnetic metals.|E
+What is the natural satellite of the Earth?|The Sun|The International Space Station|Venus|The Moon|D|A satellite orbits something. The space station orbits the Earth but was built by people.|E
+Which scientist developed an early vaccine against smallpox in 1796?|Alexander Fleming|Charles Darwin|Joseph Lister|Edward Jenner|D|Jenner used material from cowpox, a similar but milder disease.|M
+Which of these is the longest bone in the human body?|Thigh bone|Collar bone|Upper arm bone|Shin bone|A|The thigh bone is also called the femur.|M
+Which colour of visible light has the longest wavelength?|Red|Violet|Blue|Green|A|Violet has the shortest wavelength of the colours we can see.|M
+What is the main gas in the atmosphere of Mars?|Nitrogen|Carbon dioxide|Oxygen|Hydrogen|B|The air on Mars is very thin and mostly carbon dioxide.|E
+Which organs filter waste from the blood to make urine?|Heart|Lungs|Stomach|Kidneys|D|Most people have two kidneys.|M
+What do we call an animal that eats both plants and meat?|Decomposer|Omnivore|Carnivore|Herbivore|B|Bears, pigs and humans are omnivores.|E
+What is the centre of an atom called?|Shell|Molecule|Electron|Nucleus|D|The nucleus contains protons and, in most atoms, neutrons.|M
+Which material is diamond made of?|Iron|Silicon|Calcium|Carbon|D|Diamond and graphite are both forms of carbon with different structures.|M
+What do plants release into the air during photosynthesis?|Oxygen|Helium|Nitrogen|Methane|A|Plants take in carbon dioxide and water, and use light to make sugar and oxygen.|E
+At what temperature does pure water boil at sea level?|80 °C|50 °C|212 °C|100 °C|D|It is 212 on the Fahrenheit scale. Water boils at a lower temperature high up a mountain.|E
+What is water in its solid form called?|Vapour|Steam|Ice|Mist|C|Water freezes into ice at 0 °C.|E
+Which organ do we mainly use to breathe?|Stomach|Liver|Kidneys|Lungs|D|The lungs take oxygen into the blood and remove carbon dioxide.|E
+Which of these is a source of renewable energy?|Coal|Natural gas|Wind|Oil|C|Wind will not run out. Coal, oil and gas take millions of years to form.|E
+What is the closest star to the Earth?|The Sun|Sirius|Proxima Centauri|The North Star|A|Proxima Centauri is the closest star after the Sun.|E
+Which organ controls the body's thoughts and actions?|Heart|Lungs|Skin|Brain|D|The brain sends and receives messages through the nerves.|E
+What do we call water vapour turning back into liquid?|Condensation|Evaporation|Freezing|Melting|A|Condensation makes droplets on a cold window.|E
+Which of these materials conducts electricity well?|Copper|Glass|Dry wood|Rubber|A|Copper is used inside most electrical wires.|E
+How many senses are traditionally said to make up human sensing?|4|5|3|7|B|Sight, hearing, smell, taste and touch. Scientists count several more, such as balance.|E
+What is the chemical symbol for iron?|I|In|Fe|Ir|C|Fe comes from ferrum, the Latin word for iron.|M
+Which gas do people mainly breathe out more of than they breathe in?|Oxygen|Nitrogen|Carbon dioxide|Helium|C|Cells make carbon dioxide when they release energy from food.|M
+What is the chemical formula for water?|HO2|O2|H2O|CO2|C|Each molecule has two hydrogen atoms and one oxygen atom.|M
+Which unit is used to measure force?|Newton|Watt|Joule|Pascal|A|It is named after Isaac Newton. Joules measure energy.|M
+Which part of a plant cell carries out photosynthesis?|Chloroplast|Vacuole|Cell wall|Nucleus|A|Chloroplasts contain the green pigment chlorophyll.|M
+Which part of the cell is often called its powerhouse?|Membrane|Nucleus|Mitochondrion|Ribosome|C|Mitochondria release energy from food through respiration.|M
+What is the largest planet in our Solar System?|Uranus|Neptune|Saturn|Jupiter|D|Jupiter has more than twice the mass of all the other planets put together.|M
+What does DNA mainly carry?|Genetic instructions|Digested food|Oxygen around the body|Electrical signals|A|DNA is found in almost every cell.|M
+Which blood cells carry oxygen?|Platelets|Red blood cells|White blood cells|Plasma cells|B|They use a red protein called haemoglobin.|M
+Which part of the blood helps it to clot?|Plasma|Red cells|Antibodies|Platelets|D|Platelets stick together to plug a cut.|M
+What is the boundary of a black hole, from which light cannot escape, called?|Solar flare|Asteroid belt|Corona|Event horizon|D|Anything crossing it cannot come back out.|M
+Which gas do balloons often contain so that they float safely?|Hydrogen|Oxygen|Helium|Argon|C|Helium is lighter than air and does not burn. Hydrogen is lighter but catches fire easily.|M
+What is the process of a liquid slowly turning into a gas at its surface?|Condensation|Evaporation|Filtration|Sublimation|B|This is how puddles dry up.|M
+Which planet spins on its side?|Venus|Neptune|Mars|Uranus|D|Its axis is tilted by about 98 degrees.|M
+What type of energy does a stretched spring store?|Kinetic|Nuclear|Chemical|Elastic potential|D|The energy is released when the spring goes back to its shape.|M
+What is the name for a substance that speeds up a reaction without being used up?|Solute|Solvent|Catalyst|Reactant|C|Enzymes are catalysts found in living things.|M
+Which method separates sand from water?|Magnetism|Filtration|Chromatography|Distillation|B|The sand stays on the filter paper and the water passes through.|M
+Which method separates the dyes in an ink?|Filtration|Chromatography|Decanting|Sieving|B|Different dyes travel different distances up the paper.|M
+How long does the Earth take to orbit the Sun once?|About 365 days|About 24 hours|About 100 days|About 28 days|A|The extra quarter of a day is why we have leap years.|M
+What causes day and night?|The Earth orbiting the Sun|The Earth spinning on its axis|The Moon blocking the Sun|The Sun moving around the Earth|B|The Earth turns once about every 24 hours.|M
+What is the main cause of the seasons?|The tilt of the Earth's axis|Changes in the size of the Sun|The speed of the Earth's spin|The distance from the Moon|A|The half tilted towards the Sun gets summer.|M
+Which of these is a unit of energy?|Ampere|Newton|Hertz|Joule|D|Food energy is often given in kilojoules.|M
+What does a thermometer measure?|Temperature|Wind speed|Air pressure|Humidity|A|Common scales are Celsius and Fahrenheit.|M
+Which acid is found in the human stomach?|Nitric acid|Sulfuric acid|Hydrochloric acid|Citric acid|C|It helps to kill germs and digest protein.|M
+What is the chemical symbol for sodium?|S|Sd|So|Na|D|Na comes from natrium. S is the symbol for sulfur.|H
+What is the chemical symbol for potassium?|Po|K|Pt|P|B|K comes from kalium. P is the symbol for phosphorus.|H
+What is the atomic number of carbon?|4|12|6|8|C|Carbon has six protons. Its most common form has a mass number of 12.|H
+Which particle in an atom has no electric charge?|Ion|Neutron|Proton|Electron|B|Neutrons sit in the nucleus with the protons.|H
+About how fast does light travel in empty space?|300,000 km per second|3 million km per second|30,000 km per second|3,000 km per second|A|Nothing is known to travel faster.|H
+Which unit is used to measure frequency?|Decibel|Hertz|Tesla|Lux|B|One hertz is one cycle every second.|H
+What is the name for atoms of one element with different numbers of neutrons?|Alloys|Isotopes|Molecules|Ions|B|Carbon-12 and carbon-14 are examples.|H
+Which metal is the best conductor of electricity at room temperature?|Gold|Aluminium|Iron|Silver|D|Copper is a close second and much cheaper.|H
+Who created the first widely accepted periodic table in 1869?|John Dalton|Niels Bohr|Dmitri Mendeleev|Ernest Rutherford|C|He left gaps for elements that had not yet been found.|H
+What is the lowest possible temperature called?|Freezing point|Triple point|Absolute zero|Dew point|C|It is -273.15 °C.|H
+Which is the smallest bone in the human body?|Stapes|Radius|Patella|Femur|A|The stapes, or stirrup, is in the middle ear.|H
+Which part of the brain mainly controls balance?|Brain stem|Hypothalamus|Cerebrum|Cerebellum|D|It sits at the back, below the larger cerebrum.|H
+Which organ makes insulin?|Spleen|Pancreas|Gall bladder|Liver|B|Insulin helps to control the level of sugar in the blood.|H
+Which scientists described the double helix structure of DNA in 1953?|Darwin and Wallace|Watson and Crick|Curie and Becquerel|Banting and Best|B|Their work used X-ray images made by Rosalind Franklin and her team.|H
+Which of these is a liquid at normal room temperature?|Salt|Water|Oxygen|Iron|B|Iron and salt are solids and oxygen is a gas.|E
+Which planet is farthest from the Sun?|Neptune|Saturn|Uranus|Jupiter|A|It takes about 165 Earth years to go round the Sun once.|M
 # 2 Geography
-Which is the largest ocean on Earth?|Indian|Atlantic|Pacific|Arctic|C|The Pacific covers about a third of the Earth's surface. The Arctic is the smallest ocean.
-What is the capital city of Australia?|Perth|Melbourne|Canberra|Sydney|C|Sydney is the most famous city, but Canberra was specially built to be the capital.
-What is the highest mountain above sea level?|Mont Blanc|Kilimanjaro|K2|Mount Everest|D|Everest is about 8,849 m high. It stands on the border of Nepal and China.
-Which river flows through the centre of Paris?|Rhine|Seine|Thames|Danube|B|The Thames flows through London, and the Danube flows through Vienna and Budapest.
-Which is the largest hot desert in the world?|Atacama|Gobi|Sahara|Kalahari|C|The Sahara is in North Africa. Antarctica is a bigger desert, but it is a cold one.
-Which country has a red maple leaf on its flag?|Canada|Austria|Denmark|Switzerland|A|Canada started using this flag in 1965. Maple trees grow in many parts of the country.
-What is the name of the imaginary line at 0° latitude?|Arctic Circle|Equator|Tropic of Cancer|Prime Meridian|B|The Equator divides the Earth into north and south. The Prime Meridian is at 0° longitude.
-Which is the smallest country in the world?|Vatican City|San Marino|Malta|Monaco|A|It covers about half a square kilometre and is completely inside the city of Rome.
-In which country are the Inca ruins of Machu Picchu?|Mexico|Brazil|Chile|Peru|D|Machu Picchu is high in the Andes mountains. The Inca built it in the 1400s.
-Which continent has no countries of its own?|Antarctica|Africa|South America|Europe|A|Scientists from many countries work there, but nobody lives there permanently.
-Which currency is used in Japan?|Yuan|Won|Baht|Yen|D|The yuan is used in China, the won in Korea and the baht in Thailand.
-Which sea lies between southern Europe and North Africa?|Caribbean Sea|Mediterranean Sea|Black Sea|Baltic Sea|B|It joins the Atlantic Ocean at the narrow Strait of Gibraltar.
-Which is the largest country in the world by area?|Canada|Russia|China|United States|B|Russia stretches across Europe and Asia and has 11 time zones.
-Which canal joins the Mediterranean Sea to the Red Sea?|Suez Canal|Grand Canal|Kiel Canal|Panama Canal|A|It opened in 1869. Ships between Europe and Asia do not have to sail around Africa.
-Which country is shaped like a boot on the map?|Italy|Greece|Norway|Portugal|A|The island of Sicily looks like a ball next to the toe of the boot.
-Which river runs through the Grand Canyon?|Missouri|Amazon|Colorado|Mississippi|C|The river cut the canyon into the rock over millions of years.
-What is the capital city of Brazil?|Salvador|Rio de Janeiro|São Paulo|Brasília|D|Brasília was a new city, built to be the capital. It took over from Rio de Janeiro in 1960.
-In which city do bridges join Europe and Asia?|Cairo|Istanbul|Athens|Rome|B|Istanbul is in Turkey. The two continents are separated there by a strait called the Bosphorus.
-What is an archipelago?|A deep, narrow valley|A frozen river|A group of islands|A mountain that erupts|C|Indonesia is an archipelago with thousands of islands.
-Which waterfall is on the border of Zambia and Zimbabwe?|Victoria Falls|Angel Falls|Niagara Falls|Iguazu Falls|A|Its local name, Mosi-oa-Tunya, means "the smoke that thunders". It is on the Zambezi River.
-What is melted rock called while it is still under the ground?|Ash|Marble|Lava|Magma|D|It is called lava only after it reaches the surface.
-What is the "Ring of Fire" around the Pacific Ocean known for?|Bright coral reefs|Very hot, sandy deserts|Earthquakes and volcanoes|Huge forest fires|C|Large pieces of the Earth's crust, called tectonic plates, meet there.
-The lowest dry land on Earth is on the shore of which lake?|Lake Geneva|Dead Sea|Lake Superior|Lake Victoria|B|The shore is more than 400 m below sea level. The water is so salty that people float easily.
-Nairobi is the capital city of which country?|Nigeria|Ethiopia|Ghana|Kenya|D|Kenya is in East Africa. Abuja is the capital of Nigeria and Accra is the capital of Ghana.
-Which is the deepest lake in the world?|Lake Victoria|Lake Titicaca|Lake Baikal|Lake Superior|C|Lake Baikal is in Siberia, Russia. It is more than 1,600 m deep.
-What is the capital city of Canada?|Ottawa|Toronto|Montreal|Vancouver|A|Toronto is the biggest city, but Ottawa is the capital.
-What is the capital city of Japan?|Hiroshima|Kyoto|Tokyo|Osaka|C|Kyoto was the capital for more than a thousand years before Tokyo.
-Which country has the city of Cairo as its capital?|Jordan|Egypt|Sudan|Morocco|B|Cairo stands on the River Nile.
-Which mountain range includes Mount Everest?|Alps|Rockies|Andes|Himalayas|D|The Himalayas stretch across several countries in Asia.
-Which is the longest mountain range on land?|Andes|Atlas|Alps|Himalayas|A|The Andes run for about 7,000 km down the west side of South America.
-In which continent is the Amazon rainforest?|Asia|South America|Africa|Australia|B|Most of it is in Brazil.
-Which is the smallest of the Earth's continents by area?|Australia|Antarctica|South America|Europe|A|It is often grouped with nearby islands as Oceania.
-Which is the largest island in the world that is not a continent?|Madagascar|New Guinea|Borneo|Greenland|D|Greenland is part of the Kingdom of Denmark.
-Which ocean lies between Africa and Australia?|Arctic|Atlantic|Pacific|Indian|D|It is the third largest ocean.
-What is the capital city of Spain?|Barcelona|Madrid|Seville|Valencia|B|Madrid is near the middle of the country.
-In which country is the ancient city of Petra?|Iran|Egypt|Greece|Jordan|D|Many of its buildings were carved into pink sandstone cliffs.
-Which country is home to the ancient temple of Angkor Wat?|Cambodia|Myanmar|Indonesia|Thailand|A|The temple appears on Cambodia's flag.
-Which river flows through London?|Rhine|Severn|Danube|Thames|D|The Severn is slightly longer than the Thames but does not flow through London.
-Which European river passes through Vienna and Budapest?|Danube|Seine|Rhine|Volga|A|It flows into the Black Sea.
-What is a delta?|A deep, narrow valley with very steep rocky sides|A circle of coral around a shallow lagoon in the sea|A wide area of flat, frozen ground near the poles|Land formed where a river drops mud and sand at its mouth|D|The Nile Delta is a well-known example.
-What do the lines of longitude join?|The North and South Poles|The east and west coasts|The Equator and the Tropics|Places at the same height|A|Lines of latitude run around the Earth from east to west.
-Which city is famous for its canals and gondolas?|Vienna|Prague|Venice|Lisbon|C|Venice is in north-east Italy.
-Which African mountain is the highest on the continent?|Kilimanjaro|Mount Elgon|Mount Kenya|Table Mountain|A|Kilimanjaro is in Tanzania and is about 5,900 m high.
-Which country has the most natural lakes?|India|Canada|Egypt|Brazil|B|Canada has more lakes than the rest of these by a very long way.
-What is the capital city of New Zealand?|Queenstown|Christchurch|Auckland|Wellington|D|Auckland is the largest city, but Wellington is the capital.
-Which strait separates Spain from Morocco?|Strait of Dover|Strait of Gibraltar|Bering Strait|Strait of Hormuz|B|At its narrowest it is only about 14 km wide.
-Which country in the Alps has four national languages?|France|Switzerland|Austria|Slovenia|B|The languages are German, French, Italian and Romansh.
-What is a glacier?|A warm ocean current|A mountain that can erupt|A very dry, sandy plain|A slowly moving mass of ice|D|Glaciers form where more snow falls than melts.
-Which is the largest country in South America?|Colombia|Brazil|Argentina|Peru|B|Brazil covers nearly half of the continent.
-In which country would you find the city of Marrakesh?|Morocco|Tunisia|Turkey|Lebanon|A|Marrakesh is known for its busy markets.
+Which is the largest ocean on Earth?|Indian|Atlantic|Pacific|Arctic|C|The Pacific covers about a third of the Earth's surface. The Arctic is the smallest ocean.|E
+What is the capital city of Australia?|Perth|Melbourne|Canberra|Sydney|C|Sydney is the most famous city, but Canberra was specially built to be the capital.|M
+What is the highest mountain above sea level?|Mont Blanc|Kilimanjaro|K2|Mount Everest|D|Everest is about 8,849 m high. It stands on the border of Nepal and China.|E
+Which river flows through the centre of Paris?|Rhine|Seine|Thames|Danube|B|The Thames flows through London, and the Danube flows through Vienna and Budapest.|M
+Which is the largest hot desert in the world?|Atacama|Gobi|Sahara|Kalahari|C|The Sahara is in North Africa. Antarctica is a bigger desert, but it is a cold one.|E
+Which country has a red maple leaf on its flag?|Canada|Austria|Denmark|Switzerland|A|Canada started using this flag in 1965. Maple trees grow in many parts of the country.|E
+What is the name of the imaginary line at 0° latitude?|Arctic Circle|Equator|Tropic of Cancer|Prime Meridian|B|The Equator divides the Earth into north and south. The Prime Meridian is at 0° longitude.|M
+Which is the smallest country in the world?|Vatican City|San Marino|Malta|Monaco|A|It covers about half a square kilometre and is completely inside the city of Rome.|E
+In which country are the Inca ruins of Machu Picchu?|Mexico|Brazil|Chile|Peru|D|Machu Picchu is high in the Andes mountains. The Inca built it in the 1400s.|M
+Which continent has no countries of its own?|Antarctica|Africa|South America|Europe|A|Scientists from many countries work there, but nobody lives there permanently.|E
+Which currency is used in Japan?|Yuan|Won|Baht|Yen|D|The yuan is used in China, the won in Korea and the baht in Thailand.|E
+Which sea lies between southern Europe and North Africa?|Caribbean Sea|Mediterranean Sea|Black Sea|Baltic Sea|B|It joins the Atlantic Ocean at the narrow Strait of Gibraltar.|M
+Which is the largest country in the world by area?|Canada|Russia|China|United States|B|Russia stretches across Europe and Asia and has 11 time zones.|E
+Which canal joins the Mediterranean Sea to the Red Sea?|Suez Canal|Grand Canal|Kiel Canal|Panama Canal|A|It opened in 1869. Ships between Europe and Asia do not have to sail around Africa.|E
+Which country is shaped like a boot on the map?|Italy|Greece|Norway|Portugal|A|The island of Sicily looks like a ball next to the toe of the boot.|E
+Which river runs through the Grand Canyon?|Missouri|Amazon|Colorado|Mississippi|C|The river cut the canyon into the rock over millions of years.|M
+What is the capital city of Brazil?|Salvador|Rio de Janeiro|São Paulo|Brasília|D|Brasília was a new city, built to be the capital. It took over from Rio de Janeiro in 1960.|M
+In which city do bridges join Europe and Asia?|Cairo|Istanbul|Athens|Rome|B|Istanbul is in Turkey. The two continents are separated there by a strait called the Bosphorus.|H
+What is an archipelago?|A deep, narrow valley|A frozen river|A group of islands|A mountain that erupts|C|Indonesia is an archipelago with thousands of islands.|H
+Which waterfall is on the border of Zambia and Zimbabwe?|Victoria Falls|Angel Falls|Niagara Falls|Iguazu Falls|A|Its local name, Mosi-oa-Tunya, means "the smoke that thunders". It is on the Zambezi River.|M
+What is melted rock called while it is still under the ground?|Ash|Marble|Lava|Magma|D|It is called lava only after it reaches the surface.|M
+What is the "Ring of Fire" around the Pacific Ocean known for?|Bright coral reefs|Very hot, sandy deserts|Earthquakes and volcanoes|Huge forest fires|C|Large pieces of the Earth's crust, called tectonic plates, meet there.|M
+The lowest dry land on Earth is on the shore of which lake?|Lake Geneva|Dead Sea|Lake Superior|Lake Victoria|B|The shore is more than 400 m below sea level. The water is so salty that people float easily.|M
+Nairobi is the capital city of which country?|Nigeria|Ethiopia|Ghana|Kenya|D|Kenya is in East Africa. Abuja is the capital of Nigeria and Accra is the capital of Ghana.|E
+Which is the deepest lake in the world?|Lake Victoria|Lake Titicaca|Lake Baikal|Lake Superior|C|Lake Baikal is in Siberia, Russia. It is more than 1,600 m deep.|H
+What is the capital city of Canada?|Ottawa|Toronto|Montreal|Vancouver|A|Toronto is the biggest city, but Ottawa is the capital.|M
+What is the capital city of Japan?|Hiroshima|Kyoto|Tokyo|Osaka|C|Kyoto was the capital for more than a thousand years before Tokyo.|E
+Which country has the city of Cairo as its capital?|Jordan|Egypt|Sudan|Morocco|B|Cairo stands on the River Nile.|E
+Which mountain range includes Mount Everest?|Alps|Rockies|Andes|Himalayas|D|The Himalayas stretch across several countries in Asia.|M
+Which is the longest mountain range on land?|Andes|Atlas|Alps|Himalayas|A|The Andes run for about 7,000 km down the west side of South America.|M
+In which continent is the Amazon rainforest?|Asia|South America|Africa|Australia|B|Most of it is in Brazil.|E
+Which is the smallest of the Earth's continents by area?|Australia|Antarctica|South America|Europe|A|It is often grouped with nearby islands as Oceania.|E
+Which is the largest island in the world that is not a continent?|Madagascar|New Guinea|Borneo|Greenland|D|Greenland is part of the Kingdom of Denmark.|M
+Which ocean lies between Africa and Australia?|Arctic|Atlantic|Pacific|Indian|D|It is the third largest ocean.|M
+What is the capital city of Spain?|Barcelona|Madrid|Seville|Valencia|B|Madrid is near the middle of the country.|M
+In which country is the ancient city of Petra?|Iran|Egypt|Greece|Jordan|D|Many of its buildings were carved into pink sandstone cliffs.|E
+Which country is home to the ancient temple of Angkor Wat?|Cambodia|Myanmar|Indonesia|Thailand|A|The temple appears on Cambodia's flag.|E
+Which river flows through London?|Rhine|Severn|Danube|Thames|D|The Severn is slightly longer than the Thames but does not flow through London.|M
+Which European river passes through Vienna and Budapest?|Danube|Seine|Rhine|Volga|A|It flows into the Black Sea.|M
+What is a delta?|A deep, narrow valley with very steep rocky sides|A circle of coral around a shallow lagoon in the sea|A wide area of flat, frozen ground near the poles|Land formed where a river drops mud and sand at its mouth|D|The Nile Delta is a well-known example.|H
+What do the lines of longitude join?|The North and South Poles|The east and west coasts|The Equator and the Tropics|Places at the same height|A|Lines of latitude run around the Earth from east to west.|M
+Which city is famous for its canals and gondolas?|Vienna|Prague|Venice|Lisbon|C|Venice is in north-east Italy.|E
+Which African mountain is the highest on the continent?|Kilimanjaro|Mount Elgon|Mount Kenya|Table Mountain|A|Kilimanjaro is in Tanzania and is about 5,900 m high.|M
+Which country has the most natural lakes?|India|Canada|Egypt|Brazil|B|Canada has more lakes than the rest of these by a very long way.|H
+What is the capital city of New Zealand?|Queenstown|Christchurch|Auckland|Wellington|D|Auckland is the largest city, but Wellington is the capital.|M
+Which strait separates Spain from Morocco?|Strait of Dover|Strait of Gibraltar|Bering Strait|Strait of Hormuz|B|At its narrowest it is only about 14 km wide.|H
+Which country in the Alps has four national languages?|France|Switzerland|Austria|Slovenia|B|The languages are German, French, Italian and Romansh.|M
+What is a glacier?|A warm ocean current|A mountain that can erupt|A very dry, sandy plain|A slowly moving mass of ice|D|Glaciers form where more snow falls than melts.|M
+Which is the largest country in South America?|Colombia|Brazil|Argentina|Peru|B|Brazil covers nearly half of the continent.|E
+In which country would you find the city of Marrakesh?|Morocco|Tunisia|Turkey|Lebanon|A|Marrakesh is known for its busy markets.|M
+What is the capital city of France?|Nice|Lyon|Marseille|Paris|D|The River Seine runs through it.|E
+What is the capital city of Italy?|Naples|Venice|Milan|Rome|D|Rome is home to the Colosseum.|E
+Which country is famous for the Eiffel Tower?|Belgium|Spain|France|Italy|C|The tower was opened in 1889.|E
+Which continent is Egypt mainly in?|Asia|Africa|Oceania|Europe|B|The Sinai Peninsula of Egypt is in Asia.|E
+Which is the largest continent?|Asia|Europe|North America|Africa|A|Asia also has the most people.|E
+What is a piece of land with water all around it called?|Isthmus|Plateau|Valley|Island|D|Great Britain and Madagascar are islands.|E
+Which way does a compass needle's marked end usually point?|South|East|West|North|D|The needle lines up with the Earth's magnetic field.|E
+In which country is the Great Wall?|Mongolia|Japan|India|China|D|It was built in sections over many centuries.|E
+Which country is home to the kangaroo?|Brazil|Australia|South Africa|India|B|Kangaroos appear on many Australian symbols.|E
+What is the capital city of China?|Guangzhou|Beijing|Hong Kong|Shanghai|B|Shanghai is the largest city by population in the city area.|E
+What is the capital city of Germany?|Hamburg|Berlin|Frankfurt|Munich|B|Berlin became the capital of a united Germany in 1990.|M
+What is the capital city of South Korea?|Busan|Pyongyang|Seoul|Incheon|C|Pyongyang is the capital of North Korea.|M
+What is the capital city of Argentina?|Montevideo|Buenos Aires|Santiago|Lima|B|It stands on the Rio de la Plata.|M
+What is the capital city of Thailand?|Bangkok|Hanoi|Phnom Penh|Vientiane|A|The Chao Phraya River runs through it.|M
+What is the capital city of Norway?|Bergen|Stockholm|Oslo|Copenhagen|C|Stockholm is in Sweden and Copenhagen is in Denmark.|M
+What is the capital city of Portugal?|Lisbon|Faro|Madrid|Porto|A|Lisbon is on the River Tagus.|M
+What is the capital city of Greece?|Nicosia|Sparta|Thessaloniki|Athens|D|Nicosia is the capital of Cyprus.|M
+What is the capital city of Peru?|Lima|Quito|Cusco|La Paz|A|Cusco was the capital of the Inca Empire.|M
+Which currency is used in the United Kingdom?|Franc|Pound sterling|Euro|Dollar|B|It is often just called the pound.|M
+Which of these countries uses the euro?|Poland|Norway|Ireland|Switzerland|C|Ireland has used euro notes and coins since 2002.|M
+Which country has the city of Mumbai?|Bangladesh|Pakistan|India|Sri Lanka|C|Mumbai was once known as Bombay.|M
+Which canal joins the Atlantic and Pacific Oceans?|Corinth Canal|Panama Canal|Kiel Canal|Suez Canal|B|Ships avoid sailing all the way around South America.|M
+Which is the largest country in Africa by area?|Nigeria|Sudan|Algeria|Egypt|C|Much of Algeria is in the Sahara.|M
+Which mountain range separates much of Europe from Asia in Russia?|Pyrenees|Carpathians|Alps|Urals|D|The Urals run from north to south.|M
+Which mountains lie between France and Spain?|Alps|Balkans|Pyrenees|Apennines|C|The small country of Andorra sits in them.|M
+Which river flows through Egypt to the Mediterranean?|Zambezi|Niger|Nile|Congo|C|Most Egyptians live close to it.|M
+Which sea is so salty that people float easily in it?|Black Sea|Dead Sea|Baltic Sea|Red Sea|B|It is about ten times as salty as the ocean.|M
+Which US state is made up of islands in the Pacific?|Hawaii|Maine|Alaska|Florida|A|It became the 50th state in 1959.|M
+Which is the capital city of the United States?|Washington, D.C.|Los Angeles|Chicago|New York|A|It is not part of any state.|M
+Which country is Mount Fuji in?|South Korea|Nepal|China|Japan|D|It is the highest mountain in Japan.|M
+What do we call a long period with very little rain?|Blizzard|Drought|Monsoon|Flood|B|Droughts can damage crops and water supplies.|M
+What is the line at 0° longitude called?|Date Line|Tropic of Cancer|Prime Meridian|Equator|C|It passes through Greenwich in London.|M
+Which country is both a continent and a single nation?|Brazil|Australia|Canada|India|B|Australia is also part of the wider region of Oceania.|M
+What is the capital city of Turkey?|Ankara|Istanbul|Antalya|Izmir|A|Istanbul is larger, but Ankara has been the capital since 1923.|H
+What is the capital city of Morocco?|Marrakesh|Rabat|Casablanca|Fez|B|Casablanca is the largest city.|H
+What is the capital city of Switzerland in practice?|Geneva|Zurich|Basel|Bern|D|Bern is called the federal city.|H
+What is the capital city of Mongolia?|Bishkek|Ulaanbaatar|Astana|Tashkent|B|It is one of the coldest capitals in the world.|H
+What is the capital city of Iceland?|Torshavn|Akureyri|Nuuk|Reykjavik|D|Nuuk is the capital of Greenland.|H
+Which is the longest river in South America?|Amazon|Parana|Sao Francisco|Orinoco|A|The Amazon carries more water than any other river.|H
+Which is the largest lake in Africa by area?|Lake Victoria|Lake Chad|Lake Malawi|Lake Tanganyika|A|Uganda, Kenya and Tanzania share it.|H
+Which desert covers much of Botswana?|Kalahari|Gobi|Namib|Atacama|A|Parts of it get more rain than a true desert.|H
+In which country is most of the Atacama Desert?|Chile|Spain|Mexico|Namibia|A|It is one of the driest places on Earth.|H
+What is the deepest known part of the ocean called?|Java Trench|Puerto Rico Trench|Blue Hole|Challenger Deep|D|It is in the Mariana Trench and is nearly 11 km deep.|H
+Which strait separates Alaska from Russia?|Cook Strait|Torres Strait|Davis Strait|Bering Strait|D|At its narrowest it is about 85 km wide.|H
+Which is the largest island in the Mediterranean?|Cyprus|Crete|Sicily|Sardinia|C|Sicily is part of Italy.|H
+Which African country was formerly called Abyssinia?|Eritrea|Somalia|Ethiopia|Sudan|C|Its capital is Addis Ababa.|H
+What is a narrow strip of land joining two larger areas called?|Peninsula|Isthmus|Strait|Fjord|B|The Isthmus of Panama joins North and South America.|H
+What is a deep, narrow sea inlet between steep cliffs, carved by a glacier?|Fjord|Lagoon|Estuary|Atoll|A|Norway is famous for them.|H
+What is a ring-shaped coral island called?|Delta|Archipelago|Atoll|Cape|C|Many atolls are found in the Maldives.|H
+Which two countries share the Iguazu Falls?|Argentina and Brazil|Chile and Argentina|Bolivia and Paraguay|Brazil and Peru|A|The falls have hundreds of separate drops.|H
 # 3 History
-Why were the pyramids of Giza built?|As markets for traders|As tombs for pharaohs|As homes for farmers|As forts for soldiers|B|Pharaohs were the rulers of ancient Egypt. The largest pyramid was built for Khufu.
-Which ship sank in 1912 after it hit an iceberg?|Mayflower|Mary Rose|Cutty Sark|Titanic|D|The Titanic was on its first voyage, from Southampton to New York.
-Who was the first person to walk on the Moon?|Yuri Gagarin|Michael Collins|Buzz Aldrin|Neil Armstrong|D|He stepped onto the Moon in July 1969. Buzz Aldrin followed, and Michael Collins stayed in orbit.
-In which year did the Second World War end?|1945|1953|1918|1939|A|It began in 1939. The First World War ended in 1918.
-In which year did the Berlin Wall open, so people could cross freely?|1975|1961|1989|2001|C|The wall was built in 1961. Germany became one country again in 1990.
-Which Roman town was buried by the volcano Vesuvius in AD 79?|Carthage|Troy|Sparta|Pompeii|D|The ash kept streets, houses and wall paintings in good condition for hundreds of years.
-The Rosetta Stone helped experts to read which kind of writing?|Viking runes|Roman numerals|Egyptian hieroglyphs|Chinese characters|C|It has the same text in three scripts. One was Greek, which experts could already read.
-Who brought printing with movable metal letters to Europe around 1450?|Johannes Gutenberg|Christopher Columbus|Leonardo da Vinci|Galileo Galilei|A|Movable type was used earlier in China and Korea. Gutenberg's press made books much faster to produce.
-Nelson Mandela became the first Black president of which country?|Nigeria|Zimbabwe|Kenya|South Africa|D|He was elected in 1994, after spending 27 years in prison for opposing apartheid.
-Where did the Great Fire of London start in 1666?|In a theatre|In a church|In a bakery|In a castle|C|It began in Thomas Farriner's bakery in Pudding Lane and burned for several days.
-The Terracotta Army was made for the first emperor of which country?|India|China|Japan|Mongolia|B|Thousands of life-size clay soldiers were buried near the tomb of Qin Shi Huang.
-Which disease caused the Black Death in the 1300s?|Malaria|Smallpox|Cholera|Plague|D|Plague is caused by bacteria. It killed about 30% to 60% of the people in Europe.
-Who made the first powered, controlled aeroplane flight in 1903?|The Wright brothers|Amelia Earhart|The Montgolfier brothers|Charles Lindbergh|A|Orville and Wilbur Wright flew in North Carolina, USA. The first flight lasted 12 seconds.
-Who was the first person to travel into space?|Yuri Gagarin|Valentina Tereshkova|Neil Armstrong|John Glenn|A|He circled the Earth once in April 1961. Tereshkova became the first woman in space in 1963.
-Which part of Europe did the Vikings come from?|Greece|Scandinavia|Spain and Portugal|Italy|B|Their homelands are now Norway, Sweden and Denmark.
-Why was the Taj Mahal in India built?|As a fort to guard the city|As a tomb for the emperor's wife|As a school for princes|As a palace for the king's guests|B|Shah Jahan built it in memory of his wife Mumtaz Mahal, who died in 1631.
-Who led the Salt March in India in 1930?|Nelson Mandela|Martin Luther King Jr.|Mahatma Gandhi|Winston Churchill|C|It was a peaceful protest against the British tax on salt. Gandhi walked about 390 km to the sea.
-Which wall did the Romans build across northern England?|Hadrian's Wall|The Berlin Wall|The Great Wall|The Western Wall|A|Emperor Hadrian ordered it in AD 122. Long parts of it can still be seen.
-What number does the Roman numeral L stand for?|50|500|10|100|A|X is 10, C is 100 and D is 500.
-Which of these paintings is by Leonardo da Vinci?|The Starry Night|Mona Lisa|Girl with a Pearl Earring|The Scream|B|The others are by Vincent van Gogh, Edvard Munch and Johannes Vermeer.
-What was the Silk Road?|A river used by silk ships|A network of trade routes|A wall across China|A street in ancient Rome|B|It linked China with the Middle East and Europe. Traders carried silk, spices, paper and ideas.
-Which country gave the Statue of Liberty to the United States?|Spain|Germany|France|Italy|C|It was opened in New York in 1886. Gustave Eiffel designed the metal frame inside it.
-What did Rosa Parks refuse to do in Alabama in 1955?|Leave her school|Move out of her house|Pay for a train ticket|Give up her bus seat|D|Her arrest led to a long bus boycott, which helped to end separate seating for Black and white people.
-In which country did the Industrial Revolution begin?|Russia|Japan|Great Britain|Brazil|C|It began in the 1700s, when machines and steam engines started to replace work done by hand.
-Which English king agreed to Magna Carta in 1215?|King John|Charles I|Richard III|Henry VIII|A|Magna Carta said that even the king had to follow the law.
-In which year did the First World War begin?|1918|1905|1939|1914|D|It ended in 1918.
-Who was the first President of the United States?|Abraham Lincoln|George Washington|Thomas Jefferson|John Adams|B|He took office in 1789.
-Which ancient people built the Parthenon in Athens?|Persians|Romans|Greeks|Egyptians|C|It was a temple to the goddess Athena.
-Which civilisation built the city of Tenochtitlan?|Aztecs|Incas|Vikings|Romans|A|Mexico City now stands on the same site.
-What writing material did the ancient Egyptians make from a river plant?|Silk|Parchment|Papyrus|Clay tablets|C|The word "paper" comes from papyrus.
-Which famous queen of ancient Egypt was linked with Julius Caesar?|Nefertiti|Hatshepsut|Cleopatra|Boudica|C|Cleopatra was the last active ruler of her dynasty.
-In which year did Christopher Columbus first reach the Americas?|1776|1492|1066|1606|B|He sailed from Spain. People had lived in the Americas for thousands of years.
-Which battle of 1066 led to Norman rule in England?|Battle of Hastings|Battle of Trafalgar|Battle of Agincourt|Battle of Waterloo|A|William of Normandy defeated King Harold.
-Who was the British nurse known as "The Lady with the Lamp"?|Florence Nightingale|Mary Seacole|Elizabeth Fry|Edith Cavell|A|She was known for her work in the Crimean War.
-Which leader gave the "I Have a Dream" speech in 1963?|Barack Obama|Malcolm X|Martin Luther King Jr.|John F. Kennedy|C|He spoke in Washington, D.C.
-Which revolution began in France in 1789?|The American Revolution|The French Revolution|The Russian Revolution|The Industrial Revolution|B|The storming of the Bastille is one of its best-known events.
-In which country is the ancient stone circle of Stonehenge?|Ireland|France|England|Scotland|C|It stands on Salisbury Plain in Wiltshire.
-Who was the first woman to fly alone across the Atlantic?|Sally Ride|Amy Johnson|Amelia Earhart|Valentina Tereshkova|C|She made the flight in 1932.
-Which explorer's expedition made the first voyage around the world?|Ferdinand Magellan|James Cook|Marco Polo|Vasco da Gama|A|Magellan died on the way. Juan Sebastián Elcano finished the voyage in 1522.
-Which empire was ruled by Genghis Khan?|Mongol Empire|Roman Empire|Persian Empire|Ottoman Empire|A|It grew to become a very large land empire across Asia.
-What did Roman soldiers call a group led by a centurion?|A legion|A cohort|A phalanx|A century|D|A century usually had about 80 men, not 100.
-Which English queen reigned from 1837 to 1901?|Mary I|Victoria|Anne|Elizabeth I|B|This time is called the Victorian era.
-Which invention is James Watt famous for improving?|The printing press|The light bulb|The telephone|The steam engine|D|His changes made steam engines use much less fuel.
-Who is usually credited with patenting the first practical telephone, in 1876?|Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Nikola Tesla|A|Other inventors were working on similar ideas at the same time.
-In which country did the Renaissance begin?|Sweden|Italy|England|Russia|B|Florence was one of its most important centres.
-What were medieval knights' castles often surrounded by for defence?|A moat|A paved square|A hedge maze|A canal lock|A|A moat is a deep, wide ditch, often filled with water.
-Which ancient wonder stood in the harbour city of Alexandria?|A step pyramid|A lighthouse|A hanging garden|A giant statue of Zeus|B|The Lighthouse of Alexandria guided ships for centuries.
-Which country sent the first satellite, Sputnik 1, into space?|Japan|United States|Soviet Union|China|C|It was launched in 1957.
-What was the name of the first spacecraft to land people on the Moon?|Voyager 1|Apollo 11|Vostok 1|Apollo 13|B|Apollo 11 landed in July 1969.
-What do we call the time before people left written records?|Prehistory|The Middle Ages|Antiquity|The Renaissance|A|We learn about it mainly from objects, buildings and remains.
+Why were the pyramids of Giza built?|As markets for traders|As tombs for pharaohs|As homes for farmers|As forts for soldiers|B|Pharaohs were the rulers of ancient Egypt. The largest pyramid was built for Khufu.|E
+Which ship sank in 1912 after it hit an iceberg?|Mayflower|Mary Rose|Cutty Sark|Titanic|D|The Titanic was on its first voyage, from Southampton to New York.|E
+Who was the first person to walk on the Moon?|Yuri Gagarin|Michael Collins|Buzz Aldrin|Neil Armstrong|D|He stepped onto the Moon in July 1969. Buzz Aldrin followed, and Michael Collins stayed in orbit.|E
+In which year did the Second World War end?|1945|1953|1918|1939|A|It began in 1939. The First World War ended in 1918.|M
+In which year did the Berlin Wall open, so people could cross freely?|1975|1961|1989|2001|C|The wall was built in 1961. Germany became one country again in 1990.|M
+Which Roman town was buried by the volcano Vesuvius in AD 79?|Carthage|Troy|Sparta|Pompeii|D|The ash kept streets, houses and wall paintings in good condition for hundreds of years.|M
+The Rosetta Stone helped experts to read which kind of writing?|Viking runes|Roman numerals|Egyptian hieroglyphs|Chinese characters|C|It has the same text in three scripts. One was Greek, which experts could already read.|M
+Who brought printing with movable metal letters to Europe around 1450?|Johannes Gutenberg|Christopher Columbus|Leonardo da Vinci|Galileo Galilei|A|Movable type was used earlier in China and Korea. Gutenberg's press made books much faster to produce.|H
+Nelson Mandela became the first Black president of which country?|Nigeria|Zimbabwe|Kenya|South Africa|D|He was elected in 1994, after spending 27 years in prison for opposing apartheid.|H
+Where did the Great Fire of London start in 1666?|In a theatre|In a church|In a bakery|In a castle|C|It began in Thomas Farriner's bakery in Pudding Lane and burned for several days.|H
+The Terracotta Army was made for the first emperor of which country?|India|China|Japan|Mongolia|B|Thousands of life-size clay soldiers were buried near the tomb of Qin Shi Huang.|M
+Which disease caused the Black Death in the 1300s?|Malaria|Smallpox|Cholera|Plague|D|Plague is caused by bacteria. It killed about 30% to 60% of the people in Europe.|H
+Who made the first powered, controlled aeroplane flight in 1903?|The Wright brothers|Amelia Earhart|The Montgolfier brothers|Charles Lindbergh|A|Orville and Wilbur Wright flew in North Carolina, USA. The first flight lasted 12 seconds.|H
+Who was the first person to travel into space?|Yuri Gagarin|Valentina Tereshkova|Neil Armstrong|John Glenn|A|He circled the Earth once in April 1961. Tereshkova became the first woman in space in 1963.|H
+Which part of Europe did the Vikings come from?|Greece|Scandinavia|Spain and Portugal|Italy|B|Their homelands are now Norway, Sweden and Denmark.|E
+Why was the Taj Mahal in India built?|As a fort to guard the city|As a tomb for the emperor's wife|As a school for princes|As a palace for the king's guests|B|Shah Jahan built it in memory of his wife Mumtaz Mahal, who died in 1631.|M
+Who led the Salt March in India in 1930?|Nelson Mandela|Martin Luther King Jr.|Mahatma Gandhi|Winston Churchill|C|It was a peaceful protest against the British tax on salt. Gandhi walked about 390 km to the sea.|H
+Which wall did the Romans build across northern England?|Hadrian's Wall|The Berlin Wall|The Great Wall|The Western Wall|A|Emperor Hadrian ordered it in AD 122. Long parts of it can still be seen.|M
+What number does the Roman numeral L stand for?|50|500|10|100|A|X is 10, C is 100 and D is 500.|M
+Which of these paintings is by Leonardo da Vinci?|The Starry Night|Mona Lisa|Girl with a Pearl Earring|The Scream|B|The others are by Vincent van Gogh, Edvard Munch and Johannes Vermeer.|E
+What was the Silk Road?|A river used by silk ships|A network of trade routes|A wall across China|A street in ancient Rome|B|It linked China with the Middle East and Europe. Traders carried silk, spices, paper and ideas.|M
+Which country gave the Statue of Liberty to the United States?|Spain|Germany|France|Italy|C|It was opened in New York in 1886. Gustave Eiffel designed the metal frame inside it.|M
+What did Rosa Parks refuse to do in Alabama in 1955?|Leave her school|Move out of her house|Pay for a train ticket|Give up her bus seat|D|Her arrest led to a long bus boycott, which helped to end separate seating for Black and white people.|H
+In which country did the Industrial Revolution begin?|Russia|Japan|Great Britain|Brazil|C|It began in the 1700s, when machines and steam engines started to replace work done by hand.|M
+Which English king agreed to Magna Carta in 1215?|King John|Charles I|Richard III|Henry VIII|A|Magna Carta said that even the king had to follow the law.|M
+In which year did the First World War begin?|1918|1905|1939|1914|D|It ended in 1918.|M
+Who was the first President of the United States?|Abraham Lincoln|George Washington|Thomas Jefferson|John Adams|B|He took office in 1789.|E
+Which ancient people built the Parthenon in Athens?|Persians|Romans|Greeks|Egyptians|C|It was a temple to the goddess Athena.|M
+Which civilisation built the city of Tenochtitlan?|Aztecs|Incas|Vikings|Romans|A|Mexico City now stands on the same site.|H
+What writing material did the ancient Egyptians make from a river plant?|Silk|Parchment|Papyrus|Clay tablets|C|The word "paper" comes from papyrus.|M
+Which famous queen of ancient Egypt was linked with Julius Caesar?|Nefertiti|Hatshepsut|Cleopatra|Boudica|C|Cleopatra was the last active ruler of her dynasty.|E
+In which year did Christopher Columbus first reach the Americas?|1776|1492|1066|1606|B|He sailed from Spain. People had lived in the Americas for thousands of years.|E
+Which battle of 1066 led to Norman rule in England?|Battle of Hastings|Battle of Trafalgar|Battle of Agincourt|Battle of Waterloo|A|William of Normandy defeated King Harold.|H
+Who was the British nurse known as "The Lady with the Lamp"?|Florence Nightingale|Mary Seacole|Elizabeth Fry|Edith Cavell|A|She was known for her work in the Crimean War.|M
+Which leader gave the "I Have a Dream" speech in 1963?|Barack Obama|Malcolm X|Martin Luther King Jr.|John F. Kennedy|C|He spoke in Washington, D.C.|H
+Which revolution began in France in 1789?|The American Revolution|The French Revolution|The Russian Revolution|The Industrial Revolution|B|The storming of the Bastille is one of its best-known events.|E
+In which country is the ancient stone circle of Stonehenge?|Ireland|France|England|Scotland|C|It stands on Salisbury Plain in Wiltshire.|H
+Who was the first woman to fly alone across the Atlantic?|Sally Ride|Amy Johnson|Amelia Earhart|Valentina Tereshkova|C|She made the flight in 1932.|H
+Which explorer's expedition made the first voyage around the world?|Ferdinand Magellan|James Cook|Marco Polo|Vasco da Gama|A|Magellan died on the way. Juan Sebastián Elcano finished the voyage in 1522.|H
+Which empire was ruled by Genghis Khan?|Mongol Empire|Roman Empire|Persian Empire|Ottoman Empire|A|It grew to become a very large land empire across Asia.|M
+What did Roman soldiers call a group led by a centurion?|A legion|A cohort|A phalanx|A century|D|A century usually had about 80 men, not 100.|E
+Which English queen reigned from 1837 to 1901?|Mary I|Victoria|Anne|Elizabeth I|B|This time is called the Victorian era.|E
+Which invention is James Watt famous for improving?|The printing press|The light bulb|The telephone|The steam engine|D|His changes made steam engines use much less fuel.|M
+Who is usually credited with patenting the first practical telephone, in 1876?|Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Nikola Tesla|A|Other inventors were working on similar ideas at the same time.|M
+In which country did the Renaissance begin?|Sweden|Italy|England|Russia|B|Florence was one of its most important centres.|M
+What were medieval knights' castles often surrounded by for defence?|A moat|A paved square|A hedge maze|A canal lock|A|A moat is a deep, wide ditch, often filled with water.|H
+Which ancient wonder stood in the harbour city of Alexandria?|A step pyramid|A lighthouse|A hanging garden|A giant statue of Zeus|B|The Lighthouse of Alexandria guided ships for centuries.|H
+Which country sent the first satellite, Sputnik 1, into space?|Japan|United States|Soviet Union|China|C|It was launched in 1957.|M
+What was the name of the first spacecraft to land people on the Moon?|Voyager 1|Apollo 11|Vostok 1|Apollo 13|B|Apollo 11 landed in July 1969.|M
+What do we call the time before people left written records?|Prehistory|The Middle Ages|Antiquity|The Renaissance|A|We learn about it mainly from objects, buildings and remains.|H
+Which ancient people wrote with picture signs called hieroglyphs?|Romans|Egyptians|Vikings|Greeks|B|Hieroglyphs were carved on temples and written on papyrus.|E
+What did Vikings mainly travel in?|Submarines|Longships|Hovercraft|Steamships|B|Longships could sail across seas and up shallow rivers.|E
+Which people built the Colosseum in Rome?|Egyptians|Romans|Persians|Greeks|B|It opened in AD 80 and held tens of thousands of people.|E
+What did a knight wear to protect himself in battle?|A spacesuit|A toga|Armour|A kimono|C|Armour was made of chain mail or metal plates.|E
+What were Egyptian kings called?|Sultans|Tsars|Pharaohs|Emperors|C|Tutankhamun is one of the best known.|E
+What was used to preserve bodies in ancient Egypt?|Pickling in milk|Freezing|Sealing in glass|Mummification|D|Bodies were dried with a salt called natron.|E
+Which of these was invented first?|The wheel|The computer|The television|The telephone|A|Wheels were in use more than 5,000 years ago.|E
+What did people use to send quick messages before the telephone?|Radar|Television|Email|Telegraph|D|Messages were sent along wires as dots and dashes.|E
+Which ancient civilisation gave us the first Olympic Games?|Roman|Egyptian|Greek|Chinese|C|The games were held at Olympia.|E
+What is a person who studies the past by digging up objects called?|Astronomer|Accountant|Archaeologist|Architect|C|They study remains such as tools, pots and buildings.|E
+Who was the first emperor of Rome?|Nero|Augustus|Julius Caesar|Hadrian|B|Julius Caesar was a powerful ruler but never held the title of emperor.|M
+Which king of England had six wives?|Henry V|Richard III|Henry VIII|Charles I|C|He reigned from 1509 to 1547.|M
+Which Egyptian king's tomb did Howard Carter find in 1922?|Khufu|Ramesses II|Akhenaten|Tutankhamun|D|The tomb still held thousands of objects.|M
+Which civilisation in South America was ruled from Cusco?|Roman|Aztec|Maya|Inca|D|Their empire stretched along the Andes.|M
+Which country was ruled by the Tsars?|Russia|Spain|France|China|A|The last Tsar, Nicholas II, gave up the throne in 1917.|M
+Who was the British Prime Minister for most of the Second World War?|Winston Churchill|Neville Chamberlain|Anthony Eden|Clement Attlee|A|He took office in May 1940.|M
+What was the Cold War mainly a rivalry between?|The USA and the Soviet Union|Spain and Portugal|Britain and France|China and Japan|A|The two sides did not fight each other directly in open war.|M
+Who was the US President during the American Civil War?|Thomas Jefferson|George Washington|Theodore Roosevelt|Abraham Lincoln|D|He led the country from 1861 to 1865.|M
+Which document of 1776 announced that the American colonies were free of British rule?|Bill of Rights|Declaration of Independence|Magna Carta|The Constitution|B|It was adopted on 4 July.|M
+Which ancient people of Central America built Chichen Itza?|Zulu|Maya|Romans|Inca|B|It is in the Yucatan Peninsula of Mexico.|M
+Which young woman led French troops and was burned at the stake in 1431?|Boudica|Catherine the Great|Joan of Arc|Marie Antoinette|C|She was later made a saint.|M
+Which queen led a revolt against the Romans in Britain?|Cleopatra|Boudica|Elizabeth I|Victoria|B|She led the Iceni people in about AD 60.|M
+Which English queen was on the throne when the Spanish Armada was defeated?|Victoria|Anne|Mary I|Elizabeth I|D|The Armada sailed in 1588.|M
+What was the name of the ship that carried the Pilgrims to America in 1620?|Mayflower|Victory|Endeavour|Santa Maria|A|They settled at Plymouth in what is now Massachusetts.|M
+Which explorer reached India by sailing around Africa in 1498?|James Cook|Vasco da Gama|Francis Drake|Marco Polo|B|He sailed for Portugal.|M
+Which Italian traveller wrote about his years in China in the 1200s?|Amerigo Vespucci|Dante Alighieri|Marco Polo|Galileo Galilei|C|He came from Venice.|M
+What was the Great Depression?|A large storm|A war between kingdoms|A very deep valley|A severe world economic slump|D|It began in 1929.|M
+Who developed the theory of evolution by natural selection alongside Alfred Russel Wallace?|Gregor Mendel|Louis Pasteur|Isaac Newton|Charles Darwin|D|Darwin's book On the Origin of Species came out in 1859.|M
+Which astronomer used a telescope to discover four moons of Jupiter?|Nicolaus Copernicus|Johannes Kepler|Edwin Hubble|Galileo Galilei|D|He saw them in 1610.|M
+What did the Wright brothers' home business make before aeroplanes?|Bicycles|Clocks|Sewing machines|Cars|A|Their shop was in Dayton, Ohio.|M
+What did ancient Romans build to carry water into towns?|Forums|Amphitheatres|Pyramids|Aqueducts|D|Many used a gentle slope to keep the water moving.|M
+In which century did the year 1850 fall?|20th|18th|19th|17th|C|The 19th century ran from 1801 to 1900.|M
+In which year did the Western Roman Empire traditionally come to an end?|AD 79|AD 1066|AD 476|AD 1453|C|The last western emperor was removed from power.|H
+In which year did Constantinople fall to the Ottomans?|1453|1605|1492|1215|A|The city is now called Istanbul.|H
+Which battle in 1815 ended Napoleon's rule?|Trafalgar|Austerlitz|Hastings|Waterloo|D|He was then sent to the island of Saint Helena.|H
+Which sea battle of 1805 was Admiral Nelson's last?|Trafalgar|Jutland|Waterloo|Actium|A|He was fatally wounded aboard HMS Victory.|H
+Which empire was ruled by Suleiman the Magnificent?|Mughal|Byzantine|Ottoman|Persian|C|He ruled in the 1500s.|H
+Which emperor ordered the building of the Taj Mahal?|Shah Jahan|Akbar|Babur|Ashoka|A|It was built in memory of his wife Mumtaz Mahal.|H
+Which ancient king is known for one of the earliest written law codes?|Hammurabi|Xerxes|Nebuchadnezzar|Solomon|A|His laws were carved on a stone pillar in Babylon.|H
+In which region did the Sumerians build some of the first cities?|The Andes|Mesopotamia|The Alps|Scandinavia|B|It lies between the Tigris and Euphrates rivers.|H
+Which was the writing system of the Sumerians?|Runes|Cuneiform|Braille|Hieroglyphs|B|It was made by pressing a reed into wet clay.|H
+Which West African ruler was famous for his wealth and his journey to Mecca in 1324?|Mansa Musa|Shaka|Sundiata|Haile Selassie|A|He ruled the Mali Empire.|H
+Which country was the first to give women the right to vote in national elections?|United States|France|United Kingdom|New Zealand|D|It did so in 1893, while it was a self-governing colony.|H
+In which year did India become independent from Britain?|1947|1965|1930|1950|A|Pakistan became independent at the same time.|H
+Who was the first woman to be Prime Minister of the United Kingdom?|Theresa May|Margaret Thatcher|Barbara Castle|Nancy Astor|B|She took office in 1979.|H
+Which Portuguese prince supported voyages of exploration in the 1400s?|Richard the Lionheart|Peter the Great|Henry the Navigator|Charlemagne|C|He paid for voyages down the coast of Africa.|H
+Who was crowned emperor in Rome on Christmas Day in the year 800?|William the Conqueror|Charlemagne|Julius Caesar|Napoleon|B|He was King of the Franks.|H
+Which were large stone buildings made to defend lords in medieval Europe?|Cinemas|Factories|Castles|Stadiums|C|Many had thick walls and tall towers.|E
+Which country was Napoleon Bonaparte emperor of?|France|Austria|Italy|Spain|A|He crowned himself in 1804.|M
+In which year did the Russian Revolution bring the Bolsheviks to power?|1924|1917|1939|1905|B|There were two revolutions that year, in February and October.|H
 # 4 Sport
-How many players does a football (soccer) team have on the pitch at the start of a match?|12|11|9|10|B|One of the 11 players must be the goalkeeper.
-How many rings are there in the Olympic symbol?|7|4|5|6|C|They stand for five parts of the world: Africa, the Americas, Asia, Europe and Oceania.
-How long is a marathon?|21.1 km|42.195 km|50 km|30 km|B|That is just over 26 miles. A half marathon is about 21.1 km.
-In which sport do players hit a shuttlecock?|Table tennis|Volleyball|Squash|Badminton|D|A shuttlecock has a round tip with feathers or a plastic skirt, which slows it down in the air.
-In which country were the ancient Olympic Games held?|Egypt|Italy|Turkey|Greece|D|They took place at Olympia, in honour of the god Zeus.
-In tennis, what word is used for a score of zero?|Nil|Duck|Love|Zip|C|The points in a game go love, 15, 30, 40. A duck is a score of zero for a batter in cricket.
-What is the highest possible score in a game of ten-pin bowling?|300|500|100|200|A|You need 12 strikes in a row to score it.
-How many players does a basketball team have on the court?|6|11|5|7|C|Volleyball has 6 players on each side, and handball has 7.
-In which sport do teams form a scrum?|Cricket|Hockey|Rugby|Basketball|C|The forwards from both teams lock together and push to win the ball.
-What does a red card mean in football (soccer)?|The team wins a corner|The player is sent off|The match is stopped for rain|The player gets a free kick|B|A yellow card is a warning. Two yellow cards in a match also mean a red card.
-Which stroke comes first in an individual medley swimming race?|Front crawl|Backstroke|Breaststroke|Butterfly|D|The order is butterfly, backstroke, breaststroke, then freestyle.
-The name of which martial art means "empty hand"?|Karate|Judo|Kendo|Fencing|A|Karate fighters use no weapons. Judo means "gentle way" and kendo means "way of the sword".
-Taekwondo comes from which country?|Japan|Korea|Thailand|China|B|It is famous for its high, fast kicks. Judo comes from Japan, and Muay Thai comes from Thailand.
-What colour jersey does the overall leader of the Tour de France wear?|Yellow|Orange|Blue|Purple|A|In French it is called the maillot jaune. The leader is the rider with the lowest total time.
-How many stumps are there in one wicket in cricket?|3|4|5|2|A|Two small pieces of wood called bails sit on top of the stumps.
-Which chess piece can only move diagonally?|King|Knight|Rook|Bishop|D|Each bishop stays on squares of one colour. A rook moves in straight lines.
-How many events are there in a decathlon?|7|12|5|10|D|Deca means ten. The events are held over two days.
-Which city held the first modern Olympic Games, in 1896?|Paris|Berlin|Athens|London|C|The second Games were held in Paris in 1900.
-In golf, what is a score of one under par on a hole called?|Bogey|Birdie|Eagle|Albatross|B|Par is the expected number of shots. An eagle is two under par and a bogey is one over.
-Which country did the sprinter Usain Bolt run for?|Kenya|Jamaica|United States|Canada|B|He won the Olympic 100 m and 200 m in 2008, 2012 and 2016.
-On which surface is Wimbledon tennis played?|Clay|Sand|Grass|Ice|C|The French Open is played on clay.
-How can a sumo wrestler lose a match?|By touching the other wrestler's belt|By staying silent|By standing up too straight|By stepping out of the ring|D|A wrestler also loses if any part of the body except the soles of the feet touches the ground.
-What do ice hockey players try to hit into the goal?|A puck|A shuttlecock|A quoit|A ball|A|A puck is a hard, flat disc made of rubber. It slides quickly over the ice.
-What is the correct order of sports in a triathlon?|Swim, run, cycle|Swim, cycle, run|Cycle, run, swim|Run, swim, cycle|B|The clock keeps running while athletes change between the sports.
-In which event do most athletes use the "Fosbury Flop"?|High jump|Shot put|Hurdles|Long jump|A|Athletes go over the bar backwards. Dick Fosbury won Olympic gold with this style in 1968.
-How many players does a volleyball team have on the court?|7|6|11|5|B|Each team can touch the ball up to three times before sending it back.
-How many players from one netball team are on the court?|6|5|7|9|C|Each player has a position that limits where they can go.
-In which sport would you perform a slam dunk?|Handball|Tennis|Volleyball|Basketball|D|A slam dunk pushes the ball down through the hoop.
-How often are the Summer Olympic Games normally held?|Every 4 years|Every 5 years|Every year|Every 2 years|A|The 2020 Games were delayed to 2021.
-What colour belt is traditionally worn by a beginner in karate?|Brown|Red|Black|White|D|Colours usually get darker as students improve.
-In which sport can you score a "hole in one"?|Golf|Croquet|Darts|Snooker|A|It means hitting the ball into the hole with a single shot.
-What is the highest score with three darts?|200|120|180|150|C|It is three treble twenties: 3 × 60 = 180.
-How many squares are on a chessboard?|32|81|100|64|D|The board has 8 rows of 8 squares.
-In tennis, what is the score called when both players have 40?|Deuce|Fault|Love|Advantage|A|A player must then win two points in a row to win the game.
-How many points is a try worth in rugby union?|7|6|5|3|C|A conversion afterwards adds 2 more.
-In cricket, how many legal balls are in a standard over?|6|10|4|8|A|Wides and no-balls do not count towards the six.
-How long is a standard football match, without added time?|80 minutes|90 minutes|100 minutes|60 minutes|B|It is played in two halves of 45 minutes.
-In which sport is the Ryder Cup played?|Cricket|Golf|Sailing|Tennis|B|It is played between teams from Europe and the United States.
-Which sport uses a "butterfly" stroke and a "backstroke"?|Rowing|Gymnastics|Swimming|Diving|C|The other main strokes are breaststroke and freestyle.
-What is used to hit the ball in baseball?|A stick|A club|A bat|A racket|C|The bat is round and usually made of wood or metal.
-In which sport do athletes "clear the bar" using a long flexible pole?|Hurdles|Pole vault|Long jump|High jump|B|The pole helps turn running speed into height.
-How many players are in a beach volleyball team?|4|6|3|2|D|The two players cover the whole sand court between them.
-Which country is judo from?|Thailand|Brazil|Japan|China|C|Jigoro Kano founded it in 1882.
-What is the name of the target's centre in archery?|Green|Hoop|Gold|Jack|C|The centre rings are coloured gold, often shown as yellow.
-In which sport is the term "checkmate" used?|Snooker|Draughts|Fencing|Chess|D|The king is under attack and cannot escape.
-Which sport is played on ice with brooms and heavy stones?|Bobsleigh|Luge|Curling|Speed skating|C|Sweeping the ice changes how far and how straight the stone slides.
-How many lanes does an Olympic running track usually have for the 100 m final?|12|6|8 or 9|4|C|Athletes are placed in lanes using their earlier results.
-What must a goalkeeper in football (soccer) not do outside the penalty area?|Handle the ball|Head the ball|Kick the ball|Tackle a player|A|Outside the area the goalkeeper follows the same handling rule as others.
-In which sport would you find a "pommel horse"?|Polo|Show jumping|Horse racing|Gymnastics|D|It is a piece of apparatus with two handles.
-What is the name for running a race in teams and passing a baton?|Sprint|Steeplechase|Marathon|Relay|D|The baton must be passed inside a marked zone.
+How many players does a football (soccer) team have on the pitch at the start of a match?|12|11|9|10|B|One of the 11 players must be the goalkeeper.|E
+How many rings are there in the Olympic symbol?|7|4|5|6|C|They stand for five parts of the world: Africa, the Americas, Asia, Europe and Oceania.|E
+How long is a marathon?|21.1 km|42.195 km|50 km|30 km|B|That is just over 26 miles. A half marathon is about 21.1 km.|H
+In which sport do players hit a shuttlecock?|Table tennis|Volleyball|Squash|Badminton|D|A shuttlecock has a round tip with feathers or a plastic skirt, which slows it down in the air.|E
+In which country were the ancient Olympic Games held?|Egypt|Italy|Turkey|Greece|D|They took place at Olympia, in honour of the god Zeus.|M
+In tennis, what word is used for a score of zero?|Nil|Duck|Love|Zip|C|The points in a game go love, 15, 30, 40. A duck is a score of zero for a batter in cricket.|M
+What is the highest possible score in a game of ten-pin bowling?|300|500|100|200|A|You need 12 strikes in a row to score it.|M
+How many players does a basketball team have on the court?|6|11|5|7|C|Volleyball has 6 players on each side, and handball has 7.|E
+In which sport do teams form a scrum?|Cricket|Hockey|Rugby|Basketball|C|The forwards from both teams lock together and push to win the ball.|E
+What does a red card mean in football (soccer)?|The team wins a corner|The player is sent off|The match is stopped for rain|The player gets a free kick|B|A yellow card is a warning. Two yellow cards in a match also mean a red card.|E
+Which stroke comes first in an individual medley swimming race?|Front crawl|Backstroke|Breaststroke|Butterfly|D|The order is butterfly, backstroke, breaststroke, then freestyle.|H
+The name of which martial art means "empty hand"?|Karate|Judo|Kendo|Fencing|A|Karate fighters use no weapons. Judo means "gentle way" and kendo means "way of the sword".|E
+Taekwondo comes from which country?|Japan|Korea|Thailand|China|B|It is famous for its high, fast kicks. Judo comes from Japan, and Muay Thai comes from Thailand.|H
+What colour jersey does the overall leader of the Tour de France wear?|Yellow|Orange|Blue|Purple|A|In French it is called the maillot jaune. The leader is the rider with the lowest total time.|H
+How many stumps are there in one wicket in cricket?|3|4|5|2|A|Two small pieces of wood called bails sit on top of the stumps.|M
+Which chess piece can only move diagonally?|King|Knight|Rook|Bishop|D|Each bishop stays on squares of one colour. A rook moves in straight lines.|M
+How many events are there in a decathlon?|7|12|5|10|D|Deca means ten. The events are held over two days.|H
+Which city held the first modern Olympic Games, in 1896?|Paris|Berlin|Athens|London|C|The second Games were held in Paris in 1900.|M
+In golf, what is a score of one under par on a hole called?|Bogey|Birdie|Eagle|Albatross|B|Par is the expected number of shots. An eagle is two under par and a bogey is one over.|M
+Which country did the sprinter Usain Bolt run for?|Kenya|Jamaica|United States|Canada|B|He won the Olympic 100 m and 200 m in 2008, 2012 and 2016.|E
+On which surface is Wimbledon tennis played?|Clay|Sand|Grass|Ice|C|The French Open is played on clay.|M
+How can a sumo wrestler lose a match?|By touching the other wrestler's belt|By staying silent|By standing up too straight|By stepping out of the ring|D|A wrestler also loses if any part of the body except the soles of the feet touches the ground.|M
+What do ice hockey players try to hit into the goal?|A puck|A shuttlecock|A quoit|A ball|A|A puck is a hard, flat disc made of rubber. It slides quickly over the ice.|E
+What is the correct order of sports in a triathlon?|Swim, run, cycle|Swim, cycle, run|Cycle, run, swim|Run, swim, cycle|B|The clock keeps running while athletes change between the sports.|M
+In which event do most athletes use the "Fosbury Flop"?|High jump|Shot put|Hurdles|Long jump|A|Athletes go over the bar backwards. Dick Fosbury won Olympic gold with this style in 1968.|E
+How many players does a volleyball team have on the court?|7|6|11|5|B|Each team can touch the ball up to three times before sending it back.|E
+How many players from one netball team are on the court?|6|5|7|9|C|Each player has a position that limits where they can go.|M
+In which sport would you perform a slam dunk?|Handball|Tennis|Volleyball|Basketball|D|A slam dunk pushes the ball down through the hoop.|E
+How often are the Summer Olympic Games normally held?|Every 4 years|Every 5 years|Every year|Every 2 years|A|The 2020 Games were delayed to 2021.|E
+What colour belt is traditionally worn by a beginner in karate?|Brown|Red|Black|White|D|Colours usually get darker as students improve.|M
+In which sport can you score a "hole in one"?|Golf|Croquet|Darts|Snooker|A|It means hitting the ball into the hole with a single shot.|E
+What is the highest score with three darts?|200|120|180|150|C|It is three treble twenties: 3 × 60 = 180.|M
+How many squares are on a chessboard?|32|81|100|64|D|The board has 8 rows of 8 squares.|M
+In tennis, what is the score called when both players have 40?|Deuce|Fault|Love|Advantage|A|A player must then win two points in a row to win the game.|M
+How many points is a try worth in rugby union?|7|6|5|3|C|A conversion afterwards adds 2 more.|M
+In cricket, how many legal balls are in a standard over?|6|10|4|8|A|Wides and no-balls do not count towards the six.|E
+How long is a standard football match, without added time?|80 minutes|90 minutes|100 minutes|60 minutes|B|It is played in two halves of 45 minutes.|E
+In which sport is the Ryder Cup played?|Cricket|Golf|Sailing|Tennis|B|It is played between teams from Europe and the United States.|M
+Which sport uses a "butterfly" stroke and a "backstroke"?|Rowing|Gymnastics|Swimming|Diving|C|The other main strokes are breaststroke and freestyle.|E
+What is used to hit the ball in baseball?|A stick|A club|A bat|A racket|C|The bat is round and usually made of wood or metal.|E
+In which sport do athletes "clear the bar" using a long flexible pole?|Hurdles|Pole vault|Long jump|High jump|B|The pole helps turn running speed into height.|E
+How many players are in a beach volleyball team?|4|6|3|2|D|The two players cover the whole sand court between them.|E
+Which country is judo from?|Thailand|Brazil|Japan|China|C|Jigoro Kano founded it in 1882.|M
+What is the name of the target's centre in archery?|Green|Hoop|Gold|Jack|C|The centre rings are coloured gold, often shown as yellow.|M
+In which sport is the term "checkmate" used?|Snooker|Draughts|Fencing|Chess|D|The king is under attack and cannot escape.|M
+Which sport is played on ice with brooms and heavy stones?|Bobsleigh|Luge|Curling|Speed skating|C|Sweeping the ice changes how far and how straight the stone slides.|H
+How many lanes does an Olympic running track usually have for the 100 m final?|12|6|8 or 9|4|C|Athletes are placed in lanes using their earlier results.|E
+What must a goalkeeper in football (soccer) not do outside the penalty area?|Handle the ball|Head the ball|Kick the ball|Tackle a player|A|Outside the area the goalkeeper follows the same handling rule as others.|M
+In which sport would you find a "pommel horse"?|Polo|Show jumping|Horse racing|Gymnastics|D|It is a piece of apparatus with two handles.|E
+What is the name for running a race in teams and passing a baton?|Sprint|Steeplechase|Marathon|Relay|D|The baton must be passed inside a marked zone.|M
+Which sport is played at Grand Slam events such as the French Open?|Hockey|Tennis|Rugby|Golf|B|The French Open is played on clay.|E
+Which piece of equipment do you need to play table tennis?|A javelin|A bat or paddle|A mallet|A helmet|B|The ball is small, light and hollow.|E
+In which sport do you use a pool and try to swim the fastest?|Swimming|Rowing|Sailing|Diving|A|There are four main strokes.|E
+What shape is a standard football pitch?|Circle|Triangle|Hexagon|Rectangle|D|The two long sides are called touchlines.|E
+In which sport do players try to throw a ball through a hoop without backboards?|Basketball|Volleyball|Handball|Netball|D|Netball posts have no backboard.|E
+What does the winner of an Olympic event receive?|Gold medal|Bronze medal|Silver medal|A green jacket|A|Second place gets silver and third gets bronze.|E
+Which sport uses a bow?|Snooker|Archery|Boxing|Fencing|B|Archers shoot arrows at a target.|E
+Which sport do people do on snow with two long, narrow boards?|Skating|Sledging|Skiing|Surfing|C|Snowboarders use one wide board.|E
+What do you wear on your hands in boxing?|Mittens made of metal|Shin pads|Wristbands only|Gloves|D|The gloves are padded.|E
+Which sport is played with a racket on a court divided by a high net, using a shuttle?|Tennis|Lacrosse|Squash|Badminton|D|The net is about 1.5 metres high.|E
+How long is an Olympic swimming pool?|50 m|100 m|75 m|25 m|A|A short-course pool is 25 m.|M
+How many players does a cricket team have on the field while bowling?|9|13|15|11|D|The fielding side includes the bowler and wicketkeeper.|M
+How many players does a rugby union team have on the pitch?|7|11|15|13|C|Rugby league uses 13.|M
+How many players from one team are on the field in baseball when fielding?|11|6|9|7|C|They include the pitcher and catcher.|M
+What is the score for hitting the very centre of a standard dartboard?|50|25|60|100|A|The ring around it scores 25.|M
+How often are the men's football World Cup finals normally held?|Every year|Every 4 years|Every 2 years|Every 5 years|B|The first was held in 1930.|M
+Which country won the first men's football World Cup in 1930?|Italy|Brazil|Argentina|Uruguay|D|Uruguay also hosted it.|M
+In which sport is the Stanley Cup awarded?|Baseball|Basketball|Ice hockey|American football|C|Teams in the NHL compete for it.|M
+In which sport is the Super Bowl the final?|American football|Ice hockey|Rugby|Baseball|A|It is the championship game of the NFL.|M
+What is it called in cricket when a batter is out without scoring?|A duck|A blank|A nil|A goose|A|The full name is said to come from "duck's egg".|M
+What is a score of two under par on a golf hole called?|Birdie|Eagle|Bogey|Albatross|B|A bogey is one over par.|M
+What is three goals by one player in a match called?|Treble chance|Grand slam|Hat-trick|Triple jump|C|The term was first used in cricket.|M
+Which sport is Roger Federer famous for?|Golf|Tennis|Football|Skiing|B|He is from Switzerland.|M
+Which sport was Muhammad Ali famous for?|Wrestling|Athletics|Boxing|Basketball|C|He was a three-time world heavyweight champion.|M
+Which sport is Simone Biles famous for?|Athletics|Figure skating|Swimming|Gymnastics|D|She is from the United States.|M
+Which Brazilian footballer won three men's World Cups?|Zico|Ronaldo|Pelé|Neymar|C|He won in 1958, 1962 and 1970.|M
+In which sport do you "spike" the ball over a net?|Water polo|Tennis|Badminton|Volleyball|D|A spike is a hard downward hit.|M
+How many holes are played in a full round of golf?|20|18|12|9|B|Shorter rounds of 9 holes are also common.|M
+Which sport uses the terms "strike" and "spare"?|Snooker|Cricket|Ten-pin bowling|Darts|C|A strike knocks all ten pins down with one ball.|M
+Which ball do snooker players strike with the cue?|The black ball|The white ball|A red ball|The pink ball|B|It is called the cue ball.|M
+In which sport might you use a foil, épée or sabre?|Kendo|Archery|Fencing|Polo|C|Each has its own rules for scoring.|M
+Which sport is played on horseback with long mallets?|Polo|Hurling|Lacrosse|Croquet|A|Teams try to hit a ball through goal posts.|M
+Which Irish sport uses a stick called a hurley?|Curling|Cricket|Shinty|Hurling|D|The ball is called a sliotar.|M
+In which water sport do players try to throw a ball into a net?|Surfing|Synchronised swimming|Water polo|Rowing|C|Only the goalkeeper may usually use both hands.|M
+What is the first part of a weightlifting competition, lifting in one movement?|Press|Snatch|Clean and jerk|Deadlift|B|The clean and jerk comes second.|M
+How many points is the black ball worth in snooker?|7|8|5|6|A|The pink is worth 6.|H
+Without a free ball, what is the highest possible break in snooker?|155|147|100|180|B|It needs 15 reds, each followed by the black, then all the colours.|H
+How many hurdles does each runner clear in a 110 m hurdles race?|12|8|6|10|D|The 400 m hurdles also has 10.|H
+How long is each of the four quarters in international field hockey?|20 minutes|25 minutes|10 minutes|15 minutes|D|A match lasts 60 minutes in total.|H
+In which city were the 2016 Summer Olympics held?|Rio de Janeiro|London|Tokyo|Beijing|A|They were the first held in South America.|H
+Which city hosted the 2000 Summer Olympics?|Atlanta|Barcelona|Sydney|Athens|C|Barcelona hosted in 1992 and Atlanta in 1996.|H
+Which city hosted the 2024 Summer Olympics?|Rome|Tokyo|Paris|Los Angeles|C|Paris had also hosted in 1900 and 1924.|H
+How many players are there in a water polo team in the pool?|7|9|5|11|A|One of them is the goalkeeper.|H
+In which country did the sport of sumo begin?|Japan|Thailand|Mongolia|China|A|It has links with old Shinto rituals.|H
+Which horse race in England is run at Aintree?|Gold Cup|Grand National|The Derby|St Leger|B|It is known for its large fences.|H
+In cycling, what is the main group of riders called?|Peloton|Flotilla|Convoy|Squadron|A|Riding in it saves energy.|H
+In which sport would you perform a "Salchow"?|Diving|Figure skating|Gymnastics|Skateboarding|B|It is a jump named after Ulrich Salchow.|H
+Which sport do you play by kicking a round ball into a net?|Tennis|Football|Golf|Cricket|B|Only the goalkeeper may usually handle the ball.|E
+Which city's marathon passes Tower Bridge?|London|Berlin|Chicago|Boston|A|The London Marathon is usually held in April.|M
+Which flag is waved to show that a motor race has finished?|Red flag|Green flag|Blue flag|Chequered flag|D|A red flag stops the race.|M
 # 5 Music and film
-How many keys does a standard piano have?|100|76|88|66|C|There are 52 white keys and 36 black keys.
-How many strings does a violin have?|6|5|3|4|D|They are tuned to G, D, A and E. A standard guitar has 6 strings.
-Which family of instruments does the trumpet belong to?|Percussion|Strings|Brass|Woodwind|C|The player makes the sound by buzzing the lips into a mouthpiece.
-Which sense did the composer Beethoven lose?|Smell|Hearing|Taste|Sight|B|He was almost completely deaf when he wrote his Ninth Symphony.
-Which city did The Beatles come from?|Liverpool|London|Manchester|Dublin|A|The members were John Lennon, Paul McCartney, George Harrison and Ringo Starr.
-Which was the first full-length film made completely with computer animation?|The Lion King|Shrek|Toy Story|Finding Nemo|C|Pixar made it, and it came out in 1995.
-What does "forte" tell a musician to do?|Play softly|Play quickly|Play loudly|Play slowly|C|It is an Italian word, written as f in music. The opposite is piano, which means softly.
-Who composed The Four Seasons?|Frédéric Chopin|Antonio Vivaldi|Ludwig van Beethoven|Wolfgang Amadeus Mozart|B|It is a set of four violin concertos. Each one describes a season.
-Who wrote the books that The Lord of the Rings films are based on?|Philip Pullman|Roald Dahl|J. R. R. Tolkien|C. S. Lewis|C|Tolkien also wrote The Hobbit. C. S. Lewis wrote The Chronicles of Narnia.
-Who directed Jurassic Park (1993) and E.T.?|Steven Spielberg|James Cameron|Peter Jackson|George Lucas|A|George Lucas created Star Wars, and James Cameron directed Titanic and Avatar.
-In The Lion King, who is Simba's father?|Scar|Zazu|Mufasa|Rafiki|C|Scar is Simba's uncle, Rafiki is a wise mandrill and Zazu is a hornbill.
-What is the nickname of an Academy Award?|Grammy|Emmy|Tony|Oscar|D|Emmys are for television, Tonys are for theatre and Grammys are for music.
-What was Disney's first full-length animated film?|Cinderella|Snow White and the Seven Dwarfs|Pinocchio|One Hundred and One Dalmatians|B|It was first shown in 1937. Pinocchio followed in 1940.
-Flamenco music and dance come from which country?|Greece|Ireland|Brazil|Spain|D|It began in Andalusia, in the south of Spain. It uses guitar, singing, clapping and stamping.
-Who composed the music for the ballet The Nutcracker?|Johann Sebastian Bach|Pyotr Tchaikovsky|Giuseppe Verdi|George Frideric Handel|B|He also wrote the music for Swan Lake and The Sleeping Beauty.
-In Frozen, whose magic brings Olaf the snowman to life?|Anna|Kristoff|Hans|Elsa|D|Elsa can make ice and snow. Anna is her younger sister.
-In the Star Wars films, who is Luke Skywalker's father?|Yoda|Han Solo|Obi-Wan Kenobi|Darth Vader|D|Luke finds out in The Empire Strikes Back. Vader was once a Jedi called Anakin Skywalker.
-Which Michael Jackson album came out in 1982?|Bad|Thriller|Off the Wall|Dangerous|B|It includes the songs Billie Jean and Beat It. Bad followed in 1987.
-Which country is the pop group ABBA from?|Sweden|Netherlands|Germany|Finland|A|They won the Eurovision Song Contest in 1974 with the song Waterloo.
-How many musicians play in a quintet?|3|8|6|5|D|A trio has 3 musicians, a sextet has 6 and an octet has 8.
-Who directed the Japanese animated film Spirited Away?|Hayao Miyazaki|Osamu Tezuka|Akira Kurosawa|Satoshi Kon|A|He helped to start Studio Ghibli and also directed My Neighbour Totoro.
-Who composed the music for Star Wars and Jaws?|John Williams|Howard Shore|Danny Elfman|Hans Zimmer|A|He also wrote the music for Jurassic Park and the first Harry Potter film.
-Which people first played the didgeridoo?|Zulu people of South Africa|Aboriginal peoples of Australia|Māori of New Zealand|Inuit of the Arctic|B|It is a long wooden wind instrument. It comes from northern Australia.
-Which silent film star played the Little Tramp, with a bowler hat and cane?|Charlie Chaplin|Harold Lloyd|Buster Keaton|Rudolph Valentino|A|He wrote and directed many of his films, such as The Gold Rush and Modern Times.
-Who leads an orchestra by moving a baton?|Conductor|Soloist|Choreographer|Composer|A|The conductor keeps the players together and shows how fast and how loudly to play.
-How many strings does a standard guitar have?|5|4|6|8|C|A standard bass guitar usually has four.
-Which instrument has black and white keys and hammers that hit strings?|Xylophone|Piano|Organ|Accordion|B|Pressing a key makes a felt hammer strike the strings.
-Which instrument family does the flute belong to?|Percussion|Strings|Brass|Woodwind|D|Flutes are woodwind even though most modern ones are made of metal.
-What does "piano" mean as an instruction in music?|Play slowly|Play quietly|Play quickly|Play loudly|B|It is Italian and is usually written as p.
-What does "tempo" describe?|The height of a note|The speed of the music|The number of players|The loudness of the music|B|Tempo is often measured in beats per minute.
-How many lines does a standard musical staff have?|4|7|5|6|C|Notes are placed on the lines and in the spaces.
-Which composer wrote "Eine kleine Nachtmusik"?|Beethoven|Handel|Bach|Mozart|D|Mozart wrote it in 1787.
-Which composer wrote the famous Fifth Symphony that opens with four strong notes?|Mozart|Beethoven|Brahms|Haydn|B|The pattern is three short notes and one long note.
-What is a group of singers who perform together called?|A choir|An orchestra|A brass band|A quartet of players|A|Choirs often sing in several parts.
-Which instrument is played by hitting it with sticks or hands and has a stretched skin?|Cello|Drum|Clarinet|Harp|B|The skin is called the head.
-In Toy Story, what kind of toy is Woody?|Spaceman|Soldier|Cowboy|Robot|C|Buzz Lightyear is the space ranger.
-Which film features a clownfish searching for his son?|Finding Nemo|The Little Mermaid|Moana|Shark Tale|A|Marlin travels across the ocean to find Nemo.
-What colour is the ogre Shrek?|Purple|Green|Blue|Orange|B|Shrek lives in a swamp.
-In the Harry Potter films, which school does Harry attend?|Rivendell|Narnia Academy|Xavier's School|Hogwarts|D|The films are based on books by J. K. Rowling.
-In The Wizard of Oz (1939), what colour road does Dorothy follow?|Yellow|Red|Blue|Green|A|It leads to the Emerald City.
-In Disney's "Aladdin", who grants three wishes?|Jafar|The Genie|Iago|Abu|B|The wishes come from a magic lamp.
-What is the person who is in charge of how a film is made and acted called?|Director|Composer|Projectionist|Extra|A|The director guides the actors and the camera crew.
-What is the written text of a film called?|Storyboard|Script|Score|Trailer|B|A storyboard shows the shots as drawings. A score is written music.
-Which English composer wrote "The Planets"?|Henry Purcell|Benjamin Britten|Gustav Holst|Edward Elgar|C|It has seven movements, one for each planet other than Earth known then.
-Which instrument is Yo-Yo Ma famous for playing?|Violin|Piano|Cello|Trumpet|C|He has recorded many styles of music.
-Which of these is a percussion instrument?|Trombone|Oboe|Viola|Tambourine|D|Percussion instruments are struck or shaken.
-What is the lowest of the usual male singing voices called?|Bass|Soprano|Tenor|Alto|A|Tenor is higher than bass.
-Which country did the reggae singer Bob Marley come from?|Nigeria|Cuba|Jamaica|Ghana|C|His music spread reggae around the world.
-Which studio made the animated film "My Neighbour Totoro"?|DreamWorks|Aardman|Studio Ghibli|Pixar|C|Totoro later became the studio's logo character.
-Which studio is known for the clay characters Wallace and Gromit?|Illumination|Aardman|Laika|Pixar|B|Aardman is based in Bristol, England.
+How many keys does a standard piano have?|100|76|88|66|C|There are 52 white keys and 36 black keys.|M
+How many strings does a violin have?|6|5|3|4|D|They are tuned to G, D, A and E. A standard guitar has 6 strings.|M
+Which family of instruments does the trumpet belong to?|Percussion|Strings|Brass|Woodwind|C|The player makes the sound by buzzing the lips into a mouthpiece.|M
+Which sense did the composer Beethoven lose?|Smell|Hearing|Taste|Sight|B|He was almost completely deaf when he wrote his Ninth Symphony.|M
+Which city did The Beatles come from?|Liverpool|London|Manchester|Dublin|A|The members were John Lennon, Paul McCartney, George Harrison and Ringo Starr.|M
+Which was the first full-length film made completely with computer animation?|The Lion King|Shrek|Toy Story|Finding Nemo|C|Pixar made it, and it came out in 1995.|M
+What does "forte" tell a musician to do?|Play softly|Play quickly|Play loudly|Play slowly|C|It is an Italian word, written as f in music. The opposite is piano, which means softly.|E
+Who composed The Four Seasons?|Frédéric Chopin|Antonio Vivaldi|Ludwig van Beethoven|Wolfgang Amadeus Mozart|B|It is a set of four violin concertos. Each one describes a season.|M
+Who wrote the books that The Lord of the Rings films are based on?|Philip Pullman|Roald Dahl|J. R. R. Tolkien|C. S. Lewis|C|Tolkien also wrote The Hobbit. C. S. Lewis wrote The Chronicles of Narnia.|M
+Who directed Jurassic Park (1993) and E.T.?|Steven Spielberg|James Cameron|Peter Jackson|George Lucas|A|George Lucas created Star Wars, and James Cameron directed Titanic and Avatar.|M
+In The Lion King, who is Simba's father?|Scar|Zazu|Mufasa|Rafiki|C|Scar is Simba's uncle, Rafiki is a wise mandrill and Zazu is a hornbill.|E
+What is the nickname of an Academy Award?|Grammy|Emmy|Tony|Oscar|D|Emmys are for television, Tonys are for theatre and Grammys are for music.|E
+What was Disney's first full-length animated film?|Cinderella|Snow White and the Seven Dwarfs|Pinocchio|One Hundred and One Dalmatians|B|It was first shown in 1937. Pinocchio followed in 1940.|E
+Flamenco music and dance come from which country?|Greece|Ireland|Brazil|Spain|D|It began in Andalusia, in the south of Spain. It uses guitar, singing, clapping and stamping.|M
+Who composed the music for the ballet The Nutcracker?|Johann Sebastian Bach|Pyotr Tchaikovsky|Giuseppe Verdi|George Frideric Handel|B|He also wrote the music for Swan Lake and The Sleeping Beauty.|M
+In Frozen, whose magic brings Olaf the snowman to life?|Anna|Kristoff|Hans|Elsa|D|Elsa can make ice and snow. Anna is her younger sister.|E
+In the Star Wars films, who is Luke Skywalker's father?|Yoda|Han Solo|Obi-Wan Kenobi|Darth Vader|D|Luke finds out in The Empire Strikes Back. Vader was once a Jedi called Anakin Skywalker.|E
+Which Michael Jackson album came out in 1982?|Bad|Thriller|Off the Wall|Dangerous|B|It includes the songs Billie Jean and Beat It. Bad followed in 1987.|E
+Which country is the pop group ABBA from?|Sweden|Netherlands|Germany|Finland|A|They won the Eurovision Song Contest in 1974 with the song Waterloo.|M
+How many musicians play in a quintet?|3|8|6|5|D|A trio has 3 musicians, a sextet has 6 and an octet has 8.|E
+Who directed the Japanese animated film Spirited Away?|Hayao Miyazaki|Osamu Tezuka|Akira Kurosawa|Satoshi Kon|A|He helped to start Studio Ghibli and also directed My Neighbour Totoro.|H
+Who composed the music for Star Wars and Jaws?|John Williams|Howard Shore|Danny Elfman|Hans Zimmer|A|He also wrote the music for Jurassic Park and the first Harry Potter film.|H
+Which people first played the didgeridoo?|Zulu people of South Africa|Aboriginal peoples of Australia|Māori of New Zealand|Inuit of the Arctic|B|It is a long wooden wind instrument. It comes from northern Australia.|M
+Which silent film star played the Little Tramp, with a bowler hat and cane?|Charlie Chaplin|Harold Lloyd|Buster Keaton|Rudolph Valentino|A|He wrote and directed many of his films, such as The Gold Rush and Modern Times.|M
+Who leads an orchestra by moving a baton?|Conductor|Soloist|Choreographer|Composer|A|The conductor keeps the players together and shows how fast and how loudly to play.|E
+How many strings does a standard guitar have?|5|4|6|8|C|A standard bass guitar usually has four.|E
+Which instrument has black and white keys and hammers that hit strings?|Xylophone|Piano|Organ|Accordion|B|Pressing a key makes a felt hammer strike the strings.|E
+Which instrument family does the flute belong to?|Percussion|Strings|Brass|Woodwind|D|Flutes are woodwind even though most modern ones are made of metal.|M
+What does "piano" mean as an instruction in music?|Play slowly|Play quietly|Play quickly|Play loudly|B|It is Italian and is usually written as p.|E
+What does "tempo" describe?|The height of a note|The speed of the music|The number of players|The loudness of the music|B|Tempo is often measured in beats per minute.|M
+How many lines does a standard musical staff have?|4|7|5|6|C|Notes are placed on the lines and in the spaces.|M
+Which composer wrote "Eine kleine Nachtmusik"?|Beethoven|Handel|Bach|Mozart|D|Mozart wrote it in 1787.|M
+Which composer wrote the famous Fifth Symphony that opens with four strong notes?|Mozart|Beethoven|Brahms|Haydn|B|The pattern is three short notes and one long note.|M
+What is a group of singers who perform together called?|A choir|An orchestra|A brass band|A quartet of players|A|Choirs often sing in several parts.|E
+Which instrument is played by hitting it with sticks or hands and has a stretched skin?|Cello|Drum|Clarinet|Harp|B|The skin is called the head.|E
+In Toy Story, what kind of toy is Woody?|Spaceman|Soldier|Cowboy|Robot|C|Buzz Lightyear is the space ranger.|E
+Which film features a clownfish searching for his son?|Finding Nemo|The Little Mermaid|Moana|Shark Tale|A|Marlin travels across the ocean to find Nemo.|E
+What colour is the ogre Shrek?|Purple|Green|Blue|Orange|B|Shrek lives in a swamp.|E
+In the Harry Potter films, which school does Harry attend?|Rivendell|Narnia Academy|Xavier's School|Hogwarts|D|The films are based on books by J. K. Rowling.|E
+In The Wizard of Oz (1939), what colour road does Dorothy follow?|Yellow|Red|Blue|Green|A|It leads to the Emerald City.|E
+In Disney's "Aladdin", who grants three wishes?|Jafar|The Genie|Iago|Abu|B|The wishes come from a magic lamp.|E
+What is the person who is in charge of how a film is made and acted called?|Director|Composer|Projectionist|Extra|A|The director guides the actors and the camera crew.|E
+What is the written text of a film called?|Storyboard|Script|Score|Trailer|B|A storyboard shows the shots as drawings. A score is written music.|E
+Which English composer wrote "The Planets"?|Henry Purcell|Benjamin Britten|Gustav Holst|Edward Elgar|C|It has seven movements, one for each planet other than Earth known then.|E
+Which instrument is Yo-Yo Ma famous for playing?|Violin|Piano|Cello|Trumpet|C|He has recorded many styles of music.|H
+Which of these is a percussion instrument?|Trombone|Oboe|Viola|Tambourine|D|Percussion instruments are struck or shaken.|M
+What is the lowest of the usual male singing voices called?|Bass|Soprano|Tenor|Alto|A|Tenor is higher than bass.|M
+Which country did the reggae singer Bob Marley come from?|Nigeria|Cuba|Jamaica|Ghana|C|His music spread reggae around the world.|M
+Which studio made the animated film "My Neighbour Totoro"?|DreamWorks|Aardman|Studio Ghibli|Pixar|C|Totoro later became the studio's logo character.|H
+Which studio is known for the clay characters Wallace and Gromit?|Illumination|Aardman|Laika|Pixar|B|Aardman is based in Bristol, England.|H
+Which instrument that you blow is often taught to young children?|Harp|Recorder|Cello|Violin|B|It belongs to the woodwind family.|E
+In Disney's "Cinderella", what does Cinderella leave behind at the ball?|A glove|A glass slipper|A crown|A ring|B|The prince uses it to find her.|E
+What kind of animal is Dumbo?|Rabbit|Elephant|Mouse|Bear|B|His big ears help him to fly.|E
+In "The Jungle Book", what is the name of the friendly bear?|Bagheera|Kaa|Baloo|Akela|C|Bagheera is the black panther.|E
+What is the name of the space ranger in Toy Story?|Woody|Buzz Lightyear|Mr Potato Head|Rex|B|His catchphrase mentions infinity.|E
+Which animal is Paddington?|A bear|A cat|A monkey|A dog|A|In the stories he comes from Peru.|E
+What colour is SpongeBob SquarePants?|Green|Blue|Yellow|Red|C|He lives under the sea in a pineapple.|E
+What is a person who plays the drums called?|Violinist|Drummer|Pianist|Trumpeter|B|Drummers often keep the beat for a band.|E
+What is the person who acts in films called?|Producer|Editor|Composer|Actor|D|Actors play the characters.|E
+Which of these is a stringed instrument?|Xylophone|Violin|Trumpet|Clarinet|B|Its strings are played with a bow or plucked.|E
+How many strings does a standard cello have?|5|7|6|4|D|They are tuned C, G, D and A.|M
+How many notes are in an octave of the major scale, counting both ends?|12|7|8|6|C|The first and last share the same letter name.|M
+What does "crescendo" tell a musician to do?|Get gradually slower|Play very high|Get gradually louder|Stop suddenly|C|"Diminuendo" means getting quieter.|M
+What is a group of four musicians called?|Quintet|Quartet|Duet|Trio|B|A trio has three.|M
+Who composed the "Moonlight" Sonata?|Chopin|Schubert|Beethoven|Mozart|C|The nickname was given after his death.|M
+Who composed the ballet "Swan Lake"?|Delibes|Tchaikovsky|Prokofiev|Stravinsky|B|It was first performed in 1877.|M
+Who composed "The Blue Danube" waltz?|Johannes Brahms|Franz Liszt|Richard Wagner|Johann Strauss II|D|The Danube flows through Vienna, where he lived.|M
+Which composer wrote the "Messiah", with its "Hallelujah" chorus?|Bach|Haydn|Verdi|Handel|D|It was first performed in Dublin in 1742.|M
+Which large instrument with pedals usually has 47 strings?|Harp|Lute|Sitar|Piano|A|The pedals change the pitch of the strings.|M
+Which country does the sitar mainly come from?|Egypt|Japan|India|Spain|C|It is a long-necked plucked instrument.|M
+Which country are bagpipes most often linked with?|Sweden|Brazil|Scotland|Italy|C|Forms of bagpipe are also played elsewhere.|M
+Which style of music began in New Orleans around 1900?|Jazz|Opera|Flamenco|Reggae|A|Improvising is an important part of it.|M
+Which singer was known as the "King of Rock and Roll"?|Elvis Presley|Buddy Holly|Little Richard|Chuck Berry|A|He became famous in the 1950s.|M
+Who was the lead singer of the band Queen?|David Bowie|Freddie Mercury|Mick Jagger|Elton John|B|Queen's guitarist is Brian May.|M
+In "The Lion King", what is the name of Simba's uncle?|Rafiki|Timon|Zazu|Scar|D|He plots to become king.|M
+Which film series features dinosaurs brought back to life in a theme park?|Indiana Jones|Star Wars|The Matrix|Jurassic Park|D|The first film is based on a novel by Michael Crichton.|M
+In which film does a boy ride a bicycle across the Moon with an alien?|Close Encounters|Flight of the Navigator|Alien|E.T.|D|Steven Spielberg directed it.|M
+Which actor played Jack in "Titanic" (1997)?|Brad Pitt|Johnny Depp|Tom Cruise|Leonardo DiCaprio|D|Kate Winslet played Rose.|M
+Who directed "Titanic" and "Avatar"?|Ridley Scott|Peter Jackson|James Cameron|George Lucas|C|He also directed The Terminator.|M
+Who directed the "Lord of the Rings" film trilogy?|Christopher Nolan|Peter Jackson|Tim Burton|James Cameron|B|It was filmed in New Zealand.|M
+Who created Mickey Mouse with Ub Iwerks?|Walt Disney|Chuck Jones|Charles Schulz|Stan Lee|A|Mickey appeared in Steamboat Willie in 1928.|M
+What is the Indian film industry based in Mumbai often called?|Hollywood|Tollywood|Bollywood|Nollywood|C|Nollywood is Nigeria's film industry.|M
+In "Up", what lifts Carl's house into the sky?|Giant birds|A rocket|Balloons|A kite|C|The film was made by Pixar.|M
+Which film studio made "Toy Story" and "Inside Out"?|DreamWorks|Pixar|Aardman|Ghibli|B|Disney bought Pixar in 2006.|M
+In "The Sound of Music", which country does the story take place in?|Austria|Switzerland|France|Germany|A|The family leaves as the Nazis take power.|M
+How many semitones are there in an octave?|12|16|10|8|A|A piano shows them as white and black keys.|H
+What does "allegro" mean as a tempo marking?|Getting quieter|Fast and lively|Very slow|Walking pace|B|"Adagio" means slow.|H
+Which clef is also known as the G clef?|Treble clef|Bass clef|Tenor clef|Alto clef|A|Its curl circles the line for G.|H
+How many symphonies did Beethoven complete?|9|41|5|12|A|The ninth includes a choir.|H
+Who composed the opera "The Magic Flute"?|Bizet|Puccini|Rossini|Mozart|D|It was first performed in 1791.|H
+Who composed the opera "Carmen"?|Claude Debussy|Giacomo Puccini|Giuseppe Verdi|Georges Bizet|D|It is set in Spain.|H
+Who directed the 1960 film "Psycho"?|Stanley Kubrick|Orson Welles|Alfred Hitchcock|Billy Wilder|C|He made brief appearances in many of his films.|H
+Which 1927 film is known as the first feature-length "talkie"?|The Jazz Singer|King Kong|The Gold Rush|Metropolis|A|It mixed speech and songs with silent scenes.|H
+What is the small board snapped at the start of a film take called?|Storyboard|Clapperboard|Callboard|Cue card|B|It helps editors match sound to picture.|H
+What is a series of drawings used to plan the shots of a film called?|Storyboard|Credits|Trailer|Script|A|It looks a bit like a comic strip.|H
+What do you call the words of a song?|Beats|Notes|Chords|Lyrics|D|The person who writes them is a lyricist.|E
+In which film does a rat called Remy become a chef?|Cars|Brave|Coco|Ratatouille|D|The story is set in Paris.|E
+In "Coco", which country does the young musician Miguel live in?|Mexico|Spain|Peru|Cuba|A|The story takes place around the Day of the Dead.|M
+In "Cars", what is the name of the red racing car?|Lightning McQueen|Doc Hudson|Mater|Sally|A|Mater is the tow truck.|M
+In "Monsters, Inc.", what do the monsters first collect to power their city?|Dreams|Sunlight|Screams|Tears|C|Later they find that laughter is stronger.|M
 # 6 Food
-What is the main ingredient of guacamole?|Courgette|Cucumber|Avocado|Green pepper|C|Guacamole comes from Mexico. It is often mixed with lime juice, onion and chilli.
-What is tofu made from?|Rice|Soya beans|Chickpeas|Wheat|B|Soya milk is thickened into soft curds, then pressed into blocks. It contains a lot of protein.
-Chocolate is made from the seeds of which plant?|Coconut palm|Vanilla orchid|Cacao tree|Coffee plant|C|The seeds grow inside large pods. They are fermented, dried and roasted.
-What is the main ingredient of hummus?|Lentils|Potatoes|Kidney beans|Chickpeas|D|They are mashed with tahini, lemon juice and garlic.
-Which spice comes from a crocus flower?|Saffron|Cinnamon|Ginger|Turmeric|A|Each flower gives only three tiny red threads, which are picked by hand.
-Which country does paella come from?|Italy|Spain|Mexico|France|B|This rice dish comes from Valencia. It is cooked in a wide, flat pan.
-Which country is famous for kimchi?|Korea|Vietnam|India|Indonesia|A|Kimchi is a spicy dish of fermented vegetables, usually cabbage.
-Which part of a tree does cinnamon come from?|Bark|Seeds|Roots|Leaves|A|The inner bark is peeled off and curls into sticks as it dries.
-Which of these is a fruit to a scientist?|Potato|Carrot|Celery|Tomato|D|A fruit grows from a flower and holds the seeds. We eat the root of a carrot and the stalk of celery.
-What do bees mainly use to make honey?|Sap from tree roots|Pollen from flowers|Nectar from flowers|Wax from the hive|C|Bees carry nectar to the hive and fan it with their wings, so water evaporates and it thickens.
-Raisins are made by drying which fruit?|Grapes|Figs|Plums|Apricots|A|Dried plums are called prunes.
-What makes popcorn pop?|Oil inside catches fire|Air outside squeezes it|Water inside turns to steam|Salt inside melts|C|Pressure builds up until the hard shell bursts and the soft starch puffs out.
-What is the seaweed wrapped around sushi rolls called?|Wasabi|Miso|Nori|Soba|C|Wasabi is a hot green paste, miso is a soya bean paste and soba is a kind of noodle.
-Which gas makes the bubbles in fizzy drinks?|Oxygen|Nitrogen|Helium|Carbon dioxide|D|The gas is pushed into the drink under pressure. It escapes when you open the bottle.
-Which city is known as the home of pizza Margherita?|Athens|Naples|Paris|Madrid|B|Its tomato, mozzarella and basil match the red, white and green of the Italian flag.
-What is couscous usually made from?|Rice|Wheat|Maize|Potato|B|It looks like a grain, but it is tiny balls of semolina. It comes from North Africa.
-Farfalle pasta is named after which animal?|Butterfly|Snail|Worm|Fish|A|Farfalle is the Italian word for butterflies. Some people call it bow-tie pasta.
-Which cheese is used in a traditional Greek salad?|Brie|Cheddar|Gouda|Feta|D|Feta is a white, salty cheese made from sheep's milk, sometimes mixed with goat's milk.
-On which continent did people first grow potatoes?|Asia|Europe|Africa|South America|D|Farmers in the Andes grew them thousands of years ago. They reached Europe in the 1500s.
-How are green tea and black tea related?|They come from the same plant|One is tea, the other is coffee|They come from two different trees|One is made from roots, the other from leaves|A|The leaves are treated differently. Black tea leaves are left to react with the air until they turn dark.
-Which of these foods does a vegan not eat?|Peanut butter|Lentils|Rice|Cheese|D|Vegans eat no food from animals. Cheese is made from milk, but peanut butter is made from crushed peanuts.
-Which nutrient does the body use most to build muscle?|Salt|Sugar|Protein|Fibre|C|Meat, fish, eggs, beans and nuts are good sources of protein.
-Which substance makes chillies taste hot?|Citric acid|Capsaicin|Menthol|Caffeine|B|It tricks nerves in your mouth into feeling heat. Milk helps more than water to wash it away.
-What is tahini made from?|Olives|Sesame seeds|Sunflower seeds|Almonds|B|The seeds are ground into a smooth paste. It is used in hummus and in some sweets.
-Why does cutting an onion make your eyes water?|Its skin gives off dust|It takes water out of the air|It releases a gas that stings|Its smell makes you feel sad|C|Cutting breaks the cells and lets chemicals mix. Your eyes make tears to wash the gas away.
-What is the main ingredient of bread dough, along with water?|Flour|Eggs|Butter|Sugar|A|Flour gives bread its structure.
-Which living thing is used to make bread rise?|Yeast|Moss|Mould|Algae|A|Yeast is a tiny fungus that gives off carbon dioxide.
-From which country does sushi mainly come?|Peru|Japan|Vietnam|Thailand|B|Sushi is made with vinegar-seasoned rice.
-Which country is the dish tacos from?|Mexico|Greece|Italy|Spain|A|Tacos use folded or rolled tortillas with fillings.
-What is the main ingredient of an omelette?|Flour|Milk|Potatoes|Eggs|D|The eggs are beaten and cooked in a pan.
-What is butter made from?|Egg yolks|Olive oil|Skimmed milk|Cream|D|Churning cream separates the fat into butter.
-Which fruit is dried to make a prune?|Plum|Apricot|Date|Fig|A|Some plum varieties dry especially well.
-Which grain is risotto made from?|Maize|Rice|Barley|Oats|B|Short, starchy rice such as Arborio makes it creamy.
-Which vegetable is the main ingredient of sauerkraut?|Cabbage|Celery|Spinach|Lettuce|A|The cabbage is fermented with salt.
-Which country does Parmesan cheese come from?|France|Switzerland|Italy|Netherlands|C|It is named after the area around the city of Parma.
-What is mixed with sugar to make a basic meringue?|Egg yolks|Egg whites|Butter|Flour|B|Whisking traps air in the egg whites, which makes them light and stiff.
-Which of these is a root vegetable?|Carrot|Broccoli|Lettuce|Cucumber|A|The part of a carrot we eat grows underground.
-What is pesto traditionally made with?|Rosemary|Parsley only|Mint|Basil|D|Traditional Genoese pesto also has pine nuts, cheese, garlic and olive oil.
-Which fruit has its seeds on the outside?|Melon|Banana|Orange|Strawberry|D|The small "seeds" on a strawberry are each a tiny fruit.
-Which country is the dish pho from?|China|Vietnam|Korea|Malaysia|B|Pho is a noodle soup.
-What is the main ingredient of marzipan?|Walnuts|Coconut|Almonds|Peanuts|C|Marzipan is ground almonds mixed with sugar.
-Which drink is made from roasted and ground beans of a shrub?|Lemonade|Cocoa butter|Coffee|Tea|C|Coffee "beans" are the seeds inside coffee cherries.
-Which country is famous for maple syrup?|Chile|Canada|India|Norway|B|Much of the world's maple syrup comes from Quebec.
-What is the yellow part of an egg called?|Shell|White|Yolk|Membrane|C|The clear part is called the white, or albumen.
-Which mineral is added to some table salt to prevent a health problem in the thyroid?|Zinc|Iron|Iodine|Copper|C|This salt is called iodised salt.
-Which of these foods is a good source of vitamin C?|Plain sugar|White rice|Cooking oil|Oranges|D|Many other fruits and vegetables also contain vitamin C.
-What is the Italian word for pasta cooked so it is still firm to the bite?|A la carte|Al fresco|Al dente|Al forno|C|It means "to the tooth".
-What is naan?|A spicy soup|A type of rice|A sweet pudding|A flatbread|D|Naan is popular in South and Central Asia.
-Which fruit is most of the world's wine made from?|Olives|Bananas|Grapes|Avocados|C|Yeast turns the sugar in the juice into alcohol.
-Which plant gives us vanilla?|A palm|An orchid|A lily|A cactus|B|Vanilla pods grow on a climbing orchid.
+What is the main ingredient of guacamole?|Courgette|Cucumber|Avocado|Green pepper|C|Guacamole comes from Mexico. It is often mixed with lime juice, onion and chilli.|E
+What is tofu made from?|Rice|Soya beans|Chickpeas|Wheat|B|Soya milk is thickened into soft curds, then pressed into blocks. It contains a lot of protein.|M
+Chocolate is made from the seeds of which plant?|Coconut palm|Vanilla orchid|Cacao tree|Coffee plant|C|The seeds grow inside large pods. They are fermented, dried and roasted.|E
+What is the main ingredient of hummus?|Lentils|Potatoes|Kidney beans|Chickpeas|D|They are mashed with tahini, lemon juice and garlic.|M
+Which spice comes from a crocus flower?|Saffron|Cinnamon|Ginger|Turmeric|A|Each flower gives only three tiny red threads, which are picked by hand.|H
+Which country does paella come from?|Italy|Spain|Mexico|France|B|This rice dish comes from Valencia. It is cooked in a wide, flat pan.|E
+Which country is famous for kimchi?|Korea|Vietnam|India|Indonesia|A|Kimchi is a spicy dish of fermented vegetables, usually cabbage.|M
+Which part of a tree does cinnamon come from?|Bark|Seeds|Roots|Leaves|A|The inner bark is peeled off and curls into sticks as it dries.|H
+Which of these is a fruit to a scientist?|Potato|Carrot|Celery|Tomato|D|A fruit grows from a flower and holds the seeds. We eat the root of a carrot and the stalk of celery.|H
+What do bees mainly use to make honey?|Sap from tree roots|Pollen from flowers|Nectar from flowers|Wax from the hive|C|Bees carry nectar to the hive and fan it with their wings, so water evaporates and it thickens.|E
+Raisins are made by drying which fruit?|Grapes|Figs|Plums|Apricots|A|Dried plums are called prunes.|E
+What makes popcorn pop?|Oil inside catches fire|Air outside squeezes it|Water inside turns to steam|Salt inside melts|C|Pressure builds up until the hard shell bursts and the soft starch puffs out.|M
+What is the seaweed wrapped around sushi rolls called?|Wasabi|Miso|Nori|Soba|C|Wasabi is a hot green paste, miso is a soya bean paste and soba is a kind of noodle.|M
+Which gas makes the bubbles in fizzy drinks?|Oxygen|Nitrogen|Helium|Carbon dioxide|D|The gas is pushed into the drink under pressure. It escapes when you open the bottle.|M
+Which city is known as the home of pizza Margherita?|Athens|Naples|Paris|Madrid|B|Its tomato, mozzarella and basil match the red, white and green of the Italian flag.|M
+What is couscous usually made from?|Rice|Wheat|Maize|Potato|B|It looks like a grain, but it is tiny balls of semolina. It comes from North Africa.|M
+Farfalle pasta is named after which animal?|Butterfly|Snail|Worm|Fish|A|Farfalle is the Italian word for butterflies. Some people call it bow-tie pasta.|M
+Which cheese is used in a traditional Greek salad?|Brie|Cheddar|Gouda|Feta|D|Feta is a white, salty cheese made from sheep's milk, sometimes mixed with goat's milk.|M
+On which continent did people first grow potatoes?|Asia|Europe|Africa|South America|D|Farmers in the Andes grew them thousands of years ago. They reached Europe in the 1500s.|M
+How are green tea and black tea related?|They come from the same plant|One is tea, the other is coffee|They come from two different trees|One is made from roots, the other from leaves|A|The leaves are treated differently. Black tea leaves are left to react with the air until they turn dark.|M
+Which of these foods does a vegan not eat?|Peanut butter|Lentils|Rice|Cheese|D|Vegans eat no food from animals. Cheese is made from milk, but peanut butter is made from crushed peanuts.|E
+Which nutrient does the body use most to build muscle?|Salt|Sugar|Protein|Fibre|C|Meat, fish, eggs, beans and nuts are good sources of protein.|E
+Which substance makes chillies taste hot?|Citric acid|Capsaicin|Menthol|Caffeine|B|It tricks nerves in your mouth into feeling heat. Milk helps more than water to wash it away.|H
+What is tahini made from?|Olives|Sesame seeds|Sunflower seeds|Almonds|B|The seeds are ground into a smooth paste. It is used in hummus and in some sweets.|H
+Why does cutting an onion make your eyes water?|Its skin gives off dust|It takes water out of the air|It releases a gas that stings|Its smell makes you feel sad|C|Cutting breaks the cells and lets chemicals mix. Your eyes make tears to wash the gas away.|H
+What is the main ingredient of bread dough, along with water?|Flour|Eggs|Butter|Sugar|A|Flour gives bread its structure.|E
+Which living thing is used to make bread rise?|Yeast|Moss|Mould|Algae|A|Yeast is a tiny fungus that gives off carbon dioxide.|E
+From which country does sushi mainly come?|Peru|Japan|Vietnam|Thailand|B|Sushi is made with vinegar-seasoned rice.|E
+Which country is the dish tacos from?|Mexico|Greece|Italy|Spain|A|Tacos use folded or rolled tortillas with fillings.|E
+What is the main ingredient of an omelette?|Flour|Milk|Potatoes|Eggs|D|The eggs are beaten and cooked in a pan.|E
+What is butter made from?|Egg yolks|Olive oil|Skimmed milk|Cream|D|Churning cream separates the fat into butter.|E
+Which fruit is dried to make a prune?|Plum|Apricot|Date|Fig|A|Some plum varieties dry especially well.|H
+Which grain is risotto made from?|Maize|Rice|Barley|Oats|B|Short, starchy rice such as Arborio makes it creamy.|M
+Which vegetable is the main ingredient of sauerkraut?|Cabbage|Celery|Spinach|Lettuce|A|The cabbage is fermented with salt.|E
+Which country does Parmesan cheese come from?|France|Switzerland|Italy|Netherlands|C|It is named after the area around the city of Parma.|E
+What is mixed with sugar to make a basic meringue?|Egg yolks|Egg whites|Butter|Flour|B|Whisking traps air in the egg whites, which makes them light and stiff.|E
+Which of these is a root vegetable?|Carrot|Broccoli|Lettuce|Cucumber|A|The part of a carrot we eat grows underground.|E
+What is pesto traditionally made with?|Rosemary|Parsley only|Mint|Basil|D|Traditional Genoese pesto also has pine nuts, cheese, garlic and olive oil.|M
+Which fruit has its seeds on the outside?|Melon|Banana|Orange|Strawberry|D|The small "seeds" on a strawberry are each a tiny fruit.|M
+Which country is the dish pho from?|China|Vietnam|Korea|Malaysia|B|Pho is a noodle soup.|E
+What is the main ingredient of marzipan?|Walnuts|Coconut|Almonds|Peanuts|C|Marzipan is ground almonds mixed with sugar.|M
+Which drink is made from roasted and ground beans of a shrub?|Lemonade|Cocoa butter|Coffee|Tea|C|Coffee "beans" are the seeds inside coffee cherries.|E
+Which country is famous for maple syrup?|Chile|Canada|India|Norway|B|Much of the world's maple syrup comes from Quebec.|H
+What is the yellow part of an egg called?|Shell|White|Yolk|Membrane|C|The clear part is called the white, or albumen.|E
+Which mineral is added to some table salt to prevent a health problem in the thyroid?|Zinc|Iron|Iodine|Copper|C|This salt is called iodised salt.|M
+Which of these foods is a good source of vitamin C?|Plain sugar|White rice|Cooking oil|Oranges|D|Many other fruits and vegetables also contain vitamin C.|M
+What is the Italian word for pasta cooked so it is still firm to the bite?|A la carte|Al fresco|Al dente|Al forno|C|It means "to the tooth".|H
+What is naan?|A spicy soup|A type of rice|A sweet pudding|A flatbread|D|Naan is popular in South and Central Asia.|E
+Which fruit is most of the world's wine made from?|Olives|Bananas|Grapes|Avocados|C|Yeast turns the sugar in the juice into alcohol.|E
+Which plant gives us vanilla?|A palm|An orchid|A lily|A cactus|B|Vanilla pods grow on a climbing orchid.|H
+Which fruit is yellow, curved and grows in bunches?|Banana|Plum|Apple|Pear|A|The bunches are often called hands.|E
+What is bread usually baked in?|Freezer|Oven|Kettle|Blender|B|Flatbreads may be cooked on a pan.|E
+Which animal does most supermarket milk come from?|Pig|Horse|Duck|Cow|D|Goat and sheep milk are also sold.|E
+What are chips mainly made from?|Potatoes|Rice|Onions|Apples|A|In some countries they are called fries.|E
+Which of these is a vegetable?|Onion|Mango|Peach|Cherry|A|The part we eat is a bulb.|E
+What is ice cream mainly kept in?|A freezer|A toaster|An oven|A bread bin|A|It melts at room temperature.|E
+Which of these is a citrus fruit?|Banana|Lemon|Melon|Grape|B|Oranges and limes are citrus fruits too.|E
+What do you call the meal usually eaten in the morning?|Breakfast|Dinner|Lunch|Supper|A|It breaks the overnight fast.|E
+Which of these comes from a hen?|Honey|Gelatine|Egg|Cream|C|Hens can lay an egg most days.|E
+Which juice is squeezed from oranges?|Apple juice|Grape juice|Tomato juice|Orange juice|D|It contains vitamin C.|E
+Which country is most associated with croissants today?|Greece|Sweden|Spain|France|D|Their ancestor is thought to be an Austrian pastry.|M
+Which country is the dish goulash from?|Peru|Thailand|Hungary|Portugal|C|It is a stew flavoured with paprika.|M
+What is paprika made from?|Ground seeds of rice|Dried flower buds|Dried peppers|Ground tree bark|C|It can be sweet, smoked or hot.|M
+Which country is moussaka most associated with?|Norway|Mexico|Greece|Japan|C|It is often made with aubergine and minced meat.|M
+What is the main ingredient of dhal?|Lentils or split pulses|Rice noodles|Minced beef|Potatoes|A|It is eaten across South Asia.|M
+What is mozzarella traditionally made from in southern Italy?|Reindeer milk|Almond milk|Buffalo milk|Camel milk|C|Much is also made from cow's milk.|M
+What is another name for an aubergine?|Leek|Okra|Courgette|Eggplant|D|A courgette is also called a zucchini.|M
+Which of these is a dried grape?|Date|Sultana|Fig|Apricot|B|Sultanas are usually golden.|M
+Which grain is used to make traditional porridge in Scotland?|Rice|Oats|Maize|Millet|B|It is often cooked with water and salt.|M
+What is the main ingredient of traditional Japanese miso?|Pressed seaweed|Fermented soya beans|Ground sesame|Fermented apples|B|It is used to flavour soup.|M
+Which fruit goes with celery and walnuts in a Waldorf salad?|Mango|Kiwi|Apple|Banana|C|It was first served in New York.|M
+What is the Spanish cold soup made mainly from tomatoes called?|Ramen|Borscht|Gazpacho|Minestrone|C|It is popular in hot weather.|M
+What is the main vegetable in borscht?|Beetroot|Spinach|Pumpkin|Carrot|A|It gives the soup its deep red colour.|M
+Which food is made by curdling milk and pressing the solids?|Cheese|Ice cream|Custard|Butter|A|The liquid left over is called whey.|M
+Which of these is a shellfish?|Cod|Prawn|Salmon|Tuna|B|The others are fish with fins.|M
+Which nutrient is found in large amounts in pasta and bread?|Vitamin C|Iodine|Vitamin D|Carbohydrate|D|The body uses it mainly for energy.|M
+Which mineral in milk helps build strong bones?|Calcium|Copper|Zinc|Iron|A|Cheese and yoghurt contain it too.|M
+Which of these foods is a good source of iron?|Butter|Spinach|Lemonade|White sugar|B|Red meat and lentils also contain iron.|M
+What does a vegetarian meal not include?|Fruit|Meat|Grains|Vegetables|B|Most vegetarians do eat dairy foods.|M
+Which part of the plant do we eat when we eat celery?|Stalk|Root|Flower|Seed|A|The leaves can be eaten too.|M
+Which part of the plant is a carrot?|Flower|Root|Leaf|Stem|B|It stores food for the plant.|M
+Which part of the plant is broccoli mainly?|Roots|Seeds|Bulbs|Flower buds|D|If left to grow, they open into yellow flowers.|M
+What is oil pressed from olives called?|Sesame oil|Olive oil|Palm oil|Corn oil|B|It is used a lot in Mediterranean cooking.|M
+What is the pit of an avocado?|Its flower|Its leaf|Its seed|Its root|C|It can be grown into a new plant.|M
+Which fruit is known for its very strong smell and spiky skin?|Durian|Guava|Lychee|Papaya|A|It is popular in South East Asia.|M
+What is mainly made from the juice of sugar cane?|Honey|Vanilla|Agar|Sugar|D|Sugar is also made from sugar beet.|M
+What is the main ingredient of tzatziki, with cucumber and garlic?|Butter|Yoghurt|Cream cheese|Mayonnaise|B|It is served in Greece.|M
+What is the Japanese dish of thinly sliced raw fish served without rice called?|Ramen|Sashimi|Tempura|Sushi|B|The word sushi refers to the vinegared rice.|H
+What is the Japanese dish of food deep-fried in light batter called?|Teriyaki|Miso|Tempura|Udon|C|Vegetables and prawns are common choices.|H
+What is the French term for preparing and arranging ingredients before cooking?|À la carte|Al dente|Mise en place|Bon appétit|C|It means "put in place".|H
+Which pulse is falafel made from in Egypt?|Soya beans|Red lentils|Fava beans|Kidney beans|C|In many other places chickpeas are used.|H
+Which country does the cheese Gouda come from?|Denmark|Belgium|Switzerland|Netherlands|D|It is named after a Dutch city.|H
+In the EU, only cheese from which country may be sold as feta?|Cyprus|Bulgaria|Turkey|Greece|D|It has protected designation of origin.|H
+What gives sourdough bread its rise?|Baking soda only|Beaten egg whites|Steam only|Wild yeasts and bacteria|D|A starter is fed with flour and water.|H
+What is the protein in wheat that makes dough stretchy?|Albumin|Keratin|Casein|Gluten|D|Kneading helps it to form a network.|H
+What is the browning of food when heated, giving flavour, often called?|Osmosis|Fermentation|Maillard reaction|Pasteurisation|C|It happens between amino acids and sugars.|H
+What is heating milk briefly to kill harmful germs called?|Homogenisation|Pasteurisation|Fermentation|Carbonation|B|It is named after Louis Pasteur.|H
+Which vitamin is carrot's orange pigment turned into by the body?|Vitamin A|Vitamin B12|Vitamin K|Vitamin C|A|The pigment is called beta-carotene.|H
+A lack of which vitamin causes scurvy?|Vitamin K|Vitamin A|Vitamin D|Vitamin C|D|Sailors once suffered from it on long voyages.|H
+Which spice is the dried flower bud of a tree?|Clove|Nutmeg|Cumin|Ginger|A|Nutmeg is a seed and ginger is an underground stem.|H
 # 7 Nature
-Which is the largest animal that has ever been known to live?|African elephant|Whale shark|Blue whale|Giraffe|C|Blue whales can be about 30 m long. They feed mostly on tiny animals called krill.
-Which is the fastest animal on land?|Cheetah|Zebra|Greyhound|Lion|A|Cheetahs can run at about 100 km/h, but only for a short time.
-How many hearts does an octopus have?|8|1|3|2|C|Two pump blood through the gills and one pumps it around the body. Its blood is blue.
-What is a baby kangaroo called?|Kid|Joey|Cub|Calf|B|A newborn joey is about the size of a bean. It grows inside its mother's pouch.
-Which are the only mammals that can truly fly?|Bats|Flying lemurs|Flying squirrels|Sugar gliders|A|The other three can only glide from tree to tree.
-What do giant pandas mainly eat?|Bamboo|Fish|Honey|Grass|A|A giant panda eats about 9 to 14 kg of bamboo shoots a day, because bamboo gives it little energy.
-Where do emperor penguins live in the wild?|Greenland|The Arctic|Alaska|Antarctica|D|Almost all wild penguins live south of the Equator. Polar bears live in the Arctic, so the two never meet.
-What is the stage between a caterpillar and a butterfly called?|Pupa|Nymph|Larva|Egg|A|A butterfly pupa is also called a chrysalis. The caterpillar is the larva.
-Acorns grow on which tree?|Maple|Oak|Pine|Beech|B|Squirrels and jays bury acorns to eat later. Some are forgotten and grow into new trees.
-Which is the tallest living animal?|African elephant|Camel|Ostrich|Giraffe|D|A giraffe has the same number of neck bones as most mammals, including you: seven.
-What do we call trees that lose all their leaves for part of the year?|Deciduous|Coniferous|Tropical|Evergreen|A|Oak and maple are deciduous. Evergreen trees keep leaves all year.
-What is a group of lions called?|A herd|A pride|A school|A pack|B|Wolves live in packs, elephants in herds and many fish swim in schools.
-Which is the largest living bird?|Emperor penguin|Ostrich|Emu|Bald eagle|B|Ostriches cannot fly, but they can run at about 70 km/h.
-How can you find the age of a tree that has been cut down?|Measure its leaves|Count its branches|Count its rings|Count its roots|C|In places with seasons, many trees usually add one ring of new wood each year.
-Which group of animals do frogs belong to?|Mammals|Reptiles|Amphibians|Fish|C|Most frogs start life in water as tadpoles with gills, then grow lungs.
-Which of these sea animals is a mammal?|Sea turtle|Shark|Tuna|Dolphin|D|Dolphins breathe air and feed their babies milk. Sharks and tuna are fish, and turtles are reptiles.
-What kind of animal is a Komodo dragon?|Dinosaur|Crocodile|Lizard|Snake|C|It is the largest living lizard. It lives on a few islands in Indonesia.
-Which of these mammals lays eggs?|Koala|Platypus|Hedgehog|Kangaroo|B|The platypus lives in Australia. Echidnas are the only other mammals that lay eggs.
-Which tree grows the tallest?|Olive|Silver birch|Coast redwood|English oak|C|Coast redwoods grow in California and Oregon, USA. Some are more than 110 m tall.
-Why does a Venus flytrap catch insects?|To get water for its roots|To spread its seeds|To protect other plants nearby|To get nutrients its soil lacks|D|It still makes its own food from sunlight, but it grows in very poor soil.
-What does "nocturnal" mean?|Active at night|Eating only plants|Sleeping all winter|Living in trees|A|Owls, bats and hedgehogs are mostly nocturnal. Sleeping through the winter is called hibernation.
-What is coral?|A rock|A plant|An animal|A seaweed|C|Coral is made by tiny animals called polyps. Many build hard skeletons, which form reefs.
-How do many bats find insects in the dark?|They shine light from their eyes|They follow the smell of flowers|They feel for them with their feet|They listen for echoes of their calls|D|This is called echolocation. The echoes tell the bat where the insect is and how far away.
-In which of these animals does the male carry the eggs and give birth?|Goldfish|Seahorse|Salmon|Penguin|B|The female puts her eggs into a pouch on the male's tail, and he carries them until they hatch.
-What does a honeybee's "waggle dance" tell other bees?|How old the hive is|When it will rain|Which bee is queen|Where to find food|D|The angle of the dance shows the direction, and its length shows the distance.
-What is a baby frog called before it develops legs?|Caterpillar|Fawn|Tadpole|Calf|C|Tadpoles breathe with gills and later develop lungs.
-What is a group of fish swimming together often called?|A herd|A pack|A flock|A school|D|The word "shoal" is also used.
-What is a baby deer called?|Foal|Cub|Fawn|Kid|C|A foal is a young horse and a cub is a young bear or lion.
-Which bird can fly backwards?|Owl|Hummingbird|Penguin|Eagle|B|Its wings can move in a figure of eight shape.
-Which of these animals carries its young in a pouch?|Beaver|Otter|Wallaby|Hedgehog|C|Wallabies are marsupials, like kangaroos.
-How many legs does a spider have?|8|6|10|12|A|Spiders are arachnids. Insects have six legs.
-Which animal is known for changing colour to match its surroundings or show mood?|Beaver|Hedgehog|Chameleon|Tortoise|C|Chameleons change colour to communicate and to control temperature.
-Which animal builds dams across streams?|Badger|Beaver|Otter|Mole|B|The pond behind a dam protects the beaver's home.
-What is the largest living land animal?|Giraffe|White rhinoceros|Hippopotamus|African elephant|D|A male African bush elephant can weigh about 6 tonnes.
-Which big cat has black stripes on orange fur?|Tiger|Lion|Cheetah|Leopard|A|Each tiger has its own pattern of stripes.
-What is a baby goat called?|Calf|Kid|Lamb|Cub|B|A lamb is a young sheep and a calf is a young cow.
-What is the main food of a koala?|River fish|Small insects|Eucalyptus leaves|Bamboo shoots|C|The leaves are tough and low in energy, so koalas sleep a lot.
-Which of these birds cannot fly?|Robin|Swallow|Kiwi|Parrot|C|The kiwi is from New Zealand.
-What is a tree with needles that keeps them all year usually called?|Evergreen|Climber|Deciduous|Annual|A|Pines and firs are examples.
-What do we call the sleep-like state some animals use to get through winter?|Hibernation|Migration|Germination|Pollination|A|The animal's body temperature and heart rate drop.
-What do we call a long seasonal journey made by animals?|Metamorphosis|Migration|Hibernation|Camouflage|B|Swallows fly thousands of kilometres each year.
-Which animal is a young swan called?|Duckling|Chick|Gosling|Cygnet|D|A gosling is a young goose.
-Which sea creature usually has five arms and can regrow a lost one?|Seahorse|Starfish|Crab|Jellyfish|B|Starfish are also called sea stars. Some species have more than five arms.
-Which animal has a long sticky tongue and eats mainly ants and termites?|Lemur|Sloth|Anteater|Meerkat|C|A giant anteater has no teeth.
-What is the largest fish alive today?|Blue marlin|Whale shark|Sturgeon|Great white shark|B|Whale sharks feed mainly on plankton. Whales are mammals, not fish.
-How do snakes mainly smell their surroundings?|By flicking their tongue|Through their eyes|With their tail|Through their scales|A|The tongue carries scent to an organ in the roof of the mouth.
-What is the plant part that usually takes in water from soil?|Leaves|Petals|Fruit|Roots|D|Roots also hold the plant in place.
-Which animal is well known for its black and white stripes?|Giant panda|Zebra|Camel|Leopard|B|No two zebras have exactly the same pattern of stripes.
-Which creature spins silk to make a cocoon used to make fabric?|Ladybird|Snail|Earthworm|Silkworm|D|A silkworm is the caterpillar of a moth.
-What is a group of wolves called?|A herd|A pack|A gaggle|A swarm|B|A pack is usually a family group that hunts together.
+Which is the largest animal that has ever been known to live?|African elephant|Whale shark|Blue whale|Giraffe|C|Blue whales can be about 30 m long. They feed mostly on tiny animals called krill.|E
+Which is the fastest animal on land?|Cheetah|Zebra|Greyhound|Lion|A|Cheetahs can run at about 100 km/h, but only for a short time.|E
+How many hearts does an octopus have?|8|1|3|2|C|Two pump blood through the gills and one pumps it around the body. Its blood is blue.|M
+What is a baby kangaroo called?|Kid|Joey|Cub|Calf|B|A newborn joey is about the size of a bean. It grows inside its mother's pouch.|E
+Which are the only mammals that can truly fly?|Bats|Flying lemurs|Flying squirrels|Sugar gliders|A|The other three can only glide from tree to tree.|M
+What do giant pandas mainly eat?|Bamboo|Fish|Honey|Grass|A|A giant panda eats about 9 to 14 kg of bamboo shoots a day, because bamboo gives it little energy.|E
+Where do emperor penguins live in the wild?|Greenland|The Arctic|Alaska|Antarctica|D|Almost all wild penguins live south of the Equator. Polar bears live in the Arctic, so the two never meet.|E
+What is the stage between a caterpillar and a butterfly called?|Pupa|Nymph|Larva|Egg|A|A butterfly pupa is also called a chrysalis. The caterpillar is the larva.|M
+Acorns grow on which tree?|Maple|Oak|Pine|Beech|B|Squirrels and jays bury acorns to eat later. Some are forgotten and grow into new trees.|M
+Which is the tallest living animal?|African elephant|Camel|Ostrich|Giraffe|D|A giraffe has the same number of neck bones as most mammals, including you: seven.|E
+What do we call trees that lose all their leaves for part of the year?|Deciduous|Coniferous|Tropical|Evergreen|A|Oak and maple are deciduous. Evergreen trees keep leaves all year.|M
+What is a group of lions called?|A herd|A pride|A school|A pack|B|Wolves live in packs, elephants in herds and many fish swim in schools.|M
+Which is the largest living bird?|Emperor penguin|Ostrich|Emu|Bald eagle|B|Ostriches cannot fly, but they can run at about 70 km/h.|E
+How can you find the age of a tree that has been cut down?|Measure its leaves|Count its branches|Count its rings|Count its roots|C|In places with seasons, many trees usually add one ring of new wood each year.|E
+Which group of animals do frogs belong to?|Mammals|Reptiles|Amphibians|Fish|C|Most frogs start life in water as tadpoles with gills, then grow lungs.|M
+Which of these sea animals is a mammal?|Sea turtle|Shark|Tuna|Dolphin|D|Dolphins breathe air and feed their babies milk. Sharks and tuna are fish, and turtles are reptiles.|E
+What kind of animal is a Komodo dragon?|Dinosaur|Crocodile|Lizard|Snake|C|It is the largest living lizard. It lives on a few islands in Indonesia.|M
+Which of these mammals lays eggs?|Koala|Platypus|Hedgehog|Kangaroo|B|The platypus lives in Australia. Echidnas are the only other mammals that lay eggs.|H
+Which tree grows the tallest?|Olive|Silver birch|Coast redwood|English oak|C|Coast redwoods grow in California and Oregon, USA. Some are more than 110 m tall.|H
+Why does a Venus flytrap catch insects?|To get water for its roots|To spread its seeds|To protect other plants nearby|To get nutrients its soil lacks|D|It still makes its own food from sunlight, but it grows in very poor soil.|M
+What does "nocturnal" mean?|Active at night|Eating only plants|Sleeping all winter|Living in trees|A|Owls, bats and hedgehogs are mostly nocturnal. Sleeping through the winter is called hibernation.|M
+What is coral?|A rock|A plant|An animal|A seaweed|C|Coral is made by tiny animals called polyps. Many build hard skeletons, which form reefs.|M
+How do many bats find insects in the dark?|They shine light from their eyes|They follow the smell of flowers|They feel for them with their feet|They listen for echoes of their calls|D|This is called echolocation. The echoes tell the bat where the insect is and how far away.|M
+In which of these animals does the male carry the eggs and give birth?|Goldfish|Seahorse|Salmon|Penguin|B|The female puts her eggs into a pouch on the male's tail, and he carries them until they hatch.|H
+What does a honeybee's "waggle dance" tell other bees?|How old the hive is|When it will rain|Which bee is queen|Where to find food|D|The angle of the dance shows the direction, and its length shows the distance.|M
+What is a baby frog called before it develops legs?|Caterpillar|Fawn|Tadpole|Calf|C|Tadpoles breathe with gills and later develop lungs.|E
+What is a group of fish swimming together often called?|A herd|A pack|A flock|A school|D|The word "shoal" is also used.|M
+What is a baby deer called?|Foal|Cub|Fawn|Kid|C|A foal is a young horse and a cub is a young bear or lion.|E
+Which bird can fly backwards?|Owl|Hummingbird|Penguin|Eagle|B|Its wings can move in a figure of eight shape.|M
+Which of these animals carries its young in a pouch?|Beaver|Otter|Wallaby|Hedgehog|C|Wallabies are marsupials, like kangaroos.|M
+How many legs does a spider have?|8|6|10|12|A|Spiders are arachnids. Insects have six legs.|E
+Which animal is known for changing colour to match its surroundings or show mood?|Beaver|Hedgehog|Chameleon|Tortoise|C|Chameleons change colour to communicate and to control temperature.|E
+Which animal builds dams across streams?|Badger|Beaver|Otter|Mole|B|The pond behind a dam protects the beaver's home.|M
+What is the largest living land animal?|Giraffe|White rhinoceros|Hippopotamus|African elephant|D|A male African bush elephant can weigh about 6 tonnes.|E
+Which big cat has black stripes on orange fur?|Tiger|Lion|Cheetah|Leopard|A|Each tiger has its own pattern of stripes.|E
+What is a baby goat called?|Calf|Kid|Lamb|Cub|B|A lamb is a young sheep and a calf is a young cow.|H
+What is the main food of a koala?|River fish|Small insects|Eucalyptus leaves|Bamboo shoots|C|The leaves are tough and low in energy, so koalas sleep a lot.|M
+Which of these birds cannot fly?|Robin|Swallow|Kiwi|Parrot|C|The kiwi is from New Zealand.|E
+What is a tree with needles that keeps them all year usually called?|Evergreen|Climber|Deciduous|Annual|A|Pines and firs are examples.|M
+What do we call the sleep-like state some animals use to get through winter?|Hibernation|Migration|Germination|Pollination|A|The animal's body temperature and heart rate drop.|E
+What do we call a long seasonal journey made by animals?|Metamorphosis|Migration|Hibernation|Camouflage|B|Swallows fly thousands of kilometres each year.|E
+Which animal is a young swan called?|Duckling|Chick|Gosling|Cygnet|D|A gosling is a young goose.|H
+Which sea creature usually has five arms and can regrow a lost one?|Seahorse|Starfish|Crab|Jellyfish|B|Starfish are also called sea stars. Some species have more than five arms.|E
+Which animal has a long sticky tongue and eats mainly ants and termites?|Lemur|Sloth|Anteater|Meerkat|C|A giant anteater has no teeth.|H
+What is the largest fish alive today?|Blue marlin|Whale shark|Sturgeon|Great white shark|B|Whale sharks feed mainly on plankton. Whales are mammals, not fish.|E
+How do snakes mainly smell their surroundings?|By flicking their tongue|Through their eyes|With their tail|Through their scales|A|The tongue carries scent to an organ in the roof of the mouth.|E
+What is the plant part that usually takes in water from soil?|Leaves|Petals|Fruit|Roots|D|Roots also hold the plant in place.|E
+Which animal is well known for its black and white stripes?|Giant panda|Zebra|Camel|Leopard|B|No two zebras have exactly the same pattern of stripes.|E
+Which creature spins silk to make a cocoon used to make fabric?|Ladybird|Snail|Earthworm|Silkworm|D|A silkworm is the caterpillar of a moth.|M
+What is a group of wolves called?|A herd|A pack|A gaggle|A swarm|B|A pack is usually a family group that hunts together.|M
+Which animal says "moo"?|Horse|Pig|Sheep|Cow|D|Cows use different calls to keep in touch.|E
+Which animal has a very long trunk?|Elephant|Camel|Rhino|Hippo|A|The trunk is used to breathe, smell and pick things up.|E
+What do caterpillars turn into?|Butterflies or moths|Worms|Spiders|Beetles|A|The change is called metamorphosis.|E
+What is a baby dog called?|Cub|Calf|Puppy|Kitten|C|Puppies are born with their eyes closed.|E
+What is a baby cat called?|Puppy|Foal|Kitten|Chick|C|A group of kittens born together is a litter.|E
+Which animal is known as the "king of the jungle"?|Tiger|Gorilla|Bear|Lion|D|Lions actually live mostly in grassland.|E
+How many legs does an insect have?|10|6|4|8|B|Insects also have three main body parts.|E
+Which animal carries its home on its back?|Snail|Mouse|Lizard|Frog|A|The shell grows as the snail grows.|E
+Which of these animals lives in water and breathes with gills?|Otter|Dolphin|Fish|Whale|C|Whales and dolphins breathe air.|E
+What do most plants need from the Sun?|Wind|Soil|Light|Sound|C|They use light to make food.|E
+What is a baby horse called?|Foal|Lamb|Calf|Kid|A|A young female horse is a filly.|M
+What is a baby sheep called?|Calf|Kid|Piglet|Lamb|D|A female sheep is a ewe.|M
+What is a female fox called?|Doe|Mare|Vixen|Sow|C|A male is sometimes called a dog fox.|M
+What is a group of geese on the ground called?|Pride|Swarm|Gaggle|Pod|C|In flight they are often called a skein.|M
+What is a group of whales or dolphins often called?|Pod|Gaggle|Colony|Flock|A|Living in pods helps them to hunt and to stay safe.|M
+What is a badger's home called?|Drey|Holt|Sett|Eyrie|C|A squirrel's nest is a drey.|M
+What is a rabbit's underground home with many tunnels called?|Drey|Warren|Holt|Sett|B|A holt is an otter's den.|M
+What type of animal is a salamander?|Reptile|Amphibian|Fish|Mammal|B|It may look like a lizard, but it has moist skin.|M
+What type of animal is a shark?|Fish|Amphibian|Reptile|Mammal|A|Its skeleton is made of cartilage.|M
+Which of these is a reptile?|Frog|Salmon|Newt|Tortoise|D|Reptiles have scaly skin.|M
+What do we call animals without a backbone?|Primates|Invertebrates|Mammals|Vertebrates|B|Insects, worms and jellyfish are examples.|M
+What do we call an animal that eats only plants?|Scavenger|Herbivore|Omnivore|Carnivore|B|Cows and rabbits are herbivores.|M
+What is the movement of pollen from one flower to another called?|Photosynthesis|Dispersal|Germination|Pollination|D|Bees and wind can carry pollen.|M
+What is it called when a seed starts to grow?|Pruning|Fertilisation|Pollination|Germination|D|It needs water, air and a suitable temperature.|M
+What is the green pigment in leaves called?|Melanin|Chlorophyll|Carotene|Haemoglobin|B|It absorbs light for photosynthesis.|M
+Which animal can turn its head about 270 degrees?|Penguin|Parrot|Eagle|Owl|D|Extra neck bones help it.|M
+Which large flightless bird comes from Australia?|Penguin|Emu|Ostrich|Rhea|B|It can run fast on its long legs.|M
+Which spotted cat has black tear marks on its face?|Cheetah|Leopard|Jaguar|Lynx|A|The marks run from its eyes to its mouth.|M
+Which marsupial from Australia digs burrows and has cube-shaped droppings?|Wombat|Koala|Dingo|Kangaroo|A|Its pouch faces backwards.|M
+Which animal has one or two humps?|Yak|Llama|Alpaca|Camel|D|The humps store fat, not water.|M
+Which bird is often used as a symbol of peace?|Crow|Magpie|Vulture|Dove|D|It is often shown holding an olive branch.|M
+Which of these birds is known for copying human speech?|Pigeon|Ostrich|Parrot|Duck|C|Some mynahs can do it too.|M
+Which insect glows in the dark?|Ladybird|Cricket|Firefly|Dragonfly|C|Fireflies are actually beetles.|M
+What protects a hedgehog?|Scales|Poisonous skin|A hard shell|Spines|D|It can roll into a ball.|M
+Which animal's fingerprints are very like human ones?|Rabbit|Koala|Horse|Giraffe|B|Gorillas and chimpanzees also have fingerprints.|M
+What is a female elephant that leads a herd called?|Queen bee|Matriarch|Alpha cub|Doe|B|She is usually one of the oldest.|M
+What do you call the bendy tissue at the tip of your nose, which also forms a shark's skeleton?|Enamel|Cartilage|Marrow|Keratin|B|It is lighter than bone.|M
+What is a male swan called?|Cob|Pen|Gander|Drake|A|A female swan is a pen.|H
+What is a young hare called?|Leveret|Fawn|Joey|Kit|A|Hares are born with fur and open eyes.|H
+What is a group of crows sometimes called?|Charm|Exaltation|Murder|Parliament|C|A "parliament" is used for owls.|H
+What is the scientific study of birds called?|Ornithology|Herpetology|Ichthyology|Botany|A|Herpetology covers reptiles and amphibians.|H
+What is the study of plants called?|Botany|Geology|Zoology|Ecology|A|A person who studies plants is a botanist.|H
+Which is the largest species of penguin?|Adelie|Emperor|King|Gentoo|B|It can stand over a metre tall.|H
+Which is the smallest bird in the world?|Wren|Sparrow|Goldcrest|Bee hummingbird|D|It lives in Cuba.|H
+Which is the only continent with no native species of ant?|Europe|South America|Antarctica|Australia|C|It is too cold for them.|H
+Which mammal is the only one covered in large scales made of keratin?|Porcupine|Pangolin|Armadillo|Sloth|B|It eats ants and termites.|H
+What colour is a polar bear's skin?|Pink|Black|White|Yellow|B|Its hairs are see-through but look white.|H
+What is the name for trees such as pines that carry seeds in cones?|Conifers|Fungi|Ferns|Mosses|A|Most are evergreen.|H
+Which group do mushrooms belong to?|Bacteria|Animals|Fungi|Plants|C|They cannot make food from sunlight.|H
+How many chambers does a mammal's heart have?|3|5|2|4|D|Two atria and two ventricles.|H
 # 8 Computers and gaming
-Who invented the World Wide Web?|Tim Berners-Lee|Steve Jobs|Bill Gates|Alan Turing|A|He had the idea in 1989 at CERN in Switzerland. The internet itself is older.
-How many bits are there in one byte?|10|4|16|8|D|One byte can store 256 different values, from 0 to 255.
-Who created the game characters Mario and Donkey Kong?|Shigeru Miyamoto|Yuji Naka|Hideo Kojima|Toru Iwatani|A|He made them for Nintendo, and he also created The Legend of Zelda. Toru Iwatani created Pac-Man.
-In which country was Tetris created?|Japan|France|United States|Soviet Union|D|Alexey Pajitnov made it in Moscow in the 1980s. The Soviet Union later split into Russia and other countries.
-The early video game Pong is based on which sport?|Golf|Table tennis|Football|Boxing|B|Atari released it in 1972. Players move a bat up and down to hit a ball.
-What does CPU stand for?|Central program user|Control panel unit|Central processing unit|Computer power unit|C|It carries out the instructions in a program, so it is often called the brain of the computer.
-In which 1981 game did Mario first appear?|Pac-Man|Donkey Kong|Mario Kart|Super Mario Bros.|B|He was called Jumpman then. Super Mario Bros. came out in 1985.
-What is the name of the red ghost in Pac-Man?|Inky|Clyde|Blinky|Pinky|C|Pinky is pink, Inky is light blue and Clyde is orange.
-Which Minecraft monster creeps up almost silently and then explodes?|Creeper|Zombie|Spider|Skeleton|A|It began as a mistake, when the code for a pig model had its height and length mixed up.
-What does Sonic the Hedgehog collect?|Bananas|Coins|Rings|Mushrooms|C|If an enemy hits him, he drops his rings. Mario collects coins and mushrooms.
-Who designed the Analytical Engine, an early idea for a computer, in the 1830s?|Charles Babbage|Isaac Newton|Alan Turing|Thomas Edison|A|It was never finished. Ada Lovelace wrote a famous set of notes about it.
-Alan Turing helped to break which secret code in the Second World War?|Morse code|Enigma|Semaphore|Braille|B|He worked at Bletchley Park in England. The Enigma machine was used by the German forces.
-Which real insect was found inside the Harvard Mark II computer in the 1940s?|An ant|A moth|A bee|A wasp|B|The team taped it into their notebook. Engineers already used the word "bug" for a fault.
-What is HTML used for?|Protecting a computer from viruses|Making documents print faster|Editing photos and videos|Building the structure of web pages|D|Its tags mark headings, paragraphs, links and pictures. CSS changes how they look.
-What is the binary number 101 in our normal number system?|6|3|101|5|D|The columns are worth 4, 2 and 1, so 101 is 4 + 0 + 1 = 5.
-What happens to the data in RAM when a computer is switched off?|It is printed|It moves to the screen|It is lost|It doubles in size|C|RAM is temporary memory. Save your work to a drive to keep it.
-What type of Pokémon is Pikachu?|Fire|Electric|Water|Grass|B|It stores electricity in its red cheeks. It can evolve into Raichu.
-What does QR stand for in "QR code"?|Quick Response|Question Reply|Quiet Radio|Quality Reader|A|It was invented in Japan in 1994 to keep track of car parts.
-What was the outside of the first computer mouse made from?|Paper|Glass|Rubber|Wood|D|Douglas Engelbart and Bill English built it in California in the 1960s.
-The IBM computer Deep Blue beat the world champion at which game in 1997?|Go|Poker|Draughts|Chess|D|It beat Garry Kasparov. It could check about 200 million chess positions every second.
-In The Legend of Zelda games, what is the name of the hero you usually play as?|Ganon|Link|Epona|Zelda|B|Zelda is the princess, Ganon is the enemy and Epona is a horse.
-Which games console did Sony first sell in 1994?|PlayStation|GameCube|Mega Drive|Xbox|A|It went on sale in Japan first. The Xbox is made by Microsoft.
-Which of these makes the strongest password?|Your first name and your birthday|The name of your pet|Several random words joined together|The word "password" with a 1|C|Long passwords that nobody can guess are best. Use a different one for each account.
-What is phishing?|A program that copies your files|A way to make the internet faster|Fake messages that try to steal your details|A search for files that you have lost|C|Do not click links in messages you did not expect. Check who really sent them.
-Which company made the Game Boy, first sold in 1989?|Nintendo|Atari|Sony|Sega|A|In many countries it came with the game Tetris in the box.
-What does RAM stand for?|Read all memory|Run and manage|Random access memory|Rapid action machine|C|RAM holds programs and data while they are in use.
-What does USB stand for?|Universal Serial Bus|Ultra Speed Button|United System Board|User Storage Box|A|USB connects many devices to computers.
-What does "www" stand for in a web address?|Wide World Wire|World Wide Web|Web Wide Wizard|World Web Window|B|The Web is a set of linked pages that runs over the internet.
-Which of these is an input device?|Keyboard|Printer|Speaker|Monitor|A|An input device sends data into the computer.
-Which of these is an output device?|Scanner|Microphone|Monitor|Mouse|C|An output device presents information to the user.
-What does a web browser do?|Prints documents only|Stores electricity|Cools the processor|Displays web pages|D|Chrome, Firefox, Edge and Safari are web browsers.
-Which key is often used with C to copy?|Ctrl|Tab|Shift|Esc|A|On a Mac, the Command key is used instead.
-What is the number system with base 16 called?|Decimal|Octal|Binary|Hexadecimal|D|It uses the digits 0 to 9 and the letters A to F.
-Which part of a computer is often called its "brain"?|Processor|Keyboard|Monitor|Power cable|A|The processor carries out instructions.
-What is a pixel?|A unit of internet speed|A type of computer virus|A small speaker|One tiny dot of a digital picture|D|Screens show images using many pixels.
-In a computer program, what is a "bug"?|A saved file|A type of memory|A mistake that causes a problem|A new feature|C|Finding and fixing bugs is called debugging.
-What is a loop used for in programming?|Repeating instructions|Drawing only circles|Turning off the computer|Storing a password|A|Loops save writing the same code many times.
-Which company makes the Xbox?|Nintendo|Sega|Sony|Microsoft|D|The first Xbox was released in 2001.
-What does URL stand for?|User Reading Layout|Uniform Resource Locator|United Records List|Universal Response Link|B|A URL is the address of a page or file on the Web.
-What shape are the falling pieces in Tetris made from?|Six hexagons|Five circles|Four squares|Three triangles|C|Each piece is called a tetromino.
-What is the name of Mario's brother?|Luigi|Wario|Yoshi|Toad|A|Luigi usually wears green.
-In Pac-Man, what does Pac-Man eat to chase the ghosts for a short time?|Cherries|Magic mushrooms|Gold coins|Power pellets|D|The ghosts turn blue while the effect lasts.
-Which company made the Mega Drive console?|Atari|Sega|Sony|Nintendo|B|In North America it was called the Genesis.
-In computing, what does "AI" stand for?|Advanced input|Active image|Automatic internet|Artificial intelligence|D|AI systems carry out tasks that usually need human thinking.
-What does a firewall help to do?|Make the screen brighter|Block unwanted network traffic|Stop the computer overheating|Clean the keyboard|B|A firewall checks data against rules.
-Which file type is mainly used for photographs?|EXE|MP3|TXT|JPEG|D|JPEG makes picture files smaller.
-Which file type is mainly used for music?|PDF|PNG|MP3|HTML|C|MP3 files are compressed audio.
-Which of these is an operating system?|Google|Intel|Linux|Wi-Fi|C|An operating system manages the hardware and runs programs.
-What does "Wi-Fi" let devices do?|Charge without electricity|Connect to a network without cables|Run without a processor|Print without ink|B|Wi-Fi uses radio waves.
-Which pioneer is often called the first computer programmer?|Bill Gates|Alan Turing|Grace Hopper|Ada Lovelace|D|In 1843 she published a method for the Analytical Engine to calculate a series of numbers.
+Who invented the World Wide Web?|Tim Berners-Lee|Steve Jobs|Bill Gates|Alan Turing|A|He had the idea in 1989 at CERN in Switzerland. The internet itself is older.|M
+How many bits are there in one byte?|10|4|16|8|D|One byte can store 256 different values, from 0 to 255.|E
+Who created the game characters Mario and Donkey Kong?|Shigeru Miyamoto|Yuji Naka|Hideo Kojima|Toru Iwatani|A|He made them for Nintendo, and he also created The Legend of Zelda. Toru Iwatani created Pac-Man.|H
+In which country was Tetris created?|Japan|France|United States|Soviet Union|D|Alexey Pajitnov made it in Moscow in the 1980s. The Soviet Union later split into Russia and other countries.|H
+The early video game Pong is based on which sport?|Golf|Table tennis|Football|Boxing|B|Atari released it in 1972. Players move a bat up and down to hit a ball.|E
+What does CPU stand for?|Central program user|Control panel unit|Central processing unit|Computer power unit|C|It carries out the instructions in a program, so it is often called the brain of the computer.|E
+In which 1981 game did Mario first appear?|Pac-Man|Donkey Kong|Mario Kart|Super Mario Bros.|B|He was called Jumpman then. Super Mario Bros. came out in 1985.|M
+What is the name of the red ghost in Pac-Man?|Inky|Clyde|Blinky|Pinky|C|Pinky is pink, Inky is light blue and Clyde is orange.|H
+Which Minecraft monster creeps up almost silently and then explodes?|Creeper|Zombie|Spider|Skeleton|A|It began as a mistake, when the code for a pig model had its height and length mixed up.|E
+What does Sonic the Hedgehog collect?|Bananas|Coins|Rings|Mushrooms|C|If an enemy hits him, he drops his rings. Mario collects coins and mushrooms.|E
+Who designed the Analytical Engine, an early idea for a computer, in the 1830s?|Charles Babbage|Isaac Newton|Alan Turing|Thomas Edison|A|It was never finished. Ada Lovelace wrote a famous set of notes about it.|H
+Alan Turing helped to break which secret code in the Second World War?|Morse code|Enigma|Semaphore|Braille|B|He worked at Bletchley Park in England. The Enigma machine was used by the German forces.|M
+Which real insect was found inside the Harvard Mark II computer in the 1940s?|An ant|A moth|A bee|A wasp|B|The team taped it into their notebook. Engineers already used the word "bug" for a fault.|H
+What is HTML used for?|Protecting a computer from viruses|Making documents print faster|Editing photos and videos|Building the structure of web pages|D|Its tags mark headings, paragraphs, links and pictures. CSS changes how they look.|M
+What is the binary number 101 in our normal number system?|6|3|101|5|D|The columns are worth 4, 2 and 1, so 101 is 4 + 0 + 1 = 5.|H
+What happens to the data in RAM when a computer is switched off?|It is printed|It moves to the screen|It is lost|It doubles in size|C|RAM is temporary memory. Save your work to a drive to keep it.|E
+What type of Pokémon is Pikachu?|Fire|Electric|Water|Grass|B|It stores electricity in its red cheeks. It can evolve into Raichu.|E
+What does QR stand for in "QR code"?|Quick Response|Question Reply|Quiet Radio|Quality Reader|A|It was invented in Japan in 1994 to keep track of car parts.|M
+What was the outside of the first computer mouse made from?|Paper|Glass|Rubber|Wood|D|Douglas Engelbart and Bill English built it in California in the 1960s.|H
+The IBM computer Deep Blue beat the world champion at which game in 1997?|Go|Poker|Draughts|Chess|D|It beat Garry Kasparov. It could check about 200 million chess positions every second.|H
+In The Legend of Zelda games, what is the name of the hero you usually play as?|Ganon|Link|Epona|Zelda|B|Zelda is the princess, Ganon is the enemy and Epona is a horse.|M
+Which games console did Sony first sell in 1994?|PlayStation|GameCube|Mega Drive|Xbox|A|It went on sale in Japan first. The Xbox is made by Microsoft.|M
+Which of these makes the strongest password?|Your first name and your birthday|The name of your pet|Several random words joined together|The word "password" with a 1|C|Long passwords that nobody can guess are best. Use a different one for each account.|E
+What is phishing?|A program that copies your files|A way to make the internet faster|Fake messages that try to steal your details|A search for files that you have lost|C|Do not click links in messages you did not expect. Check who really sent them.|E
+Which company made the Game Boy, first sold in 1989?|Nintendo|Atari|Sony|Sega|A|In many countries it came with the game Tetris in the box.|E
+What does RAM stand for?|Read all memory|Run and manage|Random access memory|Rapid action machine|C|RAM holds programs and data while they are in use.|E
+What does USB stand for?|Universal Serial Bus|Ultra Speed Button|United System Board|User Storage Box|A|USB connects many devices to computers.|E
+What does "www" stand for in a web address?|Wide World Wire|World Wide Web|Web Wide Wizard|World Web Window|B|The Web is a set of linked pages that runs over the internet.|E
+Which of these is an input device?|Keyboard|Printer|Speaker|Monitor|A|An input device sends data into the computer.|E
+Which of these is an output device?|Scanner|Microphone|Monitor|Mouse|C|An output device presents information to the user.|E
+What does a web browser do?|Prints documents only|Stores electricity|Cools the processor|Displays web pages|D|Chrome, Firefox, Edge and Safari are web browsers.|E
+Which key is often used with C to copy?|Ctrl|Tab|Shift|Esc|A|On a Mac, the Command key is used instead.|H
+What is the number system with base 16 called?|Decimal|Octal|Binary|Hexadecimal|D|It uses the digits 0 to 9 and the letters A to F.|E
+Which part of a computer is often called its "brain"?|Processor|Keyboard|Monitor|Power cable|A|The processor carries out instructions.|M
+What is a pixel?|A unit of internet speed|A type of computer virus|A small speaker|One tiny dot of a digital picture|D|Screens show images using many pixels.|E
+In a computer program, what is a "bug"?|A saved file|A type of memory|A mistake that causes a problem|A new feature|C|Finding and fixing bugs is called debugging.|E
+What is a loop used for in programming?|Repeating instructions|Drawing only circles|Turning off the computer|Storing a password|A|Loops save writing the same code many times.|H
+Which company makes the Xbox?|Nintendo|Sega|Sony|Microsoft|D|The first Xbox was released in 2001.|E
+What does URL stand for?|User Reading Layout|Uniform Resource Locator|United Records List|Universal Response Link|B|A URL is the address of a page or file on the Web.|E
+What shape are the falling pieces in Tetris made from?|Six hexagons|Five circles|Four squares|Three triangles|C|Each piece is called a tetromino.|H
+What is the name of Mario's brother?|Luigi|Wario|Yoshi|Toad|A|Luigi usually wears green.|E
+In Pac-Man, what does Pac-Man eat to chase the ghosts for a short time?|Cherries|Magic mushrooms|Gold coins|Power pellets|D|The ghosts turn blue while the effect lasts.|E
+Which company made the Mega Drive console?|Atari|Sega|Sony|Nintendo|B|In North America it was called the Genesis.|M
+In computing, what does "AI" stand for?|Advanced input|Active image|Automatic internet|Artificial intelligence|D|AI systems carry out tasks that usually need human thinking.|E
+What does a firewall help to do?|Make the screen brighter|Block unwanted network traffic|Stop the computer overheating|Clean the keyboard|B|A firewall checks data against rules.|M
+Which file type is mainly used for photographs?|EXE|MP3|TXT|JPEG|D|JPEG makes picture files smaller.|H
+Which file type is mainly used for music?|PDF|PNG|MP3|HTML|C|MP3 files are compressed audio.|E
+Which of these is an operating system?|Google|Intel|Linux|Wi-Fi|C|An operating system manages the hardware and runs programs.|E
+What does "Wi-Fi" let devices do?|Charge without electricity|Connect to a network without cables|Run without a processor|Print without ink|B|Wi-Fi uses radio waves.|E
+Which pioneer is often called the first computer programmer?|Bill Gates|Alan Turing|Grace Hopper|Ada Lovelace|D|In 1843 she published a method for the Analytical Engine to calculate a series of numbers.|H
+Which of these do you use to type letters?|Keyboard|Speaker|Scanner|Projector|A|Most English keyboards use the QWERTY layout.|E
+What do you move with your hand to control the pointer?|Mouse|Printer|Webcam|Monitor|A|Laptops often use a touchpad instead.|E
+Which device puts your documents onto paper?|Router|Printer|Scanner|Microphone|B|A scanner does the opposite job.|E
+What do you wear over your ears to hear sound privately?|Goggles|Headphones|A visor|A webcam|B|A headset also has a microphone.|E
+Which device captures your voice?|Printer|Microphone|Projector|Speaker|B|It turns sound into electrical signals.|E
+What is the screen of a computer often called?|Folder|Cursor|Monitor|Tower|C|It is an output device.|E
+Which of these can you use to take photos?|Power supply|Digital camera|Router|Keyboard|B|Most phones include one.|E
+In a video game, what do you call a new, harder stage?|Cable|Pixel|Folder|Level|D|Levels often end with a boss.|E
+What is the flashing mark that shows where you are typing called?|Menu|Cursor|Icon|Window|B|It moves as you type.|E
+What is a small picture you click to open a program called?|Cursor|Cable|Icon|Pixel|C|Icons are often found on the desktop.|E
+What is the main circuit board in a computer called?|Motherboard|Hard disk|Power supply|Sound card|A|The other parts connect to it.|M
+Which of these is a type of secondary storage?|Solid-state drive|Cache|CPU register|RAM|A|It keeps data when the power is off.|M
+Which part of a computer is mainly designed to draw graphics?|NIC|PSU|GPU|ROM|C|GPU stands for graphics processing unit.|M
+What does ROM stand for?|Random output mode|Read or modify|Read only memory|Run on machine|C|It is used to hold start-up instructions.|M
+What does LAN stand for?|Linked application network|Local area network|Large access node|Long analogue number|B|A WAN covers a wide area.|M
+What does PDF stand for?|Portable Document Format|Program Design Form|Personal Digital Folder|Printed Data File|A|It keeps the layout the same on different devices.|M
+Which device sends data between your home network and the internet?|Scanner|Router|Monitor|Printer|B|Many home routers also provide Wi-Fi.|M
+What is software designed to harm a computer called?|Freeware|Shareware|Firmware|Malware|D|Viruses are one kind.|M
+What is a copy of your files kept in case of loss called?|Update|Shortcut|Backup|Download|C|Keep it in a separate place.|M
+What does "the cloud" mean in computing?|Services run on remote servers|A type of screen|A wireless mouse|Data stored in the weather|A|You reach them over the internet.|M
+What is a set of step-by-step instructions to solve a problem called?|Network|Algorithm|Interface|Database|B|A program puts an algorithm into code.|M
+What is a named place that stores a value in a program?|Pixel|Variable|Comment|Loop|B|Its value can change while the program runs.|M
+What is using IF and ELSE to choose between actions called?|Iteration|Encryption|Compression|Selection|D|Iteration means repeating.|M
+Which of these is a programming language?|Python|JPEG|Windows|Firefox|A|Python was first released in 1991.|M
+Which language is mainly used to style web pages?|Python|CSS|FTP|SQL|B|HTML gives structure and CSS controls the look.|M
+What is scrambling data so that only authorised people can read it called?|Formatting|Defragmentation|Compression|Encryption|D|HTTPS uses it.|M
+Which of these is a search engine?|Excel|Photoshop|Linux|Google|D|Bing is another.|M
+What does "spam" mean in email?|Secret copies|Unwanted bulk messages|Sent attachments|Saved drafts|B|Many email services filter it out.|M
+Which keys are often used to paste on a Windows PC?|Ctrl and Z|Ctrl and S|Ctrl and P|Ctrl and V|D|Ctrl and Z undoes.|M
+Which company makes the iPhone?|Apple|Google|Samsung|Sony|A|The first was released in 2007.|M
+Which company makes the Windows operating system?|IBM|Apple|Microsoft|Intel|C|The first version appeared in 1985.|M
+Which game involves building with blocks in a world made of cubes?|Minecraft|Pong|Tetris|Pac-Man|A|It was first developed by Markus Persson.|M
+In Super Mario games, what is the name of the princess of the Mushroom Kingdom?|Zelda|Aurora|Peach|Daisy|C|Bowser often kidnaps her.|M
+What is the name of Sonic the Hedgehog's two-tailed friend?|Knuckles|Amy|Shadow|Tails|D|He can fly by spinning his tails.|M
+Which Nintendo character is a pink, round creature that can inhale enemies?|Kirby|Yoshi|Toad|Wario|A|He can copy their powers.|M
+Which console did Nintendo release in 2017 that works at home or as a handheld?|DS|Wii|GameCube|Switch|D|It has detachable controllers called Joy-Con.|M
+How many bytes are in one kibibyte?|1,000|2,048|1,024|512|C|A kilobyte in the SI sense is 1,000 bytes.|H
+What is the binary number 1010 in our normal number system?|8|5|12|10|D|It is one eight plus one two.|H
+What is the hexadecimal digit F in our normal number system?|10|15|16|14|B|Hex digits run from 0 to 9 and then A to F.|H
+What does HTTP stand for?|Host Terminal Text Program|HyperText Transfer Protocol|High Tech Transmission Path|HyperText Tracking Process|B|HTTPS is the secure version.|H
+What does DNS do on the internet?|Blocks unwanted adverts|Charges batteries|Compresses video files|Turns domain names into IP addresses|D|It works like a contacts list.|H
+Which language is mainly used to ask questions of a relational database?|SQL|CSS|XML|HTML|A|SQL stands for Structured Query Language.|H
+Which company released the 4004, an early commercial microprocessor, in 1971?|Intel|Texas Instruments|IBM|Apple|A|It was a 4-bit chip.|H
+What was the name of the 1960s network that came before the internet?|Usenet|Ethernet|ARPANET|Minitel|C|It was funded by the US Department of Defense.|H
+Which British home computer of 1982 was made by Sinclair?|Amstrad CPC|Commodore 64|BBC Micro|ZX Spectrum|D|It had rubber keys.|H
+What does the B in the programming language name BASIC stand for?|Binary|Business|Beginner's|Byte|C|The full name is Beginner's All-purpose Symbolic Instruction Code.|H
+Which company made the Dreamcast console?|Sega|Atari|Nintendo|Sony|A|It was Sega's last home console.|H
+Who co-founded Microsoft with Bill Gates?|Steve Wozniak|Larry Page|Paul Allen|Steve Jobs|C|They founded it in 1975.|H
+Who co-founded Apple with Steve Jobs and designed its first computer?|Alan Kay|Linus Torvalds|Paul Allen|Steve Wozniak|D|Ronald Wayne was briefly a third co-founder.|H
+Who first created the Linux kernel?|Richard Stallman|Ken Thompson|Linus Torvalds|Guido van Rossum|C|He announced it in 1991.|H
