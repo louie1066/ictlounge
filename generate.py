@@ -6827,9 +6827,8 @@ def write_blast_off(template_dir):
     tags = {"igcse-ict": ("gcse", "computing"), "igcse-cs": ("gcse", "computing"), "ks3-ict": ("ks3", "computing")}
     tags.update({key: (level, subject) for key, _, level, subject, _ in QUIZ_BANKS})
     notes = {key: note for key, *_, note in QUIZ_BANKS if note}
-    options, index = "", []
+    index = []
     for heading, parts in groups:
-        listed = ""
         for key, label, read in parts:
             units, seen = [], set()
             for name, rows in read():
@@ -6839,18 +6838,17 @@ def write_blast_off(template_dir):
             if units:
                 write(OUT_DIR / "tools" / "quiz-sets" / f"{key}.json", json.dumps(units, ensure_ascii=False, separators=(",", ":")))
                 level, subject = tags.get(key, ("", "computing"))
-                listed += f'<option value="{key}" data-level="{level}" data-subject="{subject}">{esc(label)}</option>'
                 part = {"k": key, "p": label, "l": level, "s": subject, "u": [[u["n"], len(u["qs"])] for u in units]}
+                if key not in tags:   # an online or computer skills course is ticked whole, under this heading
+                    part["h"] = heading
                 if key in notes:   # the syllabus is shown, and each unit also says how many of its questions are Core
                     part["note"] = notes[key]
                     part["u"] = [[u["n"], len(u["qs"]), sum("x" not in q for q in u["qs"])] for u in units]
                 index.append(part)
-        if listed:
-            options += f'<optgroup label="{esc(heading)}">{listed}</optgroup>'
     write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page
-    for tool in TOOLS:   # the list of parts, and the stylesheet's version, on the tool page
+    for tool in TOOLS:   # the stylesheet's version, on the tool page
         if tool["id"] == "blast-off-quiz":
-            tool["body"] = tool["body"].replace("{{version}}", asset_version()).replace("{{quiz_sets}}", options)
+            tool["body"] = tool["body"].replace("{{version}}", asset_version())
 
 
 def tool_heading(tool):
