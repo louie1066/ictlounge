@@ -101,8 +101,10 @@
     p.code = p.code || {};       // task id -> the code in its editor
     p.last = typeof p.last === "string" ? p.last : "";   // id of the lesson opened most recently
     p.help = p.help && typeof p.help === "object" ? p.help : {};   // task id -> { open, lines, skipped, lesson }: the help ladder (section 5a)
+    ["answers", "at", "results"].forEach(function (k) { p[k] = p[k] && typeof p[k] === "object" ? p[k] : {}; });   // see section 5: kept answers
     return p;
   }());
+  var restoring = false;   // true while saved answers are put back: nothing scrolls
   var saveTimer = null;
   var resetting = false;   // set by restartLesson: stops an editor saving the old answers back while the page reloads
   function writeProgress() {
@@ -126,10 +128,13 @@
       var taskId = box.getAttribute("data-pc-task");
       Object.keys(progress.code).forEach(function (k) { if (k === taskId || k.indexOf(taskId + "|") === 0) { delete progress.code[k]; } });
       delete progress.help[taskId];
+      delete progress.results[taskId];
       var cad = JSON.parse(box.getAttribute("data-task")).cad;
       if (cad && cad.stand) { delete progress.code["cad-stand-" + cad.stand]; }
     });
     delete progress.code["exam|" + id];
+    delete progress.answers[id];
+    delete progress.at[id];
     progress.reached[id] = 0;
     writeProgress();
     resetting = true;
@@ -377,7 +382,7 @@
      Resolves true once the page has stopped moving (false if nothing needed to move and no keyboard closed), so a program can start only when its output is in view. */
   function reveal(target, wait) {
     return new Promise(function (done) {
-      if (!target) { done(false); return; }
+      if (!target || restoring) { done(false); return; }
       var closing = wait || keyboardOpen();
       var go = function () { scrollToNow(target).then(function (moved) { done(moved || closing); }); };
       if (closing) { waitForViewport(go, wait ? 300 : 0); } else { setTimeout(go, 30); }   // keyboard up or closing: wait for the screen to settle first
@@ -1354,6 +1359,100 @@
 
   /* ---------- 5. Lesson player ---------- */
 
+  /* Kept answers. A learner who leaves and comes back finds every step as they left it, until "Go through the lesson again"
+     or until the browser's site data is cleared.
+     Questions (quiz, gaps, tables and so on): what the learner clicked and typed is noted, and done again on the next visit.
+     Tasks: the work is saved by the editors; keepResult() also keeps the ticks and notes from the last Submit. */
+  function keepQuestion(lessonId, step, i) {
+    var all = progress.answers[lessonId] || {}, saved = all[i], size = step.textContent.length, rec = { size: size, order: null, log: [] };
+    var list = step.querySelector("[data-pc-quiz] .quiz-options");
+    function buttons() { return Array.prototype.slice.call(step.querySelectorAll("button")); }
+    function fields() { return Array.prototype.slice.call(step.querySelectorAll("input, textarea, select")); }
+    function ticks(f) { return f.type === "radio" || f.type === "checkbox"; }
+    if (saved && saved.size === size && Array.isArray(saved.log)) {   // the step has not been rewritten since
+      rec = saved;
+      restoring = true;
+      if (list && rec.order) {   // the quiz options go back in the order the learner saw
+        rec.order.forEach(function (value, k) {
+          var input = list.querySelector('input[value="' + Number(value) + '"]');
+          if (!input) { return; }
+          var li = input.closest("li");
+          li.querySelector(".quiz-letter").textContent = "ABCDEF".charAt(k);
+          list.appendChild(li);
+        });
+      }
+      rec.log.forEach(function (a) {
+        var t = a[0] === "b" ? buttons()[a[1]] : a[0] === "t" ? fields().filter(function (f) { return ticks(f) && f.value === a[1]; })[0] : fields()[a[1]];
+        if (!t || t.disabled) { return; }
+        if (a[0] === "b") { t.click(); }
+        else if (a[0] === "t") { t.checked = !!a[2]; t.dispatchEvent(new Event("change", { bubbles: true })); }
+        else if (a[0] === "v") { t.value = a[2]; t.dispatchEvent(new Event("input", { bubbles: true })); t.dispatchEvent(new Event("change", { bubbles: true })); }
+        else { t.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true })); }
+      });
+      restoring = false;
+    }
+    function note(a) {
+      var last = rec.log[rec.log.length - 1];
+      if (a[0] === "v" && last && last[0] === "v" && last[1] === a[1]) { rec.log.pop(); }   // typing: only the latest text is needed
+      if (rec.log.length >= 400) { return; }
+      rec.log.push(a);
+      if (list) { rec.order = Array.prototype.map.call(list.querySelectorAll("input"), function (x) { return x.value; }); }
+      (progress.answers[lessonId] = progress.answers[lessonId] || {})[i] = rec;
+      saveProgress(true);
+    }
+    // Noted on the way down (capture), before the step's own code changes the buttons
+    step.addEventListener("click", function (e) {
+      var b = e.isTrusted && e.target.closest("button");
+      if (b) { note(["b", buttons().indexOf(b)]); }
+    }, true);
+    ["input", "change"].forEach(function (type) {
+      step.addEventListener(type, function (e) {
+        var f = e.target;
+        if (!e.isTrusted) { return; }
+        if (ticks(f)) { if (type === "change") { note(["t", f.value, f.checked]); } }
+        else if (fields().indexOf(f) >= 0) { note(["v", fields().indexOf(f), f.value]); }
+      }, true);
+    });
+    step.addEventListener("keydown", function (e) {
+      if (e.isTrusted && e.key === "Enter" && e.target.tagName === "INPUT" && !ticks(e.target)) { note(["e", fields().indexOf(e.target)]); }
+    }, true);
+  }
+
+  function keepResult(step) {
+    var box = step.querySelector("[data-pc-task]"), id = box.getAttribute("data-pc-task");
+    var result = box.querySelector(".pc-result"), checks = box.querySelectorAll("[data-pc-check]");
+    if (!result) { return; }
+    var saved = progress.results[id];
+    if (saved && saved.checks.length === checks.length) {
+      checks.forEach(function (li, k) {
+        var c = saved.checks[k];
+        if (c[0]) { li.classList.add(c[0]); }
+        if (c[1]) { li.appendChild(el("span", "pc-check-msg", c[1])); }
+      });
+      result.className = saved.cls;
+      result.innerHTML = saved.html;
+      result.hidden = false;
+    }
+    function snapshot() {
+      if (resetting) { return; }
+      if (result.hidden) {
+        if (!progress.results[id]) { return; }
+        delete progress.results[id];
+      } else {
+        var now = { cls: result.className, html: result.innerHTML, checks: Array.prototype.map.call(checks, function (li) {
+          var msg = li.querySelector(".pc-check-msg");
+          return [li.classList.contains("is-pass") ? "is-pass" : li.classList.contains("is-fail") ? "is-fail" : "", msg ? msg.textContent : ""];
+        }) };
+        if (JSON.stringify(now) === JSON.stringify(progress.results[id])) { return; }
+        progress.results[id] = now;
+      }
+      saveProgress(true);
+    }
+    var watcher = new MutationObserver(snapshot);
+    watcher.observe(result, { attributes: true, childList: true, subtree: true });
+    checks.forEach(function (li) { watcher.observe(li, { attributes: true, childList: true }); });
+  }
+
   var refreshNext = function () {};   // set by initLesson: moves the gold "next button" highlight
 
   function initLesson(lesson) {
@@ -1407,6 +1506,7 @@
     function show(i, focus) {
       stopActive();
       current = i;
+      if (progress.at[id] !== i) { progress.at[id] = i; saveProgress(); }   // come back to the same screen
       steps.forEach(function (s, k) { s.classList.toggle("is-current", k === i); });
       donePanel.hidden = true;
       top.hidden = false;
@@ -1489,7 +1589,7 @@
     steps.forEach(function (step, i) {
       var kind = step.getAttribute("data-pc-step");
       // Artificial Intelligence: after a right answer, show the feedback, then glide on to Continue
-      function answered() { complete(i); if (AI) { resultThenContinue(step.querySelector("[data-pc-feedback]")); } }
+      function answered() { complete(i); if (AI && !restoring) { resultThenContinue(step.querySelector("[data-pc-feedback]")); } }
       if (kind === "quiz") { initQuiz(step, AI ? answered : function () { complete(i); }); }
       if (kind === "fill") { initFill(step, AI ? answered : function () { complete(i); }); }
       if (kind === "trace") { initTrace(step, function () { complete(i); }); }
@@ -1510,8 +1610,18 @@
       show(exam.first, false);
       return;
     }
-    var resume = Math.min(progress.reached[id] || 0, steps.length - 1);
-    show(progress.done[id] ? 0 : resume, false);
+    var at = progress.at[id];
+    var resume = typeof at === "number" ? at : progress.done[id] ? 0 : progress.reached[id] || 0;
+    show(Math.max(0, Math.min(resume, steps.length - 1)), false);
+    // After the other course scripts have drawn their questions, the saved answers go back
+    setTimeout(function () {
+      steps.forEach(function (step, i) {
+        var kind = step.getAttribute("data-pc-step");
+        if (/^(quiz|fill|trace|table|write|tree|sort|stages)$/.test(kind)) { keepQuestion(id, step, i); }
+        if (kind === "code") { keepResult(step); }
+      });
+      update();
+    }, 0);
   }
 
   function initTry(box, later) {   // later: a "predict, then run" example, which keeps its button
@@ -2089,6 +2199,11 @@
           if (isFinite(v) && v > (progress.reached[k] || 0)) { progress.reached[k] = v; }
         });
         Object.keys(p.code || {}).forEach(function (k) { if (typeof p.code[k] === "string") { progress.code[k] = p.code[k]; } });
+        ["answers", "at"].forEach(function (part) {   // kept answers: what this browser has stays, the file fills the gaps (task ticks come back on Submit)
+          var from = p[part];
+          if (!from || typeof from !== "object") { return; }
+          Object.keys(from).forEach(function (k) { if (/^[a-z0-9-]+$/.test(k) && !(k in progress[part])) { progress[part][k] = from[k]; } });
+        });
         Object.keys(p.help || {}).forEach(function (k) {   // help used in either place stays used
           var n = p.help[k], o = progress.help[k] || { open: false, lines: 0, skipped: false, lesson: "" };
           if (!n || typeof n !== "object" || !/^[a-z0-9-]+$/.test(String(n.lesson || ""))) { return; }
