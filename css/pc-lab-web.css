@@ -1,0 +1,95 @@
+/* The garden world's browser, email and small store apps (js/pc-web.js), class prefix .pw-. Colours come from the practice PC's variables
+   (css/win-course.css), so light and dark follow its own theme. Shared parts (.wa-*) are in css/win-apps.css. */
+
+/* ---------- browser: the bar ---------- */
+.win-desk .pw-bar { position: sticky; top: -10px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin: -10px -10px 0; padding: 10px 10px 6px; background: var(--w-panel); }
+.win-desk .pw-bar .win-btn { padding: 6px 10px; }
+.win-desk .pw-addr { display: flex; flex: 1 1 210px; gap: 4px; min-width: 0; }
+.win-desk .pw-addr .win-input, .win-desk .pw-search .win-input { flex: 1 1 0; width: 0; }
+
+@container wa (max-width: 300px) {
+  .win-desk .pw-bar .wa-ctl { gap: 4px; }
+  .win-desk .pw-bar .win-btn { min-width: 40px; padding: 6px 8px; font-size: 13px; }
+}
+
+/* ---------- pages ---------- */
+.win-desk .pw-page { --pw-tint: var(--w-accent); gap: 0; align-items: stretch; border: 1px solid var(--w-line); border-radius: 10px; background: var(--w-card); overflow: clip; }
+.win-desk .pw-page--green { --pw-tint: #24702f; }
+.win-desk .pw-page--blue { --pw-tint: #1d5c96; }
+.win-desk .pw-page--purple { --pw-tint: #6a3fa0; }
+.win-desk .pw-page.wa-center, .win-desk .pw-page.wa-danger { gap: 10px; align-items: center; }
+.win-desk .pw-page.wa-danger { border-color: #9d1c1c; background: #9d1c1c; }
+.win-desk .pw-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 14px; overflow-wrap: anywhere; }
+.win-desk.win-desk .pw-inner > h2 { font-size: 20px; line-height: 1.25; }
+.win-desk .pw-inner .wa-link { text-align: left; }
+.win-desk .pw-nav { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; background: var(--pw-tint); }
+.win-desk .pw-navlink { min-height: 40px; padding: 4px 12px; color: #ffffff; }
+.win-desk .pw-navlink:hover { text-decoration: underline; }
+.win-desk .pw-navlink[aria-current="page"] { background: rgba(0, 0, 0, 0.3); font-weight: 700; }
+.win-desk .pw-navlink:focus-visible { outline-color: #ffffff; }
+.win-desk.win-desk .pw-list { padding-left: 20px; list-style: disc; }
+.win-desk.win-desk .pw-list > li { margin: 4px 0; list-style: disc; }
+.win-desk .pw-pic { align-self: stretch; border-radius: 8px; overflow: hidden; }
+.win-desk .pw-pic svg { display: block; width: 100%; height: auto; max-height: 200px; margin: 0; }
+.win-desk .pw-inner > .pw-pic { width: 100%; max-width: 320px; }
+.win-desk .pw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 360px; }
+.win-desk .pw-cookies { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-bottom: 2px solid var(--w-accent); background: var(--w-panel); }
+
+/* search */
+.win-desk .pw-search { display: flex; align-self: stretch; gap: 6px; max-width: 520px; }
+.win-desk .pw-tiles { display: grid; align-self: stretch; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.win-desk .pw-tile { min-height: 56px; padding: 8px; text-align: center; }
+.win-desk.win-desk .pw-results { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.win-desk.win-desk .pw-results > li { display: flex; flex-direction: column; align-items: flex-start; margin: 0; list-style: none; }
+.win-desk .pw-results .wa-link { font-size: 16px; }
+.win-desk .pw-results .wa-url { color: var(--w-muted); }
+.win-desk .pw-results .is-ad { padding: 8px 10px; border: 1px dashed var(--w-muted); border-radius: 8px; }
+
+/* forms and messages */
+.win-desk .pw-form { align-self: stretch; max-width: 460px; }
+.win-desk .pw-form .win-input { font-weight: 400; }
+.win-desk .pw-form > .win-btn { align-self: flex-start; }
+.win-desk .pw-form [aria-invalid] { border: 2px solid #c62828; }
+.win-desk .pw-form [readonly] { background: var(--w-panel); }
+.win-desk .pw-text { width: 100%; min-height: 110px; resize: vertical; }
+.win-desk .pw-words { white-space: pre-line; }
+.win-desk .pw-note, .win-desk .pw-good, .win-desk .pw-bad { align-self: stretch; padding: 8px 12px; border-left: 5px solid var(--w-accent); border-radius: 0 6px 6px 0; background: var(--w-panel); }
+.win-desk .pw-good { border-left-color: #2e9d5b; font-weight: 700; }
+.win-desk .pw-bad { border-left-color: #c62828; font-weight: 700; }
+
+/* shop and pictures */
+.win-desk .pw-goods { display: grid; align-self: stretch; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; }
+.win-desk .pw-goods--pics { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.win-desk .pw-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-panel); }
+.win-desk .pw-card > .win-btn, .win-desk .pw-card > .wa-ctl { margin-top: auto; }
+.win-desk .pw-card select.win-input { flex: 1 1 48px; min-width: 48px; }
+.win-desk .pw-thing { align-self: center; width: 80px; }
+.win-desk .pw-thing svg { display: block; width: 100%; height: auto; margin: 0; }
+.win-desk .pw-basket { display: flex; flex-wrap: wrap; align-items: center; align-self: stretch; gap: 0 14px; padding: 2px 12px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-panel); }
+.win-desk .pw-inner > .wa-row, .win-desk .pw-inner > .wa-choices { align-self: stretch; }
+.win-desk.win-desk .pw-total { font-size: 18px; font-weight: 700; }
+
+/* the bad pages: loud on purpose, still readable */
+.win-desk .pw-page--loud { background: #fff0a8; color: #2a1200; }
+.win-desk .pw-page--loud .win-btn { min-height: 48px; border: 3px solid #2a1200; background: #b3001b; color: #ffffff; font-weight: 800; }
+.win-desk.win-desk .pw-shout { padding: 4px 10px; background: #b3001b; color: #ffffff; font-size: 17px; font-weight: 800; }
+.win-desk .pw-page--loud .wa-times td { border-bottom-color: #a8812b; }
+.win-desk .pw-page--pushy { background: #ffe14a; color: #240a3d; }
+.win-desk .pw-page--scare { background: #10237a; color: #ffffff; }
+.win-desk .pw-page:is(.pw-page--pushy, .pw-page--scare) .pw-inner { align-items: center; padding: 20px 14px; }
+.win-desk .pw-page:is(.pw-page--pushy, .pw-page--scare) :is(h2, p) { text-align: center; }
+.win-desk .pw-page--pushy .win-btn { min-height: 48px; border: 3px solid #240a3d; background: #b3005e; color: #ffffff; font-weight: 800; }
+.win-desk .pw-page--pushy .win-btn:last-child { min-height: 40px; border-width: 0; background: transparent; color: #240a3d; font-weight: 400; text-decoration: underline; }
+.win-desk .pw-page--scare .win-btn { background: #ffffff; color: #10237a; }
+.win-desk .pw-page--scare .win-ico { width: 48px; height: 48px; color: #ffd23a; }
+.win-desk .pw-page:is(.pw-page--loud, .pw-page--pushy) :focus-visible { outline-color: #10237a; outline-offset: 2px; }
+.win-desk .pw-page--scare :focus-visible { outline-color: #ffd23a; outline-offset: 2px; }
+
+/* ---------- small apps ---------- */
+.win-desk .pw-beds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; border-radius: 10px; background: #7a4f2b; }
+.win-desk .pw-bed { min-height: 54px; border: 2px solid #4b2e16; border-radius: 6px; background: #a9773f; color: #ffffff; font-size: 18px; font-weight: 800; }
+.win-desk .pw-bed--0 { background: #b3261e; }
+.win-desk .pw-bed--1 { background: #2f6f2a; }
+.win-desk .pw-bed--2 { background: #ffcf3f; color: #2a1a00; }
+.win-desk .pw-bed:focus-visible { outline: 3px solid #ffffff; }
+.win-desk .wa-bird-quiz > .win-btn { align-self: stretch; }

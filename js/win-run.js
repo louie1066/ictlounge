@@ -35,6 +35,8 @@
    - wake asks for the PIN (goes to "lock") unless set.lock_away is "never". restart and shutdown finish updates that wait.
    - mail_link on a scam works (so a task can notice it): the browser gets data.blocked = true when SmartScreen is on.
    - Web installs of free-codec-pack are stopped by SmartScreen. With SmartScreen off it installs and adds a threat.
+   - Another world (win.world, js/pc-world.js) can bring its own apps (APPS[id].world), actions and an after(s) step: see WORLDS and extend.
+     An app that is not in s.apps does not exist on that PC. APPS[id].bad: an unwanted app (SmartScreen stops it, scans find it).
    - did {any:true} also counts tries that failed (like "typed any" in the Command Prompt course). */
 (function (G) {
   "use strict";
@@ -52,7 +54,7 @@
     player: app("Media Player", { builtin: true, mem: 120 }), bin: app("Recycle Bin", { builtin: true, fixed: true }),
     paint: app("Paint", {}), clock: app("Clock", { builtin: true, mem: 40 }),
     "seat-planner": app("Seat Planner", { from: "store" }), "poster-maker": app("Poster Maker", { from: "store" }),
-    "film-quiz": app("Film Quiz", { from: "store" }), "free-codec-pack": app("Free Codec Pack", { from: "web" })
+    "film-quiz": app("Film Quiz", { from: "store" }), "free-codec-pack": app("Free Codec Pack", { from: "web", bad: /codec/i })
   };
 
   function B(def, page) { return { type: "bool", def: def, page: page }; }
@@ -191,7 +193,7 @@
 
   function baseState() {
     var apps = {}, set = {};
-    Object.keys(APPS).forEach(function (id) { apps[id] = { on: !!APPS[id].builtin, update: id === "photos" || id === "notepad", startup: id === "mail" || id === "player" }; });
+    Object.keys(APPS).filter(function (id) { return !APPS[id].world; }).forEach(function (id) { apps[id] = { on: !!APPS[id].builtin, update: id === "photos" || id === "notepad", startup: id === "mail" || id === "player" }; });
     Object.keys(KEYS).forEach(function (k) { set[k] = KEYS[k].def; });
     return {
       power: "on", user: "Riley", pin: "2580", fs: baseFs(), bin: [], wins: [], desks: ["Desktop 1"], desk: 0, set: set,
@@ -227,8 +229,8 @@
 
   /* ---------- 4. Actions ---------- */
 
-  function appId(id) { if (!has(APPS, id)) { no("There is no app called \"" + id + "\" on this PC."); } return id; }
-  function installed(s, id) { appId(id); if (!s.apps[id] || !s.apps[id].on) { no(APPS[id].name + " is not on this PC. Get it from the Microsoft Store first."); } return id; }
+  function appId(s, id) { if (!has(APPS, id) || !has(s.apps, id)) { no("There is no app called \"" + id + "\" on this PC."); } return id; }
+  function installed(s, id) { appId(s, id); if (!s.apps[id].on) { no(APPS[id].name + " is not on this PC. Get it from the Microsoft Store first."); } return id; }
   function onDesk(s) { return s.wins.filter(function (w) { return w.desk === s.desk; }); }
   function frontWin(s) { var a = onDesk(s).filter(function (w) { return w.state !== "min"; }); return a[a.length - 1] || null; }
   function winOf(s, a) {
@@ -432,12 +434,14 @@
   }
 
   function threat(s, name, file) { if (!s.sec.threats.some(function (t) { return t.name === name; })) { s.sec.threats.push({ name: name, file: file }); } }
+  function badApp(s, id) { threat(s, "Unwanted app: " + APPS[id].name, "Downloads/" + id + ".exe"); }
   function account(s, name) { var a = s.accounts.filter(function (x) { return same(x.name, name); })[0]; if (!a) { no("There is no account with that name."); } return a; }
   function kindOf(k) { if (k !== "administrator" && k !== "standard") { no("Choose Administrator or Standard User."); } return k; }
   function keepAdmin(s, a) { if (a.kind === "administrator" && s.accounts.filter(function (x) { return x.kind === "administrator"; }).length < 2) { no("The PC needs at least one administrator."); } }
   function printer(s, name) { var p = s.dev.printers.filter(function (x) { return same(x.name, name); })[0]; if (!p) { no("That printer has not been added yet."); } return p; }
   function job(s, id) { var j = s.dev.queue.filter(function (x) { return String(x.id) === String(id); })[0]; if (!j) { no("That job is not in the print queue."); } return j; }
   function found(listOf, name) { return (listOf || []).map(function (x) { return typeof x === "string" ? x : x.name; }).filter(function (n) { return same(n, name); })[0]; }
+  function address(u) { return String(u || "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/\/+$/, ""); }   // a web address without its trimmings
   function mailOf(s, id) { var m = s.mail.filter(function (x) { return String(x.id) === String(id); })[0]; if (!m || m.state !== "in") { no("That email is not in your inbox."); } return m; }
   function deskNum(s, n) { n = Number(n); if (!(n >= 0 && n < s.desks.length && n === Math.floor(n))) { no("That desktop does not exist."); } return n; }
   function snapshotFiles(s, folders) {
@@ -668,15 +672,15 @@
     set: function (s, a) { setValue(s, a.key, a.value); },
 
     install: function (s, a) {
-      var id = appId(a.app), from = a.from || "store";
+      var id = appId(s, a.app), from = a.from || "store";
       if (from !== "store" && from !== "web") { no("Get apps from the Microsoft Store or the web."); }
       if (s.apps[id] && s.apps[id].on) { no(APPS[id].name + " is already on this PC."); }
       needNet(s);
       if (from === "store" && APPS[id].from === "web") { no("That app is not in the Microsoft Store."); }
-      if (id === "free-codec-pack") {
+      if (APPS[id].bad) {
         if (s.set.smartscreen) { no("Windows SmartScreen stopped this download. It may not be safe."); }
-        threat(s, "Unwanted app: Free Codec Pack", "Downloads/free-codec-pack.exe");
-        if (!find(s, "Downloads/free-codec-pack.exe")) { place(s, "Downloads/free-codec-pack.exe", { kb: 6200 }); }
+        badApp(s, id);
+        if (!find(s, "Downloads/" + id + ".exe")) { place(s, "Downloads/" + id + ".exe", { kb: 6200 }); }
         note(s, "security", "Threat found", "Open Windows Security to remove it.");
       }
       s.apps[id] = { on: true, update: false, startup: false };
@@ -709,7 +713,7 @@
       s[a.to].push(id);
     },
     unpin: function (s, a) {
-      var id = appId(a.app);
+      var id = appId(s, a.app);
       if (a.from !== "taskbar" && a.from !== "start") { no("Unpin from the taskbar or from Start."); }
       if (s[a.from].indexOf(id) < 0) { no(APPS[id].name + " is not pinned there."); }
       s[a.from].splice(s[a.from].indexOf(id), 1);
@@ -819,7 +823,7 @@
     scan: function (s, a) {
       if (["quick", "full", "offline"].indexOf(a.kind) < 0) { no("Choose a quick, full or offline scan."); }
       s.sec.scans.push(a.kind);
-      if (s.apps["free-codec-pack"].on) { threat(s, "Unwanted app: Free Codec Pack", "Downloads/free-codec-pack.exe"); }
+      Object.keys(s.apps).forEach(function (id) { if (APPS[id] && APPS[id].bad && s.apps[id].on) { badApp(s, id); } });
       if (a.kind === "offline") { restartPc(s); }
     },
     threat_remove: function (s, a) {
@@ -828,7 +832,7 @@
       s.sec.threats.splice(s.sec.threats.indexOf(t), 1); s.sec.quarantined.push(t.name);
       k = t.file ? find(s, t.file) : null;
       if (k) { remove(s, k); }
-      if (/codec/i.test(t.name)) { s.apps["free-codec-pack"] = { on: false, update: false, startup: false }; }
+      Object.keys(s.apps).forEach(function (id) { if (APPS[id] && APPS[id].bad && APPS[id].bad.test(t.name)) { s.apps[id] = { on: false, update: false, startup: false }; } });
     },
 
     mail_open: function (s, a) { mailOf(s, a.id).read = true; },
@@ -921,7 +925,7 @@
       restartPc(s);
     },
     reset_pc: function (s, a) {
-      var fresh = baseState();
+      var fresh = newState(s.world);
       if (typeof a.keep !== "boolean") { no("Choose Keep my files or Remove everything."); }
       s.apps = fresh.apps; s.set = fresh.set; s.taskbar = fresh.taskbar; s.start = fresh.start; s.sec = fresh.sec; s.points = [];
       if (!a.keep) {
@@ -1012,6 +1016,18 @@
   }
 
   var WORLDS = {};   // name -> function (s): changes a new PC into somebody else's
+  var AFTER = {};    // name -> function (s): keeps that world's own state right after every action (s.world is the name)
+  function newState(world) { var s = baseState(); if (world) { s.world = world; WORLDS[world](s); } return s; }
+  function settle(s) { online(s); if (s.world && AFTER[s.world]) { AFTER[s.world](s); } }
+  /* A world's own apps, actions and after-step. The actions do nothing on any other PC. */
+  function extend(world, o) {
+    Object.keys(o.apps || {}).forEach(function (id) { APPS[id] = app(o.apps[id].name, o.apps[id]); APPS[id].world = world; });
+    Object.keys(o.acts || {}).forEach(function (name) {
+      ACT[name] = function (s, a) { if (s.world !== world) { no("This practice PC cannot do that."); } o.acts[name](s, a); };
+      G.WinRun.ACTIONS.push(name);
+    });
+    AFTER[world] = o.after;
+  }
   function Machine() { this.s = baseState(); this.listeners = []; this.bad = []; this.startBad = []; }
   Machine.prototype.on = function (fn) { this.listeners.push(fn); };
   /* Does one action on the state. Throws Fail; returns the list of [name, args] to log. */
@@ -1027,7 +1043,7 @@
       if (!has(ACT, name)) { no("This practice PC cannot do that."); }
       ACT[name](s, args);
     }
-    online(s);
+    settle(s);
     return done;
   };
   Machine.prototype.attempt = function (name, args) {
@@ -1062,9 +1078,11 @@
     var d;
     try { d = JSON.parse(text); } catch (e) { d = null; }
     if (!d || !d.fs || !d.set || !d.wins) { return { ok: false, message: "The saved work could not be read. Select Start again." }; }
-    var fresh = baseState(), k;
+    var world = this.s.world, fresh = newState(world), k;
     for (k in fresh) { if (!has(d, k)) { d[k] = fresh[k]; } }
+    if (world) { for (k in fresh.apps) { if (!has(d.apps, k)) { d.apps[k] = fresh.apps[k]; } } }   // work saved before the world had these apps
     copyInto(this.s, d);
+    settle(this.s);
     return { ok: true };
   };
 
@@ -1088,7 +1106,7 @@
   function machine(win) {
     var pc = new Machine(), s = pc.s;
     win = win || {};
-    if (win.world) { WORLDS[win.world](s); }   // other people and files (js/pc-world.js)
+    if (win.world) { s.world = win.world; WORLDS[win.world](s); }   // other people and files (js/pc-world.js)
     Object.keys(win.files || {}).forEach(function (p) {
       var v = win.files[p], dir = parents(s, p), path = find(s, p) || join(dir, base(p)), node;
       if (v === null) { node = { d: true }; } else if (typeof v === "string") { node = { t: v }; } else { node = copyOf(v); }
@@ -1112,6 +1130,7 @@
       var r = pc.attempt(step[0], copyOf(step[1] || {}));
       if (!r.done) { pc.startBad.push({ name: step[0], args: step[1], message: r.message }); }
     });
+    settle(s);
     return pc;
   }
 
@@ -1183,7 +1202,7 @@
         v = look(s, c.what);
         if (c.is !== undefined) { return matches(v, c.is); }
         if (c.min !== undefined || c.max !== undefined) { return typeof v === "number" && (c.min === undefined || v >= c.min) && (c.max === undefined || v <= c.max); }
-        if (c.has !== undefined) { return list(c.has).every(function (x) { return contains(v, x); }); }
+        if (c.has !== undefined) { return list(c.has).every(function (x) { return typeof v === "string" ? norm(v).indexOf(norm(x)) >= 0 : contains(v, x); }); }
         if (c.lacks !== undefined) { return !list(c.lacks).some(function (x) { return contains(v, x); }); }
         if (c.len !== undefined) { return Array.isArray(v) && v.length === c.len; }
         return false;
@@ -1211,6 +1230,6 @@
     return pc;
   }
 
-  G.WinRun = { worlds: WORLDS, machine: machine, mark: mark, solve: solve, APPS: APPS, KEYS: KEYS, ACTIONS: Object.keys(ACT).concat("key") };
+  G.WinRun = { worlds: WORLDS, extend: extend, tools: { no: no, find: find, place: place, needNet: needNet, base: base, address: address }, machine: machine, mark: mark, solve: solve, APPS: APPS, KEYS: KEYS, ACTIONS: Object.keys(ACT).concat("key") };
   if (typeof module !== "undefined" && module.exports) { module.exports = G.WinRun; }
 }(typeof window !== "undefined" ? window : globalThis));

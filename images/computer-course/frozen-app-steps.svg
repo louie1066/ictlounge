@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="Arial, Helvetica, sans-serif">
+<title>Three steps for a frozen app: wait, try to close it, then End task, which loses unsaved work</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e2f55" flood-opacity=".22"/></filter><clipPath id="cf37b70"><rect x="0" y="0" width="640" height="400" rx="18" fill="#fff"/></clipPath><linearGradient id="g2b8886" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f0"/><stop offset="1" stop-color="#ffcfcf"/></linearGradient><linearGradient id="g525468" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a55"/><stop offset="1" stop-color="#8a5a30"/></linearGradient><linearGradient id="g538ad4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset="1" stop-color="#cfe6fa"/></linearGradient><linearGradient id="g823d9d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#cfe1ff"/></linearGradient><linearGradient id="gd5e094" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f6f8fb"/><stop offset="1" stop-color="#dbe2ec"/></linearGradient><linearGradient id="ge2c558" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef8"/><stop offset="1" stop-color="#cfd9ea"/></linearGradient><linearGradient id="gfc6fc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#ffe3a6"/></linearGradient></defs>
+<g clip-path="url(#cf37b70)"><rect x="0" y="0" width="640" height="400" rx="18" fill="url(#gd5e094)"/>
+<g filter="url(#sh)"><rect x="10" y="12" width="200" height="376" rx="22" fill="url(#g823d9d)"/></g><rect x="11.5" y="13.5" width="197" height="373" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="110" y="260" font-size="27" text-anchor="middle" fill="#17409c" font-weight="700">1 Wait</text>
+<g filter="url(#sh)"><rect x="220" y="12" width="200" height="376" rx="22" fill="url(#gfc6fc4)"/></g><rect x="221.5" y="13.5" width="197" height="373" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="320" y="260" font-size="27" text-anchor="middle" fill="#85390a" font-weight="700">2 Close it</text>
+<g filter="url(#sh)"><rect x="430" y="12" width="200" height="376" rx="22" fill="url(#g2b8886)"/></g><rect x="431.5" y="13.5" width="197" height="373" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="530" y="260" font-size="27" text-anchor="middle" fill="#8f1919" font-weight="700">3 End task</text>
+<g transform="translate(110 130)"><g filter="url(#sh)"><path d="M-36 -58H36C36 -26 8 -12 8 0C8 12 36 26 36 58H-36C-36 26 -8 12 -8 0C-8 -12 -36 -26 -36 -58Z" fill="url(#g538ad4)" stroke="#4b6584" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-25 -36H25Q18 -20 4 -9H-4Q-18 -20 -25 -36Z" fill="#f5b13b"/><path d="M0 -6V36" fill="none" stroke="#f5b13b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-30 55Q-26 32 0 28Q26 32 30 55Z" fill="#f5b13b"/><rect x="-46" y="-70" width="92" height="14" rx="5" fill="url(#g525468)"/><rect x="-46" y="56" width="92" height="14" rx="5" fill="url(#g525468)"/></g>
+<g filter="url(#sh)"><rect x="238" y="68" width="164" height="124" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/></g>
+<path d="M238 102V78Q238 68 248 68H392Q402 68 402 78V102Z" fill="url(#ge2c558)"/>
+<path d="M256 126h126" fill="none" stroke="#c3ccda" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 146h100" fill="none" stroke="#c3ccda" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 166h114" fill="none" stroke="#c3ccda" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="368" y="72" width="30" height="26" rx="5" fill="#c92a2a"/>
+<path d="M376 78L390 92M390 78L376 92" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="383" cy="85" r="25" fill="none" stroke="#b45309" stroke-width="4"/>
+<g filter="url(#sh)"><rect x="448" y="62" width="164" height="148" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/></g>
+<path d="M448 90V72Q448 62 458 62H602Q612 62 612 72V90Z" fill="url(#ge2c558)"/>
+<rect x="462" y="101" width="15" height="15" rx="4" fill="#3a7be8"/>
+<path d="M488 109h82" fill="none" stroke="#b6c2d4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="462" y="128" width="15" height="15" rx="4" fill="#2fae5b"/>
+<path d="M488 136h100" fill="none" stroke="#b6c2d4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="452" y="149" width="156" height="27" rx="5" fill="#ffd9d9" stroke="#c92a2a" stroke-width="2.5"/>
+<rect x="462" y="155" width="15" height="15" rx="4" fill="#9b6cf0"/>
+<path d="M488 163h82" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="462" y="182" width="15" height="15" rx="4" fill="#f5a90b"/>
+<path d="M488 190h100" fill="none" stroke="#b6c2d4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="316" font-size="23" text-anchor="middle" fill="#c92a2a" font-weight="700">Unsaved work</text>
+<text x="530" y="346" font-size="23" text-anchor="middle" fill="#c92a2a" font-weight="700">lost</text></g>
+</svg>

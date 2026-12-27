@@ -1,0 +1,2004 @@
+{
+ "lessons": [
+  {
+   "id": "accounts-and-forms",
+   "title": "Accounts and Forms",
+   "summary": "Fill in online forms, give only what is needed and check the ticks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why sites ask for an account",
+     "html": "<p>Tess wants to borrow gardening books, so the library asks her to join. Many websites ask you to make an <strong>account</strong>: your own space there, with your name and a password.</p><p>You do not always need one. Some shops offer <strong>guest checkout</strong>, which means you buy without an account. That is one less password to look after.</p><p>If you do make an account, give it a strong password that you use nowhere else.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Needed or optional?",
+     "html": "<p>A form is a set of boxes to fill in. A <strong>required</strong> box must be filled in. It is often marked with a star or the word <strong>required</strong>. Read the form to see what its marks mean.</p><!--term--><p>An <strong>optional</strong> box can stay empty. Give only what is really needed. A shop needs an address to post to you, but it may not need your birthday.</p>",
+     "terms": [
+      {
+       "word": "Required",
+       "say": "Must be filled in before a form can be sent."
+      }
+     ],
+     "image": {
+      "src": "computer-course/needed-or-optional.svg",
+      "alt": "A web form with two required boxes, one optional box and a box that is already ticked.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Boxes ticked for you",
+     "html": "<p>Some forms arrive with a box already ticked. It is called a <strong>pre-ticked</strong> box. It may agree to offers by email, to sharing your details, or even to an extra charge.</p><!--term--><p>Read the words beside every tick box before you send a form. Take the tick away from anything that you do not agree to.</p><p>If a form is refused, a message usually says which box needs attention.</p>",
+     "terms": [
+      {
+       "word": "Pre-ticked box",
+       "say": "A box that already has a tick in it when the page opens."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look at the library form",
+     "html": "<p>This practice browser shows a form to join City Library. Type only the made-up details, never your own.</p><ol><li>Click, or tap, each box and read its label.</li><li>Press <strong>Send the form</strong> while it is empty. Read the message.</li><li>Notice which tick box is already ticked.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "citylibrary.example/join"
+        }
+       ]
+      ],
+      "world": "garden"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: join with less",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Use only Tess's made-up details here. Never type your own into this practice form.</p></aside><p>Click, or tap, the form and join the library for Tess. Her name is <strong>Tess Moore</strong> and her email is <strong>tess@greenlane.example</strong>. Give only what is needed, say no to offers, agree to the library rules and send it.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "citylibrary.example/join"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "web_form",
+        {
+         "form": "library",
+         "values": {
+          "name": "Tess Moore",
+          "email": "tess@greenlane.example",
+          "birth_year": "",
+          "phone": "",
+          "offers": false,
+          "agree": true
+         }
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Tess's name and email were sent",
+       "fail": "Fill in both boxes marked needed, then send the form.",
+       "what": "web.forms.library.email",
+       "is": "tess@greenlane.example"
+      },
+      {
+       "type": "is",
+       "label": "No phone number was given",
+       "fail": "Phone is optional, so leave it empty and send again.",
+       "what": "web.forms.library.phone",
+       "is": ""
+      },
+      {
+       "type": "is",
+       "label": "No year of birth was given",
+       "fail": "Year of birth is optional, so leave it empty and send again.",
+       "what": "web.forms.library.birth_year",
+       "is": ""
+      },
+      {
+       "type": "is",
+       "label": "Tess said no to offers",
+       "fail": "Take the tick away from the offers box, then send again.",
+       "what": "web.forms.library.offers",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Type Tess Moore as the full name.",
+      "Type tess@greenlane.example as the email.",
+      "Leave phone and year of birth empty.",
+      "Untick the offers box.",
+      "Tick the library rules box.",
+      "Press Send the form."
+     ],
+     "hint": "Read the word in brackets beside each box."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: change an answer",
+     "html": "<p>Ivan filled in the form for Tess, but left offers switched on and added a phone number that the library does not need. Click, or tap, <strong>Change my answers</strong>, put both right and send the form again.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "citylibrary.example/join"
+        }
+       ]
+      ],
+      "state": {
+       "web": {
+        "forms": {
+         "library": {
+          "name": "Tess Moore",
+          "email": "tess@greenlane.example",
+          "birth_year": "",
+          "phone": "01632 960777",
+          "offers": true,
+          "agree": true
+         }
+        }
+       }
+      },
+      "do": [
+       [
+        "web_form",
+        {
+         "form": "library",
+         "values": {
+          "name": "Tess Moore",
+          "email": "tess@greenlane.example",
+          "birth_year": "",
+          "phone": "",
+          "offers": false,
+          "agree": true
+         }
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Offers are now switched off",
+       "fail": "Open the answers again, untick offers and send.",
+       "what": "web.forms.library.offers",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The phone number is removed",
+       "fail": "Empty the phone box completely, then send.",
+       "what": "web.forms.library.phone",
+       "is": ""
+      }
+     ],
+     "solution": [
+      "Choose Change my answers.",
+      "Delete the phone number.",
+      "Untick the offers box.",
+      "Press Send the form."
+     ],
+     "hint": "The button for changing is under the answers that were sent."
+    },
+    {
+     "type": "learn",
+     "title": "Sign out on a shared PC",
+     "html": "<p>To <strong>sign out</strong> is to leave your account, so the next person cannot use it.</p><!--term--><p>On a PC at a library, school or club, look for <strong>Sign out</strong> or <strong>Log out</strong>, often under your name or picture. Do this before you leave. Closing the tab may leave you signed in.</p><p>Do not let a shared PC save your password. If it asks, say no.</p>",
+     "terms": [
+      {
+       "word": "Sign out",
+       "say": "Leave your account on a website or PC, so others cannot use it."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sort a seed club form",
+     "html": "<p>A seed club has its own form. Click, or tap, a card, then choose the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "must",
+        "label": "Must fill in"
+       },
+       {
+        "id": "may",
+        "label": "Can leave empty"
+       },
+       {
+        "id": "read",
+        "label": "Check the tick"
+       }
+      ],
+      "cards": [
+       {
+        "id": "name",
+        "label": "Name, marked Required",
+        "box": "must",
+        "why": "The form says it is required."
+       },
+       {
+        "id": "email",
+        "label": "Email, with a star that means needed",
+        "box": "must",
+        "why": "This form says a star means you must fill it in."
+       },
+       {
+        "id": "phone",
+        "label": "Phone number, marked Optional",
+        "box": "may",
+        "why": "Optional means you can leave it empty."
+       },
+       {
+        "id": "birthday",
+        "label": "Birthday, marked Optional",
+        "box": "may",
+        "why": "A seed club does not need it, and it is optional."
+       },
+       {
+        "id": "offers",
+        "label": "Send me offers, already ticked",
+        "box": "read",
+        "why": "It was ticked for you. Untick it if you do not want offers."
+       },
+       {
+        "id": "share",
+        "label": "Share my details, already ticked",
+        "box": "read",
+        "why": "Your details could go to other companies. Untick it if you do not agree."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "name",
+         "box": "must"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "email",
+         "box": "must"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "phone",
+         "box": "may"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "birthday",
+         "box": "may"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "offers",
+         "box": "read"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "share",
+         "box": "read"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every part of the form is sorted",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put name and email in Must fill in.",
+      "Put phone and birthday in Can leave empty.",
+      "Put the two ticked boxes in Check the tick."
+     ],
+     "hint": "Look for the words required, optional and ticked."
+    },
+    {
+     "type": "quiz",
+     "ask": "You find a box that is already ticked at the end of a form. What should you do?",
+     "options": [
+      "Read it, then untick it if you disagree",
+      "Leave it alone, as the site chose it for you",
+      "Untick each box, without reading any words",
+      "Close the form and give up on joining it"
+     ],
+     "answer": 0,
+     "explain": "A ticked box can agree to offers, sharing or charges. Reading it lets you choose for yourself. Some boxes, such as agreeing to rules, are needed.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can fill in a form and keep control of what you give away.</p>",
+     "remember": [
+      "Fill what is needed, and leave optional boxes empty if you wish.",
+      "Read every tick box before you send.",
+      "Sign out on a shared PC."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shop-and-pay-safely",
+   "title": "Shop and Pay Safely",
+   "summary": "Check a shop, watch the total and choose a safer way to pay.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who is selling?",
+     "html": "<p>Before you buy from a shop that is new to you, check it. Read reviews on a consumer site that you trust. Look for a way to contact the shop and rules for sending things back.</p><p>Type the shop's address, or search for it. Read the results before you choose, as the first may be an advert. Do not go in through a link that somebody sent you.</p><p>A padlock shows that the connection is private. It does not show that the shop is honest.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the shop first",
+     "html": "<p>Tess wants seeds from Seed Shop. Click, or tap, its pages to find how to contact it and how to return things.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "seedshop.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "web_link",
+        {
+         "to": "seedshop.example/contact"
+        }
+       ],
+       [
+        "web_link",
+        {
+         "to": "seedshop.example/returns"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You found the contact details",
+       "fail": "Open the Contact page of the shop.",
+       "what": "web.seen",
+       "has": "seedshop.example/contact"
+      },
+      {
+       "type": "is",
+       "label": "You read the returns rules",
+       "fail": "Open the Returns page of the shop.",
+       "what": "web.seen",
+       "has": "seedshop.example/returns"
+      }
+     ],
+     "solution": [
+      "Open the Contact page.",
+      "Open the Returns page."
+     ],
+     "hint": "The shop's own pages are listed near the top."
+    },
+    {
+     "type": "learn",
+     "title": "Basket and total",
+     "html": "<p>Online shops have a <strong>basket</strong>, a list of the things that you plan to buy. The <strong>checkout</strong> is the page where you finish and pay.</p><!--term--><!--term--><p>Delivery can add to the price, so read the <strong>total</strong> before you pay. Check how many of each item there are, and where the parcel will go.</p><p>After paying, keep the order email or receipt. It helps if something goes wrong.</p>",
+     "terms": [
+      {
+       "word": "Basket",
+       "say": "The list of things you have chosen in an online shop."
+      },
+      {
+       "word": "Checkout",
+       "say": "The page where you choose delivery and pay."
+      }
+     ],
+     "image": {
+      "src": "computer-course/total-with-delivery.svg",
+      "alt": "A short receipt with two items, a delivery line and the total circled.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Ways to pay",
+     "html": "<p>A <strong>credit card</strong> usually gives the most protection. A <strong>debit card</strong> gives less, though a bank may still get money back for you. Rules differ between countries. A trusted payment service can keep your card details away from the shop, so read its terms.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not pay a shop you do not know by bank transfer. The money is very hard to get back. A seller who insists on a transfer, gift cards or cryptocurrency (internet money) is showing a sign of a scam.</p></aside>",
+     "image": {
+      "src": "computer-course/ways-to-pay.svg",
+      "alt": "A card and a payment service with ticks, and a bank transfer with a warning sign.",
+      "width": 640,
+      "height": 340
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: buy for the garden",
+     "html": "<p>Click or tap to buy <strong>1 pair of garden gloves</strong> and <strong>2 packets of bean seeds</strong>. Tess will collect them. Pay with her practice card and do not save it in the shop. You never type a card number.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "seedshop.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "shop_add",
+        {
+         "item": "gloves",
+         "qty": 1
+        }
+       ],
+       [
+        "shop_add",
+        {
+         "item": "bean-seeds",
+         "qty": 2
+        }
+       ],
+       [
+        "web_link",
+        {
+         "to": "seedshop.example/checkout"
+        }
+       ],
+       [
+        "shop_checkout",
+        {
+         "delivery": "collect",
+         "pay": "card",
+         "save_card": false
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The right things were ordered",
+       "fail": "You need 1 pair of gloves and 2 bean seeds, collected, so the total is £11.00.",
+       "what": "web.orders[delivery=collect].total",
+       "is": 11
+      },
+      {
+       "type": "is",
+       "label": "The card was not saved",
+       "fail": "Leave the box for saving the card empty.",
+       "what": "web.orders[delivery=collect].save_card",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Add 1 pair of garden gloves.",
+      "Choose 2 and add the bean seeds.",
+      "Go to checkout.",
+      "Choose to collect from the shop.",
+      "Choose Tess's practice card.",
+      "Leave the save box empty.",
+      "Press Place the order."
+     ],
+     "hint": "Check the number beside each item before you add it."
+    },
+    {
+     "type": "learn",
+     "title": "Free trials and subscriptions",
+     "html": "<p>A <strong>subscription</strong> takes money again and again, for example each month, until you cancel it. A <strong>free trial</strong> often turns into one.</p><!--term--><!--term--><p>Before you start a trial, find how long it lasts, what it costs afterwards and how to cancel. Put the cancel date in a calendar. Keep proof that you cancelled, and check your bank statement.</p><p>Removing an app may not stop the payments.</p>",
+     "terms": [
+      {
+       "word": "Subscription",
+       "say": "A payment that repeats until you cancel it."
+      },
+      {
+       "word": "Free trial",
+       "say": "Time to try something before you have to pay."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sale that rushes you",
+     "html": "<p>Ivan found a page with a huge seed sale. Click, or tap, each warning sign, then decide.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "page",
+      "from": "Mega Seed Sale",
+      "address": "seed-sale-90.example",
+      "from_why": "A site can call itself anything, so judge the other signs.",
+      "address_clue": {
+       "id": "addr",
+       "why": "The address is built around a huge discount, not a shop's name."
+      },
+      "lines": [
+       {
+        "id": "off",
+        "text": "90% OFF everything!",
+        "clue": true,
+        "why": "A price far too good to be true is a warning.",
+        "look": "heading"
+       },
+       {
+        "id": "clock",
+        "text": "Hurry! Offer ends in 4 minutes.",
+        "clue": true,
+        "why": "A countdown is there to stop you thinking."
+       },
+       {
+        "id": "seeds",
+        "text": "Tomato seeds and watering cans.",
+        "clue": false,
+        "why": "Selling seeds and tools is normal for a garden shop."
+       },
+       {
+        "id": "words",
+        "text": "Quality garanteed for all costumers.",
+        "clue": true,
+        "why": "Spelling mistakes can be a sign of a careless or false shop."
+       },
+       {
+        "id": "pay",
+        "text": "We take bank transfer only.",
+        "clue": true,
+        "why": "Money sent by transfer is very hard to get back."
+       },
+       {
+        "id": "basket",
+        "text": "Add to basket",
+        "clue": false,
+        "why": "A basket button is normal.",
+        "look": "button"
+       }
+      ],
+      "verdict": "scam",
+      "after": "Close the page. Buy from a shop that you have checked.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "addr"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "off"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "clock"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "words"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "pay"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You found the signs and judged the page",
+       "fail": "Find every warning sign, then choose whether it is a scam.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the address.",
+      "Choose the huge discount.",
+      "Choose the countdown.",
+      "Choose the spelling mistakes.",
+      "Choose the bank transfer line.",
+      "Decide that it is a scam."
+     ],
+     "hint": "Look at the price, the rush, the spelling and the way to pay."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Choose the right word for each gap.",
+     "code": [
+      "Look at the [[total]] with delivery before you pay.",
+      "Do not pay an unknown shop by bank [[transfer]].",
+      "Before a free trial, find out how to [[cancel]]."
+     ],
+     "extra": [
+      "password",
+      "picture"
+     ],
+     "explain": "The total shows the real price, a bank transfer is hard to undo and a trial can turn into payments."
+    },
+    {
+     "type": "quiz",
+     "ask": "A seller you do not know says you must pay by bank transfer. What is the wisest choice?",
+     "options": [
+      "Do not pay, and look for another shop",
+      "Pay half now and the rest on arrival",
+      "Pay, but save a copy of their message",
+      "Ask them for a bigger discount first"
+     ],
+     "answer": 0,
+     "explain": "Insisting on a transfer is a sign of a scam, and the money is very hard to get back.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can shop online with your eyes open.</p>",
+     "remember": [
+      "Check a new shop before you buy.",
+      "Read the total, then pay in a protected way.",
+      "Know how to cancel before a free trial starts."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "online-banking-and-services",
+   "title": "Something Went Wrong? Money and Accounts",
+   "summary": "Reach your bank safely and fix money problems calmly.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Go in your own way",
+     "html": "<p><strong>Online banking</strong> means looking after your money on a website or app. Use your bank's official app, or type its address yourself. A saved favourite that you made is fine too.</p><!--term--><p>Never go to a bank through a link in a message. Sign out when you have finished. Never tell a caller or a message your password, PIN or one-time code. A <strong>one-time code</strong> is a number sent to you to use once.</p>",
+     "terms": [
+      {
+       "word": "Online banking",
+       "say": "Seeing and moving your money on your bank's website or app."
+      }
+     ],
+     "image": {
+      "src": "computer-course/your-own-way-in.svg",
+      "alt": "Reach a bank by its app or a typed address, not by a link in a message.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Problem 1: a parcel fee text",
+     "html": "<p>Tess gets this text and worries about her seed order. Click, or tap, the warning signs, then decide.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "text",
+      "from": "Parcel Team",
+      "address": "07700 900456",
+      "from_why": "Anybody can type any name, so a name alone tells you little.",
+      "address_why": "A number alone does not show whether a text is honest.",
+      "lines": [
+       {
+        "id": "hello",
+        "text": "Hello, your parcel is at our depot.",
+        "clue": false,
+        "why": "Parcels do wait at depots. This line alone is not a warning."
+       },
+       {
+        "id": "fee",
+        "text": "Pay a small fee to get it sent.",
+        "clue": true,
+        "why": "A surprise fee is a common trick to get card details."
+       },
+       {
+        "id": "rush",
+        "text": "Act today or it goes back.",
+        "clue": true,
+        "why": "Rushing you is meant to stop you checking."
+       },
+       {
+        "id": "url",
+        "text": "parcel-fee.example.net/pay",
+        "clue": true,
+        "why": "A link in a surprise text can lead to a false page or harmful software.",
+        "look": "link"
+       }
+      ],
+      "verdict": "scam",
+      "after": "Do not tap the link. Check on the delivery company's own website. In the UK you can forward the text to 7726. Elsewhere, tell your phone company or fraud service.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "fee"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "rush"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "url"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You spotted the signs and judged the text",
+       "fail": "Find every warning sign, then choose whether it is a scam.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the fee line.",
+      "Choose the line that rushes you.",
+      "Choose the link.",
+      "Decide that it is a scam."
+     ],
+     "hint": "Think about money, hurry and links."
+    },
+    {
+     "type": "code",
+     "title": "Problem 2: the wrong order",
+     "html": "<p>Tess's basket holds <strong>3 watering cans</strong>, but she wants <strong>1</strong>. Click, or tap, to remove them. Then add 1, collect it and pay with her practice card without saving it.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "seedshop.example/checkout"
+        }
+       ]
+      ],
+      "state": {
+       "web": {
+        "basket": {
+         "watering-can": 3
+        }
+       }
+      },
+      "do": [
+       [
+        "shop_remove",
+        {
+         "item": "watering-can"
+        }
+       ],
+       [
+        "web_link",
+        {
+         "to": "seedshop.example"
+        }
+       ],
+       [
+        "shop_add",
+        {
+         "item": "watering-can",
+         "qty": 1
+        }
+       ],
+       [
+        "web_link",
+        {
+         "to": "seedshop.example/checkout"
+        }
+       ],
+       [
+        "shop_checkout",
+        {
+         "delivery": "collect",
+         "pay": "card",
+         "save_card": false
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Only one watering can was ordered",
+       "fail": "Remove the three, add one, and order it to collect. The total is £12.00.",
+       "what": "web.orders[delivery=collect].total",
+       "is": 12
+      },
+      {
+       "type": "is",
+       "label": "The card was not saved",
+       "fail": "Leave the box for saving the card empty.",
+       "what": "web.orders[delivery=collect].save_card",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Remove the watering cans.",
+      "Open the Shop page.",
+      "Add 1 watering can.",
+      "Go to checkout.",
+      "Choose to collect.",
+      "Choose Tess's practice card.",
+      "Press Place the order."
+     ],
+     "hint": "Change the basket before you place the order."
+    },
+    {
+     "type": "learn",
+     "title": "Already ordered, or charged twice?",
+     "html": "<p>If you ordered the wrong thing, contact the shop at once and keep your order number.</p><p>If a payment shows twice, check whether one says <strong>pending</strong>. That means the money is held but the payment is not finished. It often drops off. If both are taken, ask the shop, then your bank.</p><!--term--><p>A missing or wrong item? Tell the shop first. Then ask your card company or payment service about getting money back.</p>",
+     "terms": [
+      {
+       "word": "Pending",
+       "say": "Waiting: the payment is not finished yet."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Problem 3: who do you call?",
+     "html": "<p>Money problems need different helpers. Click, or tap, each card and choose who to go to first.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "shop",
+        "label": "The shop"
+       },
+       {
+        "id": "bank",
+        "label": "Your bank"
+       },
+       {
+        "id": "report",
+        "label": "Report the scam"
+       }
+      ],
+      "cards": [
+       {
+        "id": "broken",
+        "label": "A watering can arrives broken",
+        "box": "shop",
+        "why": "Tell the shop first. It can replace it or return your money."
+       },
+       {
+        "id": "twice",
+        "label": "One order shows as paid twice",
+        "box": "shop",
+        "why": "Check if one is still pending, then ask the shop. If that fails, call the bank."
+       },
+       {
+        "id": "unknown",
+        "label": "A payment you did not make",
+        "box": "bank",
+        "why": "Someone may have your card. Tell the bank at once."
+       },
+       {
+        "id": "typed",
+        "label": "You typed card details on a scam page",
+        "box": "bank",
+        "why": "The bank can block the card before more money goes."
+       },
+       {
+        "id": "paid",
+        "label": "You paid money to a scammer",
+        "box": "bank",
+        "why": "Ask the bank or payment company to stop or reverse it."
+       },
+       {
+        "id": "text",
+        "label": "A scam text came, you did nothing",
+        "box": "report",
+        "why": "No money moved. Report it, then delete it."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "broken",
+         "box": "shop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "twice",
+         "box": "shop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "unknown",
+         "box": "bank"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "typed",
+         "box": "bank"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "paid",
+         "box": "bank"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "text",
+         "box": "report"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every problem has its first step",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Send the broken can and the double charge to the shop.",
+      "Send the three money losses to the bank.",
+      "Send the unanswered scam text to Report the scam."
+     ],
+     "hint": "If money or card details have gone to a stranger, go to the bank."
+    },
+    {
+     "type": "code",
+     "title": "Problem 4: \"Your account is locked\"",
+     "html": "<p>A message says Tess is locked out of her bank. Click, or tap, the warning signs, then decide.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "email",
+      "from": "Leafy Bank",
+      "address": "help@leafy-bank-alerts.example.net",
+      "subject": "Your account is locked",
+      "from_why": "A scammer can copy a bank's name.",
+      "address_clue": {
+       "id": "addr",
+       "why": "Extra words in the address can mean it is not from the bank."
+      },
+      "lines": [
+       {
+        "id": "dear",
+        "text": "Dear customer,",
+        "clue": false,
+        "why": "Real and false emails can both start like this."
+       },
+       {
+        "id": "lock",
+        "text": "There were wrong tries on your account.",
+        "clue": false,
+        "why": "This can happen for real, which is why scammers copy it."
+       },
+       {
+        "id": "hour",
+        "text": "Act in 1 hour or lose your money.",
+        "clue": true,
+        "why": "A threat with a short time limit is a warning."
+       },
+       {
+        "id": "code",
+        "text": "Reply with your one-time code.",
+        "clue": true,
+        "why": "A code is for you alone. Never send it to anyone."
+       },
+       {
+        "id": "button",
+        "text": "Unlock my account",
+        "clue": true,
+        "why": "A link in a message may lead to a false sign-in page.",
+        "look": "button"
+       }
+      ],
+      "verdict": "scam",
+      "after": "If you are really locked out, open the official app and choose Forgot password, or ring the number on your card.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "addr"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "hour"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "code"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "button"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You spotted the signs and judged the email",
+       "fail": "Find every warning sign, then choose whether it is a scam.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the address.",
+      "Choose the time limit.",
+      "Choose the request for a code.",
+      "Choose the button.",
+      "Decide that it is a scam."
+     ],
+     "hint": "Look at who sent it, the rush, what it asks for and where the button goes."
+    },
+    {
+     "type": "learn",
+     "title": "If money has already gone",
+     "html": "<p>Stay calm. Scammers trick clever and careful people, so it is not your fault.</p><p>Contact your bank or payment company straight away, using its app or the number on your card. Say it was fraud and ask them to stop or reverse the payment. Then report it to the police or fraud service in your country.</p><p>You may not get all the money back, but acting quickly helps. Keep the messages as proof.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You are locked out of your bank account. What is the safest way to get back in?",
+     "options": [
+      "Use the official app or ring the bank",
+      "Press the link in a message about it",
+      "Ask a stranger online to unlock it",
+      "Keep guessing the password until right"
+     ],
+     "answer": 0,
+     "explain": "Your bank's own app, website or phone number leads to real help. Links and strangers may not.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know how to reach your bank and what to do when money goes wrong.</p>",
+     "remember": [
+      "Reach your bank by its app or an address you typed.",
+      "Never share a password, PIN or one-time code.",
+      "If money has gone, tell the bank straight away."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "video-calls-and-messages",
+   "title": "Video Calls and Messages",
+   "summary": "Join a call, use the buttons and be good company.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you join",
+     "html": "<p>A <strong>video call</strong> lets you see and hear people over the internet. You need a microphone to be heard, a camera to be seen, and speakers or headphones to hear.</p><p>Look at what your camera can see. Move private letters out of view. You can <strong>blur</strong> the background, which makes the room behind you fuzzy. It helps privacy, but it may not hide everything.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Background blur",
+       "say": "A setting that makes the room behind you look fuzzy in a video call."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The buttons in a call",
+     "html": "<p>Most call apps have buttons much like these.</p><ul><li><strong>Microphone</strong>: turn it off to <strong>mute</strong>, so others cannot hear you.</li><li><strong>Camera</strong>: turn your picture on or off. Muting does not do this.</li><li><strong>Chat</strong>: type a message to people in the call.</li><li><strong>Raise hand</strong>: ask to speak.</li><li><strong>Leave</strong>: end the call for you.</li></ul><!--term--><p>Watch for a sign that the call is being recorded.</p>",
+     "terms": [
+      {
+       "word": "Mute",
+       "say": "Switch off your microphone so others cannot hear you."
+      }
+     ],
+     "image": {
+      "src": "computer-course/video-call-buttons.svg",
+      "alt": "A video call on a laptop with buttons for mute, camera, blur and leave.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it: your first practice call",
+     "html": "<p>This call is only pretend. Your own camera and microphone are never used.</p><ol><li>Click, or tap, <strong>Camera</strong> to see the practice picture.</li><li>Try <strong>Blur</strong> on and off.</li><li>Choose <strong>Join the call</strong>, then try <strong>Say hello</strong> with the microphone off.</li></ol>",
+     "win": {
+      "lab": "call"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for Ivan",
+     "html": "<p>Ivan is waiting. Click or tap to turn on the camera, blur the background and turn on the microphone. Join the call and say hello.</p>",
+     "win": {
+      "lab": "call",
+      "do": [
+       [
+        "camera",
+        {
+         "on": true
+        }
+       ],
+       [
+        "background",
+        {
+         "to": "blur"
+        }
+       ],
+       [
+        "mic",
+        {
+         "on": true
+        }
+       ],
+       [
+        "join",
+        {}
+       ],
+       [
+        "speak",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Your camera is on",
+       "fail": "Turn the camera on.",
+       "what": "camera",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The room behind you is blurred",
+       "fail": "Switch the blur on.",
+       "what": "background",
+       "is": "blur"
+      },
+      {
+       "type": "is",
+       "label": "Ivan has heard you",
+       "fail": "Turn the microphone on, join, then say hello.",
+       "what": "heard",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Turn on the camera.",
+      "Turn on blur.",
+      "Turn on the microphone.",
+      "Join the call.",
+      "Say hello."
+     ],
+     "hint": "Set up first, then join."
+    },
+    {
+     "type": "code",
+     "title": "Fault: \"You are muted\"",
+     "html": "<p>Tess is talking, but Ivan says he cannot hear a thing. Click, or tap, the button that fixes it, then say hello. Send the chat message <strong>Sorry, I was muted</strong> too.</p>",
+     "win": {
+      "lab": "call",
+      "joined": true,
+      "camera": true,
+      "do": [
+       [
+        "mic",
+        {
+         "on": true
+        }
+       ],
+       [
+        "speak",
+        {}
+       ],
+       [
+        "chat",
+        {
+         "text": "Sorry, I was muted"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Ivan can hear you now",
+       "fail": "Turn the microphone on, then say hello.",
+       "what": "heard",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "You sent a chat message",
+       "fail": "Type the message in the chat box and send it.",
+       "act": "chat"
+      }
+     ],
+     "solution": [
+      "Turn on the microphone.",
+      "Say hello.",
+      "Type Sorry, I was muted.",
+      "Press Send."
+     ],
+     "hint": "Look at the label under your small picture."
+    },
+    {
+     "type": "learn",
+     "title": "Sharing your screen",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Sharing the whole screen can show others your email, messages and files. Close private things first.</p></aside><p>To <strong>share</strong> is to let others see something on your screen. Where you can, share one <strong>window</strong>, the box that one app is in, and not the whole screen.</p><p>Stop sharing as soon as you have shown what you meant to show.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show the plant list",
+     "html": "<p>Ivan wants to see Tess's plant list. Click or tap to share <strong>one window</strong>. Then stop sharing and leave the call.</p>",
+     "win": {
+      "lab": "call",
+      "joined": true,
+      "mic": true,
+      "camera": true,
+      "do": [
+       [
+        "share",
+        {
+         "what": "window"
+        }
+       ],
+       [
+        "stop_share",
+        {}
+       ],
+       [
+        "leave",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Ivan saw one window",
+       "fail": "Choose to share one window, not the whole screen.",
+       "what": "shared",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "You stopped sharing",
+       "fail": "Press the button that stops sharing.",
+       "act": "stop_share"
+      },
+      {
+       "type": "is",
+       "label": "You left the call",
+       "fail": "Press Leave when you have finished.",
+       "what": "left",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Share one window.",
+      "Stop sharing.",
+      "Leave the call."
+     ],
+     "hint": "One window shows the list and nothing else."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: good company",
+     "html": "<p>Manners matter in calls and in typed messages. Click, or tap, each card and choose a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "good",
+        "label": "Good manners"
+       },
+       {
+        "id": "no",
+        "label": "Not a good idea"
+       }
+      ],
+      "cards": [
+       {
+        "id": "mute",
+        "label": "Mute when you are not speaking",
+        "box": "good",
+        "why": "It stops kettles, dogs and coughs from filling the call."
+       },
+       {
+        "id": "ask",
+        "label": "Ask before you record a call",
+        "box": "good",
+        "why": "People have a right to know they are being recorded."
+       },
+       {
+        "id": "test",
+        "label": "Test your sound before the call",
+        "box": "good",
+        "why": "Nobody has to wait while you find the buttons."
+       },
+       {
+        "id": "shout",
+        "label": "Write a whole message in CAPITALS",
+        "box": "no",
+        "why": "Capitals can read as shouting."
+       },
+       {
+        "id": "share",
+        "label": "Post the meeting link for anyone",
+        "box": "no",
+        "why": "Strangers could join. Send the link only to the people invited."
+       },
+       {
+        "id": "photo",
+        "label": "Share a picture of a caller, unasked",
+        "box": "no",
+        "why": "Ask first. It is their face."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "mute",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "ask",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "test",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "shout",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "share",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "photo",
+         "box": "no"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "All the cards are sorted",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put muting, asking and testing in Good manners.",
+      "Put the other three in Not a good idea."
+     ],
+     "hint": "Think about how the other people would feel."
+    },
+    {
+     "type": "quiz",
+     "ask": "Others on a call cannot hear you speak. What should you check first?",
+     "options": [
+      "Whether your microphone is muted",
+      "Whether your camera is turned on",
+      "Whether your background is blurred",
+      "Whether your hand is still raised"
+     ],
+     "answer": 0,
+     "explain": "A muted microphone is a very common reason. The camera and the blur only change the picture.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can join a call, fix silence and leave politely.</p>",
+     "remember": [
+      "Check the camera view before you join.",
+      "Mute when you are not speaking.",
+      "Share one window, then stop sharing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind-and-careful-online",
+   "title": "Kind, Careful and Fair",
+   "summary": "Be kind, block trouble, rest your eyes and use pictures fairly.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Think before you post",
+     "html": "<p>To <strong>post</strong> is to put words or pictures online for others to see. Stop for a moment first. Is it kind? Is it true? Would the people in it mind?</p><p>You can delete a post, but copies may stay. Someone may have saved or shared it already.</p><p>Typed words have no tone of voice, so a joke can sound rude. If you feel angry, wait and reply later.</p>",
+     "image": {
+      "src": "computer-course/think-before-you-post.svg",
+      "alt": "A message waiting to be sent, with three questions: is it kind, is it true, do they mind.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Block, report and tell",
+     "html": "<p>If somebody is unkind or frightening online, you do not have to answer. To <strong>block</strong> a person stops them contacting you there. To <strong>report</strong> them tells the people who run the site or app.</p><!--term--><p>Keep a copy of the messages, then tell someone you trust. A child should tell a trusted adult. If you are in danger, contact the police.</p><p>It is not your fault that someone chose to be unkind.</p>",
+     "terms": [
+      {
+       "word": "Block",
+       "say": "Stop a person from sending you messages in an app or site."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: post it or not?",
+     "html": "<p>Tess runs a garden group chat. Click, or tap, each card and choose a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "ok",
+        "label": "Fine to post"
+       },
+       {
+        "id": "stop",
+        "label": "Stop and think"
+       }
+      ],
+      "cards": [
+       {
+        "id": "own",
+        "label": "Post your own photo of your beans",
+        "box": "ok",
+        "why": "It is your photo, and nobody else is in it."
+       },
+       {
+        "id": "thanks",
+        "label": "Thank Ivan in the group for his help",
+        "box": "ok",
+        "why": "A kind, true message is a good one to send."
+       },
+       {
+        "id": "angry",
+        "label": "Send a rude reply while you are angry",
+        "box": "stop",
+        "why": "Wait first. Copies can stay even if you delete it."
+       },
+       {
+        "id": "face",
+        "label": "Post a child's photo without asking",
+        "box": "stop",
+        "why": "Ask a parent or carer first."
+       },
+       {
+        "id": "copy",
+        "label": "Post a stranger's picture as your own",
+        "box": "stop",
+        "why": "Someone else made it, so it is not yours to claim."
+       },
+       {
+        "id": "rumour",
+        "label": "Pass on news you have not checked",
+        "box": "stop",
+        "why": "If it is wrong, you have helped to spread it."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "own",
+         "box": "ok"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "thanks",
+         "box": "ok"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "angry",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "face",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "copy",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "rumour",
+         "box": "stop"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "All the cards are sorted",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put your bean photo and the thank you in Fine to post.",
+      "Put the other four in Stop and think."
+     ],
+     "hint": "Ask whether it is kind, true and yours to share."
+    },
+    {
+     "type": "learn",
+     "title": "Take screen breaks",
+     "html": "<p>Screens can hold your attention for longer than you planned. Get up, stretch and look at something far away from time to time.</p><p>You might set a timer, or keep meals and bedtime free of screens. Notice how you feel. If a site or game often leaves you upset or tired, spend less time on it, and talk to someone about it.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Pictures belong to someone",
+     "html": "<p><strong>Copyright</strong> gives the maker of a picture, song or piece of writing control over who copies it. In most countries it is automatic, with no symbol needed.</p><!--term--><p>A <strong>licence</strong> says what you may do with a work. Some allow free use if you give <strong>credit</strong>, which means naming the maker. Credit alone does not give you permission, and free to look at does not mean free to use.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Copyright",
+       "say": "A maker's right to control who may copy their work."
+      },
+      {
+       "word": "Licence",
+       "say": "The rules that say how you may use a work."
+      },
+      {
+       "word": "Credit",
+       "say": "Naming the person who made something."
+      }
+     ],
+     "image": {
+      "src": "computer-course/credit-under-a-picture.svg",
+      "alt": "A sunflower picture with a credit line under it naming its maker.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Read the licence",
+     "html": "<p>Good credit gives the <strong>title</strong>, the <strong>maker</strong>, where you found it and the licence.</p><p><strong>Creative Commons</strong> is a well-known family of licences. Each of its licences asks for credit. Some also say no selling, or no changes, so read which one it is.</p><p><strong>All rights reserved</strong> means ask the owner before you use it.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a picture for the poster",
+     "html": "<p>Tess needs a sunflower picture for the open day. Click, or tap, the picture on Open Pics that she may use and download it. Read each licence first.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "openpics.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "web_download",
+        {
+         "file": "sunflower-field"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The sunflower picture is in Downloads",
+       "fail": "Read the licences, then download the sunflower field.",
+       "what": "web.downloads",
+       "has": "sunflower-field"
+      }
+     ],
+     "solution": [
+      "Read the licence under each picture.",
+      "Download the sunflower field."
+     ],
+     "hint": "One picture says Free to use."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: keep the credit",
+     "html": "<p>Tess downloads the tomato basket picture and must remember who made it. Click, or tap, <strong>Download</strong> under it. Then open <strong>Notepad</strong>, type <strong>Photo by Sam Bell</strong> and save the note in Documents with the name <strong>Credit</strong>.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "openpics.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "web_download",
+        {
+         "file": "tomato-basket"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Photo by Sam Bell"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Credit"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The tomato picture is in Downloads",
+       "fail": "Download the tomato basket.",
+       "what": "web.downloads",
+       "has": "tomato-basket"
+      },
+      {
+       "type": "file",
+       "label": "The credit is saved in Documents",
+       "fail": "Save a note called Credit in Documents that names Sam Bell.",
+       "path": "Documents/Credit.txt",
+       "has": "Sam Bell"
+      }
+     ],
+     "solution": [
+      "Download the tomato basket.",
+      "Open Notepad from Start.",
+      "Type Photo by Sam Bell.",
+      "Choose Save as.",
+      "Choose Documents, type Credit and save."
+     ],
+     "hint": "The maker's name is written under the picture."
+    },
+    {
+     "type": "quiz",
+     "ask": "You find a lovely photo online with no licence written beside it. What should you do?",
+     "options": [
+      "Ask the owner before you use it",
+      "Use it, since no rule is shown there",
+      "Use it and write your own name under it",
+      "Cut off the edges and use it as new"
+     ],
+     "answer": 0,
+     "explain": "Copyright is usually automatic, so a missing notice does not make a picture free to use.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can be kind, guard your time and treat other people's work fairly.</p>",
+     "remember": [
+      "Think before you post, as copies can stay.",
+      "Block, report and tell someone you trust.",
+      "Check the licence, and give credit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-section-9-quiz-and-project",
+   "title": "Section 9 Quiz and Project",
+   "summary": "Check what you know, then get ready for the open day.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A form marks a box as optional. What does this mean?",
+     "options": [
+      "You may leave the box empty",
+      "You must fill it in to send it",
+      "It has been filled in for you",
+      "It costs extra if you use it"
+     ],
+     "answer": 0,
+     "explain": "Optional boxes are your choice. Give only what is needed.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which way to pay a shop is the hardest to get back if things go wrong?",
+     "options": [
+      "A direct bank transfer to them",
+      "A payment made with a credit card",
+      "A payment made with a debit card",
+      "A trusted online payment service"
+     ],
+     "answer": 0,
+     "explain": "A bank transfer is very hard to reverse. Cards and payment services may offer ways to claim.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A text asks for a small fee to deliver a parcel and gives a link. What should you do?",
+     "options": [
+      "Check on the company's own website",
+      "Tap the link and pay the fee quickly",
+      "Reply and ask if the text is genuine",
+      "Send it to friends so they can decide"
+     ],
+     "answer": 0,
+     "explain": "Surprise fee texts are a common scam. Reach the company your own way.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "In a video call, which choice keeps your email private while you show a list?",
+     "options": [
+      "Share only the window with the list",
+      "Share the whole screen for everyone",
+      "Turn your camera off and talk about it",
+      "Blur your background before you share"
+     ],
+     "answer": 0,
+     "explain": "Sharing one window shows that app only. Blur changes the camera picture, not the screen share.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A picture's licence says free to use with credit. What should you do when you use it?",
+     "options": [
+      "Name the person who made it",
+      "Say that you took it yourself",
+      "Remove the licence words first",
+      "Pay whoever asks you online"
+     ],
+     "answer": 0,
+     "explain": "Credit means naming the maker, as the licence asks.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: ready for the open day",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Use only the made-up details and Tess's practice card. Never type your own.</p></aside><p>Click, or tap, your way through three jobs for Tess's open day, using the practice PC.</p><ol><li>Buy <strong>2 packets of tomato seeds</strong> from seedshop.example, to collect, with her practice card. Do not save the card.</li><li>Download the sunflower picture that she may use from openpics.example.</li><li>Email it to <strong>ivan@greenlane.example</strong> with the subject <strong>Poster</strong>. Attach it, and type this message: <strong>Photo by Ana Reyes</strong>.</li></ol>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "start.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "browser",
+         "page": "seedshop.example"
+        }
+       ],
+       [
+        "shop_add",
+        {
+         "item": "tomato-seeds",
+         "qty": 2
+        }
+       ],
+       [
+        "web_link",
+        {
+         "to": "seedshop.example/checkout"
+        }
+       ],
+       [
+        "shop_checkout",
+        {
+         "delivery": "collect",
+         "pay": "card",
+         "save_card": false
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "browser",
+         "page": "openpics.example"
+        }
+       ],
+       [
+        "web_download",
+        {
+         "file": "sunflower-field"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "mail"
+        }
+       ],
+       [
+        "mail_send",
+        {
+         "to": "ivan@greenlane.example",
+         "subject": "Poster",
+         "body": "Photo by Ana Reyes",
+         "attach": "Downloads/sunflower-field.jpg"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The seeds are ordered to collect",
+       "fail": "Order 2 tomato seeds to collect. The total is £6.00.",
+       "what": "web.orders[delivery=collect].total",
+       "is": 6
+      },
+      {
+       "type": "is",
+       "label": "The card was not saved",
+       "fail": "Leave the box for saving the card empty.",
+       "what": "web.orders[delivery=collect].save_card",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The picture is in Downloads",
+       "fail": "Download the sunflower field from openpics.example.",
+       "what": "web.downloads",
+       "has": "sunflower-field"
+      },
+      {
+       "type": "is",
+       "label": "Ivan has the picture",
+       "fail": "Send the email to Ivan with the sunflower file attached.",
+       "what": "sent[to=ivan@greenlane.example].attach",
+       "is": "Downloads/sunflower-field.jpg"
+      },
+      {
+       "type": "is",
+       "label": "The maker is credited",
+       "fail": "Name the maker in the message: Photo by Ana Reyes.",
+       "what": "sent[to=ivan@greenlane.example].body",
+       "has": "Ana Reyes"
+      }
+     ],
+     "solution": [
+      "Open seedshop.example and add 2 tomato seeds.",
+      "Go to checkout, choose collect and the practice card, and place the order.",
+      "Open openpics.example and download the sunflower field.",
+      "Open Mail and choose New email.",
+      "Enter Ivan's address and the subject Poster.",
+      "Type Photo by Ana Reyes as the message.",
+      "Attach sunflower-field.jpg and send."
+     ],
+     "hint": "Do one job at a time: shop, picture, then email.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can join, buy, pay, call and share online with care. Well done.</p><p>Want more? The <a href=\"../windows-course/index.html\">Windows 11 course</a> goes further with email, the web and staying safe.</p>",
+     "remember": [
+      "Give only what is needed and read every tick.",
+      "Check the shop, the total and the way you pay.",
+      "Be kind, and credit the maker."
+     ]
+    }
+   ]
+  }
+ ]
+}

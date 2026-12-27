@@ -1,0 +1,1544 @@
+{
+ "lessons": [
+  {
+   "id": "viruses-spyware-and-hackers",
+   "title": "Viruses, Spyware and Hackers",
+   "summary": "Know the main dangers and use Windows Security to scan.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Harmful software",
+     "html": "<p><strong>Malware</strong> means harmful software. It comes in different kinds.</p><!--term--><ul><li>A <strong>virus</strong> spreads by copying itself.</li><li><strong>Spyware</strong> watches what you do, in secret.</li><li><strong>Ransomware</strong> locks your files and demands money.</li></ul><p>A <strong>hacker</strong>, in this course, means someone who breaks into accounts or devices. Good habits stop a lot of this trouble.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Malware",
+       "say": "Harmful software, such as a virus or spyware."
+      },
+      {
+       "word": "Hacker",
+       "say": "Someone who breaks into accounts or devices."
+      }
+     ],
+     "image": {
+      "src": "computer-course/three-kinds-of-harm.svg",
+      "alt": "Three kinds of harmful software: a virus copying itself, spyware watching and ransomware locking files.",
+      "width": 640,
+      "height": 310
+     }
+    },
+    {
+     "type": "learn",
+     "title": "How it gets in",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not open a file or link that you did not expect, even if the name on it looks familiar. Check with the sender another way first.</p></aside><p>Harmful software often needs a way in. The common ways are:</p><ul><li>a bad <strong>attachment</strong> (a file sent with a message)</li><li>a bad <strong>link</strong> (words or a button that open a page)</li><li>a download from a place you do not trust</li><li>a fake app that pretends to be useful</li><li>old software that has not had its updates</li></ul>",
+     "image": {
+      "src": "computer-course/ways-harm-gets-in.svg",
+      "alt": "Harm reaching a PC through an attachment, a link, a download and old software.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name the trouble",
+     "html": "<p>Ivan has heard some stories at the garden. Click, or tap, a card and then the box that names the trouble.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "virus",
+        "label": "Virus"
+       },
+       {
+        "id": "spy",
+        "label": "Spyware"
+       },
+       {
+        "id": "ransom",
+        "label": "Ransomware"
+       }
+      ],
+      "cards": [
+       {
+        "id": "copy",
+        "label": "A bad program copies itself from file to file",
+        "box": "virus",
+        "why": "Spreading by copying itself is what a virus does."
+       },
+       {
+        "id": "watch",
+        "label": "A hidden program records what is typed",
+        "box": "spy",
+        "why": "Watching in secret is what spyware does."
+       },
+       {
+        "id": "lock",
+        "label": "Photos are locked and a note asks for money",
+        "box": "ransom",
+        "why": "Locking files and demanding money is ransomware."
+       },
+       {
+        "id": "peek",
+        "label": "A secret app notes which sites are visited",
+        "box": "spy",
+        "why": "It is spying on the person."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "copy",
+         "box": "virus"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "watch",
+         "box": "spy"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "lock",
+         "box": "ransom"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "peek",
+         "box": "spy"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every story has its name",
+       "fail": "Place the cards that are left. Think about what each program does.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the copying program in Virus.",
+      "Put the typing recorder in Spyware.",
+      "Put the locked photos in Ransomware.",
+      "Put the secret app in Spyware."
+     ],
+     "hint": "Copying, watching or locking?"
+    },
+    {
+     "type": "learn",
+     "title": "Windows Security",
+     "html": "<p><strong>Windows Security</strong> is built into Windows. Its part called <strong>Virus &amp; threat protection</strong> guards against viruses, malware and ransomware. It scans by itself.</p><!--term--><p>You can also ask for a <strong>scan</strong>, which is a check for harmful files. A <strong>Quick scan</strong> is the shorter one. A <strong>Full scan</strong> checks every file and takes longer. If you think a PC is infected, a full scan is advised.</p><p>No protection stops everything, so good habits still matter.</p>",
+     "terms": [
+      {
+       "word": "Scan",
+       "say": "A check of the files on a device, looking for harmful software."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a quick check",
+     "html": "<p>Tess wants to know that the garden PC is being looked after. Click, or tap, <strong>Start</strong> on the practice PC. Open Settings, choose Privacy &amp; security, then open Windows Security. Choose Virus &amp; threat protection and run a Quick scan.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "security"
+        }
+       ],
+       [
+        "scan",
+        {
+         "kind": "quick"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "A quick scan has finished",
+       "fail": "Open Windows Security, then Virus & threat protection, and choose Quick scan. Wait for it to end.",
+       "act": "scan",
+       "args": {
+        "kind": "quick"
+       }
+      }
+     ],
+     "solution": [
+      "Open Start, then Settings.",
+      "Choose Privacy & security.",
+      "Open Windows Security.",
+      "Choose Virus & threat protection.",
+      "Choose Quick scan."
+     ],
+     "hint": "The scan button is in Virus & threat protection."
+    },
+    {
+     "type": "learn",
+     "title": "Updates close the gaps",
+     "html": "<p>An <strong>update</strong> is a fix or improvement from the maker. Old software can have gaps that malware uses, so install updates for Windows and your apps.</p><p>Ordinary support for <strong>Windows 10</strong> ended on 14 October 2025. Home users who sign up for Extended Security Updates can get extra security updates until 12 October 2027. If a PC still has Windows 10, ask someone you trust to check it.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: deal with a threat",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not open a file that Windows Security has warned you about.</p></aside><p>Ivan downloaded something called free-seeds and Windows has flagged it. Click or tap to open <strong>Windows Security</strong> on the practice PC. Run a <strong>Full scan</strong> (it is under Scan options), then remove the threat.</p>",
+     "win": {
+      "files": {
+       "Downloads/free-seeds.exe": {
+        "kb": 900
+       }
+      },
+      "state": {
+       "sec": {
+        "threats": [
+         {
+          "name": "Harmful file: free-seeds",
+          "file": "Downloads/free-seeds.exe"
+         }
+        ]
+       }
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "security"
+        }
+       ],
+       [
+        "scan",
+        {
+         "kind": "full"
+        }
+       ],
+       [
+        "threat_remove",
+        {
+         "name": "Harmful file: free-seeds"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "A full scan has finished",
+       "fail": "In Virus & threat protection, open Scan options, choose Full scan, then Scan now.",
+       "act": "scan",
+       "args": {
+        "kind": "full"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The threat has been removed",
+       "fail": "Choose Remove beside the threat.",
+       "what": "sec.threats",
+       "len": 0
+      }
+     ],
+     "solution": [
+      "Open Start, then Settings, then Privacy & security.",
+      "Open Windows Security.",
+      "Choose Virus & threat protection.",
+      "Open Scan options.",
+      "Choose Full scan, then Scan now.",
+      "Choose Remove."
+     ],
+     "hint": "Scan first, then remove what is listed."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does ransomware do?",
+     "options": [
+      "It locks your files and asks for money",
+      "It copies your photos to a cloud folder",
+      "It makes your screen brighter at night",
+      "It updates old apps without asking you"
+     ],
+     "answer": 0,
+     "explain": "Ransomware holds files hostage and demands payment.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know the main kinds of malware, how they get in, and how to ask Windows to check.</p>",
+     "remember": [
+      "Do not open files or links you did not expect.",
+      "Keep Windows and apps updated.",
+      "Use a full scan if you think a PC is infected."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strong-passwords",
+   "title": "Strong Passwords and Two-Step Sign-In",
+   "summary": "Protect accounts with long passwords, passkeys and codes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What makes a password strong",
+     "html": "<p>A <strong>password</strong> is a secret you type to prove that an account is yours. A good way to make one is to join <strong>three random words</strong>, words that have nothing to do with each other.</p><!--term--><p>Longer is stronger. Experts in the United States tell services to ask for at least 15 characters when a password is the only check. Do not use names, dates or pets, because other people can find them out.</p>",
+     "terms": [
+      {
+       "word": "Password",
+       "say": "A secret you type to get into an account."
+      }
+     ],
+     "image": {
+      "src": "computer-course/long-random-password.svg",
+      "alt": "Four unrelated things, a kettle, violin, pebble and orange, above a long hidden password.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One account, one password",
+     "html": "<p>Use a <strong>different password for every account</strong>, above all for email. If one leaks, the others stay safe. Change a password when it has leaked or someone else knows it, not on a timetable.</p><p>A <strong>password manager</strong> (a locked store, or your browser) can make and keep them for you. Writing passwords down is acceptable if the paper stays private and away from the computer.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Password manager",
+       "say": "A tool that makes, stores and fills in your passwords."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: choose and save",
+     "html": "<p>Tess is making an account for the garden website. Click, or tap, the strongest password, then save it in the password manager. The passwords on this page are made up and everyone can see them. Never use one of them yourself.</p>",
+     "win": {
+      "lab": "password",
+      "steps": [
+       "choose",
+       "save"
+      ],
+      "choices": [
+       {
+        "id": "date",
+        "text": "tess1984",
+        "ok": false,
+        "why": "A name and a year can be found out."
+       },
+       {
+        "id": "words",
+        "text": "kettle violin pebble orange",
+        "ok": true,
+        "why": "It is long, and the words are not connected."
+       },
+       {
+        "id": "short",
+        "text": "Bean7!",
+        "ok": false,
+        "why": "It is short. A symbol does not make up for that."
+       },
+       {
+        "id": "garden",
+        "text": "greenlanegarden",
+        "ok": false,
+        "why": "It is the name of her garden, so it can be guessed."
+       }
+      ],
+      "do": [
+       [
+        "choose",
+        {
+         "id": "words"
+        }
+       ],
+       [
+        "save",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A strong password is chosen",
+       "fail": "Look for a long one made of unconnected words.",
+       "what": "chosen",
+       "is": "words"
+      },
+      {
+       "type": "is",
+       "label": "The password is saved",
+       "fail": "Choose Save the password.",
+       "what": "saved",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose kettle violin pebble orange.",
+      "Choose Save the password."
+     ],
+     "hint": "Long and random beats short and clever."
+    },
+    {
+     "type": "learn",
+     "title": "Two-step sign-in",
+     "html": "<p><strong>Two-step sign-in</strong> (also called two-step verification) asks for a second proof after your password. Often it is a short code sent to, or shown on, your phone.</p><!--term--><aside class=\"callout callout-red\"><p><strong>Warning:</strong> Never share a code, even if someone asks for it. Anyone who has your password and the code can get in.</p></aside><p>Turn two-step sign-in on where you can, starting with your email.</p>",
+     "terms": [
+      {
+       "word": "Two-step sign-in",
+       "say": "Signing in with a password and then a second proof, such as a code."
+      }
+     ],
+     "image": {
+      "src": "computer-course/two-locks.svg",
+      "alt": "A door with two locks, one for a password and one for a code on a phone.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Passkeys",
+     "html": "<p>A <strong>passkey</strong> signs you in with your device's face scan, fingerprint or PIN, and it resists fake websites. The UK's National Cyber Security Centre advises using one where a service offers it.</p><!--term--><p>Not every website has passkeys yet. Adding one may not remove your old password, so keep that password strong too.</p>",
+     "terms": [
+      {
+       "word": "Passkey",
+       "say": "A way to sign in using your own device's face, fingerprint or PIN instead of typing a password."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: protect the account",
+     "html": "<p>Now give the garden account a second lock. Click or tap to turn on two-step sign-in, sign in and type the code from the drawn phone. Then answer the phone when it rings.</p>",
+     "win": {
+      "lab": "password",
+      "steps": [
+       "twostep",
+       "signin",
+       "refuse"
+      ],
+      "do": [
+       [
+        "twostep",
+        {}
+       ],
+       [
+        "signin",
+        {}
+       ],
+       [
+        "code",
+        {
+         "text": "482913"
+        }
+       ],
+       [
+        "refuse",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Two-step sign-in is on",
+       "fail": "Use the switch to turn it on.",
+       "what": "twostep",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "You signed in with the code",
+       "fail": "Choose Sign in, then type the six numbers shown on the phone.",
+       "what": "signedin",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The code stayed private",
+       "fail": "When the caller asks for the code, say no and hang up.",
+       "what": "kept",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Turn on two-step sign-in.",
+      "Choose Sign in.",
+      "Type 482913.",
+      "Choose Enter the code.",
+      "Choose Say no and hang up."
+     ],
+     "hint": "A code is for you only."
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone rings and asks you to read out your sign-in code. What should you do?",
+     "options": [
+      "Refuse, hang up and keep the code to yourself",
+      "Read it slowly so that the caller can copy it",
+      "Give half of the code and keep the rest back",
+      "Text the code to the caller's phone instead"
+     ],
+     "answer": 0,
+     "explain": "A code opens your account. Never share it, whoever says they need it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can protect an account far better than with one short word.</p>",
+     "remember": [
+      "Three random words make a long password.",
+      "A different password for every account, above all email.",
+      "Use passkeys or two-step sign-in where offered. Never share a code."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spot-a-scam",
+   "title": "Spot a Scam",
+   "summary": "Find the warning signs in messages before you act on them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is a scam?",
+     "html": "<p>A <strong>scam</strong> is a trick to get your money, password or details. <strong>Phishing</strong> is a scam message that pretends to be from someone you trust. It may come by email, text or chat.</p><!--term--><p>Watch for hurry or threats, a link or attachment you did not expect, and a familiar name where something seems off.</p><p>A message can look very convincing and still be false. A neat design or good spelling proves nothing.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Scam",
+       "say": "A trick to get your money, passwords or details."
+      },
+      {
+       "word": "Phishing",
+       "say": "A scam message pretending to be from someone you trust."
+      }
+     ],
+     "image": {
+      "src": "computer-course/pause-and-check.svg",
+      "alt": "Tess stopping to check a message that hurries, has a link and comes from an unknown person.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check another way",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not use the links or phone numbers inside a suspect message.</p></aside><p>Go to the organisation yourself, by typing its own address or opening its app. For a friend, ring the number you already have.</p><p>Look closely at the sender's <strong>address</strong>, not only the name. One changed letter or an extra word can matter. Most messages are genuine, so you do not need to fear them all. Pause when a message asks for something.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a library email",
+     "html": "<p>Tess has an email that says it is from the library. Click, or tap, each warning sign, then decide. Use the message activity below.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "email",
+      "from": "City Library",
+      "address": "desk@citylibrary-fines.example.net",
+      "address_clue": {
+       "id": "addr",
+       "why": "The library's real address ends in citylibrary.example. This one only looks like it."
+      },
+      "from_why": "A name you know can be typed by anyone. Check the address too.",
+      "subject": "Pay your fine today",
+      "lines": [
+       {
+        "id": "hello",
+        "text": "Dear reader,",
+        "clue": false,
+        "why": "A greeting alone proves nothing either way."
+       },
+       {
+        "id": "rush",
+        "text": "Pay within 2 hours or your library card will be closed for good.",
+        "clue": true,
+        "why": "It hurries and frightens you, so that you do not stop to think."
+       },
+       {
+        "id": "file",
+        "text": "Open the attached file to see what you owe.",
+        "clue": true,
+        "why": "An attachment you did not expect can carry malware."
+       },
+       {
+        "id": "link",
+        "text": "Sign in here with your email password",
+        "clue": true,
+        "look": "button",
+        "why": "An unexpected link that asks for a password is a big warning."
+       },
+       {
+        "id": "bye",
+        "text": "Thank you, The Library Team",
+        "clue": false,
+        "why": "A polite ending is common. It does not prove who wrote it."
+       }
+      ],
+      "verdict": "scam",
+      "after": "Do not open the file or the link. Go to the library by its own website or phone number, then report the email.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "addr"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "rush"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "file"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "link"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You found the signs and judged it",
+       "fail": "Find every warning sign, then choose your decision.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the sender's address.",
+      "Choose the two hour warning.",
+      "Choose the line about the file.",
+      "Choose the sign in button.",
+      "Choose This is a scam."
+     ],
+     "hint": "Look at the address, the hurry and what it asks you to do."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a text from a friend?",
+     "html": "<p>A text arrives that seems to be from Ivan. Click, or tap, the parts that worry you, then decide.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "text",
+      "from": "Ivan (new number)",
+      "address": "07700 900456",
+      "from_clue": {
+       "id": "name",
+       "why": "A familiar name with something new about it needs checking."
+      },
+      "address_why": "A number on its own proves nothing. Compare it with the one you already have.",
+      "lines": [
+       {
+        "id": "hi",
+        "text": "Hi, it is me. My phone broke, so this is my new number.",
+        "clue": true,
+        "why": "A sudden new number is how a stranger can pretend to be a friend."
+       },
+       {
+        "id": "garden",
+        "text": "Hope the garden is doing well.",
+        "clue": false,
+        "why": "Friendly words are normal. Anyone can write them."
+       },
+       {
+        "id": "money",
+        "text": "I need money today. Please send it to this account.",
+        "clue": true,
+        "why": "It asks for money in a hurry."
+       },
+       {
+        "id": "secret",
+        "text": "Do not ring me, and please tell nobody.",
+        "clue": true,
+        "why": "It tries to stop you checking. A real friend would not mind."
+       }
+      ],
+      "verdict": "scam",
+      "after": "Do not reply or pay. Ring Ivan on the number you already had. Then report the text and delete it.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "name"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "hi"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "money"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "secret"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You found the signs and judged it",
+       "fail": "Find every warning sign, then choose your decision.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the name with new number.",
+      "Choose the line about the broken phone.",
+      "Choose the request for money.",
+      "Choose the line about not ringing.",
+      "Choose This is a scam."
+     ],
+     "hint": "What would you want to check with the real Ivan?"
+    },
+    {
+     "type": "learn",
+     "title": "Report it",
+     "html": "<p>Use the <strong>report button</strong> in your email or message app. Then remove the message.</p><p>Some countries also have their own reporting service. In the UK, you can forward scam texts to <strong>7726</strong> and scam emails to <strong>report@phishing.gov.uk</strong>. In other places, look up the official service in your country.</p><p>Reporting helps to protect other people as well as you.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: report the parcel email",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not open the link in this email.</p></aside><p>A suspect parcel email is in Tess's inbox. Click or tap to open <strong>Mail</strong> on the practice PC. Open the message from Parcel Office and report it as phishing.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "mail"
+        }
+       ],
+       [
+        "mail_report",
+        {
+         "id": "m2"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The scam email is reported",
+       "fail": "Open the Parcel Office email and choose Report phishing.",
+       "what": "mail[id=m2].state",
+       "is": "reported"
+      }
+     ],
+     "solution": [
+      "Open Mail.",
+      "Open the Parcel Office email.",
+      "Choose Report phishing."
+     ],
+     "hint": "The report button is above the message."
+    },
+    {
+     "type": "quiz",
+     "ask": "A text says your bank account will close today unless you tap its link. What is best?",
+     "options": [
+      "Leave the link and contact the bank yourself",
+      "Tap the link quickly before the day is over",
+      "Reply to the text and ask if it is honest",
+      "Forward it to a friend to tap it for you"
+     ],
+     "answer": 0,
+     "explain": "Use the bank's own app, website or the number on your card, not anything in the text.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can slow down, look for signs and check another way.</p>",
+     "remember": [
+      "Hurry, odd links and odd senders are warning signs.",
+      "A convincing look proves nothing.",
+      "Check by a route you already trust, then report."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fake-support-calls",
+   "title": "Fake Support Calls and Pop-Ups",
+   "summary": "Handle frightening warnings and callers who want to get into your PC.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Scary pop-ups",
+     "html": "<p>A <strong>pop-up</strong> is a box or window that appears on top of what you were doing. A fake warning may fill the screen, play sounds or look locked. It asks you to phone for help.</p><!--term--><p>Real Microsoft warnings <strong>never</strong> show a phone number. Do not call the number. A web page like this is trying to frighten you.</p>",
+     "terms": [
+      {
+       "word": "Pop-up",
+       "say": "A box or window that suddenly appears over what you were doing."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Close it",
+     "html": "<p>Close the browser, which is the app that shows web pages. If it will not close:</p><ol><li>Press <strong>Alt+F4</strong> if you have a keyboard.</li><li>Or open <strong>Task Manager</strong> (Ctrl+Shift+Esc on a keyboard), choose the browser and select <strong>End task</strong>.</li><li>Or restart the computer, using its power menu.</li></ol><p>On a phone or tablet, close the browser or restart the device. When the browser opens again, do not bring back the old pages.</p>",
+     "image": {
+      "src": "computer-course/hang-up-and-close.svg",
+      "alt": "Ivan hanging up a phone call, and a warning window being closed on a laptop.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: close the fake warning",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not call the number on the page.</p></aside><p>A loud warning has filled the browser on the practice PC. Click or tap to close the <strong>browser</strong> safely.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "pc-alert.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "browser"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The warning page is closed",
+       "fail": "Close the browser window, or choose Close this page.",
+       "app": "browser"
+      }
+     ],
+     "solution": [
+      "Choose Close this page, or close the browser window."
+     ],
+     "hint": "You do not need to do anything the page asks."
+    },
+    {
+     "type": "learn",
+     "title": "Callers who want control",
+     "html": "<p><strong>Remote access</strong> lets someone far away see and control your computer. Scam callers ask for it.</p><!--term--><p>Microsoft does not ring you unless you asked it to. If a caller like this rings, <strong>hang up</strong>. Give no remote access, no information and no payment. A demand to pay with gift cards or crypto (internet money) is a scam.</p><p>If you want help, you choose who to ring, using a number you found yourself.</p>",
+     "terms": [
+      {
+       "word": "Remote access",
+       "say": "Letting another person see and control your computer from somewhere else."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: listen to the caller",
+     "html": "<p>Ivan writes down what a caller says. Click, or tap, each warning sign in the call activity, then decide.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "call",
+      "from": "Unknown caller",
+      "from_why": "Not knowing the number is not proof. Listen to what is asked.",
+      "lines": [
+       {
+        "id": "hello",
+        "text": "Good morning. How are you today?",
+        "clue": false,
+        "why": "Callers of every kind say hello."
+       },
+       {
+        "id": "company",
+        "text": "I am ringing from Microsoft about your computer.",
+        "clue": true,
+        "why": "Microsoft does not ring you unasked."
+       },
+       {
+        "id": "virus",
+        "text": "Your PC is sending out viruses and will stop working tonight.",
+        "clue": true,
+        "why": "Fright and a deadline are meant to rush you."
+       },
+       {
+        "id": "remote",
+        "text": "Install this app so that I can control your screen.",
+        "clue": true,
+        "why": "This would let a stranger into your PC."
+       },
+       {
+        "id": "gift",
+        "text": "Then pay me with gift cards.",
+        "clue": true,
+        "why": "A demand for gift cards or crypto (internet money) is a scam."
+       },
+       {
+        "id": "wait",
+        "text": "I will hold the line while you find a pen.",
+        "clue": false,
+        "why": "Waiting is not a sign by itself. The requests are."
+       }
+      ],
+      "verdict": "scam",
+      "after": "Hang up. You do not need to be polite or explain. Do not ring back on a number the caller gave you.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "company"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "virus"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "remote"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "gift"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You found the signs and judged it",
+       "fail": "Find every warning sign, then choose your decision.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the line about Microsoft.",
+      "Choose the line about viruses.",
+      "Choose the line about controlling the screen.",
+      "Choose the line about gift cards.",
+      "Choose This is a scam."
+     ],
+     "hint": "Listen for who rang whom, and what they want."
+    },
+    {
+     "type": "learn",
+     "title": "Finding real help",
+     "html": "<p>If you are still worried after closing the warning, ask for help that <strong>you</strong> choose. That could be someone you trust, the shop that sold the computer, or the maker's own website.</p><p>Type the address yourself, or use a number from a receipt or letter you already had. Do not use a number from the warning or the caller. Say what you saw and what you did. It is nothing to be ashamed of.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A full-screen warning shows a phone number to call. What should you do first?",
+     "options": [
+      "Do not call, and close the browser",
+      "Call the number and follow the advice",
+      "Pay the fee shown to unlock the screen",
+      "Type your password into the warning box"
+     ],
+     "answer": 0,
+     "explain": "Real Microsoft warnings never show a phone number. Close the page instead.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can stay calm when a screen shouts or a stranger rings.</p>",
+     "remember": [
+      "Never ring a number in a pop-up.",
+      "Hang up on callers who want remote access or payment.",
+      "Close the browser, or restart if it will not close."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keep-your-life-private",
+   "title": "Something Went Wrong? Privacy and Quick Action",
+   "summary": "Keep private things private, and know what to do after a mistake.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Keep these to yourself",
+     "html": "<p>Some things should not be posted online. Once something is shared, you may not be able to take it back.</p><ul><li>passwords and sign-in codes</li><li>identity documents and their numbers</li><li>bank or card details</li><li>your home address</li><li>travel plans while they are happening</li></ul><p>Tess can share holiday photos after she gets home, so that strangers do not learn that the house is empty.</p>",
+     "image": {
+      "src": "computer-course/keep-to-yourself.svg",
+      "alt": "A locked box holding a key, bank card, identity card, house and ticket, to be kept private.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What may apps use?",
+     "html": "<p>An <strong>app permission</strong> is your yes or no to an app using something, such as the camera, microphone or location (where you are).</p><!--term--><p>On Windows 11, open Start, Settings, then <strong>Privacy &amp; security</strong>. Choose Camera, Microphone or Location and switch off what you do not want. These switches mostly control apps from the Microsoft Store. Other desktop apps may not be listed.</p>",
+     "terms": [
+      {
+       "word": "App permission",
+       "say": "Your choice about whether an app may use your camera, microphone or location."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Problem: too many listeners",
+     "html": "<p>Tess does not want Snipping Tool to use the microphone, and nothing needs her location. Click, or tap, to open <strong>Settings</strong> on the practice PC. Change both under Privacy &amp; security. Leave the browser's microphone on for calls.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "privacy/microphone"
+        }
+       ],
+       [
+        "perm",
+        {
+         "what": "microphone",
+         "app": "snip",
+         "on": false
+        }
+       ],
+       [
+        "perm",
+        {
+         "what": "location",
+         "on": false
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Snipping Tool cannot use the microphone",
+       "fail": "In Microphone, switch off Snipping Tool.",
+       "what": "perm.microphone.apps.snip",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Location access is off",
+       "fail": "In Location, switch off Location access at the top.",
+       "what": "perm.location.on",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The browser can still use the microphone",
+       "fail": "Turn the browser's microphone switch back on.",
+       "what": "perm.microphone.apps.browser",
+       "given": true,
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Start, then Settings.",
+      "Choose Privacy & security, then Microphone.",
+      "Switch off Snipping Tool.",
+      "Go back, choose Location.",
+      "Switch off Location access."
+     ],
+     "hint": "One switch is for one app. The top switch is for all apps."
+    },
+    {
+     "type": "learn",
+     "title": "Cookies",
+     "html": "<p><strong>Cookies</strong> are small files a website saves in your browser. Some remember that you signed in or what is in your basket. Others can follow your visits, to choose adverts.</p><!--term--><p>A cookie box often appears on a first visit. You can usually reject the ones that are not essential. Rejecting them does not block all adverts.</p>",
+     "terms": [
+      {
+       "word": "Cookies",
+       "say": "Small files that websites save in your browser."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Problem: the cookie box",
+     "html": "<p>Tess wants to read about watering tomatoes without extra cookies. Click or tap to open the <strong>browser</strong> on the practice PC. Go to <strong>growguide.example/tomatoes</strong> and reject the extra cookies.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "browser",
+         "page": "growguide.example/tomatoes"
+        }
+       ],
+       [
+        "web_cookies",
+        {
+         "choice": "reject"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The extra cookies are rejected",
+       "fail": "Visit the growguide page and choose Reject all.",
+       "act": "web_cookies",
+       "args": {
+        "choice": "reject"
+       }
+      }
+     ],
+     "solution": [
+      "Open the browser.",
+      "Type growguide.example/tomatoes in the address bar and go.",
+      "Choose Reject all."
+     ],
+     "hint": "Both buttons are the same size. Read them."
+    },
+    {
+     "type": "learn",
+     "title": "If you clicked or shared",
+     "html": "<p>Anyone can be caught. Stay calm and act soon.</p><ul><li><strong>Clicked a bad link or installed something:</strong> run a full scan. Remove any app the scammer had you install.</li><li><strong>Typed or told a password:</strong> change it, and everywhere you reused it. Turn on two-step sign-in.</li><li><strong>Gave remote access:</strong> update your security software, scan, change passwords and get help from someone you trust.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "If you paid",
+     "html": "<p>Contact your bank or card company <strong>at once</strong>, using the number on your card or its app. Ask them to stop or refund the payment. For a gift card, ring the card's company and keep the card and receipt.</p><p>Tell the police or your country's fraud service. The money may not come back, but acting fast helps. Be wary of anyone who offers to get it back for a fee.</p>",
+     "image": {
+      "src": "computer-course/act-fast.svg",
+      "alt": "Three calm steps after a mistake: ring the bank, make a new password and scan the computer.",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "code",
+     "title": "Problem: what should happen first?",
+     "html": "<p>Six things have gone wrong for Tess and Ivan. Click, or tap, a card and then the best first step in the match activity.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "bank",
+        "label": "Contact the bank or card company"
+       },
+       {
+        "id": "password",
+        "label": "Change the password"
+       },
+       {
+        "id": "scan",
+        "label": "Run a full scan"
+       }
+      ],
+      "cards": [
+       {
+        "id": "paid",
+        "label": "Ivan paid a fake shop by card",
+        "box": "bank",
+        "why": "Ask the card company to stop or refund the payment, as soon as you can."
+       },
+       {
+        "id": "details",
+        "label": "Tess gave card numbers to a caller",
+        "box": "bank",
+        "why": "The bank can watch or block the card."
+       },
+       {
+        "id": "typed",
+        "label": "Ivan typed a password on a fake page",
+        "box": "password",
+        "why": "Change it there and anywhere else it was used."
+       },
+       {
+        "id": "told",
+        "label": "Tess told a stranger a password",
+        "box": "password",
+        "why": "A new password shuts the stranger out. Add two-step sign-in too."
+       },
+       {
+        "id": "installed",
+        "label": "Ivan installed a file from a bad link",
+        "box": "scan",
+        "why": "A full scan checks every file for malware."
+       },
+       {
+        "id": "opened",
+        "label": "Tess opened a strange attachment",
+        "box": "scan",
+        "why": "Scan in case the attachment carried something harmful."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "paid",
+         "box": "bank"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "details",
+         "box": "bank"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "typed",
+         "box": "password"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "told",
+         "box": "password"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "installed",
+         "box": "scan"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "opened",
+         "box": "scan"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every problem has its first step",
+       "fail": "Place the cards that are left. Think about what the scammer now has.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the two money problems with the bank.",
+      "Put the two password problems with Change the password.",
+      "Put the file and attachment problems with Run a full scan."
+     ],
+     "hint": "Money, secret word or harmful file?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Put the words in the right gaps.",
+     "code": [
+      "If you paid a scammer, contact your [[bank]] at once.",
+      "If you told someone a password, [[change]] it.",
+      "If you installed something bad, run a full [[scan]]."
+     ],
+     "extra": [
+      "reply",
+      "wait"
+     ],
+     "explain": "Act on what the scammer has: your money, your password or a way into your device."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is safe to post online?",
+     "options": [
+      "A photo of the sunflowers, with no address",
+      "The dates that your home will be empty",
+      "A picture of the front of your bank card",
+      "The sign-in code now showing on your phone"
+     ],
+     "answer": 0,
+     "explain": "A plain plant photo gives away little. The others help strangers.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can guard your details, check what apps may use and act quickly after a mistake.</p>",
+     "remember": [
+      "Keep passwords, codes, ID, bank details and address private.",
+      "Check permissions and cookie choices.",
+      "Paid: ring the bank. Password shared: change it. Bad file: full scan."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know, then make the garden PC safer.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which kind of malware watches what you do in secret?",
+     "options": [
+      "Spyware, which hides and collects details",
+      "A virus, which spreads by copying itself",
+      "Ransomware, which locks files for money",
+      "An update, which fixes gaps in old software"
+     ],
+     "answer": 0,
+     "explain": "Spyware spies. A virus copies itself, ransomware locks files and an update is a fix.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which habit protects your accounts best?",
+     "options": [
+      "A different password for every account",
+      "One favourite password for all your accounts",
+      "A pet's name with a number on the end",
+      "A code that you share with close friends"
+     ],
+     "answer": 0,
+     "explain": "With different passwords, one leak does not open every door.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "An email looks very neat and uses your name. Is it safe to click its link?",
+     "options": [
+      "Not for that reason, so check another way",
+      "Yes, because scam emails always look untidy",
+      "Yes, because only friends can know your name",
+      "Yes, if you click it on the same day it came"
+     ],
+     "answer": 0,
+     "explain": "A convincing look proves nothing. Go to the sender by a route you already trust.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A caller you did not ring wants to control your computer. What do you do?",
+     "options": [
+      "Hang up and give them nothing at all",
+      "Let them in and watch what they do",
+      "Ask them to ring back later tonight",
+      "Give your password but not your PIN"
+     ],
+     "answer": 0,
+     "explain": "Give no remote access, information or payment to such a caller.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You paid for goods on a fake website. What should you do first?",
+     "options": [
+      "Contact your bank or card company at once",
+      "Wait a few weeks to see if the goods arrive",
+      "Pay a helper who promises to get it back",
+      "Delete the receipt and try to forget it all"
+     ],
+     "answer": 0,
+     "explain": "Fast action gives the best chance of stopping the payment.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where can you change which apps may use the microphone on Windows 11?",
+     "options": [
+      "In Settings, under Privacy & security",
+      "In the Recycle Bin, under its options",
+      "In Calculator, from the top left menu",
+      "In Notepad, when you next save a file"
+     ],
+     "answer": 0,
+     "explain": "Privacy & security has pages for Camera, Microphone and Location.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: the garden PC safety check",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not open the link in the prize email.</p></aside><p>Someone has switched off two protections on the practice PC, and a doubtful prize email has arrived. Click or tap to open <strong>Windows Security</strong>. Look for the red warnings, turn both protections on and run a Quick scan. Then report the Seed Club email in <strong>Mail</strong>.</p>",
+     "win": {
+      "set": {
+       "realtime": false,
+       "smartscreen": false
+      },
+      "state": {
+       "mail": [
+        {
+         "id": "m1",
+         "from": "Ivan",
+         "addr": "ivan@greenlane.example",
+         "subject": "Watering",
+         "body": "Can you water the beans on Monday? Thanks, Ivan",
+         "link": "",
+         "scam": false,
+         "state": "in"
+        },
+        {
+         "id": "m3",
+         "from": "City Library",
+         "addr": "library@citylibrary.example",
+         "subject": "Your book is ready",
+         "body": "Hello Tess, the book you asked for is here. You can collect it until Saturday at 4 pm. City Library",
+         "link": "",
+         "scam": false,
+         "state": "in"
+        },
+        {
+         "id": "m4",
+         "from": "Seed Club",
+         "addr": "prizes@seed-c1ub.example.net",
+         "subject": "You won! Claim in 10 minutes",
+         "body": "You have won a greenhouse. Send your bank details in 10 minutes or lose your prize.",
+         "link": "http://seed-c1ub.example.net/win",
+         "scam": true,
+         "state": "in"
+        }
+       ]
+      },
+      "do": [
+       [
+        "open",
+        {
+         "app": "security"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "realtime",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "smartscreen",
+         "value": true
+        }
+       ],
+       [
+        "scan",
+        {
+         "kind": "quick"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "mail"
+        }
+       ],
+       [
+        "mail_report",
+        {
+         "id": "m4"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Real-time protection is on",
+       "fail": "In Virus & threat protection, turn Real-time protection on.",
+       "what": "set.realtime",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "SmartScreen is on",
+       "fail": "In App & browser control, turn SmartScreen on.",
+       "what": "set.smartscreen",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "A quick scan has finished",
+       "fail": "Run a Quick scan in Virus & threat protection.",
+       "act": "scan",
+       "args": {
+        "kind": "quick"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The prize email is reported",
+       "fail": "Open the Seed Club email in Mail and choose Report phishing.",
+       "what": "mail[id=m4].state",
+       "is": "reported"
+      }
+     ],
+     "solution": [
+      "Open Start, Settings, Privacy & security, then Windows Security.",
+      "Turn on real-time protection.",
+      "Run a Quick scan.",
+      "Go to App & browser control and turn on SmartScreen.",
+      "Open Mail and the Seed Club email.",
+      "Choose Report phishing."
+     ],
+     "hint": "Look for the red warnings on the Windows Security home page.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can spot common dangers, protect your accounts and act calmly when something goes wrong. Tess and Ivan can use the garden PC with more confidence.</p><p>Want more? The <a href=\"../windows-course/index.html\">Windows 11 course</a> goes further with Windows Security, app permissions and scam spotting.</p>",
+     "remember": [
+      "Pause before you click, open, pay or share.",
+      "Long, different passwords, plus passkeys or two-step sign-in.",
+      "If something goes wrong, act fast and ask for help."
+     ]
+    }
+   ]
+  }
+ ]
+}

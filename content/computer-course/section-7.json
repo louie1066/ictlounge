@@ -1,0 +1,1452 @@
+{
+ "lessons": [
+  {
+   "id": "what-is-an-app",
+   "title": "What Is an App?",
+   "summary": "Meet apps, then open, use and close Calculator, Photos and Notepad.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A tool for one job",
+     "html": "<p>Tess has a shed full of tools: one for digging, one for watering. A computer has tools too. They are called <strong>apps</strong>.</p><!--term--><p>An app is a set of instructions that lets the PC do a job for you. You may also hear the word <strong>program</strong>. In this course, they mean the same thing.</p>",
+     "terms": [
+      {
+       "word": "App",
+       "say": "Software that does a job for you. Also called a program.",
+       "eg": "Calculator"
+      }
+     ],
+     "image": {
+      "src": "computer-course/three-apps-three-jobs.svg",
+      "alt": "Three apps and their jobs: Calculator does sums, Photos shows pictures and Notepad holds words.",
+      "width": 640,
+      "height": 300
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Apps that come with Windows",
+     "html": "<p>Windows arrives with some apps already there. They are often called <strong>built-in apps</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">App</th><th scope=\"col\">What you use it for</th></tr></thead><tbody><tr><td>Calculator</td><td>Adding up, taking away and other sums</td></tr><tr><td>Photos</td><td>Looking at your pictures</td></tr><tr><td>Notepad</td><td>Writing plain notes and lists</td></tr></tbody></table></div><p>You can add more apps later. The next lesson shows how to do that with care.</p>",
+     "terms": [
+      {
+       "word": "Built-in app",
+       "say": "An app that comes with Windows.",
+       "eg": "Notepad"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: open and close",
+     "html": "<p>Apps live in <strong>Start</strong>. You can also find one by typing its name in the search box at the top of Start.</p><ol><li>Click, or tap, <strong>Start</strong> on the practice PC.</li><li>Choose <strong>Calculator</strong>.</li><li>Try a sum.</li><li>Close it with the <strong>X</strong> at the top right of its window.</li></ol><p>Save your work before you close an app you have typed in.</p>",
+     "win": {
+      "world": "garden"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which app?",
+     "html": "<p>Tess has a list of jobs. In this matching game, click, or tap, a card and then the app that does that job.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "calc",
+        "label": "Calculator"
+       },
+       {
+        "id": "photos",
+        "label": "Photos"
+       },
+       {
+        "id": "notepad",
+        "label": "Notepad"
+       }
+      ],
+      "cards": [
+       {
+        "id": "seeds",
+        "label": "Add up the seed money",
+        "box": "calc",
+        "why": "Calculator is for sums."
+       },
+       {
+        "id": "share",
+        "label": "Share 30 pots between 5",
+        "box": "calc",
+        "why": "Sharing out is a sum, so use Calculator."
+       },
+       {
+        "id": "gate",
+        "label": "Look at a picture of the gate",
+        "box": "photos",
+        "why": "Photos shows your pictures."
+       },
+       {
+        "id": "flowers",
+        "label": "Show Ivan the sunflowers",
+        "box": "photos",
+        "why": "The sunflower picture opens in Photos."
+       },
+       {
+        "id": "list",
+        "label": "Write a shopping list",
+        "box": "notepad",
+        "why": "Notepad holds words and lists."
+       },
+       {
+        "id": "note",
+        "label": "Leave a note about watering",
+        "box": "notepad",
+        "why": "A short written note belongs in Notepad."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "seeds",
+         "box": "calc"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "share",
+         "box": "calc"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "gate",
+         "box": "photos"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "flowers",
+         "box": "photos"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "list",
+         "box": "notepad"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "note",
+         "box": "notepad"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every job has the right app",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the seed money in Calculator.",
+      "Put the pots in Calculator.",
+      "Put the gate picture in Photos.",
+      "Put the sunflowers in Photos.",
+      "Put the shopping list in Notepad.",
+      "Put the watering note in Notepad."
+     ],
+     "hint": "Is the job about numbers, pictures or words?"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: count the seed pots",
+     "html": "<p>Tess has 4 trays with 12 pots in each. On the practice PC, click, or tap, <strong>Start</strong> and open <strong>Calculator</strong>. Work out 4 times 12. The times button looks like <strong>×</strong>.</p><p>Choose <strong>Copy</strong> above the answer. Then open <strong>Notepad</strong> from Start. In its <strong>Edit</strong> menu, choose <strong>Paste</strong>, which puts the copied answer in.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "48"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "paste_text",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You copied the answer from Calculator",
+       "fail": "Work out 4 × 12, press =, then choose Copy.",
+       "act": "copy_text",
+       "args": {
+        "text": "48"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The answer is in a note",
+       "fail": "Open Notepad and paste, so that the note holds only the answer.",
+       "what": "wins[app=notepad].data.text",
+       "is": "48"
+      }
+     ],
+     "solution": [
+      "Open Start, then Calculator.",
+      "Press 4, ×, 1, 2 and =.",
+      "Choose Copy.",
+      "Open Start, then Notepad.",
+      "Choose Edit, then Paste."
+     ],
+     "hint": "The answer is 48. Copy it first, then paste it into the empty note."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: show the garden gate",
+     "html": "<p>Ivan wants to see the mended gate. On the practice PC, click, or tap, <strong>File Explorer</strong> on the taskbar. It is the app that shows your files. Open <strong>Pictures</strong>, then open <strong>Garden gate</strong> (choose it twice).</p><p>The picture opens in the Photos app. When you have looked, close the File Explorer window with its <strong>X</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "explorer"
+        }
+       ],
+       [
+        "go",
+        {
+         "path": "Pictures"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "photos",
+         "path": "Pictures/Garden gate.jpg"
+        }
+       ],
+       [
+        "close",
+        {
+         "app": "explorer"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The gate picture is open in Photos",
+       "fail": "Open Garden gate from the Pictures folder.",
+       "app": "photos",
+       "path": "Pictures/Garden gate.jpg"
+      },
+      {
+       "type": "did",
+       "label": "File Explorer is closed again",
+       "fail": "Bring File Explorer to the front and use its X button.",
+       "act": "close",
+       "args": {
+        "app": "explorer"
+       }
+      }
+     ],
+     "solution": [
+      "Open File Explorer.",
+      "Open Pictures.",
+      "Open Garden gate.",
+      "Choose File Explorer on the taskbar.",
+      "Close it with the X."
+     ],
+     "hint": "Photos may sit in front. Choose the File Explorer button on the taskbar to get back to it."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is an app?",
+     "options": [
+      "Software that does a particular job for you",
+      "A cable that joins the screen to the computer",
+      "A folder where all your pictures are kept",
+      "A button that turns the whole computer off"
+     ],
+     "answer": 0,
+     "explain": "An app, or program, is software for a job, such as sums, pictures or notes.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can open an app, use it and close it. That is how most work on a PC begins and ends.</p>",
+     "remember": [
+      "An app, or program, does a job for you.",
+      "Find apps in Start, or search for the name.",
+      "Save your work, then close with the X."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get-an-app-safely",
+   "title": "Get an App Safely",
+   "summary": "Use the Microsoft Store, check an app first and avoid pushy download pages.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The app shop",
+     "html": "<p>The <strong>Microsoft Store</strong> is an app shop built into Windows. You search for an app, open its page, then choose <strong>Get</strong> or <strong>Install</strong>.</p><!--term--><!--term--><p>Some apps cost money, and many are free. You can also get apps from the maker's own official website. Stay away from other places that offer downloads.</p>",
+     "terms": [
+      {
+       "word": "Microsoft Store",
+       "say": "The app shop that is part of Windows."
+      },
+      {
+       "word": "Install",
+       "say": "To add an app to your PC so that you can use it.",
+       "eg": "Install Bird Quiz"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look before you install",
+     "html": "<p>Read the app's page first. Ask these questions.</p><ul><li>Who made it? Is that a name you expect?</li><li>What do the reviews say? Some can be fake, so they are only one clue.</li><li>Which <strong>permissions</strong> does it want?</li><li>Does it have adverts, or things to pay for inside it?</li></ul><!--term--><p>A simple notes app has no reason to want your camera. If you do not like what it asks for, do not install it.</p>",
+     "terms": [
+      {
+       "word": "Permission",
+       "say": "Your yes for an app to use something, such as the camera."
+      }
+     ],
+     "image": {
+      "src": "computer-course/look-before-you-install.svg",
+      "alt": "An app page with four things to check: who made it, reviews, permissions, and adverts or payments.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Free is not always free",
+     "html": "<p>A free app may earn money by showing <strong>adverts</strong>. It may also sell extras inside the app, called <strong>in-app purchases</strong>.</p><!--term--><p>Read the screen before you press a button inside an app. If a price appears and you did not mean to buy, close or cancel. Children should ask an adult first. If money has been taken by mistake, ask the shop or your bank for help.</p>",
+     "terms": [
+      {
+       "word": "In-app purchase",
+       "say": "Something you pay for inside an app.",
+       "eg": "Extra levels in a game"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: good sign or stop?",
+     "html": "<p>Ivan has been reading about some apps. In this matching game, click, or tap, a card and then the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "good",
+        "label": "Good sign"
+       },
+       {
+        "id": "stop",
+        "label": "Stop and think"
+       }
+      ],
+      "cards": [
+       {
+        "id": "maker",
+        "label": "The maker's name is one you expect",
+        "box": "good",
+        "why": "Knowing who made an app helps you to trust it."
+       },
+       {
+        "id": "needs",
+        "label": "Asks only for what its job needs",
+        "box": "good",
+        "why": "Few, sensible permissions are a good sign."
+       },
+       {
+        "id": "official",
+        "label": "Comes from the maker's own website",
+        "box": "good",
+        "why": "The official site is a safer place to get an app."
+       },
+       {
+        "id": "camera",
+        "label": "A sums app wants your microphone",
+        "box": "stop",
+        "why": "Sums do not need sound, so ask why."
+       },
+       {
+        "id": "popup",
+        "label": "A web page says: install this now!",
+        "box": "stop",
+        "why": "Hurrying you is a common trick."
+       },
+       {
+        "id": "off",
+        "label": "Says to turn off PC protection first",
+        "box": "stop",
+        "why": "Never switch off protection to install something."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "maker",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "needs",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "official",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "camera",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "popup",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "off",
+         "box": "stop"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is sorted",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the expected maker in Good sign.",
+      "Put only what it needs in Good sign.",
+      "Put the official website in Good sign.",
+      "Put the sums app in Stop and think.",
+      "Put the web page in Stop and think.",
+      "Put turning off protection in Stop and think."
+     ],
+     "hint": "Anything that rushes you or asks for too much goes in Stop and think."
+    },
+    {
+     "type": "learn",
+     "title": "Pushy download pages",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Do not press a download button just because a web page tells you to hurry. Never turn off PC protection to install anything.</p></aside><p>Some web pages show big <strong>Download</strong> buttons that are really adverts, or push programs you never wanted. Windows may stop a download and warn you. Do not go past the warning. Close the page and ask someone you trust.</p><p>If something did install, remove it (the next lesson shows how) and run a check with <strong>Windows Security</strong>.</p>",
+     "image": {
+      "src": "computer-course/pushy-download-page.svg",
+      "alt": "A crowded web page with huge Download Now buttons and a countdown. The calm advice is to close the page.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: spot the pushy page",
+     "html": "<p>Tess wants her PC to run faster and has found this page. Click, or tap, each warning sign in the activity below. Then choose whether it is a scam. Nothing gets downloaded.</p>",
+     "win": {
+      "lab": "spot",
+      "kind": "page",
+      "from": "Speedy PC Helper",
+      "address": "speedy-pc-helper.example",
+      "from_why": "A name alone tells you little. Read on.",
+      "address_why": "This address matches the site name. That does not prove it is safe, so read the page.",
+      "lines": [
+       {
+        "id": "scare",
+        "text": "YOUR PC IS IN DANGER!",
+        "clue": true,
+        "look": "heading",
+        "why": "A web page shouting about danger wants you to panic."
+       },
+       {
+        "id": "hurry",
+        "text": "Download in the next 60 seconds or lose your files!",
+        "clue": true,
+        "why": "A countdown is there to stop you thinking."
+       },
+       {
+        "id": "off",
+        "text": "Turn off your PC protection before you start.",
+        "clue": true,
+        "why": "No trusted app asks you to switch protection off."
+       },
+       {
+        "id": "button",
+        "text": "DOWNLOAD NOW",
+        "clue": true,
+        "look": "button",
+        "why": "A huge button on a page that scares you is a trap."
+       },
+       {
+        "id": "about",
+        "text": "A program for Windows computers.",
+        "clue": false,
+        "why": "This line only says what kind of computer it is for."
+       }
+      ],
+      "verdict": "scam",
+      "after": "Close the page. Do not download anything. Ask someone you trust if you are unsure.",
+      "do": [
+       [
+        "tap",
+        {
+         "id": "scare"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "hurry"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "off"
+        }
+       ],
+       [
+        "tap",
+        {
+         "id": "button"
+        }
+       ],
+       [
+        "verdict",
+        {
+         "is": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "All the warning signs are found",
+       "fail": "Look for scaring, hurrying and risky instructions.",
+       "what": "left",
+       "is": 0
+      },
+      {
+       "type": "is",
+       "label": "You decided what the page is",
+       "fail": "When the signs are found, choose your answer.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Tap the danger heading.",
+      "Tap the countdown line.",
+      "Tap the line about protection.",
+      "Tap Download Now.",
+      "Choose scam."
+     ],
+     "hint": "There are four signs. One line is ordinary."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a quiz app for the open day",
+     "html": "<p>Tess wants a bird quiz for children at the open day. On the practice PC, click, or tap, <strong>Microsoft Store</strong> on the taskbar. Open the page for <strong>Bird Quiz</strong> and read it.</p><p>Choose <strong>Install</strong>, wait a moment, then choose <strong>Open</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "store"
+        }
+       ],
+       [
+        "install",
+        {
+         "app": "bird-quiz",
+         "from": "store"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "bird-quiz"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Bird Quiz is installed",
+       "fail": "Find Bird Quiz in the Store and choose Install.",
+       "what": "apps.bird-quiz.on",
+       "is": true
+      },
+      {
+       "type": "window",
+       "label": "Bird Quiz is open",
+       "fail": "Choose Open on its Store page, or find it in Start.",
+       "app": "bird-quiz"
+      }
+     ],
+     "solution": [
+      "Open Microsoft Store.",
+      "Choose Bird Quiz.",
+      "Choose Install.",
+      "Choose Open."
+     ],
+     "hint": "If you cannot see the app, use the search box at the top of the Store."
+    },
+    {
+     "type": "quiz",
+     "ask": "A web page says you must download its cleaner at once. What is the best thing to do?",
+     "options": [
+      "Close the page without downloading anything",
+      "Press the biggest button before time runs out",
+      "Switch off protection so that it can install",
+      "Type your password to check if it is genuine"
+     ],
+     "answer": 0,
+     "explain": "Rushing and scaring are warning signs. Close the page. You lose nothing by leaving.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know where to get apps and what to check before you say yes.</p>",
+     "remember": [
+      "Use the Store or the maker's official site.",
+      "Check the maker, reviews, permissions and costs.",
+      "Pushed to hurry? Close the page."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "update-and-remove-apps",
+   "title": "Update and Remove Apps",
+   "summary": "Keep your apps up to date and take off the ones you no longer need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why updates matter",
+     "html": "<p>Makers keep working on their apps. An <strong>update</strong> is a newer version. It can fix faults, including safety holes that criminals might use.</p><!--term--><p>Apps from the Store usually update by themselves. An app from a maker's website is updated by that maker, so follow the steps inside that app.</p>",
+     "terms": [
+      {
+       "word": "Update",
+       "say": "A newer version that fixes or improves something."
+      }
+     ],
+     "image": {
+      "src": "computer-course/apps-get-updates.svg",
+      "alt": "An app with an update waiting, and then the same app marked up to date.",
+      "width": 640,
+      "height": 300
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it: check by hand",
+     "html": "<p>You can ask the Store to look for updates at any time. You need the internet.</p><ol><li>Click, or tap, <strong>Microsoft Store</strong> on the practice PC.</li><li>Choose <strong>Downloads</strong>.</li><li>Choose <strong>Check for updates</strong>.</li><li>Choose <strong>Update</strong> beside an app, or <strong>Update all</strong>.</li></ol><p>If an app is open, save your work before you update it.</p>",
+     "win": {
+      "world": "garden"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: bring everything up to date",
+     "html": "<p>Some of Tess's apps are waiting for updates. On the practice PC, click, or tap, <strong>Microsoft Store</strong>, then go to <strong>Downloads</strong>. Update every app that is waiting.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "store"
+        }
+       ],
+       [
+        "update_app",
+        {
+         "app": "all"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Photos is up to date",
+       "fail": "In the Store, open Downloads and update Photos.",
+       "what": "apps.photos.update",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Notepad is up to date",
+       "fail": "Notepad is waiting too. Update it, or use Update all.",
+       "what": "apps.notepad.update",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Microsoft Store.",
+      "Choose Downloads.",
+      "Choose Update all."
+     ],
+     "hint": "One button can update them all."
+    },
+    {
+     "type": "learn",
+     "title": "Removing an app",
+     "html": "<p>To remove an app is to <strong>uninstall</strong> it. Two ways work on Windows 11.</p><!--term--><ul><li>Open <strong>Start</strong>, then <strong>Settings</strong>, <strong>Apps</strong>, <strong>Installed apps</strong>. Choose the <strong>More</strong> button (three dots) beside the app.</li><li>Or, in Start, right click the app, or press and hold it.</li></ul><p>Then choose <strong>Uninstall</strong>. Some built-in apps cannot be removed. Deleting a shortcut picture on the desktop does not remove the app.</p>",
+     "terms": [
+      {
+       "word": "Uninstall",
+       "say": "To remove an app from your PC."
+      }
+     ],
+     "image": {
+      "src": "computer-course/removing-an-app.svg",
+      "alt": "An app being removed while the folder of your own documents and photos stays.",
+      "width": 640,
+      "height": 390
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the quiz is over",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Check first that you do not need anything inside the app. Uninstalling removes the app and its information. Saved files in your folders usually stay.</p></aside><p>The open day has finished, so Tess does not need Bird Quiz. On the practice PC, click, or tap, <strong>Start</strong> and remove Bird Quiz, using either of the two ways.</p>",
+     "win": {
+      "state": {
+       "apps": {
+        "bird-quiz": {
+         "on": true
+        }
+       }
+      },
+      "do": [
+       [
+        "uninstall",
+        {
+         "app": "bird-quiz"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Bird Quiz has been removed",
+       "fail": "Find Bird Quiz and choose Uninstall, then confirm.",
+       "what": "apps.bird-quiz.on",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Right click, or press and hold, Bird Quiz.",
+      "Choose Uninstall.",
+      "Choose Uninstall again to confirm."
+     ],
+     "hint": "Look for Bird Quiz under All in Start, or in Settings under Installed apps."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Choose the right word for each gap.",
+     "code": [
+      "A newer version that fixes faults is an [[update]].",
+      "To remove an app you no longer want, [[uninstall]] it.",
+      "The app shop built into Windows is the Microsoft [[Store]]."
+     ],
+     "extra": [
+      "print",
+      "password"
+     ],
+     "explain": "Updates fix, uninstalling removes and the Store is where many apps come from."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is it a good idea to keep apps updated?",
+     "options": [
+      "Updates can fix faults and close safety holes",
+      "Updates always make the computer screen larger",
+      "Updates save all of your files to a memory stick",
+      "Updates stop you from ever needing a password"
+     ],
+     "answer": 0,
+     "explain": "Makers use updates to mend problems, some of which affect your safety.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can look after the apps on a PC, keeping the useful ones fresh and removing the rest.</p>",
+     "remember": [
+      "Store apps usually update themselves. You can also check in Downloads.",
+      "Uninstall apps you no longer need.",
+      "Check inside an app before you remove it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app-trouble",
+   "title": "Something Went Wrong?",
+   "summary": "Fix a frozen app, a failed install, a missing app and a file that opens in the wrong app.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start with the gentle steps",
+     "html": "<p>App trouble is common, and you have probably not broken anything. Try these in order.</p><ol><li>Wait a minute. A busy app may catch up.</li><li>Close the app and open it again.</li><li>Restart the PC, after saving your other work.</li><li>Check for app updates and Windows updates.</li></ol><p>For some apps, Settings also offers <strong>Repair</strong> or <strong>Reset</strong>. Reset can delete what is stored in the app, so ask for help first.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "An app that will not close",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Ending a task throws away work that was not saved in that app. Wait a minute first.</p></aside><p>An app is <strong>frozen</strong> when nothing in it answers, not even the X. <strong>Task Manager</strong> is a built-in app that lists what is running. You can find it by searching in Start.</p><!--term--><p>Choose the frozen app in the list, then <strong>End task</strong>. End only the app you know is stuck.</p>",
+     "terms": [
+      {
+       "word": "Task Manager",
+       "say": "An app that shows what is running and can close a stuck app."
+      }
+     ],
+     "image": {
+      "src": "computer-course/frozen-app-steps.svg",
+      "alt": "Three steps for a frozen app: wait, try to close it, then End task, which loses unsaved work.",
+      "width": 640,
+      "height": 400
+     }
+    },
+    {
+     "type": "code",
+     "title": "Fix 1: Notepad is frozen",
+     "html": "<p>Tess was reading her plant list, and Notepad has stopped answering. She has waited, and nothing needs saving. On the practice PC, click, or tap, <strong>Start</strong>, search for <strong>Task Manager</strong> and end the Notepad task.</p><p>Then open <strong>Notepad</strong> again from Start.</p>",
+     "win": {
+      "state": {
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Notepad",
+         "app": "notepad",
+         "cpu": 0,
+         "mem": 90,
+         "stuck": true
+        }
+       ]
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Garden/Plant list.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "end_task",
+        {
+         "name": "Notepad"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The frozen Notepad was ended",
+       "fail": "In Task Manager, choose Notepad and then End task.",
+       "act": "end_task",
+       "args": {
+        "name": "Notepad"
+       }
+      },
+      {
+       "type": "did",
+       "label": "Notepad is open again",
+       "fail": "After ending the task, open Notepad from Start.",
+       "act": "open",
+       "args": {
+        "app": "notepad"
+       }
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Type Task Manager and open it.",
+      "Choose Notepad in the list.",
+      "Choose End task.",
+      "Open Start, then Notepad."
+     ],
+     "hint": "Look for the words Not responding in the list."
+    },
+    {
+     "type": "learn",
+     "title": "When an install fails",
+     "html": "<p>Two causes are common.</p><ul><li><strong>No internet.</strong> Check Wi-Fi, and that <strong>airplane mode</strong> (all wireless off) is not on. Then try again.</li><li><strong>Not enough space.</strong> Go to Settings, <strong>System</strong>, <strong>Storage</strong>, then <strong>Cleanup recommendations</strong>.</li></ul><p>Read each item before you remove it. Your Downloads folder may hold things you still want.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Fix 2: the Store will not install",
+     "html": "<p>Tess wants <strong>Garden Planner</strong>, but the Store says there is no internet. On the practice PC, click, or tap, the small icons at the <strong>bottom right</strong> of the taskbar and look for the cause.</p><p>Fix it, then install Garden Planner from the Store.</p>",
+     "win": {
+      "set": {
+       "airplane": true
+      },
+      "open": [
+       "store"
+      ],
+      "do": [
+       [
+        "set",
+        {
+         "key": "airplane",
+         "value": false
+        }
+       ],
+       [
+        "install",
+        {
+         "app": "garden-planner",
+         "from": "store"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Airplane mode is off",
+       "fail": "Open the quick settings at the bottom right and turn Airplane mode off.",
+       "what": "set.airplane",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Garden Planner is installed",
+       "fail": "When the internet is back, install Garden Planner in the Store.",
+       "what": "apps.garden-planner.on",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open the icons at the bottom right.",
+      "Turn Airplane mode off.",
+      "Go to the Store.",
+      "Choose Garden Planner.",
+      "Choose Install."
+     ],
+     "hint": "A little aeroplane is a clue."
+    },
+    {
+     "type": "learn",
+     "title": "A missing app",
+     "html": "<p>An app may be on your PC but not among the first ones you see in Start. Type its name in the <strong>search box</strong> at the top of Start.</p><p>To keep it handy, right click it, or press and hold, then choose <strong>Pin to Start</strong>. To <strong>pin</strong> is to fix it in a place where you can find it quickly. If search finds nothing, the app may not be installed.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Fix 3: where is Plant Diary?",
+     "html": "<p>Ivan installed <strong>Plant Diary</strong>, but Tess cannot see it under Pinned. On the practice PC, click, or tap, <strong>Start</strong> and search for it. Pin it to Start, then open it.</p>",
+     "win": {
+      "state": {
+       "apps": {
+        "plant-diary": {
+         "on": true
+        }
+       }
+      },
+      "do": [
+       [
+        "pin",
+        {
+         "app": "plant-diary",
+         "to": "start"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "plant-diary"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Plant Diary is pinned to Start",
+       "fail": "Right click, or press and hold, Plant Diary and choose Pin to Start.",
+       "what": "start",
+       "has": "plant-diary"
+      },
+      {
+       "type": "did",
+       "label": "You opened Plant Diary",
+       "fail": "Choose Plant Diary to open it.",
+       "act": "open",
+       "args": {
+        "app": "plant-diary"
+       }
+      }
+     ],
+     "solution": [
+      "Open Start.",
+      "Type Plant in the search box.",
+      "Right click, or press and hold, Plant Diary.",
+      "Choose Pin to Start.",
+      "Open Plant Diary."
+     ],
+     "hint": "Pin it before you open it, or open Start again afterwards."
+    },
+    {
+     "type": "learn",
+     "title": "A file opens in the wrong app",
+     "html": "<p>Each kind of file has a <strong>default app</strong>, the one that opens it unless you choose another. The end of a file name shows its kind. <strong>jpg</strong> is a common kind of picture.</p><!--term--><p>To change it, open Settings, <strong>Apps</strong>, <strong>Default apps</strong>. On your own PC, you can also right click a file, or press and hold it, and choose <strong>Open with</strong>.</p>",
+     "terms": [
+      {
+       "word": "Default app",
+       "say": "The app that opens a kind of file unless you choose another."
+      }
+     ],
+     "image": {
+      "src": "computer-course/which-app-opens-it.svg",
+      "alt": "A picture file that could open in Paint or in Photos, with Photos chosen.",
+      "width": 640,
+      "height": 350
+     }
+    },
+    {
+     "type": "code",
+     "title": "Fix 4: pictures open in Paint",
+     "html": "<p>Tess only wants to look at her pictures, but they open in Paint, a drawing app. On the practice PC, click, or tap, <strong>Settings</strong> in Start. Make <strong>Photos</strong> the default app for <strong>.jpg</strong> files.</p><p>Then use File Explorer to open <strong>Sunflowers</strong> in Pictures.</p>",
+     "win": {
+      "state": {
+       "apps": {
+        "paint": {
+         "on": true
+        }
+       }
+      },
+      "set": {
+       "default_jpg": "paint"
+      },
+      "do": [
+       [
+        "default_app",
+        {
+         "ext": "jpg",
+         "app": "photos"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "photos",
+         "path": "Pictures/Sunflowers.jpg"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Photos now opens jpg pictures",
+       "fail": "In Settings, Apps, Default apps, choose Photos for .jpg files.",
+       "what": "set.default_jpg",
+       "is": "photos"
+      },
+      {
+       "type": "window",
+       "label": "Sunflowers is open in Photos",
+       "fail": "Open Sunflowers from the Pictures folder.",
+       "app": "photos",
+       "path": "Pictures/Sunflowers.jpg"
+      }
+     ],
+     "solution": [
+      "Open Start, then Settings.",
+      "Choose Apps, then Default apps.",
+      "Choose Photos for .jpg files.",
+      "Open File Explorer, then Pictures.",
+      "Open Sunflowers."
+     ],
+     "hint": "Default apps is inside the Apps part of Settings."
+    },
+    {
+     "type": "quiz",
+     "ask": "An app is frozen and will not close. You have waited. What should you try next?",
+     "options": [
+      "End that app's task using Task Manager",
+      "Pull the plug out of the wall socket",
+      "Uninstall every app that you do not use",
+      "Delete the folder that holds your files"
+     ],
+     "answer": 0,
+     "explain": "Task Manager can close one stuck app and leave the others running. Unsaved work in that app may be lost.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can calmly fix the most usual app problems. If a fix does not work, note what the screen says and ask for help.</p>",
+     "remember": [
+      "Wait, close, reopen, restart, update.",
+      "End task loses unsaved work.",
+      "Search Start for a missing app. Change default apps in Settings."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know, then get Tess's apps ready.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which app would you use to add up what Tess spent on seeds?",
+     "options": [
+      "Calculator, which is made for doing sums",
+      "Photos, which is made for showing pictures",
+      "Notepad, which is made for writing notes",
+      "Task Manager, which lists running apps"
+     ],
+     "answer": 0,
+     "explain": "Calculator does the sums for you.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a safe place to get a new app?",
+     "options": [
+      "The Microsoft Store or the maker's official site",
+      "A flashing advert that offers a free download",
+      "A link in a message from someone you do not know",
+      "A page that asks you to switch off protection"
+     ],
+     "answer": 0,
+     "explain": "The Store and official sites are the safer choices. Still read about the app before you install it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A notes app asks to use your camera and location. What is sensible?",
+     "options": [
+      "Ask why it needs them, and do not install if unsure",
+      "Agree to everything so that it installs quickly",
+      "Restart the PC, which removes the permissions",
+      "Type your PIN into the app to keep it safe"
+     ],
+     "answer": 0,
+     "explain": "An app should ask only for what its job needs.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What usually happens to saved files in your folders when you uninstall an app?",
+     "options": [
+      "They stay in your folders where you left them",
+      "They are all wiped from the PC straight away",
+      "They are sent to the maker of the app by email",
+      "They turn into pictures that you cannot edit"
+     ],
+     "answer": 0,
+     "explain": "Uninstalling usually leaves your saved files. Check first if you are not sure.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "An app you know is installed does not show under Pinned. What should you do?",
+     "options": [
+      "Type its name in the search box in Start",
+      "Buy the same app again from another website",
+      "Hold the power button until the PC is off",
+      "Remove other apps until it comes back again"
+     ],
+     "answer": 0,
+     "explain": "Search finds installed apps, and you can then pin the one you want.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: tidy the apps",
+     "html": "<p>Tess is getting ready for spring. On the practice PC, click, or tap, the apps you need and do all three jobs.</p><ol><li>Install <strong>Paint</strong> from the Microsoft Store, for drawing plant labels.</li><li>Remove <strong>Bird Quiz</strong>. Nothing in it needs keeping.</li><li>Update all the apps that are waiting.</li></ol>",
+     "win": {
+      "state": {
+       "apps": {
+        "bird-quiz": {
+         "on": true
+        }
+       }
+      },
+      "do": [
+       [
+        "install",
+        {
+         "app": "paint",
+         "from": "store"
+        }
+       ],
+       [
+        "uninstall",
+        {
+         "app": "bird-quiz"
+        }
+       ],
+       [
+        "update_app",
+        {
+         "app": "all"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Paint is installed",
+       "fail": "Find Paint in the Store and choose Install.",
+       "what": "apps.paint.on",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Bird Quiz is removed",
+       "fail": "Uninstall Bird Quiz from Start or from Settings.",
+       "what": "apps.bird-quiz.on",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Photos is up to date",
+       "fail": "Open Downloads in the Store and update the waiting apps.",
+       "what": "apps.photos.update",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Notepad is up to date",
+       "fail": "Notepad still has an update waiting.",
+       "what": "apps.notepad.update",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Microsoft Store and install Paint.",
+      "In Start, right click, or press and hold, Bird Quiz and choose Uninstall.",
+      "In the Store, choose Downloads, then Update all."
+     ],
+     "hint": "The Store does two of the jobs. Start or Settings does the other.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project: the plant sale",
+     "html": "<p>Calculator froze while Tess was pricing plants, and nothing in it needs keeping. On the practice PC, click, or tap, <strong>Start</strong> and do these.</p><ol><li>End the Calculator task in <strong>Task Manager</strong>.</li><li>Open Calculator again and work out 25 plus 17.</li><li>Choose <strong>Copy</strong>, open <strong>Notepad</strong> and paste the answer.</li></ol>",
+     "win": {
+      "state": {
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Calculator",
+         "app": "calc",
+         "cpu": 0,
+         "mem": 90,
+         "stuck": true
+        }
+       ]
+      },
+      "open": [
+       "calc"
+      ],
+      "do": [
+       [
+        "end_task",
+        {
+         "name": "Calculator"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "calc"
+        }
+       ],
+       [
+        "copy_text",
+        {
+         "text": "42"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "paste_text",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The frozen Calculator was ended",
+       "fail": "Search Start for Task Manager, choose Calculator, then End task.",
+       "act": "end_task",
+       "args": {
+        "name": "Calculator"
+       }
+      },
+      {
+       "type": "did",
+       "label": "You copied the new total",
+       "fail": "Work out 25 + 17, press =, then choose Copy.",
+       "act": "copy_text",
+       "args": {
+        "text": "42"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The total is in a note",
+       "fail": "Paste the total into an empty note.",
+       "what": "wins[app=notepad].data.text",
+       "is": "42"
+      }
+     ],
+     "solution": [
+      "Open Start and search for Task Manager.",
+      "Choose Calculator, then End task.",
+      "Open Calculator.",
+      "Press 25 + 17 and =.",
+      "Choose Copy.",
+      "Open Notepad.",
+      "Choose Edit, then Paste."
+     ],
+     "hint": "Deal with the stuck app first. The total is 42.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can use apps, add them with care, keep them fresh, remove them and deal with trouble. Tess's PC is ready for work.</p><p>Want more? The <a href=\"../windows-course/index.html\">Windows 11 course</a> goes further with adding, removing and stopping apps.</p>",
+     "remember": [
+      "Get apps from trusted places and check them first.",
+      "Update what you keep, uninstall what you do not need.",
+      "Save work often, so a frozen app costs you less."
+     ]
+    }
+   ]
+  }
+ ]
+}

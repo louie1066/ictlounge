@@ -1,0 +1,125 @@
+/* The activities spot, password, call and scan (js/pc-lab-*.js). Colours come from css/styles.css; drawings bring their own light or dark sheet. */
+.lab--spot, .lab--password, .lab--call, .lab--scan { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; color: var(--text); }
+.lab--spot *, .lab--password *, .lab--call *, .lab--scan * { box-sizing: border-box; }
+.lab--spot p, .lab--password p, .lab--call p, .lab--scan p { margin: 0; line-height: 1.45; }
+.lab--spot button, .lab--password button, .lab--call button, .lab--scan button { font: inherit; color: var(--text); cursor: pointer; touch-action: manipulation; }
+.lab--spot button:focus-visible, .lab--password button:focus-visible, .lab--call button:focus-visible, .lab--scan button:focus-visible, .lab .more-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lab .more-btn { min-height: 48px; min-width: 48px; padding: 6px 14px; border: 2px solid var(--text-muted); border-radius: 8px; background: var(--surface); font-weight: 700; line-height: 1.25; }
+.lab .more-btn[aria-pressed="true"] { border-color: var(--focus); box-shadow: inset 0 0 0 2px var(--focus); background: var(--current-row); }
+.lab .more-input { display: block; width: 100%; min-height: 48px; margin: 4px 0 0; padding: 6px 10px; border: 2px solid var(--text-muted); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: max(16px, 1rem); }
+
+/* spot: a part that is not a warning sign is news, not a mistake, so the line under it stays calm */
+.pc-editor--lab .lab--spot + .lab-say.is-bad { border-left-color: var(--panel-blue-border); background: var(--panel-blue-bg); }
+.lab--spot .spot-card { border: 2px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.lab--spot .spot-head { padding: 8px; border-bottom: 2px solid var(--border); background: var(--table-head); }
+.lab--spot .spot-kind { display: flex; align-items: center; gap: 8px; padding: 0 6px 4px; font-weight: 700; }
+.lab--spot .spot-label { color: var(--text); font-weight: 700; }
+.lab--spot .spot-subject { padding: 6px 8px; font-weight: 700; overflow-wrap: anywhere; }
+.lab--spot .spot-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.lab--spot .spot-tap { display: block; width: 100%; min-height: 44px; padding: 8px; border: 2px solid transparent; border-radius: 8px; background: transparent; text-align: left; line-height: 1.45; overflow-wrap: anywhere; }
+.lab--spot .spot-note { display: block; margin-top: 4px; font-size: .95rem; font-weight: 400; text-decoration: none; }
+.lab--spot .is-found .spot-tap { border-color: var(--def-border); background: var(--panel-yellow-bg); color: var(--text); }
+.lab--spot .is-found .spot-note { font-weight: 700; }
+.lab--spot .is-normal .spot-tap { border-color: var(--keyterm-border); background: var(--keyterm-bg); color: var(--text); }
+.lab--spot .spot-look--heading .spot-text { font-size: 1.15rem; font-weight: 700; }
+.lab--spot .spot-look--link .spot-text { color: var(--link); text-decoration: underline; }
+.lab--spot .spot-look--button .spot-text { display: inline-block; padding: 8px 16px; border-radius: 6px; background: #1d4ed8; color: #fff; font-weight: 700; }
+.lab--spot .spot-card--text .spot-body, .lab--spot .spot-card--call .spot-body { gap: 8px; background: var(--bg); }
+.lab--spot .spot-card--text, .lab--spot .spot-card--call { width: 100%; max-width: 480px; margin: 0 auto; border: 8px solid #334155; border-radius: 28px; }
+.lab--spot .spot-card--text .spot-body .spot-tap, .lab--spot .spot-card--call .spot-body .spot-tap { border-color: var(--border); border-radius: 16px 16px 16px 4px; background: var(--surface); }
+.lab--spot .spot-card--text .spot-body .is-found .spot-tap, .lab--spot .spot-card--call .spot-body .is-found .spot-tap { border-color: var(--def-border); background: var(--panel-yellow-bg); }
+.lab--spot .spot-card--text .spot-body .is-normal .spot-tap, .lab--spot .spot-card--call .spot-body .is-normal .spot-tap { border-color: var(--keyterm-border); background: var(--keyterm-bg); }
+.lab--spot .spot-card--page .spot-part--address .spot-tap { border-color: var(--border); border-radius: 22px; background: var(--surface); padding: 8px 16px; }
+.lab--spot .spot-card--page .spot-part--address.is-found .spot-tap { border-color: var(--def-border); background: var(--panel-yellow-bg); }
+.lab--spot .spot-card--page .spot-subject { font-size: 1.3rem; }
+.lab .spot-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lab--spot .spot-after { padding: 10px 14px; border: 2px solid var(--keyterm-border); border-radius: 10px; background: var(--keyterm-bg); }
+
+/* password */
+.lab--password .pw-safe { padding: 8px 12px; border-left: 5px solid var(--def-border); background: var(--panel-yellow-bg); font-weight: 700; }
+.lab--password .pw-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.lab--password .pw-step { margin: 0; padding: 4px 10px; border: 2px solid var(--border); border-radius: 16px; font-size: .9rem; line-height: 1.4; }
+.lab--password .pw-step.is-done { border-color: var(--keyterm-border); background: var(--keyterm-bg); }
+.lab--password .pw-step.is-now { border-color: var(--focus); background: var(--current-row); font-weight: 700; }
+.lab--password .pw-panel { display: flex; flex-direction: column; gap: 10px; min-height: 24rem; padding: 12px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); }
+.lab--password .pw-title { margin: 0; color: var(--title); font-size: 1.2rem; }
+.lab--password .pw-title:focus { outline: none; }
+.lab--password .pw-choices { display: grid; gap: 8px; }
+.lab--password .pw-choice { min-height: 52px; padding: 8px 12px; border: 2px solid var(--text-muted); border-radius: 10px; background: var(--surface); text-align: left; }
+.lab--password .pw-choice.is-weak { border-style: dashed; background: var(--panel-yellow-bg); }
+.lab--password .pw-code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.lab--password .pw-why { display: block; margin-top: 4px; line-height: 1.4; }
+.lab--password .pw-card { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; padding: 12px; border: 2px solid var(--def-border); border-radius: 12px; background: var(--bg); }
+.lab--password .pw-cardhead { display: flex; align-items: center; gap: 10px; }
+.lab--password .pw-details { display: grid; gap: 6px; margin: 0; }
+.lab--password .pw-details div { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.lab--password .pw-details dt { margin: 0; font-size: .9rem; font-weight: 400; color: var(--text-muted); }
+.lab--password .pw-details dd { margin: 0; }
+.lab--password .pw-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 420px; min-height: 60px; padding: 8px 14px; border: 2px solid var(--text-muted); border-radius: 12px; background: var(--bg); font-weight: 700; text-align: left; }
+.lab--password .pw-knob { position: relative; flex: none; width: 58px; height: 32px; border: 3px solid var(--text); border-radius: 16px; }
+.lab--password .pw-knob::after { content: ""; position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); }
+.lab--password .pw-two { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center; }
+.lab--password .pw-side { display: flex; flex: 1 1 230px; flex-direction: column; gap: 10px; min-width: 0; }
+.lab--password .pw-form { display: flex; flex-direction: column; gap: 10px; }
+.lab--password .pw-form label { font-weight: 700; }
+.lab--password .pw-phone { display: block; }
+.lab--password .pw-quote { padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: var(--panel-blue-bg); border: 2px solid var(--panel-blue-border); }
+.lab--password .pw-sum { display: grid; gap: 8px; margin: 0; }
+
+/* call */
+.lab--call .call-stage { position: relative; width: 100%; max-width: 720px; margin: 0 auto; overflow: hidden; border-radius: 12px; background: #1e293b; }
+.lab--call .call-main { display: block; width: 100%; height: auto; }
+.lab--call .call-self { position: absolute; right: 2%; bottom: 3%; width: 36%; overflow: hidden; border: 2px solid #fff; border-radius: 8px; }
+.lab--call .call-me { display: block; width: 100%; height: auto; }
+.lab--call .call-name { position: absolute; left: 6px; bottom: 6px; padding: 1px 8px; border-radius: 6px; background: #0f172a; color: #fff; font-size: .9rem; font-weight: 700; line-height: 1.5; }
+.lab--call .call-self .call-name { left: 3px; bottom: 3px; padding: 0 6px; }
+.lab--call .call-name.is-muted { background: #991b1b; }
+.lab--call .call-says { min-height: 3em; padding: 8px 12px; border: 2px solid var(--panel-blue-border); border-radius: 10px; background: var(--panel-blue-bg); }
+.lab--call .call-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lab--call .call-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 6px 4px; border: 2px solid var(--text-muted); border-radius: 10px; background: var(--surface); font-size: .95rem; font-weight: 700; line-height: 1.2; }
+.lab--call .call-btn.is-on { border-color: var(--keyterm-border); background: var(--keyterm-bg); box-shadow: inset 0 0 0 1px var(--keyterm-border); }
+.lab--call .call-icon { display: block; flex: none; height: 26px; }
+.lab--call .call-btn--join { border-color: #14532d; background: #166534; color: #fff; }
+.lab--call .call-btn--join.is-leave { border-color: #7f1d1d; background: #b91c1c; color: #fff; }
+.lab--call .call-form { display: flex; align-items: flex-end; gap: 8px; }
+.lab--call .call-form label { flex: 1 1 0; min-width: 0; font-weight: 700; }
+.lab--call .call-chat { display: flex; flex-direction: column; gap: 6px; max-height: 12rem; margin: 0; overflow-y: auto; }
+.lab--call .call-chat li { align-self: flex-start; max-width: 90%; margin: 0; padding: 6px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow-wrap: anywhere; }
+.lab--call .call-chat .is-me { align-self: flex-end; background: var(--panel-green-bg); }
+
+/* scan */
+.lab--scan .scan-stage { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; border-radius: 12px; }
+.lab--scan .scan-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lab--scan .scan-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab--scan .scan-app { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); gap: 12px; padding: 0 12px 12px; overflow: hidden; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); }
+.lab--scan .scan-bar { grid-column: 1 / -1; margin: 0 -12px; padding: 6px 12px; background: var(--table-head); font-weight: 700; }
+.lab--scan .scan-pic { display: block; width: 100%; height: auto; }
+.lab--scan .scan-words { margin-top: 6px; min-height: 2.9em; text-align: center; font-weight: 700; overflow-wrap: anywhere; }
+.lab--scan .scan-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lab--scan .scan-set { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab--scan .scan-label { flex: 1 1 100%; font-weight: 700; }
+.lab--scan .scan-set .more-btn { flex: 1 1 0; padding: 6px 4px; }
+.lab--scan .scan-form { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; align-items: end; gap: 10px; padding-top: 10px; border-top: 2px solid var(--border); }
+.lab--scan .scan-form label { font-weight: 700; }
+
+@media (max-width: 559.98px) {
+  .lab--call .call-row { grid-template-columns: 1fr 1fr; }
+  .lab--call .call-btn { flex-direction: row; justify-content: flex-start; gap: 8px; min-height: 52px; padding: 4px 8px; text-align: left; }
+  .lab--call .call-self { width: 40%; }
+  .lab--scan .scan-app { grid-template-columns: minmax(90px, 34%) minmax(0, 1fr); gap: 10px; padding: 0 8px 10px; }
+  .lab--scan .scan-bar { margin: 0 -8px; }
+  .lab--scan .scan-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .lab--scan .scan-form label { grid-column: 1 / -1; }
+  .lab--scan .more-btn { padding: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab--scan .scan-glow { transform-box: fill-box; transform-origin: 0 50%; animation: scan-glow 1.4s ease-in-out; }
+  @keyframes scan-glow { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
+}
+@media (hover: hover) {   /* on a phone a tapped button would stay lit and look chosen */
+  .lab .more-btn:not([aria-pressed="true"]):not(.is-on):not(.call-btn--join):hover { border-color: var(--focus); background: var(--current-row); }
+  .lab--spot .spot-part:not(.is-found):not(.is-normal) .spot-tap:hover { border-color: var(--focus); }
+  .lab--password .pw-choice:hover { border-color: var(--focus); background: var(--current-row); }
+  .lab--password .pw-switch:hover { border-color: var(--focus); }
+  .lab--call .call-btn:not([aria-pressed="true"]):not(.is-on):not(.call-btn--join):hover { border-color: var(--focus); background: var(--current-row); }
+}

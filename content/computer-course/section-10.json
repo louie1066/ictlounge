@@ -1,0 +1,1405 @@
+{
+ "lessons": [
+  {
+   "id": "print-a-page",
+   "title": "Print a Page",
+   "summary": "Check the preview, choose how many copies and print only what you need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From screen to paper",
+     "html": "<p>Tess wants a notice on the shed door. A <strong>printer</strong> is a machine that puts what is on your screen onto paper.</p><!--term--><p>A printer joins your PC with a cable or over Wi-Fi. It needs power, paper and something to print with. Once it is set up, most apps can send pages to it.</p>",
+     "terms": [
+      {
+       "word": "Printer",
+       "say": "A machine that puts words and pictures from a computer onto paper."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Inkjet and laser",
+     "html": "<p>Homes and offices often use one of two kinds.</p><p>An <strong>inkjet</strong> sprays tiny drops of liquid <strong>ink</strong>. It is usually better for colour photos, but its ink can dry out if it is rarely used.</p><!--term--><p>A <strong>laser</strong> printer uses a laser and <strong>toner</strong>, a dry powder that heat fixes to the paper. It is usually faster, with crisp text. Toner does not dry out.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Inkjet printer",
+       "say": "A printer that sprays tiny drops of liquid ink."
+      },
+      {
+       "word": "Toner",
+       "say": "The dry powder that a laser printer prints with."
+      }
+     ],
+     "image": {
+      "src": "computer-course/inkjet-and-laser.svg",
+      "alt": "An inkjet printer spraying drops of ink beside a laser printer that uses toner powder.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The print window",
+     "html": "<p>To print, open your work. Choose <strong>File</strong> or the app's menu, then <strong>Print</strong>. With a keyboard, <strong>Ctrl + P</strong> does this in most apps.</p><p>A window opens. Check four things before you choose the Print button: the <strong>printer name</strong>, the number of <strong>copies</strong>, which <strong>pages</strong>, and the <strong>preview</strong>, a picture of how the paper will look.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Preview",
+       "say": "A picture on screen of how the page will look before you print it."
+      }
+     ],
+     "image": {
+      "src": "computer-course/print-window-parts.svg",
+      "alt": "A print window with printer, copies, pages and orientation choices beside a preview of the page.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Save paper and ink",
+     "html": "<p>A minute of checking can save a pile of wasted paper.</p><ul><li>Look at the preview for cut off words or an almost empty last page.</li><li>Print only the pages you need.</li><li>If your printer can print on both sides, choose that.</li><li>Print one copy first, then the rest.</li></ul><p><strong>Orientation</strong> means which way up the paper is used. <strong>Portrait</strong> is tall. <strong>Landscape</strong> is wide and often suits a wide photo.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two notices",
+     "html": "<p>Tess needs a notice for the gate and one for the shed. The practice PC has Notepad open with <strong>Open day</strong>. Click, or tap, <strong>File</strong>, then choose <strong>Print</strong>. Ask for 2 copies and print.</p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Garden/Open day.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "print",
+        {
+         "file": "Documents/Garden/Open day.txt",
+         "copies": 2,
+         "pages": "all",
+         "orient": "portrait",
+         "printer": "Home printer"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "Two copies of the Open day notice are sent to print",
+       "fail": "Open the Print window from the File menu, change Copies to 2 and choose Print.",
+       "act": "print",
+       "args": {
+        "file": "Documents/Garden/Open day.txt",
+        "copies": 2
+       }
+      }
+     ],
+     "solution": [
+      "Open the File menu.",
+      "Choose Print.",
+      "Change Copies to 2.",
+      "Choose the Print button."
+     ],
+     "hint": "The Copies box starts at 1."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a wide photo",
+     "html": "<p>Ivan would like the sunflower photo for the noticeboard. It is open in the Photos app. Click, or tap, <strong>Print</strong>. Choose <strong>Landscape</strong>, keep 1 copy, check the preview and print.</p>",
+     "win": {
+      "open": [
+       [
+        "photos",
+        {
+         "path": "Pictures/Sunflowers.jpg"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "print",
+        {
+         "file": "Pictures/Sunflowers.jpg",
+         "copies": 1,
+         "pages": "all",
+         "orient": "landscape",
+         "printer": "Home printer"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "One wide copy of the sunflower photo is sent to print",
+       "fail": "Choose Print in Photos, set Orientation to Landscape with 1 copy, then print.",
+       "act": "print",
+       "args": {
+        "file": "Pictures/Sunflowers.jpg",
+        "orient": "landscape",
+        "copies": 1
+       }
+      }
+     ],
+     "solution": [
+      "Choose Print at the top of Photos.",
+      "Change Orientation to Landscape.",
+      "Look at the preview.",
+      "Choose the Print button."
+     ],
+     "hint": "Orientation is the box that says Portrait."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which printer?",
+     "html": "<p>Tess is choosing a printer for the garden. Click, or tap, each card below, then the box it belongs to.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "ink",
+        "label": "Inkjet"
+       },
+       {
+        "id": "laser",
+        "label": "Laser"
+       }
+      ],
+      "cards": [
+       {
+        "id": "liquid",
+        "label": "Sprays liquid ink",
+        "box": "ink",
+        "why": "An inkjet sprays tiny drops of liquid ink."
+       },
+       {
+        "id": "powder",
+        "label": "Uses toner powder",
+        "box": "laser",
+        "why": "A laser printer prints with a dry powder called toner."
+       },
+       {
+        "id": "photos",
+        "label": "Usually better for photos",
+        "box": "ink",
+        "why": "Inkjets are usually better for colour photos."
+       },
+       {
+        "id": "fast",
+        "label": "Usually faster for text",
+        "box": "laser",
+        "why": "Laser printers are usually faster and give crisp text."
+       },
+       {
+        "id": "dry",
+        "label": "Ink may dry out",
+        "box": "ink",
+        "why": "Liquid ink can dry out if the printer is rarely used."
+       },
+       {
+        "id": "heat",
+        "label": "Heat fixes the print",
+        "box": "laser",
+        "why": "A laser printer uses heat to fix the toner to the paper."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "liquid",
+         "box": "ink"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "powder",
+         "box": "laser"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "photos",
+         "box": "ink"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "fast",
+         "box": "laser"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "dry",
+         "box": "ink"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "heat",
+         "box": "laser"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is with the right printer",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put Sprays liquid ink in Inkjet.",
+      "Put Uses toner powder in Laser.",
+      "Put Usually better for photos in Inkjet.",
+      "Put Usually faster for text in Laser.",
+      "Put Ink may dry out in Inkjet.",
+      "Put Heat fixes the print in Laser."
+     ],
+     "hint": "Ink is wet. Toner is a dry powder."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Put each word in its place.",
+     "code": [
+      "Choose your [[printer]] by its name.",
+      "Set how many [[copies]] you want.",
+      "Check the [[preview]] to see how the page will look."
+     ],
+     "extra": [
+      "toner",
+      "paper"
+     ],
+     "explain": "Name, number and preview: check all three before you print."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why look at the preview before you print?",
+     "options": [
+      "To spot mistakes before they use paper",
+      "To make the printer work much faster",
+      "To save the file in your Documents",
+      "To fill the printer with more ink"
+     ],
+     "answer": 0,
+     "explain": "The preview shows the page as it should come out, so you can fix problems first.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can send a notice or a photo to a printer and choose how it comes out. Tess has her notices ready for the open day. Next time something needs to go on paper, look at the preview first and choose only the pages you need.</p>",
+     "remember": [
+      "Check printer, copies, pages and preview.",
+      "Print only what you need.",
+      "Inkjet uses liquid ink. Laser uses toner powder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scan-a-page",
+   "title": "Scan a Page",
+   "summary": "Turn a paper page into a file with a scanner or a phone.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Paper into a file",
+     "html": "<p>Ivan has a paper form that must be sent by email. To <strong>scan</strong> it means to take a copy of it that a computer can keep.</p><!--term--><p>A <strong>flatbed scanner</strong> has a flat glass plate and a lid. Many printers have one built in. Such a machine is called an <strong>all-in-one</strong>. Not every printer can scan.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Scan",
+       "say": "To copy a paper page into a file on a computer."
+      },
+      {
+       "word": "Flatbed scanner",
+       "say": "A scanner with a glass plate that the page lies on."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Lay the page down",
+     "html": "<p>Follow this order.</p><ol><li>Lift the lid.</li><li>Put the page <strong>face down</strong> on the glass.</li><li>Line it up with the corner mark.</li><li>Close the lid gently.</li><li>Choose <strong>Preview</strong> or <strong>Scan</strong> in the scanning program.</li></ol><p>A <strong>preview</strong> is a quick look first. If the page is crooked or cut off, move it and preview again.</p>",
+     "image": {
+      "src": "computer-course/page-on-the-glass.svg",
+      "alt": "Tess putting a form face down on the scanner glass, against the corner mark.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "PDF or JPG?",
+     "html": "<p>A scan is saved as a file. Two kinds are common.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Kind</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>PDF</td><td>Forms and letters. Several pages can stay in one file.</td></tr><tr><td>JPG</td><td>A single photo or picture.</td></tr></tbody></table></div><p>A scan is usually a <strong>picture</strong> of the page. You cannot change its words unless a program can read the text from the picture. Give each file a clear name, such as <em>Seed order</em>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "PDF",
+       "say": "A kind of file that keeps pages looking the same on different devices."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How much detail?",
+     "html": "<p>Scanners ask for a <strong>resolution</strong>. This is how much detail they pick up, measured in <strong>dpi</strong>, or dots per inch.</p><!--term--><p>More dots keep more detail, but they also make a bigger file. About <strong>300 dpi</strong> is usually enough for documents. Use <strong>600 or more</strong> for a photo you want to make larger. <strong>Grey</strong> is often fine for plain black print.</p>",
+     "terms": [
+      {
+       "word": "dpi",
+       "say": "Dots per inch: a measure of how much detail a scan has."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "No scanner? Use a phone",
+     "html": "<p>A phone camera can scan too, using a scanning app or a scan option in an app you already have.</p><ul><li>Lay the page on a plain table in good light.</li><li>Hold the phone flat above it.</li><li>Get all four corners in.</li><li>Check that you can read the small print.</li></ul><p>Some forms show private details. Send them only to people who need them.</p>",
+     "image": {
+      "src": "computer-course/phone-scanning-a-page.svg",
+      "alt": "Two hands holding a phone flat above a page on a table, with the whole page on its screen.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the seed order",
+     "html": "<p>Use the practice scanner to copy Tess's seed order form. Click or tap to open the lid, put the page face down and close the lid. Choose 300 dpi, scan, then save it as a <strong>PDF</strong> called <strong>Seed order</strong>.</p>",
+     "win": {
+      "lab": "scan",
+      "page": "Seed order form",
+      "do": [
+       [
+        "lid",
+        {
+         "open": true
+        }
+       ],
+       [
+        "place",
+        {
+         "way": "down"
+        }
+       ],
+       [
+        "lid",
+        {
+         "open": false
+        }
+       ],
+       [
+        "settings",
+        {
+         "colour": "colour",
+         "dpi": 300
+        }
+       ],
+       [
+        "scan",
+        {}
+       ],
+       [
+        "save",
+        {
+         "name": "Seed order",
+         "as": "pdf"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The scan has 300 dpi",
+       "fail": "Choose 300 under Detail, then scan again.",
+       "what": "dpi",
+       "is": 300
+      },
+      {
+       "type": "is",
+       "label": "It is saved as a PDF",
+       "fail": "Scan the page, choose PDF and save.",
+       "what": "saved.as",
+       "is": "pdf"
+      },
+      {
+       "type": "is",
+       "label": "The file is called Seed order",
+       "fail": "Type Seed order as the file name, then save.",
+       "what": "saved.name",
+       "is": "Seed order"
+      }
+     ],
+     "solution": [
+      "Open the lid.",
+      "Choose Page face down.",
+      "Close the lid.",
+      "Choose 300.",
+      "Choose Scan.",
+      "Type Seed order as the file name.",
+      "Choose PDF, then Save."
+     ],
+     "hint": "The page goes on the glass before the lid closes."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a small grey copy",
+     "html": "<p>Ivan wants a small file of the sign-up sheet, to read on screen. Click or tap to get the page onto the glass. The practice scanner is set to 600 dpi. Choose <strong>Grey</strong> and 150 dpi. Preview, scan and save it as a PDF called <strong>Sign up</strong>.</p>",
+     "win": {
+      "lab": "scan",
+      "page": "Open day sign-up sheet",
+      "dpi": 600,
+      "do": [
+       [
+        "lid",
+        {
+         "open": true
+        }
+       ],
+       [
+        "place",
+        {
+         "way": "down"
+        }
+       ],
+       [
+        "lid",
+        {
+         "open": false
+        }
+       ],
+       [
+        "settings",
+        {
+         "colour": "grey",
+         "dpi": 150
+        }
+       ],
+       [
+        "preview",
+        {}
+       ],
+       [
+        "scan",
+        {}
+       ],
+       [
+        "save",
+        {
+         "name": "Sign up",
+         "as": "pdf"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You previewed the page",
+       "fail": "With the page on the glass and the lid closed, choose Preview.",
+       "act": "preview"
+      },
+      {
+       "type": "is",
+       "label": "The scan is grey",
+       "fail": "Choose Grey, then scan again.",
+       "what": "colour",
+       "is": "grey"
+      },
+      {
+       "type": "is",
+       "label": "The scan has 150 dpi",
+       "fail": "Choose 150 under Detail, then scan again.",
+       "what": "dpi",
+       "is": 150
+      },
+      {
+       "type": "is",
+       "label": "It is saved as a PDF called Sign up",
+       "fail": "Scan, type Sign up, choose PDF and save.",
+       "what": "saved",
+       "is": {
+        "name": "Sign up",
+        "as": "pdf"
+       }
+      }
+     ],
+     "solution": [
+      "Open the lid.",
+      "Choose Page face down.",
+      "Close the lid.",
+      "Choose Grey and 150.",
+      "Choose Preview.",
+      "Choose Scan.",
+      "Type Sign up, choose PDF, then Save."
+     ],
+     "hint": "Preview works only when the lid is closed over the page."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which way does a page go on a flatbed scanner?",
+     "options": [
+      "Printed side down, so the glass sees it",
+      "Printed side up, so the lid can see it",
+      "Standing on edge against the raised lid",
+      "Folded in half with the print inside"
+     ],
+     "answer": 0,
+     "explain": "The scanner looks up through the glass, so the printed side must touch it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess has a form of three pages to send. Which is the best way to save it?",
+     "options": [
+      "One PDF that holds all three pages",
+      "Three JPG photos with no clear names",
+      "One JPG that shows only page one",
+      "A new text file typed from memory"
+     ],
+     "answer": 0,
+     "explain": "A PDF keeps several pages together in order, in one file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can turn paper into a file that is ready to keep or send. Ivan's forms no longer need to sit in a damp shed. Use a flatbed scanner if you have one, or a phone camera in good light if you do not.</p>",
+     "remember": [
+      "Page face down, lined up, lid closed.",
+      "PDF for forms and letters, JPG for a photo.",
+      "About 300 dpi suits most documents."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "write-a-short-letter",
+   "title": "Write a Short Letter",
+   "summary": "Set out a friendly letter, check it, save it and print it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Letters still matter",
+     "html": "<p>Tess writes to neighbours, the library and people who help in the garden. A letter is useful when someone has no email, or when you want them to have something on paper.</p><p>You can write one in <strong>Notepad</strong>, the plain writing app you met earlier. Decide first: who is it for, and what do you want them to know or do? One clear purpose makes a letter short and easy to answer.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The parts of a letter",
+     "html": "<p>Many letters follow this order. The layout differs a little between countries.</p><ol><li>Your address.</li><li>The date.</li><li>A <strong>greeting</strong>, such as <em>Dear Sam,</em></li><li>Your message.</li><li>A <strong>closing</strong>, such as <em>Kind regards,</em> or <em>Yours sincerely,</em></li><li>Your name.</li></ol><!--term--><!--term--><p>Leave an empty line between parts so each one is easy to find.</p>",
+     "terms": [
+      {
+       "word": "Greeting",
+       "say": "The words that begin a letter, such as Dear Sam."
+      },
+      {
+       "word": "Closing",
+       "say": "The polite words just before your name, such as Kind regards."
+      }
+     ],
+     "image": {
+      "src": "computer-course/parts-of-a-letter.svg",
+      "alt": "A letter with its parts labelled: address, date, greeting, message, closing and name.",
+      "width": 640,
+      "height": 520
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check before you print",
+     "html": "<p>Read your letter slowly, or say it aloud. Check names, dates and times.</p><p>A <strong>spell check</strong> may underline a word that looks wrong. Not every PC or app has it, and it misses mistakes. For example, <em>form</em> typed instead of <em>from</em> is a real word, so it can slip through. The practice PC does not check spelling.</p><!--term--><p>Then <strong>save</strong> the letter with a clear name before you print it.</p>",
+     "terms": [
+      {
+       "word": "Spell check",
+       "say": "A tool that marks words that may be spelled wrongly."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find three mistakes",
+     "html": "<p>Tess's letter to the library has three wrong words. It is open in Notepad. Click, or tap, in the text and fix all three. Then choose <strong>Save</strong>.</p>",
+     "win": {
+      "files": {
+       "Documents/Letters/Library letter.txt": "12 Green Lane\n9 October 2026\n\nDear City Libary,\n\nPlease can I keep the seed book form your shelf for one more week?\nI am using thsi book to plan our beds.\n\nKind regards,\nTess\n"
+      },
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Letters/Library letter.txt"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "12 Green Lane\n9 October 2026\n\nDear City Library,\n\nPlease can I keep the seed book from your shelf for one more week?\nI am using this book to plan our beds.\n\nKind regards,\nTess\n"
+        }
+       ],
+       [
+        "note_save",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The library is spelled correctly and saved",
+       "fail": "Look at the greeting. Fix the word, then save.",
+       "path": "Documents/Letters/Library letter.txt",
+       "has": "Dear City Library",
+       "lacks": "Libary"
+      },
+      {
+       "type": "file",
+       "label": "The book is from the shelf, and saved",
+       "fail": "Look for a real word in the wrong place, then save.",
+       "path": "Documents/Letters/Library letter.txt",
+       "has": "from your shelf"
+      },
+      {
+       "type": "file",
+       "label": "The last mistake is fixed and saved",
+       "fail": "Read the line about planning the beds, then save.",
+       "path": "Documents/Letters/Library letter.txt",
+       "has": "using this book",
+       "lacks": "thsi"
+      }
+     ],
+     "solution": [
+      "Change Libary to Library.",
+      "Change form to from.",
+      "Change thsi to this.",
+      "Choose Save."
+     ],
+     "hint": "One mistake is a real word, so read each line carefully."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask for seeds",
+     "html": "<p>Sam may have spare seeds. Click, or tap, in the empty Notepad and write Tess's letter. Include <strong>Dear Sam,</strong> a line asking for <strong>bean</strong> seeds, <strong>Kind regards,</strong> and <strong>Tess</strong>. Save it in Documents, Letters as <strong>Seed request</strong>, then print one copy.</p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {}
+       ]
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "12 Green Lane\n12 October 2026\n\nDear Sam,\n\nDo you have any spare bean seeds for our garden?\nWe would love to grow some this year.\n\nKind regards,\nTess\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Letters/Seed request.txt"
+        }
+       ],
+       [
+        "print",
+        {
+         "file": "Documents/Letters/Seed request.txt",
+         "copies": 1,
+         "pages": "all",
+         "orient": "portrait",
+         "printer": "Home printer"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Seed request is saved in Letters with all its parts",
+       "fail": "Save in Documents, Letters as Seed request, with Dear Sam, beans, Kind regards and Tess.",
+       "path": "Documents/Letters/Seed request.txt",
+       "has": [
+        "Dear Sam",
+        "bean",
+        "Kind regards",
+        "Tess"
+       ]
+      },
+      {
+       "type": "did",
+       "label": "The saved letter is sent to print",
+       "fail": "After saving, open the File menu, choose Print, then Print.",
+       "act": "print",
+       "args": {
+        "file": "Documents/Letters/Seed request.txt"
+       }
+      }
+     ],
+     "solution": [
+      "Type the greeting, Dear Sam,",
+      "Type a line asking for bean seeds.",
+      "Type Kind regards, then Tess on a new line.",
+      "Choose File, then Save as.",
+      "Open Documents, then Letters.",
+      "Name it Seed request and save.",
+      "Choose File, Print, then Print."
+     ],
+     "hint": "Save first, then print, so the printed page has a name."
+    },
+    {
+     "type": "learn",
+     "title": "Word processors",
+     "html": "<p>Notepad is good for plain text. A <strong>word processor</strong>, such as Microsoft Word, offers many more layout choices, such as headings, bold words and pictures.</p><!--term--><p>You do not need one for a short note. When you want a poster or a smart report, try the free <a href=\"../word-course/index.html\">Word course</a> on this site.</p>",
+     "terms": [
+      {
+       "word": "Word processor",
+       "say": "An app for writing documents and setting out how they look."
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete these letter tips.",
+     "code": [
+      "Put the [[date]] near the top.",
+      "Begin with a [[greeting]], such as Dear Sam.",
+      "End with a [[closing]], such as Kind regards, and your name."
+     ],
+     "extra": [
+      "password",
+      "preview"
+     ],
+     "explain": "Date, greeting and closing help the reader follow your letter."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why should you still read a letter after a spell check?",
+     "options": [
+      "It can miss a real word used wrongly",
+      "It deletes the date from each letter",
+      "It only works after you have printed",
+      "It changes every name to a new one"
+     ],
+     "answer": 0,
+     "explain": "A word such as form in place of from is spelled correctly, so a checker may not mark it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can write a clear letter, mend mistakes, save it and put it on paper. Sam will know just what Tess is asking for. When you need more layout choices than Notepad gives, a word processor is the next tool to try.</p>",
+     "remember": [
+      "Greeting, message, closing and name.",
+      "Read it through yourself.",
+      "Save, then print."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-the-pc-easier-to-use",
+   "title": "Something Went Wrong? Printing and Comfort",
+   "summary": "Fix common printer trouble and make the screen easier to see and hear.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nothing comes out",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Parts inside a laser printer can be very hot. For a paper jam, switch off, let it cool and follow the maker's guide.</p></aside><p>Check the calm, simple things first.</p><ul><li>Is the printer switched on?</li><li>Is there paper, and is any stuck?</li><li>Is there ink or toner?</li><li>Is the cable in, or is the Wi-Fi working?</li><li>Does the print window show <strong>your</strong> printer?</li></ul><p>If it says <strong>offline</strong>, the PC cannot reach it. Turn the printer off and on, and restart the PC.</p>",
+     "image": {
+      "src": "computer-course/printer-first-checks.svg",
+      "alt": "A printer with four things to check: power, paper, ink and cable.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The waiting line",
+     "html": "<p>Pages waiting to print stand in a line called the <strong>print queue</strong>. One stuck or paused job can hold up all the rest.</p><!--term--><p>On most Windows 11 PCs, open <strong>Settings</strong>, then <strong>Bluetooth &amp; devices</strong>, then <strong>Printers &amp; scanners</strong>. Choose your printer and <strong>Open print queue</strong>. There you can resume or cancel a job. Windows also has a printer troubleshooter in the <strong>Get Help</strong> app.</p>",
+     "terms": [
+      {
+       "word": "Print queue",
+       "say": "The list of pages waiting to be printed."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Problem 1: the queue is stuck",
+     "html": "<p>Nothing is printing. Tess no longer needs the <strong>Shopping list</strong>, but the <strong>Plant list</strong> must still print. Both jobs are paused. Click, or tap, <strong>Home printer</strong>, then open its print queue. Cancel one job and resume the other.</p>",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "bluetooth/printers"
+        }
+       ]
+      ],
+      "state": {
+       "dev": {
+        "queue": [
+         {
+          "id": 1,
+          "file": "Documents/Shopping list.txt",
+          "printer": "Home printer",
+          "state": "paused"
+         },
+         {
+          "id": 2,
+          "file": "Documents/Garden/Plant list.txt",
+          "printer": "Home printer",
+          "state": "paused"
+         }
+        ]
+       }
+      },
+      "do": [
+       [
+        "queue_cancel",
+        {
+         "id": 1
+        }
+       ],
+       [
+        "queue_resume",
+        {
+         "id": 2
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Only one job is left in the queue",
+       "fail": "Cancel the Shopping list job.",
+       "what": "dev.queue",
+       "len": 1
+      },
+      {
+       "type": "is",
+       "label": "The Plant list is printing",
+       "fail": "Choose Resume beside the Plant list.",
+       "what": "dev.queue[file=Documents/Garden/Plant list.txt].state",
+       "is": "printing"
+      }
+     ],
+     "solution": [
+      "Choose Home printer.",
+      "Choose Open print queue.",
+      "Cancel the Shopping list.",
+      "Resume the Plant list."
+     ],
+     "hint": "Read the file name before you press a button."
+    },
+    {
+     "type": "code",
+     "title": "Problem 2: the wrong printer",
+     "html": "<p>Tess's pages are going to the library's printer. Click, or tap, <strong>Home printer</strong>. Make it the <strong>default</strong>, the one the PC picks first. Then print a test page on it.</p>",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "bluetooth/printers"
+        }
+       ]
+      ],
+      "state": {
+       "dev": {
+        "printers": [
+         {
+          "name": "Home printer",
+          "def": false
+         },
+         {
+          "name": "Library printer",
+          "def": true
+         }
+        ]
+       }
+      },
+      "do": [
+       [
+        "printer_default",
+        {
+         "name": "Home printer"
+        }
+       ],
+       [
+        "print",
+        {
+         "file": "Test page",
+         "printer": "Home printer"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Home printer is the default",
+       "fail": "Open Home printer and choose Set as default.",
+       "what": "dev.printers[name=Home printer].def",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "A test page went to Home printer",
+       "fail": "On the Home printer page, choose Print test page.",
+       "act": "print",
+       "args": {
+        "file": "Test page",
+        "printer": "Home printer"
+       }
+      }
+     ],
+     "solution": [
+      "Choose Home printer.",
+      "Choose Set as default.",
+      "Choose Print test page."
+     ],
+     "hint": "Both buttons are on the Home printer page."
+    },
+    {
+     "type": "learn",
+     "title": "Words too small?",
+     "html": "<p>You can change the screen to suit your eyes. These choices are under <strong>Accessibility</strong> in Settings, which means help for seeing, hearing and using the PC.</p><!--term--><p><strong>Text size</strong> makes only the words bigger: move the slider, then choose Apply. To make everything bigger, open <strong>System</strong>, <strong>Display</strong> and change <strong>Scale</strong>. With a keyboard, <strong>Windows key + U</strong> opens Accessibility.</p>",
+     "terms": [
+      {
+       "word": "Accessibility",
+       "say": "Settings and tools that help people to see, hear and use a computer."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Problem 3: Ivan cannot read it",
+     "html": "<p>Ivan says the words are too small. The practice PC has <strong>Text size</strong> open. Click, or tap, the slider and set it to 125 or more. Then choose <strong>Apply</strong>.</p>",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "accessibility/textsize"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "set",
+        {
+         "key": "text_size",
+         "value": 150
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Text size is 125 or more",
+       "fail": "Move the slider to the right, then choose Apply.",
+       "what": "set.text_size",
+       "min": 125
+      }
+     ],
+     "solution": [
+      "Move the Text size slider to 125 or more.",
+      "Choose Apply."
+     ],
+     "hint": "The sample words grow before you apply the change."
+    },
+    {
+     "type": "learn",
+     "title": "Zoom and read aloud",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Narrator starts talking as soon as it is on. Its switch, or the same keys again, stops it.</p></aside><p><strong>Magnifier</strong> zooms in on part of the screen. <strong>Narrator</strong> is a <strong>screen reader</strong>: it reads the screen aloud. Turn either on in Accessibility settings.</p><!--term--><!--term--><p>With a keyboard, <strong>Windows key + Plus</strong> starts Magnifier and <strong>Windows key + Esc</strong> closes it. <strong>Windows key + Ctrl + Enter</strong> turns Narrator on and off.</p>",
+     "terms": [
+      {
+       "word": "Magnifier",
+       "say": "A Windows tool that makes part of the screen bigger."
+      },
+      {
+       "word": "Screen reader",
+       "say": "A tool that reads what is on the screen aloud."
+      }
+     ],
+     "image": {
+      "src": "computer-course/bigger-and-clearer.svg",
+      "alt": "Ivan at a PC with large words, a magnifying glass over one line and a sound symbol.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "code",
+     "title": "Problem 4: it zooms and talks",
+     "html": "<p>Something was pressed by mistake. The screen is zoomed in and Narrator is on. Click, or tap, the off button on each bar at the edge of the practice screen. It shows words or a cross. Turn both off. The practice Narrator shows words and makes no sound.</p>",
+     "win": {
+      "set": {
+       "narrator": true,
+       "magnifier": true
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "narrator",
+         "value": false
+        }
+       ],
+       [
+        "magnify",
+        {
+         "to": "off"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Narrator is off",
+       "fail": "Find the Narrator bar and turn it off.",
+       "what": "set.narrator",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Magnifier is off",
+       "fail": "Find the Magnifier bar and choose the way to exit it.",
+       "what": "set.magnifier",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Turn off Narrator with the button on its bar.",
+      "Choose Exit Magnifier on its bar."
+     ],
+     "hint": "Each tool has its own bar with a way to close it."
+    },
+    {
+     "type": "learn",
+     "title": "Stronger contrast",
+     "html": "<p><strong>Contrast</strong> is how much one colour stands out from another. A <strong>contrast theme</strong> uses a few strong colours so words and buttons are easier to pick out. You find these under <strong>Accessibility</strong>, <strong>Contrast themes</strong>.</p><p>Try it on the practice PC below. Choose <strong>Night sky</strong> or <strong>Desert</strong> and look around, then choose <strong>None</strong> to go back. On most Windows 11 PCs, you also choose <strong>Apply</strong>.</p><!--term-->",
+     "win": {
+      "open": [
+       [
+        "settings",
+        {
+         "page": "accessibility/contrast"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "terms": [
+      {
+       "word": "Contrast theme",
+       "say": "A set of strong colours that makes the screen easier to see."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess sends a page, but it waits and never prints. What is a good thing to check?",
+     "options": [
+      "The print queue for a paused or stuck job",
+      "The Recycle Bin for a copy of the printer",
+      "The clock to see if it shows the right day",
+      "The wallpaper to see if it has changed"
+     ],
+     "answer": 0,
+     "explain": "A paused or stuck job can block the pages behind it. Cancel or resume it, and check the printer too.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can deal with common printer trouble and set the screen up so that it is comfortable to use. If the printer still refuses, ask for help and say what you have tried. A clear message about what you saw helps them to help you.</p>",
+     "remember": [
+      "Check power, paper, ink, cable and printer name.",
+      "Look in the print queue.",
+      "Accessibility holds text size, Magnifier and Narrator."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-section-10-quiz-and-project",
+   "title": "Section 10 Quiz and Project",
+   "summary": "Check what you know, then get papers ready for the open day.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which printer uses a dry powder called toner?",
+     "options": [
+      "A laser printer, which fixes it with heat",
+      "An inkjet printer, which sprays it in drops",
+      "A flatbed scanner, which has a glass plate",
+      "A screen reader, which speaks the words"
+     ],
+     "answer": 0,
+     "explain": "Laser printers print with toner. Inkjets use liquid ink.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You need only the first page of a long list. What should you do in the print window?",
+     "options": [
+      "Choose that one page under Pages",
+      "Change the number of copies to one",
+      "Turn the paper round to Landscape",
+      "Set a new printer as the default"
+     ],
+     "answer": 0,
+     "explain": "Copies says how many of each. Pages says which parts to print.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a higher dpi do to a scan?",
+     "options": [
+      "Keeps more detail and makes a bigger file",
+      "Loses some detail and makes a small file",
+      "Turns the picture into words you can edit",
+      "Sends the page straight to your printer"
+     ],
+     "answer": 0,
+     "explain": "More dots mean more detail and more data to store. Choose what the job needs.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a closing for a letter?",
+     "options": [
+      "Kind regards, followed by your name",
+      "Dear Sam, followed by a short comma",
+      "The date, written near the top of it",
+      "Your address, written on its own lines"
+     ],
+     "answer": 0,
+     "explain": "A closing comes after the message and before your name.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Narrator has started talking by mistake. Which keys turn it off on a Windows keyboard?",
+     "options": [
+      "Windows key, Ctrl and Enter together",
+      "Windows key and the Plus key together",
+      "Windows key and the letter P together",
+      "Ctrl key and the letter S together"
+     ],
+     "answer": 0,
+     "explain": "The same keys turn Narrator on and off. You can also use its switch in Accessibility settings.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project 1: the tool loan form",
+     "html": "<p>A neighbour has signed a form to borrow the garden tools. Click or tap to scan it on the practice scanner, in <strong>colour</strong> at 300 dpi. Save it as a PDF called <strong>Tool loan</strong>.</p>",
+     "win": {
+      "lab": "scan",
+      "page": "Tool loan form",
+      "do": [
+       [
+        "lid",
+        {
+         "open": true
+        }
+       ],
+       [
+        "place",
+        {
+         "way": "down"
+        }
+       ],
+       [
+        "lid",
+        {
+         "open": false
+        }
+       ],
+       [
+        "settings",
+        {
+         "colour": "colour",
+         "dpi": 300
+        }
+       ],
+       [
+        "scan",
+        {}
+       ],
+       [
+        "save",
+        {
+         "name": "Tool loan",
+         "as": "pdf"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The scan has 300 dpi",
+       "fail": "Choose 300, then scan again.",
+       "what": "dpi",
+       "is": 300
+      },
+      {
+       "type": "did",
+       "label": "The page was scanned",
+       "fail": "Put the page face down, close the lid and choose Scan.",
+       "act": "scan"
+      },
+      {
+       "type": "is",
+       "label": "The scan is in colour and complete",
+       "fail": "Keep Colour chosen, scan and save.",
+       "what": "done",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "It is saved as a PDF called Tool loan",
+       "fail": "Type Tool loan, choose PDF and save.",
+       "what": "saved",
+       "is": {
+        "name": "Tool loan",
+        "as": "pdf"
+       }
+      }
+     ],
+     "solution": [
+      "Open the lid.",
+      "Put the page face down.",
+      "Close the lid.",
+      "Choose 300.",
+      "Choose Scan.",
+      "Type Tool loan, choose PDF, then Save."
+     ],
+     "hint": "Colour is already chosen. Look at the Detail buttons.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project 2: invite Mr Lee",
+     "html": "<p>Click, or tap, in Notepad and write an invitation. Include <strong>Dear Mr Lee,</strong> the words <strong>open day</strong> and <strong>Sunday</strong>, then <strong>Kind regards,</strong> and <strong>Tess</strong>. Save it in Documents, Letters as <strong>Invitation</strong>. Print 2 copies.</p>",
+     "win": {
+      "open": [
+       [
+        "notepad",
+        {}
+       ]
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "12 Green Lane\n12 October 2026\n\nDear Mr Lee,\n\nPlease come to our open day on Sunday at 2 pm.\nThere will be tea, cake and seeds.\n\nKind regards,\nTess\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Letters/Invitation.txt"
+        }
+       ],
+       [
+        "print",
+        {
+         "file": "Documents/Letters/Invitation.txt",
+         "copies": 2,
+         "pages": "all",
+         "orient": "portrait",
+         "printer": "Home printer"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Invitation is saved with its greeting and closing",
+       "fail": "Save in Documents, Letters as Invitation, with Dear Mr Lee, Kind regards and Tess.",
+       "path": "Documents/Letters/Invitation.txt",
+       "has": [
+        "Dear Mr Lee",
+        "Kind regards",
+        "Tess"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The letter says what and when",
+       "fail": "Add the words open day and Sunday, then save again.",
+       "path": "Documents/Letters/Invitation.txt",
+       "has": [
+        "open day",
+        "Sunday"
+       ]
+      },
+      {
+       "type": "did",
+       "label": "Two copies are sent to print",
+       "fail": "Open the Print window, set Copies to 2 and print.",
+       "act": "print",
+       "args": {
+        "file": "Documents/Letters/Invitation.txt",
+        "copies": 2
+       }
+      }
+     ],
+     "solution": [
+      "Type the letter with all its parts.",
+      "Choose File, then Save as.",
+      "Open Documents, then Letters.",
+      "Name it Invitation and save.",
+      "Choose File, then Print.",
+      "Set Copies to 2 and print."
+     ],
+     "hint": "Save first, then open Print and change the Copies box.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can print, scan, write a letter and change the screen to suit the person using it. Tess's papers are ready for the open day.</p><p>Want more? The <a href=\"../windows-course/index.html\">Windows 11 course</a> goes further with printers and with tools for seeing and hearing.</p>",
+     "remember": [
+      "Check the preview before you print.",
+      "Scan face down and name the file.",
+      "Accessibility settings can make a PC comfortable."
+     ]
+    }
+   ]
+  }
+ ]
+}

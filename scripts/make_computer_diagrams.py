@@ -1,8 +1,11 @@
 """Draws the pictures of the Computer Basics course (images/computer-course/), copies its photos there from content/image-library and
 puts the section pictures into content/computer-course/course.json (run make_computer_course.py first).
+Sections 1 and 2 are drawn here. Sections 3 to 11 each have a script of their own, computer_diagrams_s3.py to _s11.py, with LESSON (file: drawing)
+and section() (the section picture); this script runs them all. Give section numbers to draw only those: make_computer_diagrams.py 3 4
 Then: python3 scripts/fix_arrows.py --fix images/computer-course/*.svg"""
 import importlib
 import json
+import sys
 
 from PIL import Image
 
@@ -307,6 +310,20 @@ def section_2():
 LESSON = {"desktop-computers.svg": desktops, "laptop.svg": laptop, "tablet-and-phone.svg": tablet_and_phone, "hidden-computers.svg": hidden, "kitchen-comparison.svg": kitchen, "input-process-output.svg": flow,
           "safe-desk.svg": safe_desk, "plugs-side-by-side.svg": plugs, "first-start-screens.svg": first_start, "four-ways-to-stop.svg": ways_to_stop, "calm-checks.svg": calm}
 SECTION = {1: section_1, 2: section_2}
+ONLY = {int(a) for a in sys.argv[1:]}      # section numbers asked for; none = all
+
+
+def add_sections():
+    """The pictures of Sections 3 to 11, from their own scripts. With ONLY, the others are left as they are."""
+    if ONLY:
+        LESSON.clear()
+        SECTION.clear()
+    for n in range(3, 12):
+        if (ONLY and n not in ONLY) or not (ROOT / "scripts" / f"computer_diagrams_s{n}.py").exists():
+            continue
+        module = importlib.import_module(f"computer_diagrams_s{n}")
+        LESSON.update(module.LESSON)
+        SECTION[n] = module.section
 
 
 def photos():
@@ -324,6 +341,7 @@ def photos():
 
 if __name__ == "__main__":
     PICS.mkdir(parents=True, exist_ok=True)
+    add_sections()
     for name, draw in LESSON.items():
         draw().save(name)
     entries = {}

@@ -1,6 +1,6 @@
 """Browser test of the Computer Basics course (computer-course/) on the built pages.
 
-Start page: two sections, each with a picture. Menus: Computer Basics shows as Coming soon and no link to the course
+Start page: every section, each with a picture. Menus: Computer Basics shows as Coming soon and no link to the course
 on the home page. Then every lesson (content/computer-course/section-*.json) is walked twice, in light and dark, with
 the real buttons: Continue, Check (quiz and fill, answered right through data-answer and the word tiles), and for tasks
 Submit (expected to fail first), wdPage.solve(), Submit (expected to pass), then Continue. At every step: no
@@ -262,8 +262,8 @@ def start_page(browser):
     watch(pg, "start page")
     pg.goto(B + "index.html")
     secs = pg.locator(".pc-section")
-    chk(secs.count() == 2, "start page", "shows", secs.count(), "sections, not 2")
-    chk(pg.locator(".pc-section .pc-section-pic img").count() == 2, "start page", "each section needs a picture")
+    chk(secs.count() == len(SECTIONS), "start page", "shows", secs.count(), "sections, not", len(SECTIONS))
+    chk(pg.locator(".pc-section .pc-section-pic img").count() == len(SECTIONS), "start page", "each section needs a picture")
     broken = pics_bad(pg)
     chk(not broken, "start page pictures that do not load:", broken)
     ctx.close()
