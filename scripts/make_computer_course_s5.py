@@ -122,7 +122,7 @@ L = [
               + "<p>You can also use the search box on the taskbar of a real PC. One clear word from the name is often enough.</p>"),
         task("Your turn: where is that letter?", "<p>Ivan asks to see the <strong>thank you</strong> letter about the garden gate, and Tess cannot remember "
              "which folder it is in.</p>"
-             "<p>Click, or tap, <strong>Documents</strong> in <strong>File Explorer</strong>. Type <strong>thank</strong> in the search box, "
+             "<p>Click, or tap, <strong>Documents</strong> in the side list of <strong>File Explorer</strong>. On a small screen, press the list button first. Type <strong>thank</strong> in the search box, "
              "then open the letter so that it shows in <strong>Notepad</strong>.</p>",
              {"open": ["explorer"]},
              [("go", {"path": "Documents"}), ("search", {"text": "thank", "where": "files"}),
@@ -161,7 +161,7 @@ L = [
               "This ending tells the PC what kind of file it is. If you can see it, leave it as it is.</p><!--term-->",
               terms=[term("File ending", "The dot and letters at the end of a file name.", ".jpg or .txt")]),
         task("Your turn: name the seedling photo", "<p>A photo called <strong>IMG_2041</strong> is in <strong>Downloads</strong>. It shows Tess's tomato seedlings.</p>"
-             "<p>In <strong>File Explorer</strong>, click, or tap, <strong>Downloads</strong>. Right click the photo, or press and hold it, "
+             "<p>In the side list of <strong>File Explorer</strong>, click, or tap, <strong>Downloads</strong>. On a small screen, press the list button first. Right click the photo, or press and hold it, "
              "and choose <strong>Rename</strong>. Call it <strong>Tomato seedlings</strong> and press Enter.</p>",
              {"open": ["explorer"]},
              [("go", {"path": "Downloads"}), ("rename", {"path": "Downloads/IMG_2041.jpg", "to": "Tomato seedlings"})],
@@ -234,7 +234,7 @@ L = [
               + "<p>When you find it, move it to where you expect it to be.</p>"),
         task("Problem 2: the lost bean plan", "<p>Tess saved a file called <strong>Bean plan</strong>, but it is not in the <strong>Garden</strong> folder "
              "where she expected it.</p>"
-             "<p>Use <strong>File Explorer</strong> on the practice PC. Click, or tap, <strong>Downloads</strong> and look for the file there. "
+             "<p>Use <strong>File Explorer</strong> on the practice PC. Click, or tap, <strong>Downloads</strong> in the side list and look for the file there. On a small screen, press the list button first. "
              "Then move it into Documents, then Garden.</p>",
              {"open": ["explorer"], "files": {"Downloads/Bean plan.txt": "Bean plan\nTwo rows by the gate\n"}},
              [("go", {"path": "Downloads"}), ("move", {"paths": ["Downloads/Bean plan.txt"], "to": "Documents/Garden"})],
@@ -303,7 +303,7 @@ L = [
         task("Your turn: save the garden photos", "<p>Three photos from Tess's phone are in <strong>OneDrive</strong>, in a folder called <strong>Camera</strong>. "
              "She wants copies in <strong>Pictures</strong>.</p>"
              "<p>Click, or tap, <strong>OneDrive</strong> in <strong>File Explorer</strong> and open <strong>Camera</strong> "
-             "(double click, or tap twice). On a small screen, press the list button to see OneDrive. Choose all three with <strong>See more</strong>, then <strong>Select all</strong>. In See more again, choose "
+             "(double click, or tap twice). On a small screen, press the list button to see OneDrive, and swipe the row of buttons to the left to find <strong>See more</strong>. Choose all three with <strong>See more</strong>, then <strong>Select all</strong>. In See more again, choose "
              "<strong>Copy to</strong>, pick <strong>Pictures</strong>, then <strong>Copy here</strong>.</p>",
              {"open": ["explorer"], "files": CAMERA},
              [("go", {"path": "OneDrive/Camera"}), ("copy", {"paths": list(CAMERA), "to": "Pictures"})],

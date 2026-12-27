@@ -116,7 +116,7 @@ tidy_lesson = lesson("tidy-your-files", "Tidy Your Files", "Sort downloads, empt
     learn("The bin still takes space", warn("Emptying the Recycle Bin is final. Look inside first.")
           + "<p>A deleted file waits in the <strong>Recycle Bin</strong>, as you saw in Section 5. It still takes up space until the bin is "
           "emptied. Open the bin, check the names, put back anything you want, and only then empty it.</p>"),
-    task("Your turn: check the bin, then empty it", "<p>Open the Recycle Bin on the practice desktop by double clicking it, or tapping it. "
+    task("Your turn: check the bin, then empty it", "<p>Open the Recycle Bin on the practice desktop by double clicking it, or tapping it twice. "
          "<strong>Seed list.txt</strong> was deleted by mistake, so restore it first. Then empty the bin.</p>",
          {"files": {"Documents/Garden/Seed list.txt": "Seeds in the tin\nBeans\nPeas\n", "Downloads/Old flyer.txt": "An old flyer.\n"},
           "before": [["delete", {"paths": ["Documents/Garden/Seed list.txt", "Downloads/Old flyer.txt"]}]]},
@@ -167,9 +167,9 @@ backup_lesson = lesson("back-up-your-files", "Back Up Your Files", "Keep a secon
     task("Your turn: back up online", "<p>Tess wants her garden records safe. On the practice PC, click, or tap, Start and open "
          "<strong>Windows Backup</strong>. Back up at least the <strong>Documents</strong> and <strong>Pictures</strong> folders.</p>",
          {}, [("open", {"app": "backup"}), ("backup_run", {"folders": ["Documents", "Pictures"]})],
-         [check("is", "Documents and Pictures are backed up", "Make sure both folders are switched on, then choose Back up.",
+         [check("is", "Documents and Pictures are backed up", "Make sure both folders are switched on, then choose the blue Back up button below them.",
                 what="backup.folders", has=["Documents", "Pictures"])],
-         ["Open Start.", "Search for backup.", "Open Windows Backup.", "Check Documents and Pictures are on.", "Choose Back up."],
+         ["Open Start.", "Search for backup.", "Open Windows Backup.", "Check Documents and Pictures are on.", "Choose the blue Back up button below the folders."],
          "Windows Backup is found with the search box in Start."),
     learn("Look after a backup drive", "<p>Plug your backup drive in, copy your files, then <strong>eject</strong> it and put it away. "
           "Some harmful software can spoil any drive that is connected, but it cannot reach one in a drawer.</p>"
@@ -320,7 +320,7 @@ recycle_lesson = lesson("recycle-an-old-pc", "Recycle an Old PC", "Wipe an old P
               ("open", {"app": "settings", "page": "system/recovery"}), ("reset_pc", {"keep": False})],
          [check("did", "The files were backed up", "Back up Documents and Pictures before the reset.", act="backup_run"),
           check("is", "The PC was reset with everything removed", "In Recovery, choose Reset this PC and Remove everything.", what="reset.keep", is_=False)],
-         ["Open Windows Backup.", "Back up Documents and Pictures.", "Open Settings, System, Recovery.", "Choose Reset PC.",
+         ["Open Windows Backup.", "Choose the blue Back up button below the folders.", "Open Settings, System, Recovery.", "Choose Reset PC.",
           "Choose Remove everything, then Next.", "Confirm the reset."],
          "Back up first. The reset comes last."),
     fill("Finish the safe order for an old PC.",
@@ -398,7 +398,7 @@ final_lesson = lesson("computer-final-project", "Final Project and Quiz", "Check
           check("is", "Documents is backed up", "Open Windows Backup and back up the Documents folder.", what="backup.folders", has="Documents")],
          ["Open the Browser.", "Go to openpics.example.", "Download the sunflower field picture.", "Open Mail and choose New email.",
           "Type Ivan's address, a subject and a message naming Ana Reyes.", "Attach sunflower-field.jpg and send.", "Open Windows Backup.",
-          "Back up Documents."],
+          "Check Documents is on, then choose the blue Back up button."],
          "Three apps: the browser, then mail, then backup.", project=True),
     learn("What you know now", "<p>You can now use a computer with confidence: set it up, find your files, go online, stay safe and care for it. "
           "Keep practising on your own PC, a little at a time.</p>"

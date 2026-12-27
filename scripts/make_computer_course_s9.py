@@ -327,7 +327,7 @@ L = [
              ["Turn on the camera.", "Turn on blur.", "Turn on the microphone.", "Join the call.", "Say hello."],
              "Set up first, then join."),
         task("Fault: \"You are muted\"", "<p>Tess is talking, but Ivan says he cannot hear a thing. Click, or tap, the button that fixes it, then "
-             "say hello. Send the chat message <strong>Sorry, I was muted</strong> too.</p>",
+             "say hello. Send the chat message <strong>Sorry, I was muted</strong>.</p>",
              {"lab": "call", "joined": True, "camera": True}, [("mic", {"on": True}), ("speak", {}), ("chat", {"text": "Sorry, I was muted"})],
              [check("is", "Ivan can hear you now", "Turn the microphone on, then say hello.", what="heard", is_=True),
               check("did", "You sent a chat message", "Type the message in the chat box and send it.", act="chat")],

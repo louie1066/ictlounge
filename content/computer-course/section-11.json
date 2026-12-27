@@ -349,7 +349,7 @@
     {
      "type": "code",
      "title": "Your turn: check the bin, then empty it",
-     "html": "<p>Open the Recycle Bin on the practice desktop by double clicking it, or tapping it. <strong>Seed list.txt</strong> was deleted by mistake, so restore it first. Then empty the bin.</p>",
+     "html": "<p>Open the Recycle Bin on the practice desktop by double clicking it, or tapping it twice. <strong>Seed list.txt</strong> was deleted by mistake, so restore it first. Then empty the bin.</p>",
      "win": {
       "files": {
        "Documents/Garden/Seed list.txt": "Seeds in the tin\nBeans\nPeas\n",
@@ -565,7 +565,7 @@
       {
        "type": "is",
        "label": "Documents and Pictures are backed up",
-       "fail": "Make sure both folders are switched on, then choose Back up.",
+       "fail": "Make sure both folders are switched on, then choose the blue Back up button below them.",
        "what": "backup.folders",
        "has": [
         "Documents",
@@ -578,7 +578,7 @@
       "Search for backup.",
       "Open Windows Backup.",
       "Check Documents and Pictures are on.",
-      "Choose Back up."
+      "Choose the blue Back up button below the folders."
      ],
      "hint": "Windows Backup is found with the search box in Start."
     },
@@ -1311,7 +1311,7 @@
      ],
      "solution": [
       "Open Windows Backup.",
-      "Back up Documents and Pictures.",
+      "Choose the blue Back up button below the folders.",
       "Open Settings, System, Recovery.",
       "Choose Reset PC.",
       "Choose Remove everything, then Next.",
@@ -1668,7 +1668,7 @@
       "Type Ivan's address, a subject and a message naming Ana Reyes.",
       "Attach sunflower-field.jpg and send.",
       "Open Windows Backup.",
-      "Back up Documents."
+      "Check Documents is on, then choose the blue Back up button."
      ],
      "hint": "Three apps: the browser, then mail, then backup.",
      "project": true

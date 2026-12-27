@@ -235,11 +235,11 @@ L = [
               "scam emails to <strong>report@phishing.gov.uk</strong>. In other places, look up the official service in your country.</p>"
               "<p>Reporting helps to protect other people as well as you.</p>"),
         task("Your turn: report the parcel email", warn("Do not open the link in this email.")
-             + "<p>A suspect parcel email is in Tess's inbox. Click or tap to open <strong>Mail</strong> on the practice PC. Open the message "
+             + "<p>A suspect parcel email is in Tess's inbox. Click, or tap, <strong>Start</strong> on the practice PC and open <strong>Mail</strong>. Open the message "
              "from Parcel Office and report it as phishing.</p>",
              {}, [("open", {"app": "mail"}), ("mail_report", {"id": "m2"})],
              [check("is", "The scam email is reported", "Open the Parcel Office email and choose Report phishing.", what="mail[id=m2].state", is_="reported")],
-             ["Open Mail.", "Open the Parcel Office email.", "Choose Report phishing."], "The report button is above the message."),
+             ["Open Start, then Mail.", "Open the Parcel Office email.", "Choose Report phishing."], "The report button is above the message."),
         quiz("A text says your bank account will close today unless you tap its link. What is best?",
              ["Leave the link and contact the bank yourself", "Tap the link quickly before the day is over", "Reply to the text and ask if it is honest", "Forward it to a friend to tap it for you"],
              "Use the bank's own app, website or the number on your card, not anything in the text."),

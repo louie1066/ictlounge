@@ -316,13 +316,13 @@ L = [
               + "<p>Some routers have a backup battery, so their lights may stay on when unplugged.</p>",
               image=pic("router-restart.svg", "Three steps: unplug the router, wait 30 seconds, then plug it in again.")),
         task("Fault 4: joined, but no internet", "<p>Tess's PC is joined to Wi-Fi, but no page loads. She owns the router and says you may restart "
-             "it. Click, or tap, <strong>Start</strong> and open <strong>Settings</strong>, then <strong>Network &amp; internet</strong>.</p>"
+             "it. Click, or tap, <strong>Start</strong> and open <strong>Settings</strong>, then <strong>Network &amp; internet</strong>, then <strong>Wi-Fi</strong> with <strong>Networks and passwords</strong> below it.</p>"
              "<p>The practice PC has a <strong>Restart router</strong> button. At home, you would use the plug.</p>",
              {"state": {"net": {"router": "down"}}, "open": [["browser", {}]]},
              [("open", {"app": "settings", "page": "network"}), ("router_restart", {})],
-             [check("did", "The router was restarted", "Open Network & internet in Settings and choose Restart router.", act="router_restart"),
+             [check("did", "The router was restarted", "In Settings, open Network & internet, then Wi-Fi, and choose Restart router.", act="router_restart"),
               check("is", "The internet is back", "Restart the router, then look at the browser again.", what="net.online", is_=True)],
-             ["Open Start.", "Open Settings.", "Choose Network & internet.", "Choose Restart router."],
+             ["Open Start.", "Open Settings.", "Choose Network & internet.", "Choose Wi-Fi, Networks and passwords.", "Choose Restart router."],
              "The button is on the network page of Settings."),
         task("Your turn: what is the likely cause?", "<p>Ivan keeps a list of past problems. Click, or tap, a card, then choose where the fault probably was.</p>",
              {"lab": "match",

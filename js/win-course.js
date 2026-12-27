@@ -295,6 +295,12 @@
 
     /* ---- menus (right-click, long press, Shift+F10) ---- */
     function pointOf(node) { var r = node.getBoundingClientRect(); return { x: r.left + Math.min(24, r.width / 2), y: r.top + Math.min(24, r.height / 2) }; }
+    var menuHeld = false;   // true while the finger that opened a menu is still down: letting go must not choose the item under it
+    function holdMenu() {
+      menuHeld = true;
+      function up() { G.removeEventListener("pointerup", up, true); G.removeEventListener("pointercancel", up, true); G.setTimeout(function () { menuHeld = false; }, 60); }
+      G.addEventListener("pointerup", up, true); G.addEventListener("pointercancel", up, true);
+    }
     function onMenu(node, fn) {
       var timer = null, held = 0, x = 0, y = 0;
       function stop() { if (timer) { G.clearTimeout(timer); timer = null; } }
@@ -314,7 +320,7 @@
         e.winMenu = true;
         x = e.clientX; y = e.clientY;
         stop();
-        timer = G.setTimeout(function () { timer = null; held = Date.now(); fn({ x: x, y: y }, e); }, 550);
+        timer = G.setTimeout(function () { timer = null; held = Date.now(); holdMenu(); fn({ x: x, y: y }, e); }, 550);
       });
       node.addEventListener("pointermove", function (e) { if (timer && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 10) { stop(); } });
       node.addEventListener("pointerup", stop);
@@ -358,7 +364,7 @@
         focus(first || node.querySelector("button"));
         function row(it) {
           var b = button("win-menu-item", "", function () {
-            if (it.off) { return; }
+            if (it.off || menuHeld) { return; }
             if (it.back) { var prev = stack.pop(); draw(prev.list, prev.title); return; }
             if (it.items) { stack.push({ list: list, title: title }); draw(it.items, it.label); return; }
             closeMenu(true);
