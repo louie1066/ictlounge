@@ -3099,14 +3099,36 @@ def credit_unit_names():
     return {number: titles[lesson] for lesson, number in lessons.items() if lesson in titles}
 
 
-def credit_menu(names, current=None):
-    """Links to every unit's credits page; the current one is not linked."""
-    items = [(None, "image-credits", "All units")] + [(n, credit_page_name(n), f"Unit {n}: {names[n]}") for n in names]
-    rows = "".join(
-        f'<li><span aria-current="page">{esc(label)}</span></li>' if number == current
-        else f'<li><a href="{slug}.html">{esc(label)}</a></li>'
-        for number, slug, label in items if not (number is None and current is None))
-    return f'<nav class="credit-units" aria-label="Image credits by unit"><ul>{rows}</ul></nav>\n'
+def credit_index(names):
+    """The main credits page: a plain bulleted list of links to each unit's page."""
+    rows = "".join(f'<li><a href="{credit_page_name(n)}.html">Unit {n}: {esc(names[n])}</a></li>' for n in names)
+    return f'<ul>{rows}</ul>\n'
+
+
+def credit_menu(names, current):
+    """One row: a previous button, the unit links, a next button. Phones show only three units
+    (those around the current one); wider screens show them all."""
+    numbers = list(names)
+    at = numbers.index(current)
+    start = max(0, min(at - 1, len(numbers) - 3))
+    near = numbers[start:start + 3]
+
+    def arrow(index, sign, word):
+        if 0 <= index < len(numbers):
+            n = numbers[index]
+            return (f'<a class="credit-arrow" href="{credit_page_name(n)}.html" '
+                    f'aria-label="{word} unit: Unit {n}, {esc(names[n])}">{sign}</a>')
+        return f'<span class="credit-arrow is-off" aria-hidden="true">{sign}</span>'
+
+    rows = ""
+    for n in numbers:
+        far = "" if n in near else ' class="is-far"'
+        label = f"Unit {n}"
+        rows += (f'<li{far}><span aria-current="page">{label}</span></li>' if n == current
+                 else f'<li{far}><a href="{credit_page_name(n)}.html" title="{esc(names[n])}">{label}</a></li>')
+    return ('<nav class="credit-units" aria-label="Image credits by unit"><div class="credit-row">'
+            f'{arrow(at - 1, "&lt;", "Previous")}<ul>{rows}</ul>{arrow(at + 1, "&gt;", "Next")}</div>'
+            '<p><a href="image-credits.html">All units</a></p></nav>\n')
 
 
 def credit_links(text):
@@ -3128,7 +3150,7 @@ def static_pages():
             continue
         intro, units, _ = credit_units()
         names = credit_unit_names()
-        yield slug, title, description, static_card(title, intro + credit_menu(names), static_side(slug))
+        yield slug, title, description, static_card(title, intro + credit_index(names), static_side(slug))
         for number, sections in units.items():
             heading = f"Image credits: IGCSE ICT Unit {number}"
             menu = credit_menu(names, number)

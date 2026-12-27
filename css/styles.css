@@ -12017,11 +12017,18 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 :root { --list-num-bg: #c74a0b; --list-num-text: #ffffff; }
 :root[data-theme="dark"] { --list-num-bg: #ffa66b; --list-num-text: #0f172a; }
 
-/* Image credits: links to each unit's page */
-.lesson .lesson-card nav.credit-units ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+/* Image credits: previous and next buttons with the unit links between them */
+.lesson .lesson-card nav.credit-units { margin: 1.25rem 0; text-align: center; }
+.lesson .lesson-card nav.credit-units .credit-row { display: flex; align-items: center; justify-content: space-between; gap: 0.375rem; }
+.lesson .lesson-card nav.credit-units ul { display: flex; flex: 1; justify-content: center; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
 .lesson .lesson-card nav.credit-units ul li { margin: 0; padding: 0; }
 .lesson .lesson-card nav.credit-units ul li::before { content: none; }
 .lesson .lesson-card nav.credit-units ul li::marker { content: ""; }
-.lesson .lesson-card nav.credit-units li > * { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 1px solid currentColor; border-radius: 999px; font-weight: 700; }
-.lesson .lesson-card nav.credit-units a { text-decoration: none; }
+.lesson .lesson-card nav.credit-units ul li > *, .lesson .lesson-card nav.credit-units .credit-arrow { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid var(--border, currentColor); border-radius: 8px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.lesson .lesson-card nav.credit-units ul li > span { border: 2px solid currentColor; }
 .lesson .lesson-card nav.credit-units a:hover { text-decoration: underline; }
+.lesson .lesson-card nav.credit-units .credit-arrow { flex: none; font-size: 1.25rem; }
+.lesson .lesson-card nav.credit-units .credit-arrow.is-off { opacity: 0.35; }
+.lesson .lesson-card nav.credit-units p { margin: 0.5rem 0 0; }
+@media (max-width: 699px) { .lesson .lesson-card nav.credit-units ul li.is-far { display: none; } }
+@media (max-width: 379px) { .lesson .lesson-card nav.credit-units .credit-row, .lesson .lesson-card nav.credit-units ul { gap: 0.25rem; } .lesson .lesson-card nav.credit-units ul li > *, .lesson .lesson-card nav.credit-units .credit-arrow { min-width: 2.25rem; padding: 0 0.25rem; font-size: 0.85rem; } }
