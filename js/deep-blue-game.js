@@ -728,6 +728,8 @@
       view = data.view;
       resigned = false;
       mode = data.mode;
+      level = data.level;
+      drawLevel();
     }
     modeRadio(mode).checked = true;
     failed = false;
@@ -849,11 +851,9 @@
   /* ---------- start ---------- */
 
   var prefs = read(PREFS);
-  if (prefs && isLevel(prefs.level)) { level = prefs.level; }
   if (prefs && prefs.sound === false) { soundOn = false; }
   var saved = savedGame();
   if (saved) {
-    level = saved.level;
     sideRadio(saved.colour).checked = true;
   }
   if (prefs && prefs.auto) { auto = true; }
