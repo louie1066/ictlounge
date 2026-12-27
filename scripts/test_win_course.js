@@ -4,7 +4,7 @@
    fail. No single check may be true at the start, unless the check has "given": true.
    A practice desktop (a learn step with "win") must start without errors. Every lesson needs a quiz, a desktop or a task,
    and a Remember box on its last learn step. */
-const fs = require("fs"), path = require("path"), W = require("../js/win-run.js");
+const fs = require("fs"), path = require("path"), W = require(process.env.WIN_OUT ? "../js/pc-lab.js" : "../js/win-run.js");   // WIN_OUT=content/computer-course: Computer Basics, with its activities
 const dir = process.env.WIN_OUT || path.join(__dirname, "../content/windows-course"), only = process.argv.slice(2);
 let bad = 0, tasks = 0, examples = 0, lessons = 0;
 const say = (...a) => { bad++; console.log("PROBLEM", ...a); };

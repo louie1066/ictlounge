@@ -1,0 +1,69 @@
+/* The bench and clean activities (js/pc-lab-bench.js, js/pc-lab-clean.js). Drawings sit on a light sheet in both themes. */
+
+.lab--bench, .lab--clean { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lab--bench:focus:not(:focus-visible), .lab--clean:focus:not(:focus-visible) { outline: none; }
+
+.lab--bench button, .lab--clean button { font: inherit; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lab--bench button:focus-visible, .lab--clean button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.lab--bench .bench-stage, .lab--clean .clean-stage { position: relative; width: 100%; margin: 0 auto; }
+.lab--bench .bench-stage { max-width: 860px; }
+.lab--bench .bench-stage.is-tall { max-width: 440px; }
+.lab--clean .clean-stage { max-width: 620px; }
+.lab--bench .bench-stage svg, .lab--clean .clean-stage svg { display: block; width: 100%; height: auto; }
+
+/* Buttons over the drawing: a ring shows on hover, focus and while a cable is held. The dark and white double ring reads on any part of the picture. */
+.lab--bench .bench-hit, .lab--clean .clean-spot { position: absolute; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; margin: 0; padding: 0; background: transparent; border: 2px solid transparent; border-radius: 10px; }
+.lab--bench .bench-hit:hover { border-color: #1d4ed8; box-shadow: 0 0 0 2px #ffffff; }
+.lab--bench .bench-stage.is-picking .bench-hit:not([data-id="psu"]):not([data-id$="button"]):not([data-id="wallswitch"]) { border: 2px dashed #1d4ed8; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
+.lab--bench .bench-hit:focus-visible, .lab--clean .clean-spot:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 0; box-shadow: 0 0 0 6px #ffffff; }
+
+.lab--bench .bench-hint, .lab--bench .bench-status { margin: 0; line-height: 1.4; min-height: 2.8em; }
+.lab--bench .bench-status { flex: 1 1 100%; color: var(--text-muted); font-size: 0.95rem; min-height: 1.4em; }
+.lab--bench .bench-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
+.lab--bench .bench-card { display: flex; align-items: center; gap: 8px; min-height: 62px; padding: 6px 8px; text-align: left; background: var(--surface); border: 2px solid var(--border); border-radius: 10px; }
+.lab--bench .bench-card svg { flex: none; }
+.lab--bench .bench-words { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.lab--bench .bench-name { font-weight: 700; font-size: 0.9rem; }
+.lab--bench .bench-state { font-size: 0.82rem; }
+.lab--bench .bench-card:hover { border-color: var(--focus); }
+.lab--bench .bench-card.is-held { border: 2px solid var(--focus); box-shadow: inset 0 0 0 2px var(--focus); background: var(--current-row); }
+.lab--bench .bench-card.is-in { border-style: dashed; }
+
+/* The controls come and go, so their space is kept. */
+.lab--bench .bench-controls { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 8px 16px; min-height: 84px; }
+.lab--bench .bench-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lab--bench .bench-label { font-weight: 700; }
+.lab--bench .bench-level { display: inline-block; min-width: 2.2em; text-align: center; font-weight: 700; }
+.lab--bench .bench-btn, .lab--clean .clean-step { min-height: 44px; min-width: 44px; padding: 6px 14px; font-weight: 700; background: var(--surface); border: 2px solid var(--border); border-radius: 8px; }
+.lab--bench .bench-btn:hover, .lab--clean .clean-step:hover { background: var(--current-row); border-color: var(--focus); }
+.lab--bench .bench-btn[aria-pressed="true"] { border-color: var(--focus); box-shadow: inset 0 0 0 2px var(--focus); background: var(--current-row); }
+
+.lab--clean .clean-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.lab--clean .clean-chip { display: flex; align-items: center; justify-content: center; margin: 0; padding: 4px 6px; min-height: 40px; text-align: center; line-height: 1.2; font-size: 0.88rem; font-weight: 700; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.lab--clean .clean-chip.is-ok { border: 2px solid var(--keyterm-border); background: var(--keyterm-bg); }
+.lab--clean .clean-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lab--clean .clean-steps .clean-step { flex: 1 1 0; max-width: 200px; }
+.lab--clean .clean-spot { width: 14%; aspect-ratio: 1; border-radius: 50%; border: 2px dashed #b91c1c; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
+.lab--clean .clean-spot:hover { border-style: solid; }
+.lab--clean .clean-spot.is-clean { border-color: transparent; box-shadow: none; cursor: default; }
+.lab--clean .clean-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 6px; }
+.lab--clean .clean-tool { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 6px 3px; min-width: 0; background: var(--surface); border: 2px solid var(--border); border-radius: 10px; }
+.lab--clean .clean-name { font-size: 0.78rem; line-height: 1.2; text-align: center; font-weight: 700; overflow-wrap: break-word; }
+.lab--clean .clean-tool:hover { border-color: var(--focus); }
+.lab--clean .clean-tool[aria-pressed="true"] { border-color: var(--focus); box-shadow: inset 0 0 0 2px var(--focus); background: var(--current-row); }
+
+@media (max-width: 479.98px) {
+  .lab--bench .bench-cards { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .lab--bench .bench-card { gap: 6px; padding: 4px 5px; }
+  .lab--bench .bench-controls { min-height: 140px; }
+  .lab--clean .clean-chips { grid-template-columns: 1fr 1fr; }
+  .lab--clean .clean-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lab--clean .clean-tool { padding: 6px 1px; }
+  .lab--clean .clean-name { font-size: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab--bench .bench-wave { animation: bench-wave 1.4s ease-in-out infinite; }
+  @keyframes bench-wave { 50% { opacity: 0.35; } }
+}

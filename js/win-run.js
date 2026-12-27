@@ -1011,6 +1011,7 @@
     for (k in source) { if (has(source, k)) { target[k] = source[k]; } }
   }
 
+  var WORLDS = {};   // name -> function (s): changes a new PC into somebody else's
   function Machine() { this.s = baseState(); this.listeners = []; this.bad = []; this.startBad = []; }
   Machine.prototype.on = function (fn) { this.listeners.push(fn); };
   /* Does one action on the state. Throws Fail; returns the list of [name, args] to log. */
@@ -1087,6 +1088,7 @@
   function machine(win) {
     var pc = new Machine(), s = pc.s;
     win = win || {};
+    if (win.world) { WORLDS[win.world](s); }   // other people and files (js/pc-world.js)
     Object.keys(win.files || {}).forEach(function (p) {
       var v = win.files[p], dir = parents(s, p), path = find(s, p) || join(dir, base(p)), node;
       if (v === null) { node = { d: true }; } else if (typeof v === "string") { node = { t: v }; } else { node = copyOf(v); }
@@ -1209,6 +1211,6 @@
     return pc;
   }
 
-  G.WinRun = { machine: machine, mark: mark, solve: solve, APPS: APPS, KEYS: KEYS, ACTIONS: Object.keys(ACT).concat("key") };
+  G.WinRun = { worlds: WORLDS, machine: machine, mark: mark, solve: solve, APPS: APPS, KEYS: KEYS, ACTIONS: Object.keys(ACT).concat("key") };
   if (typeof module !== "undefined" && module.exports) { module.exports = G.WinRun; }
 }(typeof window !== "undefined" ? window : globalThis));
