@@ -274,7 +274,7 @@
       (shown.length > 1 && more ? '<button type="button" class="pdf-small" data-tick-all>Tick all ' + shown.length + " shown</button>" : "") + (ticked.size > 1 ? '<button type="button" class="pdf-small" data-untick-all>Untick all</button>' : "");
     chosenBox.hidden = !chosenBox.innerHTML;
     // "Core only" shows when a subject with Core and Supplement questions is listed or ticked.
-    $("[data-ready-core-row]").hidden = !shown.concat([...ticked]).some((id) => unitOf(id).part.note);
+    $("[data-ready-core-row]").hidden = !shown.concat([...ticked]).some((id) => unitOf(id).part.u.some((x) => x[2] < x[1]));
   }
   [levelBox, subjectBox].forEach((box) => box.addEventListener("change", () => { listParts(); filterUnits(); }));
   partBox.addEventListener("change", filterUnits);
