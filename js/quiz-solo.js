@@ -19,7 +19,7 @@
     const $ = (s) => box.querySelector(s), stage = $("[data-stage]"), foot = $("[data-foot]");
     BQ.stars(box); BQ.soundButton($("[data-sound]"));
 
-    const close = () => { behind.forEach((el) => { el.inert = false; }); box.remove(); document.documentElement.classList.remove("bq-open"); if (back) back.focus(); };
+    const close = () => { BQ.sound.music(null); behind.forEach((el) => { el.inert = false; }); box.remove(); document.documentElement.classList.remove("bq-open"); if (back) back.focus(); };
     $("[data-exit]").addEventListener("click", close);
     box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
@@ -30,6 +30,7 @@
         (q.img ? '<img class="bq-img" src="' + esc(q.img) + '" alt="' + esc(q.alt || "Picture for this question") + '">' : "") +
         '<div class="bq-answers">' + q.options.map((o, i) => '<button type="button" class="bq-answer bq-a' + i + '" data-pick="' + i + '"><b>' + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span></button>").join("") + '</div><div data-after role="status"></div>';
       foot.innerHTML = ""; stage.scrollTop = 0; box.focus();
+      BQ.sound.music("think");
     }
     function answer(pick) {
       const q = quiz.questions[n], right = pick === q.correct;
@@ -37,6 +38,7 @@
       BQ.sound.play("reveal");
       stage.querySelectorAll("[data-pick]").forEach((b, i) => {
         b.disabled = true; b.classList.add(i === q.correct ? "is-right" : "is-wrong");
+        if (i === pick && !right) b.classList.add("is-bad-pick");
         if (i === q.correct || i === pick) b.insertAdjacentHTML("beforeend", "<em>" + (i === q.correct ? "Right answer" : "Your answer") + "</em>");
       });
       $("[data-score]").innerHTML = "Score: <b>" + score + "</b>";
@@ -45,6 +47,7 @@
       $("[data-next]").focus();
     }
     function end() {
+      BQ.sound.music(null);
       const share = Math.round(score / total * 100);
       $("[data-score]").innerHTML = "";
       stage.innerHTML = '<h2 class="bq-mission">' + score + " out of " + total + "</h2><p>You got " + share + "% right.</p>" +

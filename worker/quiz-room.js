@@ -157,7 +157,7 @@ export class QuizRoom extends DurableObject {
   playerReveal(p) {
     const g = this.game, q = this.quiz.questions[g.n], a = p.answers[g.n];
     return { t: "result", n: g.n, total: this.quiz.questions.length, answered: !!(a && a.c >= 0), right: !!(a && a.c === q.correct), boosted: !!(a && a.b), gain: a ? a.p : 0,
-      answer: q.options[q.correct], explain: q.explain, score: p.score, streak: p.streak, rank: this.ranked().indexOf(p) + 1, of: this.players.size };
+      answer: q.options[q.correct], options: q.options, correct: q.correct, choice: a ? a.c : -1, explain: q.explain, score: p.score, streak: p.streak, rank: this.ranked().indexOf(p) + 1, of: this.players.size };
   }
   hostEnd() {
     const g = this.game;

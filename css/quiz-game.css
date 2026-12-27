@@ -185,6 +185,7 @@ html.bq-open { overflow: hidden; }
 .bq-answers .bq-answer:nth-child(2) { animation-delay: 0.08s; } .bq-answers .bq-answer:nth-child(3) { animation-delay: 0.16s; } .bq-answers .bq-answer:nth-child(4) { animation-delay: 0.24s; }
 .bq-answer.is-right { outline: 5px solid var(--mint); outline-offset: 3px; } .bq-answer.is-right > b { background: var(--mint); }
 .bq-answer.is-wrong { filter: saturate(0.45) brightness(0.72); }
+.bq-answer.is-bad-pick { filter: none; outline: 5px solid #ff3b30; outline-offset: 3px; }   /* the player's own wrong answer */
 .bq-answer em { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 6em; font-style: normal; }
 .bq-answer em i { display: block; height: 0.8em; border-radius: 99px; background: #fff; }
 .bq-game .bq-explain { max-width: 48em; padding: 12px 22px; border-radius: 16px; background: rgba(255, 255, 255, 0.15); }
@@ -258,6 +259,7 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 .bp-answers .bq-answer { width: 100%; min-height: 64px; font: inherit; font-size: 1.1rem; cursor: pointer; animation: bq-pop 0.35s ease-out both; }
 .bp-answers .bq-answer:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ans-dark); } .bp-answers .bq-answer:disabled:not(.is-picked) { opacity: 0.45; }
 .is-boosted .bp-answers .bq-answer { box-shadow: 0 5px 0 var(--ans-dark), 0 0 0 4px var(--sun); }
+.bp-answers .bq-answer em { width: auto; font-size: 0.8em; font-style: normal; font-weight: 700; }
 .bp-boost { display: grid; width: 100%; min-height: 60px; padding: 8px 14px; border: 3px dashed var(--sun); border-radius: 16px; background: rgba(12, 5, 48, 0.55); color: #fff; font: 700 1.05rem Verdana, sans-serif; cursor: pointer; } .bp-boost small { font-weight: 400; } .bp-boost { min-height: 54px; padding: 4px 12px; }
 .bp-boost[aria-pressed="true"] { border-style: solid; background: var(--sun); color: #1b1057; }
 .bp .bp-chosen { width: 100%; padding: 0.55em 0.8em; color: #fff; } .bp-boosted { font-weight: 800; color: var(--sun) !important; }

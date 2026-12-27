@@ -7,7 +7,8 @@
   if (!root || !BQ) return;
   root.hidden = false;
   const $ = (s) => root.querySelector(s), esc = BQ.esc, DRAFT = "computelounge-blast-off-draft", MAX = 30, TIMES = [10, 15, 20, 30, 45, 60, 90, 120];
-  const list = $("[data-list]"), say = (text, bad) => { const m = $("[data-message]"); m.textContent = text; m.classList.toggle("is-bad", !!bad); };
+  let sayTimer = 0;
+  const list = $("[data-list]"), say = (text, bad) => { const m = $("[data-message]"); m.textContent = text; m.classList.toggle("is-bad", !!bad); clearTimeout(sayTimer); sayTimer = setTimeout(() => { m.textContent = ""; }, 5000); };   // it floats over the list, so it does not stay
   BQ.sound.init("bq-host-muted", false);
 
   /* ---------- 1. The quiz ---------- */
@@ -69,7 +70,7 @@
     const n = quiz.questions.filter((q) => !empty(q)).length, ok = quiz.questions.filter((q) => !problem(q)).length, look = quiz.questions.filter((q) => q.check).length;
     $("[data-count]").textContent = BQ.plural(n, "question") + (ok < n ? ", " + (n - ok) + " not finished" : "") + (look ? ", " + look + " to check" : "") + ". The most is " + MAX + ".";
     $("[data-add]").disabled = quiz.questions.length >= MAX;
-    $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
+    $("[data-shuffle]").hidden = $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
     if (!picking) return;
     const chosen = quiz.questions.filter((q) => picked.has(q)).length, all = chosen === quiz.questions.length;
     $("[data-pick-count]").textContent = chosen + " selected"; $("[data-pick-all]").textContent = all ? "Select none" : "Select all";
@@ -122,6 +123,11 @@
   });
 
   // Selecting several questions to delete at once. Each card becomes one big tick box, and a bar with the buttons stays in view.
+  $("[data-shuffle]").addEventListener("click", () => {
+    const before = quiz.questions.slice();
+    do quiz.questions = mix(before); while (quiz.questions.every((q, i) => q === before[i]));   // never the same order again
+    open = -1; draw(); say("Questions shuffled.");
+  });
   $("[data-select]").addEventListener("click", () => { picking = true; picked.clear(); open = -1; draw(); say(""); list.querySelector("[data-pick]").focus(); });
   $("[data-pick-all]").addEventListener("click", () => { const all = quiz.questions.every((q) => picked.has(q)); picked.clear(); if (!all) quiz.questions.forEach((q) => picked.add(q)); draw(); });
   $("[data-pick-done]").addEventListener("click", () => { picking = false; draw(); $("[data-select]").focus(); });

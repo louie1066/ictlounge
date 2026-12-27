@@ -81,7 +81,7 @@
     BQ.sound.play(m.right ? "right" : "wrong");
     const head = m.right ? "Correct!" : m.answered ? "Not this time" : "No answer";
     show('<div class="bp-verdict ' + (m.right ? "is-right" : "is-wrong") + '"><h1>' + head + '</h1><p class="bp-gain">' + (m.gain > 0 ? "+" : "") + BQ.points(m.gain) + "</p>" + (m.boosted ? "<p>" + (m.right ? "Your booster paid off." : "Your booster burned out.") + "</p>" : "") + (m.right && m.streak > 1 ? "<p>" + m.streak + " in a row!</p>" : "") + "</div>" +
-      (m.right ? "" : '<p class="bp-answer-was">Answer: <b>' + esc(m.answer) + "</b></p>") + (m.explain ? '<p class="bp-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bp-rank">You are <b>' + BQ.place(m.rank) + "</b> of " + m.of + "</p>", "result");
+      (m.options ? '<div class="bp-answers">' + m.options.map((o, i) => '<div class="bq-answer bq-a' + i + " " + (i === m.correct ? "is-right" : i === m.choice ? "is-wrong is-bad-pick" : "is-wrong") + '"><b>' + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span>" + (i === m.choice ? "<em>Your answer</em>" : i === m.correct ? "<em>Right answer</em>" : "") + "</div>").join("") + "</div>" : "") + (m.explain ? '<p class="bp-explain">' + esc(m.explain) + "</p>" : "") + '<p class="bp-rank">You are <b>' + BQ.place(m.rank) + "</b> of " + m.of + "</p>", "result");
     if (m.right) BQ.confetti(document.body, 28);
   }
   function finished(m) {
