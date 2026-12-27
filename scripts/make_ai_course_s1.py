@@ -43,7 +43,7 @@ L = [
     lesson("meet-ai", "Meet AI", "Spot AI in daily life, learn what the words mean and say hello to Nibble.",
         learn("AI is already around you", "<p>You are the new helper at the <strong>AI Help Desk</strong> of Harbour Library. On your first day, Imani the librarian asks: \"Where have you met AI today?\"</p>"
               "<p>Perhaps more often than you think:</p>" + bullets("A phone unlocks when it sees your face.", "An email app moves junk mail out of the way.", "A video app suggests what to watch next.", "A map app guesses how long your trip will take."),
-              image=pic("ai-around-you.svg", "Four everyday uses of AI: face unlock on a phone, a junk mail filter, video suggestions and a map that guesses travel time.")),
+              image=pic("ai-around-you-2.svg", "Four everyday uses of AI: face unlock on a phone, a junk mail filter, video suggestions and a map that guesses travel time.")),
         learn("What does AI mean?", "<p><strong>AI</strong> is short for <strong>artificial intelligence</strong>. Artificial means made by people.</p><!--term-->"
               "<p>Think of jobs such as knowing a face, understanding speech or writing a reply. People once needed their own minds for these. Now software can do some of them.</p>"
               "<p><strong>Software</strong> means the programs that run on a computer or phone.</p>",
@@ -51,7 +51,7 @@ L = [
         quiz("Which job normally needs human thinking?", ["Knowing who is in a photo", "Keeping the time", "Staying switched on", "Adding 2 and 2 on a button press"],
              "Knowing a face is something people do with their minds. Software that does it is called AI."),
         learn("Say hello to Nibble", "<p>At the Help Desk you will practise with <strong>Nibble</strong>. Nibble is a <strong>practice AI</strong>, not a real one. It is made of rules and ready-written facts, so it knows only the topics in this course.</p>"
-              "<p>A message that you type to an AI is called a <strong>prompt</strong>.</p><!--term--><p>Click <strong>Try it</strong>, then pick a message or type your own.</p>",
+              "<p>A message that you type to an AI is called a <strong>prompt</strong>.</p><!--term--><p>Pick a message below or type your own, then press <strong>Send</strong> (the arrow).</p>",
               terms=[term("Prompt", "What you type to an AI to ask for something.", "Tell me about bees")],
               code=["Hello", "Who are you?", "What is AI?"], ai={},
               cheat=cheat(("What is AI?", "A short question gets a short answer"))),
@@ -72,7 +72,7 @@ L = [
               "<p>So people use another way. They give the computer many <strong>examples</strong>. The software finds patterns in them and uses the patterns on new things. This is called <strong>machine learning</strong>.</p><!--term-->"
               "<p>Some AI works from rules that people write. You will build one of those in Section 2.</p>",
               terms=[term("Machine learning", "A way of making software that finds patterns in examples.", "A junk mail filter")],
-              image=pic("program-or-ai.svg", "On the left, a person writes a rule for a lamp timer. On the right, software studies many photos of cats and dogs and finds a pattern.")),
+              image=pic("program-or-ai-2.svg", "On the left, a person writes a rule for a lamp timer. On the right, software studies many photos of cats and dogs and finds a pattern.")),
         learn("Two questions to ask", "<p>A clever-looking machine is not always AI. Ask:</p>" + steps("Could I write every step as a short, simple rule? If so, it is probably <strong>just a program</strong>.",
               "Does it cope with things that are different every time, such as faces, speech or new questions? If so, it is probably <strong>AI</strong>.")
               + "<p>The line is not always sharp. People sometimes argue about where it goes.</p>"),
@@ -108,7 +108,7 @@ L = [
         learn("Can machines think?", "<p>In <strong>1950</strong>, the British mathematician <strong>Alan Turing</strong> wrote about this question. He suggested a game. A judge chats by typing with a person and with a machine, without seeing them. If the judge cannot reliably tell which is which, the machine has done well.</p>"
               "<p>This is now called the <strong>Turing test</strong>. Passing it does not prove that a machine thinks or feels.</p>"),
         learn("A name, then three big steps", "<p>Theo wants a timeline for the library wall.</p>" + YEARS,
-              image=pic("ai-timeline.svg", "A timeline of AI: 1950 Turing's question, 1956 the Dartmouth summer project, 1997 the chess win, 2012 better photo naming, 2022 popular chat assistants.")),
+              image=pic("ai-timeline-2.svg", "A timeline of AI: 1950 Turing's question, 1956 the Dartmouth summer project, 1997 the chess win, 2012 better photo naming, 2022 popular chat assistants.")),
         quiz("In which year was the Dartmouth summer project held?", ["1956", "1950", "1997", "2022"], "The plan was written in 1955, and the project was held in the summer of 1956."),
         fill("Complete Theo's labels.", ["1950: [[Turing]]'s question", "1997: a [[chess]] win", "2012: naming [[photos]]", "2022: [[chat]] assistants"], ["maths", "radio"],
              "Turing asked his question in 1950. A computer beat the chess champion in 1997, photo naming leapt forward in 2012 and chat assistants became popular in 2022.", title="Label the timeline"),
@@ -127,7 +127,7 @@ L = [
         learn("Keep private things private", "<p>What you type into a real AI is sent to a company. It may be saved, and people may review it. So never type <strong>personal data</strong>.</p><!--term-->"
               "<p>That includes full names, addresses, phone numbers, passwords, photos of people and private stories, yours or anyone else's.</p>",
               terms=[term("Personal data", "Facts that show who someone is or how to reach them.", "A home address")],
-              image=pic("keep-private.svg", "A shield. Keep private: passwords, addresses, phone numbers and photos of people. Safe to ask: questions about topics such as bees and the Moon.")),
+              image=pic("keep-private-2.svg", "A shield. Keep private: passwords, addresses, phone numbers and photos of people. Safe to ask: questions about topics such as bees and the Moon.")),
         task("Your turn: safe or private?", "<p>A visitor is about to use an AI. Help them: sort each card, then press <strong>Submit</strong>. Do not type any real details of your own.</p>",
              [check("sorted", "Every card is in the right box", "Check again. Anything that could find a person or open their account must stay private.")],
              put(SAFE), "Addresses, passwords and phone numbers are private. Questions about topics are safe.", ai=SAFE),

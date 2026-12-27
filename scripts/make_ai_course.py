@@ -31,7 +31,7 @@ COURSE = {
     "how": [
         "<strong>Three levels in one course:</strong> Sections 1 to 3 are Basic, 4 to 7 are Intermediate, and 8 to 10 are Advanced. You can stop after any level.",
         "<strong>Nibble is a practice AI:</strong> it is made of rules and ready-written facts. It is not a real AI, and it sends nothing anywhere.",
-        "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to test it yourself.",
+        "<strong>Learn:</strong> each lesson explains one idea, often with a practice window where you can test it yourself.",
         "<strong>Practise:</strong> in a task, you talk to Nibble or use a small lab. <strong>Submit</strong> checks your work and tells you what to fix.",
         "<strong>One story:</strong> you are the new helper at the AI Help Desk of Harbour Library, a made-up library. Imani the librarian and Theo, who runs events, bring you jobs.",
         "<strong>Real AI is optional:</strong> you never need it to finish a lesson. If you want to try one, check its age rules first.",

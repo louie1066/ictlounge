@@ -28,7 +28,7 @@ L = [
               + chat("Draw a cat") + "<p>To get the picture you imagine, describe it.</p>"),
         learn("Six parts of a picture prompt", "<p>Think about these before you ask.</p>" + PARTS
               + "<p>Nibble draws only the subjects in the first row. Real picture tools can draw many more things.</p>",
-              image=pic("s5-picture-parts.svg", "A picture of an owl with labels for the subject, place, light, style, mood and view.")),
+              image=pic("s5-picture-parts-2.svg", "A picture of an owl with labels for the subject, place, light, style, mood and view.")),
         quiz("Which part of a picture prompt is: pixel art?", ["Style", "Place", "Light", "Subject"], "Style is how the picture is made."),
         learn("Compare two pictures", "<p>Try the short line, then the long one. Watch which choices are yours.</p>",
               code=["Draw a cat", "Draw a cat on a beach at night"], ai={},
@@ -88,7 +88,7 @@ L = [
         learn("A page from a prompt", "<p>A <strong>web page</strong> is written in a language called <strong>HTML</strong>. An AI can write it for you.</p><!--term-->"
               "<p>Nibble shows a preview of the page it makes.</p>",
               terms=[term("HTML", "The language used to build web pages.", "A heading or a button")],
-              image=pic("s5-web-page.svg", "A simple web page with a title, a list of facts and a button.")),
+              image=pic("s5-web-page-2.svg", "A simple web page with a title, a list of facts and a button.")),
         learn("Make and change a page", "<p>Ask for a page, then change it.</p>", code=["Make a web page about bees", "Make the background yellow", "Add a button that says Join us"], ai={},
               cheat=cheat(("A web page about bees", "A new page"), ("...yellow background", "Page colour"), ("...button that says Join us", "Button words"))),
         learn("Check before you use it", "<p>A page made by AI still needs you. Read every word and check the facts. Make sure the text is easy to read against the background.</p>"
@@ -111,7 +111,7 @@ L = [
         learn("Describe a sound", "<p>You cannot point at a sound, so describe it with words.</p>"
               + bullets("<strong>Mood:</strong> happy, sad, calm or scary.", "<strong>Speed:</strong> slow or fast.", "<strong>Instrument:</strong> piano, flute or retro game.", "<strong>Length:</strong> a number of seconds.")
               + "<p>Not every real AI app can make sound.</p>"),
-        learn("Listen and compare", "<p>Click <strong>Try it</strong>, then press <strong>Play</strong> on each reply.</p>", code=["Play a calm tune", "Play a happy tune on the flute", "Make it slower"], ai={},
+        learn("Listen and compare", "<p>Send each message, then press <strong>Play</strong> on each reply.</p>", code=["Play a calm tune", "Play a happy tune on the flute", "Make it slower"], ai={},
               cheat=cheat(("Play a calm tune", "Mood"), ("...on the flute", "Instrument"), ("...for 10 seconds", "Length"), ("Make it slower", "Change the speed"))),
         quiz("Which prompt says the most about the sound you want?", ["A slow calm flute tune, 10 seconds", "Some nice music please", "Make a noise for me", "Play anything you like"],
              "It gives mood, speed, instrument and length."),
@@ -152,7 +152,7 @@ L = [
               "<p>Some AI tools are <strong>multimodal</strong>. They can take in or make more than one kind of thing, such as words and pictures.</p><!--term-->"
               + table(["Job", "Good choice"], ["Show what something looks like", "Picture"], ["Compare things", "Table"], ["Set a mood", "Tune"], ["Practise words", "Flash cards"], ["Share news on a wall", "Poster"]),
               terms=[term("Multimodal", "Able to use more than one kind of input or output.", "Send a photo, ask about it in words")],
-              image=pic("s5-choose-output.svg", "Four jobs matched to four results: show a scene with a picture, compare with a table, set a mood with a tune and practise with flash cards.")),
+              image=pic("s5-choose-output-2.svg", "Four jobs matched to four results: show a scene with a picture, compare with a table, set a mood with a tune and practise with flash cards.")),
         quiz("Visitors need to see opening days lined up beside closing times. What fits best?", ["A table", "A tune", "A story", "A picture of a cat"],
              "Rows and columns keep days and times easy to read."),
         task("Your turn: match the job", "<p>Sort each job into the best kind of result, then press <strong>Submit</strong>.</p>",

@@ -13,7 +13,7 @@
     {
      "type": "learn",
      "title": "Two kinds of prompt",
-     "html": "<p>A <strong>question prompt</strong> asks for an answer. An <strong>instruction prompt</strong> tells the AI to make something.</p><!--term--><!--term--><p>Click <strong>Try it</strong> and test one of each.</p>",
+     "html": "<p>A <strong>question prompt</strong> asks for an answer. An <strong>instruction prompt</strong> tells the AI to make something.</p><!--term--><!--term--><p>Test one of each below.</p>",
      "terms": [
       {
        "word": "Question prompt",
@@ -113,7 +113,7 @@
      "title": "Same topic, different result",
      "html": "<p>Both prompts are about bees. Read the two replies.</p><div class=\"ai-compare\"><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Weak prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Tell me about bees</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about bees. Bees are flying insects that feed on nectar and pollen from flowers. There are many things to say about this topic. What would you like to know?</p></div></div><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Strong prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Write 3 facts about bees for a 9 year old as a list</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 3 points about bees for a 9-year-old.\n• Bees are insects that visit flowers for food.\n• Bees carry pollen from one flower to another.\n• There are over 20,000 kinds of bee in the world.</p></div></div></div><p>The strong prompt says <strong>how many</strong>, <strong>who for</strong> and <strong>what shape</strong>.</p>",
      "image": {
-      "src": "ai-course/s4-weak-strong.svg",
+      "src": "ai-course/s4-weak-strong-2.svg",
       "alt": "A vague prompt with one detail gives a vague reply. A clear prompt with several details gives a useful reply.",
       "width": 640,
       "height": 480
@@ -234,7 +234,7 @@
      "title": "Six helpful parts",
      "html": "<p>A cook follows a recipe. You can follow one for prompts.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">It answers</th><th scope=\"col\">Example words</th></tr></thead><tbody><tr><td>Task</td><td>What should the AI do?</td><td>Explain, list, write</td></tr><tr><td>Topic</td><td>What is it about?</td><td>the water cycle</td></tr><tr><td>Audience</td><td>Who is it for?</td><td>for a 10 year old</td></tr><tr><td>Format</td><td>What shape should it have?</td><td>a list, a table</td></tr><tr><td>Length</td><td>How much?</td><td>4 facts, 3 sentences</td></tr><tr><td>Tone</td><td>How should it sound?</td><td>friendly, formal, funny</td></tr></tbody></table></div><p>You do not need all six every time. Add the ones that matter.</p>",
      "image": {
-      "src": "ai-course/s4-prompt-recipe.svg",
+      "src": "ai-course/s4-prompt-recipe-2.svg",
       "alt": "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.",
       "width": 640,
       "height": 480
@@ -622,7 +622,7 @@
       }
      ],
      "image": {
-      "src": "ai-course/s4-improve-in-turns.svg",
+      "src": "ai-course/s4-improve-in-turns-2.svg",
       "alt": "A loop: send a prompt, read the reply, say what to change, and get a better reply.",
       "width": 640,
       "height": 480
@@ -747,7 +747,7 @@
      "title": "One fix, worked through",
      "html": "<p>Start with the weak prompt, then add what is missing.</p><div class=\"ai-compare\"><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Weak prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> bees</p><p class=\"ai-nib\"><strong>Nibble:</strong> You asked about bees. Bees are flying insects that feed on nectar and pollen from flowers. There are many things to say about this topic. What would you like to know?</p></div></div><div class=\"ai-compare-col\"><p class=\"ai-compare-head\">Strong prompt</p><div class=\"ai-shot\"><p class=\"ai-you\"><strong>You:</strong> Give me 4 facts about bees for a 7 year old</p><p class=\"ai-nib\"><strong>Nibble:</strong> Here are 4 points about bees for a 7-year-old.\n• Bees are insects that visit flowers for food.\n• Bees carry pollen from one flower to another.\n• There are over 20,000 kinds of bee in the world.\n• Many kinds of bee live alone, not in a hive.</p></div></div></div>",
      "image": {
-      "src": "ai-course/s4-prompt-recipe.svg",
+      "src": "ai-course/s4-prompt-recipe-2.svg",
       "alt": "Six parts of a prompt stacked like a recipe: task, topic, audience, format, length and tone.",
       "width": 640,
       "height": 480

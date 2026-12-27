@@ -223,7 +223,7 @@ def lessons():
              "remember": REM[2][:2]},
             {"type": "quiz", "ask": "Which formula adds the Income of the rows where Day is Mon and Type is Food?",
              "options": ["=SUMIFS(E2:E11,A2:A11,\"Mon\",B2:B11,\"Food\")", "=SUMIFS(A2:A11,\"Mon\",B2:B11,\"Food\",E2:E11)", "=SUMIFS(A2:A11,\"Mon\",E2:E11,B2:B11,\"Food\")", "=SUMIFS(E2:E11,\"Mon\",\"Food\")"],
-             "answer": 0, "explain": "In SUMIFS the sum range (Income, column E) comes first. Then each condition is a range followed by its criteria. The last option has no ranges for the criteria."},
+             "answer": 0, "explain": "In SUMIFS the sum range (Income, column E) comes first. Then each condition is a range followed by its criteria. The option that lists only E2:E11 has no ranges for the criteria."},
             {"type": "learn", "title": "Number tests and a third condition",
              "html": "<p>A condition can be a comparison too. <strong>B13</strong> adds the Income of the Food rows where Sold is 12 or more.</p>"
                      "<p><strong>B14</strong> has a <strong>third condition</strong>: Wed, Food and Sold 12 or more.</p>"

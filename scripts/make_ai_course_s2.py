@@ -73,10 +73,10 @@ L = [
               "<p>The bot follows a <strong>rule</strong>: <em>IF the message has the word open, THEN say \"We open at 9.\"</em></p>"
               "<p>A system that works from rules like this is called <strong>rule-based AI</strong>. People write every rule. The bot does not learn.</p><!--term-->",
               terms=[term("Rule-based AI", "AI that follows IF and THEN rules written by people.", "A phone menu that says press 1 for opening times")],
-              image=pic("s2-rules.svg", "A rule bot checks a message. If it has the word open, the bot says it opens at 9. If not, it says please ask at the desk.")),
+              image=pic("s2-rules-2.svg", "A rule bot checks a message. If it has the word open, the bot says it opens at 9. If not, it says please ask at the desk.")),
         learn("What the ELSE line does", "<p>What if no rule fits? The bot needs a spare answer. This is the <strong>ELSE</strong> answer.</p>"
               "<p>The bot checks its rules from the top. The first rule that fits answers. A comma in a rule means \"or\", so <em>open, hours</em> matches either word.</p>"
-              "<p>Click <strong>Try it</strong> and send these messages.</p>",
+              "<p>Tap a message to pick it, then send it. Try them all.</p>",
               code=["When do you open?", "What are your hours?", "Can I bring my dog?"], ai=HOURS,
               cheat=cheat(("IF: open, hours", "Either word sets off the rule"), ("ELSE", "Used when no rule fits"))),
         quiz("A rule says: IF the message has the word card, THEN say Ask Imani. What does the bot do with \"Where is the toilet?\"",
@@ -170,7 +170,7 @@ L = [
         learn("With labels", "<p>You labelled books and DVDs. Learning from labelled examples is called <strong>supervised learning</strong>.</p><!--term-->"
               "<p>It is like practising with an answer sheet beside you.</p>",
               terms=[term("Supervised learning", "Learning from examples that have the right answer on them.", "Photos labelled cat or dog")],
-              image=pic("s2-three-ways.svg", "Three ways to learn: from labelled examples, by finding groups without labels and by earning rewards for good moves.")),
+              image=pic("s2-three-ways-2.svg", "Three ways to learn: from labelled examples, by finding groups without labels and by earning rewards for good moves.")),
         learn("Without labels", "<p>Sometimes nobody has labelled anything. The software looks for things that are alike and puts them into groups. This is <strong>unsupervised learning</strong>.</p><!--term-->",
               terms=[term("Unsupervised learning", "Finding groups or patterns in data that has no labels.", "Grouping readers with similar tastes")]),
         learn("By reward", "<p>A program can also try something, see what happens and get a <strong>reward</strong>, such as points. It then does more of what earned points. This is <strong>reinforcement learning</strong>.</p><!--term-->",
@@ -190,7 +190,7 @@ L = [
               "<p>The parts are joined in <strong>layers</strong>. Information goes in at one end, passes through the layers and comes out as an answer.</p>"
               "<p>The idea was loosely inspired by brain cells, but a neural network is not a brain.</p>",
               terms=[term("Neural network", "Software made of many linked sums, arranged in layers.", "Used to recognise faces")],
-              image=pic("s2-network.svg", "A neural network with an input layer, two middle layers and an output layer that says whether the picture is a cat or a dog.")),
+              image=pic("s2-network-2.svg", "A neural network with an input layer, two middle layers and an output layer that says whether the picture is a cat or a dog.")),
         learn("How it learns", "<p>Each link has a number that says how strongly one part affects the next.</p>"
               "<p>At first the numbers are poor, so the answers are poor. Training shows many examples. After mistakes, the numbers are nudged a little. After a great many nudges, the answers get much better.</p>"),
         quiz("What changes while a neural network is trained?", ["The numbers on its links", "The size of the computer screen", "The words on your keyboard", "The colour of the examples"],
@@ -211,7 +211,7 @@ L = [
               + chat("Tell me about the moon in 2 points")
               + "<p>Nibble is only a practice AI, but its reply shows the idea: you ask, and something new is put together.</p>",
               terms=[term("Generative AI", "AI that creates new text, pictures, sound or other content.", "Drawing a picture from words")],
-              image=pic("s2-sort-or-make.svg", "One kind of AI takes an email and sorts it as junk or not junk. Generative AI takes a short request and makes a new story.")),
+              image=pic("s2-sort-or-make-2.svg", "One kind of AI takes an email and sorts it as junk or not junk. Generative AI takes a short request and makes a new story.")),
         learn("Often mixed", "<p>Many products join several kinds of AI, and ordinary rules too. These are sometimes called <strong>hybrid systems</strong>.</p><!--term-->"
               "<p>A voice helper might use one part to turn your speech into text, another to work out what you want, and simple rules to set an alarm.</p>",
               terms=[term("Hybrid system", "A system that joins more than one kind of AI or rules.", "A voice helper")]),
