@@ -73,15 +73,9 @@ def otp():
     b = bg("#f1f5f9") + big_phone(160, 20, 480, 560, "") + R(200, 70, 400, 130, "#e5e7eb", 24, INK, 3) + name(400, 125, "Your code is 6752.", "Do not share it.", size=34)
     b += name(400, 270, "Enter your code", size=42, col="#be123c") + "".join(R(230 + i*90, 310, 70, 90, "#ffffff", 12, INK, 4) + name(265 + i*90, 374, t, size=52) for i, t in enumerate(("6", "7", "5", "_")))
     save("one-time-passcode", 800, 600, b + button(270, 450, 260, 72, "Verify", "#be123c", 38))
-def authenticator():
-    b = bg("#ecfeff") + big_phone(150, 20, 500, 560, "") + name(400, 105, "Authenticator", size=46, col="#1e3a8a")
-    for i, (t, n) in enumerate((("School", "032 511"), ("Email", "115 639"), ("Bank", "712 988"))):
-        y = 140 + i*130
-        b += R(190, y, 420, 115, "#ffffff", 14, "#94a3b8", 3) + T(215, y + 40, t, 30, "#475569") + T(215, y + 93, n, 52, "#1d4ed8", True) + C(560, y + 58, 26, "none", "#cbd5e1", 10) + P(f"M560 {y + 32} a26 26 0 0 1 26 26", s="#1d4ed8", sw=10)
-    save("authenticator-app", 800, 600, b)
 def login():
     b = bg("#1e4e6e") + R(300, 40, 200, 200, "#93c5fd", 24, "#ffffff", 8) + G(400, 160, 1.6, bust("#2563eb"))
     b += field(170, 290, 460, 80, "User name", 40) + field(170, 395, 460, 80, "Password", 40) + button(280, 500, 240, 70, "Log in", "#16a34a", 38)
     save("log-in-screen", 800, 600, b)
-for f in (print_, body, certificate, http, locked_key, cipher, files, records, email, computer, wall, alert, two_step, otp, authenticator, login): f()
+for f in (print_, body, certificate, http, locked_key, cipher, files, records, email, computer, wall, alert, two_step, otp, login): f()
 url("http-web-address", "http://", "#b91c1c", False); url("https-web-address", "https://", "#16a34a", True)
