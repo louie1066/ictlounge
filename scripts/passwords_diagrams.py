@@ -2,7 +2,7 @@
 Uses the shared drawings in unit_4_drawings.py. Run: python3 scripts/passwords_diagrams.py"""
 from unit_4_drawings import *
 save = saver("passwords")
-stop = lambda: C(0, 0, 62, "#ffffff", BAD, 13) + G(0, 6, .62, person("#475569")) + P("M-44 -44 L44 44", s=BAD, sw=13)
+stop = lambda: C(0, 0, 62, "#ffffff", BAD, 13) + '<clipPath id="stop"><circle r="58"/></clipPath><g clip-path="url(#stop)">' + G(0, -4, .66, person("#475569")) + "</g>" + P("M-44 -44 L44 44", s=BAD, sw=13)
 
 def denied(): save("access-denied", 800, 600, big_laptop(140, 80, 520, 320, B(140, 80, 520, 320, "#ffffff") + G(260, 240, 1.45, stop()) + name(500, 226, "Access", "denied", size=64, col="#b91c1c")), "#fecaca")
 def log_on():
