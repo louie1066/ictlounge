@@ -48,13 +48,21 @@ def binary():
 
 # ---------- 2. Sound waves reaching an ear ----------
 def ear():
-    head = P("M800 0 H560 C520 60 512 120 520 190 L520 420 C524 500 560 560 600 600 H800 Z", "#e0ac7e", INK, 4)
-    outer = P("M560 170 C600 110 710 120 724 220 C734 296 680 330 664 380 C650 426 590 440 572 392 C560 360 574 330 570 300 Z", "#eebd92", INK, 5)
-    inner = P("M598 210 C620 168 684 180 688 232 C690 280 640 296 632 344 M604 262 C636 244 650 270 628 300", s="#8a5a33", sw=7)
-    body = B(0, 0, 800, 600, "#e0f2fe") + head + outer + inner + C(604, 316, 13, "#5b3a1e", "none", 0)
-    body += G(98, 300, 1.7, R(-42, -84, 84, 168, "#1f2933", 8) + C(0, -40, 20, "#6b7280") + C(0, 28, 34, "#6b7280") + C(0, 28, 12, "#d1d5db"))
-    body += wave(182, 306, 322, 74, 4, "#1d4ed8", 9)
-    save("sound-to-ear", 800, 600, body + mid(300, 82, "Analogue sound waves", 38, INK, True) + mid(300, 126, "travel to your ear", 34) + mid(98, 520, "Speaker", 34, INK, True) + mid(690, 520, "Ear", 34, INK, True))
+    skin, dark = "#e0ac7e", "#4a2c17"
+    # listener, with 0,0 in the middle of the face; the ear nearest the speaker is easy to see
+    one_ear = lambda f: f'<g transform="scale({f} 1)">' + P("M84 -26 C112 -52 134 -26 126 4 C120 28 104 46 84 34 Z", skin, INK, 5) + P("M94 -18 C108 -28 118 -14 112 2 C108 14 100 16 98 24", s="#8a5a33", sw=5) + "</g>"
+    man = P("M-150 230 C-150 150 -96 126 -36 116 H36 C96 126 150 150 150 230 Z", "#0f766e", INK, 5) + P("M-30 76 H30 V118 Q0 142 -30 118 Z", "#cf9566", INK, 4) + one_ear(-1) + one_ear(1)
+    man += P("M-86 -10 C-88 70 -46 100 0 100 C46 100 88 70 86 -10 C84 -80 -84 -80 -86 -10 Z", skin, INK, 5) + P("M-90 -14 C-100 -96 -50 -118 6 -112 C64 -114 100 -84 88 -8 C70 -16 62 -34 56 -50 C26 -36 -30 -38 -56 -48 C-60 -32 -70 -16 -88 -8 Z", dark, INK, 5)
+    man += "".join(C(x, 4, 9, INK, "none", 0) + C(x + 3, 1, 3, "#ffffff", "none", 0) + P(f"M{x - 15} -20 Q{x} -30 {x + 15} -20", s=dark, sw=7) for x in (-34, 34)) + P("M0 8 Q12 28 -2 32", s="#a8683f", sw=5) + P("M-28 50 Q0 86 28 50 Z", "#ffffff", INK, 4)
+    speaker = R(-62, -120, 124, 240, "#334155", 14, INK, 5) + "".join(C(0, y, r, "#64748b", INK, 4) + C(0, y, r*.62, "#94a3b8", INK, 3) + C(0, y, r*.26, "#1f2933", "none", 0) for y, r in ((-68, 28), (36, 48)))
+    # one smooth line whose height changes: loud in the middle, quiet at the start and end
+    pts = [(188 + i, 270 - (26 + 74*sin(pi*i/300)**2)*sin(2*pi*i/60)) for i in range(301)]
+    line = P("M" + " L".join(f"{a} {b:.1f}" for a, b in pts), s="#1d4ed8", sw=9)
+    b = B(0, 0, 800, 600, "#e0f2fe") + mid(400, 66, "Sound is analogue", 50, INK, True) + B(0, 446, 800, 154, "#ffffff") + P("M0 446 H800", s=INK, sw=4)
+    b += G(98, 262, 1, speaker) + line + '<clipPath id="s"><rect width="800" height="444"/></clipPath><g clip-path="url(#s)">' + G(650, 256, .94, man) + "</g>" + P("M0 446 H800", s=INK, sw=4)
+    b += mid(98, 424, "Speaker", 34, INK, True) + mid(338, 146, "Loud", 34, "#1d4ed8", True) + mid(476, 352, "Quiet", 34, "#1d4ed8", True) + mid(504, 146, "Ear", 34, INK, True) + P("M514 158 L540 214", s=INK, sw=4) + C(540, 214, 6, INK, "none", 0)
+    b += mid(400, 508, "The sound wave changes smoothly.", 40, INK, True) + mid(400, 562, "There are no jumps or gaps in the line.", 38)
+    save("sound-to-ear-2", 800, 600, b)
 
 # ---------- 3. A digital clock jumps from one minute to the next ----------
 SEG = {"0": "abcdef", "1": "bc", "2": "abged", ":": ""}
