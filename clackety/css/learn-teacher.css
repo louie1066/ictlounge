@@ -1,0 +1,72 @@
+/* Clackety: the Teacher tools dialog. Owner: task 17. */
+
+dialog.teacher-dialog { width: min(660px, calc(100vw - 24px)); }
+.tch { display: flex; flex-direction: column; gap: var(--s3); }
+.tch-field { display: flex; flex-direction: column; min-width: 0; }
+.tch-set { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.tch-set legend { padding: 0; margin-bottom: var(--s1); font-weight: 700; }
+.cl-dialog-body .tch .check { display: flex; margin: 0; font-weight: 400; }
+.cl-dialog-body .tch-set .tch-field label { font-weight: 400; font-size: 14px; }
+.tch input[readonly], .tch-report input { font-family: var(--mono); }
+
+/* blocks learners may use */
+.tch-blocks { display: flex; flex-direction: column; align-items: stretch; gap: var(--s2); }
+.tch-cat { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s2); }
+.tch-cat-name { justify-content: flex-start; border-left: 10px solid var(--tch-cat); }
+.tch-cat-name[aria-expanded=false] .icon { transform: rotate(-90deg); }
+.tch-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); column-gap: var(--s3); padding-left: var(--s2); }
+.tch-list span { min-width: 0; overflow-wrap: anywhere; }
+
+/* checks */
+.tch-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.tch-check { padding: var(--s2) var(--s3) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); }
+.tch-check-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s2); }
+.tch-check-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s2) var(--s3); }
+.tch-check-fields .tch-field { flex: 1 1 130px; }
+.tch-check-fields .tch-field:has(input[size]) { flex: 1 1 80px; }
+
+.tch-add { display: flex; flex-wrap: wrap; gap: var(--s2); padding-bottom: var(--s1); }
+.tch-add .key { font-size: 14px; font-weight: 400; justify-content: flex-start; gap: var(--s1); }
+.tch-add .icon { width: 18px; height: 18px; }
+.tch-add-title { margin: var(--s1) 0 0; }
+
+.tch-more summary { min-height: 44px; padding: var(--s3) 0; font-weight: 700; cursor: pointer; }
+.tch-more[open] { display: flex; flex-direction: column; }
+.tch-more .tch-field { margin-bottom: var(--s3); }
+.tch-others { display: flex; flex-wrap: wrap; gap: var(--s3); padding-bottom: var(--s2); }
+
+/* the buttons stay in view under the form */
+.tch-foot {
+  position: sticky; bottom: calc(-1 * var(--s4)); z-index: 1;
+  margin: var(--s3) calc(-1 * var(--s4)) calc(-1 * var(--s4));
+  padding: var(--s3) var(--s4) var(--s4);
+  background: var(--surface);
+  border-top: 1px dashed var(--line);
+}
+.tch-report { max-height: 28vh; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
+.tch-report:not(:empty) { margin-bottom: var(--s3); padding: 2px; }
+.tch-report > * { flex: none; }
+.tch-report input { width: 100%; }
+.tch-line { display: flex; align-items: flex-start; gap: var(--s2); margin: 0; }
+.cl-dialog-body .tch-line + .tch-line { margin-top: 0; }
+.tch-line span { min-width: 0; overflow-wrap: anywhere; }
+.tch-line .icon { width: 20px; height: 20px; }
+.tch-line.is-ok .icon { color: var(--go); }
+.tch-line.is-bad .icon { color: var(--danger); }
+.tch-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
+
+@media (max-width: 520px) {
+  .tch-actions { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tch-actions .key { font-size: 14px; padding: var(--s1); gap: var(--s1); }
+  .tch-actions .icon { width: 20px; height: 20px; }
+  #tch-close { order: -1; grid-column: 3; grid-row: 1; }
+  #tch-copy { grid-column: span 2; }
+}
+/* A phone on its side: too short to keep the buttons in view. */
+@media (max-height: 520px) {
+  .tch-foot { position: static; }
+  .tch-report { max-height: none; }
+}
+
+/* Messages go to the top here, so they never cover the buttons. */
+dialog.teacher-dialog #toasts { top: var(--s2); bottom: auto; }

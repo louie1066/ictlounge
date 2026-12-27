@@ -1,0 +1,82 @@
+/* css/learn-debugger.css
+ * Owner: task 15. The debugger panel. Colours come from the tokens in base.css only.
+ */
+
+#panel-debugger { padding-top: 0; container-type: inline-size; }
+
+/* The buttons stay in reach while the rest scrolls. */
+.dbg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  margin: 0 calc(-1 * var(--s3)) var(--s2);
+  padding: var(--s2) var(--s3) 6px;
+  background: var(--surface);
+  border-bottom: 1px dashed var(--line);
+}
+.dbg-buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.dbg-buttons .key[aria-pressed=true] { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.dbg-speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s2);
+  flex: 1 1 260px;
+  font-size: 14px;
+}
+.dbg-speed input { flex: 1 1 80px; max-width: 200px; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); }
+.dbg-speed span { font-family: var(--mono); min-width: 11ch; }
+
+.dbg-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
+@container (min-width: 620px) {
+  .dbg-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.dbg-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.dbg-col h3 { font-size: 16px; }
+
+.dbg-what { display: flex; flex-direction: column; gap: var(--s2); overflow-wrap: anywhere; }
+#dbg-now {
+  padding: var(--s2) var(--s3);
+  border-left: 6px solid var(--hl);
+  background: var(--key);
+  border-radius: 6px;
+  font-weight: 700;
+}
+#dbg-next { padding: 0 var(--s3); border-left: 6px solid var(--line); }
+.dbg-status { font-weight: 700; }
+.dbg-views { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+#dbg-vars { width: 100%; border-collapse: collapse; font-size: 14px; }
+#dbg-vars th, #dbg-vars td {
+  padding: 6px var(--s2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
+#dbg-vars thead th { color: var(--muted); border-bottom: 1px solid var(--line); }
+.dbg-kind { font-weight: 400; color: var(--muted); }
+.dbg-value { font-family: var(--mono); }
+.dbg-changed { background: var(--key); }
+.dbg-changed .dbg-kind { color: var(--text); }
+.dbg-was {
+  display: inline-block;
+  padding: 0 6px;
+  font-family: var(--font);
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+.dbg-warning-box { display: flex; flex-direction: column; gap: var(--s2); }
+#dbg-warnings { display: flex; flex-direction: column; gap: var(--s2); padding: 0 0 var(--s1); list-style: none; }
+.dbg-warning { width: 100%; justify-content: flex-start; text-align: left; font-weight: 400; }
+.dbg-warning .icon { color: var(--danger); }
+.dbg-message { display: block; font-weight: 700; }
+.dbg-about { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.dbg-about:empty { display: none; }

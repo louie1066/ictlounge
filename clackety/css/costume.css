@@ -1,0 +1,106 @@
+/* css/costume.css
+ * Owner: task 11. The costume editor and the upload box.
+ */
+
+dialog.costume-editor { width: min(1180px, calc(100vw - 16px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+
+.ce {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 244px;
+  gap: var(--s4);
+  align-items: start;
+}
+.ce > * { min-width: 0; }
+
+/* the list */
+.ce-side { display: flex; flex-direction: column; gap: var(--s2); }
+.ce-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ce .ce-item { width: 100%; justify-content: flex-start; gap: var(--s2); padding: var(--s1) var(--s2); font-size: 14px; }
+.ce-item img { width: 40px; height: 40px; object-fit: contain; flex: none; background: var(--ce-paper-a); border-radius: 4px; }
+.ce-stage .ce-item img { width: 56px; height: 35px; }
+.ce-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ce-item[aria-pressed=true] { background: var(--surface); border: 2px solid var(--accent); border-bottom-width: 5px; }
+.ce-actions { display: grid; grid-template-columns: 1fr; gap: var(--s2); }
+.ce-actions .key { justify-content: flex-start; font-size: 14px; }
+.ce .key[aria-disabled=true] { opacity: 0.45; cursor: default; transform: none; box-shadow: 0 3px 0 var(--key-edge); }
+
+/* the drawing area: light squares show what is see-through, in both themes */
+.costume-editor { --ce-paper-a: #FFFDF8; --ce-paper-b: #E7DFD0; }
+[data-theme=dark] .costume-editor { --ce-paper-a: var(--text); --ce-paper-b: var(--muted); }
+.ce-board { display: flex; justify-content: center; }
+.ce-paper {
+  width: min(100%, 480px, calc(100vh - 200px));
+  width: min(100%, 480px, calc(100dvh - 200px));
+  min-width: min(100%, 260px);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background-color: var(--ce-paper-a);
+  background-image: conic-gradient(var(--ce-paper-b) 25%, transparent 0 50%, var(--ce-paper-b) 0 75%, transparent 0);
+  background-size: 20px 20px;
+  box-sizing: content-box;
+}
+.ce-stage .ce-paper { width: min(100%, 640px); aspect-ratio: 8 / 5; }
+.ce-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.ce-paper[data-tool=move] .ce-canvas { cursor: move; }
+
+/* tools, colours, size */
+.ce-controls { display: flex; flex-direction: column; gap: var(--s3); }
+.ce-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ce .ce-tool { flex-direction: column; justify-content: center; gap: 0; min-width: 0; min-height: 52px; padding: 2px; font-size: 14px; }
+.ce .ce-tool[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ce-colours { display: grid; grid-template-columns: repeat(5, 44px); gap: 6px; justify-content: space-between; }
+.ce-swatch {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #1B2430;
+}
+.ce-swatch.is-dark { color: #FFFFFF; }
+.ce-swatch .icon { visibility: hidden; }
+.ce-swatch[aria-pressed=true] { border: 3px solid var(--text); }
+.ce-swatch[aria-pressed=true] .icon { visibility: visible; }
+.cl-dialog-body .ce-own-row { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s2); cursor: pointer; }
+.cl-dialog-body .ce-own-row, .cl-dialog-body .ce-size label { margin-bottom: 0; }
+.ce-own { width: 56px; height: 44px; padding: 2px; background: var(--key); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.ce-size { display: flex; align-items: center; gap: var(--s2); }
+.ce-size input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--accent); }
+.ce-size-value { min-width: 2.5ch; font-family: var(--mono); text-align: right; }
+.ce-history { display: flex; gap: var(--s2); }
+.ce-history .key:last-child { margin-left: auto; }
+
+.upload { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); }
+.cl-dialog-body .upload p + p { margin-top: 0; }
+
+/* narrower screens: list on top, then the drawing, then the tools */
+@media (max-width: 999.98px) {
+  .ce { grid-template-columns: minmax(0, 1fr); }
+  .ce-list { flex-direction: row; max-height: none; }
+  .ce .ce-item { width: 112px; }
+  .ce-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ce .ce-actions .key { justify-content: center; flex-direction: column; gap: 0; padding: var(--s1); min-width: 0; line-height: 1.2; text-align: center; }
+  .ce-paper { width: min(100%, 480px); }
+  .ce-stage .ce-paper { width: min(100%, 640px); }
+  .ce-controls { width: 100%; max-width: 480px; margin: 0 auto; }
+  .ce-tools { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+  .ce-colours { grid-template-columns: repeat(auto-fill, 44px); justify-content: center; }
+}
+@media (max-width: 479.98px) {
+  .costume-editor .cl-dialog-body { padding-left: var(--s3); padding-right: var(--s3); }
+}

@@ -1,0 +1,111 @@
+/* css/editor.css
+ * Owner: task 9. Category tabs, Blockly overrides, highlight styles and the editor's dialogs.
+ */
+
+/* ---------- category tabs: an icon on a key cap of the category's colour, over its name ---------- */
+#category-tabs { gap: 2px; padding: 0 var(--s1); }
+.cat-tab {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 56px;
+  max-width: 96px;
+  height: 52px;
+  padding: 2px var(--s1);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cat-tab:hover { background: var(--key); }
+.cat-tab:focus-visible { outline-offset: -3px; }
+.cat-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--c);
+  color: var(--ct);
+  border: 1px solid var(--line);
+}
+.cat-chip .icon { width: 18px; height: 18px; }
+.cat-tab[aria-selected=true] {
+  background: var(--key);
+  border-color: var(--line);
+  border-bottom-color: var(--text);
+  font-weight: 700;
+}
+.cat-tab[data-cat=events] { --c: var(--cat-events); --ct: var(--cat-events-text); }
+.cat-tab[data-cat=motion] { --c: var(--cat-motion); --ct: var(--cat-motion-text); }
+.cat-tab[data-cat=looks] { --c: var(--cat-looks); --ct: var(--cat-looks-text); }
+.cat-tab[data-cat=sound] { --c: var(--cat-sound); --ct: var(--cat-sound-text); }
+.cat-tab[data-cat=control] { --c: var(--cat-control); --ct: var(--cat-control-text); }
+.cat-tab[data-cat=sensing] { --c: var(--cat-sensing); --ct: var(--cat-sensing-text); }
+.cat-tab[data-cat=operators] { --c: var(--cat-operators); --ct: var(--cat-operators-text); }
+.cat-tab[data-cat=data] { --c: var(--cat-data); --ct: var(--cat-data-text); }
+.cat-tab[data-cat=myblocks] { --c: var(--cat-myblocks); --ct: var(--cat-myblocks-text); }
+.cat-tab[data-cat=pen] { --c: var(--cat-pen); --ct: var(--cat-pen-text); }
+
+/* ---------- the workspace ---------- */
+#workspace .blocklyText, #workspace .blocklyFlyoutLabelText, #workspace .blocklyFlyoutButton text { font-family: var(--font); }
+#workspace .blocklyMainBackground { stroke: none; }
+/* The bin's own list has a scrollbar that Blockly leaves lying over the palette until the bin is first
+   opened, where it swallows touches. */
+#workspace .blocklyFlyoutScrollbar:not([style*=translate]) { display: none; }
+
+/* Dark words on the yellow Pen blocks; fields keep their own light boxes. */
+#workspace .cl_pen > .blocklyText,
+#workspace .cl_pen > g:not(.blocklyEditableField):not(.blocklyDraggable) > .blocklyText { fill: var(--cat-pen-text); }
+
+#workspace .blocklyFlyoutBackground { fill: var(--surface); }
+#workspace .blocklyFlyoutLabelText,
+#workspace .blocklyFlyoutLabel > .blocklyFlyoutLabelText { fill: var(--text) !important; font-weight: 700; }
+#workspace .blocklyFlyoutButtonBackground { fill: var(--key); stroke: var(--line); stroke-width: 1px; }
+#workspace .blocklyFlyoutButtonShadow { fill: var(--key-edge); }
+#workspace .blocklyFlyoutButton .blocklyText { fill: var(--text); font-weight: 700; }
+#workspace .blocklyFlyoutButton:hover .blocklyFlyoutButtonBackground { fill: var(--surface); }
+
+#workspace .clFlagged > .blocklyPath { stroke: var(--danger); stroke-width: 3px; stroke-dasharray: 8 4; }
+
+/* The running block: a thick outline and no pale filter. */
+#workspace .blocklyHighlighted > .blocklyPath {
+  stroke: var(--hl);
+  stroke-width: 4px;
+  stroke-dasharray: none;
+  filter: none;
+}
+
+/* Blockly's menus and pop-ups, which sit outside the workspace, in the page's colours. */
+.blocklyWidgetDiv .blocklyMenu, .blocklyContextMenu {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.blocklyWidgetDiv .blocklyMenuItem, .blocklyDropDownDiv .blocklyMenuItem { color: var(--text); font-family: var(--font); }
+.blocklyWidgetDiv .blocklyMenuItemDisabled { color: var(--muted); opacity: 0.6; }
+.blocklyWidgetDiv .blocklyMenuItemHighlight, .blocklyDropDownDiv .blocklyMenuItemHighlight { background-color: var(--key); }
+body .blocklyDropDownDiv { background-color: var(--surface) !important; border-color: var(--line) !important; }
+body .blocklyDropDownArrow { background-color: var(--surface) !important; border-color: var(--line) !important; }
+[data-theme=dark] .blocklyDropDownDiv .blocklyMenuItemCheckbox { filter: none; }
+
+/* ---------- dialogs: names and My Blocks ---------- */
+.nm-scope { margin: var(--s3) 0 0; padding: 0; border: 0; }
+.nm-scope legend { padding: 0; font-weight: 700; }
+.cl-dialog-body .nm-scope label { display: flex; margin: 0; font-weight: 400; }
+.nm-list { list-style: none; margin: 0; padding: 0; }
+.nm-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px dashed var(--line); }
+.nm-name { flex: 1 1 120px; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.nm-name small { color: var(--muted); }
+.mb-params { margin: var(--s2) 0; }
+.mb-param { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 9.5em) 44px; gap: var(--s2); margin-bottom: var(--s2); }
+.cl-dialog-body .hint-text { margin-top: var(--s3); }
