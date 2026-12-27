@@ -97,6 +97,8 @@ label.bb-open:has(input:focus-visible) { outline: 3px solid var(--focus); outlin
 .bb-verify p, .lesson .bb-verify blockquote { margin: 0; }
 .lesson .bb-verify blockquote { padding: 0 0 0 12px; border: 0; border-left: 4px solid #6a35e8; background: none; overflow-wrap: anywhere; }
 .bb-card { scroll-margin-top: 90px; }
+.bb-playbar { position: sticky; bottom: 8px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid #6a35e8; border-radius: 10px; background: var(--surface); }
+.bb-play { scroll-margin-top: 90px; }
 .bb-panel.bb-play { background: #e6f4ea; }   /* 3. Play stands out in pale green */
 :root[data-theme="dark"] .bb-panel.bb-play { background: #15291e; }
 
