@@ -70,7 +70,7 @@
     const n = quiz.questions.filter((q) => !empty(q)).length, ok = quiz.questions.filter((q) => !problem(q)).length, look = quiz.questions.filter((q) => q.check).length;
     $("[data-count]").textContent = BQ.plural(n, "question") + (ok < n ? ", " + (n - ok) + " not finished" : "") + (look ? ", " + look + " to check" : "") + ". The most is " + MAX + ".";
     $("[data-add]").disabled = quiz.questions.length >= MAX;
-    $("[data-wipe]").hidden = quiz.questions.every(empty);
+    $("[data-wipe]").hidden = $("[data-save-low]").hidden = quiz.questions.every(empty);
     $("[data-shuffle]").hidden = $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
     if (!picking) return;
     const chosen = quiz.questions.filter((q) => picked.has(q)).length, all = chosen === quiz.questions.length;
@@ -327,6 +327,7 @@
   });
   $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;
+  $("[data-save-low]").addEventListener("click", () => $("[data-save]").click());   // the same Save as at the top
   $("[data-wipe]").addEventListener("click", () => {   // empties the quiz and goes back to the top of the builder
     undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw(); say("Quiz cleared."); $("[data-undo-all]").hidden = false;
     $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
