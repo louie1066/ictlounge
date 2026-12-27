@@ -684,7 +684,7 @@ def nav_chip(href, label, active):
 # Tooltips for the header menu buttons and the rows down the left of each menu panel (Mark, 22 Dec 2026).
 # Keyed by the words on the link. A new menu or row needs a line here, or it has no tooltip.
 HEADER_TIPS = {
-    "Courses": "School lessons for KS3, IGCSE ICT and IGCSE Computer Science",
+    "School Lessons": "School lessons for KS3, IGCSE ICT and IGCSE Computer Science",
     "Coding Courses": "Step by step coding courses, from block coding to Python",
     "Computer Skills": "Excel, Word, PowerPoint and Access courses, step by step",
     "News": "Weekly technology, AI and gaming news",
@@ -771,7 +771,7 @@ CHEVRON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><
 NAV_TARGETS = {}
 # Unit overview page for each topic that has one (and a built lesson). main() fills this in with overview_targets().
 OVERVIEW_TARGETS = {}
-# Number of built lessons for each (course key, topic slug). main() fills this in; the header Courses panel shows it.
+# Number of built lessons for each (course key, topic slug). main() fills this in; the header School Lessons panel shows it.
 UNIT_LESSON_COUNT = {}
 
 
@@ -849,7 +849,7 @@ def split_panel(panel_id, panel_class, items, list_class="", foot="", hrefs=None
 
 
 def courses_nav_group(root, nav_active):
-    """The Courses entry in the tablet and larger header: one button that opens a panel. On desktop the panel has a row
+    """The School Lessons entry in the tablet and larger header: one button that opens a panel. On desktop the panel has a row
     for each course on the left (with an arrow); hovering or clicking one shows its sections and topics on the right.
     Each topic is a card with its unit icon and the number of built lessons."""
     current = " is-current" if nav_active in CATEGORIES else ""
@@ -872,7 +872,7 @@ def courses_nav_group(root, nav_active):
     foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in SHOWN_COURSES)
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
-            f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
+            f'aria-controls="nav-group-courses"><span>School Lessons</span>{CHEVRON}</button>'
             + split_panel("nav-group-courses", "nav-group-panel--mega nav-group-panel--split", items,
                           foot=f'<div class="nav-mega-foot">{foot}</div>',
                           hrefs={f"nav-course-{key}": f"{root}{key}/index.html" for key in SHOWN_COURSES})
@@ -974,7 +974,7 @@ def drawer_course(root, key, label, live, current):
 
 
 def python_nav_group(root, nav_active):
-    """The Coding Courses entry in the tablet and larger header, in the same split style as the Courses and Tools panels.
+    """The Coding Courses entry in the tablet and larger header, in the same split style as the School Lessons and Tools panels.
     On desktop the left column has a row for each kind of course (Starter Coding, Web Coding, Programming, Computer Science); hovering or
     clicking a row shows its course cards on the right. Tablets and browsers without JavaScript show every group in columns."""
     keys = [key for _, items in course_groups(True) for key, _, _, _ in items]
@@ -1105,7 +1105,7 @@ def skills_drawer_group(root, nav_active):
 
 
 def drawer_group(root, key, nav_active):
-    """One course in the phone menu, nested inside the Courses group. Each section is a list that opens inside it."""
+    """One course in the phone menu, nested inside the School Lessons group. Each section is a list that opens inside it."""
     name = CATEGORIES[key][0]
     inner = [drawer_link(f"{root}{key}/index.html", f"All {name}", nav_active == key, " drawer-sub")]
     for heading, topics in MENU.get(key, []):
@@ -1116,8 +1116,8 @@ def drawer_group(root, key, nav_active):
 
 
 def courses_drawer_group(root, nav_active):
-    """The Courses entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
-    return drawer_main("courses", "Courses", "".join(drawer_group(root, key, nav_active) for key in SHOWN_COURSES))
+    """The School Lessons entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
+    return drawer_main("courses", "School Lessons", "".join(drawer_group(root, key, nav_active) for key in SHOWN_COURSES))
 
 
 # The CSS and JavaScript links in the layout get "?v=<fingerprint>" added. The fingerprint changes
@@ -3215,6 +3215,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
+    school = len(sections)  # the school lessons come first and get their own heading
     # News sections: the index page, then each weekly page (newest first).
     for key, items in news:
         weeks = "".join(f'<li><a href="{key}/{item["id"]}.html">{esc(long_date(item["date"]))}</a></li>' for item in items)
@@ -3260,8 +3261,10 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
         '<h2 class="section-title">Pages</h2>'
         '<ul class="sitemap"><li><a href="index.html">Home</a></li>'
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
-        '<h2 class="section-title">Courses and lessons</h2>'
-        f'<ul class="sitemap">{"".join(sections)}</ul>\n'
+        '<h2 class="section-title">School Lessons</h2>'
+        f'<ul class="sitemap">{"".join(sections[:school])}</ul>\n'
+        '<h2 class="section-title">Courses, news and tools</h2>'
+        f'<ul class="sitemap">{"".join(sections[school:])}</ul>\n'
     ), static_side(None, jump_card(anchors)))
 
 
@@ -4489,7 +4492,7 @@ def blog_menu_rows(root):
 
 
 def blog_nav_group(root, nav_active):
-    """The Blog entry in the tablet and larger header, in the same split style as the Courses and Tools panels.
+    """The Blog entry in the tablet and larger header, in the same split style as the School Lessons and Tools panels.
     On desktop the left column has an "All Blog Posts" row (a link to the Blog page; on the right, a card for the Blog
     page, then every category and timeline landing page under a heading for its group, like PDF Tools) and a row for each group in BLOG_MENU_ROWS. Tablets and browsers
     without JavaScript show every group in columns; the repeated cards in the All Blog Posts group are hidden there."""

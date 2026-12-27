@@ -6460,13 +6460,13 @@ html.js .share { display: block; }
   html.js .nav-group-panel--courses .nav-course-group:nth-of-type(3) .nav-tool { --g-d: #22d3ee; --g-l: #0e7490; }
 }
 
-/* Tablets in portrait (768px to 929px): keep the smaller top-bar chips so every item stays on one row. */
-@media (min-width: 768px) and (max-width: 929.98px) {
+/* Tablets in portrait (768px to 1023px): keep the smaller top-bar chips so every item stays on one row. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
   .nav-row { gap: 2px; }
   .nav-row > .nav-chip,
-  .nav-row > .nav-group > .nav-group-btn { padding: 9px 9px; font-size: 0.88rem; }
+  .nav-row > .nav-group > .nav-group-btn { padding: 9px 5px; font-size: 0.85rem; }
   .nav-row > .nav-chip::after,
-  .nav-row > .nav-group > .nav-group-btn::after { left: 9px; right: 9px; }
+  .nav-row > .nav-group > .nav-group-btn::after { left: 5px; right: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
