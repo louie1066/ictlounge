@@ -1,0 +1,265 @@
+/* Play Against Deep Blue (/games/play-against-deep-blue/). Every class starts "db-".
+   The television and its wooden board look the same in light and dark mode (they copy the 1997 broadcast).
+   The controls around them use the site's colours. The board itself is drawn by js/deep-blue-board.js.
+   The wood grain is one small drawing of streaks, used by the frame and every dark square. */
+.db {
+  --db-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 0.0Q80 -5.2 160 0.0T320 0.0' stroke='%23b4603c' stroke-width='1' opacity='0.2' stroke-dasharray='250 70' stroke-dashoffset='225'/%3E%3Cpath d='M0 320.0Q80 314.8 160 320.0T320 320.0' stroke='%23b4603c' stroke-width='1' opacity='0.2' stroke-dasharray='250 70' stroke-dashoffset='225'/%3E%3Cpath d='M0 5.0Q80 10.4 160 5.0T320 5.0' stroke='%233d1208' stroke-width='0.7' opacity='0.33' stroke-dasharray='130 30' stroke-dashoffset='204'/%3E%3Cpath d='M0 325.0Q80 330.4 160 325.0T320 325.0' stroke='%233d1208' stroke-width='0.7' opacity='0.33' stroke-dasharray='130 30' stroke-dashoffset='204'/%3E%3Cpath d='M0 9.7Q80 7.3 160 9.7T320 9.7' stroke='%23b4603c' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M0 329.7Q80 327.3 160 329.7T320 329.7' stroke='%23b4603c' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M0 14.6Q80 17.7 160 14.6T320 14.6' stroke='%234f1a0e' stroke-width='8' opacity='0.26'/%3E%3Cpath d='M0 18.9Q80 16.0 160 18.9T320 18.9' stroke='%234f1a0e' stroke-width='4' opacity='0.16'/%3E%3Cpath d='M0 23.7Q80 27.8 160 23.7T320 23.7' stroke='%23b4603c' stroke-width='0.7' opacity='0.25' stroke-dasharray='130 30' stroke-dashoffset='132'/%3E%3Cpath d='M0 29.9Q80 26.5 160 29.9T320 29.9' stroke='%233d1208' stroke-width='1.3' opacity='0.46'/%3E%3Cpath d='M0 32.1Q80 29.9 160 32.1T320 32.1' stroke='%233d1208' stroke-width='1' opacity='0.27' stroke-dasharray='130 30' stroke-dashoffset='57'/%3E%3Cpath d='M0 36.4Q80 39.9 160 36.4T320 36.4' stroke='%234f1a0e' stroke-width='4' opacity='0.21'/%3E%3Cpath d='M0 40.7Q80 43.2 160 40.7T320 40.7' stroke='%233d1208' stroke-width='0.7' opacity='0.28' stroke-dasharray='70 10' stroke-dashoffset='189'/%3E%3Cpath d='M0 44.1Q80 41.2 160 44.1T320 44.1' stroke='%233d1208' stroke-width='2.6' opacity='0.19'/%3E%3Cpath d='M0 49.7Q80 52.8 160 49.7T320 49.7' stroke='%233d1208' stroke-width='0.7' opacity='0.41'/%3E%3Cpath d='M0 52.4Q80 48.6 160 52.4T320 52.4' stroke='%23b4603c' stroke-width='1.8' opacity='0.45'/%3E%3Cpath d='M0 54.9Q80 61.5 160 54.9T320 54.9' stroke='%23b4603c' stroke-width='1.8' opacity='0.55'/%3E%3Cpath d='M0 59.2Q80 65.1 160 59.2T320 59.2' stroke='%234f1a0e' stroke-width='6' opacity='0.19'/%3E%3Cpath d='M0 65.5Q80 60.7 160 65.5T320 65.5' stroke='%234f1a0e' stroke-width='4' opacity='0.26'/%3E%3Cpath d='M0 70.4Q80 64.6 160 70.4T320 70.4' stroke='%23b4603c' stroke-width='0.7' opacity='0.37'/%3E%3Cpath d='M0 73.9Q80 67.7 160 73.9T320 73.9' stroke='%23b4603c' stroke-width='2.6' opacity='0.19'/%3E%3Cpath d='M0 77.7Q80 77.0 160 77.7T320 77.7' stroke='%233d1208' stroke-width='2.6' opacity='0.4' stroke-dasharray='70 10' stroke-dashoffset='294'/%3E%3Cpath d='M0 82.4Q80 84.1 160 82.4T320 82.4' stroke='%233d1208' stroke-width='2.6' opacity='0.19'/%3E%3Cpath d='M0 84.9Q80 86.0 160 84.9T320 84.9' stroke='%234f1a0e' stroke-width='4' opacity='0.23'/%3E%3Cpath d='M0 87.3Q80 94.0 160 87.3T320 87.3' stroke='%233d1208' stroke-width='1' opacity='0.4' stroke-dasharray='130 30' stroke-dashoffset='71'/%3E%3Cpath d='M0 90.9Q80 88.6 160 90.9T320 90.9' stroke='%23b4603c' stroke-width='2.6' opacity='0.2'/%3E%3Cpath d='M0 96.1Q80 90.7 160 96.1T320 96.1' stroke='%234f1a0e' stroke-width='6' opacity='0.24'/%3E%3Cpath d='M0 101.0Q80 105.3 160 101.0T320 101.0' stroke='%233d1208' stroke-width='2.6' opacity='0.19' stroke-dasharray='250 70' stroke-dashoffset='44'/%3E%3Cpath d='M0 106.0Q80 100.8 160 106.0T320 106.0' stroke='%234f1a0e' stroke-width='4' opacity='0.2'/%3E%3Cpath d='M0 111.6Q80 112.9 160 111.6T320 111.6' stroke='%233d1208' stroke-width='1.3' opacity='0.35'/%3E%3Cpath d='M0 114.7Q80 121.1 160 114.7T320 114.7' stroke='%234f1a0e' stroke-width='8' opacity='0.19'/%3E%3Cpath d='M0 121.1Q80 115.5 160 121.1T320 121.1' stroke='%233d1208' stroke-width='1.3' opacity='0.31'/%3E%3Cpath d='M0 126.1Q80 127.2 160 126.1T320 126.1' stroke='%234f1a0e' stroke-width='6' opacity='0.14'/%3E%3Cpath d='M0 129.0Q80 130.8 160 129.0T320 129.0' stroke='%233d1208' stroke-width='2.6' opacity='0.29' stroke-dasharray='250 70' stroke-dashoffset='66'/%3E%3Cpath d='M0 131.5Q80 137.5 160 131.5T320 131.5' stroke='%233d1208' stroke-width='1' opacity='0.21'/%3E%3Cpath d='M0 134.8Q80 128.9 160 134.8T320 134.8' stroke='%233d1208' stroke-width='0.7' opacity='0.32'/%3E%3Cpath d='M0 139.6Q80 142.2 160 139.6T320 139.6' stroke='%233d1208' stroke-width='2.6' opacity='0.39'/%3E%3Cpath d='M0 143.4Q80 145.4 160 143.4T320 143.4' stroke='%23b4603c' stroke-width='2.6' opacity='0.49'/%3E%3Cpath d='M0 149.0Q80 147.2 160 149.0T320 149.0' stroke='%233d1208' stroke-width='2.6' opacity='0.27' stroke-dasharray='70 10' stroke-dashoffset='13'/%3E%3Cpath d='M0 154.9Q80 154.8 160 154.9T320 154.9' stroke='%233d1208' stroke-width='0.7' opacity='0.53'/%3E%3Cpath d='M0 161.1Q80 163.7 160 161.1T320 161.1' stroke='%233d1208' stroke-width='0.7' opacity='0.47'/%3E%3Cpath d='M0 166.9Q80 169.7 160 166.9T320 166.9' stroke='%233d1208' stroke-width='0.7' opacity='0.39' stroke-dasharray='130 30' stroke-dashoffset='59'/%3E%3Cpath d='M0 173.0Q80 177.0 160 173.0T320 173.0' stroke='%233d1208' stroke-width='1.3' opacity='0.46'/%3E%3Cpath d='M0 176.1Q80 171.2 160 176.1T320 176.1' stroke='%233d1208' stroke-width='0.7' opacity='0.23' stroke-dasharray='130 30' stroke-dashoffset='200'/%3E%3Cpath d='M0 180.6Q80 178.9 160 180.6T320 180.6' stroke='%23b4603c' stroke-width='0.7' opacity='0.34' stroke-dasharray='130 30' stroke-dashoffset='19'/%3E%3Cpath d='M0 186.6Q80 189.4 160 186.6T320 186.6' stroke='%233d1208' stroke-width='1' opacity='0.49' stroke-dasharray='250 70' stroke-dashoffset='145'/%3E%3Cpath d='M0 191.0Q80 191.2 160 191.0T320 191.0' stroke='%234f1a0e' stroke-width='4' opacity='0.27'/%3E%3Cpath d='M0 197.2Q80 196.5 160 197.2T320 197.2' stroke='%233d1208' stroke-width='1.3' opacity='0.31' stroke-dasharray='100 60' stroke-dashoffset='77'/%3E%3Cpath d='M0 202.4Q80 195.6 160 202.4T320 202.4' stroke='%234f1a0e' stroke-width='6' opacity='0.16'/%3E%3Cpath d='M0 208.7Q80 203.6 160 208.7T320 208.7' stroke='%234f1a0e' stroke-width='8' opacity='0.27'/%3E%3Cpath d='M0 212.5Q80 212.3 160 212.5T320 212.5' stroke='%23b4603c' stroke-width='1' opacity='0.45' stroke-dasharray='70 10' stroke-dashoffset='19'/%3E%3Cpath d='M0 217.4Q80 224.3 160 217.4T320 217.4' stroke='%233d1208' stroke-width='2.6' opacity='0.2'/%3E%3Cpath d='M0 220.8Q80 225.4 160 220.8T320 220.8' stroke='%234f1a0e' stroke-width='6' opacity='0.28'/%3E%3Cpath d='M0 224.9Q80 225.8 160 224.9T320 224.9' stroke='%233d1208' stroke-width='1.3' opacity='0.34'/%3E%3Cpath d='M0 231.3Q80 237.8 160 231.3T320 231.3' stroke='%233d1208' stroke-width='1.8' opacity='0.33'/%3E%3Cpath d='M0 236.0Q80 236.3 160 236.0T320 236.0' stroke='%233d1208' stroke-width='0.7' opacity='0.43'/%3E%3Cpath d='M0 239.7Q80 234.2 160 239.7T320 239.7' stroke='%23b4603c' stroke-width='0.7' opacity='0.3'/%3E%3Cpath d='M0 241.9Q80 240.9 160 241.9T320 241.9' stroke='%23b4603c' stroke-width='0.7' opacity='0.24'/%3E%3Cpath d='M0 247.7Q80 244.5 160 247.7T320 247.7' stroke='%233d1208' stroke-width='1.3' opacity='0.28'/%3E%3Cpath d='M0 252.8Q80 248.0 160 252.8T320 252.8' stroke='%233d1208' stroke-width='1.8' opacity='0.52'/%3E%3Cpath d='M0 256.9Q80 251.6 160 256.9T320 256.9' stroke='%23b4603c' stroke-width='0.7' opacity='0.25'/%3E%3Cpath d='M0 259.3Q80 256.9 160 259.3T320 259.3' stroke='%234f1a0e' stroke-width='4' opacity='0.17'/%3E%3Cpath d='M0 263.2Q80 266.0 160 263.2T320 263.2' stroke='%23b4603c' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M0 268.7Q80 270.1 160 268.7T320 268.7' stroke='%233d1208' stroke-width='0.7' opacity='0.36'/%3E%3Cpath d='M0 272.9Q80 274.7 160 272.9T320 272.9' stroke='%233d1208' stroke-width='0.7' opacity='0.46'/%3E%3Cpath d='M0 278.7Q80 277.8 160 278.7T320 278.7' stroke='%233d1208' stroke-width='1' opacity='0.5'/%3E%3Cpath d='M0 284.8Q80 278.7 160 284.8T320 284.8' stroke='%23b4603c' stroke-width='1' opacity='0.29' stroke-dasharray='70 10' stroke-dashoffset='292'/%3E%3Cpath d='M0 289.9Q80 288.2 160 289.9T320 289.9' stroke='%23b4603c' stroke-width='1.3' opacity='0.52'/%3E%3Cpath d='M0 296.2Q80 294.2 160 296.2T320 296.2' stroke='%233d1208' stroke-width='1.8' opacity='0.28'/%3E%3Cpath d='M0 300.1Q80 295.4 160 300.1T320 300.1' stroke='%23b4603c' stroke-width='1.3' opacity='0.54'/%3E%3Cpath d='M0 303.2Q80 300.2 160 303.2T320 303.2' stroke='%234f1a0e' stroke-width='4' opacity='0.17'/%3E%3Cpath d='M0 306.2Q80 302.0 160 306.2T320 306.2' stroke='%233d1208' stroke-width='1.3' opacity='0.41' stroke-dasharray='70 10' stroke-dashoffset='179'/%3E%3Cpath d='M0 311.1Q80 317.7 160 311.1T320 311.1' stroke='%233d1208' stroke-width='1.3' opacity='0.51'/%3E%3Cpath d='M0 -8.9Q80 -2.3 160 -8.9T320 -8.9' stroke='%233d1208' stroke-width='1.3' opacity='0.51'/%3E%3Cpath d='M0 316.5Q80 314.3 160 316.5T320 316.5' stroke='%233d1208' stroke-width='2.6' opacity='0.53'/%3E%3Cpath d='M0 -3.5Q80 -5.7 160 -3.5T320 -3.5' stroke='%233d1208' stroke-width='2.6' opacity='0.53'/%3E%3Cpath d='M0 319.0Q80 317.4 160 319.0T320 319.0' stroke='%233d1208' stroke-width='0.7' opacity='0.21'/%3E%3Cpath d='M0 -1.0Q80 -2.6 160 -1.0T320 -1.0' stroke='%233d1208' stroke-width='0.7' opacity='0.21'/%3E%3Cpath d='M185 77.4h3' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M290 82.8h5' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M192 7.6h12' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M89 258.4h12' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M36 316.5h12' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M6 251.9h5' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M28 25.3h10' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M269 203.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M57 235.8h13' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M237 36.5h13' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M241 153.6h10' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M150 176.1h12' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M283 134.8h6' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M243 78.6h13' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M281 117.9h7' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M166 210.2h7' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M291 232.3h7' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M165 151.3h10' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M55 148.6h7' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M36 140.5h12' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M111 228.4h11' stroke='%232e0c05' stroke-width='1' opacity='0.48'/%3E%3Cpath d='M53 153.6h14' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M264 193.5h7' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M269 190.3h5' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M137 129.8h11' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M228 234.2h11' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M74 237.8h11' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M262 253.8h13' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M119 236.8h10' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M122 123.0h7' stroke='%232e0c05' stroke-width='1' opacity='0.48'/%3E%3Cpath d='M125 303.6h10' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M26 84.9h10' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M123 110.0h5' stroke='%232e0c05' stroke-width='1' opacity='0.48'/%3E%3Cpath d='M37 226.0h10' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M16 105.4h7' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M117 150.1h7' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M192 75.7h5' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M70 165.3h5' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M70 146.9h5' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M154 118.8h11' stroke='%232e0c05' stroke-width='1' opacity='0.45'/%3E%3Cpath d='M29 139.7h11' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M130 24.7h13' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M222 248.7h11' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M230 268.1h10' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M291 127.7h7' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M52 82.9h8' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M188 283.4h7' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M257 171.2h10' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M225 222.6h5' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M177 154.0h9' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M113 17.8h14' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M106 267.2h7' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M221 68.7h4' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M85 182.9h7' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M222 4.9h11' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M130 114.0h14' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M132 281.0h3' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M158 27.5h7' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M78 194.9h7' stroke='%232e0c05' stroke-width='1' opacity='0.49'/%3E%3Cpath d='M239 151.5h14' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M265 29.5h10' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M97 216.6h13' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M221 144.8h4' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M243 160.4h9' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M207 79.4h6' stroke='%232e0c05' stroke-width='1' opacity='0.52'/%3E%3Cpath d='M186 78.8h4' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M295 182.3h8' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M184 4.8h7' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M12 208.0h11' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M248 105.8h6' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M144 26.5h13' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M291 252.5h7' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M45 266.4h11' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M114 274.9h13' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M228 273.1h12' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M192 75.6h7' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M224 4.5h5' stroke='%232e0c05' stroke-width='1' opacity='0.49'/%3E%3Cpath d='M206 126.0h9' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M106 246.4h6' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M201 121.8h12' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M259 151.1h5' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M34 184.6h7' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M270 177.9h12' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M283 86.0h6' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M182 284.3h10' stroke='%232e0c05' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M87 294.0h5' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M7 101.3h5' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M97 27.7h5' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M74 222.2h7' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M172 126.6h7' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M119 81.9h4' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M248 90.2h5' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M138 201.5h10' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M51 297.9h9' stroke='%232e0c05' stroke-width='1' opacity='0.52'/%3E%3Cpath d='M108 31.2h4' stroke='%232e0c05' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M35 66.9h12' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M67 93.5h5' stroke='%232e0c05' stroke-width='1' opacity='0.29'/%3E%3Cpath d='M274 275.7h4' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M170 123.9h8' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M188 89.1h6' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M155 98.6h13' stroke='%232e0c05' stroke-width='1' opacity='0.54'/%3E%3Cpath d='M232 182.5h6' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M139 14.3h8' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M156 114.3h6' stroke='%232e0c05' stroke-width='1' opacity='0.52'/%3E%3Cpath d='M67 145.3h14' stroke='%232e0c05' stroke-width='1' opacity='0.35'/%3E%3Cpath d='M290 197.5h5' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M253 105.2h5' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M72 303.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M35 244.4h5' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M152 78.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.45'/%3E%3Cpath d='M89 74.4h11' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M132 77.4h5' stroke='%232e0c05' stroke-width='1' opacity='0.54'/%3E%3Cpath d='M230 110.4h10' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M267 224.8h13' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M221 238.3h3' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M174 94.4h12' stroke='%232e0c05' stroke-width='1' opacity='0.55'/%3E%3Cpath d='M52 284.4h12' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M93 280.3h5' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M272 259.7h12' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M211 148.0h6' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M159 10.4h8' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M79 66.8h7' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M151 88.1h9' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M189 153.5h5' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M195 225.3h8' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M131 108.6h12' stroke='%232e0c05' stroke-width='1' opacity='0.35'/%3E%3Cpath d='M293 23.4h13' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M192 49.8h7' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M49 219.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.48'/%3E%3Cpath d='M169 248.5h10' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M284 72.2h11' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M92 95.8h8' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M82 288.8h3' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M250 63.5h6' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M141 145.5h3' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M257 180.6h8' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M46 150.5h12' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M300 167.6h6' stroke='%232e0c05' stroke-width='1' opacity='0.52'/%3E%3Cpath d='M258 48.7h13' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M160 95.9h12' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M42 285.0h12' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M57 60.8h5' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M136 120.8h13' stroke='%232e0c05' stroke-width='1' opacity='0.37'/%3E%3Cpath d='M105 258.6h5' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M148 300.0h13' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M133 25.2h7' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M224 313.0h12' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M41 279.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M88 3.1h8' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M219 168.7h12' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M156 254.0h5' stroke='%232e0c05' stroke-width='1' opacity='0.55'/%3E%3Cpath d='M232 228.5h7' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M115 97.1h3' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M165 8.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M239 101.6h10' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M248 132.2h8' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M250 195.3h3' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M266 170.5h5' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M91 213.5h8' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M65 15.7h7' stroke='%232e0c05' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M281 242.2h8' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M221 211.2h11' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M41 163.8h5' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M193 171.4h5' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M58 53.9h4' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M90 63.0h4' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M15 298.1h9' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M90 83.7h10' stroke='%232e0c05' stroke-width='1' opacity='0.37'/%3E%3Cpath d='M15 135.0h11' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M92 140.1h8' stroke='%232e0c05' stroke-width='1' opacity='0.35'/%3E%3Cpath d='M116 93.7h8' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M120 269.1h12' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M183 70.6h10' stroke='%232e0c05' stroke-width='1' opacity='0.37'/%3E%3Cpath d='M235 98.0h7' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M34 188.8h14' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M243 164.6h13' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M232 274.3h11' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M29 154.6h13' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M261 196.0h4' stroke='%232e0c05' stroke-width='1' opacity='0.54'/%3E%3Cpath d='M281 125.0h8' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M235 61.2h4' stroke='%232e0c05' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M66 311.6h3' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M22 66.1h4' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M237 46.5h8' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M237 120.0h11' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M21 6.2h9' stroke='%232e0c05' stroke-width='1' opacity='0.49'/%3E%3Cpath d='M129 174.2h6' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M108 193.2h5' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M103 202.0h4' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M9 258.2h8' stroke='%232e0c05' stroke-width='1' opacity='0.35'/%3E%3Cpath d='M101 19.0h9' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M155 103.4h5' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M184 132.5h13' stroke='%232e0c05' stroke-width='1' opacity='0.54'/%3E%3Cpath d='M29 97.6h9' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M111 271.8h6' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M285 159.5h7' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M200 43.4h9' stroke='%232e0c05' stroke-width='1' opacity='0.37'/%3E%3Cpath d='M137 171.3h10' stroke='%232e0c05' stroke-width='1' opacity='0.28'/%3E%3Cpath d='M146 115.9h7' stroke='%232e0c05' stroke-width='1' opacity='0.54'/%3E%3Cpath d='M164 288.9h3' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M257 83.2h8' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M150 26.9h8' stroke='%232e0c05' stroke-width='1' opacity='0.52'/%3E%3Cpath d='M165 304.1h7' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M254 86.1h8' stroke='%232e0c05' stroke-width='1' opacity='0.45'/%3E%3Cpath d='M237 236.7h5' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M9 20.1h10' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M91 88.2h6' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M135 31.0h8' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M93 44.4h12' stroke='%232e0c05' stroke-width='1' opacity='0.29'/%3E%3Cpath d='M277 12.6h14' stroke='%232e0c05' stroke-width='1' opacity='0.29'/%3E%3Cpath d='M52 225.2h13' stroke='%232e0c05' stroke-width='1' opacity='0.47'/%3E%3Cpath d='M240 123.7h9' stroke='%232e0c05' stroke-width='1' opacity='0.29'/%3E%3Cpath d='M13 317.2h10' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M123 160.4h11' stroke='%232e0c05' stroke-width='1' opacity='0.39'/%3E%3Cpath d='M271 122.9h5' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M24 63.1h12' stroke='%232e0c05' stroke-width='1' opacity='0.32'/%3E%3Cpath d='M128 115.5h13' stroke='%232e0c05' stroke-width='1' opacity='0.49'/%3E%3Cpath d='M91 57.4h13' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M202 311.9h8' stroke='%232e0c05' stroke-width='1' opacity='0.35'/%3E%3Cpath d='M128 129.0h9' stroke='%232e0c05' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M19 2.5h3' stroke='%232e0c05' stroke-width='1' opacity='0.45'/%3E%3Cpath d='M174 189.1h5' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M201 33.6h7' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M206 239.2h7' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M266 51.2h13' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M34 73.4h8' stroke='%232e0c05' stroke-width='1' opacity='0.38'/%3E%3Cpath d='M259 134.3h12' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M58 230.8h5' stroke='%232e0c05' stroke-width='1' opacity='0.42'/%3E%3Cpath d='M19 107.6h13' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M54 190.4h14' stroke='%232e0c05' stroke-width='1' opacity='0.44'/%3E%3Cpath d='M3 165.0h4' stroke='%232e0c05' stroke-width='1' opacity='0.45'/%3E%3Cpath d='M255 121.2h9' stroke='%232e0c05' stroke-width='1' opacity='0.46'/%3E%3Cpath d='M265 168.2h8' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M152 32.8h7' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M204 60.0h4' stroke='%232e0c05' stroke-width='1' opacity='0.52'/%3E%3Cpath d='M186 263.4h8' stroke='%232e0c05' stroke-width='1' opacity='0.37'/%3E%3Cpath d='M253 102.5h6' stroke='%232e0c05' stroke-width='1' opacity='0.25'/%3E%3Cpath d='M217 91.6h8' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M286 153.1h10' stroke='%232e0c05' stroke-width='1' opacity='0.53'/%3E%3Cpath d='M189 2.4h4' stroke='%232e0c05' stroke-width='1' opacity='0.54'/%3E%3Cpath d='M33 118.2h6' stroke='%232e0c05' stroke-width='1' opacity='0.48'/%3E%3Cpath d='M209 54.9h7' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M155 176.4h10' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M28 161.9h14' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M78 82.5h11' stroke='%232e0c05' stroke-width='1' opacity='0.43'/%3E%3Cpath d='M63 83.3h11' stroke='%232e0c05' stroke-width='1' opacity='0.26'/%3E%3Cpath d='M90 104.0h13' stroke='%232e0c05' stroke-width='1' opacity='0.31'/%3E%3Cpath d='M31 80.7h10' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M235 126.5h13' stroke='%232e0c05' stroke-width='1' opacity='0.33'/%3E%3Cpath d='M110 283.0h11' stroke='%232e0c05' stroke-width='1' opacity='0.40'/%3E%3Cpath d='M147 249.7h12' stroke='%232e0c05' stroke-width='1' opacity='0.37'/%3E%3Cpath d='M55 4.9h8' stroke='%232e0c05' stroke-width='1' opacity='0.41'/%3E%3Cpath d='M176 213.9h13' stroke='%232e0c05' stroke-width='1' opacity='0.49'/%3E%3Cpath d='M57 223.9h12' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3Cpath d='M78 291.7h14' stroke='%232e0c05' stroke-width='1' opacity='0.27'/%3E%3Cpath d='M130 150.9h12' stroke='%232e0c05' stroke-width='1' opacity='0.51'/%3E%3Cpath d='M45 266.6h8' stroke='%232e0c05' stroke-width='1' opacity='0.50'/%3E%3Cpath d='M119 245.9h12' stroke='%232e0c05' stroke-width='1' opacity='0.36'/%3E%3Cpath d='M264 149.1h7' stroke='%232e0c05' stroke-width='1' opacity='0.34'/%3E%3Cpath d='M248 84.8h14' stroke='%232e0c05' stroke-width='1' opacity='0.30'/%3E%3C/svg%3E");
+  --db-wood: #7a3524;
+  --db-wood-dark: #84402e;
+  --db-light: #f1ece6;
+  --db-line: #3a140c;
+  --db-ink: #fff6ec;                /* text on wood (at least 6:1 on every streak) */
+  --db-serif: "Times New Roman", Tinos, "Liberation Serif", Times, serif;
+  margin: 16px 0 24px; color: var(--text);
+}
+.db[hidden], .db [hidden] { display: none !important; }
+.db *, .db *::before, .db *::after { box-sizing: border-box; }
+
+/* ---------- Title bar and buttons ---------- */
+.db-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 10px; }
+.db-bar-title { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--title); }
+.db-bar-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.db .db-btn { margin: 0; min-height: 44px; touch-action: manipulation; }
+.db .db-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.db .db-btn[aria-pressed="true"] { border-color: var(--accent-cyan); box-shadow: inset 0 0 0 1px var(--accent-cyan); }
+
+/* ---------- Layout: one column, then the television beside the controls from 900px ---------- */
+.db-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 900px) { .db-main { grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; } }
+
+/* ---------- The television ---------- */
+.db-tv {
+  --db-pad: clamp(14px, 3.6vw, 28px);     /* wooden margin round the squares, where a-h and 1-8 sit */
+  width: 100%; max-width: 46rem; margin: 0 auto; padding: clamp(5px, 1.6vw, 16px);
+  background: linear-gradient(160deg, #2b2e32 0%, #1c1e21 45%, #17181a 100%);
+  border-radius: clamp(10px, 2vw, 20px);
+  box-shadow: inset 0 0 0 1px #43474d, inset 0 -3px 8px rgba(0, 0, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.db-frame, .db-menu {
+  background-color: var(--db-wood);
+  background-image:
+    linear-gradient(115deg, rgba(255, 214, 180, 0) 14%, rgba(255, 214, 180, 0.13) 30%, rgba(255, 214, 180, 0) 46%, rgba(255, 214, 180, 0) 68%, rgba(255, 214, 180, 0.07) 80%, rgba(255, 214, 180, 0) 92%),
+    linear-gradient(90deg, rgba(30, 6, 0, 0.3), rgba(30, 6, 0, 0) 12%, rgba(30, 6, 0, 0) 88%, rgba(30, 6, 0, 0.3)),
+    var(--db-grain);
+  background-size: 100% 100%, 100% 100%, 430px 390px;
+}
+.db-frame {
+  position: relative; padding: var(--db-pad) var(--db-pad) 0; border-radius: 4px;
+  box-shadow: 0 0 0 3px #08090a, 0 0 0 4px #4a4e54, inset 0 0 14px rgba(20, 3, 0, 0.55);   /* the thin bevel round the screen */
+  margin: 4px;
+}
+/* The raised moulding round the edge of the wooden frame, and the shine of the polish. */
+.db-frame::before {
+  content: ""; position: absolute; inset: 4px; pointer-events: none; border-radius: 2px;
+  border: 1px solid; border-color: rgba(255, 196, 150, 0.45) rgba(20, 3, 0, 0.55) rgba(20, 3, 0, 0.55) rgba(255, 196, 150, 0.3);
+  box-shadow: 0 0 0 1px rgba(30, 6, 0, 0.45);
+}
+/* One line of moves, as the broadcast showed it. When it grows too long the oldest moves slide out on the left. */
+.db-caption {
+  display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap;
+  min-height: calc(var(--db-pad) + 1.75em); margin: 0 calc(6px - var(--db-pad)); padding: calc(var(--db-pad) - 2px) 4px 4px;
+  font-family: var(--db-serif); font-size: clamp(1.15rem, 3.8vw, 2rem); line-height: 1.3; letter-spacing: 0.01em;
+  color: #ffffff; text-shadow: 1px 2px 3px rgba(20, 3, 0, 0.9), 0 0 2px rgba(20, 3, 0, 0.7);
+}
+.db-caption::after { content: ""; flex: 1 1 0; }
+.db-player { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; min-height: 30px; padding: 2px 8px; color: #eceae7; font-size: 0.95rem; font-weight: 700; }
+.db-taken { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; min-height: 24px; margin-left: auto; }
+.db-taken svg { width: 24px; height: 24px; margin-left: -4px; }
+.db-taken .db-svg--b { filter: drop-shadow(0 0 1px #f0e2d2) drop-shadow(0 0 1px rgba(240, 226, 210, 0.7)); }   /* ebony on the dark surround */
+
+/* ---------- The board ---------- */
+.db-board { position: relative; width: 100%; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.db-grid {
+  display: grid; grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 1px; width: 100%; aspect-ratio: 1; padding: 1px;
+  background: var(--db-line);
+  box-shadow: 0 0 0 2px #c58a5c, 0 0 0 4px var(--db-line), 0 3px 10px 3px rgba(20, 3, 0, 0.55);   /* inlaid edge */
+}
+.db-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px; min-height: 0; }
+.db .db-sq {
+  position: relative; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 0; font: inherit; color: inherit; line-height: 0; -webkit-appearance: none; appearance: none;
+}
+.db button.db-sq { touch-action: none; cursor: default; }
+.db button.db-sq--mine, .db button.db-sq--target, .db button.db-sq--capture { cursor: pointer; }
+.db .db-sq--light { background: var(--db-light); }
+.db .db-sq--dark {
+  background-color: var(--db-wood-dark);
+  background-image: linear-gradient(170deg, rgba(255, 200, 160, 0.08), rgba(40, 8, 0, 0.14)), var(--db-grain);
+  background-size: 100% 100%, 340% 340%;
+  background-position: 0 0, var(--db-gx, 0) var(--db-gy, 0);
+}
+.db-hl, .db-piece, .db-mark, .db-sq::after { position: absolute; inset: 0; pointer-events: none; }
+.db-hl { z-index: 0; }
+.db-piece { z-index: 1; display: block; }
+.db-mark { z-index: 2; }
+.db-sq::after { content: ""; z-index: 3; }
+.db-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.db-piece .db-svg { width: 98%; height: 98%; margin: 0 auto; }
+.db .db-sq--sliding { z-index: 4; }
+.db-sq--sliding .db-piece { z-index: 5; }
+.db-sq--lifted .db-piece { opacity: 0.25; }
+
+/* Highlights. Each has its own shape as well as its own colour. */
+/* Last move: gold tint and four corner triangles. */
+.db-sq--last .db-hl {
+  background:
+    linear-gradient(135deg, #e8a400 0 50%, transparent 50%) left top / 24% 24% no-repeat,
+    linear-gradient(225deg, #e8a400 0 50%, transparent 50%) right top / 24% 24% no-repeat,
+    linear-gradient(45deg, #e8a400 0 50%, transparent 50%) left bottom / 24% 24% no-repeat,
+    linear-gradient(315deg, #e8a400 0 50%, transparent 50%) right bottom / 24% 24% no-repeat,
+    rgba(255, 196, 40, 0.3);
+}
+/* Selected: a thick blue and white frame, and the piece stands a little taller. */
+.db-sq--selected::after { box-shadow: inset 0 0 0 3px #0b57d0, inset 0 0 0 5px #ffffff; }
+.db-sq--selected .db-piece { transform: translateY(-6%) scale(1.04); }
+/* Legal moves: a dot on an empty square, a ring round a piece that can be taken. */
+.db-sq--target .db-mark::before, .db-sq--capture .db-mark::before { content: ""; position: absolute; border-radius: 50%; }
+.db-sq--target .db-mark::before { left: 36%; top: 36%; width: 28%; height: 28%; background: #0f6b4a; box-shadow: 0 0 0 2px #ffffff; }
+.db-sq--capture .db-mark::before { inset: 3%; border: 4px solid #0f6b4a; box-shadow: 0 0 0 2px #ffffff, inset 0 0 0 2px #ffffff; }
+.db-sq--over::after { box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 7px #0f6b4a; }
+/* Check: a red glow and a "!" badge. */
+.db-sq--check .db-hl { background: radial-gradient(circle, #ff2a1a 0 34%, rgba(255, 42, 26, 0.75) 52%, rgba(255, 42, 26, 0.1) 75%); }
+.db-sq--check::after { content: "!"; inset: 2% 2% auto auto; width: 34%; height: 34%; min-width: 11px; min-height: 11px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #a80000; color: #ffffff; box-shadow: 0 0 0 1px #ffffff; font: 700 clamp(9px, 2vw, 15px)/1 Arial, sans-serif; }
+/* Hint: a dashed frame where to start, a double circle where to go. */
+.db-sq--hintfrom .db-mark, .db-sq--hintto .db-mark { border: 4px dashed #00e0ff; box-shadow: 0 0 0 2px #06323d, inset 0 0 0 2px #06323d; }
+.db-sq--hintto .db-mark { border-style: double; border-width: 7px; border-radius: 50%; }
+/* Keyboard focus: drawn last so it is always on top. */
+.db button.db-sq:focus { outline: none; }
+.db button.db-sq:focus-visible { z-index: 6; outline: 3px solid #ffd400; outline-offset: 0; box-shadow: 0 0 0 6px #111111; }
+
+/* a-h and 1-8 on the wooden margin */
+.db-files, .db-ranks { position: absolute; display: flex; font-family: var(--db-serif); font-size: clamp(11px, 2vw, 15px); font-weight: 700; line-height: 1; color: var(--db-ink); text-shadow: 0 1px 2px #2a0a02; pointer-events: none; }
+.db-files { top: calc(100% + 4px); left: 0; width: 100%; height: var(--db-pad, 16px); align-items: center; }
+.db-ranks { right: calc(100% + 4px); top: 0; height: 100%; width: calc(var(--db-pad, 16px) - 4px); flex-direction: column; }
+.db-files span, .db-ranks span { flex: 1 1 0; display: flex; align-items: center; justify-content: center; }
+
+.db-ghost { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.5)); }
+
+/* Promotion chooser */
+.db-promo { position: absolute; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center; padding: 6px; background: rgba(10, 4, 2, 0.6); }
+.db-promo-panel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: min(100%, 24rem); max-height: 100%; padding: 10px; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.db-promo-title { grid-column: 1 / -1; margin: 0; text-align: center; font-weight: 700; color: var(--title); }
+.db .db-promo-btn, .db .db-promo-cancel { min-width: 0; min-height: 44px; margin: 0; padding: 4px 2px; font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; }
+.db-promo-btn svg { display: block; width: 100%; height: auto; max-width: 64px; aspect-ratio: 1; margin: 0 auto; background: #c9a184; border-radius: 6px; }
+.db-promo-btn .db-svg--b { background: #e8ddd0; }
+.db-promo-btn span { display: block; line-height: 1.4; }
+.db .db-promo-cancel { grid-column: 1 / -1; }
+.db .db-promo-btn:hover, .db .db-promo-cancel:hover { border-color: var(--accent-cyan); }
+.db .db-promo-btn:focus-visible, .db .db-promo-cancel:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+/* ---------- Controls beside the board ---------- */
+.db-side, .db-menu-options { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.db-side { padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.db-status { margin: 0; min-height: 1.6em; font-size: 1.1rem; font-weight: 700; color: var(--title); }
+.db-level { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.db-level label { flex: 1 1 100%; font-weight: 700; color: var(--title); }
+.db-level output { font-variant-numeric: tabular-nums; }
+.db-level input[type="range"] { flex: 1 1 100%; width: 100%; min-width: 0; min-height: 44px; margin: 0; accent-color: var(--accent-cyan); cursor: pointer; }
+.db-level p { flex: 1 1 100%; margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.db-level button { flex: 1 1 auto; }
+.db-colour { display: flex; flex-wrap: wrap; gap: 0 12px; min-width: 0; margin: 0; padding: 4px 12px 8px; border: 1px solid var(--border); border-radius: 6px; }
+.db-colour legend { padding: 0 4px; font-weight: 700; color: var(--title); }
+.db-colour label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.db-colour input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-cyan); }
+.db-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.db-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.db-moves { border: 1px solid var(--border); border-radius: 6px; padding: 0 12px; }
+.db-moves summary { min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--title); cursor: pointer; }
+.db-moves ol { max-height: 12rem; margin: 0 0 10px; padding-left: 2.6em; overflow-y: auto; font-variant-numeric: tabular-nums; }
+.db-moves li { margin: 0; padding: 1px 0; }
+.db input:focus-visible, .db summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Start menu ---------- */
+.db-menu {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px;
+  border: clamp(6px, 1.4vw, 14px) solid #1c1e21; border-radius: clamp(12px, 2vw, 22px);
+  box-shadow: 0 0 0 1px #43474d, inset 0 0 0 2px #08090a, inset 0 0 22px rgba(20, 3, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.35);
+  background-origin: border-box;
+}
+.db-menu-photo, .db-menu-story, .db-menu-last, .db-menu-options { min-width: 0; margin: 0; padding: 14px; background: var(--surface); border: 1px solid var(--db-line); border-radius: 8px; box-shadow: 0 3px 10px rgba(20, 3, 0, 0.45); }
+.db-menu-photo { padding: 6px; }
+.db-menu-photo img { display: block; width: 100%; height: auto; max-height: 45vh; object-fit: cover; margin: 0; border: 0; border-radius: 4px; }
+.db-menu-photo figcaption { padding: 6px 4px 0; font-size: 0.82rem; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.db-menu-story > :last-child { margin-bottom: 0; }
+.db-menu-story p { margin: 0 0 0.7em; line-height: 1.55; }
+.db-menu-story ul, .db-menu-story ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 2px 14px; margin: 0; padding-left: 1.4em; font-size: 0.92rem; }
+.db-menu-story li { margin: 0; }
+.db-menu-story .db-menu-title { margin: 0 0 0.5em; padding: 0; border: 0; font-family: var(--db-serif); font-size: clamp(1.45rem, 3.6vw, 2rem); line-height: 1.2; color: var(--title); }
+.db-menu-last { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+.db-menu-last p { flex: 1 1 10rem; margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.db-board--small { flex: 0 1 15rem; width: 100%; max-width: 15rem; min-width: 11rem; margin: 4px; }
+.db-board--small .db-grid { box-shadow: 0 0 0 4px var(--db-wood), 0 0 0 5px var(--db-line); }
+/* "Start game" stays at the bottom of the screen while the menu is being read, so it is never far away. */
+.db-menu-go { position: -webkit-sticky; position: sticky; bottom: 6px; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 8px; background: rgba(28, 12, 8, 0.88); border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
+.db-menu input, .db-menu button, .db-menu a { scroll-margin-bottom: 90px; }   /* focused controls are not left under the Start bar */
+.db .db-btn--start { flex: 2 1 10rem; max-width: 24rem; min-height: 52px; font-size: 1.2rem; }
+.db .db-menu-go .db-btn { box-shadow: 0 0 0 2px #ffffff; }
+.db .db-menu-go .db-btn:focus-visible { outline: 3px solid #ffd400; outline-offset: 4px; }
+.db .db-menu-go .db-btn:not(.db-btn--start) { flex: 1 1 8rem; min-height: 52px; line-height: 1.2; color: var(--text); background: var(--surface); border-color: var(--border); }
+@media (min-width: 760px) {
+  /* Photo on the left; the story, the options and Start game on the right, so the button is near the top. */
+  .db-menu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "photo story" "photo options" "last go"; gap: 14px; padding: 16px; }
+  .db-menu-photo { grid-area: photo; align-self: stretch; display: flex; flex-direction: column; }
+  .db-menu-photo img { flex: 1 1 16rem; height: 16rem; max-height: none; min-height: 0; }
+  .db-menu-story { grid-area: story; }
+  .db-menu-options { grid-area: options; }
+  .db-menu-last { grid-area: last; align-self: stretch; }
+  .db-menu-go { grid-area: go; position: static; align-self: center; flex-direction: column; align-items: stretch; background: transparent; box-shadow: none; }
+  .db .db-menu-go .db-btn, .db .db-menu-go .db-btn:not(.db-btn--start) { flex: none; width: 100%; max-width: none; }
+}
+
+/* ---------- Full screen: the game covers the page and the board fits both ways ---------- */
+.db.db--full { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 8px; overflow: auto; overscroll-behavior: contain; background: var(--bg); }
+.db.db--full:fullscreen, .db.db--full:-webkit-full-screen { background: var(--bg); }
+html.db-lock, html.db-lock body { overflow: hidden; }
+/* The number taken off the height is everything above and below the squares: bar, names, wood and caption. */
+.db--full .db-tv { max-width: min(100%, calc(100vh - 215px)); max-width: min(100%, calc(100dvh - 215px)); }
+.db--full .db-bar { max-width: 76rem; margin: 0 auto 8px; }
+.db--full .db-main, .db--full .db-menu { max-width: 76rem; margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) {
+  .db--full .db-main { grid-template-columns: minmax(0, 1fr) 300px; }
+  .db--full .db-side { max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow: auto; }
+}
+/* A phone on its side: board left, controls right, and less wood so the squares stay big enough. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .db--full { padding: 4px; }
+  .db--full .db-bar { margin-bottom: 4px; }
+  .db--full .db-bar .db-btn { min-height: 36px; padding-top: 4px; padding-bottom: 4px; }
+  .db--full .db-main { grid-template-columns: auto minmax(13rem, 1fr); gap: 8px; }
+  .db--full .db-tv { --db-pad: 13px; width: calc(100vh - 118px); width: calc(100dvh - 118px); max-width: 60vw; min-width: 15rem; padding: 3px; }
+  .db--full .db-player { min-height: 18px; padding: 0 6px; font-size: 0.75rem; }
+  .db--full .db-taken { min-height: 16px; }
+  .db--full .db-taken svg { width: 16px; height: 16px; }
+  .db--full .db-frame { margin: 2px; }
+  .db--full .db-caption { font-size: 0.95rem; padding-top: 16px; padding-bottom: 1px; min-height: 37px; }
+  .db--full .db-files, .db--full .db-ranks { font-size: 10px; }
+  .db--full .db-side { max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow: auto; }
+}
+@media (max-width: 479.98px) {
+  .db-tv { --db-pad: 13px; }
+  .db-frame { margin: 2px; }
+  .db-side { padding: 10px; }
+  .db-sq--capture .db-mark::before { border-width: 3px; }
+  .db-sq--hintfrom .db-mark, .db-sq--hintto .db-mark { border-width: 3px; }
+  .db-sq--hintto .db-mark { border-width: 5px; }
+}
+
+/* ---------- Less motion, high contrast and printing ---------- */
+@media (prefers-reduced-motion: reduce) { .db *, .db *::before, .db *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) {
+  .db-grid, .db-sq { forced-color-adjust: none; }
+}
+@media print { .db { display: none !important; } }
+
+/* Question or extra button under the status line, and the "+3" lead beside the captured pieces */
+.db { scroll-margin-top: 84px; }   /* keeps the title clear of the fixed site header */
+.db-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.db-ask[hidden] { display: none; }
+.db-ask p { flex-basis: 100%; margin: 0; font-weight: 700; }
+.db-lead { margin-left: 4px; font-weight: 700; }
+.db-menu .db-menu-results { padding-left: 0; list-style: none; }   /* each line already says "Game 1", so no second number */
+.db-menu .db-menu-results li::before { content: none; }
+@media (max-width: 599px) { .db-main .db-caption { margin-top: 8px; } }   /* clear of the a to h letters */
+@media (min-width: 768px) { .db { scroll-margin-top: 132px; } }           /* taller header with the menu row */
+/* The whole board fits on a laptop screen: its width follows the screen height (header, title bar and frame take about 330px) */
+@media (min-width: 900px) { .db:not(.db--full) .db-tv { width: 100%; max-width: max(420px, calc(100vh - 330px)); margin-left: auto; margin-right: auto; } }

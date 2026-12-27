@@ -22,5 +22,18 @@
     "description": "Play Zork I: The Great Underground Empire free in your browser. The 1980 Infocom text adventure, with its story, how to win, the programmers and the MIT licence.",
     "card_text": "Explore the Great Underground Empire, collect 19 treasures and avoid the grue. Infocom's 1980 classic, written by the team that founded the company.",
     "scripts": ["zork-1.js", "game-vault.js"]
+  },
+  {
+    "id": "play-against-deep-blue",
+    "title": "Play Against Deep Blue",
+    "blurb": "Chess, inspired by the 1997 match",
+    "tag": "Chess",
+    "year": "2026",
+    "summary": "Play chess on a board inspired by the 1997 match between Garry Kasparov and IBM's Deep Blue. Choose your level, from easy to far stronger than any human.",
+    "page_title": "Play Against Deep Blue: Free Online Chess | Compute Lounge",
+    "description": "Play chess free in your browser at about Deep Blue's strength or an easier level, and read how IBM's computer beat Garry Kasparov in 1997.",
+    "card_text": "Sit where Kasparov sat and play chess against the computer, set to about Deep Blue's strength or to an easier level. Includes the story of the 1997 match.",
+    "styles": ["deep-blue.css"],
+    "scripts": ["vendor/chess-js/chess-1.4.0.js", "deep-blue-engine.js", "deep-blue-board.js", "deep-blue-game.js"]
   }
 ]

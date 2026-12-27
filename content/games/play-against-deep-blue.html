@@ -1,0 +1,170 @@
+<noscript><p class="tool-noscript">This game needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="db" id="play" data-db hidden>
+<div class="db-bar">
+<p class="db-bar-title" id="db-title">Play Against Deep Blue</p>
+<div class="db-bar-buttons">
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-menubtn>Menu</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-full>&#9974; Full screen</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-new>New game</button>
+</div>
+</div>
+<div class="db-menu" data-db-menu>
+<figure class="db-menu-photo">
+<img src="../images/games/deep-blue-computer.webp" width="640" height="853" alt="A tall black IBM computer cabinet in a museum, next to a display about Deep Blue's chess chip" loading="eager">
+<figcaption>A museum display about Deep Blue with an IBM computer cabinet. This shows the machine in a museum, not the match itself. Photo: <a href="https://commons.wikimedia.org/wiki/File:Say_hello_to_Deep_Blue_(2586059148).jpg" rel="noopener">Erik Pitti</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a>, resized.</figcaption>
+</figure>
+<div class="db-menu-story">
+<h2 class="db-menu-title">Man against machine, 1997</h2>
+<p>Garry Kasparov was the world chess champion, and many people thought no computer could beat him in a match.</p>
+<p>In 1996 he played IBM&rsquo;s Deep Blue and won. IBM then made the computer stronger for a rematch.</p>
+<p>In May 1997 they met again in New York. The score was level before the sixth and last game. Deep Blue won it, and took the match 3.5 to 2.5. No computer had ever beaten a reigning world champion in a full match before.</p>
+<ol class="db-menu-results">
+<li>Game 1: Kasparov won</li>
+<li>Game 2: Deep Blue won</li>
+<li>Game 3: draw</li>
+<li>Game 4: draw</li>
+<li>Game 5: draw</li>
+<li>Game 6: Deep Blue won</li>
+</ol>
+</div>
+<div class="db-menu-last">
+<div class="db-board db-board--small" data-db-lastboard></div>
+<p>The end of game 6, 11 May 1997. Deep Blue (White) played 19.&nbsp;c4 and Kasparov (Black) resigned, which means he gave up.</p>
+</div>
+<div class="db-menu-options" data-db-menuoptions></div>
+<div class="db-menu-go">
+<button type="button" class="quiz-button db-btn db-btn--start" data-db-start>Start game</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-continue hidden>Continue saved game</button>
+</div>
+</div>
+<div class="db-main" hidden>
+<div class="db-tv">
+<div class="db-player db-player--top"><span data-db-topname></span><span class="db-taken" data-db-toptaken></span></div>
+<div class="db-frame">
+<div class="db-board" data-db-board></div>
+<p class="db-caption" data-db-caption aria-hidden="true"></p>
+</div>
+<div class="db-player db-player--bottom"><span data-db-bottomname></span><span class="db-taken" data-db-bottomtaken></span></div>
+</div>
+<div class="db-side">
+<p class="db-status" data-db-status role="status" aria-live="polite"></p>
+<div class="db-actions">
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-undo>Undo</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-hint>Hint</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-flip>Turn board</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-resign>Resign</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-sound aria-pressed="true">Sound: on</button>
+</div>
+<div class="db-level">
+<label for="db-level">Level <output data-db-levelout>11</output></label>
+<input type="range" id="db-level" min="0" max="20" step="1" value="11" data-db-level>
+<p data-db-levelnote>Our estimate of Deep Blue&rsquo;s strength.</p>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-easier>Easier</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-harder>Harder</button>
+<button type="button" class="quiz-button pdf-secondary db-btn" data-db-reset>Deep Blue level</button>
+</div>
+<fieldset class="db-colour">
+<legend>You play</legend>
+<label><input type="radio" name="db-side" value="w" checked> White</label>
+<label><input type="radio" name="db-side" value="b"> Black</label>
+<label><input type="radio" name="db-side" value="r"> Random</label>
+</fieldset>
+<details class="db-moves" open>
+<summary>Moves</summary>
+<ol data-db-moves></ol>
+</details>
+</div>
+</div>
+</div>
+
+<h2>About the game</h2>
+<p>Play chess against the computer, on a board inspired by the one television viewers saw in 1997. Pick a level, from one that makes plenty of mistakes to one that is far stronger than any human.</p>
+<div class="table-wrap"><table class="lesson-table lesson-table--facts">
+<tbody>
+<tr><th scope="row">Type of game</th><td>Chess, one player against the computer</td></tr>
+<tr><th scope="row">Based on</th><td>Garry Kasparov against IBM&rsquo;s Deep Blue, New York, May 1997</td></tr>
+<tr><th scope="row">Chess engine</th><td>Stockfish 19 (an engine is the program that chooses the computer&rsquo;s moves)</td></tr>
+<tr><th scope="row">Starting level</th><td>11 on a scale of 0 to 20</td></tr>
+<tr><th scope="row">Licence</th><td>Free and open source parts (see Credits and licence below)</td></tr>
+<tr><th scope="row">Web version</th><td>The engine runs inside your browser, on your own device</td></tr>
+</tbody></table></div>
+
+<h2>The match that made history</h2>
+<p>Deep Blue began as a university project. Feng-hsiung Hsu started building chess machines while studying at Carnegie Mellon University in the United States. In 1989 Hsu and Murray Campbell joined IBM, where a team turned the work into Deep Blue.</p>
+<p>The first match against Kasparov was in Philadelphia in February 1996. Deep Blue won the first game, but Kasparov won the match 4 to 2. IBM then improved the machine. The 1997 version used 480 specially designed chess chips and could check about 200 million positions every second.</p>
+<p>The rematch in New York had six games. A win is worth one point and a draw is worth half a point each. Kasparov took the first game. In the second he resigned, and people later found that he could still have forced a draw. Three draws followed. In the last game Deep Blue gave up a knight early to attack Kasparov&rsquo;s king, and the game was over in about an hour. Deep Blue won the match 3.5 to 2.5.</p>
+<p>It was the first time a computer had beaten a reigning world champion in a match played with normal tournament time limits. Kasparov wanted to play again, but IBM retired the machine.</p>
+<div class="callout callout-blue">
+<p><strong>Think about it:</strong> chess was once seen as a test of real intelligence. Does winning at chess mean a computer can think? Read more about <a href="../lessons/emerging-technologies.html">artificial intelligence in Emerging Technologies</a>.</p>
+</div>
+
+<h2>How to play</h2>
+<p>Choose your level and colour, then select <strong>Start game</strong>. White always moves first. You win by giving checkmate: the other king is attacked and cannot escape.</p>
+<ul>
+<li><strong>Mouse or touch:</strong> tap a piece and then tap the square you want, or drag the piece there.</li>
+<li><strong>Keyboard:</strong> move around the board with the arrow keys. Press Enter or Space to pick up a piece and again to put it down. Press Escape to cancel.</li>
+<li><strong>Undo</strong> takes back a move. <strong>Hint</strong> suggests one. <strong>Turn board</strong> looks from the other side.</li>
+<li><strong>Resign</strong> gives up the game. <strong>Menu</strong> takes you back to the start screen.</li>
+</ul>
+<p>Your game is saved in this browser on this device only. If you clear your browser data or use another device, it will not be there.</p>
+<div class="table-wrap"><table class="lesson-table lesson-table--facts">
+<thead><tr><th scope="col">Piece or rule</th><th scope="col">How it moves</th></tr></thead>
+<tbody>
+<tr><td>King</td><td>One square in any direction. It may never move into attack.</td></tr>
+<tr><td>Queen</td><td>Any number of squares in a straight line or diagonally</td></tr>
+<tr><td>Rook</td><td>Any number of squares up, down or sideways</td></tr>
+<tr><td>Bishop</td><td>Any number of squares diagonally</td></tr>
+<tr><td>Knight</td><td>An L shape: two squares one way, then one to the side. It can jump over pieces.</td></tr>
+<tr><td>Pawn</td><td>One square forward, or two on its first move. It captures one square diagonally forward.</td></tr>
+<tr><td>Castling</td><td>The king moves two squares towards a rook and the rook jumps over it. Neither may have moved before, the squares between must be empty, and the king cannot castle out of, through or into check.</td></tr>
+<tr><td>En passant</td><td>If a pawn moves two squares and lands beside your pawn, you may capture it as if it had moved one. You must do this straight away.</td></tr>
+<tr><td>Promotion</td><td>A pawn that reaches the far end becomes a queen, rook, bishop or knight.</td></tr>
+</tbody></table></div>
+
+<h2>Choosing a level</h2>
+<p>A chess rating is a number that shows how strong a player is: it rises when you win and falls when you lose. The levels from 0 to 20 are Stockfish&rsquo;s own skill levels. The ratings below are rough guides, and in a browser they can only be approximate.</p>
+<div class="table-wrap"><table class="lesson-table lesson-table--facts">
+<thead><tr><th scope="col">Level</th><th scope="col">Approximate rating</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1345</td></tr>
+<tr><td>3</td><td>1730</td></tr>
+<tr><td>5</td><td>2195</td></tr>
+<tr><td>8</td><td>2625</td></tr>
+<tr><td>11 (Deep Blue level)</td><td>2850</td></tr>
+<tr><td>15</td><td>3055</td></tr>
+<tr><td>20</td><td>Full strength</td></tr>
+</tbody></table></div>
+<p>Deep Blue never had an official rating, so level 11 is <strong>our estimate</strong>. One recent estimate puts it at about 2700. We chose about 2850 because it beat Kasparov, whose rating was about 2800 at the time. If you are new to chess, start at level 0. It makes mistakes on purpose, but it can still beat a new player, so use Hint and Undo as much as you like.</p>
+
+<h2>How the computer thinks</h2>
+<p>A chess program does two jobs. It <strong>searches</strong>, trying out moves, replies and replies to those replies. It also <strong>judges</strong> the positions it reaches, giving each one a score for how good it is. Then it picks the move that leads to the best result it can force.</p>
+<p>Deep Blue relied on huge speed from special hardware, and judged positions with rules written by people. Modern Stockfish still searches, but it judges positions with a small neural network, a program that learned from millions of example positions. This is why it can play very well on an ordinary phone or computer.</p>
+
+<h2>Is this really Deep Blue?</h2>
+<p>No. You are playing Stockfish, set to about the strength we think Deep Blue had. It will not choose the same moves Deep Blue would have chosen.</p>
+<p>Deep Blue was retired after the match. One of its two towers is in the collection of the Smithsonian&rsquo;s National Museum of American History, and the Computer History Museum in California has also displayed part of the machine.</p>
+
+<h2>The board on this page</h2>
+<p>The board is a flat drawing made for Compute Lounge. It is inspired by how the match board looked on television in 1997: red-brown wood, white light squares and wooden pieces.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.ibm.com/history/deep-blue" rel="noopener">IBM: Deep Blue</a></li>
+<li><a href="https://spectrum.ieee.org/the-institute/ieee-history/how-ibms-deep-blue-beat-world-champion-chess-player-garry-kasparov" rel="noopener">IEEE Spectrum: how Deep Blue beat Kasparov</a></li>
+<li><a href="https://www.computerhistory.org/chess/art-43305f13ef377/" rel="noopener">Computer History Museum: Deep Blue II</a></li>
+<li><a href="https://americanhistory.si.edu/collections/object/nmah_1005331" rel="noopener">Smithsonian: Deep Blue supercomputer tower</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Kasparov,_1997,_Game_6" rel="noopener">Wikipedia: game 6 of the 1997 match</a></li>
+<li><a href="https://webdocs.cs.ualberta.ca/~jonathan/publications/miscellaneous_publications/enpassant.pdf" rel="noopener">Jonathan Schaeffer, University of Alberta: man against machine</a></li>
+<li><a href="https://www.history.com/this-day-in-history/may-11/deep-blue-defeats-garry-kasparov-in-chess-match" rel="noopener">HISTORY: Deep Blue defeats Kasparov</a></li>
+<li><a href="https://nicholas.carlini.com/writing/2026/algorithmic-improvements-chess.html" rel="noopener">Nicholas Carlini: chess programs then and now</a></li>
+<li><a href="https://official-stockfish.github.io/docs/stockfish-wiki/Advanced-topics.html" rel="noopener">Stockfish documentation: how positions are judged</a></li>
+</ul>
+
+<h2>Credits and licence</h2>
+<ul>
+<li><strong>Chess engine:</strong> <a href="https://github.com/official-stockfish/Stockfish" rel="noopener">Stockfish</a> and <a href="https://github.com/nmrugg/stockfish.js" rel="noopener">Stockfish.js</a>, under the GNU General Public Licence version 3. Read the <a href="../js/vendor/stockfish/LICENSE.md">engine licence</a>.</li>
+<li><strong>Chess rules:</strong> <a href="https://github.com/jhlywa/chess.js" rel="noopener">chess.js</a>, under the BSD 2-Clause licence. Read the <a href="../js/vendor/chess-js/LICENSE.md">chess.js licence</a>.</li>
+<li><strong>Photo:</strong> <a href="https://commons.wikimedia.org/wiki/File:Say_hello_to_Deep_Blue_(2586059148).jpg" rel="noopener">Say hello to Deep Blue</a> by Erik Pitti, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a>, resized.</li>
+<li><strong>Board and pieces:</strong> drawn for Compute Lounge.</li>
+</ul>
+<p><strong>Name note:</strong> Deep Blue is IBM&rsquo;s name for its computer. Compute Lounge is not connected with IBM or Garry Kasparov.</p>
