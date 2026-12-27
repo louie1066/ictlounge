@@ -9,6 +9,7 @@
 
   var Board = window.DeepBlueBoard;
   var Engine = window.DeepBlueEngine;
+  var Online = window.DeepBlueOnline;
   var SAVE = "computelounge-deep-blue-save";
   var PREFS = "computelounge-deep-blue-prefs";
   var LAST_GAME = "r1k4r/p2nb1p1/2b4p/1p1n1p2/2PP4/3Q1NB1/1P3PPP/R5K1 b - - 0 19";
@@ -19,7 +20,7 @@
   function $(name) { return root.querySelector("[data-db-" + name + "]"); }
 
   var menu = $("menu"), main = root.querySelector(".db-main"), side = root.querySelector(".db-side");
-  var levelBox = root.querySelector(".db-level"), colourBox = root.querySelector(".db-colour");
+  var levelBox = root.querySelector(".db-level"), colourBox = root.querySelector(".db-colour:not(.db-mode)");
   var movesBox = root.querySelector(".db-moves");
   var statusEl = $("status"), caption = $("caption"), movesEl = $("moves");
   var slider = $("level"), levelOut = $("levelout"), levelNote = $("levelnote");
@@ -38,7 +39,13 @@
   var level = Engine.DEFAULT_LEVEL;
   var soundOn = true;
   var inMenu = true;
-  var resigned = false;
+  var resigned = false;     // false, or the colour that resigned
+  var mode = "cpu";         // "cpu", "two" (one device) or "online" (two devices)
+  var auto = false;         // two players on one device: turn the board after each move
+  var session = null;       // the online connection
+  var net = null;           // the latest online game from the server
+  var lost = false;         // trying to reconnect
+  var leaving = false;      // "Leave this game?" is on screen
   var thinking = false;     // the computer is choosing its move
   var hinting = false;
   var failed = false;       // the engine has had a problem
@@ -66,7 +73,7 @@
   // The saved game, or null if there is none or it cannot be trusted.
   function savedGame() {
     var data = read(SAVE);
-    if (!data || !isSide(data.colour) || !isSide(data.view) || !isLevel(data.level)) { return null; }
+    if (!data || (data.mode !== undefined && data.mode !== "two") || !isSide(data.colour) || !isSide(data.view) || !isLevel(data.level)) { return null; }
     if (!Array.isArray(data.moves) || !data.moves.length || data.moves.length > 2000) { return null; }
     try {
       var replay = new window.ChessJS.Chess();
@@ -74,20 +81,20 @@
         if (typeof san !== "string") { throw new Error("bad move"); }
         replay.move(san);
       });
-      return ending(replay) ? null : { game: replay, colour: data.colour, view: data.view, level: data.level };
+      return ending(replay) ? null : { game: replay, colour: data.colour, view: data.view, level: data.level, mode: data.mode || "cpu" };
     } catch (e) {
       return null;
     }
   }
 
   function save() {
-    if (!game) { return; }
+    if (!game || mode === "online") { return; }
     var moves = game.history();
     if (over() || !moves.length) { write(SAVE, null); return; }
-    write(SAVE, { moves: moves, colour: colour, level: level, view: view });
+    write(SAVE, { moves: moves, colour: colour, level: level, view: view, mode: mode === "two" ? "two" : undefined });
   }
 
-  function savePrefs() { write(PREFS, { level: level, sound: soundOn }); }
+  function savePrefs() { write(PREFS, { level: level, sound: soundOn, auto: auto }); }
 
   /* ---------- the rules ---------- */
 
@@ -101,18 +108,36 @@
     return "";
   }
   function over() { return !!game && (resigned || ending(game) !== ""); }
-  function yourTurn() { return !!game && !inMenu && !over() && game.turn() === colour; }
+  function yourTurn() {
+    if (!game || inMenu || over()) { return false; }
+    if (mode === "two") { return true; }
+    if (mode === "online") { return !!net && net.ready && !lost && game.turn() === colour; }
+    return game.turn() === colour;
+  }
   function hasYourMove() {
-    return !!game && game.history({ verbose: true }).some(function (m) { return m.color === colour; });
+    if (mode === "online" || !game) { return false; }
+    if (mode === "two") { return game.history().length > 0; }
+    return game.history({ verbose: true }).some(function (m) { return m.color === colour; });
   }
 
   function computerName() { return level === 11 ? "Deep Blue (level 11)" : "Computer (level " + level + ")"; }
+  function colourName(c) { return c === "w" ? "White" : "Black"; }
+  function playerName(c) {
+    if (mode === "two") { return colourName(c); }
+    if (c === colour) { return mode === "online" ? "You (" + colourName(c) + ")" : "You"; }
+    return mode === "online" ? "Opponent (" + colourName(c) + ")" : computerName();
+  }
 
   function endText() {
-    var winner = level === 11 ? "Deep Blue wins." : "The computer wins.";
-    if (resigned) { return "You resigned. " + winner; }
+    var loser = resigned || (ending(game) === "mate" ? game.turn() : "");
+    if (loser) {
+      var how = resigned ? (mode === "two" ? colourName(loser) + " resigned. " : loser === colour ? "You resigned. " : "Your opponent left or resigned. ") : "Checkmate. ";
+      var winner = loser === "w" ? "b" : "w";
+      if (mode === "two") { return how + colourName(winner) + " wins."; }
+      if (winner === colour) { return resigned ? how + "You win!" : "Checkmate! You win."; }
+      return how + (mode === "online" ? "Your opponent wins." : level === 11 ? "Deep Blue wins." : "The computer wins.");
+    }
     switch (ending(game)) {
-    case "mate": return game.turn() === colour ? "Checkmate. " + winner : "Checkmate! You win.";
     case "stalemate": return "Stalemate. The game is a draw.";
     case "material": return "Draw: not enough pieces left to give checkmate.";
     case "threefold": return "Draw: the same position came up three times (threefold repetition).";
@@ -123,12 +148,20 @@
 
   function statusText() {
     if (!game) { return ""; }
+    if (mode === "online") {
+      if (lost) { return "Connection lost. Trying to reconnect..."; }
+      if (!net) { return "Connecting..."; }
+      if (over()) { return endText() + (net.again ? " Waiting for your opponent to accept the rematch." : net.asked ? " Your opponent wants a rematch." : ""); }
+      if (!net.ready) { return "Waiting for the other player to join..."; }
+      if (!net.online) { return "Your opponent is disconnected. They can rejoin."; }
+    }
     if (over()) { return endText(); }
     if (failed) { return "Sorry, the chess engine had a problem. Your game is safe."; }
     if (note) { return note; }
     var check = game.inCheck() ? "Check! " : "";
+    if (mode === "two") { return check + colourName(game.turn()) + " to move."; }
     if (game.turn() === colour) { return check + "Your move."; }
-    return check + (level === 11 ? "Deep Blue" : "The computer") + " is thinking...";
+    return check + (mode === "online" ? "Your opponent's move." : (level === 11 ? "Deep Blue" : "The computer") + " is thinking...");
   }
 
   /* ---------- drawing ---------- */
@@ -154,8 +187,14 @@
       note = "";
       hinting = false;
       turn += 1;
+      if (mode === "online" && !session.move(game.history().length - 1, from + to + (promotion || ""))) {
+        game.undo();
+        render(false);
+        return;
+      }
       moved(move);
-      if (!over()) { computerTurn(); }
+      if (mode === "cpu" && !over()) { computerTurn(); }
+      if (mode === "two") { handOver(); }
     }
   });
 
@@ -185,7 +224,7 @@
 
   // setSide says which colour may be moved. setView only changes which way up the board is shown.
   function turnBoard() {
-    board.setSide(colour);
+    board.setSide(mode === "two" && game ? game.turn() : colour);
     board.setView(view);
   }
 
@@ -199,7 +238,7 @@
     });
     [["bottom", view], ["top", view === "w" ? "b" : "w"]].forEach(function (pair) {
       var who = pair[1];
-      $(pair[0] + "name").textContent = who === colour ? "You" : computerName();
+      $(pair[0] + "name").textContent = playerName(who);
       var taken = history.filter(function (m) { return m.color === who && m.captured; })
         .map(function (m) { return (who === "w" ? "b" : "w") + m.captured.toUpperCase(); });
       taken.sort(function (a, b) { return VALUE[a[1].toLowerCase()] - VALUE[b[1].toLowerCase()]; });
@@ -284,12 +323,23 @@
   // The area under the status line: resign question, try again, or new game.
   var asking = "";
   function drawAsk() {
-    var want = !game ? "" : over() ? "over" : confirming ? "resign" : failed ? "failed" : "";
+    var want = !game ? "" : leaving ? "leave" : over() ? (mode === "online" ? "online-over" : "over") : confirming ? "resign" : failed ? "failed" : "";
     if (want === asking) { return; }
     asking = want;
     ask.textContent = "";
     ask.hidden = !want;
     if (want === "over") { button("New game", true, openMenu); }
+    if (want === "online-over") {
+      button("Rematch (swap colours)", true, function () { session.again(); });
+      button("New game", false, openMenu);
+    }
+    if (want === "leave") {
+      var question = document.createElement("p");
+      question.textContent = "Leave this game? It counts as resigning.";
+      ask.appendChild(question);
+      button("Yes, leave", false, openMenu);
+      button("Keep playing", true, function () { leaving = false; drawStatus(); });
+    }
     if (want === "failed") { button("Try again", true, tryAgain); }
     if (want === "resign") {
       var label = document.createElement("p");
@@ -306,7 +356,10 @@
     drawAsk();
     undoBtn.disabled = !hasYourMove();
     hintBtn.disabled = !yourTurn() || hinting || failed;
-    resignBtn.disabled = !game || over();
+    hintBtn.hidden = mode !== "cpu";
+    undoBtn.hidden = mode === "online";
+    resignBtn.disabled = !game || over() || (mode === "online" && !(net && net.ready));
+    $("codebox").hidden = !(mode === "online" && session && net && !net.ready);
     newBtn.disabled = menuBtn.disabled = inMenu;
   }
 
@@ -438,6 +491,89 @@
     });
   }
 
+  // One device, two players: after a move, the other colour may move, and the board can turn to face them.
+  function handOver() {
+    board.setSide(game.turn());
+    board.setView(view);
+    clearTimeout(replyTimer);
+    if (auto && !over()) {
+      replyTimer = setTimeout(function () {
+        view = game.turn();
+        board.setView(view);
+        drawBoard(false);
+        drawPlayers();
+        save();
+      }, 700);
+    }
+    drawBoard(false);
+  }
+
+  /* ---------- two devices ---------- */
+
+  function fromServer(state) {
+    var fresh = !net, rematch = !!net && state.round !== net.round;
+    var replay = new window.ChessJS.Chess(), move = null;
+    try {
+      state.moves.forEach(function (uci) { move = replay.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.charAt(4) || undefined }); });
+    } catch (e) {
+      session.leave();
+      gone("broken");
+      return;
+    }
+    var added = state.moves.length - (game ? game.history().length : 0);
+    var newResign = !!state.resigned && !resigned;
+    net = state;
+    lost = false;
+    game = replay;
+    resigned = state.resigned || false;
+    if (fresh || rematch || colour !== state.colour) { colour = view = state.colour; }
+    if (over()) { confirming = leaving = false; }
+    turnBoard();
+    render(added === 1);
+    if (added === 1 && move) { if (move.color !== colour) { play(over() ? "end" : game.inCheck() ? "check" : move.captured ? "capture" : "move"); } }
+    else if (newResign) { play("end"); }
+  }
+
+  function gone(why) {
+    session = null;
+    net = null;
+    game = null;
+    showMenu();
+    $("menumsg").textContent = why === "full" ? "That game already has two players."
+      : why === "moved" ? "This game is now open somewhere else."
+      : why === "network" ? "Could not reach the game server. Check your internet connection."
+      : why === "broken" ? "Something went wrong with that game. Please start a new one."
+      : "No game found with that code. It may have finished.";
+  }
+
+  function connect(code, token) {
+    mode = "online";
+    modeRadio("online").checked = true;
+    net = null;
+    lost = false;
+    game = new window.ChessJS.Chess();
+    resigned = failed = confirming = leaving = false;
+    session = Online.connect(code, token, {
+      state: fromServer,
+      lost: function () { lost = true; board.setEnabled(false); drawStatus(); },
+      gone: gone
+    });
+    $("codeout").textContent = code;
+    showGame();
+  }
+
+  function createOnline() {
+    var message = $("menumsg");
+    message.textContent = "Making a game...";
+    startBtn.disabled = true;
+    Online.create(chosenColour(), function (code, token) {
+      startBtn.disabled = false;
+      if (!code) { message.textContent = "Could not make a game just now. Please try again in a minute."; return; }
+      message.textContent = "";
+      if (inMenu && mode === "online") { connect(code, token); }
+    });
+  }
+
   function tryAgain() {
     failed = false;
     if (game.turn() !== colour) { computerTurn(); } else { drawStatus(); }
@@ -468,7 +604,14 @@
     failed = false;
     confirming = false;
     var move;
-    do { move = game.undo(); } while (move && move.color !== colour);
+    if (mode === "two") {
+      game.undo();
+      board.setSide(game.turn());
+      if (auto) { view = game.turn(); }
+      board.setView(view);
+    } else {
+      do { move = game.undo(); } while (move && move.color !== colour);
+    }
     save();
     render(false);
     play("move");
@@ -485,7 +628,8 @@
     stopThinking();
     confirming = false;
     failed = false;
-    resigned = true;
+    if (mode === "online") { session.resign(); drawStatus(); return; }
+    resigned = mode === "two" ? game.turn() : colour;
     save();
     render(false);
     play("end");
@@ -502,11 +646,24 @@
     return value;
   }
 
+  function modeRadio(value) { return menu.querySelector('input[name="db-mode"][value="' + value + '"]'); }
+
+  // Shows only the settings the chosen kind of game needs.
+  function drawMode() {
+    levelBox.hidden = mode !== "cpu";
+    colourBox.hidden = mode === "two";
+    $("autobox").hidden = mode !== "two";
+    $("join").hidden = mode !== "online";
+    startBtn.textContent = mode === "online" ? "Create a join code" : "Start game";
+    $("menumsg").textContent = "";
+  }
+
   function showMenu() {
     inMenu = true;
     var box = $("menuoptions");
     box.appendChild(levelBox);
     box.appendChild(colourBox);
+    drawMode();
     menu.hidden = false;
     main.hidden = true;
     continueBtn.hidden = !((game && !over() && game.history().length) || savedGame());
@@ -515,9 +672,15 @@
 
   function openMenu() {
     if (inMenu) { return; }
+    if (session && net && net.ready && !over() && !leaving) { leaving = true; drawStatus(); ask.lastChild.focus({ preventScroll: true }); return; }
     stopThinking();
-    confirming = false;
+    confirming = leaving = false;
     save();
+    if (session) {
+      session.leave();
+      session = net = game = null;
+      resigned = false;
+    }
     showMenu();
     startBtn.focus({ preventScroll: true });
     bringIntoView();
@@ -528,12 +691,13 @@
     inMenu = false;
     side.insertBefore(levelBox, movesBox);
     side.insertBefore(colourBox, movesBox);
+    levelBox.hidden = colourBox.hidden = mode !== "cpu";
     menu.hidden = true;
     main.hidden = false;
     turnBoard();
     render(false);
     showNewest();   // the boxes can only scroll once they are on screen
-    if (!over() && game.turn() !== colour) { computerTurn(); }
+    if (mode === "cpu" && !over() && game.turn() !== colour) { computerTurn(); }
     var square = $("board").querySelector('[tabindex="0"]');
     if (square) { square.focus({ preventScroll: true }); }
     bringIntoView();
@@ -548,7 +712,7 @@
   function newGame(yours) {
     stopThinking();
     game = new window.ChessJS.Chess();
-    colour = view = yours;
+    colour = view = mode === "two" ? "w" : yours;
     resigned = failed = confirming = false;
     write(SAVE, null);
     if (engine) { engine.newGame(); }
@@ -563,7 +727,9 @@
       colour = data.colour;
       view = data.view;
       resigned = false;
+      mode = data.mode;
     }
+    modeRadio(mode).checked = true;
     failed = false;
     sideRadio(colour).checked = true;
     showGame();
@@ -602,7 +768,29 @@
   root.addEventListener("keydown", wake, true);
   root.addEventListener("click", wake, true);
 
-  startBtn.addEventListener("click", function () { newGame(chosenColour()); });
+  startBtn.addEventListener("click", function () {
+    if (mode === "online") { createOnline(); } else { newGame(chosenColour()); }
+  });
+  menu.addEventListener("change", function (event) {
+    if (event.target.name !== "db-mode") { return; }
+    mode = event.target.value;
+    game = null;   // the saved game, if there is one, is read again by Continue
+    drawMode();
+    continueBtn.hidden = mode === "online" || !savedGame();
+  });
+  $("auto").addEventListener("change", function () { auto = $("auto").checked; savePrefs(); });
+  $("join").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var code = $("code").value.replace(/\s/g, "");
+    if (!/^\d{6}$/.test(code)) { $("menumsg").textContent = "Type the 6 digit code."; return; }
+    wake();
+    connect(code);
+  });
+  $("copy").addEventListener("click", function () {
+    var link = location.origin + location.pathname + "?join=" + session.code;
+    var copied = navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject();
+    copied.then(function () { $("copy").textContent = "Link copied"; }, function () { window.prompt("Copy this link", link); });
+  });
   continueBtn.addEventListener("click", continueGame);
   menuBtn.addEventListener("click", openMenu);
   newBtn.addEventListener("click", openMenu);
@@ -614,7 +802,7 @@
 
   // Before your first move a new colour starts at once. Later it waits for the next game.
   colourBox.addEventListener("change", function () {
-    if (inMenu || !game) { return; }
+    if (inMenu || !game || mode !== "cpu") { return; }
     if (!hasYourMove() && !over()) { newGame(chosenColour()); return; }
     note = "Your new colour starts with your next game.";
     drawStatus();
@@ -668,6 +856,8 @@
     level = saved.level;
     sideRadio(saved.colour).checked = true;
   }
+  if (prefs && prefs.auto) { auto = true; }
+  $("auto").checked = auto;
   drawLevel();
   drawSound();
 
@@ -679,4 +869,18 @@
 
   showMenu();
   root.hidden = false;
+
+  // A reload rejoins a two device game. An invite link fills in the code, ready to press Join.
+  var seat = Online && Online.saved();
+  var invite = /[?&]join=(\d{6})/.exec(location.search);
+  if (seat && (!invite || invite[1] === seat.code)) {
+    connect(seat.code, seat.token);
+  } else if (invite) {
+    mode = "online";
+    modeRadio("online").checked = true;
+    drawMode();
+    $("code").value = invite[1];
+    continueBtn.hidden = true;
+    $("menumsg").textContent = "You have been invited to a game. Press Join game.";
+  }
 }());
