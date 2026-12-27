@@ -46,7 +46,8 @@
   const hint = (on) => { try { if (on) localStorage.setItem(HINT, "1"); else localStorage.removeItem(HINT); } catch (e) { /* storage is off */ } };
   function show(on) {
     signed = on; hint(on);
-    $("[data-mine]").hidden = $("[data-mine-save]").hidden = $("[data-notes]").hidden = !on; $("[data-signin-open]").hidden = on;
+    $("[data-mine]").hidden = $("[data-mine-save]").hidden = $("[data-tab=notes]").hidden = !on;
+    if (!on && !$("[data-notes]").hidden) $("[data-tab=ready]").click(); $("[data-signin-open]").hidden = on;
     if (on) state(); else { quizzes = []; removed = null; $("[data-mine-undo]").hidden = true; $("[data-mine-list]").textContent = ""; }
   }
   function openForm(text) { $("[data-signin]").hidden = false; $("[data-signin-open]").setAttribute("aria-expanded", "true"); note("[data-signin-note]", text || "", !!text); $("[data-pass]").focus(); }
