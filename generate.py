@@ -2579,8 +2579,6 @@ HOME_FAQ = (
      "Yes, all of it. The lessons, tests, summaries, Python courses and tools are free, and you don't need an account to start."),
     ("Which exams do the lessons follow?",
      "The IGCSE lessons follow the Cambridge 0417 (ICT) and 0478 (Computer Science) syllabuses. Each unit lists the syllabus points it covers, so you can check you have not missed anything."),
-    ("Who writes the lessons?",
-     "I do. I teach ICT and Computer Science, and I write the lessons based on what works with real students. I try to keep the language plain and check the facts before I publish."),
     ("Can teachers use the resources in class?",
      "Yes, please do. Put a lesson on the projector, set a test as homework or use the Name Picker to choose who answers. Check the licence page before you copy or share anything, though."),
     ("Are my files safe when I use the tools?",
@@ -2723,7 +2721,7 @@ def home_content(lessons=(), news=()):
     hero = (
         '<section class="lx-band home-hero" aria-labelledby="home-title"><div class="lx-in home-hero-grid"><div>'
         '<h1 id="home-title">Learn ICT, Computer Science and coding, one clear lesson at a time</h1>'
-        '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT and Computer Science, written by a teacher, plus coding courses for ages 4 to adult. '
+        '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT and Computer Science, plus coding courses for ages 4 to adult. '
         'Every unit has diagrams, a short summary and a quick test.</p>'
         '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">Start IGCSE ICT</a>'
         + ('' if "igcse-cs" in HIDDEN_COURSES else '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a>') + '</div>'
@@ -2764,10 +2762,10 @@ def home_content(lessons=(), news=()):
         f'<div class="aud"><h3>{esc(title)}</h3><p>{esc(text)}</p><ul>' + "".join(f'<li>{esc(p)}</li>' for p in points) + '</ul></div>'
         for title, text, points in audiences)
     method = (
-        ("Built around the syllabus", "I start from the Cambridge syllabus, so the lessons cover what the exam asks for. If a topic is not on the syllabus, it is not in the lesson."),
-        ("Written in plain English", "Short sentences and everyday words where I can manage them. Key terms get a quick explanation the first time they show up."),
+        ("Built around the syllabus", "The IGCSE lessons start from the Cambridge syllabus, so they cover what the exam asks for. If a topic is not on the syllabus, it is not in the lesson."),
+        ("Written in plain English", "Short sentences and everyday words. Key terms get a quick explanation the first time they show up."),
         ("Explained with pictures", "Most topics have a labelled diagram drawn for the site. Seeing how a network or a circuit fits together makes it far easier to remember."),
-        ("Checked and updated", "Numbers, dates and product details get checked against current sources. When technology changes, I go back and update the page."),
+        ("Checked and updated", "Numbers, dates and product details get checked against current sources. When technology changes, pages are updated."),
     )
     method_html = "".join(f'<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in method)
     faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in HOME_FAQ)
@@ -2798,9 +2796,9 @@ def home_content(lessons=(), news=()):
         f'{home_latest(news)}</div></section>'
         '<section class="lx-sec" aria-labelledby="home-who"><div class="lx-in"><div class="lx-head"><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
         f'<div class="auds">{audience_html}</div></div></section>'
-        '<section class="lx-sec lx-sec--paper" aria-labelledby="home-about"><div class="lx-in home-about"><div class="home-about-text"><h2 id="home-about">Written by a teacher, for the classroom</h2>'
-        '<p>Compute Lounge started as ICT Lounge, a teaching site that plenty of students and teachers used over the years. I have rebuilt it from the ground up. The lessons now follow the current Cambridge syllabuses, and there are new courses, tests and tools too. I still teach these topics, so the lessons get tried out in real lessons before they go online.</p>'
-        '<p>What I want is simple: resources that help people understand computing rather than just cram for it. If you spot a mistake or have an idea for something useful, I would like to hear about it.</p>'
+        '<section class="lx-sec lx-sec--paper" aria-labelledby="home-about"><div class="lx-in home-about"><div class="home-about-text"><h2 id="home-about">What Compute Lounge offers</h2>'
+        '<p>Free lessons for IGCSE ICT and Computer Science, coding courses from picture blocks to Python, computer skills courses, unit tests, summaries and online tools. There is also weekly tech, AI and gaming news, and articles on the history of computers and video games.</p>'
+        '<p>The aim is to help people understand computing rather than just cram for it. Corrections and suggestions are welcome.</p>'
         '<p class="home-about-links"><a class="lx-text" href="about.html">About Compute Lounge</a><a class="lx-text" href="contact.html">Contact us</a></p></div>'
         f'<div class="method">{method_html}</div></div></section>'
         f'<section class="lx-sec" aria-labelledby="home-faq"><div class="lx-in home-faq"><h2 id="home-faq">Common questions</h2><div>{faq_html}</div></div></section>'
