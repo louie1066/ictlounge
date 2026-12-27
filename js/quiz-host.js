@@ -11,7 +11,7 @@
   function build() {
     box = document.createElement("div");
     box.className = "bq-game"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Live quiz"); box.setAttribute("aria-modal", "true"); box.tabIndex = -1;
-    box.innerHTML = '<header class="bq-top"><span class="bq-logo">Blast Off <b>Quiz</b></span><span class="bq-top-code" data-code></span><span class="bq-tools"><button type="button" class="bq-icon" data-sound></button>' +
+    box.innerHTML = '<header class="bq-top"><span class="bq-logo">Live <b>Quiz</b></span><span class="bq-top-code" data-code></span><span class="bq-tools"><button type="button" class="bq-icon" data-sound></button>' +
       '<button type="button" class="bq-icon" data-full aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>' +
       '<button type="button" class="bq-icon" data-exit aria-label="End the game" title="End the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span></header>' +
       '<p class="bq-offline" data-offline role="status" hidden>Connection lost. Reconnecting...</p><main class="bq-stage" data-stage></main><footer class="bq-foot" data-foot></footer>';

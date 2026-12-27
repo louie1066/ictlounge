@@ -264,3 +264,27 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
   .bq-game *, .bp *, .bq-game .bq-stars, .bp .bq-stars { animation: none !important; transition: none !important; }
   .bq-rocket { left: auto; right: 12%; bottom: auto; top: 60px; } .is-lost .bq-rocket { top: auto; right: auto; left: 5%; bottom: 0; }
 }
+
+/* The builder's layout: the quiz name with its file buttons, then three numbered steps. */
+.bb-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.bb-top .np-field { flex: 1 1 14rem; margin: 0; }
+.bb-group { display: flex; }
+.bb-group .pdf-small { min-height: 44px; min-width: 4.5rem; border-radius: 0; margin-left: -1px; }
+.bb-group .pdf-small:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.bb-group .pdf-small:last-child { border-radius: 0 8px 8px 0; }
+.bb-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); }
+.bb-tabs button { flex: 1 1 0; min-height: 44px; padding: 6px 8px; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.bb-tabs button[aria-selected="true"] { border-bottom-color: #6a35e8; background: var(--surface); }
+.bb-tabs button:focus-visible, .bb-settings summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.bb-pane { display: grid; gap: 12px; }
+.bb-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bb-filters .np-field { margin: 0; }
+.bb-filters .pdf-text { width: 100%; min-width: 0; }
+.bb-row.bb-addrow { flex-wrap: nowrap; }
+.bb-addrow .bb-time { flex: 0 1 7rem; margin: 0; }
+.bb-settings summary { display: list-item; min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.bb-settings[open] > * + * { margin-top: 8px; }
+/* An empty message and an empty row of undo buttons take no room. */
+.bb-message:empty, .bb > .nt-buttons:not(:has(button:not([hidden]))) { position: absolute; }
+.bb-message:not(:empty) { position: sticky; top: 90px; bottom: 8px; z-index: 6; }
+.bb-message:not(:empty) { padding: 8px 12px; border: 2px solid #6a35e8; border-radius: 10px; background: var(--surface); }

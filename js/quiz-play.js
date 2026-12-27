@@ -19,7 +19,7 @@
   function askCode(message) {
     if (link) { link.stop(); link = null; }
     me = null; drawBar(); note.hidden = true;
-    show('<h1 class="bp-logo">Blast Off <span>Quiz</span></h1><div class="bp-hero">' + BQ.ship(ship) + '</div><form class="bp-form" novalidate><label for="bp-code">Game code</label>' +
+    show('<h1 class="bp-logo">Live <span>Quiz</span></h1><div class="bp-hero">' + BQ.ship(ship) + '</div><form class="bp-form" novalidate><label for="bp-code">Game code</label>' +
       '<input id="bp-code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123456"><p class="bp-error" role="alert">' + esc(message || "") + '</p><button class="bq-btn bq-btn--go">Next</button></form>' +
       '<p class="bp-small">Your teacher\'s screen shows the code. <a href="../tools/blast-off-quiz.html">Make your own quiz</a></p>', "code");
     $("form").addEventListener("submit", (e) => {
