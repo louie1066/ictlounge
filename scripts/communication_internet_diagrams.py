@@ -245,7 +245,7 @@ def url_parts():
     info = ((("The protocol: HyperText Transfer Protocol", "Secure. It brings the page from the server.", "http = not secure, https = secure"), 186),
             (("World Wide Web: shows that the resource", "is a web page on the world wide web."), 144),
             (("The registered name of the website.",), 100),
-            (("The domain type: what kind of website it is.", ".com = commercial, .mo = Macau website"), 144))
+            (("The domain type: what kind of website it is.", ".com = commercial (.mo is a country code)"), 144))
     y = 140
     for (t, fill, col, x, w), (ls, h) in zip(parts, info):
         b += R(20, y, 960, h - 12, W, 14, col, 4) + R(34, y + 12, 176, h - 36, fill, 10, "none", 0) + mono(122 - len(t)*32*.28, y + h/2 + 8, t, 32, INK, True)
