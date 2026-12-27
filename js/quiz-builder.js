@@ -329,9 +329,17 @@
   $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;
   $("[data-save-low]").addEventListener("click", () => $("[data-save]").click());   // the same Save as at the top
-  $("[data-wipe]").addEventListener("click", () => {   // empties the quiz and goes back to the top of the builder
-    undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw(); say("Quiz cleared."); $("[data-undo-all]").hidden = false;
-    $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+  function resetFilters() {   // puts every ready-made menu and tick box back to how the page first loads
+    levelBox.value = subjectBox.value = partBox.value = $("[data-difficulty]").value = $("[data-ready-find]").value = "";
+    $("[data-ready-count]").value = "10"; coreBox.checked = false; ticked.clear(); listParts(); filterUnits();
+  }
+  function clearQuiz() {   // empties the quiz and the filters. An empty quiz never replaces the one kept for undo.
+    if (!BQ.builder.isEmpty()) undoAll = quiz;
+    quiz = { title: "", questions: [] }; open = 0; draw(); resetFilters(); say("Quiz cleared."); $("[data-undo-all]").hidden = !undoAll;
+  }
+  $("[data-wipe-top]").addEventListener("click", clearQuiz);
+  $("[data-wipe]").addEventListener("click", () => {   // the lower button also goes back to the top of the builder
+    clearQuiz(); $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
