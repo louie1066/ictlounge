@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A letter with the name and address covered by black bars before it is pasted into an AI</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="30" y="30" width="370" height="420" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="56" y="76" font-size="23" text-anchor="start" fill="#1e293b">Dear club,</text>
+  <text x="56" y="130" font-size="21" text-anchor="start" fill="#1e293b">My name is</text>
+  <rect x="180" y="110" width="150" height="28" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="3"/>
+  <text x="56" y="176" font-size="21" text-anchor="start" fill="#1e293b">I live at</text>
+  <rect x="146" y="156" width="200" height="28" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="3"/>
+  <text x="56" y="238" font-size="21" text-anchor="start" fill="#1e293b">I would like to join</text>
+  <text x="56" y="270" font-size="21" text-anchor="start" fill="#1e293b">your drawing club.</text>
+  <text x="56" y="332" font-size="21" text-anchor="start" fill="#1e293b">I can come once</text>
+  <text x="56" y="364" font-size="21" text-anchor="start" fill="#1e293b">a week.</text>
+  <path d="M410 220H466" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <g transform="translate(494 158) scale(1.15)"><path d="M14 4H86Q96 4 96 14V68Q96 78 86 78H46L24 96V78H14Q4 78 4 68V14Q4 4 14 4Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/><rect x="27" y="28" width="14" height="24" rx="7" fill="#1e293b"/><rect x="59" y="28" width="14" height="24" rx="7" fill="#1e293b"/></g>
+  <text x="552" y="310" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Private bits</text>
+  <text x="552" y="336" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">stay out</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A prompt card with ticks beside its parts, next to Nibble</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="30" y="34" width="260" height="272" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="160" y="72" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">My prompt</text>
+  <circle cx="68" cy="106" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M62.15 106.65L66.7 111.85L74.5 100.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="96" y="112" font-size="21" text-anchor="start" fill="#1e293b">Task</text>
+  <circle cx="68" cy="146" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M62.15 146.65L66.7 151.85L74.5 140.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="96" y="152" font-size="21" text-anchor="start" fill="#1e293b">Topic</text>
+  <circle cx="68" cy="186" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M62.15 186.65L66.7 191.85L74.5 180.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="96" y="192" font-size="21" text-anchor="start" fill="#1e293b">Audience</text>
+  <circle cx="68" cy="226" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M62.15 226.65L66.7 231.85L74.5 220.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="96" y="232" font-size="21" text-anchor="start" fill="#1e293b">Format</text>
+  <circle cx="68" cy="266" r="13" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M62.15 266.65L66.7 271.85L74.5 260.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="96" y="272" font-size="21" text-anchor="start" fill="#1e293b">Length</text>
+  <path d="M298 170H330" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <g transform="translate(338 118) scale(1.2)"><path d="M14 4H86Q96 4 96 14V68Q96 78 86 78H46L24 96V78H14Q4 78 4 68V14Q4 4 14 4Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/><rect x="27" y="28" width="14" height="24" rx="7" fill="#1e293b"/><rect x="59" y="28" width="14" height="24" rx="7" fill="#1e293b"/></g>
+</svg>
