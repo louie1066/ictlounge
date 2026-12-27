@@ -54,14 +54,29 @@ def satnav():
 
 # ---------- 5. A phone call is easier on a smartphone than on a tablet ----------
 def calls():
-    arm = lambda c: P("M52 112 C104 104 100 66 72 38", s=INK, sw=29) + P("M52 112 C104 104 100 66 72 38", s=c, sw=25)
-    phone_ = f'<g transform="rotate(12 56 6)">{R(46, -34, 20, 74, "#1f2933", 5, INK, 2)}</g>' + arm("#1d4ed8") + C(66, 26, 14, "#e0ac7e", INK, 2)
-    tab = f'<g transform="rotate(8 70 0)">{R(44, -88, 26, 172, "#1f2933", 7, INK, 2)}</g>' + arm("#7c3aed") + C(66, 26, 14, "#e0ac7e", INK, 2)
-    sad = R(-20, 12, 40, 22, "#e0ac7e", 0, "none", 0) + P("M-14 27 Q0 15 14 27", s=INK, sw=4)
+    skin, hair, top = "#e8b48c", "#6b3f22", "#ea580c"
+    line = lambda d, w: P(d, s=INK, sw=w + 9) + P(d, s=skin, sw=w)   # arm or finger with an outline
+    oval = lambda x, y, rx, ry, c: f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{c}"/>'
+    turn = lambda a, x, y, art: f'<g transform="translate({x} {y}) rotate({a})">{art}</g>'
+    def woman(face):   # 0,0 is the middle of her face
+        b = P("M-94 -10 C-104 -124 104 -124 94 -10 C98 60 112 110 92 150 H-96 C-116 110 -98 60 -94 -10 Z", hair, INK, 5)
+        b += P("M-146 290 C-148 172 -94 138 -32 124 H32 C94 138 148 172 146 290 Z", top, INK, 5) + P("M-28 78 H28 V124 Q0 154 -28 124 Z", "#d29a70", INK, 4)
+        b += P("M-82 -8 C-84 68 -46 98 0 98 C46 98 84 68 82 -8 C78 -84 -78 -84 -82 -8 Z", skin, INK, 5) + P("M-88 6 C-104 -92 -44 -112 0 -108 C44 -112 104 -92 88 6 C76 -20 52 -44 12 -66 C-14 -36 -66 -22 -88 6 Z", hair, INK, 4)
+        return b + "".join(C(x, 8, 9, INK, "none", 0) + C(x + 3, 5, 3, "#ffffff", "none", 0) for x in (-34, 30)) + P("M-4 14 Q7 30 -6 34", s="#a8683f", sw=5) + face
+    happy = P("M-48 -14 Q-34 -24 -20 -16 M16 -16 Q30 -24 44 -14", s=hair, sw=7) + P("M-30 48 Q-2 86 26 48 Z", "#ffffff", INK, 4) + oval(-54, 36, 12, 8, "#f0906f") + oval(50, 36, 12, 8, "#f0906f")
+    upset = P("M-50 -12 Q-38 -26 -20 -26 M14 -26 Q32 -26 44 -12", s=hair, sw=7) + P("M-28 66 Q-14 50 -2 62 Q8 72 20 58", s=INK, sw=6) + "".join(P(f"M{x} {y} q-11 18 0 24 q11 -6 0 -24 Z", "#38bdf8", INK, 3) for x, y in ((-112, -62), (-134, -18)))
+    sleeve = P("M80 152 C122 160 146 182 152 214 L100 232 Z", top, INK, 5)
+    phone_ = turn(12, 96, 22, R(-27, -58, 54, 116, "#334155", 12, INK, 5) + R(-18, -48, 20, 32, "#1f2933", 6, "#94a3b8", 2) + C(-8, -40, 5, "#93c5fd", "none", 0) + C(-8, -25, 5, "#93c5fd", "none", 0))
+    phone_ = line("M118 220 L172 206 L136 72", 32) + sleeve + phone_ + "".join(line(f"M{a} {y} H{a + 36}", 13) for a, y in ((94, 24), (90, 43), (88, 62)))
+    tablet_ = turn(9, 128, 4, R(-76, -122, 152, 244, "#334155", 16, INK, 5) + C(-54, -100, 9, "#1f2933", "#94a3b8", 3) + C(-54, -100, 4, "#93c5fd", "none", 0) + P("M-40 -100 H10", s="#475569", sw=5))
+    tablet_ = line("M112 224 L178 216 L156 122", 32) + sleeve + tablet_ + "".join(line(d, 14) for d in ("M172 112 L186 56", "M156 108 L160 42", "M140 110 L134 46", "M128 122 L108 72")) + P("M118 132 Q120 100 150 98 Q184 98 180 136 Q150 152 118 132 Z", skin, "none", 0) + P("M116 126 Q120 138 136 145 M182 114 Q185 130 176 141", s=INK, sw=5)
+    tick = C(0, 0, 32, "#16a34a", INK, 4) + P("M-15 1 L-4 13 L16 -11", s="#ffffff", sw=9)
+    cross = C(0, 0, 32, "#dc2626", INK, 4) + P("M-12 -12 L12 12 M12 -12 L-12 12", s="#ffffff", sw=9)
     body = ""
-    for x, fill, art, name, line in ((205, "#cde8c4", person("#1d4ed8") + phone_, "Smartphone", "Small and easy to hold"), (595, "#fecaca", person("#7c3aed") + sad + tab, "Tablet", "Large and hard to hold")):
-        body += R(x - 185, 12, 370, 576, fill, 16, "none", 0) + G(x - 20, 210, 1.85, art) + mid(x, 508, name, 40, INK, True) + mid(x, 556, line, 30)
-    save("phone-calls", 800, 600, body)
+    for i, (x, fill, art, badge, name, text) in enumerate(((205, "#cde8c4", woman(happy) + phone_, tick, "Smartphone", "Small and easy to hold"), (595, "#fecaca", woman(upset) + tablet_, cross, "Tablet", "Large and hard to hold"))):
+        body += R(x - 190, 10, 380, 580, fill, 16, "none", 0) + clip(f"c{i}", x - 190, 10, 380, 452, G(x - 34, 196, .97, art), 16) + B(x - 190, 460, 380, 5, INK) + G(x - 146, 54, 1, badge)
+        body += mid(x, 518, name, 42, INK, True) + mid(x, 566, text, 34)
+    save("phone-calls-2", 800, 600, body)
 
 # ---------- 6. Watching a video and playing music on a tablet ----------
 def video():
