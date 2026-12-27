@@ -6759,6 +6759,7 @@ QUIZ_BANKS = [("igcse-biology", "IGCSE Biology", "gcse", "biology", "Cambridge 0
               ("ks3-science", "KS3 Science", "ks3", "science", ""),
               ("igcse-geography", "IGCSE Geography", "gcse", "geography", "Cambridge 0460, exams 2027 to 2029"),
               ("ks3-geography", "KS3 Geography", "ks3", "geography", ""),
+              ("ks3-history", "KS3 History", "ks3", "history", ""),
               ("general-knowledge", "General knowledge", "", "general", "")]
 
 
@@ -6794,7 +6795,7 @@ def write_blast_off(template_dir):
                                   for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
     groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys if key not in HIDDEN_COURSES]))
-    for at, heading, general in ((1, "Science and Geography", False), (len(groups) + 1, "General knowledge", True)):
+    for at, heading, general in ((1, "Science, Geography and History", False), (len(groups) + 1, "General knowledge", True)):
         groups.insert(at, (heading, [(key, label, lambda key=key: quiz_set_bank(key)) for key, label, _, subject, _ in QUIZ_BANKS if (subject == "general") == general]))
     # Level and subject of each part, for the two boxes on the page. The online courses have no school level.
     tags = {"igcse-ict": ("gcse", "computing"), "igcse-cs": ("gcse", "computing"), "ks3-ict": ("ks3", "computing")}
