@@ -112,11 +112,17 @@ def spider():
 def held(name, inside, bg):   # a phone held sideways in two hands, in front of a real place
     body = bg + phone(120, 84, 560, 400, inside, "h") + thumb(112, 430) + thumb(688, 430, -1)
     save(name, 800, 600, body)
-def ar_table():
-    base = room(800, 600, .55)
-    table_ = P("M170 330 H630 L720 460 H80 Z", "#b45309", INK, 4) + R(110, 460, 26, 140, "#92400e", 2) + R(664, 460, 26, 140, "#92400e", 2)
-    screen = f'<g transform="translate(-120 -84)">{base}{table_}</g>' + E(280, 306, 70, 14, "#7c2d12", "none", 0) + G(280, 302, 1.5, monster()) + tag(280, 366, "Virtual", 34)
-    held("ar-overlay", screen, base + table_)
+def ar_table():   # the real table is empty; the creature appears only on the phone screen
+    top = P("M170 300 H630 L730 400 H70 Z", "#b45309", INK, 4) + R(70, 398, 660, 26, "#92400e", 4, INK, 4) + R(96, 424, 30, 140, "#92400e", 3, INK, 4) + R(674, 424, 30, 140, "#92400e", 3, INK, 4)
+    mug = lambda x, y: E(x + 27, y + 62, 40, 9, "#7c2d12", "none", 0) + P(f"M{x + 50} {y + 16} Q{x + 82} {y + 20} {x + 50} {y + 48}", s=INK, sw=13) + P(f"M{x + 50} {y + 16} Q{x + 82} {y + 20} {x + 50} {y + 48}", s="#38bdf8", sw=6) + R(x, y, 54, 60, "#38bdf8", 9, INK, 4)
+    plant = R(132, 298, 56, 58, "#dc2626", 8, INK, 4) + "".join(E(x, y, 17, 34, "#16a34a", INK, 4).replace("/>", f' transform="rotate({t} {x} {y})"/>') for x, y, t in ((138, 272, -35), (182, 272, 35), (160, 256, 0)))
+    real = room(800, 600, .55) + top + plant + mug(566, 302)
+    creature = E(372, 372, 92, 20, "#7c2d12", "none", 0) + E(372, 372, 112, 30, "none", "#ffffff", 5).replace("/>", ' stroke-dasharray="14 10"/>') + G(372, 368, 1.4, monster()) + star(268, 180, 17) + star(490, 218, 13)
+    screen = f'<g transform="translate(-190 -114)">{real}{creature}</g>'
+    arms = "".join(P(f"M{a} 488 L{b} 512 L{c} 600 H{d} Z", "#1d4ed8", INK, 4) for a, b, c, d in ((98, 156, 140, 46), (702, 644, 660, 754)))
+    body = real + arms + phone(190, 114, 420, 326, screen, "h") + thumb(182, 420) + thumb(618, 420, -1)
+    body += tag(400, 52, "The creature is only on the screen", 34) + tag(400, 420, "Virtual creature", 32) + tag(400, 530, "Real table", 40, edge="#92400e")
+    save("ar-overlay-2", 800, 600, body)
 def ar_game():
     park = B(0, 0, 330, 480, "#bae6fd") + B(0, 170, 330, 310, "#86a873") + P("M140 170 H190 L300 480 H30 Z", "#d6c7a1", "none", 0) + "".join(R(x - 9, 120, 18, 70, "#78350f", 2) + C(x, 90, 46, "#15803d", INK, 3) for x in (52, 284))
     ui = G(165, 330, 1.05, monster()) + E(165, 396, 84, 20, "none", "#ffffff", 6) + tag(165, 50, "Found one!", 34) + C(165, 440, 28, "#ffffff", INK, 4) + C(165, 440, 16, "#38bdf8", INK, 3)
