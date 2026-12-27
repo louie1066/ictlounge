@@ -525,7 +525,7 @@ def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html":
-        text = folder_links(drop_hidden_links(path, add_explore_row(path, add_silent_count(path, text))))
+        text = folder_links(drop_hidden_links(path, add_explore_row(path, add_silent_count(path, credit_links(text)))))
     path.write_text(text, encoding="utf-8")
 
 
@@ -3072,6 +3072,79 @@ def static_side(current_slug, jump=""):
             f'<ul class="unit-list">{rows}</ul>\n</div>\n{jump}{explore_card(root="")}</aside>\n')
 
 
+CREDIT_HEADING = re.compile(r'<h2 class="section-title"(?: id="([^"]+)")?>IGCSE ICT Unit (\d+): ')
+
+
+def credit_units():
+    """Split pages/image-credits.html into units, so it stays the one place where credits are added.
+
+    Returns (intro, {unit number: sections html}, {lesson id: unit number})."""
+    text = (ROOT / "pages" / "image-credits.html").read_text(encoding="utf-8")
+    parts = re.split(r'(?=<h2 class="section-title")', text)
+    intro, units, lessons = parts[0], {}, {}
+    for part in parts[1:]:
+        found = CREDIT_HEADING.match(part)
+        if not found:   # a heading that belongs to no ICT unit stays on the main page
+            intro += part
+            continue
+        number = int(found.group(2))
+        units[number] = units.get(number, "") + part
+        if found.group(1):
+            lessons[found.group(1)] = number
+    return intro, dict(sorted(units.items())), lessons
+
+
+def credit_page_name(number):
+    return f"image-credits-unit-{number}"
+
+
+def credit_unit_names():
+    """{unit number: unit title}, taken from the lessons listed under each unit's credits."""
+    titles = {item["id"]: item["unit_title"]
+              for item in json.loads((ROOT / "content" / "lessons" / "lessons.json").read_text(encoding="utf-8"))}
+    _, _, lessons = credit_units()
+    return {number: titles[lesson] for lesson, number in lessons.items() if lesson in titles}
+
+
+def credit_index(names):
+    """The main credits page: a plain bulleted list of links to each unit's page."""
+    rows = "".join(f'<li><a href="{credit_page_name(n)}.html">Unit {n}: {esc(names[n])}</a></li>' for n in names)
+    return f'<ul>{rows}</ul>\n'
+
+
+def credit_menu(names, current):
+    """One row: a previous button, the unit links, a next button. Phones show only three units
+    (those around the current one); wider screens show them all."""
+    numbers = list(names)
+    at = numbers.index(current)
+    start = max(0, min(at - 1, len(numbers) - 3))
+    near = numbers[start:start + 3]
+
+    def arrow(index, sign, word):
+        if 0 <= index < len(numbers):
+            n = numbers[index]
+            return (f'<a class="credit-arrow" href="{credit_page_name(n)}.html" '
+                    f'aria-label="{word} unit: Unit {n}, {esc(names[n])}">{sign}</a>')
+        return f'<span class="credit-arrow is-off" aria-hidden="true">{sign}</span>'
+
+    rows = ""
+    for n in numbers:
+        far = "" if n in near else ' class="is-far"'
+        label = f"Unit {n}"
+        rows += (f'<li{far}><span aria-current="page">{label}</span></li>' if n == current
+                 else f'<li{far}><a href="{credit_page_name(n)}.html" title="{esc(names[n])}">{label}</a></li>')
+    return ('<nav class="credit-units" aria-label="Image credits by unit"><div class="credit-row">'
+            f'{arrow(at - 1, "&lt;", "Previous")}<ul>{rows}</ul>{arrow(at + 1, "&gt;", "Next")}</div>'
+            '<p><a href="image-credits.html">All units</a></p></nav>\n')
+
+
+def credit_links(text):
+    """Point each lesson's "Image credits" link at its section on the unit's page."""
+    lessons = credit_units()[2]
+    return re.sub(r'image-credits\.html#([\w-]+)',
+                  lambda m: f"{credit_page_name(lessons[m[1]])}.html#{m[1]}" if m[1] in lessons else m[0], text)
+
+
 def static_pages():
     """Yield (slug, title, description, content) for each page listed in PAGES.
 
@@ -3079,7 +3152,20 @@ def static_pages():
     for slug, title, description in PAGES:
         text = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
         body = text.replace("{{email}}", esc(CONTACT_EMAIL))
-        yield slug, title, description, static_card(title, body, static_side(slug))
+        if slug != "image-credits":
+            yield slug, title, description, static_card(title, body, static_side(slug))
+            continue
+        intro, units, _ = credit_units()
+        names = credit_unit_names()
+        yield slug, title, description, static_card(title, intro + credit_index(names), static_side(slug))
+        for number, sections in units.items():
+            heading = f"Image credits: IGCSE ICT Unit {number}"
+            menu = credit_menu(names, number)
+            lead = (f'<h1>{heading}</h1>\n<p class="lead">Who made the pictures used in the {esc(names[number])} lessons, '
+                    'and the licence for each one.</p>\n')
+            yield (credit_page_name(number), heading,
+                   f"Picture authors, licences and original sources for the IGCSE ICT Unit {number} lessons, {names[number]}, on Compute Lounge.",
+                   static_card(heading, lead + menu + sections + menu, static_side("")))
 
 
 def sitemap_content(guides, lessons=(), preview=False, news=()):
