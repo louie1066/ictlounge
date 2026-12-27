@@ -77,6 +77,25 @@ def pump(col): return R(-34, -52, 54, 98, col, 6, INK, 4) + R(-24, -42, 34, 26, 
 def gauge(v=.12):
     a = pi*(1 - v); return P("M-84 40 A84 84 0 0 1 84 40 Z", "#1f2933", INK, 4) + "".join(P(f"M{70*cos(pi*i/6):.0f} {36 - 70*sin(pi*i/6):.0f} L{58*cos(pi*i/6):.0f} {36 - 58*sin(pi*i/6):.0f}", s="#ffffff", sw=5) for i in range(7)) + mid(-66, 68, "E", 26, "#b91c1c", True) + mid(66, 68, "F", 26, INK, True) + P(f"M0 34 L{56*cos(a):.0f} {34 - 56*sin(a):.0f}", s="#ef4444", sw=7) + C(0, 34, 9, "#ef4444", "none", 0)
 
+def light_flow():            # laid out like Mark's slide: sensor, CPU, then a lit and an unlit bulb, top to bottom
+    def waves(side): return "".join(P(f"M{220+side*r*.79:.0f} {100-r*.6:.0f} Q{220+side*(r+16):.0f} 100 {220+side*r*.79:.0f} {100+r*.6:.0f}", s="#b4860b", sw=8) for r in (74, 95, 116))
+    def lamp(x, on):
+        glass = "#fbf15a" if on else "#d1d5db"
+        neck = P(f"M{x-30} 648 C{x-32} 622 {x-58} 610 {x-58} 572 C{x-58} 538 {x-32} 514 {x} 514 C{x+32} 514 {x+58} 538 {x+58} 572 C{x+58} 610 {x+32} 622 {x+30} 648 Z", glass, "#a16207" if on else "#6b7280", 3)
+        shine = P(f"M{x-40} 568 C{x-40} 548 {x-26} 534 {x-10} 531", s="#ffffff", sw=10)
+        cap = "".join(R(x-28, 650+i*13, 56, 11, "#4b5563", 5) for i in range(3)) + R(x-16, 689, 32, 12, "#1f2933", 5)
+        return neck + shine + cap
+    b = R(163, 43, 114, 114, "#90e9e9", 24, "#000000", 7) + waves(-1) + waves(1)
+    b += C(220, 100, 34, "none", "#000000", 8) + C(220, 100, 18, "none", "#000000", 7) + C(220, 100, 11, "#f5c451", "none", 0)
+    b += ar(220, 164, 220, 207, "#000000", 8, 22)
+    for i in range(7): b += R(177+i*13, 214, 8, 26, "#e67e22", 4) + R(177+i*13, 334, 8, 26, "#e67e22", 4)
+    for i in range(6): b += R(147, 248+i*16, 26, 8, "#e67e22", 4) + R(267, 248+i*16, 26, 8, "#e67e22", 4)
+    b += R(163, 230, 114, 114, "#4a4a4a", 22) + R(187, 254, 66, 66, "#b7e4c7", 12, "#15803d", 8) + mid(220, 298, "CPU", 29, INK, True)
+    b += ar(164, 362, 108, 410, "#000000", 9, 24) + ar(276, 362, 318, 414, "#000000", 9, 24)
+    for x, t, on in ((95, "Too dark", True), (335, "Not too dark", False)):
+        b += mid(x, 448, t, 30, INK) + ar(x, 462, x, 504, "#000000", 8, 22) + lamp(x, on)
+    save("light-flow", 440, 712, b, BG)
+
 def window_sensor():         # the two halves of a magnetism sensor on a window: together when closed, apart when open
     def half(x, y, c, wave=False): return R(x - 28, y - 62, 56, 124, "#f8fafc", 10, INK, 5) + R(x - 12, y - 40, 24, 80, c, 5, INK, 3)
     b = ""
@@ -89,9 +108,7 @@ def window_sensor():         # the two halves of a magnetism sensor on a window:
 
 if __name__ == "__main__":
     save("input-device", 1200, 390, io_flow("in"))
-    for f in (temperature_graph, to_digital, devices, motion, burglar_steps, pressure, flow, window_sensor): f()
-    sky = C(0, 0, 74, "#1e3a8a", INK, 4) + P("M14 -44 A46 46 0 1 0 40 28 A38 38 0 0 1 14 -44 Z", "#fde68a", "none", 0)
-    two_way("light", sky, ["Outside light"], ("Too dark", "light on"), ("Not too dark", "light off"), G(0, 6, .95, bulb()), G(0, 6, .95, bulb(False)))
+    for f in (temperature_graph, to_digital, devices, motion, burglar_steps, pressure, flow, window_sensor, light_flow): f()
     two_way("temperature", G(0, 6, 1.25, thermometer("#1d4ed8", .3)), ["Room", "temperature"], ("Too cold", "heating on"), ("Too warm", "heating off"), G(0, 20, .95, heater()), G(0, 12, .95, heater(False)))
     two_way("moisture", G(0, 14, 1, plants()), ["Soil"], ("Soil too dry", "sprinkler on"), ("Soil moist enough", "sprinkler off"), G(0, 10, .95, sprinkler(True)), G(0, 10, .95, sprinkler(False)))
     two_way("ph", drop(-30, 14, 1.8, "#dc2626") + drop(38, 24, 1.3, "#dc2626") + drop(24, -46, 1, "#dc2626"), ["Blood"], ("Acidity too high", "sound the alarm"), ("Acidity fine", "keep the alarm off"), G(0, 8, 1, siren()), G(0, 8, 1, siren(False)))
