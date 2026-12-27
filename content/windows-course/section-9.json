@@ -1,0 +1,1214 @@
+{
+ "lessons": [
+  {
+   "id": "accounts-and-pins",
+   "title": "Accounts and PINs",
+   "summary": "Give each person their own sign-in, choose the right account type and look after PINs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Riley the safety helper",
+     "html": "<p>Noor has a new job for you: keep the front desk PC safe and private. That starts with <em>who</em> can get in.</p><p>Each person should have their own <strong>account</strong>. Then their files and settings stay separate, and you can tell who did what.</p><!--term--><p>On a school or work PC, only the people who look after it may be able to change these things.</p>",
+     "terms": [
+      {
+       "word": "Account",
+       "say": "Your own place on a PC, with your own sign-in."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two kinds of account",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Kind</th><th scope=\"col\">Can do</th><th scope=\"col\">Who needs it</th></tr></thead><tbody><tr><td>Administrator</td><td>Change the whole PC, add people</td><td>The owner or the person in charge</td></tr><tr><td>Standard User</td><td>Use apps and change own settings</td><td>Everyone else</td></tr></tbody></table></div><!--term--><!--term--><p>Give people only what they need. If a standard account picks up something bad, it can do less harm.</p><p>The practice PC only asks for a name. A real PC usually asks for the person's Microsoft account email address, and only an administrator can add people.</p>",
+     "terms": [
+      {
+       "word": "Administrator",
+       "say": "An account that can change the whole PC."
+      },
+      {
+       "word": "Standard User",
+       "say": "An account for everyday use, with fewer powers."
+      }
+     ],
+     "image": {
+      "src": "windows-course/account-types.svg",
+      "alt": "An administrator can change the whole PC, while a standard user can use apps and their own files.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Settings > Accounts > Other users",
+       "say": "Add, change or remove accounts"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A new weekend helper needs to use the ticket app and save notes. Which account should they have?",
+     "options": [
+      "Standard User, with their own sign-in",
+      "Administrator, with their own sign-in",
+      "Riley's account, with Riley's own PIN",
+      "Noor's account, with Noor's own PIN"
+     ],
+     "answer": 0,
+     "explain": "A standard account does everyday jobs. Sharing someone else's PIN gives away their files and their powers.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "A good PIN",
+     "html": "<p>A PIN is only as good as it is secret. Avoid birthdays, 1234 and repeated numbers.</p><ul><li>Change it at <strong>Settings</strong>, <strong>Accounts</strong>, <strong>Sign-in options</strong>.</li><li>Some PCs can sign in with your face or a finger. This is called <strong>Windows Hello</strong>.</li><li>Never tell anyone your PIN, even a kind caller who says they are support.</li></ul><!--term--><p>On the practice PC, never type a PIN that you really use.</p>",
+     "terms": [
+      {
+       "word": "Windows Hello",
+       "say": "Sign-in with a PIN, your face or a finger."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Accounts > Sign-in options",
+       "say": "Change your PIN"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look around Accounts",
+     "html": "<p>Have a look, and change anything you like.</p><ol><li>Open <strong>Settings</strong>, then <strong>Accounts</strong>.</li><li>Open <strong>Your info</strong> and read your account type.</li><li>Open <strong>Other users</strong> and see who is there.</li><li>Open <strong>Sign-in options</strong>.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sort out the accounts",
+     "html": "<p>Two jobs from Noor:</p><ol><li>Add an account for <strong>Omar</strong> as a <strong>Standard User</strong>.</li><li>Somebody made a <strong>Visitor</strong> account an administrator. Visitors no longer need one, so <strong>remove</strong> it.</li></ol>",
+     "win": {
+      "state": {
+       "accounts": [
+        {
+         "name": "Riley",
+         "kind": "administrator"
+        },
+        {
+         "name": "Noor",
+         "kind": "administrator"
+        },
+        {
+         "name": "Visitor",
+         "kind": "administrator"
+        }
+       ]
+      },
+      "do": [
+       [
+        "account_add",
+        {
+         "name": "Omar",
+         "kind": "standard"
+        }
+       ],
+       [
+        "account_remove",
+        {
+         "name": "Visitor"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Omar has a Standard User account",
+       "fail": "Open Other users and add an account. Check the account type before you finish.",
+       "what": "accounts[name=Omar].kind",
+       "is": "standard"
+      },
+      {
+       "type": "is",
+       "label": "The Visitor account is gone",
+       "fail": "Use the Remove button next to Visitor on the Other users page.",
+       "what": "accounts",
+       "lacks": {
+        "name": "Visitor"
+       }
+      }
+     ],
+     "solution": [
+      "Open Settings, Accounts, Other users.",
+      "Select Add account.",
+      "Type Omar, choose Standard User and select Add.",
+      "Select Remove next to Visitor.",
+      "Confirm the removal."
+     ],
+     "hint": "Removing an account also deletes that person's files on a real PC, so check the name first."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new PIN",
+     "html": "<p>Riley's PIN, 2580, was written on a sticky note. Change it to the practice PIN <strong>7391</strong>. Also make sure Windows asks you to sign in <strong>every time</strong> you have been away.</p>",
+     "win": {
+      "set": {
+       "lock_away": "never"
+      },
+      "do": [
+       [
+        "pin_set",
+        {
+         "pin": "7391"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "lock_away",
+         "value": "every"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The PIN is now 7391",
+       "fail": "Open Sign-in options and choose Change PIN.",
+       "what": "pin",
+       "is": "7391"
+      },
+      {
+       "type": "is",
+       "label": "Windows asks you to sign in every time",
+       "fail": "Look under Additional settings on the Sign-in options page.",
+       "what": "set.lock_away",
+       "is": "every"
+      }
+     ],
+     "solution": [
+      "Open Settings, Accounts, Sign-in options.",
+      "Select Change PIN.",
+      "Type 7391 twice and select OK.",
+      "Under Additional settings, choose Every time."
+     ],
+     "hint": "Both jobs are on the same page."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can give each person the right door key. Delete the sticky note too!</p>",
+     "remember": [
+      "One person, one account.",
+      "Administrator only for the people who need it.",
+      "PINs are secret and never written on the PC."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-update",
+   "title": "Windows Update",
+   "summary": "Check for updates, install them and pick a sensible time to restart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why updates matter",
+     "html": "<p>You met updates in Section 1. Many of them close holes that attackers could use, so an out-of-date PC is easier to harm.</p><!--term--><p><strong>Windows Update</strong> fetches them. Most arrive by themselves, but you should still check now and then.</p>",
+     "terms": [
+      {
+       "word": "Windows Update",
+       "say": "The part of Settings that fetches fixes and improvements."
+      }
+     ],
+     "image": {
+      "src": "windows-course/update-steps.svg",
+      "alt": "Check, download and install, restart, then up to date.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check, install, restart",
+     "html": "<p>Open <strong>Settings</strong>, then <strong>Windows Update</strong>.</p><ol><li>Select <strong>Check for updates</strong>.</li><li>Select <strong>Download &amp; install</strong> if updates are ready.</li><li>If it says a restart is needed, save your work and select <strong>Restart now</strong>.</li></ol><p>Your PC may word the buttons a little differently.</p>",
+     "cheat": [
+      {
+       "code": "Settings > Windows Update",
+       "say": "Check for and install updates"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Choose a quiet time",
+     "html": "<p>A restart in the middle of ticket sales is no fun. <strong>Active hours</strong> tell Windows when you are busy, so it does not restart on its own then.</p><!--term--><p>Find it under <strong>Advanced options</strong>. You can also <strong>pause updates</strong> for a short while, but do not leave them paused for good.</p>",
+     "terms": [
+      {
+       "word": "Active hours",
+       "say": "The times when Windows should not restart by itself."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Windows Update > Advanced options",
+       "say": "Set active hours"
+      },
+      {
+       "code": "Pause updates",
+       "say": "Holds updates for a short while"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look at Windows Update",
+     "html": "<p>Explore the page before doing the job for real.</p><ol><li>Open <strong>Settings</strong>, then <strong>Windows Update</strong>.</li><li>Check for updates.</li><li>Open <strong>Update history</strong> and <strong>Advanced options</strong>.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "An update says a restart is needed, and a queue of customers is waiting. What should you do?",
+     "options": [
+      "Serve them, then restart at a quiet moment",
+      "Restart at once while customers are waiting",
+      "Pause updates and never turn them back on",
+      "Pull out the power cable to stop the update"
+     ],
+     "answer": 0,
+     "explain": "Waiting a short while is fine. Forgetting it, or cutting the power during an update, is not.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Fix it: updates left paused",
+     "html": "<p>Someone paused updates weeks ago. Turn them back on, install what is waiting, restart and sign in again.</p>",
+     "win": {
+      "state": {
+       "upd": {
+        "paused": 5
+       }
+      },
+      "do": [
+       [
+        "update_resume",
+        {}
+       ],
+       [
+        "update_check",
+        {}
+       ],
+       [
+        "update_install",
+        {}
+       ],
+       [
+        "restart",
+        {}
+       ],
+       [
+        "unlock",
+        {}
+       ],
+       [
+        "signin",
+        {
+         "pin": "2580"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Updates are no longer paused",
+       "fail": "Open Windows Update and resume them.",
+       "what": "upd.paused",
+       "is": 0
+      },
+      {
+       "type": "is",
+       "label": "The security update is installed",
+       "fail": "Check, install, then restart to finish it.",
+       "what": "upd.list[name=Security update, October 2026].state",
+       "is": "installed"
+      },
+      {
+       "type": "is",
+       "label": "You are signed in again",
+       "fail": "After the restart, open the lock screen and type your PIN.",
+       "what": "power",
+       "given": true,
+       "is": "on"
+      }
+     ],
+     "solution": [
+      "Open Settings, Windows Update.",
+      "Select Resume updates.",
+      "Select Check for updates.",
+      "Select Download & install.",
+      "Select Restart now.",
+      "Sign in with 2580."
+     ],
+     "hint": "The button on the page changes as you go. Keep following it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: protect the busy hours",
+     "html": "<p>Tickets sell from early morning to late afternoon. Stop Windows restarting then: set the active hours yourself, using the <strong>manual</strong> choice.</p>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "update_hours",
+         "value": "manual"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Active hours are set manually",
+       "fail": "Look under Advanced options in Windows Update.",
+       "what": "set.update_hours",
+       "is": "manual"
+      }
+     ],
+     "solution": [
+      "Open Settings, Windows Update.",
+      "Select Advanced options.",
+      "Choose Set manually under Active hours."
+     ],
+     "hint": "The choice sits one page deeper than the update button."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>The PC can stay patched without spoiling the busiest part of the day.</p>",
+     "remember": [
+      "Updates fix security holes.",
+      "Restart to finish them.",
+      "Use active hours, and do not stay paused."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-security",
+   "title": "Windows Security",
+   "summary": "Keep protection switched on, run a scan and deal with what it finds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The guard on duty",
+     "html": "<p><strong>Windows Security</strong> is an app that comes with Windows. It watches for harmful software. If your PC has another antivirus program, the screens can look different.</p><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Area</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Virus &amp; threat protection</td><td>Scans files for harmful software</td></tr><tr><td>Firewall &amp; network protection</td><td>Blocks unwanted network connections</td></tr><tr><td>App &amp; browser control</td><td>SmartScreen warns about risky sites and downloads</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Virus",
+       "say": "Harmful software that spreads or does damage."
+      },
+      {
+       "word": "Firewall",
+       "say": "A guard between your PC and the network."
+      }
+     ],
+     "image": {
+      "src": "windows-course/security-areas.svg",
+      "alt": "Virus protection, firewall and SmartScreen each guard the PC in a different way.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Keep the guards awake",
+     "html": "<p><strong>Real-time protection</strong> checks files as you use them. It should be on, and so should the firewall and SmartScreen.</p><!--term--><p>If something tells you to switch protection off so that it can install, treat that as a warning and stop.</p>",
+     "terms": [
+      {
+       "word": "Real-time protection",
+       "say": "Checking files the moment you use them."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Scans",
+     "html": "<!--term--><p>A <strong>scan</strong> looks through the PC for trouble.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Scan</th><th scope=\"col\">What it looks at</th></tr></thead><tbody><tr><td>Quick scan</td><td>Places where threats often hide</td></tr><tr><td>Full scan</td><td>Every file, so it takes much longer</td></tr><tr><td>Offline scan</td><td>Restarts first, for stubborn threats</td></tr></tbody></table></div><p>Choose full or offline from <strong>Scan options</strong>. If a threat is listed, remove it.</p>",
+     "terms": [
+      {
+       "word": "Scan",
+       "say": "A search of the PC for harmful software."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Quick scan",
+       "say": "A fast check of likely places"
+      },
+      {
+       "code": "Full scan",
+       "say": "Checks everything"
+      },
+      {
+       "code": "Offline scan",
+       "say": "Restarts, then scans"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: run a quick scan",
+     "html": "<p>Have a look around.</p><ol><li>Open <strong>Start</strong> and type <strong>security</strong>.</li><li>Open <strong>Windows Security</strong>.</li><li>Select <strong>Virus &amp; threat protection</strong>, then <strong>Quick scan</strong>.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "A scan is running slowly and you want to be sure that every file is checked. Which scan is that?",
+     "options": [
+      "A full scan, even though it takes longer",
+      "A quick scan, since it is the fastest one",
+      "A firewall scan of the network you use",
+      "A SmartScreen scan of your web history"
+     ],
+     "answer": 0,
+     "explain": "A full scan checks every file. A quick scan looks only in likely places.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Fix it: the guards are off",
+     "html": "<p>Somebody installed a \"free codec pack\" and switched the protection off. Put it right.</p><ol><li>Turn on <strong>real-time protection</strong>, the <strong>firewall</strong> and <strong>SmartScreen</strong>.</li><li>Run a <strong>full scan</strong>.</li><li><strong>Remove</strong> what it finds.</li></ol>",
+     "win": {
+      "files": {
+       "Downloads/free-codec-pack.exe": {
+        "kb": 6200
+       }
+      },
+      "set": {
+       "realtime": false,
+       "firewall": false,
+       "smartscreen": false
+      },
+      "state": {
+       "apps": {
+        "free-codec-pack": {
+         "on": true
+        }
+       }
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "realtime",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "firewall",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "smartscreen",
+         "value": true
+        }
+       ],
+       [
+        "scan",
+        {
+         "kind": "full"
+        }
+       ],
+       [
+        "threat_remove",
+        {
+         "name": "Unwanted app: Free Codec Pack"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Real-time protection is on",
+       "fail": "Open the virus page in Windows Security and turn it on.",
+       "what": "set.realtime",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The firewall is on",
+       "fail": "Open the firewall page in Windows Security.",
+       "what": "set.firewall",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "SmartScreen is on",
+       "fail": "Open App & browser control.",
+       "what": "set.smartscreen",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "You ran a full scan",
+       "fail": "Use Scan options, choose Full scan and select Scan now.",
+       "act": "scan",
+       "args": {
+        "kind": "full"
+       }
+      },
+      {
+       "type": "is",
+       "label": "The unwanted app has been removed",
+       "fail": "After the scan, select Remove next to the threat.",
+       "what": "sec.quarantined",
+       "has": "Unwanted app: Free Codec Pack"
+      }
+     ],
+     "solution": [
+      "Open Windows Security.",
+      "Turn on each protection that is marked.",
+      "Open Virus & threat protection.",
+      "Select Scan options, choose Full scan and select Scan now.",
+      "Select Remove next to the threat."
+     ],
+     "hint": "The home page of Windows Security marks what is wrong."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can check the guards and act on a warning. Tell an adult if a threat keeps coming back.</p>",
+     "remember": [
+      "Keep protection, firewall and SmartScreen on.",
+      "Quick scan for a check, full scan to be sure.",
+      "Never switch protection off to install something."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app-permissions",
+   "title": "App Permissions",
+   "summary": "Decide which apps may use the camera, microphone and your location.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Privacy is a choice",
+     "html": "<p>Some apps ask to use your <strong>camera</strong>, <strong>microphone</strong> or <strong>location</strong>. A <strong>permission</strong> is your yes or no.</p><!--term--><p>Allow what an app truly needs. A video call needs a microphone. A calculator does not.</p>",
+     "terms": [
+      {
+       "word": "Permission",
+       "say": "Your yes or no to an app using part of the PC."
+      }
+     ],
+     "image": {
+      "src": "windows-course/permission-switches.svg",
+      "alt": "Switches for camera, microphone and location show which are allowed.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Where the switches are",
+     "html": "<p>Open <strong>Settings</strong>, then <strong>Privacy &amp; security</strong>. Under <strong>App permissions</strong> choose <strong>Camera</strong>, <strong>Microphone</strong> or <strong>Location</strong>.</p><ul><li>The <strong>top switch</strong> turns it off for every app.</li><li>The switches <strong>below</strong> choose app by app.</li></ul><p>Real PCs have a separate switch for desktop apps too.</p>",
+     "cheat": [
+      {
+       "code": "Settings > Privacy & security",
+       "say": "Camera, Microphone and Location switches"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: look at permissions",
+     "html": "<p>Turn things off and on, and see what happens.</p><ol><li>Open <strong>Privacy &amp; security</strong>, then <strong>Camera</strong>.</li><li>Turn the top switch off and look at the app switches.</li><li>Turn it back on.</li><li>Visit <strong>Location</strong> too.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "A poster maker app asks to use your microphone. What is a sensible first step?",
+     "options": [
+      "Say no unless you can see why it needs it",
+      "Say yes, because every app should have it",
+      "Turn off the firewall so it can use it",
+      "Type your PIN into the app to check it"
+     ],
+     "answer": 0,
+     "explain": "Permission should match the job. You can always allow it later.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy the permissions",
+     "html": "<p>Noor's rules for the desk:</p><ol><li>Nobody uses the camera: turn <strong>camera access</strong> off for the whole PC.</li><li>The <strong>Snipping Tool</strong> does not need the microphone. Noor still takes video calls in the <strong>Browser</strong>, so keep that one.</li><li>Do not let the <strong>Browser</strong> use your <strong>location</strong>.</li></ol>",
+     "win": {
+      "do": [
+       [
+        "perm",
+        {
+         "what": "camera",
+         "on": false
+        }
+       ],
+       [
+        "perm",
+        {
+         "what": "microphone",
+         "app": "snip",
+         "on": false
+        }
+       ],
+       [
+        "perm",
+        {
+         "what": "location",
+         "app": "browser",
+         "on": false
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Camera access is off",
+       "fail": "Use the top switch on the Camera page.",
+       "what": "perm.camera.on",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Snipping Tool cannot use the microphone",
+       "fail": "Change only that app's switch on the Microphone page.",
+       "what": "perm.microphone.apps.snip",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The Browser can still use the microphone",
+       "fail": "Turn the Browser's microphone switch, and the top switch, back on.",
+       "what": "perm.microphone.apps.browser",
+       "given": true,
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Microphone access is still on",
+       "fail": "Leave the top microphone switch on.",
+       "what": "perm.microphone.on",
+       "given": true,
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The Browser cannot use your location",
+       "fail": "Turn off the Browser's switch on the Location page.",
+       "what": "perm.location.apps.browser",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Settings, Privacy & security, Camera.",
+      "Turn Camera access off.",
+      "Open Microphone and turn Snipping Tool off.",
+      "Open Location and turn Browser off."
+     ],
+     "hint": "One rule needs the top switch. The others need app switches."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You are the one who decides what apps can see and hear.</p>",
+     "remember": [
+      "Privacy & security holds the switches.",
+      "Allow only what the job needs.",
+      "Check permissions now and then."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spot-a-scam",
+   "title": "Spot a Scam",
+   "summary": "Notice the warning signs in emails and web pages, and act safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tricks, not magic",
+     "html": "<p>A <strong>scam</strong> tries to trick you out of money or secrets. <strong>Phishing</strong> is a scam that pretends to be someone you trust.</p><!--term--><!--term--><ul><li>It says <strong>hurry</strong> or something bad will happen.</li><li>The address is almost right, such as a zero where an o should be.</li><li>It asks for a password, PIN or bank details.</li><li>It offers a prize, or a problem, that you never expected.</li></ul>",
+     "terms": [
+      {
+       "word": "Scam",
+       "say": "A trick to get your money or secrets."
+      },
+      {
+       "word": "Phishing",
+       "say": "A fake message that pretends to be trusted."
+      }
+     ],
+     "image": {
+      "src": "windows-course/scam-clues.svg",
+      "alt": "A fake pay office email with four warning signs: hurry, an odd address, a password request and a surprise link.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Hover over a link",
+       "say": "Shows the real address before you open it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What to do",
+     "html": "<ol><li>Do not click the link or open the attachment.</li><li>Do not reply, and never give a password or PIN.</li><li>Check another way, for example ask Noor in person.</li><li><strong>Report</strong> it, or delete it.</li></ol><p>Web pages can scam you too. A page that shouts that your PC has a virus and gives a phone number is fake. Do not call. Close it. Never let a stranger control your PC.</p><p>Clicked by mistake? Tell a trusted adult quickly. There is no shame in it.</p>",
+     "cheat": [
+      {
+       "code": "Report phishing",
+       "say": "Moves a scam out of your inbox"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: read the clues",
+     "html": "<p>Practise on the pretend Mail app. It is safe to look.</p><ol><li>Open <strong>Mail</strong>.</li><li>Open the email from <strong>Moonlight Pay Office</strong>.</li><li>Read the sender's address carefully.</li><li>Point at the link, or tap once, to see where it really goes.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "quiz",
+     "ask": "An email says your account closes in one hour unless you type your password on a linked page. What is the best move?",
+     "options": [
+      "Leave the link and check with a trusted adult",
+      "Click quickly before the hour runs out",
+      "Reply with your password to save some time",
+      "Forward it to all of your friends to warn them"
+     ],
+     "answer": 0,
+     "explain": "The hurry and the password request are warning signs. Check another way.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clean the inbox",
+     "html": "<p>Some of these emails are real and some are scams. <strong>Report phishing</strong> for each scam. Keep the real emails from your team.</p>",
+     "win": {
+      "state": {
+       "mail": [
+        {
+         "id": "m1",
+         "from": "Noor",
+         "addr": "noor@moonlight.example",
+         "subject": "Rota for Friday",
+         "body": "Can you work on Friday evening? Thanks, Noor",
+         "link": "",
+         "scam": false,
+         "state": "in"
+        },
+        {
+         "id": "m5",
+         "from": "Lucky Prize Team",
+         "addr": "win@prize-moonlight.example.net",
+         "subject": "You have WON a new phone!",
+         "body": "Claim today or lose it. Send us your name, address and bank details.",
+         "link": "http://prize-moonlight.example.net/claim",
+         "scam": true,
+         "state": "in"
+        },
+        {
+         "id": "m2",
+         "from": "Omar",
+         "addr": "omar@moonlight.example",
+         "subject": "Snack order",
+         "body": "We are low on lemonade. Please add it to the list.",
+         "link": "",
+         "scam": false,
+         "state": "in"
+        },
+        {
+         "id": "m4",
+         "from": "Moonlight Pay Office",
+         "addr": "pay@m00nlight-pay.example.net",
+         "subject": "URGENT: your pay is on hold",
+         "body": "Click the link in 1 hour or you will not be paid. Type your password to fix it.",
+         "link": "http://m00nlight-pay.example.net/login",
+         "scam": true,
+         "state": "in"
+        }
+       ]
+      },
+      "do": [
+       [
+        "mail_report",
+        {
+         "id": "m4"
+        }
+       ],
+       [
+        "mail_report",
+        {
+         "id": "m5"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The fake pay email is reported",
+       "fail": "Check the sender address of each email that asks for something urgent.",
+       "what": "mail[id=m4].state",
+       "is": "reported"
+      },
+      {
+       "type": "is",
+       "label": "The fake prize email is reported",
+       "fail": "A surprise prize that wants your details is a warning sign.",
+       "what": "mail[id=m5].state",
+       "is": "reported"
+      },
+      {
+       "type": "is",
+       "label": "Noor's email is still in the inbox",
+       "fail": "Noor's email is real. Press Start again and keep it.",
+       "what": "mail[id=m1].state",
+       "given": true,
+       "is": "in"
+      },
+      {
+       "type": "is",
+       "label": "Omar's email is still in the inbox",
+       "fail": "Omar's email is real. Press Start again and keep it.",
+       "what": "mail[id=m2].state",
+       "given": true,
+       "is": "in"
+      }
+     ],
+     "solution": [
+      "Open Mail.",
+      "Open the Lucky Prize Team email.",
+      "Select Report phishing.",
+      "Open the Moonlight Pay Office email.",
+      "Select Report phishing."
+     ],
+     "hint": "Look at the address after the @ sign and ask what each email wants from you."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a frightening page",
+     "html": "<p>A page has popped up saying the PC has a virus. Deal with it the safe way: close the browser, then run a <strong>quick scan</strong> to put everyone's mind at rest.</p>",
+     "win": {
+      "open": [
+       [
+        "browser",
+        {
+         "page": "pc-alert.example"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "browser"
+        }
+       ],
+       [
+        "scan",
+        {
+         "kind": "quick"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The scary page is closed",
+       "fail": "Do not call the number. Close the window.",
+       "app": "browser"
+      },
+      {
+       "type": "did",
+       "label": "You ran a quick scan",
+       "fail": "Open Windows Security and go to virus protection.",
+       "act": "scan",
+       "args": {
+        "kind": "quick"
+       }
+      }
+     ],
+     "solution": [
+      "Select Close this page.",
+      "Open Windows Security.",
+      "Open Virus & threat protection.",
+      "Select Quick scan."
+     ],
+     "hint": "The warning is only a web page. Real checks happen in Windows Security."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Slow down, look at the address and ask someone you trust.</p>",
+     "remember": [
+      "Hurry plus a request for secrets means stop.",
+      "Never type a password from an email link.",
+      "Never call a number from a pop-up."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-9-quiz-and-project",
+   "title": "Section 9 Quiz and Project",
+   "summary": "Check what you know, then make the front desk safe.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which account type should most people use day to day?",
+     "options": [
+      "Standard User",
+      "Administrator",
+      "Guest of Riley",
+      "Shared Owner"
+     ],
+     "answer": 0,
+     "explain": "A standard account can do everyday jobs with less risk.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What do active hours do?",
+     "options": [
+      "Stop Windows restarting while you are busy",
+      "Make the PC run faster during the day",
+      "Block every email until the evening",
+      "Turn the camera off after six o'clock"
+     ],
+     "answer": 0,
+     "explain": "They protect your busy time from automatic restarts.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of Windows Security guards against unwanted network connections?",
+     "options": [
+      "The firewall",
+      "The scan history",
+      "The text size",
+      "The clipboard"
+     ],
+     "answer": 0,
+     "explain": "The firewall stands between your PC and the network.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A calculator app wants your location. What is the sensible answer?",
+     "options": [
+      "No, because it does not need it for sums",
+      "Yes, because all apps need to know this",
+      "Yes, but only if you turn off the firewall",
+      "No, and then delete your Windows account"
+     ],
+     "answer": 0,
+     "explain": "Give permissions that fit the job.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is the clearest sign of a phishing email?",
+     "options": [
+      "It demands your password right away",
+      "It comes from a colleague about the rota",
+      "It has a short and friendly greeting",
+      "It was sent during normal working hours"
+     ],
+     "answer": 0,
+     "explain": "Real teams do not ask for your password.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Your friend asks for your PIN to check a film time. What do you say?",
+     "options": [
+      "No, but I will look it up for you",
+      "Yes, if you promise not to tell anyone",
+      "Yes, because friends can be trusted",
+      "Only if you write it down somewhere safe"
+     ],
+     "answer": 0,
+     "explain": "A PIN is yours alone. Helping them is better than sharing it.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: safety check before the show",
+     "html": "<p>Noor wants a safety check done before tonight.</p><ol><li>Turn on <strong>real-time protection</strong> and <strong>SmartScreen</strong>, then run a <strong>quick scan</strong> and remove any threat.</li><li>Report the scam email.</li><li>Turn <strong>location</strong> off for the whole PC.</li><li>Change the <strong>Visitor</strong> account from Administrator to <strong>Standard User</strong>.</li><li><strong>Lock</strong> the PC when you finish.</li></ol>",
+     "win": {
+      "files": {
+       "Downloads/free-codec-pack.exe": {
+        "kb": 6200
+       }
+      },
+      "set": {
+       "realtime": false,
+       "smartscreen": false
+      },
+      "state": {
+       "apps": {
+        "free-codec-pack": {
+         "on": true
+        }
+       },
+       "accounts": [
+        {
+         "name": "Riley",
+         "kind": "administrator"
+        },
+        {
+         "name": "Noor",
+         "kind": "administrator"
+        },
+        {
+         "name": "Visitor",
+         "kind": "administrator"
+        }
+       ]
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "realtime",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "smartscreen",
+         "value": true
+        }
+       ],
+       [
+        "scan",
+        {
+         "kind": "quick"
+        }
+       ],
+       [
+        "threat_remove",
+        {
+         "name": "Unwanted app: Free Codec Pack"
+        }
+       ],
+       [
+        "mail_report",
+        {
+         "id": "m4"
+        }
+       ],
+       [
+        "perm",
+        {
+         "what": "location",
+         "on": false
+        }
+       ],
+       [
+        "account_kind",
+        {
+         "name": "Visitor",
+         "kind": "standard"
+        }
+       ],
+       [
+        "lock",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Real-time protection is on",
+       "fail": "Check the virus page of Windows Security.",
+       "what": "set.realtime",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "SmartScreen is on",
+       "fail": "Check App & browser control.",
+       "what": "set.smartscreen",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The threat has been removed",
+       "fail": "Scan first, then remove what is listed.",
+       "what": "sec.quarantined",
+       "has": "Unwanted app: Free Codec Pack"
+      },
+      {
+       "type": "is",
+       "label": "The scam email is reported",
+       "fail": "Open Mail and look for the email that asks for a password.",
+       "what": "mail[id=m4].state",
+       "is": "reported"
+      },
+      {
+       "type": "is",
+       "label": "Location is off for the PC",
+       "fail": "Use the top switch on the Location page.",
+       "what": "perm.location.on",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Visitor is a Standard User",
+       "fail": "Change the account type on the Other users page.",
+       "what": "accounts[name=Visitor].kind",
+       "is": "standard"
+      },
+      {
+       "type": "is",
+       "label": "The PC is locked",
+       "fail": "Finish with Win + L.",
+       "what": "power",
+       "is": "lock"
+      }
+     ],
+     "solution": [
+      "Open Windows Security and turn the two protections on.",
+      "Run a quick scan and remove the threat.",
+      "Open Mail and report the pay office email.",
+      "Open Privacy & security, Location and turn the top switch off.",
+      "Open Accounts, Other users and change Visitor to Standard User.",
+      "Press Win + L."
+     ],
+     "hint": "Work down the list, and leave locking to the very end.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 9 done",
+     "html": "<p>You are now the cinema's safety helper. Next, you will learn what to do when something goes wrong.</p>",
+     "remember": [
+      "Right account, secret PIN.",
+      "Updates and protection on.",
+      "Stop and check before you click."
+     ]
+    }
+   ]
+  }
+ ]
+}

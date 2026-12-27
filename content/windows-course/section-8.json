@@ -1,0 +1,965 @@
+{
+ "lessons": [
+  {
+   "id": "your-start-menu-and-taskbar",
+   "title": "Your Start Menu and Taskbar",
+   "summary": "Choose what Start shows and where the taskbar sits, and put things back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One desk, many people",
+     "html": "<p>Lots of people use the front desk PC at Moonlight Cinema, and they do not all work the same way. This section shows you how to change Windows to suit the person using it.</p><p>These tools are for everybody. You choose them because they help, and you can always change them back.</p><p>A school or work PC may block some settings. If a switch is greyed out, ask whoever looks after the PC.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Make Start your own",
+     "html": "<p>Open <strong>Settings</strong>, then <strong>Personalization</strong>, then <strong>Start</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Setting</th><th scope=\"col\">What you can choose</th></tr></thead><tbody><tr><td>Start menu size</td><td>Automatic (default), Small or Large</td></tr><tr><td>Pinned</td><td>Show or hide your pinned apps</td></tr><tr><td>Recent</td><td>Show or hide recent files</td></tr><tr><td>All</td><td>Show or hide the list of every app</td></tr></tbody></table></div><p>Hiding <strong>Recent</strong> is handy on a shared desk, so file names are not on show.</p><p>These choices are newer, so your own PC may not have all of them yet.</p>",
+     "image": {
+      "src": "windows-course/taskbar-places.svg",
+      "alt": "The taskbar shown along the bottom, top, left and right edges of a screen.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Settings > Personalization > Start",
+       "say": "Size and sections of the Start menu"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Move the taskbar",
+     "html": "<p>Now open <strong>Personalization</strong>, then <strong>Taskbar</strong>. Under <strong>Taskbar behaviors</strong> you can change where it is and how it acts.</p><!--term--><ul><li><strong>Taskbar alignment</strong>: icons in the Center or at the Left.</li><li><strong>Taskbar position</strong>: Bottom, Top, Left or Right.</li><li><strong>Small taskbar size</strong>: more room for windows.</li><li><strong>Automatically hide the taskbar</strong>: it comes back when you point at the edge.</li></ul><p>Moving or shrinking the taskbar is new, so your own PC may not offer it yet. Some choices only work when the taskbar is at the top or bottom.</p>",
+     "terms": [
+      {
+       "word": "Alignment",
+       "say": "Which part of the taskbar the icons line up in.",
+       "eg": "Center or Left"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Settings > Personalization > Taskbar",
+       "say": "Move, shrink or hide the taskbar"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: move things about",
+     "html": "<p>Change the look, then change it back. Nothing here can break.</p><ol><li>Open <strong>Settings</strong>, <strong>Personalization</strong>, <strong>Taskbar</strong>.</li><li>Set <strong>Taskbar alignment</strong> to <strong>Left</strong>.</li><li>Set <strong>Taskbar position</strong> to <strong>Top</strong>, then look where Start opens.</li><li>Put both back as you like them.</li></ol>",
+     "win": {}
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Noor's way of working",
+     "html": "<p>Noor works mornings at the desk. She has asked for three things:</p><ol><li>Taskbar icons on the <strong>left</strong>.</li><li>A <strong>large</strong> Start menu.</li><li>No <strong>Recent</strong> files on show in Start.</li></ol>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "taskbar_align",
+         "value": "left"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "start_size",
+         "value": "large"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "start_recent",
+         "value": false
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Taskbar icons line up on the left",
+       "fail": "Look on the Taskbar page of Personalization for the alignment list.",
+       "what": "set.taskbar_align",
+       "is": "left"
+      },
+      {
+       "type": "is",
+       "label": "The Start menu is large",
+       "fail": "Look on the Start page of Personalization for the size list.",
+       "what": "set.start_size",
+       "is": "large"
+      },
+      {
+       "type": "is",
+       "label": "Recent is hidden",
+       "fail": "One of the switches on the Start page controls the recent files.",
+       "what": "set.start_recent",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Open Settings, Personalization, Taskbar.",
+      "Choose Left for Taskbar alignment.",
+      "Go back and open Start.",
+      "Choose Large for Start menu size.",
+      "Turn Recent off."
+     ],
+     "hint": "Two different pages under Personalization: Taskbar and Start."
+    },
+    {
+     "type": "quiz",
+     "ask": "The taskbar has vanished, but it slides into view when you point at the bottom edge. What is going on?",
+     "options": [
+      "It is set to hide itself automatically",
+      "It has been removed from this computer",
+      "The screen has been switched to sleep",
+      "The apps on it have all been unpinned"
+     ],
+     "answer": 0,
+     "explain": "Automatically hide the taskbar tucks it away until you point at or tap the edge. Turn the switch off to keep it on show.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Fix it: where did everything go?",
+     "html": "<p>A visitor's child has been playing with the settings. Noor wants the usual desk back:</p><ol><li>The taskbar along the <strong>bottom</strong>, and always on show.</li><li><strong>Pinned</strong> apps back in Start.</li><li>Start menu size back to <strong>Automatic</strong>.</li></ol>",
+     "win": {
+      "set": {
+       "taskbar_side": "right",
+       "taskbar_hide": true,
+       "start_pinned": false,
+       "start_size": "small"
+      },
+      "do": [
+       [
+        "set",
+        {
+         "key": "taskbar_side",
+         "value": "bottom"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "taskbar_hide",
+         "value": false
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "start_pinned",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "start_size",
+         "value": "auto"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The taskbar is at the bottom",
+       "fail": "Open the Taskbar page and check its position.",
+       "what": "set.taskbar_side",
+       "is": "bottom"
+      },
+      {
+       "type": "is",
+       "label": "The taskbar stays on show",
+       "fail": "One switch on the Taskbar page makes it hide. Turn that one off.",
+       "what": "set.taskbar_hide",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Pinned apps show in Start",
+       "fail": "Open the Start page and check the section switches.",
+       "what": "set.start_pinned",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Start menu size is Automatic",
+       "fail": "The size list is at the top of the Start page.",
+       "what": "set.start_size",
+       "is": "auto"
+      }
+     ],
+     "solution": [
+      "Open Settings, Personalization, Taskbar.",
+      "Choose Bottom for Taskbar position.",
+      "Turn off Automatically hide the taskbar.",
+      "Open the Start page.",
+      "Turn Pinned on.",
+      "Choose Automatic for Start menu size."
+     ],
+     "hint": "Fix the taskbar first. It may be hiding at an edge you do not expect."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can set up Start and the taskbar for the person at the desk, and put them back.</p>",
+     "remember": [
+      "Settings, Personalization holds both the Start and Taskbar pages.",
+      "The taskbar can move, shrink or hide.",
+      "Changing the look never deletes apps or files."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bigger-text-and-magnifier",
+   "title": "Bigger Text and Magnifier",
+   "summary": "Make words larger everywhere, or zoom in on one part of the screen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two ways to see better",
+     "html": "<p>Mr Lee, who helps with the foyer lights, finds small print hard to read. Windows has two different answers.</p><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Tool</th><th scope=\"col\">What changes</th><th scope=\"col\">Good when</th></tr></thead><tbody><tr><td>Text size</td><td>Words get bigger and stay that way</td><td>You want easier reading all day</td></tr><tr><td>Magnifier</td><td>Part of the screen is zoomed</td><td>You need a close look now and then</td></tr></tbody></table></div><p>There are others too, such as <strong>Scale</strong>, which you met in Section 7. It makes apps and icons bigger as well as text.</p>",
+     "terms": [
+      {
+       "word": "Text size",
+       "say": "A setting that makes the words on screen bigger."
+      },
+      {
+       "word": "Magnifier",
+       "say": "A tool that zooms in on part of the screen."
+      }
+     ],
+     "image": {
+      "src": "windows-course/text-size-magnifier.svg",
+      "alt": "Text size makes all words bigger, and Magnifier zooms in on one part of the screen.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Change the text size",
+     "html": "<p>Open <strong>Settings</strong>, <strong>Accessibility</strong>, <strong>Text size</strong>. Accessibility means making things usable by as many people as possible.</p><!--term--><ol><li>Move the <strong>Text size</strong> slider.</li><li>Read the sample line to check.</li><li>Select <strong>Apply</strong>.</li></ol><p>Very large text can push buttons off a small screen. If that happens, scroll, or slide it back a little.</p>",
+     "terms": [
+      {
+       "word": "Accessibility",
+       "say": "Features that help more people use a device.",
+       "eg": "Larger text"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Settings > Accessibility > Text size",
+       "say": "Slide, then Apply"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: the Magnifier",
+     "html": "<p>On a keyboard, <strong>Win + Plus</strong> starts Magnifier and <strong>Win + Esc</strong> closes it. Here, use the <strong>Keys</strong> button.</p><ol><li>Press <strong>Keys</strong>, then <strong>Win + Plus</strong>.</li><li>Press <strong>Win + Plus</strong> again to zoom further.</li><li>Use the arrows on the Magnifier bar to look around.</li><li>Press <strong>Win + Esc</strong> to stop.</li></ol>",
+     "win": {},
+     "cheat": [
+      {
+       "code": "Win + Plus",
+       "say": "Starts Magnifier or zooms in"
+      },
+      {
+       "code": "Win + Esc",
+       "say": "Closes Magnifier"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone wants to check one tiny number on a poster proof, then carry on as normal. What fits best?",
+     "options": [
+      "Magnifier, then close it when you finish",
+      "Text size at its largest setting all day",
+      "A smaller taskbar to give more room",
+      "A restart to make the screen clearer"
+     ],
+     "answer": 0,
+     "explain": "Magnifier gives a quick close look and goes away again. Text size changes the words everywhere until you set it back.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for Mr Lee",
+     "html": "<p>Mr Lee will use the desk for ten minutes to check the light orders. Set the <strong>text size</strong> to somewhere from <strong>125%</strong> to <strong>175%</strong>, and apply it.</p>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "text_size",
+         "value": 150
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Text size is between 125% and 175%",
+       "fail": "Open Text size under Accessibility, move the slider into that range and select Apply.",
+       "what": "set.text_size",
+       "min": 125,
+       "max": 175
+      }
+     ],
+     "solution": [
+      "Open Settings.",
+      "Open Accessibility, then Text size.",
+      "Move the slider to 150%.",
+      "Select Apply."
+     ],
+     "hint": "Moving the slider is not enough on its own. Look for the button under it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: zoom to check a price",
+     "html": "<p>Omar cannot read the small print on the price list. Open the file <strong>Prices</strong> in OneDrive, then turn on <strong>Magnifier</strong> so it is zoomed to at least <strong>150%</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad",
+         "path": "OneDrive/Prices.txt"
+        }
+       ],
+       [
+        "magnify",
+        {
+         "to": 200
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "window",
+       "label": "The price list is open",
+       "fail": "Open File Explorer, go to OneDrive and double-click Prices.",
+       "app": "notepad",
+       "path": "OneDrive/Prices.txt"
+      },
+      {
+       "type": "is",
+       "label": "Magnifier is on",
+       "fail": "Start Magnifier with Win + Plus under the Keys button, or from Accessibility in Settings.",
+       "what": "set.magnifier",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The zoom is at least 150%",
+       "fail": "Zoom in further with the plus button on the Magnifier bar.",
+       "what": "set.zoom",
+       "min": 150,
+       "given": true
+      }
+     ],
+     "solution": [
+      "Open File Explorer and choose OneDrive.",
+      "Double-click Prices.",
+      "Press Keys, then Win + Plus."
+     ],
+     "hint": "Open the file first. It is easier before the screen is zoomed."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can choose between bigger words and a zoom.</p>",
+     "remember": [
+      "Text size: bigger words that stay.",
+      "Magnifier: Win + Plus to zoom, Win + Esc to stop.",
+      "Scale makes apps and icons bigger too."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hear-it-or-read-it",
+   "title": "Hear It or Read It",
+   "summary": "Have the screen read aloud, turn speech into captions and join both sound channels.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sound and words",
+     "html": "<p>Some people want to hear what is on the screen. Others want to read what is being said. Windows can do both.</p><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Turns this</th><th scope=\"col\">Into this</th></tr></thead><tbody><tr><td>Narrator</td><td>Text and buttons on screen</td><td>Spoken words</td></tr><tr><td>Live captions</td><td>Speech in a video or call</td><td>Words on screen</td></tr></tbody></table></div><p>Live captions do not cover every language, so check what your own PC offers.</p>",
+     "terms": [
+      {
+       "word": "Narrator",
+       "say": "A tool that reads the screen aloud."
+      },
+      {
+       "word": "Live captions",
+       "say": "Speech shown as words on screen while it plays."
+      }
+     ],
+     "image": {
+      "src": "windows-course/read-and-hear.svg",
+      "alt": "Narrator reads the screen aloud, live captions show speech as words and mono audio puts all sound in both ears.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Narrator: on and off",
+     "html": "<p>Press <strong>Win + Ctrl + Enter</strong> to start Narrator, and the same keys to stop it. There is also a switch in <strong>Settings</strong>, <strong>Accessibility</strong>, <strong>Narrator</strong>.</p><p>If a PC suddenly starts talking, somebody has probably pressed those keys by accident.</p><p>The practice Narrator makes no sound. It writes the words it would say in a bar at the top.</p>",
+     "cheat": [
+      {
+       "code": "Win + Ctrl + Enter",
+       "say": "Starts or stops Narrator"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: captions and Narrator",
+     "html": "<p>Try both on the practice PC.</p><ol><li>Open <strong>quick settings</strong> with <strong>Win + A</strong> and turn on <strong>Live captions</strong>.</li><li>Open <strong>Media Player</strong> and watch the caption bar.</li><li>Press <strong>Keys</strong>, then <strong>Win + Ctrl + Enter</strong>.</li><li>Press the Tab key and read what Narrator would say. Then turn it off.</li></ol>",
+     "win": {},
+     "cheat": [
+      {
+       "code": "Win + A > Live captions",
+       "say": "Shows speech as words"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A helper has a film trailer playing but cannot hear the words over the popcorn machine. What should they turn on?",
+     "options": [
+      "Live captions, to read the words",
+      "Narrator, to read the whole screen",
+      "Night light, to warm the colours",
+      "Sticky keys, to hold keys down"
+     ],
+     "answer": 0,
+     "explain": "Live captions write out speech as it plays. Narrator reads the screen itself, which is a different job.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "One ear? Use mono",
+     "html": "<p>Stereo sound sends some things to the left and some to the right. With <strong>mono audio</strong>, both sides play the whole sound.</p><!--term--><p>This helps someone who hears better on one side, or who shares a pair of earphones. You will find it in <strong>Settings</strong>, <strong>System</strong>, <strong>Sound</strong>.</p>",
+     "terms": [
+      {
+       "word": "Mono audio",
+       "say": "The same full sound in both ears."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Settings > System > Sound > Mono audio",
+       "say": "Same sound in both ears"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a caption for the foyer",
+     "html": "<p>Noor plays the trailer in the foyer with visitors who cannot all hear it. She also wears just one earphone at the desk.</p><ol><li>Turn on <strong>live captions</strong>.</li><li>Turn on <strong>mono audio</strong>.</li><li>Open <strong>trailer</strong> from Downloads in Media Player.</li></ol>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "captions",
+         "value": true
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "mono",
+         "value": true
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "player",
+         "path": "Downloads/trailer.mp4"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Live captions are on",
+       "fail": "Look in quick settings, or under Accessibility in Settings.",
+       "what": "set.captions",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Mono audio is on",
+       "fail": "Find the sound page under System in Settings.",
+       "what": "set.mono",
+       "is": true
+      },
+      {
+       "type": "window",
+       "label": "The trailer is open in Media Player",
+       "fail": "Open File Explorer, go to Downloads and double-click the trailer.",
+       "app": "player",
+       "path": "Downloads/trailer.mp4"
+      }
+     ],
+     "solution": [
+      "Press Keys, then Win + A.",
+      "Select Live captions.",
+      "Open Settings, System, Sound.",
+      "Turn Mono audio on.",
+      "Open File Explorer, choose Downloads and double-click trailer."
+     ],
+     "hint": "Captions have a quick settings button. Mono lives with the sound settings."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can swap between sound and words to suit the person.</p>",
+     "remember": [
+      "Narrator reads the screen: Win + Ctrl + Enter.",
+      "Live captions show speech as words.",
+      "Mono audio puts all the sound in both ears."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouse-keyboard-and-voice",
+   "title": "Mouse, Keyboard and Voice",
+   "summary": "Change the pointer and buttons, press keys one at a time and type by talking or tapping.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many ways to control a PC",
+     "html": "<p>Omar is left-handed. Noor hurt a finger and types with one hand. A visitor finds the pointer hard to spot. Windows can adjust for each of them.</p><p>No one has to explain why they want a setting. Ask what would help, then change that.</p>",
+     "image": {
+      "src": "windows-course/ways-to-control.svg",
+      "alt": "A PC can be controlled by mouse, keyboard, voice and an on-screen keyboard.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The mouse and the pointer",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Want</th><th scope=\"col\">Where in Settings</th></tr></thead><tbody><tr><td>Swap the two buttons</td><td>Bluetooth &amp; devices, Mouse, Primary mouse button</td></tr><tr><td>Slower or faster pointer</td><td>Bluetooth &amp; devices, Mouse, pointer speed</td></tr><tr><td>A bigger pointer</td><td>Accessibility, Mouse pointer and touch</td></tr></tbody></table></div><!--term--><p>The <strong>primary</strong> button is the one that selects and opens. Choosing <strong>Right</strong> suits many left-handed people.</p>",
+     "terms": [
+      {
+       "word": "Pointer",
+       "say": "The arrow that moves when you move the mouse."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Accessibility > Mouse pointer and touch",
+       "say": "Make the pointer bigger"
+      },
+      {
+       "code": "Mouse > Primary mouse button",
+       "say": "Swap left and right"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keys without stretching",
+     "html": "<p>A shortcut such as Win + L needs two keys at once. With <strong>sticky keys</strong> on, you can press them one after the other.</p><!--term--><p>The <strong>on-screen keyboard</strong> lets you type by clicking or tapping. Both switches are in <strong>Settings</strong>, <strong>Accessibility</strong>, <strong>Keyboard</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Sticky keys",
+       "say": "Press shortcut keys one at a time."
+      },
+      {
+       "word": "On-screen keyboard",
+       "say": "A keyboard on the screen that you click or tap."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Accessibility > Keyboard",
+       "say": "Sticky keys and on-screen keyboard"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: type by talking",
+     "html": "<p><strong>Voice typing</strong> writes what you say. Press <strong>Win + H</strong> with the cursor in a text box.</p><!--term--><p>The practice PC never uses your microphone. You pick or type the words instead.</p><ol><li>Open <strong>Notepad</strong>.</li><li>Press <strong>Keys</strong>, then <strong>Win + H</strong>.</li><li>Choose a sentence and watch it appear.</li></ol>",
+     "win": {},
+     "terms": [
+      {
+       "word": "Voice typing",
+       "say": "Speaking to put text on the screen."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Win + H",
+       "say": "Opens voice typing"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Noor can only use one hand today and wants to lock the PC with Win + L. What helps most?",
+     "options": [
+      "Sticky keys, so each key is pressed in turn",
+      "A bigger pointer, so the arrow is clearer",
+      "Mono audio, so both ears hear the same",
+      "Night light, so the screen looks warmer"
+     ],
+     "answer": 0,
+     "explain": "Sticky keys holds the first key for you, so there is no need to press two keys together.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set the desk for Omar",
+     "html": "<p>Omar is covering the desk. Omar is left-handed and likes a pointer that is easy to see.</p><ol><li>Make <strong>Right</strong> the primary mouse button.</li><li>Make the mouse pointer <strong>bigger</strong>: size 3 or more.</li><li>Turn on the <strong>on-screen keyboard</strong>.</li></ol>",
+     "win": {
+      "do": [
+       [
+        "set",
+        {
+         "key": "mouse_main",
+         "value": "right"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "pointer_size",
+         "value": 4
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "onscreen_keyboard",
+         "value": true
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The right button is the primary one",
+       "fail": "Look on the Mouse page under Bluetooth & devices.",
+       "what": "set.mouse_main",
+       "is": "right"
+      },
+      {
+       "type": "is",
+       "label": "The pointer is size 3 or more",
+       "fail": "Look under Accessibility for the mouse pointer and move the size slider.",
+       "what": "set.pointer_size",
+       "min": 3
+      },
+      {
+       "type": "is",
+       "label": "The on-screen keyboard is on",
+       "fail": "Look on the Keyboard page under Accessibility.",
+       "what": "set.onscreen_keyboard",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Open Settings, Bluetooth & devices, Mouse.",
+      "Choose Right for Primary mouse button.",
+      "Open Accessibility, Mouse pointer and touch.",
+      "Set Size to 4.",
+      "Open Accessibility, Keyboard.",
+      "Turn On-screen keyboard on."
+     ],
+     "hint": "Three pages: Mouse, Mouse pointer and touch, and Keyboard."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a spoken stock note",
+     "html": "<p>Noor's hands are full. Put the sentence <strong>Please order more popcorn.</strong> into a new Notepad note using <strong>voice typing</strong>. Save it in Documents as <strong>Voice note</strong>.</p>",
+     "win": {
+      "do": [
+       [
+        "open",
+        {
+         "app": "notepad"
+        }
+       ],
+       [
+        "voice_type",
+        {
+         "text": "Please order more popcorn. "
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Voice note.txt"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You used voice typing",
+       "fail": "With Notepad in front, press Win + H under the Keys button and choose the sentence.",
+       "act": "voice_type"
+      },
+      {
+       "type": "file",
+       "label": "Voice note is saved in Documents with the sentence",
+       "fail": "Use Save as, choose Documents and name it Voice note.",
+       "path": "Documents/Voice note.txt",
+       "has": "Please order more popcorn"
+      }
+     ],
+     "solution": [
+      "Open Notepad.",
+      "Press Keys, then Win + H.",
+      "Choose Please order more popcorn.",
+      "Open File, then Save as.",
+      "Choose Documents, type Voice note and select Save."
+     ],
+     "hint": "Say it first, then save. Voice typing is Win + H."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can change how the PC is controlled, so more people can use the desk comfortably.</p>",
+     "remember": [
+      "Mouse buttons and pointer size can change.",
+      "Sticky keys: one key at a time.",
+      "Win + H types what you say."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows-section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know, then set up the desk for a new helper.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which page do you open to move the taskbar to the top?",
+     "options": [
+      "Personalization, then Taskbar",
+      "Accessibility, then Text size",
+      "System, then Sound and volume",
+      "Bluetooth and devices, then Mouse"
+     ],
+     "answer": 0,
+     "explain": "The Taskbar page holds alignment, position, size and hiding.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which keys close the Magnifier?",
+     "options": [
+      "Win + Esc",
+      "Win + H",
+      "Win + L",
+      "Alt + Tab"
+     ],
+     "answer": 0,
+     "explain": "Win + Plus zooms in and Win + Esc closes Magnifier.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between Narrator and live captions?",
+     "options": [
+      "Narrator speaks the screen, captions write speech",
+      "Narrator writes speech, captions speak the screen",
+      "Both of them only make the words on screen larger",
+      "Both of them only work when the internet is off"
+     ],
+     "answer": 0,
+     "explain": "Narrator turns the screen into sound. Live captions turn sound into words.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor hears well in one ear only. Which setting helps them with earphones?",
+     "options": [
+      "Mono audio",
+      "Night light",
+      "Dark mode",
+      "Energy saver"
+     ],
+     "answer": 0,
+     "explain": "Mono audio sends the whole sound to both sides.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A shared desk should not show recent file names in Start. What do you turn off?",
+     "options": [
+      "The Recent section of Start",
+      "The All section of Start",
+      "The search box on the taskbar",
+      "The clock in the system tray"
+     ],
+     "answer": 0,
+     "explain": "Turning off Recent hides the list. The files themselves stay where they are.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where is the choice that suits many left-handed mouse users?",
+     "options": [
+      "Primary mouse button",
+      "Taskbar alignment",
+      "Start menu size",
+      "Colour filters"
+     ],
+     "answer": 0,
+     "explain": "Setting the primary button to Right swaps the jobs of the two buttons.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project: a comfortable desk",
+     "html": "<p>A new weekend helper, Sam, starts today. Somebody left the desk very awkward to use. Fix it, then set it up for Sam.</p><ol><li>Turn <strong>Magnifier</strong> and <strong>Narrator</strong> off.</li><li>The pointer is racing. Set <strong>pointer speed</strong> to between 6 and 12.</li><li>Make <strong>Left</strong> the primary mouse button again.</li><li>Sam likes larger words: set <strong>text size</strong> to at least 125%.</li><li>Sam uses captions: turn <strong>live captions</strong> on.</li></ol>",
+     "win": {
+      "set": {
+       "magnifier": true,
+       "zoom": 300,
+       "narrator": true,
+       "pointer_speed": 20,
+       "mouse_main": "right"
+      },
+      "do": [
+       [
+        "magnify",
+        {
+         "to": "off"
+        }
+       ],
+       [
+        "narrate",
+        {
+         "on": false
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "pointer_speed",
+         "value": 10
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "mouse_main",
+         "value": "left"
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "text_size",
+         "value": 125
+        }
+       ],
+       [
+        "set",
+        {
+         "key": "captions",
+         "value": true
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Magnifier is off",
+       "fail": "Use Win + Esc under the Keys button.",
+       "what": "set.magnifier",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Narrator is off",
+       "fail": "The keys that start Narrator also stop it.",
+       "what": "set.narrator",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "Pointer speed is between 6 and 12",
+       "fail": "Look on the Mouse page under Bluetooth & devices.",
+       "what": "set.pointer_speed",
+       "min": 6,
+       "max": 12
+      },
+      {
+       "type": "is",
+       "label": "The left button is the primary one",
+       "fail": "Look at the primary button list on the Mouse page.",
+       "what": "set.mouse_main",
+       "is": "left"
+      },
+      {
+       "type": "is",
+       "label": "Text size is at least 125%",
+       "fail": "Change Text size under Accessibility and select Apply.",
+       "what": "set.text_size",
+       "min": 125
+      },
+      {
+       "type": "is",
+       "label": "Live captions are on",
+       "fail": "Use quick settings or the Captions page.",
+       "what": "set.captions",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Keys, then Win + Esc.",
+      "Press Keys, then Win + Ctrl + Enter.",
+      "Open Settings, Bluetooth & devices, Mouse.",
+      "Set the pointer speed to 10.",
+      "Choose Left for Primary mouse button.",
+      "Open Accessibility, Text size, set 125% and select Apply.",
+      "Press Keys, then Win + A and turn on Live captions."
+     ],
+     "hint": "Stop the noisy and zoomed things first. The rest is easier after that.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Section 8 done",
+     "html": "<p>You can shape Windows around the person using it. The next section is about keeping that person, and the cinema, safe.</p>",
+     "remember": [
+      "Ask what would help before you change anything.",
+      "Accessibility tools are for everybody.",
+      "Put shared settings back when you finish."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The layout of the Settings window</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="14" y="66" width="612" height="402" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M15.25 98V76a8.75 8.75 0 0 1 8.75 -8.75H616a8.75 8.75 0 0 1 8.75 8.75V98Z" fill="#e2e8f0"/>
+  <svg x="24" y="72" width="20" height="20" color="#1e293b" viewBox='0 0 24 24'><path d='M10.3 2h3.4l.5 2.7 1.5.6 2.3-1.6 2.4 2.4-1.6 2.3.6 1.5 2.7.5v3.4l-2.7.5-.6 1.5 1.6 2.3-2.4 2.4-2.3-1.6-1.5.6-.5 2.7h-3.4l-.5-2.7-1.5-.6-2.3 1.6-2.4-2.4 1.6-2.3-.6-1.5L2 13.700v-3.400l2.700-.5.600-1.500-1.600-2.300 2.400-2.400 2.300 1.600 1.500-.6z' fill='#8593a8' stroke='#66748a' stroke-width='.8' stroke-linejoin='round'/><circle cx='12' cy='12' r='4.2' fill='#ffffff'/><circle cx='12' cy='12' r='2' fill='#46536b'/></svg>
+  <text x="50" y="88.48" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">Settings</text>
+  <svg x="560" y="75" width="14" height="14" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/></svg>
+  <svg x="581" y="75" width="14" height="14" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='14' rx='2.5'/></svg>
+  <svg x="602" y="75" width="14" height="14" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M6 6l12 12M18 6L6 18'/></svg>
+  <rect x="28" y="110" width="280" height="36" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <svg x="38" y="118" width="20" height="20" color="#475569" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.500 15.500L21 21'/></svg>
+  <text x="66" y="134" font-size="17" text-anchor="start" fill="#475569">Find a setting</text>
+  <rect x="28" y="160" width="280" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <svg x="40" y="170" width="24" height="24" color="#1e293b" viewBox='0 0 24 24'><rect x='2' y='4' width='13' height='11' rx='2' fill='#46536b'/><rect x='3.8' y='5.8' width='9.4' height='7.4' rx='0.8' fill='#56b6e8'/><path d='M8.500 15v4M5 20h7' fill='none' stroke='#8593a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><rect x='16.5' y='4' width='6' height='17' rx='2' fill='#8593a8'/><path d='M18.500 7h2M18.500 10h2' fill='none' stroke='#ffffff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/><circle cx='19.5' cy='17.5' r='1.1' fill='#5ee39a'/></svg>
+  <text x="76" y="189" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700">System</text>
+  <svg x="40" y="218" width="24" height="24" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M7 7.500l10 9-5 4.500V3l5 4.500-10 9'/></svg>
+  <text x="76" y="237" font-size="19" text-anchor="start" fill="#1e293b">Bluetooth &amp; devices</text>
+  <svg x="40" y="266" width="24" height="24" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M2.500 9a14 14 0 0 1 19 0M5.800 12.700a9.500 9.500 0 0 1 12.4 0M9 16.200a5 5 0 0 1 6 0'/><circle cx='12' cy='19.5' r='1.4' fill='currentColor' stroke='none'/></svg>
+  <text x="76" y="285" font-size="19" text-anchor="start" fill="#1e293b">Network &amp; internet</text>
+  <svg x="40" y="314" width="24" height="24" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.700-2.200-.3-1.400.5-2.3 2-2.3H18c2 0 3-1.3 3-3.500 0-5.5-4-10-9-10z'/><circle cx='7.5' cy='11' r='1.4' fill='currentColor' stroke='none'/><circle cx='10.5' cy='7.3' r='1.4' fill='currentColor' stroke='none'/><circle cx='15.5' cy='8' r='1.4' fill='currentColor' stroke='none'/></svg>
+  <text x="76" y="333" font-size="19" text-anchor="start" fill="#1e293b">Personalization</text>
+  <svg x="40" y="362" width="24" height="24" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='3.5' width='7' height='7' rx='1.5'/><rect x='3.5' y='13.5' width='7' height='7' rx='1.5'/><rect x='13.5' y='13.5' width='7' height='7' rx='1.5'/><path d='M17 2.500l4.500 4.500-4.500 4.500-4.500-4.500z'/></svg>
+  <text x="76" y="381" font-size="19" text-anchor="start" fill="#1e293b">Apps</text>
+  <svg x="40" y="410" width="24" height="24" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='4.2'/><path d='M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7'/></svg>
+  <text x="76" y="429" font-size="19" text-anchor="start" fill="#1e293b">Accounts</text>
+  <path d="M324 100V466" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="344" y="138" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700">System</text>
+  <rect x="342" y="162" width="268" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="356" y="178" width="26" height="26" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M12 16v4M8 20h8'/></svg>
+  <text x="394" y="198" font-size="20" text-anchor="start" fill="#1e293b">Display</text>
+  <svg x="576" y="181" width="20" height="20" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M9.500 6l6 6-6 6'/></svg>
+  <rect x="342" y="232" width="268" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="356" y="248" width="26" height="26" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9h3l5-4v14l-5-4H4z'/><path d='M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'/></svg>
+  <text x="394" y="268" font-size="20" text-anchor="start" fill="#1e293b">Sound</text>
+  <svg x="576" y="251" width="20" height="20" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M9.500 6l6 6-6 6'/></svg>
+  <rect x="342" y="302" width="268" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="356" y="318" width="26" height="26" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4'/></svg>
+  <text x="394" y="338" font-size="20" text-anchor="start" fill="#1e293b">Notifications</text>
+  <svg x="576" y="321" width="20" height="20" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M9.500 6l6 6-6 6'/></svg>
+  <rect x="342" y="372" width="268" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <svg x="356" y="388" width="26" height="26" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='7' rx='2'/><rect x='3' y='13' width='18' height='7' rx='2'/><circle cx='7' cy='7.5' r='1.1' fill='currentColor' stroke='none'/><circle cx='7' cy='16.5' r='1.1' fill='currentColor' stroke='none'/><path d='M12 7.500h5M12 16.500h5'/></svg>
+  <text x="394" y="408" font-size="20" text-anchor="start" fill="#1e293b">Storage</text>
+  <svg x="576" y="391" width="20" height="20" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M9.500 6l6 6-6 6'/></svg>
+  <text x="200" y="34" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Search</text>
+  <path d="M200 46V108" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="200" cy="110" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="318" y="34" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Categories</text>
+  <path d="M318 46V186H308" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="308" cy="186" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="490" y="34" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Pages</text>
+  <path d="M490 46V160" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="490" cy="162" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+</svg>

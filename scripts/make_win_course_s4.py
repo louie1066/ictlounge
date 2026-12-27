@@ -84,7 +84,7 @@ L = [
         learn("What you know now", "<p>The PC is online and at a sensible volume.</p>",
               remember=["Win + A opens quick settings.", "Join Wi-Fi with the arrow beside its button.", "Open networks are not private."]),
     ),
-    lesson("background-colours-and-dark-mode", "Background, Colours and Dark Mode", "Give the PC a look that suits you and the room.",
+    lesson("background-colours-and-dark-mode", "Background, Colours and Dark Mode", "Give the PC a look that suits you, and switch to dark mode at night.",
         learn("Your picture", "<p>The <strong>background</strong> is the picture behind your desktop icons. Change it in <strong>Settings</strong>, then <strong>Personalization</strong>, then <strong>Background</strong>. "
               "Or right-click the desktop and choose <strong>Personalize</strong>.</p><!--term-->",
               terms=[term("Background", "The picture behind everything on the desktop.", "Stars")],

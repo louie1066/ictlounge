@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Ending a stuck app in Task Manager</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="76" width="600" height="328" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M21.25 114V86a8.75 8.75 0 0 1 8.75 -8.75H610a8.75 8.75 0 0 1 8.75 8.75V114Z" fill="#e2e8f0"/>
+  <svg x="30" y="85" width="20" height="20" color="#1e293b" viewBox='0 0 24 24'><rect x='2' y='3' width='20' height='18' rx='4' fill='#365c86'/><path d='M4.500 13h3.500l2-6 3.500 10.500 2.200-6.500 1.300 2h2.500' fill='none' stroke='#7df0b0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/></svg>
+  <text x="56" y="102.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700">Task Manager</text>
+  <svg x="554" y="88" width="14" height="14" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/></svg>
+  <svg x="575" y="88" width="14" height="14" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='14' rx='2.5'/></svg>
+  <svg x="596" y="88" width="14" height="14" color="#1e293b" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M6 6l12 12M18 6L6 18'/></svg>
+  <text x="94.0" y="142" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Processes</text>
+  <text x="227.0" y="142" font-size="19" text-anchor="middle" fill="#1e293b">Startup apps</text>
+  <text x="366.0" y="142" font-size="19" text-anchor="middle" fill="#1e293b">Performance</text>
+  <path d="M54 152H134" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="478" y="122" width="128" height="38" rx="7" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="542.0" y="147.84" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700">End task</text>
+  <path d="M34 170H606" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="48" y="196" font-size="18" text-anchor="start" fill="#475569" font-weight="700">Name</text>
+  <text x="426" y="196" font-size="18" text-anchor="start" fill="#475569" font-weight="700">CPU</text>
+  <text x="516" y="196" font-size="18" text-anchor="start" fill="#475569" font-weight="700">Memory</text>
+  <svg x="46" y="217" width="26" height="26" color="#1e293b" viewBox='0 0 24 24'><rect x='4' y='3' width='16' height='19' rx='3' fill='#2f8fd0'/><rect x='5.5' y='6' width='13' height='14.5' rx='1.5' fill='#ffffff'/><path d='M8.5 10h7M8.5 13.5h7M8.5 17h4.5' fill='none' stroke='#44607a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 2.5v3M12 2.5v3M16 2.5v3' fill='none' stroke='#7c8ea0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>
+  <text x="82" y="237" font-size="19" text-anchor="start" fill="#1e293b">Notepad</text>
+  <text x="426" y="237" font-size="19" text-anchor="start" fill="#1e293b">1%</text>
+  <text x="516" y="237" font-size="19" text-anchor="start" fill="#1e293b">20 MB</text>
+  <rect x="32" y="254" width="576" height="44" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="220" y="283" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700">Not responding</text>
+  <svg x="46" y="263" width="26" height="26" color="#1e293b" viewBox='0 0 24 24'><circle cx='12' cy='12' r='10.5' fill='#2a86c9'/><path d='M5 6.500c2-1.500 4-2 5.500-1.500s.5 2 2 2.500 1 2.500-1 3-2 2.500-.5 3.500 0 3-1.500 3.500c-1-2-3.500-2.500-3.500-5s-2-3-1-6z' fill='#6fd08c'/><path d='M16 12.500c2-1 4.500-.5 5.500 1-.8 3-2.800 5-5 6-.5-1.500.5-2.500-.5-3.500s-1.500-2.500 0-3.500z' fill='#6fd08c'/><path d='M6 5.500a9 9 0 0 1 7-2.300' fill='none' stroke='#bfe4ff' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>
+  <text x="82" y="283" font-size="19" text-anchor="start" fill="#1e293b">Browser</text>
+  <text x="426" y="283" font-size="19" text-anchor="start" fill="#1e293b">96%</text>
+  <text x="516" y="283" font-size="19" text-anchor="start" fill="#1e293b">900 MB</text>
+  <svg x="46" y="309" width="26" height="26" color="#1e293b" viewBox='0 0 24 24'><rect x='2' y='4.5' width='20' height='15' rx='3' fill='#3f7fd6'/><path d='M3 6.500l9 7 9-7v-.200a2 2 0 0 0-2-1.800H5a2 2 0 0 0-2 1.800z' fill='#8fc0f5'/><path d='M3.500 6.800L12 13.300l8.500-6.500' fill='none' stroke='#ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>
+  <text x="82" y="329" font-size="19" text-anchor="start" fill="#1e293b">Mail</text>
+  <text x="426" y="329" font-size="19" text-anchor="start" fill="#1e293b">0%</text>
+  <text x="516" y="329" font-size="19" text-anchor="start" fill="#1e293b">60 MB</text>
+  <svg x="46" y="355" width="26" height="26" color="#1e293b" viewBox='0 0 24 24'><rect x='3' y='2' width='18' height='20' rx='3' fill='#e8913a'/><rect x='3' y='2' width='18' height='9.5' rx='3' fill='#f5ac4e'/><rect x='5' y='4' width='14' height='6.5' rx='1.5' fill='#fff1d6'/><rect x='5' y='13' width='14' height='6.5' rx='1.5' fill='#fff1d6'/><rect x='9' y='6.2' width='6' height='2' rx='1' fill='#8a4b12'/><rect x='9' y='15.2' width='6' height='2' rx='1' fill='#8a4b12'/></svg>
+  <text x="82" y="375" font-size="19" text-anchor="start" fill="#1e293b">File Explorer</text>
+  <text x="426" y="375" font-size="19" text-anchor="start" fill="#1e293b">2%</text>
+  <text x="516" y="375" font-size="19" text-anchor="start" fill="#1e293b">80 MB</text>
+  <text x="190" y="446" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">1. Select the stuck app</text>
+  <path d="M56 438H10V276H30" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="276" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="500" y="36" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">2. Then End task</text>
+  <path d="M542 48V120" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="542" cy="122" r="4.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+</svg>

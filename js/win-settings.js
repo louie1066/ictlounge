@@ -32,7 +32,7 @@
 
   /* Fill a box again and keep the focus (by data-key), the scroll place and anything typed in data-keep fields */
   function refill(box, fill, fallback) {
-    var a = DOC.activeElement, had = !!a && box.contains(a), key = had ? a.getAttribute("data-key") : null, top = box.scrollTop, typed = {};
+    var home = box.closest(".win-window"), a = DOC.activeElement, had = !!a && box.contains(a) && (!home || home.classList.contains("is-front")), key = had ? a.getAttribute("data-key") : null, top = box.scrollTop, typed = {};
     Array.prototype.forEach.call(box.querySelectorAll("[data-keep]"), function (n) { typed[n.getAttribute("data-key")] = n.type === "checkbox" ? n.checked : n.value; });
     empty(box);
     fill();
@@ -1218,8 +1218,7 @@
   function captions(fx, desk) {
     var s = fx.ui.pc.s, src = desk.querySelector("[data-caption]:not([data-caption=''])");
     if (!s.set.captions) { return; }
-    var playing = s.wins.some(function (w) { return w.app === "player" && w.state !== "min"; });
-    var text = src ? src.getAttribute("data-caption") : playing ? "Welcome to Moonlight Cinema. Please take your seats." : "Live captions are on. Play something to see the words.";
+    var text = src ? src.getAttribute("data-caption") : "Live captions are on. Play something to see the words.";
     if (fx.capText.textContent !== text) { fx.capText.textContent = text; room(fx, desk); }
   }
 

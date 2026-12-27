@@ -473,7 +473,7 @@
   {
    "id": "windows-tabs-in-file-explorer",
    "title": "Tabs in File Explorer",
-   "summary": "Keep several folders open in one window.",
+   "summary": "Keep several folders open in one window, and move files between them.",
    "steps": [
     {
      "type": "learn",
@@ -651,7 +651,7 @@
       {
        "type": "file",
        "label": "A copy is in the Archive",
-       "fail": "Copy Foyer in Pictures, open the Archive in a tab and paste there.",
+       "fail": "Copy Foyer.jpg in Pictures, open the Archive in a tab and paste it there.",
        "path": "Documents/Archive/Foyer.jpg"
       },
       {
@@ -921,7 +921,7 @@
     {
      "type": "learn",
      "title": "Copy, then eject",
-     "html": "<p>Copy files to the stick as you copy to any folder: <strong>Copy</strong> and <strong>Paste</strong>, drag them, or on a touch screen choose <strong>Copy to...</strong>.</p><p>Before you pull it out, <strong>eject</strong> it. Click the USB symbol at the right end of the taskbar and choose <strong>Eject USB stick</strong>. Pulling it out while it is writing can spoil your files.</p><!--term-->",
+     "html": "<p>Copy files to the stick as you copy to any folder: <strong>Copy</strong> and <strong>Paste</strong>, drag them, or on a touch screen choose <strong>Copy to...</strong>.</p><p>Before you pull it out, <strong>eject</strong> it. On the practice PC, click the USB symbol at the right end of the taskbar and choose <strong>Eject USB stick</strong>. On your own PC the symbol is called <strong>Safely Remove Hardware and Eject Media</strong>. It may be behind the small <strong>Show hidden icons</strong> arrow. Pulling it out while it is writing can spoil your files.</p><!--term-->",
      "terms": [
       {
        "word": "Eject",
@@ -1290,7 +1290,7 @@
       "In the Recycle Bin and nowhere else at all"
      ],
      "answer": 0,
-     "explain": "Open a bigger folder first if you want a wider search.",
+     "explain": "The box searches the folder you are in and every folder inside it, so open a bigger folder first for a wider search.",
      "pos": 1
     },
     {

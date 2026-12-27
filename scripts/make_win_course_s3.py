@@ -71,8 +71,8 @@ L = [
         learn("What you know now", "<p>You can get to any folder.</p>",
               remember=["Files hold things. Folders hold files.", "Double-click to go in, Up to go out.", "The address bar tells you where you are."]),
     ),
-    lesson("make-and-name-folders", "Make and Name Folders", "Create folders with names that make sense.",
-        learn("A home for each kind of thing", "<p>Before you move anything, make the boxes. Think what groups Omar has: orders, photos, rotas. Give each its own folder.</p>"
+    lesson("make-and-name-folders", "Make and Name Folders", "Create new folders, and give them names that make sense later.",
+        learn("A home for each kind of thing", "<p>Before you move anything, make the boxes. Think which groups of files Omar has: orders, photos, rotas. Give each its own folder.</p>"
               "<p>A folder inside another folder is a <strong>subfolder</strong>.</p><!--term-->",
               terms=[term("Subfolder", "A folder that sits inside another folder.", "Orders inside Cabinet")],
               image=pic("folder-tree.svg", "Cabinet holds the subfolders Orders and Photos, each with files inside.")),
@@ -101,7 +101,7 @@ L = [
         learn("What you know now", "<p>The cabinet has drawers now.</p>",
               remember=["New > Folder makes a box.", "Choose names that say what is inside.", "Signs such as / : ? are not allowed."]),
     ),
-    lesson("move-and-copy-files", "Move and Copy Files", "Put files where they belong, or make a spare one.",
+    lesson("move-and-copy-files", "Move and Copy Files", "Put files where they belong, or make a spare copy to keep safe.",
         learn("Move or copy?", "<p><strong>Moving</strong> takes a file to a new place. <strong>Copying</strong> makes a twin and leaves the first one alone.</p><!--term--><!--term-->"
               "<p>Move a file when it is in the wrong folder. Copy it when you want a spare, or want to change one and keep the other.</p>",
               terms=[term("Move", "Send a file to another folder. It leaves the old one."), term("Copy", "Make a second file just like the first.")],
@@ -133,7 +133,7 @@ L = [
         learn("What you know now", "<p>Files go where they should.</p>",
               remember=["Cut and paste moves a file.", "Copy and paste makes a twin.", "Ctrl + Z undoes a move made by mistake."]),
     ),
-    lesson("windows-rename-files", "Rename Files", "Give files names that you can read at a glance.",
+    lesson("windows-rename-files", "Rename Files", "Give files clear names, so you know what is inside at a glance.",
         learn("Why names matter", "<p>Omar has files called <strong>untitled</strong> and <strong>IMG_0771</strong>. Which holds the lemonade order? Nobody knows without opening them.</p>"
               "<p>To <strong>rename</strong> a file is to give it a new name. What is inside does not change.</p><!--term-->",
               terms=[term("Rename", "Give a file or folder a new name.", "F2")]),

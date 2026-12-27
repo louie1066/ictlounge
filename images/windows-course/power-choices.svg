@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Lock, Sleep, Shut down and Restart</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="16" y="16" width="296" height="220" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="164" cy="76" r="44" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <svg x="136" y="48" width="56" height="56" color="#1d4ed8" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='10.5' width='14' height='10.5' rx='2'/><path d='M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.500'/></svg>
+  <text x="164" y="154" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700">Lock</text>
+  <text x="164" y="188" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Apps stay open</text>
+  <text x="164" y="216" font-size="20" text-anchor="middle" fill="#1e293b">Short break</text>
+  <rect x="328" y="16" width="296" height="220" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/>
+  <circle cx="476" cy="76" r="44" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+  <svg x="448" y="48" width="56" height="56" color="#6d28d9" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9h8l-8 10h8M14 4h6l-6 7h6'/></svg>
+  <text x="476" y="154" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700">Sleep</text>
+  <text x="476" y="188" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Uses little power</text>
+  <text x="476" y="216" font-size="20" text-anchor="middle" fill="#1e293b">Back in seconds</text>
+  <rect x="16" y="244" width="296" height="220" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <circle cx="164" cy="304" r="44" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <svg x="136" y="276" width="56" height="56" color="#b91c1c" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v9M7 6.500a8 8 0 1 0 10 0'/></svg>
+  <text x="164" y="382" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700">Shut down</text>
+  <text x="164" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Closes everything</text>
+  <text x="164" y="444" font-size="20" text-anchor="middle" fill="#1e293b">End of the day</text>
+  <rect x="328" y="244" width="296" height="220" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <circle cx="476" cy="304" r="44" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <svg x="448" y="276" width="56" height="56" color="#15803d" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.400-5.700M5.500 2.500L6 7l4.500-.3'/><circle cx='12' cy='12' r='2' fill='currentColor' stroke='none'/></svg>
+  <text x="476" y="382" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700">Restart</text>
+  <text x="476" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Closes, then starts</text>
+  <text x="476" y="444" font-size="20" text-anchor="middle" fill="#1e293b">Fix a problem</text>
+</svg>

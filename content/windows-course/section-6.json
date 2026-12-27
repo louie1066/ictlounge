@@ -3,7 +3,7 @@
   {
    "id": "windows-snap-windows",
    "title": "Snap Windows Side by Side",
-   "summary": "Fit two or more windows neatly on the screen.",
+   "summary": "Fit two or more windows neatly on the screen, without dragging edges.",
    "steps": [
     {
      "type": "learn",
@@ -19,7 +19,7 @@
     {
      "type": "learn",
      "title": "Ways to snap",
-     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Way</th><th scope=\"col\">Do this</th></tr></thead><tbody><tr><td>Mouse drag</td><td>Drag the title bar to the left or right edge</td></tr><tr><td>Maximise button</td><td>Rest the pointer on it and pick a layout</td></tr><tr><td>Keys</td><td>Win + Z for layouts, Win + Left or Right to push a window</td></tr></tbody></table></div><p>On a touch screen, press and hold the title bar and choose <strong>Snap layouts</strong>. After one half, Windows offers your other windows for the space left: that is <strong>Snap Assist</strong>. On a small phone, snapped windows are stacked one above the other.</p><!--term-->",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Way</th><th scope=\"col\">Do this</th></tr></thead><tbody><tr><td>Mouse drag</td><td>Drag the title bar to the left or right edge</td></tr><tr><td>Maximise button</td><td>Rest the pointer on it and pick a layout</td></tr><tr><td>Keys</td><td>Win + Z for layouts, Win + Left or Right to push a window</td></tr></tbody></table></div><p>On this practice PC with a touch screen, press and hold the title bar and choose <strong>Snap layouts</strong>. On your own PC, drag the window to the top of the screen to see the layouts. After one half, Windows offers your other windows for the space left: that is <strong>Snap Assist</strong>. On a small phone, snapped windows are stacked one above the other.</p><!--term-->",
      "terms": [
       {
        "word": "Snap layout",
@@ -325,7 +325,7 @@
   {
    "id": "windows-more-than-one-desktop",
    "title": "More Than One Desktop",
-   "summary": "Give each job its own screen space.",
+   "summary": "Give each job its own desktop, and jump between them with two keys.",
    "steps": [
     {
      "type": "learn",
@@ -347,13 +347,7 @@
     {
      "type": "learn",
      "title": "Task View",
-     "html": "<p>The <strong>Task View</strong> button on the taskbar shows your windows and your desktops. There you can make a new desktop, give it a name, or close it.</p><!--term--><p>To move a window, right-click its title bar (press and hold) and choose <strong>Move to desktop</strong>. This choice appears once you have two desktops. Closing a desktop does not close its windows: they move to another one.</p>",
-     "terms": [
-      {
-       "word": "Task View",
-       "say": "The view of your open windows and desktops."
-      }
-     ],
+     "html": "<p>The <strong>Task View</strong> button on the taskbar shows your windows and your desktops. There you can make a new desktop, give it a name, or close it.</p><p>On your own PC, open Task View, right-click the small picture of the window and choose <strong>Move to</strong>. On this practice PC you can also right-click the title bar (press and hold) and choose <strong>Move to desktop</strong>. You need two desktops first. Closing a desktop does not close its windows: they move to another one.</p>",
      "cheat": [
       {
        "code": "Win + Ctrl + D",
@@ -491,7 +485,7 @@
     {
      "type": "code",
      "title": "Fix it: one crowded desktop",
-     "html": "<p>Films, pictures and writing are all muddled together. Make a <strong>new desktop</strong> and move <strong>Media Player</strong> and <strong>Photos</strong> onto it. The programme stays where it is.</p>",
+     "html": "<p>Films, pictures and writing are all muddled together. Make a <strong>new desktop</strong> and move <strong>Media Player</strong> and <strong>Photos</strong> onto it. The programme stays where it is. (On this practice PC, right-click a title bar to find Move to desktop.)</p>",
      "win": {
       "files": {
        "Documents/Programme/Programme.txt": "Moonlight Festival programme\n",
@@ -563,7 +557,7 @@
     {
      "type": "learn",
      "title": "What you know now",
-     "html": "<p>Use one desktop for each job. It is a quick way to hide what you are not working on, but it is not a way to keep secrets: anyone at your PC can switch.</p>",
+     "html": "<p>Use one desktop for each job. It is a quick way to hide what you are not working on, but it does not keep secrets. Anyone at your PC can switch.</p>",
      "remember": [
       "Task View shows windows and desktops.",
       "Move to desktop sends a window across.",
@@ -575,7 +569,7 @@
   {
    "id": "windows-keyboard-shortcuts",
    "title": "Keyboard Shortcuts",
-   "summary": "Do common jobs with two or three keys.",
+   "summary": "Do common jobs with two or three keys, and keep your hands on the keyboard.",
    "steps": [
     {
      "type": "learn",
@@ -803,17 +797,13 @@
   {
    "id": "windows-clipboard-history",
    "title": "Clipboard History",
-   "summary": "Copy several things, then paste any of them.",
+   "summary": "Copy several things in a row, then paste any of them when you need it.",
    "steps": [
     {
      "type": "learn",
      "title": "More than the last copy",
-     "html": "<p>Normally copying something new replaces what you copied before. <strong>Clipboard history</strong> keeps a list, so you can paste an older item. It is <strong>off</strong> until you turn it on.</p><!--term--><!--term-->",
+     "html": "<p>Normally copying something new replaces what you copied before. <strong>Clipboard history</strong> keeps a list, so you can paste an older item. It is <strong>off</strong> until you turn it on.</p><!--term-->",
      "terms": [
-      {
-       "word": "Clipboard",
-       "say": "The hidden holding place for what you copy or cut."
-      },
       {
        "word": "Clipboard history",
        "say": "A list of your recent copies that you can paste again."
@@ -998,7 +988,7 @@
       },
       {
        "type": "file",
-       "label": "It has the goodbye line",
+       "label": "It has Enjoy the show!",
        "fail": "Pick Enjoy the show! from the list, then save.",
        "path": "Documents/Programme/Programme.txt",
        "has": "Enjoy the show!"
@@ -1069,7 +1059,7 @@
       {
        "type": "is",
        "label": "Enjoy the show! is pinned",
-       "fail": "Open Win + V and press the pin next to that line.",
+       "fail": "Press Win + V, then the pin next to that line.",
        "what": "clip.items",
        "has": {
         "text": "Enjoy the show!",
@@ -1103,7 +1093,7 @@
     {
      "type": "learn",
      "title": "A picture of the screen",
-     "html": "<p>A <strong>screenshot</strong> is a picture of what is on your screen. Use it to show Noor a problem, or to keep a poster proof. The <strong>Snipping Tool</strong> takes them.</p><!--term--><!--term-->",
+     "html": "<p>A <strong>screenshot</strong> is a picture of what is on your screen. Use it to show Noor a problem, or to keep proof of a poster. The <strong>Snipping Tool</strong> takes them.</p><!--term--><!--term-->",
      "terms": [
       {
        "word": "Screenshot",
@@ -1118,7 +1108,7 @@
     {
      "type": "learn",
      "title": "Choose what to take",
-     "html": "<p>Press <strong>Win + Shift + S</strong>, or open Snipping Tool and press <strong>New</strong>. Then choose a mode:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Takes</th></tr></thead><tbody><tr><td>Rectangle</td><td>A box you drag</td></tr><tr><td>Window</td><td>One whole window</td></tr><tr><td>Full screen</td><td>Everything</td></tr><tr><td>Freeform</td><td>A shape you draw</td></tr></tbody></table></div><p>On your own PC, image snips are saved by themselves in <strong>Pictures</strong>, <strong>Screenshots</strong>. There, <strong>PrtScn</strong> may copy the screen or open the tool, and <strong>Win + PrtScn</strong> saves the whole screen (not on the practice PC). On the practice PC, choose <strong>Save</strong> or <strong>Save as</strong> yourself.</p><!--term-->",
+     "html": "<p>Press <strong>Win + Shift + S</strong>, or open Snipping Tool and press <strong>New</strong>. Then choose a mode:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Mode</th><th scope=\"col\">Takes</th></tr></thead><tbody><tr><td>Rectangle</td><td>A box you drag</td></tr><tr><td>Window</td><td>One whole window</td></tr><tr><td>Full screen</td><td>Everything</td></tr><tr><td>Freeform</td><td>A shape you draw</td></tr></tbody></table></div><p>On your own PC, image snips are saved by themselves in the <strong>Screenshots</strong> folder in Pictures. There, <strong>PrtScn</strong> may copy the screen or open the tool, and <strong>Win + PrtScn</strong> saves the whole screen (not on the practice PC). On the practice PC, choose <strong>Save</strong> or <strong>Save as</strong> yourself.</p><!--term-->",
      "terms": [
       {
        "word": "Markup",
@@ -1330,7 +1320,7 @@
   {
    "id": "windows-section-6-quiz-and-project",
    "title": "Section 6 Quiz and Project",
-   "summary": "Check your speed skills and finish the programme.",
+   "summary": "Check your speed skills, then finish the programme for tonight.",
    "steps": [
     {
      "type": "quiz",
@@ -1375,13 +1365,13 @@
      "type": "quiz",
      "ask": "Where does a new screenshot go straight away?",
      "options": [
-      "On to the clipboard",
-      "In to the Recycle Bin",
-      "On to the Start menu",
-      "In to the Downloads list"
+      "Onto the clipboard",
+      "Into the Recycle Bin",
+      "Onto the Start menu",
+      "Into the Downloads list"
      ],
      "answer": 0,
-     "explain": "You can paste a snip at once. Save it to keep a file.",
+     "explain": "You can paste a snip at once. Your own PC also saves it in Pictures, in the Screenshots folder. On the practice PC, press Save to keep a file.",
      "pos": 3
     },
     {
@@ -1535,7 +1525,7 @@
       {
        "type": "window",
        "label": "Programme is snapped",
-       "fail": "Snap the programme to the right or left half.",
+       "fail": "Snap the programme to the right half.",
        "app": "notepad",
        "path": "Documents/Programme/Programme.txt",
        "snap": "right"

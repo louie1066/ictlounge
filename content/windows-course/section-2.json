@@ -26,7 +26,7 @@
     {
      "type": "learn",
      "title": "Pull an edge to resize",
-     "html": "<p>Move the pointer to an edge or a corner of a window until it becomes a double arrow. Now drag. A corner changes the width and the height together.</p><p>Without a mouse, click the small app picture at the left of the title bar. Choose <strong>Move</strong> or <strong>Size</strong>, use the arrow keys and press Enter.</p>",
+     "html": "<p>Move the pointer to an edge or a corner of a window until it becomes a double arrow. Now drag. A corner changes the width and the height together.</p><p>Without a mouse, on this practice PC click the small app picture at the left of the title bar. Choose <strong>Move</strong> or <strong>Size</strong>, use the arrow keys and press Enter. On your own PC, Alt + Space opens this menu in many apps.</p>",
      "cheat": [
       {
        "code": "Drag the title bar",
@@ -450,7 +450,7 @@
     {
      "type": "learn",
      "title": "Save it, or lose it",
-     "html": "<p>What you type lives only in the window until you <strong>save</strong> it. A star before the name in the title bar means there are unsaved changes.</p><!--term--><!--term--><ol><li>Open the <strong>File</strong> menu and choose <strong>Save as</strong>.</li><li>Pick a folder, such as <strong>Documents</strong>.</li><li>Type a name in <strong>File name</strong>.</li><li>Press <strong>Save</strong>.</li></ol><p>After that, <strong>File</strong> then <strong>Save</strong> (or <strong>Ctrl + S</strong>) keeps your newest changes.</p>",
+     "html": "<p>Until you <strong>save</strong> it, your writing is not a file yet. The practice Notepad loses unsaved text when you close it. Notepad on your own PC may bring it back next time, but do not rely on that. A star before the name in the title bar means there are unsaved changes. Notepad on your own PC may show a small dot on the tab instead.</p><!--term--><!--term--><ol><li>Open the <strong>File</strong> menu and choose <strong>Save as</strong>.</li><li>Pick a folder, such as <strong>Documents</strong>.</li><li>Type a name in <strong>File name</strong>.</li><li>Press <strong>Save</strong>.</li></ol><p>After that, <strong>File</strong> then <strong>Save</strong> (or <strong>Ctrl + S</strong>) keeps your newest changes.</p>",
      "terms": [
       {
        "word": "Save",
@@ -487,7 +487,7 @@
     },
     {
      "type": "quiz",
-     "ask": "The title of a Notepad window starts with a star. What does that tell you?",
+     "ask": "On the practice PC, the title of a Notepad window starts with a star. What does that tell you?",
      "options": [
       "Some changes have not been saved yet",
       "The file is a favourite of the staff",
@@ -610,7 +610,7 @@
      "html": "<p>You can write something and keep it for later.</p>",
      "remember": [
       "Save as gives a file its name and folder.",
-      "A star in the title means unsaved.",
+      "A star (or a dot) by the name means unsaved.",
       "Ctrl + S saves often and fast."
      ]
     }
@@ -1070,7 +1070,7 @@
      "ask": "What is the clipboard?",
      "options": [
       "The place that holds what you cut or copied",
-      "The list of files that you saved most lately",
+      "The list of files that you saved most recently",
       "The strip that shows your open apps and clock",
       "The folder where deleted files wait for you"
      ],

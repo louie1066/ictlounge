@@ -110,7 +110,7 @@ L = [
     lesson("windows-printers", "Printers", "Add a printer, choose your main one and manage what is waiting to print.",
         learn("A new office printer", "<p>There is a new printer in the office. Windows must <strong>add</strong> it before you can print on it. Find printers in <strong>Settings</strong>, <strong>Bluetooth &amp; devices</strong>, <strong>Printers &amp; scanners</strong>.</p><!--term--><!--term-->",
               terms=[term("Printer", "A machine that puts your document on paper."), term("Default printer", "The printer Windows picks first when you print.")]),
-        learn("Add it and set it", steps("Open <strong>Printers &amp; scanners</strong> and press <strong>Add device</strong>.", "Choose the printer when it is found.", "Click the printer and press <strong>Set as default</strong> if you want it first.", "Press <strong>Print test page</strong> to check it works."),
+        learn("Add it and set it", steps("Open <strong>Printers &amp; scanners</strong> and press <strong>Add device</strong>.", "Choose the printer when it is found.", "Click the printer and press <strong>Set as default</strong> if you want it first. If your own PC does not show that button, turn off <strong>Let Windows manage my default printer</strong>.", "Press <strong>Print test page</strong> to check it works."),
               cheat=cheat(("Add device", "Finds a new printer"), ("Set as default", "Makes it your first choice"), ("Ctrl + P", "Opens print in many apps"))),
         learn("Printing and the queue", "<p>In Notepad, choose <strong>File</strong>, <strong>Print</strong>. Pick the printer and how many <strong>copies</strong> you want.</p>"
               "<p>Files wait in the <strong>print queue</strong>. If printing stops, open it from the printer's page. You can <strong>pause</strong>, <strong>resume</strong> or <strong>cancel</strong> a job.</p><!--term-->",
@@ -135,7 +135,7 @@ L = [
         learn("What you know now", "<p>If nothing prints, check the printer is on and has paper, then look at the queue.</p>",
               remember=["Add a printer in Bluetooth & devices.", "The default printer is picked first.", "The queue shows what is waiting."]),
     ),
-    lesson("windows-bluetooth-and-second-screens", "Bluetooth and Second Screens", "Connect wireless devices and use another screen.",
+    lesson("windows-bluetooth-and-second-screens", "Bluetooth and Second Screens", "Connect wireless headphones and speakers, and use a second screen.",
         learn("No cables needed", "<p><strong>Bluetooth</strong> links nearby devices without a cable, such as headphones, speakers and mice. To link one for the first time is to <strong>pair</strong> it.</p><!--term--><!--term-->",
               terms=[term("Bluetooth", "Short-range wireless links between devices."), term("Pair", "Join a Bluetooth device to your PC for the first time.")],
               image=pic("bluetooth-pairing.svg", "A laptop linked without cables to headphones and a speaker in three steps.")),

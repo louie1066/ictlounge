@@ -33,7 +33,7 @@ L = [
               terms=[term("Drag", "Hold the button (or your finger) on something, move it, then let go.", "Drag a window by its title bar")],
               image=pic("window-move-resize.svg", "A window being dragged by its title bar, and resized by its bottom right corner.")),
         learn("Pull an edge to resize", "<p>Move the pointer to an edge or a corner of a window until it becomes a double arrow. Now drag. A corner changes the width and the height together.</p>"
-              "<p>Without a mouse, click the small app picture at the left of the title bar. Choose <strong>Move</strong> or <strong>Size</strong>, use the arrow keys and press Enter.</p>",
+              "<p>Without a mouse, on this practice PC click the small app picture at the left of the title bar. Choose <strong>Move</strong> or <strong>Size</strong>, use the arrow keys and press Enter. On your own PC, Alt + Space opens this menu in many apps.</p>",
               cheat=cheat(("Drag the title bar", "Moves a window"), ("Drag an edge or corner", "Changes the size"))),
         learn("Full screen and back", "<p>The square button, <strong>Maximize</strong> (maximise), makes a window fill the screen. The same button then says <strong>Restore</strong> and puts the old size back.</p><!--term--><!--term-->"
               "<p>Double-clicking the title bar does the same. <strong>Win + Up</strong> maximises too. On the practice PC, find it under the <strong>Keys</strong> button.</p>",
@@ -98,7 +98,7 @@ L = [
               "<p>The blinking line is the <strong>cursor</strong>. Letters appear where it is. Click to move it. Press Enter for a new line and Backspace to rub out.</p>",
               terms=[term("Notepad", "A simple app for writing plain text."), term("Cursor", "The blinking line that shows where your typing will go.")],
               cheat=cheat(("Enter", "Starts a new line"), ("Backspace", "Deletes the letter before the cursor"))),
-        learn("Save it, or lose it", "<p>What you type lives only in the window until you <strong>save</strong> it. A star before the name in the title bar means there are unsaved changes.</p><!--term--><!--term-->"
+        learn("Save it, or lose it", "<p>Until you <strong>save</strong> it, your writing is not a file yet. The practice Notepad loses unsaved text when you close it. Notepad on your own PC may bring it back next time, but do not rely on that. A star before the name in the title bar means there are unsaved changes. Notepad on your own PC may show a small dot on the tab instead.</p><!--term--><!--term-->"
               + steps("Open the <strong>File</strong> menu and choose <strong>Save as</strong>.", "Pick a folder, such as <strong>Documents</strong>.", "Type a name in <strong>File name</strong>.", "Press <strong>Save</strong>.")
               + "<p>After that, <strong>File</strong> then <strong>Save</strong> (or <strong>Ctrl + S</strong>) keeps your newest changes.</p>",
               terms=[term("Save", "Keep your work on the PC so you can open it again."), term("File name", "What you call a saved file so you can find it.", "Foyer notice")],
@@ -107,7 +107,7 @@ L = [
         learn("Try it: your first save", "<p>Practise on a spare note.</p>"
               + steps("Open <strong>Notepad</strong> from Start.", "Type your favourite film.", "Use <strong>File</strong>, then <strong>Save as</strong>, and name it <strong>My film</strong>.", "Watch the title change."),
               win={}),
-        quiz("The title of a Notepad window starts with a star. What does that tell you?",
+        quiz("On the practice PC, the title of a Notepad window starts with a star. What does that tell you?",
              ["Some changes have not been saved yet", "The file is a favourite of the staff", "The window has been set to fill up", "The note can be read but not changed"],
              "The star warns you about unsaved changes. Save and it goes away."),
         task("Your turn: tonight's notice", "<p>Write a notice with the film <strong>The Paper Boat</strong> and the words <strong>Doors open at 7 pm</strong>. Save it in <strong>Documents</strong> with the name <strong>Foyer notice</strong>.</p>",
@@ -122,7 +122,7 @@ L = [
               check("file", "The wrong time is gone", "The saved file still says 6 pm. Remove it and save.", path="Documents/Show times.txt", lacks="6 pm")],
              ["Click just after the 6.", "Press Backspace and type 8.", "Open File and choose Save."], "Changing the words is only half the job."),
         learn("What you know now", "<p>You can write something and keep it for later.</p>",
-              remember=["Save as gives a file its name and folder.", "A star in the title means unsaved.", "Ctrl + S saves often and fast."]),
+              remember=["Save as gives a file its name and folder.", "A star (or a dot) by the name means unsaved.", "Ctrl + S saves often and fast."]),
     ),
     lesson("copy-cut-paste-undo", "Copy, Cut, Paste, Undo", "Reuse words instead of typing them again, and take back mistakes.",
         learn("Select first", "<p>Before you can copy anything, you must <strong>select</strong> it. Drag across the words so they are highlighted. On a touch screen, press and hold a word, then move the handles.</p><!--term-->"
@@ -199,7 +199,7 @@ L = [
              ["Win + D", "Alt + F4", "Ctrl + S", "Ctrl + A"],
              "D stands for desktop. Alt + F4 closes a window, Ctrl + S saves and Ctrl + A selects everything."),
         quiz("What is the clipboard?",
-             ["The place that holds what you cut or copied", "The list of files that you saved most lately", "The strip that shows your open apps and clock", "The folder where deleted files wait for you"],
+             ["The place that holds what you cut or copied", "The list of files that you saved most recently", "The strip that shows your open apps and clock", "The folder where deleted files wait for you"],
              "Copy and cut put things on the clipboard. Paste takes them from there."),
         quiz("You deleted a paragraph by mistake. What is the quickest fix?",
              ["Press Ctrl + Z", "Press Ctrl + V", "Press Ctrl + A", "Press Ctrl + X"],

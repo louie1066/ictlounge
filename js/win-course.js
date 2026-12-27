@@ -978,6 +978,7 @@
         if (!f || f.id !== id) { act("front", { id: id, app: app }); }
       }, true);
       node.addEventListener("focusin", function (e) {
+        if (rendering) { return; }   // an app putting the focus back while it redraws never brings its window to the front
         var f = frontWin(), cur = winById(id);
         if (e.target !== node && cur && cur.state !== "min" && (!f || f.id !== id) && !e.target.closest(".win-cap")) { act("front", { id: id, app: app }); }
       });

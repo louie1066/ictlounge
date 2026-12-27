@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The path from a PC to the internet</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <svg x="14" y="112" width="100" height="100" color="#1e293b" viewBox='0 0 24 24'><rect x='2' y='4' width='13' height='11' rx='2' fill='#46536b'/><rect x='3.8' y='5.8' width='9.4' height='7.4' rx='0.8' fill='#56b6e8'/><path d='M8.500 15v4M5 20h7' fill='none' stroke='#8593a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><rect x='16.5' y='4' width='6' height='17' rx='2' fill='#8593a8'/><path d='M18.500 7h2M18.500 10h2' fill='none' stroke='#ffffff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/><circle cx='19.5' cy='17.5' r='1.1' fill='#5ee39a'/></svg>
+  <svg x="188" y="116" width="92" height="92" color="#1d4ed8" viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M2.500 9a14 14 0 0 1 19 0M5.800 12.700a9.500 9.500 0 0 1 12.4 0M9 16.200a5 5 0 0 1 6 0'/><circle cx='12' cy='19.5' r='1.4' fill='currentColor' stroke='none'/></svg>
+  <path d="M366 148V108M436 148V108" fill="none" stroke="#475569" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="346" y="148" width="110" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="368" cy="172" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="390" cy="172" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="412" cy="172" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="434" cy="172" r="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M530 196C500 196 500 150 532 150C532 112 592 108 598 144C636 140 640 196 604 196Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="64" y="236" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">PC</text>
+  <text x="234" y="236" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Wi-Fi</text>
+  <text x="401" y="236" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Router</text>
+  <text x="566" y="236" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Internet</text>
+  <path d="M124 168H180" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a475569)"/>
+  <path d="M288 168H338" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a475569)"/>
+  <path d="M462 168H500" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a475569)"/>
+  <rect x="120" y="270" width="400" height="42" rx="21" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="142" cy="291" r="17" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="142" y="298" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+  <text x="172" y="298" font-size="22" text-anchor="start" fill="#1e293b">Airplane mode off</text>
+  <rect x="120" y="320" width="400" height="42" rx="21" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="142" cy="341" r="17" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="142" y="348" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+  <text x="172" y="348" font-size="22" text-anchor="start" fill="#1e293b">Wi-Fi on</text>
+  <rect x="120" y="370" width="400" height="42" rx="21" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="142" cy="391" r="17" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="142" y="398" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+  <text x="172" y="398" font-size="22" text-anchor="start" fill="#1e293b">Right network</text>
+  <rect x="120" y="420" width="400" height="42" rx="21" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="142" cy="441" r="17" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="142" y="448" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700">4</text>
+  <text x="172" y="448" font-size="22" text-anchor="start" fill="#1e293b">Router working</text>
+</svg>

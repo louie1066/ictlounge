@@ -326,7 +326,9 @@
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-multiselectable", "true");
     var none = el("p", "wf-none");
-    main.appendChild(head); main.appendChild(list); main.appendChild(none);
+    var plug = tool(ui, "win-btn wf-plug", "usb", "Plug in the USB stick", function () { run("usb_in", {}); refocus(); }, true);
+    plug.hidden = true;
+    main.appendChild(head); main.appendChild(list); main.appendChild(none); main.appendChild(plug);
     var pane = el("aside", "wf-pane");
     pane.setAttribute("aria-label", "Details pane");
     mid.appendChild(nav); mid.appendChild(shade); mid.appendChild(main); mid.appendChild(pane);
@@ -393,6 +395,8 @@
     }
     function only(key) { body.anchor = key; select([key], key); }
     function focusKey(key) {
+      var home = body.closest(".win-window");
+      if (home && !home.classList.contains("is-front")) { return; }   // never pull a window from behind
       var n = nodes().filter(function (x) { return x.getAttribute("data-key") === key; })[0] || list.querySelector(".wf-item[tabindex='0']");
       focusOn(n || list);
     }
@@ -968,6 +972,7 @@
       }
       none.textContent = m.items.length ? "" : m.search ? "No items match your search." : "This folder is empty.";
       none.hidden = !!m.items.length;
+      plug.hidden = !(p === "This PC" && !m.search && !s.dev.usb && s.stick && Object.keys(s.stick).length);
       paint();
       if (refocusList) { focusKey(body.cur); }
     }
