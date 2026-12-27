@@ -148,15 +148,36 @@ def gestures():
     save("gestures", 1061, 998, body)
 
 # ---------- 11. Moving your body to control a computer ----------
-def kinetic():
-    def figure(c, skin, line=INK):   # a person with one arm up and one arm out, centred on 0,0
-        limb = lambda d, col, w: P(d, s=line, sw=w + 5) + P(d, s=col, sw=w)
-        return limb("M-12 60 L-22 128 M12 60 L26 128", "#334155", 22) + limb("M-26 -8 L-66 -40 L-60 -92", skin, 15) + limb("M26 -8 L72 8 L116 -8", skin, 15) + R(-32, -26, 64, 94, c, 18, line, 3) + C(0, -58, 28, skin, line, 3) + P("M-28 -62 C-30 -98 30 -98 28 -62 C14 -76 -14 -76 -28 -62 Z", "#5b3a1e", "none", 0)
-    body = B(0, 0, 800, 600, "#e0e7ff") + B(0, 500, 800, 100, "#c4b5fd") + R(390, 60, 390, 270, "#1f2933", 12, INK, 4) + R(404, 74, 362, 242, "#bbf7d0", 4, "none", 0) + B(404, 264, 362, 52, "#22c55e")
-    body += G(570, 210, .72, figure("#f97316", "#fcd34d")) + C(672, 190, 14, "#facc15", INK, 3) + R(556, 330, 58, 40, "#6b7280", 2) + R(480, 368, 210, 16, "#6b7280", 5)
-    body += R(490, 392, 190, 38, "#111827", 8, INK, 3) + "".join(C(x, 411, 9, c, "#94a3b8", 3) for x, c in ((530, "#38bdf8"), (585, "#ef4444"), (640, "#38bdf8"))) + P("M484 412 L300 250 M484 422 L300 520", s="#1d4ed8", sw=5).replace("/>", ' stroke-dasharray="14 12"/>')
-    body += G(180, 330, 1.45, figure("#1d4ed8", "#e0ac7e")) + mid(618, 476, "Camera and sensors", 32, INK, True) + mid(585, 48, "The game copies the player", 30, INK, True) + mid(180, 578, "Player", 36, INK, True)
-    save("kinetic", 800, 600, body)
+def kinetic():   # after Mark's original photo: player seen from behind, big screen with the tracked skeleton and the game
+    skin, hairc, shirt, blue = "#e8b48c", "#6b3f23", "#1d4ed8", "#38bdf8"
+    def limb(d, col, w, line=INK): return P(d, s=line, sw=w + 8) + P(d, s=col, sw=w)
+    pose = dict(la="M-42 6 L-100 -6 L-108 -88", ra="M42 6 L106 14 L166 -14")   # left arm up, right arm out: used by all three figures
+    hands = ((-108, -88), (166, -14))
+    def skeleton():
+        bone = P(pose["la"].replace("M-42 6", "M0 0 L-42 6") + " M0 0 L42 6 L106 14 L166 -14 M0 -30 V92 M0 92 L-30 140 L-34 196 M0 92 L30 140 L34 196", s="#e9d5ff", sw=7)
+        dots = "".join(C(x, y, 9, "#f472b6", "none", 0) for x, y in ((0,0),(-42,6),(42,6),(-100,-6),(106,14),(-108,-88),(166,-14),(0,92),(-30,140),(30,140),(-34,196),(34,196)))
+        return bone + C(0, -52, 22, "none", "#e9d5ff", 7) + dots
+    def avatar():
+        legs = limb("M-18 88 L-32 140 L-34 192 M18 88 L32 140 L34 192", "#ffffff", 20)
+        arms = limb(pose["la"], "#fbbf24", 16) + limb(pose["ra"], "#fbbf24", 16)
+        racket = G(-108, -88, 1, P("M0 0 L-4 -26", s=INK, sw=9) + f'<ellipse cx="-8" cy="-54" rx="23" ry="30" fill="#fef9c3" stroke="#dc2626" stroke-width="7" transform="rotate(-9 -8 -54)"/>')
+        body = R(-42, -14, 84, 106, "#f97316", 24, INK, 4) + C(0, -48, 30, "#fbbf24", INK, 4) + P("M-30 -50 C-32 -90 32 -90 30 -50 C14 -66 -14 -66 -30 -50 Z", hairc, INK, 3)
+        return legs + arms + body + racket
+    def player():   # from behind
+        arms = limb(pose["la"], skin, 26) + limb(pose["ra"], skin, 26)
+        sleeves = limb("M-40 8 L-86 -2", shirt, 40) + limb("M40 8 L90 12", shirt, 40)
+        back = P("M-62 190 L-56 14 Q-52 -12 -16 -16 H16 Q52 -12 56 14 L62 190 Z", shirt, INK, 4) + P("M-30 8 V186 M0 -8 V188 M30 8 V186 M-54 50 H54 M-56 100 H56 M-58 150 H58", s="#60a5fa", sw=4)
+        head = R(-15, -34, 30, 28, skin, 8, INK, 4) + C(-36, -58, 9, skin, INK, 4) + C(36, -58, 9, skin, INK, 4) + C(0, -62, 38, hairc, INK, 4) + P("M-16 -14 Q0 -30 16 -14", s=INK, sw=4)
+        return arms + "".join(C(x, y, 19, skin, INK, 4) for x, y in hands) + back + sleeves + head
+    dash = lambda d: P(d, s="#1d4ed8", sw=5).replace("/>", ' stroke-dasharray="14 12"/>')
+    body = B(0, 0, 800, 600, "#e0e7ff") + B(0, 520, 800, 80, "#c4b5fd")
+    body += R(28, 58, 744, 300, "#1f2933", 16, INK, 4) + B(44, 74, 270, 268, "#111827") + B(322, 74, 434, 268, "#bae6fd")
+    body += B(322, 236, 434, 106, "#16a34a") + P("M372 342 L420 250 H658 L706 342 M396 296 H682", s="#ffffff", sw=5) + P("M322 236 H756", s=INK, sw=6) + C(668, 122, 17, "#facc15", INK, 4) + P("M694 112 H730 M696 128 H722", s="#64748b", sw=5)
+    body += G(150, 176, .72, skeleton()) + G(522, 198, .66, avatar()) + mid(179, 110, "Skeleton", 30, "#ffffff", True)
+    body += dash("M430 400 L322 388 M430 410 L322 560") + R(424, 374, 230, 46, "#111827", 12, INK, 4) + "".join(C(x, 397, 11, c, "#94a3b8", 4) for x, c in ((462, blue), (539, "#ef4444"), (616, blue)))
+    body += G(190, 470, 1.0, player())
+    body += mid(400, 40, "The game copies the player", 34, INK, True) + mid(582, 466, "Camera and sensors", 36, INK, True) + mid(582, 510, "read the movements", 34, INK) + mid(582, 572, "No controller needed", 36, INK, True)
+    save("kinetic-2", 800, 600, body)
 
 if __name__ == "__main__":
     for draw in (types, tasks, interface, cli, cli_steps, gui_screen, wimp, gui_labels, examples, gestures, kinetic): draw()
