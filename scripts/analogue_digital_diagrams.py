@@ -34,6 +34,9 @@ def person(col="#0f766e", cans=False):   # head and shoulders
     band = P("M-47 2 C-52 -72 52 -72 47 2", s="#374151", sw=9) + R(-58, -14, 20, 38, "#1f2933", 8) + R(38, -14, 20, 38, "#1f2933", 8)
     return top + face + (band if cans else "")
 
+def E(x, y, rx, ry, fill, s=INK, sw=2): return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{fill}" stroke="{s}" stroke-width="{sw}"/>'
+BAD = "#dc2626"
+
 # ---------- 1. Everything digital is stored as binary ----------
 def binary():
     body = B(0, 0, 800, 600, "#0b1220", 14)
@@ -102,12 +105,38 @@ def dac_out():
     save("dac-headphones", 1000, 350, body + label(140, 320, "Computer") + label(350, 62, "Digital") + label(735, 62, "Analogue") + label(886, 320, "Headphones"))
 
 # ---------- 6. A digital music player ----------
-def music_player():
+def music_player_steps():
     body = B(10, 10, 300, 440, "#dbe7f7", 16) + B(350, 10, 300, 440, "#fde68a", 16) + B(690, 10, 300, 440, "#cde8c4", 16)
     body += G(160, 118, 1.2, player()) + bits(160, 270, "10010011", 48) + label(160, 334, "1. The music file", "is stored as", "digital data")
     body += box(500, 118, 190, 130, "DAC", 56) + wave(410, 252, 180, 26, 3) + label(500, 334, "2. The DAC in the", "player makes an", "analogue signal")
     body += G(840, 118, 1.15, person("#7c3aed", True)) + note(736, 98) + note(934, 98, "#be123c") + label(840, 334, "3. Headphones", "turn the signal", "into sound waves")
     save("music-player", 1000, 460, body + "".join(P(f"M{x} 204 L{x + 32} 230 L{x} 256 Z", INK, "#ffffff", 4) for x in (314, 654)))
+
+
+def music_player():   # same layout as Mark's original slide: 1s and 0s on the player, a listener, and the wave she hears
+    skin, hair, cup = "#c98d5e", "#1f2937", "#0d9488"
+    limb = lambda d, w=34: P(d, s=INK, sw=w + 10) + P(d, s=skin, sw=w)
+    # listener, with 0,0 in the middle of her face
+    girl = P("M-98 -10 C-104 -128 104 -128 98 -10 C104 60 132 110 104 158 C60 186 -60 186 -104 158 C-132 110 -104 60 -98 -10 Z", hair, INK, 5)
+    girl += limb("M96 190 L166 176 L132 74") + P("M-140 300 C-144 170 -92 136 -34 122 H34 C92 136 144 170 140 300 Z", "#f59e0b", INK, 5) + P("M-30 80 H30 V122 Q0 150 -30 122 Z", "#b57a4c", INK, 4)
+    girl += P("M84 150 C122 158 142 176 150 204 L98 218 Z", "#f59e0b", INK, 5) + P("M8 196 l10 21 23 3 -17 16 4 23 -20 -11 -20 11 4 -23 -17 -16 23 -3 Z", "#fef3c7", INK, 3)
+    girl += P("M-84 -6 C-86 70 -46 98 0 98 C46 98 86 70 84 -6 C80 -84 -80 -84 -84 -6 Z", skin, INK, 5) + P("M-88 -4 C-96 -92 -40 -106 8 -102 C60 -104 96 -84 88 -4 C80 -34 58 -52 30 -62 C2 -34 -58 -30 -88 -4 Z", hair, INK, 4)
+    girl += P("M-54 6 Q-36 -18 -18 6 M18 6 Q36 -18 54 6", s=INK, sw=7) + "".join(E(x, 32, 14, 9, "#e8795f", "none", 0) for x in (-52, 52)) + P("M0 14 Q9 26 -2 30", s="#94572f", sw=5) + P("M-32 44 Q0 92 32 44 Z", "#ffffff", INK, 4)
+    girl += P("M-100 -4 C-112 -146 112 -146 100 -4", s=INK, sw=24) + P("M-100 -4 C-112 -146 112 -146 100 -4", s=cup, sw=14) + "".join(E(x, 12, 25, 40, cup, INK, 5) + E(x*1.06, 12, 10, 22, "#99f6e4", "none", 0) for x in (-102, 102))
+    girl += "".join(P(f"M112 {y} H138", s=INK, sw=20) + P(f"M112 {y} H138", s=skin, sw=12) for y in (32, 48, 64))   # fingers on the headphones
+    girl += P("M-100 52 C-124 120 -20 130 -66 178", s=INK, sw=12) + P("M-100 52 C-124 120 -20 130 -66 178", s="#5eead4", sw=6) + limb("M-116 226 L-126 286 L-84 262", 30) + P("M-138 236 C-140 190 -124 162 -100 154 L-84 232 Z", "#f59e0b", INK, 5)
+    girl += G(-66, 236, .78, player()) + "".join(P(f"M-108 {y} H-90", s=INK, sw=19) + P(f"M-108 {y} H-90", s=skin, sw=11) for y in (232, 248, 264))
+    pts = [(690 + i, 330 - (6 + 74*sin(pi*i/290)**2)*sin(2*pi*i/29)) for i in range(0, 291)]
+    line = P("M" + " L".join(f"{a} {b:.1f}" for a, b in pts), s="#1d4ed8", sw=8)
+    key = lambda x, y, t, w: mid(x, y, t, 37, "#1d4ed8", True) + P(f"M{x - w/2} {y + 9} H{x + w/2}", s="#1d4ed8", sw=4)
+    b = B(0, 0, 1000, 570, "#eff6ff") + '<clipPath id="m"><rect width="1000" height="486"/></clipPath><g clip-path="url(#m)">' + G(478, 190, 1, girl) + "</g>"
+    b += R(20, 40, 250, 230, "#ffffff", 8, INK, 5) + "".join(bits(145, 97 + i*50, t, 46, INK) for i, t in enumerate(("1001 0011", "0010 1110", "1010 0101", "0001 0011")))
+    b += mid(145, 322, "The data on the", 35) + mid(145, 366, "MP3 player is", 35) + key(145, 412, "digital data", 206)
+    b += P("M272 250 L376 398", s=BAD, sw=5) + C(376, 398, 7, BAD, "none", 0) + P("M690 128 L610 188", s=BAD, sw=5) + C(610, 188, 7, BAD, "none", 0)
+    b += mid(838, 82, "The music in her", 35) + mid(838, 126, "ears is an", 35) + key(838, 172, "analogue", 160) + key(838, 220, "sound wave", 196) + line
+    b += note(306, 90, "#7c3aed", 1.1) + note(306, 184, "#db2777", .9) + note(640, 66, "#db2777", .9) + note(612, 122, "#7c3aed", .8)
+    b += B(0, 486, 1000, 84, "#1d5f8a") + mid(500, 541, "The DAC in the player changes digital to analogue.", 37, "#ffffff", True)
+    save("music-player-2", 1000, 570, b)
 
 # ---------- 7. A sound card does both jobs (laid out like Mark's original picture) ----------
 def step(x, y, n, lines, w):   # cream label, centred on x, with its step number on the top left corner
@@ -137,4 +166,4 @@ def sound_card_ports():
     save("sound-card-connections", 1400, 720, body + step(440, 36, 1, ("The microphone plugs", "into the ADC port"), 420) + step(490, 588, 2, ("The speakers plug", "into the DAC port"), 360))
 
 if __name__ == "__main__":
-    for draw in (binary, ear, clock_jump, typed_text, adc, dac, mic_adc, dac_out, music_player, sound_card_steps, sound_card_ports): draw()
+    for draw in (binary, ear, clock_jump, typed_text, adc, dac, mic_adc, dac_out, music_player_steps, music_player, sound_card_steps, sound_card_ports): draw()
