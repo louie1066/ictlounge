@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Going down and up with cd</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="a6d28d9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d28d9"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="24" width="130" height="62" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="85" y="65" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">C:\</text>
+  <path d="M170 164V100Q170 96 174 96H231.2L244.8 107H336Q340 107 340 111V164Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="255.0" y="144.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Sam</text>
+  <path d="M270 290V226Q270 222 274 222H331.2L344.8 233H436Q440 233 440 237V290Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="355.0" y="270.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Comet</text>
+  <path d="M370 416V352Q370 348 374 348H431.2L444.8 359H536Q540 359 540 363V416Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="455.0" y="396.86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Music</text>
+  <path d="M346 140Q396 144 398 226" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <text x="394" y="126" font-size="22" text-anchor="start" fill="#1d4ed8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">cd Comet</text>
+  <path d="M446 266Q500 270 504 350" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <text x="494" y="254" font-size="22" text-anchor="start" fill="#1d4ed8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">cd Music</text>
+  <path d="M364 386Q312 382 310 298" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="262" y="378" font-size="24" text-anchor="middle" fill="#15803d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">cd ..</text>
+  <path d="M455 420V448H64V92" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a6d28d9)"/>
+  <text x="130" y="434" font-size="26" text-anchor="middle" fill="#6d28d9" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">cd \</text>
+  <circle cx="554" cy="364" r="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="592" y="394" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">You are</text>
+  <text x="592" y="418" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">here</text>
+</svg>

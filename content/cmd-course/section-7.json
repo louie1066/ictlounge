@@ -1,0 +1,969 @@
+{
+ "lessons": [
+  {
+   "id": "facts-about-your-pc",
+   "title": "Facts About the PC",
+   "summary": "Ask Windows what kind of computer this is, and pick out the line you need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three quick answers",
+     "html": "<p>When something is wrong, a helper first asks: what computer is this?</p><p>You already know <code>hostname</code> (the name) and <code>ver</code> (the Windows version). The command <code>vol</code> shows the label and number of a drive. A <strong>label</strong> is a name that a person can give to a drive.</p>",
+     "code": [
+      "hostname",
+      "ver",
+      "vol",
+      "vol d:"
+     ],
+     "after": "<p><code>vol</code> alone shows the drive that you are on. <code>vol d:</code> shows drive D.</p>",
+     "cheat": [
+      {
+       "code": "vol",
+       "say": "Shows the label and number of a drive"
+      },
+      {
+       "code": "vol d:",
+       "say": "The same for drive D"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The long report",
+     "html": "<p><code>systeminfo</code> makes a report about the whole PC: its name, its Windows, its memory and much more.</p><!--term--><p>A real PC needs a few seconds for this, and its report is much longer than the one on the practice PC.</p>",
+     "terms": [
+      {
+       "word": "Memory (RAM)",
+       "say": "The fast space where the PC keeps what it is working on now.",
+       "eg": "Total Physical Memory"
+      }
+     ],
+     "code": [
+      "systeminfo"
+     ],
+     "cheat": [
+      {
+       "code": "systeminfo",
+       "say": "A report about the PC"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep only one line",
+     "html": "<p>A long report is hard to read. Use a pipe and <code>findstr</code> from Section 6 to keep the line that you want.</p>",
+     "code": [
+      "systeminfo | findstr /c:\"OS Name\"",
+      "systeminfo | findstr \"Memory\""
+     ],
+     "after": "<p>The first line keeps the name of Windows. The second keeps every line with the word <code>Memory</code>.</p>",
+     "cheat": [
+      {
+       "code": "systeminfo | findstr \"Memory\"",
+       "say": "Keeps only the lines about memory"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will systeminfo | findstr /c:\"Host Name\" show?",
+     "options": [
+      "Only the line with the name of the PC",
+      "The whole report",
+      "A list of all the people on the PC",
+      "Only the words Host Name, with no name"
+     ],
+     "answer": 0,
+     "explain": "findstr keeps the whole line that contains the text. Here that line has the name of the PC.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the pipe",
+     "ask": "Complete the line that shows only the type of system.",
+     "code": [
+      "systeminfo [[|]] [[findstr]] /c:\"System Type\""
+     ],
+     "extra": [
+      ">",
+      "sort"
+     ],
+     "explain": "The pipe passes the report to findstr, and findstr keeps the matching line."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: save the facts",
+     "html": "<p>The IT helper asks how much memory the studio PC has. Save only the lines about <strong>memory</strong> in a file called <code>pc-facts.txt</code>, in the Comet folder.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "pc-facts.txt has the memory lines",
+       "fail": "Use systeminfo, a pipe, findstr \"Memory\", and then > pc-facts.txt",
+       "path": "pc-facts.txt",
+       "text": [
+        "Total Physical Memory",
+        "Available Physical Memory"
+       ]
+      },
+      {
+       "type": "file_lacks",
+       "label": "Only the memory lines are saved",
+       "fail": "Do not save the whole report. Keep it short with findstr.",
+       "path": "pc-facts.txt",
+       "text": "Host Name"
+      }
+     ],
+     "solution": [
+      "systeminfo | findstr \"Memory\" > pc-facts.txt"
+     ],
+     "hint": "Build the line in three parts: the report, | findstr, and > with the file name."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can get the facts about a PC in seconds.</p><p>Such reports say a lot about a computer. Do not put them on public websites.</p>",
+     "remember": [
+      "<code>ver</code>, <code>hostname</code> and <code>vol</code> give quick answers.",
+      "<code>systeminfo</code> gives a long report.",
+      "Pipe it into <code>findstr</code> to keep only the line you need."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "running-programs",
+   "title": "Running Programs",
+   "summary": "See which programs are running, and close one that does not answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is running now?",
+     "html": "<p>The command <code>tasklist</code> shows every program that is running at this moment.</p><!--term--><p>Each line shows the name, a number called the <strong>PID</strong> (process ID), and how much memory it uses. A real PC shows a much longer list.</p>",
+     "terms": [
+      {
+       "word": "Process",
+       "say": "A program that is running now.",
+       "eg": "notepad.exe"
+      }
+     ],
+     "code": [
+      "tasklist"
+     ],
+     "cheat": [
+      {
+       "code": "tasklist",
+       "say": "Lists the running programs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Find one program",
+     "html": "<p>To look for one program, pipe the list into <code>find</code>. Add <code>/i</code>, so that capitals do not matter.</p>",
+     "code": [
+      "tasklist | find /i \"player\""
+     ],
+     "after": "<p>If nothing comes out, no program with that word in its name is running.</p>",
+     "cheat": [
+      {
+       "code": "tasklist | find /i \"name\"",
+       "say": "Looks for one program"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Close a program",
+     "html": "<p><code>taskkill</code> closes a program. Give the name with <code>/im</code> (image name), or the number with <code>/pid</code>.</p><p><strong>Before you do this:</strong> work that is not saved can be lost. All processes with that name are closed. Look with <code>tasklist</code> first.</p><p><strong>Never close programs that belong to Windows,</strong> such as <code>explorer.exe</code>, <code>svchost.exe</code> or <code>System</code>. The desktop can disappear or the PC can stop working properly. The practice PC is more forgiving than a real one.</p>",
+     "code": [
+      "taskkill /im notepad.exe",
+      "tasklist | find /i \"notepad\""
+     ],
+     "after": "<p>The first line asks Notepad to close. On a real PC, a program can then ask you to save your work. The second line shows nothing, so Notepad is gone.</p>",
+     "cheat": [
+      {
+       "code": "taskkill /im notepad.exe",
+       "say": "Asks a program to close"
+      },
+      {
+       "code": "taskkill /pid 6420",
+       "say": "The same, with the number from tasklist"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is safe to close when you have finished with it?",
+     "options": [
+      "notepad.exe",
+      "explorer.exe",
+      "svchost.exe",
+      "System"
+     ],
+     "answer": 0,
+     "explain": "Notepad is a program that you started. The other three belong to Windows.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "When a program does not answer",
+     "html": "<p>Sometimes a program freezes. It does not react to anything. At Comet FM, <code>jingle-maker.exe</code> often does this. The normal way to close it does not work:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: taskkill /im jingle-maker.exe\"><code>C:\\Users\\Sam&gt;<b>taskkill /im jingle-maker.exe</b>\nERROR: The process \"jingle-maker.exe\" with PID 9004 could not be terminated.\nReason: This process can only be terminated forcefully (with /F option).</code></pre><p>The switch <code>/f</code> (force) closes it at once. The program gets <strong>no chance to save</strong>. So use <code>/f</code> only when the normal way has failed, and check the name twice.</p>",
+     "code": [
+      "tasklist | find /i \"jingle\"",
+      "taskkill /f /im jingle-maker.exe"
+     ],
+     "cheat": [
+      {
+       "code": "taskkill /f /im name.exe",
+       "say": "Forces a program to close. Unsaved work is lost"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does /f do in taskkill?",
+     "options": [
+      "It closes the program by force, without saving",
+      "It finds the program in the list",
+      "It closes the program and saves the file first",
+      "It closes every program on the PC"
+     ],
+     "answer": 0,
+     "explain": "/f means force. Work that was not saved is lost.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: close the music player",
+     "html": "<p>The show is over. Look for <code>player.exe</code> in the list of processes, then close it the <strong>normal</strong> way, without force.</p>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks at the list first",
+       "fail": "Start with tasklist.",
+       "pattern": "^tasklist\\b"
+      },
+      {
+       "type": "output_has",
+       "label": "Asks the player to close",
+       "fail": "Use taskkill, the switch /im and the name player.exe. Leave out /f.",
+       "text": "Sent termination signal to the process \"player.exe\""
+      }
+     ],
+     "solution": [
+      "tasklist | find /i \"player\"",
+      "taskkill /im player.exe"
+     ],
+     "hint": "First tasklist. Then taskkill /im with the whole name, ending in .exe"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the frozen jingle maker",
+     "html": "<p><code>jingle-maker.exe</code> does not answer. Look at the list of processes, try to close it, and then force it.</p>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Looks at the list first",
+       "fail": "Start with tasklist.",
+       "pattern": "^tasklist\\b"
+      },
+      {
+       "type": "output_has",
+       "label": "Closes jingle-maker.exe",
+       "fail": "The normal way fails. Add /f to force it: taskkill /f /im and the name.",
+       "text": "The process \"jingle-maker.exe\" with PID 9004 has been terminated"
+      }
+     ],
+     "solution": [
+      "tasklist",
+      "taskkill /f /im jingle-maker.exe"
+     ],
+     "hint": "You need taskkill with two switches: /f and /im."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can see what a PC is busy with, and stop one program without restarting the whole PC.</p>",
+     "remember": [
+      "<code>tasklist</code> shows the processes. Look before you close.",
+      "<code>taskkill /im name.exe</code> asks a program to close.",
+      "<code>/f</code> forces it, and unsaved work is lost. Never close Windows' own programs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network-address",
+   "title": "Your Network Address",
+   "summary": "Read ipconfig: the address of the PC and the way out to the internet.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every device has an address",
+     "html": "<p>Computers on a network send messages to each other. To do that, each one needs an address, like houses in a street. It is called the <strong>IP address</strong>, and it looks like four numbers with dots.</p><p>At home or at school, a box called a <strong>router</strong> connects your devices and passes messages to the internet. Its address is called the <strong>default gateway</strong>: the gate that leads out.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "IP address",
+       "say": "The number that a device has on a network.",
+       "eg": "192.168.1.24"
+      },
+      {
+       "word": "Router",
+       "say": "The box that links your devices to each other and to the internet.",
+       "eg": "192.168.1.1"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/home-network.svg",
+      "alt": "A PC, a printer and a phone are linked to a router. The router has a line to the internet. The PC shows its IP address and the router shows the gateway address.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Ask for your address",
+     "html": "<p>Type <code>ipconfig</code>.</p>",
+     "code": [
+      "ipconfig"
+     ],
+     "after": "<ul><li><strong>IPv4 Address</strong> is the address of this PC.</li><li><strong>Default Gateway</strong> is the address of the router.</li><li><strong>Subnet Mask</strong> helps the PC know which addresses are on the same local network.</li></ul><p>A real PC often shows more parts, for example for a cable, Bluetooth or IPv6, a newer and longer kind of address. Look for the part that is connected.</p>",
+     "cheat": [
+      {
+       "code": "ipconfig",
+       "say": "Shows the network addresses of the PC"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In ipconfig, what is the Default Gateway?",
+     "options": [
+      "The address of the router",
+      "The address of this PC",
+      "The name of the website you use",
+      "The password of the Wi-Fi"
+     ],
+     "answer": 0,
+     "explain": "The gateway is the way out of your local network. At home, that is the router.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "All the details",
+     "html": "<p>Add <code>/all</code> to see more, such as the name of the PC and the <strong>DNS server</strong>. You will learn what that does in a later lesson.</p>",
+     "code": [
+      "ipconfig /all"
+     ],
+     "after": "<p>The <strong>Physical Address</strong> is a number that belongs to the network part of the PC. Treat these details as private.</p>",
+     "cheat": [
+      {
+       "code": "ipconfig /all",
+       "say": "Shows every network detail"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Only the line you want",
+     "html": "<p>Again, a pipe helps you.</p>",
+     "code": [
+      "ipconfig | findstr \"IPv4\"",
+      "ipconfig | findstr /c:\"Default Gateway\""
+     ],
+     "cheat": [
+      {
+       "code": "ipconfig | findstr \"IPv4\"",
+       "say": "Shows only the address of the PC"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the switch",
+     "ask": "Complete the line that shows only the gateway.",
+     "code": [
+      "ipconfig | findstr [[/c:]]\"Default Gateway\""
+     ],
+     "extra": [
+      "/s",
+      "/m"
+     ],
+     "explain": "/c: keeps the two words together as one phrase."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write down the router",
+     "html": "<p>Save only the <strong>Default Gateway</strong> line in a file called <code>router.txt</code>, in the Comet folder.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "router.txt has the gateway",
+       "fail": "Use ipconfig, a pipe, findstr /c:\"Default Gateway\" and then > router.txt",
+       "path": "router.txt",
+       "text": [
+        "Default Gateway",
+        "192.168.1.1"
+       ]
+      },
+      {
+       "type": "file_lacks",
+       "label": "Only that line is saved",
+       "fail": "Keep only the gateway line with findstr.",
+       "path": "router.txt",
+       "text": "IPv4"
+      }
+     ],
+     "solution": [
+      "ipconfig | findstr /c:\"Default Gateway\" > router.txt"
+     ],
+     "hint": "ipconfig first, then | findstr, then > and the file name."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know where to find the two most useful addresses on a PC.</p>",
+     "remember": [
+      "<code>ipconfig</code> shows the IP address and the gateway.",
+      "The gateway is your router.",
+      "<code>ipconfig /all</code> shows every detail."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ping-a-computer",
+   "title": "Ping: Is Anyone There?",
+   "summary": "Send a short message to another computer and read the answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Knock on the door",
+     "html": "<p><code>ping</code> sends a few small messages to another device and waits for an answer. It is like knocking on a door.</p><p><strong>Only test computers that you own or may test.</strong> Your own router is a good start.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Ping",
+       "say": "A test that sends a small message and times the answer.",
+       "eg": "ping 192.168.1.1"
+      }
+     ],
+     "code": [
+      "ping 192.168.1.1"
+     ],
+     "after": "<p>Read three things:</p><ul><li><strong>Reply from</strong>: an answer came back.</li><li><strong>time</strong>: how long it took, in milliseconds (thousandths of a second). Smaller is faster.</li><li><strong>Lost</strong>: how many messages got no answer. 0% is what you hope for.</li></ul><p>Your router may have another address. Use the gateway from <code>ipconfig</code>.</p>",
+     "cheat": [
+      {
+       "code": "ping 192.168.1.1",
+       "say": "Checks if that device answers"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ping a name, and choose how often",
+     "html": "<p>You can give <code>ping</code> the name of a website too. The PC first turns the name into an IP address, and shows it in <code>[ ]</code>.</p><p>With <code>-n</code> you choose the number of messages. Without it, Windows sends four. For <code>ping</code>, the switch starts with <code>-</code>.</p>",
+     "code": [
+      "ping -n 2 www.example.com"
+     ],
+     "after": "<p>The practice PC has a pretend internet. The addresses and times on a real PC are different.</p>",
+     "cheat": [
+      {
+       "code": "ping -n 2 name",
+       "say": "Sends 2 messages instead of 4"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A ping shows Lost = 0 (0% loss). What does this mean?",
+     "options": [
+      "Every message got an answer",
+      "No message got an answer",
+      "The test did not start",
+      "The PC has no address"
+     ],
+     "answer": 0,
+     "explain": "Lost counts the messages without an answer. 0 is the best result.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "When there is no answer",
+     "html": "<p>Two messages mean different problems:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: ping -n 2 192.168.1.99; ping www.exmple.com\"><code>C:\\Users\\Sam&gt;<b>ping -n 2 192.168.1.99</b>\n\nPinging 192.168.1.99 with 32 bytes of data:\nRequest timed out.\nRequest timed out.\n\nPing statistics for 192.168.1.99:\n    Packets: Sent = 2, Received = 0, Lost = 2 (100% loss),\n\nC:\\Users\\Sam&gt;<b>ping www.exmple.com</b>\nPing request could not find host www.exmple.com. Please check the name and try again.</code></pre><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Message</th><th scope=\"col\">What it tells you</th></tr></thead><tbody><tr><td>Request timed out</td><td>The message was sent, but no answer came back in time.</td></tr><tr><td>could not find host</td><td>The PC could not turn the name into an address. Check the spelling first.</td></tr></tbody></table></div><p>No answer does not always mean that a computer is off. Many computers are set to ignore ping.</p>",
+     "cheat": [
+      {
+       "code": "Request timed out",
+       "say": "No answer came back"
+      },
+      {
+       "code": "could not find host",
+       "say": "The name did not give an address"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You see \"Ping request could not find host\". What do you check first?",
+     "options": [
+      "The spelling of the name",
+      "The paper in the printer",
+      "The free space on drive D",
+      "The date on the PC"
+     ],
+     "answer": 0,
+     "explain": "A small spelling mistake gives a name that does not exist.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two knocks",
+     "html": "<p>Test the studio's connection. First ping the router, <code>192.168.1.1</code>. Then ping <code>www.example.com</code> with only <strong>two</strong> messages.</p>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "The router answers",
+       "fail": "Type ping and the router's address.",
+       "text": "Reply from 192.168.1.1"
+      },
+      {
+       "type": "typed",
+       "label": "Sends two messages to the website",
+       "fail": "Use ping -n 2 and then the name.",
+       "pattern": "^ping(?=.*\\s-n 2\\b).*\\swww\\.example\\.com(\\s|$)"
+      }
+     ],
+     "solution": [
+      "ping 192.168.1.1",
+      "ping -n 2 www.example.com"
+     ],
+     "hint": "The switch for the number of messages is -n, followed by the number."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>With <code>ping</code> you can tell how far your messages get.</p>",
+     "remember": [
+      "<code>ping</code> checks for an answer and measures the time.",
+      "<code>-n</code> sets the number of messages.",
+      "Timed out means no answer. Could not find host means the name did not work."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "names-and-network-checks",
+   "title": "Names and Step by Step Checks",
+   "summary": "Look up website names, and find where a network problem is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names and numbers",
+     "html": "<p>You type names such as <code>www.example.com</code>. Computers need IP addresses. A <strong>DNS server</strong> is like a phone's contact list: you give it a name, and it gives back the number.</p><p><code>nslookup</code> asks the DNS server directly.</p><!--term-->",
+     "terms": [
+      {
+       "word": "DNS",
+       "say": "The system that turns website names into IP addresses.",
+       "eg": "nslookup www.example.com"
+      }
+     ],
+     "code": [
+      "nslookup www.example.com"
+     ],
+     "after": "<p>The first two lines say which server answered. The last lines give the name and its address.</p>",
+     "cheat": [
+      {
+       "code": "nslookup name",
+       "say": "Asks for the IP address of a name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Clear the saved answers",
+     "html": "<p>Your PC remembers answers for a while, so that it does not have to ask every time. Sometimes a saved answer is old or wrong. <code>ipconfig /flushdns</code> empties that memory. The PC then asks again.</p><p>It is safe, but it does not cure every name problem.</p>",
+     "code": [
+      "ipconfig /flushdns"
+     ],
+     "cheat": [
+      {
+       "code": "ipconfig /flushdns",
+       "say": "Forgets the saved name answers"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "See the road",
+     "html": "<p>Messages pass through several routers on the way. <code>tracert</code> (trace route) lists them, one line for each step. Each step is called a <strong>hop</strong>.</p><p>On a real PC this can take a while, and some lines show <code>*</code> because that router does not answer. Press Ctrl + C to stop it.</p>",
+     "code": [
+      "tracert www.example.com"
+     ],
+     "cheat": [
+      {
+       "code": "tracert name",
+       "say": "Shows the steps on the way to a computer"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does nslookup do?",
+     "options": [
+      "It finds the IP address of a name",
+      "It closes a program that froze",
+      "It shows the files on the router",
+      "It makes the internet faster"
+     ],
+     "answer": 0,
+     "explain": "nslookup asks a DNS server which address belongs to a name.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Check one step at a time",
+     "html": "<p>When a website does not open, start close and move outwards. The first step that fails shows you where to look.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Step</th><th scope=\"col\">Command</th><th scope=\"col\">If it fails</th></tr></thead><tbody><tr><td>1. This PC</td><td><code>ipconfig</code></td><td>Check that Wi-Fi is on or the cable is in.</td></tr><tr><td>2. The router</td><td><code>ping</code> the gateway</td><td>The problem is between the PC and the router.</td></tr><tr><td>3. An internet address</td><td><code>ping</code> an IP address</td><td>The router may have no internet.</td></tr><tr><td>4. A name</td><td><code>ping</code> a name</td><td>If step 3 worked, look at names (DNS).</td></tr></tbody></table></div><p>Remember that some devices ignore ping, so choose one that you know usually answers.</p>",
+     "image": {
+      "src": "cmd-course/checkup-steps.svg",
+      "alt": "Four steps in a row from near to far: this PC, the router, an internet address, a website name.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: names do not work",
+     "html": "<p>The studio PC cannot open <code>www.example.com</code>. The server's IP address is <code>203.0.113.10</code>.</p><ol><li>Ping the name. It fails.</li><li>Ping the IP address. It works, so the problem is with names.</li><li>Empty the saved name answers.</li><li>Ping the name again.</li></ol>",
+     "cmd": {
+      "net": "nodns"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Pings the IP address",
+       "fail": "Ping 203.0.113.10",
+       "text": "Reply from 203.0.113.10"
+      },
+      {
+       "type": "output_has",
+       "label": "Clears the saved answers, then the name works",
+       "fail": "Use ipconfig /flushdns, then ping www.example.com again.",
+       "text": [
+        "Successfully flushed the DNS Resolver Cache",
+        "Pinging www.example.com [203.0.113.10]"
+       ]
+      }
+     ],
+     "solution": [
+      "ping www.example.com",
+      "ping 203.0.113.10",
+      "ipconfig /flushdns",
+      "ping www.example.com"
+     ],
+     "hint": "The command to empty the saved answers belongs to ipconfig.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "A PC with no connection",
+     "html": "<p>This is what <code>ipconfig</code> can look like when the PC is not on the network:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: ipconfig\"><code>C:\\Users\\Sam&gt;<b>ipconfig</b>\n\nWindows IP Configuration\n\n\nWireless LAN adapter Wi-Fi:\n\n   Media State . . . . . . . . . . . : Media disconnected\n   Connection-specific DNS Suffix  . :</code></pre><p><strong>Media disconnected</strong> means that this connection is not linked. On a real PC, first switch Wi-Fi on and join your network, or plug in the cable.</p><p>If the PC is connected but its address looks wrong, <code>ipconfig /renew</code> asks the router for an address again.</p><p>The practice PC is simpler than a real one: here, <code>ipconfig /renew</code> also brings the connection back. On a real PC it cannot switch Wi-Fi on.</p>",
+     "cheat": [
+      {
+       "code": "ipconfig /renew",
+       "say": "Asks for an IP address again"
+      },
+      {
+       "code": "Media disconnected",
+       "say": "This connection is not linked"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: back on the network",
+     "html": "<p>On this practice PC the connection is gone. Look at <code>ipconfig</code>, ask for an address again, then check that the router answers.</p>",
+     "cmd": {
+      "net": "off"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Sees the problem first",
+       "fail": "Start with ipconfig.",
+       "text": "Media disconnected"
+      },
+      {
+       "type": "output_has",
+       "label": "Gets an address and reaches the router",
+       "fail": "Use ipconfig /renew, then ping 192.168.1.1",
+       "text": [
+        "IPv4 Address",
+        "Reply from 192.168.1.1"
+       ]
+      }
+     ],
+     "solution": [
+      "ipconfig",
+      "ipconfig /renew",
+      "ping 192.168.1.1"
+     ],
+     "hint": "Three commands: ipconfig, ipconfig with a switch, and ping."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A good helper does not guess. They test one step, read the answer, and only then go on.</p>",
+     "remember": [
+      "DNS turns names into addresses. <code>nslookup</code> asks it.",
+      "<code>ipconfig /flushdns</code> empties the saved answers.",
+      "Check in this order: PC, router, internet address, name."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run-as-administrator",
+   "title": "Commands for Administrators",
+   "summary": "Learn why Windows refuses some commands, and what two repair tools are for.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Not everyone may change everything",
+     "html": "<p>Some commands can change Windows itself. Windows only runs them for an <strong>administrator</strong>, and only in a window that was started with <strong>Run as administrator</strong>.</p><!--term--><p>On your own PC, you open such a window like this: search for cmd, right-click <strong>Command Prompt</strong>, and choose <strong>Run as administrator</strong>.</p><p>At school or work, ask the IT helper. Never try to get round a refusal.</p>",
+     "terms": [
+      {
+       "word": "Administrator",
+       "say": "A person or account that may change the settings of the whole PC.",
+       "eg": "Run as administrator"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/run-as-admin.svg",
+      "alt": "A right-click menu on Command Prompt with the entry Run as administrator marked, and a shield.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "System File Checker",
+     "html": "<p><code>sfc /scannow</code> checks the important files of Windows and tries to repair damaged ones. The practice PC is a normal window, so it refuses, just like a real one:</p>",
+     "code": [
+      "sfc /scannow"
+     ],
+     "error_ok": true,
+     "after": "<p>Read the message. It does not say that the command is wrong. It says that you do not have the right to run it here.</p>",
+     "cheat": [
+      {
+       "code": "sfc /scannow",
+       "say": "Checks and repairs Windows files (administrator)"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Check Disk",
+     "html": "<p><code>chkdsk</code> checks a drive for errors. Without switches it only looks and reports. With <code>/f</code> it also repairs, which can need a restart. Use it on the advice of someone who knows the PC, and make a backup first.</p><p>It needs an administrator too, so the practice PC refuses.</p>",
+     "code": [
+      "chkdsk"
+     ],
+     "error_ok": true,
+     "cheat": [
+      {
+       "code": "chkdsk",
+       "say": "Checks a drive for errors (administrator)"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A command says that you must be an administrator. What should you do at school?",
+     "options": [
+      "Ask the IT helper",
+      "Try other people's passwords",
+      "Type the command again and again",
+      "Delete some Windows files"
+     ],
+     "answer": 0,
+     "explain": "The refusal protects the PC. Ask the person who looks after it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "sfc /scannow is for checking the important files of Windows.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It can also repair damaged ones. It needs an administrator window."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: report to the IT helper",
+     "html": "<p>Try <code>sfc /scannow</code> and read the refusal. Then write a note: save the text <code>Please run sfc as administrator</code> in <code>help-note.txt</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Tries sfc",
+       "fail": "Type sfc /scannow. It is fine that it is refused.",
+       "pattern": "^sfc /scannow$",
+       "any": true
+      },
+      {
+       "type": "file_has",
+       "label": "Writes the note",
+       "fail": "Use echo, the text, then > help-note.txt",
+       "path": "help-note.txt",
+       "text": "Please run sfc as administrator"
+      }
+     ],
+     "solution": [
+      "sfc /scannow",
+      "echo Please run sfc as administrator > help-note.txt"
+     ],
+     "hint": "The second command is an echo with the > sign from Section 3.",
+     "error_ok": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>A refusal is not a fault. It is Windows protecting itself.</p>",
+     "remember": [
+      "Some commands need Run as administrator.",
+      "<code>sfc /scannow</code> checks Windows files. <code>chkdsk</code> checks a drive.",
+      "On a PC that is not yours, ask. Do not get round it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know, then rescue a show that cannot start.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which command lists the programs that are running?",
+     "options": [
+      "tasklist",
+      "taskkill",
+      "systeminfo",
+      "ipconfig"
+     ],
+     "answer": 0,
+     "explain": "tasklist lists them. taskkill closes them.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which two facts does plain ipconfig give you?",
+     "options": [
+      "The PC's IP address and the gateway",
+      "The Wi-Fi password and the PC's name",
+      "The free memory and the Windows version",
+      "The running programs and their numbers"
+     ],
+     "answer": 0,
+     "explain": "ipconfig shows the network addresses, including the IPv4 address and the default gateway.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The router answers ping, and an internet IP address answers too. A website name does not. Where is the problem likely to be?",
+     "options": [
+      "With names (DNS)",
+      "With the cable to the router",
+      "With the PC's memory",
+      "With the screen"
+     ],
+     "answer": 0,
+     "explain": "The network works, so look at how names are turned into addresses.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which computers may you test with ping and tracert?",
+     "options": [
+      "Ones you own or are allowed to test",
+      "Any computer that you can find",
+      "Only computers in other countries",
+      "Only computers that are switched off"
+     ],
+     "answer": 0,
+     "explain": "Always have the right or the permission to test.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: help desk, the show cannot start",
+     "html": "<p>The presenter calls: \"The jingle maker is frozen, and the internet is gone!\" The show starts in ten minutes. Work step by step.</p><ol><li>Look at the running programs, and force <code>jingle-maker.exe</code> to close.</li><li>Look at the network with <code>ipconfig</code>.</li><li>Ask for an address again. (On a real PC you would first check Wi-Fi and the cable.)</li><li>Ping the router, <code>192.168.1.1</code>, then <code>www.example.com</code>.</li><li>Save the line with the PC's IPv4 address in <code>report.txt</code> in the Comet folder.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "net": "off"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Closes the frozen jingle maker",
+       "fail": "Use taskkill with /f and /im jingle-maker.exe",
+       "text": "The process \"jingle-maker.exe\" with PID 9004 has been terminated"
+      },
+      {
+       "type": "output_has",
+       "label": "Finds the network problem",
+       "fail": "Run ipconfig before you fix anything.",
+       "text": "Media disconnected"
+      },
+      {
+       "type": "output_has",
+       "label": "Router and website answer",
+       "fail": "Use ipconfig /renew. Then ping the router, and then the website.",
+       "text": [
+        "Reply from 192.168.1.1",
+        "Pinging www.example.com"
+       ]
+      },
+      {
+       "type": "file_has",
+       "label": "report.txt has the IPv4 address",
+       "fail": "Use ipconfig | findstr \"IPv4\" > report.txt, after the network is back.",
+       "path": "report.txt",
+       "text": [
+        "IPv4 Address",
+        "192.168.1.24"
+       ]
+      }
+     ],
+     "solution": [
+      "tasklist",
+      "taskkill /f /im jingle-maker.exe",
+      "ipconfig",
+      "ipconfig /renew",
+      "ping 192.168.1.1",
+      "ping www.example.com",
+      "ipconfig | findstr \"IPv4\" > report.txt"
+     ],
+     "hint": "Take the steps in order. Each one uses a command from this section.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "On air!",
+     "html": "<p>The show starts on time. You found two problems and fixed them, one step at a time.</p><p>In Section 8, you will put commands in a file, so that one word runs them all.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A for loop takes one file at a time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="a6d28d9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d28d9"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <path d="M14 130H39.92L50 140.08V176H14Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39.92 130V140.08H50" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="58" y="160" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">neon-rain.mp3</text>
+  <path d="M14 192H39.92L50 202.08V238H14Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39.92 192V202.08H50" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="58" y="222" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">paper-moon.mp3</text>
+  <path d="M14 254H39.92L50 264.08V300H14Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39.92 254V264.08H50" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="58" y="284" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">rocket-ride.mp3</text>
+  <path d="M224 215H292" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <rect x="300" y="178" width="92" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="346" y="226" font-size="34" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">%f</text>
+  <path d="M398 215H450" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <rect x="456" y="178" width="170" height="74" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <text x="541" y="224" font-size="24" text-anchor="middle" fill="#cccccc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">echo %f</text>
+  <path d="M541 170C520 56 180 50 118 120" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="330" y="58" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">next file</text>
+  <path d="M118 312V400H418" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a6d28d9)"/>
+  <text x="260" y="384" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700">no files left</text>
+  <rect x="428" y="370" width="130" height="60" rx="30" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="493" y="410" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">end</text>
+</svg>

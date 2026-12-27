@@ -1,0 +1,916 @@
+{
+ "lessons": [
+  {
+   "id": "drives-folders-paths",
+   "title": "Drives, Folders and Paths",
+   "summary": "See how files are kept on a PC, and how to write the exact place of a file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Boxes inside boxes",
+     "html": "<p>A PC keeps everything in <strong>files</strong>. A song is a file. A letter is a file. Files are kept in <strong>folders</strong>, and a folder can hold more folders.</p><p>Each disk in a PC has a letter and a colon. This is called a <strong>drive</strong>. Windows is usually on drive <code>C:</code>. A second disk or a USB stick gets another letter, such as <code>D:</code>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Folder",
+       "say": "A place that holds files and other folders. In commands it is also called a directory.",
+       "eg": "Music"
+      },
+      {
+       "word": "Drive",
+       "say": "A disk in the PC. It has a letter and a colon.",
+       "eg": "C:"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "C:",
+       "say": "The name of a drive"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The folder tree",
+     "html": "<p>If you draw the folders, they look like a tree that grows downwards. It starts at one point, and then it branches.</p><p>The start of a drive is called the <strong>root</strong>. It is written <code>C:\\</code>. All other folders are inside it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Root",
+       "say": "The top folder of a drive. Every other folder on the drive is inside it.",
+       "eg": "C:\\"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/folder-tree.svg",
+      "alt": "A folder tree. Drive C: is at the top. Below it are Users, Sam and Comet. Comet holds Jingles, Logs, Music and Shows. The way to the file news.wav is marked.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A path is an address",
+     "html": "<p>A <strong>path</strong> says exactly where a file or folder is. It lists the drive, then each folder on the way, with a <code>\\</code> (backslash) between them.</p><!--term--><p><code>C:\\Users\\Sam\\Comet\\Jingles\\news.wav</code></p><p>Read it like this: on drive C:, open Users, then Sam, then Comet, then Jingles. There is the file news.wav.</p>",
+     "terms": [
+      {
+       "word": "Path",
+       "say": "The address of a file or a folder.",
+       "eg": "C:\\Users\\Sam\\Comet"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "\\",
+       "say": "Separates the parts of a path"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this path point to: C:\\Users\\Sam\\Comet\\Music",
+     "options": [
+      "The folder Music, inside Comet",
+      "The folder Comet, inside Music",
+      "A drive called Music",
+      "A command called Music"
+     ],
+     "answer": 0,
+     "explain": "You read a path from left to right. Each part is inside the part before it, so Music is inside Comet.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Where am I?",
+     "html": "<p>The prompt already shows a path: the folder you are in now. This is called the <strong>current folder</strong>. The command <code>cd</code>, typed alone, shows it too.</p>",
+     "code": [
+      "cd"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Commands work in the current folder, unless you tell them another place.</p>",
+     "cheat": [
+      {
+       "code": "cd",
+       "say": "Shows the current folder"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the path of the file monday.txt, which is in Comet, then Shows, then Breakfast.",
+     "code": [
+      "C:\\Users\\Sam\\Comet[[\\]]Shows\\[[Breakfast]]\\monday.txt"
+     ],
+     "extra": [
+      "/",
+      "Sports"
+     ],
+     "explain": "A path uses the backslash \\ between its parts. The folders are written in order, from the outside to the inside."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the address",
+     "html": "<p>The station manager asks where the news jingle is. The file is called <code>news.wav</code>. It is in the folder <code>Jingles</code>, which is in <code>Comet</code>. Comet is in <code>Sam</code>, Sam is in <code>Users</code>, and Users is on drive <code>C:</code>.</p><ol><li>Type <code>echo</code>, a space, and then the full path of the file.</li><li>Press Enter, then press <strong>Submit</strong>.</li></ol>",
+     "cmd": {},
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Shows the full path of news.wav",
+       "fail": "Start with C:\\ and put a \\ between the parts. The order is Users, Sam, Comet, Jingles, news.wav.",
+       "pattern": "^echo \"?c:\\\\users\\\\sam\\\\comet\\\\jingles\\\\news\\.wav\"?$"
+      }
+     ],
+     "solution": [
+      "echo C:\\Users\\Sam\\Comet\\Jingles\\news.wav"
+     ],
+     "hint": "Start with echo C:\\Users and go on, one folder at a time. End with the name of the file."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Every file has an address. Next you will look inside a folder.</p>",
+     "remember": [
+      "A drive has a letter, such as <code>C:</code>. Its top folder is the root, <code>C:\\</code>.",
+      "A path is an address: drive, folders, then the file, with <code>\\</code> between them.",
+      "The prompt shows the folder you are in."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "list-with-dir",
+   "title": "Look Inside with dir",
+   "summary": "List the files in a folder, and read the date, size and name of each one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The dir command",
+     "html": "<p><code>dir</code> is short for directory. It lists what is in the current folder.</p>",
+     "code": [
+      "dir"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Music"
+     },
+     "after": "<p>Each line in the middle is one file or folder. At the end, dir counts them and shows the free space on the drive.</p>",
+     "cheat": [
+      {
+       "code": "dir",
+       "say": "Lists the files and folders"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read one line",
+     "html": "<p>Look at the list for the Comet folder:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: dir\"><code>C:\\Users\\Sam\\Comet&gt;<b>dir</b>\n Volume in drive C has no label.\n Volume Serial Number is 4C1F-9A20\n\n Directory of C:\\Users\\Sam\\Comet\n\n11/09/2026  09:10    &lt;DIR&gt;          .\n11/09/2026  09:10    &lt;DIR&gt;          ..\n06/09/2026  09:45    &lt;DIR&gt;          Jingles\n08/09/2026  09:06    &lt;DIR&gt;          Logs\n10/09/2026  10:23    &lt;DIR&gt;          Music\n05/09/2026  09:05    &lt;DIR&gt;          Old Stuff\n11/09/2026  09:10               104 readme.txt\n12/09/2026  09:44    &lt;DIR&gt;          Shows\n               1 File(s)            104 bytes\n               7 Dir(s)  212,600,832,000 bytes free</code></pre><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What it tells you</th></tr></thead><tbody><tr><td>Date and time</td><td>When it was last changed.</td></tr><tr><td>&lt;DIR&gt;</td><td>This is a folder, not a file.</td></tr><tr><td>A number</td><td>The size of a file, in bytes.</td></tr><tr><td>The last part</td><td>The name.</td></tr></tbody></table></div><p>The lines <code>.</code> and <code>..</code> are not real folders that you made. <code>.</code> means this folder, and <code>..</code> means the folder above.</p><p>Your own PC may write the date and time in another style.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Byte",
+       "say": "A small unit of file size. One letter of plain text needs about one byte.",
+       "eg": "1,000 bytes is about 1 KB"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "<DIR>",
+       "say": "Marks a folder in the list"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A line in a dir list has <DIR> before the name Jingles. What is Jingles?",
+     "options": [
+      "A folder",
+      "A music file",
+      "A drive",
+      "A command"
+     ],
+     "answer": 0,
+     "explain": "<DIR> marks a folder. A file has its size there instead.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Names only: dir /b",
+     "html": "<p>Sometimes you only need the names. The switch <code>/b</code> (bare) leaves out everything else.</p>",
+     "code": [
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "dir /b",
+       "say": "Lists only the names"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Wide list: dir /w",
+     "html": "<p>The switch <code>/w</code> (wide) puts several names on each line. Folders are shown in square brackets.</p>",
+     "code": [
+      "dir /w"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "dir /w",
+       "say": "Lists names side by side"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "good-morning.wav, news.wav and weather.wav, one per line",
+      "The three names with their dates and sizes",
+      "Only the number of files",
+      "The path of the Jingles folder"
+     ],
+     "answer": 0,
+     "explain": "The switch /b shows only the names, one on each line.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Jingles"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the biggest song",
+     "html": "<p>You are in the Music folder. The station manager wants to know which song file is the biggest.</p><ol><li>List the folder with <code>dir</code> and compare the sizes.</li><li>Type <code>echo</code> and the name of the biggest file.</li><li>Then list the folder again with <strong>names only</strong>.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Music"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Lists the folder with sizes",
+       "fail": "Type dir with no switch, so you can see the sizes.",
+       "pattern": "^dir( \\.)?$"
+      },
+      {
+       "type": "typed",
+       "label": "Names the biggest file with echo",
+       "fail": "Compare the numbers in front of the names. Then type echo and that name.",
+       "pattern": "^echo \"?slow-tide(\\.mp3)?\"?$"
+      },
+      {
+       "type": "typed",
+       "label": "Lists only the names",
+       "fail": "Add the switch /b to dir.",
+       "pattern": "^dir\\s*/b( \\.)?$"
+      }
+     ],
+     "solution": [
+      "dir",
+      "echo slow-tide.mp3",
+      "dir /b"
+     ],
+     "hint": "The size is the number just before each name. Look for the largest number."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now see what is in the current folder. Next you will move to other folders.</p>",
+     "remember": [
+      "<code>dir</code> lists files and folders. <code>&lt;DIR&gt;</code> marks a folder.",
+      "<code>dir /b</code> shows only names. <code>dir /w</code> shows them side by side."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "move-with-cd",
+   "title": "Move Around with cd",
+   "summary": "Go into folders and back out again, use the Tab key and handle names with spaces.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Go into a folder",
+     "html": "<p><code>cd</code> means change directory. Type it, a space, and the name of a folder that is in the current folder.</p>",
+     "code": [
+      "cd Comet",
+      "cd Music",
+      "dir /b"
+     ],
+     "after": "<p>Watch the prompt. It grows each time you go deeper.</p>",
+     "cheat": [
+      {
+       "code": "cd Music",
+       "say": "Goes into the folder Music"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Go back up",
+     "html": "<p><code>cd ..</code> goes up one folder. <code>cd \\</code> goes straight to the root of the drive.</p>",
+     "code": [
+      "cd ..",
+      "cd \\",
+      "cd"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Music"
+     },
+     "image": {
+      "src": "cmd-course/up-and-down.svg",
+      "alt": "Arrows show cd with a folder name going down one folder, cd and two dots going up one folder, and cd and a backslash going to the root.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "cd ..",
+       "say": "Goes up one folder"
+      },
+      {
+       "code": "cd \\",
+       "say": "Goes to the root of the drive"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "C:\\Users\\Sam",
+      "C:\\Users\\Sam\\Comet\\Music",
+      "C:\\Users",
+      "C:\\"
+     ],
+     "answer": 0,
+     "explain": "Each cd .. goes up one folder: from Music to Comet, then from Comet to Sam. cd alone shows the current folder.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "cd ..",
+      "cd ..",
+      "cd"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Music"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Names with spaces need quotes",
+     "html": "<p>One folder is called <code>Old Stuff</code>. A space usually separates the parts of a command, so <code>dir</code> thinks these are two names:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: dir Old Stuff\"><code>C:\\Users\\Sam\\Comet&gt;<b>dir Old Stuff</b>\n Volume in drive C has no label.\n Volume Serial Number is 4C1F-9A20\n\n Directory of C:\\Users\\Sam\\Comet\n\nFile Not Found</code></pre><p>Put <strong>quote marks</strong> round the whole name. Then it is one name.</p>",
+     "code": [
+      "dir \"Old Stuff\""
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p><code>cd</code> is kinder: it also works without the quotes. Most commands do not, so use quotes every time.</p>",
+     "cheat": [
+      {
+       "code": "\"Old Stuff\"",
+       "say": "Quotes keep a name with spaces together"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Let the Tab key type for you",
+     "html": "<p>Type the start of a name, then press <strong>Tab</strong>. The PC finishes the name. Press Tab again for the next name that fits.</p><ol><li>Type <code>cd Ol</code></li><li>Press Tab. You see <code>cd \"Old Stuff\"</code></li><li>Press Enter.</li></ol><p>Tab also adds the quote marks, and it saves you from spelling mistakes. On a phone, use the Tab button under the window.</p>",
+     "cheat": [
+      {
+       "code": "Tab",
+       "say": "Finishes a file or folder name"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: go to Old Stuff",
+     "html": "<p>You start in the Music folder. Go to the folder <code>Old Stuff</code>, which is in Comet, next to Music. First go up, then go in. Then list the files there.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Music"
+     },
+     "checks": [
+      {
+       "type": "cwd",
+       "label": "Ends in the folder Old Stuff",
+       "fail": "Go up with cd .. and then use cd with the name Old Stuff.",
+       "path": "C:\\Users\\Sam\\Comet\\Old Stuff"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the files in Old Stuff",
+       "fail": "When the prompt shows Old Stuff, type dir.",
+       "text": "song-list-2024.txt"
+      }
+     ],
+     "solution": [
+      "cd ..",
+      "cd \"Old Stuff\"",
+      "dir"
+     ],
+     "hint": "Music and Old Stuff are side by side. To get from one to the other, you go up one folder first."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the helper's note",
+     "html": "<p>You start in Comet. An old note says: \"To see the Breakfast files, type <code>cd Breakfast</code> and then <code>dir</code>.\" It fails, because Breakfast is not directly in Comet. It is inside <code>Shows</code>.</p><p>Get to the Breakfast folder, one step at a time, and list it.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "cwd",
+       "label": "Ends in the folder Breakfast",
+       "fail": "First go into Shows, then into Breakfast.",
+       "path": "C:\\Users\\Sam\\Comet\\Shows\\Breakfast"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the Breakfast files",
+       "fail": "When the prompt shows Breakfast, type dir.",
+       "text": "guests.txt"
+      }
+     ],
+     "solution": [
+      "cd Shows",
+      "cd Breakfast",
+      "dir"
+     ],
+     "hint": "cd can only see a folder by its name when it is in the current folder."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can walk through the whole folder tree. Next you will take shortcuts.</p>",
+     "remember": [
+      "<code>cd name</code> goes in, <code>cd ..</code> goes up, <code>cd \\</code> goes to the root.",
+      "Put quote marks round names with spaces.",
+      "Press Tab to finish a long name."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "full-and-short-paths",
+   "title": "Short Paths, Full Paths and Drives",
+   "summary": "Jump straight to a deep folder, and move to another drive.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two kinds of path",
+     "html": "<p>A <strong>full path</strong> starts with the drive and the root, such as <code>C:\\Users\\Sam\\Comet\\Jingles</code>. It works from any folder.</p><p>A <strong>short path</strong> starts at the current folder, such as <code>Shows\\Sports</code>. It is shorter, but it only works from the right place. Books also call these <strong>absolute</strong> and <strong>relative</strong> paths.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Full path",
+       "say": "A path that starts at the drive. Also called an absolute path.",
+       "eg": "C:\\Users\\Sam\\Comet"
+      },
+      {
+       "word": "Short path",
+       "say": "A path that starts where you are. Also called a relative path.",
+       "eg": "Shows\\Sports"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/two-kinds-of-path.svg",
+      "alt": "A full path starts at drive C: and goes down to Jingles. A short path starts in Music, goes up to Comet and down to Jingles.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Jump more than one folder",
+     "html": "<p>Give <code>cd</code> a whole path, and it goes there in one step.</p>",
+     "code": [
+      "cd Shows\\Sports",
+      "cd C:\\Users\\Sam\\Comet\\Logs"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The first line uses a short path. The second uses a full path.</p>",
+     "cheat": [
+      {
+       "code": "cd Shows\\Sports",
+       "say": "Goes two folders down"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Dots inside a path",
+     "html": "<p>You can use <code>..</code> in a path too. <code>..\\Jingles</code> means: go up one folder, then into Jingles. <code>.</code> means the folder you are in.</p>",
+     "code": [
+      "cd ..\\Jingles",
+      "dir /b ."
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Music"
+     },
+     "cheat": [
+      {
+       "code": "..\\Jingles",
+       "say": "Up one folder, then into Jingles"
+      },
+      {
+       "code": ".",
+       "say": "The current folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in C:\\Users\\Sam\\Comet\\Shows\\Sports. Where does cd ..\\Breakfast take you?",
+     "options": [
+      "C:\\Users\\Sam\\Comet\\Shows\\Breakfast",
+      "C:\\Users\\Sam\\Comet\\Breakfast",
+      "C:\\Users\\Sam\\Comet\\Shows\\Sports\\Breakfast",
+      "C:\\Breakfast"
+     ],
+     "answer": 0,
+     "explain": "The two dots go up from Sports to Shows. Then the path goes into Breakfast.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Change to another drive",
+     "html": "<p>To move to another drive, type only its letter and a colon. This PC also has a drive <code>D:</code>, with a folder called Archive.</p>",
+     "code": [
+      "D:",
+      "dir",
+      "C:"
+     ],
+     "cmd": {
+      "add": {
+       "D:\\Archive\\first-show.mp3": {
+        "size": 3100000
+       }
+      }
+     },
+     "after": "<p>Each drive remembers its own current folder. A real PC may not have a drive D:.</p>",
+     "cheat": [
+      {
+       "code": "D:",
+       "say": "Changes to drive D:"
+      },
+      {
+       "code": "C:",
+       "say": "Changes back to drive C:"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Drive and folder together: cd /d",
+     "html": "<p>Look what happens with <code>cd</code> alone:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: cd D:\\Archive; cd\"><code>C:\\Users\\Sam&gt;<b>cd D:\\Archive</b>\n\nC:\\Users\\Sam&gt;<b>cd</b>\nC:\\Users\\Sam</code></pre><p>The prompt did not change. <code>cd</code> set the folder on D:, but you are still on C:. Add the switch <code>/d</code> (drive) to change both.</p>",
+     "code": [
+      "cd /d D:\\Archive"
+     ],
+     "cmd": {
+      "add": {
+       "D:\\Archive\\first-show.mp3": {
+        "size": 3100000
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "cd /d D:\\Archive",
+       "say": "Goes to a folder on another drive"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two jumps",
+     "html": "<p>You start in the Breakfast folder.</p><ol><li>Go to the <code>Logs</code> folder of Comet with <strong>one</strong> command, and list it.</li><li>Then go to <code>D:\\Archive</code> with <strong>one</strong> command.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Shows\\Breakfast",
+      "add": {
+       "D:\\Archive\\first-show.mp3": {
+        "size": 3100000
+       }
+      }
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Lists the files in Logs",
+       "fail": "Go to Logs, then type dir. Logs is two folders up from Breakfast, then down.",
+       "text": "wednesday.log"
+      },
+      {
+       "type": "typed",
+       "label": "Reaches Logs with one command",
+       "fail": "Use one cd command, with a full path or with .. twice.",
+       "pattern": "^cd(\\s*/d)?\\s*\"?(\\.\\.\\\\\\.\\.\\\\logs|(c:)?\\\\users\\\\sam\\\\comet\\\\logs)\\\\?\"?$"
+      },
+      {
+       "type": "cwd",
+       "label": "Ends in D:\\Archive",
+       "fail": "Add /d to cd, so that the drive changes too.",
+       "path": "D:\\Archive"
+      }
+     ],
+     "solution": [
+      "cd ..\\..\\Logs",
+      "dir",
+      "cd /d D:\\Archive"
+     ],
+     "hint": "From Breakfast, go up twice to reach Comet. For the other drive, use cd /d."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can now go anywhere in one step.</p>",
+     "remember": [
+      "A full path starts at the drive. A short path starts where you are.",
+      "<code>..</code> is the folder above, and <code>.</code> is this folder.",
+      "Use <code>cd /d</code> to change drive and folder together."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look-without-going",
+   "title": "Look Around Without Moving",
+   "summary": "Draw the folder tree, look into other folders and find a lost file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Draw the folders: tree",
+     "html": "<p>The command <code>tree</code> draws the folders inside the current folder.</p>",
+     "code": [
+      "tree"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>Lines show which folder is inside which.</p>",
+     "cheat": [
+      {
+       "code": "tree",
+       "say": "Draws the folders"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Show the files too: tree /f",
+     "html": "<p>Add <code>/f</code> (files) to see the files in each folder.</p>",
+     "code": [
+      "tree /f"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Shows"
+     },
+     "after": "<p>On a big folder the list can be very long. Press <strong>Ctrl + C</strong> to stop it on a real PC.</p>",
+     "cheat": [
+      {
+       "code": "tree /f",
+       "say": "Draws folders and files"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "dir for another folder",
+     "html": "<p>You do not have to go to a folder to look inside. Give <code>dir</code> the path.</p>",
+     "code": [
+      "dir Jingles",
+      "dir /b Shows\\Breakfast"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The prompt stays the same: you did not move.</p>",
+     "cheat": [
+      {
+       "code": "dir Jingles",
+       "say": "Lists another folder"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are in Comet and you type dir Logs. Where are you afterwards?",
+     "options": [
+      "Still in Comet",
+      "In the Logs folder",
+      "In the root of C:",
+      "In Sam"
+     ],
+     "answer": 0,
+     "explain": "dir only looks. Only cd moves you.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Find a lost file: dir /s",
+     "html": "<p>The switch <code>/s</code> (subfolders) searches the current folder and every folder inside it. Give the name of the file you want.</p>",
+     "code": [
+      "dir /s friday.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>The line <code>Directory of</code> above the file tells you where it is.</p><p>Add <code>/b</code> too, and you get just the full path:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: dir /s /b friday.txt\"><code>C:\\Users\\Sam\\Comet&gt;<b>dir /s /b friday.txt</b>\nC:\\Users\\Sam\\Comet\\Shows\\Sports\\friday.txt</code></pre>",
+     "cheat": [
+      {
+       "code": "dir /s name",
+       "say": "Searches this folder and all inside it"
+      },
+      {
+       "code": "dir /s /b name",
+       "say": "Shows the full path of what it finds"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this show?",
+     "options": [
+      "The full path of news.wav",
+      "Only the word news.wav",
+      "All the files in Comet",
+      "An error, because news.wav is not in Comet"
+     ],
+     "answer": 0,
+     "explain": "/s looks in every folder inside Comet, and /b with /s shows the full path.",
+     "pos": 3,
+     "predict": true,
+     "code": [
+      "dir /s /b news.wav"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find the guest list",
+     "html": "<p>You are in Comet. Somewhere inside it is the file <code>guests.txt</code>.</p><ol><li>Search for it with <code>dir</code>.</li><li>Then list the folder where it is, <strong>without</strong> moving there.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Searches all the folders",
+       "fail": "Use dir with /s and the name guests.txt.",
+       "pattern": "^dir\\b.*/s"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists the folder that holds guests.txt",
+       "fail": "Read the line Directory of. Then type dir and the path to that folder, or dir with its full path.",
+       "text": [
+        "monday.txt",
+        "tuesday.txt"
+       ]
+      },
+      {
+       "type": "cwd",
+       "label": "You are still in Comet",
+       "fail": "Do not use cd here. Go back with cd \\Users\\Sam\\Comet",
+       "path": "C:\\Users\\Sam\\Comet",
+       "given": true
+      }
+     ],
+     "solution": [
+      "dir /s guests.txt",
+      "dir Shows\\Breakfast"
+     ],
+     "hint": "The switch for searching is /s. After that, give dir the short path of the folder you found."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can see the shape of the folders and find a file that is lost.</p>",
+     "remember": [
+      "<code>tree</code> draws folders, and <code>tree /f</code> adds the files.",
+      "<code>dir path</code> looks without moving.",
+      "<code>dir /s name</code> finds a lost file."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know, then find the missing jingle at Comet FM.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which of these is a full path?",
+     "options": [
+      "C:\\Users\\Sam\\Comet",
+      "Comet\\Music",
+      "..\\Jingles",
+      "Music"
+     ],
+     "answer": 0,
+     "explain": "A full path starts with the drive and the root.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command takes you up one folder?",
+     "options": [
+      "cd ..",
+      "cd \\",
+      "cd .",
+      "dir .."
+     ],
+     "answer": 0,
+     "explain": "cd .. goes up one folder. cd \\ goes all the way to the root.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to search every folder inside Comet for a file. Which switch does dir need?",
+     "options": [
+      "/s",
+      "/b",
+      "/w",
+      "/d"
+     ],
+     "answer": 0,
+     "explain": "/s means that the folders inside are searched too.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does dir Old Stuff fail?",
+     "options": [
+      "The space splits it into two names, so it needs quotes",
+      "dir cannot list a folder with old files",
+      "The name must be all in capitals",
+      "Folders can only be listed with tree"
+     ],
+     "answer": 0,
+     "explain": "Quote marks keep a name with spaces together.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: the missing jingle",
+     "html": "<p>The show starts soon, and the jingle <code>comet-theme.wav</code> is not in the Jingles folder. Somebody put it somewhere else in Comet. You start in your own folder, <code>C:\\Users\\Sam</code>.</p><ol><li>Go to the Comet folder.</li><li>Search all its folders for <code>comet-theme.wav</code>.</li><li>Go to the folder where the file is.</li><li>Prove that it is there: list that folder.</li></ol>",
+     "cmd": {
+      "add": {
+       "C:\\Users\\Sam\\Comet\\Old Stuff\\from studio laptop\\comet-theme.wav": {
+        "size": 702000
+       },
+       "C:\\Users\\Sam\\Comet\\Old Stuff\\from studio laptop\\notes.txt": "Copied from the old laptop.\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Searches all the folders",
+       "fail": "Use dir with /s and the name of the file, from the Comet folder.",
+       "pattern": "^dir\\b.*/s"
+      },
+      {
+       "type": "cwd",
+       "label": "Ends in the folder with the jingle",
+       "fail": "Read the line Directory of. Use cd to go there, with quotes or the Tab key.",
+       "path": "C:\\Users\\Sam\\Comet\\Old Stuff\\from studio laptop"
+      },
+      {
+       "type": "output_has",
+       "label": "Lists that folder",
+       "fail": "When the prompt shows that folder, type dir with no name after it.",
+       "text": "notes.txt"
+      }
+     ],
+     "solution": [
+      "cd Comet",
+      "dir /s comet-theme.wav",
+      "cd \"Old Stuff\\from studio laptop\"",
+      "dir"
+     ],
+     "hint": "First cd, then dir /s. The folder names have spaces, so the Tab key helps.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Found it",
+     "html": "<p>You found the jingle without opening a single window. In Section 4 you will move files like this one to the right place.</p><p>Next, Section 3: make your own folders and files.</p>"
+    }
+   ]
+  }
+ ]
+}

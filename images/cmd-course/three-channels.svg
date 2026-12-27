@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three channels of a command</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="190" y="180" width="200" height="120" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="290" y="250" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">command</text>
+  <path d="M30 240H182" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <text x="104" y="222" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700">0 input</text>
+  <rect x="494" y="150" width="132" height="180" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M495.5 180V159a7.5 7.5 0 0 1 7.5 -7.5H617a7.5 7.5 0 0 1 7.5 7.5V180Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M494 180H626" stroke="#475569" stroke-width="2"/>
+  <circle cx="508" cy="165.0" r="4.5" fill="#ef4444"/>
+  <circle cx="524" cy="165.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="540" cy="165.0" r="4.5" fill="#22c55e"/>
+  <text x="560" y="250" font-size="34" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">&gt;_</text>
+  <path d="M396 206C440 206 420 182 488 182" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a15803d)"/>
+  <text x="396" y="132" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">1 output</text>
+  <path d="M396 274C440 274 420 298 488 298" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ab91c1c)"/>
+  <text x="396" y="356" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700">2 errors</text>
+  <text x="396" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&gt; file</text>
+  <text x="396" y="392" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2&gt; file</text>
+  <text x="560" y="362" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">window</text>
+  <text x="320" y="448" font-size="22" text-anchor="middle" fill="#1e293b">&gt; and 2&gt; send the words to a file instead.</text>
+</svg>

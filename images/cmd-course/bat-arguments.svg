@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The words after a batch file name</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="20" y="60" width="600" height="108" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <rect x="95.1" y="82" width="211.21" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="103.1" y="126" font-size="36" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">greet.bat</text>
+  <rect x="333.69" y="82" width="81.07000000000001" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="341.69" y="126" font-size="36" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">Mia</text>
+  <rect x="442.14" y="82" width="102.76" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="450.14" y="126" font-size="36" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">Chen</text>
+  <path d="M201 176V262" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="200.70499999999998" y="300" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">the file</text>
+  <path d="M374 176L372 262" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="317" y="270" width="110" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="372" y="318" font-size="36" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">%1</text>
+  <path d="M494 176L516 262" fill="none" stroke="#475569" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="461" y="270" width="110" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="516" y="318" font-size="36" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">%2</text>
+  <text x="320" y="410" font-size="23" text-anchor="middle" fill="#1e293b">%1 is the first word after the file name.</text>
+  <text x="320" y="442" font-size="23" text-anchor="middle" fill="#1e293b">%2 is the second word.</text>
+</svg>

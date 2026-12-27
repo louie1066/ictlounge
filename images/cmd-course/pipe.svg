@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pipe from dir to find</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect x="0" y="0" width="640" height="480" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="6" y="96" width="172" height="52" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <text x="92" y="129" font-size="18" text-anchor="middle" fill="#cccccc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dir /b Music</text>
+  <rect x="6" y="168" width="172" height="160" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="92" y="200" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">neon-rain.mp3</text>
+  <text x="92" y="236" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">paper-moon.mp3</text>
+  <text x="92" y="272" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rocket-ride.mp3</text>
+  <text x="92" y="308" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">slow-tide.mp3</text>
+  <rect x="192" y="104" width="100" height="36" rx="0" fill="#94d3a2" stroke="#15803d" stroke-width="3"/>
+  <rect x="180" y="96" width="18" height="52" rx="3" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+  <rect x="286" y="96" width="18" height="52" rx="3" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+  <text x="242" y="70" font-size="46" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">|</text>
+  <text x="242" y="176" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">pipe</text>
+  <rect x="306" y="96" width="144" height="52" rx="8" fill="#0c0c0c" stroke="#475569" stroke-width="3"/>
+  <text x="378" y="129" font-size="18" text-anchor="middle" fill="#cccccc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">find "moon"</text>
+  <path d="M378 154Q378 222 468 236" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#a1d4ed8)"/>
+  <rect x="476" y="216" width="160" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="556" y="246" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">paper-moon.mp3</text>
+  <text x="556" y="298" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">one line</text>
+  <text x="556" y="326" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">comes out</text>
+  <text x="320" y="408" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">The names flow through the pipe.</text>
+  <text x="320" y="444" font-size="24" text-anchor="middle" fill="#1e293b">find keeps only the lines with moon.</text>
+</svg>

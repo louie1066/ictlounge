@@ -1,0 +1,845 @@
+{
+ "lessons": [
+  {
+   "id": "make-folders",
+   "title": "Make Folders with mkdir",
+   "summary": "Make one folder, several folders, or a whole chain of folders with one line.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new folder",
+     "html": "<p><code>mkdir</code> means make directory. Type it, a space, and the name for the new folder. The short name <code>md</code> does the same.</p>",
+     "code": [
+      "mkdir Interviews",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "after": "<p>No message means that it worked. <code>dir</code> shows the new folder.</p>",
+     "cheat": [
+      {
+       "code": "mkdir Interviews",
+       "say": "Makes a folder"
+      },
+      {
+       "code": "md Interviews",
+       "say": "The same, shorter"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Several folders, or a chain",
+     "html": "<p>Give several names, and you get several folders. Give a path, and the PC makes every folder on the way that is missing.</p>",
+     "code": [
+      "mkdir Posters Photos",
+      "mkdir Shows\\Drama\\Scripts",
+      "tree"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "image": {
+      "src": "cmd-course/nested-folders.svg",
+      "alt": "The command mkdir with the path Shows, Drama, Scripts makes the two folders that are missing, one inside the other.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "mkdir Posters Photos",
+       "say": "Makes two folders"
+      },
+      {
+       "code": "mkdir A\\B\\C",
+       "say": "Makes a chain of folders"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will dir /b show?",
+     "options": [
+      "Blue and Sky, as two folders",
+      "One folder called Blue Sky",
+      "Only Blue",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "A space separates names. Without quote marks, mkdir makes two folders.",
+     "pos": 1,
+     "predict": true,
+     "code": [
+      "mkdir Blue Sky",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Downloads"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Names with spaces",
+     "html": "<p>For one folder with a space in its name, use quote marks, as you did with <code>dir</code> and <code>cd</code>.</p>",
+     "code": [
+      "mkdir \"Night Music\"",
+      "dir /b"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "mkdir \"Night Music\"",
+       "say": "One folder with a space in its name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Names that are not allowed",
+     "html": "<p>A file or folder name cannot contain any of these signs:</p><p><code>\\ / : * ? \" &lt; &gt; |</code></p><p>Each of them has another job. You get an error if you try:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: mkdir &quot;Why?&quot;\"><code>C:\\Users\\Sam\\Comet&gt;<b>mkdir \"Why?\"</b>\nThe filename, directory name, or volume label syntax is incorrect.</code></pre><p>You also get an error if the name is already used:</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: mkdir Music\"><code>C:\\Users\\Sam\\Comet&gt;<b>mkdir Music</b>\nA subdirectory or file Music already exists.</code></pre><p>Windows keeps a few names for itself, such as <code>CON</code> and <code>NUL</code>. Do not use them. The practice PC does not check every one of these rules. A real PC does.</p>",
+     "cheat": [
+      {
+       "code": "already exists",
+       "say": "The name is taken. Choose another"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these names can a folder have?",
+     "options": [
+      "Show 2 plans",
+      "Show: plans",
+      "Show? plans",
+      "Show * plans"
+     ],
+     "answer": 0,
+     "explain": "Letters, numbers and spaces are fine. The signs : ? and * are not allowed.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: folders for the drama club",
+     "html": "<p>You start in Comet. The drama club gets a place for its show. With <strong>one</strong> command, make the folder <code>Drama</code> inside <code>Shows</code>, and a folder <code>Scripts</code> inside Drama.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "There is a folder Shows\\Drama",
+       "fail": "Use mkdir with the path, starting with Shows.",
+       "path": "Shows\\Drama",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "It holds a folder Scripts",
+       "fail": "Add \\Scripts to the end of the path.",
+       "path": "Shows\\Drama\\Scripts",
+       "is": "dir"
+      }
+     ],
+     "solution": [
+      "mkdir Shows\\Drama\\Scripts"
+     ],
+     "hint": "A path with backslashes makes all the missing folders in one go."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the radio plays",
+     "html": "<p>A note says: <code>mkdir Radio Plays</code>. The writer wanted <strong>one</strong> folder called <code>Radio Plays</code> inside Shows, but that line makes two.</p><p>You start in the Shows folder. Make the folder correctly.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Shows"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "There is one folder called Radio Plays",
+       "fail": "Put quote marks round the whole name.",
+       "path": "Radio Plays",
+       "is": "dir"
+      }
+     ],
+     "solution": [
+      "mkdir \"Radio Plays\""
+     ],
+     "hint": "The space splits the name. What keeps a name together?"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can build folders much faster than by clicking. Next, you will put files in them.</p>",
+     "remember": [
+      "<code>mkdir</code> makes folders. A path makes a whole chain.",
+      "Use quote marks for one name with spaces.",
+      "These signs are not allowed in names: <code>\\ / : * ? \" &lt; &gt; |</code>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "write-files-with-echo",
+   "title": "Write Files with echo",
+   "summary": "Make a text file from the command line, and add lines to it without losing the old ones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Send the words to a file",
+     "html": "<p><code>echo</code> shows words on the screen. The sign <code>&gt;</code> sends them into a file instead. Put a space before it.</p><p>To check the file, use <code>type</code>. It shows the text in a file.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Redirect",
+       "say": "To send what a command shows to another place, such as a file.",
+       "eg": "echo Hi > hello.txt"
+      }
+     ],
+     "code": [
+      "echo Welcome to the show > welcome.txt",
+      "type welcome.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "echo Hi > a.txt",
+       "say": "Writes a new file"
+      },
+      {
+       "code": "type a.txt",
+       "say": "Shows the text of a file"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Warning: > replaces everything",
+     "html": "<p>If the file is already there, <code>&gt;</code> removes all the old text and writes the new text. It does <strong>not</strong> ask. You cannot undo it.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: echo Mia &gt; list.txt; echo Omar &gt; list.txt; type list.txt\"><code>C:\\Users\\Sam\\Comet&gt;<b>echo Mia &gt; list.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>echo Omar &gt; list.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>type list.txt</b>\nOmar</code></pre><p>Mia is gone. A safe habit: before you use <code>&gt;</code> with a name, run <code>dir</code> to see if that file is there already.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Add a line with >>",
+     "html": "<p>Two signs, <code>&gt;&gt;</code>, <strong>add</strong> the text to the end of the file. The old lines stay. If the file is not there, it is made.</p>",
+     "code": [
+      "echo Mia > list.txt",
+      "echo Omar >> list.txt",
+      "type list.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "image": {
+      "src": "cmd-course/write-or-add.svg",
+      "alt": "One sign > replaces the old text of a file. Two signs >> keep the old text and add a line.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "echo Hi >> a.txt",
+       "say": "Adds a line to the end of a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will the file show?",
+     "options": [
+      "Two lines: Tea and Juice",
+      "Three lines: Water, Tea and Juice",
+      "One line: Juice",
+      "One line: Water"
+     ],
+     "answer": 0,
+     "explain": "The second line uses >, so it replaces Water with Tea. The third line uses >>, so it adds Juice.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "echo Water > drinks.txt",
+      "echo Tea > drinks.txt",
+      "echo Juice >> drinks.txt",
+      "type drinks.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Make a new file with a first line, then add a second line.",
+     "code": [
+      "echo Monday [[>]] days.txt",
+      "echo Tuesday [[>>]] days.txt"
+     ],
+     "extra": [
+      "<",
+      "&&"
+     ],
+     "explain": "> writes a new file. >> adds to the end."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add a guest",
+     "html": "<p>You are in the Breakfast folder. The file <code>guests.txt</code> holds the guest list. A new guest, <code>Sam</code>, is coming.</p><p>Add <code>Sam</code> to the end of the list. <strong>Keep the other names.</strong> Then show the file.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Shows\\Breakfast"
+     },
+     "checks": [
+      {
+       "type": "file_has",
+       "label": "Sam is added, and the old names are still there",
+       "fail": "Use two signs, >>. If names are missing, start the task again and do not use a single >.",
+       "path": "guests.txt",
+       "text": [
+        "Mia",
+        "Omar",
+        "Chen",
+        "Ava",
+        "Sam"
+       ]
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the list",
+       "fail": "Use type with the name of the file.",
+       "text": [
+        "Mia",
+        "Sam"
+       ]
+      }
+     ],
+     "solution": [
+      "echo Sam >> guests.txt",
+      "type guests.txt"
+     ],
+     "hint": "Which sign adds, and which sign replaces?"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign for the studio door",
+     "html": "<p>You are in Comet. Make a new file <code>door.txt</code> with two lines:</p><p><code>On air<br>Please be quiet</code></p><p>Then show the file.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "file_is",
+       "label": "door.txt has exactly the two lines",
+       "fail": "Write the first line with > and the second with >>. Check the spelling.",
+       "path": "door.txt",
+       "text": [
+        "On air",
+        "Please be quiet"
+       ]
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the file",
+       "fail": "Use type door.txt",
+       "text": [
+        "On air",
+        "Please be quiet"
+       ]
+      }
+     ],
+     "solution": [
+      "echo On air > door.txt",
+      "echo Please be quiet >> door.txt",
+      "type door.txt"
+     ],
+     "hint": "One echo for each line. The first makes the file, the second adds to it."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can write files without opening a program. Next, you will read files of all kinds.</p>",
+     "remember": [
+      "<code>&gt;</code> makes a file or replaces all its text, without asking.",
+      "<code>&gt;&gt;</code> adds a line at the end.",
+      "<code>type</code> shows the text in a file."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "read-files",
+   "title": "Read Files with type and more",
+   "summary": "Read one file or several, page through a long one, and learn what a file extension tells you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read one file, or two",
+     "html": "<p><code>type</code> shows a text file in the window. It does not change the file. Give two names, and you see both, each with its name above.</p>",
+     "code": [
+      "type monday.txt",
+      "type monday.txt tuesday.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Shows\\Breakfast"
+     },
+     "cheat": [
+      {
+       "code": "type a.txt b.txt",
+       "say": "Shows two files, one after the other"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Long files: more",
+     "html": "<p><code>type</code> shows everything at once, so a long file runs off the top of the window. <code>more</code> shows one screen, then waits.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: more rota.txt\"><code>C:\\Users\\Sam\\Comet&gt;<b>more rota.txt</b>\nStudio rota\nWeek 1: Omar\nWeek 2: Chen\nWeek 3: Ava\nWeek 4: Luca\nWeek 5: Priya\nWeek 6: Noah\nWeek 7: Zara\nWeek 8: Mia\nWeek 9: Omar\nWeek 10: Chen\nWeek 11: Ava\nWeek 12: Luca\nWeek 13: Priya\nWeek 14: Noah\nWeek 15: Zara\nWeek 16: Mia\nWeek 17: Omar\nWeek 18: Chen\nWeek 19: Ava\n-- More --</code></pre><p>Press the <strong>Space bar</strong> for the next page. Press <strong>Ctrl + C</strong> to stop. A real PC fits each page to the size of the window.</p>",
+     "cheat": [
+      {
+       "code": "more a.txt",
+       "say": "Shows a long file page by page"
+      },
+      {
+       "code": "Space bar",
+       "say": "Next page"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Extensions",
+     "html": "<p>Most file names end with a dot and a few letters, such as <code>.txt</code>. This is the <strong>extension</strong>. It tells Windows what kind of file it is.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Extension</th><th scope=\"col\">Kind of file</th></tr></thead><tbody><tr><td>.txt and .log</td><td>Plain text</td></tr><tr><td>.mp3 and .wav</td><td>Sound</td></tr><tr><td>.jpg</td><td>Picture</td></tr><tr><td>.exe</td><td>Program</td></tr></tbody></table></div><p>File Explorer often hides extensions. <code>dir</code> always shows them. Changing the extension does not change what is inside the file.</p>",
+     "terms": [
+      {
+       "word": "Extension",
+       "say": "The letters after the last dot of a file name.",
+       "eg": "txt in notes.txt"
+      }
+     ],
+     "image": {
+      "src": "cmd-course/file-extensions.svg",
+      "alt": "Five files with their extensions: txt and log are plain text, mp3 is sound, jpg is a picture and exe is a program.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": ".txt",
+       "say": "A plain text file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You use type on the file rocket-ride.mp3. What do you see?",
+     "options": [
+      "Strange signs, because it is not a text file",
+      "The words of the song",
+      "The song starts to play",
+      "Nothing, and the file is deleted"
+     ],
+     "answer": 0,
+     "explain": "type shows what is stored in a file. A sound file does not hold readable text. Your file is not harmed.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Text files only",
+     "html": "<p>Use <code>type</code> and <code>more</code> for plain text. A log file is plain text too: a diary that a program writes about its work.</p>",
+     "code": [
+      "type monday.log"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Logs"
+     },
+     "after": "<p>Comet Player writes these logs. You will search them in Section 6.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file can you read with type?",
+     "options": [
+      "wednesday.log",
+      "weather.wav",
+      "studio.jpg",
+      "player.exe"
+     ],
+     "answer": 0,
+     "explain": "A log file is plain text. The others hold sound, a picture and a program.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what went wrong on Wednesday?",
+     "html": "<p>You are in the Logs folder. Read the file <code>wednesday.log</code>. Find the <strong>first</strong> line with <code>ERROR</code>.</p><p>Then write the time of that error into a new file called <code>answer.txt</code>, such as <code>06:15</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Logs"
+     },
+     "checks": [
+      {
+       "type": "output_has",
+       "label": "Reads the Wednesday log",
+       "fail": "Use type wednesday.log",
+       "text": "slow-tide.mp3"
+      },
+      {
+       "type": "file_is",
+       "label": "answer.txt holds the time of the first error",
+       "fail": "Look for the first line with ERROR and write only its time with echo and >.",
+       "path": "answer.txt",
+       "text": [
+        "07:30"
+       ]
+      }
+     ],
+     "solution": [
+      "type wednesday.log",
+      "echo 07:30 > answer.txt"
+     ],
+     "hint": "Each line starts with the time. Read from the top until you see ERROR."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the last week of the rota",
+     "html": "<p>You are in Comet. The file <code>rota.txt</code> is long. Read it with <code>more</code> and press Space until the end.</p><p>Who works in <strong>Week 30</strong>? Write the name into a new file called <code>week30.txt</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "add": {
+       "C:\\Users\\Sam\\Comet\\rota.txt": "Studio rota\nWeek 1: Omar\nWeek 2: Chen\nWeek 3: Ava\nWeek 4: Luca\nWeek 5: Priya\nWeek 6: Noah\nWeek 7: Zara\nWeek 8: Mia\nWeek 9: Omar\nWeek 10: Chen\nWeek 11: Ava\nWeek 12: Luca\nWeek 13: Priya\nWeek 14: Noah\nWeek 15: Zara\nWeek 16: Mia\nWeek 17: Omar\nWeek 18: Chen\nWeek 19: Ava\nWeek 20: Luca\nWeek 21: Priya\nWeek 22: Noah\nWeek 23: Zara\nWeek 24: Mia\nWeek 25: Omar\nWeek 26: Chen\nWeek 27: Ava\nWeek 28: Luca\nWeek 29: Priya\nWeek 30: Noah\n"
+      }
+     },
+     "checks": [
+      {
+       "type": "typed",
+       "label": "Reads the file page by page",
+       "fail": "Use more rota.txt and press the Space bar until the prompt is back.",
+       "pattern": "^more \"?(\\.\\\\)?rota\\.txt\"?$"
+      },
+      {
+       "type": "file_is",
+       "label": "week30.txt holds the right name",
+       "fail": "Read to the last line, then use echo, the name, and > week30.txt",
+       "path": "week30.txt",
+       "text": [
+        "Noah"
+       ]
+      }
+     ],
+     "solution": [
+      "more rota.txt",
+      " ",
+      "echo Noah > week30.txt"
+     ],
+     "hint": "The last line of the file is Week 30."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read any plain text file. Next, you will write longer texts in Notepad.</p>",
+     "remember": [
+      "<code>type</code> shows a text file, and <code>more</code> shows it page by page.",
+      "The extension, such as <code>.txt</code>, tells you the kind of file.",
+      "Sound, picture and program files show only strange signs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "write-with-notepad",
+   "title": "Longer Texts in Notepad",
+   "summary": "Open Notepad from the Command Prompt, save your text and add empty lines.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Open Notepad with a file name",
+     "html": "<p>Writing ten lines with <code>echo</code> is slow. <strong>Notepad</strong> is a simple program for plain text. Open it with the name of your file.</p><!--term--><p>Type the line below. On the practice PC, a Notepad box opens on this page. On a real PC, the Notepad window opens, and it may ask you to create the file. Say yes.</p>",
+     "terms": [
+      {
+       "word": "Text editor",
+       "say": "A program for writing and changing plain text.",
+       "eg": "Notepad"
+      }
+     ],
+     "code": [
+      "notepad welcome.txt"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "cheat": [
+      {
+       "code": "notepad a.txt",
+       "say": "Opens a text file in Notepad"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Save, then check",
+     "html": "<p>Text in Notepad is not in the file until you <strong>save</strong> it. Press the Save button on the practice PC, or <strong>Ctrl + S</strong> on a real PC. Then go back to the window and use <code>type</code>.</p><p>These are the lines of a file. Try them:</p>",
+     "code": [
+      "Breakfast Show ideas",
+      "Ask a teacher to read the weather",
+      "Play a song from each class"
+     ],
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "ideas.txt",
+      "run": [
+       "type ideas.txt"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + S",
+       "say": "Saves the file in Notepad"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You wrote in Notepad, but type shows the old text. What is the most likely reason?",
+     "options": [
+      "You did not save the file",
+      "type can only read new files",
+      "Notepad files cannot be read",
+      "The PC must restart first"
+     ],
+     "answer": 0,
+     "explain": "Notepad changes the file only when you save.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "An empty line: echo.",
+     "html": "<p><code>echo</code> alone does not print an empty line. It tells you a setting instead. Type <code>echo.</code> with a dot and no space.</p>",
+     "code": [
+      "echo News",
+      "echo.",
+      "echo Weather"
+     ],
+     "after": "<p>You can send it to a file too, to leave a gap between two parts.</p><pre class=\"cmd-shot\" tabindex=\"0\" role=\"region\" aria-label=\"Command Prompt window: echo News &gt; plan.txt; echo.&gt;&gt; plan.txt; echo Weather &gt;&gt; plan.txt; type plan.txt\"><code>C:\\Users\\Sam\\Comet&gt;<b>echo News &gt; plan.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>echo.&gt;&gt; plan.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>echo Weather &gt;&gt; plan.txt</b>\n\nC:\\Users\\Sam\\Comet&gt;<b>type plan.txt</b>\nNews \n\nWeather</code></pre>",
+     "cheat": [
+      {
+       "code": "echo.",
+       "say": "Shows an empty line"
+      },
+      {
+       "code": "echo.>> a.txt",
+       "say": "Adds an empty line to a file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will the screen show?",
+     "options": [
+      "Hello, an empty line, then Goodbye",
+      "Hello, a dot, then Goodbye",
+      "Hello, ECHO is on, then Goodbye",
+      "Hello and Goodbye on one line"
+     ],
+     "answer": 0,
+     "explain": "echo. with a dot prints an empty line.",
+     "pos": 0,
+     "predict": true,
+     "code": [
+      "echo Hello",
+      "echo.",
+      "echo Goodbye"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a welcome note",
+     "html": "<p>A new helper starts soon. Write a note in <code>welcome.txt</code> with Notepad. It has exactly three lines:</p><p><code>Welcome to Comet FM<br>The studio opens at 7<br>Ask Sam for help</code></p><p>Save it, type <code>type welcome.txt</code> in the window to check it, then press <strong>Submit</strong>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet",
+      "edit": "welcome.txt",
+      "file": [],
+      "run": [
+       "type welcome.txt"
+      ]
+     },
+     "checks": [
+      {
+       "type": "file_is",
+       "label": "welcome.txt has exactly the three lines",
+       "fail": "Compare your lines with the task, letter by letter. Then save the file.",
+       "path": "welcome.txt",
+       "text": [
+        "Welcome to Comet FM",
+        "The studio opens at 7",
+        "Ask Sam for help"
+       ]
+      }
+     ],
+     "solution": [
+      "Welcome to Comet FM",
+      "The studio opens at 7",
+      "Ask Sam for help"
+     ],
+     "hint": "Press Enter in Notepad to start a new line."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a gap in the running order",
+     "html": "<p>You are in Comet. Make the file <code>order.txt</code> with <code>echo</code>. It has three lines: the word <code>Music</code>, then an <strong>empty line</strong>, then the word <code>Sport</code>.</p>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet"
+     },
+     "checks": [
+      {
+       "type": "file_is",
+       "label": "Music, an empty line, then Sport",
+       "fail": "Use > for Music, echo.>> for the empty line, and >> for Sport.",
+       "path": "order.txt",
+       "text": [
+        "Music",
+        "",
+        "Sport"
+       ]
+      }
+     ],
+     "solution": [
+      "echo Music > order.txt",
+      "echo.>> order.txt",
+      "echo Sport >> order.txt"
+     ],
+     "hint": "Three commands, one for each line. The middle one is echo with a dot."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Use <code>echo</code> for a line or two, and Notepad for longer texts.</p>",
+     "remember": [
+      "<code>notepad name.txt</code> opens or makes a text file.",
+      "Save in Notepad before you check the file.",
+      "<code>echo.</code> makes an empty line."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know, then build a home for the new show.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which command makes one folder called Quiz Night?",
+     "options": [
+      "mkdir \"Quiz Night\"",
+      "mkdir Quiz Night",
+      "mkdir Quiz\\Night",
+      "echo Quiz Night"
+     ],
+     "answer": 0,
+     "explain": "Quote marks keep the two words together. A backslash would make a folder inside a folder.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A file has five lines. You type echo Bye > on that file name. How many lines are there now?",
+     "options": [
+      "One",
+      "Six",
+      "Five",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "One > replaces all the old text with the new line.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command is the better way to read a very long text file?",
+     "options": [
+      "more",
+      "mkdir",
+      "echo",
+      "tree"
+     ],
+     "answer": 0,
+     "explain": "more stops after each screen, so you have time to read.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "echo. with a dot shows an empty line.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. echo alone tells you whether echo is on. With a dot it shows an empty line."
+    },
+    {
+     "type": "code",
+     "title": "Project: a home for the new show",
+     "html": "<p>Comet FM starts a new evening show called <strong>Night Owls</strong>. You start in the Shows folder. Build its home:</p><ol><li>Make a folder <code>Night Owls</code>.</li><li>Inside it, make the folders <code>Scripts</code> and <code>Sounds</code>.</li><li>In Night Owls, make <code>about.txt</code> with two lines: <code>Night Owls</code> and <code>Fridays at 6</code>.</li><li>In Scripts, make <code>week1.txt</code> with the line <code>Good evening, Night Owls</code>.</li><li>Show the whole tree with the files.</li></ol>",
+     "cmd": {
+      "start": "C:\\Users\\Sam\\Comet\\Shows"
+     },
+     "checks": [
+      {
+       "type": "exists",
+       "label": "The folder Scripts is in Night Owls",
+       "fail": "Use mkdir with quote marks round Night Owls\\Scripts, and again for Sounds.",
+       "path": "Night Owls\\Scripts",
+       "is": "dir"
+      },
+      {
+       "type": "exists",
+       "label": "The folder Sounds is there",
+       "fail": "Make the folder Sounds inside Night Owls.",
+       "path": "Night Owls\\Sounds",
+       "is": "dir"
+      },
+      {
+       "type": "file_is",
+       "label": "about.txt has the two lines",
+       "fail": "Write it with > and then >> in the folder Night Owls.",
+       "path": "Night Owls\\about.txt",
+       "text": [
+        "Night Owls",
+        "Fridays at 6"
+       ]
+      },
+      {
+       "type": "file_is",
+       "label": "week1.txt has its line",
+       "fail": "Put week1.txt inside the Scripts folder, with exactly the text in the task.",
+       "path": "Night Owls\\Scripts\\week1.txt",
+       "text": [
+        "Good evening, Night Owls"
+       ]
+      },
+      {
+       "type": "output_has",
+       "label": "Shows the tree with the files",
+       "fail": "Type tree /f at the end.",
+       "text": [
+        "about.txt",
+        "week1.txt"
+       ]
+      }
+     ],
+     "solution": [
+      "mkdir \"Night Owls\\Scripts\" \"Night Owls\\Sounds\"",
+      "cd \"Night Owls\"",
+      "echo Night Owls > about.txt",
+      "echo Fridays at 6 >> about.txt",
+      "echo Good evening, Night Owls > Scripts\\week1.txt",
+      "tree /f"
+     ],
+     "hint": "Start with mkdir and a path in quotes. Then cd into Night Owls, so that your paths are short.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The show has a home",
+     "html": "<p>You made folders and files with a few lines. Next, Section 4: copy, move, rename and delete them.</p>"
+    }
+   ]
+  }
+ ]
+}
