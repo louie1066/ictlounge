@@ -6862,7 +6862,7 @@ def tool_json_ld(tool):
     """schema.org WebApplication markup for a tool page."""
     data = {"@context": "https://schema.org", "@type": "WebApplication", "name": tool["title"],
             "url": f"{SITE_URL}/tools/{tool['id']}.html", "description": tool["description"],
-            "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)",
+            "applicationCategory": tool.get("app_category", "UtilitiesApplication"), "operatingSystem": "Any (runs in a web browser)",
             "browserRequirements": "Requires JavaScript",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "publisher": {"@type": "Organization", "name": "Compute Lounge"}}
