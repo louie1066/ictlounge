@@ -1221,6 +1221,8 @@ def lesson_json_ld(lesson, description):
         "isPartOf": {"@type": "Course", "name": lesson["course"]},
         "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
     }
+    if lesson_updated(lesson):
+        data["dateModified"] = lesson_updated(lesson)
     if lesson.get("keywords"):
         data["keywords"] = lesson["keywords"]
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
@@ -1396,6 +1398,44 @@ def nav_title(match):
     return f'<span class="guide-nav-title" title="{esc(full)}">{esc(short)}</span>'
 
 
+def course_name(slug_name):
+    """The name of an online course ("SQL Basic") from its folder ("sql-course"), or "" for any other page."""
+    return next((c["crumb"] for c in PYCOURSES if c and c["slug"] == slug_name), "")
+
+
+def share_picture(path, nav_active):
+    """URL of a page's own link-preview picture, or "" if it has none. A school lesson or unit has one of its own
+    (images/share/lessons/<id>.jpg, images/share/units/<course>-<unit>.jpg); a lesson in an online course uses its course's
+    picture (images/share/courses/<course>.jpg). They are made by scripts/make_lesson_share_images.py."""
+    names = []
+    match = re.fullmatch(r"([a-z0-9-]+)/([a-z0-9-]+)\.html", path or "")
+    if match:
+        names.append(f"lessons/{match.group(2)}" if match.group(1) == "lessons" else f"units/{match.group(1)}-{match.group(2)}")
+    names.append(f"courses/{nav_active}")
+    return next((f"{SITE_URL}/images/share/{n}.jpg" for n in names if (ROOT / "images" / "share" / f"{n}.jpg").exists()), "")
+
+
+def webp_pictures(content):
+    """Lesson photos: use the smaller WebP copy (same name, made by scripts/make_lesson_webp.py) when there is one."""
+    return re.sub(r'(images/lessons/)([^"\'\s?]+)\.jpe?g(?=["\'\s?])',
+                  lambda m: f"{m.group(1)}{m.group(2)}.webp" if (LESSON_DIR / "images" / f"{m.group(2)}.webp").exists() else m.group(0), content)
+
+
+def exam_title(title, course_key, kind):
+    """A page title that names the exam: "Hardware and Software: IGCSE ICT 0417 Notes". Titles that already have a colon or
+    a question mark take a bar instead of a second colon. Other courses keep the plain title."""
+    exam = {"igcse-ict": "IGCSE ICT 0417", "igcse-cs": "IGCSE Computer Science 0478"}.get(course_key)
+    title = title.replace(" (continued)", " Part 2").removesuffix(TITLE_SUFFIX)
+    if not exam:
+        return title
+    return f"{title}{' | ' if ':' in title or '?' in title else ': '}{exam} {kind}"
+
+
+def unit_number(key, topic):
+    """The syllabus unit number of a topic: its place in the course menu (theory 1 to 10, then practical from 11)."""
+    return [t for _, topics in MENU.get(key, []) for t in topics].index(topic) + 1
+
+
 def render_page(template, *, root, title, description, nav_active, content, path=None, extra_head="",
                 image="", og_type="website", image_size=("1200", "630"), share=False):
     """Fill the layout template. root is "" on the home page and "../" elsewhere.
@@ -1403,9 +1443,12 @@ def render_page(template, *, root, title, description, nav_active, content, path
     path is the page's address relative to SITE_URL, used for the canonical link.
     extra_head is any additional markup for the <head>, such as structured data."""
     description = meta_description(description)
-    if len(description) < 70:   # a very short summary is padded, as search results favour a full line
-        description += " A free, step-by-step lesson on Compute Lounge."
-    image = image or share_image()
+    if len(description) < 70:   # a very short summary gets a second sentence that names the course section, so no two courses share it
+        section = re.search(r": ([^:|]+? Section \d+)(?: \| Compute Lounge)?$", title)
+        course = section.group(1) if section else course_name(nav_active)
+        description += f" A free {course} lesson with practice on the page." if course else " A free, step-by-step lesson on Compute Lounge."
+    content = webp_pictures(content)
+    image = image or share_picture(path, nav_active) or share_image()
     head = extra_head
     if nav_active in HIDDEN_COURSES:
         head = '<meta name="robots" content="noindex">\n  ' + head
@@ -3571,6 +3614,7 @@ def iso_date(value):
     return None
 
 
+@lru_cache(maxsize=None)
 def git_file_dates():
     """The date of the last commit that changed each file under content/, read from git ({file: "YYYY-MM-DD"}).
     Returns {} when git is missing or the history is shallow, because a shallow copy gives every file the same date."""
@@ -3888,6 +3932,21 @@ def on_page_card(body):
                     f'<ul class="unit-list">{"".join(rows)}</ul>\n</nav>\n')
 
 
+def lesson_updated(lesson):
+    """The date (YYYY-MM-DD) of the last change to a lesson's own file, from git, or "" when it is not known."""
+    folder = "tests/{}.json" if lesson.get("is_test") else "summaries/{}.json" if lesson.get("is_summary") else "lessons/body/{}.html"
+    return git_file_dates().get("content/" + folder.format(lesson["unit"] if lesson.get("is_test") or lesson.get("is_summary") else lesson["id"]), "")
+
+
+def lesson_byline(lesson):
+    """Who wrote the page and when it last changed, under the summary. IGCSE ICT pages only."""
+    if lesson["course_key"] != "igcse-ict":
+        return ""
+    day = lesson_updated(lesson)
+    when = f' Updated <time datetime="{day}">{long_date(date.fromisoformat(day))}</time>.' if day else ""
+    return f'<p class="lesson-byline">Written and checked by an experienced IGCSE ICT teacher.{when}</p>\n'
+
+
 def lesson_content(lesson, lessons, preview=False):
     """Body of one teaching lesson: breadcrumb, title, summary, key words, the converted lesson body,
     and the right column: course units, "In this unit" and "On this page". On desktop the last card is sticky (see the
@@ -3965,6 +4024,7 @@ def lesson_content(lesson, lessons, preview=False):
         # The short one-line summary is shown on the page; the full summary stays for the meta description,
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
+        f'{lesson_byline(lesson)}'
         f'{summary_print}'
         # Only unit tests show a view count (lessons and unit summaries are not counted).
         f'{"<p class=\"view-count\" data-view-count hidden></p>" + chr(10) if lesson.get("is_test") else ""}'
@@ -10466,8 +10526,8 @@ def main():
 
     write(OUT_DIR / "CNAME", "computelounge.com\n")  # GitHub Pages custom domain
     write(OUT_DIR / "index.html", render_page(
-        template, root="", title="Free IGCSE ICT and Computer Science Lessons | Compute Lounge",
-        description="Free lessons, unit tests and revision summaries for Cambridge IGCSE ICT and Computer Science, plus KS3 ICT, two Python courses and free browser tools.",
+        template, root="", title="Free IGCSE ICT Lessons and Coding Courses | Compute Lounge",
+        description="Free lessons, unit tests and revision summaries for Cambridge IGCSE ICT, plus coding courses, computer skills courses and free browser tools.",
         nav_active="home", content=home_content(lessons, news), path="", image=share_image(),
         extra_head=site_json_ld(),
     ))
@@ -10477,7 +10537,8 @@ def main():
         in_category = [g for g in guides if g["category"] == key]
         for filename, content in category_pages(key, in_category, lessons, preview):
             write(OUT_DIR / key / filename, render_page(
-                template, root="../", title=("KS3 ICT Lessons, Years 7 to 9 | Compute Lounge" if key == "ks3-ict" else f"{name} | Compute Lounge"),
+                template, root="../", title=("KS3 ICT Lessons, Years 7 to 9 | Compute Lounge" if key == "ks3-ict"
+                                                       else "IGCSE ICT 0417: Free Lessons, Notes and Unit Tests" if key == "igcse-ict" else f"{name} | Compute Lounge"),
                 description=("Key Stage 3 ICT units for Years 7 to 9, with lessons and notes to build computing and ICT skills before IGCSE." if key == "ks3-ict" else description),
                 nav_active=key, content=content,
                 path=f"{key}/" if filename == "index.html" else f"{key}/{filename}",
@@ -10509,7 +10570,7 @@ def main():
             unit_title, description, content = page
             unit = unit_slug(topic)
             write(OUT_DIR / key / f"{unit}.html", render_page(
-                template, root="../", title=f"{unit_title} | Compute Lounge",
+                template, root="../", title=f"{exam_title(unit_title, key, f'Unit {unit_number(key, topic)}')} | Compute Lounge",
                 description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
                 share=unit_booklet(unit) is not None,   # a unit with a booklet gets the Share button beside its title
             ))
@@ -10520,8 +10581,8 @@ def main():
     for lesson in lessons:
         if not lesson["migrated"] or (lesson.get("status") != "published" and not preview):
             continue
-        page_title = (f"{lesson['unit_title']}: Multiple Choice Test" if lesson.get("is_test")
-                      else f"{lesson['unit_title']}: Unit Summary" if lesson.get("is_summary") else lesson["title"])
+        page_title = exam_title(lesson["unit_title"] if lesson.get("is_test") or lesson.get("is_summary") else lesson["title"], lesson["course_key"],
+                                "Test" if lesson.get("is_test") else "Summary" if lesson.get("is_summary") else "Notes")
         write(OUT_DIR / "lessons" / f"{lesson['id']}.html", render_page(
             template, root="../", title=f"{page_title} | Compute Lounge",
             description=lesson["summary"], nav_active=lesson["course_key"],
@@ -10530,8 +10591,8 @@ def main():
                         else lesson_json_ld(lesson, meta_description(lesson["summary"])) + lesson_activity_script(lesson)),
         ))
         paths.append(f"lessons/{lesson['id']}.html")
-        if iso_date(lesson.get("updated")):
-            LASTMOD[f"lessons/{lesson['id']}.html"] = iso_date(lesson.get("updated"))
+        if lesson_updated(lesson) or iso_date(lesson.get("updated")):
+            LASTMOD[f"lessons/{lesson['id']}.html"] = lesson_updated(lesson) or iso_date(lesson.get("updated"))
         page_count += 1
     if any(lesson.get("status") == "published" or preview for lesson in lessons if lesson["migrated"]) \
             and (LESSON_DIR / "images").exists():
