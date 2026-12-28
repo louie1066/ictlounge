@@ -67,3 +67,5 @@ html.clk-full-open .pc-cheat-panel { z-index: 1001; }
 .clk-hint summary { padding: 6px 12px; min-height: 44px; font-size: 0.95em; }
 .clk-guide .clk-hints { margin: 6px 0 0; }
 .clk-example { margin-top: 10px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .clk-guide:has(.clk-hints) { grid-template-columns: 1fr; gap: 6px; } .clk-guide-words:has(.clk-hints) { min-height: 0; } }
+@media (min-width: 1024px) { .clk-tool:has(.clk-guide .clk-hints) .clk-frame { height: clamp(540px, 76vh, 860px); } .clk-tool.is-full:has(.clk-guide .clk-hints) .clk-frame { height: 100%; } }

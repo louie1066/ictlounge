@@ -380,7 +380,7 @@ def blocks(cam):
             cam.load(project, sprite)
             homes["now"] = (project, sprite)
         if base == "my_define":      # it is not in the palette: take the head of the script
-            box = p.evaluate("""() => { const ws = Clackety.Editor.ws, b = ws.getAllBlocks(true).find(b => b.type === 'my_define'); b.getNextBlock().unplug(); b.moveTo(new Blockly.utils.Coordinate(0, 0)); ws.scroll(500, 60); ws.setScale(1);
+            box = p.evaluate("""() => { const ws = Clackety.Editor.ws, b = ws.getAllBlocks(true).find(b => b.type === 'my_define'); b.getNextBlock().unplug(); ws.getTopBlocks(false).forEach(x => x !== b && x.dispose()); b.moveTo(new Blockly.utils.Coordinate(0, 0)); ws.setScale(1); ws.scroll(700, 80);
               return new Promise(r => setTimeout(() => { const q = b.getSvgRoot().getBoundingClientRect(); r([q.left, q.top, q.width, q.height]); }, 200)); }""")
             homes["now"] = None
         else:

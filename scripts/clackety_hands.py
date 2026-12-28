@@ -60,7 +60,10 @@ window.CLK = {
     const c = where === 'under' ? b.nextConnection : where === 'above' ? b.previousConnection : this.gap(b, slot || 'DO').connection;
     const mine = moving ? this.find(moving, ids) : this.palette(kind);
     const mc = c.type === 1 /* input */ ? mine.outputConnection : mine.previousConnection, o = mine.getRelativeToSurfaceXY(), g = this.grab(mine);
-    return this.to(this.ws(), { x: c.x - (mc.x - o.x) + g.x + 4, y: c.y - (mc.y - o.y) + g.y + 4 });
+    const end = () => this.to(this.ws(), { x: c.x - (mc.x - o.x) + g.x + 4, y: c.y - (mc.y - o.y) + g.y + 4 });
+    const over = end()[0] - (document.getElementById('workspace').getBoundingClientRect().right - 130), ws = this.ws();   // a wide block: move the workspace until its gap shows
+    if (over > 0) ws.scroll(ws.scrollX - over, ws.scrollY);
+    return end();
   },
   field(ref, key, ids) {
     const b = this.find(ref, ids); this.show(b);
@@ -172,7 +175,8 @@ class Hands:
         elif kind == "press":
             self.tap(f.locator(f"#{r[0]}"))
         elif kind == "tab":
-            self.tab(r[0])
+            if self.js("() => Clackety.Palette.current") != r[0] or not self.js("() => Clackety.Palette.open"):   # it is open already
+                self.tab(r[0])
         elif kind == "drag":
             self.drag(*r)
         elif kind == "move":
