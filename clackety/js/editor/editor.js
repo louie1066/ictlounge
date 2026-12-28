@@ -208,6 +208,7 @@
   function buttons() {
     $('btn-undo').disabled = !ws.getUndoStack().length;
     $('btn-redo').disabled = !ws.getRedoStack().length;
+    $('btn-clear').disabled = !ws.getTopBlocks(false).length && !ws.getTopComments(false).length;
     $('btn-zoom-reset').textContent = Math.round(ws.scale / START_SCALE * 100) + '%';
   }
 
@@ -250,6 +251,25 @@
     scrolls.delete(loadedId);
     place();
     save();
+  }
+
+  // Removes every block and note for the sprite on screen. One press of Undo brings them all back.
+  async function clearAll() {
+    const target = loadedId;
+    const yes = await C.Dialogs.confirm({
+      title: 'Clear all blocks?',
+      message: 'This removes every block and note for the sprite you have chosen. Other sprites keep theirs. Undo brings them back.',
+      ok: 'Clear blocks', danger: true
+    });
+    if (!yes || loadedId !== target) return;
+    ws.hideChaff();
+    // Not ws.clear(): that also deletes the variables, which all sprites share.
+    Blockly.Events.setGroup(true);
+    ws.getTopBlocks(false).forEach(function (block) { block.dispose(false); });
+    ws.getTopComments(false).forEach(function (comment) { comment.dispose(); });
+    Blockly.Events.setGroup(false);
+    save();
+    buttons();
   }
 
   // A comment on the chosen block, or a note on the workspace if no block is chosen.
@@ -410,7 +430,8 @@
       'btn-zoom-reset': zoomReset,
       'btn-zoom-in': function () { zoom(1); },
       'btn-tidy': tidy,
-      'btn-comment': addComment
+      'btn-comment': addComment,
+      'btn-clear': clearAll
     };
     Object.keys(tools).forEach(function (id) {
       // Keeps the chosen block chosen while the button is pressed.
