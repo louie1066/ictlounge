@@ -10,8 +10,9 @@ const types = p => { const out = new Set(); const walk = b => { if (!b) return; 
 let bad = 0, tasks = 0;
 const complain = m => { bad++; console.log('  ✗ ' + m); };
 const taught = new Set();
-for (const f of fs.readdirSync(path.join(root, 'content/clackety-course')).filter(f => /^section/.test(f)).sort()) {
-  for (const lesson of JSON.parse(fs.readFileSync(path.join(root, 'content/clackety-course', f), 'utf8')).lessons) {
+const files = ['clackety-course', 'clackety-course-2', 'clackety-course-3'].flatMap(c => fs.readdirSync(path.join(root, 'content', c)).filter(f => /^section/.test(f)).sort().map(f => path.join(root, 'content', c, f)));
+for (const f of files) {
+  for (const lesson of JSON.parse(fs.readFileSync(f, 'utf8')).lessons) {
     lesson.steps.forEach((step, i) => {
       (step.html || '').replace(/block-([a-z]+_[a-z_]+)[^"]*\.webp/g, (m, t) => taught.add(t));   // the "New blocks" tables
       if (step.type !== 'code') return;

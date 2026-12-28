@@ -22,10 +22,12 @@ ap.add_argument("--only-tasks", action="store_true")
 ap.add_argument("--debug", action="store_true", help="tell when the page scrolls by itself")
 args = ap.parse_args()
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "http://localhost:8123/clackety-course/"
+BASE = "http://localhost:8123/"
 SECTIONS = [importlib.import_module(f"clackety_course_s{n}").SECTION for n in (1, 2, 3, 4) if (ROOT / "scripts" / f"clackety_course_s{n}.py").exists()]
 LESSONS = [les for s in SECTIONS for les in s["lessons"]]
-STORE = "computelounge-clacketycourse-v1"
+FOLDERS = {1: "clackety-course", 2: "clackety-course-2", 3: "clackety-course-3", 4: "clackety-course-3"}   # section -> course folder
+FOLDER = {les["id"]: FOLDERS[s["number"]] for s in SECTIONS for les in s["lessons"]}
+STORES = {"clackety-course": "computelounge-clacketycourse-v1", "clackety-course-2": "computelounge-clacketycourse2-v1", "clackety-course-3": "computelounge-clacketycourse3-v1"}
 problems = []
 DEBUG = '--debug' in sys.argv
 
@@ -76,7 +78,7 @@ def build(page, les, n, step, box):
     page.wait_for_timeout(500)
     frame = element.element_handle().content_frame()
     hands = Hands(page, frame, element)
-    box.locator(".pc-submit").click()      # nothing has been done yet: it must not pass
+    box.locator(".pc-submit[data-pc-action]").click()      # nothing has been done yet: it must not pass
     page.wait_for_timeout(150)
     if "is-fail" not in (box.locator(".pc-result").get_attribute("class") or ""):
         note(les, f"step {n}: Submit passes before anything is done")
@@ -102,7 +104,7 @@ def build(page, les, n, step, box):
             box.locator(".clk-guide").get_by_role("button", name="Next step").click()
     if getattr(hands, "zoomed", 0):
         print(f"      zoomed out {hands.zoomed} times to fit two blocks on the screen", flush=True)
-    box.locator(".pc-submit").click()
+    box.locator(".pc-submit[data-pc-action]").click()
     page.wait_for_timeout(400)
     result = box.locator(".pc-result")
     if "is-pass" not in (result.get_attribute("class") or ""):
@@ -125,9 +127,9 @@ with sync_playwright() as p:
         if not args.first <= number <= args.last:
             continue
         began = time.time()
-        page.goto(BASE + les["id"] + ".html")
+        page.goto(BASE + FOLDER[les["id"]] + "/" + les["id"] + ".html")
         if number == args.first and number > 1:      # the learner has done the lessons before: use our projects
-            page.evaluate("([s, c]) => localStorage.setItem(s, JSON.stringify({ code: c }))", [STORE, {}])
+            page.evaluate("([s, c]) => localStorage.setItem(s, JSON.stringify({ code: c }))", [STORES[FOLDER[les["id"]]], {}])
             page.reload()
         for n, step in enumerate(les["steps"], 1):
             box = page.locator(".pc-step.is-current")
