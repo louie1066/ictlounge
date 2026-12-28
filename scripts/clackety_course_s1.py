@@ -52,7 +52,7 @@ s.sprite("Tock", "You see Tock's script again.")
 s.add("Press the <strong>Zoom in</strong> button, the magnifying glass with a plus.", ("press", "btn-zoom-in"), see="The blocks get bigger. The middle button shows more than 100%.")
 s.add("Press the button with the percentage, <strong>Reset zoom</strong>.", ("press", "btn-zoom-reset"), see="The blocks are back to 100%.")
 s.add("Press the arrow at the bottom right, <strong>Open panel</strong>.", ("press", "btn-panel-close"), see="A panel opens under the blocks.")
-s.add("Press <strong>Debugger</strong> in that panel.", ("press", "tab-debugger"), see="You see the Debugger. You will use it in Section 3.")
+s.add("Press <strong>Debugger</strong> in that panel.", ("press", "tab-debugger"), see="You see the Debugger. You will use it in Clackety Advanced.")
 s.add("Press the arrow again, now called <strong>Close panel</strong>.", ("press", "btn-panel-close"), see="The panel closes, so you have more room for blocks.")
 s.submit()
 PARTS = table(["Number", "Part", "What it is for"], ["1", "<strong>Top bar</strong>", "The project name and the main buttons"], ["2", "<strong>Stage</strong>", "Shows your program"], ["3", "<strong>Go</strong> and <strong>Stop</strong>", "Start and end the program"],

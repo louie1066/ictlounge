@@ -1,0 +1,46 @@
+{
+ "title": "Clackety Advanced",
+ "page_title": "Advanced Block Coding: Lists, Clones and Custom Blocks",
+ "intro": "Build Moth Rescue, then make Treasure Dive on your own, in Clackety, our free block programming tool.",
+ "description": "Free advanced block coding course: learn lists, clones, custom blocks and debugging, and build two games online.",
+ "level": "Advanced",
+ "workload": "PT5H",
+ "teaches": "Block programming: lists, clones, operators, custom blocks with parameters and debugging",
+ "before": "Finish Clackety Intermediate first, or know how to use variables, decisions and messages.",
+ "device_note": "The building tasks need a tablet, laptop or desktop computer. You can read and answer the questions on a phone.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in plain words, with pictures of the real tool.",
+  "<strong>Build:</strong> make the project in Clackety, right on the lesson page. Follow the numbered steps. <strong>Submit</strong> checks your work and tells you what to change.",
+  "<strong>Check:</strong> answer quick questions and fill in the blanks.",
+  "<strong>One project at a time:</strong> it grows from lesson to lesson, and at the end you have a finished program.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the tool. It can show you the steps again, or the finished project.",
+  "<strong>Save:</strong> your progress and your projects are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). They are kept apart from your own projects in Clackety.",
+  "<strong>Make your own:</strong> <a href=\"../clackety/\">Clackety</a> is free to use at any time."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Moth Rescue",
+   "summary": "Build Moth Rescue, a lantern game with many moths at once. Learn lists, clones, your own blocks, and, or, not, and how to find bugs.",
+   "picture": {
+    "src": "clackety-course/rescue-finished.webp",
+    "width": 814,
+    "height": 508,
+    "alt": "Moth Rescue: moths fly over the city roofs to a shining gem"
+   },
+   "file": "section-1.json"
+  },
+  {
+   "number": 2,
+   "title": "Final Project: Treasure Dive",
+   "summary": "Build Treasure Dive on your own, with everything you know. You get requirements, hints and a finished example.",
+   "picture": {
+    "src": "clackety-course/dive-finished.webp",
+    "width": 814,
+    "height": 508,
+    "alt": "Treasure Dive: Tock on the sea bed with gems and ink blots"
+   },
+   "file": "section-2.json"
+  }
+ ]
+}

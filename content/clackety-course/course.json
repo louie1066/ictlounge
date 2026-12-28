@@ -1,18 +1,18 @@
 {
- "title": "Code with Clackety",
+ "title": "Clackety Basic",
  "page_title": "Block Coding for Beginners: Free Clackety Course",
- "intro": "Learn to program by snapping blocks together. You start from zero, make an animated show, then build three games of your own in Clackety, our free block programming tool.",
- "description": "Free block programming course for ages 10 and up. Learn events, loops, variables, lists and clones, and build an animated show and three games online.",
- "level": "Beginner to advanced",
- "workload": "PT14H",
- "teaches": "Block programming: events, motion, loops, variables, conditions, operators, messages, lists, clones, custom blocks with parameters and debugging",
+ "intro": "Learn to program by snapping blocks together. You start from zero and make an animated show in Clackety, our free block programming tool.",
+ "description": "Free block programming course for beginners aged 10 and up. Learn events, motion and loops and build an animated show online.",
+ "level": "Beginner",
+ "workload": "PT5H",
+ "teaches": "Block programming: events, motion, looks, sound and loops",
  "before": "You do not need to know anything first. For ages 10 and up, and for adults. Work alone or in class.",
  "device_note": "The building tasks need a tablet, laptop or desktop computer. You can read and answer the questions on a phone.",
  "how": [
   "<strong>Learn:</strong> each lesson explains one idea in plain words, with pictures of the real tool.",
   "<strong>Build:</strong> make the project in Clackety, right on the lesson page. Follow the numbered steps. <strong>Submit</strong> checks your work and tells you what to change.",
   "<strong>Check:</strong> answer quick questions and fill in the blanks.",
-  "<strong>One project for each level:</strong> it grows from lesson to lesson, and at the end you have a finished program.",
+  "<strong>One project at a time:</strong> it grows from lesson to lesson, and at the end you have a finished program.",
   "<strong>Stuck?</strong> Open the hint, or ask for more help under the tool. It can show you the steps again, or the finished project.",
   "<strong>Save:</strong> your progress and your projects are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). They are kept apart from your own projects in Clackety.",
   "<strong>Make your own:</strong> <a href=\"../clackety/\">Clackety</a> is free to use at any time."
@@ -20,7 +20,7 @@
  "sections": [
   {
    "number": 1,
-   "title": "Basic: the Meadow Show",
+   "title": "The Meadow Show",
    "summary": "Start from zero. Learn every part of Clackety, then build an animated show with Tock, a moth and a hedgehog.",
    "picture": {
     "src": "clackety-course/meadow-finished.webp",
@@ -29,42 +29,10 @@
     "alt": "The Meadow Show: Tock on the grass, a purple moth in the sky and a hedgehog"
    },
    "file": "section-1.json"
-  },
-  {
-   "number": 2,
-   "title": "Intermediate: Star Post",
-   "summary": "Build Star Post, a rocket game with a score, fuel and a chasing ink blot. Learn variables, decisions, loops with a condition and messages.",
-   "picture": {
-    "src": "clackety-course/post-finished.webp",
-    "width": 814,
-    "height": 508,
-    "alt": "Star Post: a rocket, a gem and a purple ink blot in the night sky"
-   },
-   "file": "section-2.json"
-  },
-  {
-   "number": 3,
-   "title": "Advanced: Moth Rescue",
-   "summary": "Build Moth Rescue, a lantern game with many moths at once. Learn lists, clones, your own blocks, and, or, not, and how to find bugs.",
-   "picture": {
-    "src": "clackety-course/rescue-finished.webp",
-    "width": 814,
-    "height": 508,
-    "alt": "Moth Rescue: moths fly over the city roofs to a shining gem"
-   },
-   "file": "section-3.json"
-  },
-  {
-   "number": 4,
-   "title": "Final Project: Treasure Dive",
-   "summary": "Build Treasure Dive on your own, with everything you know. You get requirements, hints and a finished example.",
-   "picture": {
-    "src": "clackety-course/dive-finished.webp",
-    "width": 814,
-    "height": 508,
-    "alt": "Treasure Dive: Tock on the sea bed with gems and ink blots"
-   },
-   "file": "section-4.json"
   }
- ]
+ ],
+ "next_course": {
+  "href": "../clackety-course-2/index.html",
+  "label": "Next: Clackety Intermediate"
+ }
 }

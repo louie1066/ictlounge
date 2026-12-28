@@ -68,8 +68,8 @@ HIDDEN_COURSES = {"igcse-cs",
                   "computer-course", "computer-course-2", "computer-course-3",
                   # Artificial Intelligence (27 Dec 2026)
                   "ai-course",
-                  # Code with Clackety, hidden until Mark has checked it (28 Dec 2026)
-                  "clackety-course"}
+                  # Clackety Intermediate and Advanced, hidden until Mark has checked them (29 Dec 2026)
+                  "clackety-course-2", "clackety-course-3"}
 SOON_COURSES = HIDDEN_COURSES - {"igcse-cs"}   # listed in the menus as "Coming soon", with no link (27 Dec 2026)
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
@@ -892,7 +892,11 @@ PYTHON_CARDS = [
      "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7l3 8-3-2-3 2z"),
     ("blocks-course-4", "Tobbo's Game Workshop", "Make games with blocks for ages 9 to 10",
      "M7 7h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a5 5 0 0 1 5-5zM7.5 9v3M6 10.5h3M16 10.5h2"),
-    ("clackety-course", "Code with Clackety", "Make shows and games with blocks, ages 10 and up",
+    ("clackety-course", "Clackety Basic", "Build an animated show with blocks, ages 10 and up",
+     "M4 3h3l1 1.5h3L12 3h8v5h-8l-1 1.5H8L7 8H4zM4 8v5h3l1 1.5h3l1-1.5h5V8M4 13v6h3l1 1.5h3l1-1.5h8v-6h-4"),
+    ("clackety-course-2", "Clackety Intermediate", "Make a rocket game with blocks",
+     "M4 3h3l1 1.5h3L12 3h8v5h-8l-1 1.5H8L7 8H4zM4 8v5h3l1 1.5h3l1-1.5h5V8M4 13v6h3l1 1.5h3l1-1.5h8v-6h-4"),
+    ("clackety-course-3", "Clackety Advanced", "Lists, clones and your own blocks",
      "M4 3h3l1 1.5h3L12 3h8v5h-8l-1 1.5H8L7 8H4zM4 8v5h3l1 1.5h3l1-1.5h5V8M4 13v6h3l1 1.5h3l1-1.5h8v-6h-4"),
     ("logo-course", "Logo Basic", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
@@ -938,14 +942,14 @@ PYTHON_CARDS = [
 def python_courses(soon=False):
     """The built courses. soon: also the hidden ones that the menus list as "Coming soon"."""
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4, "clackety-course": CLACKCOURSE}
+             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4, "clackety-course": CLACKCOURSE, "clackety-course-2": CLACKCOURSE2, "clackety-course-3": CLACKCOURSE3}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key) and key not in (HIDDEN_COURSES - SOON_COURSES if soon else HIDDEN_COURSES)]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
 # Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
 COURSE_SUBGROUPS = [
-    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3", "blocks-course-4", "clackety-course")), ("Logo", ("logo-course", "logo-course-2"))]),
+    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3", "blocks-course-4", "clackety-course", "clackety-course-2", "clackety-course-3")), ("Logo", ("logo-course", "logo-course-2"))]),
     ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("Markdown", ("markdown-course",)), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2", "sql-course-3")), ("PHP", ("php-course", "php-course-2"))]),
     ("Programming", [("Python", ("python-course", "python-course-2")), ("BASIC", ("basic-course",))]),
     ("Computer Science", [("Logic Gates", ("logic-course", "logic-course-2")), ("Flowcharts", ("flowchart-course", "flowchart-course-2"))]),
@@ -2622,7 +2626,9 @@ HOME_COURSE_LINES = {
     "blocks-course-2": "Bigger snowy maps with repeats, choices and counting. Ages 6 to 7.",
     "blocks-course-3": "Turn Tobbo left and right and steer across the ice, one step closer to typed code. Ages 8 to 9.",
     "blocks-course-4": "Make your own games with blocks, test them and play them. Ages 9 to 10.",
-    "clackety-course": "Learn block programming from zero. Build an animated show, then three games. Ages 10 and up.",
+    "clackety-course": "Learn block programming from zero and build an animated show. Ages 10 and up.",
+    "clackety-course-2": "Build a rocket game with a score, decisions and messages.",
+    "clackety-course-3": "Build two games with lists, clones and your own blocks.",
     "logo-course": "Type simple commands, watch the turtle draw, and build up to stars and spirals.",
     "logo-course-2": "Algorithms, flowcharts, decisions and loops, for ages 10 to 14 and adults.",
     "html-course": "Build your own web pages from the first tag, with a live preview.",
@@ -2738,7 +2744,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "clackety-course": CLACKCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "cmd-course": CMDCOURSE, "windows-course": WINCOURSE, "computer-course": PCBCOURSE, "computer-course-2": PCBCOURSE2, "ai-course": AICOURSE}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "clackety-course": CLACKCOURSE, "clackety-course-2": CLACKCOURSE2, "clackety-course-3": CLACKCOURSE3, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "cmd-course": CMDCOURSE, "windows-course": WINCOURSE, "computer-course": PCBCOURSE, "computer-course-2": PCBCOURSE2, "ai-course": AICOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -3031,7 +3037,9 @@ FOOTER_EXPLORE = [
         ("Tobbo's Coding Quest", "blocks-course-2/index.html"),
         ("Tobbo's Polar Expedition", "blocks-course-3/index.html"),
         ("Tobbo's Game Workshop", "blocks-course-4/index.html"),
-        ("Code with Clackety", "clackety-course/index.html"),
+        ("Clackety Basic", "clackety-course/index.html"),
+        ("Clackety Intermediate", "clackety-course-2/index.html"),
+        ("Clackety Advanced", "clackety-course-3/index.html"),
         ("Logo Basic", "logo-course/index.html"),
         ("Logo Intermediate", "logo-course-2/index.html"),
     ]),
@@ -3414,7 +3422,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "word-expert": "Word Expert, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "powerpoint-expert": "PowerPoint Expert, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "cad-course": "3D Design Basic, ", "clackety-course": "Code with Clackety, ", "cmd-course": "Command Prompt, ", "windows-course": "Windows 11, ", "computer-course": "Computer Basics, ", "computer-course-2": "Computer Basics Intermediate, ", "ai-course": "Artificial Intelligence, ", "data-course": "Data Analysis Basic, ", "data-course-2": "Data Analysis Intermediate, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "clackety-course": "Clackety Basic, ", "clackety-course-2": "Clackety Intermediate, ", "clackety-course-3": "Clackety Advanced, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "word-expert": "Word Expert, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "powerpoint-expert": "PowerPoint Expert, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "cad-course": "3D Design Basic, ", "clackety-course": "Code with Clackety, ", "cmd-course": "Command Prompt, ", "windows-course": "Windows 11, ", "computer-course": "Computer Basics, ", "computer-course-2": "Computer Basics Intermediate, ", "ai-course": "Artificial Intelligence, ", "data-course": "Data Analysis Basic, ", "data-course-2": "Data Analysis Intermediate, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -7151,6 +7159,8 @@ CADCOURSE = {}
 # steps and marks the project. "clack" on a code step: the names of the "start" and "answer" projects in files/clackety-course (made by
 # scripts/make_clackety_projects.js), the "sprite" on show and the "allowed" blocks. scripts/make_clackety_course.py writes the lessons.
 CLACKCOURSE = {}
+CLACKCOURSE2 = {}
+CLACKCOURSE3 = {}
 # Command Prompt "Take Control of Your PC" (/cmd-course/, 27 Dec 2026): "lang" "cmd". js/cmd-run.js is the pretend PC, js/cmd-course.js the
 # terminal, Notepad and checks (CMD_CHECK_TYPES below). "cmd" on a step: how the pretend PC starts ("start", "add", "remove", "edit", "file", "run", "inputs").
 CMDCOURSE = {}
@@ -7172,7 +7182,7 @@ DATACOURSE = {}
 # (files/sql-course/bikes-messy.db, bikes-survey.db and bikes-etl.db, scripts/make_bikes_small_dbs.py). Learn steps can have a "demo": a picture to change (js/data-stats.js).
 DATACOURSE2 = {}
 DATA_SCRIPTS = ("excel-pivot.js", "excel-charts.js", "excel-goalseek.js", "excel-pivot-plus.js", "excel-pivot-dash.js", "excel-expert-charts.js", "data-sheet.js", "excel-advanced.js")
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, CLACKCOURSE, DATACOURSE, DATACOURSE2, CMDCOURSE, WINCOURSE, PCBCOURSE, PCBCOURSE2, AICOURSE]
+PYCOURSES = [CLACKCOURSE2, CLACKCOURSE3, LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, CLACKCOURSE, DATACOURSE, DATACOURSE2, CMDCOURSE, WINCOURSE, PCBCOURSE, PCBCOURSE2, AICOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -7246,8 +7256,12 @@ PC_COURSE_SETUP = {
                       "app": "computelounge-access-expert", "script_course": "access-expert", "lang": "database"},
     "cad-course": {"nav": "cad-course", "crumb": "3D Design Basic", "store": "computelounge-cadcourse-v1",
                    "app": "computelounge-cad-course", "script_course": "cad-course", "lang": "cad"},
-    "clackety-course": {"nav": "clackety-course", "crumb": "Code with Clackety", "store": "computelounge-clacketycourse-v1",
+    "clackety-course": {"nav": "clackety-course", "crumb": "Clackety Basic", "store": "computelounge-clacketycourse-v1",
                         "app": "computelounge-clackety-course", "script_course": "clackety-course", "lang": "clack"},
+    "clackety-course-2": {"nav": "clackety-course-2", "crumb": "Clackety Intermediate", "store": "computelounge-clacketycourse2-v1",
+                          "app": "computelounge-clackety-course-2", "script_course": "clackety-course-2", "lang": "clack"},
+    "clackety-course-3": {"nav": "clackety-course-3", "crumb": "Clackety Advanced", "store": "computelounge-clacketycourse3-v1",
+                          "app": "computelounge-clackety-course-3", "script_course": "clackety-course-3", "lang": "clack"},
     "cmd-course": {"nav": "cmd-course", "crumb": "Command Prompt", "store": "computelounge-cmdcourse-v1",
                    "app": "computelounge-cmd-course", "script_course": "cmd-course", "lang": "cmd"},
     "windows-course": {"nav": "windows-course", "crumb": "Windows 11", "store": "computelounge-windowscourse-v1",
@@ -9829,7 +9843,7 @@ def pycourse_lesson_content(section, lesson):
     next_link = (f'<a class="quiz-button pc-next pc-gold" href="{nxt["id"]}.html">Next lesson: {esc(nxt["title"])}</a>' if nxt
                  else f'<a class="quiz-button pc-next pc-gold" href="{esc(after["href"])}">{esc(after["label"])}</a>'
                       + (f'<a class="quiz-button pdf-secondary" href="{esc(after["also"]["href"])}">{esc(after["also"]["label"])}</a>' if after.get("also") else "")   # a second course to try
-                      + '<a class="quiz-button pdf-secondary" href="index.html">Back to all sections</a>' if after and (ROOT / "content" / after["href"].split("/")[1]).exists()
+                      + '<a class="quiz-button pdf-secondary" href="index.html">Back to all sections</a>' if after and (ROOT / "content" / after["href"].split("/")[1]).exists() and not (after["href"].split("/")[1] in HIDDEN_COURSES and course["slug"] not in HIDDEN_COURSES)
                  else '<a class="quiz-button pc-next pc-gold" href="index.html">Back to all sections</a>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
@@ -10371,6 +10385,8 @@ def main():
     ACCESSCOURSE4.update(load_pycourse("access-expert"))
     CADCOURSE.update(load_pycourse("cad-course"))
     CLACKCOURSE.update(load_pycourse("clackety-course"))
+    CLACKCOURSE2.update(load_pycourse("clackety-course-2"))
+    CLACKCOURSE3.update(load_pycourse("clackety-course-3"))
     CMDCOURSE.update(load_pycourse("cmd-course"))
     WINCOURSE.update(load_pycourse("windows-course"))
     PCBCOURSE.update(load_pycourse("computer-course"))
