@@ -3860,6 +3860,7 @@ main ul:not([class]) > li + li {
   .lesson-layout:has(.unit-syllabus) > .lesson { display: contents; }
   .lesson-layout:has(.unit-syllabus) .lesson-head { order: 1; }
   .lesson-layout:has(.unit-syllabus) .unit-booklet { order: 2; }   /* v314: the booklet card sits straight under the heading card */
+  .lesson-layout:has(.unit-syllabus) .unit-practise { order: 2; }
   .lesson-layout:has(.unit-syllabus) > .lesson-side { order: 3; }
   .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 4; margin-top: 8px; }
   .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 5; }
