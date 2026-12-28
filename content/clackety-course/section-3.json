@@ -1,0 +1,4205 @@
+{
+ "lessons": [
+  {
+   "id": "lists",
+   "title": "Moth Rescue 1: Lists",
+   "summary": "Start a rescue game and keep many names in one list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The moths are lost",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can make a list, fill it and go through it with a loop.</p><p>In this section you build <strong>Moth Rescue</strong>. Moths fly over the city at night. You carry a shining lantern. Guide the moths with it, but keep it away from the falling ink!</p><p>Every moth has a name. You could make a variable for each name, but with 100 moths you would need 100 variables. A <strong>list</strong> is better.</p><!--term-->",
+     "image": {
+      "src": "clackety-course/rescue-finished.webp",
+      "alt": "The game Moth Rescue. Purple moths fly over the roofs of a city towards a shining gem. An ink blot falls from above. Juno stands on the left. A box shows the names of the rescued moths and another box shows the lives.",
+      "width": 814,
+      "height": 508
+     },
+     "terms": [
+      {
+       "word": "List",
+       "say": "One name for many values, in order. Each value has a number."
+      },
+      {
+       "word": "Item",
+       "say": "One value in a list. Item 1 is the first."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "List",
+       "say": "Many values under one name"
+      },
+      {
+       "code": "Item",
+       "say": "One value in a list. Item 1 is the first"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Items have numbers",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Item number</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><td>1</td><td>Luna</td></tr><tr><td>2</td><td>Dusty</td></tr><tr><td>3</td><td>Fern</td></tr><tr><td>4</td><td>Olive</td></tr></tbody></table></div><p>The list <strong>names</strong> has 4 items. <span class=\"clk-b clk-b--data\">item number 3 from names</span> is Fern.</p>",
+     "image": {
+      "src": "clackety-course/list-on-stage.webp",
+      "alt": "The stage with a box called names. It shows four items: 1 Luna, 2 Dusty, 3 Fern, 4 Olive.",
+      "width": 814,
+      "height": 508
+     }
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-li_clear-names.webp\" alt=\"empty names\" width=\"140\" height=\"49\" loading=\"lazy\"></td><td>Removes every item from the list.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-li_add-names.webp\" alt=\"put … at the end of names\" width=\"291\" height=\"55\" loading=\"lazy\"></td><td>Adds one more item at the end.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-li_item-names.webp\" alt=\"item number … from names\" width=\"274\" height=\"50\" loading=\"lazy\"></td><td>Gives you one item. The number says which one.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-li_length-names.webp\" alt=\"number of items in names\" width=\"233\" height=\"44\" loading=\"lazy\"></td><td>How many items there are.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_count-n.webp\" alt=\"count with n from … to …\" width=\"291\" height=\"94\" loading=\"lazy\"></td><td>A loop that counts. The variable is 1 in the first round, 2 in the second round, and so on.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "empty names",
+       "say": "Removes every item"
+      },
+      {
+       "code": "put … at the end of names",
+       "say": "Adds an item at the end"
+      },
+      {
+       "code": "item number … from names",
+       "say": "Gives one item"
+      },
+      {
+       "code": "number of items in names",
+       "say": "How many items there are"
+      },
+      {
+       "code": "count with n from … to …",
+       "say": "A loop that counts with a variable"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Go through a list",
+     "html": "<p>To do something with every item, count from 1 to the number of items. Use the counting variable as the item number:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Round</th><th scope=\"col\">n</th><th scope=\"col\">item number n</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Luna</td></tr><tr><td>2</td><td>2</td><td>Dusty</td></tr><tr><td>3</td><td>3</td><td>Fern</td></tr><tr><td>4</td><td>4</td><td>Olive</td></tr></tbody></table></div><p>If you add a fifth name later, the loop still works. That is why the end is <span class=\"clk-b clk-b--data\">number of items in names</span> and not 4.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Call the roll",
+     "html": "<p>The project has four sprites: Juno, Moth, Murk and Lantern. Start with Juno.</p><ol class=\"clk-steps\"><li>Open <strong>Data</strong> and press <strong>Make a list</strong>. A small window opens.</li><li>Type <code>names</code> as the name.</li><li>Press <strong>OK</strong>. A new box called names is on the stage.</li><li>Open <strong>Data</strong> and press <strong>Make a variable</strong>. A small window opens.</li><li>Type <code>n</code> as the name.</li><li>Press <strong>OK</strong>. You will use n to count.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">empty …</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It says empty names.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">put … at the end of …</span> under <span class=\"clk-b clk-b--data\">empty …</span>. It snaps on.</li><li>Type <code>Luna</code> in its white box.</li><li>Duplicate <span class=\"clk-b clk-b--data\">put … at the end of names</span> and drag the copy under it.</li><li>Type <code>Dusty</code> in the copy.</li><li>Make another copy and drag it to the end.</li><li>Type <code>Fern</code> in it.</li><li>Make one more copy and drag it to the end.</li><li>Type <code>Olive</code> in it.</li><li>Press <strong>Go</strong>. The box on the stage shows four numbered names.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">count with … from … to …</span> under the last block. It says count with n from 1 to 10.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">number of items in …</span> into its second white box, in place of the 10. It fits in the box.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … and hold for … sec</span> inside <span class=\"clk-b clk-b--control\">count with … from … to …</span>. The block opens up to hold it.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">item number … from …</span> into the first white box of the say block. It fits in the box.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">n</span> into the box for the item number. It fits in the box.</li><li>Type <code>1</code> for the seconds of the say block.</li><li>Press <strong>Go</strong>. Juno calls out all four names, one after another.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "rescue-0",
+      "answer": "rescue-1",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "There is a list called names",
+       "fail": "Open Data and press Make a list.",
+       "kind": "list",
+       "names": [
+        "names"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The list has at least four names",
+       "fail": "Add four names with “put … at the end of names”.",
+       "runs": [
+        {
+         "seconds": 1,
+         "checks": [
+          {
+           "type": "list",
+           "name": "names",
+           "op": ">=",
+           "length": 4,
+           "fail": "The list names has only these items: {got}."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "A second Go does not make the list longer",
+       "fail": "Start with “empty names”.",
+       "runs": [
+        {
+         "seconds": 1,
+         "checks": [
+          {
+           "type": "list",
+           "name": "names",
+           "op": "<",
+           "length": 9,
+           "fail": "Without “empty names” the list grows each time: {got}."
+          }
+         ],
+         "set": {
+          "names": [
+           "a",
+           "b",
+           "c",
+           "d",
+           "e"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Juno says every name",
+       "fail": "Use “count with n” and say item number n.",
+       "runs": [
+        {
+         "seconds": 8,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "lo_say_for",
+           "op": ">=",
+           "value": 4,
+           "fail": "Juno should speak once for each name, but it was only {got} times."
+          },
+          {
+           "type": "ran",
+           "block": "li_item",
+           "op": ">=",
+           "value": 4,
+           "fail": "Say the items of the list, with “item number … from names”."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "The say block needs “item number … from names”, and the block n goes into the box for the number.",
+     "done": "Juno knows every moth.",
+     "solution": [
+      "Open Data and press Make a list. A small window opens.",
+      "Type names as the name.",
+      "Press OK. A new box called names is on the stage.",
+      "Open Data and press Make a variable. A small window opens.",
+      "Type n as the name.",
+      "Press OK. You will use n to count.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Data, drag empty … under when Go is pressed. It says empty names.",
+      "From Data, drag put … at the end of … under empty …. It snaps on.",
+      "Type Luna in its white box.",
+      "Duplicate put … at the end of names and drag the copy under it.",
+      "Type Dusty in the copy.",
+      "Make another copy and drag it to the end.",
+      "Type Fern in it.",
+      "Make one more copy and drag it to the end.",
+      "Type Olive in it.",
+      "Press Go. The box on the stage shows four numbered names.",
+      "From Control, drag count with … from … to … under the last block. It says count with n from 1 to 10.",
+      "From Data, drag number of items in … into its second white box, in place of the 10. It fits in the box.",
+      "From Looks, drag say … and hold for … sec inside count with … from … to …. The block opens up to hold it.",
+      "From Data, drag item number … from … into the first white box of the say block. It fits in the box.",
+      "From Data, drag n into the box for the item number. It fits in the box.",
+      "Type 1 for the seconds of the say block.",
+      "Press Go. Juno calls out all four names, one after another.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Juno's script looks like now",
+     "html": "<p>First fill the list, then go through it.</p>",
+     "image": {
+      "src": "clackety-course/script-rescue-1.webp",
+      "alt": "Juno's script: when Go is pressed, empty names, put Luna, Dusty, Fern and Olive at the end of names, count with n from 1 to number of items in names. Inside the loop: say item number n from names and hold for 1 sec.",
+      "width": 1102,
+      "height": 800
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has the items cat, dog, fish. What is item number 2?",
+     "options": [
+      "dog",
+      "cat",
+      "fish",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "Item 1 is cat, item 2 is dog and item 3 is fish.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the script begin with “empty names”?",
+     "options": [
+      "Without it, each Go adds the names again",
+      "Without it, the list has no name yet",
+      "Without it, Juno cannot speak at all",
+      "Without it, the loop counts backwards"
+     ],
+     "answer": 0,
+     "explain": "A list keeps its items. After three times Go, you would have twelve names.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A list keeps many [[values]].",
+      "The first value is [[item 1]].",
+      "To add one, use [[put … at the end]].",
+      "To count them, use [[number of items]]."
+     ],
+     "extra": [
+      "item 0",
+      "random"
+     ],
+     "explain": "In Clackety, the first item always has the number 1."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>Juno says “n” or a number, not a name.</td><td>The say block must hold “item number … from names”, with the block n inside it.</td></tr><tr><td>Some names come two or three times.</td><td>“empty names” is missing at the start.</td></tr><tr><td>Juno says nothing after the last name for a while.</td><td>The loop counts to 10. Put “number of items in names” in its second box.</td></tr></tbody></table></div>",
+     "remember": [
+      "A list keeps many values in order.",
+      "Count from 1 to the number of items to use them all."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clones",
+   "title": "Moth Rescue 2: Clones",
+   "summary": "Turn one moth into a whole swarm with clones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One sprite, many copies",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can make clones and give each one its own life.</p><p>You want twelve moths. You could add twelve sprites and build the same script twelve times. Or you let <strong>one</strong> sprite make copies of itself while the program runs. These copies are called <strong>clones</strong>.</p><!--term--><ul><li>A clone looks like its sprite and starts in the same place.</li><li>It has its own place, size, costume and scripts.</li><li>Clones are only there while the program runs.</li></ul>",
+     "terms": [
+      {
+       "word": "Clone",
+       "say": "A copy of a sprite that the program makes while it runs."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Clone",
+       "say": "A copy made while the program runs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The life of a clone",
+     "html": "<ol><li>It is born: <span class=\"clk-b clk-b--control\">make a clone of …</span> makes it.</li><li>It lives: its script starts with <span class=\"clk-b clk-b--control\">when I begin as a clone</span>.</li><li>It ends: <span class=\"clk-b clk-b--control\">remove this clone</span> takes it away.</li></ol><p>Do not forget the third part. Clones that never end pile up at the edge. Clackety stops at 300 clones.</p><p>The first Moth is like a factory. It hides, waits and makes clones. The clones appear and fly.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_clone.webp\" alt=\"make a clone of …\" width=\"207\" height=\"49\" loading=\"lazy\"></td><td>Makes a copy of this sprite or of another one.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_clone_start.webp\" alt=\"when I begin as a clone\" width=\"192\" height=\"60\" loading=\"lazy\"></td><td>Starts this script in each new clone. Clones do not start with Go.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_clone_remove.webp\" alt=\"remove this clone\" width=\"151\" height=\"44\" loading=\"lazy\"></td><td>Takes this clone away. Nothing can go below it.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_x.webp\" alt=\"my x\" width=\"68\" height=\"44\" loading=\"lazy\"></td><td>How far across the stage the sprite is now.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "make a clone of …",
+       "say": "Makes a copy"
+      },
+      {
+       "code": "when I begin as a clone",
+       "say": "Starts in each new clone"
+      },
+      {
+       "code": "remove this clone",
+       "say": "Takes this clone away"
+      },
+      {
+       "code": "my x",
+       "say": "Where I am across the stage"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Make a swarm",
+     "html": "<p>Moth needs two scripts: one for the factory and one for the clones.</p><ol class=\"clk-steps\"><li>Click <strong>Moth</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">disappear</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. The first Moth hides. It only makes copies.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">repeat … times</span> under <span class=\"clk-b clk-b--looks\">disappear</span>. It snaps on.</li><li>Type <code>12</code> in the white box of <span class=\"clk-b clk-b--control\">repeat … times</span>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">make a clone of …</span> inside <span class=\"clk-b clk-b--control\">repeat … times</span>. The block opens up to hold it.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">wait for … sec</span> under <span class=\"clk-b clk-b--control\">make a clone of …</span>. It snaps on.</li><li>Type <code>1.5</code> in the white box of <span class=\"clk-b clk-b--control\">wait for … sec</span>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">when I begin as a clone</span> to an empty place on the right. This script runs in every new clone.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to x … y …</span> under <span class=\"clk-b clk-b--control\">when I begin as a clone</span>. It snaps on.</li><li>Type <code>-340</code> for x. That is just outside the stage, on the left.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the white box for y. It fits in the box.</li><li>Type <code>-60</code> and <code>150</code> in its two boxes.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">appear</span> under <span class=\"clk-b clk-b--motion\">jump to x … y …</span>. It snaps on.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> under <span class=\"clk-b clk-b--looks\">appear</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &gt; …</span> into the gap in <span class=\"clk-b clk-b--control\">keep going until ◇</span>. It fits in the gap.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">my x</span> into the first box of the &gt; block. It fits in the box.</li><li>Type <code>330</code> in the second box of the &gt; block. It is true when the moth has left the stage on the right.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">go forward …</span> inside <span class=\"clk-b clk-b--control\">keep going until ◇</span>. The block opens up to hold it.</li><li>Type <code>8</code> in the white box of <span class=\"clk-b clk-b--motion\">go forward …</span>.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">wear my next costume</span> under <span class=\"clk-b clk-b--motion\">go forward …</span>. It snaps on.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">wait for … sec</span> under <span class=\"clk-b clk-b--looks\">wear my next costume</span>. It snaps on.</li><li>Type <code>0.05</code> in the white box of <span class=\"clk-b clk-b--control\">wait for … sec</span>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">remove this clone</span> under the whole loop. It is an end block. The clone is gone after it.</li><li>Press <strong>Go</strong>. One moth after another flies across the sky.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "rescue-1",
+      "answer": "rescue-2",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Moths are made again and again",
+       "fail": "Put “make a clone of myself” and a wait inside a loop.",
+       "runs": [
+        {
+         "seconds": 6,
+         "checks": [
+          {
+           "type": "clones",
+           "op": ">=",
+           "value": 3,
+           "fail": "In 6 seconds there were {got} clones. Put “make a clone of myself” in the loop."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Clones have their own script and end at the right side",
+       "fail": "The script “when I begin as a clone” needs “remove this clone” at the end.",
+       "sprite": "Moth",
+       "blocks": [
+        "ct_clone_remove"
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Each moth flies at its own height",
+       "fail": "Put a random number in the box for y.",
+       "sprite": "Moth",
+       "blocks": [
+        "op_random"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The first Moth hides",
+       "fail": "Put “disappear” under “when Go is pressed”.",
+       "runs": [
+        {
+         "seconds": 14,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Moth",
+           "prop": "visible",
+           "op": "=",
+           "value": false,
+           "fail": "The first Moth is still on the stage. Put “disappear” under “when Go is pressed”."
+          },
+          {
+           "type": "ran",
+           "block": "lo_show",
+           "op": ">=",
+           "value": 1,
+           "fail": "The clones are hidden too. Put “appear” in their script."
+          },
+          {
+           "type": "ran",
+           "block": "ct_clone_remove",
+           "op": ">=",
+           "value": 1,
+           "fail": "After 14 seconds no clone has been removed. Do the clones fly to the right?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Do you see no moths at all? Clones of a hidden sprite are hidden too, so their script needs “appear”.",
+     "done": "A whole swarm from one sprite!",
+     "solution": [
+      "Click Moth in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Looks, drag disappear under when Go is pressed. The first Moth hides. It only makes copies.",
+      "From Control, drag repeat … times under disappear. It snaps on.",
+      "Type 12 in the white box of repeat … times.",
+      "From Control, drag make a clone of … inside repeat … times. The block opens up to hold it.",
+      "From Control, drag wait for … sec under make a clone of …. It snaps on.",
+      "Type 1.5 in the white box of wait for … sec.",
+      "From Control, drag when I begin as a clone to an empty place on the right. This script runs in every new clone.",
+      "From Motion, drag jump to x … y … under when I begin as a clone. It snaps on.",
+      "Type -340 for x. That is just outside the stage, on the left.",
+      "From Operators, drag random number between … and … into the white box for y. It fits in the box.",
+      "Type -60 and 150 in its two boxes.",
+      "From Looks, drag appear under jump to x … y …. It snaps on.",
+      "From Control, drag keep going until ◇ under appear. It snaps on.",
+      "From Operators, drag … > … into the gap in keep going until ◇. It fits in the gap.",
+      "From Motion, drag my x into the first box of the > block. It fits in the box.",
+      "Type 330 in the second box of the > block. It is true when the moth has left the stage on the right.",
+      "From Motion, drag go forward … inside keep going until ◇. The block opens up to hold it.",
+      "Type 8 in the white box of go forward ….",
+      "From Looks, drag wear my next costume under go forward …. It snaps on.",
+      "From Control, drag wait for … sec under wear my next costume. It snaps on.",
+      "Type 0.05 in the white box of wait for … sec.",
+      "From Control, drag remove this clone under the whole loop. It is an end block. The clone is gone after it.",
+      "Press Go. One moth after another flies across the sky.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Moth's scripts look like now",
+     "html": "<p>On the left is the factory. On the right is the life of one clone.</p>",
+     "image": {
+      "src": "clackety-course/script-rescue-2.webp",
+      "alt": "Moth's two scripts. The first: when Go is pressed, disappear, repeat 12 times make a clone of myself and wait for 1.5 sec. The second: when I begin as a clone, jump to x minus 340 and a random y, appear, keep going until my x is more than 330, with go forward 8, wear my next costume and wait 0.05 inside, then remove this clone.",
+      "width": 1600,
+      "height": 744
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which script does a new clone run?",
+     "options": [
+      "The one under “when I begin as a clone”",
+      "The one under “when Go is pressed”",
+      "All the scripts of its sprite at once",
+      "None, clones cannot run scripts"
+     ],
+     "answer": 0,
+     "explain": "Go was pressed before the clone was made, so the clone has its own starting block.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why must the clones end with “remove this clone”?",
+     "options": [
+      "If not, they pile up and slow the program down",
+      "If not, they all change into Juno",
+      "If not, the first Moth cannot hide",
+      "If not, they turn round and fly back"
+     ],
+     "answer": 0,
+     "explain": "Every clone costs the computer some work. There can be no more than 300.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish the life of a clone.",
+     "code": [
+      "The sprite [[makes]] a clone.",
+      "The clone [[appears]].",
+      "It [[flies]] across the stage.",
+      "The clone is [[removed]]."
+     ],
+     "extra": [
+      "saved",
+      "joined"
+     ],
+     "explain": "Born, seen, busy, gone."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>You see no moths.</td><td>“appear” is missing in the clone's script.</td></tr><tr><td>All moths fly in one line.</td><td>Put a random number in the box for y.</td></tr><tr><td>Hundreds of moths hang at the right edge.</td><td>“remove this clone” is missing, or it is not under the loop.</td></tr></tbody></table></div>",
+     "remember": [
+      "A clone is born, lives and must be removed.",
+      "Clones of a hidden sprite are hidden. Let them appear."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lantern",
+   "title": "Moth Rescue 3: The Lantern",
+   "summary": "Guide the moths with your lantern and join two conditions with or.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two reasons to stop",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can join two conditions with or.</p><p>When does a moth stop flying? There are two possible reasons:</p><ul><li>It touches your lantern, <strong>or</strong></li><li>it has left the stage on the right.</li></ul><p>One of them is enough. <span class=\"clk-b clk-b--operators\">◇ or ◇</span> joins two conditions into one. It is true if one side is true, or both.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Touches the lantern?</th><th scope=\"col\">Has left the stage?</th><th scope=\"col\">… or …</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false: fly on</td></tr><tr><td>true</td><td>false</td><td>true: stop</td></tr><tr><td>false</td><td>true</td><td>true: stop</td></tr><tr><td>true</td><td>true</td><td>true: stop</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "◇ or ◇",
+       "say": "True if one side is true, or both"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "After the loop: which reason was it?",
+     "html": "<p>The loop ends for two reasons, so the next block must find out which one it was. If the moth touches the lantern, it is safe: its name goes into a second list, <strong>rescued</strong>. If not, it is just gone.</p><p>To pick a name by chance, put a random number in the place of the item number. The number is between 1 and <span class=\"clk-b clk-b--data\">number of items in names</span>.</p>",
+     "image": {
+      "src": "clackety-course/random-item.webp",
+      "alt": "One long block: put item number, random number between 1 and number of items in names, from names, at the end of rescued.",
+      "width": 1600,
+      "height": 153
+     }
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_jump_to.webp\" alt=\"jump to …\" width=\"197\" height=\"49\" loading=\"lazy\"></td><td>Puts the sprite at a random place, at the pointer or at another sprite.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_or.webp\" alt=\"◇ or ◇\" width=\"109\" height=\"44\" loading=\"lazy\"></td><td>True if one of the two conditions is true, or both.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "jump to …",
+       "say": "Puts me at the pointer or a sprite"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Light the lantern",
+     "html": "<p>Three jobs: a new list for Juno, a script for Lantern, and a better loop for Moth.</p><ol class=\"clk-steps\"><li>Open <strong>Data</strong> and press <strong>Make a list</strong>. A small window opens.</li><li>Type <code>rescued</code> as the name.</li><li>Press <strong>OK</strong>. It is empty, because no moth is safe yet.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">empty …</span> under Juno's first block and choose <strong>rescued</strong> in its list. Both lists are now emptied at the start.</li><li>Click <strong>Lantern</strong> in the list of sprites. Lantern is the shining gem.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going forever</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It snaps on.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to …</span> inside <span class=\"clk-b clk-b--control\">keep going forever</span>. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--motion\">jump to …</span>, open the list and choose <strong>pointer</strong>.</li><li>Press <strong>Go</strong> and move the mouse over the stage. The lantern follows the mouse. On a touchscreen, drag your finger.</li><li>Click <strong>Moth</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">◇ or ◇</span> to an empty place on the right. It has two gaps with pointed ends.</li><li>Drag the <span class=\"clk-b clk-b--operators\">… &gt; …</span> block out of the loop and into the <strong>second</strong> gap of the or block. The loop has an empty gap again.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">am I touching …?</span> into the first gap of the or block. It fits in the gap.</li><li>In <span class=\"clk-b clk-b--sensing\">am I touching …?</span>, open the list and choose <strong>Lantern</strong>.</li><li>Drag the whole or block into the gap of <span class=\"clk-b clk-b--control\">keep going until ◇</span>. The moth flies until it touches the lantern or leaves the stage.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do</span> between the loop and <span class=\"clk-b clk-b--control\">remove this clone</span>. It snaps on.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">am I touching …?</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do</span>. It fits in the gap.</li><li>In the new block, open the list and choose <strong>Lantern</strong>.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">put … at the end of …</span> inside <span class=\"clk-b clk-b--control\">if ◇ do</span>. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--data\">put … at the end of …</span>, open the list and choose <strong>rescued</strong>. It puts something at the end of rescued.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">item number … from …</span> into its white box. It fits in the box.</li><li>In <span class=\"clk-b clk-b--data\">item number … from …</span>, open the list and choose <strong>names</strong>.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the box for the item number. It fits in the box.</li><li>Type <code>1</code> in its first box, if it is not there already.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">number of items in …</span> into its second box, in place of the 10. It fits in the box.</li><li>In <span class=\"clk-b clk-b--data\">number of items in …</span>, open the list and choose <strong>names</strong>. Now it picks one name by chance, however long the list is.</li><li>From <strong>Sound</strong>, drag <span class=\"clk-b clk-b--sound\">play …</span> under <span class=\"clk-b clk-b--data\">put … at the end of …</span>. It snaps on.</li><li>In <span class=\"clk-b clk-b--sound\">play …</span>, open the list and choose <strong>Coin</strong>.</li><li>Press <strong>Go</strong> and hold the lantern in the way of the moths. Each moth that you touch disappears with a coin sound, and a name joins the list rescued.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "rescue-2",
+      "answer": "rescue-3",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "There is a list called rescued",
+       "fail": "Open Data and press Make a list.",
+       "kind": "list",
+       "names": [
+        "rescued"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Lantern follows the pointer",
+       "fail": "Lantern needs “jump to pointer” in a forever loop.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Lantern",
+           "prop": "x",
+           "op": "=",
+           "value": 100,
+           "fail": "The pointer is at x 100, but Lantern is at {got}."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 1,
+           "pointer": [
+            100,
+            50
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Moths that touch the lantern go into the list rescued",
+       "fail": "After the loop, use an if block with “am I touching Lantern?”.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 12,
+         "checks": [
+          {
+           "type": "list",
+           "name": "rescued",
+           "op": ">=",
+           "length": 1,
+           "fail": "The lantern was in the way of the moths, but the list rescued has {got} in it."
+          }
+         ],
+         "seed": 1,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            40
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 12,
+         "checks": [
+          {
+           "type": "list",
+           "name": "rescued",
+           "op": ">=",
+           "length": 1,
+           "fail": "The lantern was in the way of the moths, but the list rescued has {got} in it."
+          }
+         ],
+         "seed": 2,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            40
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 12,
+         "checks": [
+          {
+           "type": "list",
+           "name": "rescued",
+           "op": ">=",
+           "length": 1,
+           "fail": "The lantern was in the way of the moths, but the list rescued has {got} in it."
+          }
+         ],
+         "seed": 3,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            40
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 12,
+         "checks": [
+          {
+           "type": "list",
+           "name": "rescued",
+           "op": ">=",
+           "length": 1,
+           "fail": "The lantern was in the way of the moths, but the list rescued has {got} in it."
+          }
+         ],
+         "seed": 4,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            40
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Moth's loop has two reasons to stop",
+       "fail": "Join two conditions with “or”.",
+       "sprite": "Moth",
+       "blocks": [
+        "op_or"
+       ]
+      }
+     ],
+     "hint": "The or block goes in the gap of the loop. Its two gaps hold “am I touching Lantern?” and “my x > 330”.",
+     "done": "The first moths are safe.",
+     "solution": [
+      "Open Data and press Make a list. A small window opens.",
+      "Type rescued as the name.",
+      "Press OK. It is empty, because no moth is safe yet.",
+      "From Data, drag empty … under Juno's first block and choose rescued in its list. Both lists are now emptied at the start.",
+      "Click Lantern in the list of sprites. Lantern is the shining gem.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Control, drag keep going forever under when Go is pressed. It snaps on.",
+      "From Motion, drag jump to … inside keep going forever. The block opens up to hold it.",
+      "In jump to …, open the list and choose pointer.",
+      "Press Go and move the mouse over the stage. The lantern follows the mouse. On a touchscreen, drag your finger.",
+      "Click Moth in the list of sprites. Its blocks are now on the right.",
+      "From Operators, drag ◇ or ◇ to an empty place on the right. It has two gaps with pointed ends.",
+      "Drag the … > … block out of the loop and into the second gap of the or block. The loop has an empty gap again.",
+      "From Sensing, drag am I touching …? into the first gap of the or block. It fits in the gap.",
+      "In am I touching …?, open the list and choose Lantern.",
+      "Drag the whole or block into the gap of keep going until ◇. The moth flies until it touches the lantern or leaves the stage.",
+      "From Control, drag if ◇ do between the loop and remove this clone. It snaps on.",
+      "From Sensing, drag am I touching …? into the gap in if ◇ do. It fits in the gap.",
+      "In the new block, open the list and choose Lantern.",
+      "From Data, drag put … at the end of … inside if ◇ do. The block opens up to hold it.",
+      "In put … at the end of …, open the list and choose rescued. It puts something at the end of rescued.",
+      "From Data, drag item number … from … into its white box. It fits in the box.",
+      "In item number … from …, open the list and choose names.",
+      "From Operators, drag random number between … and … into the box for the item number. It fits in the box.",
+      "Type 1 in its first box, if it is not there already.",
+      "From Data, drag number of items in … into its second box, in place of the 10. It fits in the box.",
+      "In number of items in …, open the list and choose names. Now it picks one name by chance, however long the list is.",
+      "From Sound, drag play … under put … at the end of …. It snaps on.",
+      "In play …, open the list and choose Coin.",
+      "Press Go and hold the lantern in the way of the moths. Each moth that you touch disappears with a coin sound, and a name joins the list rescued.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Moth's clone script looks like now",
+     "html": "<p>Fly, and then check: was it the lantern?</p>",
+     "image": {
+      "src": "clackety-course/script-rescue-3.webp",
+      "alt": "Moth's clone script. The loop says keep going until am I touching Lantern or my x is more than 330. Under it: if am I touching Lantern do put item number random from names at the end of rescued, and play Coin. The last block is remove this clone.",
+      "width": 1600,
+      "height": 880
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "“It is raining or it is cold.” When is this false?",
+     "options": [
+      "When it is dry and warm",
+      "When it rains and is warm",
+      "When it is dry and cold",
+      "When it rains and is cold"
+     ],
+     "answer": 0,
+     "explain": "Or is false only when both sides are false.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is there an if block after the loop?",
+     "options": [
+      "To find out why the loop has stopped",
+      "To start the loop one more time",
+      "To make the moths fly a bit faster",
+      "To hide the lantern from the moths"
+     ],
+     "answer": 0,
+     "explain": "The loop stops for two reasons, but only one of them means that the moth is safe.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap true or false for each one.",
+     "code": [
+      "true or false is [[true]]",
+      "false or false is [[false]]",
+      "true or true is [[true]]",
+      "3 > 5 or 5 > 3 is [[true]]"
+     ],
+     "extra": [
+      "false"
+     ],
+     "explain": "One true side is enough."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The or block does not go into the gap.</td><td>Hold it at its left end and drop that end on the gap.</td></tr><tr><td>The same name comes more than once.</td><td>That is fine. The name is picked by chance each time.</td></tr><tr><td>Moths disappear, but the list stays empty.</td><td>The if block is under “remove this clone” or not joined. It must be between the loop and the end block.</td></tr></tbody></table></div>",
+     "remember": [
+      "Or is true if at least one side is true.",
+      "After a loop with two reasons, check which one it was."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "your-own-block",
+   "title": "Moth Rescue 4: Your Own Block",
+   "summary": "Make a new block with two parameters, so that every moth has its own height and speed.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Teach Clackety a new word",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can make your own block with parameters and use it.</p><p>In a recipe book, “make a white sauce” is one line. The steps are on another page. In Clackety you can do the same: give a name to some steps, and use the name as a block.</p><!--term--><ul><li>Your scripts get shorter and easier to read.</li><li>You can use the block many times.</li><li>If you change the steps, every place that uses the block changes too.</li></ul>",
+     "terms": [
+      {
+       "word": "Custom block",
+       "say": "A block that you make yourself. It runs the steps under its define block. Programmers call it a function or a procedure."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Custom block",
+       "say": "Your own block, with its own steps"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Parameters: the same job with other numbers",
+     "html": "<p>“Make tea” is a job. “Make tea with <em>2</em> sugars” is the same job with a number. That number is a <strong>parameter</strong>.</p><!--term--><p>Your block will be <strong>send moth</strong>, with two parameters:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Parameter</th><th scope=\"col\">What it changes</th></tr></thead><tbody><tr><td>height</td><td>How high the moth flies</td></tr><tr><td>speed</td><td>How far it goes in each round</td></tr></tbody></table></div>",
+     "image": {
+      "src": "clackety-course/make-block.webp",
+      "alt": "The window Make a block. The name is send moth. Below are two parameters, height and speed, both of the type Number, and the button Add a parameter.",
+      "width": 1040,
+      "height": 920
+     },
+     "terms": [
+      {
+       "word": "Parameter",
+       "say": "A value that you give to a block when you use it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Parameter",
+       "say": "A value that you give to a block"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A variable for each clone",
+     "html": "<p>If all moths shared one variable for the speed, a new fast moth would make the old ones fast too. So choose <strong>This sprite only</strong> when you make <strong>my speed</strong>. Then each clone gets its own copy when it is made, and keeps it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Who can use it</th></tr></thead><tbody><tr><td>All sprites</td><td>Everybody shares one value. Good for a score</td></tr><tr><td>This sprite only</td><td>Only this sprite. Each clone has its own value. Good for a speed</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "This sprite only",
+       "say": "Each clone has its own value"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-my_define-send-moth.webp\" alt=\"define send moth\" width=\"280\" height=\"60\" loading=\"lazy\"></td><td>The steps of your own block go under this one.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-my_call-send-moth.webp\" alt=\"send moth height … speed …\" width=\"299\" height=\"55\" loading=\"lazy\"></td><td>Runs the steps with the values that you give it.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-my_arg-height.webp\" alt=\"height\" width=\"79\" height=\"44\" loading=\"lazy\"></td><td>The value of the parameter. It only works under the define block.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "define send moth",
+       "say": "The steps of your block"
+      },
+      {
+       "code": "send moth height … speed …",
+       "say": "Runs your block"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build the block “send moth”",
+     "html": "<p>You move the job of placing a moth out of the clone's script and into your own block.</p><ol class=\"clk-steps\"><li>Click <strong>Moth</strong> in the list of sprites. Its blocks are now on the right.</li><li>Open <strong>Data</strong> and press <strong>Make a variable</strong>. A small window opens.</li><li>Type <code>my speed</code> as the name.</li><li>Choose <strong>This sprite only (Moth)</strong>.</li><li>Press <strong>OK</strong>. Every clone of Moth gets its own my speed.</li><li>Open <strong>My Blocks</strong> and press <strong>Make a block</strong>. A window opens.</li><li>Type <code>send moth</code> as the name.</li><li>Press <strong>Add a parameter</strong> and type <code>height</code>.</li><li>Press <strong>Add a parameter</strong> again and type <code>speed</code>.</li><li>Press <strong>OK</strong>. There is a new starting block, define send moth (height) (speed). Press Tidy blocks if it lies on top of another script.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to x … y …</span> under the define block. It snaps on.</li><li>Type <code>-340</code> for x.</li><li>From <strong>My Blocks</strong>, drag <span class=\"clk-b clk-b--myblocks\">height</span> into the white box for y. The y is now the height that you give the block.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">make … equal …</span> under this jump block. It snaps on.</li><li>In the new block, open the list and choose <strong>my speed</strong>.</li><li>From <strong>My Blocks</strong>, drag <span class=\"clk-b clk-b--myblocks\">speed</span> into its white box. It fits in the box.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">make a clone of …</span> to the end of this script. Your block has three steps: jump, remember the speed, make a clone.</li><li>In the script for Go, click <span class=\"clk-b clk-b--control\">make a clone of …</span> with the right mouse button and choose <strong>Delete block</strong>. Only this block goes. The wait block stays in the loop.</li><li>From <strong>My Blocks</strong>, drag <span class=\"clk-b clk-b--myblocks\">send moth height … speed …</span> into the loop, above the wait block. It has two white boxes, one for each parameter.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the box for height. It fits in the box.</li><li>Type <code>-60</code> and <code>150</code> in its two boxes.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the box for speed. It fits in the box.</li><li>Type <code>4</code> and <code>12</code> in its two boxes.</li><li>In the clone's script, click the word <strong>jump</strong> with the right mouse button and choose <strong>Delete 2 blocks</strong>. The clone is already in the right place, so it needs no jump.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">my speed</span> into the white box of <span class=\"clk-b clk-b--motion\">go forward …</span>. It fits in the box.</li><li>Press <strong>Go</strong>. Now some moths are slow and some are fast.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "rescue-3",
+      "answer": "rescue-4",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "my speed belongs to Moth only",
+       "fail": "Delete my speed and make it again with This sprite only.",
+       "kind": "variable",
+       "names": [
+        "my speed"
+       ],
+       "own": "Moth"
+      },
+      {
+       "type": "uses",
+       "label": "You made a block and you use it",
+       "fail": "Make a block in My Blocks and put it in the loop.",
+       "sprite": "Moth",
+       "blocks": [
+        "my_call"
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Its parameters are used inside it",
+       "fail": "Put height and speed into the boxes under the define block.",
+       "sprite": "Moth",
+       "blocks": [
+        "my_arg"
+       ],
+       "min": 2
+      },
+      {
+       "type": "runs",
+       "label": "It makes moths",
+       "fail": "“make a clone of myself” must be the last step under define.",
+       "runs": [
+        {
+         "seconds": 6,
+         "checks": [
+          {
+           "type": "clones",
+           "op": ">=",
+           "value": 3,
+           "fail": "In 6 seconds there were {got} moths."
+          },
+          {
+           "type": "sprite",
+           "sprite": "Moth",
+           "prop": "x",
+           "op": "=",
+           "value": -340,
+           "fail": "Your block should jump to x −340 first, but Moth is at x {got}."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The moths reach the other side or the lantern",
+       "fail": "In the clone's script, go forward by my speed.",
+       "runs": [
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "ct_clone_remove",
+           "op": ">=",
+           "value": 1,
+           "fail": "No moth has arrived after 20 seconds. Do they go forward by my speed?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Under define send moth there are three steps: jump to x −340 y height, make my speed equal speed, make a clone of myself.",
+     "done": "Clackety has learned a new word from you.",
+     "solution": [
+      "Click Moth in the list of sprites. Its blocks are now on the right.",
+      "Open Data and press Make a variable. A small window opens.",
+      "Type my speed as the name.",
+      "Choose This sprite only (Moth).",
+      "Press OK. Every clone of Moth gets its own my speed.",
+      "Open My Blocks and press Make a block. A window opens.",
+      "Type send moth as the name.",
+      "Press Add a parameter and type height.",
+      "Press Add a parameter again and type speed.",
+      "Press OK. There is a new starting block, define send moth (height) (speed). Press Tidy blocks if it lies on top of another script.",
+      "From Motion, drag jump to x … y … under the define block. It snaps on.",
+      "Type -340 for x.",
+      "From My Blocks, drag height into the white box for y. The y is now the height that you give the block.",
+      "From Data, drag make … equal … under this jump block. It snaps on.",
+      "In the new block, open the list and choose my speed.",
+      "From My Blocks, drag speed into its white box. It fits in the box.",
+      "From Control, drag make a clone of … to the end of this script. Your block has three steps: jump, remember the speed, make a clone.",
+      "In the script for Go, click make a clone of … with the right mouse button and choose Delete block. Only this block goes. The wait block stays in the loop.",
+      "From My Blocks, drag send moth height … speed … into the loop, above the wait block. It has two white boxes, one for each parameter.",
+      "From Operators, drag random number between … and … into the box for height. It fits in the box.",
+      "Type -60 and 150 in its two boxes.",
+      "From Operators, drag random number between … and … into the box for speed. It fits in the box.",
+      "Type 4 and 12 in its two boxes.",
+      "In the clone's script, click the word jump with the right mouse button and choose Delete 2 blocks. The clone is already in the right place, so it needs no jump.",
+      "From Data, drag my speed into the white box of go forward …. It fits in the box.",
+      "Press Go. Now some moths are slow and some are fast.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Moth's scripts look like now",
+     "html": "<p>Read the loop: send moth, wait. The details are in the define block, where they do not disturb you.</p>",
+     "image": {
+      "src": "clackety-course/script-rescue-4.webp",
+      "alt": "Moth's three scripts. When Go is pressed: disappear, repeat 12 times send moth with a random height and a random speed, wait 1.5. Define send moth height speed: jump to x minus 340 y height, make my speed equal speed, make a clone of myself. When I begin as a clone: appear, fly by my speed, check the lantern and remove this clone.",
+      "width": 1600,
+      "height": 1586
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "“draw star with size 50”. What is the parameter?",
+     "options": [
+      "size",
+      "star",
+      "draw",
+      "with"
+     ],
+     "answer": 0,
+     "explain": "The parameter is the value that you can change each time: the size.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is “my speed” for this sprite only?",
+     "options": [
+      "So that each clone keeps its own speed",
+      "So that the speed can never change",
+      "So that Juno can read it aloud",
+      "So that it does not show on the stage"
+     ],
+     "answer": 0,
+     "explain": "A variable for all sprites has only one value. All moths would fly at the speed of the last one.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "The steps go under the [[define]] block.",
+      "A value that you give is a [[parameter]].",
+      "Each clone keeps a variable for [[this sprite only]].",
+      "Your own blocks are in [[My Blocks]]."
+     ],
+     "extra": [
+      "Events",
+      "all sprites"
+     ],
+     "explain": "Define it once, and use it as often as you like."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>All moths have the same speed.</td><td>The clone still goes forward 8. Put the block my speed in the box.</td></tr><tr><td>The parameter gives 0.</td><td>It is outside the define script. It only works under “define”.</td></tr><tr><td>Too much was deleted.</td><td>You dragged the block to the bin with everything under it. Undo, and use Delete block in the menu.</td></tr></tbody></table></div>",
+     "remember": [
+      "A custom block gives a name to some steps.",
+      "Parameters let the same block do different things.",
+      "“This sprite only” gives each clone its own value."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-not",
+   "title": "Moth Rescue 5: And, Not",
+   "summary": "Add falling ink and let the player cover the lantern. For this you need and and not.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cover the lantern!",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can use and and not to make exact conditions.</p><p>Ink blots fall from the sky. If one hits the shining lantern, you lose a life. To protect it, hold down the mouse button: the lantern is covered. But a covered lantern does not save moths. So you must choose the right moment.</p><ul><li>Shining: good for moths, bad when ink falls.</li><li>Covered: safe from ink, but moths fly past.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "And: both must be true",
+     "html": "<p>When does ink take a life? When it touches the lantern <strong>and</strong> the lantern is <strong>not</strong> covered. Both must be true.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Touching?</th><th scope=\"col\">Button down?</th><th scope=\"col\">not button down</th><th scope=\"col\">touching and not button down</th></tr></thead><tbody><tr><td>true</td><td>false</td><td>true</td><td><strong>true</strong>: lose a life</td></tr><tr><td>true</td><td>true</td><td>false</td><td>false: safe</td></tr><tr><td>false</td><td>false</td><td>true</td><td>false: safe</td></tr><tr><td>false</td><td>true</td><td>false</td><td>false: safe</td></tr></tbody></table></div><ul><li><span class=\"clk-b clk-b--operators\">◇ and ◇</span> is true only if both sides are true.</li><li><span class=\"clk-b clk-b--operators\">not ◇</span> turns true into false, and false into true.</li></ul>",
+     "image": {
+      "src": "clackety-course/and-not.webp",
+      "alt": "An if block with the condition: am I touching Lantern, and, not is the mouse button down.",
+      "width": 1288,
+      "height": 268
+     },
+     "cheat": [
+      {
+       "code": "◇ and ◇",
+       "say": "True only if both sides are true"
+      },
+      {
+       "code": "not ◇",
+       "say": "Turns true into false and false into true"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_and.webp\" alt=\"◇ and ◇\" width=\"120\" height=\"44\" loading=\"lazy\"></td><td>True only if both conditions are true.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_not.webp\" alt=\"not ◇\" width=\"87\" height=\"44\" loading=\"lazy\"></td><td>Turns the answer round.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-se_mouse_down.webp\" alt=\"is the mouse button down?\" width=\"222\" height=\"44\" loading=\"lazy\"></td><td>True while the mouse button is down or a finger is on the stage.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_y.webp\" alt=\"my y\" width=\"69\" height=\"44\" loading=\"lazy\"></td><td>How high the sprite is now.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_add_y.webp\" alt=\"add … to y\" width=\"142\" height=\"55\" loading=\"lazy\"></td><td>Moves the sprite up. A minus number moves it down.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "is the mouse button down?",
+       "say": "True while the button is down"
+      },
+      {
+       "code": "add … to y",
+       "say": "Moves me up, or down with a minus"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Let it rain ink",
+     "html": "<p>This is the longest task so far. It has four parts: Juno gets lives, Lantern a cover, Moth a better condition, and Murk two scripts. You have built scripts like Murk's before.</p><ol class=\"clk-steps\"><li>Open <strong>Data</strong> and press <strong>Make a variable</strong>. A small window opens.</li><li>Type <code>lives</code> as the name.</li><li>Press <strong>OK</strong>. The variable is ready to use.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">make … equal …</span> straight under Juno's <span class=\"clk-b clk-b--events\">when Go is pressed</span> and choose <strong>lives</strong> in its list.</li><li>Type <code>3</code> in its white box.</li><li>Click <strong>Lantern</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span> under <span class=\"clk-b clk-b--motion\">jump to pointer</span>, inside the loop. It snaps on.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">is the mouse button down?</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span>. It fits in the gap.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">wear costume …</span> into the first open part. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--looks\">wear costume …</span>, open the list and choose <strong>bright</strong>. It is the picture without sparkles. In your game this is the covered lantern.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">wear costume …</span> into the second open part. The block opens up to hold it.</li><li>In the new costume block, open the list and choose <strong>glint</strong>. It is the picture with sparkles: the shining lantern.</li><li>Click <strong>Moth</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">◇ and ◇</span> to an empty place on the right. It has two gaps with pointed ends.</li><li>Drag the question <strong>am I touching Lantern?</strong> out of the <strong>if</strong> block into the first gap of the and block. Take the one in the if block, not the one in the loop.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">not ◇</span> into the second gap of the and block. It fits in the gap.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">is the mouse button down?</span> into the gap in <span class=\"clk-b clk-b--operators\">not ◇</span>. It fits in the gap.</li><li>Drag the whole and block into the gap of the if block. Now a moth is only saved by a lantern that shines.</li><li>Click <strong>Murk</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">disappear</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It snaps on.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">repeat … times</span> under <span class=\"clk-b clk-b--looks\">disappear</span>. It snaps on.</li><li>Type <code>12</code> in the white box of <span class=\"clk-b clk-b--control\">repeat … times</span>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">make a clone of …</span> inside <span class=\"clk-b clk-b--control\">repeat … times</span>. The block opens up to hold it.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">wait for … sec</span> under <span class=\"clk-b clk-b--control\">make a clone of …</span>. It snaps on.</li><li>Type <code>3</code> in the white box of <span class=\"clk-b clk-b--control\">wait for … sec</span>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">when I begin as a clone</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to x … y …</span> under <span class=\"clk-b clk-b--control\">when I begin as a clone</span>. It snaps on.</li><li>Type <code>215</code> for y. That is just above the stage.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the white box for x. It fits in the box.</li><li>Type <code>-280</code> and <code>280</code> in its two boxes.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">appear</span> under <span class=\"clk-b clk-b--motion\">jump to x … y …</span>. It snaps on.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> under <span class=\"clk-b clk-b--looks\">appear</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &lt; …</span> into the gap in <span class=\"clk-b clk-b--control\">keep going until ◇</span>. It fits in the gap.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">my y</span> into the first box of the &lt; block. It fits in the box.</li><li>Type <code>-190</code> in the second box of the &lt; block.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">add … to y</span> inside <span class=\"clk-b clk-b--control\">keep going until ◇</span>. The block opens up to hold it.</li><li>Type <code>-5</code> in the white box of <span class=\"clk-b clk-b--motion\">add … to y</span>. The ink falls 5 in each round.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do</span> under <span class=\"clk-b clk-b--motion\">add … to y</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">◇ and ◇</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do</span>. It fits in the gap.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">am I touching …?</span> into the first gap of the and block. It fits in the gap.</li><li>In <span class=\"clk-b clk-b--sensing\">am I touching …?</span>, open the list and choose <strong>Lantern</strong>.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">not ◇</span> into the second gap of the and block. It fits in the gap.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">is the mouse button down?</span> into the gap in <span class=\"clk-b clk-b--operators\">not ◇</span>. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">add … onto …</span> inside <span class=\"clk-b clk-b--control\">if ◇ do</span>. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--data\">add … onto …</span>, open the list and choose <strong>lives</strong>.</li><li>Type <code>-1</code> in its white box.</li><li>From <strong>Sound</strong>, drag <span class=\"clk-b clk-b--sound\">play …</span> under <span class=\"clk-b clk-b--data\">add … onto …</span>. It snaps on.</li><li>In <span class=\"clk-b clk-b--sound\">play …</span>, open the list and choose <strong>Zap</strong>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">remove this clone</span> under <span class=\"clk-b clk-b--sound\">play …</span>. This drop is used up.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">remove this clone</span> under the whole loop. This one is for drops that have reached the ground.</li><li>Press <strong>Go</strong>. Let an ink blot hit the shining lantern, then hold down the mouse button when the next one comes. A shining lantern loses a life. A covered one does not.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "rescue-4",
+      "answer": "rescue-5",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "The game starts with 3 lives",
+       "fail": "Make a variable lives and set it to 3 in Juno's script.",
+       "runs": [
+        {
+         "seconds": 0.5,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "After Go there should be 3 lives, but there are {got}."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -300,
+            190
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The lantern is covered while the mouse button is down",
+       "fail": "Lantern needs “if is the mouse button down? do … otherwise …” in its loop.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Lantern",
+           "prop": "costume",
+           "op": "=",
+           "value": "bright",
+           "fail": "The button is down, but Lantern wears {got}. It should wear bright."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -300,
+            190
+           ]
+          },
+          {
+           "at": 1,
+           "down": true
+          }
+         ]
+        },
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Lantern",
+           "prop": "costume",
+           "op": "=",
+           "value": "glint",
+           "fail": "The button is up, but Lantern wears {got}. It should wear glint."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -300,
+            190
+           ]
+          },
+          {
+           "at": 0.5,
+           "down": true
+          },
+          {
+           "at": 1,
+           "down": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Ink takes a life when it hits the shining lantern",
+       "fail": "In Murk's clone script, add −1 onto lives inside the if block.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "fail": "Ink fell for 30 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 1,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            0,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "fail": "Ink fell for 30 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 2,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            100,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "fail": "Ink fell for 30 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 3,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "fail": "Ink fell for 30 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 4,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            200,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "fail": "Ink fell for 30 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 5,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -200,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "fail": "Ink fell for 30 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 6,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            50,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "A covered lantern is safe",
+       "fail": "Join the two conditions with “and”, and put “not” in front of the mouse button.",
+       "runs": [
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "The lantern was covered all the time, but only {got} lives are left."
+          }
+         ],
+         "seed": 1,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            0,
+            0
+           ]
+          },
+          {
+           "at": 0,
+           "down": true
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "The lantern was covered all the time, but only {got} lives are left."
+          }
+         ],
+         "seed": 2,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            100,
+            0
+           ]
+          },
+          {
+           "at": 0,
+           "down": true
+          }
+         ]
+        },
+        {
+         "seconds": 30,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "The lantern was covered all the time, but only {got} lives are left."
+          }
+         ],
+         "seed": 3,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            0
+           ]
+          },
+          {
+           "at": 0,
+           "down": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Moths are only saved by a shining lantern",
+       "fail": "In Moth's if block, use “and” and “not” too.",
+       "sprite": "Moth",
+       "blocks": [
+        "op_and"
+       ]
+      }
+     ],
+     "hint": "The condition is: am I touching Lantern? and not is the mouse button down? The block “not” goes inside the second gap of “and”.",
+     "done": "Danger from above!",
+     "solution": [
+      "Open Data and press Make a variable. A small window opens.",
+      "Type lives as the name.",
+      "Press OK. The variable is ready to use.",
+      "From Data, drag make … equal … straight under Juno's when Go is pressed and choose lives in its list.",
+      "Type 3 in its white box.",
+      "Click Lantern in the list of sprites. Its blocks are now on the right.",
+      "From Control, drag if ◇ do otherwise under jump to pointer, inside the loop. It snaps on.",
+      "From Sensing, drag is the mouse button down? into the gap in if ◇ do otherwise. It fits in the gap.",
+      "From Looks, drag wear costume … into the first open part. The block opens up to hold it.",
+      "In wear costume …, open the list and choose bright. It is the picture without sparkles. In your game this is the covered lantern.",
+      "From Looks, drag wear costume … into the second open part. The block opens up to hold it.",
+      "In the new costume block, open the list and choose glint. It is the picture with sparkles: the shining lantern.",
+      "Click Moth in the list of sprites. Its blocks are now on the right.",
+      "From Operators, drag ◇ and ◇ to an empty place on the right. It has two gaps with pointed ends.",
+      "Drag the question am I touching Lantern? out of the if block into the first gap of the and block. Take the one in the if block, not the one in the loop.",
+      "From Operators, drag not ◇ into the second gap of the and block. It fits in the gap.",
+      "From Sensing, drag is the mouse button down? into the gap in not ◇. It fits in the gap.",
+      "Drag the whole and block into the gap of the if block. Now a moth is only saved by a lantern that shines.",
+      "Click Murk in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Looks, drag disappear under when Go is pressed. It snaps on.",
+      "From Control, drag repeat … times under disappear. It snaps on.",
+      "Type 12 in the white box of repeat … times.",
+      "From Control, drag make a clone of … inside repeat … times. The block opens up to hold it.",
+      "From Control, drag wait for … sec under make a clone of …. It snaps on.",
+      "Type 3 in the white box of wait for … sec.",
+      "From Control, drag when I begin as a clone to an empty place on the right. It starts a new script.",
+      "From Motion, drag jump to x … y … under when I begin as a clone. It snaps on.",
+      "Type 215 for y. That is just above the stage.",
+      "From Operators, drag random number between … and … into the white box for x. It fits in the box.",
+      "Type -280 and 280 in its two boxes.",
+      "From Looks, drag appear under jump to x … y …. It snaps on.",
+      "From Control, drag keep going until ◇ under appear. It snaps on.",
+      "From Operators, drag … < … into the gap in keep going until ◇. It fits in the gap.",
+      "From Motion, drag my y into the first box of the < block. It fits in the box.",
+      "Type -190 in the second box of the < block.",
+      "From Motion, drag add … to y inside keep going until ◇. The block opens up to hold it.",
+      "Type -5 in the white box of add … to y. The ink falls 5 in each round.",
+      "From Control, drag if ◇ do under add … to y. It snaps on.",
+      "From Operators, drag ◇ and ◇ into the gap in if ◇ do. It fits in the gap.",
+      "From Sensing, drag am I touching …? into the first gap of the and block. It fits in the gap.",
+      "In am I touching …?, open the list and choose Lantern.",
+      "From Operators, drag not ◇ into the second gap of the and block. It fits in the gap.",
+      "From Sensing, drag is the mouse button down? into the gap in not ◇. It fits in the gap.",
+      "From Data, drag add … onto … inside if ◇ do. The block opens up to hold it.",
+      "In add … onto …, open the list and choose lives.",
+      "Type -1 in its white box.",
+      "From Sound, drag play … under add … onto …. It snaps on.",
+      "In play …, open the list and choose Zap.",
+      "From Control, drag remove this clone under play …. This drop is used up.",
+      "From Control, drag remove this clone under the whole loop. This one is for drops that have reached the ground.",
+      "Press Go. Let an ink blot hit the shining lantern, then hold down the mouse button when the next one comes. A shining lantern loses a life. A covered one does not.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Murk's scripts look like now",
+     "html": "<p>Compare them with Moth's scripts. The plan is the same: a factory that hides, and clones that live and end.</p>",
+     "image": {
+      "src": "clackety-course/script-rescue-5.webp",
+      "alt": "Murk's two scripts. The first: when Go is pressed, disappear, repeat 12 times make a clone of myself and wait 3 sec. The second: when I begin as a clone, jump to a random x and y 215, appear, keep going until my y is less than minus 190: add minus 5 to y, and if touching Lantern and not mouse button down, add minus 1 onto lives, play Zap, remove this clone. At the end, remove this clone.",
+      "width": 1600,
+      "height": 854
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "“It is Saturday and it is sunny.” When is this true?",
+     "options": [
+      "Only on a sunny Saturday",
+      "On every Saturday",
+      "On every sunny day",
+      "On a rainy Saturday"
+     ],
+     "answer": 0,
+     "explain": "And needs both sides to be true at the same time.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The mouse button is up. What is “not is the mouse button down?”",
+     "options": [
+      "true",
+      "false",
+      "up",
+      "It has no value"
+     ],
+     "answer": 0,
+     "explain": "The button is not down, so the question gives false. Not turns false into true.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap true or false for each one.",
+     "code": [
+      "true and false is [[false]]",
+      "true and true is [[true]]",
+      "not false is [[true]]",
+      "true or false is [[true]]"
+     ],
+     "extra": [
+      "false"
+     ],
+     "explain": "And needs both, or needs one, and not turns the answer round."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>You lose all lives at once.</td><td>“remove this clone” is missing in the if block. The same drop hits you again and again.</td></tr><tr><td>The cover works the wrong way round.</td><td>“not” is missing, or it is around the wrong question.</td></tr><tr><td>Ink never falls.</td><td>Is the number in “add … to y” −5 and not 5? Does the clone appear?</td></tr></tbody></table></div>",
+     "remember": [
+      "And: both must be true. Or: one is enough.",
+      "Not turns true into false and false into true."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-the-bug",
+   "title": "Moth Rescue 6: Find the Bug",
+   "summary": "Use the Debugger to find two mistakes in a program and fix them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every programmer makes mistakes",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can use the Debugger to find a mistake and fix it.</p><p>A mistake in a program is called a <strong>bug</strong>. To find and fix it is called <strong>debugging</strong>. Even the best programmers do it every day, so here is a plan:</p><!--term--><ol><li>What <strong>should</strong> happen?</li><li>What <strong>does</strong> happen?</li><li>Where is the first block that does something else than you expect?</li><li>Change <strong>one</strong> thing and test again.</li></ol>",
+     "terms": [
+      {
+       "word": "Bug",
+       "say": "A mistake in a program."
+      },
+      {
+       "word": "Debugging",
+       "say": "Finding and fixing bugs."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Bug",
+       "say": "A mistake in a program"
+      },
+      {
+       "code": "Debugging",
+       "say": "Finding and fixing mistakes"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The Debugger",
+     "html": "<p>A program runs too fast to watch. The Debugger makes it slow.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Part</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>1</td><td><strong>Step</strong></td><td>Runs one block (or press the F8 key)</td></tr><tr><td>2</td><td><strong>Run slowly</strong></td><td>Runs block after block by itself</td></tr><tr><td>3</td><td><strong>Pause</strong></td><td>Stops for a moment. Then it is called Carry on</td></tr><tr><td>4</td><td><strong>Stop</strong></td><td>Ends the program</td></tr><tr><td>5</td><td><strong>Time per block</strong></td><td>How slowly it runs</td></tr><tr><td>6</td><td><strong>Block report</strong></td><td>Which block just ran, and which one is next</td></tr><tr><td>7</td><td><strong>Warnings</strong></td><td>Things that look wrong</td></tr><tr><td>8</td><td><strong>Variables and lists</strong></td><td>Every value, right now</td></tr></tbody></table></div>",
+     "image": {
+      "src": "clackety-course/debugger-parts.webp",
+      "alt": "The Debugger with eight numbers. 1, Step. 2, Run slowly. 3, Pause. 4, Stop. 5, the slider Time per block. 6, the report about the block that just ran. 7, a warning: names has no item 0. 8, the table with the variables n and total and the list names.",
+      "width": 1600,
+      "height": 938
+     },
+     "cheat": [
+      {
+       "code": "Step (F8)",
+       "say": "Runs one block"
+      },
+      {
+       "code": "Run slowly",
+       "say": "Runs block after block"
+      },
+      {
+       "code": "Warnings",
+       "say": "Things that look wrong"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "More ways to find a bug",
+     "html": "<ul><li><strong>Say it:</strong> put a say block in the script and let it show a variable.</li><li><strong>Take it apart:</strong> pull off the lower half of a script. Does the upper half work?</li><li><strong>Read it aloud:</strong> explain each block to somebody, or to a rubber duck. Many bugs show up while you talk.</li><li><strong>Add a comment:</strong> right click a block and choose Add a comment, to write down what it should do.</li><li><strong>Read the Python:</strong> the Python tab shows the same program as text. Sometimes that makes a mistake easy to see.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Two bugs in the roll call",
+     "html": "<p>This is a small practice project, not your game. Juno should say four names and then <strong>Moths: 4</strong>. It has two bugs. The steps help you to find them.</p><ol class=\"clk-steps\"><li>Press <strong>Go</strong>. Juno stays silent for a second, says the four names, and then says Moths: 1. But there are four moths!</li><li>Press the arrow at the bottom right, <strong>Open panel</strong>.</li><li>Press <strong>Debugger</strong>. You see the buttons Step, Run slowly, Pause and Stop.</li><li>Press <strong>Step</strong> three times. Each time, one block runs. The panel tells you which block just ran, and which one is next.</li><li>Press <strong>Run slowly</strong> and watch the table with n and total. When you see a warning, press <strong>Stop</strong> in the panel. The warning says: names has no item 0. The first bug is found!</li><li>Lists begin with item 1. Type <code>1</code> in the first white box of <span class=\"clk-b clk-b--control\">count with n from … to …</span>.</li><li>Press <strong>Run slowly</strong> again. This time, look only at total. It becomes 1, and then it stays 1. It should grow. The second bug!</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">add … onto …</span> under the last block in the loop. It snaps on.</li><li>In <span class=\"clk-b clk-b--data\">add … onto …</span>, open the list and choose <strong>total</strong>.</li><li>Click the block <strong>make total equal 1</strong> with the right mouse button and choose <strong>Delete block</strong>. Only add 1 onto total is left.</li><li>Press <strong>Go</strong>. Juno says all four names, and then Moths: 4.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "roll-call-bugs",
+      "answer": "roll-call-fixed",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y"
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "You used Step and Run slowly",
+       "fail": "Open the Debugger and press Step, then Run slowly.",
+       "press": [
+        "dbg-step",
+        "dbg-slow"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The loop starts with item 1",
+       "fail": "The loop asks for item 0. Count from 1.",
+       "runs": [
+        {
+         "seconds": 12,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "li_item",
+           "op": "=",
+           "value": 4,
+           "fail": "The loop runs {got} times. It should run 4 times, once for each name."
+          },
+          {
+           "type": "says-order",
+           "sprite": "Juno",
+           "texts": [
+            "Luna",
+            "Dusty",
+            "Fern",
+            "Olive"
+           ],
+           "fail": "Juno should say all four names. Juno said {got}."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "At the end Juno says Moths: 4",
+       "fail": "In the loop, add 1 onto total. Do not make it equal 1.",
+       "runs": [
+        {
+         "seconds": 12,
+         "checks": [
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "Moths: 4",
+           "fail": "At the end Juno should say Moths: 4. Juno said {got}."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "“make total equal 1” puts a 1 in the box each time. To count, you need a block that adds.",
+     "done": "You are a bug hunter now.",
+     "solution": [
+      "Press Go. Juno stays silent for a second, says the four names, and then says Moths: 1. But there are four moths!",
+      "Press the arrow at the bottom right, Open panel.",
+      "Press Debugger. You see the buttons Step, Run slowly, Pause and Stop.",
+      "Press Step three times. Each time, one block runs. The panel tells you which block just ran, and which one is next.",
+      "Press Run slowly and watch the table with n and total. When you see a warning, press Stop in the panel. The warning says: names has no item 0. The first bug is found!",
+      "Lists begin with item 1. Type 1 in the first white box of count with n from … to ….",
+      "Press Run slowly again. This time, look only at total. It becomes 1, and then it stays 1. It should grow. The second bug!",
+      "From Data, drag add … onto … under the last block in the loop. It snaps on.",
+      "In add … onto …, open the list and choose total.",
+      "Click the block make total equal 1 with the right mouse button and choose Delete block. Only add 1 onto total is left.",
+      "Press Go. Juno says all four names, and then Moths: 4.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The fixed program",
+     "html": "<p>Two small changes: from 0 to 1, and from make to add. Most bugs are small like that. The hard part is to find them.</p>",
+     "image": {
+      "src": "clackety-course/script-roll-call.webp",
+      "alt": "Juno's fixed script. The loop says count with n from 1 to number of items in names. Inside it are the say block and add 1 onto total. At the end Juno says join Moths with total.",
+      "width": 1102,
+      "height": 1080
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Step do?",
+     "options": [
+      "It runs one block",
+      "It runs the whole program",
+      "It deletes one block",
+      "It adds a new sprite"
+     ],
+     "answer": 0,
+     "explain": "Step runs one block and then waits, so you can look at every value.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You found a possible mistake. What is the best next step?",
+     "options": [
+      "Change that one thing and test again",
+      "Change five things and test again",
+      "Delete the script and begin again",
+      "Press Go until it works by itself"
+     ],
+     "answer": 0,
+     "explain": "If you change one thing at a time, you know what helped.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A mistake in a program is a [[bug]].",
+      "To run one block, press [[Step]].",
+      "Things that look wrong are under [[Warnings]].",
+      "The table shows every [[variable]]."
+     ],
+     "extra": [
+      "costume",
+      "backdrop"
+     ],
+     "explain": "Look, think, change one thing, test."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The Debugger shows nothing.</td><td>Press Step or Run slowly. It shows the program only while it runs.</td></tr><tr><td>Run slowly is too slow.</td><td>Move the slider Time per block to the left.</td></tr><tr><td>You fixed one bug, but the result is still wrong.</td><td>There may be a second one. Begin again with the first question: what should happen?</td></tr></tbody></table></div>",
+     "remember": [
+      "What should happen, and what does happen?",
+      "Change one thing at a time.",
+      "Read the warnings in the Debugger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "win-or-lose",
+   "title": "Moth Rescue 7: Win or Lose",
+   "summary": "Finish the game with an ending for winners and one for losers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Wait for the end",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can end a game in two ways and stop all the clones.</p><p>The game is over when there are no lives left, <strong>or</strong> when 5 moths are safe. Juno is the referee. After the roll call, Juno waits with <span class=\"clk-b clk-b--control\">hold on until ◇</span>. As soon as the condition is true, Juno sends out <strong>finish</strong> and says the result.</p>",
+     "image": {
+      "src": "clackety-course/rescue-won.webp",
+      "alt": "The end of the game. The sky is empty. Juno says You rescued, and then the names of the moths.",
+      "width": 814,
+      "height": 508
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Stop the clones",
+     "html": "<p>Two things must stop when the game is over:</p><ul><li>The <strong>factories</strong>. Moth and Murk must not make new clones. Their loops get the same condition as Juno.</li><li>The <strong>clones</strong> that are on the stage. A message reaches clones too, so “when I hear finish” can remove them all.</li></ul><p>The condition is long. You build it once and copy it to the other sprites with the keyboard.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "New block",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_wait_until.webp\" alt=\"hold on until ◇\" width=\"142\" height=\"49\" loading=\"lazy\"></td><td>Waits until the condition is true, then goes on. It is like an empty loop.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-li_get-rescued.webp\" alt=\"rescued\" width=\"103\" height=\"44\" loading=\"lazy\"></td><td>Everything in the list, with commas between the items.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "hold on until ◇",
+       "say": "Waits until it is true"
+      },
+      {
+       "code": "rescued",
+       "say": "All the items of the list"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Finish the game",
+     "html": "<p>This is your Moth Rescue again, not the practice project.</p><ol class=\"clk-steps\"><li>Open <strong>Events</strong> and press <strong>Make a message</strong>. A small window opens.</li><li>Type <code>finish</code> as the name.</li><li>Press <strong>OK</strong>. The message is ready to use.</li><li>Press <strong>Zoom out</strong> three times. You see Juno's whole script.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">hold on until ◇</span> under the counting loop, at the end of the script. It snaps on.</li><li>Press <strong>Reset zoom</strong>.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">◇ or ◇</span> into the gap in <span class=\"clk-b clk-b--control\">hold on until ◇</span>. It fits in the gap.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &lt; …</span> into the first gap of the or block. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">lives</span> into the first box of the &lt; block. It fits in the box.</li><li>Type <code>1</code> in its second box.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &gt; …</span> into the second gap of the or block. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">number of items in …</span> into the first box of the &gt; block. It fits in the box.</li><li>In the new block, open the list and choose <strong>rescued</strong>.</li><li>Type <code>4</code> in its second box. Read it: hold on until lives &lt; 1 or number of items in rescued &gt; 4.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">send out …</span> under <span class=\"clk-b clk-b--control\">hold on until ◇</span>. It snaps on.</li><li>In <span class=\"clk-b clk-b--events\">send out …</span>, open the list and choose <strong>finish</strong>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span> under <span class=\"clk-b clk-b--events\">send out …</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &lt; …</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span>. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">lives</span> into the first box of the new &lt; block. It fits in the box.</li><li>Type <code>1</code> in its second box.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … in a bubble</span> into the first open part. The block opens up to hold it.</li><li>Type <code>The ink won. Press Go to try again.</code> in its white box.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … in a bubble</span> into the second open part. The block opens up to hold it.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">join … with …</span> into the white box of the new say block. It fits in the box.</li><li>Type <code>You rescued </code> in its first box, with a space at the end.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">rescued</span> into its second box. A list block gives all its items, with commas between them.</li><li>Click the word <strong>or</strong> in Juno's script. Press <kbd>Ctrl</kbd> and <kbd>C</kbd> together (<kbd>⌘</kbd> and <kbd>C</kbd> on a Mac). You have copied the whole condition. No keyboard? Skip the steps with Ctrl. Build the condition again for Moth and for Murk instead: lives &lt; 1 or number of items in rescued &gt; 4.</li><li>Click <strong>Moth</strong> in the list of sprites. Its blocks are now on the right.</li><li>Click an empty place in the workspace, then press <kbd>Ctrl</kbd> and <kbd>V</kbd> together. The condition is in Moth's workspace.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> between <span class=\"clk-b clk-b--looks\">disappear</span> and <span class=\"clk-b clk-b--control\">repeat … times</span>. It snaps on.</li><li>Drag the copied condition into the gap of the new loop. Moth makes moths until the game is over.</li><li>Drag <span class=\"clk-b clk-b--myblocks\">send moth height … speed …</span> from the old loop into the new one. The wait block comes along.</li><li>Click the word <strong>repeat</strong> with the right mouse button and choose <strong>Delete block</strong>. The empty loop is gone.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place beside the other scripts. It starts a new script.</li><li>In <span class=\"clk-b clk-b--events\">when I hear …</span>, open the list and choose <strong>finish</strong>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">remove this clone</span> under <span class=\"clk-b clk-b--events\">when I hear …</span>. Clones hear messages too! They all disappear.</li><li>Click <strong>Murk</strong> in the list of sprites. Its blocks are now on the right.</li><li>Click an empty place in the workspace, then press <kbd>Ctrl</kbd> and <kbd>V</kbd> again. The same condition for Murk.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> between <span class=\"clk-b clk-b--looks\">disappear</span> and <span class=\"clk-b clk-b--control\">repeat … times</span>. It snaps on.</li><li>Drag the copied condition into the gap of the new loop.</li><li>Drag <span class=\"clk-b clk-b--control\">make a clone of …</span> from the old loop into the new one.</li><li>Delete the empty <span class=\"clk-b clk-b--control\">repeat … times</span> with its menu.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place beside the other scripts. It starts a new script.</li><li>In <span class=\"clk-b clk-b--events\">when I hear …</span>, open the list and choose <strong>finish</strong>.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">remove this clone</span> under <span class=\"clk-b clk-b--events\">when I hear …</span>. It snaps on.</li><li>Press <strong>Go</strong> and play until you win or lose. With 5 names in the list, Juno tells you who is safe. With 0 lives, the ink wins.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "rescue-5",
+      "answer": "rescue-6",
+      "sprite": "Juno",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y",
+       "ct_wait_until"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "There is a message called finish",
+       "fail": "Open Events and press Make a message.",
+       "kind": "message",
+       "names": [
+        "finish"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The game ends when 5 moths are safe",
+       "fail": "Juno should hold on until lives < 1 or number of items in rescued > 4, then send out finish.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 70,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "5 moths are safe, but the message finish was not sent."
+          },
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "rescued",
+           "fail": "When you win, Juno should say who is rescued. Juno said {got}."
+          }
+         ],
+         "seed": 1,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 2,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 4,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 6,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 8,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 10,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 12,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 14,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 16,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 18,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 20,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 22,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 24,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 26,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 28,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 30,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 32,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 34,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 36,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 38,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 40,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 42,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 44,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 46,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 48,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 50,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 52,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 54,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 56,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 58,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 60,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 62,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 64,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 66,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 68,
+           "pointer": [
+            -250,
+            -40
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 70,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "5 moths are safe, but the message finish was not sent."
+          },
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "rescued",
+           "fail": "When you win, Juno should say who is rescued. Juno said {got}."
+          }
+         ],
+         "seed": 2,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 2,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 4,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 6,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 8,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 10,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 12,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 14,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 16,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 18,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 20,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 22,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 24,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 26,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 28,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 30,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 32,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 34,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 36,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 38,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 40,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 42,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 44,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 46,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 48,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 50,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 52,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 54,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 56,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 58,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 60,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 62,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 64,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 66,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 68,
+           "pointer": [
+            -250,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 70,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "5 moths are safe, but the message finish was not sent."
+          },
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "rescued",
+           "fail": "When you win, Juno should say who is rescued. Juno said {got}."
+          }
+         ],
+         "seed": 3,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 2,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 4,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 6,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 8,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 10,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 12,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 14,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 16,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 18,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 20,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 22,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 24,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 26,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 28,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 30,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 32,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 34,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 36,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 38,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 40,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 42,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 44,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 46,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 48,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 50,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 52,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 54,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 56,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 58,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 60,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 62,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 64,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 66,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 68,
+           "pointer": [
+            -250,
+            40
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 70,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "5 moths are safe, but the message finish was not sent."
+          },
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "rescued",
+           "fail": "When you win, Juno should say who is rescued. Juno said {got}."
+          }
+         ],
+         "seed": 4,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 2,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 4,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 6,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 8,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 10,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 12,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 14,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 16,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 18,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 20,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 22,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 24,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 26,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 28,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 30,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 32,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 34,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 36,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 38,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 40,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 42,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 44,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 46,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 48,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 50,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 52,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 54,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 56,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 58,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 60,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 62,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 64,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 66,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 68,
+           "pointer": [
+            -250,
+            80
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 70,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "5 moths are safe, but the message finish was not sent."
+          },
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "rescued",
+           "fail": "When you win, Juno should say who is rescued. Juno said {got}."
+          }
+         ],
+         "seed": 5,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 2,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 4,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 6,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 8,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 10,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 12,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 14,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 16,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 18,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 20,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 22,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 24,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 26,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 28,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 30,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 32,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 34,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 36,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 38,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 40,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 42,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 44,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 46,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 48,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 50,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 52,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 54,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 56,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 58,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 60,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 62,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 64,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 66,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 68,
+           "pointer": [
+            -250,
+            120
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 70,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "5 moths are safe, but the message finish was not sent."
+          },
+          {
+           "type": "says",
+           "sprite": "Juno",
+           "text": "rescued",
+           "fail": "When you win, Juno should say who is rescued. Juno said {got}."
+          }
+         ],
+         "seed": 6,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 2,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 4,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 6,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 8,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 10,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 12,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 14,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 16,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 18,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 20,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 22,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 24,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 26,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 28,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 30,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 32,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 34,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 36,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 38,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 40,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 42,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 44,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 46,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 48,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 50,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 52,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 54,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 56,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 58,
+           "pointer": [
+            -250,
+            -40
+           ]
+          },
+          {
+           "at": 60,
+           "pointer": [
+            -250,
+            0
+           ]
+          },
+          {
+           "at": 62,
+           "pointer": [
+            -250,
+            40
+           ]
+          },
+          {
+           "at": 64,
+           "pointer": [
+            -250,
+            80
+           ]
+          },
+          {
+           "at": 66,
+           "pointer": [
+            -250,
+            120
+           ]
+          },
+          {
+           "at": 68,
+           "pointer": [
+            -250,
+            -40
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The game ends when there are no lives",
+       "fail": "The first part of Juno's “if … otherwise” is for lives < 1.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 1,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            0,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 2,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            100,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 3,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -100,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 4,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            50,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 5,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -50,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 6,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            150,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 7,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            20,
+            170
+           ]
+          }
+         ]
+        },
+        {
+         "seconds": 110,
+         "checks": [
+          {
+           "type": "message",
+           "name": "finish",
+           "fail": "All lives are gone, but the message finish was not sent."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 1,
+           "fail": "The lives are {got}."
+          },
+          {
+           "type": "never-says",
+           "text": "rescued",
+           "fail": "The player lost, but Juno said the words for winners."
+          }
+         ],
+         "seed": 8,
+         "inputs": [
+          {
+           "at": 0,
+           "pointer": [
+            -20,
+            170
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "The moths stop at the end",
+       "fail": "Give Moth “when I hear finish” with “remove this clone”.",
+       "sprite": "Moth",
+       "blocks": [
+        "ev_message"
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "The ink stops at the end",
+       "fail": "Give Murk “when I hear finish” with “remove this clone”.",
+       "sprite": "Murk",
+       "blocks": [
+        "ev_message"
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "New clones stop too",
+       "fail": "Moth's first loop should be “keep going until”, with the same condition as Juno.",
+       "sprite": "Moth",
+       "blocks": [
+        "ct_until"
+       ],
+       "min": 2
+      }
+     ],
+     "hint": "The condition is the same in three places: lives < 1 or number of items in rescued > 4.",
+     "done": "Moth Rescue is finished. You are an advanced Clackety programmer!",
+     "solution": [
+      "Open Events and press Make a message. A small window opens.",
+      "Type finish as the name.",
+      "Press OK. The message is ready to use.",
+      "Press Zoom out three times. You see Juno's whole script.",
+      "From Control, drag hold on until ◇ under the counting loop, at the end of the script. It snaps on.",
+      "Press Reset zoom.",
+      "From Operators, drag ◇ or ◇ into the gap in hold on until ◇. It fits in the gap.",
+      "From Operators, drag … < … into the first gap of the or block. It fits in the gap.",
+      "From Data, drag lives into the first box of the < block. It fits in the box.",
+      "Type 1 in its second box.",
+      "From Operators, drag … > … into the second gap of the or block. It fits in the gap.",
+      "From Data, drag number of items in … into the first box of the > block. It fits in the box.",
+      "In the new block, open the list and choose rescued.",
+      "Type 4 in its second box. Read it: hold on until lives < 1 or number of items in rescued > 4.",
+      "From Events, drag send out … under hold on until ◇. It snaps on.",
+      "In send out …, open the list and choose finish.",
+      "From Control, drag if ◇ do otherwise under send out …. It snaps on.",
+      "From Operators, drag … < … into the gap in if ◇ do otherwise. It fits in the gap.",
+      "From Data, drag lives into the first box of the new < block. It fits in the box.",
+      "Type 1 in its second box.",
+      "From Looks, drag say … in a bubble into the first open part. The block opens up to hold it.",
+      "Type The ink won. Press Go to try again. in its white box.",
+      "From Looks, drag say … in a bubble into the second open part. The block opens up to hold it.",
+      "From Operators, drag join … with … into the white box of the new say block. It fits in the box.",
+      "Type You rescued  in its first box, with a space at the end.",
+      "From Data, drag rescued into its second box. A list block gives all its items, with commas between them.",
+      "Click the word or in Juno's script. Press Ctrl and C together (⌘ and C on a Mac). You have copied the whole condition. No keyboard? Skip the steps with Ctrl. Build the condition again for Moth and for Murk instead: lives < 1 or number of items in rescued > 4.",
+      "Click Moth in the list of sprites. Its blocks are now on the right.",
+      "Click an empty place in the workspace, then press Ctrl and V together. The condition is in Moth's workspace.",
+      "From Control, drag keep going until ◇ between disappear and repeat … times. It snaps on.",
+      "Drag the copied condition into the gap of the new loop. Moth makes moths until the game is over.",
+      "Drag send moth height … speed … from the old loop into the new one. The wait block comes along.",
+      "Click the word repeat with the right mouse button and choose Delete block. The empty loop is gone.",
+      "From Events, drag when I hear … to an empty place beside the other scripts. It starts a new script.",
+      "In when I hear …, open the list and choose finish.",
+      "From Control, drag remove this clone under when I hear …. Clones hear messages too! They all disappear.",
+      "Click Murk in the list of sprites. Its blocks are now on the right.",
+      "Click an empty place in the workspace, then press Ctrl and V again. The same condition for Murk.",
+      "From Control, drag keep going until ◇ between disappear and repeat … times. It snaps on.",
+      "Drag the copied condition into the gap of the new loop.",
+      "Drag make a clone of … from the old loop into the new one.",
+      "Delete the empty repeat … times with its menu.",
+      "From Events, drag when I hear … to an empty place beside the other scripts. It starts a new script.",
+      "In when I hear …, open the list and choose finish.",
+      "From Control, drag remove this clone under when I hear …. It snaps on.",
+      "Press Go and play until you win or lose. With 5 names in the list, Juno tells you who is safe. With 0 lives, the ink wins.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Your finished game",
+     "html": "<p>You used lists, clones, your own block with parameters, and, or, not and the Debugger. Save it with <strong>Project</strong>, then <strong>Save to a file</strong>.</p><div class=\"clk-shots\"><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-rescue-6-juno.webp\" alt=\"Juno&#x27;s finished script: set lives, empty both lists, fill names, call the roll, hold on until the game is over, send out finish, and say who won.\" width=\"1360\" height=\"1586\" loading=\"lazy\"><figcaption>Juno</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-rescue-6-moth.webp\" alt=\"Moth&#x27;s four finished scripts: the factory with keep going until, define send moth, the life of a clone, and when I hear finish remove this clone.\" width=\"1600\" height=\"1849\" loading=\"lazy\"><figcaption>Moth</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-rescue-6-murk.webp\" alt=\"Murk&#x27;s three finished scripts: the factory, the life of an ink clone, and when I hear finish remove this clone.\" width=\"1600\" height=\"1429\" loading=\"lazy\"><figcaption>Murk</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-rescue-6-lantern.webp\" alt=\"Lantern&#x27;s script: keep going forever, jump to pointer, and wear bright if the mouse button is down, otherwise glint.\" width=\"654\" height=\"676\" loading=\"lazy\"><figcaption>Lantern</figcaption></figure></div><p>Compare your work with ours: <a href=\"../files/clackety-course/rescue-6.clackety.json\" download=\"moth-rescue.clackety.json\">download our finished Moth Rescue</a> and open it in <a href=\"../clackety/\">Clackety</a>.</p>",
+     "image": {
+      "src": "clackety-course/rescue-finished.webp",
+      "alt": "The finished game Moth Rescue. Purple moths fly over the roofs of a city towards a shining gem. An ink blot falls from above. Juno stands on the left. A box shows the names of the rescued moths and another box shows the lives.",
+      "width": 814,
+      "height": 508
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sprites and clones hear a message?",
+     "options": [
+      "All sprites and all clones",
+      "All sprites, but no clones",
+      "Only the clones of one sprite",
+      "Only hidden sprites"
+     ],
+     "answer": 0,
+     "explain": "A message reaches everybody, also clones.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "lives is 2 and rescued has 5 items. What is “lives < 1 or number of items in rescued > 4”?",
+     "options": [
+      "true",
+      "false",
+      "5",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "The left side is false, but 5 > 4 is true. One true side is enough for or.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "To wait for a condition, use [[hold on until]].",
+      "To tell everybody, use [[send out]].",
+      "Clones end with [[remove this clone]].",
+      "To copy a block, press Ctrl and [[C]]."
+     ],
+     "extra": [
+      "Z",
+      "appear"
+     ],
+     "explain": "One referee, one message, and everybody stops."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The game is over at once.</td><td>Is “make lives equal 3” at the very top of Juno's script? Moth and Murk look at lives as soon as they start.</td></tr><tr><td>Moths still appear after the end.</td><td>Moth's factory loop still says “repeat 12 times”.</td></tr><tr><td>Ctrl and V does nothing.</td><td>Click an empty place in the workspace first, then press the keys.</td></tr></tbody></table></div>",
+     "remember": [
+      "Let one sprite be the referee.",
+      "Stop the factory and remove the clones.",
+      "Copy a block to another sprite with Ctrl C and Ctrl V."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -4,11 +4,13 @@
 (function (C) {
   'use strict';
 
-  const DB = 'clackety';
+  // clackety/?course is Clackety inside a course lesson: it saves in a place of its own, so the learner's own project is never touched.
+  const HOME = /[?&]course\b/.test(window.location.search) ? 'clackety-course' : 'clackety';
+  const DB = HOME;
   const STORE = 'projects';
   const WAIT = 800;       // quiet time before a save
   const LONGEST = 3000;   // but never leave changes unsaved longer than this
-  const PREFIX = 'clackety.';
+  const PREFIX = HOME + '.';
   const NO_STORE = 'This browser is not letting Clackety save. Use Save to keep your work in a file.';
   const NO_ROOM = 'There is no room to autosave. Save your project as a file.';
 

@@ -3,7 +3,7 @@
 (function (C) {
   'use strict';
 
-  const KEY = 'clackety.theme';
+  const KEY = /[?&]course\b/.test(window.location.search) ? 'clackety-course.theme' : 'clackety.theme'; // ?course: inside a course lesson
   let mode = 'light';
   let query = null;
 

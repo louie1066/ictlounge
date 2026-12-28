@@ -1,0 +1,1994 @@
+{
+ "lessons": [
+  {
+   "id": "keep-score",
+   "title": "Star Post 1: Variables",
+   "summary": "Start a rocket game and use variables to remember the score and the fuel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A game must remember things",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can make a variable, set it and change it.</p><p>In this section you build <strong>Star Post</strong>. You fly a rocket called Comet, collect gems and stay away from Murk, a bad-tempered ink blot. But watch your fuel!</p><p>The game must remember two numbers: the score and the fuel. For that, it needs <strong>variables</strong>.</p><!--term-->",
+     "image": {
+      "src": "clackety-course/post-finished.webp",
+      "alt": "The game Star Post. A rocket flies through the night sky near a gold gem. A purple ink blot follows it. Two boxes at the top show score and fuel.",
+      "width": 814,
+      "height": 508
+     },
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A box with a name that holds one value. The value can change while the program runs."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Variable",
+       "say": "A box with a name that holds one value"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Set it, or add to it",
+     "html": "<p>You can do two things with a variable:</p><ul><li><strong>Set it:</strong> put a new value in the box. The old value is gone.</li><li><strong>Add to it:</strong> keep the old value and add a number. Add a minus number to take away.</li></ul><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block that runs</th><th scope=\"col\">score before</th><th scope=\"col\">score after</th></tr></thead><tbody><tr><td>make score equal 0</td><td>7</td><td>0</td></tr><tr><td>add 1 onto score</td><td>0</td><td>1</td></tr><tr><td>add 1 onto score</td><td>1</td><td>2</td></tr><tr><td>add −5 onto score</td><td>2</td><td>−3</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-va_set-score.webp\" alt=\"make score equal …\" width=\"220\" height=\"55\" loading=\"lazy\"></td><td>Puts this value in the variable. The old value is gone.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-va_add-score.webp\" alt=\"add … onto score\" width=\"198\" height=\"55\" loading=\"lazy\"></td><td>Adds this number to the variable.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-va_get-score.webp\" alt=\"score\" width=\"86\" height=\"44\" loading=\"lazy\"></td><td>The value of the variable. You can put it in any white box.</td></tr></tbody></table></div><p>These blocks are in <strong>Data</strong>. You only see them after you make your first variable.</p>",
+     "image": {
+      "src": "clackety-course/make-variable.webp",
+      "alt": "The window Make a variable. It has a box for the name, and two choices: All sprites, or This sprite only. Below are the buttons Cancel and OK.",
+      "width": 1040,
+      "height": 702
+     },
+     "cheat": [
+      {
+       "code": "make score equal …",
+       "say": "Puts a value in the variable"
+      },
+      {
+       "code": "add … onto score",
+       "say": "Adds a number to the variable"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Give Comet a score and fuel",
+     "html": "<p>Your new project has three sprites and no blocks. Start with Comet.</p><ol class=\"clk-steps\"><li>Open <strong>Data</strong> and press <strong>Make a variable</strong>. A small window opens.</li><li>Type <code>score</code> as the name.</li><li>Press <strong>OK</strong>. A box called score is on the stage.</li><li>Open <strong>Data</strong> and press <strong>Make a variable</strong>. A small window opens.</li><li>Type <code>fuel</code> as the name.</li><li>Press <strong>OK</strong>. Now there are two boxes on the stage.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">make … equal …</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It snaps on.</li><li>In the new block, open the list and choose <strong>score</strong>. The block says make score equal 0.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">make … equal …</span> under the first make block. It snaps on.</li><li>In the second make block, open the list and choose <strong>fuel</strong>.</li><li>Type <code>900</code> in its white box.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to x … y …</span> under the last block. It snaps on. Leave both numbers at 0, the middle of the stage.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when the space key goes down</span> to an empty place on the right. It starts a new script for the space key.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">go forward …</span> under <span class=\"clk-b clk-b--events\">when the space key goes down</span>. It snaps on.</li><li>Type <code>60</code> in the white box of <span class=\"clk-b clk-b--motion\">go forward …</span>.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">add … onto …</span> under <span class=\"clk-b clk-b--motion\">go forward …</span>. It snaps on.</li><li>In the new block, open the list and choose <strong>fuel</strong>.</li><li>Type <code>-50</code> in its white box. A minus number takes away.</li><li>Press <strong>Go</strong>, then press the space key three times. Comet shoots forward each time, and fuel goes from 900 to 750.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-0",
+      "answer": "post-1",
+      "sprite": "Comet",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "There are two variables, score and fuel",
+       "fail": "Open Data and press Make a variable.",
+       "kind": "variable",
+       "names": [
+        "score",
+        "fuel"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Go sets the score to 0 and the fuel to 900",
+       "fail": "Use two “make … equal …” blocks under “when Go is pressed”.",
+       "runs": [
+        {
+         "seconds": 0.1,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "score",
+           "op": "=",
+           "value": 0,
+           "tol": 0,
+           "fail": "After Go the score should be 0, but it is {got}."
+          },
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": ">=",
+           "value": 800,
+           "tol": 0,
+           "fail": "After Go the fuel should be 900, but it is {got}."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The space key moves Comet and uses 50 fuel",
+       "fail": "Build the script for the space key.",
+       "runs": [
+        {
+         "seconds": 0.6,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": "<=",
+           "value": 850,
+           "tol": 0,
+           "fail": "After one press of space the fuel should be 50 lower, but it is {got}."
+          },
+          {
+           "type": "sprite",
+           "sprite": "Comet",
+           "prop": "x",
+           "op": ">",
+           "value": 40,
+           "fail": "Comet should shoot forward 60 when space goes down."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.3,
+           "key": "space"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Look at the small list in each Data block. It says which variable the block changes.",
+     "done": "Your game can remember.",
+     "solution": [
+      "Open Data and press Make a variable. A small window opens.",
+      "Type score as the name.",
+      "Press OK. A box called score is on the stage.",
+      "Open Data and press Make a variable. A small window opens.",
+      "Type fuel as the name.",
+      "Press OK. Now there are two boxes on the stage.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Data, drag make … equal … under when Go is pressed. It snaps on.",
+      "In the new block, open the list and choose score. The block says make score equal 0.",
+      "From Data, drag make … equal … under the first make block. It snaps on.",
+      "In the second make block, open the list and choose fuel.",
+      "Type 900 in its white box.",
+      "From Motion, drag jump to x … y … under the last block. It snaps on. Leave both numbers at 0, the middle of the stage.",
+      "From Events, drag when the space key goes down to an empty place on the right. It starts a new script for the space key.",
+      "From Motion, drag go forward … under when the space key goes down. It snaps on.",
+      "Type 60 in the white box of go forward ….",
+      "From Data, drag add … onto … under go forward …. It snaps on.",
+      "In the new block, open the list and choose fuel.",
+      "Type -50 in its white box. A minus number takes away.",
+      "Press Go, then press the space key three times. Comet shoots forward each time, and fuel goes from 900 to 750.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What your scripts look like now",
+     "html": "<p>The first script sets everything up. The second one is a boost: it is quick, but it costs fuel.</p>",
+     "image": {
+      "src": "clackety-course/script-post-1.webp",
+      "alt": "Comet's two scripts. The first: when Go is pressed, make score equal 0, make fuel equal 900, jump to x 0 y 0. The second: when the space key goes down, go forward 60, add minus 50 onto fuel.",
+      "width": 1116,
+      "height": 412
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The score is 5. Then “make score equal 1” runs. What is the score now?",
+     "options": [
+      "1",
+      "6",
+      "5",
+      "51"
+     ],
+     "answer": 0,
+     "explain": "“make … equal” puts in a new value. The 5 is gone.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The score is 5. Then “add 1 onto score” runs. What is the score now?",
+     "options": [
+      "6",
+      "1",
+      "5",
+      "51"
+     ],
+     "answer": 0,
+     "explain": "“add … onto” keeps the old value and adds to it. 5 + 1 = 6.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A [[variable]] is a box with a name.",
+      "To start at zero, use [[make]] score equal 0.",
+      "To count one more, use [[add]] 1 onto score.",
+      "To take away, add a [[minus]] number."
+     ],
+     "extra": [
+      "repeat",
+      "jump"
+     ],
+     "explain": "Use make … equal at the start, and add … onto during the game."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The score carries on from the last game.</td><td>Set it to 0 under “when Go is pressed”.</td></tr><tr><td>The score is always 1.</td><td>You used “make score equal 1”. Use “add 1 onto score”.</td></tr><tr><td>The wrong number changes.</td><td>Open the list in the block and choose the right variable.</td></tr></tbody></table></div>",
+     "remember": [
+      "A variable holds one value.",
+      "“make … equal” puts in a new value. “add … onto” changes the old one."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steer-the-rocket",
+   "title": "Star Post 2: Steer with the Arrow Keys",
+   "summary": "Use if blocks inside a forever loop so that the player can fly Comet.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "If this is true, do that",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can use an if block to make a decision.</p><p>You make decisions all day: <em>if</em> it rains, take an umbrella. A program can do the same.</p><p><span class=\"clk-b clk-b--control\">if ◇ do</span> asks a question. If the answer is <strong>true</strong>, the blocks inside run. If it is <strong>false</strong>, they are skipped. The question is called a <strong>condition</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Condition",
+       "say": "A question with the answer true or false. It decides what the program does."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Condition",
+       "say": "A question that is true or false"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask again and again",
+     "html": "<p>An if block asks its question <strong>once</strong>. That takes less than a blink of an eye. A game must keep asking: is the key down now? And now? And now?</p><p>So the if blocks go inside <span class=\"clk-b clk-b--control\">keep going forever</span>. This loop has no number of times. It goes on until somebody presses Stop.</p>",
+     "image": {
+      "src": "clackety-course/headings.webp",
+      "alt": "Four pictures of Comet. Heading 0 points right, heading 90 points up, heading 180 points left and heading 270 points down.",
+      "width": 1408,
+      "height": 300
+     },
+     "cheat": [
+      {
+       "code": "Heading",
+       "say": "0 is right, 90 up, 180 left, 270 down"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_forever.webp\" alt=\"keep going forever\" width=\"159\" height=\"83\" loading=\"lazy\"></td><td>Runs the blocks inside it again and again, until the program is stopped.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_if.webp\" alt=\"if ◇ do\" width=\"94\" height=\"88\" loading=\"lazy\"></td><td>Runs the blocks inside it only if the condition is true.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-se_key.webp\" alt=\"is the space key down?\" width=\"221\" height=\"44\" loading=\"lazy\"></td><td>True while that key is down.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_set_heading.webp\" alt=\"set heading to …°\" width=\"189\" height=\"55\" loading=\"lazy\"></td><td>Points the sprite in a direction. 0 is right, 90 is up, 180 is left and 270 is down.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_bounce.webp\" alt=\"bounce off the edges\" width=\"177\" height=\"49\" loading=\"lazy\"></td><td>If the sprite has reached an edge, turns it round so that it stays on the stage.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "keep going forever",
+       "say": "Runs the blocks inside again and again"
+      },
+      {
+       "code": "if ◇ do",
+       "say": "Runs the blocks inside only if it is true"
+      },
+      {
+       "code": "is the space key down?",
+       "say": "True while that key is down"
+      },
+      {
+       "code": "set heading to …°",
+       "say": "Points me: 0 right, 90 up, 180 left, 270 down"
+      },
+      {
+       "code": "bounce off the edges",
+       "say": "Keeps me on the stage"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Fly Comet",
+     "html": "<p>Build one if block, test it, and then copy it for the other keys. That is quicker than building four.</p><ol class=\"clk-steps\"><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going forever</span> under <span class=\"clk-b clk-b--motion\">jump to x … y …</span>. It snaps on. Its bottom is flat, because nothing can come after forever.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do</span> inside <span class=\"clk-b clk-b--control\">keep going forever</span>. There is a gap with pointed ends after “if”.</li><li>Press <strong>Tidy blocks</strong>. Your growing script no longer lies on top of the script for the space key. Do this again when blocks cover each other.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">is the space key down?</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do</span>. It fits in the gap.</li><li>In <span class=\"clk-b clk-b--sensing\">is the space key down?</span>, open the list and choose <strong>up arrow</strong>.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">set heading to …°</span> inside <span class=\"clk-b clk-b--control\">if ◇ do</span>. It fits inside the if block.</li><li>Type <code>90</code> in the white box of <span class=\"clk-b clk-b--motion\">set heading to …°</span>. 90 is up.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">go forward …</span> under <span class=\"clk-b clk-b--motion\">set heading to …°</span>. It snaps on.</li><li>Type <code>5</code> in the white box of <span class=\"clk-b clk-b--motion\">go forward …</span>.</li><li>Press <strong>Go</strong> and hold down the up arrow key. Comet turns up and flies. Let go, and it stops.</li><li>Click the word <strong>if</strong> with the right mouse button and choose <strong>Duplicate</strong>. You get a copy with everything inside it.</li><li>Drag the copy under the first if block, inside the forever loop. There are two if blocks in the loop.</li><li>In the second if block, open the list and choose <strong>down arrow</strong>.</li><li>Type <code>270</code> as its heading. 270 is down.</li><li>Duplicate the first if block again and drag the copy under the second one. Now there are three.</li><li>In the third if block, open the list and choose <strong>left arrow</strong>.</li><li>Type <code>180</code> as its heading. 180 is left.</li><li>Make one more copy and drag it to the end of the loop. Now there are four, one for each arrow key.</li><li>In the last if block, open the list and choose <strong>right arrow</strong>.</li><li>Type <code>0</code> as its heading. 0 is right.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">bounce off the edges</span> under the last if block, inside the loop. Now Comet cannot leave the stage.</li><li>Press <strong>Tidy blocks</strong> again. You can read both scripts.</li><li>Press <strong>Go</strong> and fly round with the four arrow keys. Comet turns and flies the way you want. On a touchscreen, use the Keys button under the stage.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-1",
+      "answer": "post-2",
+      "sprite": "Comet",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "The up arrow key flies Comet up",
+       "fail": "Check the if block for the up arrow.",
+       "runs": [
+        {
+         "seconds": 1.3,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Comet",
+           "prop": "y",
+           "op": ">",
+           "value": 60,
+           "fail": "Hold the up arrow key: Comet should fly up, but y is {got}. Check the key and the heading of that if block."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "up",
+           "hold": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The down arrow key flies Comet down",
+       "fail": "Check the if block for the down arrow.",
+       "runs": [
+        {
+         "seconds": 1.3,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Comet",
+           "prop": "y",
+           "op": "<",
+           "value": -60,
+           "fail": "Hold the down arrow key: Comet should fly down, but y is {got}. Check the key and the heading of that if block."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "down",
+           "hold": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The left arrow key flies Comet left",
+       "fail": "Check the if block for the left arrow.",
+       "runs": [
+        {
+         "seconds": 1.3,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Comet",
+           "prop": "x",
+           "op": "<",
+           "value": -60,
+           "fail": "Hold the left arrow key: Comet should fly left, but x is {got}. Check the key and the heading of that if block."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "left",
+           "hold": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The right arrow key flies Comet right",
+       "fail": "Check the if block for the right arrow.",
+       "runs": [
+        {
+         "seconds": 1.3,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Comet",
+           "prop": "x",
+           "op": ">",
+           "value": 60,
+           "fail": "Hold the right arrow key: Comet should fly right, but x is {got}. Check the key and the heading of that if block."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "right",
+           "hold": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Each if block needs its own key and its own heading: up 90, down 270, left 180, right 0.",
+     "done": "You are the pilot now.",
+     "solution": [
+      "From Control, drag keep going forever under jump to x … y …. It snaps on. Its bottom is flat, because nothing can come after forever.",
+      "From Control, drag if ◇ do inside keep going forever. There is a gap with pointed ends after “if”.",
+      "Press Tidy blocks. Your growing script no longer lies on top of the script for the space key. Do this again when blocks cover each other.",
+      "From Sensing, drag is the space key down? into the gap in if ◇ do. It fits in the gap.",
+      "In is the space key down?, open the list and choose up arrow.",
+      "From Motion, drag set heading to …° inside if ◇ do. It fits inside the if block.",
+      "Type 90 in the white box of set heading to …°. 90 is up.",
+      "From Motion, drag go forward … under set heading to …°. It snaps on.",
+      "Type 5 in the white box of go forward ….",
+      "Press Go and hold down the up arrow key. Comet turns up and flies. Let go, and it stops.",
+      "Click the word if with the right mouse button and choose Duplicate. You get a copy with everything inside it.",
+      "Drag the copy under the first if block, inside the forever loop. There are two if blocks in the loop.",
+      "In the second if block, open the list and choose down arrow.",
+      "Type 270 as its heading. 270 is down.",
+      "Duplicate the first if block again and drag the copy under the second one. Now there are three.",
+      "In the third if block, open the list and choose left arrow.",
+      "Type 180 as its heading. 180 is left.",
+      "Make one more copy and drag it to the end of the loop. Now there are four, one for each arrow key.",
+      "In the last if block, open the list and choose right arrow.",
+      "Type 0 as its heading. 0 is right.",
+      "From Motion, drag bounce off the edges under the last if block, inside the loop. Now Comet cannot leave the stage.",
+      "Press Tidy blocks again. You can read both scripts.",
+      "Press Go and fly round with the four arrow keys. Comet turns and flies the way you want. On a touchscreen, use the Keys button under the stage.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What your script looks like now",
+     "html": "<p>Read the loop aloud: if the up arrow key is down, point up and go forward 5. If the down arrow key is down … and so on. At the end, bounce if you are at an edge. Then it starts again.</p>",
+     "image": {
+      "src": "clackety-course/script-post-2.webp",
+      "alt": "Comet's long script. Under jump to x 0 y 0 is a forever loop with four if blocks, one for each arrow key. Each one sets the heading and goes forward 5. The last block in the loop is bounce off the edges.",
+      "width": 1358,
+      "height": 1726
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The blocks inside an if block do not run. Why?",
+     "options": [
+      "The condition is false",
+      "The condition is true",
+      "The loop runs too fast",
+      "The heading is 90"
+     ],
+     "answer": 0,
+     "explain": "The blocks inside run only when the condition is true.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You take the if blocks out of the forever loop. What happens?",
+     "options": [
+      "Each key is checked only once, at the start",
+      "Comet flies twice as fast as before",
+      "Comet flies in all four directions",
+      "Nothing changes in the game"
+     ],
+     "answer": 0,
+     "explain": "Without the loop, the program asks once and is finished before you can press a key.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the heading for each direction.",
+     "code": [
+      "Right is [[0]]",
+      "Up is [[90]]",
+      "Left is [[180]]",
+      "Down is [[270]]"
+     ],
+     "extra": [
+      "100",
+      "360"
+     ],
+     "explain": "The numbers go up as you turn to the left: right, up, left, down."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>Comet does not move at all.</td><td>Click the stage once, so that it hears the keys. Then check that the if blocks are inside the loop.</td></tr><tr><td>Comet flies the wrong way.</td><td>Check the number in each “set heading to”: 0 is right, 90 is up, 180 is left and 270 is down.</td></tr><tr><td>The question does not fit in the if block.</td><td>Drag it so that its left end touches the gap with pointed ends.</td></tr></tbody></table></div>",
+     "remember": [
+      "An if block runs its blocks only when the condition is true.",
+      "To keep checking, put the if block in a loop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collect-gems",
+   "title": "Star Post 3: Collect Gems",
+   "summary": "Let Gem find out when Comet touches it, add a point and jump to a surprise place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sprites can feel each other",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can check if two sprites touch, and use random numbers.</p><p>Gem needs to know when the rocket has arrived. The <strong>Sensing</strong> category has questions for that, such as <span class=\"clk-b clk-b--sensing\">am I touching Comet?</span>.</p><p>Who should do the work? The gem! It feels the touch, adds a point and jumps away. Give each job to the sprite that knows about it.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Surprise!",
+     "html": "<p>If the gem always jumped to the same place, the game would be boring. A <strong>random</strong> number is a number that nobody knows before. <span class=\"clk-b clk-b--operators\">random number between … and …</span> picks one for you, like a dice.</p><!--term--><ul><li>For x: between −280 and 280, so that the gem stays on the stage.</li><li>For y: between −160 and 160.</li></ul><p>A block with a tab on its left goes <strong>inside</strong> a white box, in place of the number.</p>",
+     "terms": [
+      {
+       "word": "Random",
+       "say": "By chance, like the number on a dice."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Random",
+       "say": "By chance, like a dice"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-se_touch_sprite.webp\" alt=\"am I touching …?\" width=\"218\" height=\"44\" loading=\"lazy\"></td><td>True if this sprite touches the pointer or the sprite in the list. Both must be showing.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_random.webp\" alt=\"random number between … and …\" width=\"338\" height=\"50\" loading=\"lazy\"></td><td>Picks a number between these two. The two numbers can be picked too.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "am I touching …?",
+       "say": "True if we touch"
+      },
+      {
+       "code": "random number between … and …",
+       "say": "Picks a number by chance"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Make the gem worth a point",
+     "html": "<p>Watch the red frame: this script is for Gem.</p><ol class=\"clk-steps\"><li>Click <strong>Gem</strong> in the list of sprites. The workspace is empty. You will build Gem's script.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going forever</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It snaps on.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do</span> inside <span class=\"clk-b clk-b--control\">keep going forever</span>. The block opens up to hold it.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">am I touching …?</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do</span>. It fits in the gap.</li><li>In <span class=\"clk-b clk-b--sensing\">am I touching …?</span>, open the list and choose <strong>Comet</strong>.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">add … onto …</span> inside <span class=\"clk-b clk-b--control\">if ◇ do</span>. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--data\">add … onto …</span>, open the list and choose <strong>score</strong>. The block says add 1 onto score.</li><li>From <strong>Sound</strong>, drag <span class=\"clk-b clk-b--sound\">play …</span> under <span class=\"clk-b clk-b--data\">add … onto …</span>. It snaps on.</li><li>In <span class=\"clk-b clk-b--sound\">play …</span>, open the list and choose <strong>Coin</strong>.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to x … y …</span> under <span class=\"clk-b clk-b--sound\">play …</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the white box for x. The number changes into a block.</li><li>Type <code>-280</code> and <code>280</code> in its two boxes.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">random number between … and …</span> into the white box for y. It fits in the box.</li><li>Type <code>-160</code> and <code>160</code> in the boxes of the new block.</li><li>Press <strong>Go</strong> and fly Comet to the gem. A coin sound! The score goes up, and the gem jumps to a new place.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-2",
+      "answer": "post-3",
+      "sprite": "Gem",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Touching the gem gives 1 point",
+       "fail": "Gem needs an if block with “am I touching Comet?” inside a forever loop.",
+       "runs": [
+        {
+         "seconds": 3,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "score",
+           "op": ">=",
+           "value": 1,
+           "tol": 0,
+           "fail": "Comet flew over the gem, but the score is {got}."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "up",
+           "hold": 0.5
+          },
+          {
+           "at": 1,
+           "key": "right",
+           "hold": 1.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The gem jumps to a new place",
+       "fail": "Put a jump block inside Gem's if block.",
+       "runs": [
+        {
+         "seconds": 3,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Gem",
+           "prop": "x",
+           "op": "!=",
+           "value": 150,
+           "tol": 1,
+           "fail": "The gem is still in its old place after Comet touched it."
+          }
+         ],
+         "seed": 3,
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "up",
+           "hold": 0.5
+          },
+          {
+           "at": 1,
+           "key": "right",
+           "hold": 1.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "The new place is random",
+       "fail": "Use two “random number” blocks in the jump, one for x and one for y.",
+       "sprite": "Gem",
+       "blocks": [
+        "op_random"
+       ],
+       "min": 2
+      },
+      {
+       "type": "runs",
+       "label": "You hear a sound",
+       "fail": "Add “play Coin”.",
+       "runs": [
+        {
+         "seconds": 3,
+         "checks": [
+          {
+           "type": "sound",
+           "op": ">=",
+           "value": 1
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "up",
+           "hold": 0.5
+          },
+          {
+           "at": 1,
+           "key": "right",
+           "hold": 1.8
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "All the blocks for the touch go inside the if block: add 1 onto score, play Coin, and the jump.",
+     "done": "You can score points.",
+     "solution": [
+      "Click Gem in the list of sprites. The workspace is empty. You will build Gem's script.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Control, drag keep going forever under when Go is pressed. It snaps on.",
+      "From Control, drag if ◇ do inside keep going forever. The block opens up to hold it.",
+      "From Sensing, drag am I touching …? into the gap in if ◇ do. It fits in the gap.",
+      "In am I touching …?, open the list and choose Comet.",
+      "From Data, drag add … onto … inside if ◇ do. The block opens up to hold it.",
+      "In add … onto …, open the list and choose score. The block says add 1 onto score.",
+      "From Sound, drag play … under add … onto …. It snaps on.",
+      "In play …, open the list and choose Coin.",
+      "From Motion, drag jump to x … y … under play …. It snaps on.",
+      "From Operators, drag random number between … and … into the white box for x. The number changes into a block.",
+      "Type -280 and 280 in its two boxes.",
+      "From Operators, drag random number between … and … into the white box for y. It fits in the box.",
+      "Type -160 and 160 in the boxes of the new block.",
+      "Press Go and fly Comet to the gem. A coin sound! The score goes up, and the gem jumps to a new place.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Gem's script looks like now",
+     "html": "<p>The loop keeps asking: am I touching Comet? Most of the time the answer is false. When it is true, three things happen.</p>",
+     "image": {
+      "src": "clackety-course/script-post-3.webp",
+      "alt": "Gem's script: when Go is pressed, keep going forever. Inside: if am I touching Comet, add 1 onto score, play Coin, jump to x random number between minus 280 and 280, y random number between minus 160 and 160.",
+      "width": 1600,
+      "height": 547
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which numbers can “random number between 1 and 3” give?",
+     "options": [
+      "1, 2 or 3",
+      "Only 2",
+      "1 or 3",
+      "Any number up to 13"
+     ],
+     "answer": 0,
+     "explain": "It picks a whole number between the two. The first and the last number can be picked too.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why must the gem jump away when it is touched?",
+     "options": [
+      "If it stays, one touch gives many points",
+      "If it stays, the coin sound is too quiet",
+      "If it stays, Comet cannot fly any more",
+      "If it stays, the fuel goes up again"
+     ],
+     "answer": 0,
+     "explain": "The loop asks many times a second. While the two touch, each time gives another point.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "“Am I touching Comet?” is in [[Sensing]].",
+      "A random number is picked by [[chance]].",
+      "A block with a tab goes in a [[white box]].",
+      "The gem adds a point inside the [[if]] block."
+     ],
+     "extra": [
+      "loop number",
+      "Pen"
+     ],
+     "explain": "Sensing asks, if decides, and the random number surprises you."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The score goes up very fast.</td><td>The jump is missing, or it is under the if block. Put it inside.</td></tr><tr><td>The gem jumps before you touch it.</td><td>The jump is outside the if block, so it happens all the time.</td></tr><tr><td>The gem never notices Comet.</td><td>Open the list in the touching block and choose Comet, not pointer.</td></tr></tbody></table></div>",
+     "remember": [
+      "Let each sprite do its own job.",
+      "Random numbers make every game different."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run-out-of-fuel",
+   "title": "Star Post 4: Run Out of Fuel",
+   "summary": "Change the endless loop into one that stops when the fuel is gone.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A loop with an end",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can use a loop that stops when a condition is true.</p><p>So far you know two loops. <span class=\"clk-b clk-b--control\">repeat … times</span> knows how many times. <span class=\"clk-b clk-b--control\">keep going forever</span> never ends. But a game should end when something happens.</p><p><span class=\"clk-b clk-b--control\">keep going until ◇</span> looks at its condition before each round. If it is <strong>false</strong>, the loop does one more round. As soon as it is <strong>true</strong>, the loop stops and the script goes on below it.</p>",
+     "cheat": [
+      {
+       "code": "Conditional loop",
+       "say": "A loop that stops when something is true"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Compare two things",
+     "html": "<p>The condition here compares two numbers. <strong>Operators</strong> has three blocks for that:</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">Read it as</th><th scope=\"col\">True when</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td><span class=\"clk-b clk-b--operators\">… &lt; …</span></td><td>is less than</td><td>the first is smaller</td><td>3 &lt; 5 is true</td></tr><tr><td><span class=\"clk-b clk-b--operators\">… &gt; …</span></td><td>is more than</td><td>the first is bigger</td><td>3 &gt; 5 is false</td></tr><tr><td><span class=\"clk-b clk-b--operators\">… = …</span></td><td>is equal to</td><td>both are the same</td><td>5 = 5 is true</td></tr></tbody></table></div><p><strong>Tip:</strong> the narrow end of &lt; and &gt; points at the smaller number.</p>",
+     "terms": [
+      {
+       "word": "Operator",
+       "say": "A block that works something out, such as + or &lt;."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "… < …",
+       "say": "True if the first is smaller"
+      },
+      {
+       "code": "… > …",
+       "say": "True if the first is bigger"
+      },
+      {
+       "code": "… = …",
+       "say": "True if both are the same"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_until.webp\" alt=\"keep going until ◇\" width=\"168\" height=\"88\" loading=\"lazy\"></td><td>Runs the blocks inside it again and again, until the condition is true.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_less.webp\" alt=\"… &lt; …\" width=\"138\" height=\"50\" loading=\"lazy\"></td><td>True if the first is smaller than the second.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_greater.webp\" alt=\"… &gt; …\" width=\"138\" height=\"50\" loading=\"lazy\"></td><td>True if the first is bigger than the second.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_equals.webp\" alt=\"… = …\" width=\"138\" height=\"50\" loading=\"lazy\"></td><td>True if both sides are the same. It works for words too.</td></tr></tbody></table></div><p>Why test for less than 1 and not for equal to 0? The boost takes away 50 at once, so the fuel can jump past 0 to a minus number. Less than 1 catches that too.</p>",
+     "cheat": [
+      {
+       "code": "keep going until ◇",
+       "say": "Repeats until the condition is true"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Swap the loop",
+     "html": "<p>You will move your blocks into a new loop. Programmers often improve code that works already.</p><ol class=\"clk-steps\"><li>Click <strong>Comet</strong> in the list of sprites. Its blocks are now on the right.</li><li>Press <strong>Zoom out</strong> three times. Now you see the whole script, with room for more.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> to an empty place beside the long script. The new loop has a gap with pointed ends and an open part.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &lt; …</span> into the gap in <span class=\"clk-b clk-b--control\">keep going until ◇</span>. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">fuel</span> into the first white box of the &lt; block. It fits in the box.</li><li>Type <code>1</code> in the second box of the &lt; block. It says: fuel &lt; 1. That means: fuel is less than 1.</li><li>Go to the old loop. Drag its <strong>first</strong> if block into <span class=\"clk-b clk-b--control\">keep going until ◇</span>. The four if blocks and the bounce block come along, because they hang under the first one.</li><li>Drag the empty <span class=\"clk-b clk-b--control\">keep going forever</span> to the bin. You do not need it any more.</li><li>Drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> under <span class=\"clk-b clk-b--motion\">jump to x … y …</span>. The script is whole again.</li><li>Press <strong>Reset zoom</strong>. The blocks are back to 100%.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">add … onto …</span> under <span class=\"clk-b clk-b--motion\">bounce off the edges</span>, inside the loop. It snaps on.</li><li>In the new block, open the list and choose <strong>fuel</strong>.</li><li>Type <code>-1</code> in its white box.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … and hold for … sec</span> under the whole loop. It is not in the loop. It comes after it.</li><li>Type <code>Out of fuel!</code> in its first white box.</li><li>Press <strong>Go</strong> and fly. Press space a few times to use fuel faster. The fuel goes down all the time. At 0, Comet says Out of fuel! and you cannot steer any more.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-3",
+      "answer": "post-4",
+      "sprite": "Comet",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "The fuel goes down while you fly",
+       "fail": "Add −1 onto fuel inside the loop.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": "<",
+           "value": 880,
+           "tol": 0,
+           "fail": "After 2 seconds the fuel is still {got}. Put “add −1 onto fuel” inside the loop."
+          },
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": ">",
+           "value": 700,
+           "tol": 0,
+           "fail": "The fuel is {got} after 2 seconds. It should go down by 1 each time."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The loop stops when the fuel is less than 1",
+       "fail": "The condition of the loop should be fuel < 1.",
+       "runs": [
+        {
+         "seconds": 35,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": ">",
+           "value": -2,
+           "tol": 0,
+           "fail": "The fuel is {got}. The loop does not stop when the fuel is gone."
+          },
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": "<",
+           "value": 1,
+           "tol": 0,
+           "fail": "After 35 seconds the fuel is {got}. It should be gone."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Comet says something at the end",
+       "fail": "Put a say block under the whole loop.",
+       "runs": [
+        {
+         "seconds": 35,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "lo_say_for",
+           "op": ">=",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "You can still steer",
+       "fail": "The four if blocks must be inside the new loop.",
+       "runs": [
+        {
+         "seconds": 1.4,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Comet",
+           "prop": "y",
+           "op": ">",
+           "value": 60,
+           "fail": "The up arrow key does not work any more. Are the if blocks inside the new loop?"
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.2,
+           "key": "up",
+           "hold": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Is the last part never reached? Check the condition: the block fuel on the left, then <, then 1.",
+     "done": "Your game has an end.",
+     "solution": [
+      "Click Comet in the list of sprites. Its blocks are now on the right.",
+      "Press Zoom out three times. Now you see the whole script, with room for more.",
+      "From Control, drag keep going until ◇ to an empty place beside the long script. The new loop has a gap with pointed ends and an open part.",
+      "From Operators, drag … < … into the gap in keep going until ◇. It fits in the gap.",
+      "From Data, drag fuel into the first white box of the < block. It fits in the box.",
+      "Type 1 in the second box of the < block. It says: fuel < 1. That means: fuel is less than 1.",
+      "Go to the old loop. Drag its first if block into keep going until ◇. The four if blocks and the bounce block come along, because they hang under the first one.",
+      "Drag the empty keep going forever to the bin. You do not need it any more.",
+      "Drag keep going until ◇ under jump to x … y …. The script is whole again.",
+      "Press Reset zoom. The blocks are back to 100%.",
+      "From Data, drag add … onto … under bounce off the edges, inside the loop. It snaps on.",
+      "In the new block, open the list and choose fuel.",
+      "Type -1 in its white box.",
+      "From Looks, drag say … and hold for … sec under the whole loop. It is not in the loop. It comes after it.",
+      "Type Out of fuel! in its first white box.",
+      "Press Go and fly. Press space a few times to use fuel faster. The fuel goes down all the time. At 0, Comet says Out of fuel! and you cannot steer any more.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What your script looks like now",
+     "html": "<p>One round of the loop: check four keys, bounce if needed, then burn 1 fuel. The program does about 30 rounds in a second, so 900 fuel lasts about 30 seconds.</p>",
+     "image": {
+      "src": "clackety-course/script-post-4.webp",
+      "alt": "Comet's long script. The loop now says keep going until fuel is less than 1. Inside are the four if blocks, bounce off the edges and add minus 1 onto fuel. Under the loop is say Out of fuel and hold for 2 sec.",
+      "width": 1358,
+      "height": 1944
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "“keep going until score > 9” stops when the score is …",
+     "options": [
+      "10",
+      "9",
+      "8",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "10 is the first whole number that is more than 9.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a “keep going until” loop do when its condition is true at the very start?",
+     "options": [
+      "It does not run at all",
+      "It runs one time",
+      "It runs forever",
+      "It runs ten times"
+     ],
+     "answer": 0,
+     "explain": "It looks at the condition before each round, also before the first one.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap true or false for each one.",
+     "code": [
+      "7 < 10 is [[true]]",
+      "7 > 10 is [[false]]",
+      "10 = 10 is [[true]]",
+      "10 < 10 is [[false]]"
+     ],
+     "extra": [],
+     "explain": "10 is not less than 10. They are equal."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The game stops at once.</td><td>Is the fuel set to 900 before the loop? Is the sign < and not >?</td></tr><tr><td>The fuel goes down, but the game never ends.</td><td>Is 1 in the second box? Did you put the block fuel in the first box, not the word fuel?</td></tr><tr><td>Comet says Out of fuel! all the time.</td><td>The say block is inside the loop. Drag it under the loop.</td></tr></tbody></table></div>",
+     "remember": [
+      "“keep going until” stops when its condition is true.",
+      "< means less than. > means more than."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "murk-the-chaser",
+   "title": "Star Post 5: Murk the Chaser",
+   "summary": "Add an enemy that follows the rocket and use if and otherwise to give it two ways to act.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two ways to go",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can use if and otherwise to choose between two things.</p><p>An if block does something, or nothing. Sometimes you need one thing <em>or</em> another: if it is raining, take the bus, <strong>otherwise</strong> walk.</p><p><span class=\"clk-b clk-b--control\">if ◇ do otherwise</span> has two open parts. When the condition is true, the first part runs. When it is false, the second part runs. It is always one of the two, never both.</p>",
+     "image": {
+      "src": "clackety-course/murk-two-costumes.webp",
+      "alt": "Two pictures of Murk on the stage. On the left Murk drips and looks angry, away from the rocket. On the right it grabs the rocket with two hands and shows its teeth.",
+      "width": 1600,
+      "height": 494
+     },
+     "cheat": [
+      {
+       "code": "if ◇ do otherwise",
+       "say": "Runs the first part if it is true, the second part if not"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to chase somebody",
+     "html": "<ol><li>Turn to look at the rocket.</li><li>Go forward a little.</li><li>Do it again.</li></ol><p>That is all! The rocket moves, but Murk looks at it again in every round. With 2 steps in each round, Murk is slower than Comet, which does 5. A good enemy is dangerous, but you can get away.</p><p>One more thing: when you press Go, the fuel is still 0 for a tiny moment, until Comet's script fills the tank. If Murk looks at the fuel too early, it thinks that the game is over. So Murk waits 0.1 seconds first.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-mo_look_at.webp\" alt=\"turn to look at …\" width=\"195\" height=\"49\" loading=\"lazy\"></td><td>Turns the sprite to face the pointer or another sprite.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ct_if_else.webp\" alt=\"if ◇ do otherwise\" width=\"97\" height=\"158\" loading=\"lazy\"></td><td>If the condition is true, runs the first part. If not, runs the second part.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "turn to look at …",
+       "say": "Turns me to face something"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Wake up Murk",
+     "html": "<p>Murk needs its own loop. It uses the same condition as Comet, so both stop together.</p><ol class=\"clk-steps\"><li>Click <strong>Murk</strong> in the list of sprites. Its blocks are now on the right.</li><li>In Murk's form, open the list <strong>When turning</strong> and choose <strong>Flip left and right</strong>. Murk will never hang upside down.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when Go is pressed</span> to an empty place on the right. It starts a new script.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">jump to x … y …</span> under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It snaps on.</li><li>Type <code>-250</code> for x and <code>-130</code> for y.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">wait for … sec</span> under <span class=\"clk-b clk-b--motion\">jump to x … y …</span>. It snaps on.</li><li>Type <code>0.1</code> in the white box of <span class=\"clk-b clk-b--control\">wait for … sec</span>. Murk waits until Comet has filled the tank.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">keep going until ◇</span> under <span class=\"clk-b clk-b--control\">wait for … sec</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &lt; …</span> into the gap in <span class=\"clk-b clk-b--control\">keep going until ◇</span>. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">fuel</span> into the first white box of the &lt; block. It fits in the box.</li><li>Type <code>1</code> in the second box of the &lt; block.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">turn to look at …</span> inside <span class=\"clk-b clk-b--control\">keep going until ◇</span>. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--motion\">turn to look at …</span>, open the list and choose <strong>Comet</strong>.</li><li>From <strong>Motion</strong>, drag <span class=\"clk-b clk-b--motion\">go forward …</span> under <span class=\"clk-b clk-b--motion\">turn to look at …</span>. It snaps on.</li><li>Type <code>2</code> in the white box of <span class=\"clk-b clk-b--motion\">go forward …</span>.</li><li>Press <strong>Go</strong>. Murk slides after you, wherever you fly.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span> under <span class=\"clk-b clk-b--motion\">go forward …</span>. This block has two open parts.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">am I touching …?</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span>. It fits in the gap.</li><li>In <span class=\"clk-b clk-b--sensing\">am I touching …?</span>, open the list and choose <strong>Comet</strong>.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">wear costume …</span> into the first open part, under “do”. The block opens up to hold it.</li><li>In <span class=\"clk-b clk-b--looks\">wear costume …</span>, open the list and choose <strong>grab</strong>.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">add … onto …</span> under the costume block. It snaps on.</li><li>In <span class=\"clk-b clk-b--data\">add … onto …</span>, open the list and choose <strong>fuel</strong>.</li><li>Type <code>-5</code> in its white box.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">wear costume …</span> into the second open part, under “otherwise”. The block opens up to hold it.</li><li>In the new costume block, open the list and choose <strong>drip</strong>. Murk goes back to this costume when it lets go.</li><li>Press <strong>Go</strong>. Let Murk catch you. It grabs, and your fuel goes down fast.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-4",
+      "answer": "post-5",
+      "sprite": "Murk",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at"
+      ]
+     },
+     "checks": [
+      {
+       "type": "setting",
+       "label": "Murk only flips left and right",
+       "fail": "Choose Flip left and right in Murk's form, under When turning.",
+       "sprite": "Murk",
+       "key": "turnStyle",
+       "is": "flip"
+      },
+      {
+       "type": "runs",
+       "label": "Murk chases Comet",
+       "fail": "Murk should turn to look at Comet and go forward, again and again.",
+       "runs": [
+        {
+         "seconds": 4,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Murk",
+           "prop": "x",
+           "op": ">",
+           "value": -110,
+           "fail": "After 4 seconds Murk is still at x {got}. It should be on its way to Comet."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Murk grabs when it touches Comet, and the fuel goes down faster",
+       "fail": "In the first part of “if … otherwise”, wear grab and add −5 onto fuel.",
+       "runs": [
+        {
+         "seconds": 7,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Murk",
+           "prop": "costume",
+           "op": "=",
+           "value": "grab",
+           "fail": "Murk touches Comet but wears {got}. It should wear grab."
+          },
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": "<",
+           "value": 620,
+           "tol": 0,
+           "fail": "Murk holds Comet, but the fuel is still {got}. Take away 5 more in each round."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Murk drips again when it lets go",
+       "fail": "In the second part, under “otherwise”, wear drip.",
+       "runs": [
+        {
+         "seconds": 8.5,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Murk",
+           "prop": "costume",
+           "op": "=",
+           "value": "drip",
+           "fail": "Comet flew away, but Murk still wears {got}. Put “wear costume drip” under “otherwise”."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 6,
+           "key": "right",
+           "hold": 2.4
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Both open parts need a costume block: grab in the first one and drip in the second one.",
+     "done": "Star Post has an enemy.",
+     "solution": [
+      "Click Murk in the list of sprites. Its blocks are now on the right.",
+      "In Murk's form, open the list When turning and choose Flip left and right. Murk will never hang upside down.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Motion, drag jump to x … y … under when Go is pressed. It snaps on.",
+      "Type -250 for x and -130 for y.",
+      "From Control, drag wait for … sec under jump to x … y …. It snaps on.",
+      "Type 0.1 in the white box of wait for … sec. Murk waits until Comet has filled the tank.",
+      "From Control, drag keep going until ◇ under wait for … sec. It snaps on.",
+      "From Operators, drag … < … into the gap in keep going until ◇. It fits in the gap.",
+      "From Data, drag fuel into the first white box of the < block. It fits in the box.",
+      "Type 1 in the second box of the < block.",
+      "From Motion, drag turn to look at … inside keep going until ◇. The block opens up to hold it.",
+      "In turn to look at …, open the list and choose Comet.",
+      "From Motion, drag go forward … under turn to look at …. It snaps on.",
+      "Type 2 in the white box of go forward ….",
+      "Press Go. Murk slides after you, wherever you fly.",
+      "From Control, drag if ◇ do otherwise under go forward …. This block has two open parts.",
+      "From Sensing, drag am I touching …? into the gap in if ◇ do otherwise. It fits in the gap.",
+      "In am I touching …?, open the list and choose Comet.",
+      "From Looks, drag wear costume … into the first open part, under “do”. The block opens up to hold it.",
+      "In wear costume …, open the list and choose grab.",
+      "From Data, drag add … onto … under the costume block. It snaps on.",
+      "In add … onto …, open the list and choose fuel.",
+      "Type -5 in its white box.",
+      "From Looks, drag wear costume … into the second open part, under “otherwise”. The block opens up to hold it.",
+      "In the new costume block, open the list and choose drip. Murk goes back to this costume when it lets go.",
+      "Press Go. Let Murk catch you. It grabs, and your fuel goes down fast.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What Murk's script looks like now",
+     "html": "<p>Turn, move, check. The check always changes the costume: grab when they touch, and drip when they do not.</p>",
+     "image": {
+      "src": "clackety-course/script-post-5.webp",
+      "alt": "Murk's script: when Go is pressed, jump to x minus 250 y minus 130, wait for 0.1 sec, keep going until fuel is less than 1. Inside: turn to look at Comet, go forward 2, and if am I touching Comet do wear costume grab and add minus 5 onto fuel, otherwise wear costume drip.",
+      "width": 640,
+      "height": 1062
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In “if … otherwise”, when does the second part run?",
+     "options": [
+      "When the condition is false",
+      "When the condition is true",
+      "Always, after the first part",
+      "Only when the game is over"
+     ],
+     "answer": 0,
+     "explain": "“otherwise” means: if not. One of the two parts runs, never both.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Murk is too fast and always catches you. What do you change?",
+     "options": [
+      "Make the number in Murk's “go forward” smaller",
+      "Make the number in Comet's “go forward” smaller",
+      "Take away the block “turn to look at Comet”",
+      "Put Murk's loop inside a second loop"
+     ],
+     "answer": 0,
+     "explain": "The number in “go forward” is the distance for each round, so it is the speed.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish the program in words.",
+     "code": [
+      "If I touch Comet, wear [[grab]].",
+      "[[Otherwise]], wear drip.",
+      "Before each move, turn to [[look at]] Comet.",
+      "A bigger number in go forward means more [[speed]]."
+     ],
+     "extra": [
+      "bounce",
+      "volume"
+     ],
+     "explain": "Look, move, then decide between two costumes."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>Murk grabs once and never lets go.</td><td>The drip costume is missing. Put it under “otherwise”.</td></tr><tr><td>Murk flies in a straight line and leaves the stage.</td><td>“turn to look at” is outside the loop, so Murk looks only once. Put it inside.</td></tr><tr><td>Murk does not move at all.</td><td>Is the wait block above the loop? Without it, Murk sees 0 fuel and stops.</td></tr><tr><td>Murk is upside down.</td><td>Choose Flip left and right under When turning.</td></tr></tbody></table></div>",
+     "remember": [
+      "“if … otherwise” always runs one of its two parts.",
+      "The number in “go forward” inside a loop is the speed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "send-messages",
+   "title": "Star Post 6: Send Messages",
+   "summary": "Let one sprite tell all the others that the game is over.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sprites can talk to each other",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can send a message and start scripts in other sprites with it.</p><p>Comet knows when the fuel is gone. Gem and Murk do not. How can Comet tell them? It sends out a <strong>message</strong>.</p><!--term--><p>It works like a school bell. The bell rings once. Everybody who is waiting for it hears it, and each one knows what to do: pack a bag, open a door, go to lunch.</p>",
+     "terms": [
+      {
+       "word": "Message",
+       "say": "A word that one sprite sends to all sprites and the stage. Scripts can wait for it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Message",
+       "say": "A word sent to all the sprites"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ev_send-game-over.webp\" alt=\"send out game over\" width=\"184\" height=\"49\" loading=\"lazy\"></td><td>Sends the message to everybody, then goes on at once.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-ev_message-game-over.webp\" alt=\"when I hear game over\" width=\"205\" height=\"60\" loading=\"lazy\"></td><td>Starts this script when the message is sent. It does not matter who sent it.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-lo_say.webp\" alt=\"say … in a bubble\" width=\"246\" height=\"55\" loading=\"lazy\"></td><td>Shows a speech bubble that stays. It does not wait.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-lo_hide.webp\" alt=\"disappear\" width=\"97\" height=\"49\" loading=\"lazy\"></td><td>Hides the sprite. Nobody can touch or click it.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-lo_show.webp\" alt=\"appear\" width=\"77\" height=\"49\" loading=\"lazy\"></td><td>Shows the sprite again.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "send out game over",
+       "say": "Sends the message to everybody"
+      },
+      {
+       "code": "when I hear game over",
+       "say": "Starts when that message is sent"
+      },
+      {
+       "code": "say … in a bubble",
+       "say": "Speech bubble that stays"
+      },
+      {
+       "code": "disappear",
+       "say": "Hides me"
+      },
+      {
+       "code": "appear",
+       "say": "Shows me again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hide at the end, show at the start",
+     "html": "<p>When the game is over, Gem and Murk disappear. But then they would still be hidden in the next game! It is the same rule as in the Meadow Show: at the start, put everything back. So both get an <strong>appear</strong> block under “when Go is pressed”.</p>",
+     "image": {
+      "src": "clackety-course/message-idea.webp",
+      "alt": "The end of the game on the stage. Comet says Press Go to try again. Gem and Murk are gone.",
+      "width": 814,
+      "height": 508
+     }
+    },
+    {
+     "type": "code",
+     "title": "Ring the bell: game over",
+     "html": "<p>This task has three parts: Comet sends the message, and then all three sprites get a script that waits for it.</p><ol class=\"clk-steps\"><li>Click <strong>Comet</strong> in the list of sprites. Its blocks are now on the right.</li><li>Open <strong>Events</strong> and press <strong>Make a message</strong>. A small window opens.</li><li>Type <code>game over</code> as the name.</li><li>Press <strong>OK</strong>. All sprites can use this message now.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">send out …</span> to the very end of the long script. It snaps on.</li><li>In <span class=\"clk-b clk-b--events\">send out …</span>, open the list and choose <strong>game over</strong>.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place on the right. It starts a new script.</li><li>In <span class=\"clk-b clk-b--events\">when I hear …</span>, open the list and choose <strong>game over</strong>. This script waits for the message.</li><li>From <strong>Control</strong>, drag <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span> under <span class=\"clk-b clk-b--events\">when I hear …</span>. It snaps on.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">… &gt; …</span> into the gap in <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span>. It fits in the gap.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">score</span> into the first white box of the &gt; block. It fits in the box.</li><li>Type <code>9</code> in the second box of the &gt; block.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … in a bubble</span> into the first open part. The block opens up to hold it.</li><li>Type <code>You are a star pilot!</code> in its white box.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … in a bubble</span> into the second open part, under “otherwise”. The block opens up to hold it.</li><li>Type <code>Press Go to try again.</code> in the white box of the new block.</li><li>Click <strong>Gem</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place on the right. It starts a new script.</li><li>In <span class=\"clk-b clk-b--events\">when I hear …</span>, open the list and choose <strong>game over</strong>.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">disappear</span> under <span class=\"clk-b clk-b--events\">when I hear …</span>. It snaps on.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">appear</span> between <span class=\"clk-b clk-b--events\">when Go is pressed</span> and the loop. Gem appears again when a new game starts.</li><li>Click <strong>Murk</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place on the right. It starts a new script.</li><li>In <span class=\"clk-b clk-b--events\">when I hear …</span>, open the list and choose <strong>game over</strong>.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">disappear</span> under <span class=\"clk-b clk-b--events\">when I hear …</span>. It snaps on.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">appear</span> straight under <span class=\"clk-b clk-b--events\">when Go is pressed</span>. It snaps on.</li><li>Press <strong>Go</strong> and press space many times, until the fuel is gone. Comet says Out of fuel! Then Gem and Murk disappear at the same moment, and Comet says one of the two sentences.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-5",
+      "answer": "post-6",
+      "sprite": "Comet",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "There is a message called game over",
+       "fail": "Open Events and press Make a message.",
+       "kind": "message",
+       "names": [
+        "game over"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Comet sends it when the fuel is gone",
+       "fail": "Put “send out game over” at the end of Comet's long script.",
+       "runs": [
+        {
+         "seconds": 36,
+         "checks": [
+          {
+           "type": "message",
+           "name": "game over",
+           "fail": "The fuel is gone, but the message game over was not sent."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Gem and Murk disappear at the end",
+       "fail": "Gem and Murk each need “when I hear game over” with “disappear” under it.",
+       "runs": [
+        {
+         "seconds": 36,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Gem",
+           "prop": "visible",
+           "op": "=",
+           "value": false,
+           "fail": "The game is over, but Gem is still there."
+          },
+          {
+           "type": "sprite",
+           "sprite": "Murk",
+           "prop": "visible",
+           "op": "=",
+           "value": false,
+           "fail": "The game is over, but Murk is still there."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Gem appears again in a new game",
+       "fail": "Put “appear” under Gem's “when Go is pressed”.",
+       "sprite": "Gem",
+       "blocks": [
+        "lo_show"
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Murk appears again in a new game",
+       "fail": "Put “appear” under Murk's “when Go is pressed”.",
+       "sprite": "Murk",
+       "blocks": [
+        "lo_show"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The last words depend on the score",
+       "fail": "Use “if score > 9 … otherwise” with a different say block in each part.",
+       "runs": [
+        {
+         "seconds": 36,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "lo_say",
+           "op": "=",
+           "value": 1,
+           "fail": "After game over Comet should say one sentence."
+          },
+          {
+           "type": "ran",
+           "block": "op_greater",
+           "op": ">=",
+           "value": 1,
+           "fail": "Compare the score with 9: score > 9."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Check the list in every message block. Each one should say “game over”, not “go”.",
+     "done": "One message, and everybody listens.",
+     "solution": [
+      "Click Comet in the list of sprites. Its blocks are now on the right.",
+      "Open Events and press Make a message. A small window opens.",
+      "Type game over as the name.",
+      "Press OK. All sprites can use this message now.",
+      "From Events, drag send out … to the very end of the long script. It snaps on.",
+      "In send out …, open the list and choose game over.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose game over. This script waits for the message.",
+      "From Control, drag if ◇ do otherwise under when I hear …. It snaps on.",
+      "From Operators, drag … > … into the gap in if ◇ do otherwise. It fits in the gap.",
+      "From Data, drag score into the first white box of the > block. It fits in the box.",
+      "Type 9 in the second box of the > block.",
+      "From Looks, drag say … in a bubble into the first open part. The block opens up to hold it.",
+      "Type You are a star pilot! in its white box.",
+      "From Looks, drag say … in a bubble into the second open part, under “otherwise”. The block opens up to hold it.",
+      "Type Press Go to try again. in the white box of the new block.",
+      "Click Gem in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose game over.",
+      "From Looks, drag disappear under when I hear …. It snaps on.",
+      "From Looks, drag appear between when Go is pressed and the loop. Gem appears again when a new game starts.",
+      "Click Murk in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose game over.",
+      "From Looks, drag disappear under when I hear …. It snaps on.",
+      "From Looks, drag appear straight under when Go is pressed. It snaps on.",
+      "Press Go and press space many times, until the fuel is gone. Comet says Out of fuel! Then Gem and Murk disappear at the same moment, and Comet says one of the two sentences.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What the new scripts look like",
+     "html": "<div class=\"clk-shots\"><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-post-6-comet.webp\" alt=\"Comet&#x27;s new script: when I hear game over, if score is more than 9 do say You are a star pilot in a bubble, otherwise say Press Go to try again in a bubble.\" width=\"726\" height=\"558\" loading=\"lazy\"><figcaption>Comet</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-post-6-gem.webp\" alt=\"Gem&#x27;s two scripts. The first one now has appear under when Go is pressed. The new one: when I hear game over, disappear.\" width=\"1600\" height=\"831\" loading=\"lazy\"><figcaption>Gem</figcaption></figure></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Comet sends out “game over”. Who hears it?",
+     "options": [
+      "Every sprite and the stage",
+      "Only the nearest sprite",
+      "Only Comet itself",
+      "Only the sprite in front"
+     ],
+     "answer": 0,
+     "explain": "A message goes to everybody. Only scripts that wait for this message start.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Gem disappeared at the end. You press Go and it is still gone. What is missing?",
+     "options": [
+      "“appear” under Gem's “when Go is pressed”",
+      "“send out” at the end of Gem's script",
+      "A second message with the name Gem",
+      "A bigger number in Gem's jump"
+     ],
+     "answer": 0,
+     "explain": "A hidden sprite stays hidden until an “appear” block runs.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "To tell everybody, use [[send out]].",
+      "To wait for it, use [[when I hear]].",
+      "To hide a sprite, use [[disappear]].",
+      "To bring it back, use [[appear]]."
+     ],
+     "extra": [
+      "repeat",
+      "stop"
+     ],
+     "explain": "One sprite sends, and many sprites can listen."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>Nothing happens at the end.</td><td>The two blocks have different messages in their lists. Choose game over in both.</td></tr><tr><td>The last words disappear after a few seconds.</td><td>Use <span class=\"clk-b clk-b--looks\">say … in a bubble</span>. The other one takes the bubble away after some seconds.</td></tr><tr><td>Gem is hidden during the whole game.</td><td>“disappear” is under “when Go is pressed”. It belongs under “when I hear game over”.</td></tr></tbody></table></div>",
+     "remember": [
+      "A message goes to every sprite.",
+      "What you hide at the end, show again at the start."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "name-and-final-score",
+   "title": "Star Post 7: Name and Final Score",
+   "summary": "Ask the player's name, start everything at the right time and show the result.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask and answer",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can ask a question and build a sentence from the answer.</p><p><span class=\"clk-b clk-b--sensing\">ask …</span> shows a question and a box to type in. The script waits. When the player presses Enter, the words are in <span class=\"clk-b clk-b--sensing\">the answer</span>.</p><p>But there is a problem: Gem and Murk do not wait! They start when Go is pressed, and Murk would attack while you type. The solution is a second message, <strong>start</strong>. Everybody waits for it.</p>",
+     "image": {
+      "src": "clackety-course/ask-name.webp",
+      "alt": "The stage with the question What is your name, pilot? and a box with the word Ada in it.",
+      "width": 814,
+      "height": 508
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Put words together",
+     "html": "<p><span class=\"clk-b clk-b--operators\">join … with …</span> makes one text from two. To get three parts, put one join block inside another:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Block</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>1</td><td><span class=\"clk-b clk-b--sensing\">the answer</span></td><td>Ada</td></tr><tr><td>2</td><td>words that you type</td><td>&nbsp;got gems:&nbsp;</td></tr><tr><td>3</td><td><span class=\"clk-b clk-b--data\">score</span></td><td>12</td></tr></tbody></table></div><p>The result is: <strong>Ada got gems: 12</strong>. Remember to type the spaces. The computer does not add them.</p>",
+     "image": {
+      "src": "clackety-course/join-blocks.webp",
+      "alt": "A say block with two join blocks inside each other: join the answer with join got gems with score.",
+      "width": 1506,
+      "height": 190
+     }
+    },
+    {
+     "type": "learn",
+     "title": "New blocks",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Block</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-se_ask.webp\" alt=\"ask …\" width=\"225\" height=\"55\" loading=\"lazy\"></td><td>Shows a question and waits until somebody types an answer.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-se_answer.webp\" alt=\"the answer\" width=\"112\" height=\"44\" loading=\"lazy\"></td><td>What was typed for the last question.</td></tr><tr><td><img class=\"clk-blocks\" src=\"../images/clackety-course/block-op_join.webp\" alt=\"join … with …\" width=\"249\" height=\"50\" loading=\"lazy\"></td><td>Puts two pieces of text together.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "ask …",
+       "say": "Asks a question and waits"
+      },
+      {
+       "code": "the answer",
+       "say": "What the player typed"
+      },
+      {
+       "code": "join … with …",
+       "say": "Makes one text from two"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Finish Star Post",
+     "html": "<p>First Comet, then Gem, then Murk.</p><ol class=\"clk-steps\"><li>Click <strong>Comet</strong> in the list of sprites. Its blocks are now on the right.</li><li>Open <strong>Events</strong> and press <strong>Make a message</strong>. A small window opens.</li><li>Type <code>start</code> as the name.</li><li>Press <strong>OK</strong>. The message is ready to use.</li><li>Press <strong>Zoom out</strong> three times. Now you see the whole long script, with room beside it.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place beside the long script. It starts a new script.</li><li>In the new block, open the list and choose <strong>start</strong>.</li><li>Drag the big loop <span class=\"clk-b clk-b--control\">keep going until ◇</span> from the long script and snap it under the new starting block. The loop and everything below it now wait for the message start.</li><li>Press <strong>Reset zoom</strong>.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">ask …</span> under <span class=\"clk-b clk-b--motion\">jump to x … y …</span>, where the loop was. It snaps on.</li><li>Type <code>What is your name, pilot?</code> in its white box.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">send out …</span> under <span class=\"clk-b clk-b--sensing\">ask …</span>. It snaps on.</li><li>In the new send block, open the list and choose <strong>start</strong>.</li><li>From <strong>Looks</strong>, drag <span class=\"clk-b clk-b--looks\">say … and hold for … sec</span> between <span class=\"clk-b clk-b--events\">when I hear game over</span> and the if block. You will change the words and the seconds.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">join … with …</span> into the first white box of the new say block. It fits in the box.</li><li>From <strong>Sensing</strong>, drag <span class=\"clk-b clk-b--sensing\">the answer</span> into the first box of the join block. It fits in the box.</li><li>From <strong>Operators</strong>, drag <span class=\"clk-b clk-b--operators\">join … with …</span> into the second box of the join block. Now one join block is inside the other.</li><li>In the inner join block, type <code> got gems: </code> in the first box. Put a space before got and a space after the colon. Without the spaces, the words stick together.</li><li>From <strong>Data</strong>, drag <span class=\"clk-b clk-b--data\">score</span> into the last box. It fits in the box.</li><li>Type <code>3</code> for the seconds.</li><li>Click <strong>Gem</strong> in the list of sprites. Its blocks are now on the right.</li><li>Press <strong>Zoom out</strong> three times. Now you see all of Gem's scripts, with room under them.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place on the right. It starts a new script.</li><li>In the new block, open the list and choose <strong>start</strong>.</li><li>Drag Gem's <span class=\"clk-b clk-b--control\">keep going forever</span> loop under it. Only “appear” is left under “when Go is pressed”.</li><li>Click <strong>Murk</strong> in the list of sprites. Its blocks are now on the right.</li><li>From <strong>Events</strong>, drag <span class=\"clk-b clk-b--events\">when I hear …</span> to an empty place on the right. It starts a new script.</li><li>In the new block, open the list and choose <strong>start</strong>.</li><li>Drag Murk's <span class=\"clk-b clk-b--control\">keep going until ◇</span> loop under it. Murk now waits until you have typed your name.</li><li>Press <strong>Reset zoom</strong>.</li><li>Press <strong>Go</strong>, type your name and press the <kbd>Enter</kbd> key. The game starts only after you answer.</li><li>Fly until the fuel is gone. Comet says your name and how many gems you got.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "post-6",
+      "answer": "post-7",
+      "sprite": "Comet",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Comet asks a question",
+       "fail": "Put an ask block under the jump.",
+       "runs": [
+        {
+         "seconds": 1,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "se_ask",
+           "op": ">=",
+           "value": 1
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "names",
+       "label": "There is a message called start",
+       "fail": "Open Events and press Make a message.",
+       "kind": "message",
+       "names": [
+        "start"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The game begins after the answer",
+       "fail": "After the question, send out start. The loops wait under “when I hear start”.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "message",
+           "name": "start",
+           "fail": "The message start is not sent after the answer."
+          },
+          {
+           "type": "variable",
+           "name": "fuel",
+           "op": "<",
+           "value": 890,
+           "tol": 0,
+           "fail": "The game does not begin after the answer. Is Comet's loop under “when I hear start”?"
+          },
+          {
+           "type": "sprite",
+           "sprite": "Murk",
+           "prop": "x",
+           "op": ">",
+           "value": -240,
+           "fail": "Murk does not move after the answer. Is Murk's loop under “when I hear start”?"
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "At the end Comet says the name and the score",
+       "fail": "Join “the answer”, some words and the score in a say block.",
+       "runs": [
+        {
+         "seconds": 36,
+         "checks": [
+          {
+           "type": "says",
+           "sprite": "Comet",
+           "text": "Ada",
+           "fail": "The player typed Ada, but Comet never said that name. It said {got}."
+          },
+          {
+           "type": "ran",
+           "block": "op_join",
+           "op": ">=",
+           "value": 2,
+           "fail": "Use two join blocks: the answer, some words, and the score."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Gems still give points",
+       "fail": "Gem's loop must be under “when I hear start”.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 3.5,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "score",
+           "op": ">=",
+           "value": 1,
+           "tol": 0,
+           "fail": "Comet flew over the gem, but the score is {got}. Is Gem's loop under “when I hear start”?"
+          }
+         ],
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.4,
+           "key": "up",
+           "hold": 0.5
+          },
+          {
+           "at": 1.2,
+           "key": "right",
+           "hold": 1.8
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Murk and Gem each need two scripts now: “when Go is pressed” for the set-up, and “when I hear start” for the loop.",
+     "done": "Star Post is finished. Challenge a friend!",
+     "solution": [
+      "Click Comet in the list of sprites. Its blocks are now on the right.",
+      "Open Events and press Make a message. A small window opens.",
+      "Type start as the name.",
+      "Press OK. The message is ready to use.",
+      "Press Zoom out three times. Now you see the whole long script, with room beside it.",
+      "From Events, drag when I hear … to an empty place beside the long script. It starts a new script.",
+      "In the new block, open the list and choose start.",
+      "Drag the big loop keep going until ◇ from the long script and snap it under the new starting block. The loop and everything below it now wait for the message start.",
+      "Press Reset zoom.",
+      "From Sensing, drag ask … under jump to x … y …, where the loop was. It snaps on.",
+      "Type What is your name, pilot? in its white box.",
+      "From Events, drag send out … under ask …. It snaps on.",
+      "In the new send block, open the list and choose start.",
+      "From Looks, drag say … and hold for … sec between when I hear game over and the if block. You will change the words and the seconds.",
+      "From Operators, drag join … with … into the first white box of the new say block. It fits in the box.",
+      "From Sensing, drag the answer into the first box of the join block. It fits in the box.",
+      "From Operators, drag join … with … into the second box of the join block. Now one join block is inside the other.",
+      "In the inner join block, type  got gems:  in the first box. Put a space before got and a space after the colon. Without the spaces, the words stick together.",
+      "From Data, drag score into the last box. It fits in the box.",
+      "Type 3 for the seconds.",
+      "Click Gem in the list of sprites. Its blocks are now on the right.",
+      "Press Zoom out three times. Now you see all of Gem's scripts, with room under them.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In the new block, open the list and choose start.",
+      "Drag Gem's keep going forever loop under it. Only “appear” is left under “when Go is pressed”.",
+      "Click Murk in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In the new block, open the list and choose start.",
+      "Drag Murk's keep going until ◇ loop under it. Murk now waits until you have typed your name.",
+      "Press Reset zoom.",
+      "Press Go, type your name and press the Enter key. The game starts only after you answer.",
+      "Fly until the fuel is gone. Comet says your name and how many gems you got.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Your finished game",
+     "html": "<p>You used variables, decisions, loops with a condition, sensing, operators and messages. Save it with <strong>Project</strong>, then <strong>Save to a file</strong>.</p><div class=\"clk-shots\"><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-post-7-comet.webp\" alt=\"Comet&#x27;s four scripts in the finished game: the set-up with the question, the flying loop under when I hear start, the boost for the space key, and the end under when I hear game over.\" width=\"1600\" height=\"2015\" loading=\"lazy\"><figcaption>Comet</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-post-7-gem.webp\" alt=\"Gem&#x27;s three scripts: appear when Go is pressed, the collecting loop when I hear start, and disappear when I hear game over.\" width=\"1600\" height=\"991\" loading=\"lazy\"><figcaption>Gem</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-post-7-murk.webp\" alt=\"Murk&#x27;s three scripts: appear and jump when Go is pressed, the chasing loop when I hear start, and disappear when I hear game over.\" width=\"1600\" height=\"836\" loading=\"lazy\"><figcaption>Murk</figcaption></figure></div><p>Compare your work with ours: <a href=\"../files/clackety-course/post-7.clackety.json\" download=\"star-post.clackety.json\">download our finished Star Post</a> and open it in <a href=\"../clackety/\">Clackety</a>.</p>",
+     "image": {
+      "src": "clackety-course/post-finished.webp",
+      "alt": "The finished game Star Post. The rocket flies through the night sky near a gold gem. A purple ink blot follows it. Two boxes at the top show score and fuel.",
+      "width": 814,
+      "height": 508
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does “join sun with flower” give?",
+     "options": [
+      "sunflower",
+      "sun flower",
+      "sun + flower",
+      "flowersun"
+     ],
+     "answer": 0,
+     "explain": "Join adds nothing between the two parts, not even a space.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do Gem and Murk wait for “start”?",
+     "options": [
+      "So that the game begins after the name is typed",
+      "So that they move faster than the rocket",
+      "Because loops only work under a message",
+      "Because Go works for one sprite only"
+     ],
+     "answer": 0,
+     "explain": "“when Go is pressed” starts all sprites at once. The message lets them wait for the answer.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish the start of the game.",
+     "code": [
+      "Set the [[score]] and the fuel.",
+      "[[Ask]] for the name.",
+      "[[Send out]] start.",
+      "All the [[loops]] begin."
+     ],
+     "extra": [
+      "costumes",
+      "Stop"
+     ],
+     "explain": "Set up, ask, tell everybody, play."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>Comet says “the answer” as words.</td><td>You typed the words. Drag the block “the answer” from Sensing into the box.</td></tr><tr><td>The words stick together: Adagot gems:12.</td><td>Type a space at the start and at the end of the words in the middle.</td></tr><tr><td>Murk moves while you type.</td><td>Murk's loop is still under “when Go is pressed”. Move it under “when I hear start”.</td></tr></tbody></table></div>",
+     "remember": [
+      "“ask” waits. “the answer” keeps what was typed.",
+      "Join does not add spaces.",
+      "Use a message to start everybody at the right time."
+     ]
+    }
+   ]
+  }
+ ]
+}
