@@ -85,6 +85,7 @@ class Hands:
         """page: the Playwright page. frame, element: Clackety in an iframe, or None when the page is Clackety itself."""
         self.page, self.frame, self.element, self.ids = page, frame or page, element, {}
         self.saved = None
+        self.then_button = False      # the next action presses a button of the palette, so it must not be closed first
         self.frame.evaluate(JS)
 
     def off(self):
@@ -175,7 +176,7 @@ class Hands:
         elif kind == "press":
             self.tap(f.locator(f"#{r[0]}"))
         elif kind == "tab":
-            if self.js("() => Clackety.Palette.current") != r[0] or not self.js("() => Clackety.Palette.open"):   # it is open already
+            if not self.then_button or self.js("() => Clackety.Palette.current") != r[0] or not self.js("() => Clackety.Palette.open"):   # it is open already
                 self.tab(r[0])
         elif kind == "drag":
             self.drag(*r)

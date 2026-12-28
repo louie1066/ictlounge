@@ -87,7 +87,8 @@ def build(page, les, n, step, box):
             note(les, f"step {n}: the guide shows {guide.inner_text()[:40]!r}, not step {k}")
         page.evaluate("""() => { const y = document.querySelector('.pc-step.is-current .clk-tool').getBoundingClientRect().top; if (Math.abs(y - 10) > 2) { window.scrollTo({ top: y + scrollY - 10, behavior: 'instant' }); } }""")   # the learner scrolls to the tool
         page.wait_for_timeout(250)
-        for a in actions:
+        for j, a in enumerate(actions):
+            hands.then_button = j + 1 < len(actions) and actions[j + 1][0] == 'button'
             try:
                 y = page.evaluate("scrollY")
                 hands.do(a)
