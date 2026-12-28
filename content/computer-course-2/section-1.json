@@ -1,0 +1,1766 @@
+{
+ "lessons": [
+  {
+   "id": "find-your-specs",
+   "title": "Find Your PC's Specs",
+   "summary": "Find out what is inside a PC and write it down.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What are specs?",
+     "html": "<p>Tess's garden PC is now a year old and feels slower. Before anyone can help, one question comes up: what is in it? The answer is its <strong>specs</strong>, short for specifications. They are a list of what is inside a PC, such as the processor, the memory, the storage and the Windows edition.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Specs",
+       "say": "Short for specifications: the list of what is inside a PC."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/what-specs-are.svg",
+      "alt": "A desktop PC beside a list of its specs: processor, memory, storage and Windows.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Why they matter",
+     "html": "<p>You need specs in three common moments.</p><ul><li><strong>Asking for help.</strong> A helper can give better advice when they know the PC.</li><li><strong>Upgrading</strong>, which means adding or changing a part. A new part has to fit what is already there.</li><li><strong>Buying or installing.</strong> Programs and new PCs are described by their specs.</li></ul><p>Ivan has an older PC and has asked you for help, so his specs will be useful too.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The About page",
+     "html": "<p>On most PCs, open <strong>Start</strong>, then <strong>Settings</strong>, then <strong>System</strong>, then <strong>About</strong>. It shows the device name, the processor, the <strong>installed RAM</strong> (the memory fitted), the <strong>system type</strong> (such as 64-bit, the kind of Windows and processor) and the Windows edition and version.</p><p>PCs can look a little different. Newer updates may add summary boxes at the top, and a work or school PC may show less.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: save Tess's specs",
+     "html": "<p>Use the practice PC, which has Tess's parts. Click, or tap, <strong>Start</strong>, then open <strong>Settings</strong>, <strong>System</strong> and <strong>About</strong>. Notepad is already open. Write the device name, the processor and the installed RAM in Notepad. Save the note in <strong>Documents</strong> with the name <strong>PC specs</strong>.</p>",
+     "win": {
+      "specs": "tess",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/about"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "GARDEN-PC\nPractice Core 6400\n8 GB RAM\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/PC specs.txt"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "A note called PC specs is in Documents, with the device name",
+       "fail": "Save the note as PC specs in Documents. Copy the device name exactly.",
+       "path": "Documents/PC specs.txt",
+       "has": "GARDEN-PC"
+      },
+      {
+       "type": "file",
+       "label": "The note names the processor",
+       "fail": "Add the processor's name and number from the About page, then save again.",
+       "path": "Documents/PC specs.txt",
+       "has": "6400"
+      },
+      {
+       "type": "file",
+       "label": "The note gives the installed RAM",
+       "fail": "Add the installed RAM from the About page, then save again.",
+       "path": "Documents/PC specs.txt",
+       "has": "8"
+      }
+     ],
+     "solution": [
+      "Open Start, then Settings.",
+      "Choose System, then About.",
+      "Go to Notepad from the taskbar.",
+      "Type the device name, processor and installed RAM.",
+      "Choose File, then Save as.",
+      "Name it PC specs in Documents and save."
+     ],
+     "hint": "The taskbar at the bottom takes you between Settings and Notepad."
+    },
+    {
+     "type": "learn",
+     "title": "Task Manager has more",
+     "html": "<p><strong>Task Manager</strong> has a <strong>Performance</strong> page with a part for each piece of hardware. <strong>CPU</strong> is the processor. <strong>Memory</strong> shows how much there is and how many slots are used. <strong>Disk</strong> shows the drive and whether it is an SSD or a hard disk (two kinds of drive, explained later). Disk 0 means the first drive. <strong>GPU</strong> is the graphics.</p><p>Open it by searching for Task Manager in Start. With a keyboard, <strong>Ctrl+Shift+Esc</strong> works too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Task Manager",
+       "say": "A Windows app that shows what is running and how busy the parts of the PC are."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: look inside Ivan's PC",
+     "html": "<p>This practice PC is Ivan's older one. Click, or tap, <strong>Start</strong>, search for <strong>Task Manager</strong> and open <strong>Performance</strong>. In the Notepad window, write the <strong>processor name</strong> from CPU, and the <strong>type</strong> of drive from Disk 0.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Practice Core 4200\nDisk 0: HDD\n"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The note names Ivan's processor",
+       "fail": "In Performance, choose CPU and copy the name, with its number.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "4200"
+       ]
+      },
+      {
+       "type": "is",
+       "label": "The note gives the type of drive",
+       "fail": "In Performance, choose Disk 0 and look for Type. Write the letters shown.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "HDD"
+       ]
+      }
+     ],
+     "solution": [
+      "Open Start and search for Task Manager.",
+      "Open Performance.",
+      "Choose CPU and read the name.",
+      "Choose Disk 0 and read the type.",
+      "Go to Notepad from the taskbar and type both."
+     ],
+     "hint": "The buttons at the top of Performance switch between the parts."
+    },
+    {
+     "type": "learn",
+     "title": "Keep a record",
+     "html": "<p>Keep your PC's specs somewhere you can reach even if the PC will not start, such as on paper or on your phone. Note the model, processor, memory, drive type and size, graphics and Windows edition.</p><p>On a laptop, the model is often on a label underneath. Do not post serial numbers or ID numbers where strangers can see them.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess wants to check how much memory her PC has fitted. Where can she look?",
+     "options": [
+      "The About page under System in Settings",
+      "The list of files in her Downloads folder",
+      "The wallpaper choices in Personalisation",
+      "The history of pages in her web browser"
+     ],
+     "answer": 0,
+     "explain": "The About page lists the installed RAM. Task Manager's Memory part shows it too.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the note that Tess pinned by her desk.",
+     "code": [
+      "The list of what is inside a PC is called its [[specs]].",
+      "Settings shows them under System, then [[About]].",
+      "Task Manager shows live details on its [[Performance]] page."
+     ],
+     "extra": [
+      "Backup",
+      "Display",
+      "Games"
+     ],
+     "explain": "About gives the summary. Performance gives more detail about each part."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find the specs of a PC in two places and keep a record of them. Next you will find out what each main part does and why it matters, starting with the processor, the part that does the work.</p>",
+     "remember": [
+      "Specs are the list of what is inside a PC.",
+      "Look in Settings, System, About, and in Task Manager, Performance.",
+      "Keep a copy that you can read when the PC is off."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-processor",
+   "title": "The Processor",
+   "summary": "See what the processor does and how to judge it fairly.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The part that does the work",
+     "html": "<p>The <strong>processor</strong>, also called the <strong>CPU</strong>, carries out the instructions of programs. Every time you open an app, type a letter or play a video, it is working through instructions, one tiny step after another, very fast.</p><!--term--><p>In a desktop it sits on the main circuit board, the <strong>motherboard</strong>, usually under a fan or a metal cooler.</p>",
+     "terms": [
+      {
+       "word": "Processor (CPU)",
+       "say": "The chip that carries out the instructions of programs."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Cores",
+     "html": "<p>A <strong>core</strong> is a separate processing unit inside the chip. A processor with 4 cores has four of them, so it can work on several jobs side by side.</p><!--term--><p>Task Manager also lists <strong>logical processors</strong>. This number can be higher than the number of cores, because some cores can handle two streams of work at once. Some newer chips also mix fast cores with power-saving ones.</p>",
+     "terms": [
+      {
+       "word": "Core",
+       "say": "A separate processing unit inside the processor."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/processor-cores.svg",
+      "alt": "A processor chip drawn with four cores inside it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Speed in GHz",
+     "html": "<p>Processor speed is measured in <strong>GHz</strong>, short for gigahertz. One GHz means a billion cycles, or beats, each second.</p><!--term--><p>Task Manager shows a <strong>base speed</strong>, the chip's normal rated speed. On a real PC you may also see the current speed, which goes up and down as the work changes.</p>",
+     "terms": [
+      {
+       "word": "GHz",
+       "say": "Gigahertz: billions of cycles a second, used to measure processor speed."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Tess's processor",
+     "html": "<p>On the practice PC with Tess's parts, click, or tap, <strong>Start</strong>, open <strong>Task Manager</strong> and choose <strong>Performance</strong>, then <strong>CPU</strong>. Write three things in Notepad: the <strong>name</strong>, the <strong>base speed</strong> and the number of <strong>logical processors</strong>.</p>",
+     "win": {
+      "specs": "tess",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Practice Core 6400\n2.50 GHz\n12 logical processors\n"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The note has the processor's name",
+       "fail": "Copy the name and number from the CPU part.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "6400"
+       ]
+      },
+      {
+       "type": "is",
+       "label": "The note has the base speed",
+       "fail": "Find Base speed and write the number.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "2.5"
+       ]
+      },
+      {
+       "type": "is",
+       "label": "The note has the logical processors",
+       "fail": "Find Logical processors, lower down, and write the number.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "12"
+       ]
+      }
+     ],
+     "solution": [
+      "Open Task Manager from Start.",
+      "Choose Performance, then CPU.",
+      "Read the name, base speed and logical processors.",
+      "Type all three in Notepad."
+     ],
+     "hint": "All three are listed under the graph."
+    },
+    {
+     "type": "learn",
+     "title": "GHz cannot tell you everything",
+     "html": "<p>Processors come in <strong>generations</strong>, newer families that the maker releases over time. A newer design can do more work in each beat.</p><!--term--><p>Higher GHz usually means faster only between chips of the same maker and generation. To compare others, look for <strong>benchmarks</strong>, which are speed tests. The model name often hints at the generation, so search for it on the maker's website.</p>",
+     "terms": [
+      {
+       "word": "Generation",
+       "say": "A family of processors from one period. Newer ones use newer designs."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fair or not?",
+     "html": "<p>Ivan has heard many things about processors. On the sorting board, tap a card, then tap the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "fair",
+        "label": "Fair to say"
+       },
+       {
+        "id": "not",
+        "label": "Not fair to say"
+       }
+      ],
+      "cards": [
+       {
+        "id": "speed",
+        "label": "GHz is only one clue to speed",
+        "box": "fair",
+        "why": "Cores, age and design matter too."
+       },
+       {
+        "id": "ghz",
+        "label": "More GHz always means faster",
+        "box": "not",
+        "why": "A newer chip with lower GHz can beat an older one."
+       },
+       {
+        "id": "cores",
+        "label": "Some programs gain from more cores",
+        "box": "fair",
+        "why": "Others mostly lean on one fast core."
+       },
+       {
+        "id": "double",
+        "label": "8 cores is always twice as fast as 4",
+        "box": "not",
+        "why": "Many programs cannot share their work that well."
+       },
+       {
+        "id": "test",
+        "label": "Speed tests help compare chips",
+        "box": "fair",
+        "why": "These tests are called benchmarks."
+       },
+       {
+        "id": "name",
+        "label": "A bigger model number always wins",
+        "box": "not",
+        "why": "Names differ between makers and years, so check tests."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "speed",
+         "box": "fair"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "ghz",
+         "box": "not"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "cores",
+         "box": "fair"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "double",
+         "box": "not"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "test",
+         "box": "fair"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "name",
+         "box": "not"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the one clue, more cores and speed tests cards in Fair to say.",
+      "Put the more GHz, twice as fast and model number cards in Not fair to say."
+     ],
+     "hint": "Be careful with any card that says always."
+    },
+    {
+     "type": "learn",
+     "title": "Busy and hot",
+     "html": "<p>The CPU graph shows how busy the processor is, as a percentage. Short jumps to 100% are normal. If it stays very high while you are doing little, open <strong>Processes</strong> to see which app is responsible.</p><p>A processor that gets too hot slows itself down to protect itself. This is called <strong>throttling</strong>. Blocked air vents are one thing to check.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Throttling",
+       "say": "A hot processor slowing itself down to protect itself."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what is keeping it busy?",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Ending a task throws away unsaved work in that app. End only an app you know you can lose.</p></aside><p>Tess's fan is loud although she is only reading a web page. Media Player was left open and has gone wrong. Click, or tap, <strong>Start</strong> and open <strong>Task Manager</strong>. On <strong>Processes</strong>, choose <strong>CPU</strong> to sort the list, then end the app that is using the most. Leave the Browser open.</p>",
+     "win": {
+      "specs": "tess",
+      "state": {
+       "run": [
+        {
+         "name": "System",
+         "app": null,
+         "cpu": 1,
+         "mem": 900,
+         "stuck": false
+        },
+        {
+         "name": "Antimalware Service",
+         "app": null,
+         "cpu": 2,
+         "mem": 260,
+         "stuck": false
+        },
+        {
+         "name": "OneDrive",
+         "app": null,
+         "cpu": 1,
+         "mem": 140,
+         "stuck": false
+        },
+        {
+         "name": "Media Player",
+         "app": "player",
+         "cpu": 82,
+         "mem": 120,
+         "stuck": false
+        }
+       ]
+      },
+      "open": [
+       "player",
+       "browser"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "end_task",
+        {
+         "name": "Media Player"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The busy Media Player has been ended",
+       "fail": "In Processes, choose Media Player, then End task.",
+       "app": "player"
+      },
+      {
+       "type": "window",
+       "label": "The Browser is still open",
+       "fail": "The Browser was closed. Start again and end only the busy app.",
+       "app": "browser",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Open Task Manager from Start.",
+      "Choose CPU to sort the list.",
+      "Choose Media Player.",
+      "Choose End task."
+     ],
+     "hint": "Look for the biggest number in the CPU column."
+    },
+    {
+     "type": "learn",
+     "title": "Can it be changed?",
+     "html": "<p>The processor is usually <strong>not upgraded</strong>. In many laptops it is fixed in place. In a desktop, a different one has to match the motherboard, so only some chips will work.</p><p>When a PC feels slow, people often get more from looking at the memory and the drive. Those are the next two lessons.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan says his 3.6 GHz chip must beat any 2.5 GHz chip. What is a good reply?",
+     "options": [
+      "Not always, because age and design matter too",
+      "Yes, because the bigger number always wins",
+      "Yes, because GHz counts how many cores it has",
+      "Not ever, because GHz only measures the storage"
+     ],
+     "answer": 0,
+     "explain": "GHz compares fairly only between chips of the same maker and generation. Speed tests give a better picture.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know what the processor does, how to read its details and why one number on its own cannot rank two chips. You can also find an app that is keeping it busy. Next comes memory, which works closely with the processor.</p>",
+     "remember": [
+      "The processor carries out instructions.",
+      "Cores and GHz are clues, not the whole answer.",
+      "If it stays busy for no reason, check Processes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "title": "Memory (RAM)",
+   "summary": "Find out what memory does, how full it is and how much is enough.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The working space",
+     "html": "<p><strong>RAM</strong>, or memory, is fast, short-term working space. Windows and your open programs sit there while you use them. It is measured in <strong>GB</strong>, short for gigabytes.</p><!--term--><p>Think of a desk. A bigger desk lets you spread out more papers at once. A cupboard, which is like storage, keeps things for later.</p>",
+     "terms": [
+      {
+       "word": "RAM",
+       "say": "Fast, short-term working space for Windows and open programs."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/desk-and-cupboard.svg",
+      "alt": "A desk with open papers stands for memory, and a cupboard of folders stands for storage.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Gone when the power goes",
+     "html": "<p>Memory is <strong>emptied when the power goes off</strong>. That is why work you have not saved can be lost in a power cut. Saving puts a copy on the drive, where it stays.</p><p>So memory does not hold your photos and letters for keeps. It holds what is being worked on now.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "How full is it?",
+     "html": "<p>Open <strong>Task Manager</strong>, then <strong>Performance</strong>, then <strong>Memory</strong>. You can see the total, how much is <strong>in use</strong> and <strong>available</strong>, the speed, the slots used and the <strong>form factor</strong>, which is the shape of each memory stick, also called a module.</p><p><strong>DIMM</strong> is the desktop size and <strong>SODIMM</strong> is the smaller laptop size. Speed may be shown in MT/s or MHz, two units for how fast it works.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Slot",
+       "say": "A socket on the motherboard that holds a memory module."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Ivan's memory",
+     "html": "<p>Ivan wonders what memory he has. On the practice PC with his parts, click, or tap, <strong>Start</strong>, open <strong>Task Manager</strong>, then <strong>Performance</strong> and <strong>Memory</strong>. Write the <strong>speed</strong> and the <strong>form factor</strong> in Notepad.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "2400 MT/s\nDIMM\n"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The note has the memory speed",
+       "fail": "Look for Speed in the Memory part and write the number.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "2400"
+       ]
+      },
+      {
+       "type": "is",
+       "label": "The note has the form factor",
+       "fail": "Look for Form factor, under the other facts, and copy the word.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "DIMM"
+       ]
+      }
+     ],
+     "solution": [
+      "Open Task Manager from Start.",
+      "Choose Performance, then Memory.",
+      "Read the speed and the form factor.",
+      "Type both in Notepad."
+     ],
+     "hint": "Scroll down the Memory page if you cannot see both."
+    },
+    {
+     "type": "learn",
+     "title": "When memory runs short",
+     "html": "<p>If open programs need more memory than there is, Windows moves less-used data onto the drive, into a <strong>page file</strong>. The drive is much slower than memory, so the PC feels sluggish, most of all when you switch between apps.</p><!--term--><p>The first thing to try costs nothing: close the apps and browser tabs that you do not need.</p>",
+     "terms": [
+      {
+       "word": "Page file",
+       "say": "A space on the drive that Windows uses when memory runs short."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make some room",
+     "html": "<p>Tess is writing a list, but the Browser, Photos and Media Player are open too. Click, or tap, <strong>X</strong> to close those three. Each icon on the taskbar brings its window to the front. Keep <strong>Notepad</strong> open.</p>",
+     "win": {
+      "specs": "tess",
+      "open": [
+       [
+        "notepad",
+        {
+         "path": "Documents/Shopping list.txt"
+        }
+       ],
+       "browser",
+       "photos",
+       "player"
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "browser"
+        }
+       ],
+       [
+        "close",
+        {
+         "app": "photos"
+        }
+       ],
+       [
+        "close",
+        {
+         "app": "player"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The Browser is closed",
+       "fail": "Bring the Browser to the front and choose its X.",
+       "app": "browser"
+      },
+      {
+       "type": "closed",
+       "label": "Photos is closed",
+       "fail": "Bring Photos to the front and choose its X.",
+       "app": "photos"
+      },
+      {
+       "type": "closed",
+       "label": "Media Player is closed",
+       "fail": "Bring Media Player to the front and choose its X.",
+       "app": "player"
+      },
+      {
+       "type": "window",
+       "label": "Notepad is still open",
+       "fail": "Notepad was closed. Start again and leave it open.",
+       "app": "notepad",
+       "given": true
+      }
+     ],
+     "solution": [
+      "Close Media Player with its X.",
+      "Close Photos.",
+      "Close the Browser."
+     ],
+     "hint": "The X is at the top right of each window."
+    },
+    {
+     "type": "learn",
+     "title": "How much is enough?",
+     "html": "<p>The right amount depends on what you do.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Memory</th><th scope=\"col\">Suits</th></tr></thead><tbody><tr><td>4 GB</td><td>Only the Windows 11 minimum, tight for several apps</td></tr><tr><td>8 GB</td><td>A sensible minimum for basic use</td></tr><tr><td>16 GB</td><td>Bigger apps and games</td></tr><tr><td>32 GB or more</td><td>Heavy gaming, video editing and demanding work</td></tr></tbody></table></div><p>More memory helps when a PC is running short. It does not speed up every job.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who needs how much?",
+     "html": "<p>Some people from the garden want advice. On the sorting board, tap a card, then tap the amount of memory that suits it.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "g8",
+        "label": "8 GB"
+       },
+       {
+        "id": "g16",
+        "label": "16 GB"
+       },
+       {
+        "id": "g32",
+        "label": "32 GB or more"
+       }
+      ],
+      "cards": [
+       {
+        "id": "letters",
+        "label": "Letters, email and web pages",
+        "box": "g8",
+        "why": "8 GB is a sensible minimum for basic use."
+       },
+       {
+        "id": "forms",
+        "label": "Online forms and a few photos",
+        "box": "g8",
+        "why": "This is light, basic use."
+       },
+       {
+        "id": "games",
+        "label": "Bigger games",
+        "box": "g16",
+        "why": "16 GB suits bigger apps and games."
+       },
+       {
+        "id": "apps",
+        "label": "Several large apps at once",
+        "box": "g16",
+        "why": "16 GB gives bigger apps more room."
+       },
+       {
+        "id": "video",
+        "label": "Editing long videos",
+        "box": "g32",
+        "why": "Video editing is demanding work."
+       },
+       {
+        "id": "heavy",
+        "label": "Very heavy gaming and streaming",
+        "box": "g32",
+        "why": "Heavy gaming is in the top group."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "letters",
+         "box": "g8"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "forms",
+         "box": "g8"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "games",
+         "box": "g16"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "apps",
+         "box": "g16"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "video",
+         "box": "g32"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "heavy",
+         "box": "g32"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put letters and online forms in 8 GB.",
+      "Put bigger games and several large apps in 16 GB.",
+      "Put video editing and very heavy gaming in 32 GB or more."
+     ],
+     "hint": "Light jobs, bigger jobs, heavy jobs: two of each."
+    },
+    {
+     "type": "quiz",
+     "ask": "A PC is short of memory and feels slow. What is a sensible first step?",
+     "options": [
+      "Close the apps and browser tabs not in use",
+      "Delete old photos so that memory is emptied",
+      "Install a RAM cleaner app from an advert",
+      "Turn down the brightness of the whole screen"
+     ],
+     "answer": 0,
+     "explain": "Closing what you do not need frees memory at once. Photos live on the drive, not in memory.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know what memory is for, where to see how full it is and why a full memory slows a PC down. Next comes storage, which is where your files stay for the long term, even with the power off.</p>",
+     "remember": [
+      "Memory is short-term working space, measured in GB.",
+      "It is emptied when the power goes off.",
+      "Close what you do not need before thinking about more."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storage-hdd-or-ssd",
+   "title": "Storage: Hard Disk or SSD",
+   "summary": "Tell the two kinds of drive apart and read their sizes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Storage is not memory",
+     "html": "<p><strong>Storage</strong> keeps your files and programs even with the power off. Memory forgets them. The part that does the keeping is the <strong>drive</strong>.</p><p>Storage is measured in GB and <strong>TB</strong>, short for terabytes. On the box, 1 TB means 1,000 GB.</p><!--term-->",
+     "terms": [
+      {
+       "word": "TB",
+       "say": "Terabyte: a large unit of storage, 1,000 GB on the box."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two kinds of drive",
+     "html": "<p>A <strong>hard disk</strong>, or <strong>HDD</strong>, has spinning discs and moving parts that read them. It can be noisy.</p><!--term--><p>An <strong>SSD</strong>, or solid-state drive, stores data on chips. It has no moving parts, so it is silent, stands knocks better and is much faster. Changing from a hard disk to an SSD is often a very big jump in speed.</p><!--term-->",
+     "terms": [
+      {
+       "word": "HDD",
+       "say": "Hard disk drive: stores data on spinning discs."
+      },
+      {
+       "word": "SSD",
+       "say": "Solid-state drive: stores data on chips, with no moving parts."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/hdd-and-ssd.svg",
+      "alt": "A hard disk with a spinning disc and arm beside an SSD with chips and no moving parts.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clue cards",
+     "html": "<p>On the sorting board, tap a clue, then tap the kind of drive it describes.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "hdd",
+        "label": "Hard disk (HDD)"
+       },
+       {
+        "id": "ssd",
+        "label": "SSD"
+       }
+      ],
+      "cards": [
+       {
+        "id": "spin",
+        "label": "Has spinning discs inside",
+        "box": "hdd",
+        "why": "A hard disk reads spinning discs with moving heads."
+       },
+       {
+        "id": "noise",
+        "label": "Can be heard whirring and clicking",
+        "box": "hdd",
+        "why": "Its moving parts can make noise."
+       },
+       {
+        "id": "silent",
+        "label": "Silent, with no moving parts",
+        "box": "ssd",
+        "why": "An SSD has nothing that spins."
+       },
+       {
+        "id": "fast",
+        "label": "Starts programs much faster",
+        "box": "ssd",
+        "why": "An SSD is much quicker than a hard disk."
+       },
+       {
+        "id": "knock",
+        "label": "Stands knocks better",
+        "box": "ssd",
+        "why": "With no moving parts, a bump does less harm."
+       },
+       {
+        "id": "heads",
+        "label": "Moves a tiny arm to find data",
+        "box": "hdd",
+        "why": "The arm carries the reading heads."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "spin",
+         "box": "hdd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "noise",
+         "box": "hdd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "silent",
+         "box": "ssd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "fast",
+         "box": "ssd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "knock",
+         "box": "ssd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "heads",
+         "box": "hdd"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put spinning discs, noise and the tiny arm in Hard disk.",
+      "Put silent, faster and stands knocks in SSD."
+     ],
+     "hint": "Ask yourself whether the clue needs something to move."
+    },
+    {
+     "type": "learn",
+     "title": "SATA, NVMe and M.2",
+     "html": "<p>These words appear in specs and adverts. <strong>SATA</strong> is the older connection, used by hard disks and many SSDs. <strong>NVMe</strong> drives use a faster route called PCIe.</p><!--term--><p><strong>M.2</strong> is a shape, a small thin board. An M.2 drive can be either SATA or NVMe, so the shape alone does not tell you its speed. In everyday use, NVMe feels less far ahead of SATA than the numbers suggest.</p>",
+     "terms": [
+      {
+       "word": "NVMe",
+       "say": "A fast kind of SSD connection."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/drive-shapes.svg",
+      "alt": "A flat 2.5-inch drive beside a small thin M.2 drive.",
+      "width": 640,
+      "height": 390
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Which one have I got?",
+     "html": "<p>Open <strong>Task Manager</strong>, <strong>Performance</strong>, then <strong>Disk 0</strong>. Look for SSD or HDD. If SATA or NVMe is not stated, search for the drive's model name on the maker's website.</p><p>A PC can have more than one drive. The practice PC here is Ivan's after an upgrade you will meet later. Try this:</p><ol><li>Choose Disk 0 and read its type.</li><li>Choose Disk 1 and read its type.</li></ol>",
+     "win": {
+      "specs": "ivan-new",
+      "open": [
+       "taskmgr"
+      ],
+      "world": "garden"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: full, or slow?",
+     "html": "<p>Ivan says, \"My PC crawls. My drive must be full!\" Check on his practice PC. Click, or tap, <strong>Start</strong>. In <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>, find the free space. In <strong>Task Manager</strong>, <strong>Performance</strong>, <strong>Disk 0</strong>, find the <strong>active time</strong>, which shows how busy the drive is. Write both numbers in Notepad.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/storage"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Free space: 702 GB\nActive time: 97%\n"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The note has the free space",
+       "fail": "Open Storage in Settings and write the number of GB that are free.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "702"
+       ]
+      },
+      {
+       "type": "is",
+       "label": "The note has the active time",
+       "fail": "In Task Manager, choose Disk 0 and write the percentage of active time.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "97"
+       ]
+      }
+     ],
+     "solution": [
+      "Open Settings, System, Storage and read the free space.",
+      "Open Task Manager, Performance, Disk 0.",
+      "Read the active time above the graph.",
+      "Type both numbers in Notepad."
+     ],
+     "hint": "The drive has plenty of room. Look at how hard it is working."
+    },
+    {
+     "type": "learn",
+     "title": "Where did the space go?",
+     "html": "<p>A drive sold as 1 TB shows about <strong>931 GB</strong> in Windows. Nothing is missing. The maker counts 1 TB as 1,000,000,000,000 bytes, while Windows counts each GB as 1,073,741,824 bytes. In the same way, 500 GB shows as about 465 GB.</p><p>Windows and its recovery areas also take some of the room.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Leave some room",
+     "html": "<p>Keep some space free. A nearly full drive can slow a PC and can stop updates from installing. One SSD maker suggests leaving at least 10% of an SSD empty.</p><p>To see the free space, open <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>. You can clear out files you are sure you no longer need.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the label Ivan wants to stick on his PC.",
+     "code": [
+      "Files stay in [[storage]] when the power is off.",
+      "A drive with spinning discs is a [[hard]] disk.",
+      "An SSD has no [[moving]] parts."
+     ],
+     "extra": [
+      "memory",
+      "printing",
+      "folding"
+     ],
+     "explain": "Storage keeps files. A hard disk spins, while an SSD uses chips."
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess's new 500 GB drive shows about 465 GB in Windows. Why?",
+     "options": [
+      "The maker and Windows count in different ways",
+      "Some of the chips broke while it was posted",
+      "The memory has borrowed the missing space",
+      "An SSD hides half of each file for safety"
+     ],
+     "answer": 0,
+     "explain": "The two count a GB differently, so the number looks smaller. Nothing is missing.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can tell a hard disk from an SSD, find out which one a PC has and explain its size. You also saw that a drive with lots of room can still be very busy. Next you will put all these specs to use.</p>",
+     "remember": [
+      "Storage keeps files with the power off. Memory does not.",
+      "An SSD is much faster than a hard disk.",
+      "Keep some space free."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "will-it-run",
+   "title": "Will It Run on My PC?",
+   "summary": "Compare a PC's specs with what a program or a job needs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Minimum and recommended",
+     "html": "<p>Programs often list two sets of <strong>requirements</strong>, the specs they need. The <strong>minimum</strong> is only enough to run. The <strong>recommended</strong> set is what the maker suggests to run well.</p><!--term--><p>Meeting only the minimum does not promise a smooth ride. Check every line, because one missing item can be enough to stop it.</p>",
+     "terms": [
+      {
+       "word": "Requirements",
+       "say": "The specs that a program says it needs.",
+       "eg": "4 GB RAM at least"
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/minimum-and-recommended.svg",
+      "alt": "A low step marked Minimum and a higher, more comfortable step marked Recommended.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Windows 11 as an example",
+     "html": "<p>Windows 11 asks for at least:</p><ul><li>a 64-bit processor on Microsoft's approved list, 1 GHz or faster, with 2 or more cores</li><li>4 GB of RAM and 64 GB of storage</li><li>UEFI firmware (the PC's start-up software) with Secure Boot, and TPM 2.0</li><li>DirectX 12 graphics with a WDDM 2.0 driver (the software that lets Windows use the graphics)</li><li>a screen over 9 inches, at least 720p (720 rows of dots)</li></ul><p><strong>TPM</strong> is a security chip or feature. The <strong>PC Health Check</strong> app tells you whether a PC qualifies. Home also needs internet and a Microsoft account at first set-up, as does Pro for personal use.</p><!--term-->",
+     "terms": [
+      {
+       "word": "TPM",
+       "say": "A security chip or feature that Windows 11 requires."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Graphics",
+     "html": "<p>The graphics part creates the picture on the screen. It may be <strong>built in</strong> to the processor, where it shares the RAM, or on a separate <strong>graphics card</strong> with its own memory.</p><!--term--><p>Built-in graphics suits everyday work. Demanding games and some creative programs may ask for a card. Task Manager's GPU part shows dedicated and shared memory.</p>",
+     "terms": [
+      {
+       "word": "Graphics card",
+       "say": "A separate part with its own memory that creates the picture."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Screen and ports",
+     "html": "<p>Requirements and adverts may mention the <strong>screen</strong>: its size and its <strong>resolution</strong>, the number of dots across and down.</p><p><strong>Ports</strong> are the sockets on a PC, such as USB-A, USB-C, HDMI, headphone and network. Before you buy, check that the things you plug in have somewhere to go.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Port",
+       "say": "A socket on a PC where something plugs in."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two lines for a form",
+     "html": "<p>A plant-planning program's form asks for Tess's graphics and system type. On the practice PC, click, or tap, <strong>Start</strong>, then open <strong>Settings</strong>, <strong>System</strong>, <strong>About</strong>. Write the graphics and the system type in Notepad.</p>",
+     "win": {
+      "specs": "tess",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/about"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Graphics: built in\nSystem type: 64-bit\n"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The note says what kind of graphics it is",
+       "fail": "Find Graphics card on the About page. The words in brackets tell you the kind.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "built"
+       ]
+      },
+      {
+       "type": "is",
+       "label": "The note gives the system type",
+       "fail": "Find System type and write how many bits it is.",
+       "what": "wins[app=notepad].data.text",
+       "has": [
+        "64"
+       ]
+      }
+     ],
+     "solution": [
+      "Open Settings, System, About.",
+      "Read Graphics card and System type.",
+      "Go to Notepad and type both."
+     ],
+     "hint": "Both are under the device information."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: can these PCs run it?",
+     "html": "<p>Garden Planner 3D is a made-up program. Compare each PC with its list, then tap a card and tap a box.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\"></th><th scope=\"col\">Minimum</th><th scope=\"col\">Recommended</th></tr></thead><tbody><tr><td>RAM</td><td>4 GB</td><td>8 GB</td></tr><tr><td>Processor</td><td>2 cores</td><td>4 cores</td></tr><tr><td>Drive</td><td>any</td><td>SSD</td></tr></tbody></table></div>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "no",
+        "label": "Below minimum"
+       },
+       {
+        "id": "min",
+        "label": "Meets minimum only"
+       },
+       {
+        "id": "rec",
+        "label": "Meets recommended"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "PC A: 2 GB RAM, 2 cores, SSD",
+        "box": "no",
+        "why": "It has less than the 4 GB minimum."
+       },
+       {
+        "id": "b",
+        "label": "PC B: 8 GB RAM, 4 cores, SSD",
+        "box": "rec",
+        "why": "It meets every recommended line."
+       },
+       {
+        "id": "c",
+        "label": "PC C: 4 GB RAM, 2 cores, hard disk",
+        "box": "min",
+        "why": "It reaches the minimum, not the recommended."
+       },
+       {
+        "id": "d",
+        "label": "PC D: 16 GB RAM, 6 cores, SSD",
+        "box": "rec",
+        "why": "It is above every recommended line."
+       },
+       {
+        "id": "e",
+        "label": "PC E: 8 GB RAM, 4 cores, hard disk",
+        "box": "min",
+        "why": "The hard disk misses the recommended SSD."
+       },
+       {
+        "id": "f",
+        "label": "PC F: 8 GB RAM, 1 core, SSD",
+        "box": "no",
+        "why": "It has fewer than the 2 cores needed."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "rec"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "min"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "rec"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "min"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "f",
+         "box": "no"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put PC A and PC F in Below minimum.",
+      "Put PC C and PC E in Meets minimum only.",
+      "Put PC B and PC D in Meets recommended."
+     ],
+     "hint": "Check the minimum first. Then check all three recommended lines."
+    },
+    {
+     "type": "learn",
+     "title": "Reading a shop advert",
+     "html": "<p>Look for these before you believe the big words:</p><ul><li>processor model and generation</li><li>amount of RAM</li><li>an SSD, and its size</li><li>graphics, screen and ports</li><li>Windows edition</li><li>new or <strong>refurbished</strong>, which means used, then checked and sold again</li></ul><p>If something is missing, ask the seller.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Refurbished",
+       "say": "Used before, then checked and sold again."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/reading-an-advert.svg",
+      "alt": "A magnifying glass over a PC advert that lists processor, memory, SSD, Windows and condition.",
+      "width": 640,
+      "height": 520
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check an advert",
+     "html": "<p>Ivan found some adverts online. On the sorting board, tap each line, then tap whether it is clear or needs a question.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "good",
+        "label": "Clear information"
+       },
+       {
+        "id": "ask",
+        "label": "Ask before buying"
+       }
+      ],
+      "cards": [
+       {
+        "id": "full",
+        "label": "Processor model and generation named",
+        "box": "good",
+        "why": "You can look it up and compare."
+       },
+       {
+        "id": "vague",
+        "label": "\"Super fast processor\"",
+        "box": "ask",
+        "why": "It does not say which processor."
+       },
+       {
+        "id": "ssd",
+        "label": "\"512 GB SSD\"",
+        "box": "good",
+        "why": "It gives the size and the kind of drive."
+       },
+       {
+        "id": "big",
+        "label": "\"Huge 1 TB drive\"",
+        "box": "ask",
+        "why": "It does not say whether it is an SSD or a hard disk."
+       },
+       {
+        "id": "ram",
+        "label": "\"16 GB RAM\"",
+        "box": "good",
+        "why": "It states the amount of memory."
+       },
+       {
+        "id": "state",
+        "label": "No word on new or refurbished",
+        "box": "ask",
+        "why": "You should know whether it has been used before."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "full",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "vague",
+         "box": "ask"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "ssd",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "big",
+         "box": "ask"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "ram",
+         "box": "good"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "state",
+         "box": "ask"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the processor model, 512 GB SSD and 16 GB RAM in Clear information.",
+      "Put the super fast, huge drive and no word on condition cards in Ask before buying."
+     ],
+     "hint": "A clear line tells you exactly what you would get."
+    },
+    {
+     "type": "quiz",
+     "ask": "A PC meets a game's minimum requirements. What can you expect?",
+     "options": [
+      "It should start, but it may not run well",
+      "It will run as smoothly as any other PC",
+      "It will run well after a new wallpaper",
+      "It cannot start the game under any conditions"
+     ],
+     "answer": 0,
+     "explain": "Minimum means only enough to run. The recommended set is the better guide to a comfortable game.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read a list of requirements, compare it with a PC's specs and question an advert that leaves important things out. These skills help before you install a program, buy a new PC or choose a part to add.</p>",
+     "remember": [
+      "Minimum is only enough to run. Recommended is better.",
+      "Check every line of the list against the specs.",
+      "Ask about anything an advert does not say."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-2-section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Check what you know, then make a PC report for Ivan.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Check your knowledge",
+     "html": "<p>Here are six questions about this section, then a project for Ivan. If a question catches you out, read the explanation and go back to that lesson if you like. For the project, use the practice PC and take your time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of a PC carries out the instructions of programs?",
+     "options": [
+      "The processor, which is also called the CPU",
+      "The drive, which is where your files are kept",
+      "The port, which is where cables are plugged in",
+      "The page file, which helps out the memory"
+     ],
+     "answer": 0,
+     "explain": "The processor does the work of running programs.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens to the contents of RAM when the PC is switched off?",
+     "options": [
+      "They are cleared, so unsaved work is lost",
+      "They are moved into the processor's cores",
+      "They stay there until the PC is next used",
+      "They turn into files in the Documents folder"
+     ],
+     "answer": 0,
+     "explain": "Memory needs power. Saved files are safe on the drive.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which statement about an M.2 drive is true?",
+     "options": [
+      "It may use SATA or NVMe, so check which",
+      "It is always a hard disk with a spinning disc",
+      "It is a type of memory that forgets files",
+      "It is always NVMe because of its thin shape"
+     ],
+     "answer": 0,
+     "explain": "M.2 describes the shape. The connection can be either kind.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where can you see whether your drive is an SSD or a hard disk?",
+     "options": [
+      "The Disk part of Task Manager's Performance page",
+      "The Startup apps page in Task Manager's window",
+      "The list of recent files shown in the Start menu",
+      "The Recycle Bin window on the Windows desktop"
+     ],
+     "answer": 0,
+     "explain": "Performance has a Disk part that shows the type.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a program's recommended requirement tell you?",
+     "options": [
+      "The specs the maker suggests to run it well",
+      "The least a PC needs before it starts at all",
+      "The one PC model that the program works on",
+      "The amount of money you should pay for a PC"
+     ],
+     "answer": 0,
+     "explain": "Recommended is the comfortable level. Minimum is the least.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is the sensible way to compare two very different processors?",
+     "options": [
+      "Look up speed tests for both of the chips",
+      "Choose whichever one has the higher GHz",
+      "Choose whichever one has the longer name",
+      "Look at the size of the drive beside each"
+     ],
+     "answer": 0,
+     "explain": "Benchmarks compare real work, which GHz alone cannot do.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: a report on Ivan's PC",
+     "html": "<p>Ivan wants one page he can show to anyone who helps him. Use his practice PC. First click, or tap, the Browser's icon and close it, as he does not need it. Then use <strong>Settings</strong> and <strong>Task Manager</strong> to write a report in Notepad with:</p><ul><li>the processor</li><li>the installed RAM</li><li>the type of drive and its free space</li><li>the system type</li></ul><p>Save it in <strong>Documents</strong> with the name <strong>PC report</strong>.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "notepad",
+       "browser"
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "browser"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/about"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/storage"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Processor: Practice Core 4200\nMemory: 8 GB RAM\nDrive: HDD, 702 GB free\nSystem type: 64-bit\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/PC report.txt"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The Browser is closed",
+       "fail": "Close the Browser with its X.",
+       "app": "browser"
+      },
+      {
+       "type": "file",
+       "label": "PC report is saved in Documents with the processor",
+       "fail": "Save as PC report in Documents, with the processor's number.",
+       "path": "Documents/PC report.txt",
+       "has": "4200"
+      },
+      {
+       "type": "file",
+       "label": "The report has the memory",
+       "fail": "Add the installed RAM in GB, then save again.",
+       "path": "Documents/PC report.txt",
+       "has": "8"
+      },
+      {
+       "type": "file",
+       "label": "The report has the drive type and free space",
+       "fail": "Add HDD or SSD, and the free GB from Storage, then save again.",
+       "path": "Documents/PC report.txt",
+       "has": [
+        "HDD",
+        "702"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The report has the system type",
+       "fail": "Add the number of bits from the About page, then save again.",
+       "path": "Documents/PC report.txt",
+       "has": "64"
+      }
+     ],
+     "solution": [
+      "Close the Browser.",
+      "Open Settings, System, About for the processor, RAM and system type.",
+      "Open Task Manager, Performance, Disk 0 for the drive type.",
+      "Open Settings, System, Storage for the free space.",
+      "Type the report in Notepad.",
+      "Save it in Documents as PC report."
+     ],
+     "hint": "You have found each of these before in this section.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can describe a PC by its specs, explain what the processor, memory and drive do, and judge whether a program or a new PC fits the job. In the next section you will learn how to upgrade a PC safely.</p>",
+     "remember": [
+      "Find the specs before you ask for help or buy anything.",
+      "Processor, memory and storage do different jobs.",
+      "One number never tells the whole story."
+     ]
+    }
+   ]
+  }
+ ]
+}

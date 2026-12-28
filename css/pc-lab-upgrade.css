@@ -1,0 +1,30 @@
+/* The activity upgrade (js/pc-lab-upgrade.js): open a PC and fit memory or a drive. Colours come from css/styles.css; the drawing has its own light sheet. */
+.lab--upgrade { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; color: var(--text); }
+.lab--upgrade * { box-sizing: border-box; }
+.lab--upgrade p { margin: 0; line-height: 1.4; }
+.lab--upgrade button { font: inherit; color: var(--text); cursor: pointer; touch-action: manipulation; }
+.lab--upgrade button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lab--upgrade .up-head { font-weight: 700; }
+.lab--upgrade .up-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: 8px; }
+.lab--upgrade .up-btn { width: 100%; font-weight: 700; padding: 6px 8px; }
+.lab--upgrade .up-more .up-btn { border-color: var(--accent-yellow); box-shadow: 0 0 0 1px var(--accent-yellow); }
+.lab.lab--upgrade .up-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.lab.lab--upgrade .up-chips .up-chip { margin: 0; padding: 3px 10px; border: 2px solid var(--text-muted); border-radius: 999px; background: var(--surface); font-size: .92rem; font-weight: 700; line-height: 1.35; }
+.lab.lab--upgrade .up-chips .up-chip.is-ok { border-color: var(--panel-green-border); background: var(--panel-green-bg); }
+.lab--upgrade .up-stage { position: relative; width: 100%; max-width: 620px; margin: 0 auto; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); }
+.lab--upgrade .up-stage svg { display: block; width: 100%; height: auto; border-radius: 14px; }
+.lab--upgrade .up-spot { position: absolute; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; padding: 0; border: 3px solid transparent; border-radius: 9px; background: transparent; }
+.lab--upgrade .up-spot--slot { width: 12%; height: 48%; }
+.lab--upgrade .up-spot--bay { width: 19%; height: 22%; }
+.lab--upgrade .up-spot--m2 { width: 34%; height: 12%; }
+.lab--upgrade .up-spot:hover { border-color: #93c5fd; }
+.lab--upgrade .is-placing .up-spot { border: 3px dashed #fde047; background: rgba(253, 224, 71, .16); }
+.lab--upgrade .up-spot[aria-pressed="true"] { border: 3px solid #fde047; }
+.lab--upgrade .up-table { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr)); }
+.lab--upgrade .up-part { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 8px; border: 2px solid var(--text-muted); border-radius: 10px; background: var(--surface); font-weight: 700; line-height: 1.25; text-align: center; }
+.lab--upgrade .up-part svg { display: block; width: 100%; max-width: 120px; height: auto; }
+.lab--upgrade .up-part[aria-pressed="true"] { border-color: var(--accent-yellow); box-shadow: 0 0 0 3px var(--accent-yellow); }
+.lab--upgrade .up-empty { grid-column: 1 / -1; color: var(--text-muted); }
+/* The PC and the buttons are taller than a phone screen, so the message stays in view at the bottom. */
+.lab--upgrade + .lab-say { position: sticky; bottom: 6px; z-index: 3; }
+@media (max-width: 767.98px) { .lab--upgrade + .lab-say { padding-right: 70px; } }   /* room for the round cheat sheet button */

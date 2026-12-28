@@ -24,7 +24,7 @@
 
   /* ---------- 1. Helpers and rows ---------- */
 
-  function pcName(s) { return WC.own(s, "pcName") || "MOONLIGHT-PC"; }
+  function pcName(s) { return (s.specs && s.specs.device) || WC.own(s, "pcName") || "MOONLIGHT-PC"; }
   function empty(n) { while (n.firstChild) { n.removeChild(n.firstChild); } }
   function keyed(n, key) { n.setAttribute("data-key", key); return n; }
   function focus(n) { if (n && n.focus) { n.focus({ preventScroll: true }); } }
@@ -338,6 +338,13 @@
     }));
   });
   page("system/about", "About", "info", "PC name, Windows version", "about pc name version windows specifications", function (x) {
+    var sp = x.s.specs, d = sp && sp.disks;
+    if (sp) {
+      return [R.info("Device name", pcName(x.s)), R.head("Device info"),
+        R.info("Storage", d.map(function (k) { return k.gb + " GB " + k.type; }).join(", ")), R.info("Graphics card", sp.gpu.name), R.info("Installed RAM", sp.ram.gb + " GB"),
+        R.info("Processor", sp.cpu.name + ", " + sp.cpu.ghz.toFixed(2) + " GHz"), R.info("System type", sp.system),
+        R.head("Windows info"), R.info("Edition", "Windows 11 Home (practice)"), R.info("Version", "26H2")];
+    }
     return [R.info("Device name", pcName(x.s)), R.info("Edition", "Windows 11 Home (practice)"), R.info("Version", "26H2"), R.info("Storage", x.s.store.total + " GB")];
   });
 
