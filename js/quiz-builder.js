@@ -403,6 +403,17 @@
     if (d && Array.isArray(d.questions) && d.questions.length) { load(d); quiz.saved = d.saved; undoAll = quiz; quiz = { title: "", questions: [] }; $("[data-undo-all]").hidden = false; }
   } catch (e) { /* storage is off or the draft is broken */ }
   open = -1; draw();
+  // A unit page links here with ?part=igcse-ict&unit=Storage%20Devices, to tick that unit.
+  (async () => {
+    const asked = new URLSearchParams(location.search), part = asked.get("part"), unit = asked.get("unit");
+    if (!part) return;
+    await filterUnits();   // loads the list of units
+    const p = parts && parts.find((x) => x.k === part && !x.h);
+    if (!p) return;
+    [levelBox.value, subjectBox.value] = [p.l, p.s];
+    p.u.forEach((u, i) => { if (u[0] === unit) ticked.add(p.k + "/" + i); });
+    await filterUnits();
+  })();
   // For js/quiz-teacher.js. quiz.saved says which saved quiz this is ({ id, updated, mark }). It travels with the draft and with
   // "Bring back my last quiz", but a new quiz or a quiz file starts without it, so it can never overwrite the wrong one.
   BQ.builder = { room: room, addToCheck: addToCheck, quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };

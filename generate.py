@@ -25,6 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -2272,6 +2273,17 @@ def shop_page(guide=None):
             f'{body}</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
 
 
+def unit_tools_card(key, topic):
+    """Links from a unit page to the quiz (with this unit ticked) and the past paper builder. "" if the unit has no questions."""
+    if key == "igcse-ict" and (ROOT / "content" / "tests" / f"{slug(topic)}.json").exists():
+        query = f"part={key}&unit={urllib.parse.quote(topic)}"
+    else:
+        return ""
+    return ('<section class="lesson-card unit-practise">\n<h2>Test this unit</h2>\n<p class="quiz-buttons">'
+            f'<a class="quiz-button" href="../tools/blast-off-quiz.html?{esc(query)}">Play a quiz on this unit</a>'
+            '<a class="quiz-button pdf-secondary" href="../tools/past-paper-finder.html">Build a topic past paper</a></p>\n</section>\n')
+
+
 def unit_page(key, topic, lessons, preview):
     """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
     built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
@@ -2362,6 +2374,7 @@ def unit_page(key, topic, lessons, preview):
         f'{intro}\n'
         '</section>\n'
         f'{booklet_card(unit)}'
+        f'{unit_tools_card(key, topic)}'
         f'{syllabus}\n'
         f'{foot}'
         '</article>\n'
@@ -10632,7 +10645,7 @@ def main():
                 template, root="../", title=(f"{tool['page_title']} | Compute Lounge" if tool.get("page_title") else f"{tool['title']} Files Online, Free and Private | Compute Lounge"),
                 description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
                 share=not tool.get("share"),   # tools with their own Share button (colour converter) keep it
-                extra_head=tool_json_ld(tool) + tool_scripts(tool)))
+                extra_head=tool_json_ld(tool) + tool_scripts(tool), image=share_image(tool["id"])))
             paths.append(page)
             page_count += 1
 
