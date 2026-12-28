@@ -1,0 +1,2143 @@
+{
+ "lessons": [
+  {
+   "id": "is-an-upgrade-worth-it",
+   "title": "Is an Upgrade Worth It?",
+   "summary": "Find the slow part, try free fixes, then decide what is worth changing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What an upgrade is",
+     "html": "<p>An <strong>upgrade</strong> means adding a part to a PC, or swapping one for a better one. Ivan's PC is old and slow. Tess's is a year old and has started to feel slow too. Before anyone buys anything, you need to know why.</p><!--term--><p>In this section you will practise on a pretend PC. You do not have to open a real one, now or ever. A repair shop can do the work for you.</p>",
+     "terms": [
+      {
+       "word": "Upgrade",
+       "say": "Adding a part to a PC, or swapping one for a better one."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Find the slow part first",
+     "html": "<p>A PC is often held back by one part. That part is called the <strong>bottleneck</strong>, like the narrow neck of a bottle. Open <strong>Task Manager</strong> and look at <strong>Performance</strong> while the PC is doing your normal jobs.</p><!--term--><p>If <strong>Memory</strong> stays nearly full, more memory may help. If an old hard disk stays very busy, the drive may be the problem. One quick look can mislead you, so look more than once.</p>",
+     "terms": [
+      {
+       "word": "Bottleneck",
+       "say": "The one part that holds the rest of the PC back."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/slow-part-first.svg",
+      "alt": "A magnifying glass over a PC, with cards for memory, drive and too many open apps.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what is holding Ivan back?",
+     "html": "<p>This practice PC is Ivan's old one. Click, or tap, Start, search for <strong>Task Manager</strong> and open it. Choose <strong>Performance</strong>, then <strong>Disk 0</strong>. In Notepad, which is open, write the type of drive and its active time. Save it in <strong>Documents</strong> as <strong>Ivan check</strong>.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Ivan's PC\nDrive: HDD, 97% active time\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Ivan check.txt"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Your note names the type of drive",
+       "fail": "Look for Type on the Disk 0 page. Write its letters in the note, then save it as Ivan check.",
+       "path": "Documents/Ivan check.txt",
+       "has": "HDD"
+      },
+      {
+       "type": "file",
+       "label": "Your note gives the active time",
+       "fail": "Add the active time number from the Disk 0 page, then save again.",
+       "path": "Documents/Ivan check.txt",
+       "has": "97"
+      }
+     ],
+     "solution": [
+      "Open Start and search for Task Manager.",
+      "Choose Performance.",
+      "Choose Disk 0.",
+      "In Notepad, write HDD and 97% active time.",
+      "Save it in Documents as Ivan check."
+     ],
+     "hint": "Disk 0 is the main drive. Its type and active time are both on that page."
+    },
+    {
+     "type": "learn",
+     "title": "Free fixes come first",
+     "html": "<p>Some slow PCs need no new parts. Try these first, because they cost nothing:</p><ul><li>Save your work and restart.</li><li>Close apps and web page tabs you are not using.</li><li>Stop apps you do not need from starting by themselves.</li><li>Free some space on the drive.</li><li>Install updates.</li></ul><p>Then use the PC for a few days. If it is fine now, you have saved your money.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: free fixes for Ivan",
+     "html": "<p>Ivan's PC has a web browser open that nobody is using. Click, or tap, its close button. In <strong>Settings</strong>, go to <strong>Apps</strong>, then <strong>Startup</strong>, and switch off <strong>Media Player</strong>. Then go back and open <strong>System</strong>, <strong>Storage</strong>, <strong>Temporary files</strong>. Two boxes are already ticked: temporary files and thumbnails. Remove those, and leave <strong>Downloads</strong> without a tick.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "browser"
+      ],
+      "do": [
+       [
+        "close",
+        {
+         "app": "browser"
+        }
+       ],
+       [
+        "startup",
+        {
+         "app": "player",
+         "on": false
+        }
+       ],
+       [
+        "cleanup",
+        {
+         "items": [
+          "temp",
+          "thumbs"
+         ]
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "closed",
+       "label": "The unused browser is closed",
+       "fail": "Close the browser window with its X button.",
+       "app": "browser"
+      },
+      {
+       "type": "is",
+       "label": "Media Player no longer starts by itself",
+       "fail": "In Settings, choose Apps, then Startup, and switch Media Player off.",
+       "what": "apps.player.startup",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The temporary files are gone",
+       "fail": "In Storage, open Temporary files, keep that box ticked and remove the files.",
+       "what": "store.temp.temp",
+       "is": 0
+      },
+      {
+       "type": "is",
+       "label": "The thumbnails are gone",
+       "fail": "Keep Thumbnails ticked too, then remove the files.",
+       "what": "store.temp.thumbs",
+       "is": 0
+      }
+     ],
+     "solution": [
+      "Close the browser.",
+      "Open Settings, then Apps, then Startup.",
+      "Switch off Media Player.",
+      "Open System, Storage, Temporary files.",
+      "Leave the ticks on Temporary files and Thumbnails.",
+      "Choose Remove files, then Continue."
+     ],
+     "hint": "Three jobs: close, stop at startup, clean up."
+    },
+    {
+     "type": "learn",
+     "title": "Which upgrade gives the most?",
+     "html": "<p>On many older PCs, two upgrades make the biggest difference.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">If you notice this</th><th scope=\"col\">Think about</th></tr></thead><tbody><tr><td>Memory nearly full with your usual apps open</td><td>More memory</td></tr><tr><td>A hard disk, slow to start and to open files</td><td>An SSD</td></tr></tbody></table></div><p>A new SSD can give an old PC more life. No single upgrade cures every slow PC. A virus or a failing part needs a different fix.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what should each one try?",
+     "html": "<p>On the sorting board, click, or tap, a card, then tap the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "free",
+        "label": "A free fix"
+       },
+       {
+        "id": "ram",
+        "label": "More memory"
+       },
+       {
+        "id": "ssd",
+        "label": "An SSD"
+       }
+      ],
+      "cards": [
+       {
+        "id": "boot",
+        "label": "Old hard disk, always busy",
+        "box": "ssd",
+        "why": "A busy hard disk is slow. An SSD is much quicker."
+       },
+       {
+        "id": "full",
+        "label": "Memory full, all apps needed",
+        "box": "ram",
+        "why": "The apps are needed, so more room would help."
+       },
+       {
+        "id": "tabs",
+        "label": "40 old web tabs left open",
+        "box": "free",
+        "why": "Close the tabs you do not need."
+       },
+       {
+        "id": "start",
+        "label": "Unwanted apps start by themselves",
+        "box": "free",
+        "why": "Switch them off under Startup."
+       },
+       {
+        "id": "files",
+        "label": "Files open slowly from a hard disk",
+        "box": "ssd",
+        "why": "An SSD finds and opens files much faster."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "boot",
+         "box": "ssd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "full",
+         "box": "ram"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "tabs",
+         "box": "free"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "start",
+         "box": "free"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "files",
+         "box": "ssd"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the busy hard disk card in An SSD.",
+      "Put the memory full card in More memory.",
+      "Put the web tabs card in A free fix.",
+      "Put the apps starting card in A free fix.",
+      "Put the slow files card in An SSD."
+     ],
+     "hint": "Ask first: can this be fixed without buying anything?"
+    },
+    {
+     "type": "learn",
+     "title": "Warranty, new PC or help?",
+     "html": "<p>A <strong>warranty</strong> is the maker's promise to mend faults for a set time. Read yours before you open anything, because the rules differ. Damage you cause while fitting a part is not usually covered.</p><!--term--><p>A new PC may be the better choice if this one cannot run a supported Windows, cannot take new parts, or has several faults. For an upgrade, you can use a repair shop or ask an adult who has done it before.</p>",
+     "terms": [
+      {
+       "word": "Warranty",
+       "say": "The maker's promise to mend faults for a set time."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan's PC is slow. What is the best thing to do first?",
+     "options": [
+      "Look for the slow part and try the free fixes",
+      "Buy the largest memory sticks you can find",
+      "Open the case and look for a broken part",
+      "Order a new PC before the old one gets worse"
+     ],
+     "answer": 0,
+     "explain": "Find out why before you spend money. A free fix may be enough.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can look for the slow part, try the free fixes and judge whether an upgrade makes sense. You also know that a new PC or a repair shop can be the right answer.</p>",
+     "remember": [
+      "Find the slow part before buying.",
+      "Try free fixes first.",
+      "Memory and an SSD often help an old PC most.",
+      "Check the warranty before opening anything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-parts-that-fit",
+   "title": "Find Parts That Fit",
+   "summary": "Check memory and drive types so that a new part fits your PC.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A part must match",
+     "html": "<p>A part that is good in one PC may be useless in another. Before buying, find the exact <strong>model</strong> of the PC, as you did in Section 1. Then read its manual, or the maker's support page on the web.</p><p>Look for three things about memory: which type it takes, how many <strong>slots</strong> (places for a part) it has, and the most memory it can use.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Long and short memory",
+     "html": "<p>Desktop PCs usually take long memory sticks called <strong>DIMMs</strong>. Laptops usually take shorter ones called <strong>SO-DIMMs</strong>. One will not fit where the other belongs.</p><!--term--><p>Some laptops have memory that is <strong>soldered</strong>, which means fixed to the board for good. It cannot be taken out, and some of these laptops have no free slot at all. Not every PC can have more memory.</p><!--term-->",
+     "terms": [
+      {
+       "word": "DIMM and SO-DIMM",
+       "say": "Long memory for desktops, and short memory for laptops."
+      },
+      {
+       "word": "Soldered",
+       "say": "Fixed to the board with metal, so it cannot be unplugged."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/memory-shapes.svg",
+      "alt": "A long desktop memory stick beside a much shorter laptop memory stick.",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The DDR number",
+     "html": "<p>Memory also has a family name, such as <strong>DDR3</strong>, <strong>DDR4</strong> or <strong>DDR5</strong>. These do not mix. Each has its <strong>notch</strong>, the small gap in its gold edge, in a different place.</p><!--term--><p>The slot has a matching bump, so the wrong kind will not go in. Never force it. Buy the family that your PC's manual names.</p>",
+     "terms": [
+      {
+       "word": "Notch",
+       "say": "The small gap in a part's edge that stops it going in the wrong way."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/memory-notches.svg",
+      "alt": "DDR3, DDR4 and DDR5 memory with the notch in a different place on each.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what memory has Ivan got?",
+     "html": "<p>On Ivan's practice PC, click, or tap, Start and open <strong>Task Manager</strong>. Choose <strong>Performance</strong>, then <strong>Memory</strong>. In Notepad, write the <strong>Form factor</strong>, how much memory there is and how many slots are used. Save it in <strong>Documents</strong> as <strong>Ivan memory</strong>.</p>",
+     "win": {
+      "specs": "ivan",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Ivan's memory\nDIMM, 8 GB now, 1 of 2 slots used\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Ivan memory.txt"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Your note names the form factor",
+       "fail": "Find Form factor on the Memory page, type the word and save as Ivan memory.",
+       "path": "Documents/Ivan memory.txt",
+       "has": "DIMM"
+      },
+      {
+       "type": "file",
+       "label": "Your note says how much memory there is",
+       "fail": "Add the amount of memory in GB and save again.",
+       "path": "Documents/Ivan memory.txt",
+       "has": "8"
+      }
+     ],
+     "solution": [
+      "Open Task Manager.",
+      "Choose Performance, then Memory.",
+      "In Notepad, write DIMM, 8 GB and 1 of 2 slots.",
+      "Save it in Documents as Ivan memory."
+     ],
+     "hint": "This page does not say DDR4 or DDR5. You would check the manual for that."
+    },
+    {
+     "type": "learn",
+     "title": "Three drive shapes",
+     "html": "<p>A <strong>2.5-inch SATA</strong> drive is a flat box. <strong>M.2</strong> drives are small thin boards that fit a slot. SATA and NVMe are two ways for a drive to talk to the PC, and NVMe is much faster.</p><!--term--><p>M.2 is a shape, not a speed. An M.2 drive may be SATA or NVMe. Some M.2 slots take only one kind, and the drive's length must fit too, for example a size called 2280. The manual tells you what the slot takes.</p>",
+     "terms": [
+      {
+       "word": "M.2",
+       "say": "A small, thin shape of drive that fits a slot on the motherboard."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/sata-and-m2-drives.svg",
+      "alt": "A flat 2.5-inch drive and two thin M.2 drives, one SATA and one NVMe.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Where to check",
+     "html": "<p>Here is the kind of line you might find in a manual. This one is made up for Ivan's desktop.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What this PC takes</th></tr></thead><tbody><tr><td>Memory</td><td>DDR4 DIMM, 2 slots, 32 GB at most</td></tr><tr><td>Spare drive space</td><td>One bay for a 2.5-inch SATA drive</td></tr></tbody></table></div><p>Some memory makers offer a free look-up or scanning tool on their websites. It lists parts for your model. Treat it as a helper, and check the answer against the manual.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: will it fit Ivan's PC?",
+     "html": "<p>Here are the lines from the manual of Ivan's desktop. Click, or tap, a card, then tap a box.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What this PC takes</th></tr></thead><tbody><tr><td>Memory</td><td>DDR4 DIMM, 2 slots, 32 GB at most</td></tr><tr><td>Spare drive space</td><td>One bay for a 2.5-inch SATA drive</td></tr></tbody></table></div>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "yes",
+        "label": "Fits"
+       },
+       {
+        "id": "no",
+        "label": "Does not fit"
+       }
+      ],
+      "cards": [
+       {
+        "id": "d4",
+        "label": "8 GB DDR4 DIMM",
+        "box": "yes",
+        "why": "Right family, right length and well under the limit."
+       },
+       {
+        "id": "so",
+        "label": "8 GB DDR4 SO-DIMM",
+        "box": "no",
+        "why": "SO-DIMM is the short laptop size."
+       },
+       {
+        "id": "d5",
+        "label": "16 GB DDR5 DIMM",
+        "box": "no",
+        "why": "The PC takes DDR4. The notch will not match."
+       },
+       {
+        "id": "sata",
+        "label": "2.5-inch SATA SSD",
+        "box": "yes",
+        "why": "There is one spare bay for this shape."
+       },
+       {
+        "id": "d3",
+        "label": "8 GB DDR3 DIMM",
+        "box": "no",
+        "why": "DDR3 and DDR4 do not mix."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "d4",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "so",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d5",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "sata",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d3",
+         "box": "no"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every part is in the right box",
+       "fail": "Read the manual table again, then place the cards that are left.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the DDR4 DIMM in Fits.",
+      "Put the SO-DIMM in Does not fit.",
+      "Put the DDR5 card in Does not fit.",
+      "Put the 2.5-inch SATA SSD in Fits.",
+      "Put the DDR3 card in Does not fit."
+     ],
+     "hint": "Check the family and the length on every memory card."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the shopping rules.",
+     "code": [
+      "Laptops usually take the short [[SO-DIMM]] memory.",
+      "The [[notch]] is in a different place on DDR4 and DDR5.",
+      "Read the PC's [[manual]] before you buy."
+     ],
+     "extra": [
+      "monitor",
+      "advert",
+      "Recycle Bin"
+     ],
+     "explain": "Length, family and the manual: check all three."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan's PC takes DDR4. A friend offers Ivan some DDR5 memory. What should Ivan do?",
+     "options": [
+      "Say no, because DDR5 will not work in that PC",
+      "Push it in firmly until the clips close tightly",
+      "Fit it beside the old memory to make more room",
+      "Cut a new notch in it so that it matches the slot"
+     ],
+     "answer": 0,
+     "explain": "The families do not mix. Forcing it could damage the memory and the PC.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find out what a PC accepts before anyone spends money: the memory's length and family, the free space and the drive shape.</p>",
+     "remember": [
+      "Check the manual for your exact model.",
+      "DIMM is for desktops, SO-DIMM for laptops.",
+      "DDR generations do not mix.",
+      "Some laptops cannot be upgraded."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power-and-static-first",
+   "title": "Power and Static First",
+   "summary": "Make a PC safe before anyone touches the parts inside.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who should do this?",
+     "html": "<p>Nobody has to open a PC. If you are young, do it only with an adult. If you are unsure, if the PC is sealed or still under warranty, a repair shop is a good choice.</p><p>If you do go ahead, clear a dry, firm table. Keep drinks away. Have a small pot ready for screws, and take a photo of the cables before you move anything.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Back up and find your key",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Back up your files and find your recovery key before you change any hardware.</p></aside><p>Many PCs lock the drive with <strong>encryption</strong>, which scrambles the files so that strangers cannot read them. After a hardware change, Windows may ask for a 48-digit <strong>recovery key</strong>. It may be in your Microsoft account (sign in at aka.ms/myrecoverykey), on a printout or on a USB stick. If it is lost, your files can be lost with it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Recovery key",
+       "say": "A long number that unlocks an encrypted drive if Windows asks for it."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Power off properly",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Never open a PC that is plugged in. Sleep is not off.</p></aside><ol><li>Save your work and close your apps.</li><li>Choose Start, Power, <strong>Shut down</strong>.</li><li>Wait for lights and fans to stop.</li><li>Unplug the power cable, then the other cables.</li><li>Hold the power button for about 15 seconds.</li></ol><p>A PC that is shut down but plugged in can still have power in some parts. Holding the button uses up what is left.</p>",
+     "image": {
+      "src": "computer-course-2/power-off-order.svg",
+      "alt": "Four safety steps: shut down, unplug, hold the power button, then touch bare metal.",
+      "width": 640,
+      "height": 520
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Static",
+     "html": "<p>Your body can collect <strong>static</strong> electricity. A spark too small to feel can harm a part. With the PC <strong>unplugged</strong> and open, touch the bare, unpainted metal of its case. Touch it again from time to time.</p><!--term--><p>Work off carpet and avoid fleece clothes. Hold parts by their edges, not by the chips or gold contacts. Some people also wear an anti-static wrist strap, clipped to bare metal on the case.</p>",
+     "terms": [
+      {
+       "word": "Static",
+       "say": "A charge that builds up on you and can harm computer parts."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The power supply stays shut",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> NEVER open the power supply, or any box with a hazard label. It can hold dangerous electricity, even when unplugged.</p></aside><p>The <strong>power supply</strong> is the metal box that the power cable plugs into. It turns mains electricity into the kind the parts use. There is nothing inside it for you to mend. If it smells of burning or has stopped working, get expert help.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Power supply",
+       "say": "The metal box that turns mains electricity into power for the PC's parts."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/power-supply-never.svg",
+      "alt": "An open PC with a warning on the power supply box: never open it.",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make Tess's PC safe",
+     "html": "<p>Tess wants to look inside. The activity shows a practice desktop PC. Click, or tap, the buttons under <strong>Before you touch anything inside</strong> in the right order. A wrong order is refused and tells you why. For a real PC, work with an adult.</p>",
+     "win": {
+      "lab": "upgrade",
+      "goal": "safe",
+      "do": [
+       [
+        "backup",
+        {}
+       ],
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Tess's files were backed up first",
+       "fail": "Back up while the PC is still on and working.",
+       "what": "backup",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The PC is open, unplugged and safe to work on",
+       "fail": "Keep going until the cover is off and you have touched bare metal.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Back up files.",
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal."
+     ],
+     "hint": "Protect the files first. The cover only comes off when no power is left."
+    },
+    {
+     "type": "learn",
+     "title": "Laptops and batteries",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> A swollen battery is a danger. Stop using the laptop and unplug the charger. Do not press it, pierce it or prise it out. Contact the maker or a repair shop.</p></aside><p>Signs include a bulging case, a raised touchpad or keyboard, a lid that will not close, or a laptop that rocks on a flat table.</p><p>If a battery can be taken out, take it out after unplugging. Many laptops have a battery inside that stays connected after you unplug. Follow the maker's guide, which explains how to switch it off or disconnect it, or use a repair shop.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: carry on or stop?",
+     "html": "<p>Ivan describes some moments. Click, or tap, a card, then tap a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "go",
+        "label": "Safe to carry on"
+       },
+       {
+        "id": "stop",
+        "label": "Stop"
+       }
+      ],
+      "cards": [
+       {
+        "id": "pot",
+        "label": "Screws are in a small pot",
+        "box": "go",
+        "why": "Nothing gets lost or falls into the PC."
+       },
+       {
+        "id": "edge",
+        "label": "Holding memory by its edges",
+        "box": "go",
+        "why": "This keeps your fingers off the chips and contacts."
+       },
+       {
+        "id": "sleep",
+        "label": "PC asleep, about to open it",
+        "box": "stop",
+        "why": "Sleep is not off. Shut down and unplug first."
+       },
+       {
+        "id": "swell",
+        "label": "Laptop touchpad is bulging up",
+        "box": "stop",
+        "why": "This can be a swollen battery. Get expert help."
+       },
+       {
+        "id": "psu",
+        "label": "About to unscrew the power supply",
+        "box": "stop",
+        "why": "Never open a power supply."
+       },
+       {
+        "id": "drink",
+        "label": "A full mug beside the open PC",
+        "box": "stop",
+        "why": "Move the drink well away first."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "pot",
+         "box": "go"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "edge",
+         "box": "go"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "sleep",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "swell",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "psu",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "drink",
+         "box": "stop"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every moment is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the screws card in Safe to carry on.",
+      "Put the edges card in Safe to carry on.",
+      "Put the asleep card in Stop.",
+      "Put the bulging touchpad card in Stop.",
+      "Put the power supply card in Stop.",
+      "Put the mug card in Stop."
+     ],
+     "hint": "If something could shock, spill or burst, stop."
+    },
+    {
+     "type": "quiz",
+     "ask": "The PC has been shut down. What must happen before the cover comes off?",
+     "options": [
+      "Unplug it and hold the power button for a while",
+      "Leave it plugged in so that the case is grounded",
+      "Open the power supply to let the charge out",
+      "Put it to sleep so that the parts stay cool"
+     ],
+     "answer": 0,
+     "explain": "Unplugging cuts the power. Holding the button uses up what is left inside.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "How can you get rid of static before picking up a part?",
+     "options": [
+      "Touch bare metal on the case of the unplugged PC",
+      "Rub your hands on a fleece jumper or a carpet",
+      "Touch a gold contact on the new memory stick",
+      "Plug the PC in again and hold the metal case"
+     ],
+     "answer": 0,
+     "explain": "Bare metal on the unplugged case takes the charge away safely.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know how to make a desktop PC safe, when to stop, and which box must stay shut.</p>",
+     "remember": [
+      "Back up and find the recovery key first.",
+      "Shut down, unplug, hold the power button, then open.",
+      "Touch bare metal with the plug out.",
+      "Never open a power supply. A swollen battery means stop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-memory",
+   "title": "Add More Memory",
+   "summary": "Fit a memory stick the right way and check that the PC sees it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ready to fit",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Back up, find the recovery key, shut down, unplug, hold the power button for about 15 seconds, open, then touch bare metal. Do this with an adult.</p></aside><p>Ivan's desktop has 8 GB of memory in one slot, and one slot is free. The manual says it takes DDR4 DIMMs. A second 8 GB stick would make 16 GB.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Line up, press, click",
+     "html": "<p>Open the small <strong>clips</strong> at the ends of the free slot. Hold the stick by its edges and line up its notch with the bump in the slot. Press straight down on both ends until the clips snap shut.</p><!--term--><p>It can take a firm push. If the notch does not line up, stop. Turn the stick around or check that it is the right type. Never force it.</p>",
+     "terms": [
+      {
+       "word": "Clips",
+       "say": "Small catches at the ends of a memory slot that hold the stick in."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/memory-click.svg",
+      "alt": "Pressing a memory stick into its slot: line up the notch and press both ends until it clicks.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: give Ivan 16 GB",
+     "html": "<p>On the practice PC, click, or tap, the safety buttons in order. Then choose a part on the table and choose its place in the PC. Not every part fits, and one may be the wrong way round. Press the new memory down, close up and start. For a real PC, work with an adult.</p>",
+     "win": {
+      "lab": "upgrade",
+      "turned": [
+       "ddr4-8"
+      ],
+      "want": {
+       "memory": 16
+      },
+      "parts": [
+       "ddr5-16",
+       "laptop-8",
+       "ddr4-8"
+      ],
+      "do": [
+       [
+        "backup",
+        {}
+       ],
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "turn",
+        {
+         "part": "ddr4-8"
+        }
+       ],
+       [
+        "fit",
+        {
+         "part": "ddr4-8",
+         "to": "b"
+        }
+       ],
+       [
+        "push",
+        {
+         "slot": "b"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The PC starts and sees 16 GB",
+       "fail": "Fit the matching stick in the empty slot, press it until it clicks, then start the PC.",
+       "what": "memory",
+       "is": 16
+      }
+     ],
+     "solution": [
+      "Press Back up files.",
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose the 8 GB memory, DDR4.",
+      "Press Turn the memory around.",
+      "Choose memory slot 2.",
+      "Press down until it clicks.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC."
+     ],
+     "hint": "Look for DDR4, and the longer stick."
+    },
+    {
+     "type": "learn",
+     "title": "Pairs",
+     "html": "<p>Many PCs work faster with two matching sticks, one in each of the right slots. This is called <strong>dual channel</strong>: the processor has two paths to the memory instead of one.</p><!--term--><p>On a board with four slots, a pair often goes in the second and fourth, but sometimes the first and third. Do not guess. The manual shows which slots to fill.</p>",
+     "terms": [
+      {
+       "word": "Dual channel",
+       "say": "Two memory sticks working together, with two paths to the processor."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Laptops are different",
+     "html": "<p>If a laptop can take more memory, the short SO-DIMM goes in at a slant. Then you press it flat until the side latches click. To take one out, you ease the latches apart and it tips up.</p><p>Follow the maker's guide for that exact model, including what it says about the battery. A repair shop can do it if the case is hard to open.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: swap a small stick",
+     "html": "<p>The seed club has a desktop with two 8 GB sticks, so both slots are full. Its manual allows two different sizes. Files are already backed up. Click, or tap, the safety buttons. Take out the memory in slot 1, put the 16 GB stick there, and start the PC with 24 GB.</p>",
+     "win": {
+      "lab": "upgrade",
+      "slots": {
+       "a": "ddr4-8",
+       "b": "ddr4-8"
+      },
+      "want": {
+       "memory": 24
+      },
+      "backup": true,
+      "parts": [
+       "ddr4-16"
+      ],
+      "do": [
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "remove",
+        {
+         "from": "a"
+        }
+       ],
+       [
+        "fit",
+        {
+         "part": "ddr4-16",
+         "to": "a"
+        }
+       ],
+       [
+        "push",
+        {
+         "slot": "a"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The PC starts and sees 24 GB",
+       "fail": "Keep the stick in slot 2. Swap slot 1 for the 16 GB stick and press it in.",
+       "what": "memory",
+       "is": 24
+      }
+     ],
+     "solution": [
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose memory slot 1.",
+      "Press Take it out.",
+      "Choose the 16 GB memory on the table.",
+      "Choose memory slot 1.",
+      "Press down until it clicks.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC."
+     ],
+     "hint": "A full slot must be emptied before a new stick goes in."
+    },
+    {
+     "type": "learn",
+     "title": "The first start",
+     "html": "<p>When the memory has changed, a PC may show a message about it and ask you to press a key. Read it and follow it.</p><p>With new DDR5 memory, the screen can stay dark for a while because the PC is testing how to use it. This is called <strong>memory training</strong>. Leave the power on and wait. It often takes a few minutes, and can sometimes take up to about 15.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Memory training",
+       "say": "The PC testing new memory at start-up, to find settings that work."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: did it work?",
+     "html": "<p>Ivan's PC has been upgraded and started. Click, or tap, Start, open <strong>Settings</strong>, then <strong>System</strong>, then <strong>About</strong>. Find <strong>Installed RAM</strong>. In Notepad, write the amount and save it in <strong>Documents</strong> as <strong>Ivan after</strong>.</p>",
+     "win": {
+      "specs": "ivan-new",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "settings",
+         "page": "system/about"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Installed RAM: 16 GB\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Ivan after.txt"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Your note shows the new amount of memory",
+       "fail": "Read Installed RAM on the About page, write the number and save as Ivan after.",
+       "path": "Documents/Ivan after.txt",
+       "has": "16"
+      }
+     ],
+     "solution": [
+      "Open Settings.",
+      "Choose System, then About.",
+      "Read Installed RAM.",
+      "Write it in Notepad.",
+      "Save it in Documents as Ivan after."
+     ],
+     "hint": "About shows what the PC can really see."
+    },
+    {
+     "type": "quiz",
+     "ask": "A memory stick will not go into the slot. The notch does not line up. What should you do?",
+     "options": [
+      "Stop, and check which way round and which type",
+      "Press much harder on one end until it goes in",
+      "Trim the edge of the stick so that it fits",
+      "Close the clips by hand to pull the stick down"
+     ],
+     "answer": 0,
+     "explain": "A notch that does not line up means the wrong way round or the wrong type.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have fitted memory on a practice PC, swapped a stick and checked the result in Settings.</p>",
+     "remember": [
+      "Safe first, then open.",
+      "Line up the notch and press both ends until the clips close.",
+      "Follow the manual for which slots to use.",
+      "Check the total in Settings, System, About."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-the-drive",
+   "title": "Change to an SSD",
+   "summary": "Plan the move to an SSD, fit it and keep your old files safe.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Back up, then choose a way",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Copy important files to another drive or online before you start. Find the recovery key too.</p></aside><p>There are two ways to move to an SSD.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Way</th><th scope=\"col\">What happens</th></tr></thead><tbody><tr><td>Clone</td><td>Software copies the whole old drive, Windows included, to the SSD.</td></tr><tr><td>Clean install</td><td>Windows is put fresh on the SSD. You add your apps and files again.</td></tr></tbody></table></div><p>Some SSD makers give cloning software free. A clean install uses a USB stick made with Microsoft's tool.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Clone",
+       "say": "To make an exact copy of a whole drive on another drive."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Add or replace?",
+     "html": "<p>In many desktops there is room for a second drive. You can <strong>add</strong> the SSD and keep the old hard disk inside. Many laptops have room for only one, so the SSD <strong>replaces</strong> it. It may be copied first, with the SSD joined by a USB adapter.</p><p>Either way, leave the old drive unchanged until the new one has worked well for a while. It is your way back if something goes wrong. A clone is not a backup.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "A 2.5-inch SSD",
+     "html": "<p>In a desktop, this flat drive is fixed in a <strong>bay</strong>, a space made to hold a drive. It needs two cables. The thin <strong>data cable</strong> goes to the motherboard. The wider <strong>power cable</strong> comes from the power supply. The supply itself stays closed.</p><!--term--><p>In many laptops, the drive plugs straight into a socket or bracket, with no loose cables.</p>",
+     "terms": [
+      {
+       "word": "Bay",
+       "say": "A space inside the case made to hold a drive."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: move Ivan to an SSD",
+     "html": "<p>Ivan's manual shows one spare bay. On the practice PC, click, or tap, the safety buttons. Put the 2.5-inch SSD in the empty bay, connect both cables, close up and start. Then copy the old drive to the new one. For a real PC, work with an adult.</p>",
+     "win": {
+      "lab": "upgrade",
+      "want": {
+       "drive": "ssd25",
+       "copied": true
+      },
+      "parts": [
+       "ssd25"
+      ],
+      "do": [
+       [
+        "backup",
+        {}
+       ],
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "fit",
+        {
+         "part": "ssd25",
+         "to": "bay2"
+        }
+       ],
+       [
+        "cable",
+        {
+         "which": "data"
+        }
+       ],
+       [
+        "cable",
+        {
+         "which": "power"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ],
+       [
+        "copy",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The PC sees the new SSD",
+       "fail": "Fit it in bay 2 and connect both the data and the power cable.",
+       "what": "seen",
+       "has": "ssd25"
+      },
+      {
+       "type": "is",
+       "label": "The old drive has been copied to the SSD",
+       "fail": "Start the PC, then press Copy old drive to new.",
+       "what": "copied",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Back up files.",
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose the 2.5-inch SSD, then drive bay 2.",
+      "Press Connect data cable.",
+      "Press Connect power cable.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC.",
+      "Press Copy old drive to new."
+     ],
+     "hint": "A SATA drive in a desktop needs two cables."
+    },
+    {
+     "type": "learn",
+     "title": "An M.2 SSD",
+     "html": "<p>An M.2 drive plugs straight into the motherboard, with no cables. Line up the notch and slide it in at a slant, without force. It will stick up a little. Press it flat and fix it with its tiny screw. Do not overtighten.</p><p>Some boards have a <strong>heatsink</strong>, a metal cover that carries heat away. If yours does, remove it first, then put it back. If it has a soft pad with a plastic film, peel the film off.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Heatsink",
+       "say": "A piece of metal that carries heat away from a part."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/m2-screw.svg",
+      "alt": "Fitting an M.2 drive: slide it in at a slant, press it flat and fit the small screw.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a tiny drive",
+     "html": "<p>The garden office PC has an empty M.2 slot that takes this drive. Tess has already backed up its files. Click, or tap, the safety buttons, fit the M.2 SSD and screw it down. Then close up and start the PC.</p>",
+     "win": {
+      "lab": "upgrade",
+      "want": {
+       "drive": "m2"
+      },
+      "backup": true,
+      "parts": [
+       "m2"
+      ],
+      "do": [
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "fit",
+        {
+         "part": "m2",
+         "to": "m2"
+        }
+       ],
+       [
+        "screw",
+        {}
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The PC sees the M.2 SSD",
+       "fail": "Put the drive in the M.2 slot, press it flat with its screw and start the PC.",
+       "what": "seen",
+       "has": "m2"
+      }
+     ],
+     "solution": [
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose the M.2 SSD, then the M.2 slot.",
+      "Press flat and fit screw.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC."
+     ],
+     "hint": "The cover will not go on while the drive sticks up."
+    },
+    {
+     "type": "learn",
+     "title": "Is it seen?",
+     "html": "<p>Start the PC and look in Task Manager, under Performance, for the new disk. After cloning, you may need to tell the PC to start from the SSD. This is set in the <strong>BIOS</strong> or <strong>UEFI</strong>, the set-up screens that run before Windows. Follow the maker's guide, or ask for help.</p><!--term--><p>A brand new, empty drive does not show in File Explorer until it has been set up in <strong>Disk Management</strong>, a Windows tool.</p>",
+     "terms": [
+      {
+       "word": "BIOS or UEFI",
+       "say": "Set-up screens built into the PC that run before Windows starts."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two drives to tell apart",
+     "html": "<p>Ivan's upgraded PC has two drives. Click, or tap, Start and open <strong>Task Manager</strong>. Under <strong>Performance</strong>, open <strong>Disk 0</strong> and then <strong>Disk 1</strong>. In Notepad, write which type each one is. Save it in <strong>Documents</strong> as <strong>Drive check</strong>.</p>",
+     "win": {
+      "specs": "ivan-new",
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "open",
+        {
+         "app": "taskmgr"
+        }
+       ],
+       [
+        "note_type",
+        {
+         "text": "Disk 0 is an SSD\nDisk 1 is an HDD\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/Drive check.txt"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "Your note names the new drive's type",
+       "fail": "Read Type on the Disk 0 page, write it down and save as Drive check.",
+       "path": "Documents/Drive check.txt",
+       "has": "SSD"
+      },
+      {
+       "type": "file",
+       "label": "Your note names the old drive's type",
+       "fail": "Read Type on the Disk 1 page too, add it and save again.",
+       "path": "Documents/Drive check.txt",
+       "has": "HDD"
+      }
+     ],
+     "solution": [
+      "Open Task Manager.",
+      "Choose Performance, then Disk 0.",
+      "Choose Disk 1.",
+      "In Notepad, write SSD for Disk 0 and HDD for Disk 1.",
+      "Save it in Documents as Drive check."
+     ],
+     "hint": "Each disk page has a line called Type."
+    },
+    {
+     "type": "learn",
+     "title": "What about the old drive?",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Formatting or setting up a drive can erase it. Only do this to a new, empty drive, and check its size first.</p></aside><p>Keep the old drive until you are sure. Before you give it or the PC away, wipe it. Deleting files is not wiping, and neither is a quick format.</p><p>For a whole PC, use <strong>Reset this PC</strong>, <strong>Remove everything</strong>, with <strong>Clean data</strong> on. A loose drive needs a maker's wiping tool or a shop.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan's new SSD works. When is it wise to wipe the old hard disk?",
+     "options": [
+      "After the SSD has worked well and files are checked",
+      "Before the copy is made, to give Ivan more space",
+      "As soon as the new SSD appears in Task Manager",
+      "While the old drive is still being copied across"
+     ],
+     "answer": 0,
+     "explain": "The old drive is the way back. Keep it until you are sure the new one is right.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can plan the move to an SSD, fit both common shapes on a practice PC and check that they are seen.</p>",
+     "remember": [
+      "Back up first.",
+      "Clone the drive, or do a clean install.",
+      "A 2.5-inch drive in a desktop needs data and power cables.",
+      "Keep the old drive until you are sure."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "upgrade-trouble",
+   "title": "Something Went Wrong?",
+   "summary": "Put right a dark screen, missing memory or a drive that is not seen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stay calm and work in order",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> For smoke, a burning smell, sparks or a swollen battery, stop. Switch off at the wall only if it is safe, and get an adult.</p></aside><p>Most upgrade problems have a small cause, such as a part that is not fully in. Change one thing at a time, so you know what helped. Every time you open the PC, make it safe again in the same order.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Dark screen after new memory",
+     "html": "<p>The fans turn but there is no picture. With new DDR5, wait first, because the PC may be in memory training. If it is still dark, the stick is often not pushed all the way in.</p><p>Make the PC safe, then press the stick down until both clips close. Still dark? Check the type and the slot in the manual, and try one stick at a time.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fans but no picture",
+     "html": "<p>Ivan fitted a second stick of DDR4, and now the screen stays dark. On the practice PC, click, or tap, Shut down. With no picture, this means holding the button until it goes off. Make the PC safe, choose memory slot 2 and press it in. Then close up and start.</p>",
+     "win": {
+      "lab": "upgrade",
+      "slots": {
+       "a": "ddr4-8",
+       "b": "ddr4-8"
+      },
+      "fault": "loose-b",
+      "want": {
+       "memory": 16
+      },
+      "do": [
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "push",
+        {
+         "slot": "b"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The screen is back and 16 GB is seen",
+       "fail": "Choose memory slot 2, press down until it clicks, then close and start.",
+       "what": "memory",
+       "is": 16
+      }
+     ],
+     "solution": [
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose memory slot 2.",
+      "Press down until it clicks.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC."
+     ],
+     "hint": "Look for a clip that is still open."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: go back to the old part",
+     "html": "<p>A new stick still gave no picture after Ivan checked it and tried again. Ivan has taken it out to return it, so both slots are empty. The files are backed up. Click, or tap, the safety buttons, then put the old 8 GB stick back in slot 1 and start the PC.</p>",
+     "win": {
+      "lab": "upgrade",
+      "slots": {
+       "a": null,
+       "b": null
+      },
+      "want": {
+       "memory": 8
+      },
+      "backup": true,
+      "parts": [
+       "ddr4-8"
+      ],
+      "do": [
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "fit",
+        {
+         "part": "ddr4-8",
+         "to": "a"
+        }
+       ],
+       [
+        "push",
+        {
+         "slot": "a"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The PC works again with its old memory",
+       "fail": "Fit the 8 GB stick in slot 1, press it in, close up and start.",
+       "what": "memory",
+       "is": 8
+      }
+     ],
+     "solution": [
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose the 8 GB memory, then memory slot 1.",
+      "Press down until it clicks.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC."
+     ],
+     "hint": "A PC needs at least one stick to start."
+    },
+    {
+     "type": "learn",
+     "title": "Less memory than you fitted",
+     "html": "<p>Check the total in Settings, System, About. If a whole stick is missing, check that both are fully in the right slots. The PC or your Windows edition may also have a limit.</p><p>A small gap is normal. <strong>Usable</strong> memory can be a little lower than fitted, because built-in graphics keeps some for drawing the screen.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Usable memory",
+       "say": "The memory left for Windows and apps after some is set aside."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A new drive is missing",
+     "html": "<p>Make the PC safe. For a 2.5-inch drive, check both cables at both ends. For M.2, check that the drive is fully in and screwed down.</p><p>If the cables are right, remember that a new empty drive must be set up in <strong>Disk Management</strong> before it shows in File Explorer. Only set up the new, empty one. The BIOS or UEFI screens may also show whether the port is switched on.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where is the SSD?",
+     "html": "<p>The club PC starts, but its new 2.5-inch SSD is not seen. The files are backed up. Click, or tap, the safety buttons, choose drive bay 2 and find the cable that is off. Then close up and start.</p>",
+     "win": {
+      "lab": "upgrade",
+      "drives": {
+       "bay1": "hdd",
+       "bay2": "ssd25",
+       "m2": null
+      },
+      "fault": "data",
+      "want": {
+       "drive": "ssd25"
+      },
+      "backup": true,
+      "do": [
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "cable",
+        {
+         "which": "data"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "The PC sees the SSD",
+       "fail": "Choose drive bay 2, connect the missing cable, then close up and start.",
+       "what": "seen",
+       "has": "ssd25"
+      }
+     ],
+     "solution": [
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose drive bay 2.",
+      "Press Connect data cable.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC."
+     ],
+     "hint": "A drive needs both of its cables."
+    },
+    {
+     "type": "learn",
+     "title": "Nothing happens at all",
+     "html": "<p>No lights and no fans usually points to power. With the cover on, check the plug, the wall switch and the switch on the back of the power supply, if it has one. For a dark screen, check the monitor's power and its cable.</p><p>On a laptop that will not start after its cover is refitted, unplug the charger and plug it in again. If nothing helps, put the old part back or ask a repair shop.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "About shows a little less usable memory than you fitted. The PC has built-in graphics. What does this mean?",
+     "options": [
+      "It is normal, as graphics keeps some memory",
+      "A stick is broken and must be thrown away",
+      "Windows has deleted part of the new memory",
+      "The power supply must be opened and checked"
+     ],
+     "answer": 0,
+     "explain": "Built-in graphics shares the memory, so a small gap is expected.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can deal with a dark screen, missing memory and a drive that hides, and you know when to stop.</p>",
+     "remember": [
+      "Make the PC safe each time you open it.",
+      "A dark screen often means memory is not fully in.",
+      "Check cables, screws and switches.",
+      "Go back to the old part if the fault stays."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-2-section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Test what you know, then upgrade Ivan's PC safely.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which sign suggests that more memory could help a PC?",
+     "options": [
+      "Memory stays nearly full with the usual apps open",
+      "The clock on the taskbar shows the wrong time",
+      "The keyboard has crumbs between some keys",
+      "The monitor looks too bright in the morning"
+     ],
+     "answer": 0,
+     "explain": "Task Manager shows when memory is the bottleneck.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which memory is usually made for a desktop PC?",
+     "options": [
+      "The longer kind, which is called DIMM",
+      "The shorter kind, which is called SO-DIMM",
+      "The soldered kind, fixed to a laptop board",
+      "Any kind, because every slot is the same"
+     ],
+     "answer": 0,
+     "explain": "Desktops usually take DIMMs. Laptops usually take SO-DIMMs.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is true about an M.2 drive?",
+     "options": [
+      "It may be SATA or NVMe, so check the manual",
+      "It is always NVMe, so it fits every M.2 slot",
+      "It needs a data cable and a power cable",
+      "It is a flat box that sits in a large drive bay"
+     ],
+     "answer": 0,
+     "explain": "M.2 describes the shape. The slot must accept that kind and length.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is the safe order before opening a desktop PC?",
+     "options": [
+      "Shut down, unplug, then hold the power button",
+      "Unplug, shut down, then put the PC to sleep",
+      "Sleep, open the case, then unplug the cable",
+      "Hold the power button, then leave it plugged in"
+     ],
+     "answer": 0,
+     "explain": "Shut down properly, cut the power, then use up what is left.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of a desktop PC must you never open?",
+     "options": [
+      "The metal box called the power supply",
+      "The outer side cover of the computer case",
+      "The two clips at the ends of a memory slot",
+      "The empty bay that can hold a second drive"
+     ],
+     "answer": 0,
+     "explain": "A power supply can hold dangerous electricity, even when unplugged.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A laptop's keyboard is bulging and the lid will not close. What is the right step?",
+     "options": [
+      "Stop using it, unplug it and get expert help",
+      "Press the case flat until the lid closes again",
+      "Keep charging it until the bulge goes down",
+      "Open it at once and pull out the battery"
+     ],
+     "answer": 0,
+     "explain": "These can be signs of a swollen battery, which needs care.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: Ivan's full upgrade",
+     "html": "<p>Ivan's desktop takes DDR4 DIMMs and has one free memory slot and one spare drive bay. Plan first, then work on the practice PC. Click, or tap, your way through the safety steps. Add memory to make 16 GB, add the SSD, close up, start and copy the old drive. Not every part on the table fits. For a real PC, work with an adult.</p>",
+     "win": {
+      "lab": "upgrade",
+      "turned": [
+       "ddr4-8"
+      ],
+      "want": {
+       "memory": 16,
+       "drive": "ssd25",
+       "copied": true
+      },
+      "parts": [
+       "ssd25",
+       "laptop-8",
+       "ddr5-16",
+       "ddr4-8"
+      ],
+      "do": [
+       [
+        "backup",
+        {}
+       ],
+       [
+        "off",
+        {}
+       ],
+       [
+        "unplug",
+        {}
+       ],
+       [
+        "drain",
+        {}
+       ],
+       [
+        "open",
+        {}
+       ],
+       [
+        "ground",
+        {}
+       ],
+       [
+        "turn",
+        {
+         "part": "ddr4-8"
+        }
+       ],
+       [
+        "fit",
+        {
+         "part": "ddr4-8",
+         "to": "b"
+        }
+       ],
+       [
+        "push",
+        {
+         "slot": "b"
+        }
+       ],
+       [
+        "fit",
+        {
+         "part": "ssd25",
+         "to": "bay2"
+        }
+       ],
+       [
+        "cable",
+        {
+         "which": "data"
+        }
+       ],
+       [
+        "cable",
+        {
+         "which": "power"
+        }
+       ],
+       [
+        "close",
+        {}
+       ],
+       [
+        "plug",
+        {}
+       ],
+       [
+        "start",
+        {}
+       ],
+       [
+        "copy",
+        {}
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "did",
+       "label": "The power left inside was used up",
+       "fail": "Follow the safe order: shut down, unplug, hold the power button, then open.",
+       "act": "drain"
+      },
+      {
+       "type": "is",
+       "label": "Ivan's files were backed up",
+       "fail": "Back up while the old PC still works.",
+       "what": "backup",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The PC sees 16 GB of memory",
+       "fail": "Fit the DDR4 desktop stick in slot 2 and press it until it clicks.",
+       "what": "memory",
+       "is": 16
+      },
+      {
+       "type": "is",
+       "label": "The PC sees the new SSD",
+       "fail": "Fit it in bay 2 with both cables.",
+       "what": "seen",
+       "has": "ssd25"
+      },
+      {
+       "type": "is",
+       "label": "The old drive has been copied",
+       "fail": "After starting, press Copy old drive to new.",
+       "what": "copied",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Back up files.",
+      "Press Shut down.",
+      "Press Unplug.",
+      "Press Hold power button.",
+      "Press Take cover off.",
+      "Press Touch bare metal.",
+      "Choose the 8 GB memory, DDR4, then press Turn the memory around.",
+      "Put it in memory slot 2.",
+      "Press down until it clicks.",
+      "Put the 2.5-inch SSD in drive bay 2.",
+      "Connect the data cable and the power cable.",
+      "Press Put cover on.",
+      "Press Plug in.",
+      "Press Start the PC.",
+      "Press Copy old drive to new."
+     ],
+     "hint": "Files first, safety second, parts third.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can judge whether an upgrade is worth it, pick parts that fit, work safely, add memory and an SSD, and track down common faults. On a real PC, take your time and ask for help when you need it.</p>",
+     "remember": [
+      "Find the problem before buying.",
+      "Match the part to the exact model.",
+      "Back up, then make the PC safe.",
+      "A repair shop is always a good choice."
+     ]
+    }
+   ]
+  }
+ ]
+}

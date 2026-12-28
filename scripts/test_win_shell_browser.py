@@ -19,7 +19,7 @@ var q = new URLSearchParams(location.search);
 if (q.get("page")) { document.documentElement.setAttribute("data-theme", q.get("page")); }
 var saved = {code: {}};
 var kit = { el: function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; },
-  progress: saved, saveProgress: function () {}, reveal: function () {}, revealFinish: function () {}, closeKeyboard: function () { return false; },
+  progress: saved, saveProgress: function () {}, reveal: function () {}, revealFinish: function () {}, resultThenContinue: function () {}, closeKeyboard: function () { return false; },
   waitForSettle: function (f) { f(); }, keyboardOpen: function () { return false; } };
 var win = JSON.parse(q.get("win") || "{}");
 var opts = q.get("try") ? { win: win } : { task: { win: win, checks: [{ type: "window", app: "notepad", snap: "left", fail: "Snap Notepad to the left." }] }, taskId: "t1", code: q.get("code") || "", onPass: function () { window.passed = true; } };

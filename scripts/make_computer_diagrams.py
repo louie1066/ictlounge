@@ -326,17 +326,17 @@ def add_sections():
         SECTION[n] = module.section
 
 
-def photos():
+def photos(stem="make_computer_course_s", pics=PICS):
     """The library photos that the section scripts name in PHOTOS, 640 wide."""
     for n in range(1, 12):
-        if not (ROOT / "scripts" / f"make_computer_course_s{n}.py").exists():
+        if not (ROOT / "scripts" / f"{stem}{n}.py").exists():
             continue
-        for name, source in importlib.import_module(f"make_computer_course_s{n}").__dict__.get("PHOTOS", {}).items():
+        for name, source in importlib.import_module(f"{stem}{n}").__dict__.get("PHOTOS", {}).items():
             source, box, turn = source if isinstance(source, tuple) else (source, None, 0)
             im = Image.open(ROOT / "content" / "image-library" / source).convert("RGB")
             if box:   # fractions of the width and height: left, top, right, bottom
                 im = im.crop(tuple(int(f * im.size[k % 2]) for k, f in enumerate(box))).rotate(turn, expand=True)
-            im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(PICS / name, quality=85)
+            im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(pics / name, quality=85)
 
 
 if __name__ == "__main__":

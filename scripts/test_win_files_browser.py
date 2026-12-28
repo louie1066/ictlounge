@@ -18,7 +18,7 @@ PAGE = r"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta n
 <script>
 var q = new URLSearchParams(location.search);
 var kit = { el: function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; },
-  progress: {code: {}}, saveProgress: function () {}, reveal: function () {}, revealFinish: function () {}, closeKeyboard: function () { return false; },
+  progress: {code: {}}, saveProgress: function () {}, reveal: function () {}, revealFinish: function () {}, resultThenContinue: function () {}, closeKeyboard: function () { return false; },
   waitForSettle: function (f) { f(); }, keyboardOpen: function () { return false; } };
 window.ed = WinCourse.editor(document.getElementById("mount"), { win: JSON.parse(q.get("win") || "{}") }, kit);
 </script></body></html>

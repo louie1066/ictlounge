@@ -24,12 +24,13 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-C = ROOT + "/content/computer-course/"
+COURSE = os.environ.get("COURSE", "computer-course")
+C = ROOT + "/content/%s/" % COURSE
 PORT = 8796
-B = "http://127.0.0.1:%d/computer-course/" % PORT
+B = "http://127.0.0.1:%d/%s/" % (PORT, COURSE)
 SHOTS = "/tmp/shots"
 WIDTHS = (320, 390, 768, 1024, 1280)
-MID = "connect-a-desktop-pc"          # the lesson for the mid-task reload and the "again" check
+MID = "connect-a-desktop-pc" if COURSE == "computer-course" else "add-memory"   # the lesson for the mid-task reload and the "again" check
 HIDE = ".site-header{display:none!important} html{scroll-behavior:auto!important}"
 WANT = set(sys.argv[1:])
 
@@ -251,7 +252,7 @@ def walk(browser, scheme, num, les):
             pg.add_style_tag(content=HIDE)
             chk(cur_index(pg) == 0, label, "Go through the lesson again did not go back to step 1")
             chk(pg.locator("[data-pc-quiz] input:checked").count() == 0, label, "answers were not cleared")
-            logs = pg.evaluate("()=>[...document.querySelectorAll('[data-pc-task]')].map(b=>{try{return JSON.parse(b.wdPage.get()).s.log.length}catch(e){return -1}})")
+            logs = pg.evaluate("()=>[...document.querySelectorAll('[data-pc-task]')].map(b=>{try{const v=b.wdPage.get(); if(!v){return 0} const d=JSON.parse(v); return (d.s||d).log.length}catch(e){return -1}})")
             chk(logs and all(x == 0 for x in logs), label, "saved work was not cleared:", logs)
     ctx.close()
 

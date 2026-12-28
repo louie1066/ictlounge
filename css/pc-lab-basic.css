@@ -94,3 +94,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .lab .lab-card, .lab .lab-box, .lab .lab-part, .lab .lab-thing { transition: border-color .15s, box-shadow .15s, background-color .15s; }
 }
+
+/* Sorting boards are taller than a phone screen: the message stays in view at the bottom. Taps and dropped cards go through it. */
+@media (max-width: 767.98px) { .lab--match + .lab-say { position: sticky; bottom: 6px; z-index: 3; padding-right: 70px; pointer-events: none; } }
