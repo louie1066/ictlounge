@@ -40,7 +40,7 @@
 .lesson .clk-wait { position: absolute; inset: 0; margin: 0; padding: 60px 14px; text-align: center; color: var(--text-muted); }
 .clk-small { padding: 16px; }
 .lesson .clk-away { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; background: var(--panel-red-bg); }
-.lesson li.is-now { font-weight: 700; }
+.lesson .clk-side-steps > li.is-now { font-weight: 700; }   /* only the full screen list marks the step in use: the written list stays plain */
 @media (min-width: 1024px) { .clk-guide { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
 
 /* Full screen: the guide stays above the tool */
