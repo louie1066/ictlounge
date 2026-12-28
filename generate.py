@@ -6575,10 +6575,37 @@ def load_tools():
     return tools
 
 
+# Sub-headings for the rows of the desktop Tools menu (like the PDF groups). Two for each row, so they sit side by side.
+TOOL_SUBGROUPS = {
+    "Number and data tools": [("Converters", ("number-base-converter", "twos-complement-converter", "text-to-binary-converter")),
+                              ("Files and data", ("file-size-calculator", "random-data-generator"))],
+    "Coding and logic tools": [("Code editors", ("html-css-js-editor", "python-editor", "markdown-editor")),
+                               ("Logic and blocks", ("truth-table", "logic-gate-simulator", "flowchart-creator", "clackety"))],
+    "Media tools": [("Images and codes", ("image-converter", "qr-code-generator")),
+                    ("Video and books", ("ebook-converter", "video-converter"))],
+    "Design tools": [("Colour", ("colour-converter", "accessible-colour-finder")),
+                     ("Make and build", ("cv-maker", "3d-designer"))],
+    "Teacher tools": [("In the classroom", ("name-picker", "group-maker")),
+                      ("Quizzes and papers", ("blast-off-quiz", "past-paper-finder"))],
+    "Codes and ciphers": [("Ciphers", ("caesar-cipher",)),
+                          ("Codes", ("morse-code", "base64"))],
+}
+
+
+def tool_subgroups(group, tools):
+    """[(sub-heading, [tools])] for one menu row. A tool not named in TOOL_SUBGROUPS is shown under "More"."""
+    by_id = {tool["id"]: tool for tool in tools}
+    subs = [(sub, [by_id.pop(i) for i in ids if i in by_id]) for sub, ids in TOOL_SUBGROUPS.get(group, [])]
+    if by_id:
+        subs.append(("More" if subs else group, list(by_id.values())))
+    return [(sub, items) for sub, items in subs if items]
+
+
 def tools_nav_group(root, nav_active):
     """The Tools entry in the tablet and larger header: a button that opens a panel. On desktop the panel has a row on the
     left for each part of the menu, and the selected row's tools show on the right. All the PDF tool groups are one row,
-    "PDF Tools", with a heading for each PDF group on the right. The other groups each have their own row."""
+    "PDF Tools", with a heading for each PDF group on the right. The other groups each have their own row, with the
+    sub-headings from TOOL_SUBGROUPS."""
     current = " is-current" if nav_active == "tools" else ""
 
     def group_block(group, tools):
@@ -6595,7 +6622,8 @@ def tools_nav_group(root, nav_active):
         body = "".join(group_block(g, t) for g, t in pdf_groups)
         items.append(("nav-tools-pdf", "PDF Tools", True, body))
     for number, (group, tools) in enumerate(other_groups, 1):
-        items.append((f"nav-tools-{number}", group, False, group_block(group, tools)))
+        body = "".join(group_block(sub, t) for sub, t in tool_subgroups(group, tools))
+        items.append((f"nav-tools-{number}", group, False, body))
     all_tools = nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools")
     # Each row is also a link to its category on the Tools landing page (the id is set in tools_index_content)
     hrefs = {"nav-tools-pdf": f"{root}tools/index.html#{slug('PDF Tools')}"}
@@ -6606,7 +6634,8 @@ def tools_nav_group(root, nav_active):
             f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
             + split_panel("nav-group-tools", "nav-group-panel--tools nav-group-panel--split", items,
                           list_class="nav-split-list--tools",
-                          foot=f'<div class="nav-mega-foot">{all_tools}</div>', hrefs=hrefs)
+                          foot=f'<div class="nav-mega-foot">{all_tools}</div>', hrefs=hrefs,
+                          grouped=tuple(item[0] for item in items))
             + '</div>')
 
 
