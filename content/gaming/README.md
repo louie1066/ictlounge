@@ -46,3 +46,7 @@ The weekly task opens a pull request on a branch named `gaming-YYYY-MM-DD`. The 
 - No review scores or review text copied from outlets. A story may say that an outlet reviewed a game, and link to it.
 - Pictures: game screenshots, key art, box art, logos and characters are copyrighted, so they are not used. Use Wikimedia Commons or Unsplash (Unsplash License only, never Unsplash+) photos (consoles, controllers, handhelds, hardware, gaming events with no identifiable private people) with the credit rule above, and fall back to a simple SVG drawn in code. Never draw a known game character, mascot or logo in an SVG. If Mark supplies his own photos or licensed images, record them in `content/gaming/photo-licences.md` with where they came from and the licence.
 - Each story keeps the same length as Tech News: 150 to 220 words, about 7 stories and about 1,500 words a page.
+
+## Fortnightly issues and saved leads (from January 2027)
+A new page comes out every two weeks and covers 14 days (Monday to Sunday, twice). Where this file says "week", read it as that two-week period.
+On the Sunday in between, a separate run saves leads for the first week in `gaming-candidates.md` on the branch `origin/news-candidates` (never on main). Before researching, run `git fetch origin news-candidates` and `git show origin/news-candidates:gaming-candidates.md`. Use it as leads only: check every story against its source again, then give the second week real attention. A story from the last weekend before the period may be included if the previous issue missed it.

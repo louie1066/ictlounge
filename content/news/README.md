@@ -38,3 +38,7 @@ Keep a spread of topics when choosing which stories to include, but do not move 
 
 ## Publishing
 The weekly task opens a pull request on a branch named `news-YYYY-MM-DD`. The workflow `.github/workflows/news-automerge.yml` merges it automatically about 20 hours later and starts the deploy, if the build and `check.py` pass and the PR changes only `content/news/` and `images/news/` files. To stop a week going out: close the pull request, or add the label `hold` to it. To publish sooner: merge it yourself.
+
+## Fortnightly issues and saved leads (from January 2027)
+A new page comes out every two weeks and covers 14 days (Monday to Sunday, twice). Where this file says "week", read it as that two-week period.
+On the Sunday in between, a separate run saves leads for the first week in `news-candidates.md` on the branch `origin/news-candidates` (never on main). Before researching, run `git fetch origin news-candidates` and `git show origin/news-candidates:news-candidates.md`. Use it as leads only: check every story against its source again, then give the second week real attention. A story from the last weekend before the period may be included if the previous issue missed it.

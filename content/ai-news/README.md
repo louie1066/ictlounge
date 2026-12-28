@@ -47,3 +47,7 @@ The weekly task opens a pull request on a branch named `ai-news-YYYY-MM-DD`. The
 - Rumours and leaks: leave them out. Give prices, dates and features only from an official source or a named-source report. Mark anything not yet official with a `news-caveat` line.
 - Pictures: real hardware, buildings, devices, robots or places that are part of the story. No AI-generated pictures, no glowing-brain or humanoid-robot stock pictures, and no screenshots of products. Use Wikimedia Commons or Unsplash (Unsplash License only, never Unsplash+) with the credit rule above, and fall back to a simple SVG drawn in code. If Mark supplies his own photos or licensed images, record them in `content/ai-news/photo-licences.md` with where they came from and the licence.
 - Each story keeps the same length as Tech News: 150 to 220 words, about 7 stories and about 1,500 words a page.
+
+## Fortnightly issues and saved leads (from January 2027)
+A new page comes out every two weeks and covers 14 days (Monday to Sunday, twice). Where this file says "week", read it as that two-week period.
+On the Sunday in between, a separate run saves leads for the first week in `ai-news-candidates.md` on the branch `origin/news-candidates` (never on main). Before researching, run `git fetch origin news-candidates` and `git show origin/news-candidates:ai-news-candidates.md`. Use it as leads only: check every story against its source again, then give the second week real attention. A story from the last weekend before the period may be included if the previous issue missed it.

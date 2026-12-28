@@ -689,7 +689,7 @@ HEADER_TIPS = {
     "School Lessons": "School lessons for KS3, IGCSE ICT and IGCSE Computer Science",
     "Coding Courses": "Step by step coding courses, from block coding to Python",
     "Computer Skills": "Excel, Word, PowerPoint and Access courses, step by step",
-    "News": "Weekly technology, AI and gaming news",
+    "News": "Technology, AI and gaming news every two weeks",
     "Blog": "Articles on computing history, gaming history and best-selling games",
     "Tools": "Free online tools for PDFs, numbers, code, images, video and colour",
     "Game Vault": "Open source games you can play in your browser",
@@ -2822,12 +2822,12 @@ def home_content(lessons=(), news=()):
         '<p>Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.</p>'
         f'<a class="lx-btn lx-btn--solid" href="tools/index.html">See all {tool_count} tools</a></div><div class="tool-links">{tool_html}</div></div></section>'
         '<section class="lx-sec lx-sec--paper" aria-labelledby="home-latest"><div class="lx-in"><div class="lx-head"><h2 id="home-latest">New on Compute Lounge</h2>'
-        '<p>Weekly tech, AI and gaming news, and longer stories about how computers and video games began.</p></div>'
+        '<p>Tech, AI and gaming news every two weeks, and longer stories about how computers and video games began.</p></div>'
         f'{home_latest(news)}</div></section>'
         '<section class="lx-sec" aria-labelledby="home-who"><div class="lx-in"><div class="lx-head"><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
         f'<div class="auds">{audience_html}</div></div></section>'
         '<section class="lx-sec lx-sec--paper" aria-labelledby="home-about"><div class="lx-in home-about"><div class="home-about-text"><h2 id="home-about">What Compute Lounge offers</h2>'
-        '<p>Free lessons for IGCSE ICT and Computer Science, coding courses from picture blocks to Python, computer skills courses, unit tests, summaries and online tools. There is also weekly tech, AI and gaming news, and articles on the history of computers and video games.</p>'
+        '<p>Free lessons for IGCSE ICT and Computer Science, coding courses from picture blocks to Python, computer skills courses, unit tests, summaries and online tools. There is also tech, AI and gaming news every two weeks, and articles on the history of computers and video games.</p>'
         '<p>The aim is to help people understand computing rather than just cram for it. Corrections and suggestions are welcome.</p>'
         '<p class="home-about-links"><a class="lx-text" href="about.html">About Compute Lounge</a><a class="lx-text" href="contact.html">Contact us</a></p></div>'
         f'<div class="method">{method_html}</div></div></section>'
@@ -2854,7 +2854,7 @@ def home_latest(news):
             seen.add(p["category"])
             side.append(story_card(blog_url(p), p["image"], p["image_alt"], p["title"], blog_label(p), p["summary"], kind="row"))
     lead = story_card(blog_url(posts[0]), posts[0]["image"], posts[0]["image_alt"], posts[0]["title"], blog_label(posts[0]), posts[0]["summary"], kind="lead") if posts else ""
-    links = [(f"{key}/index.html", NEWS_SECTIONS[key]["label"], "Every week") for key, items in news if items]
+    links = [(f"{key}/index.html", NEWS_SECTIONS[key]["label"], "Every two weeks") for key, items in news if items]
     for key, category in BLOG_CATEGORIES.items():
         if key in series_only():
             continue
@@ -3965,27 +3965,27 @@ NEWS_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 NEWS_SECTIONS = {
     "news": {
         "dir": ROOT / "content" / "news", "label": "Tech News", "folder": "content/news",
-        "description": "A short weekly summary of the main technology stories, written in plain English, with a link to the original report for every story.",
-        "intro": "A short weekly summary of the main technology stories, written in plain English. Each week covers artificial intelligence, cybersecurity, education technology and computer hardware, so you can keep up without reading dozens of sites. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every week.",
-        "search": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
+        "description": "A short summary, every two weeks, of the main technology stories, written in plain English, with a link to the original report for every story.",
+        "intro": "A short summary, every two weeks, of the main technology stories, written in plain English. Each issue covers artificial intelligence, cybersecurity, education technology and computer hardware, so you can keep up without reading dozens of sites. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every two weeks.",
+        "search": "A short summary, every two weeks, of the main technology stories, with a link to the original source for each one.",
         "image": "images/news/section-tech-sycamore.webp",
         "image_alt": "A Google Sycamore quantum processor chip in its silver metal holder, with the Google and Sycamore names engraved on it",
         "image_caption": 'Photo: Coldupnorth, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Sycamore_Quantum_Chip.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
     "ai-news": {
         "dir": ROOT / "content" / "ai-news", "label": "AI News", "folder": "content/ai-news",
-        "description": "A short weekly summary of the main artificial intelligence stories, written in plain English, with a link to the original report for every story.",
-        "intro": "A short weekly summary of the main artificial intelligence stories, written in plain English. Each week covers new AI models and tools, research, AI in education, safety and law, business and chips, and everyday uses. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every week.",
-        "search": "A short weekly summary of the main artificial intelligence stories, with a link to the original source for each one.",
+        "description": "A short summary, every two weeks, of the main artificial intelligence stories, written in plain English, with a link to the original report for every story.",
+        "intro": "A short summary, every two weeks, of the main artificial intelligence stories, written in plain English. Each issue covers new AI models and tools, research, AI in education, safety and law, business and chips, and everyday uses. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every two weeks.",
+        "search": "A short summary, every two weeks, of the main artificial intelligence stories, with a link to the original source for each one.",
         "image": "images/ai-news/section-ai-news.webp",
         "image_alt": "Server racks in a data centre behind mesh doors, with orange and blue network cables and rows of green lights",
         "image_caption": 'Photo: <a href="https://unsplash.com/@tvick" target="_blank" rel="noopener noreferrer">Taylor Vick<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://unsplash.com/photos/cable-network-M5tzZtFCOfs" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
     "gaming": {
         "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
-        "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
-        "intro": "A short weekly summary of the main gaming stories, written in plain English. Each week covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every week.",
-        "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
+        "description": "A short summary, every two weeks, of the main gaming stories, written in plain English, with a link to the original report for every story.",
+        "intro": "A short summary, every two weeks, of the main gaming stories, written in plain English. Each issue covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every two weeks.",
+        "search": "A short summary, every two weeks, of the main gaming stories, with a link to the original source for each one.",
         "image": "images/gaming/section-gaming-mega-drive-white-2.webp",
         "image_whole": True,   # white background: show the whole console
         "image_alt": "A black Sega Mega Drive games console with its controller, on a white background",
@@ -4570,9 +4570,9 @@ def blog_drawer_group(root, nav_active):
 
 # One line under each News menu name (the Tech News, AI News and Gaming News cards in the header panel).
 NEWS_MENU_BLURBS = {
-    "news": "Weekly technology stories in plain English",
-    "ai-news": "Weekly AI stories in plain English",
-    "gaming": "Weekly gaming stories in plain English",
+    "news": "Technology stories in plain English",
+    "ai-news": "AI stories in plain English",
+    "gaming": "Gaming stories in plain English",
 }
 
 
