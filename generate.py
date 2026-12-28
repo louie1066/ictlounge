@@ -1424,7 +1424,7 @@ def exam_title(title, course_key, kind):
     """A page title that names the exam: "Hardware and Software: IGCSE ICT 0417 Notes". Titles that already have a colon or
     a question mark take a bar instead of a second colon. Other courses keep the plain title."""
     exam = {"igcse-ict": "IGCSE ICT 0417", "igcse-cs": "IGCSE Computer Science 0478"}.get(course_key)
-    title = title.replace(" (continued)", " Part 2")
+    title = title.replace(" (continued)", " Part 2").removesuffix(TITLE_SUFFIX)
     if not exam:
         return title
     return f"{title}{' | ' if ':' in title or '?' in title else ': '}{exam} {kind}"
