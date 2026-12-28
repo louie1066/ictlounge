@@ -2831,7 +2831,8 @@ def home_content(lessons=(), news=()):
     hero = (
         '<section class="lx-band home-hero" aria-labelledby="home-title"><div class="lx-in home-hero-grid"><div>'
         '<h1 id="home-title">Learn ICT, Computer Science and coding, one clear lesson at a time</h1>'
-        '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT and Computer Science, plus coding courses for ages 4 to adult. '
+        '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT'
+        + ('' if "igcse-cs" in HIDDEN_COURSES else ' and Computer Science') + ', plus coding courses for ages 4 to adult. '
         'Every unit has diagrams, a short summary and a quick test.</p>'
         '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">Start IGCSE ICT</a>'
         + ('' if "igcse-cs" in HIDDEN_COURSES else '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a>') + '</div>'
