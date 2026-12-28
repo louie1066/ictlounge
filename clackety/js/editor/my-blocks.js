@@ -82,7 +82,10 @@
       node.extraState = { defId: def.id, id: param.id, name: param.name };
     } else if ((node.type === 'my_define' || node.type === 'my_call') && extra.id === oldId) {
       node.extraState = C.util.clone(def);
-      if (node.type === 'my_call') callInputs(node, def, loose);
+      if (node.type === 'my_call') {
+        delete node.extraState.warp;   // only the define block records it
+        callInputs(node, def, loose);
+      }
     }
     Object.keys(node.inputs || {}).forEach(function (key) {
       const input = node.inputs[key];
@@ -254,12 +257,15 @@
       row({ id: C.util.uid('q'), name: '', type: 'number' }).focus();
     });
 
+    const warp = el('input', { type: 'checkbox', id: 'mb-warp' });
+    warp.checked = !!start.warp;
+    const warpRow = el('label', { class: 'check' }, [warp, el('span', { text: 'Run without redrawing (all at once)' })]);
     const cancel = el('button', { type: 'button', class: 'key', text: 'Cancel' });
     const ok = el('button', { type: 'submit', class: 'key key-primary', text: 'OK' });
     const form = el('form', { novalidate: true }, [
       el('label', { for: 'mb-name', text: 'Name of the block' }), name,
       el('p', { class: 'hint-text', text: 'Parameters are values you give the block each time you use it.' }),
-      rows, add, error, el('div', { class: 'cl-dialog-foot' }, [cancel, ok])
+      rows, add, warpRow, error, el('div', { class: 'cl-dialog-foot' }, [cancel, ok])
     ]);
     const dialog = C.Dialogs.open({ title: title, body: form, className: 'myblocks-dialog' });
     let result = null;
@@ -283,6 +289,7 @@
         return;
       }
       result = { name: blockName, params: params };
+      if (warp.checked) result.warp = true;
       dialog.close();
     });
     return dialog.closed.then(function () { return result; });
@@ -306,7 +313,7 @@
     const taken = list().map(function (d) { return d.name; });
     return ask('Make a block', { name: '', params: [] }, taken).then(function (result) {
       if (!result) return null;
-      const def = { id: C.util.uid('p'), name: result.name, params: result.params };
+      const def = Object.assign({ id: C.util.uid('p') }, result);
       const spot = freeSpot();
       Blockly.Events.setGroup(true);
       const block = Blockly.serialization.blocks.append(
@@ -327,7 +334,7 @@
     const taken = all.filter(function (d) { return d.id !== defId; }).map(function (d) { return d.name; });
     return ask('Change ' + def.name, def, taken).then(function (result) {
       if (!result) return null;
-      const next = { id: def.id, name: result.name, params: result.params };
+      const next = Object.assign({ id: def.id }, result);
       Blockly.Events.setGroup(true);
       rewrite(ws.getTopBlocks(false), def.id, next);
       Blockly.Events.setGroup(false);

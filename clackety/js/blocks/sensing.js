@@ -24,6 +24,13 @@
   });
 
   C.Blocks.define({
+    type: 'se_colour_colour', cat: 'sensing', shape: 'boolean', stage: false,
+    rows: ['is my colour {MINE} on colour {OTHER}?'],
+    args: { MINE: { kind: 'colour', value: '#1F5FA8' }, OTHER: { kind: 'colour', value: '#D94F30' } },
+    tip: 'True if a part of me in the first colour is over something in the second colour.'
+  });
+
+  C.Blocks.define({
     type: 'se_key', cat: 'sensing', shape: 'boolean',
     rows: ['is the {KEY} key down?'],
     args: { KEY: { kind: 'drop', options: C.Blocks.keyOptions(), value: 'space' } },
@@ -78,5 +85,52 @@
     rows: ['how far to {TARGET}'],
     args: { TARGET: { kind: 'pick', source: 'distance', value: '_mouse_' } },
     tip: 'How far it is from my middle to the pointer or to the middle of that sprite.'
+  });
+
+  C.Blocks.define({
+    type: 'se_loudness', cat: 'sensing', shape: 'value',
+    rows: ['microphone loudness'], args: {},
+    tip: 'How loud it is near the microphone, from 0 to 100. Nothing is recorded or sent. 0 if there is no microphone.'
+  });
+
+  C.Blocks.define({
+    type: 'se_of', cat: 'sensing', shape: 'value',
+    rows: ['look up {WHAT} of {TARGET}'],
+    args: {
+      WHAT: {
+        kind: 'drop', value: 'x',
+        options: [['x', 'x'], ['y', 'y'], ['heading', 'heading'], ['costume number', 'costume_number'],
+          ['costume name', 'costume_name'], ['size', 'size'], ['backdrop number', 'backdrop_number'],
+          ['backdrop name', 'backdrop_name']]
+      },
+      TARGET: { kind: 'pick', source: 'subject', value: '_stage_' }
+    },
+    tip: 'Finds out where another sprite is, which way it faces or what it looks like. The stage has backdrops.'
+  });
+
+  C.Blocks.define({
+    type: 'se_date', cat: 'sensing', shape: 'value',
+    rows: ['the {PART} right now'],
+    args: {
+      PART: {
+        kind: 'drop', value: 'year',
+        options: [['year', 'year'], ['month', 'month'], ['date', 'date'], ['weekday (Monday is 1)', 'weekday'],
+          ['hour', 'hour'], ['minute', 'minute'], ['second', 'second']]
+      }
+    },
+    tip: 'A part of today’s date or time, from the clock of this device.'
+  });
+
+  C.Blocks.define({
+    type: 'se_days', cat: 'sensing', shape: 'value',
+    rows: ['days since 1 January 2000'], args: {},
+    tip: 'How many whole days have gone by since the first day of the year 2000.'
+  });
+
+  C.Blocks.define({
+    type: 'se_draggable', cat: 'sensing', shape: 'stack', stage: false,
+    rows: ['let people drag me: {CAN}'],
+    args: { CAN: { kind: 'drop', options: [['yes', 'yes'], ['no', 'no']], value: 'yes' } },
+    tip: 'Whether I can be dragged with the mouse or a finger while the program is running.'
   });
 })(globalThis.Clackety = globalThis.Clackety || {});

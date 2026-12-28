@@ -73,4 +73,19 @@
     const item = ctx.any('ITEM');
     return list(ctx).some(other => C.Coerce.equal(other, item));
   });
+
+  A.statement('li_insert', ctx => {
+    const item = ctx.any('ITEM');
+    const n = Math.round(ctx.num('N'));
+    const items = list(ctx);
+    if (items.length >= MAX_ITEMS) { ctx.rt.warn('list-full', ctx.node, ctx.target); return; }
+    if (n < 1 || n > items.length + 1) { ctx.rt.warn('list-index', ctx.node, ctx.target, { n }); return; }
+    items.splice(n - 1, 0, item);
+    changed(ctx);
+  });
+
+  A.reporter('li_find', ctx => {
+    const item = ctx.any('ITEM');
+    return list(ctx).findIndex(other => C.Coerce.equal(other, item)) + 1;
+  });
 })(globalThis.Clackety = globalThis.Clackety || {});

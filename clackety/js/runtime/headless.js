@@ -21,6 +21,7 @@
   // A simple world where every costume is a box.
   function world(options) {
     const colourTest = options && options.touchingColour;
+    const colourPair = options && options.colourOnColour;
     let rt = null;
 
     function bounds(t) {
@@ -58,6 +59,7 @@
         return b.left <= -C.STAGE.HALF_W || b.right >= C.STAGE.HALF_W || b.top >= C.STAGE.HALF_H || b.bottom <= -C.STAGE.HALF_H;
       },
       touchingColour(t, colour) { return t.visible && colourTest ? !!colourTest(t, colour) : false; },
+      colourOnColour(t, mine, other) { return t.visible && colourPair ? !!colourPair(t, mine, other) : false; },
       hitTest(x, y) {
         for (let i = rt ? rt.targets.length - 1 : -1; i >= 0; i--) {
           const t = rt.targets[i];
@@ -101,7 +103,7 @@
     const o = opts || {};
     let deadline = Infinity;
     const rt = C.Runtime.create({
-      project, world: o.world || world(), pen: o.pen, audio: o.audio, onEvent: o.onEvent,
+      project, world: o.world || world(), pen: o.pen, audio: o.audio, mic: o.mic, clock: o.clock, onEvent: o.onEvent,
       random: seeded(o.seed === undefined ? 1 : o.seed),
       // No time budget, so runs are repeatable; only a run that takes far too long is cut short.
       perfNow: () => (Date.now() > deadline ? Infinity : 0),

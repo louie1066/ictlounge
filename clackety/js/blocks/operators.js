@@ -121,4 +121,26 @@
     args: { N: { kind: 'num', value: 3.6 } },
     tip: 'The nearest whole number. A half goes up: 2.5 becomes 3.'
   });
+
+  C.Blocks.define({
+    type: 'op_contains', cat: 'operators', shape: 'boolean',
+    rows: ['does text {A} have {B} in it?'],
+    args: { A: { kind: 'text', value: 'banana' }, B: { kind: 'text', value: 'nan' } },
+    tip: 'True if the second piece of text is somewhere inside the first. Capital letters do not matter.'
+  });
+
+  C.Blocks.define({
+    type: 'op_maths', cat: 'operators', shape: 'value',
+    rows: ['apply {FUNC} to {N}'],
+    args: {
+      FUNC: {
+        kind: 'drop', value: 'sqrt',
+        options: [['remove minus', 'abs'], ['round down', 'floor'], ['round up', 'ceiling'], ['square root', 'sqrt'],
+          ['sin', 'sin'], ['cos', 'cos'], ['tan', 'tan'], ['asin', 'asin'], ['acos', 'acos'], ['atan', 'atan'],
+          ['ln', 'ln'], ['log', 'log'], ['e to the power', 'exp'], ['10 to the power', 'pow10']]
+      },
+      N: { kind: 'num', value: 9 }
+    },
+    tip: 'Does a piece of maths to the number. Angles are in degrees. If there is no answer, it gives 0.'
+  });
 })(globalThis.Clackety = globalThis.Clackety || {});

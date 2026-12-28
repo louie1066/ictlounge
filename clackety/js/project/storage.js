@@ -6,7 +6,8 @@
 
   const DB = 'clackety';
   const STORE = 'projects';
-  const WAIT = 800;
+  const WAIT = 800;       // quiet time before a save
+  const LONGEST = 3000;   // but never leave changes unsaved longer than this
   const PREFIX = 'clackety.';
   const NO_STORE = 'This browser is not letting Clackety save. Use Save to keep your work in a file.';
   const NO_ROOM = 'There is no room to autosave. Save your project as a file.';
@@ -324,7 +325,15 @@
       fail(NO_ROOM);
       return Promise.resolve(false);
     }
-    return write(record, force === true);
+    return track(record, force === true);
+  }
+
+  function track(record, force) {
+    writing = record;
+    return write(record, force).then(function (ok) {
+      if (writing === record) writing = null;
+      return ok;
+    });
   }
 
   function saveNow(force) {
@@ -335,11 +344,17 @@
     return flush(force === true);
   }
 
+  let waitingSince = 0;
+  let writing = null; // a save still on its way to the database
+
   function changed() {
     unsaved = true;
+    const now = Date.now();
+    if (!pending) waitingSince = now; // the first change not yet saved
     pending = { slot: C.Store.slot, project: C.Store.getProject() };
     stopTimer();
-    timer = setTimeout(flush, WAIT);
+    // Each change restarts the quiet time, so steady editing needs an upper limit too.
+    timer = setTimeout(flush, Math.max(0, Math.min(WAIT, waitingSince + LONGEST - now)));
   }
 
   function loaded(detail) {
@@ -420,14 +435,19 @@
     if (C.Editor && C.Editor.save) {
       try { C.Editor.save(); } catch (err) { console.error(err); }
     }
-    if (!pending || clash === pending.slot) return;
+    if (!pending) {
+      // A save cut off half way would be lost, so keep a copy of it too.
+      if (writing && clash !== writing.slot) writeBackup(writing);
+      return;
+    }
+    if (clash === pending.slot) return;
     try {
       const record = makeRecord(pending.slot, pending.project);
       writeBackup(record);
       memory.set(record.slot, record);
       stopTimer();
       pending = null;
-      write(record);
+      track(record, false);
     } catch (err) {
       console.error('Clackety: could not save before leaving', err);
     }

@@ -39,6 +39,14 @@
     return other && !other.isStage ? { x: other.x, y: other.y } : null;
   }
 
+  // As placeOf, or a random place on the stage.
+  function destination(ctx) {
+    const wanted = ctx.field('TARGET');
+    return wanted === '_random_'
+      ? { x: Math.floor(ctx.rt.random() * 601) - 300, y: Math.floor(ctx.rt.random() * 361) - 180 }
+      : placeOf(ctx, wanted);
+  }
+
   sprite('mo_forward', ctx => forward(ctx, ctx.num('DISTANCE')));
   sprite('mo_back', ctx => forward(ctx, -ctx.num('DISTANCE')));
   sprite('mo_left', (ctx, me) => turn(ctx, me.heading + ctx.num('ANGLE')));
@@ -54,19 +62,15 @@
   sprite('mo_jump_xy', ctx => move(ctx, ctx.num('X'), ctx.num('Y')));
 
   sprite('mo_jump_to', ctx => {
-    const wanted = ctx.field('TARGET');
-    const place = wanted === '_random_'
-      ? { x: Math.floor(ctx.rt.random() * 601) - 300, y: Math.floor(ctx.rt.random() * 361) - 180 }
-      : placeOf(ctx, wanted);
+    const place = destination(ctx);
     if (place) move(ctx, place.x, place.y);
   });
 
-  A.statement('mo_slide_xy', function* (ctx) {
+  // Moves the sprite in a straight line to (toX, toY), taking that many seconds.
+  function* slide(ctx, toX, toY, secs) {
     const { rt, target: me } = ctx;
-    if (me.isStage) return;
-    const x = C.util.clamp(ctx.num('X'), -LIMIT_X, LIMIT_X);
-    const y = C.util.clamp(ctx.num('Y'), -LIMIT_Y, LIMIT_Y);
-    const secs = ctx.num('SECS');
+    const x = C.util.clamp(toX, -LIMIT_X, LIMIT_X);
+    const y = C.util.clamp(toY, -LIMIT_Y, LIMIT_Y);
     if (secs <= 0) { move(ctx, x, y); return; }
     if (rt.stepping) { rt.time += secs; move(ctx, x, y); return; }
     const x0 = me.x, y0 = me.y, start = rt.time;
@@ -78,6 +82,17 @@
       else move(ctx, x0 + (x - x0) * part, y0 + (y - y0) * part);
       return part >= 1;
     });
+  }
+
+  A.statement('mo_slide_xy', function* (ctx) {
+    if (!ctx.target.isStage) yield* slide(ctx, ctx.num('X'), ctx.num('Y'), ctx.num('SECS'));
+  });
+
+  A.statement('mo_slide_to', function* (ctx) {
+    if (ctx.target.isStage) return;
+    const place = destination(ctx);
+    const secs = ctx.num('SECS');
+    if (place) yield* slide(ctx, place.x, place.y, secs);
   });
 
   sprite('mo_set_x', (ctx, me) => move(ctx, ctx.num('X'), me.y));

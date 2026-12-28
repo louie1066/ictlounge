@@ -112,3 +112,5 @@ body .blocklyDropDownArrow { background-color: var(--surface) !important; border
 
 /* The arrow on a drop-down inside a white slot (a note) is as dark as its words, not white on white. */
 #workspace .blocklyShadow .blocklyDropdownText tspan { fill: inherit !important; }
+/* The same on gold Pen blocks, whose words are dark. */
+#workspace .cl_pen .blocklyDropdownText tspan { fill: inherit !important; }

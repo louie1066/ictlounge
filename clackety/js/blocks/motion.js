@@ -69,6 +69,13 @@
   });
 
   C.Blocks.define({
+    type: 'mo_slide_to', cat: 'motion', shape: 'stack', stage: STAGE,
+    rows: ['slide to {TARGET} over {SECS} sec'],
+    args: { TARGET: { kind: 'pick', source: 'jump', value: '_random_' }, SECS: { kind: 'num', value: 1 } },
+    tip: 'Moves me smoothly to a random place, the pointer or another sprite. It aims for where that is when I set off.'
+  });
+
+  C.Blocks.define({
     type: 'mo_set_x', cat: 'motion', shape: 'stack', stage: STAGE,
     rows: ['put x at {X}'],
     args: { X: { kind: 'num', value: 0 } },

@@ -22,12 +22,14 @@
     thread.frames.push({ defId: proc.id, args });
     thread.deepest = Math.max(thread.deepest, thread.frames.length);
     thread.lastCall = node;
+    if (proc.warp) thread.warp++;
     try {
-      if (thread.frames.length > QUICK_DEPTH || rt.overBudget()) yield 'pass';
+      if ((thread.frames.length > QUICK_DEPTH && !thread.warp) || rt.overBudget()) yield 'pass';
       const end = yield* ctx.run(proc.body);
       return end === 'RETURN' ? undefined : end;
     } finally {
       thread.frames.pop();
+      if (proc.warp) thread.warp--;
     }
   });
 

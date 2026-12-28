@@ -18,7 +18,7 @@
   function cleanDefinition(state) {
     const s = state || {};
     const params = Array.isArray(s.params) ? s.params.slice(0, MAX_PARAMS) : [];
-    return {
+    const out = {
       id: String(s.id || ''),
       name: String(s.name || ''),
       params: params.map(function (p) {
@@ -29,6 +29,8 @@
         };
       })
     };
+    if (s.warp === true) out.warp = true;   // run without redrawing
+    return out;
   }
 
   function cleanArg(state) {
@@ -47,6 +49,7 @@
     head.appendField('define');
     if (st.name) head.appendField(st.name);
     st.params.forEach(function (p) { head.appendField('(' + p.name + ')'); });
+    if (st.warp) head.appendField('· all at once');
   }
 
   // The head of a call: its name, then for each parameter a label and a value slot.

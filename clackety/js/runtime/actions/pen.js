@@ -32,7 +32,7 @@
 
   sprite('pe_down', (ctx, me) => {
     me.pen.down = true;
-    ctx.rt.pen.line(me.x, me.y, me.x, me.y, me.pen.colour, me.pen.width);   // a dot
+    ctx.rt.pen.line(me.x, me.y, me.x, me.y, C.penPaint(me.pen), me.pen.width);   // a dot
     ctx.rt.redraw = true;
   });
   sprite('pe_up', (ctx, me) => { me.pen.down = false; });
@@ -58,6 +58,46 @@
   });
 
   sprite('pe_width', (ctx, me) => { me.pen.width = C.util.clamp(ctx.num('WIDTH'), 1, 100); });
+
+  sprite('pe_add_width', (ctx, me) => { me.pen.width = C.util.clamp(me.pen.width + ctx.num('AMOUNT'), 1, 100); });
+
+  // Hue, saturation and brightness, each of the last two from 0 to 100.
+  function toHsv(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    const h = !d ? 0 : max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return { h: h * 60, s: max ? d / max * 100 : 0, v: max * 100 };
+  }
+
+  function fromHsv({ h, s, v }) {
+    const part = n => {
+      const k = (n + h / 60) % 6;
+      const c = v / 100 * (1 - s / 100 * Math.max(0, Math.min(k, 4 - k, 1)));
+      return Math.round(c * 255).toString(16).padStart(2, '0');
+    };
+    return '#' + part(5) + part(3) + part(1);
+  }
+
+  // The exact values are remembered, so that a pen taken down to black or grey can come back to its colour.
+  const hsvOf = pen => (pen.hsv && pen.hsv.hex === pen.colour ? pen.hsv : toHsv(pen.colour));
+
+  function setTone(pen, tone, value) {
+    const next = C.util.clamp(value, 0, 100);
+    if (tone === 'see_through') { pen.seeThrough = next; return; }
+    const hsv = Object.assign({}, hsvOf(pen));
+    hsv[tone === 'saturation' ? 's' : 'v'] = next;
+    hsv.hex = fromHsv(hsv);
+    pen.hsv = hsv;
+    pen.colour = hsv.hex;
+  }
+
+  sprite('pe_set_tone', (ctx, me) => setTone(me.pen, ctx.field('TONE'), ctx.num('VALUE')));
+  sprite('pe_add_tone', (ctx, me) => {
+    const tone = ctx.field('TONE');
+    const now = tone === 'see_through' ? me.pen.seeThrough || 0 : hsvOf(me.pen)[tone === 'saturation' ? 's' : 'v'];
+    setTone(me.pen, tone, now + ctx.num('AMOUNT'));
+  });
 
   sprite('pe_stamp', (ctx, me) => {
     ctx.rt.pen.stamp(me);

@@ -140,11 +140,15 @@
         if (top.type === 'my_define') {
           const defId = own(hat.extra, 'id');
           if (typeof defId === 'string' && !out.procs[defId]) {
-            out.procs[defId] = { id: defId, name: C.Coerce.text(hat.extra.name), params: cleanParams(hat.extra), body };
+            out.procs[defId] = {
+              id: defId, name: C.Coerce.text(hat.extra.name), params: cleanParams(hat.extra), body,
+              warp: hat.extra.warp === true
+            };
           }
         } else {
-          out.hats.push({ id: hat.id, type: hat.type, fields: hat.fields, body });
+          out.hats.push({ id: hat.id, type: hat.type, fields: hat.fields, inputs: hat.inputs, stacks: {}, body });
           if (top.type === 'ev_key' || top.type === 'ev_click') this.program.listens = true;
+          if (top.type === 'ev_above') this.program.listens = this.program.watches = true;
         }
       }
       return out;
@@ -152,7 +156,7 @@
   }
 
   function compile(project) {
-    const program = { targets: Object.create(null), keysUsed: [], listens: false, warnings: [] };
+    const program = { targets: Object.create(null), keysUsed: [], listens: false, watches: false, warnings: [] };
     const keys = new Set();
     for (const sprite of list(own(project, 'sprites'))) {
       if (!isObject(sprite)) continue;

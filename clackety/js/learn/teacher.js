@@ -7,7 +7,7 @@
 
   const el = function (tag, props, children) { return C.util.el(tag, props, children); };
   const LEVELS = ['Easy', 'Getting harder', 'Tricky', 'Hard'];
-  const HATS = ['ev_go', 'ev_key', 'ev_click', 'ev_message', 'ct_clone_start'];
+  const HATS = ['ev_go', 'ev_key', 'ev_click', 'ev_message', 'ev_backdrop', 'ev_above', 'ct_clone_start'];
   const HANDS_ON = ['ev_key', 'ev_click', 'se_key', 'se_mouse_down', 'se_mouse_x', 'se_mouse_y'];
   const OPS = [['=', 'is'], ['!=', 'is not'], ['>', 'is more than'], ['<', 'is less than'], ['>=', 'is at least'], ['<=', 'is at most']];
   const KINDS = [

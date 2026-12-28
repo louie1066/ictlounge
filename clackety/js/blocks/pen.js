@@ -43,6 +43,32 @@
   });
 
   C.Blocks.define({
+    type: 'pe_add_width', cat: 'pen', shape: 'stack', stage: false,
+    rows: ['widen the pen by {AMOUNT}'],
+    args: { AMOUNT: { kind: 'num', value: 1 } },
+    tip: 'Makes my lines thicker. A negative number makes them thinner.'
+  });
+
+  const TONE = {
+    kind: 'drop', options: [['brightness', 'brightness'], ['saturation', 'saturation'], ['see-through', 'see_through']],
+    value: 'brightness'
+  };
+
+  C.Blocks.define({
+    type: 'pe_set_tone', cat: 'pen', shape: 'stack', stage: false,
+    rows: ['make the pen {TONE} {VALUE}'],
+    args: { TONE, VALUE: { kind: 'num', value: 50 } },
+    tip: 'From 0 to 100. Brightness 0 is black, saturation 0 is grey or white, see-through 100 cannot be seen.'
+  });
+
+  C.Blocks.define({
+    type: 'pe_add_tone', cat: 'pen', shape: 'stack', stage: false,
+    rows: ['add {AMOUNT} to pen {TONE}'],
+    args: { AMOUNT: { kind: 'num', value: 10 }, TONE },
+    tip: 'Changes the pen a little at a time. A negative number goes the other way.'
+  });
+
+  C.Blocks.define({
     type: 'pe_stamp', cat: 'pen', shape: 'stack', stage: false,
     rows: ['print a copy of me here'], args: {},
     tip: 'Prints my picture onto the stage. It stays there when I move away.'

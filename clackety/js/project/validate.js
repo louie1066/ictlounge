@@ -30,7 +30,7 @@
   const MAX_TEXT = 10000;
   const NAME_MAX = 24;
   const RESERVED = ['__proto__', 'constructor', 'prototype'];
-  const SPECIAL_PICKS = ['_mouse_', '_random_', '_me_'];
+  const SPECIAL_PICKS = ['_mouse_', '_random_', '_me_', '_stage_'];
   const TURN_STYLES = ['spin', 'flip', 'none'];
   const PARAM_TYPES = ['number', 'text', 'true-false'];
   const NAME_KINDS = { var: 'variable', list: 'list', message: 'message' };
@@ -318,6 +318,7 @@
       const name = freeName(label(own(extra, 'name'), NAME_MAX, 'my block', log), usedNames, log);
       usedNames.add(lower(name));
       const def = { id: claimId(oldId, 'p', usedIds, goodId, log), name: name, params: cleanParams(own(extra, 'params'), log) };
+      if (own(extra, 'warp') === true) def.warp = true;
       defs.set(top, def);
       if (typeof oldId === 'string' && !defs.has(oldId)) defs.set(oldId, def);
     });
@@ -355,6 +356,7 @@
         const def = at.defs.get(raw);
         if (!def) { log.flags.add('shape'); return null; }
         out.extraState = copyDef(def);
+        if (def.warp) out.extraState.warp = true;
       } else if (type === 'my_call') {
         const def = at.defs.get(own(extra, 'id'));
         if (!def) { log.flags.add('myblock'); return null; }

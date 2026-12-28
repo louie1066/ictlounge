@@ -64,4 +64,28 @@
 
   // Half goes up: 2.5 → 3, −2.5 → −2.
   A.reporter('op_round', ctx => Math.round(ctx.num('N')) || 0);
+
+  A.reporter('op_contains', ctx => ctx.text('A').toLowerCase().includes(ctx.text('B').toLowerCase()));
+
+  const RAD = Math.PI / 180;
+  // Takes off the tiny errors of binary sums, so that sin 180 is 0 and cos 60 is 0.5.
+  const tidy = v => Math.round(v * 1e10) / 1e10;
+  // NaN (no answer) becomes 0 in number(); so do the logs of 0 and below.
+  const MATHS = {
+    abs: Math.abs, floor: Math.floor, ceiling: Math.ceil, sqrt: Math.sqrt,
+    sin: n => tidy(Math.sin(n * RAD)),
+    cos: n => tidy(Math.cos(n * RAD)),
+    tan: n => (Math.abs(n % 180) === 90 ? 0 : tidy(Math.tan(n * RAD))),
+    asin: n => tidy(Math.asin(n) / RAD),
+    acos: n => tidy(Math.acos(n) / RAD),
+    atan: n => tidy(Math.atan(n) / RAD),
+    ln: n => (n > 0 ? Math.log(n) : 0),
+    log: n => (n > 0 ? Math.log10(n) : 0),
+    exp: Math.exp,
+    pow10: n => Math.pow(10, n)
+  };
+  A.reporter('op_maths', ctx => {
+    const fn = MATHS[ctx.field('FUNC')];
+    return fn ? number(fn(ctx.num('N'))) : 0;
+  });
 })(globalThis.Clackety = globalThis.Clackety || {});
