@@ -1348,7 +1348,8 @@ def progress(browser):
             el.get_by_role("button", name="Check").click()
         elif s["type"] == "code":
             el.locator(".pc-submit").click()
-            el.get_by_role("button", name="Show the full solution").click()
+            while el.get_by_role("button", name="Show the next step").count():
+                el.get_by_role("button", name="Show the next step").click()
             el.get_by_role("button", name="Do it on my practice PC").click()
             el.locator(".pc-submit").click()
             chk("is-pass" in el.locator(".pc-result").get_attribute("class"), les["id"], i, "Do it on my practice PC then Submit",

@@ -69,7 +69,7 @@ async def main():
             if ln==3 or ln==7: await pg.screenshot(path=f"/tmp/t{ln}-{st}.png")
             await c.close()
             for w in (1280,390):   # the help ladder: copy the solution in, then Submit
-                c,pg=await ctx_(b,w,les,st); await submit(pg); await pg.click(CUR+"[data-help=full]"); await pg.click(CUR+"[data-help=copy]"); await pg.wait_for_timeout(100); ok(await submit(pg),f"{tid} copied solution {w}",await text(pg)); ok(not pg.errs,tid,pg.errs); await c.close()
+                c,pg=await ctx_(b,w,les,st); await submit(pg); await pg.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR+"[data-help=next]"); await pg.click(CUR+"[data-help=copy]"); await pg.wait_for_timeout(100); ok(await submit(pg),f"{tid} copied solution {w}",await text(pg)); ok(not pg.errs,tid,pg.errs); await c.close()
         # work comes back after reload with its formats
         c,pg=await ctx_(b,1280,ID[2],6); await run(pg,[FO,ALL,*ft("Arial"),*sz(14)]); await pg.wait_for_timeout(1200); await pg.reload(); await pg.wait_for_timeout(300); ok(await pg.locator(CUR+".wd-page .wd-f-arial.wd-s-14").count()==3,"formats back after reload"); ok(not await submit(pg),"half done fails"); m=" ".join(await pg.locator(CUR+".pc-check-msg").all_inner_texts()); ok("in Arial" in m and "14 pt" in m,"messages",m); await c.close()
         # phone: the whole project with taps and the keys under the page

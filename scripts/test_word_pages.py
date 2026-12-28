@@ -30,7 +30,7 @@ async def main():
             for k,s in enumerate(les["steps"]):
                 if s["type"]!="code": continue
                 c=await b.new_context(viewport={"width":1280,"height":850}); await c.add_init_script(init("light",{"done":{},"reached":{les["id"]:k},"code":{},"last":"","help":{}})); pg=await c.new_page(); await pg.goto(B+les["id"]+".html"); await pg.wait_for_timeout(300); C=".pc-step.is-current "
-                await pg.click(C+".pc-submit"); await pg.wait_for_timeout(150); f=await pg.locator(C+".pc-result.is-fail").count(); await pg.click(C+"[data-help=full]"); await pg.click(C+"[data-help=copy]"); h=await pg.query_selector(C+"[data-pc-task]"); await pg.click(C+".pc-submit"); await pg.wait_for_timeout(200); g=await h.evaluate("e=>!!e.querySelector('.pc-result.is-pass')"); x=await pg.locator(".wd-rb-cut,.wd-rb-all").count(); n1+=1
+                await pg.click(C+".pc-submit"); await pg.wait_for_timeout(150); f=await pg.locator(C+".pc-result.is-fail").count(); await pg.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", C+"[data-help=next]"); await pg.click(C+"[data-help=copy]"); h=await pg.query_selector(C+"[data-pc-task]"); await pg.click(C+".pc-submit"); await pg.wait_for_timeout(200); g=await h.evaluate("e=>!!e.querySelector('.pc-result.is-pass')"); x=await pg.locator(".wd-rb-cut,.wd-rb-all").count(); n1+=1
                 if not(f and g and not x): bad+=1; print("S1",les["id"],k,f,g,x)
                 await c.close()
         print(seen,"screens,",n1,"Section 1 tasks, problems:",bad); await b.close()
