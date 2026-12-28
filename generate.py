@@ -2425,7 +2425,7 @@ def unit_page(key, topic, lessons, preview):
         '</div>\n'
         f'<p class="breadcrumb breadcrumb--bottom lesson-crumb lesson-crumb--page">{crumb}</p>'
     )
-    return f"{unit_title} | Compute Lounge", description, content
+    return unit_title, description, content
 
 
 # Shorter names for the unit cards on the course landing pages, so every card fits its title on one line (the same size as the
