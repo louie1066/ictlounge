@@ -19,6 +19,12 @@
 .clk-shots figcaption { margin-top: 6px; font-weight: 700; }
 @media (min-width: 700px) { .clk-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 
+/* The block lists of lesson 3: each box scrolls to the end of its list (Mark, 28 Dec 2026) */
+.clk-list { margin: 0; }
+.clk-list-box { max-height: clamp(240px, 55vh, 420px); overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; background: #fffdf8; }
+.clk-list-box img { display: block; max-width: 100%; height: auto; }
+.clk-list figcaption { margin-top: 6px; font-weight: 700; }
+
 /* The tool */
 .clk-tool { margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .clk-guide { display: grid; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--current-row); }

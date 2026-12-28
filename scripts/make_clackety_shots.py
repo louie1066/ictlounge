@@ -146,16 +146,18 @@ def basic(cam):
     for tab in ("python", "debugger", "challenge"):
         cam.load("meadow-2", "Tock", panel=tab)
         cam.snap(f"panel-{tab}", "#bottom-panel")
-    # Lesson 3: the ten categories, and the shapes
-    p.set_viewport_size({"width": 1280, "height": 760})
+    # Lesson 3: the ten categories. A very tall window, so that each picture holds its whole list; the page scrolls it in a box
+    p.set_viewport_size({"width": 1280, "height": 5200})
     cam.load("blank", "Tock")
+    p.add_style_tag(content=".blocklyFlyoutScrollbar { display: none !important }")
     for c in lib.CATS:
         p.evaluate("([c]) => Clackety.Palette.show(c)", [c])
-        p.wait_for_timeout(250)
-        x, y, w, h = cam.rect("#code-panel")
+        p.wait_for_timeout(400)
         f = cam.rect(".blocklyFlyout")
-        tall = p.evaluate("() => { const w = Clackety.Editor.ws.getFlyout().getWorkspace(); const b = w.getMetricsManager().getContentMetrics(); return b.height; }")
-        cam.snap(f"cat-{c}", [f[0], f[1], f[2], min(f[3], max(130, tall + 34), 470)])
+        tall = p.evaluate("() => { const w = Clackety.Editor.ws.getFlyout().getWorkspace(); return w.getMetricsManager().getContentMetrics().height; }")
+        if tall + 24 > f[3]:
+            sys.exit(f"The {c} list is taller than the window: make the window taller.")
+        cam.snap(f"cat-{c}", [f[0], f[1], f[2], max(130, tall + 24)])
     p.set_viewport_size({"width": 1280, "height": 800})
     cam.load("blank", "Tock")
     p.evaluate("""() => { const C = Clackety, ws = C.Editor.ws; C.Palette.setOpen(false);
