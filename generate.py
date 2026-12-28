@@ -693,6 +693,7 @@ HEADER_TIPS = {
     "Blog": "Articles on computing history, gaming history and best-selling games",
     "Tools": "Free online tools for PDFs, numbers, code, images, video and colour",
     "Game Vault": "Open source games you can play in your browser",
+    "Guides": "Free and paid PDF guides",
     "KS3": "KS3 ICT lessons for younger secondary students",
     "IGCSE ICT": "IGCSE ICT lessons, unit by unit",
     "IGCSE Computer Science": "IGCSE Computer Science lessons, unit by unit",
@@ -738,6 +739,7 @@ def drawer_link(href, label, active, extra=""):
 # Icon for each main row of the phone menu (24 x 24 stroke paths). The colour of each row is set in styles.css
 # (.drawer-group--courses and so on). Site Information has its row in templates/layout.html.
 DRAWER_ICONS = {
+    "guides": "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7",
     "home": "M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z",
     "courses": "M12 5L2 10l10 5 10-5zM6 12.2V17c2 1.6 4 2.2 6 2.2s4-.6 6-2.2v-4.8",
     "coding": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
@@ -1429,6 +1431,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     nav += [games_nav_group(root, nav_active)] if GAMES else []
+    nav += [nav_chip(f"{root}guides/index.html", "Guides", nav_active == "guides")]
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home", " drawer-home").replace(">Home<", f">{drawer_icon('home')}<span>Home</span><")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
@@ -1437,6 +1440,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
     drawer += [games_drawer_group(root, nav_active)] if GAMES else []
+    drawer += [drawer_link(f"{root}guides/index.html", "Guides", nav_active == "guides", " drawer-home").replace(">Guides<", f">{drawer_icon('guides')}<span>Guides</span><")]
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
     if share and path is not None:
         # The Share button sits beside the page's first heading (the page title), in the same row.
@@ -2152,7 +2156,7 @@ def unit_booklet(unit):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
-def booklet_card(unit):
+def booklet_card(unit, free=False):
     """The "booklet and files" card of a unit page (content/units/<unit>-booklet.json), shown under the heading card.
     Left: a page viewer of the free preview pages, then locked white pages. Only the preview pages exist on the site, so the
     rest of the booklet cannot be read or downloaded. Right: what the booklet holds, the price and the two buy buttons.
@@ -2177,7 +2181,7 @@ def booklet_card(unit):
             f'alt="{esc(b["page_alts"][i - 1])}"{"" if i == 1 else " loading=\"lazy\""}></li>' for i in range(1, n + 1))
         locked = "".join(
             f'<li class="bk-page bk-locked" id="bk-page-{n + k}"><div class="bk-lock"><span class="bk-lock-icon" aria-hidden="true">{LOCK_ICON}</span>'
-            f'<p class="bk-lock-title">Pages {n + 1} to {total}</p><p>The rest of the booklet is in the full version.</p></div></li>' for k in (1, 2))
+            f'<p class="bk-lock-title">Pages {n + 1} to {total}</p><p>The rest of the booklet is in the full version.</p></div></li>' for k in (1, 2) if not free)
         thumbs = "".join(
             f'<li><button type="button" class="bk-thumb" data-page="{i}" aria-label="Go to page {i}"><img src="../{folder}/thumb-{i:02d}.webp" '
             f'width="120" height="170" alt="" loading="lazy"></button></li>' for i in range(1, n + 1))
@@ -2190,16 +2194,21 @@ def booklet_card(unit):
             '<button type="button" class="bk-full" hidden>Full screen</button></p>\n'
             f'<ul class="bk-thumbs" aria-label="Page thumbnails" hidden>{thumbs}</ul>\n'
             '</div>\n')
+    elif free:
+        viewer = ""
     else:
         viewer = ('<div class="bk-viewer bk-viewer--empty">\n'
                   '<div class="bk-placeholder"><p class="bk-placeholder-title">Free preview coming soon</p>'
                   '<p>The first pages of the booklet will show here.</p></div>\n</div>\n')
     info = f'<p class="bk-intro">{esc(b["intro"] or "The step by step booklet for this unit is coming soon.")}</p>\n'
-    if b["price"]:
+    if free:
+        info += '<p class="bk-price"><span class="bk-price-amount">Free</span> <span class="bk-price-note">PDF download</span></p>\n'
+    elif b["price"]:
         info += f'<p class="bk-price"><span class="bk-price-amount">{esc(b["price"])}</span> <span class="bk-price-note">one-off, PDF download</span></p>\n'
     else:
         info += '<p class="bk-price"><span class="bk-price-soon">Price coming soon</span></p>\n'
-    info += f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b["etsy_url"] else ""}</p>\n'
+    if not free:
+        info += f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b["etsy_url"] else ""}</p>\n'
     if has_preview:
         info += f'<p class="bk-preview-note"><strong>Free preview:</strong> pages 1 to {n}. {esc(b["preview_text"])}</p>\n'
     if b["points"]:
@@ -2236,6 +2245,11 @@ def shop_guides():
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
+def shown_guides(kind=None):
+    """The PDF guides that visitors can see (not "hidden" in content/shop/guides.json). kind: "free" or "paid"."""
+    return [g for g in shop_guides() if not g.get("hidden") and (kind is None or g["kind"] == kind)]
+
+
 def shop_page(guide=None):
     """guides/index.html (guide=None) or the selling page of one guide."""
     title = guide["title"] if guide else "Guides"
@@ -2243,12 +2257,16 @@ def shop_page(guide=None):
     crumb = '<a href="../index.html">Home</a> / ' + (f'<a href="index.html">Guides</a> / <span aria-current="page">{esc(title)}</span>'
                                                     if guide else '<span aria-current="page">Guides</span>')
     if guide:
-        body = booklet_card(guide["id"]) + ('<section class="lesson-card"><p>One purchase is for one person. For class or school use, '
-                                            '<a href="../contact.html">contact us</a>.</p></section>\n')
+        free = guide["kind"] == "free"
+        body = booklet_card(guide["id"], free) + ('' if free else '<section class="lesson-card"><p>One purchase is for one person. For class or school use, '
+                                                  '<a href="../contact.html">contact us</a>.</p></section>\n')
     else:
-        cards = "".join(f'<a class="card card-link" href="{g["id"]}.html"><p class="card-label">{esc(g["tag"])}</p>'
-                        f'<h3 class="card-title">{esc(g["title"])}</h3><p class="card-text">{esc(g["summary"])}</p></a>' for g in shop_guides())
-        body = f'<section class="lesson-card"><h2 class="section-title">All guides</h2><div class="grid">{cards}</div></section>\n'
+        body = ""
+        for kind, heading in (("free", "Free guides"), ("paid", "Paid guides")):
+            cards = "".join(f'<a class="card card-link" href="{g["id"]}.html"><p class="card-label">{esc(g["tag"])}</p>'
+                            f'<h3 class="card-title">{esc(g["title"])}</h3><p class="card-text">{esc(g["summary"])}</p></a>' for g in shown_guides(kind))
+            inside = f'<div class="grid">{cards}</div>' if cards else f'<p>{heading} are coming soon.</p>'
+            body += f'<section class="lesson-card" id="{kind}"><h2 class="section-title">{heading}</h2>{inside}</section>\n'
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
             f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(title)}</h1>\n<p class="lead no-clamp">{esc(lead)}</p>\n</section>\n'
             f'{body}</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
@@ -3099,6 +3117,7 @@ FOOTER_EXPLORE = [
     ("Tools and Games", [
         ("Tools", "tools/index.html"),
         (GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html"),
+        ("PDF Guides", "guides/index.html"),
     ]),
 ]
 
@@ -3291,6 +3310,8 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     if GAMES:
         items = "".join(f'<li><a href="{GAME_VAULT_DIR}/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in GAMES)
         sections.append(f'<li><a href="{GAME_VAULT_DIR}/index.html">{esc(GAME_VAULT_NAME)}</a><ul>{items}</ul></li>')
+    items = "".join(f'<li><a href="guides/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in shown_guides())
+    sections.append(f'<li><a href="guides/index.html">PDF Guides</a>{f"<ul>{items}</ul>" if items else ""}</li>')
     # Each course or section gets an id from its folder (map-news, map-python-course), for the "Jump to" card.
     anchors = [re.match(r'<li><a href="([^/"]+)/index\.html"', item).group(1) for item in sections]
     sections = [item.replace("<li>", f'<li id="map-{folder}">', 1) for folder, item in zip(anchors, sections)]
@@ -3451,6 +3472,10 @@ def search_records(guides, lessons=(), preview=False, news=()):
         records.append(record("Game", GAME_VAULT_DIR, GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html", GAME_VAULT_INTRO))
         for game in GAMES:
             records.append(record("Game", GAME_VAULT_DIR, game["title"], f"{GAME_VAULT_DIR}/{game['id']}.html", game["summary"], body=game["body"]))
+    if shown_guides():
+        records.append(record("Guide", "lessons", "PDF Guides", "guides/index.html", "Free and paid PDF guides."))
+        for g in shown_guides():
+            records.append(record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"]))
     for g in guides:
         r = record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"], CATEGORIES[g["category"]][0],
                    keywords=", ".join(split_list(g["tools"])))
@@ -10611,30 +10636,18 @@ def main():
             paths.append(page)
             page_count += 1
 
-    # Paid PDF guides, hidden for now (Mark, 28 Dec 2026): not in the menus, site map or search, and noindex.
-    for g in [None] + shop_guides() if shop_guides() else []:
+    # PDF guides, free and paid. A hidden guide, and the list while it has no guides to show, are noindex and not in the site map.
+    for g in [None] + shop_guides():
         page = f"guides/{g['id']}.html" if g else "guides/index.html"
+        listed = bool(shown_guides()) if g is None else not g.get("hidden")
         write(OUT_DIR / page, render_page(
             template, root="../", title=(g["title"] if g else "PDF Guides") + " | Compute Lounge",
-            description=g["summary"] if g else "Printable step by step PDF guides from Compute Lounge, with free previews and samples.",
-            nav_active="", content=shop_page(g), path=page if g else "guides/",
-            extra_head='<meta name="robots" content="noindex">\n  '))
+            description=g["summary"] if g else "Free and paid printable PDF guides from Compute Lounge that take you through computing skills step by step.",
+            nav_active="guides", content=shop_page(g), path=page if g else "guides/",
+            extra_head="" if listed else '<meta name="robots" content="noindex">\n  '))
+        if listed:
+            paths.append(page if g else "guides/")
         page_count += 1
-
-    # Game Vault: the landing page and one page per game (content/games).
-    if GAMES:
-        write(OUT_DIR / GAME_VAULT_DIR / "index.html", render_page(
-            template, root="../", title=f"{GAME_VAULT_NAME}: Classic Open Source Games You Can Play Online | Compute Lounge",
-            description=GAME_VAULT_INTRO, nav_active="games", content=games_index_content(), path=f"{GAME_VAULT_DIR}/"))
-        paths.append(f"{GAME_VAULT_DIR}/")
-        page_count += 1
-        for game in GAMES:
-            page = f"{GAME_VAULT_DIR}/{game['id']}.html"
-            write(OUT_DIR / page, render_page(
-                template, root="../", title=game["page_title"], description=game["description"], nav_active="games",
-                content=game_page_content(game), path=page, share=True, extra_head=game_json_ld(game) + game_scripts(game)))
-            paths.append(page)
-            page_count += 1
 
     # Code with Tobbo and Tobbo's Coding Quest: the landing page and one page per built section (content/<slug>).
     for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
@@ -10731,9 +10744,7 @@ def main():
         f'<li><a href="{c["slug"]}/index.html">{esc(c["crumb"])}</a></li>'
         for c in PYCOURSES + [BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4] if c and c["slug"] in HIDDEN_COURSES)
     hidden_rows += "".join(f'<li><a href="{k}/index.html">{esc(v[0])}</a></li>' for k, v in CATEGORIES.items() if k in HIDDEN_COURSES)
-    if shop_guides():   # the hidden paid guides
-        hidden_rows += '<li><a href="guides/index.html">PDF Guides</a></li>' + "".join(
-            f'<li><a href="guides/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in shop_guides())
+    hidden_rows += "".join(f'<li><a href="guides/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in shop_guides() if g.get("hidden"))
     write(OUT_DIR / HIDDEN_LIST_PAGE, render_page(
         template, root="", title="Hidden courses | Compute Lounge",
         description="Courses that are hidden from visitors while they are being checked. This page is not listed anywhere on Compute Lounge.",
