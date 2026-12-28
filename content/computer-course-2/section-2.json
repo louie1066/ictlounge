@@ -97,7 +97,7 @@
     {
      "type": "code",
      "title": "Your turn: free fixes for Ivan",
-     "html": "<p>Ivan's PC has a web browser open that nobody is using. Click, or tap, its close button. In <strong>Settings</strong>, go to <strong>Apps</strong>, then <strong>Startup</strong>, and switch off <strong>Media Player</strong>. Then go to <strong>System</strong>, <strong>Storage</strong>, <strong>Temporary files</strong>. Remove the temporary files and thumbnails. Leave <strong>Downloads</strong> unticked.</p>",
+     "html": "<p>Ivan's PC has a web browser open that nobody is using. Click, or tap, its close button. In <strong>Settings</strong>, go to <strong>Apps</strong>, then <strong>Startup</strong>, and switch off <strong>Media Player</strong>. Then go back and open <strong>System</strong>, <strong>Storage</strong>, <strong>Temporary files</strong>. Two boxes are already ticked: temporary files and thumbnails. Remove those, and leave <strong>Downloads</strong> without a tick.</p>",
      "win": {
       "specs": "ivan",
       "open": [
@@ -163,7 +163,7 @@
       "Open Settings, then Apps, then Startup.",
       "Switch off Media Player.",
       "Open System, Storage, Temporary files.",
-      "Tick Temporary files and Thumbnails only.",
+      "Leave the ticks on Temporary files and Thumbnails.",
       "Choose Remove files, then Continue."
      ],
      "hint": "Three jobs: close, stop at startup, clean up."
@@ -446,7 +446,7 @@
     {
      "type": "code",
      "title": "Your turn: will it fit Ivan's PC?",
-     "html": "<p>Use the manual lines above for Ivan's desktop. Click, or tap, a card, then tap a box.</p>",
+     "html": "<p>Here are the lines from the manual of Ivan's desktop. Click, or tap, a card, then tap a box.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What this PC takes</th></tr></thead><tbody><tr><td>Memory</td><td>DDR4 DIMM, 2 slots, 32 GB at most</td></tr><tr><td>Spare drive space</td><td>One bay for a 2.5-inch SATA drive</td></tr></tbody></table></div>",
      "win": {
       "lab": "match",
       "boxes": [
@@ -542,7 +542,7 @@
       "Put the DDR4 DIMM in Fits.",
       "Put the SO-DIMM in Does not fit.",
       "Put the DDR5 card in Does not fit.",
-      "Put the 2.5-inch SSD in Fits.",
+      "Put the 2.5-inch SATA SSD in Fits.",
       "Put the DDR3 card in Does not fit."
      ],
      "hint": "Check the family and the length on every memory card."
@@ -2113,7 +2113,7 @@
       "Press Hold power button.",
       "Press Take cover off.",
       "Press Touch bare metal.",
-      "Choose the 8 GB memory, DDR4, and turn it around.",
+      "Choose the 8 GB memory, DDR4, then press Turn the memory around.",
       "Put it in memory slot 2.",
       "Press down until it clicks.",
       "Put the 2.5-inch SSD in drive bay 2.",

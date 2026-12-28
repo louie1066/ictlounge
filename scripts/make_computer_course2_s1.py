@@ -119,7 +119,7 @@ claims_win, claims_do = match(
      ("cores", "Some programs gain from more cores", "fair", "Others mostly lean on one fast core."),
      ("double", "8 cores is always twice as fast as 4", "not", "Many programs cannot share their work that well."),
      ("test", "Speed tests help compare chips", "fair", "These tests are called benchmarks."),
-     ("name", "A bigger model number always wins", "not", "Names differ between makers and years, so check tests.")])
+     ("name", "A bigger model number always wins", "not", "Names differ between makers and years. Look at speed tests instead.")])
 
 processor_lesson = lesson("the-processor", "The Processor", "See what the processor does and how to judge it fairly.",
     learn("The part that does the work", "<p>The <strong>processor</strong>, also called the <strong>CPU</strong>, carries out the instructions "
@@ -396,8 +396,8 @@ run_lesson = lesson("will-it-run", "Will It Run on My PC?", "Compare a PC's spec
           + "<p>If something is missing, ask the seller.</p><!--term-->",
           terms=[term("Refurbished", "Used before, then checked and sold again.")],
           image=pic("reading-an-advert.svg", "A magnifying glass over a PC advert that lists processor, memory, SSD, Windows and condition.")),
-    task("Your turn: check an advert", "<p>Ivan found some adverts online. On the sorting board, tap each line, then tap whether it is clear or "
-         "needs a question.</p>", advert_win, advert_do, DONE,
+    task("Your turn: check an advert", "<p>Ivan found some adverts online. On the sorting board, tap each line, then tap <strong>Clear information</strong> or "
+         "<strong>Ask before buying</strong>.</p>", advert_win, advert_do, DONE,
          ["Put the processor model, 512 GB SSD and 16 GB RAM in Clear information.",
           "Put the super fast, huge drive and no word on condition cards in Ask before buying."],
          "A clear line tells you exactly what you would get."),
@@ -439,8 +439,8 @@ quiz_lesson = lesson("computer-2-section-1-quiz-and-project", "Section 1 Quiz an
          ["Look up speed tests for both of the chips", "Choose whichever one has the higher GHz",
           "Choose whichever one has the longer name", "Look at the size of the drive beside each"],
          "Benchmarks compare real work, which GHz alone cannot do."),
-    task("Project: a report on Ivan's PC", "<p>Ivan wants one page he can show to anyone who helps him. Use his practice PC. First click, or "
-         "tap, the Browser's icon and close it, as he does not need it. Then use <strong>Settings</strong> and <strong>Task Manager</strong> to "
+    task("Project: a report on Ivan's PC", "<p>Ivan wants one page he can show to anyone who helps him. Use his practice PC. The Browser is open "
+         "in front. First click, or tap, its X to close it, as he does not need it. Then use <strong>Settings</strong> and <strong>Task Manager</strong> to "
          "write a report in Notepad with:</p>"
          + bullets("the processor", "the installed RAM", "the type of drive and its free space", "the system type")
          + "<p>Save it in <strong>Documents</strong> with the name <strong>PC report</strong>.</p>",

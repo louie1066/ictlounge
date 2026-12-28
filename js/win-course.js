@@ -1811,7 +1811,7 @@
           : "<p><strong>Not yet.</strong> Read the red notes in the list above, change your work, then click Submit again.</p>";
         say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
         if (passed && opts.onPass) { opts.onPass(); }
-        var scroll = function () { if (passed) { kit.revealFinish(shell.desk); } else { kit.reveal(result, false); } };
+        var scroll = function () { if (passed) { kit.resultThenContinue(result); } else { kit.reveal(result, false); } };
         if (typing) { kit.waitForSettle(scroll); } else { scroll(); }
       });
       G.addEventListener("pagehide", keep);

@@ -80,8 +80,8 @@ worth = lesson("is-an-upgrade-worth-it", "Is an Upgrade Worth It?", "Find the sl
           + "<p>Then use the PC for a few days. If it is fine now, you have saved your money.</p>"),
     task("Your turn: free fixes for Ivan", "<p>Ivan's PC has a web browser open that nobody is using. Click, or tap, its close button. In "
          "<strong>Settings</strong>, go to <strong>Apps</strong>, then <strong>Startup</strong>, and switch off <strong>Media Player</strong>. "
-         "Then go to <strong>System</strong>, <strong>Storage</strong>, <strong>Temporary files</strong>. Remove the temporary files and "
-         "thumbnails. Leave <strong>Downloads</strong> unticked.</p>",
+         "Then go back and open <strong>System</strong>, <strong>Storage</strong>, <strong>Temporary files</strong>. Two boxes are already ticked: "
+         "temporary files and thumbnails. Remove those, and leave <strong>Downloads</strong> without a tick.</p>",
          {"specs": "ivan", "open": ["browser"]},
          [("close", {"app": "browser"}), ("startup", {"app": "player", "on": False}), ("cleanup", {"items": ["temp", "thumbs"]})],
          [check("closed", "The unused browser is closed", "Close the browser window with its X button.", app="browser"),
@@ -91,7 +91,7 @@ worth = lesson("is-an-upgrade-worth-it", "Is an Upgrade Worth It?", "Find the sl
                 what="store.temp.temp", is_=0),
           check("is", "The thumbnails are gone", "Keep Thumbnails ticked too, then remove the files.", what="store.temp.thumbs", is_=0)],
          ["Close the browser.", "Open Settings, then Apps, then Startup.", "Switch off Media Player.", "Open System, Storage, Temporary files.",
-          "Tick Temporary files and Thumbnails only.", "Choose Remove files, then Continue."],
+          "Leave the ticks on Temporary files and Thumbnails.", "Choose Remove files, then Continue."],
          "Three jobs: close, stop at startup, clean up."),
     learn("Which upgrade gives the most?", "<p>On many older PCs, two upgrades make the biggest difference.</p>"
           + table(["If you notice this", "Think about"],
@@ -129,6 +129,7 @@ worth = lesson("is-an-upgrade-worth-it", "Is an Upgrade Worth It?", "Find the sl
 
 # ---------------------------------------------------------------- 2. Find parts that fit
 MEMF = "Documents/Ivan memory.txt"
+IVAN_MANUAL = table(["Part", "What this PC takes"], ["Memory", "DDR4 DIMM, 2 slots, 32 GB at most"], ["Spare drive space", "One bay for a 2.5-inch SATA drive"])
 MEMF_TEXT = "Ivan's memory\nDIMM, 8 GB now, 1 of 2 slots used\n"
 
 fit = lesson("find-parts-that-fit", "Find Parts That Fit", "Check memory and drive types so that a new part fits your PC.",
@@ -164,10 +165,10 @@ fit = lesson("find-parts-that-fit", "Find Parts That Fit", "Check memory and dri
           terms=[term("M.2", "A small, thin shape of drive that fits a slot on the motherboard.")],
           image=pic("sata-and-m2-drives.svg", "A flat 2.5-inch drive and two thin M.2 drives, one SATA and one NVMe.")),
     learn("Where to check", "<p>Here is the kind of line you might find in a manual. This one is made up for Ivan's desktop.</p>"
-          + table(["Part", "What this PC takes"], ["Memory", "DDR4 DIMM, 2 slots, 32 GB at most"], ["Spare drive space", "One bay for a 2.5-inch SATA drive"])
+          + IVAN_MANUAL
           + "<p>Some memory makers offer a free look-up or scanning tool on their websites. It lists parts for your model. Treat it as a helper, "
           "and check the answer against the manual.</p>"),
-    task("Your turn: will it fit Ivan's PC?", "<p>Use the manual lines above for Ivan's desktop. Click, or tap, a card, then tap a box.</p>",
+    task("Your turn: will it fit Ivan's PC?", "<p>Here are the lines from the manual of Ivan's desktop. Click, or tap, a card, then tap a box.</p>" + IVAN_MANUAL,
          {"lab": "match",
           "boxes": [{"id": "yes", "label": "Fits"}, {"id": "no", "label": "Does not fit"}],
           "cards": [{"id": "d4", "label": "8 GB DDR4 DIMM", "box": "yes", "why": "Right family, right length and well under the limit."},
@@ -177,7 +178,7 @@ fit = lesson("find-parts-that-fit", "Find Parts That Fit", "Check memory and dri
                     {"id": "d3", "label": "8 GB DDR3 DIMM", "box": "no", "why": "DDR3 and DDR4 do not mix."}]},
          [("put", {"card": c, "box": b}) for c, b in [("d4", "yes"), ("so", "no"), ("d5", "no"), ("sata", "yes"), ("d3", "no")]],
          [check("is", "Every part is in the right box", "Read the manual table again, then place the cards that are left.", what="done", is_=True)],
-         ["Put the DDR4 DIMM in Fits.", "Put the SO-DIMM in Does not fit.", "Put the DDR5 card in Does not fit.", "Put the 2.5-inch SSD in Fits.",
+         ["Put the DDR4 DIMM in Fits.", "Put the SO-DIMM in Does not fit.", "Put the DDR5 card in Does not fit.", "Put the 2.5-inch SATA SSD in Fits.",
           "Put the DDR3 card in Does not fit."],
          "Check the family and the length on every memory card."),
     fill("Complete the shopping rules.",
@@ -493,7 +494,7 @@ final = lesson("computer-2-section-2-quiz-and-project", "Section 2 Quiz and Proj
           check("is", "The PC sees 16 GB of memory", "Fit the DDR4 desktop stick in slot 2 and press it until it clicks.", what="memory", is_=16),
           check("is", "The PC sees the new SSD", "Fit it in bay 2 with both cables.", what="seen", has="ssd25"),
           check("is", "The old drive has been copied", "After starting, press Copy old drive to new.", what="copied", is_=True)],
-         BACK_WORDS + SAFE_WORDS + ["Choose the 8 GB memory, DDR4, and turn it around.", "Put it in memory slot 2.", "Press down until it clicks.",
+         BACK_WORDS + SAFE_WORDS + ["Choose the 8 GB memory, DDR4, then press Turn the memory around.", "Put it in memory slot 2.", "Press down until it clicks.",
                                     "Put the 2.5-inch SSD in drive bay 2.", "Connect the data cable and the power cable."] + END_WORDS
          + ["Press Copy old drive to new."],
          "Files first, safety second, parts third.", project=True),

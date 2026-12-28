@@ -376,7 +376,7 @@
         "id": "name",
         "label": "A bigger model number always wins",
         "box": "not",
-        "why": "Names differ between makers and years, so check tests."
+        "why": "Names differ between makers and years. Look at speed tests instead."
        }
       ],
       "do": [
@@ -1424,7 +1424,7 @@
     {
      "type": "code",
      "title": "Your turn: check an advert",
-     "html": "<p>Ivan found some adverts online. On the sorting board, tap each line, then tap whether it is clear or needs a question.</p>",
+     "html": "<p>Ivan found some adverts online. On the sorting board, tap each line, then tap <strong>Clear information</strong> or <strong>Ask before buying</strong>.</p>",
      "win": {
       "lab": "match",
       "boxes": [
@@ -1651,7 +1651,7 @@
     {
      "type": "code",
      "title": "Project: a report on Ivan's PC",
-     "html": "<p>Ivan wants one page he can show to anyone who helps him. Use his practice PC. First click, or tap, the Browser's icon and close it, as he does not need it. Then use <strong>Settings</strong> and <strong>Task Manager</strong> to write a report in Notepad with:</p><ul><li>the processor</li><li>the installed RAM</li><li>the type of drive and its free space</li><li>the system type</li></ul><p>Save it in <strong>Documents</strong> with the name <strong>PC report</strong>.</p>",
+     "html": "<p>Ivan wants one page he can show to anyone who helps him. Use his practice PC. The Browser is open in front. First click, or tap, its X to close it, as he does not need it. Then use <strong>Settings</strong> and <strong>Task Manager</strong> to write a report in Notepad with:</p><ul><li>the processor</li><li>the installed RAM</li><li>the type of drive and its free space</li><li>the system type</li></ul><p>Save it in <strong>Documents</strong> with the name <strong>PC report</strong>.</p>",
      "win": {
       "specs": "ivan",
       "open": [
