@@ -7,11 +7,13 @@ Reads guides.csv (drafts included) and reports problems the build would not catc
 Exit code is 1 if there are any errors, so it can also run in an automatic check.
 Use:  python3 check.py --drafts-only   to look at unpublished guides only.
 """
+import html
 import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote, urljoin
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -33,6 +35,35 @@ def svg_problem(name):
     except ET.ParseError as exc:
         return f"not valid SVG ({exc})"
     return None
+
+
+def broken_links():
+    """Links in the finished site (build/) that lead to a page or file that was not built: {target: [pages that link to it]}.
+    Returns two of these: links on visible pages, and links on hidden (noindex) pages. Both are empty when build/ is missing."""
+    build = ROOT / "build"
+    shown, hidden = {}, {}
+    if not (build / "index.html").exists():
+        return shown, hidden
+    files = {p.relative_to(build).as_posix() for p in build.rglob("*") if p.is_file()}
+    redirects = {line.split()[0].lstrip("/") for line in (build / "_redirects").read_text(encoding="utf-8").splitlines()
+                 if line.strip() and not line.startswith("#")} if (build / "_redirects").exists() else set()
+    known = {}
+    for name in sorted(f for f in files if f.endswith(".html")):
+        text = (build / name).read_text(encoding="utf-8", errors="replace")
+        bucket = hidden if re.search(r'<meta name="robots" content="[^"]*noindex', text) and name != "404.html" else shown
+        base = "/" if "<base href" in text else "/" + name
+        text = re.sub(r"<script\b.*?</script>", "", text, flags=re.S)
+        for href in set(re.findall(r'<a\b[^>]*? href="([^"#?]+)', text)):
+            url = urljoin(G.SITE_URL + base, html.unescape(href))
+            if not url.startswith(G.SITE_URL + "/"):
+                continue
+            target = unquote(url[len(G.SITE_URL) + 1:])
+            if target not in known:
+                known[target] = (target in files or target in redirects or target.startswith("api/")
+                                 or (target == "" or target.endswith("/")) and target + "index.html" in files)
+            if not known[target]:
+                bucket.setdefault(target, []).append(name)
+    return shown, hidden
 
 
 def main():
@@ -113,6 +144,12 @@ def main():
     unused = sorted(on_disk - used_images)
     if unused and not drafts_only:
         warnings.append(f"{len(unused)} SVG files in images/ are not used by any guide (first few: {', '.join(unused[:5])})")
+
+    # Broken links in the finished site. Run generate.py first; a missing page stops publishing.
+    shown, hidden = broken_links()
+    for bucket, out in ((shown, errors), (hidden, warnings)):
+        for target, pages in sorted(bucket.items()):
+            out.append(f"broken link to /{target} on {len(pages)} page(s), first: {pages[0]}")
 
     print(f"Checked {sum(status.values())} guides ({status['published']} published, {status['draft']} draft).")
     for item in errors:

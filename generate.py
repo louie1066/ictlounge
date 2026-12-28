@@ -10649,6 +10649,21 @@ def main():
             paths.append(page if g else "guides/")
         page_count += 1
 
+    # Game Vault: the landing page and one page per game (content/games).
+    if GAMES:
+        write(OUT_DIR / GAME_VAULT_DIR / "index.html", render_page(
+            template, root="../", title=f"{GAME_VAULT_NAME}: Classic Open Source Games You Can Play Online | Compute Lounge",
+            description=GAME_VAULT_INTRO, nav_active="games", content=games_index_content(), path=f"{GAME_VAULT_DIR}/"))
+        paths.append(f"{GAME_VAULT_DIR}/")
+        page_count += 1
+        for game in GAMES:
+            page = f"{GAME_VAULT_DIR}/{game['id']}.html"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=game["page_title"], description=game["description"], nav_active="games",
+                content=game_page_content(game), path=page, share=True, extra_head=game_json_ld(game) + game_scripts(game)))
+            paths.append(page)
+            page_count += 1
+
     # Code with Tobbo and Tobbo's Coding Quest: the landing page and one page per built section (content/<slug>).
     for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
         if not bc:
