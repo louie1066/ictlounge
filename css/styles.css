@@ -11999,11 +11999,23 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--top:not(:only-child) img { object-position: 50% 0; }
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--upper:not(:only-child) img { object-position: 50% 30%; }
 }
+/* Computer Systems: the phone copy of the desktop computer picture stays hidden on desktop, so laptop, tablet and phone share one row. */
+@media (min-width: 1024px) { .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--phone:has(~ .lesson-figure--row2) { display: none; } }
 /* Four pictures under one heading (class lesson-figure--four): two rows of two on tablet and desktop, so no picture is left on its own. */
 @media (min-width: 768px) {
   .figure-group.figure-group:has(> .lesson-figure--four) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* A wide labelled diagram (class lesson-figure--clear) starts below a floated picture and keeps the full width. */
   .figure-group:has(> .lesson-figure--clear) { clear: both; }
+}
+
+/* Two wide diagrams (class lesson-figure--desk-pair, Computer Systems hardware diagrams): side by side on desktop
+   in equal-height frames (the shorter one is filled with its own background colour). Tablets and phones keep one per row at full width. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .figure-group.figure-group:has(> .lesson-figure--desk-pair) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+  .figure-group.figure-group:has(> .lesson-figure--desk-pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure-group > .lesson-figure.lesson-figure--desk-pair img { width: 100%; height: auto; aspect-ratio: 1060 / 770; object-fit: contain; background: #f4f8fb; }
 }
 
 /* Numbered lists in the courses (lesson steps, section notes, practice solutions, Tobbo activities): the number sits in
