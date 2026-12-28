@@ -9,8 +9,9 @@
 .lesson .clk-goal { margin: 0 0 16px; padding: 10px 14px; border-left: 5px solid var(--panel-green-border); border-radius: 0 6px 6px 0; background: var(--panel-green-bg); }
 .pc-step--learn .pc-figure { max-width: 900px; }
 .pc-step--code .pc-figure { max-width: 420px; }
-.pc-step--learn .pc-figure img { width: auto; max-width: 100%; max-height: 640px; }
-.clk-shots .pc-figure img { max-height: 420px; }
+/* A whole picture fits on the screen (Mark, 28 Dec 2026); a press still enlarges it */
+.pc-step--learn .pc-figure img { width: auto; max-width: 100%; max-height: clamp(260px, 62vh, 520px); }
+.clk-shots .pc-figure img { max-height: min(420px, 62vh); }
 .clk-blocks { display: block; width: auto; max-width: 100%; height: auto; margin: 6px 0 2px; }
 .lesson-table .clk-blocks { margin: 2px 0; }
 .clk-shots { display: grid; gap: 16px; margin: 16px 0; }
