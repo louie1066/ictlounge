@@ -4298,6 +4298,8 @@ html.js .carousel-btn { display: flex; }
   .blog-body .blog-figure-row { clear: both; display: flex; align-items: flex-start; justify-content: center; gap: 24px; margin: 2lh 0 2lh; }
   .blog-body .table-wrap { clear: both; } /* tables sit full width below a floated picture, not beside it */
   .blog-body .blog-figure-row .lesson-figure { float: none; clear: none; width: calc(50% - 12px); max-width: 480px; margin: 0; }
+  /* Three pictures per row slot: each picture is one third of the card width (used under the text). */
+  .blog-body .blog-figure-row.blog-figure-row--third .lesson-figure { width: calc(33.333% - 16px); max-width: none; }
   /* A tall picture, such as one arcade cabinet cropped to its own edges: narrow and floated right, so it is not
      lost in white space. Phones keep the full column width from the rules above. */
   .blog-body .lesson-figure--portrait { float: right; clear: right; width: 34%; max-width: 260px; margin: 4px 0 12px 24px; }
