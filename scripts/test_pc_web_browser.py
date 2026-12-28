@@ -36,7 +36,7 @@ def page_file():
     scripts = "".join(f'<script src="{(ROOT / "js" / (n + ".js")).as_uri()}"></script>' for n in JS)
     html = (f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{css}</head>'
             f'<body style="margin:0;padding:4px"><main style="max-width:900px;margin:0 auto"><div id="mount"></div></main>{scripts}<script>'
-            'var saved={code:{}},no=function(){return false;},kit={progress:saved,saveProgress:no,reveal:no,revealFinish:no,closeKeyboard:no,keyboardOpen:no,waitForSettle:function(f){f();},'
+            'var saved={code:{}},no=function(){return false;},kit={progress:saved,saveProgress:no,reveal:no,revealFinish:no,resultThenContinue:no,closeKeyboard:no,keyboardOpen:no,waitForSettle:function(f){f();},'
             'el:function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}};'
             'window.show=function(win,task){win.world="garden";var m=document.getElementById("mount");m.textContent="";'
             'window.ed=WinCourse.editor(m,task?{task:{win:win,checks:[]},taskId:"t",code:saved.code.t}:{win:win},kit);};</script></body></html>')
