@@ -76,7 +76,7 @@
   function makeRuntime(project) {
     let made = null;
     made = C.Runtime.create({
-      project: project, pen: pen, audio: audio(), world: C.Collision.create({ pen: pen }),
+      project: project, pen: pen, audio: audio(), world: C.Collision.create({ pen: pen }), mic: C.Mic,
       onEvent: function (type, detail) { forward(made, type, detail); }
     });
     made.pointerMove(pointer[0], pointer[1]);
@@ -292,7 +292,9 @@
 
   function pointerMove(x, y) {
     pointer = [x, y];
-    if (rt) rt.pointerMove(x, y);
+    if (!rt) return;
+    rt.pointerMove(x, y);
+    if (rt.dragging) requestDraw();   // a tick would not know that the sprite had moved
   }
 
   function pointerDown(x, y) {

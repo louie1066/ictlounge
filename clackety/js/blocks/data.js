@@ -49,6 +49,13 @@
   });
 
   C.Blocks.define({
+    type: 'li_insert', cat: 'data', shape: 'stack',
+    rows: ['slip {ITEM} into {LIST} as item {N}'],
+    args: { ITEM: { kind: 'text', value: 'plum' }, LIST: { kind: 'list' }, N: { kind: 'num', value: 1 } },
+    tip: 'Puts a new item at that place. The items after it move along by one.'
+  });
+
+  C.Blocks.define({
     type: 'li_delete', cat: 'data', shape: 'stack',
     rows: ['take out item {N} of {LIST}'],
     args: { N: { kind: 'num', value: 1 }, LIST: { kind: 'list' } },
@@ -88,6 +95,13 @@
     rows: ['is {ITEM} in {LIST}?'],
     args: { ITEM: { kind: 'text', value: 'apple' }, LIST: { kind: 'list' } },
     tip: 'True if one of the items in the list is the same as this.'
+  });
+
+  C.Blocks.define({
+    type: 'li_find', cat: 'data', shape: 'value',
+    rows: ['position of {ITEM} in {LIST}'],
+    args: { ITEM: { kind: 'text', value: 'apple' }, LIST: { kind: 'list' } },
+    tip: 'The number of the first item that is the same as this. 0 if it is not in the list.'
   });
 
   C.Blocks.define({

@@ -29,6 +29,13 @@
   });
   call('ev_send', 'send', ['MESSAGE', 'label']);
   call('ev_send_wait', 'send_and_wait', ['MESSAGE', 'label']);
+  def('ev_backdrop', (g, node) => {
+    const words = g.label(g.field(node, 'BACKDROP')).normalize('NFKC').toLowerCase().normalize('NFKC')
+      .trim().replace(/[\s-]+/g, '_').replace(/[^\p{XID_Continue}]/gu, '');
+    return 'when_backdrop_' + (words || 'changes');
+  });
+
+  def('ev_above', (g, node) => 'when_' + (g.field(node, 'WHAT') === 'timer' ? 'timer' : 'loudness') + '_above');
 
   // ---------- Motion ----------
   call('mo_forward', 'forward', ['DISTANCE', 'num']);
@@ -48,6 +55,7 @@
   call('mo_jump_xy', 'goto', ['X', 'num'], ['Y', 'num']);
   def('mo_jump_to', (g, node) => 'goto(' + place(g, node) + ')');
   call('mo_slide_xy', 'slide_to', ['X', 'num'], ['Y', 'num'], ['SECS', 'num']);
+  def('mo_slide_to', (g, node) => 'slide_to_place(' + place(g, node) + ', ' + g.num(node, 'SECS') + ')');
   call('mo_set_x', 'setx', ['X', 'num']);
   def('mo_add_x', (g, node) => 'setx(xcor() + ' + g.num(node, 'DX', P.MULTIPLY) + ')');
   call('mo_set_y', 'sety', ['Y', 'num']);
@@ -62,6 +70,7 @@
   call('lo_say', 'say', ['TEXT', 'text']);
   call('lo_say_for', 'say_for', ['TEXT', 'text'], ['SECS', 'num']);
   call('lo_think', 'think', ['TEXT', 'text']);
+  call('lo_think_for', 'think_for', ['TEXT', 'text'], ['SECS', 'num']);
   call('lo_costume', 'costume', ['COSTUME', 'label']);
   def('lo_next_costume', () => 'next_costume()');
   call('lo_backdrop', 'backdrop', ['BACKDROP', 'label']);
@@ -71,6 +80,15 @@
   def('lo_show', () => 'showturtle()');
   def('lo_hide', () => 'hideturtle()');
   def('lo_size', () => 'my_size()');
+  call('lo_backdrop_wait', 'backdrop_and_wait', ['BACKDROP', 'label']);
+  call('lo_set_effect', 'set_effect', ['EFFECT', 'field'], ['VALUE', 'num']);
+  call('lo_add_effect', 'change_effect', ['EFFECT', 'field'], ['AMOUNT', 'num']);
+  def('lo_clear_effects', () => 'clear_effects()');
+  def('lo_layer_end', (g, node) => 'go_to_' + (g.field(node, 'END') === 'back' ? 'back' : 'front') + '()');
+  def('lo_layer_step', (g, node) =>
+    (g.field(node, 'WAY') === 'back' ? 'back' : 'forward') + '_layers(' + g.num(node, 'PLACES') + ')');
+  def('lo_costume_info', (g, node) => (g.field(node, 'WHICH') === 'name' ? 'costume_name()' : 'costume_number()'));
+  def('lo_backdrop_info', (g, node) => (g.field(node, 'WHICH') === 'name' ? 'backdrop_name()' : 'backdrop_number()'));
 
   // ---------- Sound ----------
   call('sn_play', 'play_sound', ['SOUND', 'label']);
@@ -78,6 +96,12 @@
   call('sn_note', 'play_note', ['NOTE', 'num'], ['SECS', 'num']);
   call('sn_volume', 'set_volume', ['VOLUME', 'num']);
   def('sn_stop', () => 'stop_sounds()');
+
+  call('sn_add_volume', 'change_volume', ['AMOUNT', 'num']);
+  def('sn_volume_value', () => 'my_volume()');
+  call('sn_set_effect', 'set_sound_effect', ['EFFECT', 'field'], ['VALUE', 'num']);
+  call('sn_add_effect', 'change_sound_effect', ['EFFECT', 'field'], ['AMOUNT', 'num']);
+  def('sn_clear_effects', () => 'clear_sound_effects()');
 
   // ---------- Control ----------
   call('ct_wait', 'wait', ['SECS', 'num']);
@@ -126,6 +150,13 @@
   def('se_timer_reset', () => 'restart_timer()');
   def('se_distance', (g, node) => 'distance(' + place(g, node) + ')');
 
+  call('se_colour_colour', 'colour_on_colour', ['MINE', 'colour'], ['OTHER', 'colour']);
+  def('se_loudness', () => 'loudness()');
+  def('se_of', (g, node) => 'look_up(' + g.str(g.field(node, 'WHAT')) + ', ' + g.str(g.label(g.field(node, 'TARGET'))) + ')');
+  def('se_date', (g, node) => 'right_now(' + g.str(g.field(node, 'PART')) + ')');
+  def('se_days', () => 'days_since_2000()');
+  def('se_draggable', (g, node) => 'set_draggable(' + (g.field(node, 'CAN') === 'no' ? 'False' : 'True') + ')');
+
   // ---------- Operators ----------
   // The right-hand side needs one level more, so the brackets always follow the way the blocks are nested.
   function sum(type, sign, prec) {
@@ -168,6 +199,23 @@
   def('op_length', (g, node) => 'len(' + g.text(node, 'TEXT') + ')');
   def('op_round', (g, node) => 'round(' + g.num(node, 'N') + ')');
 
+  def('op_contains', (g, node) => {
+    const part = name => g.lit(node, name) !== undefined || !node.inputs[name]
+      ? g.text(node, name) : 'str(' + g.text(node, name) + ')';
+    return piece(part('B') + '.lower() in ' + part('A') + '.lower()', P.COMPARE);
+  });
+  def('op_maths', (g, node) => {
+    const func = g.field(node, 'FUNC');
+    if (func === 'abs') return 'abs(' + g.num(node, 'N') + ')';
+    if (func === 'pow10') return piece('10 ** ' + g.num(node, 'N', P.ATOM), P.MULTIPLY);
+    g.import('import math');
+    const n = g.num(node, 'N');
+    if (func === 'sin' || func === 'cos' || func === 'tan') return 'math.' + func + '(math.radians(' + n + '))';
+    if (func === 'asin' || func === 'acos' || func === 'atan') return 'math.degrees(math.' + func + '(' + n + '))';
+    const named = { floor: 'floor', ceiling: 'ceil', sqrt: 'sqrt', ln: 'log', log: 'log10', exp: 'exp' }[func] || 'sqrt';
+    return 'math.' + named + '(' + n + ')';
+  });
+
   // ---------- Data ----------
   const variable = (g, node) => g.name(g.field(node, 'VAR'));
   const list = (g, node) => g.name(g.field(node, 'LIST'));
@@ -198,6 +246,15 @@
   def('li_show', (g, node) =>
     (g.field(node, 'SHOW') === 'hide' ? 'hide' : 'show') + '_list(' + g.str(g.label(g.field(node, 'LIST'))) + ')');
 
+  def('li_insert', (g, node) =>
+    list(g, node) + '.insert(' + g.minusOne(node, 'N') + ', ' + g.any(node, 'ITEM') + ')');
+  // Precedence 0: always in brackets when it is part of something else.
+  def('li_find', (g, node) => {
+    const item = g.any(node, 'ITEM', P.COMPARE + 1);
+    const items = list(g, node);
+    return piece(items + '.index(' + item + ') + 1 if ' + item + ' in ' + items + ' else 0', 0);
+  });
+
   // ---------- My Blocks ----------
   def('my_define', (g, node) => g.blockName(node));
   def('my_call', (g, node) => g.blockName(node) + '(' + g.args(node).join(', ') + ')');
@@ -212,5 +269,8 @@
   call('pe_colour', 'pencolor', ['COLOUR', 'colour']);
   call('pe_shift_colour', 'shift_colour', ['AMOUNT', 'num']);
   call('pe_width', 'pensize', ['WIDTH', 'num']);
+  def('pe_add_width', (g, node) => 'pensize(pensize() + ' + g.num(node, 'AMOUNT', P.MULTIPLY) + ')');
+  call('pe_set_tone', 'set_pen', ['TONE', 'field'], ['VALUE', 'num']);
+  call('pe_add_tone', 'change_pen', ['TONE', 'field'], ['AMOUNT', 'num']);
   def('pe_stamp', () => 'stamp()');
 })(globalThis.Clackety = globalThis.Clackety || {});

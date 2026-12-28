@@ -89,7 +89,8 @@
     touch: function () { return [POINTER].concat(otherSprites()); },
     distance: function () { return [POINTER].concat(otherSprites()); },
     jump: function () { return [['random place', '_random_'], POINTER].concat(otherSprites()); },
-    clone: function () { return [['myself', '_me_']].concat(otherSprites()); }
+    clone: function () { return [['myself', '_me_']].concat(otherSprites()); },
+    subject: function () { return [['the stage', '_stage_']].concat(otherSprites()); }
   };
 
   function optionsFor(source) {

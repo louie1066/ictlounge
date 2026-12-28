@@ -22,7 +22,11 @@
     'turn_style mouse_position random_position position_of play_sound play_sound_and_wait play_note ' +
     'set_volume stop_sounds wait stop_everything stop_other_scripts make_clone remove_clone on_clone ' +
     'touching touching_edge touching_colour key_down mouse_down mouse_x mouse_y timer restart_timer ' +
-    'show_variable hide_variable show_list hide_list shift_colour send send_and_wait on_message'
+    'show_variable hide_variable show_list hide_list shift_colour send send_and_wait on_message ' +
+    'slide_to_place think_for backdrop_and_wait on_backdrop set_effect change_effect clear_effects ' +
+    'go_to_front go_to_back forward_layers back_layers costume_number costume_name backdrop_number backdrop_name math when_above '
+    + 'change_volume my_volume set_sound_effect change_sound_effect clear_sound_effects colour_on_colour loudness '
+    + 'look_up right_now days_since_2000 set_draggable set_pen change_pen'
   ).split(' '));
 
   const templates = Object.create(null);
@@ -188,6 +192,7 @@
       if (value === '_mouse_') return 'mouse';
       if (value === '_random_') return 'random';
       if (value === '_me_') return 'me';
+      if (value === '_stage_') return 'stage';
       for (const sprite of this.project.sprites) {
         if (sprite.id === value) return sprite.name;
         const costume = (sprite.costumes || []).find(c => c.id === value);
@@ -309,11 +314,18 @@
       this.program.hats.forEach(hat => {
         const base = templates[hat.type] ? templates[hat.type](this, hat) : 'when_started';
         const name = claim(base, this.taken);
-        functions.push(this.func(name, [], hat.id, hat, hat.body));
+        const written = this.func(name, [], hat.id, hat, hat.body);
+        written[0].also = inputIds(hat, []);   // what is plugged into the starting block itself
+        functions.push(written);
         const line = text => ({ text, blockId: hat.id });
         if (hat.type === 'ev_go') starts.go.push(line(name + '()'));
         else if (hat.type === 'ev_click') starts.listen.push(line('onclick(' + name + ')'));
         else if (hat.type === 'ev_message') starts.listen.push(line('on_message(' + quote(this.label(hat.fields.MESSAGE)) + ', ' + name + ')'));
+        else if (hat.type === 'ev_backdrop') starts.listen.push(line('on_backdrop(' + quote(this.label(hat.fields.BACKDROP)) + ', ' + name + ')'));
+        else if (hat.type === 'ev_above') {
+          const what = hat.fields.WHAT === 'timer' ? 'timer' : 'loudness';
+          starts.listen.push(line('when_above(' + quote(what) + ', ' + this.num(hat, 'N') + ', ' + name + ')'));
+        }
         else if (hat.type === 'ct_clone_start') starts.listen.push(line('on_clone(' + name + ')'));
         else if (hat.type === 'ev_key') {
           const key = String(hat.fields.KEY);

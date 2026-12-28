@@ -48,50 +48,46 @@
     });
   }
 
-  /* ---------- Tock: a typewriter key with arms and legs ---------- */
+  /* ---------- Tock: a floppy disk with arms and legs ---------- */
   const RED = '#C2402A';
-  const RED_DARK = '#8C2A1B';
   const CREAM = '#FBF0D4';
 
   function shoe(x, y) {
     return path('M' + (x - 6) + ' ' + (y + 5) + 'V' + (y + 1) + 'q0-6 7-6q10 0 11 8q0 2-3 2h-13q-2 0-2-4Z', RED);
   }
   function hand(x, y) { return circle(x, y, 5, CREAM); }
-  function keyHead(dy, face) {
+  /* Tock's body: a blue floppy disk with a metal shutter and a cream label */
+  function floppy(dy, face) {
     return '<g transform="translate(0 ' + dy + ')">' +
-      circle(45, 38, 29, RED_DARK) +
-      circle(50, 36, 28, RED) +
-      circle(52, 36, 21, CREAM) +
-      stroke('M30 24q6-9 17-12', 3, '#E8765C') +
+      box(24, 14, 48, 52, 5, '#3F6FB5') +
+      box(34, 14, 28, 18, 2, '#C9CFD9') +
+      box(50, 18, 6, 10, 1, INK, NONE) +
+      box(32, 40, 32, 20, 3, CREAM) +
       face + '</g>';
   }
-  const tockFace = eye(48, 31, 5.5) + eye(63, 31, 5) +
-    stroke('M49 43q7 7 15 0') + circle(40, 41, 3, '#F0A088', NONE) + circle(69, 40, 2.5, '#F0A088', NONE);
-  const tockCheerFace = stroke('M43 31q5-7 10 0') + stroke('M59 31q4.500-7 9 0') +
-    path('M47 40h19q-2 11-10 11t-9-11Z', RED_DARK) +
-    circle(40, 40, 3, '#F0A088', NONE) + circle(70, 39, 2.5, '#F0A088', NONE);
-  const stem = box(43, 61, 12, 14, 3, '#A9B0BC');
+  const floppyFace = circle(42, 48, 2.5, INK, NONE) + circle(54, 48, 2.5, INK, NONE) +
+    stroke('M43 54q5 4 10 0') + circle(38, 53, 2, '#F0A088', NONE) + circle(58, 53, 2, '#F0A088', NONE);
+  const floppyCheerFace = stroke('M40 48q3-4 6 0') + stroke('M52 48q3-4 6 0') +
+    path('M43 53h10q-1 6-5 6t-5-6Z', INK, NONE) +
+    circle(38, 53, 2, '#F0A088', NONE) + circle(58, 53, 2, '#F0A088', NONE);
 
   sprite('tock', 'Tock', [
     ['idle',
-      limb('M42 71V85', 4, '#A9B0BC') + limb('M57 71V85', 4, '#A9B0BC') + shoe(41, 85) + shoe(57, 85) +
-      stem +
-      limb('M22 45Q12 50 14 62', 4, CREAM) + hand(14, 63) +
-      keyHead(0, tockFace) +
-      limb('M73 50Q84 54 82 64', 4, CREAM) + hand(82, 65)],
+      limb('M42 66V85', 4, '#A9B0BC') + limb('M57 66V85', 4, '#A9B0BC') + shoe(41, 85) + shoe(57, 85) +
+      limb('M24 44Q14 50 16 62', 4, CREAM) + hand(16, 63) +
+      floppy(0, floppyFace) +
+      limb('M72 44Q82 50 80 62', 4, CREAM) + hand(80, 63)],
     ['step',
-      limb('M43 70Q37 78 25 80', 4, '#A9B0BC') + limb('M56 70Q64 76 68 85', 4, '#A9B0BC') +
+      limb('M42 66Q36 76 25 80', 4, '#A9B0BC') + limb('M55 66Q63 74 68 85', 4, '#A9B0BC') +
       '<g transform="rotate(20 25 80)">' + shoe(25, 80) + '</g>' + shoe(68, 85) +
-      stem +
-      limb('M22 45Q13 44 8 52', 4, CREAM) + hand(8, 53) +
-      keyHead(-2, tockFace) +
-      limb('M73 48Q84 49 89 39', 4, CREAM) + hand(89, 38)],
+      limb('M24 44Q15 43 10 52', 4, CREAM) + hand(10, 53) +
+      floppy(-2, floppyFace) +
+      limb('M72 42Q82 43 87 37', 4, CREAM) + hand(87, 36)],
     ['cheer',
-      limb('M43 70L34 85', 4, '#A9B0BC') + limb('M56 70L65 85', 4, '#A9B0BC') + shoe(33, 85) + shoe(65, 85) +
-      stem +
-      limb('M23 35Q9 31 10 15', 4, CREAM) + hand(10, 14) +
-      keyHead(-2, tockCheerFace) +
-      limb('M75 33Q87 29 85 14', 4, CREAM) + hand(85, 13)]
+      limb('M42 66L34 85', 4, '#A9B0BC') + limb('M55 66L63 85', 4, '#A9B0BC') + shoe(33, 85) + shoe(63, 85) +
+      limb('M24 36Q10 32 11 16', 4, CREAM) + hand(11, 15) +
+      floppy(-2, floppyCheerFace) +
+      limb('M72 36Q86 32 85 16', 4, CREAM) + hand(85, 15)]
   ]);
 
   /* ---------- Fennel: a slim teal lizard with a leaf tail ---------- */

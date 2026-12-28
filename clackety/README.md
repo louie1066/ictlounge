@@ -2,7 +2,7 @@
 
 Clackety is a block programming tool for ages 10 and up. Learners snap coloured blocks together to move sprites around a stage, and they can read the same program as Python.
 
-It also has challenges that check the answer automatically, bug hunts and three example projects. It runs in the browser, and nothing leaves the browser.
+It also has challenges that check the answer automatically, bug hunts and three example projects. A finished project can be exported as a web page that plays on its own. It runs in the browser, and nothing leaves the browser.
 
 ## Try it on your computer
 
@@ -15,6 +15,25 @@ Upload the whole folder to any static host, such as GitHub Pages, Netlify or you
 
 There is no build step and no server code. Upload `index.html`, `css/`, `js/`, `assets/`, `content/` and `vendor/`. You do not need `tests/`, `docs/` or `node_modules/` to run the site.
 
+## Export as a web page
+
+The Project menu has "Export as web page". It saves one HTML file that plays the project as it is at that moment: the stage, the Go and Stop buttons, and the sprites and backdrops the project uses. The page has no editor, and it blocks all network requests. Dragging sprites before Go is off. Share the file, or upload it to a web host like any other page.
+
+Limits:
+
+- It was tested in Google Chrome only.
+- An exported page cannot be reopened in Clackety. To change the project later, also use "Save to a file" in the Project menu, and open that copy with "Open…".
+
+### For developers: rebuild the player bundle
+
+The exported page carries a copy of the runtime and the stage, kept in `js/export/player-bundle.js`. After changing any file listed in `scripts/build-player-bundle.js`, or `css/base.css`, the stage part of `css/layout.css` or `css/export-player.css`, run:
+
+```
+node scripts/build-player-bundle.js
+```
+
+Then commit the new bundle. A new runtime or block file must be added to the list in that script. The test in `tests/unit/t26-export.test.js` fails until the bundle matches its sources.
+
 ## Where things are
 
 | Folder or file | What is in it |
@@ -23,6 +42,8 @@ There is no build step and no server code. Upload `index.html`, `css/`, `js/`, `
 | `js/blocks/` | Block definitions, one file per category: what each block looks like. |
 | `js/runtime/actions/` | What each block does when it runs. |
 | `js/learn/python-templates.js` | The Python text for each block. |
+| `js/export/` | "Export as web page", and the player bundle that the exported page uses. |
+| `scripts/build-player-bundle.js` | Rebuilds the player bundle. See "Export as a web page". |
 | `content/challenges/`, `content/bug-hunts/`, `content/examples/` | Challenges, bug hunts and examples. |
 | `docs/BLOCKS.md` | The full list of blocks, for developers. |
 | `tests/` | Automated tests. |
@@ -131,13 +152,13 @@ The checks do the marking. `runs` holds checks on what happens while the program
 The tests check the built-in lists, so `npm test` reports failures until these match. For the two examples above:
 
 - **Block (`lo_say_caps`):**
-  - `docs/BLOCKS.md`: add the row below to the Looks table, after `lo_say` († means it is not offered for the stage). Change `## Looks (12)` to `## Looks (13)`, and change the total to 107 in the bold "Total" line and its sum.
+  - `docs/BLOCKS.md`: add the row below to the Looks table, after `lo_say` († means it is not offered for the stage). Change `## Looks (21)` to `## Looks (22)`, and change the total to 137 in the bold "Total" line and its sum.
 
     ```
     | `lo_say_caps` † | say {TEXT} in capitals | stack | TEXT text="Good day!" | Like `lo_say`, in capital letters. | `say(«TEXT».upper())` |
     ```
 
-  - `tests/unit/t04-blocks.test.js`, `tests/unit/t08-actions.test.js`, `tests/unit/t14-python.test.js` and `tests/browser/t04-blocks.test.js`: change 106 to 107 in each of the seven places where it appears.
+  - `tests/unit/t04-blocks.test.js`, `tests/unit/t08-actions.test.js`, `tests/unit/t14-python.test.js` and `tests/browser/t04-blocks.test.js`: change 136 to 137 in each of the seven places where it appears.
   - `tests/unit/t14-python.test.js`: add `lo_say_caps: /^say\(/,` to the `FIRST` list, after `lo_say: /^say\(/,`.
   - `tests/unit/t08-actions.test.js`: add this test just before `test('looks: say, think, say and hold'`:
 
@@ -196,12 +217,13 @@ Clackety is tested in Chrome on a computer only. Other browsers have not been te
 
 ## What was tested, and known limits
 
-Automated tests in Google Chrome cover every block, a small program for each block category, the examples, challenges and bug hunts, saving and opening, Teacher tools, dragging by mouse and by touch, and screen widths from 320 to 1440 pixels. They also check the main controls by keyboard, and text contrast in light and dark. A separate run-through of the buttons, menus and dialogs, also in Chrome, found some problems, which were fixed.
+Automated tests in Google Chrome cover every block, a small program for each block category, the examples, challenges and bug hunts, saving and opening, the web page export, Teacher tools, dragging by mouse and by touch, and screen widths from 320 to 1440 pixels. They also check the main controls by keyboard, and text contrast in light and dark. A separate run-through of the buttons, menus and dialogs, also in Chrome, found some problems, which were fixed.
 
 Known limits:
 
 - **Not tested on real devices.** Touch was tested by imitating it in Chrome, not on a real phone, tablet or Chromebook. Safari, Firefox and screen readers were not tested. Try your own devices before a lesson.
 - **Sounds** were checked by measuring them, not by listening.
+- **The microphone** was tested with a made-up sound stream, not a real microphone.
 - **Phones** can open and run projects. Building on a small screen is possible, but it is cramped.
 - **Challenge links** suit challenges made of blocks. Drawn or uploaded pictures make a link too long: share those as a file.
 - **The Python view is for reading.** It does not run in ordinary Python without changes.
@@ -214,6 +236,8 @@ Known limits:
 ## Privacy
 
 Nothing leaves the browser. There are no accounts, no cookies, no tracking and no network requests: the site loads only its own files. Projects are saved in the browser's own storage on that computer. To keep a copy, use "Save to a file" in the Project menu.
+
+The microphone is used only if a running project uses the "microphone loudness" block. The browser asks first, the level is measured on the computer, nothing is recorded or sent, and the microphone is let go when the program stops or finishes.
 
 ## Credits
 

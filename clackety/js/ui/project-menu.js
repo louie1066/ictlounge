@@ -34,7 +34,8 @@
     const list = [
       { label: 'New', icon: 'plus', fn: newProject },
       { label: 'Open…', icon: 'upload', fn: C.Files.openDialog },
-      { label: 'Save to a file', icon: 'download', fn: C.Files.saveProject }
+      { label: 'Save to a file', icon: 'download', fn: C.Files.saveProject },
+      { label: 'Export as web page', icon: 'stage', fn: C.Export.save }
     ];
     C.Content.list('example').forEach(function (example) {
       list.push({ label: 'Example: ' + example.title, icon: 'project', fn: function () { openExample(example); } });

@@ -23,6 +23,23 @@
   });
 
   C.Blocks.define({
+    type: 'ev_backdrop', cat: 'events', shape: 'hat',
+    rows: ['when the backdrop turns to {BACKDROP}'],
+    args: { BACKDROP: { kind: 'pick', source: 'backdrops', value: 'first' } },
+    tip: 'Starts this script each time a block changes the backdrop to this one.'
+  });
+
+  C.Blocks.define({
+    type: 'ev_above', cat: 'events', shape: 'hat',
+    rows: ['when {WHAT} goes above {N}'],
+    args: {
+      WHAT: { kind: 'drop', options: [['loudness', 'loudness'], ['the timer', 'timer']], value: 'loudness' },
+      N: { kind: 'num', value: 10 }
+    },
+    tip: 'Starts this script when the microphone loudness or the timer rises past that number. It must drop back before it can start again.'
+  });
+
+  C.Blocks.define({
     type: 'ev_message', cat: 'events', shape: 'hat',
     rows: ['when I hear {MESSAGE}'],
     args: { MESSAGE: { kind: 'message' } },

@@ -6,7 +6,7 @@
   const SHADOWS = { num: ['cl_number', 'NUM'], text: ['cl_text', 'TEXT'], colour: ['cl_colour', 'COLOUR'], note: ['cl_note', 'NOTE'] };
   const NAME_KINDS = { var: 'variable', list: 'list', message: 'message' };
   const PARAM_TYPES = ['number', 'text', 'true-false'];
-  const SPECIAL = ['_mouse_', '_random_', '_me_'];
+  const SPECIAL = ['_mouse_', '_random_', '_me_', '_stage_'];
 
   class Block {
     constructor(type, args, options) {
@@ -50,12 +50,13 @@
   }
 
   // A My Block with its steps, ready to go in `scripts`.
-  function define(name, params, body) {
+  // opts: {warp: true} = run without redrawing.
+  function define(name, params, body, opts) {
     const list = (params || []).map(p => {
       if (!PARAM_TYPES.includes(p[1])) fail('parameter "' + p[0] + '" needs a type: ' + PARAM_TYPES.join(', '));
       return { name: p[0], type: p[1] };
     });
-    return [new Block('my_define', { name, params: list })].concat(body || []);
+    return [new Block('my_define', { name, params: list, warp: !!(opts && opts.warp) })].concat(body || []);
   }
   function call(name, args, options) { return new Block('my_call', { name, values: args || {} }, options); }
   function arg(name) { return new Block('my_arg', { name }); }
@@ -158,7 +159,8 @@
         if (at.defs.has(head.args.name)) fail('two My Blocks are called "' + head.args.name + '"');
         at.defs.set(head.args.name, {
           id: this.id('p-'), name: head.args.name,
-          params: head.args.params.map(p => ({ id: this.id('q-'), name: p.name, type: p.type }))
+          params: head.args.params.map(p => ({ id: this.id('q-'), name: p.name, type: p.type })),
+          warp: head.args.warp
         });
       }
       let y = 40;
@@ -193,7 +195,10 @@
 
     block(block, at) {
       const state = { type: block.type, id: block.options.id || this.id('b') };
-      if (block.type === 'my_define') state.extraState = C.util.clone(at.def);
+      if (block.type === 'my_define') {
+        const { warp, ...rest } = at.def;
+        state.extraState = C.util.clone(warp ? at.def : rest);
+      }
       else if (block.type === 'my_call') this.myCall(state, block, at);
       else if (block.type === 'my_arg') this.myArg(state, block, at);
       else {
@@ -294,6 +299,7 @@
         if (!def.params.some(p => p.name === name)) fail('"' + def.name + '" has no parameter "' + name + '"');
       }
       state.extraState = C.util.clone(def);
+      delete state.extraState.warp;
       for (const param of def.params) {
         const kind = { number: 'num', text: 'text', 'true-false': 'bool' }[param.type];
         const input = this.value(kind, block.args.values[param.name], kind === 'num' ? 0 : '',

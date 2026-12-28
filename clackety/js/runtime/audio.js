@@ -92,13 +92,22 @@
     }
 
     // A new voice: one volume control for all the parts of a sound.
-    function newVoice(volume) {
+    function newVoice(volume, effects) {
       while (voices.length >= MAX_VOICES) hush(voices.shift());
       const level = C.util.clamp(C.Coerce.num(volume), 0, 100) / 100;
       const out = context.createGain();
       out.gain.value = level;
-      out.connect(input);
-      const voice = { out, level, sources: [], left: 0 };
+      const pan = effects ? C.util.clamp(C.Coerce.num(effects.pan), -100, 100) / 100 : 0;
+      let panner = null;
+      if (pan && context.createStereoPanner) {
+        panner = context.createStereoPanner();
+        panner.pan.value = pan;
+        out.connect(panner);
+        panner.connect(input);
+      } else {
+        out.connect(input);
+      }
+      const voice = { out, panner, level, sources: [], left: 0 };
       voices.push(voice);
       return voice;
     }
@@ -109,6 +118,7 @@
       source.onended = () => {
         if (--voice.left > 0) return;
         voice.out.disconnect();
+        if (voice.panner) voice.panner.disconnect();
         const i = voices.indexOf(voice);
         if (i >= 0) voices.splice(i, 1);
       };
@@ -116,7 +126,7 @@
       source.stop(to);
     }
 
-    function playLayer(voice, layer, level, now) {
+    function playLayer(voice, layer, level, now, ratio) {
       const from = now + layer.at, to = from + layer.dur;
       const envelope = context.createGain();
       envelope.gain.setValueAtTime(0, now);
@@ -130,11 +140,12 @@
         source = context.createBufferSource();
         source.buffer = noiseBuffer();
         source.loop = true;
+        source.playbackRate.value = ratio;
       } else {
         source = context.createOscillator();
         source.type = layer.wave;
-        source.frequency.setValueAtTime(layer.from, from);
-        if (layer.to !== layer.from) source.frequency.exponentialRampToValueAtTime(layer.to, to);
+        source.frequency.setValueAtTime(layer.from * ratio, from);
+        if (layer.to !== layer.from) source.frequency.exponentialRampToValueAtTime(layer.to * ratio, to);
       }
       if (layer.filter) {
         const filter = context.createBiquadFilter();
@@ -147,6 +158,9 @@
       }
       start(voice, source, from, to);
     }
+
+    // Half steps up or down; the length of a sound stays the same.
+    const pitchOf = effects => (effects ? C.util.clamp(C.Coerce.num(effects.pitch), -36, 36) : 0);
 
     function duration(soundId) {
       const sound = C.Assets.sound(soundId);
@@ -164,20 +178,20 @@
       },
       duration,
       // Gives the length in seconds; 0 for a sound that does not exist.
-      play(soundId, volume) {
+      play(soundId, volume, effects) {
         const sound = C.Assets.sound(soundId);
         if (sound && ready() && C.Coerce.num(volume) > 0) {
-          const voice = newVoice(volume);
+          const voice = newVoice(volume, effects);
           const level = levelOf(sound.layers);
           const now = context.currentTime;
-          for (const layer of sound.layers) playLayer(voice, layer, level, now);
+          for (const layer of sound.layers) playLayer(voice, layer, level, now, Math.pow(2, pitchOf(effects) / 12));
         }
         return duration(soundId);
       },
-      note(midi, secs, volume) {
+      note(midi, secs, volume, effects) {
         const length = Math.max(0, C.Coerce.num(secs));
         if (length > 0 && ready() && C.Coerce.num(volume) > 0) {
-          const voice = newVoice(volume);
+          const voice = newVoice(volume, effects);
           const now = context.currentTime, end = now + length;
           const envelope = context.createGain();
           envelope.gain.setValueAtTime(0, now);
@@ -187,7 +201,7 @@
           envelope.connect(voice.out);
           const oscillator = context.createOscillator();
           oscillator.type = 'triangle';
-          oscillator.frequency.value = 440 * Math.pow(2, (C.Coerce.num(midi) - 69) / 12);
+          oscillator.frequency.value = 440 * Math.pow(2, (C.Coerce.num(midi) + pitchOf(effects) - 69) / 12);
           oscillator.connect(envelope);
           start(voice, oscillator, now, end);
         }

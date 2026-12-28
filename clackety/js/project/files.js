@@ -4,7 +4,7 @@
   'use strict';
 
   function fileName(title, ending) {
-    const base = String(title || '').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+    const base = String(title || '').toLowerCase().replace(/\s+/g, '-').replace(/[^\p{L}\p{M}\p{N}-]/gu, '')
       .replace(/-+/g, '-').replace(/^-+|-+$/g, '');
     return (base || 'project') + ending;
   }

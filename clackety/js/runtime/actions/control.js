@@ -12,14 +12,14 @@
       const end = yield* ctx.body('DO');
       if (end) return end;
     }
-    if (times > 0) yield 'pass';
+    if (times > 0) yield* ctx.turn('pass');
   });
 
   A.statement('ct_forever', function* (ctx) {
     for (;;) {
       const end = yield* ctx.body('DO');
       if (end) return end;
-      yield* ctx.again('tick');
+      yield* ctx.again('loop');
     }
   });
 
@@ -55,7 +55,7 @@
       const end = yield* ctx.body('DO');
       if (end) return end;
     }
-    if (goes > 0) yield 'pass';
+    if (goes > 0) yield* ctx.turn('pass');
   });
 
   A.statement('ct_stop', ctx => {

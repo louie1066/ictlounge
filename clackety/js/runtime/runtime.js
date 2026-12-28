@@ -34,6 +34,16 @@
     return { unlock() {}, play: duration, note: (midi, secs) => secs, stopAll() {}, duration };
   }
 
+  const noEffects = () => ({ colour: 0, see_through: 0, brightness: 0 });
+  const noSoundEffects = () => ({ pitch: 0, pan: 0 });
+  const nullMic = () => ({ level: () => 0, stop() {} });
+
+  // What the pen paints with: its colour, with see-through added when there is any.
+  C.penPaint = function (pen) {
+    if (!pen.seeThrough) return pen.colour;
+    return pen.colour + Math.round(255 * (1 - pen.seeThrough / 100)).toString(16).padStart(2, '0');
+  };
+
   // ---------- What an action gets to work with ----------
 
   class Ctx {
@@ -73,8 +83,13 @@
     // The rest are for generators, used with yield*.
     *body(name) { return yield* runStack(this.rt, this.thread, this.node.stacks[name] || []); }
     *run(nodes) { return yield* runStack(this.rt, this.thread, nodes); }
+    // A yield that lets the stage be drawn. Inside "run without redrawing" it is left out while there is time.
+    *turn(kind) {
+      if (kind !== 'tick' && this.thread.warp && !this.rt.stepping && !this.rt.overBudget()) return;
+      yield kind === 'loop' ? 'tick' : kind;   // 'loop' is a forever loop's turn
+    }
     *again(kind) {
-      yield kind;
+      yield* this.turn(kind);
       if (this.rt.stepping) yield { step: this.node };
       this.rt.enter(this.node, this.thread);
     }
@@ -117,6 +132,8 @@
       this.pen = o.pen || nullPen();
       this.audio = o.audio || nullAudio();
       this.world = o.world || C.Headless.world();
+      this.mic = o.mic || nullMic();
+      this.clock = o.clock || (() => new Date());
       this.random = o.random || Math.random;
       this._onEvent = o.onEvent || null;
       this._perfNow = o.perfNow || (() => performance.now());
@@ -150,6 +167,7 @@
       this._ops = 0;
       this._tickStart = 0;
       this._budget = Infinity;
+      this._drag = null;        // the sprite being dragged: {target, dx, dy}
       this._wantStop = false;
       this._wantPause = false;
       this._changes = null;     // changes made by the block now being stepped
@@ -194,6 +212,8 @@
         visible: s.visible !== false, turnStyle: s.turnStyle || 'spin',
         costumes, costumeIndex: Math.max(0, costumes.findIndex(c => c.id === s.costume)),
         say: null, pen: { down: false, colour: '#1f5fa8', width: 3 }, volume: 100,
+        effects: noEffects(), soundEffects: noSoundEffects(), draggable: false,
+        above: new Set(),       // "goes above" hats whose value is now above
         vars: new Map(), lists: new Map(),
         running: new Map()      // hat → its running thread
       };
@@ -227,7 +247,13 @@
       this.state = 'idle';
       this.stepping = false;
       for (const target of this.targets.filter(t => t.isClone)) this.removeClone(target);
-      for (const target of this.targets) target.say = null;
+      for (const target of this.targets) {
+        target.say = null;
+        target.effects = noEffects();
+        target.soundEffects = noSoundEffects();
+      }
+      this._drag = null;
+      this.mic.stop();
       this.redraw = true;
       this.audio.stopAll();
       if (hadAsk) this._emit('answered', {});
@@ -235,6 +261,8 @@
     }
 
     _finish() {
+      this._drag = null;
+      this.mic.stop();
       this.threads = [];
       this.state = 'idle';
       this.stepping = false;
@@ -268,6 +296,7 @@
       this._budget = budgetMs === undefined ? 10 : budgetMs;
       this._tickStart = this._perfNow();
       this._busy = true;
+      this._watch();
 
       for (const thread of this.threads.slice()) {
         if (thread.state === 'wait') this._checkWait(thread);
@@ -401,7 +430,7 @@
         if (running) this._end(running);
         const thread = {
           id: 't-' + (++this._threadCount), target, hat, state: 'ready', done: false,
-          frames: [], deepest: 0, lastCall: null, at: null, waitFn: null, gen: null
+          frames: [], warp: 0, deepest: 0, lastCall: null, at: null, waitFn: null, gen: null
         };
         thread.gen = runScript(this, thread);
         target.running.set(hat, thread);
@@ -424,6 +453,34 @@
       if (!nameId) return [];
       this.record('messages', { nameId, t: this.time });
       return this._startEverywhere(h => h.type === 'ev_message' && h.fields.MESSAGE === nameId, 'restart');
+    }
+
+    // Starts the scripts that wait for this backdrop and gives them back.
+    backdropChanged(costumeId) {
+      return this._startEverywhere(h => h.type === 'ev_backdrop' && h.fields.BACKDROP === costumeId, 'restart');
+    }
+
+    // ----- "goes above" hats and the microphone -----
+
+    // 0 to 100. The microphone is only opened by the first call, so only a project that uses it asks for it.
+    loudness() { return this.state === 'idle' ? 0 : this.mic.level(); }
+
+    // Starts each "goes above" script whose value has just risen past its number.
+    _watch() {
+      if (!this.program.watches) return;
+      for (const target of this.targets.slice()) {
+        const compiled = this.program.targets[target.spriteId];
+        for (const hat of compiled ? compiled.hats : []) {
+          if (hat.type !== 'ev_above') continue;
+          const limit = new Ctx(this, { target, hat, frames: [] }, hat).num('N');
+          const value = hat.fields.WHAT === 'timer' ? this.time - this.timerStart : this.loudness();
+          if (value <= limit) target.above.delete(hat);
+          else if (!target.above.has(hat)) {
+            target.above.add(hat);
+            this._startHats(target, h => h === hat, 'ignore');
+          }
+        }
+      }
     }
 
     // ----- Keys, pointer, answers -----
@@ -449,15 +506,24 @@
     pointerMove(x, y) {
       this.input.x = Math.min(C.STAGE.HALF_W, Math.max(-C.STAGE.HALF_W, C.Coerce.num(x)));
       this.input.y = Math.min(C.STAGE.HALF_H, Math.max(-C.STAGE.HALF_H, C.Coerce.num(y)));
+      const drag = this._drag;
+      if (drag && this.targets.includes(drag.target)) this.moveTo(drag.target, this.input.x + drag.dx, this.input.y + drag.dy);
     }
+
+    // A sprite is following the pointer.
+    get dragging() { return !!this._drag; }
 
     pointerDown(x, y) {
+      this._drag = null;
       this.pointerMove(x, y);
       this.input.down = true;
-      if (this.state !== 'idle') this.clickTarget(this.world.hitTest(this.input.x, this.input.y) || this.stage);
+      if (this.state === 'idle') return;
+      const hit = this.world.hitTest(this.input.x, this.input.y);
+      if (hit && hit.draggable) this._drag = { target: hit, dx: hit.x - this.input.x, dy: hit.y - this.input.y };
+      this.clickTarget(hit || this.stage);
     }
 
-    pointerUp() { this.input.down = false; }
+    pointerUp() { this.input.down = false; this._drag = null; }
 
     clickTarget(target) {
       if (!target || this.state === 'idle') return;
@@ -561,12 +627,51 @@
       if (target.visible) this.redraw = true;
       if (target.pen.down) {
         const { colour, width } = target.pen;
-        this.pen.line(x1, y1, x, y, colour, width);
+        this.pen.line(x1, y1, x, y, C.penPaint(target.pen), width);
         this.record('lines', { x1, y1, x2: x, y2: y, colour, width, spriteId: target.spriteId });
         this.redraw = true;
       }
       const path = this.log.path[target.id];
       if (path && path.length < MAX_LOG) path.push([x, y, this.time]);
+    }
+
+    // ----- Effects and layers -----
+
+    // name: colour (degrees round the colour wheel), see_through (0 to 100) or brightness (-100 to 100).
+    setEffect(target, name, value) {
+      if (!(name in target.effects)) return;
+      let next = C.Coerce.num(value);
+      if (name === 'colour') next = ((next % 360) + 360) % 360;
+      else next = Math.min(100, Math.max(name === 'see_through' ? 0 : -100, next));
+      if (next === target.effects[name]) return;
+      target.effects[name] = next;
+      if (target.visible || target.isStage) this.redraw = true;
+    }
+
+    clearEffects(target) {
+      for (const name of Object.keys(target.effects)) this.setEffect(target, name, 0);
+    }
+
+    // name: pitch (half steps, -36 to 36) or pan (-100 left to 100 right).
+    setSoundEffect(target, name, value) {
+      if (!(name in target.soundEffects)) return;
+      const limit = name === 'pitch' ? 36 : 100;
+      target.soundEffects[name] = Math.min(limit, Math.max(-limit, C.Coerce.num(value)));
+    }
+
+    // Sprites are drawn in the order of rt.targets. Moves one that many places: positive is nearer the front.
+    // The stage keeps its own place.
+    moveLayer(target, places) {
+      const order = this.targets.filter(t => !t.isStage);
+      const from = order.indexOf(target);
+      if (from < 0) return;
+      const to = Math.min(order.length - 1, Math.max(0, from + Math.round(places)));
+      if (to === from) return;
+      order.splice(from, 1);
+      order.splice(to, 0, target);
+      let next = 0;
+      this.targets = this.targets.map(t => (t.isStage ? t : order[next++]));
+      if (target.visible) this.redraw = true;
     }
 
     makeClone(target) {
@@ -580,7 +685,8 @@
       target.lists.forEach((items, id) => lists.set(id, items.slice()));
       const clone = Object.assign({}, target, {
         id: target.spriteId + '#' + (++this._cloneCount), isClone: true, say: null,
-        pen: Object.assign({}, target.pen), vars: new Map(target.vars), lists, running: new Map()
+        pen: Object.assign({}, target.pen), effects: Object.assign({}, target.effects),
+        soundEffects: Object.assign({}, target.soundEffects), above: new Set(target.above), vars: new Map(target.vars), lists, running: new Map()
       });
       this.targets.splice(index, 0, clone);
       this.log.clones++;
@@ -697,6 +803,7 @@
       for (const target of this.targets) {
         if (target.say && target.say.once) { target.say = null; this.redraw = true; }
       }
+      this._watch();
       this._settle();
       const thread = this.threads.find(t => t.state === 'step');
       if (!thread) {

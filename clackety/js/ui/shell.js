@@ -300,6 +300,15 @@
     if (button && !button.disabled) button.click();
   }
 
+  // Go pressed from the blocks: bring the stage to the top of the screen.
+  // Smooth scroll, or an instant jump when the learner asked for reduced motion.
+  function revealStage() {
+    const panel = $('stage-panel');
+    if (!panel || !panel.scrollIntoView) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
   function shortcuts(event) {
     if (event.defaultPrevented) return;
     if (event.key === 'Escape' && fullscreen && !event.shiftKey) {
@@ -312,6 +321,7 @@
     if (command && event.key === 'Enter') {
       event.preventDefault();
       if (C.Player && C.Player.run) C.Player.run();
+      revealStage();
     } else if ((command && event.key === '.') || (event.shiftKey && event.key === 'Escape')) {
       event.preventDefault();
       if (C.Player && C.Player.stop) C.Player.stop();
@@ -345,6 +355,7 @@
     });
     $('btn-go-mini').addEventListener('click', function () {
       setView('stage');
+      revealStage();
       press('btn-go');
     });
     $('btn-help').addEventListener('click', help);
