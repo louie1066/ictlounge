@@ -1,0 +1,3133 @@
+{
+ "lessons": [
+  {
+   "id": "plan-treasure-dive",
+   "title": "Treasure Dive 1: Plan",
+   "summary": "Read what the game must do, find the skills that you need, and build the set-up on your own.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your final project",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can read a list of requirements and plan a program.</p><p>This time you are the programmer, and nobody tells you which block comes next. The game is called <strong>Treasure Dive</strong>. Tock dives to the sea bed and collects gems, but there is not much air, and ink blots drift through the water.</p><!--term--><p>There are different ways to build it. Yours can look different from ours, as long as it does everything on the list.</p>",
+     "image": {
+      "src": "clackety-course/dive-finished.webp",
+      "alt": "The finished game Treasure Dive. Tock swims over the sea bed. Two gold gems fall from above and two purple ink blots drift through the water. Boxes at the top show air and lives.",
+      "width": 814,
+      "height": 508
+     },
+     "terms": [
+      {
+       "word": "Requirement",
+       "say": "Something that a program must do."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Requirement",
+       "say": "Something that a program must do"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The requirements",
+     "html": "<p>Your game is finished when all nine lines are true:</p><ol><li><strong>Set-up:</strong> the game starts with 900 air, 3 lives, an empty list treasure and four words in the list kinds.</li><li><strong>Name:</strong> Tock asks for the diver's name. After the answer, Tock sends out dive and the game begins.</li><li><strong>Swim:</strong> while there is air and there are lives, the four arrow keys move Tock. Tock cannot leave the stage, and uses 1 air in each round.</li><li><strong>Gems:</strong> gems fall from the top, each at its own place and speed. You make the block drop gem for this.</li><li><strong>Collect:</strong> a gem that touches Tock disappears and plays Coin. One of the four kinds, chosen by chance, goes into the list treasure.</li><li><strong>Ink:</strong> ink blots drift from left to right. A blot that touches Tock takes one life and plays Zap.</li><li><strong>Hide:</strong> while the space key is down, Tock hides in its shell and the ink cannot take a life.</li><li><strong>End:</strong> when air or lives are used up, Tock sends out surface. All gems and all ink disappear.</li><li><strong>Result:</strong> Tock says the name and how many treasures were found. With more than 4, Tock says What a haul! With fewer, Tock says Press Go to dive again.</li></ol>"
+    },
+    {
+     "type": "learn",
+     "title": "You know all of this already",
+     "html": "<p>Nothing in this project is new. If you forget something, go back to the lesson and look at it again.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What you need</th><th scope=\"col\">Learned in</th></tr></thead><tbody><tr><td>Start with Go, jump to a place, play a sound</td><td><a href=\"set-the-scene.html\">Lesson 6: Set the Scene</a>, <a href=\"add-a-moth.html\">Lesson 8: Add a Moth and Sound</a></td></tr><tr><td>Variables for air and lives</td><td><a href=\"keep-score.html\">Lesson 10: Variables</a></td></tr><tr><td>Steer with keys, stay on the stage</td><td><a href=\"steer-the-rocket.html\">Lesson 11: Steer with the Arrow Keys</a></td></tr><tr><td>Touching, random numbers</td><td><a href=\"collect-gems.html\">Lesson 12: Collect Gems</a></td></tr><tr><td>Loops that end, &lt; and &gt;</td><td><a href=\"run-out-of-fuel.html\">Lesson 13: Run Out of Fuel</a></td></tr><tr><td>If … otherwise</td><td><a href=\"murk-the-chaser.html\">Lesson 14: Murk the Chaser</a></td></tr><tr><td>Messages, hide and show</td><td><a href=\"send-messages.html\">Lesson 15: Send Messages</a></td></tr><tr><td>Ask for a name, join words</td><td><a href=\"name-and-final-score.html\">Lesson 16: Name and Final Score</a></td></tr><tr><td>Lists</td><td><a href=\"lists.html\">Lesson 17: Lists</a></td></tr><tr><td>Clones</td><td><a href=\"clones.html\">Lesson 18: Clones</a></td></tr><tr><td>A random item, or</td><td><a href=\"lantern.html\">Lesson 19: The Lantern</a></td></tr><tr><td>Your own block with parameters</td><td><a href=\"your-own-block.html\">Lesson 20: Your Own Block</a></td></tr><tr><td>And, not</td><td><a href=\"and-not.html\">Lesson 21: And, Not</a></td></tr><tr><td>Find mistakes</td><td><a href=\"find-the-bug.html\">Lesson 22: Find the Bug</a></td></tr><tr><td>Stop all the clones at the end</td><td><a href=\"win-or-lose.html\">Lesson 23: Win or Lose</a></td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Who does what?",
+     "html": "<p>Programmers plan before they build. A good first question is: which sprite does which job?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Sprite</th><th scope=\"col\">Jobs</th><th scope=\"col\">Messages</th></tr></thead><tbody><tr><td>Tock</td><td>Set-up, question, swimming, result</td><td>Sends dive and surface</td></tr><tr><td>Gem</td><td>Makes clones that fall and can be collected</td><td>Hears dive and surface</td></tr><tr><td>Murk</td><td>Makes clones that drift and take lives</td><td>Hears dive and surface</td></tr></tbody></table></div><p>Then build one part, test it, and go on with the next. Do not build everything at once.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Build the set-up",
+     "html": "<p>The three sprites and the sea bed are ready. Each number is something that your program must do. If you are stuck, open Hint 1, and after that Hint 2.</p><ol class=\"clk-steps\"><li>Make two variables, <strong>air</strong> and <strong>lives</strong>, and two lists, <strong>treasure</strong> and <strong>kinds</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You did this in <a href=\"keep-score.html\">Lesson 10: Variables</a> and <a href=\"lists.html\">Lesson 17: Lists</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Open <strong>Data</strong>. Press Make a variable two times and Make a list two times. They are for all sprites.</p></details></div></li><li>Make two messages, <strong>dive</strong> and <strong>surface</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You did this in <a href=\"send-messages.html\">Lesson 15: Send Messages</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Open <strong>Events</strong> and press Make a message.</p></details></div></li><li>When Go is pressed, Tock sets <strong>air</strong> to 900 and <strong>lives</strong> to 3.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--events\">when Go is pressed</span> and <span class=\"clk-b clk-b--data\">make … equal …</span> two times.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Under “when Go is pressed”: make air equal 900, make lives equal 3.</p></details></div></li><li>Then Tock empties both lists and puts four words into <strong>kinds</strong>: pearl, coin, shell and ruby.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--data\">empty …</span> two times and <span class=\"clk-b clk-b--data\">put … at the end of …</span> four times.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Empty treasure, empty kinds, then put pearl, coin, shell and ruby at the end of kinds. Build one put block and duplicate it.</p></details></div></li><li>Then Tock jumps to x 0 and y −60.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--motion\">jump to x … y …</span>. The minus sign is on your keyboard.</p></details></div></li><li>Press <strong>Go</strong> to test. Then press <strong>Submit</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at the boxes on the stage. air is 900, lives is 3 and kinds has four items.</p></details></div></li></ol>",
+     "clack": {
+      "start": "dive-0",
+      "answer": "dive-1",
+      "sprite": "Tock",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y",
+       "ct_wait_until"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "The variables are there",
+       "fail": "Open Data and press Make a variable.",
+       "kind": "variable",
+       "names": [
+        "air",
+        "lives"
+       ]
+      },
+      {
+       "type": "names",
+       "label": "The lists are there",
+       "fail": "Open Data and press Make a list.",
+       "kind": "list",
+       "names": [
+        "treasure",
+        "kinds"
+       ]
+      },
+      {
+       "type": "names",
+       "label": "The messages are there",
+       "fail": "Open Events and press Make a message.",
+       "kind": "message",
+       "names": [
+        "dive",
+        "surface"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "air is 900 and lives is 3 at the start",
+       "fail": "Set both variables under “when Go is pressed”.",
+       "runs": [
+        {
+         "seconds": 0.5,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "air",
+           "op": "=",
+           "value": 900,
+           "tol": 0,
+           "fail": "After Go, air should be 900, but it is {got}."
+          },
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "After Go, lives should be 3, but it is {got}."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The list kinds has four items",
+       "fail": "Empty the list first, then put four words into it.",
+       "runs": [
+        {
+         "seconds": 0.5,
+         "checks": [
+          {
+           "type": "list",
+           "name": "kinds",
+           "op": "=",
+           "length": 4,
+           "fail": "The list kinds should have 4 items. Now it has: {got}."
+          }
+         ]
+        },
+        {
+         "seconds": 1,
+         "checks": [
+          {
+           "type": "list",
+           "name": "kinds",
+           "op": "=",
+           "length": 4,
+           "fail": "After a second Go the list kinds has: {got}. Empty it at the start."
+          }
+         ],
+         "inputs": [
+          {
+           "at": 0.4,
+           "go": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Everything goes into one script under “when Go is pressed”, on Tock.",
+     "done": "The set-up works. Now the fun part!",
+     "solution": [
+      "Open Data and press Make a variable. A small window opens.",
+      "Type air as the name.",
+      "Press OK. The variable is ready to use.",
+      "Open Data and press Make a variable. A small window opens.",
+      "Type lives as the name.",
+      "Press OK. The variable is ready to use.",
+      "Open Data and press Make a list. A small window opens.",
+      "Type treasure as the name.",
+      "Press OK. The list is ready to use.",
+      "Open Data and press Make a list. A small window opens.",
+      "Type kinds as the name.",
+      "Press OK. The list is ready to use.",
+      "Open Events and press Make a message. A small window opens.",
+      "Type dive as the name.",
+      "Press OK. The message is ready to use.",
+      "Open Events and press Make a message. A small window opens.",
+      "Type surface as the name.",
+      "Press OK. The message is ready to use.",
+      "Click Tock in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Data, drag make … equal … under when Go is pressed. It snaps on.",
+      "In make … equal …, open the list and choose air.",
+      "Type 900 in the white box of make … equal ….",
+      "From Data, drag make … equal … under it. It snaps on.",
+      "In the new block, open the list and choose lives.",
+      "Type 3 in its white box.",
+      "From Data, drag empty … under make … equal …. It snaps on.",
+      "In empty …, open the list and choose treasure.",
+      "From Data, drag empty … under it. It snaps on.",
+      "In the new block, open the list and choose kinds.",
+      "From Data, drag put … at the end of … to the end of the script. It snaps on.",
+      "In the new block, open the list and choose kinds.",
+      "Type pearl in its white box.",
+      "From Data, drag put … at the end of … to the end of the script. It snaps on.",
+      "In the new block, open the list and choose kinds.",
+      "Type coin in its white box.",
+      "From Data, drag put … at the end of … to the end of the script. It snaps on.",
+      "In the new block, open the list and choose kinds.",
+      "Type shell in its white box.",
+      "From Data, drag put … at the end of … to the end of the script. It snaps on.",
+      "In the new block, open the list and choose kinds.",
+      "Type ruby in its white box.",
+      "From Motion, drag jump to x … y … to the end of the script. It snaps on.",
+      "Type 0 and -60 in the white boxes of jump to x … y ….",
+      "Press Go. air is 900, lives is 3 and kinds has four items."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a good requirement?",
+     "options": [
+      "Ink that touches Tock takes one life",
+      "The game should be nice to play",
+      "Use a lot of purple blocks",
+      "Work until it is finished"
+     ],
+     "answer": 0,
+     "explain": "You can test it: either a life is gone or not. “Nice” cannot be tested.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you build and test one part at a time?",
+     "options": [
+      "Because a mistake is easier to find in a small new part",
+      "Because Clackety can only save small programs",
+      "Because sprites cannot run at the same time",
+      "Because the computer needs a rest"
+     ],
+     "answer": 0,
+     "explain": "If something goes wrong, you know that it is in the part that you just added.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the sprite that does each job.",
+     "code": [
+      "Says the result: [[Tock]]",
+      "Falls from the top: [[Gem]]",
+      "Takes lives: [[Murk]]"
+     ],
+     "extra": [
+      "Juno",
+      "Moth"
+     ],
+     "explain": "Each sprite has its own jobs, and messages connect them."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>You start with the most difficult part.</td><td>Begin with the set-up. Then you can test all the other parts.</td></tr><tr><td>The list gets longer with every Go.</td><td>Empty it first, then fill it.</td></tr><tr><td>The boxes of the lists cover the stage.</td><td>They do not change the game. You can look at the list treasure and enjoy it!</td></tr></tbody></table></div>",
+     "remember": [
+      "A requirement is something that you can test.",
+      "Decide which sprite does which job.",
+      "Build one part, test it, go on."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-treasure-dive",
+   "title": "Treasure Dive 2: Build",
+   "summary": "Build the diver, the gems and the ink on your own, and test each part.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three parts",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can build a whole game from requirements.</p><p>You build the game in three tasks: first the diver, then the gems, then the ink. You can take a break after each part. Your work is saved in this browser.</p><ul><li>Try it on your own first.</li><li>Then open Hint 1. It tells you where to look.</li><li>Then open Hint 2. It tells you how to build it.</li><li><strong>Submit</strong> tells you which requirement is not met yet.</li><li>Under the tool you can ask for more help, step by step.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Part 1: the diver",
+     "html": "<p>After this part, Tock can swim, runs out of air and says the result.</p><ol class=\"clk-steps\"><li>After the set-up, Tock asks for the diver's name and then sends out <strong>dive</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at <a href=\"name-and-final-score.html\">Lesson 16: Name and Final Score</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>At the end of the script: <span class=\"clk-b clk-b--sensing\">ask …</span>, then <span class=\"clk-b clk-b--events\">send out …</span> with dive.</p></details></div></li><li>When Tock hears <strong>dive</strong>, a loop begins. It ends when air or lives are used up.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--events\">when I hear …</span> and <span class=\"clk-b clk-b--control\">keep going until ◇</span> with <span class=\"clk-b clk-b--operators\">◇ or ◇</span>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>The condition is: air &lt; 1 or lives &lt; 1.</p></details></div></li><li>In the loop, the four arrow keys move Tock, and Tock cannot leave the stage.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at <a href=\"steer-the-rocket.html\">Lesson 11: Steer with the Arrow Keys</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Four if blocks: if the key is down, set heading to 180 (left), 0 (right), 90 (up) or 270 (down), and go forward 6. Then bounce off the edges.</p></details></div></li><li>Each round of the loop uses 1 air.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--data\">add … onto …</span> with a minus number.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>At the end of the loop: add −1 onto air.</p></details></div></li><li>After the loop, Tock sends out <strong>surface</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>The block goes under the whole loop, not inside it.</p></details></div></li><li>When Tock hears <strong>surface</strong>, Tock says the name and the number of treasures for 3 seconds, for example <strong>Ada found: 3</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--looks\">say … and hold for … sec</span> with two join blocks. <span class=\"clk-b clk-b--data\">number of items in …</span> counts the treasure.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Say: join “the answer” with (join “ found: ” with “number of items in treasure”).</p></details></div></li><li>Then, with more than 4 treasures, Tock says <strong>What a haul!</strong> Otherwise Tock says <strong>Press Go to dive again.</strong><div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--control\">if ◇ do otherwise</span> and <span class=\"clk-b clk-b--operators\">… &gt; …</span>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>If number of items in treasure > 4: say What a haul! in a bubble. Otherwise: say Press Go to dive again. in a bubble.</p></details></div></li><li>Test it: press <strong>Go</strong>, type your name and swim. Then press <strong>Submit</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>To wait less, type a small number for air, test the end, and then type 900 again.</p></details></div></li></ol>",
+     "clack": {
+      "start": "dive-1",
+      "answer": "dive-2",
+      "sprite": "Tock",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y",
+       "ct_wait_until"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Tock asks for the name",
+       "fail": "Put an ask block at the end of the set-up.",
+       "runs": [
+        {
+         "seconds": 1,
+         "checks": [
+          {
+           "type": "ran",
+           "block": "se_ask",
+           "op": ">=",
+           "value": 1
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The dive begins after the answer",
+       "fail": "After the question, send out dive. Tock's loop waits under “when I hear dive”.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "message",
+           "name": "dive",
+           "fail": "The message dive was not sent after the answer."
+          },
+          {
+           "type": "variable",
+           "name": "air",
+           "op": "<",
+           "value": 890,
+           "tol": 0,
+           "fail": "The air does not go down after the answer. It is {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The left arrow key works",
+       "fail": "Look at the key, the heading and the forward block of each if.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Tock",
+           "prop": "x",
+           "op": "<",
+           "value": -40,
+           "fail": "The left arrow key was down, but Tock is at x {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "left",
+           "hold": 0.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The right arrow key works",
+       "fail": "Look at the key, the heading and the forward block of each if.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Tock",
+           "prop": "x",
+           "op": ">",
+           "value": 40,
+           "fail": "The right arrow key was down, but Tock is at x {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "right",
+           "hold": 0.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The up arrow key works",
+       "fail": "Look at the key, the heading and the forward block of each if.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Tock",
+           "prop": "y",
+           "op": ">",
+           "value": -30,
+           "fail": "The up arrow key was down, but Tock is at y {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "up",
+           "hold": 0.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The down arrow key works",
+       "fail": "Look at the key, the heading and the forward block of each if.",
+       "runs": [
+        {
+         "seconds": 2,
+         "checks": [
+          {
+           "type": "sprite",
+           "sprite": "Tock",
+           "prop": "y",
+           "op": "<",
+           "value": -90,
+           "fail": "The down arrow key was down, but Tock is at y {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 0.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The dive ends when the air is used up",
+       "fail": "Under the loop, send out surface.",
+       "runs": [
+        {
+         "seconds": 40,
+         "checks": [
+          {
+           "type": "message",
+           "name": "surface",
+           "fail": "The air was used up, but surface was not sent."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Tock says the name and the right words",
+       "fail": "Look at the script under “when I hear surface”.",
+       "runs": [
+        {
+         "seconds": 45,
+         "checks": [
+          {
+           "type": "says",
+           "sprite": "Tock",
+           "text": "Ada",
+           "fail": "The diver's name is Ada, but Tock said {got}."
+          },
+          {
+           "type": "says",
+           "sprite": "Tock",
+           "text": "again",
+           "fail": "With no treasure, Tock should say Press Go to dive again. Tock said {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Tock needs three scripts: when Go is pressed, when I hear dive, and when I hear surface.",
+     "done": "Tock is a real diver now. Next: the gems.",
+     "solution": [
+      "From Sensing, drag ask … to the end of Tock's script. It snaps on.",
+      "Type What is your name, diver? in its white box.",
+      "From Events, drag send out … under ask …. It snaps on.",
+      "In send out …, open the list and choose dive.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose dive.",
+      "From Control, drag keep going until ◇ under when I hear …. It snaps on.",
+      "From Operators, drag ◇ or ◇ into the gap in keep going until ◇. It fits in the gap.",
+      "From Operators, drag … < … into the first gap of the or block. It fits in the gap.",
+      "From Data, drag air into the first box of the < block. It fits in the gap.",
+      "Type 1 in its second box.",
+      "From Operators, drag … < … into the second gap of the or block. It fits in the gap.",
+      "From Data, drag lives into the first box of the < block. It fits in the gap.",
+      "Type 1 in its second box.",
+      "From Control, drag if ◇ do inside keep going until ◇. The block opens up to hold it.",
+      "From Sensing, drag is the space key down? into the gap in if ◇ do. It fits in the gap.",
+      "In is the space key down?, open the list and choose left arrow.",
+      "From Motion, drag set heading to …° inside if ◇ do. The block opens up to hold it.",
+      "Type 180 in the white box of set heading to …°.",
+      "From Motion, drag go forward … under set heading to …°. It snaps on.",
+      "Type 6 in the white box of go forward ….",
+      "Duplicate the first if block and drag the copy to the end of the loop.",
+      "In the copy, open the list and choose right arrow.",
+      "Type 0 as its heading.",
+      "Duplicate the first if block and drag the copy to the end of the loop.",
+      "In the copy, open the list and choose up arrow.",
+      "Type 90 as its heading.",
+      "Duplicate the first if block and drag the copy to the end of the loop.",
+      "In the copy, open the list and choose down arrow.",
+      "Type 270 as its heading.",
+      "From Motion, drag bounce off the edges under the last if block, inside the loop. It snaps on.",
+      "From Data, drag add … onto … under bounce off the edges. It snaps on.",
+      "In add … onto …, open the list and choose air.",
+      "Type -1 in its white box.",
+      "From Events, drag send out … under the whole loop. It snaps on.",
+      "In send out …, open the list and choose surface.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose surface.",
+      "From Looks, drag say … and hold for … sec under when I hear …. It snaps on.",
+      "Type 3 for the seconds.",
+      "From Operators, drag join … with … into its first white box. It fits in the gap.",
+      "From Sensing, drag the answer into the first box of the join block. It fits in the gap.",
+      "From Operators, drag join … with … into the second box of the join block. It fits in the gap.",
+      "Type  found:  in the first box of the inner join block, with a space before and after.",
+      "From Data, drag number of items in … into its second box. It fits in the gap.",
+      "In number of items in …, open the list and choose treasure.",
+      "From Control, drag if ◇ do otherwise under say … and hold for … sec. It snaps on.",
+      "From Operators, drag … > … into the gap in if ◇ do otherwise. It fits in the gap.",
+      "From Data, drag number of items in … into the first box of the > block. It fits in the gap.",
+      "In the new block, open the list and choose treasure.",
+      "Type 4 in its second box.",
+      "From Looks, drag say … in a bubble into the first open part. The block opens up to hold it.",
+      "Type What a haul! in its white box.",
+      "From Looks, drag say … in a bubble into the second open part. The block opens up to hold it.",
+      "Type Press Go to dive again. in its white box.",
+      "Press Go, type a name, press the Enter key and swim."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 2: the gems",
+     "html": "<p>After this part, gems fall and Tock can collect them.</p><ol class=\"clk-steps\"><li>The first Gem hides when Go is pressed. When it hears <strong>dive</strong>, a loop begins that ends when the game is over.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>The end condition is the same as Tock's. You can copy it with Ctrl C and Ctrl V.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Two scripts. When Go is pressed: disappear. When I hear dive: keep going until air &lt; 1 or lives &lt; 1.</p></details></div></li><li>Make your own block <strong>drop gem</strong> with the parameters <strong>place</strong> and <strong>speed</strong>, and a variable <strong>fall</strong> for Gem only.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at <a href=\"your-own-block.html\">Lesson 20: Your Own Block</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p><strong>My Blocks</strong>, Make a block. <strong>Data</strong>, Make a variable, This sprite only (Gem).</p></details></div></li><li>The block drop gem jumps to the top at <strong>place</strong>, remembers the <strong>speed</strong> in fall, and makes a clone.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>It has three steps, like send moth in Moth Rescue.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Jump to x place y 215, make fall equal speed, make a clone of myself.</p></details></div></li><li>In the loop, drop a gem at a random place with a random speed every 2 seconds.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need your own block, two random numbers and a wait block.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Place: random between −280 and 280. Speed: random between −5 and −2. A minus number moves the gem down. Then wait 2 sec.</p></details></div></li><li>Each clone appears and falls by <strong>fall</strong> until it touches Tock or reaches the ground (y −180).<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>You need <span class=\"clk-b clk-b--control\">when I begin as a clone</span> and <span class=\"clk-b clk-b--control\">keep going until ◇</span>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>Keep going until am I touching Tock? or my y < −180: add fall to y.</p></details></div></li><li>If it touches Tock, a random item of kinds goes into treasure and Coin plays. After that, the clone is removed.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at <a href=\"lantern.html\">Lesson 19: The Lantern</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>If am I touching Tock?: put (item number (random between 1 and number of items in kinds) from kinds) at the end of treasure, play Coin. Under the if block: remove this clone.</p></details></div></li><li>When the clones hear <strong>surface</strong>, they are removed.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>One more script with two blocks.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p><span class=\"clk-b clk-b--events\">when I hear surface</span>, <span class=\"clk-b clk-b--control\">remove this clone</span>.</p></details></div></li><li>Test it: catch some gems. Then press <strong>Submit</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Watch the list treasure on the stage. It grows by one for each gem.</p></details></div></li></ol>",
+     "clack": {
+      "start": "dive-2",
+      "answer": "dive-3",
+      "sprite": "Gem",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y",
+       "ct_wait_until"
+      ]
+     },
+     "checks": [
+      {
+       "type": "names",
+       "label": "The variable fall belongs to Gem only",
+       "fail": "Make fall with This sprite only (Gem).",
+       "kind": "variable",
+       "names": [
+        "fall"
+       ],
+       "own": "Gem"
+      },
+      {
+       "type": "uses",
+       "label": "Your own block is used",
+       "fail": "Make the block drop gem and put it in the loop.",
+       "sprite": "Gem",
+       "blocks": [
+        "my_call"
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Both parameters are used",
+       "fail": "Put place and speed into the boxes under the define block.",
+       "sprite": "Gem",
+       "blocks": [
+        "my_arg"
+       ],
+       "min": 2
+      },
+      {
+       "type": "runs",
+       "label": "Gems fall after the name is typed",
+       "fail": "Under “when I hear dive”, a loop drops gems.",
+       "runs": [
+        {
+         "seconds": 3,
+         "checks": [
+          {
+           "type": "clones",
+           "op": ">=",
+           "value": 1,
+           "fail": "Three seconds after the answer there were {got} gems in the water."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Tock can collect a gem",
+       "fail": "If a gem touches Tock, put an item of kinds at the end of treasure.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 1,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "right",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 2,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "left",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 3,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "right",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 4,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "left",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 5,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "right",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 6,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "left",
+           "hold": 1.6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "No new gems come after the dive",
+       "fail": "Gem's loop must end when air < 1 or lives < 1.",
+       "runs": [
+        {
+         "seconds": 60,
+         "checks": [
+          {
+           "type": "clones",
+           "op": "<",
+           "value": 24,
+           "fail": "The dive was over after half a minute, but Gem went on and made {got} gems in one minute."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "The gems hear dive and surface",
+       "fail": "Give Gem “when I hear surface” with “remove this clone”.",
+       "sprite": "Gem",
+       "blocks": [
+        "ev_message"
+       ],
+       "min": 2
+      },
+      {
+       "type": "uses",
+       "label": "Every gem is removed",
+       "fail": "Use “remove this clone” at the end of a gem's life, and under “when I hear surface”.",
+       "sprite": "Gem",
+       "blocks": [
+        "ct_clone_remove"
+       ],
+       "min": 2
+      }
+     ],
+     "hint": "Gem needs five scripts: when Go is pressed, when I hear dive, define drop gem, when I begin as a clone, and when I hear surface.",
+     "done": "Treasure! Next: the ink.",
+     "solution": [
+      "Click Gem in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Looks, drag disappear under when Go is pressed. It snaps on.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose dive.",
+      "From Control, drag keep going until ◇ under when I hear …. It snaps on.",
+      "From Operators, drag ◇ or ◇ into the gap in keep going until ◇. It fits in the gap.",
+      "From Operators, drag … < … into the first gap of the or block. It fits in the gap.",
+      "From Data, drag air into the first box of the < block. It fits in the gap.",
+      "Type 1 in its second box.",
+      "From Operators, drag … < … into the second gap of the or block. It fits in the gap.",
+      "From Data, drag lives into the first box of the < block. It fits in the gap.",
+      "Type 1 in its second box.",
+      "Open Data and press Make a variable. A small window opens.",
+      "Type fall as the name.",
+      "Choose This sprite only (Gem).",
+      "Press OK. The variable is ready to use.",
+      "Open My Blocks and press Make a block.",
+      "Type drop gem as the name.",
+      "Press Add a parameter and type place. Press it again and type speed.",
+      "Press OK, then Tidy blocks.",
+      "From Motion, drag jump to x … y … under the define block. It snaps on.",
+      "Type 215 for y.",
+      "From My Blocks, drag place into the white box for x. It fits in the gap.",
+      "From Data, drag make … equal … under jump to x … y …. It snaps on.",
+      "In the new block, open the list and choose fall.",
+      "From My Blocks, drag speed into its white box. It fits in the gap.",
+      "From Control, drag make a clone of … to the end of this script. It snaps on.",
+      "From My Blocks, drag drop gem place … speed … inside keep going until ◇. The block opens up to hold it.",
+      "From Operators, drag random number between … and … into the box for place. It fits in the gap.",
+      "Type -280 and 280 in its two boxes.",
+      "From Operators, drag random number between … and … into the box for speed. It fits in the gap.",
+      "Type -5 and -2 in its two boxes.",
+      "From Control, drag wait for … sec under drop gem place … speed …. It snaps on.",
+      "Type 2 in the white box of wait for … sec.",
+      "From Control, drag when I begin as a clone to an empty place on the right. It starts a new script.",
+      "From Looks, drag appear under when I begin as a clone. It snaps on.",
+      "From Control, drag keep going until ◇ under appear. It snaps on.",
+      "From Operators, drag ◇ or ◇ into the gap in keep going until ◇. It fits in the gap.",
+      "From Sensing, drag am I touching …? into the first gap of the or block. It fits in the gap.",
+      "In am I touching …?, open the list and choose Tock.",
+      "From Operators, drag … < … into the second gap of the or block. It fits in the gap.",
+      "From Motion, drag my y into the first box of the < block. It fits in the gap.",
+      "Type -180 in its second box.",
+      "From Motion, drag add … to y inside keep going until ◇. The block opens up to hold it.",
+      "From Data, drag fall into its white box. It fits in the gap.",
+      "From Control, drag if ◇ do under the whole loop. It snaps on.",
+      "From Sensing, drag am I touching …? into the gap in if ◇ do. It fits in the gap.",
+      "In the new block, open the list and choose Tock.",
+      "From Data, drag put … at the end of … inside if ◇ do. The block opens up to hold it.",
+      "In put … at the end of …, open the list and choose treasure.",
+      "From Data, drag item number … from … into its white box. It fits in the gap.",
+      "In item number … from …, open the list and choose kinds.",
+      "From Operators, drag random number between … and … into the box for the number. It fits in the gap.",
+      "Type 1 in the first box of the new random block.",
+      "From Data, drag number of items in … into its second box. It fits in the gap.",
+      "In number of items in …, open the list and choose kinds.",
+      "From Sound, drag play … under put … at the end of …. It snaps on.",
+      "In play …, open the list and choose Coin.",
+      "From Control, drag remove this clone under the whole if block. It snaps on.",
+      "From Events, drag when I hear … to an empty place beside the other scripts. It starts a new script.",
+      "In when I hear …, open the list and choose surface.",
+      "From Control, drag remove this clone under when I hear …. It snaps on.",
+      "Press Go, type a name and catch a gem."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 3: the ink",
+     "html": "<p>After this part, your game meets all nine requirements.</p><details class=\"pc-hint clk-hint\"><summary>Show the finished example</summary><div class=\"clk-example\"><p>Look at it when you have finished, or when you are really stuck. Your scripts may be different and still be right.</p><div class=\"clk-shots\"><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-dive-4-tock.webp\" alt=\"Tock&#x27;s three finished scripts. When Go is pressed: the set-up, the question and send out dive. When I hear dive: the swimming loop, then send out surface. When I hear surface: say the result.\" width=\"1600\" height=\"2170\" loading=\"lazy\"><figcaption>Tock</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-dive-4-gem.webp\" alt=\"Gem&#x27;s five finished scripts: disappear, the loop that drops gems, define drop gem, the life of a clone, and remove this clone when I hear surface.\" width=\"1600\" height=\"1871\" loading=\"lazy\"><figcaption>Gem</figcaption></figure><figure class=\"lesson-figure pc-figure\"><img src=\"../images/clackety-course/script-dive-4-murk.webp\" alt=\"Murk&#x27;s four finished scripts: disappear, the loop that makes clones, the life of an ink clone, and remove this clone when I hear surface.\" width=\"1600\" height=\"1375\" loading=\"lazy\"><figcaption>Murk</figcaption></figure></div><p><a href=\"../files/clackety-course/dive-4.clackety.json\" download=\"treasure-dive.clackety.json\">Download the finished Treasure Dive</a> and open it in <a href=\"../clackety/\">Clackety</a>.</p></div></details><ol class=\"clk-steps\"><li>The first Murk hides when Go is pressed. When it hears <strong>dive</strong>, it makes a clone every 3 seconds until the game is over.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Use the same two scripts as for Gem, with a clone block in the loop.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>When Go is pressed: disappear. When I hear dive: keep going until air &lt; 1 or lives &lt; 1: make a clone of myself, wait 3 sec.</p></details></div></li><li>Each clone starts at the left side (x −340) at a random height, appears and drifts to the right side (x 330).<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at the moths in <a href=\"clones.html\">Lesson 18: Clones</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>When I begin as a clone: jump to x −340 y (random between −150 and 150), appear, keep going until my x > 330: go forward 5. Under the loop: remove this clone.</p></details></div></li><li>If a clone touches Tock and the space key is <strong>not</strong> down, one life is gone, Zap plays and the clone is removed.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>Look at <a href=\"and-not.html\">Lesson 21: And, Not</a>.</p></details><details class=\"pc-hint clk-hint\"><summary>Hint 2: how to build it</summary><p>In the loop, under the forward block: if (am I touching Tock? and not is the space key down?): add −1 onto lives, play Zap, remove this clone.</p></details></div></li><li>When the clones hear <strong>surface</strong>, they are removed.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>It is the same script as for Gem.</p></details></div></li><li>Play the whole game. Then press <strong>Submit</strong>.<div class=\"clk-hints\"><details class=\"pc-hint clk-hint\"><summary>Hint 1: where to look</summary><p>If something is wrong, use the Debugger and look at one sprite at a time.</p></details></div></li></ol>",
+     "clack": {
+      "start": "dive-3",
+      "answer": "dive-4",
+      "sprite": "Murk",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y",
+       "ct_wait_until"
+      ]
+     },
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Ink takes a life",
+       "fail": "If ink touches Tock, add −1 onto lives.",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 1,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "up",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 2,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "down",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 3,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "up",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 4,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "down",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 5,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "up",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 6,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "down",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 7,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "up",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "<",
+           "value": 3,
+           "tol": 0,
+           "fail": "Ink drifted for 25 seconds, but there are still {got} lives."
+          }
+         ],
+         "seed": 8,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "down",
+           "hold": 1.2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The space key protects Tock",
+       "fail": "The condition needs “and not is the space key down?”.",
+       "runs": [
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "The space key was down all the time, but only {got} lives are left."
+          }
+         ],
+         "seed": 1,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.1,
+           "key": "space",
+           "hold": 24.8
+          },
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "up",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "The space key was down all the time, but only {got} lives are left."
+          }
+         ],
+         "seed": 2,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.1,
+           "key": "space",
+           "hold": 24.8
+          },
+          {
+           "at": 0.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "down",
+           "hold": 1.2
+          }
+         ]
+        },
+        {
+         "seconds": 25,
+         "checks": [
+          {
+           "type": "variable",
+           "name": "lives",
+           "op": "=",
+           "value": 3,
+           "tol": 0,
+           "fail": "The space key was down all the time, but only {got} lives are left."
+          }
+         ],
+         "seed": 3,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.1,
+           "key": "space",
+           "hold": 24.8
+          },
+          {
+           "at": 0.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 2.2,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 3.8000000000000003,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 5.4,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 7.0,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 8.6,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 10.200000000000001,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 11.8,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 13.4,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 15.0,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 16.6,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 18.200000000000003,
+           "key": "up",
+           "hold": 1.2
+          },
+          {
+           "at": 19.800000000000004,
+           "key": "down",
+           "hold": 1.2
+          },
+          {
+           "at": 21.400000000000002,
+           "key": "up",
+           "hold": 1.2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Ink disappears at the end",
+       "fail": "Give Murk “when I hear surface” with “remove this clone”.",
+       "sprite": "Murk",
+       "blocks": [
+        "ct_clone_remove"
+       ],
+       "min": 3
+      },
+      {
+       "type": "uses",
+       "label": "Murk hears dive and surface",
+       "fail": "Murk needs two scripts that begin with “when I hear”.",
+       "sprite": "Murk",
+       "blocks": [
+        "ev_message"
+       ],
+       "min": 2
+      },
+      {
+       "type": "runs",
+       "label": "The dive ends as it should",
+       "fail": "Murk's loop must end when air < 1 or lives < 1.",
+       "runs": [
+        {
+         "seconds": 60,
+         "checks": [
+          {
+           "type": "message",
+           "name": "surface",
+           "fail": "The message surface was not sent."
+          },
+          {
+           "type": "clones",
+           "op": "<",
+           "value": 34,
+           "fail": "The dive was over, but new clones still came: {got} in one minute."
+          },
+          {
+           "type": "says",
+           "sprite": "Tock",
+           "text": "Ada",
+           "fail": "Tock should say the name Ada at the end. Tock said {got}."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "Gems can still be collected",
+       "fail": "Did something change in Gem's scripts?",
+       "any": true,
+       "runs": [
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 1,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "right",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 2,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "left",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 3,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "right",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 4,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "left",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 5,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "right",
+           "hold": 1.6
+          }
+         ]
+        },
+        {
+         "seconds": 20,
+         "checks": [
+          {
+           "type": "list",
+           "name": "treasure",
+           "op": ">=",
+           "length": 1,
+           "fail": "Tock swam for 20 seconds, but the list treasure has: {got}."
+          }
+         ],
+         "seed": 6,
+         "answers": [
+          "Ada"
+         ],
+         "inputs": [
+          {
+           "at": 0.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 2.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 4.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 6.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 8.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 10.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 12.5,
+           "key": "left",
+           "hold": 1.6
+          },
+          {
+           "at": 14.5,
+           "key": "right",
+           "hold": 1.6
+          },
+          {
+           "at": 16.5,
+           "key": "left",
+           "hold": 1.6
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "Murk needs four scripts: when Go is pressed, when I hear dive, when I begin as a clone, and when I hear surface.",
+     "done": "All nine requirements are met. You built a whole game on your own!",
+     "solution": [
+      "Click Murk in the list of sprites. Its blocks are now on the right.",
+      "From Events, drag when Go is pressed to an empty place on the right. It starts a new script.",
+      "From Looks, drag disappear under when Go is pressed. It snaps on.",
+      "From Events, drag when I hear … to an empty place on the right. It starts a new script.",
+      "In when I hear …, open the list and choose dive.",
+      "From Control, drag keep going until ◇ under when I hear …. It snaps on.",
+      "From Operators, drag ◇ or ◇ into the gap in keep going until ◇. It fits in the gap.",
+      "From Operators, drag … < … into the first gap of the or block. It fits in the gap.",
+      "From Data, drag air into the first box of the < block. It fits in the gap.",
+      "Type 1 in its second box.",
+      "From Operators, drag … < … into the second gap of the or block. It fits in the gap.",
+      "From Data, drag lives into the first box of the < block. It fits in the gap.",
+      "Type 1 in its second box.",
+      "From Control, drag make a clone of … inside keep going until ◇. The block opens up to hold it.",
+      "From Control, drag wait for … sec under make a clone of …. It snaps on.",
+      "Type 3 in the white box of wait for … sec.",
+      "From Control, drag when I begin as a clone to an empty place on the right. It starts a new script.",
+      "From Motion, drag jump to x … y … under when I begin as a clone. It snaps on.",
+      "Type -340 for x.",
+      "From Operators, drag random number between … and … into the white box for y. It fits in the gap.",
+      "Type -150 and 150 in its two boxes.",
+      "From Looks, drag appear under jump to x … y …. It snaps on.",
+      "From Control, drag keep going until ◇ under appear. It snaps on.",
+      "From Operators, drag … > … into the gap in keep going until ◇. It fits in the gap.",
+      "From Motion, drag my x into the first box of the > block. It fits in the gap.",
+      "Type 330 in its second box.",
+      "From Motion, drag go forward … inside keep going until ◇. The block opens up to hold it.",
+      "Type 5 in the white box of go forward ….",
+      "From Control, drag remove this clone under the whole loop. It snaps on.",
+      "From Control, drag if ◇ do under go forward …. It snaps on.",
+      "From Operators, drag ◇ and ◇ into the gap in if ◇ do. It fits in the gap.",
+      "From Sensing, drag am I touching …? into the first gap of the and block. It fits in the gap.",
+      "In am I touching …?, open the list and choose Tock.",
+      "From Operators, drag not ◇ into the second gap of the and block. It fits in the gap.",
+      "From Sensing, drag is the space key down? into the gap in not ◇. It fits in the gap.",
+      "In is the space key down?, open the list and choose space.",
+      "From Data, drag add … onto … inside if ◇ do. The block opens up to hold it.",
+      "In add … onto …, open the list and choose lives.",
+      "Type -1 in its white box.",
+      "From Sound, drag play … under add … onto …. It snaps on.",
+      "In play …, open the list and choose Zap.",
+      "From Control, drag remove this clone under play …. It snaps on.",
+      "From Events, drag when I hear … to an empty place beside the other scripts. It starts a new script.",
+      "In when I hear …, open the list and choose surface.",
+      "From Control, drag remove this clone under when I hear …. It snaps on.",
+      "Press Go, type a name and play."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does drop gem need a variable for this sprite only?",
+     "options": [
+      "So that each gem falls at its own speed",
+      "So that Murk can change the speed",
+      "So that the score is shown",
+      "So that the first gem hides"
+     ],
+     "answer": 0,
+     "explain": "Each clone keeps its own copy of fall.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens if the loops of Gem and Murk are “keep going forever”?",
+     "options": [
+      "New clones still appear after the dive",
+      "The game cannot start",
+      "Tock swims faster",
+      "The list treasure becomes empty"
+     ],
+     "answer": 0,
+     "explain": "The message removes the clones that are there, but a forever loop makes new ones.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Put the steps in order",
+     "ask": "Put the life of an ink clone in order.",
+     "code": [
+      "[[Jump]] to the left side.",
+      "[[Appear]].",
+      "[[Go forward]] to the right side.",
+      "[[Remove]] this clone."
+     ],
+     "extra": [
+      "Ask",
+      "Empty"
+     ],
+     "explain": "Every clone has a beginning, a job and an end."
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>One ink blot takes all three lives.</td><td>“remove this clone” is missing inside the if block.</td></tr><tr><td>Gems hang at the top.</td><td>fall is 0. Is “make fall equal speed” in the define script, above the clone block?</td></tr><tr><td>Gems fly up.</td><td>The speed must be a minus number.</td></tr><tr><td>The space key does nothing.</td><td>Click the stage once, so that Clackety gets your keys.</td></tr></tbody></table></div>",
+     "remember": [
+      "Build one part, then test it.",
+      "Use the hints one at a time.",
+      "Every clone needs an end."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-improve-share",
+   "title": "Treasure Dive 3: Test, Improve and Share",
+   "summary": "Test your game with a checklist, make it better, and share it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Test like a professional",
+     "html": "<p class=\"clk-goal\"><strong>Goal:</strong> You can test your program, make it better and share it.</p><p>A tester does not only play. A tester tries to break the game. Read each line, do it, and compare.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Do this</th><th scope=\"col\">This should happen</th></tr></thead><tbody><tr><td>Press Go two times</td><td>air is 900 and lives is 3 again, treasure is empty</td></tr><tr><td>Wait before you type the name</td><td>Nothing moves</td></tr><tr><td>Hold each arrow key</td><td>Tock swims and stays on the stage</td></tr><tr><td>Touch a gem</td><td>It disappears, Coin plays, treasure gets one more item</td></tr><tr><td>Touch ink</td><td>One life is gone, not two or three</td></tr><tr><td>Hold the space key and touch ink</td><td>No life is gone</td></tr><tr><td>Wait until the air is used up</td><td>Everything disappears and Tock says the result</td></tr><tr><td>Lose three lives</td><td>The game ends at once, with the same result script</td></tr><tr><td>Collect 5 or more</td><td>Tock says What a haul!</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Success checklist",
+     "html": "<p>You can say yes to all of these?</p><ul><li>My game meets all nine requirements.</li><li>I tested it, and I also tried to break it.</li><li>Somebody else played it without my help.</li><li>Each sprite has only the scripts that it needs. I tidied up the blocks.</li><li>I can explain what each script does.</li></ul><p>Let another person play. Watch, and do not help. What do they not understand? That is what you improve.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Name it, test it, share it",
+     "html": "<p>Take your finished game and get it ready for other people. Use the table on the page before as your checklist.</p><ol class=\"clk-steps\"><li>Click the project name, <strong>Treasure Dive</strong>, at the top and give your game its own name. For example: Ada's Treasure Dive.</li><li>Go through the checklist above and test every line. If something does not work, fix it now.</li><li>Press <strong>Project</strong> and choose <strong>Save to a file</strong>. This is your copy. You can open it again on any computer.</li><li>Press <strong>Project</strong> again and choose <strong>Export as web page</strong>. Your browser downloads a page with your game. Send it to a friend: it works without Clackety and without the internet.</li><li>Press <strong>Submit</strong>, under the tool. It checks your work and tells you if anything is missing.</li></ol>",
+     "clack": {
+      "start": "dive-4",
+      "answer": "dive-5",
+      "sprite": "Tock",
+      "allowed": [
+       "ev_go",
+       "mo_jump_xy",
+       "lo_say_for",
+       "lo_costume",
+       "mo_forward",
+       "ct_wait",
+       "ct_repeat",
+       "mo_slide_xy",
+       "sn_play",
+       "lo_next_costume",
+       "ev_click",
+       "ev_key",
+       "lo_set_size",
+       "lo_add_size",
+       "sn_play_wait",
+       "va_set",
+       "va_add",
+       "va_get",
+       "ct_forever",
+       "ct_if",
+       "se_key",
+       "mo_set_heading",
+       "mo_bounce",
+       "se_touch_sprite",
+       "op_random",
+       "ct_until",
+       "op_less",
+       "op_equals",
+       "op_greater",
+       "ct_if_else",
+       "mo_look_at",
+       "ev_send",
+       "ev_message",
+       "lo_say",
+       "lo_show",
+       "lo_hide",
+       "se_ask",
+       "se_answer",
+       "op_join",
+       "li_clear",
+       "li_add",
+       "li_item",
+       "li_length",
+       "li_get",
+       "ct_count",
+       "ct_clone",
+       "ct_clone_start",
+       "ct_clone_remove",
+       "mo_x",
+       "mo_jump_to",
+       "op_or",
+       "my_define",
+       "my_call",
+       "my_arg",
+       "op_and",
+       "op_not",
+       "se_mouse_down",
+       "mo_y",
+       "mo_add_y",
+       "ct_wait_until"
+      ]
+     },
+     "checks": [
+      {
+       "type": "title",
+       "label": "The game has its own name",
+       "fail": "Click Treasure Dive at the top and type a new name.",
+       "not": "Treasure Dive"
+      },
+      {
+       "type": "did",
+       "label": "You saved it to a file",
+       "fail": "Press Project, then Save to a file.",
+       "press": [
+        "Save to a file"
+       ]
+      },
+      {
+       "type": "did",
+       "label": "You exported it as a web page",
+       "fail": "Press Project, then Export as web page.",
+       "press": [
+        "Export as web page"
+       ]
+      },
+      {
+       "type": "runs",
+       "label": "The dive still works",
+       "fail": "Something in the game has changed. Test it with the table.",
+       "runs": [
+        {
+         "seconds": 60,
+         "checks": [
+          {
+           "type": "message",
+           "name": "surface",
+           "fail": "The dive does not end any more."
+          },
+          {
+           "type": "says",
+           "sprite": "Tock",
+           "text": "Ada",
+           "fail": "Tock should still say the diver's name at the end."
+          }
+         ],
+         "answers": [
+          "Ada"
+         ]
+        }
+       ]
+      }
+     ],
+     "hint": "All three things are at the top of Clackety: the name of the project and the folder Project.",
+     "done": "Your game is ready for the world.",
+     "solution": [
+      "Click the project name, Treasure Dive, at the top and give your game its own name. For example: Ada's Treasure Dive.",
+      "Go through the checklist above and test every line. If something does not work, fix it now.",
+      "Press Project and choose Save to a file. This is your copy. You can open it again on any computer.",
+      "Press Project again and choose Export as web page. Your browser downloads a page with your game. Send it to a friend: it works without Clackety and without the internet.",
+      "Press Submit, under the tool. It checks your work and tells you if anything is missing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Extra tasks, if you like",
+     "html": "<p>You do not have to do these. Choose one, or invent your own.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Task</th><th scope=\"col\">Idea</th></tr></thead><tbody><tr><td>★ Bigger treasure</td><td>Put more words into the list kinds.</td></tr><tr><td>★ Air bubbles</td><td>A gem also gives 50 air.</td></tr><tr><td>★★ Faster and faster</td><td>Make a variable for the waiting time of Murk and let it get smaller.</td></tr><tr><td>★★ Hide with style</td><td>While the space key is down, Tock wears another costume.</td></tr><tr><td>★★ Three endings</td><td>Add a special sentence for more than 10 treasures.</td></tr><tr><td>★★★ Rare ruby</td><td>Only 1 of 10 gems is a ruby. Use a random number and if … otherwise.</td></tr><tr><td>★★★ Your own game</td><td>New sprites, a new backdrop and a new story, with the same plan.</td></tr></tbody></table></div><p>Open your saved file in <a href=\"../clackety/\">Clackety</a>. There you have all the blocks, also the ones that this course did not use.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a good tester do?",
+     "options": [
+      "Tries to break the game",
+      "Plays only the easy parts",
+      "Changes ten things at once",
+      "Tests only on the first day"
+     ],
+     "answer": 0,
+     "explain": "If you find the mistake first, your players will not.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend does not have Clackety. What do you send?",
+     "options": [
+      "The exported web page",
+      "The .clackety.json file",
+      "A picture of the blocks",
+      "The Python tab"
+     ],
+     "answer": 0,
+     "explain": "The web page plays the game by itself. The file is for people who want to open the blocks in Clackety.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "To keep the blocks, use [[Save to a file]].",
+      "To share the game, use [[Export as web page]].",
+      "To find a bug, use the [[Debugger]]."
+     ],
+     "extra": [
+      "Bin",
+      "Stop"
+     ],
+     "explain": "Save for you, export for your friends, and debug for both."
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You started with one block. Now you can plan, build, test and share a game. In every programming language you will meet the same ideas again: variables, conditions, loops, lists, functions and messages.</p><ul><li>Clackety shows every project as Python too. Press the tab <strong>Python</strong> and compare it with your blocks.</li><li>Go on with our <a href=\"../python-course/\">Python course</a> and type your programs.</li><li>Or build something new in <a href=\"../clackety/\">Clackety</a>.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Common mistakes and fixes",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What goes wrong</th><th scope=\"col\">How to fix it</th></tr></thead><tbody><tr><td>The game works for you, but not for your friend.</td><td>Your friend does not know the keys. Let Tock explain them at the start.</td></tr><tr><td>You changed something and now nothing works.</td><td>Press Undo, or open the file that you saved before.</td></tr><tr><td>Clackety does not open the web page that you exported.</td><td>Clackety opens .clackety.json files. Keep that file too.</td></tr></tbody></table></div>",
+     "remember": [
+      "Test every requirement.",
+      "Watch another person play.",
+      "Save a file before you change a lot."
+     ]
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and built Treasure Dive, a complete game with variables, loops, messages, lists, clones and custom blocks."
+  }
+ ]
+}

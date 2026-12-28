@@ -15,6 +15,11 @@ for item in "${need[@]}"; do
   [ -e "$src/$item" ] || { echo "Missing in $src: $item" >&2; exit 1; }
 done
 
+# "Code with Clackety" (/clackety-course/) opens the app with ?course, so that lessons never touch a learner's own saved project (28 Dec 2026).
+for item in js/project/storage.js js/ui/shell.js js/ui/theme.js; do
+  grep -q "clackety-course" "$src/$item" || { echo "$src/$item is without the ?course change that /clackety-course/ needs. Copy it from $dest/$item first." >&2; exit 1; }
+done
+
 rm -rf "$dest"
 mkdir "$dest"
 for item in "${need[@]}" README.md LICENSES.md; do

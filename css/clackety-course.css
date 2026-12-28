@@ -1,0 +1,69 @@
+/* Code with Clackety (clackety-course/ pages only): the tool inside a task, its step guide, pictures and the wide layout. */
+
+/* No right-hand links menu from landscape tablets up (Mark, 28 Dec 2026): the lesson and the tool take its space. Below 1024px the menu is under the lesson. */
+@media (min-width: 1024px) {
+  main .lesson-layout { grid-template-columns: minmax(0, 1fr); }
+  main .lesson-layout > .pc-side { display: none; }
+}
+
+.lesson .clk-goal { margin: 0 0 16px; padding: 10px 14px; border-left: 5px solid var(--panel-green-border); border-radius: 0 6px 6px 0; background: var(--panel-green-bg); }
+.pc-step--learn .pc-figure { max-width: 900px; }
+.pc-step--code .pc-figure { max-width: 420px; }
+.pc-step--learn .pc-figure img { width: auto; max-width: 100%; max-height: 640px; }
+.clk-shots .pc-figure img { max-height: 420px; }
+.clk-blocks { display: block; width: auto; max-width: 100%; height: auto; margin: 6px 0 2px; }
+.lesson-table .clk-blocks { margin: 2px 0; }
+.clk-shots { display: grid; gap: 16px; margin: 16px 0; }
+.clk-shots .pc-figure { margin: 0; max-width: none; }
+.clk-shots figcaption { margin-top: 6px; font-weight: 700; }
+@media (min-width: 700px) { .clk-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+
+/* The tool */
+.clk-tool { margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.clk-guide { display: grid; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--current-row); }
+.clk-guide[hidden] { display: none; }
+.lesson .clk-guide p { margin: 0; }
+.clk-guide-words { min-height: 3em; }
+.clk-guide-words strong:first-child { margin-right: 6px; }
+.clk-guide-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.clk-guide-keys .quiz-button { min-height: 44px; margin: 0; padding: 6px 14px; font-size: 0.9rem; }
+.clk-place { position: relative; min-height: 120px; }
+.clk-frame { display: block; width: 100%; height: clamp(600px, 84vh, 860px); border: 0; visibility: hidden; }
+.clk-frame.is-ready { visibility: visible; }
+.lesson .clk-wait { position: absolute; inset: 0; margin: 0; padding: 60px 14px; text-align: center; color: var(--text-muted); }
+.clk-small { padding: 16px; }
+.lesson .clk-away { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; background: var(--panel-red-bg); }
+.lesson li.is-now { font-weight: 700; }
+@media (min-width: 1024px) { .clk-guide { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+
+/* Full screen: the guide stays above the tool */
+.clk-tool.is-full { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; }
+.clk-tool.is-full .clk-place { flex: 1; min-height: 0; }
+.clk-tool.is-full .clk-frame { height: 100%; }
+html.clk-full-open { overflow: hidden; }
+html.clk-full-open .site-header { visibility: hidden; }
+
+/* While a task is on screen, js/clackety-course.js puts the cheat sheet button in the step guide, so it never covers the tool */
+.clk-guide-keys .pc-cheat-fab { position: static; min-height: 44px; padding: 6px 14px; font-size: 0.9rem; box-shadow: none; }
+html.clk-full-open .pc-cheat-panel { z-index: 1001; }
+
+/* Portrait tablets: the tool uses the full width of the screen */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .clk-tool:not(.is-full) { width: 100vw; margin-left: calc(50% - 50vw); border-left: 0; border-right: 0; border-radius: 0; }
+}
+
+/* The name of a block, in the colour of its category (the colours of clackety/js/blocks/registry.js) */
+.clk-b { padding: 1px 7px 2px; border-radius: 5px; color: #fff; font-weight: 600; line-height: 1.6; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.clk-b--events { background: #a8481c; } .clk-b--motion { background: #3b6b2a; } .clk-b--looks { background: #0e6e78; } .clk-b--sound { background: #4a4aa8; }
+.clk-b--control { background: #7a3e9d; } .clk-b--sensing { background: #a33a6b; } .clk-b--operators { background: #1f5fa8; } .clk-b--data { background: #5a4a3f; }
+.clk-b--myblocks { background: #3e4c63; } .clk-b--pen { background: #f0b429; color: #1b2430; }
+.lesson .clk-steps { margin: 12px 0; }
+.lesson .clk-steps > li { line-height: 1.75; }
+
+/* Final project: two closed hints under each requirement. In the step guide they sit side by side, so that the tool stays on the screen */
+.clk-hints { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: flex-start; }
+.clk-hint { margin: 0; max-width: 100%; }
+.clk-hint[open] { flex: 1 1 100%; }
+.clk-hint summary { padding: 6px 12px; min-height: 44px; font-size: 0.95em; }
+.clk-guide .clk-hints { margin: 6px 0 0; }
+.clk-example { margin-top: 10px; }

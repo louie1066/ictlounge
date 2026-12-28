@@ -5,7 +5,7 @@
 
   const PHONE = '(max-width: 767.98px), (max-height: 479.98px)';
   const WIDE = '(min-width: 1024px)';
-  const PANEL_KEY = 'clackety.panel';
+  const PANEL_KEY = /[?&]course\b/.test(window.location.search) ? 'clackety-course.panel' : 'clackety.panel'; // ?course: inside a course lesson
   const PANELS = ['python', 'debugger', 'challenge'];
   const MIN_HEIGHT = 140;
   const BAR = 44;
