@@ -350,7 +350,7 @@ with sync_playwright() as p:
         g.click(CUR + '[data-add="process"]'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(many() == was + 1, "the flowchart is saved")
         g.click(CUR + "button:has-text('Reset board')"); ok(many() == was, "Reset brings back the start")
         g.click(CUR + "button:has-text('Undo reset')"); ok(many() == was + 1, "Undo reset")
-        g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next symbol')"); g.click(CUR + "button:has-text('Show the full solution')"); g.click(CUR + "button:has-text('Put it on my board')")
+        g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next symbol')"); g.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR + "[data-help=next]"); g.click(CUR + "button:has-text('Put it on my board')")
         g.click(CUR + ".pc-submit"); ok(g.locator(".pc-continue").is_enabled(), "the solution from the help ladder passes")
 
         # Phones, programs: the variables and the screen fit too, on the board and in the animation

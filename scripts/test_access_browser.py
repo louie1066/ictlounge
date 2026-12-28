@@ -307,7 +307,7 @@ async def main():
                     await pg.reload(); await pg.wait_for_timeout(250); await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", i); ok(await submit(pg), tid + ": saved work passes after a reload")
                     ok(not pg.errs, tid + ": script errors", pg.errs)
                     pg2 = await page(w, "light", les["id"], i)   # the help ladder: full solution, copy it, undo the copy, copy again, Submit
-                    await submit(pg2); await pg2.click(CUR + "[data-help=full]"); await pg2.click(CUR + "[data-help=copy]"); await pg2.click(CUR + "[data-help=undo]")
+                    await submit(pg2); await pg2.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR + "[data-help=next]"); await pg2.click(CUR + "[data-help=copy]"); await pg2.click(CUR + "[data-help=undo]")
                     ok(not await submit(pg2), tid + ": Undo copy")
                     await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
                     await pg.context.close(); await pg2.context.close()

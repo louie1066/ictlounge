@@ -41,7 +41,7 @@ async def main():
                     if s["type"] != "code": continue
                     seen += 1; c, pg = await page_(b, 1280, l["id"], k)
                     if await submit(pg): fail("the start passes", l["id"], k + 1)
-                    await pg.click(CUR + "[data-help=full]"); await pg.click(CUR + "[data-help=copy]"); await pg.wait_for_timeout(200)
+                    await pg.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR + "[data-help=next]"); await pg.click(CUR + "[data-help=copy]"); await pg.wait_for_timeout(200)
                     if not await submit(pg): fail("the copied solution fails", l["id"], k + 1, await pg.locator(CUR + ".pc-check-msg").all_inner_texts())
                     await pg.wait_for_timeout(900); await pg.reload(); await pg.wait_for_timeout(250); await pg.evaluate(GO, k); await pg.wait_for_timeout(150)
                     if not await submit(pg): fail("fails after a reload", l["id"], k + 1, await pg.locator(CUR + ".pc-check-msg").all_inner_texts())

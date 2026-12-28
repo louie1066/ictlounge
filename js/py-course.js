@@ -1913,7 +1913,7 @@
   }
 
   /* ---------- 5a. The help ladder ----------
-     Under every task: "I'm stuck". More help opens after a Submit that does not pass (or 30 seconds after "I'm stuck"):
+     Under every task: "I'm stuck". More help opens at once with "I'm stuck", or after a Submit that does not pass:
      Show the next line, Show the full solution (when the task has one) and Skip this task. The hint above the editor is always there.
      Using the solution or skipping is saved in progress.help (and in Save progress), so the Well done screen and the lesson ticks can say so.
      The ladder watches the task's own result box (.pc-result), so it works with all three editors (Python, Logo, HTML).
@@ -1927,7 +1927,7 @@
     } catch (e) { /* private browsing: the link still works for this page */ }
     return off;
   }());
-  var WAIT_SECONDS = 30;
+  var FULL_AFTER = 3;   // "Show the full solution" appears after this many steps have been shown one at a time
 
   function helpUsed(h) { return !!h && (h.lines > 0 || h.skipped); }
 
@@ -1948,7 +1948,7 @@
     var lines = shown ? shown.split("\n") : [];
     var canShow = lines.length > 0 && !SOLUTIONS_OFF;
     var h = progress.help[taskId] || { open: false, lines: 0, skipped: false, lesson: lessonId };
-    var folded = false, askSkip = false, waitLeft = 0, timer = null, undoText = null, message = "";
+    var folded = false, askSkip = false, undoText = null, message = "";
     var panel = el("section", "pc-ladder");
     panel.setAttribute("aria-label", "Help for this task");
     box.appendChild(panel);
@@ -1962,37 +1962,14 @@
       b.addEventListener("click", fn);
       return b;
     }
-    function open() { clearInterval(timer); timer = null; waitLeft = 0; h.open = true; save(); render("next"); }
-    function startWait() {
-      if (timer) { return; }
-      waitLeft = WAIT_SECONDS;
-      render("stuck");
-      timer = setInterval(function () {
-        waitLeft -= 1;
-        var n = panel.querySelector("[data-help-count]");
-        if (waitLeft <= 0) { open(); } else if (n) { n.textContent = String(waitLeft); }
-      }, 1000);
-    }
+    function open() { h.open = true; save(); render("next"); }
 
     function render(focusKey) {
       panel.textContent = "";
-      if (!h.open) {   // locked
-        var stuck = button("I\u2019m stuck. Show me more help", "stuck", startWait);
-        stuck.disabled = waitLeft > 0;
+      if (!h.open) {   // closed until asked for, or until a Submit does not pass
         var row = el("p", "pc-ladder-row");
-        row.appendChild(stuck);
+        row.appendChild(button("I\u2019m stuck. Show me more help", "stuck", open));
         panel.appendChild(row);
-        var note = el("p", "pc-ladder-note");
-        if (waitLeft > 0) {
-          note.appendChild(document.createTextNode("Keep trying. More help opens in "));
-          var count = el("span", null, String(waitLeft));
-          count.setAttribute("data-help-count", "");
-          note.appendChild(count);
-          note.appendChild(document.createTextNode(" seconds."));
-        } else {
-          note.textContent = "More help opens after a Submit that does not pass. Or press the button and wait " + WAIT_SECONDS + " seconds.";
-        }
-        panel.appendChild(note);
       } else {
         panel.appendChild(el("h3", "pc-ladder-title", "Need more help?"));
         panel.appendChild(el("p", null, canShow
@@ -2016,7 +1993,7 @@
         } else {
           if (canShow && !all) {
             bar.appendChild(button(FLOW ? "Show the next symbol" : CLACK || CAD || WIN || AI ? "Show the next step" : "Show the next line", "next", function () { folded = false; h.lines += 1; message = (FLOW ? "Symbol " : CLACK || CAD || WIN || AI ? "Step " : "Line ") + h.lines + " of " + lines.length + " is shown."; save(); render("next"); }));
-            bar.appendChild(button("Show the full solution", "full", function () { folded = false; h.lines = lines.length; message = "The full solution is shown."; save(); render("copy"); }));
+            if (h.lines >= FULL_AFTER) { bar.appendChild(button("Show the full solution", "full", function () { folded = false; h.lines = lines.length; message = "The full solution is shown."; save(); render("copy"); })); }
           }
           if (canShow && all) {
             bar.appendChild(button(AI ? "Do it in my practice AI" : PCB ? "Do it for me" : WIN ? "Do it on my practice PC" : CLACK ? "Put it in my Clackety" : CAD ? "Put it in my tool" : LOGIC || FLOW ? "Put it on my board" : "Copy it into my editor", "copy", copyIn));

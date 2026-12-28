@@ -66,7 +66,7 @@ async def main():
             if ln in (4,6): await pg.screenshot(path=f"/tmp/t{ln}-{st}.png")
             await c.close()
             for w in (1280,390):   # the help ladder: copy the solution in, then Submit
-                c,pg=await ctx_(b,w,les,st); await submit(pg); await pg.click(CUR+"[data-help=full]"); await pg.click(CUR+"[data-help=copy]"); await pg.wait_for_timeout(100); ok(await submit(pg),f"{tid} copied solution {w}",await text(pg)); ok(not pg.errs,tid,pg.errs); await c.close()
+                c,pg=await ctx_(b,w,les,st); await submit(pg); await pg.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR+"[data-help=next]"); await pg.click(CUR+"[data-help=copy]"); await pg.wait_for_timeout(100); ok(await submit(pg),f"{tid} copied solution {w}",await text(pg)); ok(not pg.errs,tid,pg.errs); await c.close()
         # a changed style comes back after reload; formatting the headings by hand is not enough
         LK="Array.from(document.querySelectorAll('.pc-step.is-current .wd-page p')).map(p=>(p.className.match(/wd-st-\\w+/)||[''])[0]+(p.querySelector('.wd-c-darkred')?'!':'')).join('|')"
         c,pg=await ctx_(b,1280,ID[3],5); await run(pg,[("dbl",6,"Winter"),*mn("colour","Dark Red"),*mn("size","24")]); ok(not await submit(pg),"by hand is not enough"); m=" ".join(await pg.locator(CUR+".pc-check-msg").all_inner_texts()); ok("Update Heading 1" in m,"message",m)

@@ -68,7 +68,7 @@ async def main():
                 await pg.wait_for_timeout(1100); s=t; await pg.reload(); await pg.wait_for_timeout(300)
                 await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))",st); ok(await text(pg)==s,tid+" back after reload",await text(pg)); await c.close()   # the lesson opens at the next step, so go back to this one
             for w in (1280,390):
-                c,pg=await ctx_(b,w,les,st); await submit(pg); await pg.click(CUR+"[data-help=full]"); await pg.click(CUR+"[data-help=copy]"); await pg.wait_for_timeout(100); ok(await submit(pg),f"{tid} copied solution {w}",await text(pg)); ok(not pg.errs,tid,pg.errs); await c.close()
+                c,pg=await ctx_(b,w,les,st); await submit(pg); await pg.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR+"[data-help=next]"); await pg.click(CUR+"[data-help=copy]"); await pg.wait_for_timeout(100); ok(await submit(pg),f"{tid} copied solution {w}",await text(pg)); ok(not pg.errs,tid,pg.errs); await c.close()
         # every page of the section: no sideways scrolling, no broken pictures, light and dark
         for th in ("light","dark"):
             for w in (390,768,1280):

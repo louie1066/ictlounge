@@ -173,7 +173,7 @@ with sync_playwright() as p:
     g.reload(); g.wait_for_timeout(200); ok(g.locator(CUR + ".lb-part--gate").count() == count, "the circuit is saved")
     g.click(CUR + "button:has-text('Reset board')"); ok(g.locator(CUR + ".lb-board").inner_html() == first, "Reset brings back the starting circuit")
     g.click(CUR + "button:has-text('Undo reset')"); ok(g.locator(CUR + ".lb-part--gate").count() == count, "Undo reset")
-    g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next line')"); g.click(CUR + "button:has-text('Show the full solution')"); g.click(CUR + "button:has-text('Put it on my board')")
+    g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next line')"); g.evaluate("s=>{let b;while((b=document.querySelector(s)))b.click()}", CUR + "[data-help=next]"); g.click(CUR + "button:has-text('Put it on my board')")
     g.click(CUR + ".pc-submit"); ok(g.locator(".pc-continue").is_enabled(), "the solution from the help ladder passes")
 
     # A locked box: the hidden gates are shown as soon as the switches open it, and only once

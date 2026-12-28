@@ -95,7 +95,7 @@ for key, _ in KINDS:
     see = {"events": "The Events blocks are orange-brown.", "data": "You see two buttons: Make a variable and Make a list.", "myblocks": "You see one button: Make a block."}.get(key)
     s.tab(key, see or f"The {CATS[key]} blocks appear.")
 s.tab("looks", "You are back at the Looks blocks.")
-s.add(f"Hold the mouse still on {B('lo_hide')}. On a touchscreen, go to the next step.", ("hover", "lo_hide"), see="A small note tells you what the block does.")
+s.add(f"Point at the {B('lo_hide')} block and wait. Do not click. On a touchscreen, go to the next step.", ("hover", "lo_hide"), see="A small note tells you what the block does.")
 s.submit()
 CAT_ALT = {"events": "blocks with a round top, such as when Go is pressed and when someone clicks me", "motion": "blocks such as go forward, turn left and jump to x y", "looks": "blocks such as say in a bubble, wear costume and make my size", "sound": "blocks such as play Key clack and play note",
            "control": "blocks such as wait for 1 sec, repeat 10 times and keep going forever", "sensing": "blocks such as am I touching the pointer and is the space key down", "operators": "blocks for plus, minus, times, random number and more than", "data": "the buttons Make a variable and Make a list", "myblocks": "the button Make a block", "pen": "yellow blocks such as put the pen down and draw in a colour"}
