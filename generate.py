@@ -2187,9 +2187,9 @@ def booklet_card(unit, free=False):
             f'width="120" height="170" alt="" loading="lazy"></button></li>' for i in range(1, n + 1))
         viewer = (
             '<div class="bk-viewer" data-booklet-viewer>\n'
-            f'<ol class="bk-strip" tabindex="0" aria-label="Free preview pages of the booklet">{pages}{locked}</ol>\n'
+            f'<ol class="bk-strip" tabindex="0" aria-label="{"Preview" if free else "Free preview"} pages of the booklet">{pages}{locked}</ol>\n'
             f'<p class="bk-bar"><button type="button" class="bk-arrow bk-prev" aria-label="Previous page" hidden>{ARROW_LEFT}</button>'
-            f'<span class="bk-count" role="status" aria-live="polite">Free preview: pages 1 to {n} of {total}</span>'
+            f'<span class="bk-count" role="status" aria-live="polite">{"Preview" if free else "Free preview"}: pages 1 to {n} of {total}</span>'
             f'<button type="button" class="bk-arrow bk-next" aria-label="Next page" hidden>{ARROW_RIGHT}</button>'
             '<button type="button" class="bk-full" hidden>Full screen</button></p>\n'
             f'<ul class="bk-thumbs" aria-label="Page thumbnails" hidden>{thumbs}</ul>\n'
@@ -2210,7 +2210,7 @@ def booklet_card(unit, free=False):
     if not free:
         info += f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b["etsy_url"] else ""}</p>\n'
     if has_preview:
-        info += f'<p class="bk-preview-note"><strong>Free preview:</strong> pages 1 to {n}. {esc(b["preview_text"])}</p>\n'
+        info += f'<p class="bk-preview-note"><strong>{"Preview" if free else "Free preview"}:</strong> pages 1 to {n}. {esc(b["preview_text"])}</p>\n'
     if b["points"]:
         info += '<ul class="bk-points">' + "".join(f"<li>{esc(p)}</li>" for p in b["points"]) + '</ul>\n'
     if b["zip"]:

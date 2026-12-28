@@ -16,6 +16,7 @@
     var free = box.querySelectorAll(".bk-page:not(.bk-locked)").length;
     var total = parseInt((count.textContent.match(/of (\d+)/) || [])[1], 10) || pages.length;
     var current = 0, ticking = false;
+    var word = /^Free/.test(count.textContent) ? "free preview" : "preview";   // free guides say "Preview"
 
     function step() {
       return pages.length > 1 ? pages[1].offsetLeft - pages[0].offsetLeft : strip.clientWidth;
@@ -25,7 +26,7 @@
       var locked = i >= free;
       count.textContent = locked
         ? "Page " + (i + 1) + " of " + total + ": in the full booklet"
-        : "Page " + (i + 1) + " of " + total + " (free preview)";
+        : "Page " + (i + 1) + " of " + total + " (" + word + ")";
       prev.disabled = i <= 0;
       next.disabled = i >= pages.length - 1;
       if (thumbs) {
