@@ -50,6 +50,26 @@
 html.clk-full-open { overflow: hidden; }
 html.clk-full-open .site-header { visibility: hidden; }
 
+/* Full screen on a wide screen: the whole task list on the left, the tool on the right (Mark, 28 Dec 2026) */
+.lesson .clk-tool .clk-side-steps, .lesson .clk-tool .clk-side-check { display: none; }
+@media (min-width: 1100px) and (min-height: 480px) {
+  .clk-tool.is-full { display: grid; grid-template-columns: clamp(256px, calc(100vw - 1040px), 340px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .clk-tool.is-full .clk-guide { grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; border-bottom: 0; border-right: 1px solid var(--border); background: var(--surface); }
+  .clk-tool.is-full .clk-guide[hidden] { display: none; }
+  .clk-tool.is-full .clk-place { grid-column: 2; grid-row: 2; }
+  .clk-tool.is-full .clk-away { grid-column: 2; grid-row: 1; }
+  .clk-tool.is-full .clk-guide-words, .clk-tool.is-full .clk-guide-keys .quiz-button:not(.clk-full):not(.pc-cheat-fab) { display: none; }
+  .clk-tool.is-full .clk-guide-keys { order: -1; }
+  .lesson .clk-tool.is-full .clk-side-steps { display: block; flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0 4px 0 26px; font-size: 0.92rem; }
+  .lesson .clk-tool.is-full .clk-side-steps > li { margin: 0 0 4px; padding: 4px 6px; border-radius: 6px; line-height: 1.6; cursor: pointer; }
+  .lesson .clk-tool.is-full .clk-side-steps > li.is-now { background: var(--current-row); }
+  .clk-tool.is-full .clk-side-check { display: block; align-self: stretch; max-height: 40%; overflow-y: auto; border-top: 1px solid var(--border); padding-top: 8px; font-size: 0.9rem; }
+  .lesson .clk-side-result ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .lesson .clk-side-result li { margin: 0 0 4px; padding: 0; }
+  .lesson .clk-side-result li::before { content: none; }
+  .clk-side-result strong { display: block; margin-top: 8px; }
+}
+
 /* While a task is on screen, js/clackety-course.js puts the cheat sheet button in the step guide, so it never covers the tool */
 .clk-guide-keys .pc-cheat-fab { position: static; min-height: 44px; padding: 6px 14px; font-size: 0.9rem; box-shadow: none; }
 html.clk-full-open .pc-cheat-panel { z-index: 1001; }

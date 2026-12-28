@@ -85,6 +85,7 @@
 
   const SELF = document.currentScript, VERSION = new URL(SELF.src).search, files = {};
   const SMALL = window.matchMedia("(max-width: 767.98px), (max-height: 479.98px)");
+  const SPLIT = window.matchMedia("(min-width: 1100px) and (min-height: 480px)");   // full screen with the steps beside the tool (the same as in css/clackety-course.css)
   let active = null;                      // the task on screen, which has the frame
 
   function load(name) {                   // a project file, fetched once
@@ -150,19 +151,38 @@
     // After a click with the mouse or a finger the keys go to the tool again, or the space key of a game would press this button
     keys.addEventListener("click", function (e) { if (e.detail && frame) { frame.focus(); } });
     const fab = document.querySelector(".pc-cheat-fab"), fabHome = fab && fab.parentNode;   // the cheat sheet button sits in the guide while the tool is open
+    // Full screen on a wide screen: every step in a list on the left, with Submit under it, and the tool on the right
+    const list = el("ol", "clk-side-steps", null, guide), side = el("div", "clk-side-check", null, guide);
+    const rows = steps.map(function (li, k) {
+      const row = el("li", null, null, list);
+      row.innerHTML = li.innerHTML;         // our own written step, from this page
+      row.tabIndex = 0;
+      row.addEventListener("click", function (e) { if (!e.target.closest("details")) { turn(k); } });
+      row.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target === row) { turn(k); } });
+      return row;
+    });
+    const sideSubmit = button("quiz-button pc-submit", "\u2713 Submit", side, function () { check(); });
+    const sideResult = el("div", "clk-side-result", null, side);
+    sideResult.setAttribute("role", "status");
+    function inView() {                     // the step in use stays visible in the list, without moving the page
+      if (!tool.classList.contains("is-full") || !SPLIT.matches) { return; }
+      const r = rows[at].getBoundingClientRect(), v = list.getBoundingClientRect();
+      if (r.top < v.top) { list.scrollTop += r.top - v.top; } else if (r.bottom > v.bottom) { list.scrollTop += Math.min(r.bottom - v.bottom, r.top - v.top); }
+    }
     function turn(to) {
       at = Math.max(0, Math.min(steps.length - 1, to));
       words.innerHTML = "<strong>Step " + (at + 1) + " of " + steps.length + "</strong> " + steps[at].innerHTML;   // our own written step, from this page
       back.disabled = at === 0;
       next.disabled = at === steps.length - 1;
-      steps.forEach(function (li, k) { li.classList.toggle("is-now", k === at); });
+      steps.forEach(function (li, k) { li.classList.toggle("is-now", k === at); rows[k].classList.toggle("is-now", k === at); });
+      inView();
       if (C) { keep(); }
     }
     function big(on) {
       tool.classList.toggle("is-full", on);
       document.documentElement.classList.toggle("clk-full-open", on);
       full.textContent = on ? "\u2715 Close full screen" : "\u26F6 Full screen";
-      if (!on) { tool.scrollIntoView({ block: "nearest" }); }
+      if (on) { inView(); } else { tool.scrollIntoView({ block: "nearest" }); }
     }
     tool.addEventListener("keydown", function (e) { if (e.key === "Escape" && tool.classList.contains("is-full")) { big(false); full.focus(); } });
 
@@ -174,10 +194,11 @@
     ours.title = "Start from our finished work of the lesson before, not your own";
     undo.hidden = ours.hidden = true;
     ready(false);
-    function ready(on) { submit.disabled = reset.disabled = ours.disabled = !on; }
+    function ready(on) { submit.disabled = sideSubmit.disabled = reset.disabled = ours.disabled = !on; }
 
     function clear() {
       result.hidden = true;
+      sideResult.textContent = "";
       items.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); const m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
     }
     function now() { C.Editor.save(); return C.Store.getProject(); }
@@ -298,7 +319,8 @@
 
     function check() {
       clear();
-      big(false);
+      const beside = tool.classList.contains("is-full") && SPLIT.matches;   // the result shows under the steps: stay in full screen
+      if (!beside) { big(false); }
       const got = mark(C, now(), task.checks || [], first, did), pass = got.every(function (r) { return r.ok; }), wrong = got.find(function (r) { return !r.ok; });
       items.forEach(function (li, k) {
         li.classList.add(got[k].ok ? "is-pass" : "is-fail");
@@ -316,6 +338,16 @@
         if (opts.onPass) { opts.onPass(); }
         if (kit.revealFinish) { kit.revealFinish(result); }
       } else if (kit.reveal) { kit.reveal(result, false); }
+      if (beside) {
+        el("strong", null, pass ? "Great work! Close full screen, then carry on with the lesson." : "Not yet.", sideResult);
+        const notes = el("ul", null, null, sideResult);
+        items.forEach(function (li, k) {
+          const label = li.cloneNode(true), msg = label.querySelector(".pc-check-msg");
+          if (msg) { msg.remove(); }
+          el("li", got[k].ok ? "is-pass" : "is-fail", (got[k].ok ? "\u2713 " : "\u2717 ") + label.textContent.trim().replace(/^\u25cb\s*/, "") + (got[k].ok ? "" : ": " + got[k].message), notes);
+        });
+        inView();
+      }
       return got;
     }
 
