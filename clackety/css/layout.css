@@ -452,3 +452,10 @@ body.is-fullscreen #stage-controls {
     max-width: calc((100dvh - 232px) * 1.6);
   }
 }
+
+/* Narrow phones: tighten the tool row so Clear all blocks is on screen without scrolling sideways. */
+@media (max-width: 479px) {
+  #workspace-tools { gap: 2px; padding-left: var(--s1); padding-right: var(--s1); }
+  #btn-zoom-reset { min-width: 52px; }
+  .tool-gap { display: none; }
+}
