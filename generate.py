@@ -708,7 +708,7 @@ HEADER_TIPS = {
     "Video Game Articles": "Top 10 best-selling games and other game articles",
     "PDF Tools": "Merge, split, edit, compress, convert and protect PDF files",
     "Number and data tools": "Convert numbers, text and file sizes, and make practice data",
-    "Coding and logic tools": "Code editors, flowcharts, truth tables and logic circuits",
+    "Coding and logic tools": "Block coding, code editors, flowcharts, truth tables and logic circuits",
     "Media tools": "Convert images, video and e-books, and make QR codes",
     "Teacher tools": "Name picker, group maker, past papers and a live quiz",
     "Design tools": "Pick colours, make a CV and build 3D shapes",
@@ -6493,6 +6493,7 @@ TOOL_ICONS = {
     "morse-code": "M3 12h3M9 12h1.5M13 12h4M20 12h.01M7 8v8M14 8v8",
     "html-css-js-editor": "M3 4h18v16H3zM3 9h18M9 12l-2 2 2 2M15 12l2 2-2 2M13 11l-2 6",
     "python-editor": "M3 4h18v16H3zM3 9h18M6 12l3 2-3 2M11 17h6",
+    "clackety": "M4 3h3l1 1.5h3L12 3h8v5h-8l-1 1.5H8L7 8H4zM4 8v5h3l1 1.5h3l1-1.5h5V8M4 13v6h3l1 1.5h3l1-1.5h8v-6h-4",
     "markdown-editor": "M3 5h18v14H3zM6 15V9l3 3 3-3v6M17 9v6M15 13l2 2 2-2",
     "flowchart-creator": "M8 2h8v4H8zM12 6v3M12 9l5 4-5 4-5-4zM12 17v2M8 19h8v3H8zM17 13h4v7.5h-5",
     "random-data-generator": "M3 4h18v16H3zM3 9h18M3 14.5h18M9 4v16M15 4v16",
@@ -6621,7 +6622,7 @@ def tools_side_card(title, groups, current, card_id, sticky=False, subheadings=F
         body.append(f'<ul class="unit-list">{"".join(rows)}</ul>')
     inner = "".join(body)
     if collapsible:
-        more_text = f"Show {total - TOOLS_SIDE_VISIBLE} more tools"
+        more_text = f"Show {total - TOOLS_SIDE_VISIBLE} more tool{'s' if total - TOOLS_SIDE_VISIBLE > 1 else ''}"
         less_text = "Show fewer tools"
         inner = (f'<div class="unit-collapsible{" is-open" if is_open else ""}"><div id="{card_id}-list">{inner}</div>'
                  f'<button type="button" class="unit-more-btn" aria-controls="{card_id}-list" '
@@ -6859,6 +6860,32 @@ def write_blast_off(template_dir):
     for tool in TOOLS:   # the stylesheet's version, on the tool page
         if tool["id"] == "blast-off-quiz":
             tool["body"] = tool["body"].replace("{{version}}", asset_version())
+
+
+# Clackety Block Coding: a finished app of plain files in clackety/ (refreshed by scripts/sync_clackety.sh), served at
+# /clackety/. Its tool page is content/tools/clackety.html. The files are copied as they are, except two changes to its
+# index.html: a canonical link to the tool page, and "?v=<fingerprint>" on its scripts and stylesheets.
+CLACKETY_DIR = ROOT / "clackety"
+CLACKETY_ASSET = re.compile(r'((?:src|href)="(?:css|js|vendor|assets|content)/[^"?#]+\.(?:js|css))"')
+
+
+def write_clackety():
+    """Copy the app to build/clackety/. The fingerprint changes when any of its files changes, so a browser never runs
+    old scripts with a new page. Called last in main(), so no page rewriting or site counting touches the app."""
+    out = OUT_DIR / "clackety"
+    shutil.copytree(CLACKETY_DIR, out)
+    digest = hashlib.md5()
+    for file in sorted(CLACKETY_DIR.rglob("*"), key=lambda f: f.relative_to(CLACKETY_DIR).as_posix()):
+        if file.is_file():
+            digest.update(file.relative_to(CLACKETY_DIR).as_posix().encode("utf-8"))
+            digest.update(file.read_bytes())
+    version = digest.hexdigest()[:8]
+    page = (out / "index.html").read_bytes().decode("utf-8")
+    if "</title>" not in page:
+        sys.exit("clackety/index.html: no </title> to put the canonical link after")
+    page = page.replace("</title>", f'</title>\n  <link rel="canonical" href="{SITE_URL}/tools/clackety.html">', 1)
+    page = CLACKETY_ASSET.sub(lambda m: f'{m.group(1)}?v={version}"', page)
+    (out / "index.html").write_bytes(page.encode("utf-8"))
 
 
 def tool_heading(tool):
@@ -10606,6 +10633,7 @@ def main():
     # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
+    folders = sorted(folders + ["clackety"])   # the app is copied in at the end (write_clackety)
     write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
           # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
           + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
@@ -10616,6 +10644,7 @@ def main():
     shutil.copy(ROOT / "images" / "brand" / "favicon.ico", OUT_DIR / "favicon.ico")
 
     fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs last (after alt text is finalised)
+    write_clackety()           # after the counting: the app is not a page of the site
 
     print(f"Built {len(guides)} guide(s) and {page_count} page(s) plus search index and sitemap in {OUT_DIR.name}/" + (" (PREVIEW: includes drafts, do not upload)" if preview else ""))
 

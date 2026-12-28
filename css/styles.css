@@ -4786,6 +4786,14 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 }
 .tool-divider { margin: 24px 0; border: 0; border-top: 1px solid var(--border); }   /* between the summary and the tool: 24px above and below, as the other dividing lines */
 
+/* ---------- Clackety Block Coding (tools/clackety.html; the app itself is in clackety/ and has its own styles) ---------- */
+.clk-cta { margin: 0 0 12px; }
+.clk-open, .clk-open:visited, .clk-open:hover, .clk-open:focus { display: inline-block; padding: 12px 24px; font-size: 1.05rem; text-decoration: none; }
+.clk-open:visited { color: var(--btn-main-text); }
+.clk-shot a { display: block; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.clk-shot a:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.clk-shot img { display: block; width: 100%; height: auto; }
+
 /* ---------- PDF Booklet Maker (tools/booklet-pdf.html, js/pdf-booklet.js) ---------- */
 /* The four booklet types are picture cards (one radio button each). The chosen card is green, like a pressed Edit PDF tool. */
 .bk-types { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }

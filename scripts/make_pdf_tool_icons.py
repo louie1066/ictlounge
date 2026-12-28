@@ -713,6 +713,28 @@ def _(i):
     ])
 
 
+@tool("clackety")                     # three snapped blocks: a hat block with two blocks under it, each with its notch
+def _(i):
+    art(i, [
+        "................",
+        "..OOOOOO........",
+        ".OOOOOOOOOOOO...",
+        ".OOOOOOOOOOOO...",
+        ".OOOOOOOOOOOO...",
+        ".NNOOONNNNNNN...",
+        ".NNNNNNNNNNNNNN.",
+        ".NNNNNNNNNNNNNN.",
+        ".NNNNNNNNNNNNNN.",
+        ".AANNNAAAAAANNN.",
+        ".AAAAAAAAAAA....",
+        ".AAAAAAAAAAA....",
+        ".AAAAAAAAAAA....",
+        "...AAA..........",
+        "................",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

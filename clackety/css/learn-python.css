@@ -1,0 +1,65 @@
+/* Clackety: python panel styles
+ * Colours are the tokens of base.css, so light and dark follow by themselves. */
+
+.py-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-bottom: var(--s2); }
+.py-note { flex: 1 1 260px; min-width: 0; font-size: 0.875rem; color: var(--muted); }
+.py-buttons { display: flex; flex-wrap: wrap; gap: var(--s2); padding-bottom: 3px; }
+.py-loose {
+  margin-bottom: var(--s2);
+  padding: var(--s1) var(--s2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-left: 4px solid var(--line);
+}
+
+/* Long lines scroll inside this box, never the page. */
+.py-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.py-lines {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--s1) 0;
+  list-style: none;
+  font: 0.875rem/1.5 var(--mono);
+}
+.py-line {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+.py-line:hover { background: var(--canvas); }
+.py-line:focus-visible { outline-offset: -3px; }
+.py-num {
+  flex: none;
+  width: 4ch;
+  margin-right: 2ch;
+  text-align: right;
+  color: var(--muted);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.py-code-text { white-space: pre; padding-right: var(--s3); }
+.py-word { color: var(--accent); font-weight: 700; }
+.py-text { color: var(--go); }
+.py-comment { color: var(--muted); font-style: italic; }
+
+/* The chosen block: a bar and a background. */
+.py-line.is-selected { background: var(--key); border-left-color: var(--accent); }
+.py-line.is-selected .py-num { color: var(--text); font-weight: 700; }
+/* The block that ran: a thicker mark in the running colour and an arrow by the number. */
+.py-line.is-running { background: var(--key); border-left-color: var(--hl); box-shadow: inset 0 0 0 2px var(--hl); }
+.py-line.is-running .py-num { color: var(--text); font-weight: 700; }
+.py-line.is-running .py-num::before { content: "\25B6\00A0"; font-size: 10px; }
+
+@media (pointer: coarse) {
+  .py-line { min-height: 44px; align-items: center; }
+}
