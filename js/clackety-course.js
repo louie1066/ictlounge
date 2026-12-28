@@ -99,6 +99,9 @@
   }
   /* When Clackety opens a list, the browser scrolls everything round it to show the focus, this page too. Keep the page where the learner put it. */
   function hold(w) {
+    const css = w.document.createElement("style");      // a low screen: a long list, such as the keys, must fit above or below its block
+    css.textContent = "@media (max-height: 780px) { .blocklyDropDownContent { max-height: 170px !important; overflow-y: auto } }";
+    w.document.head.appendChild(css);
     [[w.HTMLElement, "focus"], [w.SVGElement, "focus"], [w.Element, "scrollIntoView"]].forEach(function (pair) {
       const own = pair[0].prototype[pair[1]];
       pair[0].prototype[pair[1]] = function () {

@@ -56,6 +56,7 @@ OUT, BACK = "Press <strong>Zoom out</strong> three times.", "Press <strong>Reset
 s = Steps()
 s.drag(FOREVER, "under", "mo_jump_xy", see="It snaps on. Its bottom is flat, because nothing can come after forever.")
 s.drag(IF, "in", FOREVER, name="if1", slot="DO", see="There is a gap with pointed ends after “if”.")
+s.add("Press <strong>Tidy blocks</strong>.", ("press", "btn-tidy"), see="Your growing script no longer lies on top of the script for the space key. Do this again when blocks cover each other.")
 s.drag("se_key", "slot", "if1", name="k1", slot="COND")
 s.choose("k1", "KEY", "up arrow")
 s.drag("mo_set_heading", "in", "if1", name="h1", slot="DO", at=f"inside {B(IF)}", see="It fits inside the if block.")
@@ -74,6 +75,7 @@ s.add("Make one more copy and drag it to the end of the loop.", ("menu", "if1", 
 s.choose("se_key#4", "KEY", "right arrow", chip="the last if block")
 s.type("mo_set_heading#4", {"ANGLE": 0}, f"Type {typed(0)} as its heading.", see="0 is right.")
 s.drag("mo_bounce", "under", "if4", at="under the last if block, inside the loop", see="Now Comet cannot leave the stage.")
+s.add("Press <strong>Tidy blocks</strong> again.", ("press", "btn-tidy"), see="You can read both scripts.")
 s.add("Press <strong>Go</strong> and fly round with the four arrow keys.", ("press", "btn-go"), ("wait", 0.4), ("hold", "ArrowLeft", 0.5), ("hold", "ArrowDown", 0.4), ("hold", "ArrowRight", 0.6), see="Comet turns and flies the way you want. On a touchscreen, use the Keys button under the stage.")
 s.submit()
 L2 = lesson("steer-the-rocket", "Star Post 2: Steer with the Arrow Keys", "Use if blocks inside a forever loop so that the player can fly Comet.",
@@ -84,14 +86,14 @@ L2 = lesson("steer-the-rocket", "Star Post 2: Steer with the Arrow Keys", "Use i
     learn("New blocks", new_blocks((FOREVER, "Runs the blocks inside it again and again, until the program is stopped."), (IF, "Runs the blocks inside it only if the condition is true."), ("se_key", "True while that key is down."), ("mo_set_heading", "Points the sprite in a direction. 0 is right, 90 is up, 180 is left and 270 is down."), ("mo_bounce", "If the sprite has reached an edge, turns it round so that it stays on the stage.")),
           cheat=cheat((FOREVER, "Runs the blocks inside again and again"), (IF, "Runs the blocks inside only if it is true"), ("se_key", "True while that key is down"), ("mo_set_heading", "Points me: 0 right, 90 up, 180 left, 270 down"), ("mo_bounce", "Keeps me on the stage"))),
     task("Fly Comet", "<p>Build one if block, test it, and then copy it for the other keys. That is quicker than building four.</p>", s, "post-1", "post-2",
-         [check("runs", f"The {k} flies Comet {k}", f"Check the if block for the {k} arrow.", runs=[run({"type": "sprite", "sprite": "Comet", "prop": prop, "op": op, "value": val, "fail": f"Hold the {k} arrow key: Comet should fly {k}, but {prop} is {{got}}. Check the key and the heading of that if block."}, seconds=1.3, inputs=[{"at": 0.2, "key": k, "hold": 1}])])
+         [check("runs", f"The {k} arrow key flies Comet {k}", f"Check the if block for the {k} arrow.", runs=[run({"type": "sprite", "sprite": "Comet", "prop": prop, "op": op, "value": val, "fail": f"Hold the {k} arrow key: Comet should fly {k}, but {prop} is {{got}}. Check the key and the heading of that if block."}, seconds=1.3, inputs=[{"at": 0.2, "key": k, "hold": 1}])])
           for k, prop, op, val in (("up", "y", ">", 60), ("down", "y", "<", -60), ("left", "x", "<", -60), ("right", "x", ">", 60))],
          "Each if block needs its own key and its own heading: up 90, down 270, left 180, right 0.", "You are the pilot now.", sprite="Comet", allowed=A2),
     learn("What your script looks like now", "<p>Read the loop aloud: if the up arrow key is down, point up and go forward 5. If the down arrow key is down … and so on. At the end, bounce if you are at an edge. Then it starts again.</p>", image=pic("script-post-2.webp", "Comet's long script. Under jump to x 0 y 0 is a forever loop with four if blocks, one for each arrow key. Each one sets the heading and goes forward 5. The last block in the loop is bounce off the edges.")),
     quiz("The blocks inside an if block do not run. Why?", ["The condition is false", "The condition is true", "The loop runs too fast", "The heading is 90"], "The blocks inside run only when the condition is true."),
     quiz("You take the if blocks out of the forever loop. What happens?", ["Each key is checked only once, at the start", "Comet flies twice as fast as before", "Comet flies in all four directions", "Nothing changes in the game"], "Without the loop, the program asks once and is finished before you can press a key."),
     fill("Tap the heading for each direction.", ["Right is [[0]]", "Up is [[90]]", "Left is [[180]]", "Down is [[270]]"], ["100", "360"], "The numbers go up as you turn to the left: right, up, left, down."),
-    mistakes(["Comet does not move at all.", "Click the stage once, so that it hears the keys. Then check that the if blocks are inside the loop."], ["Comet looks up but moves right.", "The order is wrong. First set the heading, then go forward."], ["The question does not fit in the if block.", "Drag it so that its left end touches the gap with pointed ends."],
+    mistakes(["Comet does not move at all.", "Click the stage once, so that it hears the keys. Then check that the if blocks are inside the loop."], ["Comet flies the wrong way.", "Check the number in each “set heading to”: 0 is right, 90 is up, 180 is left and 270 is down."], ["The question does not fit in the if block.", "Drag it so that its left end touches the gap with pointed ends."],
              remember=["An if block runs its blocks only when the condition is true.", "To keep checking, put the if block in a loop."]))
 
 # ---------- 3. Collect gems ----------
@@ -137,7 +139,7 @@ A4 = A3 + [UNTIL, "op_less", "op_equals", "op_greater"]
 s = Steps()
 s.sprite("Comet")
 s.add(OUT, *[("press", "btn-zoom-out")] * 3, see="Now you see the whole script, with room for more.")
-s.drag(UNTIL, "new", see="The new loop has a gap with pointed ends and an open part.")
+s.drag(UNTIL, "beside", see="The new loop has a gap with pointed ends and an open part.")
 s.drag("op_less", "slot", UNTIL, slot="COND")
 s.drag("va_get:fuel", "slot", "op_less", slot="A", at="into the first white box of the &lt; block")
 s.type("op_less", {"B": 1}, f"Type {typed(1)} in the second box of the &lt; block.", see="It says: fuel &lt; 1. That means: fuel is less than 1.")
@@ -261,12 +263,12 @@ L6 = lesson("send-messages", "Star Post 6: Send Messages", "Let one sprite tell 
           check("runs", "Gem and Murk disappear at the end", "Gem and Murk each need “when I hear game over” with “disappear” under it.", runs=[run({"type": "sprite", "sprite": "Gem", "prop": "visible", "op": "=", "value": False, "fail": "The game is over, but Gem is still there."}, {"type": "sprite", "sprite": "Murk", "prop": "visible", "op": "=", "value": False, "fail": "The game is over, but Murk is still there."}, seconds=36)]),
           check("uses", "Gem appears again in a new game", "Put “appear” under Gem's “when Go is pressed”.", sprite="Gem", blocks=["lo_show"]), check("uses", "Murk appears again in a new game", "Put “appear” under Murk's “when Go is pressed”.", sprite="Murk", blocks=["lo_show"]),
           check("runs", "The last words depend on the score", "Use “if score > 9 … otherwise” with a different say block in each part.", runs=[run({"type": "ran", "block": "lo_say", "op": "=", "value": 1, "fail": "After game over Comet should say one sentence."}, {"type": "ran", "block": "op_greater", "op": ">=", "value": 1, "fail": "Compare the score with 9: score > 9."}, seconds=36)])],
-         "Check the list in every message block. Each one should say game over, not go.", "One message, and everybody listens.", sprite="Comet", allowed=A6),
+         "Check the list in every message block. Each one should say “game over”, not “go”.", "One message, and everybody listens.", sprite="Comet", allowed=A6),
     learn("What the new scripts look like", shots(shot("script-post-6-comet.webp", "Comet's new script: when I hear game over, if score is more than 9 do say You are a star pilot in a bubble, otherwise say Press Go to try again in a bubble.", "Comet"), shot("script-post-6-gem.webp", "Gem's two scripts. The first one now has appear under when Go is pressed. The new one: when I hear game over, disappear.", "Gem"))),
     quiz("Comet sends out “game over”. Who hears it?", ["Every sprite and the stage", "Only the nearest sprite", "Only Comet itself", "Only the sprite in front"], "A message goes to everybody. Only scripts that wait for this message start."),
     quiz("Gem disappeared at the end. You press Go and it is still gone. What is missing?", ["“appear” under Gem's “when Go is pressed”", "“send out” at the end of Gem's script", "A second message with the name Gem", "A bigger number in Gem's jump"], "A hidden sprite stays hidden until an “appear” block runs."),
     fill("Tap the words to finish each sentence.", ["To tell everybody, use [[send out]].", "To wait for it, use [[when I hear]].", "To hide a sprite, use [[disappear]].", "To bring it back, use [[appear]]."], ["repeat", "stop"], "One sprite sends, and many sprites can listen."),
-    mistakes(["Nothing happens at the end.", "The two blocks have different messages in their lists. Choose game over in both."], ["The say block at the end is gone at once.", f"Use {B('lo_say')}. The other one takes the bubble away after some seconds."], ["Gem is hidden during the whole game.", "“disappear” is under “when Go is pressed”. It belongs under “when I hear game over”."],
+    mistakes(["Nothing happens at the end.", "The two blocks have different messages in their lists. Choose game over in both."], ["The last words disappear after a few seconds.", f"Use {B('lo_say')}. The other one takes the bubble away after some seconds."], ["Gem is hidden during the whole game.", "“disappear” is under “when Go is pressed”. It belongs under “when I hear game over”."],
              remember=["A message goes to every sprite.", "What you hide at the end, show again at the start."]))
 
 # ---------- 7. Name and final score ----------
@@ -283,7 +285,7 @@ s.drag("se_ask", "under", "mo_jump_xy", at=f"under {B('mo_jump_xy')}, where the 
 s.type("se_ask", {"QUESTION": "What is your name, pilot?"}, f"Type {typed('What is your name, pilot?')} in its white box.")
 s.drag("ev_send", "under", "se_ask", name="ss")
 s.choose("ss", "MESSAGE", "start", chip="the new send block")
-s.add(f"From {cat('looks')}, drag {B('lo_say_for')} between {B('ev_message:game over')} and the if block.", ("drag", "lo_say_for", "above", ELSE, None, "final"), see="Leave the 2 seconds. You will change the words.")
+s.add(f"From {cat('looks')}, drag {B('lo_say_for')} between {B('ev_message:game over')} and the if block.", ("drag", "lo_say_for", "above", ELSE, None, "final"), see="You will change the words and the seconds.")
 s.drag("op_join", "slot", "final", name="j1", slot="TEXT", at="into the first white box of the new say block")
 s.drag("se_answer", "slot", "j1", slot="A", at="into the first box of the join block")
 s.drag("op_join", "slot", "j1", name="j2", slot="B", at="into the second box of the join block", see="Now one join block is inside the other.")
@@ -320,7 +322,7 @@ L7 = lesson("name-and-final-score", "Star Post 7: Name and Final Score", "Ask th
           + '<p>Compare your work with ours: <a href="../files/clackety-course/post-7.clackety.json" download="star-post.clackety.json">download our finished Star Post</a> and open it in <a href="../clackety/">Clackety</a>.</p>', image=pic("post-finished.webp", "The finished game Star Post. The rocket flies through the night sky near a gold gem. A purple ink blot follows it. Two boxes at the top show score and fuel.")),
     quiz("What does “join sun with flower” give?", ["sunflower", "sun flower", "sun + flower", "flowersun"], "Join adds nothing between the two parts, not even a space."),
     quiz("Why do Gem and Murk wait for “start”?", ["So that the game begins after the name is typed", "So that they move faster than the rocket", "Because loops only work under a message", "Because Go works for one sprite only"], "“when Go is pressed” starts all sprites at once. The message lets them wait for the answer."),
-    fill("Put the start of the game in order.", ["Set the [[score]] and the fuel.", "[[Ask]] for the name.", "[[Send out]] start.", "All the [[loops]] begin."], ["costumes", "Stop"], "Set up, ask, tell everybody, play.", title="Put the steps in order"),
+    fill("Tap the words to finish the start of the game.", ["Set the [[score]] and the fuel.", "[[Ask]] for the name.", "[[Send out]] start.", "All the [[loops]] begin."], ["costumes", "Stop"], "Set up, ask, tell everybody, play."),
     mistakes(["Comet says “the answer” as words.", "You typed the words. Drag the block “the answer” from Sensing into the box."], ["The words stick together: Adagot gems:12.", "Type a space at the start and at the end of the words in the middle."], ["Murk moves while you type.", "Murk's loop is still under “when Go is pressed”. Move it under “when I hear start”."],
              remember=["“ask” waits. “the answer” keeps what was typed.", "Join does not add spaces.", "Use a message to start everybody at the right time."]))
 

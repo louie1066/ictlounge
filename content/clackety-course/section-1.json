@@ -345,7 +345,7 @@
       "Costumes",
       "Teacher"
      ],
-     "explain": "These are the names that you see when you hold the mouse on a button."
+     "explain": "These are the names of the parts of Clackety."
     },
     {
      "type": "learn",
@@ -388,7 +388,7 @@
     {
      "type": "learn",
      "title": "The shape tells you how a block fits",
-     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Kind of block</th><th scope=\"col\">How it fits</th></tr></thead><tbody><tr><td>1</td><td><strong>Starting block</strong></td><td>It has a round top. It begins a script, so nothing goes above it</td></tr><tr><td>2</td><td><strong>Step</strong></td><td>It has a notch at the top and a bump at the bottom. It snaps under another block</td></tr><tr><td>3</td><td><strong>Loop</strong></td><td>It is open in the middle. Other blocks go inside it</td></tr><tr><td>4</td><td><strong>End block</strong></td><td>It has a flat bottom. Nothing goes below it</td></tr><tr><td>5</td><td><strong>Value</strong></td><td>It has a small tab on its left. It holds a number or words and goes in a white box</td></tr><tr><td>6</td><td><strong>Question</strong></td><td>It has pointed ends. The answer is true or false, and it goes in a gap with pointed ends</td></tr></tbody></table></div>",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Kind of block</th><th scope=\"col\">How it fits</th></tr></thead><tbody><tr><td>1</td><td><strong>Starting block</strong></td><td>It has a round top. It begins a script, so nothing goes above it</td></tr><tr><td>2</td><td><strong>Step</strong></td><td>It has a notch at the top and a bump at the bottom. It snaps under another block</td></tr><tr><td>3</td><td><strong>Open block</strong>, such as a loop</td><td>It is open in the middle. Other blocks go inside it</td></tr><tr><td>4</td><td><strong>End block</strong></td><td>It has a flat bottom. Nothing goes below it</td></tr><tr><td>5</td><td><strong>Value</strong></td><td>It has a small tab on its left. It holds a number or words and goes in a white box</td></tr><tr><td>6</td><td><strong>Question</strong></td><td>It has pointed ends. The answer is true or false, and it goes in a gap with pointed ends</td></tr></tbody></table></div>",
      "image": {
       "src": "clackety-course/block-shapes.webp",
       "alt": "Six blocks with numbers. 1, when Go is pressed, with a round top. 2, go forward 50, a step. 3, repeat 10 times, open in the middle. 4, stop running everything, with a flat bottom. 5, my x, a value. 6, am I touching the edge, with pointed ends.",
@@ -550,7 +550,7 @@
     {
      "type": "learn",
      "title": "Take a script apart",
-     "html": "<p>Drag the <strong>second</strong> block of a script and everything from there on comes with it. Drag the <strong>top</strong> block to move the whole script.</p><p>To take out one block from the middle, drag it away, then drag the rest back up.</p>",
+     "html": "<p>Drag the <strong>second</strong> block of a script and everything from there on comes with it. Drag the <strong>top</strong> block to move the whole script.</p><p>To take out one block from the middle, drag it away. Then pull the blocks under it off, and snap them back on the script.</p><p>Is a script too long for your screen? Press <strong>Zoom out</strong> until you see both places, then drag. <strong>Reset zoom</strong> brings back 100%.</p>",
      "image": {
       "src": "clackety-course/pull-apart.webp",
       "alt": "Two pictures of one script. First all blocks are joined. Then the say Two block has been dragged away, and the go forward block under it has come along.",
@@ -1255,8 +1255,8 @@
     },
     {
      "type": "fill",
-     "title": "Put the steps in order",
-     "ask": "Put the steps of an animation in order.",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish the steps of an animation.",
      "code": [
       "Change the [[costume]].",
       "Move [[forward]] a little.",

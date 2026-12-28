@@ -100,7 +100,7 @@ L2 = lesson("clones", "Moth Rescue 2: Clones", "Turn one moth into a whole swarm
     learn("What Moth's scripts look like now", "<p>On the left is the factory. On the right is the life of one clone.</p>", image=pic("script-rescue-2.webp", "Moth's two scripts. The first: when Go is pressed, disappear, repeat 12 times make a clone of myself and wait for 1.5 sec. The second: when I begin as a clone, jump to x minus 340 and a random y, appear, keep going until my x is more than 330, with go forward 8, wear my next costume and wait 0.05 inside, then remove this clone.")),
     quiz("Which script does a new clone run?", ["The one under “when I begin as a clone”", "The one under “when Go is pressed”", "All the scripts of its sprite at once", "None, clones cannot run scripts"], "Go was pressed before the clone was made, so the clone has its own starting block."),
     quiz("Why must the clones end with “remove this clone”?", ["If not, they pile up and slow the program down", "If not, they all change into Juno", "If not, the first Moth cannot hide", "If not, they turn round and fly back"], "Every clone costs the computer some work. There can be no more than 300."),
-    fill("Put the life of a clone in order.", ["The sprite [[makes]] a clone.", "The clone [[appears]].", "It [[flies]] across the stage.", "The clone is [[removed]]."], ["saved", "joined"], "Born, seen, busy, gone.", title="Put the steps in order"),
+    fill("Tap the words to finish the life of a clone.", ["The sprite [[makes]] a clone.", "The clone [[appears]].", "It [[flies]] across the stage.", "The clone is [[removed]]."], ["saved", "joined"], "Born, seen, busy, gone."),
     mistakes(["You see no moths.", "“appear” is missing in the clone's script."], ["All moths fly in one line.", "Put a random number in the box for y."], ["Hundreds of moths hang at the right edge.", "“remove this clone” is missing, or it is not under the loop."],
              remember=["A clone is born, lives and must be removed.", "Clones of a hidden sprite are hidden. Let them appear."]))
 
@@ -214,11 +214,11 @@ s.sprite("Lantern")
 s.drag(ELSE, "under", "mo_jump_to", at=f"under {B('mo_jump_to', TARGET='pointer')}, inside the loop")
 s.drag("se_mouse_down", "slot", ELSE, slot="COND")
 s.drag("lo_costume", "in", ELSE, name="c1", slot="DO", at="into the first open part")
-s.choose("c1", "COSTUME", "bright", see="This is the covered lantern. It does not shine.")
+s.choose("c1", "COSTUME", "bright", see="It is the picture without sparkles. In your game this is the covered lantern.")
 s.drag("lo_costume", "in", ELSE, name="c2", slot="ELSE", at="into the second open part")
-s.choose("c2", "COSTUME", "glint", chip="the new costume block", see="This is the shining lantern.")
+s.choose("c2", "COSTUME", "glint", chip="the new costume block", see="It is the picture with sparkles: the shining lantern.")
 s.sprite("Moth")
-s.drag("op_and", "new")
+s.drag("op_and", "new", see="It has two gaps with pointed ends.")
 s.add("Drag the question <strong>am I touching Lantern?</strong> out of the <strong>if</strong> block into the first gap of the and block.", ("move", "se_touch_sprite@ct_if", "slot", "op_and", "A"), see="Take the one in the if block, not the one in the loop.")
 s.drag("op_not", "slot", "op_and", slot="B", at="into the second gap of the and block")
 s.drag("se_mouse_down", "slot", "op_not", slot="A")
@@ -339,7 +339,7 @@ s.drag("lo_say", "in", ELSE, name="w2", slot="ELSE", at="into the second open pa
 s.drag("op_join", "slot", "w2", name="j", slot="TEXT", at="into the white box of the new say block")
 s.type("j", {"A": "You rescued "}, f"Type {typed('You rescued ')} in its first box, with a space at the end.")
 s.drag("li_get:rescued", "slot", "j", slot="B", at="into its second box", see="A list block gives all its items, with commas between them.")
-s.add(f"Click the word <strong>or</strong> in Juno's script. Press <kbd>Ctrl</kbd> and <kbd>C</kbd> together (<kbd>⌘</kbd> and <kbd>C</kbd> on a Mac).", ("copy", "or1"), see="You have copied the whole condition. Without a keyboard, build it again in the next steps.")
+s.add(f"Click the word <strong>or</strong> in Juno's script. Press <kbd>Ctrl</kbd> and <kbd>C</kbd> together (<kbd>⌘</kbd> and <kbd>C</kbd> on a Mac).", ("copy", "or1"), see="You have copied the whole condition. No keyboard? Skip the steps with Ctrl. Build the condition again for Moth and for Murk instead: lives &lt; 1 or number of items in rescued &gt; 4.")
 s.sprite("Moth")
 s.add("Click an empty place in the workspace, then press <kbd>Ctrl</kbd> and <kbd>V</kbd> together.", ("paste", "or2"), see="The condition is in Moth's workspace.")
 s.drag(UNTIL, "under", "lo_hide", name="u1", at=f"between {B('lo_hide')} and {B('ct_repeat')}")

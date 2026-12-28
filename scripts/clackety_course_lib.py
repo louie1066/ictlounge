@@ -212,7 +212,7 @@ class Steps:
         self.kinds[name] = kind
         target = self.chip(ref) if ref else ""
         words = {"new": "to an empty place on the right", "beside": "to an empty place beside the long script", "under": f"under {target}", "in": f"inside {target}", "slot": f"into the gap in {target}"}[where]
-        seen = {"new": "It starts a new script.", "beside": "It starts a new script.", "under": "It snaps on.", "in": f"The block opens up to hold it.", "slot": "It fits in the gap."}[where] if see is None else see
+        seen = {"new": "It starts a new script.", "beside": "It starts a new script.", "under": "It snaps on.", "in": f"The block opens up to hold it.", "slot": "It fits in the box." if at and "box" in at else "It fits in the gap."}[where] if see is None else see
         return self.add(f"From {cat(cat_of(kind))}, drag {B(kind)} {at or words}.", ("drag", kind, where, ref, slot, name), see=seen)
 
     def type(self, ref, values, text=None, see=""):

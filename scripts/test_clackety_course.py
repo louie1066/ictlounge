@@ -86,6 +86,7 @@ def build(page, les, n, step, box):
         if f"Step {k} of {len(step['_actions'])}" not in guide.inner_text():
             note(les, f"step {n}: the guide shows {guide.inner_text()[:40]!r}, not step {k}")
         page.evaluate("""() => { const y = document.querySelector('.pc-step.is-current .clk-tool').getBoundingClientRect().top; if (Math.abs(y - 10) > 2) { window.scrollTo({ top: y + scrollY - 10, behavior: 'instant' }); } }""")   # the learner scrolls to the tool
+        page.wait_for_timeout(250)
         for a in actions:
             try:
                 y = page.evaluate("scrollY")
@@ -98,6 +99,8 @@ def build(page, les, n, step, box):
                 return
         if k < len(step["_actions"]):
             box.locator(".clk-guide").get_by_role("button", name="Next step").click()
+    if getattr(hands, "zoomed", 0):
+        print(f"      zoomed out {hands.zoomed} times to fit two blocks on the screen", flush=True)
     box.locator(".pc-submit").click()
     page.wait_for_timeout(400)
     result = box.locator(".pc-result")

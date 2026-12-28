@@ -46,17 +46,17 @@ window.CLK = {
     ws.scroll(24 - box.left * ws.scale - over, 24 - box.top * ws.scale);
     return [this.to(ws, { x: box.right, y: 0 })[0] + 50, r.top + 60];
   },
-  both(a, b) {   // two blocks on the screen at once, for a drag from one to the other
+  both(a, b, where) {   // two blocks on the screen at once, for a drag from one to the other
     const ws = this.ws(), r = document.getElementById('workspace').getBoundingClientRect(), left = r.left + (Clackety.Palette.open ? ws.getFlyout().getWidth() : 0);
     const inside = p => p[0] > left + 8 && p[0] < r.right - 120 && p[1] > r.top + 14 && p[1] < r.bottom - 90;
-    const p = this.at(a), n = b.nextConnection ? this.to(ws, b.nextConnection) : this.at(b);
+    const p = this.at(a), low = () => where === 'under' && b.nextConnection ? this.to(ws, b.nextConnection) : this.at(b), n = low();
     if (inside(p) && inside(n)) return;
     ws.scroll(ws.scrollX + left + 60 - Math.min(p[0], n[0]), ws.scrollY + r.top + 40 - Math.min(p[1], n[1]));
-    if (!inside(this.at(a)) || !inside(b.nextConnection ? this.to(ws, b.nextConnection) : this.at(b))) throw new Error('the two blocks do not fit on the screen together: tell the learner to zoom out');
+    if (!inside(this.at(a)) || !inside(low())) throw new Error('the two blocks do not fit on the screen together: tell the learner to zoom out');
   },
   target(where, ref, slot, ids, moving, kind) {   // where the pointer must let go, so that the connections meet
     const b = this.find(ref, ids);
-    if (moving) this.both(this.find(moving, ids), b); else this.show(b);
+    if (moving) this.both(this.find(moving, ids), b, where); else this.show(b);
     const c = where === 'under' ? b.nextConnection : where === 'above' ? b.previousConnection : this.gap(b, slot || 'DO').connection;
     const mine = moving ? this.find(moving, ids) : this.palette(kind);
     const mc = c.type === 1 /* input */ ? mine.outputConnection : mine.previousConnection, o = mine.getRelativeToSurfaceXY(), g = this.grab(mine);
@@ -70,7 +70,7 @@ window.CLK = {
     return [r.left + r.width / 2, r.top + r.height / 2];
   },
   top() { return this.ws().getAllBlocks(false).filter(b => !b.isShadow()).map(b => b.id); },
-  button(text) { const bar = this.fly().scrollbar; if (bar) bar.set(0, 0); return new Promise(done => setTimeout(() => done(this.key(text)), 80)); },
+  button(text) { const bar = this.fly().scrollbar; if (bar) bar.set(0, 0); return new Promise(done => setTimeout(() => { const p = this.key(text), low = document.getElementById('workspace').getBoundingClientRect().bottom - 40; if (p[1] < low || !bar) return done(p); bar.set(0, p[1] - low + 40); setTimeout(() => done(this.key(text)), 80); }, 80)); },
   key(text) { const b = [...document.querySelectorAll('.blocklyFlyoutButton')].find(x => x.textContent.trim() === text); if (!b) throw new Error('no button ' + text); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; },
   stage(x, y) { const r = document.getElementById('stage-canvas').getBoundingClientRect(); return [r.left + (x + 320) / 640 * r.width, r.top + (200 - y) / 400 * r.height]; }
 };
@@ -106,8 +106,17 @@ class Hands:
         b, view = thing.bounding_box(), self.page.viewport_size
         x, y = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
         if 0 < x < view["width"] and 70 < y < view["height"] - 4:
-            self.pause(40)
+            for _ in range(40):      # wait until nothing lies on top of it, such as a window that is just closing
+                self.pause(50)
+                if thing.evaluate("e => { const r = e.getBoundingClientRect(), at = e.ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!at && (e === at || e.contains(at)); }") and self.page.evaluate("([x, y, frame]) => { const at = document.elementFromPoint(x, y); return !frame || (at && at.tagName === 'IFRAME') || !!at; }", [x, y, bool(self.element)]):
+                    break
+            else:                    # in a long list, below the part that shows
+                thing.evaluate("e => e.scrollIntoView({ block: 'center' })")
+                self.pause(100)
+            self.pause(60)
             b = thing.bounding_box()
+            self.page.mouse.move(b["x"] + b["width"] / 2 - 3, b["y"] + b["height"] / 2 - 2)
+            self.pause(40)
             self.page.mouse.click(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
         else:
             thing.click()
@@ -169,6 +178,11 @@ class Hands:
         elif kind == "move":
             if "@" in r[0]:
                 self.ids["moved"], r[0] = self.js("([m, ids]) => CLK.find(m, ids).id", r[0], self.ids), "moved"
+            for _ in range(4):       # a small screen: zoom out until both blocks are on it, as the course tells learners to do
+                if r[1] == "new" or self.js("([r, m, ids, w]) => { try { CLK.both(CLK.find(m, ids), CLK.find(r, ids), w); return true; } catch (e) { return false; } }", r[2], r[0], self.ids, r[1]):
+                    break
+                self.tap(f.locator("#btn-zoom-out"))
+                self.zoomed = getattr(self, "zoomed", 0) + 1
             end = self.js("() => CLK.room()") if r[1] == "new" else self.js("([w, t, s, ids, m]) => CLK.target(w, t, s, ids, m)", r[1], r[2], r[3] if len(r) > 3 else None, self.ids, r[0])
             self.carry(self.js("([m, ids]) => CLK.at(CLK.find(m, ids))", r[0], self.ids), end)
             self.joined(self.js("([m, ids]) => CLK.find(m, ids).id", r[0], self.ids), r[1], r[2] if len(r) > 2 else None)
