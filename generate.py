@@ -2203,7 +2203,7 @@ def booklet_card(unit):
                     f'Download {esc(b["zip_name"])} <small>({esc(b["zip_size"])})</small></a>')
     else:
         download = f'<span class="quiz-button bk-buy bk-soon" aria-disabled="true">{esc(files_label)}<small>Available soon</small></span>'
-    files = (f'<div class="bk-files" id="bk-files">\n<h3>Free practice files</h3>\n'
+    files = (f'<div class="bk-files" id="bk-files">\n<h3>{esc(b.get("files_heading") or "Free practice files")}</h3>\n'
              f'<p>{esc(b["files_text"] or "Practice files for this unit are coming soon.")}</p>\n'
              f'<p class="bk-buttons">{download}</p>\n</div>\n')
     return (
@@ -2222,6 +2222,30 @@ def booklet_card(unit):
 
 
 LOCK_ICON = ('<svg viewBox="0 0 24 24" width="40" height="40" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>')
+
+
+# Paid PDF guides (content/shop/guides.json). Each one has a booklet file, content/units/<id>-booklet.json.
+def shop_guides():
+    f = ROOT / "content" / "shop" / "guides.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+
+def shop_page(guide=None):
+    """guides/index.html (guide=None) or the selling page of one guide."""
+    title = guide["title"] if guide else "Guides"
+    lead = guide["summary"] if guide else "Printable PDF guides to work through at your own pace. The online lessons stay free."
+    crumb = '<a href="../index.html">Home</a> / ' + (f'<a href="index.html">Guides</a> / <span aria-current="page">{esc(title)}</span>'
+                                                    if guide else '<span aria-current="page">Guides</span>')
+    if guide:
+        body = booklet_card(guide["id"]) + ('<section class="lesson-card"><p>One purchase is for one person. For class or school use, '
+                                            '<a href="../contact.html">contact us</a>.</p></section>\n')
+    else:
+        cards = "".join(f'<a class="card card-link" href="{g["id"]}.html"><p class="card-label">{esc(g["tag"])}</p>'
+                        f'<h3 class="card-title">{esc(g["title"])}</h3><p class="card-text">{esc(g["summary"])}</p></a>' for g in shop_guides())
+        body = f'<section class="lesson-card"><h2 class="section-title">All guides</h2><div class="grid">{cards}</div></section>\n'
+    return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
+            f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(title)}</h1>\n<p class="lead no-clamp">{esc(lead)}</p>\n</section>\n'
+            f'{body}</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
 
 
 def unit_page(key, topic, lessons, preview):
@@ -10539,6 +10563,16 @@ def main():
                 extra_head=tool_json_ld(tool) + tool_scripts(tool)))
             paths.append(page)
             page_count += 1
+
+    # Paid PDF guides, hidden for now (Mark, 28 Dec 2026): not in the menus, site map or search, and noindex.
+    for g in [None] + shop_guides() if shop_guides() else []:
+        page = f"guides/{g['id']}.html" if g else "guides/index.html"
+        write(OUT_DIR / page, render_page(
+            template, root="../", title=(g["title"] if g else "PDF Guides") + " | Compute Lounge",
+            description=g["summary"] if g else "Printable step by step PDF guides from Compute Lounge, with free previews and samples.",
+            nav_active="", content=shop_page(g), path=page if g else "guides/",
+            extra_head='<meta name="robots" content="noindex">\n  '))
+        page_count += 1
 
     # Game Vault: the landing page and one page per game (content/games).
     if GAMES:
