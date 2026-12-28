@@ -17,6 +17,7 @@
      s.accounts [{name,kind}] (kind "administrator" | "standard"; Riley is an administrator)   s.focus null | {min}
      s.fundo (steps for file_undo)   s.stick (what is on the USB stick while it is out)   s.tried (failed acts)
      s.net.last (network to rejoin when Wi-Fi comes back)   s.backup.copy {path: node} (what was backed up)   s.reset null | {keep}
+     s.specs null | {device, cpu, ram, gpu, disks, system} (win.specs: the parts of the PC, shown in About and Task Manager)
      settings data: {page, search}; bin items: {path, node, kids: {fullOldPath: node}}; a zip file node has zip: {nameInside: node}
 
    Decisions (small gaps, decided the way a real Windows 11 PC behaves):
@@ -1015,6 +1016,7 @@
     for (k in source) { if (has(source, k)) { target[k] = source[k]; } }
   }
 
+  var SPECS = {};    // name -> the parts of a PC, for win.specs (js/pc-world.js). Without specs the PC is as it always was
   var WORLDS = {};   // name -> function (s): changes a new PC into somebody else's
   var AFTER = {};    // name -> function (s): keeps that world's own state right after every action (s.world is the name)
   function newState(world) { var s = baseState(); if (world) { s.world = world; WORLDS[world](s); } return s; }
@@ -1117,6 +1119,11 @@
     Object.keys(win.set || {}).forEach(function (key) { s.set[key] = copyOf(win.set[key]); });
     if (s.set.airplane) { s.set.wifi = false; s.set.bluetooth = false; }
     if (!s.set.wifi) { s.net.wifi = null; }
+    if (win.specs) {   // the parts of this PC (Settings > System > About, Task Manager > Performance): a name from js/pc-world.js or an object
+      s.specs = copyOf(typeof win.specs === "string" ? SPECS[win.specs] : win.specs);
+      if (s.specs.store) { merge(s.store, s.specs.store); delete s.specs.store; }
+      if (s.specs.user) { s.user = s.specs.user; s.accounts = [{ name: s.user, kind: "administrator" }]; }
+    }
     if (win.state) { merge(s, win.state); }
     if (s.dev.usb && !s.fs.USB) { s.fs.USB = { d: true, kb: 0, date: NOW }; }
     online(s);
@@ -1230,6 +1237,6 @@
     return pc;
   }
 
-  G.WinRun = { worlds: WORLDS, extend: extend, tools: { no: no, find: find, place: place, needNet: needNet, base: base, address: address }, machine: machine, mark: mark, solve: solve, APPS: APPS, KEYS: KEYS, ACTIONS: Object.keys(ACT).concat("key") };
+  G.WinRun = { worlds: WORLDS, specs: SPECS, extend: extend, tools: { no: no, find: find, place: place, needNet: needNet, base: base, address: address }, machine: machine, mark: mark, solve: solve, APPS: APPS, KEYS: KEYS, ACTIONS: Object.keys(ACT).concat("key") };
   if (typeof module !== "undefined" && module.exports) { module.exports = G.WinRun; }
 }(typeof window !== "undefined" ? window : globalThis));

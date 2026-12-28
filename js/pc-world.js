@@ -6,6 +6,15 @@
   var Run = typeof module !== "undefined" && module.exports ? require("./win-run.js") : G.WinRun;
   if (typeof module !== "undefined" && module.exports) { require("./pc-web.js"); }   // its web pages, email and store
 
+  /* The parts of the garden's PCs, for a step with "specs": "tess" | "ivan" | "ivan-new" (Computer Basics Intermediate). Made-up part names.
+     store changes the free space in Settings and File Explorer. load is what Windows itself uses: cpu %, mem GB, gpu %. */
+  Run.specs.tess = { device: "GARDEN-PC", cpu: { name: "Practice Core 6400", ghz: 2.5, cores: 6, threads: 12 }, ram: { gb: 8, speed: 3200, used: 1, slots: 2, form: "DIMM" },
+    gpu: { name: "Practice Graphics (built in)" }, disks: [{ type: "SSD", bus: "NVMe", gb: 238, active: 4 }], system: "64-bit operating system, x64-based processor", store: { total: 238, free: 96 }, load: { cpu: 9, mem: 3.4, gpu: 4 } };
+  Run.specs.ivan = { device: "IVAN-PC", user: "Ivan", cpu: { name: "Practice Core 4200", ghz: 3.6, cores: 4, threads: 4 }, ram: { gb: 8, speed: 2400, used: 1, slots: 2, form: "DIMM" },
+    gpu: { name: "Practice Graphics (built in)" }, disks: [{ type: "HDD", bus: "SATA", gb: 931, active: 97 }], system: "64-bit operating system, x64-based processor", store: { total: 931, free: 702 }, load: { cpu: 12, mem: 3.6, gpu: 5 } };
+  Run.specs["ivan-new"] = { device: "IVAN-PC", user: "Ivan", cpu: { name: "Practice Core 4200", ghz: 3.6, cores: 4, threads: 4 }, ram: { gb: 16, speed: 2400, used: 2, slots: 2, form: "DIMM" },
+    gpu: { name: "Practice Graphics (built in)" }, disks: [{ type: "SSD", bus: "SATA", gb: 931, active: 3 }, { type: "HDD", bus: "SATA", gb: 931, active: 1 }], system: "64-bit operating system, x64-based processor", store: { total: 931, free: 702 }, load: { cpu: 8, mem: 3.6, gpu: 5 } };
+
   Run.worlds.garden = function (s) {
     var NEW = "2026-10-09 14:05", fs = s.fs;
     Object.keys(fs).forEach(function (p) { if (!fs[p].d) { delete fs[p]; } });

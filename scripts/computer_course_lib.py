@@ -15,14 +15,14 @@ from win_course_lib import *   # noqa: F401,F403  (term, cheat, learn, quiz, fil
 OUT = pathlib.Path(os.environ.get("WIN_OUT", ROOT / "content" / "computer-course"))
 
 
-def pic(name, alt, w=640, h=480):
+def pic(name, alt, w=640, h=480, folder="computer-course"):
     """A picture in images/computer-course/ (its own drawings only). The alt text is for screen readers and search.
     The size comes from the drawing itself once it is there (run make_computer_diagrams.py before make_computer_course.py)."""
-    drawn = ROOT / "images" / "computer-course" / name
+    drawn = ROOT / "images" / folder / name
     box = re.search(r'viewBox="0 0 (\d+) (\d+)"', drawn.read_text(encoding="utf-8")) if name.endswith(".svg") and drawn.exists() else None
     if box:
         w, h = int(box[1]), int(box[2])
-    return {"src": f"computer-course/{name}", "alt": alt, "width": w, "height": h}
+    return {"src": f"{folder}/{name}", "alt": alt, "width": w, "height": h}
 
 
 def wrong(*items, title="Something went wrong?"):
@@ -36,7 +36,7 @@ def warn(text):
     return f'<aside class="callout callout-red"><p><strong>Warning:</strong> {text}</p></aside>'
 
 
-def write(number, lessons):
+def write(number, lessons, out=None):
     """As win_course_lib.write, but into content/computer-course. A practice PC ("win" on a step) with no "lab" and no "world" starts in the garden world."""
     for one in lessons:
         for step in one["steps"]:
@@ -49,7 +49,8 @@ def write(number, lessons):
             if step["type"] == "quiz" and len(step["options"]) == 4:
                 step["pos"] = POS[n % 4]
                 n += 1
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"section-{number}.json").write_text(json.dumps({"lessons": lessons}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out = out or OUT
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"section-{number}.json").write_text(json.dumps({"lessons": lessons}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     kinds = [s["type"] for one in lessons for s in one["steps"]]
     print(f"section-{number}.json: {len(lessons)} lessons, {len(kinds)} steps, {kinds.count('code')} tasks, {kinds.count('quiz')} quizzes")

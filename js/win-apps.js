@@ -698,9 +698,36 @@
     pic.innerHTML = "<svg viewBox='0 0 200 60' preserveAspectRatio='none' aria-hidden='true' focusable='false'><path d='M0 30H200M50 0V60M100 0V60M150 0V60' class='wa-graph-grid'/><polyline points='" + pts.join(" ") + "' class='wa-graph-line'/></svg>";
     return add(box, el("h3", "", label + ": " + unit), pic);
   }
+  /* Performance page of a PC with known parts (s.specs): one button for each part, then its graph and facts. */
+  function partsOf(c, page, cpu, mem) {
+    var ui = c.ui, st = c.st, sp = c.s.specs, load = sp.load || {}, nav = el("nav", "wa-nav"), parts = [["cpu", "CPU"], ["ram", "Memory"]], facts, used, k;
+    sp.disks.forEach(function (d, i) { parts.push(["disk" + i, "Disk " + i]); });
+    parts.push(["gpu", "GPU"]);
+    nav.setAttribute("aria-label", "Parts of the PC");
+    parts.forEach(function (p) { nav.appendChild(chip(ui, p[1], "part-" + p[0], st.part === p[0], function () { st.part = p[0]; c.redraw(); })); });
+    page.appendChild(nav);
+    if (st.part === "ram") {
+      used = Math.min(sp.ram.gb * 0.98, (load.mem || 0) + mem / 1024);
+      page.appendChild(graph("Memory", Math.round(used / sp.ram.gb * 100), used.toFixed(1) + " of " + sp.ram.gb + " GB (" + Math.round(used / sp.ram.gb * 100) + "%)"));
+      facts = [["In use", used.toFixed(1) + " GB"], ["Available", (sp.ram.gb - used).toFixed(1) + " GB"], ["Speed", sp.ram.speed + " MT/s"], ["Slots used", sp.ram.used + " of " + sp.ram.slots], ["Form factor", sp.ram.form]];
+    } else if (st.part.indexOf("disk") === 0) {
+      k = sp.disks[Number(st.part.slice(4))];
+      page.appendChild(graph(st.part === "disk0" ? "Disk 0 (C:)" : "Disk " + st.part.slice(4), k.active || 1, (k.active || 1) + "% active time"));
+      facts = [["Type", k.type + (k.bus ? " (" + k.bus + ")" : "")], ["Capacity", k.gb + " GB"], ["System disk", st.part === "disk0" ? "Yes" : "No"]];
+    } else if (st.part === "gpu") {
+      page.appendChild(graph("GPU", load.gpu || 3, (load.gpu || 3) + "%"));
+      facts = [["Name", sp.gpu.name], ["Shared GPU memory", (sp.ram.gb / 2).toFixed(1) + " GB"]];
+      if (sp.gpu.gb) { facts.splice(1, 0, ["Dedicated GPU memory", sp.gpu.gb.toFixed(1) + " GB"]); }
+    } else {
+      cpu = Math.min(100, cpu + (load.cpu || 0));
+      page.appendChild(graph("CPU", cpu, cpu + "%"));
+      facts = [["Name", sp.cpu.name], ["Base speed", sp.cpu.ghz.toFixed(2) + " GHz"], ["Cores", sp.cpu.cores], ["Logical processors", sp.cpu.threads]];
+    }
+    facts.forEach(function (f) { page.appendChild(row(f[0], String(f[1]), null)); });
+  }
   define("taskmgr", {
     w: 560, h: 420,
-    state: function () { return { view: "processes", sel: null, sort: "name", desc: false }; },
+    state: function () { return { view: "processes", part: "cpu", sel: null, sort: "name", desc: false }; },
     watch: function (s) { return [s.run, s.apps]; },
     draw: function (c) {
       var ui = c.ui, s = c.s, st = c.st, root = c.root;
@@ -754,6 +781,7 @@
         var cpu = 0, mem = 0;
         s.run.forEach(function (r) { cpu += r.cpu; mem += r.mem; });
         cpu = Math.min(100, cpu);
+        if (s.specs) { partsOf(c, page, cpu, mem); return; }
         add(page, graph("CPU", cpu, cpu + "%"), graph("Memory", Math.round(mem / 81.92), (mem / 1024).toFixed(1) + " of 8.0 GB"), el("p", "wa-muted", s.run.length + " programs running."));
       }
     }
