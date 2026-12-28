@@ -10684,6 +10684,9 @@ def main():
         f'<li><a href="{c["slug"]}/index.html">{esc(c["crumb"])}</a></li>'
         for c in PYCOURSES + [BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4] if c and c["slug"] in HIDDEN_COURSES)
     hidden_rows += "".join(f'<li><a href="{k}/index.html">{esc(v[0])}</a></li>' for k, v in CATEGORIES.items() if k in HIDDEN_COURSES)
+    if shop_guides():   # the hidden paid guides
+        hidden_rows += '<li><a href="guides/index.html">PDF Guides</a></li>' + "".join(
+            f'<li><a href="guides/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in shop_guides())
     write(OUT_DIR / HIDDEN_LIST_PAGE, render_page(
         template, root="", title="Hidden courses | Compute Lounge",
         description="Courses that are hidden from visitors while they are being checked. This page is not listed anywhere on Compute Lounge.",
