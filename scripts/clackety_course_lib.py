@@ -96,6 +96,13 @@ def shot(name, alt, caption=""):
     return f'<figure class="lesson-figure pc-figure"><img src="../images/clackety-course/{name}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy">{cap}</figure>'
 
 
+def listbox(name, alt, caption):
+    """A whole block list in a box that scrolls. The picture has two pixels for each point on the screen."""
+    w, h = size(name)
+    return (f'<figure class="clk-list"><div class="clk-list-box" tabindex="0" role="region" aria-label="{escape(caption)} blocks, scroll to see all">'
+            f'<img src="../images/clackety-course/{name}" alt="{escape(alt)}" width="{w // 2}" height="{h // 2}" loading="lazy"></div><figcaption>{caption}</figcaption></figure>')
+
+
 def shots(*figures):
     return '<div class="clk-shots">' + "".join(figures) + "</div>"
 
