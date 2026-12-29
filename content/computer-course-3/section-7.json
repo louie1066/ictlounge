@@ -1,0 +1,2282 @@
+{
+ "lessons": [
+  {
+   "id": "a-backup-script",
+   "title": "A Backup Script",
+   "summary": "Copy a folder with robocopy, try it safely and keep a log.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Let the PC do the copying",
+     "html": "<p>Tess backs up the garden records by hand, when she remembers. A <strong>script</strong> is a list of commands saved in a file, so the PC can run them for you. A Windows <strong>batch file</strong> is a script whose name ends in <code>.bat</code>.</p><!--term--><p>If you took the Command Prompt course, you have met these. This lesson builds one that backs up a folder.</p>",
+     "terms": [
+      {
+       "word": "Script",
+       "say": "A list of commands saved in a file, which the PC runs in order.",
+       "eg": "garden-backup.bat"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Meet robocopy",
+     "html": "<p><strong>robocopy</strong> is a copying command built into Windows. Give it the <strong>source</strong> (where the files are) and then the <strong>destination</strong> (where the copy goes).</p><p><code>robocopy C:\\Practice E:\\Backup /E</code></p><p><code>/E</code> copies the folders inside too, even empty ones. The drive letter <strong>E:</strong> is only an example. Yours may be different, so check it first.</p>",
+     "image": {
+      "src": "computer-course-3/copy-folder.svg",
+      "alt": "A practice folder on the PC copied to a backup folder on a USB drive, source first.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Mirror can delete",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> <code>/MIR</code> deletes files and folders in the destination that are not in the source. With the wrong destination you can lose files, and you should not expect to get them back.</p></aside><p><code>/MIR</code> means mirror. It makes the destination match the source. That includes removing things. For a first backup script, use <code>/E</code> and leave <code>/MIR</code> out.</p>",
+     "image": {
+      "src": "computer-course-3/mirror-deletes.svg",
+      "alt": "Mirror copying removes an extra file from the destination because the source does not have it.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it first with /L",
+     "html": "<p>Add <code>/L</code> to make a <strong>trial run</strong>. robocopy only lists what it would do. Nothing is copied or deleted.</p><!--term--><p>Practise on a folder of copies. Run it with <code>/L</code>, read the list, and only then remove <code>/L</code>. After the real run, open a few copied files to check them.</p>",
+     "terms": [
+      {
+       "word": "Trial run",
+       "say": "A practice run that shows what would happen and changes nothing."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: list first, then copy",
+     "html": "<p>Copy <strong>C:\\Practice</strong> to <strong>E:\\Backup</strong> in the practice window. First type the trial run with <code>/E /L</code> and read the list. Then type it again with <code>/E</code> only. You can also click, or tap, the word pieces.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Command Prompt",
+      "prompt": "C:\\Users\\Tess>",
+      "words": [
+       "robocopy",
+       "C:\\Practice",
+       "E:\\Backup",
+       "/E /L",
+       "E:\\Backup /E",
+       "/E /MIR"
+      ],
+      "intro": [],
+      "vars": {
+       "listed": false,
+       "copied": false
+      },
+      "commands": [
+       {
+        "like": "^robocopy \"?c:\\\\practice\\\\?\"? \"?e:\\\\backup\\\\?\"? (/e /l|/l /e)$",
+        "cases": [
+         {
+          "set": {
+           "listed": true
+          },
+          "out": [
+           "List only. Nothing is copied.",
+           "  New Dir    C:\\Practice\\photos\\",
+           "  New File   seed list.txt",
+           "  New File   watering rota.txt"
+          ],
+          "tip": "Read the list. If it looks right, run it again without /L."
+         }
+        ]
+       },
+       {
+        "like": "^robocopy \"?c:\\\\practice\\\\?\"? \"?e:\\\\backup\\\\?\"? /e$",
+        "cases": [
+         {
+          "if": {
+           "listed": false
+          },
+          "bad": true,
+          "out": [
+           "(Held back by the course)"
+          ],
+          "tip": "Try it with /L first, so you can see what would be copied."
+         },
+         {
+          "set": {
+           "copied": true
+          },
+          "out": [
+           "  New Dir    C:\\Practice\\photos\\",
+           "  New File   seed list.txt",
+           "  New File   watering rota.txt",
+           "Copy finished. No failures."
+          ],
+          "tip": "On a real PC, now open a few of the copied files."
+         }
+        ]
+       }
+      ],
+      "tips": [
+       {
+        "like": "/mir",
+        "tip": "Stop. /MIR can delete files in the destination. Use /E here."
+       },
+       {
+        "like": "e:\\\\backup\\\\?\"? \"?c:\\\\practice",
+        "tip": "The order is source first: C:\\Practice, then E:\\Backup."
+       },
+       {
+        "like": "e:\\\\backup\\\\?\"?( /l)?$",
+        "tip": "Add /E, so that the folders inside are copied too."
+       }
+      ],
+      "do": [
+       [
+        "type",
+        {
+         "line": "robocopy C:\\Practice E:\\Backup /E /L"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "robocopy C:\\Practice E:\\Backup /E"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You made a trial run first",
+       "fail": "Type the command with /E /L and press Enter.",
+       "what": "v.listed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The folder has been copied",
+       "fail": "After the trial run, type the command with /E and without /L.",
+       "what": "v.copied",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type robocopy C:\\Practice E:\\Backup /E /L.",
+      "Press Enter and read the list.",
+      "Type robocopy C:\\Practice E:\\Backup /E.",
+      "Press Enter."
+     ],
+     "hint": "The trial run has one extra switch, /L."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the script",
+     "html": "<p>In Notepad on the practice PC, type these two lines. Then use <strong>Save as</strong> to save the file in <strong>Documents</strong> as <strong>garden-backup.bat</strong>.</p><p><code>@echo off</code><br><code>robocopy C:\\Practice E:\\Backup /E /R:2 /W:5 /LOG+:E:\\copy-log.txt</code></p><p>On a real PC, you often need to set <strong>Save as type</strong> to <strong>All files</strong>, or Notepad may add <code>.txt</code>.</p>",
+     "win": {
+      "open": [
+       "notepad"
+      ],
+      "do": [
+       [
+        "note_type",
+        {
+         "text": "@echo off\nrobocopy C:\\Practice E:\\Backup /E /R:2 /W:5 /LOG+:E:\\copy-log.txt\n"
+        }
+       ],
+       [
+        "note_save_as",
+        {
+         "path": "Documents/garden-backup.bat"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The script copies the practice folder to the backup folder",
+       "fail": "Check robocopy, then C:\\Practice, then E:\\Backup, with /E. No /MIR or /L. Save as garden-backup.bat in Documents.",
+       "path": "Documents/garden-backup.bat",
+       "has": [
+        "robocopy",
+        "c:\\practice",
+        "e:\\backup",
+        "/e"
+       ],
+       "lacks": [
+        "/mir",
+        "/purge",
+        "e:\\backup c:\\practice",
+        "/e /l "
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The script tries only a few times and keeps a log",
+       "fail": "Add /R:2 /W:5 and /LOG+:E:\\copy-log.txt, then save again.",
+       "path": "Documents/garden-backup.bat",
+       "has": [
+        "/r:2",
+        "/w:5",
+        "/log+:e:\\copy-log.txt"
+       ]
+      }
+     ],
+     "solution": [
+      "Type @echo off and press Enter.",
+      "Type the robocopy line exactly.",
+      "Choose Save as.",
+      "Choose Documents and type garden-backup.bat.",
+      "Save the file."
+     ],
+     "hint": "Check the spaces between the switches."
+    },
+    {
+     "type": "learn",
+     "title": "Retries and the log",
+     "html": "<p>By default robocopy retries a locked file a million times, waiting 30 seconds each time, so it can seem stuck. <code>/R:2 /W:5</code> means two retries, five seconds apart.</p><p>A <strong>log file</strong> is a written record of a run. <code>/LOG+:</code> adds to the end of it, while <code>/LOG:</code> writes over it. Keep dates out of the name, because a date often contains <code>/</code>, which file names cannot have.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Log file",
+       "say": "A file that records what happened each time something ran.",
+       "eg": "copy-log.txt"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Exit codes",
+     "html": "<p>When robocopy ends, it hands back a number called an <strong>exit code</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Code</th><th scope=\"col\">What it tells you</th></tr></thead><tbody><tr><td>0</td><td>Nothing needed copying</td></tr><tr><td>1</td><td>Files copied well</td></tr><tr><td>2 to 7</td><td>No copy failed, but look at the log for extra or mismatched files</td></tr><tr><td>8 or more</td><td>At least one copy failed</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Exit code",
+       "say": "A number a command gives back when it ends, to say how it went."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/exit-codes.svg",
+      "alt": "Robocopy exit codes: 0 to 7 mean no copy failed, and 8 or more means a failure.",
+      "width": 640,
+      "height": 380
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess's backup script ends with exit code 1. What does this mean?",
+     "options": [
+      "The files were copied and nothing failed",
+      "One file failed, so run the whole job again",
+      "Nothing was found, so nothing was copied",
+      "The script is broken and must be rewritten"
+     ],
+     "answer": 0,
+     "explain": "For robocopy, 1 is a good result. Failures start at 8.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the safe backup rules.",
+     "code": [
+      "Add [[/L]] to list what would happen without copying.",
+      "[[/MIR]] can delete files in the destination.",
+      "An exit code of [[8]] or more means a copy failed."
+     ],
+     "extra": [
+      "/E",
+      "/TEE",
+      "1"
+     ],
+     "explain": "List first, be wary of mirror, and read the exit code."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can write a small backup script, try it without risk and read its result.</p>",
+     "remember": [
+      "Source first, then destination.",
+      "Try with /L before the real run.",
+      "/MIR deletes, so leave it out unless you are sure.",
+      "Exit codes 0 to 7 mean no copy failed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "task-scheduler",
+   "title": "Run It on a Schedule",
+   "summary": "Make a weekly task in Task Scheduler, set its conditions and read the result.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A helper with a calendar",
+     "html": "<p><strong>Task Scheduler</strong> is a Windows tool that starts things for you. A <strong>trigger</strong> says when, such as every Friday. An <strong>action</strong> says what, such as running a script.</p><!--term--><!--term--><p>You can often find it by searching Start for <strong>Task Scheduler</strong>. In the list on the right, called the <strong>Actions</strong> pane, choose <strong>Create Basic Task</strong>. A <strong>wizard</strong>, a set of question screens, then guides you.</p>",
+     "terms": [
+      {
+       "word": "Trigger",
+       "say": "What makes a task start, such as a day and time."
+      },
+      {
+       "word": "Action",
+       "say": "What a task does when it starts."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/trigger-action.svg",
+      "alt": "A trigger, shown as a calendar, leads to an action, shown as a script window.",
+      "width": 640,
+      "height": 400
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make a weekly task",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Schedule only a script that you have read and tried yourself.</p></aside><p>Tess wants her script to run every Friday. Press <strong>Create Basic Task</strong>. Type a name, press <strong>Save</strong>, then <strong>Next</strong>. Choose <strong>Weekly</strong>, <strong>Friday</strong>, then <strong>Start a program</strong>, then the script. Press <strong>Finish</strong> at the end.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Task Scheduler",
+      "icon": "clock",
+      "vars": {
+       "name": "",
+       "trig": "",
+       "day": "",
+       "action": "",
+       "program": "",
+       "made": false
+      },
+      "start": "main",
+      "pages": {
+       "main": {
+        "title": "Task Scheduler Library",
+        "body": [
+         {
+          "p": "There are no backup tasks yet.",
+          "when": {
+           "made": false
+          }
+         },
+         {
+          "facts": [
+           [
+            "Name",
+            "{name}"
+           ],
+           [
+            "Trigger",
+            "Weekly, on Friday"
+           ],
+           [
+            "Action",
+            "Start a program"
+           ]
+          ],
+          "when": {
+           "made": true
+          }
+         },
+         {
+          "h": "Actions"
+         },
+         {
+          "button": "basic",
+          "label": "Create Basic Task",
+          "primary": true,
+          "when": {
+           "made": false
+          }
+         }
+        ]
+       },
+       "w1": {
+        "title": "Create a Basic Task",
+        "body": [
+         {
+          "input": "Name",
+          "var": "name",
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "len": 4
+             }
+            }
+           },
+           {
+            "no": "Give the task a name that says what it does."
+           }
+          ]
+         },
+         {
+          "button": "n1",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "w2": {
+        "title": "Task Trigger",
+        "body": [
+         {
+          "choice": "When do you want the task to start?",
+          "var": "trig",
+          "options": [
+           [
+            "daily",
+            "Daily"
+           ],
+           [
+            "weekly",
+            "Weekly"
+           ],
+           [
+            "monthly",
+            "Monthly"
+           ],
+           [
+            "logon",
+            "When I log on"
+           ]
+          ]
+         },
+         {
+          "choice": "Day of the week",
+          "var": "day",
+          "options": [
+           [
+            "mon",
+            "Monday"
+           ],
+           [
+            "fri",
+            "Friday"
+           ],
+           [
+            "sun",
+            "Sunday"
+           ]
+          ],
+          "when": {
+           "trig": "weekly"
+          }
+         },
+         {
+          "button": "n2",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "w3": {
+        "title": "Action",
+        "body": [
+         {
+          "choice": "What action do you want the task to perform?",
+          "var": "action",
+          "options": [
+           [
+            "program",
+            "Start a program"
+           ],
+           [
+            "message",
+            "Display a message"
+           ]
+          ]
+         },
+         {
+          "button": "n3",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "w4": {
+        "title": "Start a Program",
+        "body": [
+         {
+          "choice": "Program/script",
+          "var": "program",
+          "options": [
+           [
+            "log",
+            "E:\\copy-log.txt"
+           ],
+           [
+            "bat",
+            "C:\\Users\\Tess\\Documents\\garden-backup.bat"
+           ],
+           [
+            "folder",
+            "C:\\Practice"
+           ]
+          ]
+         },
+         {
+          "button": "n4",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "w5": {
+        "title": "Summary",
+        "body": [
+         {
+          "facts": [
+           [
+            "Name",
+            "{name}"
+           ],
+           [
+            "Trigger",
+            "Weekly, on Friday"
+           ],
+           [
+            "Action",
+            "Start a program"
+           ],
+           [
+            "Program",
+            "C:\\Users\\Tess\\Documents\\garden-backup.bat"
+           ]
+          ]
+         },
+         {
+          "button": "finish",
+          "label": "Finish",
+          "primary": true
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "basic": [
+        {
+         "go": "w1"
+        }
+       ],
+       "n1": [
+        {
+         "if": {
+          "name": ""
+         },
+         "no": "Type a name, then press Save beside it."
+        },
+        {
+         "go": "w2"
+        }
+       ],
+       "n2": [
+        {
+         "if": {
+          "trig": {
+           "not": "weekly"
+          }
+         },
+         "no": "Tess wants the backup once a week. Choose Weekly."
+        },
+        {
+         "if": {
+          "day": {
+           "not": "fri"
+          }
+         },
+         "no": "Tess asked for Friday. Choose the day."
+        },
+        {
+         "go": "w3"
+        }
+       ],
+       "n3": [
+        {
+         "if": {
+          "action": "program"
+         },
+         "go": "w4"
+        },
+        {
+         "no": "A message would not copy anything. Choose Start a program."
+        }
+       ],
+       "n4": [
+        {
+         "if": {
+          "program": "bat"
+         },
+         "go": "w5"
+        },
+        {
+         "if": {
+          "program": "log"
+         },
+         "no": "That is the log the script writes. It is not the script."
+        },
+        {
+         "no": "Choose the script file, which ends in .bat."
+        }
+       ],
+       "finish": [
+        {
+         "set": {
+          "made": true
+         },
+         "go": "main"
+        }
+       ]
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "basic"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "name",
+         "text": "Garden backup"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "n1"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "trig",
+         "to": "weekly"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "day",
+         "to": "fri"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "n2"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "action",
+         "to": "program"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "n3"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "program",
+         "to": "bat"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "n4"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "finish"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A weekly Friday task runs the backup script",
+       "fail": "Work through every screen of the wizard and press Finish.",
+       "what": "v.made",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Create Basic Task.",
+      "Type Garden backup, press Save, then Next.",
+      "Choose Weekly and Friday, then Next.",
+      "Choose Start a program, then Next.",
+      "Choose the file that ends in .bat, then Next.",
+      "Press Finish."
+     ],
+     "hint": "The program to start is the .bat file."
+    },
+    {
+     "type": "learn",
+     "title": "Power can stop a task",
+     "html": "<p>A task also has <strong>conditions</strong>, which must be true before it starts. One is <strong>Start the task only if the computer is on AC power</strong>. It is often ticked already, so a laptop on battery may skip the backup.</p><!--term--><p>Under <strong>Settings</strong>, you can ask it to run soon after a missed start. That helps if the PC was off on Friday. Back under <strong>Conditions</strong>, another choice can wake a sleeping PC.</p>",
+     "terms": [
+      {
+       "word": "Condition",
+       "say": "Something that must be true before a task is allowed to start."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/power-conditions.svg",
+      "alt": "A laptop on battery, a sleeping PC and a calendar with a missed day.",
+      "width": 640,
+      "height": 360
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Who is signed in?",
+     "html": "<p>A task can be set to <strong>Run only when user is logged on</strong>, so you can watch it. The other choice is <strong>Run whether user is logged on or not</strong>. For that, Windows asks for the account password, not the PIN.</p><p>Type a password only into the Windows box that asks for it. Never write it in a script or a log.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Tell the scheduler the truth",
+     "html": "<p>A script can pass robocopy's number on, so a good copy, code 1, may show as <code>0x1</code>. <code>0x</code> is a way of writing numbers. These two lines, straight after the robocopy line, turn it into a plain yes or no:</p><p><code>if %ERRORLEVEL% GEQ 8 exit /b 1</code><br><code>exit /b 0</code></p><p><code>GEQ 8</code> means 8 or more. Now <code>0x0</code> means no copy failed, and <code>0x1</code> means one did.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set it up and test it",
+     "html": "<p>Ivan's laptop is often on battery and sometimes off on Fridays. Under <strong>Conditions</strong>, switch off the AC power rule. Under <strong>Settings</strong>, switch on running a missed start. Under <strong>Task</strong>, press <strong>Run</strong>, then <strong>Refresh</strong>, then <strong>Open E:\\Backup</strong>. The script has the two extra lines.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Task Scheduler",
+      "icon": "clock",
+      "vars": {
+       "ac": true,
+       "missed": false,
+       "result": "0x41303 (not yet run)",
+       "ran": false,
+       "looked": false
+      },
+      "start": "main",
+      "pages": {
+       "main": {
+        "title": "Garden backup",
+        "nav": "Task",
+        "body": [
+         {
+          "facts": [
+           [
+            "Trigger",
+            "Weekly, Friday"
+           ],
+           [
+            "Last Run Result",
+            "{result}"
+           ]
+          ]
+         },
+         {
+          "button": "run",
+          "label": "Run",
+          "primary": true
+         },
+         {
+          "button": "refresh",
+          "label": "Refresh"
+         },
+         {
+          "button": "open",
+          "label": "Open E:\\Backup"
+         }
+        ]
+       },
+       "cond": {
+        "title": "Conditions",
+        "nav": "Conditions",
+        "body": [
+         {
+          "switch": "Start the task only if the computer is on AC power",
+          "var": "ac",
+          "sub": "AC power means plugged into the wall"
+         }
+        ]
+       },
+       "sett": {
+        "title": "Settings",
+        "nav": "Settings",
+        "body": [
+         {
+          "switch": "Run task as soon as possible after a scheduled start is missed",
+          "var": "missed"
+         }
+        ]
+       },
+       "drive": {
+        "title": "E:\\Backup",
+        "body": [
+         {
+          "table": [
+           "Name"
+          ],
+          "rows": [
+           {
+            "id": "p",
+            "cells": [
+             "photos"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "s",
+            "cells": [
+             "seed list.txt"
+            ]
+           },
+           {
+            "id": "w",
+            "cells": [
+             "watering rota.txt"
+            ]
+           }
+          ]
+         },
+         {
+          "link": "Back to the task",
+          "go": "main"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "run": [
+        {
+         "set": {
+          "ran": true,
+          "result": "0x41301 (running now)"
+         },
+         "say": "The task has started. Refresh to see how it ended."
+        }
+       ],
+       "refresh": [
+        {
+         "if": {
+          "ran": true
+         },
+         "set": {
+          "result": "0x0 (completed successfully)"
+         }
+        },
+        {
+         "no": "Nothing has run yet. Press Run first."
+        }
+       ],
+       "open": [
+        {
+         "if": {
+          "ran": false
+         },
+         "no": "Run the task first, then check what arrived."
+        },
+        {
+         "set": {
+          "looked": true
+         },
+         "go": "drive"
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "cond"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "ac",
+         "on": false
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "sett"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "missed",
+         "on": true
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "run"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "refresh"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "open"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Running on battery will not block the backup",
+       "fail": "Under Conditions, switch off the AC power rule.",
+       "what": "v.ac",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "A missed start will run later",
+       "fail": "Under Settings, switch on the missed start choice.",
+       "what": "v.missed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The test run ended well",
+       "fail": "Press Run, then Refresh to see the latest result.",
+       "what": "v.result",
+       "is": "0x0 (completed successfully)"
+      },
+      {
+       "type": "is",
+       "label": "You checked that the files arrived",
+       "fail": "Press Open E:\\Backup and look at what is there.",
+       "what": "v.looked",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Conditions and switch off the AC power rule.",
+      "Choose Settings and switch on the missed start rule.",
+      "Choose Task.",
+      "Press Run.",
+      "Press Refresh.",
+      "Press Open E:\\Backup."
+     ],
+     "hint": "Test by hand today, rather than waiting until Friday."
+    },
+    {
+     "type": "quiz",
+     "ask": "The task shows 0x0. What should Tess still do?",
+     "options": [
+      "Open some backed up files and check them",
+      "Delete the originals to save some space",
+      "Run the task again until the number changes",
+      "Turn the trigger off so it cannot run twice"
+     ],
+     "answer": 0,
+     "explain": "A good code does not prove the right files were copied. Look at them.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can make a scheduled task, set its conditions and test it. After a run, <strong>F5</strong> or <strong>Refresh</strong> shows the newest result.</p>",
+     "remember": [
+      "A trigger says when, an action says what.",
+      "Battery and sleep settings can stop a task.",
+      "Run it once and read the result.",
+      "Check the files, not only the code."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "task-trouble",
+   "title": "Something Went Wrong? The Task Did Not Run",
+   "summary": "Find out why a scheduled backup failed and put it right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look before you change",
+     "html": "<p>Do not rebuild the task at once. Look at <strong>Last Run Result</strong> first. <code>0x41303</code> means the task has not run yet. <code>0x41302</code> means it is disabled, which means switched off.</p><p>For more detail, choose <strong>Enable All Tasks History</strong> in the Actions pane. Later runs then appear on the task's <strong>History</strong> tab. Your log file tells you about the copy itself.</p><!--term-->",
+     "terms": [
+      {
+       "word": "History",
+       "say": "A list of events that shows when a task started and ended."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Spaces need quotation marks",
+     "html": "<p>A <strong>path</strong> is the address of a file or folder. Commands often split at spaces, so <code>C:\\Garden Records</code> looks like two things. Put quotation marks round a path with spaces:</p><!--term--><p><code>\"C:\\Garden Records\"</code></p><p>The same care helps in Task Scheduler. The <strong>Start in</strong> box names the folder to work in, and it often works best without quotes.</p>",
+     "terms": [
+      {
+       "word": "Path",
+       "say": "The address of a file or folder on a drive.",
+       "eg": "C:\\Practice"
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/path-quotes.svg",
+      "alt": "A path with a space splits in two without quotation marks and stays whole with them.",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two faults, one at a time",
+     "html": "<p>Friday's backup failed. Choose <strong>Log</strong> and read it. Under <strong>Script</strong>, choose the right copy line. Under <strong>Task</strong>, press <strong>Run</strong>. If it still fails, look under <strong>This PC</strong>, then run it again.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Task Scheduler",
+      "icon": "clock",
+      "vars": {
+       "result": "0x1 (failed)",
+       "line": "none",
+       "plugged": false
+      },
+      "start": "main",
+      "pages": {
+       "main": {
+        "title": "Garden backup",
+        "nav": "Task",
+        "body": [
+         {
+          "facts": [
+           [
+            "Trigger",
+            "Weekly, Friday"
+           ],
+           [
+            "Last Run Result",
+            "{result}"
+           ]
+          ]
+         },
+         {
+          "button": "run",
+          "label": "Run",
+          "primary": true
+         }
+        ]
+       },
+       "log": {
+        "title": "copy-log.txt",
+        "nav": "Log",
+        "body": [
+         {
+          "facts": [
+           [
+            "Source",
+            "C:\\Garden\\"
+           ],
+           [
+            "Destination",
+            "a folder called Records"
+           ],
+           [
+            "Result",
+            "Failed"
+           ]
+          ]
+         },
+         {
+          "p": "Tess's folder is called Garden Records."
+         }
+        ]
+       },
+       "script": {
+        "title": "garden-backup.bat",
+        "nav": "Script",
+        "body": [
+         {
+          "choice": "Choose the copy line to save",
+          "var": "line",
+          "options": [
+           [
+            "none",
+            "robocopy C:\\Garden Records E:\\Backup /E"
+           ],
+           [
+            "all",
+            "\"robocopy C:\\Garden Records E:\\Backup /E\""
+           ],
+           [
+            "good",
+            "robocopy \"C:\\Garden Records\" E:\\Backup /E"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "all"
+            },
+            "no": "Quotes round the whole line turn it into one long name. Put them round the path only."
+           }
+          ]
+         }
+        ]
+       },
+       "pc": {
+        "title": "This PC",
+        "nav": "This PC",
+        "body": [
+         {
+          "facts": [
+           [
+            "Local Disk (C:)",
+            "Ready"
+           ]
+          ]
+         },
+         {
+          "switch": "Backup drive (E:) plugged in",
+          "var": "plugged"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "run": [
+        {
+         "if": {
+          "line": {
+           "not": "good"
+          }
+         },
+         "set": {
+          "result": "0x1 (failed)"
+         },
+         "say": "It failed again. Read the log."
+        },
+        {
+         "if": {
+          "plugged": false
+         },
+         "set": {
+          "result": "0x1 (failed)"
+         },
+         "say": "The script line is right now. Is the drive there?"
+        },
+        {
+         "set": {
+          "result": "0x0 (completed successfully)"
+         },
+         "say": "The backup ran."
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "log"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "script"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "line",
+         "to": "good"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "run"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "pc"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "plugged",
+         "on": true
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "run"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The path with a space is kept whole",
+       "fail": "Under Script, put quotes round the folder path only.",
+       "what": "v.line",
+       "is": "good"
+      },
+      {
+       "type": "is",
+       "label": "The backup drive is connected",
+       "fail": "Look under This PC for the backup drive.",
+       "what": "v.plugged",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The task now ends well",
+       "fail": "After both fixes, press Run again.",
+       "what": "v.result",
+       "is": "0x0 (completed successfully)"
+      }
+     ],
+     "solution": [
+      "Choose Log and read it.",
+      "Choose Script and pick the line with quotes round the path.",
+      "Choose Task and press Run.",
+      "Choose This PC and switch on the backup drive.",
+      "Choose Task and press Run."
+     ],
+     "hint": "The log shows where robocopy thought the folder was."
+    },
+    {
+     "type": "learn",
+     "title": "Works by hand, not on time?",
+     "html": "<p>Check the simple things. Was the PC asleep or switched off? Was a laptop on battery? Was the drive plugged in? Is the account right?</p><p>Use <strong>full paths</strong>, starting with the drive letter. A network drive letter, such as one for a shared folder, can fail in a task. Try the address that starts with <code>\\\\</code>, the server's name and the share. Add <code>echo</code> lines that write to a log, to see how far a script gets.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: match the clue to the check",
+     "html": "<p>Ivan has four reports from the garden PCs. Click, or tap, a card, then tap the box where you would look first.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "power",
+        "label": "Power and timing"
+       },
+       {
+        "id": "path",
+        "label": "The script's paths"
+       },
+       {
+        "id": "dev",
+        "label": "The drive"
+       }
+      ],
+      "cards": [
+       {
+        "id": "batt",
+        "label": "Skipped while the laptop was on battery",
+        "box": "power",
+        "why": "Look at the AC power condition."
+       },
+       {
+        "id": "off",
+        "label": "PC was off at the set time",
+        "box": "power",
+        "why": "Allow it to run after a missed start."
+       },
+       {
+        "id": "space",
+        "label": "Log stops the folder name at a space",
+        "box": "path",
+        "why": "Put quotes round the path."
+       },
+       {
+        "id": "drawer",
+        "label": "Backup stick was left in a drawer",
+        "box": "dev",
+        "why": "Nothing can be copied to a stick that is not there."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "batt",
+         "box": "power"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "off",
+         "box": "power"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "space",
+         "box": "path"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "drawer",
+         "box": "dev"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every report is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the battery card in Power and timing.",
+      "Put the PC was off card in Power and timing.",
+      "Put the space card in The script's paths.",
+      "Put the drawer card in The drive."
+     ],
+     "hint": "Read what stopped: the start, the copy or the drive."
+    },
+    {
+     "type": "quiz",
+     "ask": "A script works when Tess double clicks it, but fails as a task. What is a wise check?",
+     "options": [
+      "Use full paths and check the account and drive",
+      "Add /MIR so the copy becomes much stronger",
+      "Delete the log so the task starts clean",
+      "Rename the script so it has a space in it"
+     ],
+     "answer": 0,
+     "explain": "A task may run from a different folder or account, so be exact.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find why a task failed. Read the result, the history and the log, then change one thing and run it again.</p>",
+     "remember": [
+      "Read the result and the log first.",
+      "Quote paths that have spaces.",
+      "Check power, sleep and the drive.",
+      "Change one thing, then run it again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-project-advanced",
+   "title": "Final Project: One Safe Visit",
+   "summary": "Check, back up, repair, secure and automate a PC in safe steps.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One visit, five verbs",
+     "html": "<p>Ivan's laptop needs care. Work in this order: <strong>check, back up, repair, secure, automate</strong>. Each time, take the <strong>smallest safe step</strong>, which is the one that does the job while risking the least.</p><!--term--><p>Looking changes nothing, so it comes first. A backup comes before any repair. Automating comes last, after things work by hand.</p>",
+     "terms": [
+      {
+       "word": "Smallest safe step",
+       "say": "The least risky change that moves the job forward."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/visit-order.svg",
+      "alt": "Five steps in order: check, back up, repair, secure, automate.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> On a real PC, back up first, and work with an adult if the PC is not yours.</p></aside><p>Write down what you find and what you change. Note old settings too, so you can put them back. If something looks beyond you, such as a drive making odd noises, stop using it and get help.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Final project: Ivan's laptop",
+     "html": "<p>Use the side list in order. Choices save as you make them. Pick and note the worrying event, and keep the unknown app away from real files. Sort out the video, back up and plan for a PC that will not start. Run the smallest disk check. Turn on the firewall, make Ivan's account standard and store the key safely. Last, create the task with the script and run it.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Ivan's maintenance visit",
+      "icon": "shield",
+      "vars": {
+       "entry": "",
+       "noted": false,
+       "app": "",
+       "video": "",
+       "rescue": "",
+       "backed": false,
+       "repaired": false,
+       "fw": false,
+       "acct": "admin",
+       "key": "",
+       "program": "",
+       "made": false,
+       "result": "Not run"
+      },
+      "start": "check",
+      "pages": {
+       "check": {
+        "title": "Check",
+        "nav": "1 Check",
+        "body": [
+         {
+          "h": "Event Viewer"
+         },
+         {
+          "table": [
+           "Level",
+           "What it says"
+          ],
+          "pick": "entry",
+          "rows": [
+           {
+            "id": "info",
+            "cells": [
+             "Information",
+             "An update was installed"
+            ]
+           },
+           {
+            "id": "disk",
+            "cells": [
+             "Warning",
+             "A problem with drive C:, seen 9 times"
+            ]
+           },
+           {
+            "id": "app",
+            "cells": [
+             "Error",
+             "A game closed once, last month"
+            ]
+           }
+          ]
+         },
+         {
+          "button": "note",
+          "label": "Note this problem",
+          "primary": true
+         },
+         {
+          "choice": "A stranger's free cleaner app: where could it be tried?",
+          "var": "app",
+          "options": [
+           [
+            "main",
+            "On Ivan's everyday Windows"
+           ],
+           [
+            "vm",
+            "In a virtual machine, or not at all"
+           ],
+           [
+            "all",
+            "On every garden PC"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "not": "vm"
+             }
+            },
+            "no": "An unknown app could harm a real PC. Keep it away from your files."
+           }
+          ]
+         }
+        ]
+       },
+       "back": {
+        "title": "Back up",
+        "nav": "2 Back up",
+        "body": [
+         {
+          "facts": [
+           [
+            "Open day video",
+            "8 GB"
+           ],
+           [
+            "Free on backup drive",
+            "5 GB"
+           ]
+          ]
+         },
+         {
+          "choice": "What about the video?",
+          "var": "video",
+          "options": [
+           [
+            "del",
+            "Delete it to make room"
+           ],
+           [
+            "small",
+            "Back up a smaller FFmpeg copy and keep the original"
+           ],
+           [
+            "name",
+            "Rename it so it takes less space"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "del"
+            },
+            "no": "That would lose the video."
+           },
+           {
+            "if": {
+             "to": "name"
+            },
+            "no": "A new name does not change the size."
+           }
+          ]
+         },
+         {
+          "button": "backup",
+          "label": "Back up files",
+          "primary": true
+         },
+         {
+          "choice": "What to make ready for a PC that will not start?",
+          "var": "rescue",
+          "options": [
+           [
+            "short",
+            "A desktop shortcut"
+           ],
+           [
+            "usb",
+            "A bootable USB stick, tested"
+           ],
+           [
+            "shot",
+            "A photo of the desktop"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "not": "usb"
+             }
+            },
+            "no": "You cannot reach that when Windows will not start."
+           }
+          ]
+         }
+        ]
+       },
+       "fix": {
+        "title": "Repair",
+        "nav": "3 Repair",
+        "body": [
+         {
+          "button": "scan",
+          "label": "Run chkdsk C: /scan",
+          "primary": true
+         },
+         {
+          "button": "deep",
+          "label": "Run chkdsk C: /r"
+         },
+         {
+          "button": "reset",
+          "label": "Reset this PC"
+         },
+         {
+          "note": "chkdsk finished. Read its report before doing anything more.",
+          "when": {
+           "repaired": true
+          }
+         }
+        ]
+       },
+       "safe": {
+        "title": "Secure",
+        "nav": "4 Secure",
+        "body": [
+         {
+          "switch": "Private network firewall",
+          "var": "fw"
+         },
+         {
+          "choice": "Ivan's everyday account",
+          "var": "acct",
+          "options": [
+           [
+            "admin",
+            "Administrator"
+           ],
+           [
+            "std",
+            "Standard User"
+           ]
+          ]
+         },
+         {
+          "p": "Tess has her own working administrator account."
+         },
+         {
+          "choice": "Where will the recovery key be kept?",
+          "var": "key",
+          "options": [
+           [
+            "desk",
+            "In a file on this PC"
+           ],
+           [
+            "paper",
+            "On paper, locked away from the PC"
+           ],
+           [
+            "label",
+            "On a sticker on the laptop"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "desk"
+            },
+            "no": "If the drive is locked, you cannot open a file on it."
+           },
+           {
+            "if": {
+             "to": "label"
+            },
+            "no": "A thief would get the laptop and the key together."
+           }
+          ]
+         }
+        ]
+       },
+       "auto": {
+        "title": "Automate",
+        "nav": "5 Automate",
+        "body": [
+         {
+          "choice": "Program/script",
+          "var": "program",
+          "options": [
+           [
+            "log",
+            "copy-log.txt"
+           ],
+           [
+            "bat",
+            "garden-backup.bat"
+           ]
+          ]
+         },
+         {
+          "button": "make",
+          "label": "Create weekly task",
+          "primary": true
+         },
+         {
+          "button": "test",
+          "label": "Run the task"
+         },
+         {
+          "facts": [
+           [
+            "Last Run Result",
+            "{result}"
+           ]
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "note": [
+        {
+         "if": {
+          "entry": "disk"
+         },
+         "set": {
+          "noted": true
+         },
+         "say": "Noted: a drive warning that keeps coming back."
+        },
+        {
+         "no": "Pick the entry that could put files at risk and keeps coming back."
+        }
+       ],
+       "backup": [
+        {
+         "if": {
+          "video": {
+           "not": "small"
+          }
+         },
+         "no": "First decide what to do about the large video."
+        },
+        {
+         "set": {
+          "backed": true
+         },
+         "say": "Files copied to the backup drive and checked."
+        }
+       ],
+       "scan": [
+        {
+         "if": {
+          "backed": false
+         },
+         "no": "Back up first. A drive warning means files are at risk."
+        },
+        {
+         "set": {
+          "repaired": true
+         }
+        }
+       ],
+       "deep": [
+        {
+         "no": "That is a bigger job that needs the drive locked. Back up and start with /scan."
+        }
+       ],
+       "reset": [
+        {
+         "no": "A reset is far too big a step for a warning. Choose the smallest safe check."
+        }
+       ],
+       "make": [
+        {
+         "if": {
+          "program": {
+           "not": "bat"
+          }
+         },
+         "no": "Choose the script, not its log."
+        },
+        {
+         "set": {
+          "made": true
+         },
+         "say": "Weekly task created."
+        }
+       ],
+       "test": [
+        {
+         "if": {
+          "made": false
+         },
+         "no": "Create the task first."
+        },
+        {
+         "set": {
+          "result": "0x0 (completed successfully)"
+         }
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "entry",
+         "to": "disk"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "note"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "app",
+         "to": "vm"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "back"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "video",
+         "to": "small"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "backup"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "rescue",
+         "to": "usb"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "fix"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "scan"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "safe"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "fw",
+         "on": true
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "acct",
+         "to": "std"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "key",
+         "to": "paper"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "auto"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "program",
+         "to": "bat"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "make"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "test"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The drive warning is noted",
+       "fail": "Under Check, pick the warning that keeps coming back and note it.",
+       "what": "v.noted",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The unknown app is kept away from real files",
+       "fail": "Under Check, decide where the app could be tried.",
+       "what": "v.app",
+       "is": "vm"
+      },
+      {
+       "type": "is",
+       "label": "The files are backed up",
+       "fail": "Under Back up, sort out the video and press Back up files.",
+       "what": "v.backed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "There is a way in if Windows will not start",
+       "fail": "Under Back up, choose what to make ready.",
+       "what": "v.rescue",
+       "is": "usb"
+      },
+      {
+       "type": "is",
+       "label": "The smallest disk check has run",
+       "fail": "Under Repair, run the check that only scans.",
+       "what": "v.repaired",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The firewall is on",
+       "fail": "Under Secure, switch the firewall on.",
+       "what": "v.fw",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Ivan's everyday account is standard",
+       "fail": "Under Secure, change the account type.",
+       "what": "v.acct",
+       "is": "std"
+      },
+      {
+       "type": "is",
+       "label": "The recovery key is stored safely",
+       "fail": "Under Secure, choose a place away from the PC.",
+       "what": "v.key",
+       "is": "paper"
+      },
+      {
+       "type": "is",
+       "label": "The weekly backup task works",
+       "fail": "Under Automate, create the task and run it.",
+       "what": "v.result",
+       "is": "0x0 (completed successfully)"
+      }
+     ],
+     "solution": [
+      "Choose 1 Check, pick the warning and press Note this problem.",
+      "Choose the virtual machine answer.",
+      "Choose 2 Back up, keep the original video and press Back up files.",
+      "Choose the bootable USB stick.",
+      "Choose 3 Repair and press Run chkdsk C: /scan.",
+      "Choose 4 Secure and switch on the firewall.",
+      "Choose Standard User and the paper key.",
+      "Choose 5 Automate and garden-backup.bat.",
+      "Press Create weekly task, then Run the task."
+     ],
+     "hint": "Go down the side list from 1 to 5.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "A plan for the group",
+     "html": "<p>A visit is one day. A <strong>maintenance plan</strong> says who does what, and when:</p><!--term--><ul><li>Keep 3 copies of important data, on 2 devices, with 1 somewhere else.</li><li>Name who plugs in the backup drive and who reads the log.</li><li>Unplug the drive when it is not backing up.</li><li>Test a restore regularly.</li><li>Keep automatic updates on.</li></ul><p>An unplugged drive makes a timed backup fail, so the plan must say when it goes in.</p>",
+     "terms": [
+      {
+       "word": "Maintenance plan",
+       "say": "A short written list of regular jobs and who does each one."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The backup drive stays unplugged for safety. What must the maintenance plan say?",
+     "options": [
+      "Who connects it before the backup is due",
+      "That the task should use /MIR from now on",
+      "That the log can be deleted every Friday",
+      "That the drive should stay in all week"
+     ],
+     "answer": 0,
+     "explain": "A task cannot copy to a drive that is not there, so a person needs that job.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can plan a whole visit and leave behind a backup that runs on time and a list of who checks it.</p>",
+     "remember": [
+      "Check, back up, repair, secure, automate.",
+      "Take the smallest safe step.",
+      "Write down what you change.",
+      "A plan needs names and dates."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-advanced",
+   "title": "Final Quiz and Certificate",
+   "summary": "Questions about all seven sections, your certificate and what to learn next.",
+   "certificate": true,
+   "certificate_text": "and can use advanced Windows tools to repair, protect and automate a PC with care.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last stretch",
+     "html": "<p>You have used system tools, repair commands and security settings. You have met virtual machines, USB systems, video re-encoding and automation.</p><p>Answer eight questions, sort four jobs, and then claim your certificate. A <strong>power user</strong> is someone who knows the deeper tools, and also when to leave them alone.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Power user",
+       "say": "A person who uses a computer's deeper tools with skill and care."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A caller shows Ivan errors in Event Viewer and asks for money to fix them. What should Ivan do?",
+     "options": [
+      "Hang up and give no remote access",
+      "Pay a small sum to see if it helps",
+      "Clear the logs while the caller watches",
+      "Read out his password so they can check"
+     ],
+     "answer": 0,
+     "explain": "Errors in the logs are common, and scammers use them to frighten people.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does chkdsk C: do when you add no switch?",
+     "options": [
+      "It reports problems and fixes nothing",
+      "It erases the drive and formats it again",
+      "It repairs every fault without asking",
+      "It copies the drive to a second disk"
+     ],
+     "answer": 0,
+     "explain": "With no switch, chkdsk only reads and reports.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why keep the recovery key somewhere away from an encrypted PC?",
+     "options": [
+      "You may need it when the drive is locked",
+      "It makes the drive run much more quickly",
+      "Windows deletes it after every restart",
+      "It lets strangers borrow the PC safely"
+     ],
+     "answer": 0,
+     "explain": "Without the key you may not get back into the drive.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a virtual machine useful for?",
+     "options": [
+      "Trying things apart from your everyday system",
+      "Giving the real PC more memory than it has",
+      "Making a broken screen work properly again",
+      "Charging the battery while the PC is off"
+     ],
+     "answer": 0,
+     "explain": "It runs a PC inside your PC, so experiments stay apart.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Before using clean in diskpart on a USB stick, what matters most?",
+     "options": [
+      "Check you selected the right disk",
+      "Fill the stick with spare photos",
+      "Plug in every USB drive you own",
+      "Turn off the screen to save power"
+     ],
+     "answer": 0,
+     "explain": "clean wipes the selected disk, so the number and size must be checked.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess shrinks a video with FFmpeg. What is the safest habit?",
+     "options": [
+      "Save a new file and keep the original",
+      "Delete the original before you start",
+      "Change only the file ending by hand",
+      "Unplug the PC as soon as it begins"
+     ],
+     "answer": 0,
+     "explain": "You can compare the new copy and try again if it is not good enough.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which robocopy choice can delete files in the destination?",
+     "options": [
+      "/MIR",
+      "/L",
+      "/E",
+      "/LOG+"
+     ],
+     "answer": 0,
+     "explain": "/MIR mirrors the source, so extra files in the destination are removed.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A robocopy job ends with exit code 8. What has happened?",
+     "options": [
+      "At least one copy has failed",
+      "Every file was copied well",
+      "Nothing needed to be copied",
+      "It was a list-only trial"
+     ],
+     "answer": 0,
+     "explain": "Codes of 8 or more mean a failure. Read the log.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Last practice: pick the tool",
+     "html": "<p>Sort Ivan's last four requests. Click, or tap, a card, then tap a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "ev",
+        "label": "Event Viewer"
+       },
+       {
+        "id": "ts",
+        "label": "Task Scheduler"
+       },
+       {
+        "id": "ff",
+        "label": "FFmpeg"
+       },
+       {
+        "id": "vm",
+        "label": "Virtual machine"
+       }
+      ],
+      "cards": [
+       {
+        "id": "why",
+        "label": "Read what went wrong last night",
+        "box": "ev",
+        "why": "It keeps a record of events."
+       },
+       {
+        "id": "fri",
+        "label": "Run a script every Friday",
+        "box": "ts",
+        "why": "It starts things on a trigger."
+       },
+       {
+        "id": "vid",
+        "label": "Make a video file smaller",
+        "box": "ff",
+        "why": "It re-encodes video."
+       },
+       {
+        "id": "try",
+        "label": "Try another system safely",
+        "box": "vm",
+        "why": "It runs a PC inside your PC."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "why",
+         "box": "ev"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "fri",
+         "box": "ts"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "vid",
+         "box": "ff"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "try",
+         "box": "vm"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every request has the right tool",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the last night card in Event Viewer.",
+      "Put the Friday card in Task Scheduler.",
+      "Put the video card in FFmpeg.",
+      "Put the other system card in Virtual machine."
+     ],
+     "hint": "Think about where you did each job."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Well done. You have finished the whole Computer Basics series, from the first click to scripts that run by themselves. Claim your certificate below.</p><p><strong>What next?</strong> Go further with commands in the <a href=\"../cmd-course/index.html\">Command Prompt course</a>, or explore everyday Windows in the <a href=\"../windows-course/index.html\">Windows 11 course</a>.</p>",
+     "remember": [
+      "Look first, back up, then change.",
+      "Test on copies before real files.",
+      "Ask for help when a risk is too big."
+     ]
+    }
+   ]
+  }
+ ]
+}

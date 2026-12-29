@@ -1,0 +1,2898 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-virtual-machine-is",
+   "title": "What Is a Virtual Machine?",
+   "summary": "Meet the host and the guest, and see what a PC inside a PC can and cannot do.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A PC inside a PC",
+     "html": "<p>Ivan wants to try things on a Windows PC without spoiling the one he uses. A <strong>virtual machine</strong>, or <strong>VM</strong>, can help. It is a pretend computer made by a program. It has its own pretend memory, disk and screen, and it shows up in a window.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Virtual machine (VM)",
+       "say": "A pretend computer that a program runs inside a real one."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/pc-inside-a-pc.svg",
+      "alt": "A monitor showing a window that holds a second, pretend PC with its own desktop.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Host and guest",
+     "html": "<p>The real PC and its Windows are called the <strong>host</strong>. The system that runs inside the virtual machine is called the <strong>guest</strong>.</p><!--term--><!--term--><p>The guest thinks it has a PC to itself. You can install apps in it, change its settings and shut it down, while the host carries on working.</p>",
+     "terms": [
+      {
+       "word": "Host",
+       "say": "The real PC, and the Windows that runs on it."
+      },
+      {
+       "word": "Guest",
+       "say": "The system running inside a virtual machine."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Everything is shared",
+     "html": "<p>A virtual machine has no parts of its own. It borrows the host's processor, memory and disk space. Memory given to a running guest cannot be used by the host.</p><p>So a guest is usually slower than the real PC, and a PC with little memory may struggle to run one at all.</p>",
+     "image": {
+      "src": "computer-course-3/sharing-the-memory.svg",
+      "alt": "A bar of 16 GB of memory, with 4 GB lent to the guest and 12 GB kept by the host.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: host or guest?",
+     "html": "<p>Tess is running a virtual machine. On the sorting board, click, or tap, a card, then the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "host",
+        "label": "Host"
+       },
+       {
+        "id": "guest",
+        "label": "Guest"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "The PC that sits on Tess's desk",
+        "box": "host",
+        "why": "It is real, so it is the host."
+       },
+       {
+        "id": "b",
+        "label": "Windows shown inside a window",
+        "box": "guest",
+        "why": "It runs inside the virtual machine."
+       },
+       {
+        "id": "c",
+        "label": "The real memory chips",
+        "box": "host",
+        "why": "The chips belong to the real PC."
+       },
+       {
+        "id": "d",
+        "label": "A disk that is really a big file",
+        "box": "guest",
+        "why": "The guest sees it as its disk. On the host it is a file."
+       },
+       {
+        "id": "e",
+        "label": "The program that runs the VM",
+        "box": "host",
+        "why": "It runs on the real Windows."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "host"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "guest"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "host"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "guest"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "host"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the desk PC card in Host.",
+      "Put the window card in Guest.",
+      "Put the memory chips card in Host.",
+      "Put the big file card in Guest.",
+      "Put the program card in Host."
+     ],
+     "hint": "Ask: is it real, or is it pretend and inside the window?"
+    },
+    {
+     "type": "learn",
+     "title": "The guest needs a licence",
+     "html": "<p>A <strong>licence</strong> is your right to use a program. Windows counts a virtual machine as a device of its own. A Windows guest needs its own licence, and the one that came with the host does not cover it.</p><!--term--><p>A guest may run before it is activated, but using it like that breaks the licence terms. It is not a free copy.</p>",
+     "terms": [
+      {
+       "word": "Licence",
+       "say": "Your right to use a program, with rules that come with it."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan gives a guest 8 GB of the host's 16 GB. What happens while the guest runs?",
+     "options": [
+      "The host has less memory for its own work",
+      "The host is given 8 GB of extra new memory",
+      "The guest stores that memory on a USB stick",
+      "The host and guest can both use all 16 GB"
+     ],
+     "answer": 0,
+     "explain": "Memory lent to a running guest is not available to the host.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The host came with Windows already on it. What does a Windows guest need?",
+     "options": [
+      "A licence of its own for the guest",
+      "Nothing, as the host licence covers it",
+      "A second monitor to show the guest",
+      "A spare drive inside the PC case"
+     ],
+     "answer": 0,
+     "explain": "A virtual machine counts as its own device, so it needs its own licence.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know what a virtual machine is, which part is the host and which is the guest, and what they share.</p>",
+     "remember": [
+      "A VM is a pretend PC inside a real one.",
+      "The host is real. The guest runs inside.",
+      "They share processor, memory and disk.",
+      "A Windows guest needs its own licence."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-virtual-machine",
+   "title": "Make a Virtual Machine",
+   "summary": "Pick a program, get an ISO from Microsoft and give the guest a sensible size.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Pick a program",
+     "html": "<p><strong>Hyper-V</strong> is built into Windows 11 Pro, Enterprise and Education, but not Home. To turn it on, search for <strong>Turn Windows features on or off</strong>, tick <strong>Hyper-V</strong>, choose <strong>OK</strong> and restart.</p><p><strong>VirtualBox</strong> is a free, open source program that also runs on Home. It has an add-on called the Extension Pack, with a different licence. You do not need it here.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Check virtualisation",
+     "html": "<p>Running a VM usually needs <strong>virtualisation</strong>: a feature of the processor that helps one PC act as two.</p><!--term--><p>Open <strong>Task Manager</strong>, choose <strong>Performance</strong>, then <strong>CPU</strong>. Look for <strong>Virtualization: Enabled</strong>. Many PCs already have it on. If yours says it is off, the last lesson before the quiz shows what to do.</p>",
+     "terms": [
+      {
+       "word": "Virtualisation",
+       "say": "A processor feature that helps one PC run a virtual machine."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Get the ISO file",
+     "html": "<p>An <strong>ISO</strong> is one file that holds a copy of an install disc. Get it from Microsoft's Windows 11 download page, and nowhere else. Under <strong>Download Windows 11 Disk Image (ISO)</strong>, choose the multi-edition ISO, your language and then the 64-bit download.</p><!--term-->",
+     "terms": [
+      {
+       "word": "ISO file",
+       "say": "A single file holding everything that was on an install disc."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Big enough, not too big",
+     "html": "<p>A Windows 11 guest needs at least <strong>2</strong> virtual processors, <strong>4 GB</strong> of memory and a <strong>64 GB</strong> disk. It also needs UEFI with Secure Boot, and a security feature called TPM 2.0.</p><p>The host needs room of its own on top. In VirtualBox, give no more than half of the host's processor threads, and keep the values it suggests for Windows 11. In Hyper-V, choose <strong>Generation 2</strong>.</p>",
+     "image": {
+      "src": "computer-course-3/guest-smallest-size.svg",
+      "alt": "The smallest Windows 11 guest: 2 processors, 4 GB of memory and a 64 GB disk.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the notes.",
+     "code": [
+      "The install file that Ivan downloads is an [[ISO]].",
+      "Hyper-V is not part of Windows 11 [[Home]].",
+      "A Windows 11 guest needs at least [[4]] GB of memory."
+     ],
+     "extra": [
+      "ZIP",
+      "Pro",
+      "1"
+     ],
+     "explain": "ISO from Microsoft, no Hyper-V on Home, and 4 GB as the smallest amount."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: build Ivan's guest",
+     "html": "<p>Make a VM for Ivan. Press <strong>New</strong>. Type a <strong>VM Name</strong> and press <strong>Save</strong>. Choose an <strong>ISO Image</strong>, <strong>Base Memory</strong>, <strong>Processors</strong> and <strong>Disk Size</strong>. Switch on <strong>Use EFI</strong>, press <strong>Finish</strong>, then <strong>Start</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "VM program",
+      "icon": "screen",
+      "vars": {
+       "name": "",
+       "iso": "",
+       "mem": 0,
+       "procs": 0,
+       "disk": 0,
+       "efi": false,
+       "made": false,
+       "state": "Powered off"
+      },
+      "pages": {
+       "main": {
+        "title": "Virtual machines",
+        "body": [
+         {
+          "note": "This host PC has 16 GB of memory, 8 processor threads and 300 GB of free disk space."
+         },
+         {
+          "button": "new",
+          "label": "New",
+          "primary": true,
+          "when": {
+           "made": false
+          }
+         },
+         {
+          "facts": [
+           [
+            "VM Name",
+            "{name}"
+           ],
+           [
+            "State",
+            "{state}"
+           ]
+          ],
+          "when": {
+           "made": true
+          }
+         },
+         {
+          "button": "start",
+          "label": "Start",
+          "primary": true,
+          "when": {
+           "made": true,
+           "state": "Powered off"
+          }
+         }
+        ]
+       },
+       "new": {
+        "title": "New virtual machine",
+        "body": [
+         {
+          "input": "VM Name",
+          "var": "name"
+         },
+         {
+          "choice": "ISO Image",
+          "var": "iso",
+          "options": [
+           [
+            "ms",
+            "Win11.iso, from Microsoft"
+           ],
+           [
+            "site",
+            "Win11-activated.iso, from a download site"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "site"
+            },
+            "no": "A changed copy from a download site may carry malware. Take the ISO from Microsoft only."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Base Memory",
+          "var": "mem",
+          "options": [
+           [
+            2,
+            "2 GB"
+           ],
+           [
+            4,
+            "4 GB"
+           ],
+           [
+            8,
+            "8 GB"
+           ],
+           [
+            15,
+            "15 GB"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "max": 3
+             }
+            },
+            "no": "Windows 11 needs at least 4 GB."
+           },
+           {
+            "if": {
+             "to": {
+              "min": 12
+             }
+            },
+            "no": "That is nearly all of the host's 16 GB. The host would have too little to keep running."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Processors",
+          "var": "procs",
+          "options": [
+           [
+            1,
+            "1"
+           ],
+           [
+            2,
+            "2"
+           ],
+           [
+            4,
+            "4"
+           ],
+           [
+            8,
+            "8"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "max": 1
+             }
+            },
+            "no": "Windows 11 needs at least 2 virtual processors."
+           },
+           {
+            "if": {
+             "to": {
+              "min": 5
+             }
+            },
+            "no": "Give no more than half of the host's 8 threads."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Disk Size",
+          "var": "disk",
+          "options": [
+           [
+            32,
+            "32 GB"
+           ],
+           [
+            64,
+            "64 GB"
+           ],
+           [
+            80,
+            "80 GB"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "max": 63
+             }
+            },
+            "no": "Windows 11 needs a disk of at least 64 GB."
+           },
+           {}
+          ]
+         },
+         {
+          "switch": "Use EFI",
+          "var": "efi",
+          "sub": "Starts the guest the UEFI way"
+         },
+         {
+          "button": "finish",
+          "label": "Finish",
+          "primary": true
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "new": [
+        {
+         "go": "new"
+        }
+       ],
+       "finish": [
+        {
+         "if": {
+          "name": ""
+         },
+         "no": "Type a VM Name, then press Save."
+        },
+        {
+         "if": {
+          "iso": ""
+         },
+         "no": "Choose an ISO Image."
+        },
+        {
+         "if": {
+          "mem": 0
+         },
+         "no": "Choose the Base Memory."
+        },
+        {
+         "if": {
+          "procs": 0
+         },
+         "no": "Choose how many Processors."
+        },
+        {
+         "if": {
+          "disk": 0
+         },
+         "no": "Choose a Disk Size."
+        },
+        {
+         "if": {
+          "efi": false
+         },
+         "no": "Windows 11 needs UEFI. Switch Use EFI on."
+        },
+        {
+         "set": {
+          "made": true
+         },
+         "go": "main",
+         "say": "The virtual machine is ready."
+        }
+       ],
+       "start": [
+        {
+         "busy": "Starting...",
+         "set": {
+          "state": "Running"
+         },
+         "say": "The guest has started from the ISO. Windows Setup is on its screen."
+        }
+       ]
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "new"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "name",
+         "text": "Ivan test"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "iso",
+         "to": "ms"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "mem",
+         "to": 4
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "procs",
+         "to": 2
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "disk",
+         "to": 64
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "efi",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "finish"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "start"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The virtual machine has been made",
+       "fail": "Fill in every setting on the New page, then press Finish.",
+       "what": "v.made",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The guest is running",
+       "fail": "Press Start.",
+       "what": "v.state",
+       "is": "Running"
+      }
+     ],
+     "solution": [
+      "Press New.",
+      "Type a VM Name and press Save.",
+      "Choose the ISO Image from Microsoft.",
+      "Choose 4 GB or 8 GB of Base Memory.",
+      "Choose 2 or 4 Processors.",
+      "Choose a Disk Size of 64 GB or 80 GB.",
+      "Switch on Use EFI.",
+      "Press Finish.",
+      "Press Start."
+     ],
+     "hint": "Meet the smallest size, and leave plenty for the host."
+    },
+    {
+     "type": "quiz",
+     "ask": "A host has 8 GB of memory. Why is giving 7 GB to the guest a bad idea?",
+     "options": [
+      "The host is left with too little to run well",
+      "The guest cannot count higher than 4 GB",
+      "The ISO file will be deleted from the host",
+      "The guest licence stops working above 6 GB"
+     ],
+     "answer": 0,
+     "explain": "The host needs memory of its own while the guest is running.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Where should the Windows 11 ISO come from?",
+     "options": [
+      "The Windows 11 download page at Microsoft",
+      "A forum post that offers a smaller version",
+      "A download site with an activated copy",
+      "An email from someone offering a fast link"
+     ],
+     "answer": 0,
+     "explain": "A changed copy can hide malware. Microsoft's own page is the safe source.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can choose a virtual machine program, check virtualisation and set up a guest with a sensible size. A real program may ask a few more things, such as a user name and password that you type yourself.</p>",
+     "remember": [
+      "Hyper-V needs Pro or higher. VirtualBox also runs on Home.",
+      "Get the ISO from Microsoft.",
+      "Windows 11 needs 2 processors, 4 GB and 64 GB.",
+      "Leave enough for the host."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snapshots-and-safe-tests",
+   "title": "Snapshots and Safe Tests",
+   "summary": "Save a moment, try something risky, go back, and know what a snapshot cannot do.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A moment you can return to",
+     "html": "<p>A <strong>snapshot</strong> saves the state of a virtual machine at one moment. If a test goes badly, you return to it. In VirtualBox, a running VM has the choice in its <strong>Machine</strong> menu. A powered off VM uses the <strong>Snapshots</strong> tab.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Snapshot",
+       "say": "A saved moment of a virtual machine that you can go back to."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/snapshot-go-back.svg",
+      "alt": "Three steps: take a snapshot, the guest breaks, then go back to the snapshot.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Going back loses later work",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Restoring a snapshot rolls the guest's disk back. Files made in the guest since then are lost. Copy out anything that you need first.</p></aside><p>The host is not rolled back, so files on the real PC stay as they are. The snapshot belongs to the virtual machine alone.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: try it, break it, go back",
+     "html": "<p>Ivan wants to try a trial app in the guest. Press <strong>Take snapshot</strong>, then <strong>Install trial app</strong>. When the guest breaks, press <strong>Restore snapshot</strong> and see what happens to the files.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "VM program",
+      "icon": "screen",
+      "vars": {
+       "snap": false,
+       "snapword": "None",
+       "broken": false,
+       "restored": false,
+       "files": "Garden list"
+      },
+      "pages": {
+       "main": {
+        "title": "Ivan test",
+        "body": [
+         {
+          "facts": [
+           [
+            "Snapshot",
+            "{snapword}"
+           ],
+           [
+            "Files on the guest desktop",
+            "{files}"
+           ]
+          ]
+         },
+         {
+          "warn": "The guest is broken. Error boxes fill the screen and the Start menu will not open.",
+          "when": {
+           "broken": true
+          }
+         },
+         {
+          "button": "snap",
+          "label": "Take snapshot",
+          "primary": true
+         },
+         {
+          "button": "install",
+          "label": "Install trial app"
+         },
+         {
+          "button": "restore",
+          "label": "Restore snapshot"
+         },
+         {
+          "button": "delete",
+          "label": "Delete virtual machine"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "snap": [
+        {
+         "if": {
+          "broken": true
+         },
+         "no": "A snapshot now would save the broken state. Restore the earlier one."
+        },
+        {
+         "if": {
+          "snap": true
+         },
+         "no": "You already have a snapshot from before the test."
+        },
+        {
+         "set": {
+          "snap": true,
+          "snapword": "Before the test"
+         },
+         "say": "Snapshot taken."
+        }
+       ],
+       "install": [
+        {
+         "if": {
+          "snap": false
+         },
+         "no": "Stop. Take a snapshot first, so that you have a way back."
+        },
+        {
+         "if": {
+          "broken": true
+         },
+         "no": "The guest is already broken."
+        },
+        {
+         "if": {
+          "restored": true
+         },
+         "no": "The guest is clean again. You have seen what this app does."
+        },
+        {
+         "busy": "Installing...",
+         "set": {
+          "broken": true,
+          "files": "Garden list, Test notes"
+         },
+         "say": "You saved some Test notes, then the app broke the guest."
+        }
+       ],
+       "restore": [
+        {
+         "if": {
+          "snap": false
+         },
+         "no": "There is no snapshot to go back to yet."
+        },
+        {
+         "if": {
+          "broken": false
+         },
+         "no": "Nothing to undo yet. Try the trial app first."
+        },
+        {
+         "busy": "Restoring...",
+         "set": {
+          "broken": false,
+          "restored": true,
+          "files": "Garden list"
+         },
+         "say": "The guest works again. The app and the Test notes have gone."
+        }
+       ],
+       "delete": [
+        {
+         "no": "That would remove the whole guest and its snapshots. Restoring a snapshot is enough."
+        }
+       ]
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "snap"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "install"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restore"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A snapshot was taken before the test",
+       "fail": "Press Take snapshot first.",
+       "what": "v.snap",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The guest has been rolled back and works",
+       "fail": "Install the trial app, then press Restore snapshot.",
+       "what": "v.restored",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Take snapshot.",
+      "Press Install trial app.",
+      "Press Restore snapshot."
+     ],
+     "hint": "Save the way back before you take the risk."
+    },
+    {
+     "type": "learn",
+     "title": "A snapshot is not a backup",
+     "html": "<p>A snapshot depends on the virtual machine's files, which sit on the same drive. If that drive fails, or someone deletes the VM, the guest and its snapshots are both lost. Snapshots also use up disk space.</p><p>For files that matter, keep a real backup somewhere else.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Doors out of the guest",
+     "html": "<p>A guest is not a sealed box. A <strong>shared folder</strong> lets guest and host use the same files. Shared clipboard, drag and drop, and the network connect them too.</p><!--term--><p>For a risky test, switch these off.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> Never use a virtual machine to open something you know is malware. It may still get out.</p></aside>",
+     "terms": [
+      {
+       "word": "Shared folder",
+       "say": "A folder that both the host and the guest can open."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/doors-out-of-the-guest.svg",
+      "alt": "Three open doors lead from the guest to the host: shared folder, clipboard and network.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: will a snapshot save you?",
+     "html": "<p>Sort each mishap. Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "yes",
+        "label": "A snapshot can undo it"
+       },
+       {
+        "id": "no",
+        "label": "A snapshot will not help"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "A new app spoils the guest",
+        "box": "yes",
+        "why": "The guest's disk goes back to how it was."
+       },
+       {
+        "id": "b",
+        "label": "A wrong setting in the guest",
+        "box": "yes",
+        "why": "The setting is part of the guest, so it rolls back."
+       },
+       {
+        "id": "c",
+        "label": "The host's drive stops working",
+        "box": "no",
+        "why": "The snapshot was on that drive."
+       },
+       {
+        "id": "d",
+        "label": "Someone deletes the whole VM",
+        "box": "no",
+        "why": "Its snapshots go with it."
+       },
+       {
+        "id": "e",
+        "label": "The guest wipes a shared host folder",
+        "box": "no",
+        "why": "That folder is on the host, outside the guest's disk."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "no"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the new app card in A snapshot can undo it.",
+      "Put the wrong setting card in A snapshot can undo it.",
+      "Put the drive card in A snapshot will not help.",
+      "Put the deleted VM card in A snapshot will not help.",
+      "Put the shared folder card in A snapshot will not help."
+     ],
+     "hint": "A snapshot covers the guest, and needs the host's drive to be healthy."
+    },
+    {
+     "type": "learn",
+     "title": "Windows Sandbox",
+     "html": "<p><strong>Windows Sandbox</strong> is a temporary desktop for a quick try. It is in Pro, Enterprise and Education, not Home. It needs virtualisation on and at least 4 GB of memory. Turn it on under <strong>Turn Windows features on or off</strong>.</p><p>When you close it, what was inside is thrown away. Changes to a shared host folder that it may write to are kept.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Windows Sandbox",
+       "say": "A throwaway Windows desktop for trying something out."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a snapshot not enough to protect Ivan's garden records?",
+     "options": [
+      "It can be lost with the drive that holds the VM",
+      "It only saves pictures of the guest's screen",
+      "It is removed each time the host restarts",
+      "It copies the records onto the internet for all"
+     ],
+     "answer": 0,
+     "explain": "A backup is a separate copy in a different place. A snapshot is not.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can take a snapshot before a test, roll back afterwards and close the doors that lead to the host.</p>",
+     "remember": [
+      "Take a snapshot before a risky change.",
+      "Restoring loses later work in the guest.",
+      "A snapshot is not a backup.",
+      "Shared folders and networks link guest and host."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-clean-install",
+   "title": "A Clean Install",
+   "summary": "Prepare carefully, choose the right drive and set up Windows from new.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What it wipes",
+     "html": "<p>A <strong>clean install</strong> puts a new copy of Windows on a PC. It suits a PC that will not start, a new drive or a true fresh start.</p><!--term--><aside class=\"callout callout-red\"><p><strong>Warning:</strong> A clean install erases personal files, apps, settings and the extras from the PC maker.</p></aside><p>Microsoft suggests trying <strong>Reset this PC</strong> first. It may solve the problem with less work.</p>",
+     "terms": [
+      {
+       "word": "Clean install",
+       "say": "Setting up Windows from new, after wiping what was on the drive."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Before you wipe anything",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Back up to an external drive or the cloud, then open some of the copies to check them. Work with an adult if the PC is not yours.</p></aside><p>Note your edition under <strong>Settings</strong>, <strong>System</strong>, <strong>About</strong>, and install the same one. Link your licence to your Microsoft account, and look under <strong>System</strong>, <strong>Activation</strong> to check it. If the drive is encrypted, have the recovery key ready.</p>",
+     "image": {
+      "src": "computer-course-3/check-the-backup.svg",
+      "alt": "A backup drive with a magnifying glass over its files and a tick, showing they open.",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make the USB stick",
+     "html": "<p>On a working PC, Microsoft's <strong>Media Creation Tool</strong> can turn a USB stick of 8 GB or more into Windows install media. Everything on the stick is erased, so use an empty one.</p><!--term--><p>Put your network driver on a second stick too, from the PC maker's site. Then start the PC from the install stick. The key for this differs between makers.</p>",
+     "terms": [
+      {
+       "word": "Install media",
+       "say": "A USB stick or disc that a PC can start from to set up Windows."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The wrong drive",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Deleting a partition destroys what is on it. It cannot be undone.</p></aside><p>A <strong>partition</strong> is a section of a drive. In Setup you delete the old ones on <strong>Disk 0</strong> only. Unplug other drives first if you can. Check the sizes. If Disk 0 is not the drive you expect, stop and ask.</p>",
+     "image": {
+      "src": "computer-course-3/right-drive.svg",
+      "alt": "Disk 0 inside the PC is marked for installing, and the USB backup drive is marked to leave alone.",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set up Tess's old laptop",
+     "html": "<p>This is a practice screen. Press <strong>Open files from the backup</strong>, <strong>Link licence to Microsoft account</strong>, then <strong>Start Setup</strong>. Work through the screens. On the drive screen, clear Disk 0 only, then press <strong>Next</strong> and <strong>Install</strong>. After that, sign in, update, add the maker's drivers and copy the files back.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Windows Setup",
+      "icon": "usb",
+      "vars": {
+       "licence": "Digital, not linked",
+       "linked": false,
+       "backup": "Not checked",
+       "checked": false,
+       "agree": false,
+       "edition": "",
+       "sel": "",
+       "p1": true,
+       "p2": true,
+       "p3": true,
+       "p4": true,
+       "active": "Not yet",
+       "updates": "Not yet",
+       "drivers": "Missing some",
+       "restored": "Not copied"
+      },
+      "pages": {
+       "ready": {
+        "title": "Before Setup starts",
+        "body": [
+         {
+          "facts": [
+           [
+            "Edition on this PC",
+            "Windows 11 Home"
+           ],
+           [
+            "Licence",
+            "{licence}"
+           ],
+           [
+            "Backup on the USB drive BACKUP",
+            "{backup}"
+           ]
+          ]
+         },
+         {
+          "button": "check",
+          "label": "Open files from the backup"
+         },
+         {
+          "button": "link",
+          "label": "Link licence to Microsoft account"
+         },
+         {
+          "button": "begin",
+          "label": "Start Setup",
+          "primary": true
+         }
+        ]
+       },
+       "lang": {
+        "title": "Language settings",
+        "body": [
+         {
+          "p": "Language: English"
+         },
+         {
+          "button": "lang_next",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "keys": {
+        "title": "Keyboard settings",
+        "body": [
+         {
+          "p": "Keyboard: the one that matches this PC"
+         },
+         {
+          "button": "keys_next",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "option": {
+        "title": "Select setup option",
+        "body": [
+         {
+          "p": "Install Windows 11"
+         },
+         {
+          "switch": "I agree everything will be deleted including files, apps, and settings",
+          "var": "agree"
+         },
+         {
+          "button": "option_next",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "key": {
+        "title": "Product key",
+        "body": [
+         {
+          "p": "This PC has a digital licence, so there is no key to type."
+         },
+         {
+          "button": "no_key",
+          "label": "I don't have a product key",
+          "primary": true
+         }
+        ]
+       },
+       "image": {
+        "title": "Select Image",
+        "body": [
+         {
+          "choice": "Edition",
+          "var": "edition",
+          "options": [
+           [
+            "pro",
+            "Windows 11 Pro"
+           ],
+           [
+            "home",
+            "Windows 11 Home"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "pro"
+            },
+            "no": "This PC's licence is for Home. A digital licence only fits the same edition."
+           },
+           {}
+          ]
+         },
+         {
+          "button": "image_next",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "terms": {
+        "title": "Applicable notices and license terms",
+        "body": [
+         {
+          "p": "Read the terms. On a real PC, the person who owns it accepts them."
+         },
+         {
+          "button": "accept",
+          "label": "Accept",
+          "primary": true
+         }
+        ]
+       },
+       "where": {
+        "title": "Select location to install Windows 11",
+        "body": [
+         {
+          "warn": "Deleting a partition destroys everything on it. It cannot be undone."
+         },
+         {
+          "disk": "Disk 0",
+          "sub": "238 GB, inside the PC",
+          "pick": "sel",
+          "parts": [
+           {
+            "id": "p1",
+            "label": "System",
+            "sub": "100 MB",
+            "tone": "grey",
+            "when": {
+             "p1": true
+            }
+           },
+           {
+            "id": "p2",
+            "label": "Reserved",
+            "sub": "16 MB",
+            "tone": "grey",
+            "when": {
+             "p2": true
+            }
+           },
+           {
+            "id": "p3",
+            "label": "Primary",
+            "sub": "237 GB",
+            "grow": 3,
+            "when": {
+             "p3": true
+            }
+           },
+           {
+            "id": "p4",
+            "label": "Recovery",
+            "sub": "700 MB",
+            "tone": "orange",
+            "when": {
+             "p4": true
+            }
+           },
+           {
+            "id": "free",
+            "label": "Unallocated Space",
+            "sub": "238 GB",
+            "tone": "black",
+            "when": {
+             "p1": false,
+             "p2": false,
+             "p3": false,
+             "p4": false
+            }
+           }
+          ]
+         },
+         {
+          "disk": "Disk 1",
+          "sub": "932 GB, USB",
+          "pick": "sel",
+          "parts": [
+           {
+            "id": "bk",
+            "label": "BACKUP",
+            "sub": "Tess's files",
+            "tone": "green"
+           }
+          ]
+         },
+         {
+          "button": "delete",
+          "label": "Delete Partition"
+         },
+         {
+          "button": "where_next",
+          "label": "Next",
+          "primary": true
+         }
+        ]
+       },
+       "install": {
+        "title": "Ready to install",
+        "body": [
+         {
+          "p": "Windows 11 Home will be installed on Disk 0."
+         },
+         {
+          "button": "install",
+          "label": "Install",
+          "primary": true
+         }
+        ]
+       },
+       "after": {
+        "title": "Windows is installed",
+        "body": [
+         {
+          "facts": [
+           [
+            "Activation",
+            "{active}"
+           ],
+           [
+            "Updates",
+            "{updates}"
+           ],
+           [
+            "Network and graphics drivers",
+            "{drivers}"
+           ],
+           [
+            "Your files",
+            "{restored}"
+           ]
+          ]
+         },
+         {
+          "button": "signin",
+          "label": "Sign in with Microsoft account"
+         },
+         {
+          "button": "update",
+          "label": "Run Windows Update"
+         },
+         {
+          "button": "site",
+          "label": "Get drivers from a driver website"
+         },
+         {
+          "button": "maker",
+          "label": "Get drivers from the PC maker"
+         },
+         {
+          "button": "restore",
+          "label": "Copy files back from BACKUP"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "check": [
+        {
+         "set": {
+          "checked": true,
+          "backup": "Checked: files open"
+         },
+         "say": "Three photos and two documents open correctly."
+        }
+       ],
+       "link": [
+        {
+         "set": {
+          "linked": true,
+          "licence": "Digital, linked to account"
+         },
+         "say": "The licence is linked."
+        }
+       ],
+       "begin": [
+        {
+         "if": {
+          "checked": false
+         },
+         "no": "Do not start yet. A backup that nobody has opened may be empty or broken."
+        },
+        {
+         "if": {
+          "linked": false
+         },
+         "no": "Link the licence first, so that Windows can activate again afterwards."
+        },
+        {
+         "go": "lang"
+        }
+       ],
+       "lang_next": [
+        {
+         "go": "keys"
+        }
+       ],
+       "keys_next": [
+        {
+         "go": "option"
+        }
+       ],
+       "option_next": [
+        {
+         "if": {
+          "agree": false
+         },
+         "no": "Read the line about deleting, then switch it on if you accept it."
+        },
+        {
+         "go": "key"
+        }
+       ],
+       "no_key": [
+        {
+         "go": "image"
+        }
+       ],
+       "image_next": [
+        {
+         "if": {
+          "edition": ""
+         },
+         "no": "Choose an edition first."
+        },
+        {
+         "go": "terms"
+        }
+       ],
+       "accept": [
+        {
+         "go": "where"
+        }
+       ],
+       "delete": [
+        {
+         "if": {
+          "sel": ""
+         },
+         "no": "Select a partition first."
+        },
+        {
+         "if": {
+          "sel": "bk"
+         },
+         "no": "Stop! That is Disk 1, the USB drive that holds the backup. Delete partitions on Disk 0 only."
+        },
+        {
+         "if": {
+          "sel": "free"
+         },
+         "no": "That space is already empty."
+        },
+        {
+         "if": {
+          "sel": "p1"
+         },
+         "set": {
+          "p1": false,
+          "sel": ""
+         },
+         "say": "Partition deleted."
+        },
+        {
+         "if": {
+          "sel": "p2"
+         },
+         "set": {
+          "p2": false,
+          "sel": ""
+         },
+         "say": "Partition deleted."
+        },
+        {
+         "if": {
+          "sel": "p3"
+         },
+         "set": {
+          "p3": false,
+          "sel": ""
+         },
+         "say": "Partition deleted."
+        },
+        {
+         "if": {
+          "sel": "p4"
+         },
+         "set": {
+          "p4": false,
+          "sel": ""
+         },
+         "say": "Partition deleted."
+        }
+       ],
+       "where_next": [
+        {
+         "if": {
+          "sel": "bk"
+         },
+         "no": "Stop! That is the backup drive. Windows belongs on Disk 0."
+        },
+        {
+         "if": {
+          "p1": true
+         },
+         "no": "Delete every partition on Disk 0 first. Disk 1 stays as it is."
+        },
+        {
+         "if": {
+          "p2": true
+         },
+         "no": "Delete every partition on Disk 0 first. Disk 1 stays as it is."
+        },
+        {
+         "if": {
+          "p3": true
+         },
+         "no": "Delete every partition on Disk 0 first. Disk 1 stays as it is."
+        },
+        {
+         "if": {
+          "p4": true
+         },
+         "no": "Delete every partition on Disk 0 first. Disk 1 stays as it is."
+        },
+        {
+         "if": {
+          "sel": "free"
+         },
+         "go": "install"
+        },
+        {
+         "no": "Select Unallocated Space on Disk 0, then press Next."
+        }
+       ],
+       "install": [
+        {
+         "busy": "Installing...",
+         "go": "after",
+         "say": "Windows restarted several times and is ready."
+        }
+       ],
+       "signin": [
+        {
+         "set": {
+          "active": "Active"
+         },
+         "say": "Signed in. The digital licence has been applied."
+        }
+       ],
+       "update": [
+        {
+         "if": {
+          "active": "Not yet"
+         },
+         "no": "Sign in first, so that your licence applies."
+        },
+        {
+         "busy": "Updating...",
+         "set": {
+          "updates": "Installed"
+         },
+         "say": "Updates are installed."
+        }
+       ],
+       "site": [
+        {
+         "no": "Unknown driver sites can give you the wrong file or malware. Use the PC maker's site."
+        }
+       ],
+       "maker": [
+        {
+         "if": {
+          "updates": "Not yet"
+         },
+         "no": "Run Windows Update first. It may find some drivers for you."
+        },
+        {
+         "set": {
+          "drivers": "Installed"
+         },
+         "say": "The missing drivers are installed."
+        }
+       ],
+       "restore": [
+        {
+         "if": {
+          "drivers": "Missing some"
+         },
+         "no": "Get the PC working fully first: sign in, update and add the drivers."
+        },
+        {
+         "busy": "Copying...",
+         "set": {
+          "restored": "Copied back"
+         },
+         "say": "Tess's files are back. The BACKUP drive still has them."
+        }
+       ]
+      },
+      "look": "recovery",
+      "do": [
+       [
+        "press",
+        {
+         "id": "check"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "link"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "begin"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "lang_next"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "keys_next"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "agree",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "option_next"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "no_key"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "edition",
+         "to": "home"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "image_next"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "accept"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "p1"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "delete"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "p2"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "delete"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "p3"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "delete"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "p4"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "delete"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "free"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "where_next"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "install"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "signin"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "update"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "maker"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restore"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The backup was checked before Setup",
+       "fail": "Open files from the backup before you press Start Setup.",
+       "what": "v.checked",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Windows is installed and activated",
+       "fail": "Finish Setup, then sign in with the Microsoft account.",
+       "what": "v.active",
+       "is": "Active"
+      },
+      {
+       "type": "is",
+       "label": "The maker's drivers are installed",
+       "fail": "Run Windows Update, then get drivers from the PC maker.",
+       "what": "v.drivers",
+       "is": "Installed"
+      },
+      {
+       "type": "is",
+       "label": "The files are back",
+       "fail": "Press Copy files back from BACKUP.",
+       "what": "v.restored",
+       "is": "Copied back"
+      }
+     ],
+     "solution": [
+      "Press Open files from the backup.",
+      "Press Link licence to Microsoft account.",
+      "Press Start Setup.",
+      "Press Next on both settings screens.",
+      "Switch on the agree line and press Next.",
+      "Press I don't have a product key.",
+      "Choose Windows 11 Home and press Next.",
+      "Press Accept.",
+      "Select each partition on Disk 0 and press Delete Partition.",
+      "Select Unallocated Space and press Next.",
+      "Press Install.",
+      "Press Sign in with Microsoft account.",
+      "Press Run Windows Update.",
+      "Press Get drivers from the PC maker.",
+      "Press Copy files back from BACKUP."
+     ],
+     "hint": "Disk 1 is the backup. Leave it alone."
+    },
+    {
+     "type": "learn",
+     "title": "After Setup",
+     "html": "<p>Sign in with your Microsoft account so that the licence applies. Run <strong>Windows Update</strong>, then get any missing network, graphics or chipset drivers from the PC maker. Copy your files back and install your apps again.</p><p>If you have no product key and your licence is not linked to the account, cancel before anything is deleted.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "In Setup you see Disk 0 and a much larger Disk 1 labelled BACKUP. What is safe?",
+     "options": [
+      "Change Disk 0 only and leave Disk 1 alone",
+      "Delete both disks so that Windows has room",
+      "Install on Disk 1 because it is larger",
+      "Delete Disk 1 first, then install on Disk 0"
+     ],
+     "answer": 0,
+     "explain": "Disk 1 holds the backup. Deleting its partitions would destroy it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What must happen before Setup is started on a PC with files that matter?",
+     "options": [
+      "A backup is made and its files are opened",
+      "The Recycle Bin is emptied to make space",
+      "All the apps are pinned to the Start menu",
+      "The screen brightness is turned right up"
+     ],
+     "answer": 0,
+     "explain": "Setup wipes the drive, so you need a backup that you know works.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can prepare for a clean install, pick the right drive and finish the jobs that follow.</p>",
+     "remember": [
+      "A clean install erases the drive.",
+      "Check the backup before Setup.",
+      "Delete partitions on Disk 0 only.",
+      "Afterwards: update, drivers, files."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setup-trouble",
+   "title": "Something Went Wrong?",
+   "summary": "Fix a VM that will not start or runs slowly, a missing drive and a Windows that is not activated.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Virtualisation is off",
+     "html": "<p>If a VM will not start, check <strong>Task Manager</strong>. To turn virtualisation on, open <strong>Settings</strong>, <strong>System</strong>, <strong>Recovery</strong>. By <strong>Advanced startup</strong> press <strong>Restart now</strong>, then choose <strong>Troubleshoot</strong>, <strong>Advanced options</strong>, <strong>UEFI Settings</strong>, <strong>Restart</strong>.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> Save your work, have any recovery key ready, and change only the virtualisation setting. Other changes may stop Windows starting. Work with an adult if the PC is not yours.</p></aside><p>The setting's name differs. It is often <strong>Intel Virtualization Technology</strong> or <strong>SVM Mode</strong>.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: switch it on",
+     "html": "<p>Tess has restarted into UEFI. Switch on <strong>Intel Virtualization Technology</strong>, leave the rest alone, and press <strong>Save and exit</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "UEFI",
+      "icon": "chip",
+      "vars": {
+       "virt": false,
+       "secure": true,
+       "boot": "win"
+      },
+      "pages": {
+       "main": {
+        "title": "UEFI Settings",
+        "body": [
+         {
+          "note": "Task Manager said: Virtualization: Disabled. Change only the setting for virtualisation."
+         },
+         {
+          "switch": "Intel Virtualization Technology",
+          "var": "virt"
+         },
+         {
+          "switch": "Secure Boot",
+          "var": "secure",
+          "cases": [
+           {
+            "no": "Leave Secure Boot as it is. Windows 11 expects it, and it was not the problem."
+           }
+          ]
+         },
+         {
+          "choice": "First boot device",
+          "var": "boot",
+          "options": [
+           [
+            "win",
+            "Windows Boot Manager"
+           ],
+           [
+            "usb",
+            "USB drive"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "usb"
+            },
+            "no": "Changing the start order is not needed. The wrong change could stop Windows from starting."
+           },
+           {}
+          ]
+         },
+         {
+          "button": "save",
+          "label": "Save and exit",
+          "primary": true
+         }
+        ]
+       },
+       "done": {
+        "title": "Back in Windows",
+        "body": [
+         {
+          "facts": [
+           [
+            "Virtualization",
+            "Enabled"
+           ]
+          ]
+         },
+         {
+          "p": "The virtual machine program can now start guests."
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "save": [
+        {
+         "if": {
+          "virt": false
+         },
+         "no": "Virtualisation is still off. Switch it on first."
+        },
+        {
+         "busy": "Restarting...",
+         "go": "done",
+         "say": "Settings saved."
+        }
+       ]
+      },
+      "look": "firmware",
+      "do": [
+       [
+        "turn",
+        {
+         "var": "virt",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "save"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Virtualisation is on",
+       "fail": "Switch on Intel Virtualization Technology.",
+       "what": "v.virt",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "The setting has been saved",
+       "fail": "Press Save and exit.",
+       "act": "press",
+       "args": {
+        "id": "save"
+       }
+      }
+     ],
+     "solution": [
+      "Switch on Intel Virtualization Technology.",
+      "Press Save and exit."
+     ],
+     "hint": "One switch, then save."
+    },
+    {
+     "type": "learn",
+     "title": "The guest is slow",
+     "html": "<p>Close apps on the host that you do not need. Then shut down the guest and give it a little more memory or another processor, while leaving enough for the host.</p><p>A green turtle icon in VirtualBox means that Windows' own virtual machine system, such as Hyper-V, is running underneath. That can slow guests. Do not switch off Windows security features to get rid of it.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Setup finds no drive",
+     "html": "<p>Sometimes the list of drives in Setup is empty. The install stick may lack the <strong>storage driver</strong> for this PC. It is common with Intel processors from the 11th generation on.</p><!--term--><p>Download the driver from the PC maker, unzip it onto a USB stick, then choose <strong>Load driver</strong> and <strong>Browse</strong>.</p>",
+     "terms": [
+      {
+       "word": "Storage driver",
+       "say": "The software that lets Windows Setup see the drive."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Windows is not activated",
+     "html": "<p><strong>Activation</strong> is Windows checking your licence. Open <strong>Settings</strong>, <strong>System</strong>, <strong>Activation</strong>. With a digital licence, after new hardware, choose <strong>Troubleshoot</strong>, then <strong>I changed hardware on this device recently</strong> and follow the steps. The edition must match the licence.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Activation",
+       "say": "Windows checking that your copy has a proper licence."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The guest cannot run Windows 11",
+     "html": "<p>You may see a message that this PC can't run Windows 11, although it is a virtual one. Check the guest's settings. It needs at least 2 processors, 4 GB of memory and a 64 GB disk, with UEFI, Secure Boot and TPM 2.0. In Hyper-V, use Generation 2 and switch on <strong>Enable Trusted Platform Module</strong> under its security settings.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: match the fix",
+     "html": "<p>Sort each problem. Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "uefi",
+        "label": "UEFI setting"
+       },
+       {
+        "id": "size",
+        "label": "VM settings"
+       },
+       {
+        "id": "driver",
+        "label": "Load driver"
+       },
+       {
+        "id": "act",
+        "label": "Activation page"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "Task Manager says Virtualization: Disabled",
+        "box": "uefi",
+        "why": "It is switched on in the UEFI settings."
+       },
+       {
+        "id": "b",
+        "label": "Guest has a 40 GB disk and Setup objects",
+        "box": "size",
+        "why": "Windows 11 needs at least 64 GB."
+       },
+       {
+        "id": "c",
+        "label": "Setup shows no drive at all",
+        "box": "driver",
+        "why": "A storage driver lets Setup see it."
+       },
+       {
+        "id": "d",
+        "label": "Windows says it is not activated",
+        "box": "act",
+        "why": "The licence is checked on that page."
+       },
+       {
+        "id": "e",
+        "label": "Guest crawls with only 4 GB",
+        "box": "size",
+        "why": "Give it more, if the host can spare it."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "uefi"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "size"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "driver"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "act"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "size"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the Disabled card in UEFI setting.",
+      "Put the 40 GB card in VM settings.",
+      "Put the no drive card in Load driver.",
+      "Put the not activated card in Activation page.",
+      "Put the crawling card in VM settings."
+     ],
+     "hint": "Think about where each thing is set."
+    },
+    {
+     "type": "quiz",
+     "ask": "Hyper-V is missing from the list of Windows features on Tess's PC. What is a likely reason?",
+     "options": [
+      "The PC runs the Home edition of Windows",
+      "The PC has too many photos saved on it",
+      "The monitor is too small to show the list",
+      "The PC has not been restarted this week"
+     ],
+     "answer": 0,
+     "explain": "Hyper-V comes with Pro, Enterprise and Education. VirtualBox can be used on Home.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have a first step for the common problems with guests and with Setup.</p>",
+     "remember": [
+      "Task Manager shows whether virtualisation is on.",
+      "In UEFI, change only that one setting.",
+      "No drive in Setup often means a driver is needed.",
+      "Check activation under Settings, System."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-3-section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Test what you know, then run a safe test in a virtual machine.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which word names the system that runs inside a virtual machine?",
+     "options": [
+      "The guest, which lives in a window",
+      "The host, which lives on the real PC",
+      "The snapshot, which saves one moment",
+      "The licence, which gives permission"
+     ],
+     "answer": 0,
+     "explain": "The guest runs inside the VM. The host is the real PC.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which guest size meets the smallest needs of Windows 11?",
+     "options": [
+      "2 processors, 4 GB and a 64 GB disk",
+      "1 processor, 4 GB and a 64 GB disk",
+      "2 processors, 2 GB and a 64 GB disk",
+      "2 processors, 4 GB and a 32 GB disk"
+     ],
+     "answer": 0,
+     "explain": "All three must be met: 2 processors, 4 GB of memory and 64 GB of disk.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess restores a snapshot. What happens to a file made in the guest afterwards?",
+     "options": [
+      "It is lost, as the guest's disk rolls back",
+      "It moves to the desktop of the real host",
+      "It is kept safe inside the snapshot",
+      "It is copied into the host's Recycle Bin"
+     ],
+     "answer": 0,
+     "explain": "Restoring returns the disk to the saved moment.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan is about to start a clean install. What protects the files?",
+     "options": [
+      "A backup elsewhere that has been checked",
+      "A snapshot taken inside the old Windows",
+      "A second partition on that same drive",
+      "A list of the file names written on paper"
+     ],
+     "answer": 0,
+     "explain": "Setup can wipe the whole drive, so the copy must be somewhere else and must open.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Setup shows no drive. What is a sensible thing to try?",
+     "options": [
+      "Load the storage driver from the PC maker",
+      "Delete the files on the install USB stick",
+      "Change the keyboard language and go back",
+      "Give the screen a higher resolution first"
+     ],
+     "answer": 0,
+     "explain": "Setup may need the storage driver before it can see the drive.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project: a safe test for Ivan",
+     "html": "<p>Ivan wants to try an unknown seed catalogue app. Build a safe place for it.</p><ol><li>Press <strong>New</strong>, fill in every setting and press <strong>Finish</strong>.</li><li>Press <strong>Start</strong>.</li><li>Switch off <strong>Shared folder</strong>, <strong>Shared clipboard</strong> and <strong>Network</strong>.</li><li>Press <strong>Take snapshot</strong>.</li><li>Press <strong>Install trial app</strong>, then <strong>Restore snapshot</strong>.</li></ol>",
+     "win": {
+      "lab": "tool",
+      "title": "VM program",
+      "icon": "screen",
+      "vars": {
+       "name": "",
+       "iso": "",
+       "mem": 0,
+       "procs": 0,
+       "disk": 0,
+       "efi": false,
+       "made": false,
+       "state": "Powered off",
+       "snap": false,
+       "snapword": "None",
+       "broken": false,
+       "restored": false,
+       "files": "Garden list",
+       "share": true,
+       "clip": true,
+       "net": true
+      },
+      "pages": {
+       "main": {
+        "title": "Virtual machines",
+        "body": [
+         {
+          "note": "This host PC has 16 GB of memory, 8 processor threads and 300 GB of free disk space."
+         },
+         {
+          "button": "new",
+          "label": "New",
+          "primary": true,
+          "when": {
+           "made": false
+          }
+         },
+         {
+          "facts": [
+           [
+            "VM Name",
+            "{name}"
+           ],
+           [
+            "State",
+            "{state}"
+           ]
+          ],
+          "when": {
+           "made": true
+          }
+         },
+         {
+          "button": "start",
+          "label": "Start",
+          "primary": true,
+          "when": {
+           "made": true,
+           "state": "Powered off"
+          }
+         },
+         {
+          "h": "Testing tools",
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "switch": "Shared folder",
+          "var": "share",
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "switch": "Shared clipboard",
+          "var": "clip",
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "switch": "Network",
+          "var": "net",
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "facts": [
+           [
+            "Snapshot",
+            "{snapword}"
+           ],
+           [
+            "Files on the guest desktop",
+            "{files}"
+           ]
+          ],
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "warn": "The guest is broken. It shows error after error.",
+          "when": {
+           "broken": true
+          }
+         },
+         {
+          "button": "snap",
+          "label": "Take snapshot",
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "button": "install",
+          "label": "Install trial app",
+          "when": {
+           "state": "Running"
+          }
+         },
+         {
+          "button": "restore",
+          "label": "Restore snapshot",
+          "when": {
+           "state": "Running"
+          }
+         }
+        ]
+       },
+       "new": {
+        "title": "New virtual machine",
+        "body": [
+         {
+          "input": "VM Name",
+          "var": "name"
+         },
+         {
+          "choice": "ISO Image",
+          "var": "iso",
+          "options": [
+           [
+            "ms",
+            "Win11.iso, from Microsoft"
+           ],
+           [
+            "site",
+            "Win11-activated.iso, from a download site"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "site"
+            },
+            "no": "A changed copy from a download site may carry malware. Take the ISO from Microsoft only."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Base Memory",
+          "var": "mem",
+          "options": [
+           [
+            2,
+            "2 GB"
+           ],
+           [
+            4,
+            "4 GB"
+           ],
+           [
+            8,
+            "8 GB"
+           ],
+           [
+            15,
+            "15 GB"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "max": 3
+             }
+            },
+            "no": "Windows 11 needs at least 4 GB."
+           },
+           {
+            "if": {
+             "to": {
+              "min": 12
+             }
+            },
+            "no": "That is nearly all of the host's 16 GB. The host would have too little to keep running."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Processors",
+          "var": "procs",
+          "options": [
+           [
+            1,
+            "1"
+           ],
+           [
+            2,
+            "2"
+           ],
+           [
+            4,
+            "4"
+           ],
+           [
+            8,
+            "8"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "max": 1
+             }
+            },
+            "no": "Windows 11 needs at least 2 virtual processors."
+           },
+           {
+            "if": {
+             "to": {
+              "min": 5
+             }
+            },
+            "no": "Give no more than half of the host's 8 threads."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Disk Size",
+          "var": "disk",
+          "options": [
+           [
+            32,
+            "32 GB"
+           ],
+           [
+            64,
+            "64 GB"
+           ],
+           [
+            80,
+            "80 GB"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "max": 63
+             }
+            },
+            "no": "Windows 11 needs a disk of at least 64 GB."
+           },
+           {}
+          ]
+         },
+         {
+          "switch": "Use EFI",
+          "var": "efi",
+          "sub": "Starts the guest the UEFI way"
+         },
+         {
+          "button": "finish",
+          "label": "Finish",
+          "primary": true
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "new": [
+        {
+         "go": "new"
+        }
+       ],
+       "finish": [
+        {
+         "if": {
+          "name": ""
+         },
+         "no": "Type a VM Name, then press Save."
+        },
+        {
+         "if": {
+          "iso": ""
+         },
+         "no": "Choose an ISO Image."
+        },
+        {
+         "if": {
+          "mem": 0
+         },
+         "no": "Choose the Base Memory."
+        },
+        {
+         "if": {
+          "procs": 0
+         },
+         "no": "Choose how many Processors."
+        },
+        {
+         "if": {
+          "disk": 0
+         },
+         "no": "Choose a Disk Size."
+        },
+        {
+         "if": {
+          "efi": false
+         },
+         "no": "Windows 11 needs UEFI. Switch Use EFI on."
+        },
+        {
+         "set": {
+          "made": true
+         },
+         "go": "main",
+         "say": "The virtual machine is ready."
+        }
+       ],
+       "start": [
+        {
+         "busy": "Starting...",
+         "set": {
+          "state": "Running"
+         },
+         "say": "Windows was set up from the ISO. The guest now shows its desktop."
+        }
+       ],
+       "snap": [
+        {
+         "if": {
+          "broken": true
+         },
+         "no": "A snapshot now would save the broken state. Restore the earlier one."
+        },
+        {
+         "if": {
+          "snap": true
+         },
+         "no": "You already have a snapshot from before the test."
+        },
+        {
+         "set": {
+          "snap": true,
+          "snapword": "Before the test"
+         },
+         "say": "Snapshot taken."
+        }
+       ],
+       "install": [
+        {
+         "if": {
+          "share": true
+         },
+         "no": "Close the doors first: switch off the shared folder, shared clipboard and network."
+        },
+        {
+         "if": {
+          "clip": true
+         },
+         "no": "Close the doors first: switch off the shared folder, shared clipboard and network."
+        },
+        {
+         "if": {
+          "net": true
+         },
+         "no": "Close the doors first: switch off the shared folder, shared clipboard and network."
+        },
+        {
+         "if": {
+          "snap": false
+         },
+         "no": "Stop. Take a snapshot first, so that you have a way back."
+        },
+        {
+         "if": {
+          "broken": true
+         },
+         "no": "The guest is already broken."
+        },
+        {
+         "if": {
+          "restored": true
+         },
+         "no": "The guest is clean again. You have seen what this app does."
+        },
+        {
+         "busy": "Installing...",
+         "set": {
+          "broken": true,
+          "files": "Garden list, Test notes"
+         },
+         "say": "You saved some Test notes, then the app broke the guest."
+        }
+       ],
+       "restore": [
+        {
+         "if": {
+          "snap": false
+         },
+         "no": "There is no snapshot to go back to yet."
+        },
+        {
+         "if": {
+          "broken": false
+         },
+         "no": "Nothing to undo yet. Try the trial app first."
+        },
+        {
+         "busy": "Restoring...",
+         "set": {
+          "broken": false,
+          "restored": true,
+          "files": "Garden list"
+         },
+         "say": "The guest works again. The app and the Test notes have gone."
+        }
+       ]
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "new"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "name",
+         "text": "Seed test"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "iso",
+         "to": "ms"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "mem",
+         "to": 4
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "procs",
+         "to": 2
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "disk",
+         "to": 64
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "efi",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "finish"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "start"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "share",
+         "on": false
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "clip",
+         "on": false
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "net",
+         "on": false
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "snap"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "install"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restore"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The guest is made and running",
+       "fail": "Press New, fill in the settings, then Finish and Start.",
+       "what": "v.state",
+       "is": "Running"
+      },
+      {
+       "type": "is",
+       "label": "The shared folder is off",
+       "fail": "Switch off Shared folder.",
+       "what": "v.share",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The shared clipboard is off",
+       "fail": "Switch off Shared clipboard.",
+       "what": "v.clip",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "The guest's network is off",
+       "fail": "Switch off Network.",
+       "what": "v.net",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "A snapshot was taken before the test",
+       "fail": "Press Take snapshot.",
+       "what": "v.snap",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The guest has been rolled back",
+       "fail": "Install the trial app, then press Restore snapshot.",
+       "what": "v.restored",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press New.",
+      "Type a VM Name and press Save.",
+      "Choose the Microsoft ISO, 4 GB, 2 processors and 64 GB.",
+      "Switch on Use EFI, press Finish, then Start.",
+      "Switch off Shared folder, Shared clipboard and Network.",
+      "Press Take snapshot.",
+      "Press Install trial app.",
+      "Press Restore snapshot."
+     ],
+     "hint": "Build, close the doors, save the moment, then test.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can build a guest, test inside it with care and plan a clean install. To go further with Windows tools, try the <a href=\"../cmd-course/index.html\">Command Prompt course</a>.</p>",
+     "remember": [
+      "A VM is a place to practise.",
+      "Snapshot first, and keep real backups.",
+      "Close the doors for risky tests.",
+      "Check the backup and the drive before Setup."
+     ]
+    }
+   ]
+  }
+ ]
+}

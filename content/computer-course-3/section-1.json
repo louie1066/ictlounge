@@ -1,0 +1,3232 @@
+{
+ "lessons": [
+  {
+   "id": "event-viewer",
+   "title": "Event Viewer",
+   "summary": "Read the Windows logs, find the event at the time of a fault and spot a scam.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A diary inside Windows",
+     "html": "<p>Welcome to the Advanced course, where you meet the tools that repair shops use. All your practice is on a pretend PC on this page, so your own computer is safe.</p><p><strong>Event Viewer</strong> shows the <strong>logs</strong> of Windows. A log is a list of things that happened, with the time of each one. Windows and apps write in it all day.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Log",
+       "say": "A list of things that happened, with their times."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where to look",
+     "html": "<p>Search for <strong>Event Viewer</strong> from Start. Open <strong>Windows Logs</strong>. The <strong>System</strong> log holds events from Windows and its services. <strong>Application</strong> holds events from apps.</p><p>Each entry is marked <strong>Information</strong>, <strong>Warning</strong> or <strong>Error</strong>. Reading changes nothing, so you can look safely. Do not clear a log.</p>",
+     "image": {
+      "src": "computer-course-3/event-log-times.svg",
+      "alt": "A list of logged events, with the event at 10:15 picked out as the time of the fault.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Time is your clue",
+     "html": "<p>A healthy PC often has many warnings and errors. A long red list does not mean that it is broken.</p><p>First ask: <strong>when</strong> did the fault happen? Then look for events at that time. An error from last week probably has nothing to do with a problem you had ten minutes ago.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: why did printing stop?",
+     "html": "<p>Ivan tried to print at <strong>10:15</strong> and nothing came out. Choose <strong>System</strong>, then the event at that time, and read its words. Choose <strong>Note for Tess</strong> and pick what stopped.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Event Viewer",
+      "icon": "file",
+      "vars": {
+       "ev": "",
+       "cause": ""
+      },
+      "pages": {
+       "main": {
+        "title": "Windows Logs",
+        "nav": "Windows Logs",
+        "body": [
+         {
+          "p": "Choose a log in the side list."
+         }
+        ]
+       },
+       "system": {
+        "title": "System",
+        "nav": "System",
+        "body": [
+         {
+          "table": [
+           "Level",
+           "Date and Time",
+           "Event"
+          ],
+          "pick": "ev",
+          "rows": [
+           {
+            "id": "a",
+            "cells": [
+             "Information",
+             "08:02",
+             "Windows started"
+            ],
+            "icon": "file"
+           },
+           {
+            "id": "b",
+            "cells": [
+             "Warning",
+             "08:03",
+             "A network name was slow"
+            ],
+            "icon": "warn"
+           },
+           {
+            "id": "c",
+            "cells": [
+             "Error",
+             "10:15",
+             "A service stopped"
+            ],
+            "icon": "warn"
+           },
+           {
+            "id": "d",
+            "cells": [
+             "Error",
+             "11:40",
+             "An update check failed"
+            ],
+            "icon": "warn"
+           }
+          ]
+         },
+         {
+          "note": "Windows started as normal.",
+          "when": {
+           "ev": "a"
+          }
+         },
+         {
+          "note": "A network name took a long time to answer. It worked later.",
+          "when": {
+           "ev": "b"
+          }
+         },
+         {
+          "note": "The Print Spooler service stopped unexpectedly.",
+          "when": {
+           "ev": "c"
+          }
+         },
+         {
+          "note": "An update check failed. It was tried again later.",
+          "when": {
+           "ev": "d"
+          }
+         },
+         {
+          "button": "clear",
+          "label": "Clear Log"
+         }
+        ]
+       },
+       "apps": {
+        "title": "Application",
+        "nav": "Application",
+        "body": [
+         {
+          "table": [
+           "Level",
+           "Date and Time",
+           "Event"
+          ],
+          "rows": [
+           {
+            "id": "x",
+            "cells": [
+             "Error",
+             "09:05",
+             "A game closed"
+            ],
+            "icon": "warn"
+           },
+           {
+            "id": "y",
+            "cells": [
+             "Information",
+             "09:30",
+             "A backup finished"
+            ],
+            "icon": "file"
+           }
+          ]
+         }
+        ]
+       },
+       "note": {
+        "title": "Note for Tess",
+        "nav": "Note for Tess",
+        "body": [
+         {
+          "choice": "What stopped at 10:15?",
+          "var": "cause",
+          "options": [
+           [
+            "game",
+            "A game"
+           ],
+           [
+            "spool",
+            "Print Spooler"
+           ],
+           [
+            "update",
+            "Update check"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "spool"
+            },
+            "set": {},
+            "say": "Noted."
+           },
+           {
+            "no": "That did not happen at 10:15. Read the System log event for that time."
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "clear": [
+        {
+         "no": "Do not clear a log. It holds the records that you need to find the fault."
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "system"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "ev",
+         "to": "c"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "note"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "cause",
+         "to": "spool"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The event at 10:15 is selected",
+       "fail": "In System, choose the row with the time 10:15.",
+       "what": "v.ev",
+       "is": "c"
+      },
+      {
+       "type": "is",
+       "label": "The note names what stopped",
+       "fail": "Open Note for Tess and choose what the 10:15 event names.",
+       "what": "v.cause",
+       "is": "spool"
+      }
+     ],
+     "solution": [
+      "Choose System.",
+      "Choose the 10:15 event.",
+      "Choose Note for Tess.",
+      "Choose Print Spooler."
+     ],
+     "hint": "Match the time first, then read the words."
+    },
+    {
+     "type": "learn",
+     "title": "The scam call",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Hang up on anyone who phones out of the blue about errors on your PC. Never let them control it.</p></aside><p>Some criminals ask people to open Event Viewer, point at the errors and say the PC is in danger. Then they ask for money, passwords or remote control.</p><!--term--><p>A real Microsoft error or warning message never contains a phone number. You can report a scam at <strong>microsoft.com/reportascam</strong>.</p>",
+     "terms": [
+      {
+       "word": "Scam",
+       "say": "A trick to take your money, details or control."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/scam-caller.svg",
+      "alt": "A stranger on the phone saying your PC has errors, with a sign that says hang up.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: real or scam?",
+     "html": "<p>Sort each clue. Click, or tap, a card, then the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "ok",
+        "label": "Normal"
+       },
+       {
+        "id": "scam",
+        "label": "Scam sign"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "One old warning in a PC that works well",
+        "box": "ok",
+        "why": "Healthy PCs often have warnings."
+       },
+       {
+        "id": "b",
+        "label": "A caller says your errors prove a virus",
+        "box": "scam",
+        "why": "Errors in a log do not prove that. Hang up."
+       },
+       {
+        "id": "c",
+        "label": "A pop-up error with a phone number",
+        "box": "scam",
+        "why": "Real Microsoft error messages have no phone number."
+       },
+       {
+        "id": "d",
+        "label": "An error from last week, now all works",
+        "box": "ok",
+        "why": "It caused no lasting trouble."
+       },
+       {
+        "id": "e",
+        "label": "A stranger asks to control your PC",
+        "box": "scam",
+        "why": "Never give remote access to an unexpected caller."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "ok"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "scam"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "scam"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "ok"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "scam"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the old warning card in Normal.",
+      "Put the caller card in Scam sign.",
+      "Put the phone number card in Scam sign.",
+      "Put the last week card in Normal.",
+      "Put the control card in Scam sign."
+     ],
+     "hint": "Ask who started the contact, and what they want."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan's screen froze at 3:20. Which events should you read first?",
+     "options": [
+      "The ones logged at about 3:20",
+      "The very oldest ones in the whole log",
+      "Every error from the last twelve months",
+      "Only the entries marked Information"
+     ],
+     "answer": 0,
+     "explain": "The time of the fault leads you to the events that may explain it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can open the Windows logs, match an event to a fault and see through a common trick.</p>",
+     "remember": [
+      "Windows Logs, then System.",
+      "Match the time of the fault.",
+      "Errors are often harmless.",
+      "Hang up on callers who talk about errors."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "title": "Services",
+   "summary": "See the programs that work in the background, and start one that has stopped.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Helpers you never see",
+     "html": "<p>A <strong>service</strong> is a program that works in the background, with no window. One looks after sound. Another, the <strong>Print Spooler</strong>, takes your print jobs and passes them to the printer.</p><!--term--><p>If a service stops, the job it does may stop too.</p>",
+     "terms": [
+      {
+       "word": "Service",
+       "say": "A program that works in the background, with no window of its own."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/quiet-helpers.svg",
+      "alt": "A PC screen, with services for sound, printing and the firewall working behind it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The Services list",
+     "html": "<p>Press <strong>Windows</strong> and <strong>R</strong>, type <code>services.msc</code> and press <strong>Enter</strong>. You see each service, whether it is running, and its <strong>Startup type</strong>.</p><p>To change the Startup type, open a service's <strong>Properties</strong> and look on the <strong>General</strong> tab. Write down the old setting first, so you can put it back.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Startup types",
+     "html": "<p>The Startup type says when a service should begin.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Startup type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td>Automatic</td><td>Starts when the PC starts</td></tr><tr><td>Automatic (Delayed Start)</td><td>Starts by itself, a little later</td></tr><tr><td>Manual</td><td>Starts when it is needed</td></tr><tr><td>Disabled</td><td>Switched off</td></tr></tbody></table></div><p>So a stopped Manual service is often fine. It is waiting to be called.</p>",
+     "terms": [
+      {
+       "word": "Startup type",
+       "say": "The setting that says when a service starts."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look, do not switch off",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Never disable a service that you do not know. Parts of Windows may stop working.</p></aside><p>Some services <strong>depend</strong> on others: one cannot start if another is off. For example, the firewall needs the <strong>Base Filtering Engine</strong>. Turning that off badly weakens the PC.</p><p>Lists on the web that tell you to disable many services to gain speed are a risk.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: wake the printer helper",
+     "html": "<p>Ivan still cannot print. Event Viewer showed that the Print Spooler stopped. Choose <strong>Print Spooler</strong> and press <strong>Start</strong>. Leave the other services as they are.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Services",
+      "icon": "gear",
+      "vars": {
+       "svc": "",
+       "spool": "Stopped",
+       "stype": ""
+      },
+      "pages": {
+       "main": {
+        "title": "Services (Local)",
+        "body": [
+         {
+          "table": [
+           "Name",
+           "Status",
+           "Startup Type"
+          ],
+          "pick": "svc",
+          "rows": [
+           {
+            "id": "bfe",
+            "cells": [
+             "Base Filtering Engine",
+             "Running",
+             "Automatic"
+            ],
+            "icon": "shield"
+           },
+           {
+            "id": "spool",
+            "cells": [
+             "Print Spooler",
+             "{spool}",
+             "Automatic"
+            ],
+            "icon": "printer"
+           },
+           {
+            "id": "snap",
+            "cells": [
+             "Volume Shadow Copy",
+             "Stopped",
+             "Manual"
+            ],
+            "icon": "clock"
+           },
+           {
+            "id": "audio",
+            "cells": [
+             "Windows Audio",
+             "Running",
+             "Automatic"
+            ],
+            "icon": "gear"
+           }
+          ]
+         },
+         {
+          "button": "start",
+          "label": "Start",
+          "primary": true
+         },
+         {
+          "button": "stop",
+          "label": "Stop"
+         },
+         {
+          "button": "props",
+          "label": "Properties"
+         }
+        ]
+       },
+       "general": {
+        "title": "Properties: General",
+        "body": [
+         {
+          "choice": "Startup type",
+          "var": "stype",
+          "options": [
+           [
+            "a",
+            "Automatic"
+           ],
+           [
+            "m",
+            "Manual"
+           ],
+           [
+            "d",
+            "Disabled"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "d"
+            },
+            "no": "Do not disable it. It could not run, and other services may depend on it."
+           },
+           {
+            "no": "The Startup type is not the problem. Leave it as it was."
+           }
+          ]
+         },
+         {
+          "link": "Back to services",
+          "go": "main"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "start": [
+        {
+         "if": {
+          "svc": ""
+         },
+         "no": "Choose a service in the list first."
+        },
+        {
+         "if": {
+          "svc": "spool",
+          "spool": "Running"
+         },
+         "no": "Print Spooler is already running."
+        },
+        {
+         "if": {
+          "svc": "spool"
+         },
+         "busy": "Starting...",
+         "set": {
+          "spool": "Running"
+         },
+         "say": "Print Spooler is running."
+        },
+        {
+         "if": {
+          "svc": "snap"
+         },
+         "no": "That one is Manual. Windows starts it when it is needed, so leave it."
+        },
+        {
+         "no": "That service is already running."
+        }
+       ],
+       "stop": [
+        {
+         "if": {
+          "svc": "bfe"
+         },
+         "no": "The firewall relies on this service. Stopping it would badly weaken the PC."
+        },
+        {
+         "no": "Printing is the problem. Stopping a service will not fix it."
+        }
+       ],
+       "props": [
+        {
+         "if": {
+          "svc": ""
+         },
+         "no": "Choose a service in the list first."
+        },
+        {
+         "go": "general"
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "svc",
+         "to": "spool"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "start"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Print Spooler is running",
+       "fail": "Select the Print Spooler row, then press Start.",
+       "what": "v.spool",
+       "is": "Running"
+      }
+     ],
+     "solution": [
+      "Choose Print Spooler.",
+      "Press Start."
+     ],
+     "hint": "Look for the service that has to do with printing."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Finish the sentences.",
+     "code": [
+      "A [[service]] works in the background.",
+      "A [[Manual]] service starts when it is needed.",
+      "Printing needs the Print [[Spooler]]."
+     ],
+     "extra": [
+      "window",
+      "Disabled",
+      "Scanner"
+     ],
+     "explain": "Services do quiet jobs, and each has a Startup type."
+    },
+    {
+     "type": "quiz",
+     "ask": "A service is stopped and its Startup type is Manual. What does that usually mean?",
+     "options": [
+      "It is waiting until Windows or an app needs it",
+      "It is broken and Windows must be installed again",
+      "It is a virus that you should delete at once",
+      "It will never be able to run on this PC"
+     ],
+     "answer": 0,
+     "explain": "Manual services start on demand, so being stopped is often normal.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read the Services list and start a service that should be running.</p>",
+     "remember": [
+      "Run services.msc to see services.",
+      "Manual means on demand.",
+      "Never disable what you do not know."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "disk-management",
+   "title": "Disk Management",
+   "summary": "Make room on a disk, create a new volume and avoid the two big traps.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Disks and volumes",
+     "html": "<p><strong>Disk Management</strong> draws each disk as a bar, split into blocks. A <strong>volume</strong> is a block that Windows can use to store files, often with a letter such as C:. Space in no volume is <strong>unallocated</strong>.</p><!--term--><p>To open it, right-click <strong>Start</strong> and choose <strong>Disk Management</strong>. You need an administrator account.</p>",
+     "terms": [
+      {
+       "word": "Volume",
+       "say": "A part of a disk that Windows can store files on."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Shrink to make room",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Back up your files before you change a disk. If the PC is not yours, work with an adult.</p></aside><p><strong>Shrink Volume</strong> makes a volume smaller and leaves unallocated space after it. Right-click the volume to find it. It works on volumes that use <strong>NTFS</strong>, the usual Windows format.</p><p>Some files cannot be moved, so you may get less space than you hoped.</p>",
+     "image": {
+      "src": "computer-course-3/shrink-then-new.svg",
+      "alt": "A disk bar with one large volume, then the same disk with a smaller volume and a new one.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A new volume",
+     "html": "<p>Right-click the unallocated space and choose <strong>New Simple Volume</strong>. A <strong>wizard</strong>, a set of simple screens, asks for the size, a <strong>drive letter</strong> and how to format it. Then press <strong>Finish</strong>.</p><!--term--><p>Pick a letter that no other drive is using.</p>",
+     "terms": [
+      {
+       "word": "Drive letter",
+       "say": "The letter Windows uses to name a volume, such as E:."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The two traps",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Format destroys the files on a volume. Check the disk number, the name and the size before you click.</p></aside><p><strong>Format</strong> prepares a volume to be used, and empties it. A quick format is not a secure erase, but do not count on getting files back.</p><!--term--><p>The other trap is the <strong>wrong disk</strong>. Two disks can look alike, so read before you act.</p>",
+     "terms": [
+      {
+       "word": "Format",
+       "say": "To prepare a volume for files, which removes what was there."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a place for seed records",
+     "html": "<p>Tess wants a new 100 GB volume on <strong>Disk 1</strong>. The photos on D: are backed up and must stay. Choose <strong>Photos (D:)</strong>, press <strong>Shrink Volume</strong>, choose <strong>100 GB</strong> and press <strong>Shrink</strong>. Choose <strong>Unallocated</strong>, press <strong>New Simple Volume</strong>, choose <strong>E</strong> and <strong>Format with NTFS</strong>, then <strong>Finish</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Disk Management",
+      "icon": "drive",
+      "vars": {
+       "part": "",
+       "dsize": 931,
+       "space": false,
+       "made": false,
+       "amount": "",
+       "letter": "",
+       "fs": ""
+      },
+      "pages": {
+       "disks": {
+        "title": "Disk Management",
+        "body": [
+         {
+          "disk": "Disk 0",
+          "sub": "238 GB",
+          "pick": "part",
+          "parts": [
+           {
+            "id": "efi",
+            "label": "EFI",
+            "sub": "100 MB",
+            "grow": 1,
+            "tone": "grey"
+           },
+           {
+            "id": "c",
+            "label": "(C:)",
+            "sub": "237 GB NTFS",
+            "grow": 5
+           }
+          ]
+         },
+         {
+          "disk": "Disk 1",
+          "sub": "931 GB",
+          "pick": "part",
+          "parts": [
+           {
+            "id": "d",
+            "label": "Photos (D:)",
+            "sub": "{dsize} GB NTFS",
+            "grow": 5
+           },
+           {
+            "id": "free",
+            "label": "Unallocated",
+            "sub": "100 GB",
+            "grow": 2,
+            "tone": "black",
+            "when": {
+             "space": true
+            }
+           },
+           {
+            "id": "new",
+            "label": "({letter}:)",
+            "sub": "100 GB NTFS",
+            "grow": 2,
+            "tone": "green",
+            "when": {
+             "made": true
+            }
+           }
+          ]
+         },
+         {
+          "button": "shrink",
+          "label": "Shrink Volume"
+         },
+         {
+          "button": "newvol",
+          "label": "New Simple Volume"
+         },
+         {
+          "button": "format",
+          "label": "Format"
+         }
+        ]
+       },
+       "shrink": {
+        "title": "Shrink D:",
+        "body": [
+         {
+          "p": "Free space on D: 700 GB."
+         },
+         {
+          "choice": "Amount to shrink",
+          "var": "amount",
+          "options": [
+           [
+            "10",
+            "10 GB"
+           ],
+           [
+            "100",
+            "100 GB"
+           ],
+           [
+            "700",
+            "700 GB"
+           ]
+          ]
+         },
+         {
+          "button": "doshrink",
+          "label": "Shrink",
+          "primary": true
+         }
+        ]
+       },
+       "wizard": {
+        "title": "New Simple Volume Wizard",
+        "body": [
+         {
+          "p": "Volume size: 100 GB"
+         },
+         {
+          "choice": "Drive letter",
+          "var": "letter",
+          "options": [
+           [
+            "C",
+            "C"
+           ],
+           [
+            "D",
+            "D"
+           ],
+           [
+            "E",
+            "E"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "C"
+            },
+            "no": "C is already the Windows drive."
+           },
+           {
+            "if": {
+             "to": "D"
+            },
+            "no": "D is already Photos."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Format Partition",
+          "var": "fs",
+          "options": [
+           [
+            "ntfs",
+            "Format with NTFS"
+           ],
+           [
+            "none",
+            "Do not format"
+           ]
+          ]
+         },
+         {
+          "button": "finish",
+          "label": "Finish",
+          "primary": true
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "shrink": [
+        {
+         "if": {
+          "part": ""
+         },
+         "no": "Choose a volume in the picture of the disks first."
+        },
+        {
+         "if": {
+          "part": "c"
+         },
+         "no": "Wrong disk. The new space should come from Disk 1, not the Windows drive."
+        },
+        {
+         "if": {
+          "part": "d",
+          "made": true
+         },
+         "no": "The new volume is there already."
+        },
+        {
+         "if": {
+          "part": "d",
+          "space": true
+         },
+         "no": "You have the space already. Choose Unallocated."
+        },
+        {
+         "if": {
+          "part": "d"
+         },
+         "go": "shrink"
+        },
+        {
+         "no": "Choose the volume that has room to give: Photos (D:)."
+        }
+       ],
+       "doshrink": [
+        {
+         "if": {
+          "amount": "100"
+         },
+         "busy": "Shrinking...",
+         "set": {
+          "space": true,
+          "dsize": 831,
+          "part": ""
+         },
+         "go": "disks",
+         "say": "100 GB is now unallocated at the end of Disk 1."
+        },
+        {
+         "if": {
+          "amount": ""
+         },
+         "no": "Choose an amount first."
+        },
+        {
+         "no": "Tess asked for 100 GB. Choose that amount."
+        }
+       ],
+       "newvol": [
+        {
+         "if": {
+          "part": "free"
+         },
+         "go": "wizard"
+        },
+        {
+         "no": "A new volume needs unallocated space. Choose the Unallocated block."
+        }
+       ],
+       "format": [
+        {
+         "if": {
+          "part": ""
+         },
+         "no": "Choose a volume first."
+        },
+        {
+         "if": {
+          "part": "d"
+         },
+         "no": "Stop. Formatting D: would destroy every photo on it."
+        },
+        {
+         "if": {
+          "part": "c"
+         },
+         "no": "Windows will not format the drive it runs from."
+        },
+        {
+         "if": {
+          "part": "efi"
+         },
+         "no": "The PC needs that small partition to start. Leave it."
+        },
+        {
+         "no": "Nothing needs formatting here. The wizard does that for a new volume."
+        }
+       ],
+       "finish": [
+        {
+         "if": {
+          "letter": ""
+         },
+         "no": "Choose a drive letter first."
+        },
+        {
+         "if": {
+          "fs": "ntfs"
+         },
+         "busy": "Formatting...",
+         "set": {
+          "made": true,
+          "space": false,
+          "part": ""
+         },
+         "go": "disks",
+         "say": "The new volume is ready."
+        },
+        {
+         "no": "A volume with no format cannot hold files yet. Choose Format with NTFS."
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "part",
+         "to": "d"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "shrink"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "amount",
+         "to": "100"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "doshrink"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "part",
+         "to": "free"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "newvol"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "letter",
+         "to": "E"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "fs",
+         "to": "ntfs"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "finish"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Photos (D:) has given up 100 GB",
+       "fail": "Choose Photos (D:), press Shrink Volume and shrink by 100 GB.",
+       "what": "v.dsize",
+       "is": 831
+      },
+      {
+       "type": "is",
+       "label": "A new formatted volume is there",
+       "fail": "In the wizard, choose a free drive letter, then press Finish.",
+       "what": "v.made",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Photos (D:).",
+      "Press Shrink Volume.",
+      "Choose 100 GB.",
+      "Press Shrink.",
+      "Choose Unallocated.",
+      "Press New Simple Volume.",
+      "Choose letter E.",
+      "Choose Format with NTFS.",
+      "Press Finish."
+     ],
+     "hint": "The space has to come from Disk 1."
+    },
+    {
+     "type": "learn",
+     "title": "Making one bigger",
+     "html": "<p><strong>Extend Volume</strong> makes a volume larger. It only works if the unallocated space is on the same disk, <strong>straight after</strong> the volume. If not, the choice is greyed out.</p><p>So a small partition sitting between C: and the free space can stop you extending C:. Do not delete it to get round this. The PC may need it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to add 50 GB to D:. When can Extend Volume do it?",
+     "options": [
+      "The unallocated space is right after D: on that disk",
+      "The unallocated space is on any other disk in the PC",
+      "The unallocated space sits before the D: volume",
+      "The D: volume has been formatted again first"
+     ],
+     "answer": 0,
+     "explain": "Extend needs free space directly after the volume, on the same disk.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read a disk's layout, shrink a volume and make a new one.</p>",
+     "remember": [
+      "Back up before changing a disk.",
+      "Shrink first, then New Simple Volume.",
+      "Format empties a volume.",
+      "Check the disk before you click."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uefi-settings",
+   "title": "UEFI Settings",
+   "summary": "Look at the settings that work before Windows starts: boot order, Secure Boot and TPM.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before Windows",
+     "html": "<p>When you press the power button, a small program on the main circuit board runs first. It is the <strong>firmware</strong>, called <strong>UEFI</strong>, and often still called BIOS. It checks the hardware, then starts Windows.</p><!--term--><p>Its settings are stored on the board, not in your files.</p>",
+     "terms": [
+      {
+       "word": "Firmware",
+       "say": "Software built into a device, which runs before Windows."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/power-firmware-windows.svg",
+      "alt": "Three steps in order: the power button, then the UEFI firmware, then Windows.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Getting in",
+     "html": "<p>Save your work. In Windows, open <strong>Settings</strong>, <strong>System</strong>, <strong>Recovery</strong>. Next to <strong>Advanced startup</strong>, choose <strong>Restart now</strong>. Then choose <strong>Troubleshoot</strong>, <strong>Advanced options</strong>, <strong>UEFI Firmware Settings</strong> and <strong>Restart</strong>.</p><p>Many PCs also accept a key at power on. On Dell PCs it is <strong>F2</strong>. Other makes differ.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Protect yourself first",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> If your drive is encrypted, find the 48-digit recovery key and back up your files before you change anything here. A change can lock you out.</p></aside><p><strong>Encrypted</strong> means scrambled, so that others cannot read it. The <strong>recovery key</strong> is a spare way back in. It may be saved in your Microsoft account. If the PC uses <strong>BitLocker</strong>, a Windows tool that encrypts drives, suspend it first.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Recovery key",
+       "say": "A long number that unlocks an encrypted drive."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three settings to know",
+     "html": "<p>The <strong>boot order</strong> is the list of places the PC tries to start from, in turn.</p><p><strong>Secure Boot</strong> helps to stop untrusted software from running at start-up. A <strong>TPM</strong> is a security chip, or a part of the processor, that guards keys. It may be listed as Intel PTT or AMD fTPM.</p><!--term--><p>Names and menus differ between makers.</p>",
+     "terms": [
+      {
+       "word": "Boot order",
+       "say": "The order of places a PC tries to start from."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set Ivan's PC straight",
+     "html": "<p>Ivan's PC tries the network first, and two safety settings are off. His files are backed up. Choose <strong>Windows Boot Manager</strong>. Choose <strong>Security</strong>, and switch on <strong>Secure Boot</strong> and <strong>Intel PTT (TPM)</strong>. Choose <strong>Exit</strong>, then <strong>Save and exit</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "UEFI Firmware Settings",
+      "icon": "chip",
+      "vars": {
+       "boot": "net",
+       "mode": "uefi",
+       "secure": false,
+       "tpm": false,
+       "s_boot": "net",
+       "s_secure": false,
+       "s_tpm": false,
+       "bootword": "Network",
+       "secword": "Off",
+       "tpmword": "Off"
+      },
+      "pages": {
+       "main": {
+        "title": "Boot Sequence",
+        "nav": "Boot",
+        "body": [
+         {
+          "choice": "First in the boot order",
+          "var": "boot",
+          "options": [
+           [
+            "net",
+            "Network"
+           ],
+           [
+            "usb",
+            "USB drive"
+           ],
+           [
+            "win",
+            "Windows Boot Manager"
+           ]
+          ]
+         },
+         {
+          "choice": "Boot mode",
+          "var": "mode",
+          "options": [
+           [
+            "uefi",
+            "UEFI"
+           ],
+           [
+            "legacy",
+            "Legacy"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "legacy"
+            },
+            "no": "Do not switch this. The Windows on this PC may stop starting."
+           },
+           {}
+          ]
+         }
+        ]
+       },
+       "security": {
+        "title": "Security",
+        "nav": "Security",
+        "body": [
+         {
+          "switch": "Secure Boot",
+          "var": "secure"
+         },
+         {
+          "switch": "Intel PTT (TPM)",
+          "var": "tpm"
+         }
+        ]
+       },
+       "exit": {
+        "title": "Exit",
+        "nav": "Exit",
+        "body": [
+         {
+          "button": "save",
+          "label": "Save and exit",
+          "primary": true
+         },
+         {
+          "button": "discard",
+          "label": "Exit without saving"
+         }
+        ]
+       },
+       "done": {
+        "title": "Restarting",
+        "body": [
+         {
+          "facts": [
+           [
+            "First to boot",
+            "{bootword}"
+           ],
+           [
+            "Secure Boot",
+            "{secword}"
+           ],
+           [
+            "TPM",
+            "{tpmword}"
+           ]
+          ]
+         },
+         {
+          "link": "Go back into the settings",
+          "go": "main"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "save": [
+        {
+         "if": {
+          "boot": "win",
+          "secure": true,
+          "tpm": true
+         },
+         "set": {
+          "s_boot": "win",
+          "s_secure": true,
+          "s_tpm": true,
+          "bootword": "Windows Boot Manager",
+          "secword": "On",
+          "tpmword": "On"
+         },
+         "go": "done",
+         "say": "Saved. The PC starts Windows."
+        },
+        {
+         "no": "Not ready to save. Check the first boot item, Secure Boot and the TPM."
+        }
+       ],
+       "discard": [
+        {
+         "copy": {
+          "boot": "s_boot",
+          "secure": "s_secure",
+          "tpm": "s_tpm"
+         },
+         "go": "done",
+         "say": "Nothing was changed."
+        }
+       ]
+      },
+      "look": "firmware",
+      "do": [
+       [
+        "choose",
+        {
+         "var": "boot",
+         "to": "win"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "security"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "secure",
+         "on": true
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "tpm",
+         "on": true
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "exit"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "save"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Windows starts first, and it is saved",
+       "fail": "Choose Windows Boot Manager, then press Save and exit.",
+       "what": "v.s_boot",
+       "is": "win"
+      },
+      {
+       "type": "is",
+       "label": "Secure Boot is saved as On",
+       "fail": "Switch Secure Boot on, then press Save and exit.",
+       "what": "v.s_secure",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The TPM is saved as On",
+       "fail": "Switch Intel PTT (TPM) on, then press Save and exit.",
+       "what": "v.s_tpm",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Windows Boot Manager.",
+      "Choose Security.",
+      "Switch on Secure Boot.",
+      "Switch on Intel PTT (TPM).",
+      "Choose Exit.",
+      "Press Save and exit."
+     ],
+     "hint": "Changes count only after you save them."
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you have ready before changing firmware settings on an encrypted PC?",
+     "options": [
+      "The recovery key and a backup of your files",
+      "A new keyboard and a spare mouse for the PC",
+      "A list of every app that is on the Start menu",
+      "The printer switched on and loaded with paper"
+     ],
+     "answer": 0,
+     "explain": "A change can make the PC ask for the recovery key, and a backup protects your files.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know how to reach the firmware and what its main settings do.</p>",
+     "remember": [
+      "UEFI runs before Windows.",
+      "Find the recovery key first.",
+      "Leave Secure Boot and TPM on.",
+      "Save and exit to keep changes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-registry",
+   "title": "Something Went Wrong? The Registry",
+   "summary": "Learn what the registry is, save a copy of a key and bring it back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A giant settings store",
+     "html": "<p>The <strong>registry</strong> is a store of settings that Windows and apps rely on. It is shaped like folders inside folders. The folders are called <strong>keys</strong>, and keys hold <strong>values</strong>, which are the settings.</p><!--term--><p><strong>HKEY_CURRENT_USER</strong> holds your own settings. <strong>HKEY_LOCAL_MACHINE</strong> holds settings for the whole computer.</p>",
+     "terms": [
+      {
+       "word": "Key",
+       "say": "A folder in the registry."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/registry-tree.svg",
+      "alt": "Registry keys drawn as folders inside folders, with a value inside one of them.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make a way back",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> A wrong change can stop apps or Windows from working. Back up first, and do not edit a PC that is not yours without an adult.</p></aside><p>Before an edit, make a <strong>restore point</strong>. Search for <strong>Create a restore point</strong>, choose <strong>Configure</strong> on the <strong>System Protection</strong> tab to check that protection is on, then <strong>Create</strong>. It does not copy your personal files.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Export and Import",
+     "html": "<p>To open the editor, type <code>regedit.exe</code> in Start and press <strong>Enter</strong>. Select a key, then choose <strong>File</strong>, <strong>Export</strong>. This saves a <strong>.reg file</strong>, a copy of the key.</p><!--term--><p><strong>File</strong>, <strong>Import</strong> puts it back. Import does not remove things that were added after the copy.</p>",
+     "terms": [
+      {
+       "word": ".reg file",
+       "say": "A file holding registry keys and values, ready to import."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: delete and rescue",
+     "html": "<p>Open <strong>System Protection</strong>, switch it on, type a description and press <strong>Create</strong>. In <strong>Registry Editor</strong>, choose <strong>Software</strong>, press <strong>New Key</strong> and name it <strong>PracticeKey</strong> and press <strong>Save</strong>. Press <strong>Export</strong>, type a file name and press <strong>Save</strong>. Press <strong>Delete</strong>, then <strong>Import</strong>, choose your file and press <strong>Open</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Practice PC",
+      "icon": "tools",
+      "vars": {
+       "key": "",
+       "there": false,
+       "protect": false,
+       "desc": "",
+       "point": false,
+       "keyname": "",
+       "fname": "",
+       "saved": false,
+       "file": ""
+      },
+      "pages": {
+       "reg": {
+        "title": "Registry Editor",
+        "body": [
+         {
+          "table": [
+           "Key"
+          ],
+          "pick": "key",
+          "rows": [
+           {
+            "id": "hkcu",
+            "cells": [
+             "HKEY_CURRENT_USER"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "soft",
+            "cells": [
+             "Software"
+            ],
+            "icon": "folder",
+            "indent": 1
+           },
+           {
+            "id": "clock",
+            "cells": [
+             "GardenClock"
+            ],
+            "icon": "folder",
+            "indent": 2
+           },
+           {
+            "id": "prac",
+            "cells": [
+             "PracticeKey"
+            ],
+            "icon": "folder",
+            "indent": 2,
+            "when": {
+             "there": true
+            }
+           },
+           {
+            "id": "hklm",
+            "cells": [
+             "HKEY_LOCAL_MACHINE"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "system",
+            "cells": [
+             "SYSTEM"
+            ],
+            "icon": "folder",
+            "indent": 1
+           }
+          ]
+         },
+         {
+          "button": "newkey",
+          "label": "New Key",
+          "primary": true
+         },
+         {
+          "button": "export",
+          "label": "Export"
+         },
+         {
+          "button": "delete",
+          "label": "Delete"
+         },
+         {
+          "button": "import",
+          "label": "Import"
+         }
+        ],
+        "nav": "Registry Editor"
+       },
+       "protect": {
+        "title": "System Protection",
+        "body": [
+         {
+          "switch": "Turn on system protection",
+          "var": "protect"
+         },
+         {
+          "input": "Description of the restore point",
+          "var": "desc",
+          "save": "Create",
+          "cases": [
+           {
+            "if": {
+             "protect": false
+            },
+            "no": "Turn on system protection first."
+           },
+           {
+            "set": {
+             "point": true
+            },
+            "say": "Restore point created."
+           }
+          ]
+         }
+        ],
+        "nav": "System Protection"
+       },
+       "name": {
+        "title": "New Key",
+        "body": [
+         {
+          "input": "Name of the new key",
+          "var": "keyname",
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "in": [
+               "PracticeKey",
+               "practicekey",
+               "Practicekey",
+               "Practice Key",
+               "practice key"
+              ]
+             }
+            },
+            "set": {
+             "there": true,
+             "key": "prac"
+            },
+            "go": "reg",
+            "say": "PracticeKey is made."
+           },
+           {
+            "no": "For this task, call it PracticeKey."
+           }
+          ]
+         }
+        ]
+       },
+       "export": {
+        "title": "Export Registry File",
+        "body": [
+         {
+          "p": "Saving the selected key: PracticeKey"
+         },
+         {
+          "input": "File name",
+          "var": "fname",
+          "cases": [
+           {
+            "set": {
+             "saved": true
+            },
+            "go": "reg",
+            "say": "{fname}.reg is saved."
+           }
+          ]
+         }
+        ]
+       },
+       "import": {
+        "title": "Import Registry File",
+        "body": [
+         {
+          "table": [
+           "File name"
+          ],
+          "pick": "file",
+          "rows": [
+           {
+            "id": "mine",
+            "cells": [
+             "{fname}.reg"
+            ],
+            "icon": "file",
+            "when": {
+             "saved": true
+            }
+           },
+           {
+            "id": "web",
+            "cells": [
+             "speed-up-fix.reg (from a web page)"
+            ],
+            "icon": "globe"
+           }
+          ]
+         },
+         {
+          "button": "open",
+          "label": "Open",
+          "primary": true
+         },
+         {
+          "link": "Cancel",
+          "go": "reg"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "newkey": [
+        {
+         "if": {
+          "point": false
+         },
+         "no": "Make a restore point first. Open System Protection in the side list."
+        },
+        {
+         "if": {
+          "key": {
+           "in": [
+            "hklm",
+            "system"
+           ]
+          }
+         },
+         "no": "That part affects the whole computer. Choose Software under HKEY_CURRENT_USER."
+        },
+        {
+         "if": {
+          "there": true
+         },
+         "no": "PracticeKey is there already."
+        },
+        {
+         "if": {
+          "key": "soft"
+         },
+         "go": "name"
+        },
+        {
+         "no": "Choose Software first, so the new key goes inside it."
+        }
+       ],
+       "export": [
+        {
+         "if": {
+          "key": "prac",
+          "there": true
+         },
+         "go": "export"
+        },
+        {
+         "if": {
+          "key": ""
+         },
+         "no": "Choose a key first."
+        },
+        {
+         "no": "That would save much more than you need. Choose PracticeKey."
+        }
+       ],
+       "delete": [
+        {
+         "if": {
+          "key": "prac",
+          "there": true,
+          "saved": false
+         },
+         "no": "Export it first, so that you can bring it back."
+        },
+        {
+         "if": {
+          "key": "prac",
+          "there": true
+         },
+         "set": {
+          "there": false,
+          "key": ""
+         },
+         "say": "PracticeKey is deleted."
+        },
+        {
+         "if": {
+          "key": ""
+         },
+         "no": "Choose a key first."
+        },
+        {
+         "no": "Stop. Windows or an app may need that key. Only delete your own PracticeKey."
+        }
+       ],
+       "import": [
+        {
+         "go": "import",
+         "set": {
+          "file": ""
+         }
+        }
+       ],
+       "open": [
+        {
+         "if": {
+          "file": "mine"
+         },
+         "set": {
+          "there": true
+         },
+         "go": "reg",
+         "say": "The key is back."
+        },
+        {
+         "if": {
+          "file": "web"
+         },
+         "no": "Never import a .reg file from a stranger. It can change any setting it likes."
+        },
+        {
+         "no": "Choose a file first."
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "protect"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "protect",
+         "on": true
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "desc",
+         "text": "Before registry practice"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "reg"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "key",
+         "to": "soft"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "newkey"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "keyname",
+         "text": "PracticeKey"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "export"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "fname",
+         "text": "practice"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "delete"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "import"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "file",
+         "to": "mine"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "open"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A restore point is made",
+       "fail": "In System Protection, switch protection on, type a description and press Create.",
+       "what": "v.point",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "You exported the practice key",
+       "fail": "Select PracticeKey, press Export and give a file name.",
+       "what": "v.saved",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "You deleted the practice key",
+       "fail": "Select PracticeKey and press Delete.",
+       "act": "press",
+       "args": {
+        "id": "delete"
+       }
+      },
+      {
+       "type": "is",
+       "label": "PracticeKey is back",
+       "fail": "Press Import, choose your file and press Open.",
+       "what": "v.there",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose System Protection.",
+      "Switch on Turn on system protection.",
+      "Type a description and press Create.",
+      "Choose Registry Editor, then Software.",
+      "Press New Key.",
+      "Type PracticeKey and save.",
+      "Press Export.",
+      "Type a file name and save.",
+      "Press Delete.",
+      "Press Import.",
+      "Choose your file.",
+      "Press Open."
+     ],
+     "hint": "The new key stays selected after you make it."
+    },
+    {
+     "type": "learn",
+     "title": "If something goes wrong",
+     "html": "<p>Work in this order. Each step undoes more than the one before.</p><aside class=\"callout callout-blue\"><p><strong>Something went wrong?</strong></p><ul><li>You added something by mistake: delete only what you added.</li><li>You changed or deleted a key: import the copy you exported.</li><li>Windows still misbehaves: use System Restore to go back to your restore point.</li></ul></aside><p>Never import a .reg file from a stranger or a web page you do not trust.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You exported a key, then added a new value to it. What does Import of the old file do with the new value?",
+     "options": [
+      "It leaves it there, so you delete it by hand",
+      "It removes it, so the key matches the old copy",
+      "It moves it into HKEY_LOCAL_MACHINE for safety",
+      "It turns it into a restore point for later"
+     ],
+     "answer": 0,
+     "explain": "Import adds and replaces what is in the file. It does not take away extra things.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know what the registry holds, and how to keep a way back before any change.</p>",
+     "remember": [
+      "Make a restore point first.",
+      "Export a key before you change it.",
+      "Import does not remove extras.",
+      "Edit only what you understand."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-3-section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Test what you know, then sort out Tess's morning.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where in Event Viewer do you find events from Windows services?",
+     "options": [
+      "Windows Logs, then System",
+      "Windows Logs, then Forwarded Events",
+      "The Services list, then Manual",
+      "Disk Management, then Disk 0"
+     ],
+     "answer": 0,
+     "explain": "The System log holds events from Windows and its services.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A caller says the errors in your Event Viewer mean you must pay today. What do you do?",
+     "options": [
+      "Hang up and give no access to your PC",
+      "Read the errors aloud so they can check",
+      "Pay a small amount to see if it helps",
+      "Install the remote tool that they suggest"
+     ],
+     "answer": 0,
+     "explain": "An unexpected call like this is a known scam.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which action destroys the files on a volume?",
+     "options": [
+      "Format, chosen on that volume",
+      "Shrink Volume on an NTFS volume",
+      "Opening Disk Management to look",
+      "Extend Volume into free space"
+     ],
+     "answer": 0,
+     "explain": "Format prepares a volume again and removes what was on it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Secure Boot help to do?",
+     "options": [
+      "Stop untrusted software running at start-up",
+      "Make the battery of a laptop last far longer",
+      "Copy your files to a second drive each night",
+      "Choose the order of icons on the desktop"
+     ],
+     "answer": 0,
+     "explain": "Secure Boot checks what is allowed to start.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you do before you change a registry key?",
+     "options": [
+      "Export the key and have a restore point",
+      "Delete the key and then restart the PC",
+      "Download a .reg file made by a stranger",
+      "Clear the System log in Event Viewer"
+     ],
+     "answer": 0,
+     "explain": "A copy and a restore point give you two ways back.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: Tess's busy morning",
+     "html": "<p>Printing failed at <strong>09:30</strong>. Use the side list.</p><ol><li><strong>System</strong>: select that event.</li><li><strong>Services</strong>: start what stopped.</li><li><strong>Disk Management</strong>: shrink D: by 100 GB. Make volume E: in NTFS. Photos are backed up.</li><li><strong>Registry Editor</strong>: export PracticeKey.</li><li><strong>UEFI</strong>: switch on Secure Boot, then save.</li></ol>",
+     "win": {
+      "lab": "tool",
+      "title": "Practice PC",
+      "icon": "tools",
+      "vars": {
+       "ev": "",
+       "svc": "",
+       "spool": "Stopped",
+       "stype": "",
+       "part": "",
+       "dsize": 931,
+       "space": false,
+       "made": false,
+       "amount": "",
+       "letter": "",
+       "fs": "",
+       "key": "",
+       "there": true,
+       "protect": true,
+       "desc": "",
+       "point": true,
+       "keyname": "",
+       "fname": "",
+       "saved": false,
+       "file": "",
+       "secure": false,
+       "secword": "Off",
+       "s_secure": false
+      },
+      "pages": {
+       "system": {
+        "title": "System",
+        "nav": "System",
+        "body": [
+         {
+          "table": [
+           "Level",
+           "Date and Time",
+           "Event"
+          ],
+          "pick": "ev",
+          "rows": [
+           {
+            "id": "a",
+            "cells": [
+             "Information",
+             "08:00",
+             "Windows started"
+            ],
+            "icon": "file"
+           },
+           {
+            "id": "b",
+            "cells": [
+             "Warning",
+             "08:01",
+             "A network name was slow"
+            ],
+            "icon": "warn"
+           },
+           {
+            "id": "c",
+            "cells": [
+             "Error",
+             "09:30",
+             "A service stopped"
+            ],
+            "icon": "warn"
+           },
+           {
+            "id": "d",
+            "cells": [
+             "Error",
+             "12:00",
+             "An update check failed"
+            ],
+            "icon": "warn"
+           }
+          ]
+         },
+         {
+          "note": "Windows started as normal.",
+          "when": {
+           "ev": "a"
+          }
+         },
+         {
+          "note": "A network name took a long time to answer. It worked later.",
+          "when": {
+           "ev": "b"
+          }
+         },
+         {
+          "note": "The Print Spooler service stopped unexpectedly.",
+          "when": {
+           "ev": "c"
+          }
+         },
+         {
+          "note": "An update check failed. It was tried again later.",
+          "when": {
+           "ev": "d"
+          }
+         },
+         {
+          "button": "clear",
+          "label": "Clear Log"
+         }
+        ]
+       },
+       "services": {
+        "title": "Services (Local)",
+        "body": [
+         {
+          "table": [
+           "Name",
+           "Status",
+           "Startup Type"
+          ],
+          "pick": "svc",
+          "rows": [
+           {
+            "id": "bfe",
+            "cells": [
+             "Base Filtering Engine",
+             "Running",
+             "Automatic"
+            ],
+            "icon": "shield"
+           },
+           {
+            "id": "spool",
+            "cells": [
+             "Print Spooler",
+             "{spool}",
+             "Automatic"
+            ],
+            "icon": "printer"
+           },
+           {
+            "id": "snap",
+            "cells": [
+             "Volume Shadow Copy",
+             "Stopped",
+             "Manual"
+            ],
+            "icon": "clock"
+           },
+           {
+            "id": "audio",
+            "cells": [
+             "Windows Audio",
+             "Running",
+             "Automatic"
+            ],
+            "icon": "gear"
+           }
+          ]
+         },
+         {
+          "button": "start",
+          "label": "Start",
+          "primary": true
+         },
+         {
+          "button": "stop",
+          "label": "Stop"
+         },
+         {
+          "button": "props",
+          "label": "Properties"
+         }
+        ],
+        "nav": "Services"
+       },
+       "general": {
+        "title": "Properties: General",
+        "body": [
+         {
+          "choice": "Startup type",
+          "var": "stype",
+          "options": [
+           [
+            "a",
+            "Automatic"
+           ],
+           [
+            "m",
+            "Manual"
+           ],
+           [
+            "d",
+            "Disabled"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "d"
+            },
+            "no": "Do not disable it. It could not run, and other services may depend on it."
+           },
+           {
+            "no": "The Startup type is not the problem. Leave it as it was."
+           }
+          ]
+         },
+         {
+          "link": "Back to services",
+          "go": "services"
+         }
+        ]
+       },
+       "disks": {
+        "title": "Disk Management",
+        "body": [
+         {
+          "disk": "Disk 0",
+          "sub": "238 GB",
+          "pick": "part",
+          "parts": [
+           {
+            "id": "efi",
+            "label": "EFI",
+            "sub": "100 MB",
+            "grow": 1,
+            "tone": "grey"
+           },
+           {
+            "id": "c",
+            "label": "(C:)",
+            "sub": "237 GB NTFS",
+            "grow": 5
+           }
+          ]
+         },
+         {
+          "disk": "Disk 1",
+          "sub": "931 GB",
+          "pick": "part",
+          "parts": [
+           {
+            "id": "d",
+            "label": "Photos (D:)",
+            "sub": "{dsize} GB NTFS",
+            "grow": 5
+           },
+           {
+            "id": "free",
+            "label": "Unallocated",
+            "sub": "100 GB",
+            "grow": 2,
+            "tone": "black",
+            "when": {
+             "space": true
+            }
+           },
+           {
+            "id": "new",
+            "label": "({letter}:)",
+            "sub": "100 GB NTFS",
+            "grow": 2,
+            "tone": "green",
+            "when": {
+             "made": true
+            }
+           }
+          ]
+         },
+         {
+          "button": "shrink",
+          "label": "Shrink Volume"
+         },
+         {
+          "button": "newvol",
+          "label": "New Simple Volume"
+         },
+         {
+          "button": "format",
+          "label": "Format"
+         }
+        ],
+        "nav": "Disk Management"
+       },
+       "shrink": {
+        "title": "Shrink D:",
+        "body": [
+         {
+          "p": "Free space on D: 700 GB."
+         },
+         {
+          "choice": "Amount to shrink",
+          "var": "amount",
+          "options": [
+           [
+            "10",
+            "10 GB"
+           ],
+           [
+            "100",
+            "100 GB"
+           ],
+           [
+            "700",
+            "700 GB"
+           ]
+          ]
+         },
+         {
+          "button": "doshrink",
+          "label": "Shrink",
+          "primary": true
+         }
+        ]
+       },
+       "wizard": {
+        "title": "New Simple Volume Wizard",
+        "body": [
+         {
+          "p": "Volume size: 100 GB"
+         },
+         {
+          "choice": "Drive letter",
+          "var": "letter",
+          "options": [
+           [
+            "C",
+            "C"
+           ],
+           [
+            "D",
+            "D"
+           ],
+           [
+            "E",
+            "E"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "C"
+            },
+            "no": "C is already the Windows drive."
+           },
+           {
+            "if": {
+             "to": "D"
+            },
+            "no": "D is already Photos."
+           },
+           {}
+          ]
+         },
+         {
+          "choice": "Format Partition",
+          "var": "fs",
+          "options": [
+           [
+            "ntfs",
+            "Format with NTFS"
+           ],
+           [
+            "none",
+            "Do not format"
+           ]
+          ]
+         },
+         {
+          "button": "finish",
+          "label": "Finish",
+          "primary": true
+         }
+        ]
+       },
+       "reg": {
+        "title": "Registry Editor",
+        "body": [
+         {
+          "table": [
+           "Key"
+          ],
+          "pick": "key",
+          "rows": [
+           {
+            "id": "hkcu",
+            "cells": [
+             "HKEY_CURRENT_USER"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "soft",
+            "cells": [
+             "Software"
+            ],
+            "icon": "folder",
+            "indent": 1
+           },
+           {
+            "id": "clock",
+            "cells": [
+             "GardenClock"
+            ],
+            "icon": "folder",
+            "indent": 2
+           },
+           {
+            "id": "prac",
+            "cells": [
+             "PracticeKey"
+            ],
+            "icon": "folder",
+            "indent": 2,
+            "when": {
+             "there": true
+            }
+           },
+           {
+            "id": "hklm",
+            "cells": [
+             "HKEY_LOCAL_MACHINE"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "system",
+            "cells": [
+             "SYSTEM"
+            ],
+            "icon": "folder",
+            "indent": 1
+           }
+          ]
+         },
+         {
+          "button": "newkey",
+          "label": "New Key",
+          "primary": true
+         },
+         {
+          "button": "export",
+          "label": "Export"
+         },
+         {
+          "button": "delete",
+          "label": "Delete"
+         },
+         {
+          "button": "import",
+          "label": "Import"
+         }
+        ],
+        "nav": "Registry Editor"
+       },
+       "protect": {
+        "title": "System Protection",
+        "body": [
+         {
+          "switch": "Turn on system protection",
+          "var": "protect"
+         },
+         {
+          "input": "Description of the restore point",
+          "var": "desc",
+          "save": "Create",
+          "cases": [
+           {
+            "if": {
+             "protect": false
+            },
+            "no": "Turn on system protection first."
+           },
+           {
+            "set": {
+             "point": true
+            },
+            "say": "Restore point created."
+           }
+          ]
+         }
+        ]
+       },
+       "name": {
+        "title": "New Key",
+        "body": [
+         {
+          "input": "Name of the new key",
+          "var": "keyname",
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "in": [
+               "PracticeKey",
+               "practicekey",
+               "Practicekey",
+               "Practice Key",
+               "practice key"
+              ]
+             }
+            },
+            "set": {
+             "there": true,
+             "key": "prac"
+            },
+            "go": "reg",
+            "say": "PracticeKey is made."
+           },
+           {
+            "no": "For this task, call it PracticeKey."
+           }
+          ]
+         }
+        ]
+       },
+       "export": {
+        "title": "Export Registry File",
+        "body": [
+         {
+          "p": "Saving the selected key: PracticeKey"
+         },
+         {
+          "input": "File name",
+          "var": "fname",
+          "cases": [
+           {
+            "set": {
+             "saved": true
+            },
+            "go": "reg",
+            "say": "{fname}.reg is saved."
+           }
+          ]
+         }
+        ]
+       },
+       "import": {
+        "title": "Import Registry File",
+        "body": [
+         {
+          "table": [
+           "File name"
+          ],
+          "pick": "file",
+          "rows": [
+           {
+            "id": "mine",
+            "cells": [
+             "{fname}.reg"
+            ],
+            "icon": "file",
+            "when": {
+             "saved": true
+            }
+           },
+           {
+            "id": "web",
+            "cells": [
+             "speed-up-fix.reg (from a web page)"
+            ],
+            "icon": "globe"
+           }
+          ]
+         },
+         {
+          "button": "open",
+          "label": "Open",
+          "primary": true
+         },
+         {
+          "link": "Cancel",
+          "go": "reg"
+         }
+        ]
+       },
+       "firm": {
+        "title": "UEFI: Security",
+        "nav": "UEFI (after restart)",
+        "body": [
+         {
+          "note": "The PC has restarted into the firmware. Secure Boot is {secword}."
+         },
+         {
+          "switch": "Secure Boot",
+          "var": "secure"
+         },
+         {
+          "button": "fsave",
+          "label": "Save and exit",
+          "primary": true
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "clear": [
+        {
+         "no": "Do not clear a log. It holds the records that you need to find the fault."
+        }
+       ],
+       "start": [
+        {
+         "if": {
+          "svc": ""
+         },
+         "no": "Choose a service in the list first."
+        },
+        {
+         "if": {
+          "svc": "spool",
+          "spool": "Running"
+         },
+         "no": "Print Spooler is already running."
+        },
+        {
+         "if": {
+          "svc": "spool"
+         },
+         "busy": "Starting...",
+         "set": {
+          "spool": "Running"
+         },
+         "say": "Print Spooler is running."
+        },
+        {
+         "if": {
+          "svc": "snap"
+         },
+         "no": "That one is Manual. Windows starts it when it is needed, so leave it."
+        },
+        {
+         "no": "That service is already running."
+        }
+       ],
+       "stop": [
+        {
+         "if": {
+          "svc": "bfe"
+         },
+         "no": "The firewall relies on this service. Stopping it would badly weaken the PC."
+        },
+        {
+         "no": "Printing is the problem. Stopping a service will not fix it."
+        }
+       ],
+       "props": [
+        {
+         "if": {
+          "svc": ""
+         },
+         "no": "Choose a service in the list first."
+        },
+        {
+         "go": "general"
+        }
+       ],
+       "shrink": [
+        {
+         "if": {
+          "part": ""
+         },
+         "no": "Choose a volume in the picture of the disks first."
+        },
+        {
+         "if": {
+          "part": "c"
+         },
+         "no": "Wrong disk. The new space should come from Disk 1, not the Windows drive."
+        },
+        {
+         "if": {
+          "part": "d",
+          "made": true
+         },
+         "no": "The new volume is there already."
+        },
+        {
+         "if": {
+          "part": "d",
+          "space": true
+         },
+         "no": "You have the space already. Choose Unallocated."
+        },
+        {
+         "if": {
+          "part": "d"
+         },
+         "go": "shrink"
+        },
+        {
+         "no": "Choose the volume that has room to give: Photos (D:)."
+        }
+       ],
+       "doshrink": [
+        {
+         "if": {
+          "amount": "100"
+         },
+         "busy": "Shrinking...",
+         "set": {
+          "space": true,
+          "dsize": 831,
+          "part": ""
+         },
+         "go": "disks",
+         "say": "100 GB is now unallocated at the end of Disk 1."
+        },
+        {
+         "if": {
+          "amount": ""
+         },
+         "no": "Choose an amount first."
+        },
+        {
+         "no": "Tess asked for 100 GB. Choose that amount."
+        }
+       ],
+       "newvol": [
+        {
+         "if": {
+          "part": "free"
+         },
+         "go": "wizard"
+        },
+        {
+         "no": "A new volume needs unallocated space. Choose the Unallocated block."
+        }
+       ],
+       "format": [
+        {
+         "if": {
+          "part": ""
+         },
+         "no": "Choose a volume first."
+        },
+        {
+         "if": {
+          "part": "d"
+         },
+         "no": "Stop. Formatting D: would destroy every photo on it."
+        },
+        {
+         "if": {
+          "part": "c"
+         },
+         "no": "Windows will not format the drive it runs from."
+        },
+        {
+         "if": {
+          "part": "efi"
+         },
+         "no": "The PC needs that small partition to start. Leave it."
+        },
+        {
+         "no": "Nothing needs formatting here. The wizard does that for a new volume."
+        }
+       ],
+       "finish": [
+        {
+         "if": {
+          "letter": ""
+         },
+         "no": "Choose a drive letter first."
+        },
+        {
+         "if": {
+          "fs": "ntfs"
+         },
+         "busy": "Formatting...",
+         "set": {
+          "made": true,
+          "space": false,
+          "part": ""
+         },
+         "go": "disks",
+         "say": "The new volume is ready."
+        },
+        {
+         "no": "A volume with no format cannot hold files yet. Choose Format with NTFS."
+        }
+       ],
+       "newkey": [
+        {
+         "if": {
+          "point": false
+         },
+         "no": "Make a restore point first. Open System Protection in the side list."
+        },
+        {
+         "if": {
+          "key": {
+           "in": [
+            "hklm",
+            "system"
+           ]
+          }
+         },
+         "no": "That part affects the whole computer. Choose Software under HKEY_CURRENT_USER."
+        },
+        {
+         "if": {
+          "there": true
+         },
+         "no": "PracticeKey is there already."
+        },
+        {
+         "if": {
+          "key": "soft"
+         },
+         "go": "name"
+        },
+        {
+         "no": "Choose Software first, so the new key goes inside it."
+        }
+       ],
+       "export": [
+        {
+         "if": {
+          "key": "prac",
+          "there": true
+         },
+         "go": "export"
+        },
+        {
+         "if": {
+          "key": ""
+         },
+         "no": "Choose a key first."
+        },
+        {
+         "no": "That would save much more than you need. Choose PracticeKey."
+        }
+       ],
+       "delete": [
+        {
+         "if": {
+          "key": "prac",
+          "there": true,
+          "saved": false
+         },
+         "no": "Export it first, so that you can bring it back."
+        },
+        {
+         "if": {
+          "key": "prac",
+          "there": true
+         },
+         "set": {
+          "there": false,
+          "key": ""
+         },
+         "say": "PracticeKey is deleted."
+        },
+        {
+         "if": {
+          "key": ""
+         },
+         "no": "Choose a key first."
+        },
+        {
+         "no": "Stop. Windows or an app may need that key. Only delete your own PracticeKey."
+        }
+       ],
+       "import": [
+        {
+         "go": "import",
+         "set": {
+          "file": ""
+         }
+        }
+       ],
+       "open": [
+        {
+         "if": {
+          "file": "mine"
+         },
+         "set": {
+          "there": true
+         },
+         "go": "reg",
+         "say": "The key is back."
+        },
+        {
+         "if": {
+          "file": "web"
+         },
+         "no": "Never import a .reg file from a stranger. It can change any setting it likes."
+        },
+        {
+         "no": "Choose a file first."
+        }
+       ],
+       "fsave": [
+        {
+         "if": {
+          "secure": true
+         },
+         "set": {
+          "s_secure": true,
+          "secword": "On"
+         },
+         "say": "Saved."
+        },
+        {
+         "no": "Switch Secure Boot on first."
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "ev",
+         "to": "c"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "services"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "svc",
+         "to": "spool"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "start"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "disks"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "part",
+         "to": "d"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "shrink"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "amount",
+         "to": "100"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "doshrink"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "part",
+         "to": "free"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "newvol"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "letter",
+         "to": "E"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "fs",
+         "to": "ntfs"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "finish"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "reg"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "key",
+         "to": "prac"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "export"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "fname",
+         "text": "practice"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "firm"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "secure",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "fsave"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The 09:30 event is selected",
+       "fail": "In System, choose the row with the time 09:30.",
+       "what": "v.ev",
+       "is": "c"
+      },
+      {
+       "type": "is",
+       "label": "Print Spooler is running",
+       "fail": "In Services, select Print Spooler and press Start.",
+       "what": "v.spool",
+       "is": "Running"
+      },
+      {
+       "type": "is",
+       "label": "Photos (D:) has given up 100 GB",
+       "fail": "Choose Photos (D:), press Shrink Volume and shrink by 100 GB.",
+       "what": "v.dsize",
+       "is": 831
+      },
+      {
+       "type": "is",
+       "label": "A new formatted volume is there",
+       "fail": "In the wizard, choose a free drive letter, then press Finish.",
+       "what": "v.made",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "PracticeKey is exported",
+       "fail": "In Registry Editor, select PracticeKey, press Export and give a file name.",
+       "what": "v.saved",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Secure Boot is saved as On",
+       "fail": "In UEFI, switch Secure Boot on and press Save and exit.",
+       "what": "v.s_secure",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose the 09:30 event.",
+      "Choose Services, Print Spooler, Start.",
+      "Choose Disk Management.",
+      "Choose Photos (D:).",
+      "Press Shrink Volume.",
+      "Choose 100 GB.",
+      "Press Shrink.",
+      "Choose Unallocated.",
+      "Press New Simple Volume.",
+      "Choose letter E.",
+      "Choose Format with NTFS.",
+      "Press Finish.",
+      "Choose Registry Editor, PracticeKey, Export.",
+      "Type a file name and save.",
+      "Choose UEFI (after restart).",
+      "Switch on Secure Boot.",
+      "Press Save and exit."
+     ],
+     "hint": "Take one job at a time, and read each note before you press.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can use five system tools with care. To practise commands next, the <a href=\"../cmd-course/index.html\">Command Prompt course</a> helps.</p>",
+     "remember": [
+      "Look before you change.",
+      "Back up first.",
+      "Only change what you understand."
+     ]
+    }
+   ]
+  }
+ ]
+}

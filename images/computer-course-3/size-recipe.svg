@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+<title>A worked sum: 8 megabits a second times 60 seconds, divided by 8, gives 60 megabytes</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e2f55" flood-opacity=".22"/></filter><clipPath id="ce84f88"><rect x="0" y="0" width="640" height="480" rx="18" fill="#fff"/></clipPath><linearGradient id="g161841" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eef5ff"/><stop offset="1" stop-color="#cfe1ff"/></linearGradient><linearGradient id="g50b623" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f0ff"/><stop offset="1" stop-color="#ddd0ff"/></linearGradient><linearGradient id="g823d9d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#cfe1ff"/></linearGradient><linearGradient id="ge19992" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edfcf2"/><stop offset="1" stop-color="#c5f0d3"/></linearGradient><linearGradient id="gfc6fc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#ffe3a6"/></linearGradient></defs>
+<g clip-path="url(#ce84f88)"><rect x="0" y="0" width="640" height="480" rx="18" fill="url(#g161841)"/>
+<g filter="url(#sh)"><rect x="20" y="50" width="160" height="160" rx="20" fill="url(#g823d9d)"/></g><rect x="21.5" y="51.5" width="157" height="157" rx="18.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="100" y="134" font-size="68" text-anchor="middle" fill="#17409c" font-weight="700">8</text>
+<text x="100" y="182" font-size="26" text-anchor="middle" fill="#16213a" font-weight="700">Mb/s</text>
+<g filter="url(#sh)"><rect x="240" y="50" width="160" height="160" rx="20" fill="url(#ge19992)"/></g><rect x="241.5" y="51.5" width="157" height="157" rx="18.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="320" y="134" font-size="68" text-anchor="middle" fill="#0f5c2c" font-weight="700">60</text>
+<text x="320" y="182" font-size="26" text-anchor="middle" fill="#16213a" font-weight="700">seconds</text>
+<g filter="url(#sh)"><rect x="460" y="50" width="160" height="160" rx="20" fill="url(#gfc6fc4)"/></g><rect x="461.5" y="51.5" width="157" height="157" rx="18.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="540" y="134" font-size="68" text-anchor="middle" fill="#85390a" font-weight="700">8</text>
+<text x="540" y="182" font-size="26" text-anchor="middle" fill="#16213a" font-weight="700">bits a byte</text>
+<text x="210" y="150" font-size="46" text-anchor="middle" fill="#16213a" font-weight="700">x</text>
+<text x="430" y="150" font-size="54" text-anchor="middle" fill="#16213a" font-weight="700">÷</text>
+<path d="M320 228L320.0 277.0" fill="none" stroke="#51607a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(320 292) rotate(90) scale(1.5)"><path d="M4 0L-20 -15Q-14 0 -20 15Z" fill="#51607a"/></g>
+<g filter="url(#sh)"><rect x="150" y="306" width="340" height="150" rx="24" fill="url(#g50b623)"/></g><rect x="151.5" y="307.5" width="337" height="147" rx="22.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="320" y="388" font-size="72" text-anchor="middle" fill="#5b21b6" font-weight="700">60 MB</text>
+<text x="320" y="432" font-size="30" text-anchor="middle" fill="#16213a" font-weight="700">file size</text></g>
+</svg>

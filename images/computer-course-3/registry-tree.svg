@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+<title>Registry keys drawn as folders inside folders, ending in one value</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e2f55" flood-opacity=".22"/></filter><clipPath id="ce84f88"><rect x="0" y="0" width="640" height="480" rx="18" fill="#fff"/></clipPath><linearGradient id="g76cb27" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#fff8e6"/><stop offset="1" stop-color="#ffe3a6"/></linearGradient><linearGradient id="g88ad10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+<g clip-path="url(#ce84f88)"><rect x="0" y="0" width="640" height="480" rx="18" fill="url(#g76cb27)"/>
+<text x="320" y="54" font-size="34" text-anchor="middle" fill="#16213a" font-weight="700">Keys inside keys</text>
+<path d="M89 132V188H130M159 224V280H200M229 316V382H270" fill="none" stroke="#8c99ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#sh)"><path d="M60 96Q60 90 66 90H80L87 98H112Q118 98 118 104V130Q118 136 112 136H66Q60 136 60 130Z" fill="url(#g88ad10)"/></g>
+<text x="134" y="123" font-size="28" text-anchor="start" fill="#16213a" font-weight="700">HKEY_CURRENT_USER</text>
+<g filter="url(#sh)"><path d="M130 172Q130 166 136 166H150L157 174H182Q188 174 188 180V206Q188 212 182 212H136Q130 212 130 206Z" fill="url(#g88ad10)"/></g>
+<text x="204" y="199" font-size="28" text-anchor="start" fill="#16213a" font-weight="700">Software</text>
+<g filter="url(#sh)"><path d="M200 264Q200 258 206 258H220L227 266H252Q258 266 258 272V298Q258 304 252 304H206Q200 304 200 298Z" fill="url(#g88ad10)"/></g>
+<text x="274" y="291" font-size="28" text-anchor="start" fill="#16213a" font-weight="700">PracticeKey</text>
+<g filter="url(#sh)"><rect x="270" y="350" width="300" height="70" rx="14" fill="#ffffff"/></g>
+<rect x="270" y="350" width="300" height="70" rx="14" fill="none" stroke="#2360d8" stroke-width="3"/>
+<text x="420" y="395" font-size="28" text-anchor="middle" fill="#16213a" font-weight="700">Value: a setting</text></g>
+</svg>

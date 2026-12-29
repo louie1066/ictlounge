@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+<title>Two pairs: UEFI firmware goes with GPT, and BIOS goes with MBR</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e2f55" flood-opacity=".22"/></filter><clipPath id="ce84f88"><rect x="0" y="0" width="640" height="480" rx="18" fill="#fff"/></clipPath><linearGradient id="gd5e094" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f6f8fb"/><stop offset="1" stop-color="#dbe2ec"/></linearGradient><linearGradient id="ge19992" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edfcf2"/><stop offset="1" stop-color="#c5f0d3"/></linearGradient><linearGradient id="gfc6fc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#ffe3a6"/></linearGradient></defs>
+<g clip-path="url(#ce84f88)"><rect x="0" y="0" width="640" height="480" rx="18" fill="url(#gd5e094)"/>
+<g filter="url(#sh)"><rect x="14" y="20" width="612" height="210" rx="22" fill="url(#ge19992)"/></g><rect x="15.5" y="21.5" width="609" height="207" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="320" y="66" font-size="34" text-anchor="middle" fill="#0f5c2c" font-weight="700">Newer</text>
+<g filter="url(#sh)"><rect x="45" y="84" width="210" height="84" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/></g><text x="150" y="140.7" font-size="42" text-anchor="middle" fill="#16213a" font-weight="700">UEFI</text>
+<g filter="url(#sh)"><rect x="385" y="84" width="210" height="84" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/></g><text x="490" y="140.7" font-size="42" text-anchor="middle" fill="#16213a" font-weight="700">GPT</text>
+<path d="M274 114H366M274 138H366" fill="none" stroke="#15803d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="204" font-size="30" text-anchor="middle" fill="#16213a">firmware</text>
+<text x="490" y="204" font-size="30" text-anchor="middle" fill="#16213a">disk layout</text>
+<g filter="url(#sh)"><rect x="14" y="250" width="612" height="210" rx="22" fill="url(#gfc6fc4)"/></g><rect x="15.5" y="251.5" width="609" height="207" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="320" y="296" font-size="34" text-anchor="middle" fill="#85390a" font-weight="700">Older</text>
+<g filter="url(#sh)"><rect x="45" y="314" width="210" height="84" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/></g><text x="150" y="370.7" font-size="42" text-anchor="middle" fill="#16213a" font-weight="700">BIOS</text>
+<g filter="url(#sh)"><rect x="385" y="314" width="210" height="84" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/></g><text x="490" y="370.7" font-size="42" text-anchor="middle" fill="#16213a" font-weight="700">MBR</text>
+<path d="M274 344H366M274 368H366" fill="none" stroke="#b45309" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="434" font-size="30" text-anchor="middle" fill="#16213a">firmware</text>
+<text x="490" y="434" font-size="30" text-anchor="middle" fill="#16213a">disk layout</text></g>
+</svg>

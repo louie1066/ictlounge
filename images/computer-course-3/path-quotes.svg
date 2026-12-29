@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+<title>A path with a space splits in two without quotation marks and stays whole with them</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e2f55" flood-opacity=".22"/></filter><clipPath id="cac8837"><rect x="0" y="0" width="640" height="430" rx="18" fill="#fff"/></clipPath><linearGradient id="g2b8886" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f0"/><stop offset="1" stop-color="#ffcfcf"/></linearGradient><linearGradient id="gd5e094" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f6f8fb"/><stop offset="1" stop-color="#dbe2ec"/></linearGradient><linearGradient id="ge19992" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edfcf2"/><stop offset="1" stop-color="#c5f0d3"/></linearGradient></defs>
+<g clip-path="url(#cac8837)"><rect x="0" y="0" width="640" height="430" rx="18" fill="url(#gd5e094)"/>
+<g filter="url(#sh)"><rect x="20" y="20" width="600" height="190" rx="22" fill="url(#g2b8886)"/></g><rect x="21.5" y="21.5" width="597" height="187" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<g filter="url(#sh)"><rect x="20" y="225" width="600" height="185" rx="22" fill="url(#ge19992)"/></g><rect x="21.5" y="226.5" width="597" height="182" rx="20.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="320" y="66" font-size="30" text-anchor="middle" fill="#8f1919" font-weight="700">No quotes: two pieces</text>
+<text x="320" y="272" font-size="30" text-anchor="middle" fill="#0f5c2c" font-weight="700">Quotes: one path</text>
+<g filter="url(#sh)"><rect x="50" y="100" width="270" height="70" rx="14" fill="#ffffff"/></g>
+<text x="185" y="144" font-size="30" text-anchor="middle" fill="#16213a" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">C:\Garden</text>
+<g filter="url(#sh)"><rect x="390" y="100" width="200" height="70" rx="14" fill="#ffffff"/></g>
+<text x="490" y="144" font-size="30" text-anchor="middle" fill="#16213a" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Records</text>
+<g filter="url(#sh)"><rect x="70" y="305" width="500" height="76" rx="14" fill="#ffffff"/></g>
+<text x="320" y="353" font-size="34" text-anchor="middle" fill="#16213a" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"C:\Garden Records"</text></g>
+</svg>
