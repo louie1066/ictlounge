@@ -1164,9 +1164,9 @@ def courses_drawer_group(root, nav_active):
 # fetch the new file instead of reusing an old cached copy (a stale theme.js or styles.css was
 # showing the old header on some phones).
 ASSET_LINK = re.compile(r'((?:href|src)="\{\{root\}\}(?:css|js)/[A-Za-z0-9_.-]+\.(?:css|js))"')
-# Scripts a page adds in its own <head> (quiz, calculator, bit tables, PDF tools): they get the same "?v=" fingerprint, so a
+# Scripts and stylesheets a page adds in its own <head> (quiz, calculator, bit tables, PDF tools): they get the same "?v=" fingerprint, so a
 # visitor's browser fetches the new file after a change instead of running a cached old copy.
-PAGE_SCRIPT = re.compile(r'(src="(?:\.\./)*js/[A-Za-z0-9_./-]+\.js)"')
+PAGE_SCRIPT = re.compile(r'((?:src|href)="(?:\.\./)*(?:js|css)/[A-Za-z0-9_./-]+\.(?:js|css))"')
 
 
 @lru_cache(maxsize=None)
@@ -4102,8 +4102,8 @@ def credit_index(names):
 
 
 def credit_menu(names, current):
-    """One row: a previous button, the unit links, a next button. Phones show only three units
-    (those around the current one); wider screens show them all."""
+    """One row: a previous button, the unit links, a next button. Same look and scrolling row as the
+    web guide menu (.sg-menu in css/guides.css, js/guides.js)."""
     numbers = list(names)
     at = numbers.index(current)
     start = max(0, min(at - 1, len(numbers) - 3))
@@ -4122,7 +4122,7 @@ def credit_menu(names, current):
         label = f"Unit {n}"
         rows += (f'<li{far}><span aria-current="page">{label}</span></li>' if n == current
                  else f'<li{far}><a href="{credit_page_name(n)}.html" title="{esc(names[n])}">{label}</a></li>')
-    return ('<nav class="credit-units" aria-label="Image credits by unit"><div class="credit-row">'
+    return ('<nav class="credit-units sg-menu" aria-label="Image credits by unit"><div class="credit-row">'
             f'{arrow(at - 1, "&lt;", "Previous")}<ul>{rows}</ul>{arrow(at + 1, "&gt;", "Next")}</div>'
             '<p><a href="image-credits.html">All units</a></p></nav>\n')
 
@@ -11797,6 +11797,8 @@ def main():
         write(OUT_DIR / f"{slug}.html", render_page(
             template, root="", title=f"{title} | Compute Lounge",
             description=description, nav_active="", content=content, path=f"{slug}.html",
+            extra_head=('<link rel="stylesheet" href="css/guides.css">\n  <script src="js/guides.js" defer></script>\n  '
+                        if 'class="credit-units sg-menu"' in content else ""),   # image credits unit pages: the guide page menu
         ))
         paths.append(f"{slug}.html")
         page_count += 1
