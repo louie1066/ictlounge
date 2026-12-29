@@ -876,6 +876,12 @@ def courses_nav_group(root, nav_active):
                     f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(topic)}</span>'
                     f'<span class="nav-tool-blurb">{blurb}</span></span></a>')
             sections.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(course)} · {esc(heading)}</p>{"".join(cards)}</div>')
+        if any(p["course_key"] == key for p in PAPERS):
+            # Inside the first column (under Theory), which is the shorter one, so it shows without scrolling.
+            sections[0] = sections[0].removesuffix('</div>') + (f'<p class="nav-tool-heading">{esc(course)} · Exam Practice</p>'
+                            f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/{PAPER_OVERVIEW}">{unit_icon(slug(PAPER_CARD), root)}'
+                            f'<span class="nav-tool-text"><span class="nav-tool-name">{PAPER_CARD}</span>'
+                            f'<span class="nav-tool-blurb">Paper 1 (Theory)</span></span></a></div>')
         items.append((f"nav-course-{key}", CATEGORIES[key][0], nav_active == key, "".join(sections)))
     foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in SHOWN_COURSES)
     return (f'<div class="nav-group nav-group--wide">'
@@ -1126,6 +1132,8 @@ def drawer_group(root, key, nav_active):
         links = "".join(drawer_link(desktop_topic_url(root, key, topic), topic, False, " drawer-sub")
                         for topic in topics)
         inner.append(drawer_sublist(heading, links))
+    if any(p["course_key"] == key for p in PAPERS):
+        inner.append(drawer_link(f"{root}{key}/{PAPER_OVERVIEW}", PAPER_CARD, False, " drawer-sub drawer-exam"))
     return drawer_sublist(name, "".join(inner))
 
 
