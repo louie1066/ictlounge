@@ -3945,7 +3945,7 @@ def lesson_byline(lesson):
         return ""
     day = lesson_updated(lesson)
     when = f' Updated <time datetime="{day}">{long_date(date.fromisoformat(day))}</time>.' if day else ""
-    return f'<p class="lesson-byline">Written and checked by an experienced IGCSE ICT teacher.{when}</p>\n'
+    return f'<p class="lesson-byline">Written and checked by a practising IT teacher.{when}</p>\n'
 
 
 def lesson_content(lesson, lessons, preview=False):
