@@ -888,6 +888,11 @@ def courses_nav_group(root, nav_active):
                             f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/index.html#{THEORY_ID}">{unit_icon("past-paper-practice", root)}'
                             f'<span class="nav-tool-text"><span class="nav-tool-name">{THEORY_CARD}</span>'
                             f'<span class="nav-tool-blurb">{sets} set{"" if sets == 1 else "s"}</span></span></a></div>')
+        if mind_maps(key):
+            sections[0] = sections[0].removesuffix('</div>') + (f'<p class="nav-tool-heading">{esc(course)} · Revision</p>'
+                            f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/{MIND_PAGE}">{unit_icon("mind-maps", root)}'
+                            f'<span class="nav-tool-text"><span class="nav-tool-name">{MIND_CARD}</span>'
+                            f'<span class="nav-tool-blurb">{len(mind_maps(key))} units</span></span></a></div>')
         items.append((f"nav-course-{key}", CATEGORIES[key][0], nav_active == key, "".join(sections)))
     foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in SHOWN_COURSES)
     return (f'<div class="nav-group nav-group--wide">'
@@ -1144,6 +1149,8 @@ def drawer_group(root, key, nav_active):
         inner.append(drawer_link(f"{root}{key}/{PAPER_OVERVIEW}", PAPER_CARD, False, " drawer-sub drawer-exam"))
     if theory_list(key):
         inner.append(drawer_link(f"{root}{key}/index.html#{THEORY_ID}", THEORY_CARD, False, " drawer-sub drawer-exam"))
+    if mind_maps(key):
+        inner.append(drawer_link(f"{root}{key}/{MIND_PAGE}", MIND_CARD, False, " drawer-sub drawer-exam"))
     return drawer_sublist(name, "".join(inner))
 
 
@@ -2284,7 +2291,7 @@ def paper_content(paper, lessons, preview, solved=False):
         f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
         f'<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Past papers</h2>\n<ul class="unit-list">{rows}</ul>\n'
         f'<p class="unit-back unit-back--course"><a href="../{key}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
-        f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
+        f'{esc(course)} main page</a></p>\n{mind_back(key)}</div>\n</aside>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
 
@@ -2322,7 +2329,7 @@ def paper_overview(key, lessons, preview):
         f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
         f'<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Past papers</h2>\n<ul class="unit-list">{side_rows}</ul>\n'
         f'<p class="unit-back unit-back--course"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
-        f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
+        f'{esc(course)} main page</a></p>\n{mind_back(key)}</div>\n</aside>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
     description = (f"{course} Paper 1 (Theory) past papers {paper_years(papers)} as online multiple choice tests, "
@@ -2501,7 +2508,7 @@ def theory_layout(page, lead, main, lessons, preview, extra=""):
         '<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Theory questions</h2>\n'
         f'<ul class="unit-list">{rows}</ul>\n'
         f'<p class="unit-back unit-back--course"><a href="../{key}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
-        f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
+        f'{esc(course)} main page</a></p>\n{mind_back(key)}</div>\n</aside>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
 
@@ -2635,6 +2642,98 @@ def theory_section(key):
             f'<span class="card-label">{count} set{"" if count == 1 else "s"}</span></span>'
             f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
             f'<div class="unit-panel" id="{THEORY_ID}-lessons"><ul class="unit-lessons">{links}</ul></div></div></div></section>')
+
+
+# ---------- Mind maps (files/mind-maps and images/mind-maps, made by scripts/make_mind_maps.py) ----------
+# IGCSE ICT only. A unit gets its links when both its PDF and its thumbnail exist, so a missing map never leaves a broken link.
+# The landing page is igcse-ict/mind-maps.html. The PDFs open in a new tab, in the browser's own viewer.
+MIND_COURSE = "igcse-ict"
+MIND_PAGE = "mind-maps.html"
+MIND_CARD = "Mind Maps"
+MIND_ALL = "files/mind-maps/all-units-mind-maps.pdf"
+MIND_NOTE = "One mind map for each theory unit, to view on screen or print for revision."
+NEW_TAB = 'target="_blank" rel="noopener"'
+
+
+def mind_map(key, unit):
+    """The mind map of a unit (id such as "types-of-computers"): {"number", "pdf", "thumb"}, or None when it has none."""
+    topics = [slug(t) for _, names in MENU.get(key, []) for t in names]
+    if key != MIND_COURSE or unit not in topics:
+        return None
+    n = topics.index(unit) + 1
+    pdf, thumb = f"files/mind-maps/unit-{n}-mind-map.pdf", f"images/mind-maps/unit-{n}-mind-map.webp"
+    return {"number": n, "pdf": pdf, "thumb": thumb} if (ROOT / pdf).exists() and (ROOT / thumb).exists() else None
+
+
+def mind_maps(key):
+    """Every mind map of a course, in unit order (empty for a course without any)."""
+    maps = [mind_map(key, slug(t)) for _, names in MENU.get(key, []) for t in names]
+    return [m for m in maps if m]
+
+
+def mind_section(key):
+    """The "Mind Maps" card on the course page: the same card as Theory Questions, but a plain link to the landing page."""
+    maps = mind_maps(key)
+    if not maps:
+        return ""
+    return (f'<section class="course-section"><h2 class="section-title">Revision</h2><p class="section-note">{MIND_NOTE}</p>'
+            f'<div class="grid"><a class="card card-link" id="mind-maps" href="{MIND_PAGE}"><div class="card-head">'
+            f'<span class="unit-icon">{unit_icon("mind-maps")}</span><div><h3 class="card-title">{MIND_CARD}</h3>'
+            f'<p class="card-label">{len(maps)} unit{"" if len(maps) == 1 else "s"}</p></div></div></a></div></section>')
+
+
+def mind_back(key):
+    """"Mind Maps" button under the "main page" link of the right column box (phones and tablets; hidden on desktop)."""
+    if not mind_maps(key):
+        return ""
+    return f'<p class="unit-back unit-back--course"><a href="../{key}/{MIND_PAGE}">{MIND_CARD}</a></p>\n'
+
+
+def unit_revision_links(key, unit, built):
+    """The row under the intro of a unit overview page: Summary Notes, Mind Map, Summary Test. A part the unit does not have is left out."""
+    summary = next((i for i in built if i.get("is_summary")), None)
+    test = next((i for i in built if i.get("is_test")), None)
+    found = mind_map(key, unit)
+    links = []
+    if summary:
+        links.append(f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(summary["id"])}.html">Summary Notes</a>')
+    if found:
+        links.append(f'<a class="quiz-button pdf-secondary" href="../{found["pdf"]}" {NEW_TAB}>Mind Map</a>')
+    if test:
+        links.append(f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(test["id"])}.html">Summary Test</a>')
+    return f'\n<p class="quiz-buttons unit-revision">{"".join(links)}</p>' if links and key == MIND_COURSE else ""
+
+
+def mind_page(key, lessons, preview):
+    """The mind maps landing page, in the style of the course page. Returns (description, content, structured data)."""
+    course, maps = CATEGORIES[key][0], mind_maps(key)
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(course)}</a> / <span aria-current="page">{MIND_CARD}</span>')
+    tiles = "".join(
+        f'<li><a class="mind-thumb" href="../{m["pdf"]}" {NEW_TAB}><img src="../{m["thumb"]}" alt="Unit {m["number"]} Mind Map" '
+        f'width="640" height="453"{"" if n < 4 else " loading=\"lazy\""} decoding="async"></a>'
+        f'<a class="mind-link" href="../{m["pdf"]}" {NEW_TAB}>Unit {m["number"]} Mind Map</a></li>' for n, m in enumerate(maps))
+    everything = (f'<p class="quiz-buttons"><a class="quiz-button" href="../{MIND_ALL}" {NEW_TAB}>Open all the mind maps in one PDF</a></p>'
+                  if (ROOT / MIND_ALL).exists() else "")
+    content = (
+        '<div class="lesson-layout course-layout">\n<article class="lesson">\n<div class="course-card course-card--tiles">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<section class="intro"><h1>{esc(course)} {MIND_CARD}</h1>'
+        '<p class="lead no-clamp">Each mind map shows the key points of one theory unit on a page or two, so you can revise the whole unit at a '
+        f'glance. Choose a unit to open its mind map in a new tab, then read it on screen or print it.</p>{everything}</section>'
+        f'<section class="course-section"><h2 class="section-title">Choose a unit</h2><ul class="mind-grid">{tiles}</ul>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p></section></div>\n</article>\n'
+        '<aside class="lesson-side page-side" aria-label="Course and site links">\n'
+        f'{quick_links({"course_key": key, "unit": ""}, lessons, preview, here=MIND_PAGE)}{explore_card(inside=f"{key}/index.html")}</aside>\n</div>\n')
+    description = (f"Free {course} 0417 mind maps for theory units {maps[0]['number']} to {maps[-1]['number']}. "
+                   "Open or print a PDF of the key points in each unit for quick revision.")
+    url = f"{SITE_URL}/{key}/{MIND_PAGE}"
+    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{course} {MIND_CARD}", "url": url,
+            "description": description, "inLanguage": "en-GB", "isAccessibleForFree": True, "educationalLevel": course,
+            "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": f"Unit {m['number']} Mind Map", "url": f"{SITE_URL}/{m['pdf']}"}
+                for n, m in enumerate(maps, 1)]}}
+    return description, content, f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def li_open(item):
@@ -3077,6 +3176,8 @@ def unit_page(key, topic, lessons, preview):
     description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
     if len(description) < 90:
         description += f" Lessons, notes and syllabus requirements for {name}."
+    if lead:   # Summary Notes, Mind Map and Summary Test, straight under the intro paragraph
+        body = body[:lead.end()] + unit_revision_links(key, unit, built) + body[lead.end():]
     unit_title = built[0]["unit_title"] if built else topic
     name = CATEGORIES[key][0]
     # Same full/short names as the lesson breadcrumb: full names on desktop, short names on one line on phones.
@@ -3189,7 +3290,12 @@ def unit_card(key, topic, lessons, preview):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
                 f'<div><h3 class="card-title">{esc(short)}</h3><p class="card-label">{label}</p></div></div>')
         return f'<div class="card card-static" id="{unit}"{tip}>{head}</div>'
-    links = "".join(f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
+    rows = [f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built]
+    found = mind_map(key, unit)
+    if found:   # after the summary, before the test
+        at = next((n for n, i in enumerate(built) if i.get("is_test")), len(rows))
+        rows.insert(at, f'<li><a href="../{found["pdf"]}" {NEW_TAB}>Mind map</a></li>')
+    links = "".join(rows)
     if unit_has_overview(unit):
         # A unit with a booklet: the overview link goes to the top of its page, then links to the booklet and its files.
         booklet = unit_booklet(unit)
@@ -3220,6 +3326,8 @@ def course_content(key, lessons, preview=False):
         cards = "".join(unit_card(key, topic, lessons, preview) for topic in topics)
         sections.append(f'<section class="course-section"><h2 class="section-title">{esc(heading)}</h2>'
                         f'<div class="grid">{cards}</div></section>')
+    if mind_section(key):
+        sections.append(mind_section(key))
     if papers_section(key):
         sections.append(papers_section(key))
     if theory_section(key):
@@ -4081,6 +4189,8 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                               for p in PAPERS if p["course_key"] == key)
         if paper_links:
             groups.append(f'<li>{PAPER_CARD}<ul>{paper_links}</ul></li>')
+        if mind_maps(key):
+            groups.append(f'<li><a href="{key}/{MIND_PAGE}">{MIND_CARD}</a></li>')
         theory_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["name"])}</a></li>' for p in theory_list(key))
         if theory_links:
             groups.append(f'<li>{THEORY_CARD}<ul>{theory_links}</ul></li>')
@@ -4235,6 +4345,10 @@ def search_records(guides, lessons=(), preview=False, news=()):
                               CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, exam practice, mark scheme"))
         records.append(record("Test", "tests", f'{PAPER_CARD}: {p["title"]} Solved', p["solved_url"], paper_solved_summary(p),
                               CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, solved, answers"))
+    for key in CATEGORIES:
+        if mind_maps(key):
+            records.append(record("Page", "pages", f"{CATEGORIES[key][0]} {MIND_CARD}", f"{key}/{MIND_PAGE}", MIND_NOTE,
+                                  CATEGORIES[key][0], MIND_CARD, "mind map, revision, summary, printable"))
     for p in theory_list():
         records.append(record("Test", "tests", p["name"], p["url"], p["description"],
                               CATEGORIES[p["course_key"]][0], THEORY_CARD, p["keywords"]))
@@ -4535,11 +4649,13 @@ def wrap_cards(html):
     return "".join(f'<section class="lesson-card">\n{p.strip()}\n</section>\n' for p in cards if p.strip())
 
 
-def quick_links(lesson, lessons, preview):
+def quick_links(lesson, lessons, preview, here=""):
     """Desktop only: a list of the course main page and every unit of the course, in menu order, at the top
-    of the right column. The unit being read is marked with aria-current."""
+    of the right column. The unit being read is marked with aria-current. here: MIND_PAGE on the mind maps page itself."""
     key = lesson["course_key"]
     items = [f'<li><a href="../{esc(key)}/index.html">{esc(CATEGORIES[key][0])} Main Page</a></li>']
+    if mind_maps(key):
+        items.append(f'<li><a href="../{esc(key)}/{MIND_PAGE}"{" aria-current=\"page\"" if here == MIND_PAGE else ""}>{MIND_CARD}</a></li>')
     names = {}
     for item in lessons:
         if item["course_key"] == key:
@@ -4776,7 +4892,7 @@ def lesson_content(lesson, lessons, preview=False):
     lesson_crumb = crumb_text(lesson["title"], lesson.get("title_short", lesson["title"]))
     # Link back to the course main page at the bottom of the "In this unit" box (hidden on desktop, where the course menu card has it).
     unit_back = (f'<p class="unit-back unit-back--course"><a href="../{course_page}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
-                 f'{esc(lesson["course"])} main page</a></p>\n') if course_page else ""
+                 f'{esc(lesson["course"])} main page</a></p>\n{mind_back(course_page)}') if course_page else ""
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     # Summary pages get a "Print this summary" button (same button and script as guide pages; the print styles hide it).
     summary_print = (f'<p class="summary-tools">{PRINT_BUTTON.replace("Print this guide", "Print this summary")}</p>\n'
@@ -11433,6 +11549,17 @@ def main():
         ))
         paths.append(paper["solved_url"])
         page_count += 2
+    for key in CATEGORIES:
+        if not mind_maps(key):
+            continue
+        description, content, head = mind_page(key, lessons, preview)
+        write(OUT_DIR / key / MIND_PAGE, render_page(
+            template, root="../", title=f"{CATEGORIES[key][0]} 0417 Mind Maps for Revision | Compute Lounge", description=description,
+            nav_active=key, content=content, path=f"{key}/{MIND_PAGE}", share=True, extra_head=head,
+        ))
+        paths.append(f"{key}/{MIND_PAGE}")
+        page_images[f"{key}/{MIND_PAGE}"] = [m["thumb"].removeprefix("images/") for m in mind_maps(key)]
+        page_count += 1
     for item in THEORY:
         changed = git_file_dates().get(f'content/theory-questions/set-{item["set"]}.json')   # no date until committed
         for page in item["pages"]:

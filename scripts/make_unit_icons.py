@@ -472,6 +472,14 @@ def _(i):
     i.dot(14, 4, R); i.dot(7, 11, K)
 
 
+@unit("mind-maps")                   # a centre box joined to four coloured branches
+def _(i):
+    i.line(3, 3, 12, 12, W); i.line(12, 3, 3, 12, W)                         # branches
+    i.rect(5, 6, 6, 4, W); i.rect(6, 7, 4, 2, K)                             # centre box
+    i.rect(1, 2, 4, 3, A); i.rect(11, 2, 4, 3, N)                            # branch ends
+    i.rect(1, 11, 4, 3, S); i.rect(11, 11, 4, 3, R)
+
+
 @unit("document")                    # generic icon, used when a unit has no icon file
 def _(i):
     i.rect(3, 1, 8, 1, W); i.rect(3, 2, 9, 1, W); i.rect(3, 3, 10, 12, W)
