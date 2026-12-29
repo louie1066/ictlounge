@@ -2532,25 +2532,53 @@ def web_guide_page(guide, number):
             f'</section>\n</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
 
 
+# The categories on the Guides page: each free guide names one ("category" in content/shop/guides.json).
+GUIDE_CATEGORIES = {
+    "coding": ("Coding", "images/guides/five-silly-programs/tocks-giant-sneeze-finished.webp", "A cartoon floppy disk character mid-sneeze under a night sky",
+               "Make games, music and animations by snapping blocks together."),
+    "artificial-intelligence": ("Artificial Intelligence", "images/guides/make-it-with-ai/cover-800.webp", "The cover of the guide Make It with AI",
+                                "Learn to use free AI chat tools well, one step at a time."),
+}
+
+
+def guides_index():
+    """guides/index.html: laid out like the Blog page (band, tabs, category cards, then the guides of each category)."""
+    crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Guides</span>'
+    free = shown_guides("free")
+    groups = [(key, *info, [g for g in free if g.get("category") == key]) for key, info in GUIDE_CATEGORIES.items()]
+    groups = [g for g in groups if g[-1]]
+    paid = shown_guides("paid")
+    card = lambda g: story_card(f'{g["id"]}.html', g["image"], g["image_alt"], g["title"], g["tag"], g["summary"], "../")
+    listing = lambda items: f'<div class="stories stories--grid">{"".join(map(card, items))}</div>'
+    tabs = landing_tabs([("#categories", "All guides", len(free) + len(paid), True)]
+                        + [(f"#{key}", name, len(items), False) for key, name, *_, items in groups]
+                        + [("#paid", "Paid guides", len(paid), False)], "Guide categories")
+    categories = shelf_cards([(f"#{key}", image, alt, name, plural(len(items), "guide"), text) for key, name, image, alt, text, items in groups], "../")
+    sections = ('<section class="lx-sec lx-sec--paper" id="categories" aria-labelledby="guide-cats"><div class="lx-in"><h2 id="guide-cats">Categories</h2>'
+                f'<div class="shelves">{categories}</div></div></section>')
+    for key, name, *_, items in groups:
+        sections += (f'<section class="lx-sec lx-guides" id="{key}" aria-labelledby="{key}-title"><div class="lx-in"><h2 id="{key}-title">{esc(name)} guides</h2>'
+                     f'{listing(items)}</div></section>')
+    sections += ('<section class="lx-sec lx-guides" id="paid" aria-labelledby="paid-title"><div class="lx-in"><h2 id="paid-title">Paid guides</h2>'
+                 + (listing(paid) if paid else '<p class="lx-note">Paid guides are coming soon.</p>') + '</div></section>')
+    band = landing_band(crumb, "Guides", "Free guides to read online or print as PDFs, so you can work through them at your own pace. The online lessons stay free.",
+                        "images/guides/five-silly-programs/run-tock-run-finished.webp", "A cartoon floppy disk character runs from a purple goo monster towards a rocket",
+                        'Pictured: a chase game from <a href="five-silly-programs-run-tock-run.html">Five Seriously Silly Programs</a>')
+    side = f'<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n'
+    return landing_page(crumb, band + tabs, sections, side)
+
+
 def shop_page(guide=None):
     """guides/index.html (guide=None) or the selling page of one guide."""
-    title = guide["title"] if guide else "Guides"
-    lead = guide["summary"] if guide else "Printable PDF guides to work through at your own pace. The online lessons stay free."
-    crumb = '<a href="../index.html">Home</a> / ' + (f'<a href="index.html">Guides</a> / <span aria-current="page">{esc(title)}</span>'
-                                                    if guide else '<span aria-current="page">Guides</span>')
-    if guide:
-        free = guide["kind"] == "free"
-        body = booklet_card(guide["id"], free) + ('' if free else '<section class="lesson-card"><p>One purchase is for one person. For class or school use, '
-                                                  '<a href="../contact.html">contact us</a>.</p></section>\n')
-    else:
-        body = ""
-        for kind, heading in (("free", "Free guides"), ("paid", "Paid guides")):
-            cards = "".join(f'<a class="card card-link" href="{g["id"]}.html"><p class="card-label">{esc(g["tag"])}</p>'
-                            f'<h3 class="card-title">{esc(g["title"])}</h3><p class="card-text">{esc(g["summary"])}</p></a>' for g in shown_guides(kind))
-            inside = f'<div class="grid">{cards}</div>' if cards else f'<p>{heading} are coming soon.</p>'
-            body += f'<section class="lesson-card" id="{kind}"><h2 class="section-title">{heading}</h2>{inside}</section>\n'
+    if not guide:
+        return guides_index()
+    title = guide["title"]
+    crumb = f'<a href="../index.html">Home</a> / <a href="index.html">Guides</a> / <span aria-current="page">{esc(title)}</span>'
+    free = guide["kind"] == "free"
+    body = booklet_card(guide["id"], free) + ('' if free else '<section class="lesson-card"><p>One purchase is for one person. For class or school use, '
+                                              '<a href="../contact.html">contact us</a>.</p></section>\n')
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
-            f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(title)}</h1>\n<p class="lead no-clamp">{esc(lead)}</p>\n</section>\n'
+            f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(title)}</h1>\n<p class="lead no-clamp">{esc(guide["summary"])}</p>\n</section>\n'
             f'{body}</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
 
 
@@ -6180,7 +6208,7 @@ def category_tag(name):
 
 SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing-tl",
                "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming-tl",
-               "Video Game Articles": "cat--top10"}
+               "Video Game Articles": "cat--top10", "Artificial Intelligence": "cat--gaming"}
 SHELF_TEXT = {
     "computing-history": "How computers, networks and software developed, with sources for each story.",
     "gaming-history": "The companies, consoles and games that shaped video gaming, then and now.",
