@@ -9,8 +9,8 @@
    5. Order: the questions and the answers inside each question are shuffled on every page load and every reset
       (True / False questions always keep True first, then False).
       The answer key still matches, because each radio keeps its original number and each question keeps its data-q.
-   6. Past papers and theory questions (<form data-paper>): the questions keep their order and numbers, and only the answers
-      (or the rows of a tick table) are shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
+   6. Past papers and theory questions (<form data-paper>): the answers (or the rows of a tick table) are shuffled.
+      Past paper questions keep their order and numbers. Theory questions (data-shuffle) are shuffled and renumbered too. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
       A table with more marks ("m" in the key) gives 1 for each right row. A table with data-pick (list "pick" in the key)
       has one column of tick boxes: the visitor ticks that many, for 1 mark each.
       The order of the answers is saved in the browser, so the solved page (js/paper-solved.js) shows the same letters. */
@@ -22,6 +22,7 @@
   if (!form || !keyEl || !result) return;
   var reviewLink = result.querySelector(".quiz-review-link");
   var isPaper = form.hasAttribute("data-paper");
+  var moveCards = !isPaper || form.hasAttribute("data-shuffle");
 
   var key;
   try {
@@ -62,10 +63,12 @@
     if (!cards.length) return;
     var parent = cards[0].parentNode;
     var end = cards[cards.length - 1].nextSibling; // the cards are put back in front of this node
-    (isPaper ? cards : shuffle(cards)).forEach(function (card, i) {
-      if (!isPaper) {
+    (moveCards ? shuffle(cards) : cards).forEach(function (card, i) {
+      if (moveCards) {
         parent.insertBefore(card, end);
-        card.querySelector(".quiz-num").textContent = "Question " + (i + 1) + " of " + cards.length;
+        card.querySelector(".quiz-num").textContent = isPaper ? "Question " + (i + 1) : "Question " + (i + 1) + " of " + cards.length;
+        var ask = card.querySelector("[data-no]"); // theory questions show this number in the circle
+        if (ask) ask.setAttribute("data-no", i + 1);
       }
       var list = card.querySelector(".quiz-options");
       if (!list) { // a tick table: shuffle its rows (the columns stay in place). data-row still says which row it is.
@@ -92,7 +95,9 @@
   // A tick table saves the order of its rows (data-row).
   function saveOrder() {
     var order = {};
+    if (moveCards) order.cards = [];
     form.querySelectorAll(".quiz-q").forEach(function (card) {
+      if (moveCards) order.cards.push(card.getAttribute("data-q"));
       var inputs = card.querySelectorAll(".quiz-options input");
       if (inputs.length) order[card.getAttribute("data-q")] = Array.prototype.map.call(inputs, function (i) { return i.value; });
       var rows = card.querySelectorAll(".pp-ticks tbody tr");

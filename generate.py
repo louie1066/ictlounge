@@ -2514,7 +2514,7 @@ def theory_choice_content(item, page, lessons, preview):
     if page["solved"]:
         main = ('<div class="quiz-intro">\n<p>Every question with the correct answer marked and a short explanation. '
                 f'<a href="../{paper["url"]}">Take the test</a> first if you have not tried it yet.</p>\n'
-                '<p class="pp-order-note" hidden>The answers have the same letters and order as the last time you opened the test in this browser.</p>\n</div>\n'
+                '<p class="pp-order-note" hidden>The questions and answers are in the same order as the last time you opened the test in this browser.</p>\n</div>\n'
                 f'<div class="quiz" data-paper="{paper_id}">\n<div class="quiz-card">\n' + "\n".join(cards) + '\n</div>\n</div>\n</div>\n')
         lead = "The solved test: check your answers and see why each one is right."
     else:
@@ -2527,7 +2527,7 @@ def theory_choice_content(item, page, lessons, preview):
                 '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
                 'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
                 '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
-                + quiz_form("\n".join(cards), [answers], attrs=f' data-paper="{paper_id}"')
+                + quiz_form("\n".join(cards), [answers], attrs=f' data-paper="{paper_id}" data-shuffle')
                 + f'\n<p><a href="../{paper["solved_url"]}">See the solved test with all the answers</a></p>\n')
         lead = f"{len(cards)} multiple choice questions. Answer them all, then press Submit to see your score."
     return theory_layout(page, lead, main, lessons, preview)

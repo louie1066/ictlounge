@@ -1,6 +1,6 @@
 /* Solved past papers (lessons/<course>-<paper>-solved.html).
-   js/quiz.js shuffles the answers of a past paper test each time it is taken, and saves the new order in this browser.
-   This script puts the answers on the solved page in that same order, so the letters A to D match the test.
+   js/quiz.js shuffles the answers of a past paper test each time it is taken (and the questions of a theory test),
+   and saves the new order in this browser. This script puts the solved page in that same order, so it matches the test.
    If the test has not been taken in this browser, the page keeps the order it was built with. */
 (function () {
   "use strict";
@@ -9,11 +9,28 @@
   var name = "paper-order:" + paper.getAttribute("data-paper");
   var note = document.querySelector(".pp-order-note");
 
+  // Move the question cards into the saved order and renumber them (theory questions only).
+  function applyCards(saved) {
+    var byQ = {};
+    var cards = paper.querySelectorAll(".quiz-q");
+    cards.forEach(function (card) { byQ[card.getAttribute("data-q")] = card; });
+    if (!Array.isArray(saved) || saved.slice().sort().join() !== Object.keys(byQ).sort().join()) return;
+    var parent = cards[0].parentNode;
+    saved.forEach(function (value, i) {
+      var card = byQ[value];
+      parent.appendChild(card);
+      card.querySelector(".quiz-num").textContent = "Question " + (i + 1);
+      var ask = card.querySelector("[data-no]");
+      if (ask) ask.setAttribute("data-no", i + 1);
+    });
+  }
+
   // Move the answers of every question into the saved order and rewrite the letters.
   function apply() {
     var order;
     try { order = JSON.parse(localStorage.getItem(name)); } catch (e) { return; }
     if (!order || typeof order !== "object") return;
+    applyCards(order.cards);
     paper.querySelectorAll(".quiz-q").forEach(function (card) {
       var list = card.querySelector(".quiz-options");
       var saved = order[card.getAttribute("data-q")];
