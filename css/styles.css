@@ -12275,8 +12275,8 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .quiz .pp-ticks { width: min(100%, 40rem); margin: 0; }
 .quiz .pp-ticks tbody th { vertical-align: middle; text-align: left; font-weight: 400; background: none; color: var(--text); }
 .quiz .pp-ticks thead th { width: 7.5rem; text-align: center; }
-.quiz .pp-ticks tbody td { padding: 0; text-align: center; }
-.pp-tick { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.quiz .pp-ticks tbody td { height: 1px; padding: 0; text-align: center; }   /* the height lets the tick box label fill a tall cell */
+.pp-tick { display: grid; place-items: center; box-sizing: border-box; height: 100%; min-height: 44px; cursor: pointer; }
 .pp-tick input { appearance: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border: 2px solid var(--text-muted); border-radius: 4px; background: var(--surface); color: var(--text); cursor: pointer; }
 .pp-tick input:checked { border-color: var(--accent-cyan); }
 .pp-tick input:checked::before { content: "\2713"; font-size: 1.15rem; font-weight: 700; line-height: 1; }
@@ -12289,6 +12289,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .pp-tick.is-picked-wrong input:checked::before { content: "\2717"; }
 .pp-tick input:disabled { cursor: default; }
 @media (max-width: 767.98px) { .quiz .pp-ticks thead th { width: 5.6rem; padding: 6px 4px; font-size: 0.8rem; } }
+
+.pp-ticks.is-full .pp-tick:has(input:not(:checked)) { opacity: 0.45; }   /* "Tick four": the other boxes, once four are ticked */
+@media (max-width: 767.98px) { .quiz .pp-ticks--3 thead th { width: 4.3rem; padding: 6px 2px; font-size: 0.74rem; } }
 
 /* An input form shown as a picture (always white, like a screenshot). The small serif labels and uneven boxes are part of the question. */
 .pp-form { max-width: 480px; aspect-ratio: 4 / 3; box-sizing: border-box; padding: 8px 14px 8px 18px; border: 1px solid #1f2937; border-radius: 12px; background: #ffffff; color: #111827; font: 11px/1.2 "Times New Roman", Times, serif; }
@@ -12321,6 +12324,21 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (max-width: 767.98px) {
   .pp-sheet :is(th, td):nth-child(n+7), .pp-sheet tr:first-child td:nth-child(n+3), .pp-sheet-spare { display: none; }
   .pp-chart { padding: 8px 4px 0; border-top: 1px solid var(--text-muted); }
+}
+
+/* Part of a spreadsheet with no chart. Long text wraps, and the sheet scrolls sideways if it still does not fit. */
+.pp-cells { width: fit-content; max-width: 100%; overflow-x: auto; border: 1px solid var(--text-muted); background: var(--surface); }
+.quiz .pp-cells table { margin: 0; border-collapse: collapse; font-size: 0.85rem; line-height: 1.2; }
+.quiz .pp-cells :is(th, td) { height: 24px; min-width: 2.4rem; box-sizing: border-box; padding: 2px 8px; border: 1px solid var(--border); text-align: left; font-weight: 400; color: var(--text); background: none; }
+.quiz .pp-cells thead :is(th, td), .quiz .pp-cells tbody th { text-align: center; background: var(--table-head); }
+.quiz .pp-cells .pp-num { text-align: right; }
+.quiz .pp-cells :is(thead td, tbody th) { min-width: 28px; padding: 2px 4px; }
+.quiz .pp-cows :is(th, td) { text-align: left; }
+@media (max-width: 767.98px) {
+  .quiz .pp-cells table { font-size: 0.74rem; }
+  .quiz .pp-cells :is(th, td) { min-width: 1.6rem; padding: 2px 4px; }
+  .quiz .pp-cows { font-size: 0.74rem; }
+  .quiz .pp-cows :is(th, td) { padding: 6px 4px; }
 }
 
 /* Text before and after it was reformatted: side by side on desktop. Always the page colours, so bold and spacing are easy to compare. */

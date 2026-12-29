@@ -2061,8 +2061,14 @@ def load_papers(lessons):
             if not (q.get("no") and q.get("q") and q.get("explain")):
                 problems.append(f"{where}: needs no, q and explain")
             if "rows" in q:
-                if len(q.get("columns", [])) != 2 or any(len(r) != 2 or r[1] not in (0, 1) for r in q["rows"]):
-                    problems.append(f"{where}: a tick table needs two columns, and rows of [text, 0 or 1]")
+                width = len(q.get("columns", []))
+                if width not in (2, 3) or any(len(r) != 2 or r[1] not in range(width) for r in q["rows"]):
+                    problems.append(f"{where}: a tick table needs two or three columns, and rows of [text, column number from 0]")
+                if q.get("marks", 2) not in (2, len(q["rows"])):
+                    problems.append(f"{where}: marks must be 2, or 1 for each row")
+            elif "pick" in q:
+                if not q["pick"] or not set(q["pick"]) < set(q.get("items", [])):
+                    problems.append(f"{where}: every text in pick must also be in items")
             elif "tf" not in q and (not q.get("correct") or len({q["correct"], *q.get("wrong", [])}) != 4 or len(q["wrong"]) != 3):
                 problems.append(f"{where}: needs correct and three different wrong answers")
             if q.get("scene") and q["scene"] not in data.get("scenes", {}):
@@ -2081,8 +2087,22 @@ def load_papers(lessons):
 
 
 def paper_marks(paper):
-    """Total marks: 2 for each tick table and 1 for every other question."""
-    return sum(2 if "rows" in q else 1 for q in paper["questions"])
+    """Total marks for a paper (see question_marks)."""
+    return sum(question_marks(q) for q in paper["questions"])
+
+
+def question_marks(q):
+    """2 for a tick table, unless "marks" says 1 for each row; 1 for each item to pick; 1 for any other question."""
+    return q.get("marks", 2) if "rows" in q else len(q["pick"]) if "pick" in q else 1
+
+
+def paper_marking(paper):
+    """The sentence on the page that explains how the marks are given. It only mentions the kinds of table in this paper."""
+    qs = paper["questions"]
+    if all(question_marks(q) == 2 for q in qs if "rows" in q) and not any("pick" in q for q in qs):
+        return ("Each question is worth 1 mark and each tick table is worth 2: four correct ticks earn 2 marks, and two or three earn 1 mark.")
+    return ("Each multiple choice question is worth 1 mark. A tick table is worth 2 marks (four correct ticks earn 2 marks, and two or "
+            "three earn 1 mark), unless it says 1 mark for each correct tick.")
 
 
 def paper_summary(paper):
@@ -2104,7 +2124,8 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
     title, href = ((paper["units"][ref[5:]], f'../{paper["course_key"]}/{ref[5:]}.html') if ref.startswith("unit:")
                    else (paper["lessons"][ref], f"{ref}.html"))
     entry = {"explain": q["explain"], "lesson": title, "href": href}
-    kind = "Tick one box in each row" if "rows" in q else "True or false" if "tf" in q else "Choose one answer"
+    each = ". 1 mark for each correct tick"
+    kind = "Tick one box in each row" + (each if q.get("marks", 2) != 2 else "") if "rows" in q else f'Tick {len(q["pick"])} boxes{each}' if "pick" in q else "True or false" if "tf" in q else "Choose one answer"
     if part[1] > 1:
         kind = f"Point {part[0]} of {part[1]}. {kind}"
     stem = ""
@@ -2116,6 +2137,7 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
     stem += "".join((PAPER_DIR / paper["stem"] / f"{name}.html").read_text(encoding="utf-8") for name in q.get("show", []))
     if "rows" in q:
         entry["rows"] = [r[1] for r in q["rows"]]
+        entry["m"] = question_marks(q)
         heads = "".join(f'<th scope="col">{esc(c)} <span aria-hidden="true">(&#10003;)</span></th>' for c in q["columns"])
         rows = "".join(
             f'<tr><th scope="row">{esc(text)}</th>' + "".join(
@@ -2123,7 +2145,17 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
                 f'aria-label="{esc(text)} {esc(col)}"{(" checked" if c == right else "") + " disabled" if solved else ""}></label></td>'
                 for c, col in enumerate(q["columns"])) + "</tr>"
             for r, (text, right) in enumerate(q["rows"]))
-        answers = (f'<table class="lesson-table pp-ticks"><thead><tr><td></td>{heads}</tr></thead><tbody>{rows}</tbody></table>')
+        wide = " pp-ticks--3" if len(q["columns"]) == 3 else ""
+        answers = (f'<table class="lesson-table pp-ticks{wide}"><thead><tr><td></td>{heads}</tr></thead><tbody>{rows}</tbody></table>')
+    elif "pick" in q:
+        # One column of tick boxes. js/quiz.js stops the visitor ticking more than the number asked for (data-pick).
+        entry["pick"] = [k for k, text in enumerate(q["items"]) if text in q["pick"]]
+        rows = "".join(
+            f'<tr><th scope="row">{esc(text)}</th><td><label class="pp-tick{" is-answer" if solved and k in entry["pick"] else ""}">'
+            f'<input type="checkbox" name="q{n}" value="{k}" aria-label="{esc(text)}"{(" checked" if k in entry["pick"] else "") + " disabled" if solved else ""}></label></td></tr>'
+            for k, text in enumerate(q["items"]))
+        answers = (f'<table class="lesson-table pp-ticks" data-pick="{len(q["pick"])}"><thead><tr><td></td><th scope="col">Tick '
+                   f'<span aria-hidden="true">(&#10003;)</span></th></tr></thead><tbody>{rows}</tbody></table>')
     else:
         options, answer = test_options(q, slot)
         entry.update({"a": answer, "text": options[answer]})
@@ -2147,7 +2179,7 @@ def paper_content(paper, lessons, preview, solved=False):
     course = CATEGORIES[key][0]
     qs = paper["questions"]
     slots = answer_slots([4] * len(qs), hashlib.sha256(json.dumps(qs, sort_keys=True).encode("utf-8")).hexdigest(),
-                         [0 if "rows" in q else (0 if q["tf"] else 1) if "tf" in q else None for q in qs])
+                         [0 if "rows" in q or "pick" in q else (0 if q["tf"] else 1) if "tf" in q else None for q in qs])
     counts = {no: sum(1 for q in qs if q["no"] == no) for no in {q["no"] for q in qs}}
     used, scenes, cards, answers = {}, set(), [], []
     for n, q in enumerate(qs, 1):
@@ -2169,8 +2201,7 @@ def paper_content(paper, lessons, preview, solved=False):
         main = ('<div class="quiz-intro">\n<h2>How the test works</h2>\n'
                 '<p>The questions are in the same order as the paper and keep its numbers. A question worth several marks is split into points, '
                 'so you will see some numbers more than once. Only one answer is correct for each question.</p>\n'
-                f'<p>The test is out of {paper_marks(paper)}. Each question is worth 1 mark and each tick table is worth 2: four correct ticks earn '
-                '2 marks, and two or three earn 1 mark.</p>\n'
+                f'<p>The test is out of {paper_marks(paper)}. {paper_marking(paper)}</p>\n'
                 '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
                 'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
                 '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
