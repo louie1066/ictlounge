@@ -53,26 +53,60 @@
    },
    {
     "no": "4",
-    "q": "In a graphical user interface, what is an icon?",
-    "correct": "A small picture that stands for a file, folder or program",
-    "wrong": [
-     "A separate area of the screen that shows a program",
-     "A list of options that drops down from the top",
-     "An arrow that moves when the mouse is moved"
+    "q": "Tick the part of a graphical user interface that each description matches.",
+    "columns": [
+     "Window",
+     "Icon",
+     "Menu"
     ],
-    "explain": "Icons are the I in WIMP. The wrong answers describe a window, a menu and a pointer.",
+    "rows": [
+     [
+      "A small picture that stands for a program",
+      1
+     ],
+     [
+      "A list of options that drops down",
+      2
+     ],
+     [
+      "A separate area of the screen that shows a program",
+      0
+     ],
+     [
+      "Two of these can show two programs side by side",
+      0
+     ]
+    ],
+    "explain": "Windows, icons and menus are the first three parts of WIMP. The P stands for pointer.",
     "lesson": "operating-systems"
    },
    {
     "no": "5",
-    "q": "A museum puts a square code beside each painting. Visitors point their phone cameras at it to open a web page. What is the code called?",
-    "correct": "A QR code",
-    "wrong": [
-     "A magnetic stripe",
-     "An RFID tag",
-     "A check digit"
+    "q": "Tick the device that reads each item.",
+    "columns": [
+     "Barcode reader",
+     "RFID reader",
+     "Magnetic stripe reader"
     ],
-    "explain": "A QR code can store a web address, and a phone camera can read it.",
+    "rows": [
+     [
+      "A tag in the ear of a cow, read by radio waves",
+      1
+     ],
+     [
+      "The black lines on a packet of biscuits",
+      0
+     ],
+     [
+      "The dark strip on the back of a hotel door card",
+      2
+     ],
+     [
+      "A tag inside a box that is still closed",
+      1
+     ]
+    ],
+    "explain": "A barcode reader needs to see the lines, and a stripe is pulled through its reader. RFID uses radio waves, so the tag does not have to be seen.",
     "lesson": "direct-input-devices"
    },
    {
@@ -113,38 +147,67 @@
    },
    {
     "no": "9",
-    "q": "A television company needs to keep a very large archive of old programmes as cheaply as possible. Why might it choose magnetic hard disks instead of solid-state drives?",
-    "correct": "They hold more data at a lower cost",
-    "wrong": [
-     "They work without a power supply",
-     "They are quicker at finding files",
-     "They are harder to damage in a fall"
+    "q": "A television company keeps a very large archive of old programmes. Tick two reasons for choosing magnetic hard disks instead of solid-state drives.",
+    "items": [
+     "They find files more quickly",
+     "They cost less for each gigabyte",
+     "They have no moving parts",
+     "They are harder to damage in a fall",
+     "They are sold in larger sizes"
     ],
-    "explain": "Hard disks are available in larger sizes and cost less for each gigabyte. Solid-state drives are faster and tougher.",
+    "pick": [
+     "They cost less for each gigabyte",
+     "They are sold in larger sizes"
+    ],
+    "explain": "Hard disks are cheaper and larger, which suits a huge archive. Solid-state drives are faster and tougher.",
     "lesson": "comparison-of-storage-media"
    },
    {
     "no": "10",
-    "q": "A chef gives an online lesson to 800 people. They can see and hear the chef, but they cannot see or talk to each other. What is this called?",
-    "correct": "A web-conference",
-    "wrong": [
-     "An audio-conference",
-     "A video-conference",
-     "An email group"
+    "q": "Tick the type of conference that each example describes.",
+    "columns": [
+     "Audio",
+     "Video",
+     "Web"
     ],
-    "explain": "A web-conference is mainly one-way: one person presents to a large audience.",
+    "rows": [
+     [
+      "A chef shows 800 people how to cook, but cannot see them",
+      2
+     ],
+     [
+      "Four friends can hear each other but see no pictures",
+      0
+     ],
+     [
+      "Two teams see and hear each other on large screens",
+      1
+     ],
+     [
+      "One trainer presents slides to hundreds of new staff",
+      2
+     ]
+    ],
+    "explain": "An audio-conference has only sound. In a video-conference everybody can be seen, and a web-conference is mainly one-way.",
     "lesson": "electronic-conferencing"
    },
    {
     "no": "11",
-    "q": "Which device is needed for a video-conference but not for an audio-conference?",
-    "correct": "Webcam",
-    "wrong": [
+    "q": "Tick three devices that a person needs to take part fully in a video-conference.",
+    "items": [
+     "Webcam",
+     "Barcode reader",
      "Microphone",
-     "Speaker",
-     "Router"
+     "Plotter",
+     "Joystick",
+     "Speaker"
     ],
-    "explain": "A webcam captures the moving pictures. An audio-conference uses sound only.",
+    "pick": [
+     "Webcam",
+     "Microphone",
+     "Speaker"
+    ],
+    "explain": "The webcam sends the pictures, the microphone sends the voice, and the speaker plays the voices of the other people.",
     "lesson": "electronic-conferencing"
    },
    {
@@ -185,14 +248,19 @@
    },
    {
     "no": "15",
-    "q": "A call centre worker leans forward over a low desk all day and has back pain. Which change would help most?",
-    "correct": "An adjustable chair with a backrest",
-    "wrong": [
+    "q": "A call centre worker leans forward over a low desk all day and has back pain. Tick two changes that would help.",
+    "items": [
      "A keyboard with larger keys",
      "A brighter computer screen",
-     "A mouse without a cable"
+     "An adjustable chair with a backrest",
+     "A mouse without a cable",
+     "Regular breaks to stand and stretch"
     ],
-    "explain": "Back pain is often caused by poor posture. An adjustable chair helps the worker to sit upright.",
+    "pick": [
+     "An adjustable chair with a backrest",
+     "Regular breaks to stand and stretch"
+    ],
+    "explain": "Back pain is often caused by poor posture and by sitting still for too long.",
     "lesson": "effects-of-ict-on-health"
    },
    {
@@ -221,14 +289,21 @@
    },
    {
     "no": "18",
-    "q": "What does a mini statement from an ATM show?",
-    "correct": "The last few payments into and out of the account",
-    "wrong": [
-     "Every payment made since the account was opened",
-     "The PIN and the expiry date of the bank card",
-     "The amount of cash that is left in the machine"
+    "q": "Tick three things that a customer can do at many ATMs.",
+    "items": [
+     "Print a mini statement",
+     "Repair a broken bank card",
+     "Change a PIN",
+     "Post a parcel",
+     "Pay a bill",
+     "Get advice from a bank manager"
     ],
-    "explain": "A mini statement is a short printed list of recent transactions, with dates and amounts.",
+    "pick": [
+     "Print a mini statement",
+     "Change a PIN",
+     "Pay a bill"
+    ],
+    "explain": "An ATM offers many services besides cash. It cannot give personal advice, so a customer must speak to a person for that.",
     "lesson": "banking-applications"
    },
    {
@@ -281,14 +356,30 @@
    },
    {
     "no": "23",
-    "q": "What does a system specification contain?",
-    "correct": "The hardware and software that the new system needs",
-    "wrong": [
-     "The mistakes that were found during testing",
-     "The questions that were asked in an interview",
-     "The help pages that users will read"
+    "q": "A shop gets a system specification for its new stock system. Tick whether each item in it is hardware or software.",
+    "columns": [
+     "Hardware",
+     "Software"
     ],
-    "explain": "After studying the current system, the analyst chooses suitable hardware and software and gives a reason for each choice.",
+    "rows": [
+     [
+      "Barcode scanner",
+      0
+     ],
+     [
+      "Database program",
+      1
+     ],
+     [
+      "Operating system",
+      1
+     ],
+     [
+      "Receipt printer",
+      0
+     ]
+    ],
+    "explain": "A system specification lists the hardware and the software that a new system needs, with a reason for each choice.",
     "lesson": "stage-1-systems-analysis"
    },
    {
@@ -329,12 +420,17 @@
    },
    {
     "no": "27",
-    "q": "Jon gets an email that says: “Dear customer, your account will close in one hour. Click here.” What is the safest thing to do?",
-    "correct": "Report the email and delete it without clicking",
-    "wrong": [
+    "q": "Jon gets an email that says: “Dear customer, your account will close in one hour. Click here.” Tick two safe things to do.",
+    "items": [
      "Click the link to see if the website looks real",
-     "Reply and ask the sender to prove who they are",
-     "Forward it to friends to ask what they think"
+     "Report the email as phishing",
+     "Reply and ask who sent it",
+     "Forward it to friends to ask what they think",
+     "Delete the email"
+    ],
+    "pick": [
+     "Report the email as phishing",
+     "Delete the email"
     ],
     "explain": "An urgent message with a link is a sign of phishing. Clicking or replying could put his data at risk.",
     "lesson": "threats-to-data"
@@ -353,14 +449,31 @@
    },
    {
     "no": "29",
-    "q": "Customers give a shop their email addresses for delivery messages. The shop then sells the addresses to an advertiser. Which data protection principle does this break?",
-    "correct": "Data must be used only for its stated purpose",
-    "wrong": [
-     "Data must be accurate and kept up to date",
-     "Data must be deleted when it is no longer needed",
-     "Data must be backed up in case it is lost"
+    "q": "Tick the data protection rule that is broken in each example.",
+    "columns": [
+     "Do not keep data too long",
+     "Keep data accurate",
+     "Use data only for its stated purpose"
     ],
-    "explain": "The addresses were collected for delivery messages. Selling them is a different use, and the customers did not agree to it.",
+    "rows": [
+     [
+      "A shop sells email addresses that it collected for deliveries",
+      2
+     ],
+     [
+      "A gym still has the data of a member who left nine years ago",
+      0
+     ],
+     [
+      "A dentist writes to an old address, although the patient gave a new one",
+      1
+     ],
+     [
+      "A school gives emergency phone numbers to a toy shop",
+      2
+     ]
+    ],
+    "explain": "Data must be deleted when it is no longer needed, kept up to date, and used only for the reason it was collected.",
     "lesson": "personal-data-and-the-data-protection-act"
    },
    {
@@ -476,14 +589,30 @@
    },
    {
     "no": "39",
-    "q": "Which section of an HTML page holds the text and images that visitors see in the browser window?",
-    "correct": "The body",
-    "wrong": [
-     "The head",
-     "The metatag",
-     "The stylesheet"
+    "q": "Tick the section of a web page that holds each item.",
+    "columns": [
+     "Head",
+     "Body"
     ],
-    "explain": "The body holds the content of the page. The head holds information about the page, such as its title and metatags.",
+    "rows": [
+     [
+      "The title in the browser tab",
+      0
+     ],
+     [
+      "A photo of a school",
+      1
+     ],
+     [
+      "A table of opening times",
+      1
+     ],
+     [
+      "The metatags",
+      0
+     ]
+    ],
+    "explain": "The body holds the content that visitors see on the page. The head holds information about the page.",
     "lesson": "unit:website-authoring"
    },
    {

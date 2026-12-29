@@ -9,8 +9,8 @@
    5. Order: the questions and the answers inside each question are shuffled on every page load and every reset
       (True / False questions always keep True first, then False).
       The answer key still matches, because each radio keeps its original number and each question keeps its data-q.
-   6. Past papers and theory questions (<form data-paper>): the questions keep their order and numbers, and only the answers are
-      shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
+   6. Past papers and theory questions (<form data-paper>): the questions keep their order and numbers, and only the answers
+      (or the rows of a tick table) are shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
       A table with more marks ("m" in the key) gives 1 for each right row. A table with data-pick (list "pick" in the key)
       has one column of tick boxes: the visitor ticks that many, for 1 mark each.
       The order of the answers is saved in the browser, so the solved page (js/paper-solved.js) shows the same letters. */
@@ -68,7 +68,11 @@
         card.querySelector(".quiz-num").textContent = "Question " + (i + 1) + " of " + cards.length;
       }
       var list = card.querySelector(".quiz-options");
-      if (!list) return; // a tick table
+      if (!list) { // a tick table: shuffle its rows (the columns stay in place). data-row still says which row it is.
+        var body = card.querySelector(".pp-ticks tbody");
+        if (body) shuffle(Array.prototype.slice.call(body.children)).forEach(function (tr) { body.appendChild(tr); });
+        return;
+      }
       var opts = Array.prototype.slice.call(list.children);
       // True / False questions (two options) keep True first and False second; only four-option answers are shuffled.
       (opts.length === 2 ? opts : shuffle(opts)).forEach(function (li, pos) {
@@ -85,11 +89,14 @@
   }
 
   // Past papers: save the order of the answers in each question, as {question: [radio values]}, for the solved page.
+  // A tick table saves the order of its rows (data-row).
   function saveOrder() {
     var order = {};
     form.querySelectorAll(".quiz-q").forEach(function (card) {
       var inputs = card.querySelectorAll(".quiz-options input");
       if (inputs.length) order[card.getAttribute("data-q")] = Array.prototype.map.call(inputs, function (i) { return i.value; });
+      var rows = card.querySelectorAll(".pp-ticks tbody tr");
+      if (rows.length) order[card.getAttribute("data-q")] = Array.prototype.map.call(rows, function (tr) { return tr.getAttribute("data-row"); });
     });
     try { localStorage.setItem("paper-order:" + form.getAttribute("data-paper"), JSON.stringify(order)); } catch (e) { /* storage is off: the solved page keeps its own order */ }
   }
@@ -193,7 +200,8 @@
   // Mark a tick table: colour the cells and return the number of rows ticked correctly.
   function markRows(fs, answers) {
     var good = 0;
-    fs.querySelectorAll(".pp-ticks tbody tr").forEach(function (tr, r) {
+    fs.querySelectorAll(".pp-ticks tbody tr").forEach(function (tr) {
+      var r = Number(tr.getAttribute("data-row")); // the rows are shuffled, so the place on the page is not the row number
       tr.querySelectorAll("input").forEach(function (input) {
         var cell = input.closest(".pp-tick");
         if (Number(input.value) === answers[r]) {

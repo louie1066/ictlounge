@@ -17,14 +17,17 @@
     paper.querySelectorAll(".quiz-q").forEach(function (card) {
       var list = card.querySelector(".quiz-options");
       var saved = order[card.getAttribute("data-q")];
+      // A tick table has rows instead of a list of options: its rows are moved in the same way.
+      var isTable = !list;
+      if (isTable) list = card.querySelector(".pp-ticks tbody");
       if (!list || !Array.isArray(saved)) return;
       var byValue = {};
-      Array.prototype.forEach.call(list.children, function (li) { byValue[li.querySelector("input").value] = li; });
+      Array.prototype.forEach.call(list.children, function (el) { byValue[isTable ? el.getAttribute("data-row") : el.querySelector("input").value] = el; });
       // Skip a saved order that does not fit this question (the paper may have changed since the test was taken).
       if (saved.slice().sort().join() !== Object.keys(byValue).sort().join()) return;
       saved.forEach(function (value, pos) {
         list.appendChild(byValue[value]);
-        byValue[value].querySelector(".quiz-letter").textContent = "ABCD".charAt(pos);
+        if (!isTable) byValue[value].querySelector(".quiz-letter").textContent = "ABCD".charAt(pos);
       });
     });
     if (note) note.hidden = false;
