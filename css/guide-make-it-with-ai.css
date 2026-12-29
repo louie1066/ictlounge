@@ -94,3 +94,11 @@
 .sg-guide .miw .btn{color:#fff}
 .sg-guide .miw .see,.sg-guide .miw .see *{min-width:0;overflow-wrap:anywhere}
 @media (max-width:640px){.sg-guide .miw .go,.sg-guide .miw .two,.sg-guide .miw .form,.sg-guide .miw .facts{grid-template-columns:1fr}.sg-guide .miw .paper{overflow-x:auto}.sg-guide .miw .see{white-space:normal}.sg-guide .miw .see .k{white-space:normal}.sg-guide .miw .bub.you{margin-left:24px !important;width:auto !important}.sg-guide .miw .bub.ai{margin-right:12px}}
+/* also used by Artificial Intelligence, Step by Step */
+.sg-guide .miw .see{display:block;margin:8px 0 12px}
+.sg-guide .miw .facts.one{grid-template-columns:1fr}
+.sg-guide .miw .cite{font-size:.75em;vertical-align:super}
+.sg-guide .miw code{white-space:pre-wrap;overflow-wrap:anywhere}
+.sg-guide .miw .step>div{min-width:0}
+.sg-guide .miw .opts{list-style:none;padding-left:4px}
+.sg-guide .miw .try .c>:last-child,.sg-guide .miw .note>div>:last-child{margin-bottom:0}
