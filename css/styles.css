@@ -3044,6 +3044,7 @@ select,
 .wimp-initial {
   color: #d84315;
 }
+strong:has(> .wimp-initial) { font-size: 1.2em; }
 
 
 /* ---------- Unit overview pages ---------- */
