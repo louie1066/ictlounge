@@ -2056,6 +2056,9 @@ def test_body(test):
 # "Past Paper Practice" card on the course page. The drawings of a paper are HTML files in content/past-papers/<paper>/.
 # See content/past-papers/README.md for the format. The page uses the unit test cards, js/quiz.js and the .quiz- styles.
 PAPER_DIR = ROOT / "content" / "past-papers"
+# Off since 29 Dec 2026 while the Cambridge copyright question is open: no paper pages, overview, card, menu links,
+# search or sitemap entries. The files in content/past-papers stay. True puts them all back.
+PAPERS_LIVE = False
 PAPER_CARD = "Past Paper Practice"
 PAPERS = []   # filled by main()
 # Landing screen of the card: <course>/past-paper-practice.html, text in content/past-papers/overview.html.
@@ -10923,7 +10926,7 @@ def main():
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
     lessons = sorted(lessons + load_summaries(lessons) + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
-    PAPERS[:] = load_papers(lessons)
+    PAPERS[:] = load_papers(lessons) if PAPERS_LIVE else []
     # News sections: Tech News is always built. AI News and Gaming News are built and linked only once they have a weekly page.
     news = []   # [(section key, weekly pages, newest first)]
     for key in NEWS_SECTIONS:
