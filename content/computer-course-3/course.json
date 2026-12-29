@@ -1,0 +1,111 @@
+{
+ "title": "Computer Basics: Power User",
+ "page_title": "Advanced computer course: Windows power user, free",
+ "intro": "Use the tools that repair shops use. You practise on the page, so a mistake cannot harm your own computer. Tess now looks after all the PCs at the garden, and Ivan wants to learn too.",
+ "description": "Free advanced computer course: Windows system tools, repair commands, encryption, virtual machines, bootable USB sticks, FFmpeg and automatic backups.",
+ "level": "Advanced",
+ "lang": "win",
+ "teaches": "Event Viewer, services, partitions, UEFI and the registry, chkdsk, DISM, sfc and winget, accounts, encryption, firewall and permissions, virtual machines, clean installs, bootable USB sticks, re-encoding video with FFmpeg, backup scripts and Task Scheduler",
+ "before": "Do <a href=\"../computer-course-2/index.html\">Computer Basics Intermediate</a> first. The <a href=\"../cmd-course/index.html\">Command Prompt course</a> also helps. For ages 12 and up, and for adults of any age.",
+ "device_note": "Best on a computer or tablet with a bigger screen. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea and then lets you try it.",
+  "<strong>Practise with safe activities:</strong> you work on a pretend PC that lives only on this page. It cannot see or change your own computer. <strong>Submit</strong> checks your work and tells you what to do next.",
+  "<strong>Be careful on a real PC:</strong> some of these tools can erase files. Read the red warnings, back up first and ask an adult if the PC is not yours.",
+  "<strong>One story:</strong> Tess looks after the PCs at Green Lane Community Garden, a made-up garden. Ivan helps her.",
+  "<strong>Your own PC:</strong> names and buttons can change with updates, and Windows 11 Home does not have every tool.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC."
+ ],
+ "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. Linux is a registered trademark of Linus Torvalds. This course is not made or endorsed by any company it names.",
+ "next_course": {
+  "href": "../cmd-course/index.html",
+  "label": "Next: Command Prompt"
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "System Tools",
+   "summary": "How to read the Event Viewer, check services, change partitions and find your way in UEFI and the registry.",
+   "file": "section-1.json",
+   "picture": {
+    "src": "computer-course-3/section-1.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A shed desk with a monitor showing a gear and a list, a toolbox and a plant"
+   }
+  },
+  {
+   "number": 2,
+   "title": "Repair by Command",
+   "summary": "How to open a command window as administrator, check a drive, repair Windows and update your apps.",
+   "file": "section-2.json",
+   "picture": {
+    "src": "computer-course-3/section-2.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A shed desk with a laptop showing a command window, a wrench, a shield and a potted plant"
+   }
+  },
+  {
+   "number": 3,
+   "title": "Lock It Down",
+   "summary": "How to set up safer accounts, encrypt a drive, check the firewall, set permissions and get remote help safely.",
+   "file": "section-3.json",
+   "picture": {
+    "src": "computer-course-3/section-3.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A laptop on a garden shed desk with a shield, a padlock and a key beside it"
+   }
+  },
+  {
+   "number": 4,
+   "title": "Virtual Machines and a Clean Install",
+   "summary": "How to run a PC inside your PC, test things safely and install Windows again from the start.",
+   "file": "section-4.json",
+   "picture": {
+    "src": "computer-course-3/section-4.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A shed desk with a monitor showing a PC inside a window, a USB stick and a plant"
+   }
+  },
+  {
+   "number": 5,
+   "title": "Portable Systems on USB",
+   "summary": "How a PC starts, and how to make USB sticks that install Windows, repair a PC or run Linux.",
+   "file": "section-5.json",
+   "picture": {
+    "src": "computer-course-3/section-5.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A shed workbench with a laptop, three USB sticks and a plant"
+   }
+  },
+  {
+   "number": 6,
+   "title": "Re-encode Video",
+   "summary": "How video files work, and how to make them smaller, shorter or playable on other devices with FFmpeg.",
+   "file": "section-6.json",
+   "picture": {
+    "src": "computer-course-3/section-6.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A film clip going through a command window and coming out as a smaller clip, beside a plant and a watering can"
+   }
+  },
+  {
+   "number": 7,
+   "title": "Automate and Final Project",
+   "summary": "How to write a backup script, run it on a schedule and bring everything together in one plan.",
+   "file": "section-7.json",
+   "picture": {
+    "src": "computer-course-3/section-7.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A laptop on a shed desk beside a calendar, a backup drive and a plant"
+   }
+  }
+ ]
+}

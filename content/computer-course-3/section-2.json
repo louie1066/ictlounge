@@ -1,0 +1,2114 @@
+{
+ "lessons": [
+  {
+   "id": "terminal-as-administrator",
+   "title": "Terminal as Administrator",
+   "summary": "Open a command window with full rights, and know when you need one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two kinds of window",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> An administrator window can change or remove almost anything. Run only commands that you understand. If the PC is not yours, work with an adult.</p></aside><p>Most of the time a command window has ordinary rights. An <strong>elevated</strong> window has administrator rights, so it may change Windows itself. Tess needs one to repair the garden's PCs.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Elevated",
+       "say": "Running with administrator rights."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The question Windows asks",
+     "html": "<p><strong>User Account Control</strong>, or <strong>UAC</strong>, checks with you before an app gets those rights. It asks: <em>Do you want to allow this app to make changes to your device?</em> On some accounts it wants an administrator password.</p><!--term--><p>Read the app name first. Choose <strong>No</strong> if a question appears that you did not expect.</p>",
+     "terms": [
+      {
+       "word": "User Account Control",
+       "say": "The Windows question that guards administrator rights."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/uac-question.svg",
+      "alt": "A Windows question asking whether an app may make changes, with Yes and No buttons.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "How to open one",
+     "html": "<p>Press <strong>Win+X</strong>, or right-click Start, and choose <strong>Terminal (Admin)</strong>. Terminal opens <strong>PowerShell</strong> unless someone has changed that setting.</p><p>For <strong>Command Prompt</strong>, type <code>cmd</code> in Search, right-click <strong>Command Prompt</strong> and choose <strong>Run as administrator</strong>. The repair commands in this section work in both.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: meet a refusal",
+     "html": "<p>Tess opened an ordinary window by mistake. Type <code>sfc /scannow</code>, a command that checks Windows files, and press Enter. Read what comes back.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Command Prompt",
+      "prompt": "C:\\Users\\Tess>",
+      "vars": {
+       "tried": false
+      },
+      "words": [
+       "sfc",
+       "/scannow"
+      ],
+      "intro": [],
+      "commands": [
+       {
+        "like": "^sfc ?/scannow$",
+        "cases": [
+         {
+          "set": {
+           "tried": true
+          },
+          "out": [
+           "You must be an administrator running a console session in order to use the sfc utility."
+          ],
+          "tip": "The command is spelled correctly. The window lacks the rights to run it."
+         }
+        ]
+       }
+      ],
+      "tips": [
+       {
+        "like": "sfc",
+        "tip": "Type sfc, a space, then /scannow."
+       }
+      ],
+      "do": [
+       [
+        "type",
+        {
+         "line": "sfc /scannow"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You have seen the refusal",
+       "fail": "Type sfc /scannow and press Enter.",
+       "what": "v.tried",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type sfc /scannow.",
+      "Press Enter."
+     ],
+     "hint": "Two parts with one space between them."
+    },
+    {
+     "type": "learn",
+     "title": "Which window is this?",
+     "html": "<p>Check before you type. An elevated window often has <strong>Administrator</strong> in its title. A Command Prompt opened this way often starts in <code>C:\\Windows\\System32</code>, while a normal one starts in your own user folder.</p><p>A refusal that mentions administrator, elevated rights or <em>Access Denied</em> is another clue.</p>",
+     "image": {
+      "src": "computer-course-3/two-windows.svg",
+      "alt": "A normal command window beside an administrator command window with different titles and folders.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: open the right window",
+     "html": "<p>Press <strong>Right-click Start</strong> and choose <strong>Terminal (Admin)</strong>. Read the app name in the question, then press <strong>Yes</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Tess's PC",
+      "icon": "tools",
+      "vars": {
+       "opened": false
+      },
+      "start": "main",
+      "pages": {
+       "main": {
+        "title": "Desktop",
+        "body": [
+         {
+          "p": "A Terminal window without administrator rights has refused a command."
+         },
+         {
+          "button": "start",
+          "label": "Right-click Start",
+          "primary": true
+         }
+        ]
+       },
+       "menu": {
+        "title": "Start button menu",
+        "body": [
+         {
+          "button": "plain",
+          "label": "Terminal"
+         },
+         {
+          "button": "admin",
+          "label": "Terminal (Admin)"
+         }
+        ]
+       },
+       "uac": {
+        "title": "User Account Control",
+        "body": [
+         {
+          "h": "Do you want to allow this app to make changes to your device?"
+         },
+         {
+          "facts": [
+           [
+            "App",
+            "Terminal"
+           ],
+           [
+            "Who started it",
+            "You, a moment before"
+           ]
+          ]
+         },
+         {
+          "button": "yes",
+          "label": "Yes",
+          "primary": true
+         },
+         {
+          "button": "no",
+          "label": "No"
+         }
+        ]
+       },
+       "admin": {
+        "title": "Administrator: Terminal",
+        "body": [
+         {
+          "note": "This window has administrator rights. Repair commands will run here."
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "start": [
+        {
+         "go": "menu"
+        }
+       ],
+       "plain": [
+        {
+         "no": "That opens a normal window again. The command would be refused a second time."
+        }
+       ],
+       "admin": [
+        {
+         "go": "uac"
+        }
+       ],
+       "yes": [
+        {
+         "set": {
+          "opened": true
+         },
+         "go": "admin"
+        }
+       ],
+       "no": [
+        {
+         "no": "No stops the window from opening. You asked for it yourself, so this one is expected."
+        }
+       ]
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "start"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "admin"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "yes"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "An administrator Terminal is open",
+       "fail": "Choose Terminal (Admin), then answer Yes.",
+       "what": "v.opened",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Press Right-click Start.",
+      "Press Terminal (Admin).",
+      "Press Yes."
+     ],
+     "hint": "Look for the word Admin in the menu."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A window with administrator rights is called [[elevated]].",
+      "Windows asks for approval with [[UAC]].",
+      "Right-click Start and choose Terminal [[(Admin)]]."
+     ],
+     "extra": [
+      "hidden",
+      "DNS",
+      "(Safe)"
+     ],
+     "explain": "Elevated, approved through UAC, opened from the Start button menu."
+    },
+    {
+     "type": "quiz",
+     "ask": "A UAC question appears, but you did not open anything. What should you do?",
+     "options": [
+      "Choose No and find out what asked",
+      "Choose Yes so that the box goes away",
+      "Type your password and carry on",
+      "Leave it and open more programs"
+     ],
+     "answer": 0,
+     "explain": "Approve only what you started and recognise.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A note about sudo",
+     "html": "<p>Windows 11 version 24H2 or later has a command called <strong>sudo</strong>, which raises the rights of one command from a normal window. It must first be switched on under <strong>Settings</strong>, <strong>System</strong>, <strong>Advanced</strong>.</p><p>Microsoft warns that some ways of setting it up can be abused. Leave it off unless you have a clear need. An administrator window does the job.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can tell the two kinds of window apart, open an elevated one and answer the Windows question with care. Before you type a repair command, look at the window and check that it has the rights the job needs. If you did not expect a question from Windows, say no and find out why it appeared.</p>",
+     "remember": [
+      "Elevated means administrator rights.",
+      "Win+X, then Terminal (Admin).",
+      "Say No to questions you did not expect."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-a-drive",
+   "title": "Check a Drive with chkdsk",
+   "summary": "Look for errors first, then repair them with care.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What chkdsk checks",
+     "html": "<p>Windows keeps an index of every file and folder on a drive. That organisation is the <strong>file system</strong>, and <code>chkdsk</code> checks it from an administrator window. You name the drive by its letter, as in <code>chkdsk C:</code>.</p><!--term--><p>If a drive may be failing, copy your files before you try any repair. A long check works the drive hard.</p>",
+     "terms": [
+      {
+       "word": "File system",
+       "say": "The way a drive keeps track of its files and folders."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Look before you fix",
+     "html": "<p>With no <strong>switch</strong>, an extra code such as <code>/f</code>, chkdsk only reads. It reports and fixes nothing.</p><p>On a drive that is busy, this quick look may report errors that are not really there. Read the last lines of the report to see what it decided.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: look only",
+     "html": "<p>Tess wants a report on drive C: with no changes. Type the command and press Enter.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Administrator: Command Prompt",
+      "prompt": "C:\\Windows\\System32>",
+      "vars": {
+       "read": false
+      },
+      "words": [
+       "chkdsk C:",
+       "chkdsk C: /f",
+       "chkdsk C: /r"
+      ],
+      "intro": [],
+      "commands": [
+       {
+        "like": "^chkdsk( c:)?$",
+        "cases": [
+         {
+          "set": {
+           "read": true
+          },
+          "out": [
+           "The type of the file system is NTFS.",
+           "WARNING!  /F parameter not specified.",
+           "Running CHKDSK in read-only mode.",
+           "Stage 1: Examining basic file system structure ...",
+           "File verification completed.",
+           "...",
+           "Windows has scanned the file system and found no problems.",
+           "No further action is required."
+          ],
+          "tip": "Nothing was changed. This was a report only."
+         }
+        ]
+       },
+       {
+        "like": "^chkdsk( c:)? ?/[frx]( .*)?$",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "That switch repairs. Start by looking only, with no switch."
+         }
+        ]
+       }
+      ],
+      "tips": [],
+      "do": [
+       [
+        "type",
+        {
+         "line": "chkdsk C:"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A read-only check of C: has run",
+       "fail": "Type chkdsk C: with no switch and press Enter.",
+       "what": "v.read",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type chkdsk C:",
+      "Press Enter."
+     ],
+     "hint": "The command, a space, then the drive letter with a colon."
+    },
+    {
+     "type": "learn",
+     "title": "Three switches",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Command</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>chkdsk C: /scan</code></td><td>Checks while Windows runs (NTFS drives)</td></tr><tr><td><code>chkdsk C: /f</code></td><td>Fixes file system errors</td></tr><tr><td><code>chkdsk C: /r</code></td><td>Fixes errors and searches for bad sectors</td></tr></tbody></table></div><p>A <strong>bad sector</strong> is a damaged spot that may not read properly. <code>/r</code> includes <code>/f</code> and can take a long time, especially on a large drive. On the older FAT type of drive, a repair can lose data.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Bad sector",
+       "say": "A small damaged area of a drive that may not read properly."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/chkdsk-switches.svg",
+      "alt": "Four chkdsk commands with what each does: look only, scan, fix and search for bad sectors.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Windows is using the drive",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> A repair changes the drive. Back up your files first.</p></aside><p><code>/f</code> and <code>/r</code> need the drive to themselves. Windows is always using C:, so chkdsk asks to run at the next restart and waits for <strong>Y</strong> or <strong>N</strong>.</p><p>Type <strong>Y</strong> to book it. After the check of the Windows drive, the PC restarts once more.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: book a repair",
+     "html": "<p>The files are backed up and drive C: has errors. Type <code>chkdsk C: /f</code> and press Enter. When Windows asks its question, type <code>Y</code> (or tap <strong>yes</strong>) and press Enter.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Administrator: Command Prompt",
+      "prompt": "C:\\Windows\\System32>",
+      "vars": {
+       "asking": false,
+       "booked": false
+      },
+      "words": [
+       "chkdsk C:",
+       "chkdsk C: /f",
+       "chkdsk C: /r",
+       "yes"
+      ],
+      "intro": [
+       "(Practice: the files are backed up. An earlier check of C: found errors.)"
+      ],
+      "commands": [
+       {
+        "like": "^chkdsk c: ?/f$",
+        "cases": [
+         {
+          "set": {
+           "asking": true
+          },
+          "out": [
+           "The type of the file system is NTFS.",
+           "Chkdsk cannot run because the volume is in use by another process.",
+           "Would you like to schedule this volume to be checked the next time the system restarts? (Y/N)"
+          ],
+          "prompt": "(Y/N)"
+         }
+        ]
+       },
+       {
+        "like": "^y(es)?$",
+        "cases": [
+         {
+          "if": {
+           "asking": true
+          },
+          "set": {
+           "asking": false,
+           "booked": true
+          },
+          "prompt": "C:\\Windows\\System32>",
+          "out": [
+           "(The check is now booked for the next restart)"
+          ],
+          "tip": "Save your work before you restart. Do not interrupt the check once it starts."
+         },
+         {
+          "bad": true,
+          "out": [
+           "Nothing is waiting for an answer."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^no?$",
+        "cases": [
+         {
+          "if": {
+           "asking": true
+          },
+          "set": {
+           "asking": false
+          },
+          "prompt": "C:\\Windows\\System32>",
+          "out": [
+           "(No check is booked)"
+          ],
+          "tip": "The drive still has its errors. Run chkdsk C: /f again and answer Y."
+         },
+         {
+          "bad": true,
+          "out": [
+           "Nothing is waiting for an answer."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^chkdsk c: ?/r$",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "/r also searches for bad sectors and takes much longer. Tess only needs /f here."
+         }
+        ]
+       },
+       {
+        "like": "^chkdsk( c:)?$",
+        "cases": [
+         {
+          "out": [
+           "The type of the file system is NTFS.",
+           "Running CHKDSK in read-only mode.",
+           "..."
+          ],
+          "tip": "A look only. To repair, add /f."
+         }
+        ]
+       }
+      ],
+      "tips": [],
+      "do": [
+       [
+        "type",
+        {
+         "line": "chkdsk C: /f"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "Y"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A repair of C: is booked for the next restart",
+       "fail": "Run chkdsk C: /f, then answer Y to the question.",
+       "what": "v.booked",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type chkdsk C: /f and press Enter.",
+      "Type Y and press Enter."
+     ],
+     "hint": "Read the question to the end before you answer."
+    },
+    {
+     "type": "learn",
+     "title": "Let it finish",
+     "html": "<p>A check booked for the restart runs before Windows opens, and a large drive can take a long time. Do not switch off in the middle, and keep a laptop plugged in.</p><p>If it is stopped, the drive should not be any worse, and running chkdsk again should finish the job. Waiting is still the safer choice.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the commands.",
+     "code": [
+      "To look only, type chkdsk [[C:]] on its own.",
+      "To fix errors, add [[/f]].",
+      "To search for bad sectors too, add [[/r]]."
+     ],
+     "extra": [
+      "/y",
+      "/q",
+      "D"
+     ],
+     "explain": "No switch looks, /f fixes, /r also searches for bad sectors."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan runs chkdsk C: with no switch. What happens to the drive?",
+     "options": [
+      "It is read and reported, with nothing changed",
+      "All its errors are fixed while Windows runs",
+      "It is wiped and then set up again from new",
+      "Its bad sectors are searched for and repaired"
+     ],
+     "answer": 0,
+     "explain": "Without a switch, chkdsk only reads.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can check a drive without changing it, choose a switch and answer the question about restarting. A repair can take a long time, so start it when the PC is not needed, and keep your own copy of anything that matters.</p>",
+     "remember": [
+      "Back up before any repair.",
+      "No switch means look only.",
+      "/f fixes, /r takes much longer.",
+      "Y books the check for a restart."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repair-windows-files",
+   "title": "Repair Windows Files",
+   "summary": "Use DISM and sfc in the right order and act on what they say.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Damaged system files",
+     "html": "<p><strong>System files</strong> are the files that Windows itself runs on. A crash or a faulty drive can damage them, and then odd errors may appear.</p><!--term--><p>Two commands can help: <code>DISM</code> and <code>sfc</code>. Both need an administrator window. Back up your files and have a restore point before repairs, in case the trouble is bigger than it looks.</p>",
+     "terms": [
+      {
+       "word": "System files",
+       "say": "The files that Windows needs in order to work."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "DISM first, then sfc",
+     "html": "<p><code>sfc</code> replaces damaged system files with good copies. It takes them from a store that Windows keeps, called the <strong>component store</strong>.</p><!--term--><p>If the store is damaged, sfc has nothing good to copy. <code>DISM</code> repairs the store, so it goes first. Then <code>sfc /scannow</code> repairs the files.</p>",
+     "terms": [
+      {
+       "word": "Component store",
+       "say": "Windows' own supply of files used for repairs."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/repair-order.svg",
+      "alt": "Two steps in order: DISM repairs the store of good copies, then sfc repairs the system files.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Three DISM checks",
+     "html": "<p>Each starts with <code>DISM /Online /Cleanup-Image</code>, and <code>/Online</code> means the Windows that is running now. Then add one of these:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Ending</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>/CheckHealth</code></td><td>Asks whether damage is already noted</td></tr><tr><td><code>/ScanHealth</code></td><td>Searches the store for damage</td></tr><tr><td><code>/RestoreHealth</code></td><td>Repairs the store</td></tr></tbody></table></div><p>RestoreHealth gets files from Windows Update, so connect to the internet. It may take several minutes.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Read the message",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">DISM says</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td>No component store corruption detected.</td><td>Nothing to repair</td></tr><tr><td>The component store is repairable.</td><td>Run RestoreHealth</td></tr><tr><td>The restore operation completed successfully.</td><td>Repaired: run sfc</td></tr></tbody></table></div><p>Each report ends with <em>The operation completed successfully</em>. That line alone only means the command ran. Look at the line above it.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair in order",
+     "html": "<p>The potting shed PC shows odd errors. Run <code>DISM /Online /Cleanup-Image /CheckHealth</code>. Read the message. Then run the same command ending in <code>/RestoreHealth</code>, and finish with <code>sfc /scannow</code>.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Administrator: Command Prompt",
+      "prompt": "C:\\Windows\\System32>",
+      "vars": {
+       "checked": false,
+       "restored": false,
+       "fixed": false
+      },
+      "words": [
+       "DISM",
+       "/Online",
+       "/Cleanup-Image",
+       "/CheckHealth",
+       "/RestoreHealth",
+       "sfc",
+       "/scannow"
+      ],
+      "intro": [],
+      "commands": [
+       {
+        "like": "^dism(\\.exe)?(?=.*/online)(?=.*/cleanup-image)(?=.*/checkhealth)( ?/(online|cleanup-image|checkhealth))+$",
+        "cases": [
+         {
+          "if": {
+           "restored": false
+          },
+          "set": {
+           "checked": true
+          },
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "The component store is repairable.",
+           "The operation completed successfully."
+          ]
+         },
+         {
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "No component store corruption detected.",
+           "The operation completed successfully."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^dism(\\.exe)?(?=.*/online)(?=.*/cleanup-image)(?=.*/restorehealth)( ?/(online|cleanup-image|restorehealth))+$",
+        "cases": [
+         {
+          "set": {
+           "restored": true
+          },
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "The restore operation completed successfully.",
+           "The operation completed successfully."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^sfc ?/scannow$",
+        "cases": [
+         {
+          "if": {
+           "restored": false
+          },
+          "out": [
+           "Beginning system scan.",
+           "Verification 100% complete.",
+           "Windows Resource Protection found corrupt files but was unable to fix some of them."
+          ],
+          "tip": "sfc needs good copies to work from. Repair the store with DISM, then run sfc again."
+         },
+         {
+          "set": {
+           "fixed": true
+          },
+          "out": [
+           "Beginning system scan.",
+           "Verification 100% complete.",
+           "Windows Resource Protection found corrupt files and successfully repaired them."
+          ]
+         }
+        ]
+       }
+      ],
+      "tips": [
+       {
+        "like": "dism",
+        "tip": "DISM needs /Online, /Cleanup-Image and then what to do, with spaces between."
+       }
+      ],
+      "do": [
+       [
+        "type",
+        {
+         "line": "DISM /Online /Cleanup-Image /CheckHealth"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "DISM /Online /Cleanup-Image /RestoreHealth"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "sfc /scannow"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The store has been checked",
+       "fail": "Run DISM with /CheckHealth first.",
+       "what": "v.checked",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The store has been repaired",
+       "fail": "Run DISM with /RestoreHealth.",
+       "what": "v.restored",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "sfc has repaired the files",
+       "fail": "After RestoreHealth, run sfc /scannow.",
+       "what": "v.fixed",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Run DISM /Online /Cleanup-Image /CheckHealth.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth.",
+      "Run sfc /scannow."
+     ],
+     "hint": "Check, restore, then scan."
+    },
+    {
+     "type": "learn",
+     "title": "What sfc says",
+     "html": "<p>Keep the window open until it shows <em>Verification 100% complete</em>. Each result begins with <em>Windows Resource Protection</em>:</p><ul><li><em>did not find any integrity violations</em>: nothing was wrong.</li><li><em>found corrupt files and successfully repaired them</em>: fixed.</li><li><em>found corrupt files but was unable to fix some of them</em>: read the log.</li><li><em>could not perform the requested operation</em>: run it in Safe Mode.</li></ul>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what comes next?",
+     "html": "<p>Sort each message by the step that follows it. Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "restore",
+        "label": "Run RestoreHealth"
+       },
+       {
+        "id": "sfc",
+        "label": "Run sfc"
+       },
+       {
+        "id": "stop",
+        "label": "Stop: all done"
+       },
+       {
+        "id": "log",
+        "label": "Read the log"
+       },
+       {
+        "id": "safe",
+        "label": "Try Safe Mode"
+       }
+      ],
+      "cards": [
+       {
+        "id": "able",
+        "label": "The component store is repairable",
+        "box": "restore",
+        "why": "Damage was found and it can be repaired."
+       },
+       {
+        "id": "rest",
+        "label": "The restore operation completed successfully",
+        "box": "sfc",
+        "why": "The good copies are ready, so sfc comes next."
+       },
+       {
+        "id": "none",
+        "label": "sfc: did not find any integrity violations",
+        "box": "stop",
+        "why": "Nothing is wrong with the protected files."
+       },
+       {
+        "id": "fixed",
+        "label": "sfc: successfully repaired them",
+        "box": "stop",
+        "why": "The damaged files have been repaired."
+       },
+       {
+        "id": "some",
+        "label": "sfc: unable to fix some of them",
+        "box": "log",
+        "why": "The log names the files that are still damaged."
+       },
+       {
+        "id": "cant",
+        "label": "sfc: could not perform the operation",
+        "box": "safe",
+        "why": "Run sfc again in Safe Mode."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "able",
+         "box": "restore"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "rest",
+         "box": "sfc"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "none",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "fixed",
+         "box": "stop"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "some",
+         "box": "log"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "cant",
+         "box": "safe"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every message has the right next step",
+       "fail": "A wrong box tells you why. Place the cards that are left.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put repairable in Run RestoreHealth.",
+      "Put restore completed in Run sfc.",
+      "Put no violations in Stop: all done.",
+      "Put successfully repaired in Stop: all done.",
+      "Put unable to fix in Read the log.",
+      "Put could not perform in Try Safe Mode."
+     ],
+     "hint": "Think about what each message says is still wrong."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Put the repair in order.",
+     "code": [
+      "First, [[DISM]] repairs the store of good files.",
+      "Then [[sfc]] repairs the system files.",
+      "RestoreHealth needs the [[internet]] for new copies."
+     ],
+     "extra": [
+      "chkdsk",
+      "winget",
+      "printer"
+     ],
+     "explain": "DISM supplies the copies that sfc uses."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is DISM RestoreHealth run before sfc?",
+     "options": [
+      "It repairs the copies that sfc works from",
+      "It makes the drive faster before the scan",
+      "It backs up your photos before any repair",
+      "It removes apps that might slow sfc down"
+     ],
+     "answer": 0,
+     "explain": "sfc can only copy good files if the store is healthy.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can repair Windows files in a sensible order and pick the next step from the message. These commands mend Windows itself. They are not a way to get back your own photos or documents, so keep backing those up.</p>",
+     "remember": [
+      "DISM first, then sfc.",
+      "Read the line above 'completed successfully'.",
+      "Wait for Verification 100% complete."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "winget",
+   "title": "Install Apps with winget",
+   "summary": "Find, install and update apps by typing a command.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Apps by command",
+     "html": "<p><code>winget</code> is the Windows <strong>package manager</strong>: a tool that finds, installs and updates apps from known lists. Windows 11 gets it with an app called <strong>App Installer</strong>.</p><!--term--><p>If winget is missing soon after a first sign-in, Windows may still be setting it up. App Installer is updated through Microsoft Store.</p>",
+     "terms": [
+      {
+       "word": "Package manager",
+       "say": "A tool that installs, updates and removes apps for you."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Use a normal window",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Installing an app lets its maker's code run on the PC. Install only apps that you know and trust.</p></aside><p>Run winget in a <strong>normal</strong> window. If an app needs more rights, UAC asks you, and saying No stops the install. In an administrator window no question appears, so one safety check is lost.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Search, then read the ID",
+     "html": "<p>Start with <code>winget search</code> and a name. The list shows each app's <strong>ID</strong>, a more exact label than its name.</p><!--term--><p>winget looks in two sources: <code>winget</code>, the community list, and <code>msstore</code>, the Microsoft Store. If an app shows up twice, add <code>--source winget</code> or <code>--source msstore</code> to choose.</p>",
+     "terms": [
+      {
+       "word": "Package ID",
+       "say": "The exact label that winget uses for one app."
+      }
+     ],
+     "image": {
+      "src": "computer-course-3/winget-steps.svg",
+      "alt": "Three steps with winget: search by name, check the ID, then install by ID.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Install by ID",
+     "html": "<p>Install with <code>winget install --id</code>, the ID, then <code>-e</code> for an exact match. Capital letters matter with <code>-e</code>.</p><p>You may be asked to accept a licence. If you say no, the app is not installed. There are switches that accept for you, but read and answer yourself.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add PowerToys",
+     "html": "<p>Tess wants PowerToys, a set of extra tools from Microsoft. Type <code>winget search powertoys</code>. Then install it with <code>--id Microsoft.PowerToys</code> and <code>-e</code>. Answer the licence question with <code>Y</code> (or tap <strong>yes</strong>).</p>",
+     "win": {
+      "lab": "term",
+      "title": "Command Prompt",
+      "prompt": "C:\\Users\\Tess>",
+      "vars": {
+       "found": false,
+       "asking": false,
+       "installed": false
+      },
+      "words": [
+       "winget",
+       "search",
+       "powertoys",
+       "install",
+       "--id",
+       "Microsoft.PowerToys -e",
+       "yes"
+      ],
+      "intro": [],
+      "commands": [
+       {
+        "like": "^winget search (\")?power ?toys(\")?$",
+        "cases": [
+         {
+          "set": {
+           "found": true
+          },
+          "out": [
+           "Name        Id                    Source",
+           "PowerToys   Microsoft.PowerToys   winget"
+          ],
+          "tip": "A real table looks a little different. Copy the Id exactly."
+         }
+        ]
+       },
+       {
+        "like": "^winget install(?=.* --id[ =]microsoft\\.powertoys\\b)( (--id[ =]microsoft\\.powertoys|-e|--exact|--source[ =]winget))+$",
+        "cases": [
+         {
+          "if": {
+           "installed": true
+          },
+          "out": [
+           "(PowerToys is already installed)"
+          ]
+         },
+         {
+          "if": {
+           "found": true
+          },
+          "set": {
+           "asking": true
+          },
+          "prompt": "(Y/N)",
+          "out": [
+           "This app comes with a licence.",
+           "Do you agree to its terms? (Y/N)"
+          ],
+          "tip": "A real question is worded differently. Read the terms before you answer."
+         },
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "Search first, so that you know the Id is right."
+         }
+        ]
+       },
+       {
+        "like": "^winget install .*--accept",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "That switch agrees to terms for you. Leave it off and read the question."
+         }
+        ]
+       },
+       {
+        "like": "^winget install \"?power ?toys\"?$",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "A name can match the wrong thing. Use --id and the Id from the search, then -e."
+         }
+        ]
+       },
+       {
+        "like": "^y(es)?$",
+        "cases": [
+         {
+          "if": {
+           "asking": true
+          },
+          "set": {
+           "asking": false,
+           "installed": true
+          },
+          "prompt": "C:\\Users\\Tess>",
+          "out": [
+           "(PowerToys is installed)"
+          ]
+         },
+         {
+          "bad": true,
+          "out": [
+           "Nothing is waiting for an answer."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^no?$",
+        "cases": [
+         {
+          "if": {
+           "asking": true
+          },
+          "set": {
+           "asking": false
+          },
+          "prompt": "C:\\Users\\Tess>",
+          "out": [
+           "(Not installed)"
+          ],
+          "tip": "Saying no to the terms means no app. Tess has read them and is happy, so run the install again."
+         },
+         {
+          "bad": true,
+          "out": [
+           "Nothing is waiting for an answer."
+          ]
+         }
+        ]
+       }
+      ],
+      "tips": [],
+      "do": [
+       [
+        "type",
+        {
+         "line": "winget search powertoys"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "winget install --id Microsoft.PowerToys -e"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "Y"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The app has been searched for",
+       "fail": "Run winget search powertoys first.",
+       "what": "v.found",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "PowerToys is installed by its ID",
+       "fail": "Install with --id and the Id, then -e, and answer Y.",
+       "what": "v.installed",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type winget search powertoys.",
+      "Type winget install --id Microsoft.PowerToys -e.",
+      "Type Y."
+     ],
+     "hint": "Search, copy the Id, install, read, answer."
+    },
+    {
+     "type": "learn",
+     "title": "List and update",
+     "html": "<p><code>winget list</code> shows the apps on the PC, and <code>winget uninstall</code> removes one.</p><p><code>winget upgrade</code> alone only <em>lists</em> the updates. Look at it first. Then update one app with <code>--id</code>, or all with <code>--all</code>. Apps with an unknown version, and apps that have been pinned (held back), are skipped.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: update one app",
+     "html": "<p>Ivan is in the middle of a job that uses Git, a tool that programmers use, so leave it alone. Type <code>winget upgrade</code> to see the list. Then update only PowerToys, using <code>--id Microsoft.PowerToys</code>.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Command Prompt",
+      "prompt": "C:\\Users\\Tess>",
+      "vars": {
+       "listed": false,
+       "updated": false
+      },
+      "words": [
+       "winget",
+       "upgrade",
+       "--all",
+       "--id",
+       "Microsoft.PowerToys"
+      ],
+      "intro": [],
+      "commands": [
+       {
+        "like": "^winget upgrade$",
+        "cases": [
+         {
+          "if": {
+           "updated": false
+          },
+          "set": {
+           "listed": true
+          },
+          "out": [
+           "Updates are available:",
+           "Microsoft.PowerToys",
+           "Git.Git",
+           "(a list only: nothing has changed)"
+          ]
+         },
+         {
+          "set": {
+           "listed": true
+          },
+          "out": [
+           "Updates are available:",
+           "Git.Git"
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^winget upgrade --id[ =]microsoft\\.powertoys( -e| --exact)?$",
+        "cases": [
+         {
+          "if": {
+           "listed": false
+          },
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "Look at the list first, with winget upgrade."
+         },
+         {
+          "set": {
+           "updated": true
+          },
+          "out": [
+           "(PowerToys is updated)"
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^winget upgrade --all$",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "That updates everything listed. Ivan is in the middle of a job that uses Git, so update only PowerToys."
+         }
+        ]
+       }
+      ],
+      "tips": [],
+      "do": [
+       [
+        "type",
+        {
+         "line": "winget upgrade"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "winget upgrade --id Microsoft.PowerToys"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The list of updates has been read",
+       "fail": "Run winget upgrade on its own.",
+       "what": "v.listed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Only PowerToys has been updated",
+       "fail": "Run winget upgrade with --id and the PowerToys Id.",
+       "what": "v.updated",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type winget upgrade.",
+      "Type winget upgrade --id Microsoft.PowerToys."
+     ],
+     "hint": "The first command looks. The second changes one app."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the winget commands.",
+     "code": [
+      "winget [[search]] finds an app by name.",
+      "winget install --id picks the app by its [[ID]].",
+      "winget [[upgrade]] on its own lists the updates."
+     ],
+     "extra": [
+      "delete",
+      "colour",
+      "format"
+     ],
+     "explain": "Search, install by ID, and look at updates before you take them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which window suits an everyday winget install?",
+     "options": [
+      "A normal window, so that UAC can ask you",
+      "An administrator window, so that nothing asks",
+      "A recovery window, before Windows has started",
+      "A window with the internet connection turned off"
+     ],
+     "answer": 0,
+     "explain": "A normal window keeps the Windows question as a safety check.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find an app, install it by its ID and choose which updates to take. A command is quick, so slow down at the two points that matter: checking the ID and reading what you are asked to agree to.</p>",
+     "remember": [
+      "Use a normal window.",
+      "Search, then install by ID.",
+      "Read the licence yourself.",
+      "List updates before installing them."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-commands-fail",
+   "title": "Something Went Wrong?",
+   "summary": "Read an error message and choose a safe fix.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read it before you retype",
+     "html": "<p>An error is a clue. Read the whole message, including any number, before you try again.</p><p>Ask three things. Did I type it correctly? Does this window have the rights? Is something else using what I want to change? Most trouble with the commands in this section comes from one of these.</p>",
+     "image": {
+      "src": "computer-course-3/read-the-message.svg",
+      "alt": "A magnifying glass over an error message, with three questions about typing, rights and use.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Not enough rights",
+     "html": "<p>Each tool says it differently:</p><ul><li>sfc: <em>You must be an administrator</em></li><li>DISM: <em>Error: 740 Elevated permissions are required</em></li><li>chkdsk: <em>Access Denied</em> as you do not have sufficient privileges</li></ul><p>Close the window, open an administrator one and run the command again. The chkdsk message also says the disk may be locked by another process.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Not recognised",
+     "html": "<p>If Windows says a command is <em>not recognized</em>, it could not find anything by that name. A typing slip is the usual cause, so check the letters and spaces.</p><p>If it is <code>winget</code> that is not found, App Installer may be missing or not ready yet. Check it in Microsoft Store.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: match the fix",
+     "html": "<p>Put each message with its first fix. Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "admin",
+        "label": "Use an admin window"
+       },
+       {
+        "id": "spell",
+        "label": "Check the typing"
+       },
+       {
+        "id": "restart",
+        "label": "Answer Y, restart"
+       },
+       {
+        "id": "safe",
+        "label": "Try Safe Mode"
+       }
+      ],
+      "cards": [
+       {
+        "id": "sfc",
+        "label": "You must be an administrator",
+        "box": "admin",
+        "why": "sfc needs administrator rights."
+       },
+       {
+        "id": "dism",
+        "label": "Error: 740 Elevated permissions are required",
+        "box": "admin",
+        "why": "Elevated means administrator."
+       },
+       {
+        "id": "typo",
+        "label": "'chkdks' is not recognized",
+        "box": "spell",
+        "why": "Two letters have changed places."
+       },
+       {
+        "id": "vol",
+        "label": "The volume is in use by another process",
+        "box": "restart",
+        "why": "The check can run at the next restart."
+       },
+       {
+        "id": "perf",
+        "label": "sfc could not perform the operation",
+        "box": "safe",
+        "why": "Run sfc again in Safe Mode."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "sfc",
+         "box": "admin"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "dism",
+         "box": "admin"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "typo",
+         "box": "spell"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "vol",
+         "box": "restart"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "perf",
+         "box": "safe"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every message has the right fix",
+       "fail": "A wrong box tells you why. Place the cards that are left.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put administrator in Use an admin window.",
+      "Put Error: 740 in Use an admin window.",
+      "Put chkdks in Check the typing.",
+      "Put volume in use in Answer Y, restart.",
+      "Put could not perform in Try Safe Mode."
+     ],
+     "hint": "Rights, typing, or something in use?"
+    },
+    {
+     "type": "learn",
+     "title": "Volume in use",
+     "html": "<p>A <strong>volume</strong> is a drive as Windows sees it, such as C:. It cannot be repaired while something is using it.</p><p>When chkdsk offers to run at the next restart, type <strong>Y</strong>. Then save your work and restart when it suits you.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "sfc could not fix some files",
+     "html": "<p>Run DISM with <code>/RestoreHealth</code>, then <code>sfc /scannow</code> again. A <strong>log</strong> is a record that a tool writes as it works. The one for sfc is <code>C:\\Windows\\Logs\\CBS\\CBS.log</code>.</p><!--term--><p>If files are still damaged, do not swap them by hand. Back up, then use the Windows recovery options, or ask someone with more experience.</p>",
+     "terms": [
+      {
+       "word": "Log",
+       "say": "A file where a tool records what it did and what went wrong."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: try again properly",
+     "html": "<p>sfc reports that it could not fix some files. Run <code>DISM /Online /Cleanup-Image /RestoreHealth</code>, then run <code>sfc /scannow</code> once more.</p>",
+     "win": {
+      "lab": "term",
+      "title": "Administrator: Command Prompt",
+      "prompt": "C:\\Windows\\System32>",
+      "vars": {
+       "restored": false,
+       "fixed": false
+      },
+      "words": [
+       "DISM",
+       "/Online",
+       "/Cleanup-Image",
+       "/RestoreHealth",
+       "sfc",
+       "/scannow"
+      ],
+      "intro": [
+       "Beginning system scan.",
+       "Verification 100% complete.",
+       "Windows Resource Protection found corrupt files but was unable to fix some of them."
+      ],
+      "commands": [
+       {
+        "like": "^dism(\\.exe)?(?=.*/online)(?=.*/cleanup-image)(?=.*/restorehealth)( ?/(online|cleanup-image|restorehealth))+$",
+        "cases": [
+         {
+          "set": {
+           "restored": true
+          },
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "The restore operation completed successfully.",
+           "The operation completed successfully."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^sfc ?/scannow$",
+        "cases": [
+         {
+          "if": {
+           "restored": false
+          },
+          "out": [
+           "Beginning system scan.",
+           "Verification 100% complete.",
+           "Windows Resource Protection found corrupt files but was unable to fix some of them."
+          ]
+         },
+         {
+          "set": {
+           "fixed": true
+          },
+          "out": [
+           "Beginning system scan.",
+           "Verification 100% complete.",
+           "Windows Resource Protection found corrupt files and successfully repaired them."
+          ]
+         }
+        ]
+       }
+      ],
+      "tips": [
+       {
+        "like": "^dsim",
+        "tip": "Look at the first word. The letters are in the wrong order."
+       },
+       {
+        "like": "dism",
+        "tip": "Check the spaces and the three parts after DISM."
+       }
+      ],
+      "do": [
+       [
+        "type",
+        {
+         "line": "DISM /Online /Cleanup-Image /RestoreHealth"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "sfc /scannow"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The store of good files is repaired",
+       "fail": "Run DISM with /RestoreHealth.",
+       "what": "v.restored",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "A second sfc scan has repaired the files",
+       "fail": "After DISM, run sfc /scannow again.",
+       "what": "v.fixed",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Run DISM /Online /Cleanup-Image /RestoreHealth.",
+      "Run sfc /scannow."
+     ],
+     "hint": "Repair the supply of copies first."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete the fixes.",
+     "code": [
+      "An [[Access Denied]] message often means you need an admin window.",
+      "A command that is not [[recognized]] may be typed wrongly.",
+      "A record that a tool writes is called a [[log]]."
+     ],
+     "extra": [
+      "Verification",
+      "upgraded",
+      "switch"
+     ],
+     "explain": "Rights, typing and the record of what happened."
+    },
+    {
+     "type": "quiz",
+     "ask": "DISM shows Error: 740 about elevated permissions. What is the fix?",
+     "options": [
+      "Run it again in an administrator window",
+      "Run it again with the network turned off",
+      "Delete the DISM log and then restart",
+      "Format drive C: and install Windows again"
+     ],
+     "answer": 0,
+     "explain": "DISM needs administrator rights.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read an error, work out the likely cause and pick a safe next step. If the same message keeps coming back, stop and make a note of its exact words. That note helps whoever you ask for help.</p>",
+     "remember": [
+      "Read the whole message.",
+      "Check typing, rights and use.",
+      "Volume in use: Y, then restart.",
+      "Do not replace Windows files by hand."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-3-section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Test what you know, then give a PC a health check.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which command checks drive C: without changing anything?",
+     "options": [
+      "chkdsk C: with no switch added",
+      "chkdsk C: with /f added to it",
+      "chkdsk C: with /r added to it",
+      "sfc /scannow with C: added"
+     ],
+     "answer": 0,
+     "explain": "With no switch, chkdsk only reads and reports.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "chkdsk says the volume is in use and asks (Y/N). What does Y do?",
+     "options": [
+      "Books the check for the next restart",
+      "Stops the program that uses the drive",
+      "Runs the check at once, without a lock",
+      "Cancels the check and closes the window"
+     ],
+     "answer": 0,
+     "explain": "The drive can be locked before Windows is fully running.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the sensible order for repairing Windows files?",
+     "options": [
+      "DISM RestoreHealth, then sfc /scannow",
+      "sfc /scannow, then chkdsk with /r on C:",
+      "winget upgrade, then DISM CheckHealth",
+      "chkdsk with /f, then winget install"
+     ],
+     "answer": 0,
+     "explain": "DISM repairs the copies that sfc uses.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which window should Ivan use for winget install?",
+     "options": [
+      "A normal one, so that UAC can ask",
+      "An elevated one, so that UAC stays quiet",
+      "A Safe Mode one, with no network",
+      "A recovery one, before sign-in"
+     ],
+     "answer": 0,
+     "explain": "The UAC question is a useful check before an app changes the PC.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does winget upgrade do when typed on its own?",
+     "options": [
+      "Lists the apps that have updates",
+      "Installs every update at once",
+      "Removes apps that are out of date",
+      "Updates Windows to a new version"
+     ],
+     "answer": 0,
+     "explain": "It lists. Installing needs --id or --all.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project: the office PC health check",
+     "html": "<p>Tess's office PC needs a check. Your window has administrator rights and the files are backed up.</p><ol><li>Scan drive C: while Windows runs.</li><li>Ask DISM with <code>/CheckHealth</code>.</li><li>Repair what it finds with <code>/RestoreHealth</code>.</li><li>Repair files with <code>sfc</code>.</li><li>Type <code>exit</code> to reach a normal window.</li><li>List app updates, but install none.</li></ol>",
+     "win": {
+      "lab": "term",
+      "title": "Practice window",
+      "prompt": "C:\\Windows\\System32>",
+      "vars": {
+       "admin": true,
+       "scanned": false,
+       "checked": false,
+       "restored": false,
+       "fixed": false,
+       "listed": false
+      },
+      "words": [
+       "chkdsk C: /scan",
+       "DISM /Online /Cleanup-Image",
+       "/CheckHealth",
+       "/RestoreHealth",
+       "sfc /scannow",
+       "exit",
+       "winget upgrade"
+      ],
+      "intro": [],
+      "commands": [
+       {
+        "like": "^chkdsk c: ?/scan$",
+        "cases": [
+         {
+          "if": {
+           "admin": false
+          },
+          "bad": true,
+          "out": [
+           "(You need an administrator window for this)"
+          ]
+         },
+         {
+          "set": {
+           "scanned": true
+          },
+          "out": [
+           "The type of the file system is NTFS.",
+           "...",
+           "Windows has scanned the file system and found no problems."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^chkdsk( c:)? ?/[frx]$",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "A health check starts gently. Use /scan."
+         }
+        ]
+       },
+       {
+        "like": "^dism(\\.exe)?(?=.*/online)(?=.*/cleanup-image)(?=.*/checkhealth)( ?/(online|cleanup-image|checkhealth))+$",
+        "cases": [
+         {
+          "if": {
+           "admin": false
+          },
+          "bad": true,
+          "out": [
+           "(You need an administrator window for this)"
+          ]
+         },
+         {
+          "if": {
+           "scanned": false
+          },
+          "bad": true,
+          "out": [
+           "(Not yet)"
+          ],
+          "tip": "Check the drive first."
+         },
+         {
+          "if": {
+           "restored": false
+          },
+          "set": {
+           "checked": true
+          },
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "The component store is repairable.",
+           "The operation completed successfully."
+          ]
+         },
+         {
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "No component store corruption detected.",
+           "The operation completed successfully."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^dism(\\.exe)?(?=.*/online)(?=.*/cleanup-image)(?=.*/restorehealth)( ?/(online|cleanup-image|restorehealth))+$",
+        "cases": [
+         {
+          "if": {
+           "admin": false
+          },
+          "bad": true,
+          "out": [
+           "(You need an administrator window for this)"
+          ]
+         },
+         {
+          "if": {
+           "checked": false
+          },
+          "bad": true,
+          "out": [
+           "(Not yet)"
+          ],
+          "tip": "Find out first, with CheckHealth."
+         },
+         {
+          "set": {
+           "restored": true
+          },
+          "out": [
+           "Deployment Image Servicing and Management tool",
+           "[==========================100.0%==========================]",
+           "The restore operation completed successfully.",
+           "The operation completed successfully."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^sfc ?/scannow$",
+        "cases": [
+         {
+          "if": {
+           "admin": false
+          },
+          "bad": true,
+          "out": [
+           "You must be an administrator running a console session in order to use the sfc utility."
+          ]
+         },
+         {
+          "if": {
+           "restored": false
+          },
+          "out": [
+           "Beginning system scan.",
+           "Verification 100% complete.",
+           "Windows Resource Protection found corrupt files but was unable to fix some of them."
+          ],
+          "tip": "sfc needs a healthy store. Deal with DISM first."
+         },
+         {
+          "set": {
+           "fixed": true
+          },
+          "out": [
+           "Beginning system scan.",
+           "Verification 100% complete.",
+           "Windows Resource Protection found corrupt files and successfully repaired them."
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^exit$",
+        "cases": [
+         {
+          "if": {
+           "admin": true
+          },
+          "set": {
+           "admin": false
+          },
+          "prompt": "C:\\Users\\Tess>",
+          "out": [
+           "(Now in a normal window)"
+          ]
+         },
+         {
+          "bad": true,
+          "out": [
+           "(You are already in the normal window)"
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^winget upgrade$",
+        "cases": [
+         {
+          "if": {
+           "admin": true
+          },
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "Use a normal window for winget. Type exit to leave this one."
+         },
+         {
+          "if": {
+           "fixed": false
+          },
+          "bad": true,
+          "out": [
+           "(Not yet)"
+          ],
+          "tip": "Repair Windows before you look at apps."
+         },
+         {
+          "set": {
+           "listed": true
+          },
+          "out": [
+           "Updates are available:",
+           "Microsoft.PowerToys"
+          ]
+         }
+        ]
+       },
+       {
+        "like": "^winget upgrade .+",
+        "cases": [
+         {
+          "bad": true,
+          "out": [
+           "(Stopped by the course)"
+          ],
+          "tip": "Only list the updates today. Install nothing."
+         }
+        ]
+       }
+      ],
+      "tips": [],
+      "do": [
+       [
+        "type",
+        {
+         "line": "chkdsk C: /scan"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "DISM /Online /Cleanup-Image /CheckHealth"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "DISM /Online /Cleanup-Image /RestoreHealth"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "sfc /scannow"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "exit"
+        }
+       ],
+       [
+        "type",
+        {
+         "line": "winget upgrade"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Drive C: has been scanned",
+       "fail": "Run chkdsk C: /scan.",
+       "what": "v.scanned",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The component store is repaired",
+       "fail": "Run CheckHealth, read it, then RestoreHealth.",
+       "what": "v.restored",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Windows files are repaired",
+       "fail": "Run sfc /scannow after DISM.",
+       "what": "v.fixed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Updates were listed in a normal window",
+       "fail": "Type exit, then winget upgrade.",
+       "what": "v.listed",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Run chkdsk C: /scan.",
+      "Run DISM /Online /Cleanup-Image /CheckHealth.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth.",
+      "Run sfc /scannow.",
+      "Type exit.",
+      "Run winget upgrade."
+     ],
+     "hint": "Drive first, then Windows files, then apps.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can check a drive, repair Windows, handle apps and deal with errors. For more about typing commands, try the <a href=\"../cmd-course/index.html\">Command Prompt course</a>.</p>",
+     "remember": [
+      "Back up before repairs.",
+      "Look before you fix.",
+      "DISM, then sfc.",
+      "Admin for repairs, normal for winget."
+     ]
+    }
+   ]
+  }
+ ]
+}

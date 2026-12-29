@@ -36,7 +36,7 @@ COURSE = {
         "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC.",
     ],
     "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
-    "next_course": {"href": "../windows-course/index.html", "label": "Next: Windows 11"},
+    "next_course": {"href": "../computer-course-3/index.html", "label": "Next: Computer Basics Advanced"},
     "sections": [],
 }
 

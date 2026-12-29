@@ -30,7 +30,7 @@ PORT = 8796
 B = "http://127.0.0.1:%d/%s/" % (PORT, COURSE)
 SHOTS = "/tmp/shots"
 WIDTHS = (320, 390, 768, 1024, 1280)
-MID = "connect-a-desktop-pc" if COURSE == "computer-course" else "add-memory"   # the lesson for the mid-task reload and the "again" check
+MID = "connect-a-desktop-pc" if COURSE == "computer-course" else "disk-management" if COURSE == "computer-course-3" else "add-memory"   # the lesson for the mid-task reload and the "again" check
 HIDE = ".site-header{display:none!important} html{scroll-behavior:auto!important}"
 WANT = set(sys.argv[1:])
 
