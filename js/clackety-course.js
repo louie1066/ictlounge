@@ -150,7 +150,7 @@
     const full = button("quiz-button pdf-secondary clk-full", "\u26F6 Full screen", keys, function () { big(!tool.classList.contains("is-full")); });
     // After a click with the mouse or a finger the keys go to the tool again, or the space key of a game would press this button
     keys.addEventListener("click", function (e) { if (e.detail && frame) { frame.focus(); } });
-    const fab = document.querySelector(".pc-cheat-fab"), fabHome = fab && fab.parentNode;   // the cheat sheet button sits in the guide while the tool is open
+    const fab = document.querySelector(".pc-cheat-fab"), fabHome = fab && fab.parentNode;   // bottom right of the screen; in full screen it moves into the step guide
     // Full screen on a wide screen: every step in a list on the left, with Submit under it, and the tool on the right
     const list = el("ol", "clk-side-steps", null, guide), side = el("div", "clk-side-check", null, guide);
     const rows = steps.map(function (li, k) {
@@ -181,6 +181,7 @@
     function big(on) {
       tool.classList.toggle("is-full", on);
       document.documentElement.classList.toggle("clk-full-open", on);
+      if (fab) { (on ? keys : fabHome).appendChild(fab); }
       full.textContent = on ? "\u2715 Close full screen" : "\u26F6 Full screen";
       if (on) { inView(); } else { tool.scrollIntoView({ block: "nearest" }); }
     }
@@ -272,7 +273,6 @@
       active = me;
       if (SMALL.matches && !anyway) { guide.hidden = true; small(); return; }
       guide.hidden = false;
-      if (fab) { keys.appendChild(fab); }
       place.textContent = "";
       const wait = el("p", "clk-wait", "Clackety is loading\u2026", place), got = openFrame(place);
       frame = got.frame;
@@ -306,7 +306,6 @@
         offs.forEach(function (off) { off(); });
         offs = [];
         big(false);
-        if (fab) { fabHome.appendChild(fab); }
         C = frame = null;
         away = null;
         tool.querySelectorAll(".clk-away").forEach(function (x) { x.remove(); });
