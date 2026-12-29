@@ -11,9 +11,15 @@
 .lesson .lesson-card nav.credit-units.sg-menu p { margin-top: 6px; font-size: 0.85rem; }
 /* A heading straight after the menu drops its own line, so there are not two lines together. */
 .lesson .lesson-card.sg-guide nav.sg-menu + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
-/* Long guides (many chapters): the buttons wrap onto more rows. */
+/* One row of buttons. When they do not all fit, the row scrolls (swipe, trackpad or keyboard) and fades where more are hidden. js/guides.js brings the open page to the middle. */
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row { max-width: 100%; }
-.lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: wrap; justify-content: center; min-width: 0; }
+.lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: nowrap; justify-content: safe center; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 4px; }
+.lesson .lesson-card nav.credit-units.sg-menu ul::-webkit-scrollbar { display: none; }
+.lesson .lesson-card nav.credit-units.sg-menu ul li,
+.lesson .lesson-card nav.credit-units.sg-menu ul li.is-far { display: block; flex: none; }
+.sg-menu ul.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
+.sg-menu ul.more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 40px); mask-image: linear-gradient(to left, transparent, #000 40px); }
+.sg-menu ul.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 
 /* Start page: a card for each project */
 .lesson .sg-guide .sg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; margin: 16px 0; padding: 0; list-style: none; }
