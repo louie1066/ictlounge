@@ -1,0 +1,3193 @@
+{
+ "lessons": [
+  {
+   "id": "what-slows-it-down",
+   "title": "What Is Slowing It Down?",
+   "summary": "Use Task Manager to find the real cause, then close the right app safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask Task Manager",
+     "html": "<p>A slow PC is busy with something, or short of something. <strong>Task Manager</strong> shows which. Press <strong>Ctrl</strong>, <strong>Shift</strong> and <strong>Esc</strong> together, then open the <strong>Processes</strong> page. A <strong>process</strong> is a program, or part of one, that is running now.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Process",
+       "say": "A program, or a part of one, that is running now."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three columns to watch",
+     "html": "<p>The <strong>CPU</strong> is the processor, which does the work. <strong>Memory</strong> holds what is open right now. <strong>Disk</strong> shows how busy the drive is.</p><!--term--><p>Click a column name to put the biggest users at the top. Watch for a while. A short jump is normal. A number that stays very high while the PC feels slow is your clue.</p>",
+     "terms": [
+      {
+       "word": "CPU",
+       "say": "The processor: the chip that does the PC's thinking."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/three-busy-meters.svg",
+      "alt": "Three bars for CPU, memory and disk, with the CPU bar nearly full.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which column is the clue?",
+     "html": "<p>Read what Task Manager showed each time. On the sorting board, click, or tap, a card, then the box for the part that is under strain.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "cpu",
+        "label": "CPU"
+       },
+       {
+        "id": "ram",
+        "label": "Memory"
+       },
+       {
+        "id": "disk",
+        "label": "Disk"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "Video app at 95% CPU",
+        "box": "cpu",
+        "why": "The number that stands out is in the CPU column."
+       },
+       {
+        "id": "b",
+        "label": "Memory 96%, fifty tabs open",
+        "box": "ram",
+        "why": "The open tabs are filling the memory."
+       },
+       {
+        "id": "c",
+        "label": "Disk stays at 100%, files open slowly",
+        "box": "disk",
+        "why": "The drive cannot keep up."
+       },
+       {
+        "id": "d",
+        "label": "Fans loud, one app at 90% CPU",
+        "box": "cpu",
+        "why": "The processor is working very hard, so it gets warm."
+       },
+       {
+        "id": "e",
+        "label": "Memory full, swapping apps is slow",
+        "box": "ram",
+        "why": "There is not enough room for all the open apps."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "cpu"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "ram"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "disk"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "cpu"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "ram"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the video app card in CPU.",
+      "Put the fifty tabs card in Memory.",
+      "Put the 100% disk card in Disk.",
+      "Put the loud fans card in CPU.",
+      "Put the swapping apps card in Memory."
+     ],
+     "hint": "Look for the number or word that stands out."
+    },
+    {
+     "type": "learn",
+     "title": "Close it kindly first",
+     "html": "<p>Found the busy app? Save your work, then close it with its own <strong>X</strong> button. If it will not close, select it in Task Manager and choose <strong>End task</strong>.</p><!--term--><aside class=\"callout callout-red\"><p><strong>Warning:</strong> End task stops a program at once. Work that is not saved can be lost.</p></aside><p>Do not end things you do not recognise. Many belong to Windows, and the PC may need them.</p>",
+     "terms": [
+      {
+       "word": "End task",
+       "say": "A Task Manager button that forces a program to stop."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: stop the right one",
+     "html": "<p>Tess's PC is crawling. In <strong>Task Manager</strong>, find the process that is using the most CPU. Its window has a caption that Tess has not saved. Choose <strong>Photo Album</strong> in the side list, press <strong>Save</strong>, and try <strong>Close window</strong>. Go back to <strong>Task Manager</strong>, choose the right row and press <strong>End task</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Practice PC",
+      "icon": "app",
+      "vars": {
+       "sel": "",
+       "saved": false,
+       "savedword": "No",
+       "ended": false,
+       "cpu": 95,
+       "mem": 61,
+       "disk": 5
+      },
+      "pages": {
+       "main": {
+        "title": "Processes",
+        "nav": "Task Manager",
+        "body": [
+         {
+          "facts": [
+           [
+            "CPU in use",
+            "{cpu}%"
+           ],
+           [
+            "Memory in use",
+            "{mem}%"
+           ],
+           [
+            "Disk in use",
+            "{disk}%"
+           ]
+          ]
+         },
+         {
+          "table": [
+           "Name",
+           "CPU",
+           "Memory",
+           "Disk"
+          ],
+          "pick": "sel",
+          "rows": [
+           {
+            "id": "album",
+            "cells": [
+             "Photo Album",
+             "88%",
+             "2,900 MB",
+             "2%"
+            ],
+            "icon": "picture",
+            "when": {
+             "ended": false
+            }
+           },
+           {
+            "id": "web",
+            "cells": [
+             "Web browser",
+             "3%",
+             "850 MB",
+             "1%"
+            ],
+            "icon": "globe"
+           },
+           {
+            "id": "notes",
+            "cells": [
+             "Notepad",
+             "0%",
+             "40 MB",
+             "0%"
+            ],
+            "icon": "file"
+           },
+           {
+            "id": "av",
+            "cells": [
+             "Antivirus service",
+             "2%",
+             "230 MB",
+             "1%"
+            ],
+            "icon": "shield"
+           },
+           {
+            "id": "explorer",
+            "cells": [
+             "Windows Explorer",
+             "1%",
+             "160 MB",
+             "0%"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "system",
+            "cells": [
+             "System",
+             "1%",
+             "20 MB",
+             "1%"
+            ],
+            "icon": "gear"
+           }
+          ]
+         },
+         {
+          "button": "end",
+          "label": "End task",
+          "primary": true
+         }
+        ]
+       },
+       "album": {
+        "title": "Photo Album",
+        "nav": "Photo Album",
+        "when": {
+         "ended": false
+        },
+        "body": [
+         {
+          "p": "Caption: Sunflower day at Green Lane"
+         },
+         {
+          "note": "Saved: {savedword}"
+         },
+         {
+          "button": "save",
+          "label": "Save",
+          "primary": true
+         },
+         {
+          "button": "close",
+          "label": "Close window"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "end": [
+        {
+         "if": {
+          "sel": ""
+         },
+         "no": "Choose a row in the table first."
+        },
+        {
+         "if": {
+          "sel": "system"
+         },
+         "no": "System is part of Windows. Leave Windows processes alone."
+        },
+        {
+         "if": {
+          "sel": "explorer"
+         },
+         "no": "Windows Explorer runs your taskbar and folders. It is using very little. Leave it."
+        },
+        {
+         "if": {
+          "sel": "av"
+         },
+         "no": "That protects the PC, and it is using very little. Leave it running."
+        },
+        {
+         "if": {
+          "sel": {
+           "in": [
+            "web",
+            "notes"
+           ]
+          }
+         },
+         "no": "That app is using very little CPU. Ending it would not speed things up."
+        },
+        {
+         "if": {
+          "ended": true
+         },
+         "no": "Choose a row in the table first."
+        },
+        {
+         "if": {
+          "saved": false
+         },
+         "no": "Stop. Photo Album has a caption that is not saved. Open its window and save first."
+        },
+        {
+         "set": {
+          "ended": true,
+          "sel": "",
+          "cpu": 7,
+          "mem": 34,
+          "disk": 4
+         },
+         "say": "Photo Album has closed. Look at the CPU now."
+        }
+       ],
+       "save": [
+        {
+         "set": {
+          "saved": true,
+          "savedword": "Yes"
+         },
+         "say": "Caption saved."
+        }
+       ],
+       "close": [
+        {
+         "no": "The window does not close. The app is stuck, so use End task in Task Manager."
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "album"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "save"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "album"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "end"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The caption is saved",
+       "fail": "Open Photo Album from the side list and press Save.",
+       "what": "v.saved",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The busy app has been stopped",
+       "fail": "In Task Manager, choose the row with the most CPU, then press End task.",
+       "what": "v.ended",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Photo Album in the side list.",
+      "Press Save.",
+      "Choose Task Manager.",
+      "Choose the Photo Album row.",
+      "Press End task."
+     ],
+     "hint": "Save before you stop anything."
+    },
+    {
+     "type": "learn",
+     "title": "A gentler choice",
+     "html": "<p><strong>Efficiency mode</strong> turns down the priority of a process, so it may run more slowly and use less power. Other apps get a better turn. Open the arrow beside an app, select a process and choose <strong>Efficiency mode</strong>.</p><p>It is greyed out for core Windows processes. A leaf symbol beside a web browser is often normal, because some browsers switch it on themselves.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Disk is at 100% for a minute and files open slowly. What should you do first?",
+     "options": [
+      "Look in the Disk column to see which app is busy",
+      "End every process in the list, one at a time",
+      "Delete the Windows folder to free the drive",
+      "Buy a new monitor so that files open faster"
+     ],
+     "answer": 0,
+     "explain": "Find the cause before you act. The Disk column points to the app that is using the drive.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can read the three busy columns, and close the right app without losing work.</p>",
+     "remember": [
+      "Watch CPU, Memory and Disk.",
+      "A short jump is normal.",
+      "Save first, then close. End task is the last choice.",
+      "Leave Windows processes alone."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "startup-apps",
+   "title": "Apps That Start by Themselves",
+   "summary": "Choose which apps open with the PC, and keep the important ones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The morning queue",
+     "html": "<p>Some apps start by themselves when you sign in. These are <strong>startup apps</strong>. Each one uses some of the processor, drive and memory, so a long queue can make the PC slow to get going.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Startup app",
+       "say": "An app that opens by itself when you sign in."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/startup-queue.svg",
+      "alt": "A row of apps waiting in a queue for a PC that is starting.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Where to look",
+     "html": "<p>Open <strong>Task Manager</strong> and choose <strong>Startup apps</strong>. Or go to <strong>Settings</strong>, <strong>Apps</strong>, <strong>Startup</strong>, where each app has an <strong>On</strong> and <strong>Off</strong> switch.</p><p>Task Manager also shows <strong>Startup impact</strong>: High, Medium or Low. It is judged from how much processor and drive time the app takes while the PC starts.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Startup impact",
+       "say": "How much an app slows the start of the PC."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Off is not removed",
+     "html": "<p>To stop one, select it and choose <strong>Disable</strong>. The app stays on the PC and you can still open it. <strong>Enable</strong> usually puts things back.</p><p>Some apps have their own setting to start with Windows, and may turn themselves on again. Check inside the app's settings.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: shorten Tess's queue",
+     "html": "<p>Tess needs her antivirus, her cloud backup and a video call as soon as the PC starts. She does not need games or music then. Select an app that she does not need and press <strong>Disable</strong>. Do the same for the other one. Leave anything you do not know.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Task Manager",
+      "icon": "power",
+      "vars": {
+       "row": "",
+       "av": "Enabled",
+       "game": "Enabled",
+       "call": "Enabled",
+       "music": "Enabled",
+       "sync": "Enabled",
+       "xq": "Enabled"
+      },
+      "pages": {
+       "main": {
+        "title": "Startup apps",
+        "body": [
+         {
+          "table": [
+           "Name",
+           "Status",
+           "Startup impact"
+          ],
+          "pick": "row",
+          "rows": [
+           {
+            "id": "av",
+            "cells": [
+             "Antivirus",
+             "{av}",
+             "High"
+            ],
+            "icon": "shield"
+           },
+           {
+            "id": "game",
+            "cells": [
+             "Game Launcher",
+             "{game}",
+             "High"
+            ],
+            "icon": "app"
+           },
+           {
+            "id": "call",
+            "cells": [
+             "Video Call",
+             "{call}",
+             "Medium"
+            ],
+            "icon": "video"
+           },
+           {
+            "id": "music",
+            "cells": [
+             "Music Player",
+             "{music}",
+             "Medium"
+            ],
+            "icon": "app"
+           },
+           {
+            "id": "sync",
+            "cells": [
+             "Cloud Backup",
+             "{sync}",
+             "Medium"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "xq",
+            "cells": [
+             "xq-helper",
+             "{xq}",
+             "Low"
+            ],
+            "icon": "gear"
+           }
+          ]
+         },
+         {
+          "button": "disable",
+          "label": "Disable",
+          "primary": true
+         },
+         {
+          "button": "enable",
+          "label": "Enable"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "disable": [
+        {
+         "if": {
+          "row": ""
+         },
+         "no": "Choose an app in the list first."
+        },
+        {
+         "if": {
+          "row": "av"
+         },
+         "no": "Keep security software starting. It protects the PC from the moment it is on."
+        },
+        {
+         "if": {
+          "row": "sync"
+         },
+         "no": "Tess needs her files copied to the cloud. Keep this one."
+        },
+        {
+         "if": {
+          "row": "call"
+         },
+         "no": "Tess joins a call as soon as the PC starts. She wants this one."
+        },
+        {
+         "if": {
+          "row": "xq"
+         },
+         "no": "You do not know what this is yet. Look it up before you change it."
+        },
+        {
+         "if": {
+          "row": "game",
+          "game": "Disabled"
+         },
+         "no": "That one is already disabled."
+        },
+        {
+         "if": {
+          "row": "game"
+         },
+         "set": {
+          "game": "Disabled"
+         },
+         "say": "It will not start by itself now. You can still open it."
+        },
+        {
+         "if": {
+          "row": "music",
+          "music": "Disabled"
+         },
+         "no": "That one is already disabled."
+        },
+        {
+         "if": {
+          "row": "music"
+         },
+         "set": {
+          "music": "Disabled"
+         },
+         "say": "It will not start by itself now. You can still open it."
+        }
+       ],
+       "enable": [
+        {
+         "if": {
+          "row": ""
+         },
+         "no": "Choose an app in the list first."
+        },
+        {
+         "if": {
+          "row": "av",
+          "av": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "av"
+         },
+         "set": {
+          "av": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "game",
+          "game": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "game"
+         },
+         "set": {
+          "game": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "call",
+          "call": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "call"
+         },
+         "set": {
+          "call": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "music",
+          "music": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "music"
+         },
+         "set": {
+          "music": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "sync",
+          "sync": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "sync"
+         },
+         "set": {
+          "sync": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "xq",
+          "xq": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "xq"
+         },
+         "set": {
+          "xq": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "row",
+         "to": "game"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "disable"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "row",
+         "to": "music"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "disable"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Game Launcher no longer starts by itself",
+       "fail": "Select Game Launcher, then press Disable.",
+       "what": "v.game",
+       "is": "Disabled"
+      },
+      {
+       "type": "is",
+       "label": "Music Player no longer starts by itself",
+       "fail": "Select Music Player, then press Disable.",
+       "what": "v.music",
+       "is": "Disabled"
+      }
+     ],
+     "solution": [
+      "Select Game Launcher.",
+      "Press Disable.",
+      "Select Music Player.",
+      "Press Disable."
+     ],
+     "hint": "Ask of each app: does Tess need it the moment the PC starts?"
+    },
+    {
+     "type": "learn",
+     "title": "What to leave alone",
+     "html": "<p>Keep security software switched on. Keep anything that copies or backs up your files.</p><p>If you do not know a name, do not guess. Search for it on the web, or ask someone who knows. A high impact does not mean an app is bad. It only means that it takes more time to start.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: on, off or check first?",
+     "html": "<p>On Ivan's PC, what should each startup app get? Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "keep",
+        "label": "Leave on"
+       },
+       {
+        "id": "off",
+        "label": "Disable"
+       },
+       {
+        "id": "check",
+        "label": "Check first"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "His antivirus",
+        "box": "keep",
+        "why": "Security should start with the PC."
+       },
+       {
+        "id": "b",
+        "label": "A game shop he opens once a month",
+        "box": "off",
+        "why": "He can open it by hand when he wants it."
+       },
+       {
+        "id": "c",
+        "label": "A name made of random letters",
+        "box": "check",
+        "why": "Find out what it is before you change it."
+       },
+       {
+        "id": "d",
+        "label": "The backup of his garden photos",
+        "box": "keep",
+        "why": "If it stops, new photos may not be copied."
+       },
+       {
+        "id": "e",
+        "label": "A chat app he never uses",
+        "box": "off",
+        "why": "It takes time at every start for nothing."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "keep"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "off"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "check"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "keep"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "off"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the antivirus card in Leave on.",
+      "Put the game shop card in Disable.",
+      "Put the random letters card in Check first.",
+      "Put the backup card in Leave on.",
+      "Put the chat app card in Disable."
+     ],
+     "hint": "Protect, back up, or unknown: do not switch those off in a hurry."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Finish the sentences.",
+     "code": [
+      "A [[startup]] app opens by itself when you sign in.",
+      "Choosing [[Disable]] does not remove the app.",
+      "Leave your [[security]] software switched on."
+     ],
+     "extra": [
+      "Delete",
+      "game",
+      "printer"
+     ],
+     "explain": "Disable changes when an app starts, not whether you have it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess disables Music Player at startup. What happens to it?",
+     "options": [
+      "It stays installed and opens when she asks",
+      "It is removed and must be installed again",
+      "Its music files are moved to the Recycle Bin",
+      "It can never be opened on that PC again"
+     ],
+     "answer": 0,
+     "explain": "Disable only stops the app from starting by itself.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find the startup apps, read their impact and switch off the right ones.</p>",
+     "remember": [
+      "Task Manager and Settings both list startup apps.",
+      "Disable is not the same as uninstall.",
+      "Keep security and backup on.",
+      "Look up names you do not know."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clean-up-safely",
+   "title": "Clean Up Safely",
+   "summary": "Free space without losing files, and say no to scary cleaner apps.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why space matters",
+     "html": "<p>A drive that is nearly full can slow the PC and stop updates. Open <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>. The bar at the top shows how full the drive is, and turns red when space is low.</p><p>Under <strong>Cleanup recommendations</strong>, Windows groups things you might remove: temporary files, large or unused files, files already in the cloud, and unused apps.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Temporary files",
+       "say": "Leftover files that Windows and apps made for a short job."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The Downloads trap",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Check before you delete. Once the Recycle Bin is emptied, those files are gone for good.</p></aside><p><strong>Downloads</strong> sounds like a place for rubbish. It often holds forms, tickets and photos that you still need. Open the folder and look first. Move the keepers somewhere else.</p><p>Space from deleted files is not freed until the <strong>Recycle Bin</strong> is emptied.</p>",
+     "image": {
+      "src": "computer-course-2/downloads-trap.svg",
+      "alt": "A Downloads folder holding a seed order and a photo, with a warning to look first.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Let Windows help",
+     "html": "<p><strong>Storage Sense</strong> can tidy for you. It is found on the Storage page, and works on the C: drive. It can empty old things from the Recycle Bin, so check what is in there.</p><!--term--><p>It leaves Downloads alone unless you choose a time under <strong>Delete files in my Downloads folder</strong>. That choice deletes real files. <strong>Run Storage Sense now</strong> starts it at once.</p>",
+     "terms": [
+      {
+       "word": "Storage Sense",
+       "say": "A Windows setting that clears some unneeded files by itself."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make room on Tess's PC",
+     "html": "<p>Choose <strong>Temporary files</strong>. Switch on <strong>Temporary files</strong> and <strong>Thumbnails</strong> only, then press <strong>Remove files</strong>. Choose <strong>Storage</strong> in the side list, open <strong>Storage Sense</strong> and switch it on. Leave Downloads safe.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Settings",
+      "icon": "drive",
+      "vars": {
+       "used": 232.0,
+       "removed": false,
+       "t_temp": false,
+       "t_thumbs": false,
+       "t_down": false,
+       "t_bin": false,
+       "sense": false,
+       "downkeep": "never"
+      },
+      "pages": {
+       "main": {
+        "title": "Storage",
+        "body": [
+         {
+          "meter": "Local Disk (C:)",
+          "var": "used",
+          "max": 238,
+          "unit": "GB"
+         },
+         {
+          "h": "Cleanup recommendations"
+         },
+         {
+          "link": "Temporary files",
+          "go": "temp"
+         },
+         {
+          "link": "Storage Sense",
+          "go": "sense"
+         }
+        ],
+        "nav": "Storage"
+       },
+       "temp": {
+        "title": "Temporary files",
+        "body": [
+         {
+          "note": "Tick what to remove. Downloads holds: seed order form.pdf, bench photo.jpg. The Recycle Bin holds a photo that Tess wants back."
+         },
+         {
+          "switch": "Temporary files (3.1 GB)",
+          "var": "t_temp"
+         },
+         {
+          "switch": "Thumbnails (0.4 GB)",
+          "var": "t_thumbs"
+         },
+         {
+          "switch": "Downloads (2.6 GB)",
+          "var": "t_down"
+         },
+         {
+          "switch": "Recycle Bin (1.2 GB)",
+          "var": "t_bin"
+         },
+         {
+          "button": "remove",
+          "label": "Remove files",
+          "primary": true
+         }
+        ]
+       },
+       "sense": {
+        "title": "Storage Sense",
+        "body": [
+         {
+          "p": "Storage Sense can tidy drive C: for you."
+         },
+         {
+          "switch": "Storage Sense",
+          "var": "sense"
+         },
+         {
+          "choice": "Delete files in my Downloads folder",
+          "var": "downkeep",
+          "options": [
+           [
+            "never",
+            "Never"
+           ],
+           [
+            "d30",
+            "After 30 days"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "d30"
+            },
+            "no": "That would delete real files from Downloads. Keep Never for Tess."
+           },
+           {}
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "remove": [
+        {
+         "if": {
+          "t_down": true
+         },
+         "no": "Downloads holds files that Tess needs, such as the seed order form. Switch that tick off."
+        },
+        {
+         "if": {
+          "t_bin": true
+         },
+         "no": "Tess wants a photo back from the Recycle Bin. Emptying it is for good. Switch that tick off."
+        },
+        {
+         "if": {
+          "removed": true
+         },
+         "no": "Those files have gone already."
+        },
+        {
+         "if": {
+          "t_temp": true,
+          "t_thumbs": true
+         },
+         "set": {
+          "removed": true,
+          "used": 228.5,
+          "t_temp": false,
+          "t_thumbs": false
+         },
+         "say": "3.5 GB freed."
+        },
+        {
+         "no": "Switch on both Temporary files and Thumbnails first."
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "temp"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "t_temp",
+         "on": true
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "t_thumbs",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "remove"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "sense"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "sense",
+         "on": true
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The leftover files are gone",
+       "fail": "Tick Temporary files and Thumbnails only, then press Remove files.",
+       "what": "v.removed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Storage Sense is on",
+       "fail": "Open Storage Sense from the Storage page and switch it on.",
+       "what": "v.sense",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Temporary files.",
+      "Switch on Temporary files.",
+      "Switch on Thumbnails.",
+      "Press Remove files.",
+      "Choose Storage.",
+      "Choose Storage Sense.",
+      "Switch Storage Sense on."
+     ],
+     "hint": "Thumbnails are small preview pictures. Windows makes them again when needed."
+    },
+    {
+     "type": "learn",
+     "title": "Apps that shout",
+     "html": "<p>Be wary of a \"PC booster\" that fills the screen with alarms and asks for money to fix them. Microsoft treats software that exaggerates problems to get payment as unwanted software.</p><p>Avoid <strong>registry cleaners</strong> too. The <strong>registry</strong> is where Windows keeps its settings. Microsoft does not support these cleaners, and a wrong change can stop Windows working.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Registry",
+       "say": "A large store of settings that Windows and apps rely on."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/scary-popup.svg",
+      "alt": "An alarming pop-up asking for money, marked as something not to trust.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: help or harm?",
+     "html": "<p>Sort each idea for freeing space or speeding up. Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "yes",
+        "label": "Sensible"
+       },
+       {
+        "id": "no",
+        "label": "Avoid"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "Uninstall a game nobody plays",
+        "box": "yes",
+        "why": "It frees space, and you can install it again."
+       },
+       {
+        "id": "b",
+        "label": "Pay a pop-up that found 999 problems",
+        "box": "no",
+        "why": "Alarms that ask for money are a warning sign."
+       },
+       {
+        "id": "c",
+        "label": "Run a registry cleaner",
+        "box": "no",
+        "why": "A wrong registry change can break Windows."
+       },
+       {
+        "id": "d",
+        "label": "Move old videos to another drive",
+        "box": "yes",
+        "why": "The files are kept and space is freed."
+       },
+       {
+        "id": "e",
+        "label": "Empty Downloads without looking",
+        "box": "no",
+        "why": "It may hold files you still need."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "e",
+         "box": "no"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the game card in Sensible.",
+      "Put the pop-up card in Avoid.",
+      "Put the registry card in Avoid.",
+      "Put the videos card in Sensible.",
+      "Put the Downloads card in Avoid."
+     ],
+     "hint": "Sensible steps are ones you understand and can check."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which folder should you open and check before removing anything from it?",
+     "options": [
+      "Downloads, as it may hold files you need",
+      "Temporary files, as photos are stored there",
+      "Thumbnails, as they are your only pictures",
+      "Storage Sense, as it is where letters are saved"
+     ],
+     "answer": 0,
+     "explain": "Downloads often holds forms, tickets and photos that matter.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can free space with Windows' own tools and keep the files that matter.</p>",
+     "remember": [
+      "Use Settings, System, Storage.",
+      "Check Downloads and the Recycle Bin first.",
+      "Storage Sense can tidy drive C: for you.",
+      "Avoid scary boosters and registry cleaners."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "defrag-or-trim",
+   "title": "Defrag or TRIM?",
+   "summary": "Care for a hard disk and an SSD the right way, with one Windows tool.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Pieces all over",
+     "html": "<p>On a hard disk, one file can end up in pieces in different places. This is called <strong>fragmentation</strong>. The disk has to move about to collect the pieces, which takes time.</p><!--term--><p><strong>Defragmenting</strong> puts the pieces of each file together, so reading it is easier.</p>",
+     "terms": [
+      {
+       "word": "Fragmentation",
+       "say": "When a file is stored in scattered pieces."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/scattered-and-tidy.svg",
+      "alt": "A disk with one file in scattered blocks, and the same file with its blocks together.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "An SSD is different",
+     "html": "<p>A solid state drive, or <strong>SSD</strong>, has no moving parts. Windows cares for it with <strong>TRIM</strong>, which tells the drive which space it can clear when it is not busy.</p><!--term--><p>Windows calls both jobs <strong>optimising</strong> and picks the right one. Let Windows do it. You often need no other tool.</p>",
+     "terms": [
+      {
+       "word": "TRIM",
+       "say": "A message to an SSD about space it can clear."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Find the window",
+     "html": "<p>Search for <strong>defrag</strong> and open <strong>Defragment and Optimise Drives</strong>. Some PCs spell it Optimize. It lists each drive, its media type and its status.</p><p>For a hard disk, <strong>Analyse</strong> checks how scattered it is. <strong>Optimise</strong> does the work. It can take a long time on a full hard disk.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two drives",
+     "html": "<p>Choose <strong>Photos (D:)</strong>, press <strong>Analyse</strong>, then <strong>Optimise</strong>. Choose <strong>Windows (C:)</strong> and press <strong>Optimise</strong>. Open <strong>Change settings</strong>, switch on <strong>Run on a schedule</strong> and choose <strong>Weekly</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Optimise Drives",
+      "icon": "drive",
+      "vars": {
+       "drv": "",
+       "cst": "Needs optimising",
+       "dst": "Not analysed",
+       "analysed": false,
+       "sched": false,
+       "schedword": "Off",
+       "every": "Monthly"
+      },
+      "pages": {
+       "main": {
+        "title": "Your drives",
+        "body": [
+         {
+          "table": [
+           "Drive",
+           "Media type",
+           "Current status"
+          ],
+          "pick": "drv",
+          "rows": [
+           {
+            "id": "c",
+            "cells": [
+             "Windows (C:)",
+             "Solid state drive",
+             "{cst}"
+            ],
+            "icon": "chip"
+           },
+           {
+            "id": "d",
+            "cells": [
+             "Photos (D:)",
+             "Hard disk drive",
+             "{dst}"
+            ],
+            "icon": "disk"
+           }
+          ]
+         },
+         {
+          "button": "analyse",
+          "label": "Analyse"
+         },
+         {
+          "button": "optimise",
+          "label": "Optimise",
+          "primary": true
+         },
+         {
+          "h": "Scheduled optimisation"
+         },
+         {
+          "facts": [
+           [
+            "Schedule",
+            "{schedword}"
+           ]
+          ]
+         },
+         {
+          "link": "Change settings",
+          "go": "sched"
+         }
+        ]
+       },
+       "sched": {
+        "title": "Optimisation schedule",
+        "body": [
+         {
+          "switch": "Run on a schedule",
+          "var": "sched",
+          "cases": [
+           {
+            "if": {
+             "to": true
+            },
+            "set": {
+             "schedword": "On"
+            }
+           },
+           {
+            "set": {
+             "schedword": "Off"
+            }
+           }
+          ]
+         },
+         {
+          "choice": "Frequency",
+          "var": "every",
+          "options": [
+           [
+            "Daily",
+            "Daily"
+           ],
+           [
+            "Weekly",
+            "Weekly"
+           ],
+           [
+            "Monthly",
+            "Monthly"
+           ]
+          ]
+         },
+         {
+          "link": "Back to drives",
+          "go": "main"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "analyse": [
+        {
+         "if": {
+          "drv": ""
+         },
+         "no": "Choose a drive in the list first."
+        },
+        {
+         "if": {
+          "drv": "c"
+         },
+         "no": "Analyse is for hard disks. For the SSD, use Optimise."
+        },
+        {
+         "if": {
+          "dst": "OK (0% fragmented)"
+         },
+         "say": "This drive is already tidy."
+        },
+        {
+         "busy": "Analysing...",
+         "set": {
+          "analysed": true,
+          "dst": "Needs optimising (23% fragmented)"
+         }
+        }
+       ],
+       "optimise": [
+        {
+         "if": {
+          "drv": ""
+         },
+         "no": "Choose a drive in the list first."
+        },
+        {
+         "if": {
+          "drv": "c"
+         },
+         "busy": "Trimming...",
+         "set": {
+          "cst": "OK (trimmed today)"
+         },
+         "say": "TRIM has run on the SSD."
+        },
+        {
+         "if": {
+          "analysed": false
+         },
+         "no": "For this task, press Analyse first, to see whether the hard disk needs it."
+        },
+        {
+         "busy": "Defragmenting...",
+         "set": {
+          "dst": "OK (0% fragmented)"
+         },
+         "say": "The pieces are back together."
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "drv",
+         "to": "d"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "analyse"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "optimise"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "drv",
+         "to": "c"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "optimise"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "sched"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "sched",
+         "on": true
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "every",
+         "to": "Weekly"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The hard disk is tidy",
+       "fail": "Choose Photos (D:), press Analyse, then Optimise.",
+       "what": "v.dst",
+       "is": "OK (0% fragmented)"
+      },
+      {
+       "type": "is",
+       "label": "The SSD has been optimised",
+       "fail": "Choose Windows (C:) and press Optimise.",
+       "what": "v.cst",
+       "is": "OK (trimmed today)"
+      },
+      {
+       "type": "is",
+       "label": "The schedule is on",
+       "fail": "Open Change settings and switch on Run on a schedule.",
+       "what": "v.sched",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "It runs every week",
+       "fail": "In Change settings, choose Weekly.",
+       "what": "v.every",
+       "is": "Weekly"
+      }
+     ],
+     "solution": [
+      "Choose Photos (D:).",
+      "Press Analyse.",
+      "Press Optimise.",
+      "Choose Windows (C:).",
+      "Press Optimise.",
+      "Choose Change settings.",
+      "Switch on Run on a schedule.",
+      "Choose Weekly."
+     ],
+     "hint": "Analyse is only for the hard disk."
+    },
+    {
+     "type": "learn",
+     "title": "Set it and leave it",
+     "html": "<p>Windows normally optimises drives every week by itself. Under <strong>Change settings</strong> you can choose Daily, Weekly or Monthly, or switch it off.</p><p>Leave the schedule on. If a few runs are missed, for example because the PC was off, Windows runs it more often to catch up.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Choose the right words.",
+     "code": [
+      "Defragmenting helps a [[hard disk]].",
+      "An SSD is cared for with [[TRIM]].",
+      "Windows runs the job on a [[schedule]]."
+     ],
+     "extra": [
+      "monitor",
+      "Recycle Bin",
+      "password"
+     ],
+     "explain": "Hard disk and SSD need different care, and Windows handles both."
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you usually do about optimising an SSD?",
+     "options": [
+      "Leave the Windows schedule switched on",
+      "Install a tool that defragments it daily",
+      "Delete half of the files to keep it fast",
+      "Turn the PC off so the drive can rest"
+     ],
+     "answer": 0,
+     "explain": "Windows sends TRIM to an SSD on its schedule, so you do not need to do anything extra.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You know the difference between defragmenting and TRIM, and where to check both.</p>",
+     "remember": [
+      "Hard disks can get fragmented.",
+      "SSDs use TRIM.",
+      "Windows chooses the right job.",
+      "Keep the schedule on."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "still-slow",
+   "title": "Something Went Wrong? Still Slow",
+   "summary": "Check updates, malware, power, effects, heat and the health of the drive.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Updates and malware",
+     "html": "<p>Still slow? In <strong>Settings</strong>, open <strong>Windows Update</strong> and choose <strong>Check for updates</strong>. Extra ones, often for drivers, are under <strong>Advanced options</strong>, <strong>Optional updates</strong>.</p><p><strong>Malware</strong> is harmful software, and it can use up your PC. Open <strong>Windows Security</strong>, <strong>Virus &amp; threat protection</strong> and run a <strong>Quick scan</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Malware",
+       "say": "Software made to harm a PC or the person using it."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Power and effects",
+     "html": "<p>Under <strong>Settings</strong>, <strong>System</strong>, <strong>Power &amp; battery</strong>, the <strong>Power mode</strong> can be set to <strong>Best performance</strong>. It uses more power, drains a laptop battery sooner and may make the PC warmer.</p><p>For an older PC, search for <strong>Adjust the appearance and performance of Windows</strong> and choose <strong>Adjust for best performance</strong>. Windows looks plainer.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Heat",
+     "html": "<p>A PC that is too hot often slows itself down. Keep the air vents clear. Stand a laptop on a hard, flat surface, not on a bed or a cushion.</p><p>If it smells of burning, or shuts off again and again, stop using it and ask for expert help.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three more checks for Ivan",
+     "html": "<p>Press <strong>Check for updates</strong>. Choose <strong>Windows Security</strong> in the side list and press <strong>Quick scan</strong>. Then choose <strong>Power &amp; battery</strong> and pick <strong>Best performance</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Settings",
+      "icon": "gear",
+      "vars": {
+       "upd": "Last checked: three weeks ago",
+       "updated": false,
+       "scanword": "No recent scan",
+       "scanned": false,
+       "mode": "eff"
+      },
+      "pages": {
+       "main": {
+        "title": "Windows Update",
+        "nav": "Windows Update",
+        "body": [
+         {
+          "note": "{upd}"
+         },
+         {
+          "button": "check",
+          "label": "Check for updates",
+          "primary": true
+         }
+        ]
+       },
+       "scan": {
+        "title": "Virus & threat protection",
+        "nav": "Windows Security",
+        "body": [
+         {
+          "note": "{scanword}"
+         },
+         {
+          "button": "quick",
+          "label": "Quick scan",
+          "primary": true
+         }
+        ]
+       },
+       "power": {
+        "title": "Power & battery",
+        "nav": "Power & battery",
+        "body": [
+         {
+          "p": "Ivan's PC is plugged in."
+         },
+         {
+          "choice": "Power mode",
+          "var": "mode",
+          "options": [
+           [
+            "eff",
+            "Best power efficiency"
+           ],
+           [
+            "bal",
+            "Balanced"
+           ],
+           [
+            "best",
+            "Best performance"
+           ]
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "check": [
+        {
+         "busy": "Checking...",
+         "set": {
+          "updated": true,
+          "upd": "You're up to date."
+         }
+        }
+       ],
+       "quick": [
+        {
+         "busy": "Scanning...",
+         "set": {
+          "scanned": true,
+          "scanword": "No current threats."
+         }
+        }
+       ]
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "check"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "scan"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "quick"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "power"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "mode",
+         "to": "best"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Updates have been checked",
+       "fail": "Press Check for updates on the Windows Update page.",
+       "what": "v.updated",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "A quick scan has run",
+       "fail": "Choose Windows Security and press Quick scan.",
+       "what": "v.scanned",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Power mode is Best performance",
+       "fail": "Choose Power & battery, then Best performance.",
+       "what": "v.mode",
+       "is": "best"
+      }
+     ],
+     "solution": [
+      "Press Check for updates.",
+      "Choose Windows Security.",
+      "Press Quick scan.",
+      "Choose Power & battery.",
+      "Choose Best performance."
+     ],
+     "hint": "Ivan's PC is a desktop that stays plugged in, so battery life is not a worry."
+    },
+    {
+     "type": "learn",
+     "title": "A drive that is failing",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> If Windows warns about a drive, back up your important files at once. Then get help.</p></aside><p>A failing drive can cause slowness, freezing, long start-ups or update trouble. You can look under <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>, <strong>Advanced storage settings</strong>, <strong>Disks &amp; volumes</strong>. Open the disk's <strong>Properties</strong> to see its health.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Back up",
+       "say": "To keep a second copy of files somewhere else."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/failing-drive-back-up.svg",
+      "alt": "A drive with a warning sign beside a second drive for the backup.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: symptom and cause",
+     "html": "<p>Match each clue to the most likely cause. Click, or tap, a card, then a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "heat",
+        "label": "Too hot"
+       },
+       {
+        "id": "drive",
+        "label": "Failing drive"
+       },
+       {
+        "id": "space",
+        "label": "Drive nearly full"
+       },
+       {
+        "id": "mal",
+        "label": "Possible malware"
+       }
+      ],
+      "cards": [
+       {
+        "id": "a",
+        "label": "Laptop on a duvet, fans roaring",
+        "box": "heat",
+        "why": "The soft cover can block the air vents."
+       },
+       {
+        "id": "b",
+        "label": "Windows warns about a drive, files freeze",
+        "box": "drive",
+        "why": "Back up at once and get help."
+       },
+       {
+        "id": "c",
+        "label": "Storage bar is red, updates fail",
+        "box": "space",
+        "why": "Updates need free room on the drive."
+       },
+       {
+        "id": "d",
+        "label": "Unknown pop-ups and a new toolbar",
+        "box": "mal",
+        "why": "Run a scan in Windows Security."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "a",
+         "box": "heat"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "b",
+         "box": "drive"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "c",
+         "box": "space"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "d",
+         "box": "mal"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every card is in the right box",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the duvet card in Too hot.",
+      "Put the drive warning card in Failing drive.",
+      "Put the red bar card in Drive nearly full.",
+      "Put the pop-ups card in Possible malware."
+     ],
+     "hint": "Look for the strongest clue on each card."
+    },
+    {
+     "type": "learn",
+     "title": "When the PC is old",
+     "html": "<p>Some old PCs gain very little from settings and tidying. If it is slow after all these checks, more memory or an SSD, as in Section 2, may be the answer. A newer PC may be another.</p><p>A repair shop can tell you which is worth it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Windows shows a warning about your drive. What comes first?",
+     "options": [
+      "Back up your important files at once",
+      "Defragment the drive several times",
+      "Change the power mode to Best performance",
+      "Install a booster app to repair it"
+     ],
+     "answer": 0,
+     "explain": "A warning can mean the drive is failing, so protect the files before anything else.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have more places to look when a PC stays slow, and you know when files are at risk.</p>",
+     "remember": [
+      "Check updates and scan for malware.",
+      "Power mode and visual effects can help.",
+      "Keep the vents clear.",
+      "A drive warning means back up now."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-2-section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Test what you know, then give Ivan's PC a full speed check.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A PC feels slow. Where can you see which app is using the most processor?",
+     "options": [
+      "The Processes page of Task Manager",
+      "The Recycle Bin on the desktop",
+      "The Storage Sense page in Settings",
+      "The list of fonts in Settings"
+     ],
+     "answer": 0,
+     "explain": "Processes shows what each running program uses.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which startup app should usually stay on?",
+     "options": [
+      "The security software that guards the PC",
+      "A game shop that is used once a month",
+      "A music player that is rarely opened",
+      "A chat app that nobody has ever used"
+     ],
+     "answer": 0,
+     "explain": "Security should be running from the start.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What can happen when you press End task?",
+     "options": [
+      "Unsaved work in that program can be lost",
+      "The program is uninstalled from the PC",
+      "Your files are moved into the Downloads folder",
+      "Windows installs its updates straight away"
+     ],
+     "answer": 0,
+     "explain": "End task forces the program to stop, so save first.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence about drives is true?",
+     "options": [
+      "A hard disk is defragmented and an SSD is trimmed",
+      "An SSD is defragmented and a hard disk is trimmed",
+      "Both drives must be defragmented every hour",
+      "Neither drive is ever looked after by Windows"
+     ],
+     "answer": 0,
+     "explain": "Windows calls both jobs optimising and picks the right one.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A pop-up says your PC has 2,000 errors and asks you to pay. What should you do?",
+     "options": [
+      "Do not pay, close it and scan with Windows Security",
+      "Pay quickly so that the errors are cleared",
+      "Run a registry cleaner to check what it found",
+      "Type your card number to see the full list"
+     ],
+     "answer": 0,
+     "explain": "Alarming messages that ask for money are a warning sign.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file place needs a careful look before you empty it?",
+     "options": [
+      "The Recycle Bin, because emptying it is final",
+      "Temporary files, because they are your photos",
+      "The Start menu, because it stores your work",
+      "Task Manager, because it keeps deleted files"
+     ],
+     "answer": 0,
+     "explain": "Once the Recycle Bin is emptied, its files are gone.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: Ivan's speed check",
+     "html": "<p>Ivan's PC is slow. Use the side list to work through it.</p><ol><li><strong>Photo Album</strong>: save. <strong>Task Manager</strong>: end the busy app.</li><li><strong>Startup apps</strong>: disable what Ivan does not need.</li><li><strong>Storage</strong>: remove only the safe files and switch on Storage Sense.</li><li><strong>Optimise Drives</strong>: analyse and optimise D:, optimise C:, then set a weekly schedule.</li></ol>",
+     "win": {
+      "lab": "tool",
+      "title": "Practice PC",
+      "icon": "tools",
+      "vars": {
+       "sel": "",
+       "saved": false,
+       "savedword": "No",
+       "ended": false,
+       "cpu": 95,
+       "mem": 61,
+       "disk": 5,
+       "row": "",
+       "av": "Enabled",
+       "game": "Enabled",
+       "call": "Enabled",
+       "music": "Enabled",
+       "sync": "Enabled",
+       "xq": "Enabled",
+       "used": 232.0,
+       "removed": false,
+       "t_temp": false,
+       "t_thumbs": false,
+       "t_down": false,
+       "t_bin": false,
+       "sense": false,
+       "downkeep": "never",
+       "drv": "",
+       "cst": "Needs optimising",
+       "dst": "Not analysed",
+       "analysed": false,
+       "sched": false,
+       "schedword": "Off",
+       "every": "Monthly"
+      },
+      "pages": {
+       "main": {
+        "title": "Processes",
+        "nav": "Task Manager",
+        "body": [
+         {
+          "facts": [
+           [
+            "CPU in use",
+            "{cpu}%"
+           ],
+           [
+            "Memory in use",
+            "{mem}%"
+           ],
+           [
+            "Disk in use",
+            "{disk}%"
+           ]
+          ]
+         },
+         {
+          "table": [
+           "Name",
+           "CPU",
+           "Memory",
+           "Disk"
+          ],
+          "pick": "sel",
+          "rows": [
+           {
+            "id": "album",
+            "cells": [
+             "Photo Album",
+             "88%",
+             "2,900 MB",
+             "2%"
+            ],
+            "icon": "picture",
+            "when": {
+             "ended": false
+            }
+           },
+           {
+            "id": "web",
+            "cells": [
+             "Web browser",
+             "3%",
+             "850 MB",
+             "1%"
+            ],
+            "icon": "globe"
+           },
+           {
+            "id": "notes",
+            "cells": [
+             "Notepad",
+             "0%",
+             "40 MB",
+             "0%"
+            ],
+            "icon": "file"
+           },
+           {
+            "id": "av",
+            "cells": [
+             "Antivirus service",
+             "2%",
+             "230 MB",
+             "1%"
+            ],
+            "icon": "shield"
+           },
+           {
+            "id": "explorer",
+            "cells": [
+             "Windows Explorer",
+             "1%",
+             "160 MB",
+             "0%"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "system",
+            "cells": [
+             "System",
+             "1%",
+             "20 MB",
+             "1%"
+            ],
+            "icon": "gear"
+           }
+          ]
+         },
+         {
+          "button": "end",
+          "label": "End task",
+          "primary": true
+         }
+        ]
+       },
+       "startup": {
+        "title": "Startup apps",
+        "body": [
+         {
+          "note": "Ivan needs antivirus, cloud backup and video calls at start. He does not need games or music."
+         },
+         {
+          "table": [
+           "Name",
+           "Status",
+           "Startup impact"
+          ],
+          "pick": "row",
+          "rows": [
+           {
+            "id": "av",
+            "cells": [
+             "Antivirus",
+             "{av}",
+             "High"
+            ],
+            "icon": "shield"
+           },
+           {
+            "id": "game",
+            "cells": [
+             "Game Launcher",
+             "{game}",
+             "High"
+            ],
+            "icon": "app"
+           },
+           {
+            "id": "call",
+            "cells": [
+             "Video Call",
+             "{call}",
+             "Medium"
+            ],
+            "icon": "video"
+           },
+           {
+            "id": "music",
+            "cells": [
+             "Music Player",
+             "{music}",
+             "Medium"
+            ],
+            "icon": "app"
+           },
+           {
+            "id": "sync",
+            "cells": [
+             "Cloud Backup",
+             "{sync}",
+             "Medium"
+            ],
+            "icon": "folder"
+           },
+           {
+            "id": "xq",
+            "cells": [
+             "xq-helper",
+             "{xq}",
+             "Low"
+            ],
+            "icon": "gear"
+           }
+          ]
+         },
+         {
+          "button": "disable",
+          "label": "Disable",
+          "primary": true
+         },
+         {
+          "button": "enable",
+          "label": "Enable"
+         }
+        ],
+        "nav": "Startup apps"
+       },
+       "store": {
+        "title": "Storage",
+        "body": [
+         {
+          "meter": "Local Disk (C:)",
+          "var": "used",
+          "max": 238,
+          "unit": "GB"
+         },
+         {
+          "h": "Cleanup recommendations"
+         },
+         {
+          "link": "Temporary files",
+          "go": "temp"
+         },
+         {
+          "link": "Storage Sense",
+          "go": "sense"
+         }
+        ],
+        "nav": "Storage"
+       },
+       "temp": {
+        "title": "Temporary files",
+        "body": [
+         {
+          "note": "Downloads holds Ivan's seed receipts. The Recycle Bin holds a photo he wants back."
+         },
+         {
+          "switch": "Temporary files (3.1 GB)",
+          "var": "t_temp"
+         },
+         {
+          "switch": "Thumbnails (0.4 GB)",
+          "var": "t_thumbs"
+         },
+         {
+          "switch": "Downloads (2.6 GB)",
+          "var": "t_down"
+         },
+         {
+          "switch": "Recycle Bin (1.2 GB)",
+          "var": "t_bin"
+         },
+         {
+          "button": "remove",
+          "label": "Remove files",
+          "primary": true
+         }
+        ]
+       },
+       "sense": {
+        "title": "Storage Sense",
+        "body": [
+         {
+          "p": "Storage Sense can tidy drive C: for you."
+         },
+         {
+          "switch": "Storage Sense",
+          "var": "sense"
+         },
+         {
+          "choice": "Delete files in my Downloads folder",
+          "var": "downkeep",
+          "options": [
+           [
+            "never",
+            "Never"
+           ],
+           [
+            "d30",
+            "After 30 days"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "d30"
+            },
+            "no": "That would delete real files from Downloads. Keep Never for Tess."
+           },
+           {}
+          ]
+         }
+        ]
+       },
+       "drives": {
+        "title": "Optimise Drives",
+        "nav": "Optimise Drives",
+        "body": [
+         {
+          "table": [
+           "Drive",
+           "Media type",
+           "Current status"
+          ],
+          "pick": "drv",
+          "rows": [
+           {
+            "id": "c",
+            "cells": [
+             "Windows (C:)",
+             "Solid state drive",
+             "{cst}"
+            ],
+            "icon": "chip"
+           },
+           {
+            "id": "d",
+            "cells": [
+             "Photos (D:)",
+             "Hard disk drive",
+             "{dst}"
+            ],
+            "icon": "disk"
+           }
+          ]
+         },
+         {
+          "button": "analyse",
+          "label": "Analyse"
+         },
+         {
+          "button": "optimise",
+          "label": "Optimise",
+          "primary": true
+         },
+         {
+          "h": "Scheduled optimisation"
+         },
+         {
+          "facts": [
+           [
+            "Schedule",
+            "{schedword}"
+           ]
+          ]
+         },
+         {
+          "link": "Change settings",
+          "go": "sched"
+         }
+        ]
+       },
+       "sched": {
+        "title": "Optimisation schedule",
+        "body": [
+         {
+          "switch": "Run on a schedule",
+          "var": "sched",
+          "cases": [
+           {
+            "if": {
+             "to": true
+            },
+            "set": {
+             "schedword": "On"
+            }
+           },
+           {
+            "set": {
+             "schedword": "Off"
+            }
+           }
+          ]
+         },
+         {
+          "choice": "Frequency",
+          "var": "every",
+          "options": [
+           [
+            "Daily",
+            "Daily"
+           ],
+           [
+            "Weekly",
+            "Weekly"
+           ],
+           [
+            "Monthly",
+            "Monthly"
+           ]
+          ]
+         },
+         {
+          "link": "Back to drives",
+          "go": "drives"
+         }
+        ]
+       },
+       "album": {
+        "title": "Photo Album",
+        "nav": "Photo Album",
+        "when": {
+         "ended": false
+        },
+        "body": [
+         {
+          "p": "Caption: Ivan's pumpkins"
+         },
+         {
+          "note": "Saved: {savedword}"
+         },
+         {
+          "button": "save",
+          "label": "Save",
+          "primary": true
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "end": [
+        {
+         "if": {
+          "sel": ""
+         },
+         "no": "Choose a row in the table first."
+        },
+        {
+         "if": {
+          "sel": "system"
+         },
+         "no": "System is part of Windows. Leave Windows processes alone."
+        },
+        {
+         "if": {
+          "sel": "explorer"
+         },
+         "no": "Windows Explorer runs your taskbar and folders. It is using very little. Leave it."
+        },
+        {
+         "if": {
+          "sel": "av"
+         },
+         "no": "That protects the PC, and it is using very little. Leave it running."
+        },
+        {
+         "if": {
+          "sel": {
+           "in": [
+            "web",
+            "notes"
+           ]
+          }
+         },
+         "no": "That app is using very little CPU. Ending it would not speed things up."
+        },
+        {
+         "if": {
+          "ended": true
+         },
+         "no": "Choose a row in the table first."
+        },
+        {
+         "if": {
+          "saved": false
+         },
+         "no": "Stop. Photo Album has work that is not saved. Open its window and save first."
+        },
+        {
+         "set": {
+          "ended": true,
+          "sel": "",
+          "cpu": 7,
+          "mem": 34,
+          "disk": 4
+         },
+         "say": "Photo Album has closed. Look at the CPU now."
+        }
+       ],
+       "save": [
+        {
+         "set": {
+          "saved": true,
+          "savedword": "Yes"
+         },
+         "say": "Saved."
+        }
+       ],
+       "disable": [
+        {
+         "if": {
+          "row": ""
+         },
+         "no": "Choose an app in the list first."
+        },
+        {
+         "if": {
+          "row": "av"
+         },
+         "no": "Keep security software starting."
+        },
+        {
+         "if": {
+          "row": "sync"
+         },
+         "no": "Ivan needs his files backed up. Keep this one."
+        },
+        {
+         "if": {
+          "row": "call"
+         },
+         "no": "Ivan needs video calls at start."
+        },
+        {
+         "if": {
+          "row": "xq"
+         },
+         "no": "You do not know what this is yet. Look it up first."
+        },
+        {
+         "if": {
+          "row": "game",
+          "game": "Disabled"
+         },
+         "no": "That one is already disabled."
+        },
+        {
+         "if": {
+          "row": "game"
+         },
+         "set": {
+          "game": "Disabled"
+         },
+         "say": "It will not start by itself now. You can still open it."
+        },
+        {
+         "if": {
+          "row": "music",
+          "music": "Disabled"
+         },
+         "no": "That one is already disabled."
+        },
+        {
+         "if": {
+          "row": "music"
+         },
+         "set": {
+          "music": "Disabled"
+         },
+         "say": "It will not start by itself now. You can still open it."
+        }
+       ],
+       "enable": [
+        {
+         "if": {
+          "row": ""
+         },
+         "no": "Choose an app in the list first."
+        },
+        {
+         "if": {
+          "row": "av",
+          "av": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "av"
+         },
+         "set": {
+          "av": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "game",
+          "game": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "game"
+         },
+         "set": {
+          "game": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "call",
+          "call": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "call"
+         },
+         "set": {
+          "call": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "music",
+          "music": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "music"
+         },
+         "set": {
+          "music": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "sync",
+          "sync": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "sync"
+         },
+         "set": {
+          "sync": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        },
+        {
+         "if": {
+          "row": "xq",
+          "xq": "Enabled"
+         },
+         "no": "That one is already enabled."
+        },
+        {
+         "if": {
+          "row": "xq"
+         },
+         "set": {
+          "xq": "Enabled"
+         },
+         "say": "It will start with the PC again."
+        }
+       ],
+       "remove": [
+        {
+         "if": {
+          "t_down": true
+         },
+         "no": "Downloads holds Ivan's seed receipts. Switch that tick off."
+        },
+        {
+         "if": {
+          "t_bin": true
+         },
+         "no": "Ivan wants a photo back from the Recycle Bin. Switch that tick off."
+        },
+        {
+         "if": {
+          "removed": true
+         },
+         "no": "Those files have gone already."
+        },
+        {
+         "if": {
+          "t_temp": true,
+          "t_thumbs": true
+         },
+         "set": {
+          "removed": true,
+          "used": 228.5,
+          "t_temp": false,
+          "t_thumbs": false
+         },
+         "say": "3.5 GB freed."
+        },
+        {
+         "no": "Switch on both Temporary files and Thumbnails first."
+        }
+       ],
+       "analyse": [
+        {
+         "if": {
+          "drv": ""
+         },
+         "no": "Choose a drive in the list first."
+        },
+        {
+         "if": {
+          "drv": "c"
+         },
+         "no": "Analyse is for hard disks. For the SSD, use Optimise."
+        },
+        {
+         "if": {
+          "dst": "OK (0% fragmented)"
+         },
+         "say": "This drive is already tidy."
+        },
+        {
+         "busy": "Analysing...",
+         "set": {
+          "analysed": true,
+          "dst": "Needs optimising (23% fragmented)"
+         }
+        }
+       ],
+       "optimise": [
+        {
+         "if": {
+          "drv": ""
+         },
+         "no": "Choose a drive in the list first."
+        },
+        {
+         "if": {
+          "drv": "c"
+         },
+         "busy": "Trimming...",
+         "set": {
+          "cst": "OK (trimmed today)"
+         },
+         "say": "TRIM has run on the SSD."
+        },
+        {
+         "if": {
+          "analysed": false
+         },
+         "no": "For this task, press Analyse first, to see whether the hard disk needs it."
+        },
+        {
+         "busy": "Defragmenting...",
+         "set": {
+          "dst": "OK (0% fragmented)"
+         },
+         "say": "The pieces are back together."
+        }
+       ]
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "album"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "save"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "album"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "end"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "startup"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "row",
+         "to": "game"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "disable"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "row",
+         "to": "music"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "disable"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "store"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "temp"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "t_temp",
+         "on": true
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "t_thumbs",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "remove"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "store"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "sense"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "sense",
+         "on": true
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "drives"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "drv",
+         "to": "d"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "analyse"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "optimise"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "drv",
+         "to": "c"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "optimise"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "sched"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "sched",
+         "on": true
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "every",
+         "to": "Weekly"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The busy app has been stopped safely",
+       "fail": "Save in Photo Album, then end it in Task Manager.",
+       "what": "v.ended",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Game Launcher is off at startup",
+       "fail": "On Startup apps, select Game Launcher and press Disable.",
+       "what": "v.game",
+       "is": "Disabled"
+      },
+      {
+       "type": "is",
+       "label": "Music Player is off at startup",
+       "fail": "On Startup apps, select Music Player and press Disable.",
+       "what": "v.music",
+       "is": "Disabled"
+      },
+      {
+       "type": "is",
+       "label": "The leftover files are gone",
+       "fail": "In Temporary files, tick Temporary files and Thumbnails only, then remove them.",
+       "what": "v.removed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Storage Sense is on",
+       "fail": "Open Storage Sense and switch it on.",
+       "what": "v.sense",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The hard disk is tidy",
+       "fail": "On Optimise Drives, analyse and optimise Photos (D:).",
+       "what": "v.dst",
+       "is": "OK (0% fragmented)"
+      },
+      {
+       "type": "is",
+       "label": "The SSD has been optimised",
+       "fail": "Choose Windows (C:) and press Optimise.",
+       "what": "v.cst",
+       "is": "OK (trimmed today)"
+      },
+      {
+       "type": "is",
+       "label": "The drives are optimised every week",
+       "fail": "Open Change settings, switch the schedule on and choose Weekly.",
+       "what": "v.every",
+       "is": "Weekly"
+      },
+      {
+       "type": "is",
+       "label": "The schedule is on",
+       "fail": "Open Change settings and switch on Run on a schedule.",
+       "what": "v.sched",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Photo Album and press Save.",
+      "Choose Task Manager, the Photo Album row, then End task.",
+      "Choose Startup apps and disable Game Launcher and Music Player.",
+      "Choose Storage, then Temporary files. Tick Temporary files and Thumbnails, then Remove files.",
+      "Choose Storage, then Storage Sense, and switch it on.",
+      "Choose Optimise Drives. Analyse and optimise Photos (D:).",
+      "Choose Windows (C:) and press Optimise.",
+      "Choose Change settings, switch on the schedule and choose Weekly."
+     ],
+     "hint": "Work down the list, one tool at a time.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find what slows a PC, shorten its startup, free space safely and care for its drives. You also know where to look when it stays slow. To learn more about Windows, try the <a href=\"../windows-course/index.html\">Windows 11 course</a>.</p>",
+     "remember": [
+      "Find the real cause first.",
+      "Save before you close or end anything.",
+      "Delete only what you have checked.",
+      "Back up when a drive warns you."
+     ]
+    }
+   ]
+  }
+ ]
+}

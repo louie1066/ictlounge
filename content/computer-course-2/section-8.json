@@ -1,0 +1,2764 @@
+{
+ "lessons": [
+  {
+   "id": "a-method-that-works",
+   "title": "A Method That Works",
+   "summary": "Track down a fault calmly, one change at a time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A fault is a clue",
+     "html": "<p>A <strong>fault</strong> is something that has stopped working as it should. Ivan's printer printed on Monday and will not print today. Before you touch anything, ask one question: <strong>what changed?</strong></p><!--term--><p>A new app, an update, a moved cable or a new password can all be the answer. Ask when it last worked, and what happened since then.</p>",
+     "terms": [
+      {
+       "word": "Fault",
+       "say": "Something that has stopped working as it should."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read and copy the message",
+     "html": "<p>Many faults come with an <strong>error message</strong>, which is the PC's own note about what is wrong. Copy it exactly, with any code of letters and numbers. A photo of the screen works well.</p><!--term--><p>The exact words help you search for help, and help someone else understand the problem without seeing it.</p>",
+     "terms": [
+      {
+       "word": "Error message",
+       "say": "Words or a code on the screen that tell you what went wrong."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Check the simple things",
+     "html": "<p>Look for simple causes first:</p><ul><li>Is it switched on and charged?</li><li>Are the power and other cables pushed in?</li><li>Is Wi-Fi on?</li><li>Is the sound turned up, and not muted?</li></ul><p>Then save your work and restart. A restart often clears a temporary error. If Windows offers <strong>Update and restart</strong>, it also finishes waiting updates.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Change one thing, then test",
+     "html": "<p>Make <strong>one</strong> change. Try the job again. If the fault is still there, undo that change if it did not help, and try the next idea.</p><p>If you change three things and the fault goes, you will not know which one fixed it. You might also have added a new problem without noticing.</p>",
+     "image": {
+      "src": "computer-course-2/change-one-thing.svg",
+      "alt": "A loop of four steps: read the message, change one thing, test, then keep or undo.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the printer is offline",
+     "html": "<p>Ivan's printer will not print. On <strong>Message</strong>, copy the message into the box and click, or tap, <strong>Save</strong>. Then open <strong>Printer</strong> and choose <strong>Print a test page</strong>. Read the facts, change one thing with <strong>USB cable pushed in</strong>, and choose <strong>Print a test page</strong> again.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Printer help",
+      "icon": "printer",
+      "vars": {
+       "note": "",
+       "cable": false,
+       "plug": "Hanging loose",
+       "result": "Not tested yet",
+       "printed": false
+      },
+      "pages": {
+       "message": {
+        "title": "A message on the screen",
+        "nav": "Message",
+        "body": [
+         {
+          "warn": "Printer is offline."
+         },
+         {
+          "p": "Copy the message first, then look at the printer."
+         },
+         {
+          "input": "Copy the exact message here",
+          "var": "note",
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "has": "printer is offline"
+             }
+            },
+            "say": "Saved. Now you have the exact words."
+           },
+           {
+            "no": "Copy all three words of the message: Printer is offline."
+           }
+          ]
+         }
+        ]
+       },
+       "printer": {
+        "title": "The printer",
+        "nav": "Printer",
+        "body": [
+         {
+          "facts": [
+           [
+            "Power light",
+            "On"
+           ],
+           [
+            "Paper tray",
+            "Paper inside"
+           ],
+           [
+            "USB cable at the PC",
+            "{plug}"
+           ]
+          ]
+         },
+         {
+          "switch": "USB cable pushed in",
+          "var": "cable",
+          "cases": [
+           {
+            "if": {
+             "to": true
+            },
+            "set": {
+             "plug": "Pushed in firmly"
+            },
+            "say": "You pushed the cable in. Now test it."
+           },
+           {
+            "set": {
+             "plug": "Hanging loose"
+            }
+           }
+          ]
+         },
+         {
+          "button": "test",
+          "label": "Print a test page",
+          "primary": true,
+          "icon": "printer"
+         },
+         {
+          "p": "Result: {result}"
+         }
+        ]
+       },
+       "ideas": {
+        "title": "Other ideas",
+        "nav": "Other ideas",
+        "body": [
+         {
+          "button": "three",
+          "label": "Change three settings at once"
+         },
+         {
+          "button": "updater",
+          "label": "Get a driver updater app"
+         },
+         {
+          "button": "new",
+          "label": "Buy a new printer"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "test": [
+        {
+         "if": {
+          "note": ""
+         },
+         "no": "Copy the exact message on the Message page first. A test can change what you see."
+        },
+        {
+         "if": {
+          "cable": true
+         },
+         "set": {
+          "printed": true,
+          "result": "The test page printed"
+         },
+         "say": "The page came out. The loose cable was the cause."
+        },
+        {
+         "set": {
+          "result": "Nothing printed. Printer is offline."
+         },
+         "say": "Still offline. Look at the facts and change one thing."
+        }
+       ],
+       "three": [
+        {
+         "no": "Then you would not know which change helped. Change one thing, then test."
+        }
+       ],
+       "updater": [
+        {
+         "no": "Do not use driver updater apps. Get drivers from Windows Update or the maker."
+        }
+       ],
+       "new": [
+        {
+         "no": "Too soon. Check the cheap, simple causes first, such as cables."
+        }
+       ]
+      },
+      "do": [
+       [
+        "type",
+        {
+         "var": "note",
+         "text": "Printer is offline"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "printer"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "test"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "cable",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "test"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The exact message is written down",
+       "fail": "On the Message page, type Printer is offline and choose Save.",
+       "what": "v.note",
+       "has": "printer is offline"
+      },
+      {
+       "type": "is",
+       "label": "The cause is put right",
+       "fail": "Look at the facts about the printer. One of them is not as it should be.",
+       "what": "v.cable",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "A test page has printed",
+       "fail": "After your change, choose Print a test page.",
+       "what": "v.printed",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Type Printer is offline in the box and choose Save.",
+      "Open Printer.",
+      "Choose Print a test page.",
+      "Switch on USB cable pushed in.",
+      "Choose Print a test page again."
+     ],
+     "hint": "The power light is on and there is paper. What is left?"
+    },
+    {
+     "type": "quiz",
+     "ask": "You change one setting and the fault is still there. What should you do next?",
+     "options": [
+      "Undo it if it did not help, then try one more idea",
+      "Change several more settings all at the same time",
+      "Keep the change and delete the printer driver",
+      "Stop testing and assume that the printer is broken"
+     ],
+     "answer": 0,
+     "explain": "One change at a time shows what works, and undoing useless changes keeps new problems away.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Built-in help",
+     "html": "<p>Windows has <strong>troubleshooters</strong>, small tools that check for common problems. Find them in <strong>Settings</strong>, <strong>System</strong>, <strong>Troubleshoot</strong>, <strong>Other troubleshooters</strong>.</p><!--term--><p>Try gentle fixes before strong ones. On a work or school PC, ask the IT department. They may have rules, and they may already know about the fault.</p>",
+     "terms": [
+      {
+       "word": "Troubleshooter",
+       "say": "A Windows tool that looks for a common problem and tries to fix it."
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Complete Tess's fault-finding card.",
+     "code": [
+      "Ask what [[changed]].",
+      "Copy the [[exact]] error message.",
+      "Change [[one]] thing, then test."
+     ],
+     "extra": [
+      "every",
+      "shortest",
+      "broke"
+     ],
+     "explain": "Find the change, keep the message, and alter one thing at a time."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have a method you can use on almost any fault. It works for sound, printers, Wi-Fi and apps. When you are stuck, write down what you tried and what happened. Your notes help the next person, and they help you too.</p>",
+     "remember": [
+      "Ask what changed.",
+      "Copy the exact message.",
+      "Check the simple things and restart.",
+      "Change one thing, then test."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drivers",
+   "title": "Drivers",
+   "summary": "Check, update and roll back the software that runs your devices.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is a driver?",
+     "html": "<p>A <strong>driver</strong> is a small piece of software that lets Windows talk to a device, such as a printer, webcam or sound chip. It passes messages both ways.</p><!--term--><p>A missing or faulty driver can stop a device working, even when the device itself is fine. A new driver can also bring a new fault.</p>",
+     "terms": [
+      {
+       "word": "Driver",
+       "say": "Software that lets Windows control a device."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/driver-in-the-middle.svg",
+      "alt": "A driver standing between Windows and a printer, passing messages both ways.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Device Manager",
+     "html": "<p><strong>Device Manager</strong> lists the devices in your PC, in groups. Open Start and type <strong>device manager</strong>, or press <strong>Win + X</strong> and choose it from the list.</p><!--term--><p>A small yellow mark on a device means Windows has found a problem with it. Open the group, then right click the device, or press and hold it, to see what you can do.</p>",
+     "terms": [
+      {
+       "word": "Device Manager",
+       "say": "The Windows tool that lists your devices and their drivers."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Get drivers safely",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Get drivers only from Windows Update or the maker's official website. Other download sites can give you harmful files.</p></aside><p><strong>Windows Update</strong> is the recommended place. Extra drivers may sit under <strong>Settings</strong>, <strong>Windows Update</strong>, <strong>Advanced options</strong>, <strong>Optional updates</strong>. You do not need a driver updater app.</p><p>A maker's download must match your Windows version and processor type.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a yellow mark",
+     "html": "<p>Ivan's webcam has stopped working. Click, or tap, <strong>Garden webcam</strong> in the list, then <strong>Update driver</strong>, then <strong>Search automatically for drivers</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Device Manager",
+      "icon": "chip",
+      "vars": {
+       "dev": "",
+       "cam": "bad"
+      },
+      "pages": {
+       "main": {
+        "title": "Device Manager",
+        "body": [
+         {
+          "p": "Choose a device, then an action."
+         },
+         {
+          "table": [
+           "Devices on this PC"
+          ],
+          "rows": [
+           {
+            "id": "h1",
+            "cells": [
+             "Cameras"
+            ]
+           },
+           {
+            "id": "cam",
+            "cells": [
+             "Garden webcam"
+            ],
+            "indent": 1,
+            "icon": "warn",
+            "when": {
+             "cam": "bad"
+            }
+           },
+           {
+            "id": "cam",
+            "cells": [
+             "Garden webcam"
+            ],
+            "indent": 1,
+            "icon": "chip",
+            "when": {
+             "cam": "ok"
+            }
+           },
+           {
+            "id": "h2",
+            "cells": [
+             "Keyboards"
+            ]
+           },
+           {
+            "id": "key",
+            "cells": [
+             "Standard keyboard"
+            ],
+            "indent": 1,
+            "icon": "chip"
+           },
+           {
+            "id": "h3",
+            "cells": [
+             "Network adapters"
+            ]
+           },
+           {
+            "id": "net",
+            "cells": [
+             "Wi-Fi adapter"
+            ],
+            "indent": 1,
+            "icon": "wifi"
+           }
+          ],
+          "pick": "dev"
+         },
+         {
+          "button": "update",
+          "label": "Update driver",
+          "primary": true
+         },
+         {
+          "button": "remove",
+          "label": "Uninstall device"
+         }
+        ]
+       },
+       "search": {
+        "title": "Update drivers: Garden webcam",
+        "body": [
+         {
+          "tiles": [
+           {
+            "button": "auto",
+            "label": "Search automatically for drivers",
+            "icon": "globe"
+           },
+           {
+            "button": "browse",
+            "label": "Browse my computer for drivers",
+            "icon": "folder"
+           },
+           {
+            "button": "site",
+            "label": "Free driver download website",
+            "icon": "warn"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "update": [
+        {
+         "if": {
+          "dev": ""
+         },
+         "no": "Choose a device in the list first."
+        },
+        {
+         "if": {
+          "dev": "cam",
+          "cam": "bad"
+         },
+         "go": "search"
+        },
+        {
+         "if": {
+          "dev": "cam"
+         },
+         "no": "The camera is fine now."
+        },
+        {
+         "no": "That device has no warning mark. Work on the one that does."
+        }
+       ],
+       "remove": [
+        {
+         "no": "Try Update driver first. It is the gentler step."
+        }
+       ],
+       "auto": [
+        {
+         "set": {
+          "cam": "ok"
+         },
+         "go": "main",
+         "say": "Windows installed a driver. The yellow mark has gone.",
+         "busy": "Searching..."
+        }
+       ],
+       "browse": [
+        {
+         "no": "Use this when you have a driver from the maker. You have not got one here."
+        }
+       ],
+       "site": [
+        {
+         "no": "Get drivers only from Windows Update or the maker's official site."
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "dev",
+         "to": "cam"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "update"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "auto"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The webcam has a working driver",
+       "fail": "Choose the device with the yellow mark, then update its driver from Windows.",
+       "what": "v.cam",
+       "is": "ok"
+      }
+     ],
+     "solution": [
+      "Choose Garden webcam.",
+      "Choose Update driver.",
+      "Choose Search automatically for drivers."
+     ],
+     "hint": "Look for the yellow mark."
+    },
+    {
+     "type": "learn",
+     "title": "When a new driver goes wrong",
+     "html": "<p>If a fault starts after a driver update, you can <strong>roll back</strong>, which means returning to the earlier driver. In Device Manager open the device's <strong>Properties</strong>, then the <strong>Driver</strong> tab, then <strong>Roll Back Driver</strong>. Pick a reason and choose <strong>Yes</strong>.</p><!--term--><p>It needs an administrator, and the button is sometimes greyed out. <strong>Uninstall device</strong> then restart can also help, though some devices, such as printers, may need installing again by hand.</p>",
+     "terms": [
+      {
+       "word": "Roll back",
+       "say": "To return to the driver you had before an update."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the crackling speakers",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> On a real PC that is not yours, ask an adult before you change a driver.</p></aside><p>Since yesterday's update the sound crackles. Choose <strong>Speakers</strong>, then <strong>Properties</strong>, <strong>Driver tab</strong>, <strong>Roll Back Driver</strong>. Choose <strong>The earlier driver worked better</strong>, then <strong>Yes</strong> and <strong>Restart now</strong>. Last, choose <strong>Play a test sound</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Device Manager",
+      "icon": "chip",
+      "vars": {
+       "dev": "",
+       "name": "",
+       "version": "",
+       "when": "",
+       "why": "",
+       "back": false,
+       "restarted": false
+      },
+      "pages": {
+       "main": {
+        "title": "Device Manager",
+        "body": [
+         {
+          "p": "Choose a device, then open its properties."
+         },
+         {
+          "table": [
+           "Devices on this PC"
+          ],
+          "rows": [
+           {
+            "id": "h1",
+            "cells": [
+             "Keyboards"
+            ]
+           },
+           {
+            "id": "key",
+            "cells": [
+             "Standard keyboard"
+            ],
+            "indent": 1,
+            "icon": "chip"
+           },
+           {
+            "id": "h2",
+            "cells": [
+             "Sound, video and game controllers"
+            ]
+           },
+           {
+            "id": "spk",
+            "cells": [
+             "Speakers"
+            ],
+            "indent": 1,
+            "icon": "chip"
+           }
+          ],
+          "pick": "dev"
+         },
+         {
+          "button": "props",
+          "label": "Properties",
+          "primary": true
+         }
+        ]
+       },
+       "props": {
+        "title": "{name} Properties",
+        "body": [
+         {
+          "p": "General tab. This device says it is working."
+         },
+         {
+          "link": "Driver tab",
+          "go": "driver"
+         }
+        ]
+       },
+       "driver": {
+        "title": "{name}: Driver tab",
+        "body": [
+         {
+          "facts": [
+           [
+            "Driver version",
+            "{version}"
+           ],
+           [
+            "Installed",
+            "{when}"
+           ]
+          ]
+         },
+         {
+          "button": "update",
+          "label": "Update Driver"
+         },
+         {
+          "button": "back",
+          "label": "Roll Back Driver",
+          "primary": true
+         }
+        ]
+       },
+       "reason": {
+        "title": "Driver Package rollback",
+        "body": [
+         {
+          "choice": "Why are you rolling back?",
+          "var": "why",
+          "options": [
+           [
+            "better",
+            "The earlier driver worked better"
+           ],
+           [
+            "other",
+            "For another reason"
+           ]
+          ]
+         },
+         {
+          "button": "yes",
+          "label": "Yes",
+          "primary": true
+         }
+        ]
+       },
+       "restart": {
+        "title": "Restart needed?",
+        "body": [
+         {
+          "p": "Windows asks you to restart to finish.",
+          "when": {
+           "restarted": false
+          }
+         },
+         {
+          "button": "restart",
+          "label": "Restart now",
+          "primary": true,
+          "icon": "power",
+          "when": {
+           "restarted": false
+          }
+         },
+         {
+          "p": "The PC has restarted. Speakers driver version: {version}.",
+          "when": {
+           "restarted": true
+          }
+         },
+         {
+          "button": "sound",
+          "label": "Play a test sound",
+          "when": {
+           "restarted": true
+          }
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "props": [
+        {
+         "if": {
+          "dev": "spk"
+         },
+         "set": {
+          "name": "Speakers",
+          "version": "8.0",
+          "when": "Yesterday"
+         },
+         "go": "props"
+        },
+        {
+         "if": {
+          "dev": "key"
+         },
+         "set": {
+          "name": "Standard keyboard",
+          "version": "2.1",
+          "when": "Last year"
+         },
+         "go": "props"
+        },
+        {
+         "no": "Choose a device in the list first."
+        }
+       ],
+       "update": [
+        {
+         "no": "A newer driver is what caused the crackle. Go back to the earlier one."
+        }
+       ],
+       "back": [
+        {
+         "if": {
+          "name": "Speakers",
+          "back": false
+         },
+         "go": "reason"
+        },
+        {
+         "no": "No earlier driver is kept for this device, so this button is greyed out."
+        }
+       ],
+       "yes": [
+        {
+         "if": {
+          "why": ""
+         },
+         "no": "Choose a reason first."
+        },
+        {
+         "set": {
+          "back": true,
+          "version": "7.4"
+         },
+         "go": "restart",
+         "busy": "Rolling back..."
+        }
+       ],
+       "restart": [
+        {
+         "set": {
+          "restarted": true
+         },
+         "busy": "Restarting..."
+        }
+       ],
+       "sound": [
+        {
+         "say": "The sound is clear again. The crackle has gone."
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "dev",
+         "to": "spk"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "props"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "driver"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "back"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "why",
+         "to": "better"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "yes"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restart"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "sound"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The speaker driver is rolled back",
+       "fail": "Open the Speakers properties, go to the Driver tab and choose Roll Back Driver.",
+       "what": "v.back",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The PC has restarted",
+       "fail": "Choose Restart now after the roll back.",
+       "what": "v.restarted",
+       "is": true
+      },
+      {
+       "type": "did",
+       "label": "The sound has been tested",
+       "fail": "After the restart, choose Play a test sound.",
+       "act": "press",
+       "args": {
+        "id": "sound"
+       }
+      }
+     ],
+     "solution": [
+      "Choose Speakers.",
+      "Choose Properties.",
+      "Choose Driver tab.",
+      "Choose Roll Back Driver.",
+      "Choose The earlier driver worked better.",
+      "Choose Yes.",
+      "Choose Restart now.",
+      "Choose Play a test sound."
+     ],
+     "hint": "The device that changed yesterday is the one to roll back."
+    },
+    {
+     "type": "quiz",
+     "ask": "A printer worked until a driver update this morning. What is a sensible first step?",
+     "options": [
+      "Roll back the driver if the button is there",
+      "Install a driver updater from a pop-up",
+      "Reset Windows and remove every file",
+      "Download a driver from any site that has it"
+     ],
+     "answer": 0,
+     "explain": "Going back to the driver that worked is small and targeted. The other choices are risky.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find a device with a problem, update its driver and go back if an update causes trouble. Always test the device after a change, so you know whether it helped. Write down the old version first if you can.</p>",
+     "remember": [
+      "A driver lets Windows use a device.",
+      "A yellow mark means a problem.",
+      "Get drivers from Windows Update or the maker.",
+      "Roll back if a new driver causes a fault."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe-mode",
+   "title": "Something Went Wrong? Safe Mode",
+   "summary": "Start Windows with the basics only, remove the cause and get back to normal.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What Safe Mode is",
+     "html": "<p><strong>Safe Mode</strong> starts Windows with only the essential drivers and services, which are background helpers. It helps when the PC freezes or misbehaves during normal use.</p><!--term--><p>If the problem disappears in Safe Mode, the basic drivers and settings are unlikely to be the cause. Something added on top, such as a new driver or app, is more likely.</p>",
+     "terms": [
+      {
+       "word": "Safe Mode",
+       "say": "A start of Windows with only the essential drivers and services."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/safe-mode-few-parts.svg",
+      "alt": "A normal start with many extra parts, beside Safe Mode with only the basic ones.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Find your key first",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Find your BitLocker recovery key before you try Safe Mode or any recovery tool. Back up your files first. If the PC is not yours, work with an adult.</p></aside><p>An encrypted PC may ask for a 48-digit <strong>BitLocker recovery key</strong>. On another device, sign in at aka.ms/myrecoverykey. Match the first 8 digits of the key ID on the screen. Microsoft Support cannot find or remake a lost key.</p><!--term--><p>In Safe Mode you also need your account <strong>password</strong>. Your PIN, face and fingerprint will not work.</p>",
+     "terms": [
+      {
+       "word": "BitLocker recovery key",
+       "say": "A 48-digit number that unlocks an encrypted drive."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/key-before-trouble.svg",
+      "alt": "A long recovery key written on paper, beside a phone and a padlock.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Ways in",
+     "html": "<p>These ways open the <strong>Windows Recovery Environment</strong>, a blue menu that works outside normal Windows:</p><!--term--><ul><li>Hold <strong>Shift</strong> and choose <strong>Power</strong>, then <strong>Restart</strong>. This works from the sign-in screen too.</li><li>Open <strong>Settings</strong>, <strong>System</strong>, <strong>Recovery</strong>, and next to <strong>Advanced startup</strong> choose <strong>Restart now</strong>.</li></ul><p>If Windows fails to start several times, it may open this menu by itself. Ask for help before trying to force it.</p>",
+     "terms": [
+      {
+       "word": "Recovery Environment",
+       "say": "A blue repair menu that runs outside normal Windows."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The path to Safe Mode",
+     "html": "<p>In the blue menu choose <strong>Troubleshoot</strong>, <strong>Advanced options</strong>, <strong>Startup Settings</strong>, then <strong>Restart</strong>. A numbered list appears.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What you get</th></tr></thead><tbody><tr><td>4 or F4</td><td>Safe Mode</td></tr><tr><td>5 or F5</td><td>Safe Mode with Networking, which adds the network</td></tr><tr><td>6 or F6</td><td>Safe Mode with Command Prompt</td></tr></tbody></table></div><p>Choose 4 unless you truly need something more.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a PC that freezes",
+     "html": "<p>Ivan's PC has frozen several times since <strong>Clip Capture</strong> was installed yesterday. His key and password are ready. Click, or tap, <strong>Troubleshoot</strong>, <strong>Advanced options</strong>, <strong>Startup Settings</strong>, <strong>Restart</strong>, then <strong>4: Enable Safe Mode</strong>. Sign in with <strong>Account password</strong>, choose <strong>Clip Capture</strong>, then <strong>Uninstall</strong> and <strong>Restart</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Windows recovery",
+      "icon": "shield",
+      "vars": {
+       "way": "",
+       "app": "",
+       "safe": false,
+       "removed": false,
+       "normal": false
+      },
+      "pages": {
+       "choose": {
+        "title": "Choose an option",
+        "body": [
+         {
+          "tiles": [
+           {
+            "button": "cont",
+            "label": "Continue",
+            "sub": "Exit and start Windows",
+            "icon": "power"
+           },
+           {
+            "button": "trouble",
+            "label": "Troubleshoot",
+            "sub": "Repair or reset your PC",
+            "icon": "tools"
+           },
+           {
+            "button": "off",
+            "label": "Turn off your PC",
+            "icon": "power"
+           }
+          ]
+         }
+        ]
+       },
+       "trouble": {
+        "title": "Troubleshoot",
+        "body": [
+         {
+          "tiles": [
+           {
+            "button": "reset",
+            "label": "Reset this PC",
+            "icon": "undo"
+           },
+           {
+            "button": "adv",
+            "label": "Advanced options",
+            "icon": "gear"
+           }
+          ]
+         }
+        ]
+       },
+       "adv": {
+        "title": "Advanced options",
+        "body": [
+         {
+          "tiles": [
+           {
+            "button": "startrep",
+            "label": "Startup Repair",
+            "icon": "tools"
+           },
+           {
+            "button": "startset",
+            "label": "Startup Settings",
+            "icon": "gear"
+           },
+           {
+            "button": "restore",
+            "label": "System Restore",
+            "icon": "undo"
+           }
+          ]
+         }
+        ]
+       },
+       "startset": {
+        "title": "Startup Settings",
+        "body": [
+         {
+          "p": "Restart to change how Windows starts."
+         },
+         {
+          "button": "restart",
+          "label": "Restart",
+          "primary": true,
+          "icon": "power"
+         }
+        ]
+       },
+       "list": {
+        "title": "Startup Settings",
+        "body": [
+         {
+          "p": "Press a number key, or F4 to F6."
+         },
+         {
+          "tiles": [
+           {
+            "button": "four",
+            "label": "4: Enable Safe Mode",
+            "icon": "shield"
+           },
+           {
+            "button": "five",
+            "label": "5: Safe Mode with Networking",
+            "icon": "globe"
+           },
+           {
+            "button": "six",
+            "label": "6: Safe Mode with Command Prompt",
+            "icon": "terminal"
+           }
+          ]
+         }
+        ]
+       },
+       "signin": {
+        "title": "Sign in (Safe Mode)",
+        "body": [
+         {
+          "choice": "How will you sign in?",
+          "var": "way",
+          "options": [
+           [
+            "pin",
+            "PIN"
+           ],
+           [
+            "face",
+            "Face"
+           ],
+           [
+            "password",
+            "Account password"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "password"
+            },
+            "go": "desk"
+           },
+           {
+            "no": "PIN and face sign-in do not work in Safe Mode. Use the account password."
+           }
+          ]
+         }
+        ]
+       },
+       "desk": {
+        "title": "Safe Mode: Installed apps",
+        "body": [
+         {
+          "p": "Choose the app to remove."
+         },
+         {
+          "table": [
+           "App",
+           "Installed"
+          ],
+          "rows": [
+           {
+            "id": "photos",
+            "cells": [
+             "Garden Photos",
+             "Last year"
+            ]
+           },
+           {
+            "id": "clip",
+            "cells": [
+             "Clip Capture",
+             "Yesterday"
+            ],
+            "when": {
+             "removed": false
+            }
+           },
+           {
+            "id": "notes",
+            "cells": [
+             "Seed Notes",
+             "In spring"
+            ]
+           }
+          ],
+          "pick": "app"
+         },
+         {
+          "button": "uninstall",
+          "label": "Uninstall",
+          "primary": true
+         },
+         {
+          "button": "leave",
+          "label": "Restart",
+          "icon": "power"
+         }
+        ]
+       },
+       "normal": {
+        "title": "Windows started normally",
+        "body": [
+         {
+          "note": "You have left Safe Mode. The PC has not frozen since."
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "cont": [
+        {
+         "no": "Windows would start in the usual way and freeze again. Choose Troubleshoot."
+        }
+       ],
+       "off": [
+        {
+         "no": "Turning it off fixes nothing. Choose Troubleshoot."
+        }
+       ],
+       "trouble": [
+        {
+         "go": "trouble"
+        }
+       ],
+       "reset": [
+        {
+         "no": "Reset removes apps and settings. That is far too big a step for one bad app."
+        }
+       ],
+       "adv": [
+        {
+         "go": "adv"
+        }
+       ],
+       "startrep": [
+        {
+         "no": "Startup Repair mends start-up problems. Here a new app is the suspect, so choose Startup Settings."
+        }
+       ],
+       "restore": [
+        {
+         "no": "Try the smaller step first: remove the new app in Safe Mode."
+        }
+       ],
+       "startset": [
+        {
+         "go": "startset"
+        }
+       ],
+       "restart": [
+        {
+         "go": "list",
+         "busy": "Restarting..."
+        }
+       ],
+       "four": [
+        {
+         "set": {
+          "safe": true
+         },
+         "go": "signin",
+         "busy": "Starting Safe Mode..."
+        }
+       ],
+       "five": [
+        {
+         "no": "You do not need the internet for this job. Choose 4."
+        }
+       ],
+       "six": [
+        {
+         "no": "That is for typed commands. Choose 4."
+        }
+       ],
+       "uninstall": [
+        {
+         "if": {
+          "app": ""
+         },
+         "no": "Choose an app first."
+        },
+        {
+         "if": {
+          "app": "clip",
+          "removed": false
+         },
+         "set": {
+          "removed": true,
+          "app": ""
+         },
+         "say": "Clip Capture has been removed."
+        },
+        {
+         "no": "That app was there long before the freezing began. Think about what changed."
+        }
+       ],
+       "leave": [
+        {
+         "if": {
+          "removed": false
+         },
+         "no": "The likely cause is still installed. Remove it before you restart."
+        },
+        {
+         "set": {
+          "normal": true
+         },
+         "go": "normal",
+         "busy": "Restarting..."
+        }
+       ]
+      },
+      "look": "recovery",
+      "do": [
+       [
+        "press",
+        {
+         "id": "trouble"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "adv"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "startset"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restart"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "four"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "way",
+         "to": "password"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "app",
+         "to": "clip"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "uninstall"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "leave"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Windows started in Safe Mode",
+       "fail": "Go through Troubleshoot and Startup Settings, then choose 4.",
+       "what": "v.safe",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The new app is removed",
+       "fail": "In Safe Mode, choose the app installed yesterday and uninstall it.",
+       "what": "v.removed",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "Windows is back to a normal start",
+       "fail": "After removing the app, choose Restart.",
+       "what": "v.normal",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Troubleshoot.",
+      "Choose Advanced options.",
+      "Choose Startup Settings.",
+      "Choose Restart.",
+      "Choose 4: Enable Safe Mode.",
+      "Choose Account password.",
+      "Choose Clip Capture, then Uninstall.",
+      "Choose Restart."
+     ],
+     "hint": "The app that arrived right before the trouble is the suspect."
+    },
+    {
+     "type": "learn",
+     "title": "Leaving Safe Mode",
+     "html": "<p>To leave, restart as normal. If the PC keeps returning to Safe Mode, a setting is holding it there. Press <strong>Win + R</strong>, type <code>msconfig</code> and choose <strong>OK</strong>. Open the <strong>Boot</strong> tab, clear the <strong>Safe boot</strong> box, choose <strong>OK</strong> and restart.</p><aside class=\"callout callout-blue\"><p><strong>Something went wrong?</strong></p><ul><li>The PIN will not work? Safe Mode needs your account password.</li><li>Asked for a long key? Find your BitLocker key on another device.</li></ul></aside>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan's PC freezes, but it runs well in Safe Mode. What does this suggest?",
+     "options": [
+      "Something added, like a driver or app, may be the cause",
+      "The keyboard and the mouse both need replacing",
+      "The hard drive has certainly failed beyond repair",
+      "Windows must be removed and installed again"
+     ],
+     "answer": 0,
+     "explain": "Safe Mode leaves the extras out, so one of those extras is a likely suspect.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can start Windows in Safe Mode, remove a new cause and go back to normal. Find your recovery key and password while the PC still works, not on the day it breaks. Keep the key somewhere safe that is not on that PC.</p>",
+     "remember": [
+      "Find your recovery key before trouble.",
+      "Troubleshoot, Advanced options, Startup Settings, Restart, 4.",
+      "Remove what changed, then restart."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recovery-tools",
+   "title": "Recovery Tools",
+   "summary": "Make a restore point and pick the smallest repair that can fix the problem.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Smallest repair first",
+     "html": "<p>Windows has several repair tools. Some change very little. Others remove apps or files. Start with the gentlest one that fits the problem, and go up only if it fails.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> Back up your files and find your BitLocker key before any recovery tool. On a work or school PC, ask the IT department.</p></aside>",
+     "image": {
+      "src": "computer-course-2/smallest-repair-first.svg",
+      "alt": "A staircase of repairs, from a restart at the bottom up to a full reset at the top.",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Restore points",
+     "html": "<p>A <strong>restore point</strong> is a saved record of system files, settings and installed programs. <strong>System Protection</strong> makes them, and it is <strong>not</strong> on by default.</p><!--term--><p>To turn it on, open the System Protection settings, choose the drive, then <strong>Configure</strong>, <strong>Turn on system protection</strong>, set the disk space and choose <strong>Apply</strong>. Then you can make a point by hand before a big change.</p>",
+     "terms": [
+      {
+       "word": "Restore point",
+       "say": "A saved record of Windows settings and programs that you can go back to."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make a restore point",
+     "html": "<p>Tess is about to try new software. Click, or tap, <strong>Local Disk (C:) (System)</strong>, then <strong>Configure...</strong>. Choose <strong>Turn on system protection</strong> and <strong>5%</strong>, then <strong>Apply</strong>. Choose <strong>Create...</strong>, type a short description and choose <strong>Create</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "System Protection",
+      "icon": "shield",
+      "vars": {
+       "drive": "",
+       "prot": "Off",
+       "mode": "off",
+       "space": "0",
+       "desc": "",
+       "made": false,
+       "latest": "none"
+      },
+      "pages": {
+       "main": {
+        "title": "Protection settings",
+        "body": [
+         {
+          "table": [
+           "Available drives",
+           "Protection"
+          ],
+          "rows": [
+           {
+            "id": "c",
+            "cells": [
+             "Local Disk (C:) (System)",
+             "{prot}"
+            ],
+            "icon": "drive"
+           }
+          ],
+          "pick": "drive"
+         },
+         {
+          "button": "config",
+          "label": "Configure..."
+         },
+         {
+          "button": "create",
+          "label": "Create...",
+          "primary": true
+         },
+         {
+          "p": "Latest restore point: {latest}"
+         }
+        ]
+       },
+       "config": {
+        "title": "System Protection for Local Disk (C:)",
+        "body": [
+         {
+          "choice": "Restore settings",
+          "var": "mode",
+          "options": [
+           [
+            "on",
+            "Turn on system protection"
+           ],
+           [
+            "off",
+            "Disable system protection"
+           ]
+          ]
+         },
+         {
+          "choice": "Disk space usage (Max Usage)",
+          "var": "space",
+          "options": [
+           [
+            "0",
+            "0%"
+           ],
+           [
+            "5",
+            "5%"
+           ]
+          ]
+         },
+         {
+          "button": "apply",
+          "label": "Apply",
+          "primary": true
+         }
+        ]
+       },
+       "create": {
+        "title": "Create a restore point",
+        "body": [
+         {
+          "input": "Description",
+          "var": "desc",
+          "save": "Create",
+          "cases": [
+           {
+            "if": {
+             "to": {
+              "len": 4
+             }
+            },
+            "set": {
+             "made": true,
+             "latest": "Created today"
+            },
+            "go": "main",
+            "say": "The restore point was created."
+           },
+           {
+            "no": "Give it a description you will understand later, such as Before the update."
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "config": [
+        {
+         "if": {
+          "drive": "c"
+         },
+         "go": "config"
+        },
+        {
+         "no": "Choose the drive in the list first."
+        }
+       ],
+       "apply": [
+        {
+         "if": {
+          "mode": "off"
+         },
+         "no": "That leaves protection off. Choose Turn on system protection."
+        },
+        {
+         "if": {
+          "space": "0"
+         },
+         "no": "With no disk space there is nowhere to keep restore points."
+        },
+        {
+         "set": {
+          "prot": "On"
+         },
+         "go": "main",
+         "say": "Protection is now on."
+        }
+       ],
+       "create": [
+        {
+         "if": {
+          "prot": "Off"
+         },
+         "no": "Protection is off for this drive. Use Configure first."
+        },
+        {
+         "go": "create"
+        }
+       ]
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "drive",
+         "to": "c"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "config"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "mode",
+         "to": "on"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "space",
+         "to": "5"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "apply"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "create"
+        }
+       ],
+       [
+        "type",
+        {
+         "var": "desc",
+         "text": "Before new app"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "System Protection is on",
+       "fail": "Choose the drive, then Configure, turn protection on, give it space and choose Apply.",
+       "what": "v.prot",
+       "is": "On"
+      },
+      {
+       "type": "is",
+       "label": "A restore point has been made",
+       "fail": "Choose Create, type a description and choose Create.",
+       "what": "v.made",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Local Disk (C:) (System).",
+      "Choose Configure...",
+      "Choose Turn on system protection.",
+      "Choose 5%.",
+      "Choose Apply.",
+      "Choose Create...",
+      "Type Before new app and choose Create."
+     ],
+     "hint": "Turn protection on before you try to create a point."
+    },
+    {
+     "type": "learn",
+     "title": "Go back with System Restore",
+     "html": "<p><strong>System Restore</strong> returns system files, settings and programs to a restore point. Your personal files are not affected, but programs installed after the point can disappear. Press <strong>Win + R</strong> and type <code>rstrui.exe</code>.</p><p>Newer Windows 11 may also have <strong>Point-in-time restore</strong>. It takes the <strong>whole</strong> PC back, personal files included, so later changes are lost. It keeps only about 3 days of points.</p>",
+     "image": {
+      "src": "computer-course-2/restore-point-timeline.svg",
+      "alt": "A line of days with a flag at a restore point and an arrow going back to it.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What each tool keeps",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Tool</th><th scope=\"col\">What happens</th></tr></thead><tbody><tr><td>Startup Repair</td><td>Tries to fix start-up problems</td></tr><tr><td>Uninstall an update</td><td>Keeps files and apps</td></tr><tr><td>System Restore</td><td>Keeps personal files. Newer apps may go</td></tr><tr><td>Fix problems using Windows Update</td><td>Reinstalls Windows. Keeps files, apps and settings</td></tr><tr><td>Reset, Keep my files</td><td>Keeps personal files. Removes apps and settings</td></tr><tr><td>Reset, Remove everything</td><td>Removes files, apps and settings</td></tr></tbody></table></div><p>For Fix problems using Windows Update, open <strong>Settings</strong>, <strong>System</strong>, <strong>Recovery</strong> and choose <strong>Reinstall now</strong>. Keep the PC powered and online.</p><p>To remove an update, go to <strong>Windows Update</strong>, <strong>Update history</strong>, <strong>Uninstall updates</strong>. Some cannot be removed, and removing a security update leaves a risk.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The last resort",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> A reset removes apps, and can remove all your files. Back up first, have your BitLocker key, keep the PC plugged in, and treat it as something you cannot undo.</p></aside><p>You can prepare a <strong>recovery drive</strong>, a USB stick that can reinstall Windows. Search Start for <strong>Recovery Drive</strong>. Making one <strong>erases</strong> the stick, and it holds no personal files. Using it to recover removes your files and apps too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Recovery drive",
+       "say": "A USB stick that can help reinstall Windows when the PC cannot start."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pick the smallest repair",
+     "html": "<p>Match each problem to a tool. Choose a card, then choose a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "start",
+        "label": "Startup Repair"
+       },
+       {
+        "id": "upd",
+        "label": "Uninstall an update"
+       },
+       {
+        "id": "restore",
+        "label": "System Restore"
+       },
+       {
+        "id": "fix",
+        "label": "Reinstall now"
+       }
+      ],
+      "cards": [
+       {
+        "id": "boot",
+        "label": "Windows will not start properly",
+        "box": "start",
+        "why": "This tool is made for start-up problems."
+       },
+       {
+        "id": "after",
+        "label": "Trouble began right after an update",
+        "box": "upd",
+        "why": "Removing that one update is the small step."
+       },
+       {
+        "id": "set",
+        "label": "A new program broke settings; a restore point exists",
+        "box": "restore",
+        "why": "It takes settings and programs back and keeps files."
+       },
+       {
+        "id": "odd",
+        "label": "Damaged Windows; no restore point; apps must stay",
+        "box": "fix",
+        "why": "It reinstalls Windows but keeps apps and files."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "boot",
+         "box": "start"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "after",
+         "box": "upd"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "set",
+         "box": "restore"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "odd",
+         "box": "fix"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every problem has the right tool",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the start problem in Startup Repair.",
+      "Put the update problem in Uninstall an update.",
+      "Put the broken settings card in System Restore.",
+      "Put the damaged Windows card in Reinstall now."
+     ],
+     "hint": "Match the tool to what changed."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which choice keeps your apps as well as your files?",
+     "options": [
+      "Fix problems using Windows Update",
+      "Reset this PC with Keep my files",
+      "Reset this PC with Remove everything",
+      "Recover from a recovery drive"
+     ],
+     "answer": 0,
+     "explain": "It reinstalls the same version of Windows and keeps apps, files and settings.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can turn on protection, make a restore point and choose a repair that fits. Some PCs also offer newer options, so read each screen before you agree. If a choice is unclear, stop and ask someone you trust before going on.</p>",
+     "remember": [
+      "Back up and find your key first.",
+      "System Protection must be turned on.",
+      "Smallest repair first.",
+      "A reset is the last resort."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-project-intermediate",
+   "title": "Final Project: Ivan's PC",
+   "summary": "Use your skills from the whole course to make a slow, faulty PC well again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The job",
+     "html": "<p>Ivan has brought over an older PC. It is slow to start, and since an audio driver update yesterday the speakers crackle. Tess asks you to sort it out.</p><p>You will use skills from across the course: reading specs, startup apps, backup, storage, a security scan, a restore point and drivers. Ask what changed, and change one thing at a time.</p>",
+     "image": {
+      "src": "computer-course-2/ivans-two-problems.svg",
+      "alt": "Ivan's PC with two problems: it is slow to start and its sound is faulty.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Plan before you touch",
+     "html": "<p>A good <strong>diagnosis</strong> comes first. It means working out the cause from the clues. Then work in a safe order:</p><!--term--><ol><li>Look at the facts.</li><li>Back up the files.</li><li>Make safe, small changes.</li><li>Test each fix.</li><li>Tell the owner what you did.</li></ol><p>Never delete someone's files or add software without asking them.</p>",
+     "terms": [
+      {
+       "word": "Diagnosis",
+       "say": "Working out the cause of a fault from the clues."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Before you change a driver on Ivan's PC, what should you have done?",
+     "options": [
+      "Backed up his files and made a restore point",
+      "Deleted his Downloads folder to free up space",
+      "Installed a driver updater to choose for you",
+      "Reset the PC so that you start with a clean one"
+     ],
+     "answer": 0,
+     "explain": "A backup protects his files, and a restore point gives you a way back.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Final project: fix Ivan's PC",
+     "html": "<p>Read the <strong>Job sheet</strong>. Use the list of pages. Click, or tap, the page name, then:</p><ol><li><strong>Task Manager</strong>: answer the memory question. Then choose each app Ivan never uses and choose <strong>Disable</strong>.</li><li><strong>Backup</strong>: choose <strong>Back up files</strong>.</li><li><strong>Storage</strong>: choose <strong>Remove temporary files</strong>.</li><li><strong>Windows Security</strong>: choose <strong>Quick scan</strong>.</li><li><strong>System Protection</strong>: choose <strong>Create a restore point</strong>.</li><li><strong>Device Manager</strong>: choose <strong>Roll Back Driver</strong>.</li><li><strong>Test</strong>: choose <strong>Restart the PC</strong>, then <strong>Play a test sound</strong>.</li></ol>",
+     "win": {
+      "lab": "tool",
+      "title": "Ivan's PC",
+      "icon": "screen",
+      "vars": {
+       "memory": "",
+       "app": "",
+       "player": "Enabled",
+       "games": "Enabled",
+       "sync": "Enabled",
+       "backup": "not backed up",
+       "used": 182,
+       "temp": true,
+       "scan": "3 weeks ago",
+       "point": "none",
+       "version": "8.0",
+       "when": "Yesterday",
+       "restarted": false,
+       "sound": "not tested"
+      },
+      "pages": {
+       "job": {
+        "title": "Job sheet",
+        "nav": "Job sheet",
+        "body": [
+         {
+          "note": "Ivan says: it is slow to start, and the sound has crackled since yesterday's audio driver update."
+         },
+         {
+          "facts": [
+           [
+            "Ivan needs",
+            "His files and Photo Backup"
+           ],
+           [
+            "Ivan never uses",
+            "Media Player, Game Launcher"
+           ]
+          ]
+         }
+        ]
+       },
+       "tasks": {
+        "title": "Task Manager",
+        "nav": "Task Manager",
+        "body": [
+         {
+          "facts": [
+           [
+            "Memory",
+            "8 GB, 41% in use"
+           ],
+           [
+            "Disk 0",
+            "SSD, 4% active time"
+           ]
+          ]
+         },
+         {
+          "choice": "Does Ivan need more memory?",
+          "var": "memory",
+          "options": [
+           [
+            "yes",
+            "Yes, buy some"
+           ],
+           [
+            "no",
+            "No, not now"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "yes"
+            },
+            "no": "Less than half of the memory is in use. Buying more would not help."
+           },
+           {}
+          ]
+         },
+         {
+          "h": "Startup apps"
+         },
+         {
+          "table": [
+           "Name",
+           "Status"
+          ],
+          "rows": [
+           {
+            "id": "player",
+            "cells": [
+             "Media Player",
+             "{player}"
+            ]
+           },
+           {
+            "id": "games",
+            "cells": [
+             "Game Launcher",
+             "{games}"
+            ]
+           },
+           {
+            "id": "sync",
+            "cells": [
+             "Photo Backup (Ivan uses it)",
+             "{sync}"
+            ]
+           }
+          ],
+          "pick": "app"
+         },
+         {
+          "button": "disable",
+          "label": "Disable"
+         }
+        ]
+       },
+       "backup": {
+        "title": "Backup",
+        "nav": "Backup",
+        "body": [
+         {
+          "p": "Documents and Pictures: {backup}"
+         },
+         {
+          "button": "backup",
+          "label": "Back up files",
+          "primary": true
+         }
+        ]
+       },
+       "storage": {
+        "title": "Storage",
+        "nav": "Storage",
+        "body": [
+         {
+          "meter": "Used space",
+          "var": "used",
+          "max": 238,
+          "unit": "GB"
+         },
+         {
+          "button": "temp",
+          "label": "Remove temporary files"
+         },
+         {
+          "button": "downloads",
+          "label": "Delete the Downloads folder"
+         },
+         {
+          "button": "reset",
+          "label": "Reset this PC"
+         }
+        ]
+       },
+       "security": {
+        "title": "Windows Security",
+        "nav": "Windows Security",
+        "body": [
+         {
+          "p": "Last scan: {scan}"
+         },
+         {
+          "button": "scan",
+          "label": "Quick scan",
+          "primary": true,
+          "icon": "shield"
+         }
+        ]
+       },
+       "protect": {
+        "title": "System Protection",
+        "nav": "System Protection",
+        "body": [
+         {
+          "facts": [
+           [
+            "Protection for C:",
+            "On"
+           ],
+           [
+            "Latest restore point",
+            "{point}"
+           ]
+          ]
+         },
+         {
+          "button": "point",
+          "label": "Create a restore point",
+          "primary": true
+         }
+        ]
+       },
+       "devices": {
+        "title": "Device Manager",
+        "nav": "Device Manager",
+        "body": [
+         {
+          "facts": [
+           [
+            "Speakers driver",
+            "{version}"
+           ],
+           [
+            "Installed",
+            "{when}"
+           ]
+          ]
+         },
+         {
+          "button": "back",
+          "label": "Roll Back Driver",
+          "primary": true
+         },
+         {
+          "button": "updater",
+          "label": "Get a driver updater app"
+         }
+        ]
+       },
+       "test": {
+        "title": "Test and hand back",
+        "nav": "Test",
+        "body": [
+         {
+          "button": "restart",
+          "label": "Restart the PC",
+          "icon": "power"
+         },
+         {
+          "button": "sound",
+          "label": "Play a test sound"
+         },
+         {
+          "p": "Sound: {sound}"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "disable": [
+        {
+         "if": {
+          "app": "player",
+          "player": "Enabled"
+         },
+         "set": {
+          "player": "Disabled"
+         },
+         "say": "Media Player will not start by itself."
+        },
+        {
+         "if": {
+          "app": "games",
+          "games": "Enabled"
+         },
+         "set": {
+          "games": "Disabled"
+         },
+         "say": "Game Launcher will not start by itself."
+        },
+        {
+         "if": {
+          "app": "sync"
+         },
+         "no": "Ivan uses Photo Backup. Leave it on."
+        },
+        {
+         "if": {
+          "app": ""
+         },
+         "no": "Choose a startup app in the list first."
+        },
+        {
+         "no": "That one is already disabled."
+        }
+       ],
+       "backup": [
+        {
+         "set": {
+          "backup": "backed up today"
+         },
+         "busy": "Backing up..."
+        }
+       ],
+       "temp": [
+        {
+         "if": {
+          "backup": "not backed up"
+         },
+         "no": "Back up his files before you remove anything."
+        },
+        {
+         "if": {
+          "temp": true
+         },
+         "set": {
+          "temp": false,
+          "used": 171
+         },
+         "say": "Temporary files removed."
+        },
+        {
+         "no": "The temporary files have already gone."
+        }
+       ],
+       "downloads": [
+        {
+         "no": "Ivan's seed orders are in Downloads. Never delete files without asking."
+        }
+       ],
+       "reset": [
+        {
+         "no": "A reset removes apps and settings. These two faults need much smaller steps."
+        }
+       ],
+       "scan": [
+        {
+         "set": {
+          "scan": "today, no threats"
+         },
+         "say": "No threats found.",
+         "busy": "Scanning..."
+        }
+       ],
+       "point": [
+        {
+         "if": {
+          "backup": "not backed up"
+         },
+         "no": "Back up his files first."
+        },
+        {
+         "set": {
+          "point": "Created today"
+         },
+         "say": "Restore point made."
+        }
+       ],
+       "back": [
+        {
+         "if": {
+          "point": "none"
+         },
+         "no": "Make a restore point before you change a driver."
+        },
+        {
+         "if": {
+          "version": "8.0"
+         },
+         "set": {
+          "version": "7.4",
+          "when": "Earlier driver"
+         },
+         "say": "Rolled back. Now restart."
+        },
+        {
+         "no": "The earlier driver is already back."
+        }
+       ],
+       "updater": [
+        {
+         "no": "Do not use driver updater apps. The fault started with an update, so roll it back."
+        }
+       ],
+       "restart": [
+        {
+         "if": {
+          "version": "7.4"
+         },
+         "set": {
+          "restarted": true
+         },
+         "say": "The PC started quickly.",
+         "busy": "Restarting..."
+        },
+        {
+         "no": "Fix the sound driver first, then restart."
+        }
+       ],
+       "sound": [
+        {
+         "if": {
+          "restarted": true
+         },
+         "set": {
+          "sound": "clear"
+         },
+         "say": "The sound is clear."
+        },
+        {
+         "if": {
+          "version": "8.0"
+         },
+         "set": {
+          "sound": "crackling"
+         },
+         "say": "It still crackles. Find what changed."
+        },
+        {
+         "no": "Restart the PC to finish the roll back, then test."
+        }
+       ]
+      },
+      "start": "job",
+      "do": [
+       [
+        "go",
+        {
+         "page": "tasks"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "memory",
+         "to": "no"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "app",
+         "to": "player"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "disable"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "app",
+         "to": "games"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "disable"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "backup"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "backup"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "storage"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "temp"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "security"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "scan"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "protect"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "point"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "devices"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "back"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "test"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restart"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "sound"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "You judged the memory from the facts",
+       "fail": "Read how much memory is in use, then answer the question.",
+       "what": "v.memory",
+       "is": "no"
+      },
+      {
+       "type": "is",
+       "label": "Media Player no longer starts by itself",
+       "fail": "In Task Manager, choose Media Player and Disable.",
+       "what": "v.player",
+       "is": "Disabled"
+      },
+      {
+       "type": "is",
+       "label": "Game Launcher no longer starts by itself",
+       "fail": "In Task Manager, choose Game Launcher and Disable.",
+       "what": "v.games",
+       "is": "Disabled"
+      },
+      {
+       "type": "is",
+       "label": "Ivan's files are backed up",
+       "fail": "Open Backup and choose Back up files.",
+       "what": "v.backup",
+       "is": "backed up today"
+      },
+      {
+       "type": "is",
+       "label": "The temporary files are removed",
+       "fail": "In Storage, choose Remove temporary files.",
+       "what": "v.temp",
+       "is": false
+      },
+      {
+       "type": "is",
+       "label": "A security scan has run",
+       "fail": "In Windows Security, choose Quick scan.",
+       "what": "v.scan",
+       "is": "today, no threats"
+      },
+      {
+       "type": "is",
+       "label": "There is a restore point",
+       "fail": "In System Protection, create a restore point.",
+       "what": "v.point",
+       "is": "Created today"
+      },
+      {
+       "type": "is",
+       "label": "The earlier sound driver is back",
+       "fail": "In Device Manager, choose Roll Back Driver.",
+       "what": "v.version",
+       "is": "7.4"
+      },
+      {
+       "type": "is",
+       "label": "The sound has been tested and is clear",
+       "fail": "Restart the PC, then play a test sound.",
+       "what": "v.sound",
+       "is": "clear"
+      }
+     ],
+     "solution": [
+      "Open Task Manager and choose No, not now.",
+      "Disable Media Player, then Game Launcher.",
+      "Open Backup and choose Back up files.",
+      "Open Storage and choose Remove temporary files.",
+      "Open Windows Security and choose Quick scan.",
+      "Open System Protection and choose Create a restore point.",
+      "Open Device Manager and choose Roll Back Driver.",
+      "Open Test, choose Restart the PC, then Play a test sound."
+     ],
+     "hint": "Look first, back up, then make small changes and test.",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan asks what you did to his PC. What is the most helpful answer?",
+     "options": [
+      "A short list of each change and why you made it",
+      "That computers are too hard to explain to people",
+      "That you changed many settings and it now works",
+      "That he should not ask, because it is fixed now"
+     ],
+     "answer": 0,
+     "explain": "A clear record helps Ivan, and helps the next person if the fault returns.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have fixed two faults in one visit without losing a single file. That is the whole course working together: looking, backing up, making small changes and testing. One more lesson remains, with a short quiz and then your certificate.</p>",
+     "remember": [
+      "Look and ask before you change anything.",
+      "Back up first.",
+      "Fix one thing, then test it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-intermediate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Eight questions about the whole course, your certificate and what to learn next.",
+   "certificate": true,
+   "certificate_text": "and can upgrade, look after, protect and fix a Windows PC.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last stretch",
+     "html": "<p>You have looked inside a PC, planned upgrades, cared for files and hardware, made a home network safer and dealt with harmful software and faults.</p><p>Answer the questions from across the course, sort the tools, and then claim your certificate. Regular <strong>maintenance</strong>, the small jobs that head off problems, keeps a PC healthy from now on.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Maintenance",
+       "say": "Regular small jobs that stop problems before they start."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where can you see how much memory your apps are using now?",
+     "options": [
+      "On the Performance page of Task Manager",
+      "On the Driver tab of Device Manager",
+      "In the list inside the Recycle Bin",
+      "On the lock screen before you sign in"
+     ],
+     "answer": 0,
+     "explain": "Task Manager shows the memory in use while the PC works.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What should happen before anyone takes the cover off a desktop PC?",
+     "options": [
+      "Back up, shut down and pull out the power plug",
+      "Put the PC to sleep and leave it plugged in",
+      "Open the power supply to let it cool down",
+      "Restart the PC twice with the cables attached"
+     ],
+     "answer": 0,
+     "explain": "A backup protects the files, and an unplugged PC is far safer to work on.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these gives the best protection for your photos?",
+     "options": [
+      "Several copies, with one kept somewhere else",
+      "A second folder on the same drive as the first",
+      "A desktop shortcut pointing at the folder",
+      "One copy that stays plugged in all the time"
+     ],
+     "answer": 0,
+     "explain": "Copies kept apart survive a failed drive, a theft or harmful software.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job suits an SSD, the kind of drive with no moving parts?",
+     "options": [
+      "Let Windows run TRIM when it optimises the drive",
+      "Defragment it by hand every single day",
+      "Fill it completely so that it works harder",
+      "Wipe it every week to keep it running quickly"
+     ],
+     "answer": 0,
+     "explain": "TRIM tells an SSD which space it can clean up. It does not need the defragmenting used on hard disks.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Ivan's laptop battery is swollen. What should Ivan do?",
+     "options": [
+      "Stop using it, unplug it and get help",
+      "Press the case flat and carry on using it",
+      "Pierce the battery to let the gas come out",
+      "Charge it to full before turning it off"
+     ],
+     "answer": 0,
+     "explain": "A swollen battery can catch fire. Do not press or pierce it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is the safer choice for a home Wi-Fi network?",
+     "options": [
+      "WPA3, or WPA2 if WPA3 is not there",
+      "WEP with a short and simple password",
+      "No password so that visitors can join",
+      "The router's first admin password kept"
+     ],
+     "answer": 0,
+     "explain": "WPA3 and WPA2 are the current protections. WEP is outdated.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Files are suddenly locked and a message demands money. What is a good first action?",
+     "options": [
+      "Disconnect the PC from all networks",
+      "Pay quickly before the price goes up",
+      "Plug in the backup drive to check it",
+      "Send the message on to all your friends"
+     ],
+     "answer": 0,
+     "explain": "Cutting the network can stop harm spreading. Keep backup drives away from the PC.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A fault appeared after an update. What is the best way to tackle it?",
+     "options": [
+      "Undo that change first, then test again",
+      "Reset the PC and remove all your files",
+      "Change many settings and hope one works",
+      "Ignore the message until the PC stops"
+     ],
+     "answer": 0,
+     "explain": "The change that came right before the fault is the first thing to check.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Last practice: which tool?",
+     "html": "<p>Sort Ivan's last four requests. Click, or tap, a card, then tap a box.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "tm",
+        "label": "Task Manager"
+       },
+       {
+        "id": "dm",
+        "label": "Device Manager"
+       },
+       {
+        "id": "ws",
+        "label": "Windows Security"
+       },
+       {
+        "id": "wb",
+        "label": "Windows Backup"
+       }
+      ],
+      "cards": [
+       {
+        "id": "mem",
+        "label": "See what is using memory",
+        "box": "tm",
+        "why": "It shows what is running and what it uses."
+       },
+       {
+        "id": "drv",
+        "label": "Roll back a driver",
+        "box": "dm",
+        "why": "Drivers are managed here."
+       },
+       {
+        "id": "scan",
+        "label": "Scan for harmful software",
+        "box": "ws",
+        "why": "This is where scans are started."
+       },
+       {
+        "id": "copy",
+        "label": "Keep a copy of documents online",
+        "box": "wb",
+        "why": "It copies folders to OneDrive."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "mem",
+         "box": "tm"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "drv",
+         "box": "dm"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "scan",
+         "box": "ws"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "copy",
+         "box": "wb"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every request has the right tool",
+       "fail": "Place the cards that are left. A wrong box tells you why.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the memory card in Task Manager.",
+      "Put the driver card in Device Manager.",
+      "Put the scan card in Windows Security.",
+      "Put the copy card in Windows Backup."
+     ],
+     "hint": "Think about where you did each job before."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Well done. You can now look after a PC and help others with theirs. Claim your certificate below.</p><p><strong>What next?</strong> Computer Basics Advanced is on its way. Until then, learn more about everyday Windows in the <a href=\"../windows-course/index.html\">Windows 11 course</a>. Practise on your own PC a little at a time, with a backup ready.</p>",
+     "remember": [
+      "Back up before big changes.",
+      "Small steps, then test.",
+      "Asking for help is a good skill."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3010,7 +3010,7 @@ HOME_COURSE_LINES = {
     "cmd-course": "Type commands to find, organise and check files, then write your own batch files.",
     "windows-course": "Use the desktop, files, settings and apps with confidence, and fix common problems.",
     "computer-course": "Never used a computer? Start here: the parts, setting up, the mouse, files, the internet and staying safe.",
-    "computer-course-2": "Find your PC's specs, then upgrade it safely with more memory or a faster drive.",
+    "computer-course-2": "Upgrade a PC safely, back up files, speed Windows up, secure your Wi-Fi, remove malware and fix faults.",
     "ai-course": "Learn how AI works, write clear prompts and check the answers. Practise with a pretend AI. Ages 12 and up.",
     "data-course": "Clean, sort and chart real-looking data in a spreadsheet, and answer questions with it. Ages 13 and up.",
     "data-course-2": "Ask a database of 100,000 bike trips clear questions with SQL, then check your answers with statistics. Ages 13 and up.",

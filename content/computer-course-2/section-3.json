@@ -1,0 +1,2045 @@
+{
+ "lessons": [
+  {
+   "id": "names-that-sort",
+   "title": "Names That Sort Themselves",
+   "summary": "Name files with the date first, so that the list puts itself in order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A name is a label",
+     "html": "<p>Tess's garden folder holds files called <em>notes</em>, <em>new stuff</em> and <em>list FINAL</em>. A month later, nobody knows which is which. A good name says what is inside before you open it.</p><p>Try a date, then a few words: <strong>2026-10-09 Stall plan</strong>. The words also help when you type in the <strong>search box</strong> of File Explorer.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Put the year first",
+     "html": "<p>Write the date as year, month, day, with two figures for the month and the day. The 9th of October 2026 becomes <code>2026-10-09</code>.</p><!--term--><p>A list sorted by name compares names from left to right. With the year first, then the month, then the day, name order is also date order. A name starting <code>09-10-2026</code> would be sorted by the day instead.</p>",
+     "terms": [
+      {
+       "word": "Sort",
+       "say": "To put things into order, such as A to Z or oldest to newest.",
+       "eg": "2026-09-28 comes before 2026-10-02"
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/names-sort.svg",
+      "alt": "A muddled list of file names beside a tidy list where the dates put the files in order.",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Signs you cannot use",
+     "html": "<p>Windows will not accept these signs in a name:</p><p><code>&lt; &gt; : \" / \\ | ? *</code></p><p>That is why the date uses hyphens and not slashes. Do not end a name with a space or a full stop. Capital letters do not make a new name: <em>Plan</em> and <em>plan</em> count as the same one. Keep names and folder paths short, because some apps cannot cope with very long ones.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file name will sort by date and is allowed in Windows?",
+     "options": [
+      "2026-03-05 Watering rota",
+      "05/03/2026 Watering rota",
+      "Watering rota: March 2026",
+      "5th of March Watering rota"
+     ],
+     "answer": 0,
+     "explain": "The year comes first and there are no banned signs. Slashes and colons are not allowed.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rename the club papers",
+     "html": "<p>The practice PC shows the folder <strong>Club papers</strong>. Click, or tap, a file, then choose <strong>Rename</strong>. Type the date (year, month, day), a space and what the file is, then press Enter.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Old name</th><th scope=\"col\">What it is</th><th scope=\"col\">Date written</th></tr></thead><tbody><tr><td>notes</td><td>Meeting notes</td><td>2 October 2026</td></tr><tr><td>new stuff</td><td>Stall plan</td><td>9 October 2026</td></tr><tr><td>list FINAL</td><td>Seed list</td><td>28 September 2026</td></tr></tbody></table></div>",
+     "win": {
+      "files": {
+       "Documents/Club papers/notes.txt": "Meeting notes\nWater butts and the open day.\n",
+       "Documents/Club papers/new stuff.txt": "Stall plan\nCakes, seeds and tea.\n",
+       "Documents/Club papers/list FINAL.txt": "Seed list\nBeans, peas and carrots.\n"
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Club papers"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "rename",
+        {
+         "path": "Documents/Club papers/notes.txt",
+         "to": "2026-10-02 Meeting notes"
+        }
+       ],
+       [
+        "rename",
+        {
+         "path": "Documents/Club papers/new stuff.txt",
+         "to": "2026-10-09 Stall plan"
+        }
+       ],
+       [
+        "rename",
+        {
+         "path": "Documents/Club papers/list FINAL.txt",
+         "to": "2026-09-28 Seed list"
+        }
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "notes now has a dated name",
+       "fail": "Rename notes to 2026-10-02 Meeting notes. Check the date and spelling.",
+       "path": "Documents/Club papers/2026-10-02 Meeting notes.txt"
+      },
+      {
+       "type": "file",
+       "label": "new stuff now has a dated name",
+       "fail": "Rename new stuff to 2026-10-09 Stall plan. Check the date and spelling.",
+       "path": "Documents/Club papers/2026-10-09 Stall plan.txt"
+      },
+      {
+       "type": "file",
+       "label": "list FINAL now has a dated name",
+       "fail": "Rename list FINAL to 2026-09-28 Seed list. Check the date and spelling.",
+       "path": "Documents/Club papers/2026-09-28 Seed list.txt"
+      }
+     ],
+     "solution": [
+      "Select notes, choose Rename and type 2026-10-02 Meeting notes.",
+      "Select new stuff, choose Rename and type 2026-10-09 Stall plan.",
+      "Select list FINAL, choose Rename and type 2026-09-28 Seed list."
+     ],
+     "hint": "Year, month, day. Use hyphens between them."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Finish Tess's naming rules.",
+     "code": [
+      "Write the [[year]] first, then the month, then the day.",
+      "Use [[hyphens]] in a date, because slashes are not allowed.",
+      "Say what is [[inside]] after the date."
+     ],
+     "extra": [
+      "price",
+      "colons",
+      "weather"
+     ],
+     "explain": "Year first keeps the order right. Words after the date tell you what the file is."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can give files names that make sense later and line up by date. Start with new files, then rename old ones when you use them.</p>",
+     "remember": [
+      "Put the date first, as year-month-day.",
+      "Add a few words that say what is inside.",
+      "Some signs are not allowed in names."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-duplicates",
+   "title": "Find Duplicates",
+   "summary": "Compare files with care, keep one and send the spare to the Recycle Bin.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What a duplicate is",
+     "html": "<p>A <strong>duplicate</strong> is a second copy of a file that you do not need. Copies often appear when a file is downloaded twice, copied instead of moved, saved again from an email or brought in from a phone a second time.</p><!--term--><p>A spare copy wastes space. Worse, you may change one copy and later open the other. A backup copy is different: it is kept somewhere else on purpose.</p>",
+     "terms": [
+      {
+       "word": "Duplicate",
+       "say": "An extra copy of the same file that you do not need."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Same name is not proof",
+     "html": "<p>Two files can share a name and hold different things. Two files with different names can be exactly the same. So look closer. In File Explorer, use <strong>View</strong>, <strong>Details</strong>, then sort by <strong>Name</strong> or <strong>Size</strong>.</p><p>Compare the size, the date modified and the folder. Then open both files and look. Matching numbers are a clue. Your own eyes finish the check.</p>",
+     "image": {
+      "src": "computer-course-2/same-name.svg",
+      "alt": "Two photos both called Beans that show different things, with different sizes.",
+      "width": 640,
+      "height": 400
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Keep one, bin the spare",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Delete only copies that you have opened and compared. Do not use Shift+Delete for tidying.</p></aside><p>Keep the copy in the folder where you would look for it. Send the other to the <strong>Recycle Bin</strong> and leave it there for a while.</p><p>Take care with OneDrive folders. Deleting a file there also removes it from the cloud and from your other devices.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which Beans can go?",
+     "html": "<p>Tess searched for <strong>Beans</strong> and found three files. Click, or tap, a file in the list and choose <strong>Open</strong> to see it. Compare them, then select the spare copy and choose <strong>Delete</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "File Explorer: search for Beans",
+      "icon": "folder",
+      "vars": {
+       "sel": "",
+       "looked_pics": false,
+       "looked_down": false,
+       "shows": "Choose a file, then Open.",
+       "gone": false
+      },
+      "pages": {
+       "main": {
+        "title": "Search results for Beans",
+        "body": [
+         {
+          "table": [
+           "Name",
+           "Date modified",
+           "Size",
+           "Folder"
+          ],
+          "rows": [
+           {
+            "id": "pics",
+            "icon": "picture",
+            "cells": [
+             "Beans.jpg",
+             "10/10/2026",
+             "2,400 KB",
+             "Pictures, Garden"
+            ]
+           },
+           {
+            "id": "down",
+            "icon": "picture",
+            "cells": [
+             "Beans (1).jpg",
+             "10/10/2026",
+             "2,400 KB",
+             "Downloads"
+            ],
+            "when": {
+             "gone": false
+            }
+           },
+           {
+            "id": "old",
+            "icon": "picture",
+            "cells": [
+             "Beans.jpg",
+             "14/06/2025",
+             "1,100 KB",
+             "Pictures, Last year"
+            ]
+           }
+          ],
+          "pick": "sel"
+         },
+         {
+          "button": "open",
+          "label": "Open",
+          "primary": false
+         },
+         {
+          "button": "delete",
+          "label": "Delete",
+          "primary": true
+         },
+         {
+          "button": "shift",
+          "label": "Shift+Delete",
+          "primary": false
+         },
+         {
+          "facts": [
+           [
+            "Picture shows",
+            "{shows}"
+           ]
+          ]
+         },
+         {
+          "note": "The copy of Beans (1).jpg is in the Recycle Bin. You can still restore it.",
+          "when": {
+           "gone": true
+          }
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "open": [
+        {
+         "if": {
+          "sel": "pics"
+         },
+         "set": {
+          "looked_pics": true,
+          "shows": "Tall bean plants on canes, with red flowers"
+         }
+        },
+        {
+         "if": {
+          "sel": "down"
+         },
+         "set": {
+          "looked_down": true,
+          "shows": "Tall bean plants on canes, with red flowers"
+         }
+        },
+        {
+         "if": {
+          "sel": "old"
+         },
+         "set": {
+          "shows": "A tray of tiny seedlings"
+         }
+        },
+        {
+         "no": "Click a file in the list first."
+        }
+       ],
+       "delete": [
+        {
+         "if": {
+          "sel": ""
+         },
+         "no": "Click a file in the list first."
+        },
+        {
+         "if": {
+          "sel": "old"
+         },
+         "no": "Same name, but another date and size. It is a different photo, so keep it."
+        },
+        {
+         "if": {
+          "sel": "pics"
+         },
+         "no": "Keep this one. It is filed in the Garden folder. Look for the spare copy."
+        },
+        {
+         "if": {
+          "looked_down": false
+         },
+         "no": "Open this file first and check what it shows."
+        },
+        {
+         "if": {
+          "looked_pics": false
+         },
+         "no": "Open the other file of the same size too, and compare the two."
+        },
+        {
+         "set": {
+          "gone": true,
+          "sel": "",
+          "shows": "Choose a file, then Open."
+         },
+         "say": "Sent to the Recycle Bin."
+        }
+       ],
+       "shift": [
+        {
+         "no": "Shift+Delete skips the Recycle Bin. You might not get the file back."
+        }
+       ]
+      },
+      "want": {
+       "gone": true
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "pics"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "open"
+        }
+       ],
+       [
+        "pick",
+        {
+         "var": "sel",
+         "to": "down"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "open"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "delete"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The spare copy is in the Recycle Bin",
+       "fail": "Open the two files of the same size, then delete the one in Downloads.",
+       "what": "v.gone",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Click Beans.jpg in Pictures, Garden, then choose Open.",
+      "Click Beans (1).jpg, then choose Open.",
+      "With Beans (1).jpg selected, choose Delete."
+     ],
+     "hint": "Look for two files with the same size and date."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two files are both called Plan.docx. One is 20 KB and one is 85 KB. What should you do?",
+     "options": [
+      "Open both and compare them before deciding",
+      "Delete the smaller one, as it must be older",
+      "Delete the larger one, as it wastes space",
+      "Treat them as copies because the names match"
+     ],
+     "answer": 0,
+     "explain": "A shared name proves nothing. Different sizes suggest that the contents differ.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A photo in a OneDrive folder is deleted on Tess's PC. What else happens?",
+     "options": [
+      "It is removed from the cloud and other devices",
+      "It stays safe on every device except this PC",
+      "It moves to a USB drive that keeps a spare",
+      "It is locked so that nobody else can open it"
+     ],
+     "answer": 0,
+     "explain": "OneDrive keeps your devices matching, so a delete travels too.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can track down spare copies without throwing away the wrong file.</p>",
+     "remember": [
+      "A matching name is not proof.",
+      "Compare size, date and folder, then open both.",
+      "Delete to the Recycle Bin and wait before emptying it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-is-eating-my-space",
+   "title": "What Is Eating My Space?",
+   "summary": "Find the big things on a drive and decide what may safely go.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look before you clean",
+     "html": "<p>To see how much room is left, open File Explorer and choose <strong>This PC</strong>. To see what takes it, choose Start, <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>. Then open <strong>Cleanup recommendations</strong>.</p><p>It can suggest temporary files, large or unused files, files already synced to the cloud and apps you do not use. Videos, Pictures, Music and Downloads are often the largest folders.</p>",
+     "image": {
+      "src": "computer-course-2/storage-bar.svg",
+      "alt": "A nearly full drive shown as one bar split into videos, pictures, apps and other files, with a little free space.",
+      "width": 640,
+      "height": 400
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Three questions",
+     "html": "<p>Ask these about each big file. Do I still need it? Is there another copy that I have checked? Could I get it again?</p><p>An installer you have already used can usually be downloaded again. A family video with no other copy cannot be made again. A big file is not a bad file.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Online-only files",
+     "html": "<p>OneDrive can keep a file in the cloud and show only its name on the PC. This is an <strong>online-only</strong> file. It usually has a blue cloud beside it, takes no space on the drive and needs the internet to open.</p><!--term--><p>Right click a file and choose <strong>Free up space</strong> to make it online-only. Choose <strong>Always keep on this device</strong> for files you need without the internet.</p>",
+     "terms": [
+      {
+       "word": "Online-only",
+       "say": "A file kept in the cloud, with only its name and icon on the PC."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Squash what you keep",
+     "html": "<p>A <strong>ZIP file</strong> packs files into one, often smaller, file. In File Explorer, right click a folder and choose <strong>Compress to ZIP file</strong>. Photos and videos hardly shrink, but text files can shrink a lot.</p><!--term--><p>The first folder stays where it was. So zipping saves space only if you later remove it, after opening the ZIP to check.</p>",
+     "terms": [
+      {
+       "word": "ZIP file",
+       "say": "One file that holds other files, packed to take less room."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make room on Tess's PC",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Cleaning up removes files. Check what each tick means before you choose Clean up.</p></aside><p>Get the used space down to 206 GB or less. Click, or tap, <strong>Cleanup recommendations</strong>, then <strong>Large or unused files</strong>. Switch on what may go and choose <strong>Clean up</strong>. Look at <strong>Temporary files</strong> too.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Settings",
+      "icon": "gear",
+      "vars": {
+       "used": 231,
+       "talk": false,
+       "openday": false,
+       "setup": false,
+       "temp": false,
+       "down": false,
+       "talk_gone": false,
+       "setup_gone": false,
+       "temp_gone": false
+      },
+      "pages": {
+       "main": {
+        "title": "System > Storage",
+        "nav": "Storage",
+        "body": [
+         {
+          "meter": "Used space",
+          "var": "used",
+          "max": 238,
+          "unit": "GB"
+         },
+         {
+          "facts": [
+           [
+            "Videos",
+            "Largest folder"
+           ],
+           [
+            "Goal",
+            "206 GB used, or less"
+           ]
+          ]
+         },
+         {
+          "link": "Cleanup recommendations",
+          "go": "clean"
+         }
+        ]
+       },
+       "clean": {
+        "title": "Cleanup recommendations",
+        "body": [
+         {
+          "link": "Large or unused files",
+          "go": "large"
+         },
+         {
+          "link": "Temporary files",
+          "go": "temp"
+         },
+         {
+          "link": "Back to Storage",
+          "go": "main"
+         }
+        ]
+       },
+       "large": {
+        "title": "Large or unused files",
+        "body": [
+         {
+          "p": "Tick only what Tess can afford to lose."
+         },
+         {
+          "switch": "Garden talk.mp4, 18 GB",
+          "var": "talk",
+          "sub": "A checked copy is on the club's USB drive",
+          "when": {
+           "talk_gone": false
+          }
+         },
+         {
+          "switch": "Open day film.mp4, 12 GB",
+          "var": "openday",
+          "sub": "The only copy"
+         },
+         {
+          "switch": "Camera app setup.exe, 4 GB",
+          "var": "setup",
+          "sub": "Already installed. Can be downloaded again",
+          "when": {
+           "setup_gone": false
+          }
+         },
+         {
+          "button": "large",
+          "label": "Clean up",
+          "primary": true
+         },
+         {
+          "link": "Back to Cleanup recommendations",
+          "go": "clean"
+         }
+        ]
+       },
+       "temp": {
+        "title": "Temporary files",
+        "body": [
+         {
+          "switch": "Temporary files, 3 GB",
+          "var": "temp",
+          "sub": "Left over from apps and Windows",
+          "when": {
+           "temp_gone": false
+          }
+         },
+         {
+          "switch": "Downloads, 9 GB",
+          "var": "down",
+          "sub": "Forms and photos that Tess has not sorted"
+         },
+         {
+          "button": "temp",
+          "label": "Clean up",
+          "primary": true
+         },
+         {
+          "link": "Back to Cleanup recommendations",
+          "go": "clean"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "large": [
+        {
+         "if": {
+          "openday": true
+         },
+         "no": "The Open day film is the only copy. Untick it."
+        },
+        {
+         "if": {
+          "talk": true,
+          "setup": true
+         },
+         "set": {
+          "talk_gone": true,
+          "setup_gone": true,
+          "talk": false,
+          "setup": false
+         },
+         "add": {
+          "used": -22
+         },
+         "say": "22 GB removed."
+        },
+        {
+         "if": {
+          "talk": true
+         },
+         "set": {
+          "talk_gone": true,
+          "talk": false
+         },
+         "add": {
+          "used": -18
+         },
+         "say": "18 GB removed."
+        },
+        {
+         "if": {
+          "setup": true
+         },
+         "set": {
+          "setup_gone": true,
+          "setup": false
+         },
+         "add": {
+          "used": -4
+         },
+         "say": "4 GB removed."
+        },
+        {
+         "no": "Tick at least one file first."
+        }
+       ],
+       "temp": [
+        {
+         "if": {
+          "down": true
+         },
+         "no": "Downloads holds things Tess has not checked. Untick it."
+        },
+        {
+         "if": {
+          "temp": true
+         },
+         "set": {
+          "temp_gone": true,
+          "temp": false
+         },
+         "add": {
+          "used": -3
+         },
+         "say": "3 GB removed."
+        },
+        {
+         "no": "Tick Temporary files first."
+        }
+       ]
+      },
+      "want": {
+       "used": {
+        "max": 206
+       }
+      },
+      "do": [
+       [
+        "go",
+        {
+         "page": "clean"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "large"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "talk",
+         "on": true
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "setup",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "large"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "clean"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "temp"
+        }
+       ],
+       [
+        "turn",
+        {
+         "var": "temp",
+         "on": true
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "temp"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Used space is 206 GB or less",
+       "fail": "Clean up the files that have another copy or can be fetched again.",
+       "what": "v.used",
+       "max": 206
+      }
+     ],
+     "solution": [
+      "Choose Cleanup recommendations.",
+      "Choose Large or unused files.",
+      "Switch on Garden talk.mp4 and Camera app setup.exe.",
+      "Choose Clean up.",
+      "Choose Back to Cleanup recommendations, then Temporary files.",
+      "Switch on Temporary files only, then choose Clean up."
+     ],
+     "hint": "Leave anything with only one copy, and anything not yet checked."
+    },
+    {
+     "type": "learn",
+     "title": "The bin and Storage Sense",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Emptying the Recycle Bin cannot be undone in the usual way. Look inside first.</p></aside><p>Deleted files that wait in the bin still use space until it is emptied.</p><p><strong>Storage Sense</strong>, under Storage, can remove temporary files by itself and can be set to delete old items in the bin. Read its settings before you switch it on. It works only on drive C:.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which large file is the safest to delete?",
+     "options": [
+      "An installer for an app that is already set up",
+      "The only copy of a film from last open day",
+      "A folder of forms nobody has looked at",
+      "A video that someone else asked Tess to keep"
+     ],
+     "answer": 0,
+     "explain": "The installer can be downloaded again. The others may be lost for good.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can find what fills a drive and choose with care.</p>",
+     "remember": [
+      "Cleanup recommendations shows likely things to remove.",
+      "Check for another copy before deleting.",
+      "Online-only files need the internet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-3-2-1-backup",
+   "title": "The 3-2-1 Backup",
+   "summary": "Keep three copies, check the date and prove that a file comes back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three, two, one",
+     "html": "<p>You met backups in the beginner course. A strong plan is called <strong>3-2-1</strong>. Keep <strong>3</strong> copies: the one you work on and two more. Use <strong>2</strong> kinds of storage, such as the PC's drive and a USB drive. Keep <strong>1</strong> copy somewhere else.</p><!--term--><p>Then one broken part, one theft or one fire is unlikely to take everything.</p>",
+     "terms": [
+      {
+       "word": "3-2-1 backup",
+       "say": "Three copies, on two kinds of storage, with one kept elsewhere."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/three-two-one.svg",
+      "alt": "Three copies of a folder on a PC, on a USB drive and in another building.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Sync is not backup",
+     "html": "<p>Folders in OneDrive <strong>sync</strong>, so they match on each device. That is handy, but a mistake syncs too. Delete or spoil a file in one place and the change reaches the others.</p><p>A cloud recycle bin can rescue it, but only for a limited time. <strong>Windows Backup</strong> is also cloud based and does not copy the whole PC. Keep one copy that syncing cannot touch.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Keep one copy unplugged",
+     "html": "<p>A drive that stays plugged in can be harmed along with the PC, for example by a harmful program. Keep at least one backup <strong>offline</strong>, which means not connected.</p><!--term--><p>After a backup, right click the drive, choose <strong>Eject</strong> and put it away. Plug it in again regularly. Online-only files may not be on the PC at all, so download the important ones before you copy.</p>",
+     "terms": [
+      {
+       "word": "Offline",
+       "say": "Not connected to a PC or to the internet."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/unplugged-drive.svg",
+      "alt": "A USB drive unplugged from a PC and put away in a drawer.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: does it pass 3-2-1?",
+     "html": "<p>Click, or tap, a plan, then tap the box where it belongs.</p>",
+     "win": {
+      "lab": "match",
+      "boxes": [
+       {
+        "id": "yes",
+        "label": "Meets 3-2-1"
+       },
+       {
+        "id": "no",
+        "label": "Not yet"
+       }
+      ],
+      "cards": [
+       {
+        "id": "good",
+        "label": "PC, USB drive at home, copy in the cloud",
+        "box": "yes",
+        "why": "Three copies, different storage, and the cloud is elsewhere."
+       },
+       {
+        "id": "same",
+        "label": "Two folders on the same PC",
+        "box": "no",
+        "why": "Both copies are lost if that drive fails."
+       },
+       {
+        "id": "one",
+        "label": "PC and one USB drive left plugged in",
+        "box": "no",
+        "why": "Only two copies, and neither is elsewhere."
+       },
+       {
+        "id": "drives",
+        "label": "PC, a drive at home, a drive at a friend's",
+        "box": "yes",
+        "why": "Three copies, and one is kept somewhere else."
+       },
+       {
+        "id": "room",
+        "label": "PC and two USB sticks in one drawer",
+        "box": "no",
+        "why": "Nothing is kept anywhere else."
+       }
+      ],
+      "do": [
+       [
+        "put",
+        {
+         "card": "good",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "same",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "one",
+         "box": "no"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "drives",
+         "box": "yes"
+        }
+       ],
+       [
+        "put",
+        {
+         "card": "room",
+         "box": "no"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "Every plan is in the right box",
+       "fail": "Count the copies and ask where each one is kept.",
+       "what": "done",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Put the PC, USB drive and cloud plan in Meets 3-2-1.",
+      "Put the two folders plan in Not yet.",
+      "Put the plugged in USB plan in Not yet.",
+      "Put the friend's drive plan in Meets 3-2-1.",
+      "Put the one drawer plan in Not yet."
+     ],
+     "hint": "Count 3, then 2, then 1."
+    },
+    {
+     "type": "learn",
+     "title": "File History",
+     "html": "<p><strong>File History</strong> copies Documents, Pictures, Videos, Music and Desktop to an external drive or network place. Downloads is not on that list. In <strong>Control Panel</strong>, choose <strong>System and Security</strong>, then <strong>Save backup copies of your files with File History</strong>.</p><p>Check the last backup time there now and then. Backups can stop without a warning, for example when the drive is unplugged or something goes wrong in Windows.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: back up and prove it",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> The Restore button replaces the file you have now. When testing, use Restore to...</p></aside><p>A USB drive is plugged in. Choose <strong>Select drive</strong> and pick the drive, then <strong>Turn on</strong> and <strong>Run now</strong>. Check the last backup. Choose <strong>Restore previous versions</strong>, then <strong>Restore to...</strong> and <strong>Open the restored copy</strong>. Go <strong>Back to File History</strong> and choose <strong>Eject and unplug</strong>.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "File History",
+      "icon": "undo",
+      "vars": {
+       "drive": "None",
+       "on": false,
+       "usb": true,
+       "last": "Never",
+       "copy": false,
+       "opened": false
+      },
+      "pages": {
+       "main": {
+        "title": "Back up your files with File History",
+        "body": [
+         {
+          "facts": [
+           [
+            "Drive",
+            "{drive}"
+           ],
+           [
+            "Last backup",
+            "{last}"
+           ]
+          ]
+         },
+         {
+          "warn": "The USB drive is unplugged.",
+          "when": {
+           "usb": false
+          }
+         },
+         {
+          "button": "select",
+          "label": "Select drive",
+          "primary": false
+         },
+         {
+          "button": "on",
+          "label": "Turn on",
+          "primary": false,
+          "when": {
+           "on": false
+          }
+         },
+         {
+          "button": "run",
+          "label": "Run now",
+          "primary": true,
+          "when": {
+           "on": true
+          }
+         },
+         {
+          "button": "previous",
+          "label": "Restore previous versions",
+          "primary": false
+         },
+         {
+          "button": "eject",
+          "label": "Eject and unplug",
+          "primary": false,
+          "when": {
+           "usb": true
+          }
+         },
+         {
+          "button": "plug",
+          "label": "Plug in the USB drive",
+          "primary": false,
+          "when": {
+           "usb": false
+          }
+         }
+        ]
+       },
+       "drives": {
+        "title": "Select drive",
+        "body": [
+         {
+          "button": "cdrive",
+          "label": "Local Disk (C:), this PC's own drive",
+          "primary": false
+         },
+         {
+          "button": "edrive",
+          "label": "USB Drive (E:)",
+          "primary": false,
+          "when": {
+           "usb": true
+          }
+         },
+         {
+          "link": "Back",
+          "go": "main"
+         }
+        ]
+       },
+       "prev": {
+        "title": "Previous Versions of Documents",
+        "body": [
+         {
+          "facts": [
+           [
+            "File",
+            "Plant list.docx"
+           ],
+           [
+            "Saved copy from",
+            "{last}"
+           ]
+          ]
+         },
+         {
+          "button": "over",
+          "label": "Restore",
+          "primary": false
+         },
+         {
+          "button": "restoreto",
+          "label": "Restore to...",
+          "primary": true
+         },
+         {
+          "button": "openit",
+          "label": "Open the restored copy",
+          "primary": false,
+          "when": {
+           "copy": true
+          }
+         },
+         {
+          "note": "The copy opens and lists tomatoes, beans and sunflowers.",
+          "when": {
+           "opened": true
+          }
+         },
+         {
+          "link": "Back to File History",
+          "go": "main"
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "select": [
+        {
+         "go": "drives"
+        }
+       ],
+       "cdrive": [
+        {
+         "no": "A backup on the same drive is lost if that drive fails."
+        }
+       ],
+       "edrive": [
+        {
+         "set": {
+          "drive": "USB Drive (E:)"
+         },
+         "go": "main"
+        }
+       ],
+       "on": [
+        {
+         "if": {
+          "drive": "None"
+         },
+         "no": "Choose a drive first with Select drive."
+        },
+        {
+         "if": {
+          "usb": false
+         },
+         "no": "Plug in the USB drive first."
+        },
+        {
+         "set": {
+          "on": true
+         },
+         "say": "File History is on."
+        }
+       ],
+       "run": [
+        {
+         "if": {
+          "usb": false
+         },
+         "no": "Plug in the USB drive first."
+        },
+        {
+         "set": {
+          "last": "Today, 10:15"
+         },
+         "busy": "Saving copies of your files...",
+         "say": "Backup finished."
+        }
+       ],
+       "previous": [
+        {
+         "if": {
+          "last": "Never"
+         },
+         "no": "There are no earlier versions yet. Run a backup first."
+        },
+        {
+         "if": {
+          "usb": false
+         },
+         "no": "The backup is on the USB drive. Plug it in first."
+        },
+        {
+         "go": "prev"
+        }
+       ],
+       "over": [
+        {
+         "no": "Restore would replace the file you have now, and that cannot be undone. Use Restore to..."
+        }
+       ],
+       "restoreto": [
+        {
+         "set": {
+          "copy": true
+         },
+         "say": "A copy was saved in a new folder, Restore test."
+        }
+       ],
+       "openit": [
+        {
+         "set": {
+          "opened": true
+         }
+        }
+       ],
+       "eject": [
+        {
+         "if": {
+          "last": "Never"
+         },
+         "no": "Nothing is on the drive yet. Back up first."
+        },
+        {
+         "set": {
+          "usb": false
+         },
+         "say": "You can now keep the drive somewhere else."
+        }
+       ],
+       "plug": [
+        {
+         "set": {
+          "usb": true
+         }
+        }
+       ]
+      },
+      "want": {
+       "last": {
+        "not": "Never"
+       },
+       "opened": true,
+       "usb": false
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "select"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "edrive"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "on"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "run"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "previous"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restoreto"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "openit"
+        }
+       ],
+       [
+        "go",
+        {
+         "page": "main"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "eject"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "A backup has been made",
+       "fail": "Select the USB drive, turn File History on and choose Run now.",
+       "what": "v.last",
+       "is": "Today, 10:15"
+      },
+      {
+       "type": "is",
+       "label": "A restored file has been opened",
+       "fail": "Use Restore to..., then open the restored copy.",
+       "what": "v.opened",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The backup drive is unplugged",
+       "fail": "Go back to File History and choose Eject and unplug.",
+       "what": "v.usb",
+       "is": false
+      }
+     ],
+     "solution": [
+      "Choose Select drive.",
+      "Choose USB Drive (E:).",
+      "Choose Turn on, then Run now.",
+      "Choose Restore previous versions.",
+      "Choose Restore to...",
+      "Choose Open the restored copy.",
+      "Choose Back to File History.",
+      "Choose Eject and unplug."
+     ],
+     "hint": "Back up, test one file, then unplug."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why should you restore one file now and then?",
+     "options": [
+      "To find out whether the backup really works",
+      "To make the backup drive hold more files",
+      "To remove harmful programs from the drive",
+      "To stop OneDrive from syncing your folders"
+     ],
+     "answer": 0,
+     "explain": "A backup that cannot give a file back is no use. A test shows this early.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can judge a backup plan, save copies with File History and test them.</p>",
+     "remember": [
+      "3 copies, 2 kinds of storage, 1 elsewhere.",
+      "Sync alone is not a backup.",
+      "Check the date, test a file, then unplug."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get-a-file-back",
+   "title": "Something Went Wrong? Get a File Back",
+   "summary": "Look in the right places, in the right order, without making things worse.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stop and think",
+     "html": "<p>A missing file is often only moved or renamed, so search for it first. If it was deleted, look in this order:</p><ol><li>The Recycle Bin.</li><li>The OneDrive recycle bin.</li><li>Previous Versions.</li><li>Windows File Recovery, as a last try.</li></ol><p>The quick places come first. Saving or installing things meanwhile can make the last one fail.</p>",
+     "image": {
+      "src": "computer-course-2/four-places.svg",
+      "alt": "Four places to look for a lost file, numbered in order.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The two bins",
+     "html": "<p>On the PC, open the <strong>Recycle Bin</strong>, right click the file and choose <strong>Restore</strong>. Shift+Delete skips the bin, and files removed from USB or network drives often skip it too.</p><p>For OneDrive files, go to onedrive.com, open <strong>Recycle bin</strong>, select the file and choose <strong>Restore</strong>. Personal accounts keep them for 30 days. Work and school accounts usually keep them for 93 days.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Older versions",
+     "html": "<p>A file that was saved over is not in any bin. For a OneDrive file, right click it and choose <strong>Version history</strong>. A <strong>version</strong> is how the file was at an earlier time.</p><!--term--><p>With File History, right click the folder, choose <strong>Restore previous versions</strong> and use the <strong>Previous Versions</strong> tab. Choose <strong>Restore to...</strong> to be safe. Without a backup, this list is usually empty.</p>",
+     "terms": [
+      {
+       "word": "Version",
+       "say": "A file as it was saved at one moment in the past."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find the lost plan",
+     "html": "<p>Click, or tap, the places in a sensible order. When a copy turns up, bring it back the safe way.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Where is Watering plan.docx?",
+      "icon": "file",
+      "vars": {
+       "bin": false,
+       "cloud": false,
+       "prev": false,
+       "back": false,
+       "found": "Nothing checked yet."
+      },
+      "pages": {
+       "main": {
+        "title": "Where will you look?",
+        "body": [
+         {
+          "p": "Ivan cannot find the file. It was in Documents, and File History has been on for a month."
+         },
+         {
+          "tiles": [
+           {
+            "button": "recover",
+            "label": "Windows File Recovery",
+            "icon": "tools"
+           },
+           {
+            "button": "prev",
+            "label": "Previous Versions",
+            "icon": "undo"
+           },
+           {
+            "button": "cloud",
+            "label": "OneDrive recycle bin",
+            "icon": "globe"
+           },
+           {
+            "button": "bin",
+            "label": "Recycle Bin",
+            "icon": "folder"
+           }
+          ]
+         },
+         {
+          "facts": [
+           [
+            "Result",
+            "{found}"
+           ]
+          ]
+         },
+         {
+          "button": "restoreto",
+          "label": "Restore to...",
+          "primary": true,
+          "when": {
+           "prev": true
+          }
+         },
+         {
+          "button": "over",
+          "label": "Restore",
+          "primary": false,
+          "when": {
+           "prev": true
+          }
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "bin": [
+        {
+         "set": {
+          "bin": true,
+          "found": "Not in the Recycle Bin."
+         }
+        }
+       ],
+       "cloud": [
+        {
+         "if": {
+          "bin": false
+         },
+         "no": "There is a quicker place to try first. Look on this PC."
+        },
+        {
+         "set": {
+          "cloud": true,
+          "found": "Not in the OneDrive recycle bin."
+         }
+        }
+       ],
+       "prev": [
+        {
+         "if": {
+          "cloud": false
+         },
+         "no": "Try the two recycle bins first. They are quicker to check."
+        },
+        {
+         "set": {
+          "prev": true,
+          "found": "Found: a copy of Watering plan.docx from last week."
+         }
+        }
+       ],
+       "recover": [
+        {
+         "if": {
+          "prev": false
+         },
+         "no": "Keep this for last. Try the quicker places first."
+        },
+        {
+         "no": "You have found a saved copy, so you do not need this."
+        }
+       ],
+       "restoreto": [
+        {
+         "set": {
+          "back": true,
+          "found": "Watering plan.docx is back, in the folder you chose."
+         }
+        }
+       ],
+       "over": [
+        {
+         "no": "Restore can write over a file, and that cannot be undone. Use Restore to..."
+        }
+       ]
+      },
+      "want": {
+       "back": true
+      },
+      "do": [
+       [
+        "press",
+        {
+         "id": "bin"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "cloud"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "prev"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restoreto"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The plan has been brought back safely",
+       "fail": "Check the places from quickest to slowest, then choose Restore to...",
+       "what": "v.back",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Choose Recycle Bin.",
+      "Choose OneDrive recycle bin.",
+      "Choose Previous Versions.",
+      "Choose Restore to..."
+     ],
+     "hint": "Start where checking is quickest."
+    },
+    {
+     "type": "learn",
+     "title": "The last try",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Stop using the drive that lost the file. Anything new written there can destroy it. Work with an adult.</p></aside><p><strong>Windows File Recovery</strong> is a free app from the Microsoft Store. You type commands and it needs an administrator to agree. The <strong>source</strong> drive is searched, and finds go to a different <strong>destination</strong> drive.</p><!--term--><p><code>winfr C: E: /regular</code> suits a recent delete on a usual Windows drive. <code>/extensive</code> suits older losses and most USB sticks. It may find nothing.</p>",
+     "terms": [
+      {
+       "word": "Source and destination",
+       "say": "The drive you search, and the other drive where found files are saved."
+      }
+     ],
+     "image": {
+      "src": "computer-course-2/new-over-old.svg",
+      "alt": "A new file being written into the space where a deleted file still lies.",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an old version and a lost stick",
+     "html": "<p>First, select the right version and choose <strong>Restore</strong>. Then help Ivan: answer <strong>What should Ivan do now?</strong> and choose a command.</p>",
+     "win": {
+      "lab": "tool",
+      "title": "Recover files",
+      "icon": "undo",
+      "vars": {
+       "ver": "",
+       "back": false,
+       "act": "",
+       "cmd": ""
+      },
+      "pages": {
+       "main": {
+        "title": "Version history: Open day plan.docx",
+        "body": [
+         {
+          "p": "Tess saved over the plan this morning. Bring back the one that has the stalls."
+         },
+         {
+          "table": [
+           "Saved",
+           "What is inside"
+          ],
+          "rows": [
+           {
+            "id": "now",
+            "cells": [
+             "Today, 09:10",
+             "Only the title"
+            ]
+           },
+           {
+            "id": "mon",
+            "cells": [
+             "Monday, 16:00",
+             "All the stalls, with times"
+            ]
+           },
+           {
+            "id": "first",
+            "cells": [
+             "3 weeks ago",
+             "First notes, no stalls yet"
+            ]
+           }
+          ],
+          "pick": "ver"
+         },
+         {
+          "button": "restore",
+          "label": "Restore",
+          "primary": true
+         }
+        ]
+       },
+       "stick": {
+        "title": "Photos gone from USB stick E:",
+        "body": [
+         {
+          "p": "Ivan's photos vanished from stick E:. They are in no recycle bin and no backup. The stick is exFAT."
+         },
+         {
+          "choice": "What should Ivan do now?",
+          "var": "act",
+          "options": [
+           [
+            "save",
+            "Save the new photos to E:"
+           ],
+           [
+            "stop",
+            "Stop writing to E:"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "save"
+            },
+            "no": "New files can be written over the lost ones."
+           },
+           {
+            "say": "Good. Nothing new goes on the stick."
+           }
+          ]
+         },
+         {
+          "choice": "Which command?",
+          "var": "cmd",
+          "when": {
+           "act": "stop"
+          },
+          "options": [
+           [
+            "same",
+            "winfr E: E: /extensive"
+           ],
+           [
+            "right",
+            "winfr E: C: /extensive"
+           ],
+           [
+            "wrong",
+            "winfr C: E: /extensive"
+           ]
+          ],
+          "cases": [
+           {
+            "if": {
+             "to": "same"
+            },
+            "no": "The source and the destination must be different drives."
+           },
+           {
+            "if": {
+             "to": "wrong"
+            },
+            "no": "That searches C: and writes to the stick. The stick is the source."
+           },
+           {
+            "say": "Right: look on E:, save what is found on C:."
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "buttons": {
+       "restore": [
+        {
+         "if": {
+          "ver": ""
+         },
+         "no": "Choose a version first."
+        },
+        {
+         "if": {
+          "ver": "now"
+         },
+         "no": "That is the spoiled version you have now."
+        },
+        {
+         "if": {
+          "ver": "first"
+         },
+         "no": "That one is too old. It has no stalls."
+        },
+        {
+         "set": {
+          "back": true
+         },
+         "go": "stick",
+         "say": "The Monday version is back."
+        }
+       ]
+      },
+      "want": {
+       "back": true,
+       "cmd": "right"
+      },
+      "do": [
+       [
+        "pick",
+        {
+         "var": "ver",
+         "to": "mon"
+        }
+       ],
+       [
+        "press",
+        {
+         "id": "restore"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "act",
+         "to": "stop"
+        }
+       ],
+       [
+        "choose",
+        {
+         "var": "cmd",
+         "to": "right"
+        }
+       ]
+      ]
+     },
+     "checks": [
+      {
+       "type": "is",
+       "label": "The plan with the stalls is back",
+       "fail": "Choose the Monday version, then Restore.",
+       "what": "v.back",
+       "is": true
+      },
+      {
+       "type": "is",
+       "label": "The recovery saves to a different drive",
+       "fail": "Stop writing to E:, then pick the command that reads E: and saves to C:.",
+       "what": "v.cmd",
+       "is": "right"
+      }
+     ],
+     "solution": [
+      "Choose Monday, 16:00.",
+      "Choose Restore.",
+      "Choose Stop writing to E:.",
+      "Choose winfr E: C: /extensive."
+     ],
+     "hint": "In a winfr command, the source comes first."
+    },
+    {
+     "type": "quiz",
+     "ask": "Tess has deleted a file with Shift+Delete and has no backup or OneDrive copy. What is best now?",
+     "options": [
+      "Stop using that drive and get help to recover it",
+      "Save lots of new files to make the drive busy",
+      "Empty the Recycle Bin and then look inside it",
+      "Turn on File History to bring the old file back"
+     ],
+     "answer": 0,
+     "explain": "New data can cover the lost file. File History cannot bring back what it never copied.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is Restore to... often safer than Restore in Previous Versions?",
+     "options": [
+      "It saves the old copy without replacing your file",
+      "It finds files that were never backed up at all",
+      "It deletes every other version to save space",
+      "It sends a spare copy to OneDrive for you to keep"
+     ],
+     "answer": 0,
+     "explain": "Restore writes over the current file and cannot be undone. Restore to... lets you choose another place.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can stay calm and search in a sensible order.</p>",
+     "remember": [
+      "Recycle Bin, OneDrive, Previous Versions, then recovery.",
+      "Use Restore to... to keep the current file.",
+      "Stop using a drive that has lost a file."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-2-section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Test what you know, then tidy and back up a folder.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which name keeps files in date order?",
+     "options": [
+      "2026-11-04 Committee notes",
+      "04-11-2026 Committee notes",
+      "November 4 Committee notes",
+      "Committee notes 4 Nov 26"
+     ],
+     "answer": 0,
+     "explain": "Year, then month, then day, at the start of the name.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What shows that two files are very likely the same?",
+     "options": [
+      "Equal size and date, and they look alike when open",
+      "They have one name but sit in different folders",
+      "They have the same type of icon next to the name",
+      "They were both downloaded from the same website"
+     ],
+     "answer": 0,
+     "explain": "Compare the facts, then open both to be sure.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "An online-only file in OneDrive is shown on Tess's PC. What is true?",
+     "options": [
+      "It needs the internet before it can be opened",
+      "It takes up the most room of any file there",
+      "It is already safe on an unplugged drive",
+      "It has been deleted and waits in a recycle bin"
+     ],
+     "answer": 0,
+     "explain": "Only its name is on the PC. The contents are in the cloud.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which plan follows 3-2-1?",
+     "options": [
+      "PC, a USB drive and a copy kept in another house",
+      "PC and two folders on that PC with new names",
+      "PC and a USB drive that always stays plugged in",
+      "PC, its Recycle Bin and a shortcut on the desktop"
+     ],
+     "answer": 0,
+     "explain": "There are three copies, more than one kind of storage, and one is elsewhere.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you look first for a file deleted a minute ago?",
+     "options": [
+      "In the Recycle Bin on the PC",
+      "In Windows File Recovery",
+      "On a new USB drive",
+      "In the Storage Sense settings"
+     ],
+     "answer": 0,
+     "explain": "It is the quickest place, and restoring from it takes one step.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project: tidy and save the open day papers",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> Delete only the spare copy. Compare the name, date and size first.</p></aside><p>File Explorer shows Tess's folder <strong>Open day papers</strong>. Click, or tap, to do these jobs.</p><ol><li>Rename <strong>posters</strong> to <strong>2026-10-03 Poster ideas</strong>.</li><li><strong>Stall list - Copy</strong> is an exact spare. Delete it. Keep the other two lists.</li><li>Go up to <strong>Documents</strong>. Compress the folder <strong>Open day papers</strong> to a ZIP file and keep its name.</li><li>Copy the ZIP file to the <strong>USB Drive</strong>, then choose the USB button on the taskbar and <strong>Eject USB stick</strong>.</li></ol>",
+     "win": {
+      "files": {
+       "Documents/Open day papers/posters.txt": "Poster ideas\nSunflowers and a big date.\n",
+       "Documents/Open day papers/Stall list.txt": {
+        "t": "Stall list\nTea\nCake\nSeeds\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Open day papers/Stall list - Copy.txt": {
+        "t": "Stall list\nTea\nCake\nSeeds\n",
+        "date": "2026-10-05 10:00"
+       },
+       "Documents/Open day papers/Stall list old.txt": {
+        "t": "Stall list from last year\nPlants only\n",
+        "date": "2025-09-20 11:00"
+       }
+      },
+      "state": {
+       "dev": {
+        "usb": true
+       }
+      },
+      "open": [
+       [
+        "explorer",
+        {
+         "path": "Documents/Open day papers"
+        }
+       ]
+      ],
+      "do": [
+       [
+        "rename",
+        {
+         "path": "Documents/Open day papers/posters.txt",
+         "to": "2026-10-03 Poster ideas"
+        }
+       ],
+       [
+        "delete",
+        {
+         "path": "Documents/Open day papers/Stall list - Copy.txt"
+        }
+       ],
+       [
+        "go",
+        {
+         "path": "Documents"
+        }
+       ],
+       [
+        "zip",
+        {
+         "paths": [
+          "Documents/Open day papers"
+         ]
+        }
+       ],
+       [
+        "copy",
+        {
+         "paths": [
+          "Documents/Open day papers.zip"
+         ],
+         "to": "USB"
+        }
+       ],
+       [
+        "usb_eject",
+        {}
+       ]
+      ],
+      "world": "garden"
+     },
+     "checks": [
+      {
+       "type": "file",
+       "label": "The poster file has a dated name",
+       "fail": "Rename posters to 2026-10-03 Poster ideas.",
+       "path": "Documents/Open day papers/2026-10-03 Poster ideas.txt"
+      },
+      {
+       "type": "in_bin",
+       "label": "The spare copy is in the Recycle Bin",
+       "fail": "Delete Stall list - Copy.",
+       "name": "Stall list - Copy.txt"
+      },
+      {
+       "type": "file",
+       "label": "The other stall lists are still there",
+       "fail": "Restore the list you still need from the Recycle Bin.",
+       "path": "Documents/Open day papers/Stall list.txt",
+       "given": true
+      },
+      {
+       "type": "file",
+       "label": "Last year's list is still there",
+       "fail": "It is not a duplicate. Restore it from the Recycle Bin.",
+       "path": "Documents/Open day papers/Stall list old.txt",
+       "given": true
+      },
+      {
+       "type": "is",
+       "label": "The ZIP file is on the ejected USB drive",
+       "fail": "Make the ZIP in Documents, copy it to the USB Drive, then choose Eject.",
+       "what": "stick",
+       "is": {
+        "USB/Open day papers.zip": {}
+       }
+      }
+     ],
+     "solution": [
+      "Select posters, choose Rename and type 2026-10-03 Poster ideas.",
+      "Select Stall list - Copy and choose Delete.",
+      "Choose Up to go to Documents.",
+      "Right click Open day papers, or press and hold it. Choose Compress to ZIP file, then press Enter.",
+      "Right click the ZIP file, or press and hold it. Choose Copy to..., pick USB Drive (E:) and choose Copy here.",
+      "Choose the USB button on the taskbar, then Eject USB stick."
+     ],
+     "hint": "Name, tidy, pack, copy, eject."
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You can look after files from the day you name them to the day one goes missing. To practise more, try the <a href=\"../windows-course/index.html\">Windows 11 course</a>.</p>",
+     "remember": [
+      "Date first in file names.",
+      "Compare before you delete.",
+      "Keep 3 copies and test them.",
+      "Stop and check the quick places first."
+     ]
+    }
+   ]
+  }
+ ]
+}
