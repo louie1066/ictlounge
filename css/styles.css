@@ -12095,6 +12095,12 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .lesson-card .figure-group.figure-group.figure-group.figure-group:has(> .lesson-figure--desk-pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Three pictures marked lesson-figure--third stay on one row from tablet width up (Operating Systems interfaces;
+   Mark, 29 Dec 2026). The two-across rule above would otherwise push the third one to a new row. */
+@media (min-width: 768px) {
+  .lesson-card .figure-group.figure-group.figure-group.figure-group:has(> .lesson-figure--third:nth-of-type(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* File to PDF Converter (tools/file-to-pdf.html). It uses the PDF tool styles above; these are the extra parts. */
 .f2p [hidden] { display: none !important; }
 #f2p-top { scroll-margin-top: 140px; }
