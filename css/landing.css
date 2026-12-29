@@ -434,3 +434,12 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
   .lx *, .lx *::before, .lx *::after { transition: none !important; animation: none !important; }
 }
 @media print { .lx-tabs, .lx-main + .lesson-side, .bits, .lx-more-btn, .lx-pages { display: none; } .stories--fold > .story { display: block !important; } }
+
+/* Guides page: the guide covers are 8:5 and carry words, so they are not cut to 4:3. */
+.lx-guides .story-pic img { aspect-ratio: 8 / 5; }
+.lx-guides .stories--grid { margin-top: 0; padding-top: 0; border-top: 0; }
+.lx-guides[id], #categories { scroll-margin-top: 80px; }
+.lx .lx-guides .stories--grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.lx .lx-guides .stories--grid :is(.story-title, .story-meta) { min-height: 0; }
+.lx .lx-guides .stories--grid .story-text { display: block; overflow: visible; -webkit-line-clamp: unset; }
+.lx-hero-pic img[src*="images/guides/"] { object-position: 100% 100%; }
