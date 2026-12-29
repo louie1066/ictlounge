@@ -4040,12 +4040,14 @@ def lesson_content(lesson, lessons, preview=False):
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
+        # IGCSE ICT: "On this page" comes before "In this unit" and is the sticky card.
+        f'{on_page if lesson["course_key"] == "igcse-ict" else ""}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
-        f'{on_page}'
+        f'{"" if lesson["course_key"] == "igcse-ict" else on_page}'
         '</aside>\n'
         '</div>\n'
         # The calculator floats (fixed position), so it sits outside the side column.
