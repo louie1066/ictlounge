@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 5: Hardware Care. See computer_course2_lib.py."""
+"""Computer Essentials Intermediate, Section 5: Hardware Care. See computer_course2_lib.py."""
 from computer_course2_lib import *
 
 # The pictures of this section: drawn by computer_diagrams2_s5.py.

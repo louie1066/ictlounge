@@ -1,0 +1,62 @@
+{
+ "title": "Command Prompt Intermediate: Find and Fix",
+ "page_title": "Command Prompt Intermediate: Free CMD Course",
+ "intro": "Work faster with the Command Prompt. Handle many files with one line, search and sort their words, and check what a PC and its network are doing, all on a safe practice PC on the page.",
+ "description": "Free intermediate Command Prompt course: wildcards, robocopy backups, find and findstr, pipes, tasklist, ipconfig and ping, practised in your browser.",
+ "level": "Intermediate",
+ "teaches": "The Windows Command Prompt (cmd): wildcards, hidden files, backups with robocopy, find and findstr, sorting, pipes and redirection, tasklist, taskkill, ipconfig and ping",
+ "before": "Do <a href=\"../cmd-course/index.html\">Command Prompt Basic</a> first, or be able to move between folders and copy, move and delete files by typing. For ages 12 and up, and for adults.",
+ "device_note": "Best with a keyboard, on a computer or tablet. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run the examples yourself.",
+  "<strong>Type:</strong> each task gives you a practice PC with its own files. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>One story:</strong> you are still the computer helper at Comet FM, a made-up school radio station. Now you find files fast and solve its PC problems.",
+  "<strong>Safe:</strong> the practice PC lives only on this page. It copies the most useful parts of the real Command Prompt, not everything.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC.",
+  "<strong>Certificate:</strong> finish the last section of this course to claim it."
+ ],
+ "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
+ "next_course": {
+  "href": "../cmd-course-3/index.html",
+  "label": "Next: Command Prompt Advanced"
+ },
+ "sections": [
+  {
+   "number": 5,
+   "title": "Many Files at Once",
+   "summary": "Work on hundreds of files with one line, see hidden files and make a real backup.",
+   "file": "section-5.json",
+   "picture": {
+    "src": "cmd-course/section-5-many-files-at-once.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Many files picked at once by the pattern *.wav and copied to a USB drive"
+   }
+  },
+  {
+   "number": 6,
+   "title": "Search, Sort and Join",
+   "summary": "Find words in files, sort lines and join commands with the pipe.",
+   "file": "section-6.json",
+   "picture": {
+    "src": "cmd-course/section-6-search-sort-and-join.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A magnifying glass on a page of lines, a pipe sign and a sorted list"
+   }
+  },
+  {
+   "number": 7,
+   "title": "PC and Network Check-up",
+   "summary": "See what the PC is doing, close a stuck program and find out why the internet does not work.",
+   "file": "section-7.json",
+   "picture": {
+    "src": "cmd-course/section-7-pc-and-network-check-up.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A PC with a heartbeat line on its screen, joined to a router and the internet"
+   }
+  }
+ ]
+}

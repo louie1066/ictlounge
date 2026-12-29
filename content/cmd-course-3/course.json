@@ -1,0 +1,50 @@
+{
+ "title": "Command Prompt Advanced: Batch Files",
+ "page_title": "Command Prompt Advanced: Free Batch File Course",
+ "intro": "Write batch files that do whole jobs for you. Use variables, questions, IF, loops and menus, and finish by building your own station manager on a safe practice PC on the page.",
+ "description": "Free batch file course: write Windows .bat files with variables, questions, IF, FOR loops and menus, and practise them safely in your browser.",
+ "level": "Advanced",
+ "teaches": "Windows batch files: echo, variables, set /p and set /a, IF, FOR, goto and labels, choice, menus, logs and a final project",
+ "before": "Do <a href=\"../cmd-course-2/index.html\">Command Prompt Intermediate</a> first, or be confident with folders, files, wildcards and redirection. For ages 12 and up, and for adults.",
+ "device_note": "Best with a keyboard, on a computer or tablet. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run the examples yourself.",
+  "<strong>Type:</strong> each task gives you a practice PC with its own files. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>One story:</strong> you are still the computer helper at Comet FM, a made-up school radio station. Now you build the tools that run its daily jobs.",
+  "<strong>Safe:</strong> the practice PC lives only on this page. It copies the most useful parts of the real Command Prompt, not everything.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC.",
+  "<strong>Certificate:</strong> finish the last section of this course to claim it."
+ ],
+ "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
+ "next_course": {
+  "href": "../python-course/index.html",
+  "label": "Next: Python Basic"
+ },
+ "sections": [
+  {
+   "number": 8,
+   "title": "Batch Files",
+   "summary": "Put commands in a file. Use variables, questions and IF to make the file think.",
+   "file": "section-8.json",
+   "picture": {
+    "src": "cmd-course/section-8-batch-files.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A batch file with a list of commands and a large play button"
+   }
+  },
+  {
+   "number": 9,
+   "title": "Loops, Menus and the Final Project",
+   "summary": "Repeat jobs, build a menu and write your own station manager.",
+   "file": "section-9.json",
+   "picture": {
+    "src": "cmd-course/section-9-loops-menus-and-the-final-project.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A menu with three numbered choices in a Command Prompt window, and arrows going round in a loop"
+   }
+  }
+ ]
+}

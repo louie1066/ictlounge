@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 2: Repair by Command. See computer_course3_lib.py."""
+"""Computer Essentials Advanced, Section 2: Repair by Command. See computer_course3_lib.py."""
 from computer_course3_lib import *
 
 # The pictures of this section: drawn by computer_diagrams3_s2.py.
@@ -483,7 +483,7 @@ final = lesson("computer-3-section-2-quiz-and-project", "Section 2 Quiz and Proj
           "Run sfc /scannow.", "Type exit.", "Run winget upgrade."],
          "Drive first, then Windows files, then apps.", project=True),
     learn("What you know now", "<p>You can check a drive, repair Windows, handle apps and deal with errors. For more about typing commands, "
-          "try the <a href=\"../cmd-course/index.html\">Command Prompt course</a>.</p>",
+          "try the <a href=\"../cmd-course/index.html\">Command Prompt Basic course</a>.</p>",
           remember=["Back up before repairs.", "Look before you fix.", "DISM, then sfc.", "Admin for repairs, normal for winget."]),
 )
 

@@ -11,7 +11,7 @@ import section_pics_lib as L
 from section_pics_lib import AMBER, BLUE, GREEN, GREY, INK, LINE, MONO, PURPLE, RED, ROOT, WHITE, Course, Pic
 
 OUT = ROOT / "images" / "cmd-course"
-COURSE_DIR = pathlib.Path(os.environ.get("CMD_OUT", ROOT / "content" / "cmd-course"))
+from cmd_course_lib import CONTENT, FOLDERS
 DARK, DTEXT = "#0c0c0c", "#cccccc"
 CHAR = 0.6025      # width of one MONO character, in font sizes
 
@@ -690,16 +690,17 @@ def sections():
     s.arc_arrow(396, 170, 56, 200, 340)
     course.add(9, "section-9-loops-menus-and-the-final-project.svg", s)
 
-    path = COURSE_DIR / "course.json"
-    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    found = [x for x in data.get("sections", []) if x.get("number") in course.entries]
-    if len(found) != len(course.entries):
-        print(f"{path}: not the final course.json yet ({len(found)} of {len(course.entries)} sections); run again after make_cmd_course.py")
-        return
-    for x in found:
-        x["picture"] = course.entries[x["number"]]
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{path}: {len(found)} section pictures added")
+    for folder, numbers in FOLDERS.items():
+        path = CONTENT / folder / "course.json"
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        found = [x for x in data.get("sections", []) if x.get("number") in course.entries]
+        if len(found) != len(numbers):
+            print(f"{path}: not the final course.json yet ({len(found)} of {len(numbers)} sections); run again after make_cmd_course.py")
+            continue
+        for x in found:
+            x["picture"] = course.entries[x["number"]]
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{path}: {len(found)} section pictures added")
 
 
 if __name__ == "__main__":

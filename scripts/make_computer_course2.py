@@ -1,5 +1,5 @@
 """Writes content/computer-course-2: course.json, and every section from its own script make_computer_course2_s1.py to _s8.py
-(Computer Basics, Intermediate, /computer-course-2/). A section whose script is not there yet is left out.
+(Computer Essentials Intermediate, /computer-course-2/). A section whose script is not there yet is left out.
 Run this after a change of words, then WIN_OUT=content/computer-course-2 node scripts/test_win_course.js, then generate.py. Never edit the JSON."""
 import importlib
 import importlib.util
@@ -18,14 +18,14 @@ SECTIONS = [
     ("Find and Fix", "How to track down a fault step by step, fix common problems and know when to get help."),
 ]
 COURSE = {
-    "title": "Computer Basics: Look After Your PC",
+    "title": "Computer Essentials: Look After Your PC",
     "page_title": "Intermediate computer course: look after your PC, free",
     "intro": "Find out what is inside your PC, upgrade it safely, back up your files, make it faster and fix common faults. You practise on the page, so a mistake cannot harm your own computer. You help Tess, whose garden PC is getting slow, and Ivan, who has an older one.",
     "description": "Free intermediate computer course: PC specs and upgrades, backups, a faster PC, Wi-Fi security, removing malware and fixing faults, with practice on the page.",
     "level": "Intermediate",
     "lang": "win",
     "teaches": "Finding your PC's specs, what the processor, memory and storage do, checking whether software will run, deciding on an upgrade, finding parts that fit, working safely, adding memory, changing to an SSD, naming and backing up files, getting files back, speeding up Windows, hardware care, home Wi-Fi security, sharing, malware removal, drivers, Safe Mode and recovery tools",
-    "before": "Do <a href=\"../computer-course/index.html\">Computer Basics for beginners</a> first, or be able to use the mouse, open apps and find your files. For ages 12 and up, and for adults of any age.",
+    "before": "Do <a href=\"../computer-course/index.html\">Computer Essentials Basic</a> first, or be able to use the mouse, open apps and find your files. For ages 12 and up, and for adults of any age.",
     "device_note": "Best on a computer or tablet with a bigger screen. It works on a phone too.",
     "how": [
         "<strong>Learn:</strong> each lesson explains one idea and then lets you try it.",
@@ -36,7 +36,7 @@ COURSE = {
         "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC.",
     ],
     "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
-    "next_course": {"href": "../computer-course-3/index.html", "label": "Next: Computer Basics Advanced"},
+    "next_course": {"href": "../computer-course-3/index.html", "label": "Next: Computer Essentials Advanced"},
     "sections": [],
 }
 

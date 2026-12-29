@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 1: System Tools. See computer_course3_lib.py. Event Viewer, Services, Disk Management,
+"""Computer Essentials Advanced, Section 1: System Tools. See computer_course3_lib.py. Event Viewer, Services, Disk Management,
 UEFI settings and the registry. Every task is on a pretend PC (the "tool" activity, js/pc-lab-tool.js, and the sorting board)."""
 from computer_course3_lib import *
 
@@ -571,7 +571,7 @@ final = lesson("computer-3-section-1-quiz-and-project", "Section 1 Quiz and Proj
             "Switch on Secure Boot.", "Press Save and exit."],
          "Take one job at a time, and read each note before you press.", project=True),
     learn("What you know now", "<p>You can use five system tools with care. To practise commands next, the "
-          "<a href=\"../cmd-course/index.html\">Command Prompt course</a> helps.</p>",
+          "<a href=\"../cmd-course/index.html\">Command Prompt Basic course</a> helps.</p>",
           remember=["Look before you change.", "Back up first.", "Only change what you understand."]),
 )
 

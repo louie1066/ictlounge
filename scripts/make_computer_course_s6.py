@@ -1,4 +1,4 @@
-"""Computer Basics (Beginner), Section 6: Get Online. See computer_course_lib.py."""
+"""Computer Essentials Basic, Section 6: Get Online. See computer_course_lib.py."""
 from computer_course_lib import *
 
 # The pictures of this section: file name in images/computer-course/ -> drawing brief. Own drawings only, 640x480, text 20px or more,

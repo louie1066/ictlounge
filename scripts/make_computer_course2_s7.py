@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 7: Beat Malware. See computer_course2_lib.py."""
+"""Computer Essentials Intermediate, Section 7: Beat Malware. See computer_course2_lib.py."""
 from computer_course2_lib import *
 
 # The pictures of this section are drawn by computer_diagrams2_s7.py.

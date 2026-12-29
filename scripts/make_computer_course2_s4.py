@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 4: A Faster PC. See computer_course2_lib.py. Section 2 gave the short list of free fixes;
+"""Computer Essentials Intermediate, Section 4: A Faster PC. See computer_course2_lib.py. Section 2 gave the short list of free fixes;
 this section goes deeper into each one."""
 from computer_course2_lib import *
 

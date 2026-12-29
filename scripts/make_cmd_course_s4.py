@@ -174,6 +174,8 @@ L = [
              ["move Shows\\neon-beat.mp3 Music", "move Music\\station-id.wav Jingles", "dir /b Logs", "del Logs\\test.tmp", "ren \"Old Stuff\" Archive", "copy readme.txt D:\\"],
              "Do one step at a time, and check each one with dir. You need move, del, ren and copy.", cmd=at(PROJECT), project=True),
         learn("One file at a time is slow", "<p>Well done. The station is tidy.</p><p>But what if there were 200 songs to move? In Section 5, one command handles many files at once.</p>"),
+        certificate=True, certificate_text="and tidied the folders of a radio station by typing commands.",
+        certificate_note="This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft.",
     ),
 ]
 PICTURES = {

@@ -1,13 +1,13 @@
 /* Tests every task and example of the Command Prompt course on the practice PC, without a browser. Expected: 0 problems.
-   Run: node scripts/test_cmd_course.js [section number ...]   (CMD_OUT=folder looks there for the section files)
+   Run: node scripts/test_cmd_course.js [section number ...]   (CMD_OUT=folder looks there for the three course folders)
    A task: Submit must fail before anything is typed, and pass with the solution. No solution line may give an error (unless the check says "any").
    An example: no line may give an error, unless the step has "error_ok": true. */
 const fs = require("fs"), path = require("path"), C = require("../js/cmd-run.js");
-const dir = process.env.CMD_OUT || path.join(__dirname, "../content/cmd-course"), only = process.argv.slice(2);
+const content = process.env.CMD_OUT || path.join(__dirname, "../content"), only = process.argv.slice(2);
 let bad = 0, tasks = 0, examples = 0;
 const say = (...a) => { bad++; console.log("PROBLEM", ...a); };
-fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f) && (!only.length || only.includes(f.match(/\d+/)[0]))).forEach((f) => {
-  JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).lessons.forEach((les) => les.steps.forEach((s, i) => {
+["cmd-course", "cmd-course-2", "cmd-course-3"].flatMap((c) => fs.readdirSync(path.join(content, c)).filter((f) => /^section-\d+\.json$/.test(f) && (!only.length || only.includes(f.match(/\d+/)[0]))).map((f) => [c, f])).forEach(([c, f]) => {
+  JSON.parse(fs.readFileSync(path.join(content, c, f), "utf8")).lessons.forEach((les) => les.steps.forEach((s, i) => {
     const where = `${f} ${les.id} step ${i + 1} "${s.title || s.ask}":`, words = JSON.stringify(s);
     if (/[\u2013\u2014]/.test(words)) { say(where, "has a long dash"); }
     if (s.terms && s.html.includes("<!--term-->") && (s.html.match(/<!--term-->/g).length !== s.terms.length)) { say(where, "number of cards and term markers differ"); }

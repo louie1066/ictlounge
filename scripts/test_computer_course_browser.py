@@ -1,6 +1,6 @@
-"""Browser test of the Computer Basics course (computer-course/) on the built pages.
+"""Browser test of the Computer Essentials course (computer-course/) on the built pages.
 
-Start page: every section, each with a picture. Menus: Computer Basics shows as Coming soon and no link to the course
+Start page: every section, each with a picture. Menus: Computer Essentials shows as Coming soon and no link to the course
 on the home page. Then every lesson (content/computer-course/section-*.json) is walked twice, in light and dark, with
 the real buttons: Continue, Check (quiz and fill, answered right through data-answer and the word tiles), and for tasks
 Submit (expected to fail first), wdPage.solve(), Submit (expected to pass), then Continue. At every step: no
@@ -282,20 +282,20 @@ def menus(browser):
             first = next((os.path.join(full, y) for y in sorted(os.listdir(full)) if y.endswith(".html")), None)
             if first and first not in pages:
                 pages.append(first)
-    pages = [f for f in pages if "Computer Basics" in open(f, encoding="utf-8", errors="ignore").read()]
+    pages = [f for f in pages if "Computer Essentials" in open(f, encoding="utf-8", errors="ignore").read()]
     ctx = context(browser, "light")
     for f in pages:
         rel = os.path.relpath(f, ROOT + "/build")
         pg = ctx.new_page()
         watch(pg, "menu page " + rel)
         pg.goto("http://127.0.0.1:%d/%s" % (PORT, rel))
-        r = pg.evaluate("""()=>{const t=[...document.querySelectorAll('.nav-tool')].filter(e=>/Computer Basics/.test(e.textContent));
+        r = pg.evaluate("""()=>{const t=[...document.querySelectorAll('.nav-tool')].filter(e=>/Computer Essentials/.test(e.textContent));
             return {n:t.length, notSoon:t.filter(e=>!/Coming soon/.test(e.textContent)).map(e=>e.textContent.trim().slice(0,60)),
             linked:t.filter(e=>e.closest('a')).length,
             links:[...document.querySelectorAll('a[href*="computer-course"]')].map(a=>a.getAttribute('href'))}}""")
         if r["n"] == 0:
-            print("info", rel, "has Computer Basics text but no menu entry (not counted)", flush=True)
-        chk(r["notSoon"] == [] and r["linked"] == 0, "menu on", rel, "Computer Basics not all Coming soon:", r["notSoon"], "linked:", r["linked"])
+            print("info", rel, "has Computer Essentials text but no menu entry (not counted)", flush=True)
+        chk(r["notSoon"] == [] and r["linked"] == 0, "menu on", rel, "Computer Essentials not all Coming soon:", r["notSoon"], "linked:", r["linked"])
         if rel == "index.html":
             chk(r["links"] == [], "home page links to computer-course:", r["links"])
         pg.close()

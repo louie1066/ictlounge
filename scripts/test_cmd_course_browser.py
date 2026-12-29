@@ -7,9 +7,14 @@ from playwright.sync_api import sync_playwright
 
 os.makedirs("/tmp/t", exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-B, C = "http://localhost:8765/cmd-course/", ROOT + "/content/cmd-course/"
-SECTIONS = json.load(open(C + "course.json"))["sections"]
-LES = [l for s in SECTIONS for l in json.load(open(C + s["file"]))["lessons"]]
+COURSES = ("cmd-course", "cmd-course-2", "cmd-course-3")
+LES = []   # every lesson of the three courses, each with its page address
+for slug in COURSES:
+    C = f"{ROOT}/content/{slug}/"
+    for s in json.load(open(C + "course.json"))["sections"]:
+        LES += [dict(l, url=f"http://localhost:8765/{slug}/{l['id']}.html") for l in json.load(open(C + s["file"]))["lessons"]]
+INDEXES = [{"id": c, "url": f"http://localhost:8765/{c}/index.html"} for c in COURSES]
+LAST = [l for i, l in enumerate(LES) if i + 1 == len(LES) or LES[i + 1]["url"].split("/")[3] != l["url"].split("/")[3]]
 SHOW = "document.querySelectorAll('[data-pc-step]').forEach(s=>s.classList.add('is-current'));document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad = n = 0
 errs = []
@@ -48,7 +53,7 @@ with sync_playwright() as p:
     for les in LES:
         pg = ctx.new_page()
         pg.on("pageerror", lambda e, i=les["id"]: errs.append(i + " " + str(e)))
-        pg.goto(B + les["id"] + ".html")
+        pg.goto(les["url"])
         pg.evaluate(SHOW)
         for img in pg.locator("img.pc-figure, .pc-figure img").all():
             img.scroll_into_view_if_needed()
@@ -80,8 +85,8 @@ with sync_playwright() as p:
         c2.add_init_script(f"localStorage.setItem('fixwise-theme','{scheme}')")
         c2.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith("data:") else r.abort())
         pg = c2.new_page()
-        for les in [{"id": "index"}] + LES:
-            pg.goto(B + les["id"] + ".html")
+        for les in INDEXES + LES:
+            pg.goto(les["url"])
             pg.evaluate(SHOW)
             for w in (320, 390, 768, 1024, 1280):
                 pg.set_viewport_size({"width": w, "height": 900})
@@ -89,8 +94,9 @@ with sync_playwright() as p:
                 chk(over <= 0, scheme, les["id"], w, "sideways scroll", over)
         c2.close()
     pg = ctx.new_page()
-    pg.goto(B + LES[-1]["id"] + ".html")
-    chk(pg.locator("[data-lc-cert-box]").count() == 1, "certificate")
+    for les in LAST:   # each course ends with its own certificate
+        pg.goto(les["url"])
+        chk(pg.locator("[data-lc-cert-box]").count() == 1, les["id"], "certificate")
     b.close()
 chk(not errs, "script errors", errs[:5])
 print("checks", n, "bad", bad)

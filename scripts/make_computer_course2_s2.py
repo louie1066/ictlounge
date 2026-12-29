@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 2: Upgrade Safely. See computer_course2_lib.py."""
+"""Computer Essentials Intermediate, Section 2: Upgrade Safely. See computer_course2_lib.py."""
 from computer_course2_lib import *
 
 # The pictures of this section: file name in images/computer-course-2/ -> drawing brief. Own drawings only, 640x480, text 20px or more,

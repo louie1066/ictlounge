@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 6: Home Network and Privacy. See computer_course2_lib.py."""
+"""Computer Essentials Intermediate, Section 6: Home Network and Privacy. See computer_course2_lib.py."""
 from computer_course2_lib import *
 
 # The pictures of this section (images/computer-course-2/) are drawn by computer_diagrams2_s6.py.

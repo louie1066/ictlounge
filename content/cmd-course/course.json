@@ -1,31 +1,31 @@
 {
- "title": "Command Prompt: Take Control of Your PC",
- "page_title": "Learn Command Prompt: Free Windows CMD Course",
- "intro": "Learn to work with Windows by typing commands. You practise in a safe Command Prompt on the page, so it works on any device and cannot harm your own computer. You start with your first command and finish with batch files that do whole jobs for you.",
- "description": "A free Command Prompt course for beginners. Practise CMD safely in your browser: folders, files, backups, search, network checks and your own batch files.",
+ "title": "Command Prompt Basic: Take Control of Your PC",
+ "page_title": "Command Prompt Basic: Free Windows CMD Course",
+ "intro": "Learn to work with Windows by typing commands. You practise in a safe Command Prompt on the page, so it works on any device and cannot harm your own computer. You start with your first command and finish by tidying a whole set of folders.",
+ "description": "A free Command Prompt course for beginners. Practise CMD in your browser: type commands, find your way around and manage folders and files safely.",
  "level": "Beginner",
- "teaches": "The Windows Command Prompt (cmd): folders and paths, making, copying, moving and deleting files, wildcards, backups with robocopy, find and findstr, pipes and redirection, tasklist, ipconfig and ping, and batch files with variables, IF, FOR and menus",
+ "teaches": "The Windows Command Prompt (cmd): commands and help, folders and paths, and making, reading, copying, moving, renaming and deleting files",
  "before": "You do not need to know anything first, and you do not need Windows. If you can type, you can start. For ages 12 and up, and for adults.",
  "device_note": "Best with a keyboard, on a computer or tablet. It works on a phone too.",
  "how": [
-  "<strong>Three levels in one course:</strong> Sections 1 to 4 are Basic, 5 to 7 are Intermediate, and 8 and 9 are Advanced. You can stop after any level.",
   "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run the examples yourself.",
   "<strong>Type:</strong> each task gives you a practice PC with its own files. <strong>Submit</strong> checks your work and tells you what to fix.",
-  "<strong>One story:</strong> you are the new helper at Comet FM, a made-up school radio station. You tidy its PC, find its problems and build its tools.",
+  "<strong>One story:</strong> you are the new helper at Comet FM, a made-up school radio station. You learn your way around its PC and tidy it.",
   "<strong>Safe:</strong> the practice PC lives only on this page. It copies the most useful parts of the real Command Prompt, not everything.",
   "<strong>Stuck?</strong> Open the hint, or ask for more help under the task.",
-  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC."
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC.",
+  "<strong>Certificate:</strong> finish the last section of this course to claim it."
  ],
  "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
  "next_course": {
-  "href": "../python-course/index.html",
-  "label": "Next: Python Basic"
+  "href": "../cmd-course-2/index.html",
+  "label": "Next: Command Prompt Intermediate"
  },
  "sections": [
   {
    "number": 1,
    "title": "Meet the Command Prompt",
-   "summary": "Basic. Type your first commands, read the prompt, ask for help and fix mistakes.",
+   "summary": "Type your first commands, read the prompt, ask for help and fix mistakes.",
    "file": "section-1.json",
    "picture": {
     "src": "cmd-course/section-1-meet-the-command-prompt.svg",
@@ -37,7 +37,7 @@
   {
    "number": 2,
    "title": "Find Your Way Around",
-   "summary": "Basic. Read a path, list folders, move between them and find a lost file.",
+   "summary": "Read a path, list folders, move between them and find a lost file.",
    "file": "section-2.json",
    "picture": {
     "src": "cmd-course/section-2-find-your-way-around.svg",
@@ -49,7 +49,7 @@
   {
    "number": 3,
    "title": "Make and Read Files",
-   "summary": "Basic. Make folders and text files, add to them and read them in the window.",
+   "summary": "Make folders and text files, add to them and read them in the window.",
    "file": "section-3.json",
    "picture": {
     "src": "cmd-course/section-3-make-and-read-files.svg",
@@ -61,73 +61,13 @@
   {
    "number": 4,
    "title": "Copy, Move, Rename, Delete",
-   "summary": "Basic. Put files in order, and learn the habits that stop you deleting the wrong thing.",
+   "summary": "Put files in order, and learn the habits that stop you deleting the wrong thing.",
    "file": "section-4.json",
    "picture": {
     "src": "cmd-course/section-4-copy-move-rename-delete.svg",
     "width": 480,
     "height": 340,
     "alt": "A file is copied from one folder to another, with a recycle bin and a warning sign below"
-   }
-  },
-  {
-   "number": 5,
-   "title": "Many Files at Once",
-   "summary": "Intermediate. Work on hundreds of files with one line, see hidden files and make a real backup.",
-   "file": "section-5.json",
-   "picture": {
-    "src": "cmd-course/section-5-many-files-at-once.svg",
-    "width": 480,
-    "height": 340,
-    "alt": "Many files picked at once by the pattern *.wav and copied to a USB drive"
-   }
-  },
-  {
-   "number": 6,
-   "title": "Search, Sort and Join",
-   "summary": "Intermediate. Find words in files, sort lines and join commands with the pipe.",
-   "file": "section-6.json",
-   "picture": {
-    "src": "cmd-course/section-6-search-sort-and-join.svg",
-    "width": 480,
-    "height": 340,
-    "alt": "A magnifying glass on a page of lines, a pipe sign and a sorted list"
-   }
-  },
-  {
-   "number": 7,
-   "title": "PC and Network Check-up",
-   "summary": "Intermediate. See what the PC is doing, close a stuck program and find out why the internet does not work.",
-   "file": "section-7.json",
-   "picture": {
-    "src": "cmd-course/section-7-pc-and-network-check-up.svg",
-    "width": 480,
-    "height": 340,
-    "alt": "A PC with a heartbeat line on its screen, joined to a router and the internet"
-   }
-  },
-  {
-   "number": 8,
-   "title": "Batch Files",
-   "summary": "Advanced. Put commands in a file. Use variables, questions and IF to make the file think.",
-   "file": "section-8.json",
-   "picture": {
-    "src": "cmd-course/section-8-batch-files.svg",
-    "width": 480,
-    "height": 340,
-    "alt": "A batch file with a list of commands and a large play button"
-   }
-  },
-  {
-   "number": 9,
-   "title": "Loops, Menus and the Final Project",
-   "summary": "Advanced. Repeat jobs, build a menu and write your own station manager.",
-   "file": "section-9.json",
-   "picture": {
-    "src": "cmd-course/section-9-loops-menus-and-the-final-project.svg",
-    "width": 480,
-    "height": 340,
-    "alt": "A menu with three numbered choices in a Command Prompt window, and arrows going round in a loop"
    }
   }
  ]
