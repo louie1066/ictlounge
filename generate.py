@@ -7059,8 +7059,7 @@ def write_clackety():
     (out / "index.html").write_bytes(page.encode("utf-8"))
 
 
-# File to PDF Converter: an app of plain files in file-to-pdf/, served at /file-to-pdf/. Its tool page is
-# content/tools/file-to-pdf.html. Copied as it is, after the page rewriting and counting (like Clackety).
+# File to PDF Converter: its code, libraries and fonts are in file-to-pdf/, used by the tool page tools/file-to-pdf.html.
 def write_file_to_pdf():
     shutil.copytree(ROOT / "file-to-pdf", OUT_DIR / "file-to-pdf")
 
@@ -7118,8 +7117,9 @@ def tool_scripts(tool):
     """Scripts for one tool page: pdf-lib, then the tool's own scripts from tools.json ("scripts", e.g. pdf-edit.js),
     then pdf-tools.js. The tool's scripts come first so they can register their starter before pdf-tools.js starts the boxes.
     A tool with "pdf": false (the number tools) loads only its own scripts."""
-    if tool.get("app"):   # the tool is a separate app (file-to-pdf/): its page only links to it
-        return ""
+    if tool.get("app"):   # the converter's code and libraries are in file-to-pdf/, loaded as a module
+        digest = hashlib.md5(b"".join(f.read_bytes() for f in sorted((ROOT / tool["id"] / "js").rglob("*.js")))).hexdigest()[:8]
+        return f'<script type="module" src="../{tool["id"]}/js/app.js?v={digest}"></script>\n  '
     own = "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in tool.get("scripts", []))
     if tool.get("pdf", True) is False:
         return own
@@ -10864,8 +10864,8 @@ def main():
     # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
-    folders = sorted(folders + ["clackety", "file-to-pdf"])   # these apps are copied in at the end
-    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
+    folders = sorted(folders + ["clackety"])   # the app is copied in at the end (write_clackety)
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n/file-to-pdf/ /tools/file-to-pdf.html 301\n/file-to-pdf /tools/file-to-pdf.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
           # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
           + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
                     for c, last in (("logic-course", 4), ("logic-course-2", 5), ("flowchart-course", 4), ("flowchart-course-2", 5))

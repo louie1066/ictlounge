@@ -1,9 +1,60 @@
-<p><a class="quiz-button" href="../file-to-pdf/">Open the converter</a></p>
-<p>The converter opens full screen. Use your browser's Back button to return to this page.</p>
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<p class="tool-noscript" id="unsupported" hidden></p>
+<div class="pdf-tool f2p" id="app" hidden>
+<div class="pdf-drop" id="drop">
+<p><strong id="drop-title">Drag your files here</strong> or</p>
+<button type="button" class="quiz-button" id="choose">Choose files</button>
+<input type="file" id="file-input" multiple hidden>
+<p class="pdf-hint" id="limits"></p>
+</div>
+<p class="pdf-status" id="notice" role="alert" hidden></p>
+<div id="f2p-top"></div>
+<div class="pdf-progress" id="progress" data-kind="merge" hidden><svg class="pdf-anim pdf-anim--merge" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="pg m-in" style="--dy:30px"><rect x="20" y="2" width="20" height="26" rx="2"/><path d="M24 10h12M24 15h12M24 20h8"/></g><g class="pg m-in" style="--dy:0px"><rect x="20" y="32" width="20" height="26" rx="2"/><path d="M24 40h12M24 45h12M24 50h8"/></g><g class="pg m-in" style="--dy:-30px"><rect x="20" y="62" width="20" height="26" rx="2"/><path d="M24 70h12M24 75h12M24 80h8"/></g><g class="pg m-out"><rect x="150" y="32" width="20" height="26" rx="2"/><path d="M154 40h12M154 45h12M154 50h8"/></g></svg>
+<div class="pdf-bar" id="progress-meter" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div>
+<p class="pdf-progress-text"><span id="progress-title">Converting</span> <span id="progress-count"></span></p></div>
+<div id="editor" hidden>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" id="convert" disabled>Convert to PDF</button>
+<button type="button" class="quiz-button pdf-secondary" id="cancel" hidden>Cancel</button>
+<button type="button" class="quiz-button pdf-secondary" id="remove-all">Clear all</button>
+</div>
+<p class="pdf-status" id="stale-note" hidden></p>
+<div id="result" hidden>
+<p class="pdf-summary" id="result-title" tabindex="-1"></p>
+<p id="result-stale" hidden></p>
+<p id="result-summary"></p>
+<p class="pdf-file-meta" id="result-history" hidden></p>
+<div id="result-missing" hidden><p id="result-missing-title"></p><ul id="result-missing-list"></ul></div>
+<p class="quiz-buttons"><button type="button" class="quiz-button" id="download-all" hidden>Download all (.zip)</button><button type="button" class="quiz-button" id="download-merged" hidden>Download merged PDF</button></p>
+</div>
+<div id="list-section">
+<p class="pdf-summary" id="list-title">Your files</p>
+<p class="pdf-hint">To change the order, drag the handle or use the arrow buttons.</p>
+<ol class="pdf-files" id="list"></ol>
+</div>
+<form id="options">
+<fieldset class="pdf-options"><legend>Output</legend>
+<label class="pdf-option"><input type="radio" name="output" value="separate" checked>One PDF for each file</label>
+<label class="pdf-option"><input type="radio" name="output" value="merged">One merged PDF, joined in the order of the list</label>
+</fieldset>
+<fieldset class="pdf-options" id="quality-set"><legend>Quality</legend></fieldset>
+<fieldset class="pdf-options"><legend>Page settings</legend>
+<div class="pi-options">
+<div><label for="f2p-paper">Page size</label><select id="f2p-paper" name="paper" class="pdf-text"><option value="a4" selected>A4</option><option value="letter">US Letter</option></select></div>
+<div><label for="f2p-orient">Page direction</label><select id="f2p-orient" name="orientation" class="pdf-text"><option value="auto" selected>Automatic</option><option value="portrait">Portrait (upright)</option><option value="landscape">Landscape (sideways)</option></select></div>
+<div><label for="f2p-margin">Margin</label><select id="f2p-margin" name="margin" class="pdf-text"><option value="auto" selected>Automatic</option><option value="none">None</option><option value="narrow">Narrow</option><option value="normal">Normal</option><option value="wide">Wide</option></select></div>
+<div id="wide-set" hidden><label for="f2p-wide">Wide tables</label><select id="f2p-wide" name="wide" class="pdf-text"><option value="auto" selected>Automatic</option><option value="fit">Shrink to fit the width</option><option value="split">Split across pages</option></select></div>
+</div>
+<p class="pdf-hint">Automatic margins keep a document's own margins and suit pictures.</p>
+</fieldset>
+</form>
+</div>
+<p class="f2p-sr" id="announce" aria-live="polite"></p>
+</div>
 
 <h2>How to turn a file into a PDF</h2>
 <ol>
-<li>Open the converter and choose your files, or drag them onto the box.</li>
+<li>Choose your files, or drag them onto the box above.</li>
 <li>Choose one PDF for each file, or one merged PDF. Drag the files into the order you want.</li>
 <li>Pick the quality, paper size, page direction and margins.</li>
 <li>Press the convert button, then download your PDF.</li>
@@ -33,3 +84,5 @@
 <li>Old .doc, .xls and .ppt files are not accepted. Save them as .docx, .xlsx or .pptx first.</li>
 <li>A file protected with a password cannot be converted. Remove the password first.</li>
 </ul>
+
+<p><a href="../file-to-pdf/licences.html">Licences for the software used in this converter</a></p>
