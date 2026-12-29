@@ -707,6 +707,9 @@ HEADER_TIPS = {
     "Presentations": "PowerPoint courses: beginner and IGCSE ICT",
     "Databases": "Access course for beginners",
     "All Blog Posts": "Every blog article, grouped by category",
+    "All Guides": "Every free guide, grouped by category",
+    "Coding": "Guides for making programs with blocks",
+    "Artificial Intelligence": "Guides to using free AI chat tools",
     "Computer and Gaming History": "Stories of the computers, companies and games that made history",
     "Historical Timelines": "Computing and gaming history, shown in date order",
     "Video Game Articles": "Top 10 best-selling games and other game articles",
@@ -1475,7 +1478,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     nav += [games_nav_group(root, nav_active)] if GAMES else []
-    nav += [nav_chip(f"{root}guides/index.html", "Guides", nav_active == "guides")]
+    nav += [guides_nav_group(root, nav_active)]
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home", " drawer-home").replace(">Home<", f">{drawer_icon('home')}<span>Home</span><")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
@@ -1484,7 +1487,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
     drawer += [games_drawer_group(root, nav_active)] if GAMES else []
-    drawer += [drawer_link(f"{root}guides/index.html", "Guides", nav_active == "guides", " drawer-home").replace(">Guides<", f">{drawer_icon('guides')}<span>Guides</span><")]
+    drawer += [guides_drawer_group(root, nav_active)]
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
     if share and path is not None:
         # The Share button sits beside the page's first heading (the page title), in the same row.
@@ -1589,7 +1592,7 @@ def guide_content(guide, guides=()):
         width, height = PHOTO_SIZE
         parts.append(
             f'<figure class="hero-figure photo-figure"><img src="../images/{esc(guide["photo"])}" '
-            f'alt="{esc(guide["photo_alt"])}" width="{width}" height="{height}" fetchpriority="high">'
+            f'alt="{esc(guide["photo_alt"])}" width="{width}" height="{height}" fetchpriority="high">' +
             f'<figcaption>Photo: {esc(guide["photo_credit"])}</figcaption></figure>'
         )
     if guide.get("image"):
@@ -2541,6 +2544,57 @@ GUIDE_CATEGORIES = {
 }
 
 
+# Guides menu: an icon for each category row and its cards.
+GUIDE_ICONS = {
+    "all": "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7",
+    "coding": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+    "artificial-intelligence": "M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 16v5M15.5 18.5h5",
+}
+
+
+def guide_menu_groups():
+    """[(category key, name, free guides), ...] for the Guides menu, leaving out empty categories."""
+    free = shown_guides("free")
+    groups = [(key, info[0], [g for g in free if g.get("category") == key]) for key, info in GUIDE_CATEGORIES.items()]
+    return [g for g in groups if g[2]]
+
+
+def guide_card(href, key, title, blurb):
+    return (f'<a class="nav-chip nav-tool" href="{href}"><svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" '
+            f'focusable="false"><path d="{GUIDE_ICONS[key]}"/></svg><span class="nav-tool-text"><span class="nav-tool-name">{esc(title)}</span>'
+            f'<span class="nav-tool-blurb">{esc(blurb)}</span></span></a>')
+
+
+def guides_nav_group(root, nav_active):
+    """The Guides entry in the tablet and larger header, in the same split style as the Blog panel: an "All Guides" row,
+    then a row for each category."""
+    current = " is-current" if nav_active == "guides" else ""
+    group = lambda heading, cards: f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading)}</p>{"".join(cards)}</div>'
+    rows = [(key, name, [guide_card(f'{root}guides/{g["id"]}.html', key, g["title"], g["menu_blurb"]) for g in guides])
+            for key, name, guides in guide_menu_groups()]
+    every = group("All Guides", [guide_card(f"{root}guides/index.html", "all", "All Guides", "Read online or print as PDFs")])
+    every += "".join(group(name, cards).replace('class="nav-tool-group"', 'class="nav-tool-group nav-blog-dup"', 1)
+                     for _, name, cards in rows)
+    items = [("nav-guides-all", "All Guides", True, every)]
+    items += [(f"nav-guides-{key}", name, False, group(name, cards)) for key, name, cards in rows]
+    hrefs = {"nav-guides-all": f"{root}guides/index.html"}
+    hrefs.update({f"nav-guides-{key}": f"{root}guides/index.html#{key}" for key, _, _ in rows})
+    return (f'<div class="nav-group nav-group--wide">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-guides"><span>Guides</span>{CHEVRON}</button>'
+            + split_panel("nav-group-guides", "nav-group-panel--tools nav-group-panel--split", items,
+                          list_class="nav-split-list--tools nav-split-list--stack", hrefs=hrefs, grouped=("nav-guides-all",))
+            + '</div>')
+
+
+def guides_drawer_group(root, nav_active):
+    """The Guides entry in the phone menu: All Guides, then a list that opens for each category."""
+    inner = [drawer_link(f"{root}guides/index.html", "All Guides", nav_active == "guides", " drawer-sub")]
+    for _, name, guides in guide_menu_groups():
+        inner.append(drawer_sublist(name, "".join(drawer_link(f'{root}guides/{g["id"]}.html', g["title"], False, " drawer-sub") for g in guides)))
+    return drawer_main("guides", "Guides", "".join(inner))
+
+
 def guides_index():
     """guides/index.html: laid out like the Blog page (band, tabs, category cards, then the guides of each category)."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Guides</span>'
@@ -2562,8 +2616,7 @@ def guides_index():
     sections += ('<section class="lx-sec lx-guides" id="paid" aria-labelledby="paid-title"><div class="lx-in"><h2 id="paid-title">Paid guides</h2>'
                  + (listing(paid) if paid else '<p class="lx-note">Paid guides are coming soon.</p>') + '</div></section>')
     band = landing_band(crumb, "Guides", "Free guides to read online or print as PDFs, so you can work through them at your own pace. The online lessons stay free.",
-                        "images/guides/five-silly-programs/run-tock-run-finished.webp", "A cartoon floppy disk character runs from a purple goo monster towards a rocket",
-                        'Pictured: a chase game from <a href="five-silly-programs-run-tock-run.html">Five Seriously Silly Programs</a>')
+                        "images/guides/guides-hero.svg", "An open guide book with coding blocks on one page and an AI chat on the other")
     side = f'<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n'
     return landing_page(crumb, band + tabs, sections, side)
 
@@ -3279,8 +3332,8 @@ def story_card(href, image, alt, title, meta, text, root="", kind="card", level=
 def landing_band(crumb, title, intro, image="", alt="", caption="", root="../", extra="", whole=False):
     """The top of a section landing page: a full-width slate band with the breadcrumb, title and introduction, and the section's photo
     cut to the slant of the logo bars. whole=True is for a product photo on a white background: it is shown complete, not cropped. `intro`, `caption` and `extra` are our own HTML."""
-    figure = (f'<figure class="lx-hero-pic{" lx-hero-pic--whole" if whole else ""}"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">'
-              f'<figcaption>{caption}</figcaption></figure>') if image else ""
+    figure = (f'<figure class="lx-hero-pic{" lx-hero-pic--whole" if whole else ""}"><img src="{root}{image}" alt="{esc(alt)}" width="1200" height="900" fetchpriority="high">' +
+              (f'<figcaption>{caption}</figcaption>' if caption else "") + '</figure>') if image else ""
     return (f'<section class="lx-band lx-hero{"" if image else " lx-hero--plain"}"><div class="lx-in lx-hero-grid"><div class="lx-hero-text"><p class="breadcrumb lesson-crumb">{crumb}</p>'
             f'<h1>{esc(title)}</h1><p class="lx-lead">{intro}</p>{extra}</div>{figure}</div></section>')
 
