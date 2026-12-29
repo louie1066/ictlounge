@@ -15,10 +15,6 @@
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row { max-width: 100%; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: nowrap; justify-content: safe center; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 4px; }
 .lesson .lesson-card nav.credit-units.sg-menu ul::-webkit-scrollbar { display: none; }
-.lesson .lesson-card nav.credit-units.sg-menu button.credit-arrow { font-family: inherit; background: transparent; color: var(--link); cursor: pointer; }
-.lesson .lesson-card nav.credit-units.sg-menu button.credit-arrow:hover { background: var(--current-row); }
-.lesson .lesson-card nav.credit-units.sg-menu button.credit-arrow.is-off { background: transparent; cursor: default; }
-html:not(.js) .sg-menu button.credit-arrow { display: none !important; }
 .lesson .lesson-card nav.credit-units.sg-menu ul li,
 .lesson .lesson-card nav.credit-units.sg-menu ul li.is-far { display: block; flex: none; }
 .sg-menu ul.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
