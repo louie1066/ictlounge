@@ -1,0 +1,57 @@
+/* Guides that are read on the site (guides/, "web" in content/shop/guides.json). The page menu uses the image credits styles (.credit-units in styles.css). */
+.sg-guide .sg-kicker { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
+.sg-pdf { font-weight: 700; }
+.lesson .lesson-card.sg-guide nav.credit-units.sg-menu { padding: 0; }
+
+/* Start page: a card for each project */
+.lesson .sg-guide .sg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; margin: 16px 0; padding: 0; list-style: none; }
+.lesson .sg-guide .sg-cards > li { margin: 0; padding: 0; }
+.lesson .sg-guide .sg-cards > li::before { content: none; }
+.sg-cards a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; }
+.sg-cards a:hover, .sg-cards a:focus-visible { border-color: currentColor; }
+.sg-cards img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+.sg-cards span { padding: 0 12px; }
+.sg-card-label, .sg-card-kind { font-size: 0.9rem; color: var(--text-muted); }
+.sg-card-title { font-size: 1.1rem; font-weight: 700; }
+.sg-card-kind { padding-bottom: 12px !important; }
+
+/* Pictures */
+.sg-guide figure { margin: 16px 0; }
+.sg-guide figure img, .sg-pic img { display: block; max-width: 100%; height: auto; }
+.sg-hero img { border-radius: 8px; }
+.sg-guide figcaption { margin-top: 6px; font-size: 0.92rem; color: var(--text-muted); }
+.sg-pic img, .sg-blocks img { border: 1px solid var(--border); border-radius: 6px; }
+.sg-blocks { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; margin: 12px 0; }
+.sg-guide .sg-blocks figure { margin: 0; max-width: 100%; }
+.sg-guide .sg-blocks figcaption { margin: 0 0 4px; font-weight: 700; color: inherit; }
+
+/* Numbered steps: the words on the left and their picture on the right; one under the other on phones */
+.lesson .sg-guide .sg-steps { margin: 12px 0; padding: 0; list-style: none; counter-reset: none; }
+.lesson .sg-guide .sg-steps > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 16px 0 16px 48px; border-top: 1px solid var(--border); }
+.lesson .sg-guide .sg-steps > li:first-child { border-top: 0; }
+.lesson .sg-guide .sg-steps > li::before { content: attr(data-n); position: absolute; left: 0; top: 14px; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  margin: 0; padding: 0; border-radius: 50%; background: #0b6570; color: #fff; font-weight: 700; font-size: 1rem; }
+.sg-words p { margin: 0 0 8px; line-height: 1.75; }
+.sg-words .sg-note { color: var(--text-muted); }
+.sg-pic { min-width: 0; }
+@media (min-width: 768px) { .lesson .sg-guide .sg-steps > li { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 24px; } }
+@media (max-width: 479px) { .lesson .sg-guide .sg-steps > li { padding-left: 0; } .lesson .sg-guide .sg-steps > li .sg-words { padding-left: 46px; min-height: 36px; } }
+
+/* Block names, keys and words to type (the colours of clackety/js/blocks/registry.js) */
+.clk-b { padding: 1px 7px 2px; border-radius: 5px; color: #fff; font-weight: 600; line-height: 1.6; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.clk-b--events { background: #a8481c; } .clk-b--motion { background: #3b6b2a; } .clk-b--looks { background: #0e6e78; } .clk-b--sound { background: #4a4aa8; } .clk-b--control { background: #7a3e9d; }
+.sg-guide code { padding: 1px 6px; border: 1px solid #e8b278; border-radius: 4px; background: #fff4e5; color: #2d3338; font-weight: 700; font-size: 0.95em; }
+.sg-guide kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; font: inherit; font-size: 0.88rem; font-weight: 700; text-align: center; color: var(--title); background: var(--bg);
+  border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 5px; }
+.sg-lesson { font-size: 0.92rem; color: var(--text-muted); }
+
+/* "Play it again" challenge */
+.sg-play { margin: 20px 0; padding: 14px 18px; border: 1px solid #e8b278; border-left-width: 6px; border-radius: 8px; background: #fff7e6; color: #2d3338; }
+.lesson .sg-play h3 { margin: 0 0 6px; color: #8a2f08; }
+.sg-play p { margin: 0; color: inherit; }
+.sg-scores { margin-top: 8px; border-collapse: collapse; }
+.sg-scores th, .sg-scores td { padding: 2px 20px 2px 0; border: 0; background: none; color: inherit; text-align: left; }
+
+@media (max-width: 479px) { .lesson .lesson-card nav.credit-units.sg-menu ul li > * { padding: 0 0.4rem; min-width: 0; font-size: 0.85rem; } .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2.25rem; } }
+@media (max-width: 379px) { .lesson .lesson-card nav.credit-units.sg-menu ul li > * { padding: 0 0.15rem; font-size: 0.75rem; } .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; padding: 0; } }
+@media print { .sg-menu { display: none; } .sg-steps > li { break-inside: avoid; } }

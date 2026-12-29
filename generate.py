@@ -2294,6 +2294,59 @@ def shown_guides(kind=None):
     return [g for g in shop_guides() if not g.get("hidden") and (kind is None or g["kind"] == kind)]
 
 
+def web_guide_url(guide, part):
+    """File name of one page of a web guide. The first page (Start) keeps the guide's own address."""
+    return f'{guide["id"]}{"-" + part["slug"] if part["slug"] else ""}.html'
+
+
+def web_guide_menu(guide, current):
+    """The row above and below the guide text: < Start, Project 1 ... >. Same look and phone behaviour as the image credits menu."""
+    parts = guide["web"]["pages"]
+    start = max(0, min(current - 1, len(parts) - 3))
+
+    def arrow(index, sign, word, rel):
+        if 0 <= index < len(parts):
+            return (f'<a class="credit-arrow" rel="{rel}" href="{web_guide_url(guide, parts[index])}" '
+                    f'aria-label="{word} page: {esc(parts[index]["title"])}">{sign}</a>')
+        return f'<span class="credit-arrow is-off" aria-hidden="true">{sign}</span>'
+
+    rows = ""
+    for n, part in enumerate(parts):
+        far = "" if start <= n < start + 3 else ' class="is-far"'
+        rows += (f'<li{far}><span aria-current="page">{esc(part["label"])}</span></li>' if n == current
+                 else f'<li{far}><a href="{web_guide_url(guide, part)}" title="{esc(part["title"])}">{esc(part["label"])}</a></li>')
+    contents = f'<p><a href="{guide["id"]}.html#projects">All projects</a></p>'
+    return (f'<nav class="credit-units sg-menu" aria-label="Pages of this guide"><div class="credit-row">{arrow(current - 1, "&lt;", "Previous", "prev")}'
+            f'<ul>{rows}</ul>{arrow(current + 1, "&gt;", "Next", "next")}</div>{contents}</nav>\n')
+
+
+def web_guide_page(guide, number):
+    """One page of a guide that is read on the site ("web" in content/shop/guides.json). The text comes from
+    content/guides/<id>/, made from the PDF by scripts/make_web_guide.py."""
+    web, part = guide["web"], guide["web"]["pages"][number]
+    body = (ROOT / "content" / "guides" / guide["id"] / f'{part["slug"] or "start"}.html').read_text(encoding="utf-8")
+    pdf = f'<a class="sg-pdf" href="../{esc(web["pdf"])}" download>Download the PDF</a>'
+    crumb = '<a href="../index.html">Home</a> / <a href="index.html">Guides</a> / '
+    if part["slug"]:
+        crumb += f'<a href="{guide["id"]}.html">{esc(guide["title"])}</a> / <span aria-current="page">{esc(part["title"])}</span>'
+        head = (f'<p class="sg-kicker">{esc(part["label"])} · {esc(part["kind"])}</p>\n<h1>{esc(part["title"])}</h1>\n<p class="lead no-clamp">{esc(part["summary"])}</p>\n'
+                f'<p>Part of the free guide {esc(guide["title"])}. Prefer paper? {pdf} (free, {esc(web["pdf_note"])}).</p>\n')
+    else:
+        crumb += f'<span aria-current="page">{esc(guide["title"])}</span>'
+        head = (f'<h1>{esc(guide["title"])}</h1>\n<p class="lead no-clamp">{esc(web["intro"])}</p>\n'
+                f'<p><strong>This guide is free.</strong> Read it here, one project at a time, or {pdf.replace("Download", "download", 1)} ({esc(web["pdf_note"])}). {esc(web["terms"])}</p>\n')
+        cards = "".join(
+            f'<li><a href="{web_guide_url(guide, p)}"><img src="../images/guides/{guide["id"]}/{p["slug"]}-finished.webp" alt="" width="800" height="500" loading="lazy" decoding="async">'
+            f'<span class="sg-card-label">{esc(p["label"])}</span><span class="sg-card-title">{esc(p["title"])}</span><span class="sg-card-kind">{esc(p["kind"])}</span></a></li>'
+            for p in web["pages"] if p["slug"])
+        body = (f'<h2 id="projects">The five projects</h2>\n<p>{esc(web["contents_note"])}</p>\n<ul class="sg-cards">{cards}</ul>\n'
+                f'<h2>{esc(part["title"])}</h2>\n{body}')
+    menu = web_guide_menu(guide, number)
+    return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card sg-guide">\n'
+            f'<p class="breadcrumb breadcrumb--top">{crumb}</p>\n{head}{menu}{body}{menu}<p class="breadcrumb breadcrumb--bottom">{crumb}</p>\n'
+            f'</section>\n</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
+
+
 def shop_page(guide=None):
     """guides/index.html (guide=None) or the selling page of one guide."""
     title = guide["title"] if guide else "Guides"
@@ -3367,7 +3420,10 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     if GAMES:
         items = "".join(f'<li><a href="{GAME_VAULT_DIR}/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in GAMES)
         sections.append(f'<li><a href="{GAME_VAULT_DIR}/index.html">{esc(GAME_VAULT_NAME)}</a><ul>{items}</ul></li>')
-    items = "".join(f'<li><a href="guides/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in shown_guides())
+    items = "".join(
+        f'<li><a href="guides/{g["id"]}.html">{esc(g["title"])}</a>'
+        + ("<ul>" + "".join(f'<li><a href="guides/{web_guide_url(g, p)}">{esc(p["title"])}</a></li>' for p in g["web"]["pages"] if p["slug"]) + "</ul>" if g.get("web") else "")
+        + "</li>" for g in shown_guides())
     sections.append(f'<li><a href="guides/index.html">PDF Guides</a>{f"<ul>{items}</ul>" if items else ""}</li>')
     # Each course or section gets an id from its folder (map-news, map-python-course), for the "Jump to" card.
     anchors = [re.match(r'<li><a href="([^/"]+)/index\.html"', item).group(1) for item in sections]
@@ -3533,6 +3589,8 @@ def search_records(guides, lessons=(), preview=False, news=()):
         records.append(record("Guide", "lessons", "PDF Guides", "guides/index.html", "Free and paid PDF guides."))
         for g in shown_guides():
             records.append(record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"]))
+            records += [record("Guide", "lessons", p["title"], f"guides/{web_guide_url(g, p)}", p["summary"], g["title"])
+                        for p in (g["web"]["pages"] if g.get("web") else []) if p["slug"]]
     for g in guides:
         r = record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"], CATEGORIES[g["category"]][0],
                    keywords=", ".join(split_list(g["tools"])))
@@ -9924,6 +9982,16 @@ def pc_cheat_sheet(section, lesson):
         f'{"".join(groups)}\n</div>\n</div>\n')
 
 
+def pc_bonus(course):
+    """A stand-out link to a free extra at the end of a course (course.json "bonus": {"href", "title", "text", "label", "image"})."""
+    b = course.get("bonus")
+    if not b:
+        return ""
+    return (f'<aside class="pc-bonus" aria-label="{esc(b["title"])}"><img src="{esc(b["image"])}" alt="" width="800" height="500" loading="lazy" decoding="async">'
+            f'<div><p class="pc-bonus-tag">Free guide</p><h2>{esc(b["title"])}</h2><p>{esc(b["text"])}</p>'
+            f'<p><a class="pc-bonus-link" href="{esc(b["href"])}">{esc(b["label"])} <span aria-hidden="true">&rarr;</span></a></p></div></aside>\n')
+
+
 def pc_certificate(section, lesson):
     """A printable "Well done" certificate on the last lesson of a section that sets "certificate": true.
     The learner types a name (js/logo-course.js) and prints it with the Print certificate button."""
@@ -9973,6 +10041,7 @@ def pycourse_lesson_content(section, lesson):
         '<a href="index.html#your-progress">Save progress</a> on the course page now and then.</p>\n'
         + (pc_certificate(section, lesson) if lesson.get("certificate") else "") +
         f'<p class="quiz-buttons">{next_link}<button type="button" class="quiz-button pdf-secondary" data-pc-restart>Go through the lesson again</button></p>\n'
+        + ("" if nxt else pc_bonus(course)) +   # last lesson: a free extra to do next
         '</div>\n'
         # Save progress on every lesson screen; Load progress is on the course start page only (js/py-course.js)
         '<div class="pc-progress-tools pc-progress-tools--lesson" data-pc-progress-tools data-pc-reload>\n'
@@ -10033,6 +10102,8 @@ def pycourse_index_content(course):
             f'{pc_notes_button(section, " pc-notes-link--home")}{pc_practice_files(section, intro=False) if section["lessons"] else ""}</div></div>{body}</section>')
     # The bottom breadcrumb sits inside the last section card (Mark, 20 Dec 2026).
     bottom = f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+    if course.get("bonus"):
+        sections.append(f'<section class="course-card--split pc-section pc-section--bonus">{pc_bonus(course)}</section>')
     if sections:
         sections[-1] = sections[-1][:-len("</section>")] + bottom + "</section>"
     # Right-hand card: a link to each section on this page (as the lesson pages have their section menu)
@@ -10723,7 +10794,18 @@ def main():
             page_count += 1
 
     # PDF guides, free and paid. A hidden guide, and the list while it has no guides to show, are noindex and not in the site map.
-    for g in [None] + shop_guides():
+    for g in shop_guides():   # guides that are read on the site: one page per project
+        for number, part in enumerate(g["web"]["pages"] if g.get("web") else []):
+            page = f"guides/{web_guide_url(g, part)}"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=f'{part["title"] + ": Free Clackety Project" if part["slug"] else g["title"] + ": Free Clackety Guide"} | Compute Lounge',
+                description=part.get("description") or g["summary"], nav_active="guides", content=web_guide_page(g, number), path=page, share=True,
+                extra_head='<link rel="stylesheet" href="../css/guides.css">\n  ' + ('<meta name="robots" content="noindex">\n  ' if g.get("hidden") else "")))
+            if not g.get("hidden"):
+                paths.append(page)
+                page_images[page] = sorted(set(re.findall(r'images/(guides/[A-Za-z0-9_./-]+-finished\.webp)', web_guide_page(g, number))))
+            page_count += 1
+    for g in [None] + [x for x in shop_guides() if not x.get("web")]:
         page = f"guides/{g['id']}.html" if g else "guides/index.html"
         listed = bool(shown_guides()) if g is None else not g.get("hidden")
         write(OUT_DIR / page, render_page(

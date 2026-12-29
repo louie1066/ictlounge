@@ -59,6 +59,10 @@ for folder, numbers, title, level, hours, before, page_title, intro, description
     }
     if after:
         course["next_course"] = {"href": after[0], "label": after[1]}
+    if folder == "clackety-course":   # the free guide, shown on the last lesson and at the end of the course page
+        course["bonus"] = {"href": "../guides/five-silly-programs.html", "title": "Five Seriously Silly Programs",
+                           "text": "Ready to build more? Make a giant sneeze, a burping band, a moth hunt, a magic trick and a monster chase. Every step has a picture, and you know nearly all the blocks from this course.",
+                           "label": "Start the free guide", "image": "../images/guides/five-silly-programs/the-burping-band-finished.webp"}
     out = ROOT / "content" / folder
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("section-*.json"):
