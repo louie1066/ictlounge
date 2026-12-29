@@ -12072,7 +12072,13 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 /* Lesson pictures, desktop: when two pictures share a row, each is one third of the card width (KS3, IGCSE ICT and
    IGCSE CS; Mark, 29 Dec 2026). Single pictures are not affected. */
 @media (min-width: 1024px) {
-  .lesson-card .figure-group.figure-group.figure-group:has(> .lesson-figure:nth-child(2):last-child):not(:has(> .lesson-figure--phone:not(.lesson-figure--even))),
-  .lesson-card .figure-group.figure-group.figure-group:has(> :is(.lesson-figure--pair, .lesson-figure--four, .lesson-figure--desk-pair):nth-of-type(2)),
+  .lesson-card .figure-group.figure-group.figure-group:has(> .lesson-figure:nth-child(2):last-child):not(:has(> .lesson-figure--phone:not(.lesson-figure--even))):not(:has(> .lesson-figure--desk-pair)),
+  .lesson-card .figure-group.figure-group.figure-group:has(> :is(.lesson-figure--pair, .lesson-figure--four):nth-of-type(2)),
   .lesson-card .clock-pair { grid-template-columns: repeat(2, calc((100% - 32px) / 3)); column-gap: 16px; clear: right; }
+}
+
+/* Exception: the two labelled hardware diagrams on Computer Systems stay at half the card width each, so their
+   labels can be read (Mark, 29 Dec 2026). */
+@media (min-width: 1024px) {
+  .lesson-card .figure-group.figure-group.figure-group.figure-group:has(> .lesson-figure--desk-pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
