@@ -6687,6 +6687,7 @@ TOOL_ICONS = {
     "unlock-pdf": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-1.5M12 15v3",
     "images-to-pdf": "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M8.5 7.5a1.5 1.5 0 1 0 .01 0z",
     "file-to-pdf": "M6 2h9l5 5v15H6zM15 2v5h5M13 18v-7M10 14l3-3 3 3",
+    "text-extractor": "M5 3h14v18H5zM8 7h8M8 11h8M8 15h5M2 8V3h3M22 16v5h-3",
     "pdf-to-images": "M3 3h8v11H3zM5.5 7h3M5.5 10h3M13 10h8v11h-8zM13 18l3-3 2 2 1-1 2 2M12 6h5M15 4l2 2-2 2",
     "number-base-converter": "M3 4h8v6H3zM13 14h8v6h-8zM7 10v3a2 2 0 0 0 2 2h2M9.5 13l2 2-2 2",
     "twos-complement-converter": "M3 6h8v12H3zM13 6h8v12h-8zM5 12h4M17 9v6M15 12h4",
@@ -7182,7 +7183,7 @@ def tool_scripts(tool):
         digest = hashlib.md5(b"".join(f.read_bytes() for f in sorted((ROOT / tool["id"] / "js").rglob("*.js")))).hexdigest()[:8]
         return f'<script type="module" src="../{tool["id"]}/js/app.js?v={digest}"></script>\n  '
     own = "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in tool.get("scripts", []))
-    if tool.get("pdf", True) is False:
+    if tool.get("pdf", True) is False or tool.get("own"):   # "own": a PDF Tools page that needs only its own script
         return own
     return TOOL_SCRIPTS.replace('<script src="../js/pdf-tools.js"', own + '<script src="../js/pdf-tools.js"', 1)
 
