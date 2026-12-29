@@ -1,0 +1,1814 @@
+{
+ "course_key": "igcse-ict",
+ "set": 7,
+ "keywords": {
+  "Compare": "Say how things are alike, how they are different, or both. Write about both things.",
+  "Describe": "Say what something is like, or what happens, giving the main points.",
+  "Discuss": "Write about a topic in depth, looking at more than one side.",
+  "Explain": "Say how or why. Give reasons and link them with words such as “so” and “because”.",
+  "Give": "Write an answer from what you know or from the information in the question.",
+  "Identify": "Name it or pick it out.",
+  "State": "Write a short, clear fact.",
+  "Suggest": "Use what you know to give a sensible idea. There can be more than one right answer."
+ },
+ "multiple_choice": {
+  "scenes": {},
+  "questions": [
+   {
+    "no": "1",
+    "q": "Tick the applications software that each task needs.",
+    "columns": [
+     "Database",
+     "Spreadsheet",
+     "Control"
+    ],
+    "rows": [
+     [
+      "Making a robot arm open and close",
+      2
+     ],
+     [
+      "Finding all the customers who live in Rome",
+      0
+     ],
+     [
+      "Trying out different prices to see the profit",
+      1
+     ],
+     [
+      "Turning the heaters in an oven on and off",
+      2
+     ]
+    ],
+    "explain": "A database searches records, a spreadsheet does calculations, and control software gives instructions to devices.",
+    "lesson": "hardware-and-software"
+   },
+   {
+    "no": "2",
+    "q": "Files on a hard disk open slowly, because parts of each file are spread over the disk. Which utility software helps?",
+    "correct": "A defragmenter",
+    "wrong": [
+     "A compiler",
+     "A linker",
+     "A spell checker"
+    ],
+    "explain": "A defragmenter moves the parts of each file next to each other, so that the files open faster.",
+    "lesson": "hardware-and-software"
+   },
+   {
+    "no": "3",
+    "q": "Tick two features of a graphical user interface (GUI).",
+    "items": [
+     "Commands must be typed exactly",
+     "Several windows can be open at once",
+     "It needs less memory than a CLI",
+     "Choices are shown in menus",
+     "Only experts can use it"
+    ],
+    "pick": [
+     "Several windows can be open at once",
+     "Choices are shown in menus"
+    ],
+    "explain": "A GUI has windows, icons, menus and a pointer. It is easy to use, but it needs more memory than a CLI.",
+    "lesson": "operating-systems"
+   },
+   {
+    "no": "4",
+    "q": "A chef with wet hands tells her tablet: “Set a timer for ten minutes.” Which type of interface is she using?",
+    "correct": "Dialogue-based",
+    "wrong": [
+     "Command line",
+     "Graphical",
+     "Touch screen"
+    ],
+    "explain": "A dialogue-based interface accepts spoken commands, so the hands stay free.",
+    "lesson": "operating-systems"
+   },
+   {
+    "no": "5",
+    "q": "A hotel guest swipes a plastic card to open her room door. The door’s code is stored on a dark strip on the back of the card. Which device reads the card?",
+    "correct": "A magnetic stripe reader",
+    "wrong": [
+     "A barcode reader",
+     "A chip reader",
+     "An optical mark reader"
+    ],
+    "explain": "The dark strip is a magnetic stripe. The guest pulls it through a magnetic stripe reader.",
+    "lesson": "direct-input-devices"
+   },
+   {
+    "no": "6",
+    "q": "A shop scans a barcode instead of typing a 13-digit number. What is the main advantage?",
+    "correct": "It is faster, with fewer mistakes",
+    "wrong": [
+     "The price can never be changed",
+     "The barcode still works if it is torn",
+     "No computer is needed in the shop"
+    ],
+    "explain": "Direct data entry avoids typing errors and saves time. A torn barcode may not be read.",
+    "lesson": "direct-input-devices"
+   },
+   {
+    "no": "7",
+    "q": "Tick the sensor that each system needs.",
+    "columns": [
+     "Light",
+     "Moisture",
+     "Pressure"
+    ],
+    "rows": [
+     [
+      "Street lamps that switch on at dusk",
+      0
+     ],
+     [
+      "A plant pot that waters itself when the soil is dry",
+      1
+     ],
+     [
+      "A mat that rings a bell when somebody stands on it",
+      2
+     ],
+     [
+      "Curtains that open at sunrise",
+      0
+     ]
+    ],
+    "explain": "A light sensor measures brightness, a moisture sensor measures the water in soil, and a pressure sensor detects weight or force.",
+    "lesson": "sensors-as-input-devices"
+   },
+   {
+    "no": "8",
+    "q": "Why does a solid-state drive (SSD) make no noise?",
+    "correct": "It has no moving parts",
+    "wrong": [
+     "It has a thick metal case",
+     "It works only at night",
+     "It stores very little data"
+    ],
+    "explain": "An SSD stores data in electronic circuits. A hard disk drive has disks that spin and heads that move.",
+    "lesson": "solid-state-storage-media"
+   },
+   {
+    "no": "9",
+    "q": "Tick whether each statement describes a solid-state drive (SSD) or a hard disk drive (HDD).",
+    "columns": [
+     "SSD",
+     "HDD"
+    ],
+    "rows": [
+     [
+      "It has disks that spin",
+      1
+     ],
+     [
+      "It reads and writes data faster",
+      0
+     ],
+     [
+      "It costs less for each gigabyte",
+      1
+     ],
+     [
+      "It is less likely to break if it is dropped",
+      0
+     ]
+    ],
+    "explain": "An SSD is fast and strong because it has no moving parts. An HDD is cheaper for storing large amounts of data.",
+    "lesson": "comparison-of-storage-media"
+   },
+   {
+    "no": "10",
+    "q": "Every device on the internet has a number that shows where data must be sent. What is this number called?",
+    "correct": "An IP address",
+    "wrong": [
+     "A check digit",
+     "A primary key",
+     "A serial number"
+    ],
+    "explain": "A router reads the destination IP address of each packet to decide where to send it.",
+    "lesson": "network-devices"
+   },
+   {
+    "no": "11",
+    "q": "What does a switch store so that it can send data to the right device?",
+    "correct": "The MAC address of each device",
+    "wrong": [
+     "The password of each user",
+     "The name of each printer’s owner",
+     "The files that each user has opened"
+    ],
+    "explain": "Every device has its own MAC address. The switch uses it to send data only to the right device.",
+    "lesson": "network-devices"
+   },
+   {
+    "no": "12",
+    "q": "A large file is sent from Chile to Japan. What happens to the file on the way?",
+    "correct": "It is split into packets and put together again",
+    "wrong": [
+     "It is printed in Chile and scanned in Japan",
+     "It is sent to every computer in the world",
+     "It is changed into a much shorter file"
+    ],
+    "explain": "Each packet has the address of the receiver. The packets may travel by different routes before they are joined again.",
+    "lesson": "network-devices"
+   },
+   {
+    "no": "13",
+    "q": "Why does a website ask a new user to type a password twice?",
+    "correct": "To find typing mistakes",
+    "wrong": [
+     "To make the password longer",
+     "To check that the user is an adult",
+     "To save two different passwords"
+    ],
+    "explain": "The two entries are compared. If they are different, the user has made a mistake and must type them again.",
+    "lesson": "using-passwords"
+   },
+   {
+    "no": "14",
+    "q": "Tick two things that make a password strong.",
+    "items": [
+     "It mixes capital and small letters",
+     "It is the name of a pet",
+     "It is easy for friends to guess",
+     "It has only four characters",
+     "It contains numbers and symbols"
+    ],
+    "pick": [
+     "It mixes capital and small letters",
+     "It contains numbers and symbols"
+    ],
+    "explain": "A strong password is long and has a mixture of characters. Names and short words are easy to guess.",
+    "lesson": "using-passwords"
+   },
+   {
+    "no": "15",
+    "q": "A car beeps loudly when its driver’s eyes start to close. How does the car know?",
+    "correct": "A camera or sensor watches the driver’s eyes",
+    "wrong": [
+     "The driver sends the car a message",
+     "The satellite can see inside the car",
+     "The car counts the other vehicles"
+    ],
+    "explain": "The microprocessor uses data about the driver’s eyes to decide when to give a warning.",
+    "lesson": "effects-of-ict-on-transport"
+   },
+   {
+    "no": "16",
+    "q": "A delivery company tracks all its vans with GPS. Tick two disadvantages of this for the drivers.",
+    "items": [
+     "The vans use more fuel",
+     "Their manager can see every stop that they make",
+     "The parcels become heavier",
+     "A hacker could find out where they are",
+     "They can no longer use a map"
+    ],
+    "pick": [
+     "Their manager can see every stop that they make",
+     "A hacker could find out where they are"
+    ],
+    "explain": "Tracking can reduce the drivers’ privacy, and data about their location could be stolen.",
+    "lesson": "effects-of-ict-on-transport"
+   },
+   {
+    "no": "17",
+    "q": "Tick the part of an expert system that matches each description.",
+    "columns": [
+     "Knowledge base",
+     "Rules base",
+     "Inference engine"
+    ],
+    "rows": [
+     [
+      "Facts about 500 kinds of mushroom",
+      0
+     ],
+     [
+      "IF the cap is red AND it has white spots THEN it is poisonous",
+      1
+     ],
+     [
+      "The part that decides which question to ask next",
+      2
+     ],
+     [
+      "The part that works out the possible answers",
+      2
+     ]
+    ],
+    "explain": "The knowledge base stores facts, and the rules base stores IF ... THEN rules. The inference engine uses both to reach an answer.",
+    "lesson": "expert-systems"
+   },
+   {
+    "no": "18",
+    "q": "An expert system says that a sick plant has a certain disease: 80%. What does this mean?",
+    "correct": "The disease is likely but not certain",
+    "wrong": [
+     "The plant has lost most of its leaves",
+     "The disease affects 80 plants in 100",
+     "The plant will be better in 80 days"
+    ],
+    "explain": "The percentage shows how likely the answer is. The user should still check it.",
+    "lesson": "expert-systems"
+   },
+   {
+    "no": "19",
+    "q": "How do the people who build an expert system get the facts that it needs?",
+    "correct": "They collect them from human experts",
+    "wrong": [
+     "They wait for the system to invent them",
+     "They copy them from the user’s answers",
+     "They choose them at random"
+    ],
+    "explain": "The knowledge of experts is collected and stored in the knowledge base before the system is used.",
+    "lesson": "expert-systems"
+   },
+   {
+    "no": "20",
+    "q": "A pharmacy’s computer warns that a new medicine is dangerous for one patient. Which data did it need?",
+    "correct": "The patient’s allergies and other medicines",
+    "wrong": [
+     "The patient’s bank account number",
+     "The number of patients in the shop",
+     "The price of the new medicine"
+    ],
+    "explain": "The pharmacy system is linked to patient records, so it can find allergies and unsafe combinations of medicines.",
+    "lesson": "computers-in-medicine"
+   },
+   {
+    "no": "21",
+    "q": "Tick three uses of 3D printers in medicine.",
+    "items": [
+     "Making an artificial hand",
+     "Measuring a patient’s temperature",
+     "Making a model of a bone before an operation",
+     "Booking an appointment",
+     "Making a tablet with the exact dose for one patient"
+    ],
+    "pick": [
+     "Making an artificial hand",
+     "Making a model of a bone before an operation",
+     "Making a tablet with the exact dose for one patient"
+    ],
+    "explain": "A 3D printer builds solid objects in thin layers. The other two jobs need a sensor and a database.",
+    "lesson": "computers-in-medicine"
+   },
+   {
+    "no": "22",
+    "q": "Tick the research method that each advantage describes.",
+    "columns": [
+     "Interview",
+     "Questionnaire",
+     "Observation"
+    ],
+    "rows": [
+     [
+      "Hundreds of people can answer at the same time",
+      1
+     ],
+     [
+      "An answer can lead to a new question at once",
+      0
+     ],
+     [
+      "The analyst sees how the work is really done",
+      2
+     ],
+     [
+      "People can answer without giving their names",
+      1
+     ]
+    ],
+    "explain": "Interviews can change as they go on, questionnaires are quick and can be anonymous, and observation shows the real work.",
+    "lesson": "stage-1-systems-analysis"
+   },
+   {
+    "no": "23",
+    "q": "A database stores the name of the country for each stamp in a collection. The longest name in the list is “New Zealand”. What is the shortest suitable field length?",
+    "correct": "11",
+    "wrong": [
+     "10",
+     "2",
+     "9"
+    ],
+    "explain": "The name has 10 letters and one space. A space is a character too, so the field length must be 11.",
+    "lesson": "stage-2-design"
+   },
+   {
+    "no": "24",
+    "q": "Which data type is most suitable for a field that stores the price of a museum ticket, such as $7.50?",
+    "correct": "Currency",
+    "wrong": [
+     "Boolean",
+     "Text",
+     "Date"
+    ],
+    "explain": "Currency is a number type with a currency symbol and two decimal places, so it can be used in calculations.",
+    "lesson": "stage-2-design"
+   },
+   {
+    "no": "25",
+    "q": "A rowing machine accepts weights from 30 kg to 150 kg. Which entry is abnormal test data?",
+    "correct": "twenty",
+    "wrong": [
+     "30",
+     "75",
+     "150"
+    ],
+    "explain": "The word twenty is text, so it must be rejected. The number 75 is normal, and 30 and 150 are extreme.",
+    "lesson": "stage-3b-testing"
+   },
+   {
+    "no": "26",
+    "q": "In a test plan, what is compared with the actual result?",
+    "correct": "The expected result",
+    "wrong": [
+     "The number of the test",
+     "The name of the tester",
+     "The cost of the system"
+    ],
+    "explain": "If the actual result is different from the expected result, there is an error to correct.",
+    "lesson": "stage-3b-testing"
+   },
+   {
+    "no": "27",
+    "q": "Tick the threat that matches each event.",
+    "columns": [
+     "Phishing",
+     "Smishing",
+     "Vishing"
+    ],
+    "rows": [
+     [
+      "A caller says that he works for your bank",
+      2
+     ],
+     [
+      "A text message says that you have won a phone",
+      1
+     ],
+     [
+      "An email asks you to confirm your password",
+      0
+     ],
+     [
+      "A voice message tells you to ring a false number",
+      2
+     ]
+    ],
+    "explain": "Phishing uses email, smishing uses text messages, and vishing uses phone calls or voice messages.",
+    "lesson": "threats-to-data"
+   },
+   {
+    "no": "28",
+    "q": "A text message says: “Your account is locked. Tap here.” How should the owner of the phone check if it is true?",
+    "correct": "Contact the bank on its official number",
+    "wrong": [
+     "Tap the link and look at the page",
+     "Reply and ask who sent the message",
+     "Ring the number in the message"
+    ],
+    "explain": "The link and the number may belong to a criminal. The official number is on the bank card or a statement.",
+    "lesson": "threats-to-data"
+   },
+   {
+    "no": "29",
+    "q": "A computer room has 20 screens, and three of them are close to the edges of their desks. Which safety risk is this?",
+    "correct": "A heavy object could fall and injure somebody",
+    "wrong": [
+     "The screens could cause repetitive strain injury",
+     "The room could lose its internet connection",
+     "The users could get deep vein thrombosis"
+    ],
+    "explain": "Heavy equipment needs strong desks and must stand well away from the edge. RSI and DVT are health issues.",
+    "lesson": "physical-safety-issues"
+   },
+   {
+    "no": "30",
+    "q": "What is needed to change an encrypted file back into a file that can be read?",
+    "correct": "The decryption key",
+    "wrong": [
+     "A faster internet connection",
+     "A larger screen",
+     "The name of the file"
+    ],
+    "explain": "Without the key, the file is only scrambled characters.",
+    "lesson": "protection-of-data"
+   },
+   {
+    "no": "31",
+    "q": "What must a person usually do before a new program can be installed?",
+    "correct": "Agree to the terms of the software licence",
+    "wrong": [
+     "Send a copy of the program to the owner",
+     "Read out the program code",
+     "Give the program to a friend to test"
+    ],
+    "explain": "The licence says how the software may be used. A person who breaks its terms can be prosecuted.",
+    "lesson": "copyright"
+   },
+   {
+    "no": "32",
+    "q": "Priti wants to thank one person, but her answer goes to all 80 people who got the email. What did she do wrong?",
+    "correct": "She chose “Reply all” instead of “Reply”",
+    "wrong": [
+     "She put the address in the Bcc box",
+     "She used a subject line that was too short",
+     "She sent the email without an attachment"
+    ],
+    "explain": "Reply answers only the sender. Reply all sends the answer to everybody in the To and Cc boxes.",
+    "lesson": "communicating-with-email"
+   },
+   {
+    "no": "33",
+    "q": "Why is email better than a phone call for sending news to people in many different time zones?",
+    "correct": "They can read it when it suits them",
+    "wrong": [
+     "They must all be awake to receive it",
+     "They hear the voice of the sender",
+     "They do not need the internet to get it"
+    ],
+    "explain": "An email waits in the inbox, so nobody has to answer at a certain time.",
+    "lesson": "communicating-with-email"
+   },
+   {
+    "no": "34",
+    "q": "The search criteria City = \"Lima\" AND Beds >= 3 are used on the table. How many flats are found?",
+    "correct": "2",
+    "wrong": [
+     "1",
+     "3",
+     "4"
+    ],
+    "explain": "Flats F2 and F5 are in Lima and have 3 or more beds. Flat F1 has only 2 beds.",
+    "lesson": "unit:data-manipulation",
+    "show": [
+     "flat-table"
+    ]
+   },
+   {
+    "no": "35",
+    "q": "Why can City not be the primary key of the table?",
+    "correct": "Different flats can have the same city",
+    "wrong": [
+     "The names of cities are too long",
+     "A primary key must be a number",
+     "The field has no capital letters"
+    ],
+    "explain": "A primary key must be different in every record. Lima is in the table three times.",
+    "lesson": "unit:data-manipulation",
+    "show": [
+     "flat-table"
+    ]
+   },
+   {
+    "no": "36",
+    "q": "A form for adding records to a database has a small set of round buttons. The user can choose only one of them. What are they called?",
+    "correct": "Radio buttons",
+    "wrong": [
+     "Check boxes",
+     "Drop-down menus",
+     "Text boxes"
+    ],
+    "explain": "Only one radio button in a group can be chosen. Several check boxes can be ticked at the same time.",
+    "lesson": "unit:data-manipulation"
+   },
+   {
+    "no": "37",
+    "q": "Cell C2 contains =A2*$B$1. It is copied to cell C5. What is the formula in C5?",
+    "correct": "=A5*$B$1",
+    "wrong": [
+     "=A2*$B$1",
+     "=A5*$B$4",
+     "=D2*$B$1"
+    ],
+    "explain": "A2 is a relative reference, so it changes to A5. The $ signs keep B1 the same.",
+    "lesson": "unit:data-analysis"
+   },
+   {
+    "no": "38",
+    "q": "Which is an example of a function?",
+    "correct": "=AVERAGE(D2:D9)",
+    "wrong": [
+     "=D2+D3",
+     "=D2*20%",
+     "=(D2-D3)/D4"
+    ],
+    "explain": "A function is ready-made and has a name, such as AVERAGE. The others are formulas written by the user.",
+    "lesson": "unit:data-analysis"
+   },
+   {
+    "no": "39",
+    "q": "A person looks at the data on the screen and compares it with the original paper form. What is this called?",
+    "correct": "A visual check",
+    "wrong": [
+     "A range check",
+     "Double data entry",
+     "A spell check"
+    ],
+    "explain": "A visual check is a kind of verification. It finds differences between the original data and the data that was typed.",
+    "lesson": "unit:proofing"
+   },
+   {
+    "no": "40",
+    "q": "Tick two jobs that a person must still do after using spell check software.",
+    "items": [
+     "Look for correct words used in the wrong place",
+     "Count the pages by hand",
+     "Type the whole document again",
+     "Check names that the software does not know",
+     "Change all the text to capital letters"
+    ],
+    "pick": [
+     "Look for correct words used in the wrong place",
+     "Check names that the software does not know"
+    ],
+    "explain": "Spell check software compares words with a dictionary. It cannot tell if a real word is wrong in a sentence, and it may mark correct names as errors.",
+    "lesson": "unit:proofing"
+   }
+  ]
+ },
+ "exam_style": {
+  "questions": [
+   {
+    "no": "1",
+    "context": "<p>A bookbinder repairs old books. She buys a computer for her workshop. It comes with an operating system and some utility software.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe two tasks that utility software can carry out on her computer.",
+      "marks": 2,
+      "points": [
+       "Finds and removes viruses (antivirus)",
+       "Moves the parts of files together on a hard disk so that they open faster (defragmenter)",
+       "Deletes files that are no longer needed (junk cleaner)",
+       "Makes files smaller (file compression)",
+       "Blocks data that breaks the security rules (firewall)",
+       "Makes back-up copies of files"
+      ],
+      "asks": "Write two different tasks, with a little detail. Each one earns 1 mark.",
+      "model": [
+       [
+        "It can find and remove viruses.",
+        1
+       ],
+       [
+        "It can delete files that are no longer needed, to free storage space.",
+        1
+       ]
+      ],
+      "why": "Both tasks keep the computer safe or working well.",
+      "mistake": "Writing “It types letters”. That is a task for applications software.",
+      "lesson": "hardware-and-software"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why a computer needs both hardware and software.",
+      "marks": 2,
+      "points": [
+       "Hardware is the physical parts that carry out the work",
+       "Software gives the hardware its instructions",
+       "So hardware does nothing useful without software, and software cannot run without hardware"
+      ],
+      "asks": "Say what each one does and why it needs the other. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "Hardware is the physical parts, such as the screen and the CPU, that do the work.",
+        1
+       ],
+       [
+        "Software gives the instructions, so the hardware could do nothing useful without it.",
+        1
+       ]
+      ],
+      "why": "It shows how the two depend on each other.",
+      "mistake": "Giving only examples, such as “a mouse and an operating system”. The question asks for a reason.",
+      "lesson": "hardware-and-software"
+     }
+    ]
+   },
+   {
+    "no": "2",
+    "context": "<p>During an operation, a surgeon must look at X-ray images on a screen. She moves her hand in the air to turn or enlarge an image. This is called a gesture-based (kinetic) interface.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the input device that the computer uses to follow the surgeon’s hand.",
+      "marks": 1,
+      "points": [
+       "Camera",
+       "Depth sensor (or motion sensor)"
+      ],
+      "asks": "Name one device.",
+      "model": [
+       [
+        "A camera",
+        1
+       ]
+      ],
+      "why": "The camera sends pictures of the moving hand to the computer.",
+      "mistake": "Writing “touch screen”. The surgeon does not touch anything.",
+      "lesson": "operating-systems"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give two advantages for the surgeon of using this interface.",
+      "marks": 2,
+      "points": [
+       "She does not touch a screen, a mouse or a keyboard, so her hands stay clean (no germs)",
+       "She can control the image from a distance",
+       "Hand movements are natural and easy to learn",
+       "She does not have to stop the operation to type commands"
+      ],
+      "asks": "Write two separate points that fit an operation. Each one earns 1 mark.",
+      "model": [
+       [
+        "She touches nothing, so no germs get onto her hands.",
+        1
+       ],
+       [
+        "She can control the image without leaving the patient.",
+        1
+       ]
+      ],
+      "why": "Both points matter during an operation.",
+      "mistake": "Writing “It is modern”. This is not an advantage for the surgeon.",
+      "lesson": "operating-systems"
+     },
+     {
+      "no": "(c)",
+      "word": "Give",
+      "q": "Give one disadvantage of using this interface.",
+      "marks": 1,
+      "points": [
+       "The computer may not recognise a movement correctly",
+       "Another person’s movement could be read by mistake",
+       "It needs special equipment, which is expensive",
+       "It needs space and good light",
+       "Moving the arms can be tiring"
+      ],
+      "asks": "Write one problem.",
+      "model": [
+       [
+        "The computer could read the movement of another person by mistake.",
+        1
+       ]
+      ],
+      "why": "There are several people in the room during an operation, so this could happen.",
+      "mistake": "Writing “She has to learn commands”. That is a problem with a CLI.",
+      "lesson": "operating-systems"
+     }
+    ]
+   },
+   {
+    "no": "3",
+    "context": "<p>A company that repairs glasses puts a barcode label on every pair. The staff scan the label at each step of the repair.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Explain",
+      "q": "Explain why scanning the barcode is better than typing the repair number.",
+      "marks": 2,
+      "points": [
+       "Scanning is faster than typing",
+       "A person can type a wrong digit, but a scanner makes very few errors",
+       "So the glasses are not mixed up or given to the wrong customer"
+      ],
+      "asks": "Give a fact about scanning and the effect that it has. Two points earn 2 marks.",
+      "model": [
+       [
+        "A person could type a wrong digit, but a barcode reader makes very few errors.",
+        1
+       ],
+       [
+        "This means that the glasses are not given to the wrong customer.",
+        1
+       ]
+      ],
+      "why": "It links the accuracy of the reader to the work of the company.",
+      "mistake": "Writing “It is easier” and nothing more.",
+      "lesson": "direct-input-devices"
+     }
+    ]
+   },
+   {
+    "no": "4",
+    "context": "<p>A jeweller has a burglar alarm in her workshop. The alarm has a microprocessor and sensors. It is switched on at night.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify one type of sensor that could detect a burglar.",
+      "marks": 1,
+      "points": [
+       "Motion (infrared) sensor",
+       "Pressure sensor",
+       "Sound (acoustic) sensor",
+       "Magnetic field sensor on a door or window"
+      ],
+      "asks": "Write the name of one suitable sensor.",
+      "model": [
+       [
+        "A motion (infrared) sensor",
+        1
+       ]
+      ],
+      "why": "It detects a person who moves in the room.",
+      "mistake": "Writing “camera”. A camera takes pictures, but the question asks for a sensor.",
+      "lesson": "sensors-as-input-devices"
+     },
+     {
+      "no": "(b)",
+      "word": "Describe",
+      "q": "Describe how the microprocessor uses the data from the sensor to decide if the alarm must sound.",
+      "marks": 3,
+      "points": [
+       "The sensor sends data to the microprocessor all the time (through an ADC)",
+       "The microprocessor compares the data with a pre-set value",
+       "If the data is outside the limit, it sends a signal to sound the alarm (through an actuator)",
+       "If the data is within the limit, no action is taken and the process repeats"
+      ],
+      "asks": "Write the steps in order. Three steps earn 3 marks.",
+      "model": [
+       [
+        "The sensor sends data to the microprocessor all the time.",
+        1
+       ],
+       [
+        "The microprocessor compares the data with a pre-set value.",
+        1
+       ],
+       [
+        "If the data shows that somebody is there, it sends a signal to sound the alarm.",
+        1
+       ],
+       [
+        "If not, nothing happens and the process repeats.",
+        0
+       ]
+      ],
+      "why": "It goes from the input, through the decision, to the output.",
+      "mistake": "Writing that the sensor sounds the alarm. The microprocessor makes this decision.",
+      "lesson": "control-and-monitoring-systems"
+     }
+    ]
+   },
+   {
+    "no": "5",
+    "context": "<p>A photographer is choosing a new drive for the computer in her studio. She can buy a solid-state drive (SSD) or a magnetic hard disk drive (HDD).</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Compare",
+      "q": "Compare an SSD with an HDD.",
+      "marks": 3,
+      "points": [
+       "An SSD reads and writes data faster than an HDD",
+       "An HDD costs less for each gigabyte than an SSD",
+       "An HDD has moving parts, but an SSD does not",
+       "An SSD is quieter than an HDD",
+       "An SSD uses less power than an HDD",
+       "An HDD is more easily damaged by a knock than an SSD",
+       "Both keep their data when the power is off",
+       "An HDD can usually hold more data than an SSD",
+       "An SSD usually lasts longer than an HDD",
+       "An SSD produces less heat than an HDD",
+       "An SSD can be much smaller than an HDD"
+      ],
+      "asks": "Write about both drives in every point. Three comparisons earn 3 marks.",
+      "model": [
+       [
+        "An SSD opens large photos faster than an HDD.",
+        1
+       ],
+       [
+        "An HDD costs less for each gigabyte than an SSD.",
+        1
+       ],
+       [
+        "An HDD has moving parts, but an SSD has none.",
+        1
+       ]
+      ],
+      "why": "Each sentence names both drives and compares the same feature.",
+      "mistake": "Writing “An SSD is fast. An HDD is cheap.” These are two facts, but they do not compare the drives.",
+      "lesson": "comparison-of-storage-media"
+     }
+    ]
+   },
+   {
+    "no": "6",
+    "context": "<p>An old monastery is now a guest house. The office computers are on a wired network, and the guests use a wireless network. The guest house also has a bridge, a switch and a router.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "State",
+      "q": "State the purpose of the bridge.",
+      "marks": 1,
+      "points": [
+       "It joins the two networks so that they work as one (devices on both can share data)"
+      ],
+      "asks": "Write one short fact.",
+      "model": [
+       [
+        "It joins the wired and the wireless network, so that they work as one.",
+        1
+       ]
+      ],
+      "why": "It says what a bridge does in this building.",
+      "mistake": "Writing “It connects to the internet”. That is the job of the router.",
+      "lesson": "network-devices"
+     },
+     {
+      "no": "(b)",
+      "word": "Compare",
+      "q": "Compare a router with a switch.",
+      "marks": 2,
+      "points": [
+       "A router joins networks together, but a switch joins the devices in one network",
+       "A router uses IP addresses, but a switch uses MAC addresses",
+       "Both send data to the correct place, and not to every device",
+       "A router connects a network to the internet, but a switch does not",
+       "A router chooses the best route to another network, but a switch works inside one network"
+      ],
+      "asks": "Write about both devices in each point. Two comparisons earn 2 marks.",
+      "model": [
+       [
+        "A router joins different networks, but a switch joins the devices in one network.",
+        1
+       ],
+       [
+        "A router uses IP addresses, but a switch uses MAC addresses.",
+        1
+       ]
+      ],
+      "why": "Each sentence has the same feature for both devices.",
+      "mistake": "Writing about only the router. A comparison needs both.",
+      "lesson": "network-devices"
+     },
+     {
+      "no": "(c)",
+      "word": "Describe",
+      "q": "Describe the two main parts of a data packet.",
+      "marks": 2,
+      "points": [
+       "The header contains the address that the packet is sent to (and other data about the packet)",
+       "The payload is the actual data that is being sent"
+      ],
+      "asks": "Name each part and say what it contains. Each part earns 1 mark.",
+      "model": [
+       [
+        "The header contains the address of the device that the packet is going to.",
+        1
+       ],
+       [
+        "The payload is the data that is being sent.",
+        1
+       ]
+      ],
+      "why": "It names both parts and says what is in them.",
+      "mistake": "Writing only the names. “Describe” needs some detail about each one.",
+      "lesson": "network-devices"
+     }
+    ]
+   },
+   {
+    "no": "7",
+    "context": "<p>A museum stores valuable old maps. The network manager is writing rules for the passwords that the staff use.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Suggest",
+      "q": "Suggest two rules for the passwords.",
+      "marks": 2,
+      "points": [
+       "Use at least 8 characters",
+       "Mix letters, numbers and symbols",
+       "Mix capital and small letters",
+       "Do not use names, birthdays or common words",
+       "Change the password regularly",
+       "Do not tell anybody the password or write it down",
+       "Do not use the same password for other accounts"
+      ],
+      "asks": "Write two different rules. Each one earns 1 mark.",
+      "model": [
+       [
+        "The password must have at least 8 characters.",
+        1
+       ],
+       [
+        "It must contain letters, numbers and symbols.",
+        1
+       ]
+      ],
+      "why": "Both rules make a password harder to guess.",
+      "mistake": "Writing an example of a password. The question asks for rules.",
+      "lesson": "using-passwords"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "The network locks an account when a wrong password is typed three times. Explain how this helps to protect the network.",
+      "marks": 2,
+      "points": [
+       "A hacker (or special software) may try many passwords until one is right",
+       "The lock stops this after three tries, so the hacker cannot get in by guessing"
+      ],
+      "asks": "Say what a hacker might do and how the lock stops it. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "A hacker may use software that tries thousands of passwords.",
+        1
+       ],
+       [
+        "The account is locked after three tries, so the software cannot find the right one.",
+        1
+       ]
+      ],
+      "why": "It gives the threat first and then the protection.",
+      "mistake": "Writing “It helps people who forget passwords”. The lock makes this harder for them.",
+      "lesson": "using-passwords"
+     }
+    ]
+   },
+   {
+    "no": "8",
+    "context": "<p>The traffic lights in a large town are connected to one computer system. Cameras and sensors measure how many cars are waiting at each junction.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain how this system could reduce journey times.",
+      "marks": 2,
+      "points": [
+       "The computer uses the data to find the roads with the most traffic",
+       "These roads get a longer green light, so the cars there wait for less time",
+       "Traffic can be sent another way if there is an accident"
+      ],
+      "asks": "Say what the computer does with the data and what the result is. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "The computer finds the roads that have the most cars.",
+        1
+       ],
+       [
+        "It gives them a longer green light, so the queues are shorter.",
+        1
+       ]
+      ],
+      "why": "It goes from the data to the action and then to the result.",
+      "mistake": "Writing “The lights are faster”. Say what the system changes.",
+      "lesson": "effects-of-ict-on-transport"
+     },
+     {
+      "no": "(b)",
+      "word": "Describe",
+      "q": "Describe one way in which a hacker could cause danger in the town by attacking this system.",
+      "marks": 2,
+      "points": [
+       "The hacker could change the program or the signals of the lights",
+       "For example, all the lights at a junction could turn green together, and cars could crash",
+       "The hacker could switch off the lights, which could cause accidents or delay ambulances"
+      ],
+      "asks": "Say what the hacker does and what could happen on the road. Two points earn 2 marks.",
+      "model": [
+       [
+        "The hacker could make all the lights at a junction turn green at the same time.",
+        1
+       ],
+       [
+        "Cars from different roads could then crash into each other.",
+        1
+       ]
+      ],
+      "why": "It gives one attack and its dangerous result.",
+      "mistake": "Writing “The hacker could steal data”. The question asks about danger in the town.",
+      "lesson": "effects-of-ict-on-transport"
+     }
+    ]
+   },
+   {
+    "no": "9",
+    "context": "<p>A village clinic has one nurse. The nearest doctor is 200 km away. The clinic is thinking about using an expert system to help the nurse to find out what is wrong with a patient.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Discuss",
+      "q": "Discuss the advantages and disadvantages of using an expert system in this clinic.",
+      "marks": 6,
+      "points": [
+       "Advantage: expert knowledge is available in the village at any time",
+       "Advantage: patients may not have to travel to a doctor",
+       "Advantage: the system holds the knowledge of many experts and does not forget anything",
+       "Advantage: it gives the same advice each time for the same symptoms",
+       "Advantage: it shows how likely each illness is and explains its reasons",
+       "Advantage: it is never tired, and feelings do not change its advice",
+       "Disadvantage: it has no common sense",
+       "Disadvantage: if a fact, a rule or an answer is wrong, the advice may be wrong",
+       "Disadvantage: it cannot see that a patient is afraid or show kindness",
+       "Disadvantage: it is expensive to buy and to keep up to date",
+       "Disadvantage: the nurse must be trained to use it",
+       "Disadvantage: the nurse may trust it too much and not ask a doctor",
+       "Conclusion: a decision with a reason that fits the clinic"
+      ],
+      "asks": "Write about both sides, then give a conclusion. Each good point earns 1 mark, up to 6.",
+      "model": [
+       [
+        "The nurse can get expert advice at any time, even though the doctor is far away.",
+        1
+       ],
+       [
+        "Some patients will not have to make a long journey.",
+        1
+       ],
+       [
+        "The system holds the knowledge of many doctors and shows how likely each illness is.",
+        1
+       ],
+       [
+        "However, if the nurse types in a wrong symptom, the advice could be wrong.",
+        1
+       ],
+       [
+        "The system also cannot see that a patient is afraid, as a person can.",
+        1
+       ],
+       [
+        "In conclusion, the clinic should use the system to help the nurse, but a doctor should check serious cases.",
+        1
+       ]
+      ],
+      "why": "It has points for both sides, and they fit a village that is far from a doctor.",
+      "mistake": "Writing general points about computers. Link each point to the nurse, the patients or the village.",
+      "lesson": "expert-systems"
+     }
+    ]
+   },
+   {
+    "no": "10",
+    "context": "<p>Nico is nine and was born without a left hand. A hospital makes a prosthetic (artificial) hand for him with a 3D printer.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe how the prosthetic hand is made so that it fits Nico.",
+      "marks": 3,
+      "points": [
+       "Nico’s arm is scanned",
+       "The scan is used to make a 3D design on a computer (with CAD software)",
+       "The design is sent to the 3D printer",
+       "The printer builds the hand in thin layers, one on top of another"
+      ],
+      "asks": "Write the steps in order. Three steps earn 3 marks.",
+      "model": [
+       [
+        "Nico’s arm is scanned to get the exact size and shape.",
+        1
+       ],
+       [
+        "The scan is used to make a 3D design with CAD software.",
+        1
+       ],
+       [
+        "The printer builds the hand from this design in thin layers.",
+        1
+       ]
+      ],
+      "why": "The scan explains why it fits, and the layers explain how it is made.",
+      "mistake": "Writing only “It is printed”. Say how the printer knows the shape and how it builds the object.",
+      "lesson": "computers-in-medicine"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give two reasons why a 3D-printed hand is suitable for a child.",
+      "marks": 2,
+      "points": [
+       "It is cheap, so it can be replaced when the child grows",
+       "A new, larger one can be made quickly from the same design",
+       "It is made to fit exactly, so it is comfortable",
+       "It is light",
+       "The child can choose the colour or the style"
+      ],
+      "asks": "Write two reasons that fit a child. Each one earns 1 mark.",
+      "model": [
+       [
+        "It costs little, so it can be replaced as the child grows.",
+        1
+       ],
+       [
+        "A larger one can be printed quickly.",
+        1
+       ]
+      ],
+      "why": "Children grow fast, so cost and speed are important.",
+      "mistake": "Writing “It works better than a real hand”. This is not true.",
+      "lesson": "computers-in-medicine"
+     }
+    ]
+   },
+   {
+    "no": "11",
+    "context": "<p>The lost property office of a railway company writes every item in a large paper book. When a passenger asks for a lost item, one of the three members of staff looks through the book. A systems analyst is studying this system.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two problems that the analyst could find with the paper book.",
+      "marks": 2,
+      "points": [
+       "It takes a long time to find an item",
+       "Only one person can use the book at a time",
+       "Handwriting may be hard to read",
+       "There is no copy if the book is lost or damaged",
+       "Mistakes are hard to correct"
+      ],
+      "asks": "Write two separate problems. Each one earns 1 mark.",
+      "model": [
+       [
+        "It takes a long time to look through the pages for one item.",
+        1
+       ],
+       [
+        "There is no copy if the book is lost.",
+        1
+       ]
+      ],
+      "why": "Both are problems that a computer system could solve.",
+      "mistake": "Writing “It is old”. Say what goes wrong because of the book.",
+      "lesson": "stage-1-systems-analysis"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why the analyst should interview the staff instead of giving them a questionnaire.",
+      "marks": 2,
+      "points": [
+       "There are only three people, so interviews do not take too long",
+       "The analyst can explain a question or ask more questions, so the answers have more detail",
+       "The questions can be changed to suit each person",
+       "Everybody will give answers, but a questionnaire may not be completed or returned"
+      ],
+      "asks": "Use the number of staff and what an interview allows. Two points earn 2 marks.",
+      "model": [
+       [
+        "There are only three people, so interviews will not take long.",
+        1
+       ],
+       [
+        "The analyst can ask extra questions to get more detail.",
+        1
+       ]
+      ],
+      "why": "It uses the information in the question and a strength of interviews.",
+      "mistake": "Writing “Interviews are quicker”. They are slower for each person. They are suitable here because the group is small.",
+      "lesson": "stage-1-systems-analysis"
+     }
+    ]
+   },
+   {
+    "no": "12",
+    "context": "<p>The analyst designs a screen form and a database for the lost property office. Every item gets an Item_code made of two letters and four digits, such as LP0483.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the most suitable form control for each field: (i) Colour, which is chosen from a list of 15 colours, (ii) Returned, which is either yes or no.",
+      "marks": 2,
+      "points": [
+       "(i) Drop-down list (menu or combo box)",
+       "(ii) Check box (or option/radio buttons)"
+      ],
+      "asks": "Name one control for each field. Each correct name earns 1 mark.",
+      "model": [
+       [
+        "(i) A drop-down list",
+        1
+       ],
+       [
+        "(ii) A check box",
+        1
+       ]
+      ],
+      "why": "A drop-down list saves space when there are many choices. A check box is ticked or empty, which suits yes or no.",
+      "mistake": "Writing “text box”. The user could then type anything, with spelling mistakes.",
+      "lesson": "stage-3a-development"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why the field length of Item_code should be set to 6.",
+      "marks": 2,
+      "points": [
+       "Every code has exactly 6 characters",
+       "So a code that is too long cannot be typed (fewer errors)",
+       "No storage space is wasted"
+      ],
+      "asks": "Say what is true about the codes and what the field length does. Two points earn 2 marks.",
+      "model": [
+       [
+        "Every code has 6 characters, such as LP0483.",
+        1
+       ],
+       [
+        "This means that the field does not waste storage space, and a longer code cannot be typed by mistake.",
+        1
+       ]
+      ],
+      "why": "It uses the example code and gives the effect of the setting.",
+      "mistake": "Writing “It checks that the code is correct”. A wrong code can also have 6 characters.",
+      "lesson": "stage-2-design"
+     }
+    ]
+   },
+   {
+    "no": "13",
+    "context": "<p>The new lost property system must be tested. The developer first writes a test plan.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Give",
+      "q": "Give three items that should be included for each test in the test plan.",
+      "marks": 3,
+      "points": [
+       "The number of the test (or what is being tested)",
+       "The test data that is used",
+       "The type of test data (normal, abnormal or extreme)",
+       "The expected result",
+       "The actual result",
+       "The remedial action (what is done to correct an error)"
+      ],
+      "asks": "Write three headings from a test plan. Each one earns 1 mark.",
+      "model": [
+       [
+        "The test data",
+        1
+       ],
+       [
+        "The expected result",
+        1
+       ],
+       [
+        "The actual result",
+        1
+       ]
+      ],
+      "why": "These items let the tester see if the system does what it should.",
+      "mistake": "Writing “normal, abnormal and extreme”. These are three examples of one item: the type of test data.",
+      "lesson": "stage-3b-testing"
+     }
+    ]
+   },
+   {
+    "no": "14",
+    "context": "<p>Mr Okoro gets a phone call. The caller says: “I work for your bank. Somebody is stealing your money. Tell me your PIN now, and I will stop them.”</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the type of threat in this phone call.",
+      "marks": 1,
+      "points": [
+       "Vishing"
+      ],
+      "asks": "Write the name of one threat.",
+      "model": [
+       [
+        "Vishing",
+        1
+       ]
+      ],
+      "why": "Vishing is phishing by voice.",
+      "mistake": "Writing “phishing”. Phishing uses emails, so it is not exact enough here.",
+      "lesson": "threats-to-data"
+     },
+     {
+      "no": "(b)",
+      "word": "Suggest",
+      "q": "Suggest two things that Mr Okoro should do.",
+      "marks": 2,
+      "points": [
+       "Refuse to give the PIN or any other details",
+       "End the call",
+       "Call the bank on its official number",
+       "Report the call to the bank, the police or the phone company",
+       "Block the number"
+      ],
+      "asks": "Write two sensible actions. Each one earns 1 mark.",
+      "model": [
+       [
+        "He should end the call without giving his PIN.",
+        1
+       ],
+       [
+        "He should ring the bank on the number that is printed on his card.",
+        1
+       ]
+      ],
+      "why": "The first action keeps his data safe, and the second finds out the truth.",
+      "mistake": "Writing “He should ask the caller for proof”. A criminal can lie about this too.",
+      "lesson": "threats-to-data"
+     },
+     {
+      "no": "(c)",
+      "word": "State",
+      "q": "State how smishing is different from this threat.",
+      "marks": 1,
+      "points": [
+       "Smishing uses text messages (SMS), not a phone call"
+      ],
+      "asks": "Write one short fact.",
+      "model": [
+       [
+        "Smishing uses a text message and not a phone call.",
+        1
+       ]
+      ],
+      "why": "It names the one main difference.",
+      "mistake": "Writing that smishing steals personal data. Both threats do this.",
+      "lesson": "threats-to-data"
+     }
+    ]
+   },
+   {
+    "no": "15",
+    "context": "<p>In the control room of a small theatre, a heavy printer stands on a thin shelf above a desk. A cable runs across the doorway.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe two accidents that could happen in this room.",
+      "marks": 2,
+      "points": [
+       "The shelf could break, and the printer could fall on somebody and injure them",
+       "A person could trip over the cable and fall",
+       "The printer could fall and damage other equipment or cause an electric shock"
+      ],
+      "asks": "Say what could happen to a person because of each danger. Each accident earns 1 mark.",
+      "model": [
+       [
+        "The thin shelf could break, and the printer could fall on a person at the desk.",
+        1
+       ],
+       [
+        "Somebody who walks through the doorway could trip over the cable.",
+        1
+       ]
+      ],
+      "why": "Each sentence links a danger in the room to an injury.",
+      "mistake": "Writing “The shelf is thin”. This is the danger. Say what accident it could cause.",
+      "lesson": "physical-safety-issues"
+     },
+     {
+      "no": "(b)",
+      "word": "Suggest",
+      "q": "Suggest one change that would prevent one of these accidents.",
+      "marks": 1,
+      "points": [
+       "Put the printer on a strong table (or on the floor)",
+       "Cover the cable or fix it along the wall",
+       "Use a wireless connection"
+      ],
+      "asks": "Write one sensible change.",
+      "model": [
+       [
+        "Put the printer on a strong table.",
+        1
+       ]
+      ],
+      "why": "A strong table can hold the weight of the printer.",
+      "mistake": "Writing “Be careful”. This does not remove the danger.",
+      "lesson": "physical-safety-issues"
+     }
+    ]
+   },
+   {
+    "no": "16",
+    "context": "<p>A detective sends a secret report to a colleague by email. She encrypts the report first.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Describe",
+      "q": "Describe what happens to the report when it is encrypted and when her colleague receives it.",
+      "marks": 2,
+      "points": [
+       "Encryption software uses a key to scramble the report, so that it makes no sense",
+       "The colleague uses the decryption key to change it back into text that can be read"
+      ],
+      "asks": "Write one point about the sender and one about the receiver. Each one earns 1 mark.",
+      "model": [
+       [
+        "The software uses an encryption key to scramble the report.",
+        1
+       ],
+       [
+        "The colleague uses the decryption key to turn it back into text that can be read.",
+        1
+       ]
+      ],
+      "why": "It covers both ends of the process and says what the keys do.",
+      "mistake": "Writing “The report cannot be stolen”. It can be stolen, but it cannot be understood without the key.",
+      "lesson": "protection-of-data"
+     }
+    ]
+   },
+   {
+    "no": "17",
+    "context": "<p>A small company has made a program that designs gardens. It sells the program on a disc in a box.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Give",
+      "q": "Give two ways in which the company could make it harder to use or sell illegal copies.",
+      "marks": 2,
+      "points": [
+       "Ask for a serial number (product key) when the program is installed",
+       "Put a hologram on the box or the disc",
+       "Use product activation over the internet",
+       "Supply a dongle that must be plugged in",
+       "Make the program run only if the original disc is in the drive",
+       "Include a licence agreement that the user must accept"
+      ],
+      "asks": "Write two different methods. Each one earns 1 mark.",
+      "model": [
+       [
+        "Ask for a unique serial number when the program is installed.",
+        1
+       ],
+       [
+        "Put a hologram on the box, which is hard to copy.",
+        1
+       ]
+      ],
+      "why": "One method stops the program from being installed, and the other shows that a box is genuine.",
+      "mistake": "Writing “Use a strong password”. This protects an account, not a program.",
+      "lesson": "copyright"
+     }
+    ]
+   },
+   {
+    "no": "18",
+    "context": "<p>A theatre group has 120 members in many towns. The secretary sends them news about the next play by email.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two advantages for the group of using email instead of letters.",
+      "marks": 2,
+      "points": [
+       "An email arrives in seconds",
+       "It costs almost nothing to send",
+       "One email can be sent to all the members at once",
+       "Files such as the script can be attached",
+       "Members can read it anywhere on a phone",
+       "No paper is used"
+      ],
+      "asks": "Write two separate points. Each one earns 1 mark.",
+      "model": [
+       [
+        "One email reaches all 120 members in seconds.",
+        1
+       ],
+       [
+        "There is no cost for paper and stamps.",
+        1
+       ]
+      ],
+      "why": "Both points compare email with letters for a large group.",
+      "mistake": "Writing “It is better”. Say what is better about it.",
+      "lesson": "communicating-with-email"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "The secretary has put all 120 addresses in an email group. Explain how this helps her.",
+      "marks": 2,
+      "points": [
+       "She types the name of the group once and not 120 addresses",
+       "So she saves time, and nobody is left out by mistake",
+       "She makes fewer typing mistakes in the addresses"
+      ],
+      "asks": "Say what she does with the group and what the result is. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "She only has to choose the name of the group, and not type 120 addresses.",
+        1
+       ],
+       [
+        "This saves time, and no member is forgotten.",
+        1
+       ]
+      ],
+      "why": "It links the feature to the work that it saves.",
+      "mistake": "Writing “The members can talk to each other”. An email group is a list of addresses, not a chat.",
+      "lesson": "communicating-with-email"
+     }
+    ]
+   },
+   {
+    "no": "19",
+    "context": "<p>A library lends jigsaw puzzles. Part of its PUZZLE table is shown.</p>",
+    "show": [
+     "puzzle-table"
+    ],
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give the search criteria that find puzzles that have the word Castle in the title and more than 500 pieces.",
+      "marks": 2,
+      "points": [
+       "Title LIKE \"*Castle*\" (with a star on both sides)",
+       "AND Pieces > 500"
+      ],
+      "asks": "Write one criterion for each field and join them with AND. Each correct part earns 1 mark.",
+      "model": [
+       [
+        "Title LIKE \"*Castle*\"",
+        1
+       ],
+       [
+        "AND Pieces > 500",
+        1
+       ]
+      ],
+      "why": "The stars stand for any characters before and after the word. AND is needed because both things must be true.",
+      "mistake": "Writing Title = \"Castle\". This finds only a puzzle with exactly this title.",
+      "lesson": "unit:data-manipulation"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State the most suitable data type for the All_pieces_there field.",
+      "marks": 1,
+      "points": [
+       "Boolean (logical, Yes/No)"
+      ],
+      "asks": "Write the name of one data type.",
+      "model": [
+       [
+        "Boolean",
+        1
+       ]
+      ],
+      "why": "The field has only two possible values: Yes or No.",
+      "mistake": "Writing “text”. Text would work, but Boolean is the best choice for two values.",
+      "lesson": "unit:data-manipulation"
+     },
+     {
+      "no": "(c)",
+      "word": "Describe",
+      "q": "A second table, called LOAN, is linked to the PUZZLE table. Describe the difference between a primary key and a foreign key.",
+      "marks": 2,
+      "points": [
+       "A primary key is unique for each record in its own table",
+       "A foreign key is a field that matches the primary key of another table, and it links the two tables",
+       "The values in a foreign key can be repeated"
+      ],
+      "asks": "Write about both keys. Each one earns 1 mark.",
+      "model": [
+       [
+        "A primary key is different for every record in its table.",
+        1
+       ],
+       [
+        "A foreign key matches the primary key of another table, so it links the two tables.",
+        1
+       ]
+      ],
+      "why": "It gives the job of each key.",
+      "mistake": "Writing that a foreign key must be unique. Its values can be repeated.",
+      "lesson": "unit:data-manipulation"
+     }
+    ]
+   },
+   {
+    "no": "20",
+    "context": "<p>Greta makes candles. She sells them only in full boxes of 12. She uses a spreadsheet to work out how many boxes she can fill.</p><p>Cell C2 contains <strong>=INT(B2/12)</strong>, and this is copied down to C4.</p>",
+    "show": [
+     "candle-sheet"
+    ],
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "State",
+      "q": "State what is displayed in cell C3.",
+      "marks": 1,
+      "points": [
+       "6"
+      ],
+      "asks": "Work out the formula for row 3 and write the value.",
+      "model": [
+       [
+        "6",
+        1
+       ]
+      ],
+      "why": "80 ÷ 12 = 6.67, and INT removes the decimal part.",
+      "mistake": "Writing 7. INT always goes down to the whole number below.",
+      "lesson": "unit:data-analysis"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why Greta uses INT and not ROUND.",
+      "marks": 2,
+      "points": [
+       "INT always gives the whole number below (it removes the decimal part)",
+       "ROUND could go up to the next number, which would count a box that is not full"
+      ],
+      "asks": "Say what each function would do with a number such as 6.67. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "INT removes the decimal part, so only full boxes are counted.",
+        1
+       ],
+       [
+        "ROUND would change 6.67 to 7, but the seventh box is not full.",
+        1
+       ]
+      ],
+      "why": "It compares both functions and links them to the boxes.",
+      "mistake": "Writing “INT is more accurate”. Say what each function does.",
+      "lesson": "unit:data-analysis"
+     },
+     {
+      "no": "(c)",
+      "word": "Give",
+      "q": "The price of a box is in cell G1. Give a formula for cell D2 that works out the value of the full boxes and can be copied down to D4.",
+      "marks": 2,
+      "points": [
+       "C2 multiplied by G1 (=C2*G1)",
+       "An absolute reference to G1 ($G$1 or G$1), or a named cell"
+      ],
+      "asks": "The correct calculation earns 1 mark, and the absolute reference earns 1 mark.",
+      "model": [
+       [
+        "=C2*$G$1",
+        2
+       ]
+      ],
+      "why": "The number of boxes changes in each row, but the price is always in the same cell.",
+      "mistake": "Writing =C2*G1. It is correct in D2, but it changes to =C3*G2 in the next row, which is wrong.",
+      "lesson": "unit:data-analysis"
+     }
+    ]
+   },
+   {
+    "no": "21",
+    "context": "<p>A sports club types 400 paper membership forms into its new database.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe how double data entry is used to find typing errors.",
+      "marks": 2,
+      "points": [
+       "The data is typed in twice (often by two different people)",
+       "The computer compares the two versions",
+       "The user is told about any differences, which are then checked with the paper form"
+      ],
+      "asks": "Write the steps in order. Two steps earn 2 marks.",
+      "model": [
+       [
+        "The data on each form is typed in twice.",
+        1
+       ],
+       [
+        "The computer compares the two versions and shows any differences.",
+        1
+       ]
+      ],
+      "why": "It says what people do and what the computer does.",
+      "mistake": "Writing that a person reads the data on the screen. That is a visual check.",
+      "lesson": "unit:proofing"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State why validation is needed as well as double data entry.",
+      "marks": 1,
+      "points": [
+       "Double data entry only checks that the data matches the form, but validation checks that the data is sensible (the form itself could be wrong)"
+      ],
+      "asks": "Write one short fact that shows what validation adds.",
+      "model": [
+       [
+        "The form itself could contain a value that is not sensible, and only validation finds this.",
+        1
+       ]
+      ],
+      "why": "It says what double data entry cannot do.",
+      "mistake": "Writing “They are the same”. Verification checks for copying errors, and validation checks that data is reasonable.",
+      "lesson": "unit:proofing"
+     }
+    ]
+   }
+  ]
+ }
+}

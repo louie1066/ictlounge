@@ -2191,7 +2191,7 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
         entry["m"] = question_marks(q)
         heads = "".join(f'<th scope="col">{esc(c)} <span aria-hidden="true">(&#10003;)</span></th>' for c in q["columns"])
         rows = "".join(
-            f'<tr><th scope="row">{esc(text)}</th>' + "".join(
+            f'<tr data-row="{r}"><th scope="row">{esc(text)}</th>' + "".join(
                 f'<td><label class="pp-tick{" is-answer" if solved and c == right else ""}"><input type="radio" name="q{n}-{r}" value="{c}" '
                 f'aria-label="{esc(text)} {esc(col)}"{(" checked" if c == right else "") + " disabled" if solved else ""}></label></td>'
                 for c, col in enumerate(q["columns"])) + "</tr>"
@@ -2202,7 +2202,7 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
         # One column of tick boxes. js/quiz.js stops the visitor ticking more than the number asked for (data-pick).
         entry["pick"] = [k for k, text in enumerate(q["items"]) if text in q["pick"]]
         rows = "".join(
-            f'<tr><th scope="row">{esc(text)}</th><td><label class="pp-tick{" is-answer" if solved and k in entry["pick"] else ""}">'
+            f'<tr data-row="{k}"><th scope="row">{esc(text)}</th><td><label class="pp-tick{" is-answer" if solved and k in entry["pick"] else ""}">'
             f'<input type="checkbox" name="q{n}" value="{k}" aria-label="{esc(text)}"{(" checked" if k in entry["pick"] else "") + " disabled" if solved else ""}></label></td></tr>'
             for k, text in enumerate(q["items"]))
         answers = (f'<table class="lesson-table pp-ticks" data-pick="{len(q["pick"])}"><thead><tr><td></td><th scope="col">Tick '
