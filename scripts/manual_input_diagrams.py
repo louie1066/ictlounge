@@ -71,11 +71,47 @@ def move_files():
 def edit_image():
     pic = B(150, 90, 500, 360, "#7dd3fc") + C(540, 170, 42, "#facc15", "none", 0) + '<clipPath id="i"><rect x="150" y="90" width="500" height="360"/></clipPath><g clip-path="url(#i)">' + P("M80 470 L300 190 L470 470 Z", "#64748b", "none", 0) + P("M340 470 L520 270 L720 470 Z", "#475569", "none", 0) + P("M264 236 L300 190 L330 240 L312 232 L298 250 L284 232 Z", "#ffffff", "none", 0) + '</g>'
     save("edit-image", 800, 600, B(0, 0, 800, 600, "#f1f5f9") + pic + f'<rect x="150" y="90" width="500" height="360" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-dasharray="18 10"/>' + "".join(R(x - 14, y - 14, 28, 28, "#ffffff", 0, "#1d4ed8", 6) for x in (150, 400, 650) for y in (90, 270, 450) if (x, y) != (400, 270)) + ar(706, 462, 770, 520, "#b91c1c", 9, 26) + pointer(648, 448, 1.8) + mid(330, 540, "Drag to change the size", 38, INK, True))
-def remote_signals():
-    tv = R(40, 60, 400, 260, "#1f2933", 12, INK, 5) + B(58, 78, 364, 224, "#38bdf8") + mid(240, 170, "Volume", 42, "#ffffff", True) + "".join(B(104 + i*40, 200, 28, 62, "#facc15" if i < 5 else "#0c4a6e", 4) for i in range(7)) + P("M140 330 H340", s=INK, sw=14) + C(240, 312, 6, "#dc2626", "#ffffff", 2)
-    patt = lambda y, name, code: R(40, y, 470, 92, CREAM, 10, INK, 3) + mid(142, y + 58, name, 34, INK, True) + "".join(B(252 + sum(code[:i])*15, y + 28, c*15, 36, "#dc2626") for i, c in enumerate(code) if i % 2 == 0)
-    waves = "".join(P(f"M{520 - k*34} {204 + k*6} Q{546 - k*40} {278 + k*2} {600 - k*34} {330 + k*8}", s="#dc2626", sw=9) for k in range(3))
-    save("remote-signals", 800, 600, B(0, 0, 800, 600, "#f0f9ff") + tv + waves + turn(-52, G(640, 390, 2.0, remote()), 640, 390) + patt(376, "Volume up", (1, 1, 3, 1, 1, 1, 2, 2, 3)) + patt(488, "Volume down", (3, 1, 1, 2, 2, 1, 1, 1, 3)).replace("Volume down", "Vol. down"))
+def remote_signals():        # press a button -> an infrared pattern travels to the TV -> the volume changes
+    def num(x, y, n): return C(x, y, 24, "#1d4ed8", "none", 0) + mid(x, y + 11, n, 30, "#ffffff", True)
+    room = B(0, 0, 800, 600, "#eff6ff") + B(0, 330, 800, 40, "#e2e8f0")
+    tv = R(400, 40, 370, 240, "#111827", 14) + B(414, 54, 342, 206, "#0ea5e9") + mid(585, 120, "Volume 6", 40, "#ffffff", True)
+    tv += "".join(R(446 + i*36, 222 - (18 + i*10), 24, 18 + i*10, "#facc15" if i < 6 else "#075985", 4, "none", 0) for i in range(8))
+    tv += B(560, 280, 50, 28, "#374151") + R(505, 304, 160, 16, "#111827", 6) + R(466, 262, 42, 14, "#7f1d1d", 4, "none", 0) + C(487, 269, 5, "#f87171", "none", 0)
+    waves = "".join(P(f"M{x} 232 Q{x + 30} 270 {x} 308", s="#dc2626", sw=9) for x in (312, 350, 388))
+    hold = P("M10 396 L86 322 L170 348 L84 396 Z", SKIN, INK, 4) + turn(80, G(175, 290, 1.55, remote()), 175, 290)
+    thumb = R(96, 304, 104, 56, SKIN, 26, INK, 4) + P("M122 306 V332 M148 306 V332 M174 306 V332", s="#a16207", sw=3)
+    def patt(y, name, code):
+        x, out = 330, ""
+        for i, c in enumerate(code):
+            if i % 2 == 0: out += R(x, y + 18, c*20, 40, "#dc2626", 3, "none", 0)
+            x += c*20
+        return R(40, y, 720, 76, "#ffffff", 12, "#94a3b8", 3) + T(64, y + 49, name, 32, INK, True) + P(f"M330 {y + 58} H740", s=INK, sw=3) + out
+    body = room + tv + thumb + hold + waves + num(52, 196, "1") + T(86, 206, "Press a button", 30, INK, True) + num(52, 52, "2") + T(86, 62, "Infrared signal", 30, INK, True) + T(86, 100, "reaches the TV", 30)
+    body += patt(412, "Volume up", (2, 1, 1, 1, 3, 1, 1, 1, 3, 1, 2)) + patt(506, "Volume down", (1, 1, 3, 1, 1, 1, 2, 2, 1, 1, 3))
+    save("remote-signals-2", 800, 600, body)
+
+def driving_wheel_uses():    # the view from the driver's seat for each use
+    def wheel_view(x, y, s=1):
+        return G(x, y, s, C(0, 0, 62, "none", INK, 20) + P("M-60 0 H60 M0 0 V60", s="#374151", sw=16) + C(0, 0, 19, "#dc2626", INK, 3)
+                 + C(-58, 14, 15, SKIN, INK, 3) + C(58, 14, 15, SKIN, INK, 3))
+    def scene(i, x, y, w, h, extra):
+        cx = x + w/2
+        g = B(x, y, w, h, "#bfdbfe") + B(x, y + h*.42, w, h*.58, "#86efac")
+        g += P(f"M{cx - 16} {y + h*.42} H{cx + 16} L{cx + w*.42} {y + h} H{cx - w*.42} Z", "#64748b", "none", 0)
+        g += P(f"M{cx} {y + h*.48} v14 M{cx} {y + h*.62} v20", s="#fde68a", sw=7) + extra
+        return f'<clipPath id="s{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/></clipPath><g clip-path="url(#s{i})">{g}</g>' + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="{INK}" stroke-width="5"/>'
+    def small_car(x, y, col): return R(x - 30, y - 14, 60, 26, col, 7) + R(x - 20, y - 30, 40, 20, col, 7) + B(x - 14, y - 25, 28, 10, "#e0f2fe") + B(x - 27, y + 10, 12, 12, INK) + B(x + 15, y + 10, 12, 12, INK)
+    game = small_car(350, 138, "#dc2626") + small_car(262, 112, "#facc15") + R(30, 30, 118, 38, "#111827", 8, "none", 0) + mid(89, 57, "LAP 2/3", 24, "#ffffff", True) + wheel_view(300, 212, .9)
+    learn = R(34, 320, 52, 52, "#ffffff", 6) + P("M50 330 V362 H74", s="#dc2626", sw=11) + B(245, 362, 8, 80, "#374151") + R(230, 318, 38, 80, "#111827", 8) + "".join(C(249, 334 + k*24, 9, c, "none", 0) for k, c in enumerate(("#ef4444", "#78350f", "#14532d"))) + wheel_view(154, 452, .66)
+    big = (R(322, 342, 72, 52, "#94a3b8", 5) + P("M394 356 H418 L432 374 V394 H394 Z", "#1d4ed8", INK, 3) + C(342, 398, 11, INK) + C(372, 398, 11, INK) + C(414, 398, 11, INK)
+           + R(446, 336, 74, 62, "#f97316", 10) + "".join(B(454 + k*21, 346, 15, 18, "#fef3c7") for k in range(3)) + C(462, 402, 11, INK) + C(504, 402, 11, INK)
+           + R(536, 330, 40, 72, "#dc2626", 14) + R(543, 340, 26, 22, "#fecaca", 5) + C(547, 386, 5, "#fde68a", "none", 0) + C(565, 386, 5, "#fde68a", "none", 0) + wheel_view(446, 452, .66))
+    cap = lambda x, y, t: mid(x, y, t, 27, INK, True)
+    body = scene(1, 14, 14, 572, 236, game) + cap(300, 284, "Racing games")
+    body += scene(2, 14, 304, 279, 196, learn) + scene(3, 307, 304, 279, 196, big)
+    body += cap(153, 532, "Learner drivers") + cap(153, 564, "in simulators") + cap(447, 532, "Lorry, bus and") + cap(447, 564, "train drivers")
+    save("driving-wheel-uses-2", 600, 580, body)
+
 def game_screen():           # our own game: a robot collects stars
     plat = "".join(R(x, y, w, 26, "#22c55e", 4, "#14532d", 4) for x, y, w in ((70, 470, 300), (300, 350, 250), (80, 230, 210), (430, 470, 300), (560, 220, 170)))
     lad = lambda x, a, b: P(f"M{x} {a} V{b} M{x + 34} {a} V{b}", s="#facc15", sw=7) + "".join(P(f"M{x} {y} H{x + 34}", s="#facc15", sw=6) for y in range(a + 14, b, 24))
@@ -161,4 +197,4 @@ def photo_edit():            # the same photo before and after editing
 
 if __name__ == "__main__":
     save("input-device", 1200, 390, io_flow("in"))
-    for f in (burglar_sensor, devices, hand_rsi, key_types, pointers, click_icon, mouse_buttons, open_close, move_files, edit_image, remote_signals, game_screen, touch_layers, dimensions, map_2d, cartoon_2d, scan_photo, face_match, crt_flat, optical_mouse, photo_edit): f()
+    for f in (burglar_sensor, devices, hand_rsi, key_types, pointers, click_icon, mouse_buttons, open_close, move_files, edit_image, remote_signals, driving_wheel_uses, game_screen, touch_layers, dimensions, map_2d, cartoon_2d, scan_photo, face_match, crt_flat, optical_mouse, photo_edit): f()
