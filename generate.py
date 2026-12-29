@@ -2197,7 +2197,7 @@ def paper_content(paper, lessons, preview, solved=False):
         cards.append(card)
         answers.append(entry)
     crumb = (f'<a href="../index.html">Home</a> / <a href="../{key}/index.html"><span class="crumb-full">{esc(course)}</span>'
-             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/index.html#{slug(PAPER_CARD)}">'
+             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/{PAPER_OVERVIEW}">'
              f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></a> / {esc(paper["title"])}{" Solved" if solved else ""}')
     name = paper["title"] + (" Solved" if solved else "")
     paper_id = esc(f'{key}-{paper["stem"]}')   # joins the test and its solved page: js/quiz.js saves the answer order under this name
@@ -2240,9 +2240,16 @@ def paper_content(paper, lessons, preview, solved=False):
     )
 
 
+def paper_years(papers):
+    """The years of the papers for page text: "2016 to 2019", or one year on its own."""
+    years = sorted({p["year"] for p in papers})
+    return f"{years[0]} to {years[-1]}" if len(years) > 1 else str(years[0])
+
+
 def paper_overview(key, lessons, preview):
     """The landing screen for the past paper tests, laid out like a unit overview page: title, picture and text,
-    then one row for each test and solved paper, with the list of papers on the right. Returns (description, content)."""
+    then one row for each test and solved paper, with the list of papers on the right.
+    Returns (description, content, structured data for the <head>)."""
     papers = [p for p in PAPERS if p["course_key"] == key]
     course = CATEGORIES[key][0]
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html"><span class="crumb-full">{esc(course)}</span>'
@@ -2253,13 +2260,14 @@ def paper_overview(key, lessons, preview):
             'paper with multiple choice answers A to D, tick boxes, a pencil and a green tick." width="480" height="360"></div>')
     rows = "".join(
         f'<li class="is-paper-test"><a href="../{p["url"]}">{esc(p["title"])} test ({paper_marks(p)} marks)</a></li>'
-        f'<li class="is-test"><a href="../{p["solved_url"]}">{esc(p["title"])} Solved</a></li>' for p in papers)
+        f'<li class="is-test"><a href="../{p["solved_url"]}">{esc(p["title"])} solved answers</a></li>' for p in papers)
     side_rows = "".join(f'<li class="is-test"><a href="../{p["url"]}"><span class="unit-title">{esc(p["title"])}</span></a></li>'
                         for p in papers)
     content = (
         '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{PAPER_OVERVIEW_TITLE}</h1>\n{hero}{body}</section>\n'
-        f'<section class="lesson-card">\n<h2>Choose a paper</h2>\n<ul class="unit-lessons">{rows}</ul>\n'
+        f'<section class="lesson-card">\n<h2>Choose a paper</h2>\n<p>{esc(course)} Paper 1 (Theory) past papers from {paper_years(papers)}. '
+        f'Revise first with the <a href="index.html">{esc(course)} lessons and unit tests</a>.</p>\n<ul class="unit-lessons">{rows}</ul>\n'
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
@@ -2268,9 +2276,19 @@ def paper_overview(key, lessons, preview):
         f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
-    description = (f"Practise {course} Paper 1 (Theory) past papers online in multiple choice format, with your score, "
-                   "feedback and a solved version of each paper.")
-    return description, content
+    description = (f"{course} Paper 1 (Theory) past papers {paper_years(papers)} as online multiple choice tests, "
+                   "with your score, feedback and solved answers for each paper.")
+    url = f"{SITE_URL}/{key}/{PAPER_OVERVIEW}"
+    entries = [(f'{course} {p["title"]}{suffix}', p[field]) for p in papers
+               for suffix, field in (("", "url"), (" solved", "solved_url"))]
+    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": PAPER_OVERVIEW_TITLE, "url": url,
+            "description": description, "inLanguage": "en-GB", "isAccessibleForFree": True, "educationalLevel": course,
+            "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": name, "url": f"{SITE_URL}/{page}"}
+                for n, (name, page) in enumerate(entries, 1)]}}
+    head = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+    return description, content, head
 
 
 def papers_section(key):
@@ -11041,12 +11059,13 @@ def main():
             LASTMOD[f"lessons/{lesson['id']}.html"] = lesson_updated(lesson) or iso_date(lesson.get("updated"))
         page_count += 1
     for key in sorted({p["course_key"] for p in PAPERS}):
-        description, content = paper_overview(key, lessons, preview)
+        description, content, head = paper_overview(key, lessons, preview)
         write(OUT_DIR / key / PAPER_OVERVIEW, render_page(
-            template, root="../", title=f"{CATEGORIES[key][0]} {PAPER_OVERVIEW_TITLE} | Compute Lounge", description=description,
-            nav_active=key, content=content, path=f"{key}/{PAPER_OVERVIEW}", share=True,
+            template, root="../", title=f"{CATEGORIES[key][0]} Paper 1 Past Papers Online | Compute Lounge", description=description,
+            nav_active=key, content=content, path=f"{key}/{PAPER_OVERVIEW}", share=True, extra_head=head,
         ))
         paths.append(f"{key}/{PAPER_OVERVIEW}")
+        LASTMOD[f"{key}/{PAPER_OVERVIEW}"] = git_file_dates().get("content/past-papers/overview.html") or date.today().isoformat()
         page_count += 1
     for paper in PAPERS:
         write(OUT_DIR / paper["url"], render_page(
