@@ -157,6 +157,20 @@
     "description": "Convert Word, Excel, PowerPoint, JPG, PNG, text, CSV and Markdown files to PDF for free. Choose the quality and page size, or merge them. Nothing is uploaded."
   },
   {
+    "id": "text-extractor",
+    "own": true,
+    "pdf": true,
+    "title": "Text Extractor (OCR)",
+    "page_title": "Image to Text Converter: Free OCR for Pictures and PDFs",
+    "group": "Convert",
+    "blurb": "Get text from pictures and PDFs",
+    "summary": "Turn pictures, scanned PDFs and Word files into text you can edit, copy and download. It runs in your browser, so your files are never uploaded.",
+    "description": "Free OCR: get editable text from images, scanned PDFs and Word files. Correct it, then download TXT, Word or PDF. Your files are never uploaded.",
+    "scripts": [
+      "text-extractor.js"
+    ]
+  },
+  {
     "id": "protect-pdf",
     "title": "Protect PDF",
     "group": "Protect",
