@@ -1,14 +1,5 @@
 // User interface for the File to PDF Converter. The conversion work is in ./convert/.
-document.querySelector('.boot-warning')?.remove();
-
 const $ = (sel) => document.querySelector(sel);
-const root = document.documentElement;
-
-/* ---------- Light and dark mode ---------- */
-
-const THEME_KEY = 'fixwise-theme';   // the site's own key, so both use the same choice
-const darkQuery = matchMedia('(prefers-color-scheme: dark)');
-const themeButton = $('#theme');
 
 function readStore(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -16,20 +7,6 @@ function readStore(key) {
 function writeStore(key, value) {
   try { localStorage.setItem(key, value); } catch { /* storage is optional */ }
 }
-const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
-const showTheme = () => themeButton.setAttribute('aria-pressed', String(isDark()));
-
-const savedTheme = readStore(THEME_KEY);
-root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';   // light first, like the rest of the site
-themeButton.hidden = false;
-showTheme();
-darkQuery.addEventListener?.('change', showTheme);
-themeButton.addEventListener('click', () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  writeStore(THEME_KEY, root.dataset.theme);
-  showTheme();
-});
-
 /* ---------- Start up ---------- */
 
 function stop(message) {
@@ -137,7 +114,7 @@ function kindOf(ext) {
 const OPTIONS_KEY = 'pdfmaker-options';
 
 for (const key of QUALITY_KEYS) {
-  const label = el('label', 'choice');
+  const label = el('label', 'pdf-option');
   const radio = el('input');
   radio.type = 'radio';
   radio.name = 'quality';
@@ -152,12 +129,12 @@ for (const key of QUALITY_KEYS) {
 try {
   const saved = JSON.parse(readStore(OPTIONS_KEY) || '{}');
   for (const [name, value] of Object.entries(saved)) {
-    const radio = [...form.querySelectorAll('input[type=radio]')].find((r) => r.name === name && r.value === value);
-    if (radio) radio.checked = true;
+    const field = form.elements[name];
+    if (field && (!field.options || [...field.options].some((o) => o.value === value))) field.value = value;
   }
 } catch { /* ignore a damaged saved value */ }
 
-const option = (name) => form.querySelector(`input[name="${name}"]:checked`).value;
+const option = (name) => form.elements[name].value;
 const settings = () => ({
   paper: option('paper'), orientation: option('orientation'), margin: option('margin'),
   quality: option('quality'), wide: option('wide'),
@@ -242,13 +219,13 @@ $('#remove-all').addEventListener('click', () => {
 
 let dragDepth = 0;
 const carriesFiles = (event) => event.dataTransfer?.types.includes('Files');
-const endFileDrag = () => { dragDepth = 0; document.body.classList.remove('dropping'); };
+const endFileDrag = () => { dragDepth = 0; $('#drop').classList.remove('is-over'); };
 
 addEventListener('dragenter', (event) => {
   if (!carriesFiles(event)) return;
   event.preventDefault();
   dragDepth++;
-  document.body.classList.add('dropping');
+  $('#drop').classList.add('is-over');
 });
 addEventListener('dragover', (event) => {
   if (!carriesFiles(event)) return;
@@ -301,39 +278,39 @@ function iconButton(className, iconName, label) {
 }
 
 function buildRow(item) {
-  const li = el('li', 'row');
+  const li = el('li');
   li.dataset.name = item.name;
   li.dataset.kind = kindOf(item.ext);
 
-  const badge = el('span', 'badge', (item.ext || 'file').slice(0, 5).toUpperCase());
-  const handle = iconButton('handle', 'grip', `Move ${item.name}. Use the up and down arrow keys.`);
+  const badge = el('span', 'f2p-badge', (item.ext || 'file').slice(0, 5).toUpperCase());
+  const handle = iconButton('pdf-small f2p-handle', 'grip', `Move ${item.name}. Use the up and down arrow keys.`);
   handle.title = 'Drag to move';
-  const body = el('div', 'body');
-  const head = el('div', 'head');
-  const title = el('div', 'title');
-  title.append(el('p', 'name', item.name), el('p', 'size', `Original: ${formatSize(item.file.size)}`));
-  const controls = el('div', 'controls');
-  const up = iconButton('icon-btn up', 'up', `Move ${item.name} up`);
-  const down = iconButton('icon-btn down', 'down', `Move ${item.name} down`);
-  const remove = iconButton('icon-btn remove', 'remove', `Remove ${item.name}`);
+  const body = el('div', 'f2p-body');
+  const head = el('div', 'f2p-head');
+  const title = el('div', 'pdf-file-name');
+  title.append(el('p', '', item.name), el('p', 'pdf-file-meta', `Original: ${formatSize(item.file.size)}`));
+  const controls = el('div', 'pdf-file-actions');
+  const up = iconButton('pdf-small', 'up', `Move ${item.name} up`);
+  const down = iconButton('pdf-small', 'down', `Move ${item.name} down`);
+  const remove = iconButton('pdf-small', 'remove', `Remove ${item.name}`);
   controls.append(up, down, remove);
   head.append(title, controls);
 
-  const status = el('p', 'status');
+  const status = el('p', 'f2p-status');
   const statusWord = el('strong');
   const statusText = el('span');
   status.append(statusWord, statusText);
   const bar = el('progress');
   bar.max = 1;
   bar.setAttribute('aria-label', `Progress for ${item.name}`);
-  const history = el('p', 'history');
-  const download = el('button', 'btn download', 'Download');
+  const history = el('p', 'pdf-file-meta');
+  const download = el('button', 'quiz-button pdf-secondary', 'Download');
   download.type = 'button';
   download.setAttribute('aria-label', `Download PDF of ${item.name}`);
-  const retry = el('button', 'btn retry', 'Try again');
+  const retry = el('button', 'quiz-button pdf-secondary', 'Try again');
   retry.type = 'button';
   retry.setAttribute('aria-label', `Try again: ${item.name}`);
-  const notes = el('div', 'notes');
+  const notes = el('div', 'pdf-file-meta f2p-notes');
   const notesList = el('ul');
   notes.append(el('p', '', 'Good to know'), notesList);
 
@@ -443,7 +420,7 @@ function startDrag(event, item) {
   const startIndex = items.indexOf(item);
   let y = event.clientY;
   let frame = 0;
-  li.classList.add('dragging');
+  li.classList.add('f2p-dragging');
 
   const place = () => {
     // offsetTop ignores the transform, so it is the row's resting place.
@@ -462,7 +439,7 @@ function startDrag(event, item) {
   // Scroll the page when the pointer is near the top or bottom edge.
   const autoScroll = () => {
     const edge = 90;
-    const bottomEdge = innerHeight - edge - $('.actions').offsetHeight * (matchMedia('(min-width: 1024px)').matches ? 0 : 1);
+    const bottomEdge = innerHeight - edge;
     let speed = 0;
     if (y < edge) speed = -Math.ceil((edge - y) / 6);
     else if (y > bottomEdge) speed = Math.ceil(Math.min(edge, y - bottomEdge) / 6);
@@ -485,7 +462,7 @@ function startDrag(event, item) {
     removeEventListener('pointerup', finish);
     removeEventListener('pointercancel', finish);
     removeEventListener('blur', finish);
-    li.classList.remove('dragging');
+    li.classList.remove('f2p-dragging');
     li.style.transform = '';
     if (items.indexOf(item) !== startIndex) {
       mergeError = null;
@@ -602,7 +579,7 @@ async function run(queue) {
   mergeError = null;
   render();
   cancelButton.focus({ preventScroll: true });
-  scrollTo($('#files'));
+  scrollTo($('#f2p-top'));
   announce(`Converting ${plural(queue.length, 'file')}.`);
 
   let failures = 0;
@@ -684,7 +661,9 @@ function renderProgress() {
   $('#progress').hidden = !running;
   if (!running) return;
   const { total, finished, fraction } = running;
-  $('#progress-bar').value = (finished + fraction) / total;
+  const percent = Math.round((finished + fraction) / total * 100);
+  $('#progress-bar').style.width = `${percent}%`;
+  $('#progress-meter').setAttribute('aria-valuenow', percent);
   setText($('#progress-count'), `${finished} of ${plural(total, 'file')}`);
 }
 
@@ -706,7 +685,7 @@ function renderActions() {
 
   setText(convertButton, running ? 'Converting…' : label);
   // Downloading is the main action once only failed files are left.
-  convertButton.classList.toggle('btn-main', !(failed && !stale && !waiting && done));
+  convertButton.classList.toggle('pdf-secondary', Boolean(failed && !stale && !waiting && done));
   convertButton.disabled = Boolean(running) || !(stale || waiting || failed);
   convertButton.hidden = Boolean(running);
   cancelButton.hidden = !running;
@@ -790,8 +769,8 @@ function renderResult() {
 
 function render() {
   app.classList.toggle('has-files', items.length > 0);
-  setText($('#drop-title'), items.length ? 'Add more files' : 'Drop your files here');
-  $('#list-section').hidden = !items.length;
+  setText($('#drop-title'), items.length ? 'Add more files' : 'Drag your files here');
+  $('#editor').hidden = !items.length;
   setText($('#list-title'), `Your files (${items.length})`);
   $('#remove-all').setAttribute('aria-disabled', String(Boolean(running)));
   $('#wide-set').hidden = !items.some((i) => i.ext === 'xlsx' || i.ext === 'csv');

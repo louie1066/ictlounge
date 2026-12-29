@@ -12085,3 +12085,27 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (min-width: 1024px) {
   .lesson-card .figure-group.figure-group.figure-group.figure-group:has(> .lesson-figure--desk-pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* File to PDF Converter (tools/file-to-pdf.html). It uses the PDF tool styles above; these are the extra parts. */
+.f2p [hidden] { display: none !important; }
+#f2p-top { scroll-margin-top: 140px; }
+.f2p .pdf-files { position: relative; }
+.f2p .pdf-files li { flex-wrap: nowrap; align-items: flex-start; }
+.f2p .pdf-files p { margin: 0; }
+.f2p-badge { flex: none; min-width: 3.5rem; text-align: center; padding: 2px 6px; border: 1px solid var(--border); border-radius: 4px; font-size: 0.75rem; font-weight: 700; color: var(--title); }
+.f2p-body { flex: 1; min-width: 0; display: grid; gap: 6px; justify-items: start; }
+.f2p-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; justify-self: stretch; }
+.f2p-body progress { width: 100%; accent-color: var(--btn-main-bg); }
+.f2p-handle { flex: none; touch-action: none; cursor: grab; align-self: stretch; display: flex; align-items: center; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.f2p-notes ul { margin: 0; }
+.f2p .pdf-files li.f2p-dragging { z-index: 20; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.f2p .pdf-small[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.f2p .pdf-option small { display: block; margin-left: 1.6rem; color: var(--text-muted); }
+.f2p .pdf-option strong + small { margin-bottom: 4px; }
+.f2p-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 767.98px) { .f2p-badge { display: none; } }
+.f2p-status strong { margin-right: 0.4rem; }
+.f2p li[data-status="failed"] .f2p-status strong { color: var(--panel-red-border); }
+.f2p .pdf-files .f2p-notes ul { padding-left: 1.2rem; }
+.f2p .pdf-files .f2p-notes li { display: list-item; counter-increment: none; margin: 0; padding: 0; border: 0; background: none; }
+.f2p .pdf-files .f2p-notes li::before { content: none; }
