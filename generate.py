@@ -882,6 +882,12 @@ def courses_nav_group(root, nav_active):
                             f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/{PAPER_OVERVIEW}">{unit_icon(slug(PAPER_CARD), root)}'
                             f'<span class="nav-tool-text"><span class="nav-tool-name">{PAPER_CARD}</span>'
                             f'<span class="nav-tool-blurb">Paper 1 (Theory)</span></span></a></div>')
+        if theory_list(key):
+            sets = len({p["set"] for p in theory_list(key)})
+            sections[0] = sections[0].removesuffix('</div>') + (f'<p class="nav-tool-heading">{esc(course)} · Exam Practice</p>'
+                            f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/index.html#{THEORY_ID}">{unit_icon("past-paper-practice", root)}'
+                            f'<span class="nav-tool-text"><span class="nav-tool-name">{THEORY_CARD}</span>'
+                            f'<span class="nav-tool-blurb">{sets} set{"" if sets == 1 else "s"}</span></span></a></div>')
         items.append((f"nav-course-{key}", CATEGORIES[key][0], nav_active == key, "".join(sections)))
     foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in SHOWN_COURSES)
     return (f'<div class="nav-group nav-group--wide">'
@@ -1136,6 +1142,8 @@ def drawer_group(root, key, nav_active):
         inner.append(drawer_sublist(heading, links))
     if any(p["course_key"] == key for p in PAPERS):
         inner.append(drawer_link(f"{root}{key}/{PAPER_OVERVIEW}", PAPER_CARD, False, " drawer-sub drawer-exam"))
+    if theory_list(key):
+        inner.append(drawer_link(f"{root}{key}/index.html#{THEORY_ID}", THEORY_CARD, False, " drawer-sub drawer-exam"))
     return drawer_sublist(name, "".join(inner))
 
 
@@ -2068,37 +2076,53 @@ PAPER_SYLLABUS_NOTE = ("Some tests contain questions from older editions of the 
                        "current syllabus asks for. Most of the questions are still useful for practice.")
 
 
+def revise_targets(lessons, key):
+    """What a question can point to in its "lesson" field: ({lesson id: title}, {unit slug: title}) of one course."""
+    ids = {i["id"]: i["title"] for i in lessons if i["course_key"] == key and lesson_link(i, False)}
+    units = {slug(t): t for _, topics in MENU.get(key, []) for t in topics if unit_has_overview(slug(t))}
+    return ids, units
+
+
+def known_target(ref, ids, units):
+    return (ref[5:] in units) if ref.startswith("unit:") else (ref in ids)
+
+
+def question_problems(questions, scenes, draw_dir, ids, units):
+    """What is wrong with multiple choice and tick table questions (past papers and theory questions), one line each."""
+    problems = []
+    for q in questions:
+        where = f'{q.get("no", "?")} "{q.get("q", "")[:40]}"'
+        if not (q.get("no") and q.get("q") and q.get("explain")):
+            problems.append(f"{where}: needs no, q and explain")
+        if "rows" in q:
+            width = len(q.get("columns", []))
+            if width not in (2, 3) or any(len(r) != 2 or r[1] not in range(width) for r in q["rows"]):
+                problems.append(f"{where}: a tick table needs two or three columns, and rows of [text, column number from 0]")
+            if q.get("marks", 2) not in (2, len(q["rows"])):
+                problems.append(f"{where}: marks must be 2, or 1 for each row")
+        elif "pick" in q:
+            if not q["pick"] or not set(q["pick"]) < set(q.get("items", [])):
+                problems.append(f"{where}: every text in pick must also be in items")
+        elif "tf" not in q and (not q.get("correct") or len({q["correct"], *q.get("wrong", [])}) != 4 or len(q["wrong"]) != 3):
+            problems.append(f"{where}: needs correct and three different wrong answers")
+        if q.get("scene") and q["scene"] not in scenes:
+            problems.append(f"{where}: no scene {q['scene']}")
+        problems += [f"{where}: no file {draw_dir.name}/{name}.html" for name in q.get("show", [])
+                     if not (draw_dir / f"{name}.html").exists()]
+        ref = q.get("lesson", "")
+        if not known_target(ref, ids, units):
+            problems.append(f"{where}: '{ref}' is not a published lesson or a unit page")
+    return problems
+
+
 def load_papers(lessons):
     """The past papers, newest year first. The build stops if a question breaks the format."""
     papers = []
     for path in sorted(PAPER_DIR.glob("*.json")) if PAPER_DIR.exists() else []:
         data = json.loads(path.read_text(encoding="utf-8"))
         key = data["course_key"]
-        ids = {i["id"]: i["title"] for i in lessons if i["course_key"] == key and lesson_link(i, False)}
-        units = {slug(t): t for _, topics in MENU.get(key, []) for t in topics if unit_has_overview(slug(t))}
-        problems = []
-        for q in data["questions"]:
-            where = f'{q.get("no", "?")} "{q.get("q", "")[:40]}"'
-            if not (q.get("no") and q.get("q") and q.get("explain")):
-                problems.append(f"{where}: needs no, q and explain")
-            if "rows" in q:
-                width = len(q.get("columns", []))
-                if width not in (2, 3) or any(len(r) != 2 or r[1] not in range(width) for r in q["rows"]):
-                    problems.append(f"{where}: a tick table needs two or three columns, and rows of [text, column number from 0]")
-                if q.get("marks", 2) not in (2, len(q["rows"])):
-                    problems.append(f"{where}: marks must be 2, or 1 for each row")
-            elif "pick" in q:
-                if not q["pick"] or not set(q["pick"]) < set(q.get("items", [])):
-                    problems.append(f"{where}: every text in pick must also be in items")
-            elif "tf" not in q and (not q.get("correct") or len({q["correct"], *q.get("wrong", [])}) != 4 or len(q["wrong"]) != 3):
-                problems.append(f"{where}: needs correct and three different wrong answers")
-            if q.get("scene") and q["scene"] not in data.get("scenes", {}):
-                problems.append(f"{where}: no scene {q['scene']}")
-            problems += [f"{where}: no file {path.stem}/{name}.html" for name in q.get("show", [])
-                         if not (PAPER_DIR / path.stem / f"{name}.html").exists()]
-            ref = q.get("lesson", "")
-            if (ref[5:] not in units) if ref.startswith("unit:") else (ref not in ids):
-                problems.append(f"{where}: '{ref}' is not a published lesson or a unit page")
+        ids, units = revise_targets(lessons, key)
+        problems = question_problems(data["questions"], data.get("scenes", {}), PAPER_DIR / path.stem, ids, units)
         if problems:
             sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
         papers.append({**data, "stem": path.stem, "url": f"lessons/{key}-{path.stem}-test.html", "lessons": ids, "units": units})
@@ -2138,12 +2162,17 @@ def paper_solved_summary(paper):
             "answer and a short explanation.")
 
 
+def revise_link(ref, source):
+    """(title, address from lessons/) of the lesson or unit page in a "lesson" field. source holds "lessons" and "units"."""
+    if ref.startswith("unit:"):
+        return source["units"][ref[5:]], f'../{source["course_key"]}/{ref[5:]}.html'
+    return source["lessons"][ref], f"{ref}.html"
+
+
 def paper_question(q, n, slot, part, first_scene, paper, solved=False):
     """One question card and its entry in the answer key. part: (place, number of questions with the same paper number).
     solved: the card shows the right answer and the explanation, and nothing can be changed."""
-    ref = q["lesson"]
-    title, href = ((paper["units"][ref[5:]], f'../{paper["course_key"]}/{ref[5:]}.html') if ref.startswith("unit:")
-                   else (paper["lessons"][ref], f"{ref}.html"))
+    title, href = revise_link(q["lesson"], paper)
     entry = {"explain": q["explain"], "lesson": title, "href": href}
     each = ". 1 mark for each correct tick"
     kind = "Tick one box in each row" + (each if q.get("marks", 2) != 2 else "") if "rows" in q else f'Tick {len(q["pick"])} boxes{each}' if "pick" in q else "True or false" if "tf" in q else "Choose one answer"
@@ -2155,7 +2184,8 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
         # The scenario is shown in full the first time, then folded away in the questions that share it.
         stem = (f'<div class="pp-scene">{text}</div>' if first_scene
                 else f'<details class="pp-scene"><summary>Read the scenario again</summary>{text}</details>')
-    stem += "".join((PAPER_DIR / paper["stem"] / f"{name}.html").read_text(encoding="utf-8") for name in q.get("show", []))
+    draw_dir = paper.get("dir") or PAPER_DIR / paper["stem"]
+    stem += "".join((draw_dir / f"{name}.html").read_text(encoding="utf-8") for name in q.get("show", []))
     if "rows" in q:
         entry["rows"] = [r[1] for r in q["rows"]]
         entry["m"] = question_marks(q)
@@ -2193,11 +2223,8 @@ def paper_question(q, n, slot, part, first_scene, paper, solved=False):
             f'<p class="quiz-kind">{kind}</p>{stem}{answers}{feedback}</fieldset>'), entry
 
 
-def paper_content(paper, lessons, preview, solved=False):
-    """A past paper page, laid out like a unit test page: one white card, then the course menu and the list of papers.
-    solved: the same paper with every answer shown, for reading after the test."""
-    key = paper["course_key"]
-    course = CATEGORIES[key][0]
+def paper_cards(paper, solved=False):
+    """Every question card of a paper (or of a theory multiple choice test) and the answer key."""
     qs = paper["questions"]
     slots = answer_slots([4] * len(qs), hashlib.sha256(json.dumps(qs, sort_keys=True).encode("utf-8")).hexdigest(),
                          [0 if "rows" in q or "pick" in q else (0 if q["tf"] else 1) if "tf" in q else None for q in qs])
@@ -2209,6 +2236,15 @@ def paper_content(paper, lessons, preview, solved=False):
         scenes.add(q.get("scene"))
         cards.append(card)
         answers.append(entry)
+    return cards, answers
+
+
+def paper_content(paper, lessons, preview, solved=False):
+    """A past paper page, laid out like a unit test page: one white card, then the course menu and the list of papers.
+    solved: the same paper with every answer shown, for reading after the test."""
+    key = paper["course_key"]
+    course = CATEGORIES[key][0]
+    cards, answers = paper_cards(paper, solved)
     crumb = (f'<a href="../index.html">Home</a> / <a href="../{key}/index.html"><span class="crumb-full">{esc(course)}</span>'
              f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/{PAPER_OVERVIEW}">'
              f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></a> / {esc(paper["title"])}{" Solved" if solved else ""}')
@@ -2318,6 +2354,287 @@ def papers_section(key):
             f'<span class="card-label">{len(papers)} paper{"" if len(papers) == 1 else "s"}</span></span>'
             f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
             f'<div class="unit-panel" id="{unit}-lessons"><ul class="unit-lessons">{links}</ul></div></div></div></section>')
+
+
+# ---------- Theory questions (content/theory-questions) ----------
+# One file per set, content/theory-questions/set-<n>.json, becomes four pages in lessons/: a multiple choice test and an
+# exam style (written answer) test, each with a solved page. See content/theory-questions/README.md for the format.
+THEORY_DIR = ROOT / "content" / "theory-questions"
+THEORY_CARD = "Theory Questions"
+THEORY_ID = "theory-questions"   # id of the card on the course page, so menu links can open it
+THEORY_BYLINE = "Original questions written for Compute Lounge. Not made or endorsed by Cambridge."
+THEORY_NOTE = "New questions written for Compute Lounge, as multiple choice and written answers, each with a solved page."
+THEORY_MC_COUNT, THEORY_EXAM_MARKS = 40, 80
+THEORY = []   # filled by main()
+PART_FIELDS = ("word", "q", "marks", "points", "asks", "model", "why", "mistake", "lesson")
+
+
+def key_word_match(word, text):
+    """The first whole-word, any-case match of an exam key word in a question, or None."""
+    return re.search(rf"(?<!\w){re.escape(word)}(?!\w)", text, re.I)
+
+
+def exam_problems(data, draw_dir, ids, units):
+    """What is wrong with the exam style questions of a set, one line each."""
+    problems, texts, used, total = [], set(), set(), 0
+    keywords = data["keywords"]
+    for question in data["exam_style"]["questions"]:
+        no = question.get("no", "")
+        if not (isinstance(no, str) and no and question.get("parts")):
+            problems.append(f"exam style question {no or '?'}: needs no (text) and parts")
+            continue
+        problems += [f"exam style question {no}: no file {draw_dir.name}/{name}.html" for name in question.get("show", [])
+                     if not (draw_dir / f"{name}.html").exists()]
+        for part in question["parts"]:
+            where = f'exam style question {no}{part.get("no", "")} "{part.get("q", "")[:40]}"'
+            missing = [f for f in PART_FIELDS if not part.get(f)]
+            if missing:
+                problems.append(f"{where}: needs {', '.join(missing)}")
+                continue
+            word, marks, model = part["word"], part["marks"], part["model"]
+            used.add(word)
+            if part["q"] in texts:
+                problems.append(f"{where}: the same question text is used twice")
+            texts.add(part["q"])
+            if word not in keywords:
+                problems.append(f"{where}: key word '{word}' is not in keywords")
+            if not key_word_match(word, part["q"]):
+                problems.append(f"{where}: key word '{word}' is not in the question")
+            if not (isinstance(marks, int) and marks > 0):
+                problems.append(f"{where}: marks must be a whole number above 0")
+                continue
+            total += marks
+            if len(part["points"]) < marks or len(set(part["points"])) != len(part["points"]):
+                problems.append(f"{where}: needs at least {marks} different marking points")
+            if any(len(m) != 2 or not isinstance(m[1], int) or m[1] < 0 for m in model) or sum(m[1] for m in model) != marks:
+                problems.append(f"{where}: model must be [sentence, marks] pairs that add up to {marks}")
+            if not known_target(part["lesson"], ids, units):
+                problems.append(f"{where}: '{part['lesson']}' is not a published lesson or a unit page")
+    problems += [f"keyword '{word}' is not used by any exam style question" for word in keywords if word not in used]
+    if total != THEORY_EXAM_MARKS:
+        problems.append(f"exam style questions add up to {total} marks, not {THEORY_EXAM_MARKS}")
+    return problems
+
+
+def theory_pages(n, key):
+    """The four pages of a set, in the order they are listed everywhere."""
+    course = CATEGORIES[key][0]
+    pages = []
+    for style, label in (("multiple-choice", "Multiple Choice"), ("exam-style", "Exam Style")):
+        for solved in (False, True):
+            name = f"{THEORY_CARD} {n}: {label}" + (" Solved" if solved else "")
+            if style == "multiple-choice":
+                description = (f"Answers to {course} {THEORY_CARD} {n} multiple choice: every question with the correct answer "
+                               "and a short explanation." if solved else
+                               f"{course} {THEORY_CARD} {n}: {THEORY_MC_COUNT} original multiple choice questions to answer online, "
+                               "with your score and feedback.")
+                keywords = "multiple choice, exam practice" + (", solved, answers" if solved else "")
+            else:
+                description = (f"Model answers for {course} {THEORY_CARD} {n} exam style, with key words, marks explained and "
+                               "common mistakes." if solved else
+                               f"{course} {THEORY_CARD} {n} exam style: {THEORY_EXAM_MARKS} marks of original written questions "
+                               "with marking points to check your answers.")
+                keywords = "exam style, key words, exam practice" + (", solved, model answers" if solved else ", marking points")
+            pages.append({"set": n, "course_key": key, "style": style, "solved": solved, "name": name,
+                          "url": f'lessons/{key}-{THEORY_ID}-{n}-{style}{"-solved" if solved else ""}.html',
+                          "description": description, "keywords": keywords})
+    return pages
+
+
+def load_theory(lessons):
+    """The sets of theory questions, set 1 first. The build stops if a question breaks the format."""
+    sets = []
+    for path in sorted(THEORY_DIR.glob("set-*.json")) if THEORY_DIR.exists() else []:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        problems = [f"missing {f}" for f in ("course_key", "set", "keywords", "multiple_choice", "exam_style") if f not in data]
+        if not problems:
+            key, n, mc = data["course_key"], data["set"], data["multiple_choice"]
+            if path.name != f"set-{n}.json":
+                problems.append(f'"set" is {n}, so the file must be set-{n}.json')
+            ids, units = revise_targets(lessons, key)
+            draw_dir = THEORY_DIR / path.stem
+            questions = mc["questions"]
+            problems += question_problems(questions, mc.get("scenes", {}), draw_dir, ids, units)
+            if len(questions) != THEORY_MC_COUNT:
+                problems.append(f"multiple choice has {len(questions)} questions, not {THEORY_MC_COUNT}")
+            texts = [q.get("q") for q in questions]
+            problems += [f'multiple choice: the same question is used twice: "{t[:40]}"' for t in set(texts) if t and texts.count(t) > 1]
+            problems += exam_problems(data, draw_dir, ids, units)
+        if problems:
+            sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
+        pages = theory_pages(n, key)
+        source = {"course_key": key, "lessons": ids, "units": units, "dir": draw_dir}
+        # The multiple choice test uses the past paper question cards, so it takes the same fields as a paper.
+        paper = {**source, "stem": f"{THEORY_ID}-{n}", "questions": questions, "scenes": mc.get("scenes", {}),
+                 "url": pages[0]["url"], "solved_url": pages[1]["url"]}
+        sets.append({**source, "set": n, "keywords": data["keywords"], "exam": data["exam_style"]["questions"],
+                     "paper": paper, "pages": pages})
+    return sorted(sets, key=lambda item: item["set"])
+
+
+def theory_list(key=None):
+    """Every theory questions page of one course (or of all courses), in menu order."""
+    return [page for item in THEORY if key in (None, item["course_key"]) for page in item["pages"]]
+
+
+def theory_layout(page, lead, main, lessons, preview, extra=""):
+    """A theory questions page, laid out like a past paper page: one white card, then the course menu and the list of tests."""
+    key = page["course_key"]
+    course = CATEGORIES[key][0]
+    crumb = (f'<a href="../index.html">Home</a> / <a href="../{key}/index.html"><span class="crumb-full">{esc(course)}</span>'
+             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <span aria-current="page">{esc(page["name"])}</span>')
+    rows = "".join(
+        f'<li class="is-test"><span class="unit-current" aria-current="page"><span class="unit-title">{esc(p["name"])}</span></span></li>'
+        if p["url"] == page["url"] else
+        f'<li class="is-test"><a href="../{p["url"]}"><span class="unit-title">{esc(p["name"])}</span></a></li>'
+        for p in theory_list(key))
+    return (
+        f'<div class="lesson-layout">\n<article class="lesson{extra}">\n<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(course)} {esc(page["name"])}</h1>\n'
+        f'<p class="lead">{lead}</p>\n'
+        f'<p class="lesson-byline">{THEORY_BYLINE}</p>\n<p class="view-count" data-view-count hidden></p>\n'
+        '<div class="quiz-page">\n' + main +
+        '</section>\n<section class="lesson-card lesson-foot">\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
+        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
+        '<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Theory questions</h2>\n'
+        f'<ul class="unit-list">{rows}</ul>\n'
+        f'<p class="unit-back unit-back--course"><a href="../{key}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
+        f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def theory_choice_content(item, page, lessons, preview):
+    """The multiple choice test of a set, or its solved page. The same cards and scripts as a past paper."""
+    paper = item["paper"]
+    cards, answers = paper_cards(paper, page["solved"])
+    paper_id = esc(f'{item["course_key"]}-{paper["stem"]}')   # joins the test and its solved page (saved answer order)
+    if page["solved"]:
+        main = ('<div class="quiz-intro">\n<p>Every question with the correct answer marked and a short explanation. '
+                f'<a href="../{paper["url"]}">Take the test</a> first if you have not tried it yet.</p>\n'
+                '<p class="pp-order-note" hidden>The answers have the same letters and order as the last time you opened the test in this browser.</p>\n</div>\n'
+                f'<div class="quiz" data-paper="{paper_id}">\n<div class="quiz-card">\n' + "\n".join(cards) + '\n</div>\n</div>\n</div>\n')
+        lead = "The solved test: check your answers and see why each one is right."
+    else:
+        tables = any("rows" in q or "pick" in q for q in paper["questions"])
+        only = "Only one answer is correct for each question, unless it asks you to tick boxes." if tables else "Only one answer is correct for each question."
+        marking = paper_marking(paper) if tables else "Each question is worth 1 mark."
+        main = ('<div class="quiz-intro">\n<h2>How the test works</h2>\n'
+                f'<p>There are {len(cards)} questions. {only}</p>\n'
+                f'<p>The test is out of {paper_marks(paper)}. {marking}</p>\n'
+                '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
+                'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
+                '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
+                + quiz_form("\n".join(cards), [answers], attrs=f' data-paper="{paper_id}"')
+                + f'\n<p><a href="../{paper["solved_url"]}">See the solved test with all the answers</a></p>\n')
+        lead = f"{len(cards)} multiple choice questions. Answer them all, then press Submit to see your score."
+    return theory_layout(page, lead, main, lessons, preview)
+
+
+def key_words_box(item):
+    rows = "".join(f'<div><dt>{esc(word)}</dt><dd>{esc(meaning)}</dd></div>' for word, meaning in item["keywords"].items())
+    return f'<section class="ex-words">\n<h2>Exam key words</h2>\n<dl>{rows}</dl>\n</section>\n'
+
+
+def exam_question_line(part):
+    """The question of a part with its key word marked, and the marks on the right in square brackets."""
+    text, found = part["q"], key_word_match(part["word"], part["q"])
+    body = (esc(text[:found.start()]) + f'<strong class="ex-word">{esc(found.group())}</strong>' + esc(text[found.end():]))
+    number = f'<span class="ex-partno">{esc(part["no"])}</span> ' if part.get("no") else ""
+    marks = part["marks"]
+    return (f'<div class="ex-ask"><p>{number}{body}</p><p class="ex-marks"><span aria-hidden="true">[{marks}]</span>'
+            f'<span class="visually-hidden">{marks} mark{"" if marks == 1 else "s"}</span></p></div>')
+
+
+def exam_part(item, question, part, pid, solved):
+    """One part of an exam style question: the answer box and marking points, or (solved) the worked answer."""
+    name = esc(f'{question["no"]}{part.get("no", "")}')
+    marks = part["marks"]
+    if solved:
+        title, href = revise_link(part["lesson"], item)
+        lines = "".join(
+            f'<li class="{"is-mark" if got else "is-link"}">{esc(text)}'
+            + (f' <span class="ex-badge">{got} mark{"" if got == 1 else "s"}</span>' if got else "") + '</li>'
+            for text, got in part["model"])
+        return (f'<div class="ex-part">{exam_question_line(part)}'
+                f'<div class="ex-block"><h3>Key word: {esc(part["word"])}</h3><p>{esc(part["asks"])}</p></div>'
+                f'<div class="ex-block ex-model"><h3>Model answer</h3><ul>{lines}</ul></div>'
+                f'<div class="ex-block"><h3>Why it earns the marks</h3><p>{esc(part["why"])}</p></div>'
+                f'<div class="ex-block ex-mistake"><h3>Common mistake</h3><p>{esc(part["mistake"])}</p></div>'
+                f'<p class="ex-revise">Revise: <a href="{href}">{esc(title)}</a></p></div>')
+    # A tick is saved under a fingerprint of its point, so it stays on the right point if the list is edited.
+    points = "".join(
+        f'<li><label><input type="checkbox" value="{hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]}"><span>{esc(text)}</span></label></li>'
+        for text in part["points"])
+    cap = f'<p class="ex-cap">Up to {marks} mark{"" if marks == 1 else "s"}</p>' if len(part["points"]) > marks else ""
+    ruled = "<span></span>" * max(2, marks * 2)
+    return (f'<div class="ex-part" data-part="{pid}" data-marks="{marks}">{exam_question_line(part)}'
+            f'<label class="ex-label" for="{pid}-answer">Your answer to question {name}</label>'
+            f'<textarea class="ex-answer" id="{pid}-answer" rows="{marks + 1}"></textarea>'
+            f'<div class="ex-lines" aria-hidden="true">{ruled}</div>'
+            f'<p class="ex-tools"><button type="button" class="quiz-button pdf-secondary ex-show" aria-expanded="false" aria-controls="{pid}-points" hidden>'
+            f'<span class="ex-show-text">Show marking points</span><span class="visually-hidden"> for question {name}</span></button></p>'
+            f'<div class="ex-points" id="{pid}-points" hidden><fieldset><legend>Tick each point you made</legend><ul>{points}</ul></fieldset>'
+            f'{cap}<p class="ex-score" role="status" aria-live="polite">0 of {marks} mark{"" if marks == 1 else "s"}</p></div></div>')
+
+
+def theory_exam_content(item, page, lessons, preview):
+    """The exam style test of a set, or its solved page."""
+    solved = page["solved"]
+    test_url, solved_url = item["pages"][2]["url"], item["pages"][3]["url"]
+    cards = []
+    for question in item["exam"]:
+        drawings = "".join((item["dir"] / f"{name}.html").read_text(encoding="utf-8") for name in question.get("show", []))
+        parts = "".join(
+            exam_part(item, question, part, "p" + hashlib.sha256(part["q"].encode("utf-8")).hexdigest()[:8], solved)
+            for part in question["parts"])
+        cards.append(f'<section class="ex-card"><h2>Question {esc(question["no"])}</h2>'
+                     f'<div class="ex-context">{question.get("context", "")}{drawings}</div>{parts}</section>')
+    body = key_words_box(item) + '<div class="ex-list">\n' + "\n".join(cards) + '\n</div>\n'
+    if solved:
+        main = ('<div class="quiz-intro">\n<p>Every question with a model answer, the marks it earns and a common mistake to avoid. '
+                f'<a href="../{test_url}">Try the questions</a> first if you have not done them yet.</p>\n</div>\n'
+                + body + '</div>\n')
+        lead = "Model answers: see what each key word asks for and where the marks come from."
+    else:
+        main = ('<div class="quiz-intro ex-intro">\n<h2>How it works</h2>\n'
+                f'<p>The questions are worth {THEORY_EXAM_MARKS} marks. In the exam you would have 1 hour 30 minutes. The number in square '
+                'brackets shows the marks for each part.</p>\n'
+                '<p>Type your answer, press <strong>Show marking points</strong> and tick each point you made. Your total is at the bottom.</p>\n'
+                '<p>Your answers and ticks are saved in this browser only.</p>\n'
+                f'<noscript><p class="quiz-noscript">Marking your answers needs JavaScript. You can still read the questions, then check the '
+                f'<a href="../{solved_url}">solved page</a>.</p></noscript>\n</div>\n'
+                + body +
+                '<section class="ex-total" data-exam="' + esc(f'{item["course_key"]}-{THEORY_ID}-{item["set"]}') + '" hidden>\n'
+                '<h2>Your total</h2>\n'
+                f'<p class="quiz-score"><strong>You gave yourself 0 of {THEORY_EXAM_MARKS} marks</strong></p>\n'
+                '<div class="progress" role="progressbar" aria-label="Your marks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
+                '<div class="progress-bar" style="width:0%">0%</div></div>\n'
+                '<p class="ex-unchecked"></p>\n'
+                '<div class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary ex-clear">Clear all answers</button>'
+                '<button type="button" class="quiz-button ex-print">Print the questions</button></div>\n'
+                '</section>\n'
+                f'<p><a href="../{solved_url}">See the solved page with model answers</a></p>\n</div>\n')
+        lead = "Written answer questions. Answer each part, then mark yourself."
+    return theory_layout(page, lead, main, lessons, preview, " ex-page")
+
+
+def theory_section(key):
+    """The "Theory Questions" card on a course page: the same open-and-close card as a unit."""
+    pages = theory_list(key)
+    if not pages:
+        return ""
+    count = len({p["set"] for p in pages})
+    links = "".join(f'<li class="{"is-test" if p["solved"] else "is-paper-test"}"><a href="../{p["url"]}">{esc(p["name"])}</a></li>' for p in pages)
+    return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><p class="section-note">{THEORY_NOTE}</p>'
+            f'<div class="grid"><div class="card card-unit" id="{THEORY_ID}">'
+            f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="{THEORY_ID}-lessons">'
+            f'<span class="unit-icon">{unit_icon("past-paper-practice")}</span><span class="unit-text"><span class="card-title">{THEORY_CARD}</span>'
+            f'<span class="card-label">{count} set{"" if count == 1 else "s"}</span></span>'
+            f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
+            f'<div class="unit-panel" id="{THEORY_ID}-lessons"><ul class="unit-lessons">{links}</ul></div></div></div></section>')
 
 
 def li_open(item):
@@ -2905,6 +3222,8 @@ def course_content(key, lessons, preview=False):
                         f'<div class="grid">{cards}</div></section>')
     if papers_section(key):
         sections.append(papers_section(key))
+    if theory_section(key):
+        sections.append(theory_section(key))
     bottom = f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
     if sections:
         # The bottom breadcrumb sits inside the last section card (Mark, 20 Dec 2026).
@@ -3762,6 +4081,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                               for p in PAPERS if p["course_key"] == key)
         if paper_links:
             groups.append(f'<li>{PAPER_CARD}<ul>{paper_links}</ul></li>')
+        theory_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["name"])}</a></li>' for p in theory_list(key))
+        if theory_links:
+            groups.append(f'<li>{THEORY_CARD}<ul>{theory_links}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
     school = len(sections)  # the school lessons come first and get their own heading
@@ -3913,6 +4235,9 @@ def search_records(guides, lessons=(), preview=False, news=()):
                               CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, exam practice, mark scheme"))
         records.append(record("Test", "tests", f'{PAPER_CARD}: {p["title"]} Solved', p["solved_url"], paper_solved_summary(p),
                               CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, solved, answers"))
+    for p in theory_list():
+        records.append(record("Test", "tests", p["name"], p["url"], p["description"],
+                              CATEGORIES[p["course_key"]][0], THEORY_CARD, p["keywords"]))
     # Information pages (About us, Contact us and so on) can be found by name, but have no filter button.
     for slug_, title, description in PAGES:
         records.append(record("Page", "pages", title, f"{slug_}.html", description))
@@ -10927,6 +11252,7 @@ def main():
     lessons = load_lessons()
     lessons = sorted(lessons + load_summaries(lessons) + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
     PAPERS[:] = load_papers(lessons) if PAPERS_LIVE else []
+    THEORY[:] = load_theory(lessons)
     # News sections: Tech News is always built. AI News and Gaming News are built and linked only once they have a weekly page.
     news = []   # [(section key, weekly pages, newest first)]
     for key in NEWS_SECTIONS:
@@ -11107,6 +11433,21 @@ def main():
         ))
         paths.append(paper["solved_url"])
         page_count += 2
+    for item in THEORY:
+        changed = git_file_dates().get(f'content/theory-questions/set-{item["set"]}.json')   # no date until committed
+        for page in item["pages"]:
+            build, script = ((theory_choice_content, "paper-solved.js" if page["solved"] else "quiz.js")
+                             if page["style"] == "multiple-choice" else
+                             (theory_exam_content, "" if page["solved"] else "exam-style.js"))
+            write(OUT_DIR / page["url"], render_page(
+                template, root="../", title=f'{CATEGORIES[page["course_key"]][0]} {page["name"]} | Compute Lounge',
+                description=page["description"], nav_active=page["course_key"], content=build(item, page, lessons, preview),
+                path=page["url"], share=True, extra_head=f'<script src="../js/{script}" defer></script>' if script else "",
+            ))
+            paths.append(page["url"])
+            if changed:
+                LASTMOD[page["url"]] = changed
+            page_count += 1
     if any(lesson.get("status") == "published" or preview for lesson in lessons if lesson["migrated"]) \
             and (LESSON_DIR / "images").exists():
         shutil.copytree(LESSON_DIR / "images", OUT_DIR / "images" / "lessons")  # only when a lesson page uses them
