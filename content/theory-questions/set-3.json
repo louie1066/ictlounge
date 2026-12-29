@@ -1,0 +1,1796 @@
+{
+ "course_key": "igcse-ict",
+ "set": 3,
+ "keywords": {
+  "Compare": "Say how things are alike, how they are different, or both. Write about both things.",
+  "Define": "Give the exact meaning of a word or phrase.",
+  "Describe": "Say what something is like, or what happens, giving the main points.",
+  "Discuss": "Write about a topic in depth, looking at more than one side.",
+  "Explain": "Say how or why. Give reasons and link them with words such as “so” and “because”.",
+  "Give": "Write an answer from what you know or from the information in the question.",
+  "Identify": "Name it or pick it out.",
+  "State": "Write a short, clear fact.",
+  "Suggest": "Use what you know to give a sensible idea. There can be more than one right answer."
+ },
+ "multiple_choice": {
+  "scenes": {},
+  "questions": [
+   {
+    "no": "1",
+    "q": "A designer always works at the same desk. Tick two advantages of a desktop computer compared with a laptop for this designer.",
+    "items": [
+     "It costs less for the same performance",
+     "It is easier to upgrade",
+     "It is easier to carry",
+     "It has a battery inside",
+     "It keeps working in a power cut"
+    ],
+    "pick": [
+     "It costs less for the same performance",
+     "It is easier to upgrade"
+    ],
+    "explain": "New parts are easy to add to a desktop, and it is cheaper for the same speed. A laptop is portable and has a battery.",
+    "lesson": "computer-types"
+   },
+   {
+    "no": "2",
+    "q": "A pizza rider uses a smartphone instead of a tablet to follow a map. What is the best reason for this choice?",
+    "correct": "It is small enough to fit in a pocket",
+    "wrong": [
+     "Its screen shows a larger part of the map",
+     "It is easier to type long reports on it",
+     "It has more storage than any tablet"
+    ],
+    "explain": "A smartphone is the most portable type of computer. A tablet has a larger screen, but it is harder to carry on a bicycle.",
+    "lesson": "computer-types"
+   },
+   {
+    "no": "3",
+    "q": "Tick whether each item is applications software or system software.",
+    "columns": [
+     "Applications",
+     "System"
+    ],
+    "rows": [
+     [
+      "Device driver",
+      1
+     ],
+     [
+      "Computer aided design (CAD)",
+      0
+     ],
+     [
+      "Audio editing software",
+      0
+     ],
+     [
+      "Utility software",
+      1
+     ]
+    ],
+    "explain": "Applications software helps the user to do a task, such as drawing a plan. System software helps the computer itself to run.",
+    "lesson": "hardware-and-software"
+   },
+   {
+    "no": "4",
+    "q": "Which of these is fixed inside the case of a desktop computer?",
+    "correct": "The motherboard",
+    "wrong": [
+     "The monitor",
+     "The keyboard",
+     "The printer"
+    ],
+    "explain": "The motherboard is internal hardware. The other devices are external and connect to the computer from outside.",
+    "lesson": "computer-components"
+   },
+   {
+    "no": "5",
+    "q": "An illustrator has a painful wrist. She needs a pointing device that stays in one place while she rolls a ball with her fingers. Which device is it?",
+    "correct": "A trackball",
+    "wrong": [
+     "A mouse",
+     "A light pen",
+     "A numeric keypad"
+    ],
+    "explain": "A trackball does not move across the desk, so it needs less wrist movement than a mouse.",
+    "lesson": "manual-input-devices"
+   },
+   {
+    "no": "6",
+    "q": "A diver on a ship steers an underwater robot up, down, left and right. Which input device is most suitable?",
+    "correct": "A joystick",
+    "wrong": [
+     "A 2D scanner",
+     "A numeric keypad",
+     "A microphone"
+    ],
+    "explain": "A joystick can be pushed in any direction, so it is good for controlling movement.",
+    "lesson": "manual-input-devices"
+   },
+   {
+    "no": "7",
+    "q": "Tick whether each system only monitors or also controls something.",
+    "columns": [
+     "Monitoring",
+     "Control"
+    ],
+    "rows": [
+     [
+      "An alarm sounds if a baby stops moving in a cot",
+      0
+     ],
+     [
+      "Blinds close by themselves in strong sunlight",
+      1
+     ],
+     [
+      "A screen shows a cyclist's heart rate",
+      0
+     ],
+     [
+      "A fan switches on when the air in a room is damp",
+      1
+     ]
+    ],
+    "explain": "A monitoring system shows data or gives a warning. A control system also acts to change something.",
+    "lesson": "control-and-monitoring-systems"
+   },
+   {
+    "no": "8",
+    "q": "A phone company prints a million bills in one night from data on magnetic tape. Why is serial access suitable for this job?",
+    "correct": "Every record is needed, one after another",
+    "wrong": [
+     "The tape can jump straight to any record",
+     "The tape has no moving parts to wear out",
+     "Only a few records have to be found"
+    ],
+    "explain": "Serial access reads the data in order from the beginning. This is fine when every record must be processed.",
+    "lesson": "magnetic-storage-media"
+   },
+   {
+    "no": "9",
+    "q": "A film crew records several terabytes of video in the desert and must carry it back to the studio. Which medium is most suitable?",
+    "correct": "A portable hard disk",
+    "wrong": [
+     "A CD-RW disc",
+     "A DVD-R disc",
+     "RAM"
+    ],
+    "explain": "A portable hard disk holds terabytes of data and connects by USB. CDs and DVDs are far too small, and RAM loses its data without power.",
+    "lesson": "magnetic-storage-media"
+   },
+   {
+    "no": "10",
+    "q": "Tick the type of network that each statement describes.",
+    "columns": [
+     "LAN",
+     "WLAN",
+     "WAN"
+    ],
+    "rows": [
+     [
+      "Computers in one office are joined by cables",
+      0
+     ],
+     [
+      "Offices in Spain and Brazil are linked",
+      2
+     ],
+     [
+      "Tablets in a café connect by radio waves",
+      1
+     ],
+     [
+      "The internet is the largest example",
+      2
+     ]
+    ],
+    "explain": "A LAN covers a small area. A WLAN is a LAN without cables. A WAN covers a large area.",
+    "lesson": "types-of-computer-networks"
+   },
+   {
+    "no": "11",
+    "q": "What does a laptop need to join a wireless local area network (WLAN)?",
+    "correct": "A wireless network interface card",
+    "wrong": [
+     "An Ethernet cable",
+     "An optical disc drive",
+     "A telephone handset"
+    ],
+    "explain": "The wireless network interface card (WNIC) lets the laptop send and receive data by radio waves.",
+    "lesson": "types-of-computer-networks"
+   },
+   {
+    "no": "12",
+    "q": "A hotel is in an old mill with thick stone walls. Tick two advantages of using a WLAN there instead of a wired LAN.",
+    "items": [
+     "The signal is not affected by the walls",
+     "The data can never be intercepted",
+     "Guests can move around while they are connected",
+     "No holes have to be drilled for cables",
+     "It is always faster than a cable"
+    ],
+    "pick": [
+     "Guests can move around while they are connected",
+     "No holes have to be drilled for cables"
+    ],
+    "explain": "A WLAN needs no cables to each room, and devices can move freely. Thick walls can weaken the signal, and wireless is slower and easier to hack.",
+    "lesson": "types-of-computer-networks"
+   },
+   {
+    "no": "13",
+    "q": "Six engineers are on ships with very slow internet connections. They need to talk about a problem together. Which method is most likely to work well?",
+    "correct": "An audio-conference",
+    "wrong": [
+     "A video-conference",
+     "A web-conference",
+     "A social networking site"
+    ],
+    "explain": "Sound needs much less data than video, so an audio-conference can work on a slow connection.",
+    "lesson": "electronic-conferencing"
+   },
+   {
+    "no": "14",
+    "q": "What does a webcam do in a video-conference?",
+    "correct": "It captures moving pictures of a person",
+    "wrong": [
+     "It plays the voices of the other people",
+     "It shows the other people on a screen",
+     "It joins the computer to the internet"
+    ],
+    "explain": "A webcam is an input device. Speakers output the voices, a monitor shows the pictures and a router connects to the internet.",
+    "lesson": "electronic-conferencing"
+   },
+   {
+    "no": "15",
+    "q": "Which system uses laser light to build a 3D map of the road around a driverless bus?",
+    "correct": "Lidar",
+    "wrong": [
+     "GPS",
+     "Bluetooth",
+     "RFID"
+    ],
+    "explain": "Lidar sends out laser light and measures how it is reflected. GPS uses satellites to find the position of the bus.",
+    "lesson": "effects-of-ict-on-transport"
+   },
+   {
+    "no": "16",
+    "q": "Tick two disadvantages of autonomous (driverless) taxis.",
+    "items": [
+     "Thick snow can block the sensors",
+     "The taxis become tired at night",
+     "Taxi drivers may lose their jobs",
+     "Blind people cannot travel alone",
+     "The taxis get lost in every new street"
+    ],
+    "pick": [
+     "Thick snow can block the sensors",
+     "Taxi drivers may lose their jobs"
+    ],
+    "explain": "Autonomous taxis need no driver, and their sensors can fail in bad weather. They never get tired, and they help people who cannot drive.",
+    "lesson": "effects-of-ict-on-transport"
+   },
+   {
+    "no": "17",
+    "q": "A barcode is scanned at a supermarket checkout. Where does the till get the price from?",
+    "correct": "The shop's product database",
+    "wrong": [
+     "The black lines of the barcode",
+     "The customer's bank card",
+     "The memory of the receipt printer"
+    ],
+    "explain": "The barcode holds only a product number. The number is used to find the price in the database.",
+    "lesson": "computers-in-the-retail-industry"
+   },
+   {
+    "no": "18",
+    "q": "A shop has 21 torches. The re-order level is 20. One torch is sold. What does the stock control system do next?",
+    "correct": "It sends an order to the supplier",
+    "wrong": [
+     "It raises the price of the torch",
+     "It gives the torch a new barcode",
+     "It deletes the torch from the database"
+    ],
+    "explain": "The stock is now 20. When the stock is at or below the re-order level, more items are ordered automatically.",
+    "lesson": "computers-in-the-retail-industry"
+   },
+   {
+    "no": "19",
+    "q": "Tick who gets each advantage of internet shopping.",
+    "columns": [
+     "The customer",
+     "The shop"
+    ],
+    "rows": [
+     [
+      "Prices can be compared from home",
+      0
+     ],
+     [
+      "No rent is paid for a building in the town",
+      1
+     ],
+     [
+      "Fewer sales assistants have to be paid",
+      1
+     ],
+     [
+      "Heavy items are brought to the door",
+      0
+     ]
+    ],
+    "explain": "Customers save time and travel. Online shops save money on buildings and staff.",
+    "lesson": "computers-in-the-retail-industry"
+   },
+   {
+    "no": "20",
+    "q": "A computer model showed that a new road would have no traffic jams. The road is now built, and there are long jams. What is the most likely reason?",
+    "correct": "Some real-life facts were left out of the model",
+    "wrong": [
+     "A computer model can be used only once",
+     "A computer model cannot work with numbers",
+     "The model was tested before the road was built"
+    ],
+    "explain": "A model is only as good as its data and rules. If something is missing or wrong, the prediction can be wrong.",
+    "lesson": "modelling-applications"
+   },
+   {
+    "no": "21",
+    "q": "Tick three items of data that a flood water management model needs.",
+    "items": [
+     "The price of a boat",
+     "The colour of the water",
+     "The names of the fish",
+     "The water level in the river",
+     "The height of the tide",
+     "The amount of rainfall"
+    ],
+    "pick": [
+     "The water level in the river",
+     "The height of the tide",
+     "The amount of rainfall"
+    ],
+    "explain": "Rainfall, tides and river levels all change how much water there is, so the model uses them to predict floods.",
+    "lesson": "modelling-applications"
+   },
+   {
+    "no": "22",
+    "q": "An analyst wants honest opinions from 600 nurses who work at different times of day. Which research method is most suitable?",
+    "correct": "Questionnaires",
+    "wrong": [
+     "Interviews",
+     "Observation",
+     "Examining existing documents"
+    ],
+    "explain": "All the nurses can answer when they have time, and they do not have to give their names. It would take too long to interview 600 people.",
+    "lesson": "stage-1-systems-analysis"
+   },
+   {
+    "no": "23",
+    "q": "Why might observation give an analyst the wrong idea about how people work?",
+    "correct": "People may work differently when they are watched",
+    "wrong": [
+     "People have to write long answers",
+     "People must stop work to be questioned",
+     "People lose the forms before they return them"
+    ],
+    "explain": "Workers may be more careful than usual when somebody is watching them.",
+    "lesson": "stage-1-systems-analysis"
+   },
+   {
+    "no": "24",
+    "q": "Tick the validation check that each rule needs.",
+    "columns": [
+     "Presence check",
+     "Range check",
+     "Length check"
+    ],
+    "rows": [
+     [
+      "An email address box must not be empty",
+      0
+     ],
+     [
+      "A score must be between 0 and 50",
+      1
+     ],
+     [
+      "A code must have exactly 6 characters",
+      2
+     ],
+     [
+      "A month must be between 1 and 12",
+      1
+     ]
+    ],
+    "explain": "A presence check finds empty boxes, a range check uses a lowest and a highest value, and a length check counts characters.",
+    "lesson": "stage-2-design"
+   },
+   {
+    "no": "25",
+    "q": "What is the check digit at the end of a product number used for?",
+    "correct": "To find mistakes made when the number is entered",
+    "wrong": [
+     "To show how many items are left in stock",
+     "To show the country where the item was made",
+     "To keep the number secret from customers"
+    ],
+    "explain": "The computer works out the check digit again from the other digits. If it does not match, the number is wrong.",
+    "lesson": "stage-2-design"
+   },
+   {
+    "no": "26",
+    "q": "Which question is asked when a new system is evaluated?",
+    "correct": "Does the system do what the users needed?",
+    "wrong": [
+     "What are the problems with the old system?",
+     "Which data type should each field have?",
+     "Who should be trained before the changeover?"
+    ],
+    "explain": "In evaluation, the finished system is compared with the requirements. The other questions are asked in earlier stages.",
+    "lesson": "stage-6-evaluation"
+   },
+   {
+    "no": "27",
+    "q": "Tick the type of card fraud that matches each description.",
+    "columns": [
+     "Shoulder surfing",
+     "Key logging",
+     "Card cloning"
+    ],
+    "rows": [
+     [
+      "Somebody watches you type your PIN",
+      0
+     ],
+     [
+      "Spyware records the keys that you press",
+      1
+     ],
+     [
+      "A skimmer copies the data on your card",
+      2
+     ],
+     [
+      "A fake copy of your bank card is made",
+      2
+     ]
+    ],
+    "explain": "Shoulder surfing uses the eyes, key logging uses spyware, and cloning copies the card itself.",
+    "lesson": "threats-to-data"
+   },
+   {
+    "no": "28",
+    "q": "Which is the safest player name for an online game?",
+    "correct": "PurpleKite",
+    "wrong": [
+     "LilyChen_age12",
+     "Omar_HillStreetSchool",
+     "Kate_0619555012"
+    ],
+    "explain": "A nickname should not give away personal details, such as a real name, age, school or phone number.",
+    "lesson": "esafety-and-personal-data"
+   },
+   {
+    "no": "29",
+    "q": "A stranger sends you a friend request and asks for your photo. Tick two safe things to do.",
+    "items": [
+     "Ask to meet in a busy place",
+     "Send a photo without your name",
+     "Tell a parent or teacher",
+     "Block the person",
+     "Give them a friend's address"
+    ],
+    "pick": [
+     "Tell a parent or teacher",
+     "Block the person"
+    ],
+    "explain": "Never send photos or personal details to a stranger, and never meet somebody that you know only from the internet.",
+    "lesson": "esafety-and-personal-data"
+   },
+   {
+    "no": "30",
+    "q": "Ada logs in with a password and then types a code that is sent to her phone. A thief finds out her password. Why can he still not log in?",
+    "correct": "He does not have the code from her phone",
+    "wrong": [
+     "Her password changes after every letter",
+     "The website hides the login page from him",
+     "The code is always the same as her password"
+    ],
+    "explain": "This is two-factor authentication. The second check needs something that only Ada has: her phone.",
+    "lesson": "authentication-techniques"
+   },
+   {
+    "no": "31",
+    "q": "Some software works only when a small device, called a dongle, is plugged into the computer. What is the purpose of the dongle?",
+    "correct": "To stop illegal copies from being used",
+    "wrong": [
+     "To make the software run faster",
+     "To keep a back-up of the user's files",
+     "To find viruses on the computer"
+    ],
+    "explain": "A copied program will not run without the dongle, and the dongle is hard to copy.",
+    "lesson": "copyright"
+   },
+   {
+    "no": "32",
+    "q": "Why might an email with a 90 MB video attached not be sent?",
+    "correct": "Email services limit the size of attachments",
+    "wrong": [
+     "Videos can never be sent by email",
+     "The receiver has to be online at that time",
+     "An attachment must be a text file"
+    ],
+    "explain": "Most email services allow attachments of only about 10 MB to 25 MB. A large video can be shared by using cloud storage.",
+    "lesson": "communicating-with-email"
+   },
+   {
+    "no": "33",
+    "q": "Theo emails the same 25 basketball players every week. What saves him from typing all the addresses each time?",
+    "correct": "An email group",
+    "wrong": [
+     "A spam filter",
+     "An attachment",
+     "A subject line"
+    ],
+    "explain": "An email group is a set of addresses saved under one name. Theo types only the name of the group.",
+    "lesson": "communicating-with-email"
+   },
+   {
+    "no": "34",
+    "q": "Cell D2 contains =IF(B2>=C2,\"Yes\",\"No\"). The formula is copied down to D5. How many cells in column D show Yes?",
+    "correct": "3",
+    "wrong": [
+     "1",
+     "2",
+     "4"
+    ],
+    "explain": "The number made must be equal to or greater than the target. This is true for mugs, bowls and vases.",
+    "lesson": "unit:data-analysis",
+    "show": [
+     "pottery-sheet"
+    ]
+   },
+   {
+    "no": "35",
+    "q": "Which formula finds the highest number in cells B2 to B5?",
+    "correct": "=MAX(B2:B5)",
+    "wrong": [
+     "=SUM(B2:B5)",
+     "=COUNT(B2:B5)",
+     "=HIGH(B2:B5)"
+    ],
+    "explain": "MAX is short for maximum. SUM adds the numbers, COUNT counts them, and HIGH is not a function.",
+    "lesson": "unit:data-analysis"
+   },
+   {
+    "no": "36",
+    "q": "What does the formula =ROUND(7.462,1) display?",
+    "correct": "7.5",
+    "wrong": [
+     "7.4",
+     "7.46",
+     "7"
+    ],
+    "explain": "The number is rounded to 1 decimal place. The second decimal digit is 6, so 7.4 is rounded up to 7.5.",
+    "lesson": "unit:data-analysis"
+   },
+   {
+    "no": "37",
+    "q": "A link at the bottom of a long web page takes the visitor back to the top of the same page. What does the link point to?",
+    "correct": "A bookmark",
+    "wrong": [
+     "A metatag",
+     "A stylesheet",
+     "A table header"
+    ],
+    "explain": "A bookmark is a place on a page that is named with an id. A link can jump straight to it.",
+    "lesson": "unit:website-authoring"
+   },
+   {
+    "no": "38",
+    "q": "What is the purpose of the viewport metatag?",
+    "correct": "To make the page fit different screens",
+    "wrong": [
+     "To name the author of the page",
+     "To play a video when the page opens",
+     "To list key words for search engines"
+    ],
+    "explain": "The viewport metatag helps a web page to display well on all devices, from phones to large monitors.",
+    "lesson": "unit:website-authoring"
+   },
+   {
+    "no": "39",
+    "q": "Which sentence contains a mistake that spell check software is likely to miss?",
+    "correct": "Please meat me at the station.",
+    "wrong": [
+     "The libary is closed today.",
+     "I will recieve the parcel soon.",
+     "We definately want to come."
+    ],
+    "explain": "“Meat” is a real word, so its spelling looks correct. It is the wrong word here: it should be “meet”.",
+    "lesson": "unit:proofing"
+   },
+   {
+    "no": "40",
+    "q": "The number 5938 is on a paper form, but 5398 was typed into the computer. What is this type of error called?",
+    "correct": "Transposed numbers",
+    "wrong": [
+     "Inconsistent case",
+     "A widow",
+     "Inconsistent line spacing"
+    ],
+    "explain": "Two digits have changed places. A visual check against the paper form can find this error.",
+    "lesson": "unit:proofing"
+   }
+  ]
+ },
+ "exam_style": {
+  "questions": [
+   {
+    "no": "1",
+    "context": "<p>Ines is a travel journalist. She writes long articles on trains and in hotels.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two advantages for Ines of using a laptop instead of a desktop computer.",
+      "marks": 2,
+      "points": [
+       "It is portable, so she can take it on her travels",
+       "It has a battery, so it works without mains power",
+       "The screen, keyboard and touchpad are built in, so there is nothing else to carry",
+       "It has built-in Wi-Fi, so she can send her work from a hotel"
+      ],
+      "asks": "Write two separate points about travelling with a laptop. Each one earns 1 mark.",
+      "model": [
+       [
+        "She can carry it with her, because it is small and light.",
+        1
+       ],
+       [
+        "It runs on a battery, so she can work on a train with no power socket.",
+        1
+       ]
+      ],
+      "why": "Both points are about the way that Ines works.",
+      "mistake": "Writing “It is cheaper”. For the same performance, a laptop usually costs more than a desktop.",
+      "lesson": "computer-types"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why Ines may prefer a laptop to a tablet for writing her articles.",
+      "marks": 2,
+      "points": [
+       "A laptop has a physical keyboard, so typing long text is faster and more comfortable",
+       "A laptop has more storage or is more powerful, so she can keep more articles and photos",
+       "A laptop has a larger screen, so she can see more of the article"
+      ],
+      "asks": "Give reasons and link them to writing articles. Two reasons earn 2 marks.",
+      "model": [
+       [
+        "A laptop has a real keyboard, so she can type long articles faster than on a touch screen.",
+        1
+       ],
+       [
+        "It usually has more storage, so she can keep all her articles and photos on it.",
+        1
+       ]
+      ],
+      "why": "Each reason compares the two devices and says how the difference helps Ines.",
+      "mistake": "Writing “You can carry it”. A tablet can be carried too, so this is not a reason to prefer the laptop.",
+      "lesson": "computer-types"
+     }
+    ]
+   },
+   {
+    "no": "2",
+    "context": "<p>The owner of a car repair garage buys a new computer. It has an operating system, a word processor and an antivirus program.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe the difference between applications software and system software.",
+      "marks": 2,
+      "points": [
+       "Applications software lets the user do a task or produce something, such as a letter",
+       "System software runs or manages the computer (provides the services that it needs)"
+      ],
+      "asks": "Say what each type is for, so that the difference is clear. One point about each earns 2 marks.",
+      "model": [
+       [
+        "Applications software lets the user do a task, such as writing a letter.",
+        1
+       ],
+       [
+        "System software manages the computer, so that it can run and use its hardware.",
+        1
+       ]
+      ],
+      "why": "It covers both types, and the purpose of each one is different.",
+      "mistake": "Giving only examples. Examples help, but you must also say what each type does.",
+      "lesson": "hardware-and-software"
+     },
+     {
+      "no": "(b)",
+      "word": "Identify",
+      "q": "Identify the type of applications software that the owner needs for each task: (i) drawing an accurate plan of a new building, (ii) working out the total cost of parts with formulas.",
+      "marks": 2,
+      "points": [
+       "(i) Computer aided design (CAD) software",
+       "(ii) Spreadsheet software"
+      ],
+      "asks": "Name one type of software for each task. Use general names, not brand names.",
+      "model": [
+       [
+        "(i) Computer aided design (CAD) software",
+        1
+       ],
+       [
+        "(ii) Spreadsheet software",
+        1
+       ]
+      ],
+      "why": "The clue for the first is “accurate plan”. The clue for the second is “formulas”.",
+      "mistake": "Writing the brand name of a program. Exam answers must use the general name.",
+      "lesson": "hardware-and-software"
+     }
+    ]
+   },
+   {
+    "no": "3",
+    "context": "<p>A ticket machine at a railway station has a touch screen and a numeric keypad.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give one advantage of using a touch screen to choose a ticket.",
+      "marks": 1,
+      "points": [
+       "It is quick and easy, and no training is needed",
+       "The user only taps an option, so there is no typing",
+       "No mouse or keyboard is needed, so it saves space"
+      ],
+      "asks": "One short point earns 1 mark.",
+      "model": [
+       [
+        "Travellers only have to tap the ticket that they want, so it is easy to use without training.",
+        1
+       ]
+      ],
+      "why": "It says what the user does and why this is good.",
+      "mistake": "Writing “It is modern”. This is not an advantage for the traveller.",
+      "lesson": "manual-input-devices-2"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State what the numeric keypad is used for when a traveller pays by card.",
+      "marks": 1,
+      "points": [
+       "To enter the PIN of the card"
+      ],
+      "asks": "Write one short fact.",
+      "model": [
+       [
+        "The traveller uses it to enter the PIN of the card.",
+        1
+       ]
+      ],
+      "why": "A PIN is a number, so a numeric keypad is the most suitable device.",
+      "mistake": "Writing “To type numbers”. Say which number is typed when somebody pays.",
+      "lesson": "manual-input-devices"
+     }
+    ]
+   },
+   {
+    "no": "4",
+    "context": "<p>Cars produce carbon monoxide, a dangerous gas. A road tunnel has a computer system that keeps the air safe by switching on large fans.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the type of sensor that the system needs.",
+      "marks": 1,
+      "points": [
+       "Gas sensor (or carbon monoxide sensor)"
+      ],
+      "asks": "Name one sensor. No reason is needed.",
+      "model": [
+       [
+        "Gas sensor",
+        1
+       ]
+      ],
+      "why": "Carbon monoxide is a gas, so a gas sensor measures how much of it is in the air.",
+      "mistake": "Writing “smoke sensor” or “air sensor”. Use the exact name of the sensor.",
+      "lesson": "sensors-as-input-devices"
+     },
+     {
+      "no": "(b)",
+      "word": "Describe",
+      "q": "Describe how the microprocessor uses data from the sensor to control the fans.",
+      "marks": 3,
+      "points": [
+       "The data from the sensor is changed to digital by an ADC",
+       "The microprocessor compares the data with a pre-set value",
+       "If the level of gas is above the pre-set value, a signal is sent to an actuator to switch the fans on",
+       "If the level is not above the pre-set value, the fans are switched off (or stay off)",
+       "The process repeats continuously"
+      ],
+      "asks": "Write the steps in order, starting when the sensor sends its data. Three steps earn 3 marks.",
+      "model": [
+       [
+        "The microprocessor compares the level of gas with a pre-set value.",
+        1
+       ],
+       [
+        "If the level is too high, it sends a signal to an actuator, which switches the fans on.",
+        1
+       ],
+       [
+        "When the level is no longer above the pre-set value, the fans are switched off.",
+        1
+       ]
+      ],
+      "why": "It covers the comparison and what happens in both cases: too much gas and safe air.",
+      "mistake": "Writing “The sensor turns on the fans”. The sensor only sends data. The microprocessor decides.",
+      "lesson": "control-and-monitoring-systems"
+     }
+    ]
+   },
+   {
+    "no": "5",
+    "context": "<p>A radio station has millions of old recordings. Every night, it makes a back-up of all of them on magnetic tape.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain why magnetic tape is a suitable medium for this back-up.",
+      "marks": 2,
+      "points": [
+       "Tape has a very large capacity, so it can hold all the recordings",
+       "Tape costs less for each gigabyte than a hard disk",
+       "The data is written in order from start to finish, so slow serial access is not a problem"
+      ],
+      "asks": "Give facts about tape and link them to a large back-up. Two reasons earn 2 marks.",
+      "model": [
+       [
+        "Magnetic tape has a very large capacity, so it can hold all the recordings.",
+        1
+       ],
+       [
+        "All the files are copied in order, so it does not matter that tape uses serial access.",
+        1
+       ]
+      ],
+      "why": "The second point shows why a weakness of tape is not a problem for this job.",
+      "mistake": "Writing “It is fast to find a file”. Finding one file on a tape is slow.",
+      "lesson": "magnetic-storage-media"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "The tapes are kept in a different building. Give one reason for this.",
+      "marks": 1,
+      "points": [
+       "A fire, flood or theft at the radio station would not destroy both copies"
+      ],
+      "asks": "Think about what could happen to the first building. One reason earns 1 mark.",
+      "model": [
+       [
+        "If there is a fire at the radio station, the back-up copy is still safe.",
+        1
+       ]
+      ],
+      "why": "It names a danger and says why the second copy survives.",
+      "mistake": "Writing “To save space”. The reason is safety, not space.",
+      "lesson": "data-storage-and-backing-up"
+     }
+    ]
+   },
+   {
+    "no": "6",
+    "context": "<p>A company owns sports centres in three countries. The computers in each office are joined by a wired local area network (LAN). The company wants to add a wireless local area network (WLAN) in each centre.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Define",
+      "q": "Define the term wide area network (WAN).",
+      "marks": 1,
+      "points": [
+       "A network of computers or LANs that are connected over a large geographical area"
+      ],
+      "asks": "Give the exact meaning in one sentence.",
+      "model": [
+       [
+        "A wide area network joins computers or LANs over a large geographical area.",
+        1
+       ]
+      ],
+      "why": "The important part is “large geographical area”. This makes it different from a LAN.",
+      "mistake": "Writing “A big network”. A LAN can have many computers too. The distance is what matters.",
+      "lesson": "types-of-computer-networks"
+     },
+     {
+      "no": "(b)",
+      "word": "Compare",
+      "q": "Compare a wired LAN with a WLAN.",
+      "marks": 4,
+      "points": [
+       "A LAN uses cables, but a WLAN uses radio waves (Wi-Fi)",
+       "A LAN is usually faster than a WLAN",
+       "A LAN is more secure, because a wireless signal is easier to intercept",
+       "Devices on a WLAN can be moved freely, but devices on a LAN stay where the cables are",
+       "A WLAN is easier or cheaper to extend, because no new cables are needed",
+       "Both let devices share files, printers and an internet connection",
+       "A LAN is more reliable, because a wireless signal can be weakened by walls, distance or interference",
+       "A WLAN has fewer cables to trip over than a LAN"
+      ],
+      "asks": "Write about both networks in every point. Four points of comparison earn 4 marks.",
+      "model": [
+       [
+        "A LAN joins devices with cables, but a WLAN uses radio waves.",
+        1
+       ],
+       [
+        "A LAN is usually faster than a WLAN.",
+        1
+       ],
+       [
+        "Data on a LAN is more secure, because the radio signals of a WLAN are easier to intercept.",
+        1
+       ],
+       [
+        "Both networks let the staff share files and printers.",
+        1
+       ]
+      ],
+      "why": "Every sentence mentions both networks. It has three differences and one thing that is the same.",
+      "mistake": "Writing one paragraph about LANs and another about WLANs with no link between them. Compare them point by point.",
+      "lesson": "types-of-computer-networks"
+     }
+    ]
+   },
+   {
+    "no": "7",
+    "context": "<p>Freya teaches the violin. She lives on an island and uses video-conferencing to teach students in other places.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the two input devices that send a student's picture and sound to Freya.",
+      "marks": 2,
+      "points": [
+       "Webcam (video camera)",
+       "Microphone"
+      ],
+      "asks": "Name two devices. There is 1 mark for each correct name.",
+      "model": [
+       [
+        "Webcam",
+        1
+       ],
+       [
+        "Microphone",
+        1
+       ]
+      ],
+      "why": "The webcam captures the picture and the microphone captures the sound. Both send data into the computer.",
+      "mistake": "Writing “speakers” or “screen”. These are output devices.",
+      "lesson": "electronic-conferencing"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain two problems that Freya could have when she teaches in this way.",
+      "marks": 2,
+      "points": [
+       "A slow connection can make the picture freeze or the sound late, so she cannot hear the music properly",
+       "If the internet connection fails, the lesson has to stop",
+       "She cannot touch the violin or move the student's hand, so it is harder to correct mistakes",
+       "A poor microphone or webcam means that she cannot hear or see small mistakes"
+      ],
+      "asks": "Give two problems and say how each one affects the lesson. Each explained problem earns 1 mark.",
+      "model": [
+       [
+        "A slow connection can make the sound late or unclear, so she cannot hear if the notes are right.",
+        1
+       ],
+       [
+        "She cannot move the student's hand into the right position, so mistakes are harder to correct.",
+        1
+       ]
+      ],
+      "why": "Each sentence has a problem and its effect on a violin lesson, joined by “so”.",
+      "mistake": "Writing “It is slow” with nothing else. “Explain” needs the effect as well.",
+      "lesson": "electronic-conferencing"
+     }
+    ]
+   },
+   {
+    "no": "8",
+    "context": "<p>Autonomous (driverless) buses carry passengers around a large airport.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "A suitcase falls onto the road. Explain how the bus is able to stop before it hits the suitcase.",
+      "marks": 2,
+      "points": [
+       "Sensors such as cameras, radar or lidar detect the suitcase and send data to the microprocessor (computer)",
+       "The microprocessor sends a signal to actuators, which put on the brakes"
+      ],
+      "asks": "Say how the bus finds out and what it does next. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "Sensors, such as cameras and radar, detect the suitcase and send data to the microprocessor.",
+        1
+       ],
+       [
+        "The microprocessor then sends a signal to an actuator, which puts on the brakes.",
+        1
+       ]
+      ],
+      "why": "It follows the data from the sensor to the brakes.",
+      "mistake": "Writing “The bus sees it and stops”. Name the parts of the system that do this.",
+      "lesson": "effects-of-ict-on-transport"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give one advantage and one disadvantage for the airport of using driverless buses.",
+      "marks": 2,
+      "points": [
+       "Advantage: no drivers have to be paid",
+       "Advantage: the buses can run day and night, because they do not get tired",
+       "Advantage: fewer accidents are caused by human error",
+       "Disadvantage: the buses are expensive to buy and repair",
+       "Disadvantage: sensors can fail in heavy rain, fog or snow",
+       "Disadvantage: the system could be hacked",
+       "Disadvantage: some passengers may not trust the buses"
+      ],
+      "asks": "Write one good point and one bad point for the airport. Each earns 1 mark.",
+      "model": [
+       [
+        "Advantage: the buses can run all night, because they never get tired.",
+        1
+       ],
+       [
+        "Disadvantage: they are expensive to buy and repair.",
+        1
+       ]
+      ],
+      "why": "The answer has one of each, and both are about the airport.",
+      "mistake": "Giving two advantages. The second mark is only for a disadvantage.",
+      "lesson": "effects-of-ict-on-transport"
+     }
+    ]
+   },
+   {
+    "no": "9",
+    "context": "<p>A mountain village is 40 km from the nearest shops. The village now has a fast internet connection, and more and more people shop online.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Discuss",
+      "q": "Discuss the advantages and disadvantages for the villagers of shopping online.",
+      "marks": 6,
+      "points": [
+       "Advantage: they do not have to travel 40 km, so they save time and money",
+       "Advantage: they can shop at any time of the day or night",
+       "Advantage: there is a much wider choice of goods and shops",
+       "Advantage: prices and reviews are easy to compare",
+       "Advantage: goods are delivered, which helps older or disabled people",
+       "Disadvantage: card details could be stolen, or a website could be fake",
+       "Disadvantage: goods cannot be touched or tried on before they are bought",
+       "Disadvantage: people have to wait for deliveries, which may be slow or expensive to a village",
+       "Disadvantage: returning goods takes time",
+       "Disadvantage: people may meet each other less often",
+       "Conclusion: a decision with a reason that fits the village"
+      ],
+      "asks": "Write about both sides in some depth, then finish with a decision. For 6 marks, aim for five developed points and a conclusion.",
+      "model": [
+       [
+        "The villagers do not have to travel 40 km to the shops, so they save time and money.",
+        1
+       ],
+       [
+        "They can compare prices in many shops before they buy.",
+        1
+       ],
+       [
+        "Older people who cannot carry heavy bags can have goods brought to their homes.",
+        1
+       ],
+       [
+        "However, they cannot try on clothes, so some goods may have to be sent back.",
+        1
+       ],
+       [
+        "Their card details could also be stolen if they use a fake website.",
+        1
+       ],
+       [
+        "Overall, online shopping is good for this village, because the nearest shops are so far away.",
+        1
+       ]
+      ],
+      "why": "It has three advantages, two disadvantages and a conclusion with a reason. The points are about people in this village.",
+      "mistake": "Writing about advantages for the shops, such as lower rent. The question asks about the villagers.",
+      "lesson": "computers-in-the-retail-industry"
+     }
+    ]
+   },
+   {
+    "no": "10",
+    "context": "<p>An island is building a new ferry port. The council uses a computer model to decide how the traffic lights near the port should work.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "State",
+      "q": "State two items of data that must be entered into the model.",
+      "marks": 2,
+      "points": [
+       "The number of vehicles (at different times)",
+       "The times when ferries arrive or leave",
+       "The layout of the roads",
+       "How long each light stays red or green",
+       "The number of people who cross the road",
+       "The speed of the vehicles"
+      ],
+      "asks": "Write two items of data that could change the traffic. No reasons are needed.",
+      "model": [
+       [
+        "The number of vehicles that use the road each hour",
+        1
+       ],
+       [
+        "How long each light stays green",
+        1
+       ]
+      ],
+      "why": "Both items can be measured or changed, and both affect the traffic.",
+      "mistake": "Writing “traffic” or “cars”. Say what is measured, such as the number of cars.",
+      "lesson": "modelling-applications"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why the council uses a computer model instead of testing different timings on the real roads.",
+      "marks": 3,
+      "points": [
+       "It is safer, because no real drivers are put at risk",
+       "It is cheaper, because no real equipment has to be moved or changed",
+       "It is quicker, because many timings can be tried in a short time",
+       "It does not cause real traffic jams",
+       "Rare events, such as an accident or a very busy day, can be tested"
+      ],
+      "asks": "Give reasons why the model is better. Three reasons earn 3 marks.",
+      "model": [
+       [
+        "It is safer, because bad timings cannot cause a real accident.",
+        1
+       ],
+       [
+        "Many different timings can be tried quickly, so the best one is found sooner.",
+        1
+       ],
+       [
+        "The council can test a very busy day without causing real traffic jams.",
+        1
+       ]
+      ],
+      "why": "Each reason compares the model with real roads.",
+      "mistake": "Writing “It is always right”. A model gives only a good guess, and wrong data gives wrong results.",
+      "lesson": "modelling-applications"
+     }
+    ]
+   },
+   {
+    "no": "11",
+    "context": "<p>An ice rink lends skates to its customers. Staff write every loan on a paper card. A systems analyst is studying how this works.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give one advantage and one disadvantage of interviewing the staff.",
+      "marks": 2,
+      "points": [
+       "Advantage: questions can be explained, or extra questions can be asked",
+       "Advantage: staff can give full and detailed answers",
+       "Disadvantage: it takes a long time",
+       "Disadvantage: it is expensive, because staff have to stop work",
+       "Disadvantage: staff are not anonymous, so they may be less honest"
+      ],
+      "asks": "Write one good point and one bad point. Each earns 1 mark.",
+      "model": [
+       [
+        "Advantage: the analyst can ask extra questions if an answer is not clear.",
+        1
+       ],
+       [
+        "Disadvantage: it takes a long time to talk to every member of staff.",
+        1
+       ]
+      ],
+      "why": "The answer has one of each, and both are about interviews.",
+      "mistake": "Writing that everybody can answer at the same time. This is an advantage of questionnaires.",
+      "lesson": "stage-1-systems-analysis"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain how looking at the paper cards would help the analyst.",
+      "marks": 2,
+      "points": [
+       "The cards show what data is collected (the inputs) and how it is laid out",
+       "So the analyst knows which fields or files the new system needs",
+       "They show how many loans there are, so the analyst can estimate the size of the new system"
+      ],
+      "asks": "Say what the analyst can learn, then how this is useful. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "The cards show what data is written down for each loan.",
+        1
+       ],
+       [
+        "This helps the analyst to decide which fields the new system will need.",
+        1
+       ]
+      ],
+      "why": "The first point is what the cards show. The second is how the analyst uses it.",
+      "mistake": "Describing an interview or observation. The question is only about the paper cards.",
+      "lesson": "stage-1-systems-analysis"
+     }
+    ]
+   },
+   {
+    "no": "12",
+    "context": "<p>The new system at the ice rink has an online form for booking skating lessons. The table shows the rules for three of the fields.</p>",
+    "show": [
+     "lesson-form"
+    ],
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the validation check that would test each rule: (i) the rule for Skater_age, (ii) the rule for Lesson_date, (iii) the rule for Surname.",
+      "marks": 3,
+      "points": [
+       "(i) Range check",
+       "(ii) Format check",
+       "(iii) Presence check"
+      ],
+      "asks": "Name one check for each field. There is 1 mark for each name.",
+      "model": [
+       [
+        "(i) Range check",
+        1
+       ],
+       [
+        "(ii) Format check",
+        1
+       ],
+       [
+        "(iii) Presence check",
+        1
+       ]
+      ],
+      "why": "The age has a lowest and a highest value, the date has a pattern, and the surname must not be empty.",
+      "mistake": "Writing “spell check” for the surname. This is not a validation check, and it cannot find an empty box.",
+      "lesson": "stage-2-design"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State what validation cannot tell you about the data in the form.",
+      "marks": 1,
+      "points": [
+       "Whether the data is true or correct (it only checks that the data is sensible)"
+      ],
+      "asks": "Write one short fact.",
+      "model": [
+       [
+        "Validation cannot tell you whether the data is correct.",
+        1
+       ]
+      ],
+      "why": "A skater who is 9 can type 19. Both are between 5 and 80, so both are accepted.",
+      "mistake": "Writing “It checks for mistakes”. The question asks what validation cannot do.",
+      "lesson": "stage-2-design"
+     }
+    ]
+   },
+   {
+    "no": "13",
+    "context": "<p>The new system has been used at the ice rink for six months. The analyst now evaluates it.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Describe",
+      "q": "Describe how the analyst would evaluate the system.",
+      "marks": 3,
+      "points": [
+       "Compare the system with the original requirements",
+       "Ask the users what they think, with interviews or questionnaires",
+       "Watch people using the system to see how easy it is",
+       "Check whether it is faster or saves money compared with the old system",
+       "Find any limitations or problems",
+       "Suggest improvements"
+      ],
+      "asks": "Say what the analyst does. Three different actions earn 3 marks.",
+      "model": [
+       [
+        "The analyst compares the new system with the original requirements.",
+        1
+       ],
+       [
+        "The analyst asks the staff and customers how easy it is to use.",
+        1
+       ],
+       [
+        "The analyst then lists any limitations and suggests improvements.",
+        1
+       ]
+      ],
+      "why": "Each sentence is a different action, and they are in a sensible order.",
+      "mistake": "Describing how the system is tested with normal and abnormal data. Testing happens before the system is used.",
+      "lesson": "stage-6-evaluation"
+     }
+    ]
+   },
+   {
+    "no": "14",
+    "context": "<p>A criminal has hidden a skimmer in the card reader of a petrol pump.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe how the skimmer is used to make a copy of a customer's card.",
+      "marks": 2,
+      "points": [
+       "The skimmer reads and stores the data when the card is put in or swiped",
+       "The data is copied onto a blank (fake) card"
+      ],
+      "asks": "Write the steps in order. Two steps earn 2 marks.",
+      "model": [
+       [
+        "The skimmer reads and stores the data when the customer uses the card.",
+        1
+       ],
+       [
+        "The criminal then copies the data onto a fake card.",
+        1
+       ]
+      ],
+      "why": "It starts with the real card and ends with the fake one.",
+      "mistake": "Writing “It steals the card”. The customer still has the card, so the crime is hard to notice.",
+      "lesson": "threats-to-data"
+     },
+     {
+      "no": "(b)",
+      "word": "Suggest",
+      "q": "Suggest two ways in which customers can protect themselves from card fraud at the petrol pump.",
+      "marks": 2,
+      "points": [
+       "Check whether the card reader looks loose or strange before using it",
+       "Cover the keypad when they type the PIN",
+       "Check that nobody is standing too close",
+       "Check their bank statements often",
+       "Pay inside or with a contactless method instead",
+       "Tell the bank quickly and cancel the card if something is wrong"
+      ],
+      "asks": "Use what you know to give two sensible actions. Each one earns 1 mark.",
+      "model": [
+       [
+        "Cover the keypad with one hand while typing the PIN.",
+        1
+       ],
+       [
+        "Check bank statements often for payments that they did not make.",
+        1
+       ]
+      ],
+      "why": "Both are things that a customer can really do.",
+      "mistake": "Writing “Install antivirus software”. This does not help at a petrol pump.",
+      "lesson": "threats-to-data"
+     }
+    ]
+   },
+   {
+    "no": "15",
+    "context": "<p>Zara is 11. She has just joined an online game where players can send messages to each other.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "State",
+      "q": "State three rules that Zara should follow to stay safe in the game.",
+      "marks": 3,
+      "points": [
+       "Use a nickname, not her real name",
+       "Do not give personal or financial details to other players",
+       "Do not share photos of herself",
+       "Do not agree to meet another player",
+       "Block and report players who are unkind",
+       "Tell a parent or teacher if something worries her",
+       "Do not open links or files from strangers"
+      ],
+      "asks": "Write three short rules. No reasons are needed.",
+      "model": [
+       [
+        "Use a nickname instead of her real name.",
+        1
+       ],
+       [
+        "Never tell other players where she lives.",
+        1
+       ],
+       [
+        "Block and report anybody who is unkind.",
+        1
+       ]
+      ],
+      "why": "Each rule is a clear action, and all three are different.",
+      "mistake": "Writing “Be careful”. Say exactly what Zara should or should not do.",
+      "lesson": "esafety-and-personal-data"
+     }
+    ]
+   },
+   {
+    "no": "16",
+    "context": "<p>People buy concert tickets from a website. The company has added two-factor authentication to every customer's account.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Explain",
+      "q": "Explain how two-factor authentication makes the accounts more secure.",
+      "marks": 2,
+      "points": [
+       "The user needs a second item, such as a one-time code sent to a phone, as well as the password",
+       "So a criminal who knows the password still cannot log in"
+      ],
+      "asks": "Say what is added, then why it stops a criminal. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "After the password, the customer must type a one-time code that is sent to their phone.",
+        1
+       ],
+       [
+        "A criminal who has stolen the password does not have the phone, so they cannot log in.",
+        1
+       ]
+      ],
+      "why": "The first sentence says how it works. The second says why this is safer.",
+      "mistake": "Writing “You need two passwords”. The second check is a different kind of proof, such as a code or a fingerprint.",
+      "lesson": "authentication-techniques"
+     }
+    ]
+   },
+   {
+    "no": "17",
+    "context": "<p>Finn downloads an illegal copy of a music-making program from a file-sharing website.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Suggest",
+      "q": "Suggest two problems that Finn could have because he uses an illegal copy.",
+      "marks": 2,
+      "points": [
+       "The copy may contain a virus or other malware",
+       "He gets no updates",
+       "He gets no help or support from the company",
+       "He could be fined or punished by law",
+       "The program may stop working or have parts missing"
+      ],
+      "asks": "Give two sensible ideas about what could go wrong for Finn. Each one earns 1 mark.",
+      "model": [
+       [
+        "The file could contain a virus that damages his computer.",
+        1
+       ],
+       [
+        "He cannot get updates or help from the company.",
+        1
+       ]
+      ],
+      "why": "Both problems happen to Finn, not to the company.",
+      "mistake": "Writing “The company loses money”. This is true, but it is not Finn's problem.",
+      "lesson": "copyright"
+     }
+    ]
+   },
+   {
+    "no": "18",
+    "context": "<p>The staff at an animal clinic get a lot of spam in their email inbox.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Define",
+      "q": "Define the term spam.",
+      "marks": 1,
+      "points": [
+       "Unwanted (junk) email that is sent to many people who did not ask for it"
+      ],
+      "asks": "Give the exact meaning in one sentence.",
+      "model": [
+       [
+        "Spam is unwanted email that is sent to a large number of people.",
+        1
+       ]
+      ],
+      "why": "It has both parts of the meaning: unwanted, and sent to many people.",
+      "mistake": "Writing “bad emails”. Say what makes an email spam.",
+      "lesson": "communicating-with-email"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give one way to reduce the amount of spam that the clinic gets.",
+      "marks": 1,
+      "points": [
+       "Use a spam filter",
+       "Do not put the email address on public web pages",
+       "Do not reply to spam",
+       "Untick boxes that allow a company to send adverts",
+       "Report spam or block the sender"
+      ],
+      "asks": "One short action earns 1 mark.",
+      "model": [
+       [
+        "Use a spam filter.",
+        1
+       ]
+      ],
+      "why": "A spam filter moves junk email away from the inbox.",
+      "mistake": "Writing “Delete it”. This removes one email but does not reduce how many arrive.",
+      "lesson": "communicating-with-email"
+     },
+     {
+      "no": "(c)",
+      "word": "Explain",
+      "q": "Explain why the staff should not open an attachment from somebody they do not know.",
+      "marks": 2,
+      "points": [
+       "The attachment may contain a virus or other malware",
+       "This could delete or steal the clinic's data (or spread to other computers on the network)"
+      ],
+      "asks": "Give the danger, then what it could lead to. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "The attachment may contain a virus.",
+        1
+       ],
+       [
+        "If it is opened, the virus could delete the animals' records or spread to the other computers.",
+        1
+       ]
+      ],
+      "why": "It gives the danger and then the effect on the clinic.",
+      "mistake": "Writing “It is dangerous” with no reason. Say what the danger is.",
+      "lesson": "communicating-with-email"
+     }
+    ]
+   },
+   {
+    "no": "19",
+    "context": "<p>A campsite uses a spreadsheet to work out what its visitors must pay. Visitors who stay for a week or more get a free gift.</p><p>Cell E2 contains <strong>=IF(B2&gt;=7,\"Gift\",\"None\")</strong>, and this is copied down to E5.</p>",
+    "show": [
+     "camp-sheet"
+    ],
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give the formula that should be in cell D2 to work out the total cost for the Oak pitch.",
+      "marks": 1,
+      "points": [
+       "=B2*C2 (or =C2*B2)"
+      ],
+      "asks": "Write the formula exactly as it would be typed. It must start with an equals sign.",
+      "model": [
+       [
+        "=B2*C2",
+        1
+       ]
+      ],
+      "why": "It multiplies the number of nights by the price for each night.",
+      "mistake": "Typing =3*12. This gives the right answer for one row, but it is wrong when it is copied down.",
+      "lesson": "unit:data-analysis"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give the formula that finds the average number of nights for the four pitches.",
+      "marks": 1,
+      "points": [
+       "=AVERAGE(B2:B5)"
+      ],
+      "asks": "Write the whole formula, with the function name and the range.",
+      "model": [
+       [
+        "=AVERAGE(B2:B5)",
+        1
+       ]
+      ],
+      "why": "AVERAGE is the correct function, and B2:B5 holds the four numbers of nights.",
+      "mistake": "Writing =AVG(B2:B5). The name of the function must be exact.",
+      "lesson": "unit:data-analysis"
+     },
+     {
+      "no": "(c)",
+      "word": "Describe",
+      "q": "Describe what the formula in cell E2 does.",
+      "marks": 2,
+      "points": [
+       "It checks whether the number of nights in B2 is 7 or more",
+       "If this is true it shows Gift, and if it is false it shows None"
+      ],
+      "asks": "Say what is tested, then what is shown in each case. Two points earn 2 marks.",
+      "model": [
+       [
+        "It checks whether the number in B2 is greater than or equal to 7.",
+        1
+       ],
+       [
+        "If it is, the cell shows “Gift”. If it is not, the cell shows “None”.",
+        1
+       ]
+      ],
+      "why": "It covers all three parts of the IF function: the test, the true result and the false result.",
+      "mistake": "Writing “more than 7”. The sign >= includes 7 itself.",
+      "lesson": "unit:data-analysis"
+     },
+     {
+      "no": "(d)",
+      "word": "State",
+      "q": "State what is displayed in cell E3.",
+      "marks": 1,
+      "points": [
+       "Gift"
+      ],
+      "asks": "Look at the number of nights in row 3 and write what the cell shows.",
+      "model": [
+       [
+        "Gift",
+        1
+       ]
+      ],
+      "why": "B3 contains 7. The test is >= 7, so 7 is included and the result is “Gift”.",
+      "mistake": "Writing “None”, because 7 is not greater than 7. It is equal to 7, so the test is true.",
+      "lesson": "unit:data-analysis"
+     }
+    ]
+   },
+   {
+    "no": "20",
+    "context": "<p>A rock climbing club has a website with 30 pages. All the pages are attached to one external stylesheet.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain why it is better to use one external stylesheet than to set the styles on each page.",
+      "marks": 2,
+      "points": [
+       "A style is changed once in the stylesheet, and all the pages change, so it saves time",
+       "All the pages have the same fonts and colours, so the website looks consistent"
+      ],
+      "asks": "Give reasons that fit a website with many pages. Two reasons earn 2 marks.",
+      "model": [
+       [
+        "A change has to be made only once in the stylesheet, so the club does not have to edit 30 pages.",
+        1
+       ],
+       [
+        "Every page uses the same styles, so the whole website looks consistent.",
+        1
+       ]
+      ],
+      "why": "One reason is about time and the other is about how the website looks.",
+      "mistake": "Writing “It adds the text and pictures”. That is the content layer. A stylesheet sets how things look.",
+      "lesson": "unit:website-authoring"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State one use of metatags in the head section of a web page.",
+      "marks": 1,
+      "points": [
+       "To give a description of the page",
+       "To give key words for search engines",
+       "To name the author",
+       "To set the character set (charset)",
+       "To set the viewport, so that the page fits different devices"
+      ],
+      "asks": "Write one short fact.",
+      "model": [
+       [
+        "A metatag can give search engines a description of the page.",
+        1
+       ]
+      ],
+      "why": "It names one kind of information that a metatag holds.",
+      "mistake": "Writing “To show the title”. The title has its own tag, called title.",
+      "lesson": "unit:website-authoring"
+     },
+     {
+      "no": "(c)",
+      "word": "Describe",
+      "q": "Describe the difference between a style for h2 and a class in a stylesheet.",
+      "marks": 2,
+      "points": [
+       "A style for h2 is applied automatically to every h2 element on the page",
+       "A class has its own name (and starts with a full stop), and it changes only the elements that it is applied to"
+      ],
+      "asks": "Say what each one changes, so that the difference is clear. One point about each earns 2 marks.",
+      "model": [
+       [
+        "A style for h2 changes every h2 heading on the page automatically.",
+        1
+       ],
+       [
+        "A class has its own name and changes only the elements that it is applied to.",
+        1
+       ]
+      ],
+      "why": "It shows the difference: all of the elements, or only the chosen ones.",
+      "mistake": "Writing “A class is bigger”. The difference is which elements they change.",
+      "lesson": "unit:website-authoring"
+     }
+    ]
+   },
+   {
+    "no": "21",
+    "context": "<p>A café owner has typed this notice for the door:<br><strong>Our new menu starts on Wensday. Come and try are soup!</strong></p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the mistake that spell check software will find and the mistake that it may not find.",
+      "marks": 2,
+      "points": [
+       "It will find: Wensday",
+       "It may not find: are (it should be “our”)"
+      ],
+      "asks": "Pick one word for each part. There is 1 mark for each word.",
+      "model": [
+       [
+        "It will find “Wensday”.",
+        1
+       ],
+       [
+        "It may not find “are”.",
+        1
+       ]
+      ],
+      "why": "“Wensday” is not in the dictionary. “Are” is a real word, but it is the wrong word here.",
+      "mistake": "Correcting the words without saying which one the software will find.",
+      "lesson": "unit:proofing"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State why the owner should also proofread the notice.",
+      "marks": 1,
+      "points": [
+       "Spell check software does not find every mistake, such as a wrong word that is spelled correctly",
+       "To find mistakes that software misses, such as wrong prices, dates or spacing"
+      ],
+      "asks": "Write one short reason.",
+      "model": [
+       [
+        "Spell check software does not find a wrong word if the word is spelled correctly.",
+        1
+       ]
+      ],
+      "why": "It gives a limit of the software, so a person has to check as well.",
+      "mistake": "Writing “To make it look nice”. Proofreading is for finding mistakes.",
+      "lesson": "unit:proofing"
+     }
+    ]
+   }
+  ]
+ }
+}
