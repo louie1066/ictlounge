@@ -6623,6 +6623,7 @@ TOOL_ICONS = {
     "protect-pdf": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v3",
     "unlock-pdf": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-1.5M12 15v3",
     "images-to-pdf": "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M8.5 7.5a1.5 1.5 0 1 0 .01 0z",
+    "file-to-pdf": "M6 2h9l5 5v15H6zM15 2v5h5M13 18v-7M10 14l3-3 3 3",
     "pdf-to-images": "M3 3h8v11H3zM5.5 7h3M5.5 10h3M13 10h8v11h-8zM13 18l3-3 2 2 1-1 2 2M12 6h5M15 4l2 2-2 2",
     "number-base-converter": "M3 4h8v6H3zM13 14h8v6h-8zM7 10v3a2 2 0 0 0 2 2h2M9.5 13l2 2-2 2",
     "twos-complement-converter": "M3 6h8v12H3zM13 6h8v12h-8zM5 12h4M17 9v6M15 12h4",
@@ -7056,6 +7057,12 @@ def write_clackety():
     (out / "index.html").write_bytes(page.encode("utf-8"))
 
 
+# File to PDF Converter: an app of plain files in file-to-pdf/, served at /file-to-pdf/. Its tool page is
+# content/tools/file-to-pdf.html. Copied as it is, after the page rewriting and counting (like Clackety).
+def write_file_to_pdf():
+    shutil.copytree(ROOT / "file-to-pdf", OUT_DIR / "file-to-pdf")
+
+
 def tool_heading(tool):
     """The tool's title. A tool with "share": true in tools.json gets a Share button at its right, and the
     share messages and link box (filled in by the tool's script) sit under the title row."""
@@ -7109,6 +7116,8 @@ def tool_scripts(tool):
     """Scripts for one tool page: pdf-lib, then the tool's own scripts from tools.json ("scripts", e.g. pdf-edit.js),
     then pdf-tools.js. The tool's scripts come first so they can register their starter before pdf-tools.js starts the boxes.
     A tool with "pdf": false (the number tools) loads only its own scripts."""
+    if tool.get("app"):   # the tool is a separate app (file-to-pdf/): its page only links to it
+        return ""
     own = "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in tool.get("scripts", []))
     if tool.get("pdf", True) is False:
         return own
@@ -10853,7 +10862,7 @@ def main():
     # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
-    folders = sorted(folders + ["clackety"])   # the app is copied in at the end (write_clackety)
+    folders = sorted(folders + ["clackety", "file-to-pdf"])   # these apps are copied in at the end
     write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
           # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
           + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
@@ -10865,6 +10874,7 @@ def main():
 
     fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs last (after alt text is finalised)
     write_clackety()           # after the counting: the app is not a page of the site
+    write_file_to_pdf()
 
     print(f"Built {len(guides)} guide(s) and {page_count} page(s) plus search index and sitemap in {OUT_DIR.name}/" + (" (PREVIEW: includes drafts, do not upload)" if preview else ""))
 
