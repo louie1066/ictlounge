@@ -12429,3 +12429,21 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .ex-lines { display: block; }
   .ex-lines span { display: block; height: 8mm; border-bottom: 1px solid #888888; }
 }
+
+/* Mind maps page (igcse-ict/mind-maps.html): thumbnails 2 across on phones, 3 on tablets, 4 on desktop, each with its text link below. */
+.lesson .course-card ul.mind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; list-style: none; margin: 0 0 16px; padding: 0; }
+.lesson .course-card ul.mind-grid > li { margin: 0; padding: 0; text-align: center; }
+.lesson .course-card ul.mind-grid > li::before { content: none; }
+.mind-thumb { display: block; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #ffffff; }
+.mind-thumb img { display: block; width: 100%; height: auto; }
+.mind-thumb:hover { border-color: var(--link); }
+.mind-thumb:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.mind-link { display: inline-block; padding: 8px 4px; }
+@media (min-width: 768px) { .lesson .course-card ul.mind-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; } }
+@media (min-width: 1024px) { .lesson .course-card ul.mind-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Unit overview pages: the Summary Notes, Mind Map and Summary Test row stays on one line on phones. */
+.unit-revision { margin-bottom: 16px; }
+@media (max-width: 479.98px) {
+  .unit-revision { flex-wrap: nowrap; }
+  .unit-revision .quiz-button { flex: 1 1 auto; padding: 8px 6px; font-size: 0.8rem; text-align: center; }
+}
