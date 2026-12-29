@@ -3907,10 +3907,10 @@ def calculator_card():
     )
 
 
-def on_page_card(body):
+def on_page_card(body, min_rows=2):
     """The "On this page" card on an IGCSE lesson or unit summary: a link to each h2 section, in page order. It is the last card
     in the right column, so it is the sticky one (desktop only, css .onpage-box). Returns (body with an id on each linked h2, card).
-    A "(continued)" heading belongs to the section before it, so it gets no link. A page with fewer than two sections has no card."""
+    A "(continued)" heading belongs to the section before it, so it gets no link. A page with fewer than min_rows sections has no card."""
     rows, used = [], set()
 
     def mark(m):
@@ -3926,7 +3926,7 @@ def on_page_card(body):
         return f'<h2 id="{anchor}"{m.group(1)}>{m.group(2)}</h2>'
 
     marked = re.sub(r"<h2((?:\s[^>]*)?)>(.*?)</h2>", mark, body, flags=re.S)
-    if len(rows) < 2:
+    if len(rows) < min_rows:
         return body, ""
     return marked, ('<nav class="unit-box onpage-box" aria-labelledby="onpage-title">\n'
                     '<h2 class="unit-box-title" id="onpage-title">On this page</h2>\n'
@@ -3972,7 +3972,7 @@ def lesson_content(lesson, lessons, preview=False):
     body = test_body(lesson) if lesson.get("is_test") else wrap_cards("".join(parts))
     head_body = body if lesson.get("is_test") else ""   # test: inside the header card
     # lesson: its own cards after the header, and the "On this page" card (a test is one card, so it has none)
-    tail_body, on_page = ("", "") if lesson.get("is_test") else on_page_card(body)
+    tail_body, on_page = ("", "") if lesson.get("is_test") else on_page_card(body, 1 if lesson["course_key"] == "igcse-ict" else 2)   # every IGCSE ICT lesson has the two cards
     unit_items = []
     place_no = 0
     for item in lessons:
@@ -4016,6 +4016,7 @@ def lesson_content(lesson, lessons, preview=False):
         count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
         keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
                     f'<p>{esc(lesson["keywords"])}</p></details>')
+    stacked = bool(on_page) and lesson["course_key"] == "igcse-ict"
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'
@@ -4040,14 +4041,15 @@ def lesson_content(lesson, lessons, preview=False):
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
-        # IGCSE ICT: "On this page" comes before "In this unit" and is the sticky card.
-        f'{on_page if lesson["course_key"] == "igcse-ict" else ""}'
+        # IGCSE ICT: "On this page" then "In this unit", in one wrapper so both stick to the screen together (desktop).
+        f'{"<div class=\"side-stack\">" + chr(10) + on_page if stacked else ""}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
-        f'{"" if lesson["course_key"] == "igcse-ict" else on_page}'
+        f'{"</div>" + chr(10) if stacked else ""}'
+        f'{"" if stacked else on_page}'
         '</aside>\n'
         '</div>\n'
         # The calculator floats (fixed position), so it sits outside the side column.

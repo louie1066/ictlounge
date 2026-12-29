@@ -325,7 +325,7 @@
 
   // Right-hand cards that scroll inside: start with the current page's row in the middle of the card, so it is in view.
   // Only the card moves, never the page. Cards that show their whole list are left alone.
-  Array.prototype.forEach.call(document.querySelectorAll(".lesson-side > .unit-box, .lesson-side > .quick-links"), function (card) {
+  Array.prototype.forEach.call(document.querySelectorAll(".lesson-side > .unit-box, .side-stack > .unit-box, .lesson-side > .quick-links"), function (card) {
     var row = card.querySelector('[aria-current="page"], .unit-current');
     if (!row || card.scrollHeight <= card.clientHeight) return;
     var cardBox = card.getBoundingClientRect();
