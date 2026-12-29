@@ -414,13 +414,13 @@
    {
     "no": "34",
     "q": "Why should the phone number 0619 555 012 be stored as text and not as a number?",
-    "correct": "A number field would remove the zero at the start",
+    "correct": "A number field cannot keep the zero at the start or the spaces",
     "wrong": [
      "A number field can hold only three digits",
      "A text field takes up no storage space",
      "A text field can be used in calculations"
     ],
-    "explain": "A number field drops zeros at the start. Phone numbers are not used in calculations, so text is suitable.",
+    "explain": "A number field drops the zero at the start and cannot hold spaces. Phone numbers are not used in calculations, so text is suitable.",
     "lesson": "unit:data-manipulation"
    },
    {
