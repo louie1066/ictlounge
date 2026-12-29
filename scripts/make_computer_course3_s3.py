@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 3: Lock It Down. See computer_course3_lib.py."""
+"""Computer Essentials Advanced, Section 3: Lock It Down. See computer_course3_lib.py."""
 from computer_course3_lib import *
 
 # The pictures of this section (drawn by computer_diagrams3_s3.py): file name in images/computer-course-3/ -> what it shows.
@@ -212,7 +212,7 @@ KEY_CARDS = [
 encrypt = lesson("encrypt-the-drive", "Encrypt the Drive", "Save the recovery key, then lock the drive so that a thief cannot read it.",
     learn("A locked drive", "<p>A Windows password guards the sign-in screen. On its own, it may not protect the files if someone takes the "
           "drive out. <strong>Encryption</strong> scrambles everything on the drive, so that only the right key can turn it back.</p><!--term-->"
-          "<p>You met it in Computer Basics Intermediate, when a hardware change needed a recovery key. Now you will switch it on in the "
+          "<p>You met it in Computer Essentials Intermediate, when a hardware change needed a recovery key. Now you will switch it on in the "
           "right order.</p>",
           terms=[term("Encryption", "Scrambling data so that only someone with the key can read it.")],
           image=pic("scrambled-drive.svg", "A drive shows scrambled symbols to a thief and readable files to its owner.")),
@@ -642,7 +642,7 @@ final = lesson("computer-3-section-3-quiz-and-project", "Section 3 Quiz and Proj
          "Work down the list, one job at a time.", project=True),
     learn("What you know now", "<p>You can set up safer accounts, encrypt a drive, guard it with the firewall, set folder permissions and "
           "accept help only from the right people. To practise typing commands, try the <a href=\"../cmd-course/index.html\">Command Prompt "
-          "course</a>.</p>",
+          "Basic course</a>.</p>",
           remember=["Use the least power that does the job.", "Save the recovery key first.", "Keep the firewall on.",
                     "Let in only people you contacted."]),
 )

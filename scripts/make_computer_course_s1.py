@@ -1,4 +1,4 @@
-"""Computer Basics (Beginner), Section 1: What Is a Computer? See computer_course_lib.py."""
+"""Computer Essentials Basic, Section 1: What Is a Computer? See computer_course_lib.py."""
 from computer_course_lib import *
 
 # The diagrams of this section: file name in images/computer-course/ -> drawing brief. Own drawings only, 640x480,

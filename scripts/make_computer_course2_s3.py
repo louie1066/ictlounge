@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 3: File Care. See computer_course2_lib.py."""
+"""Computer Essentials Intermediate, Section 3: File Care. See computer_course2_lib.py."""
 from computer_course2_lib import *
 
 

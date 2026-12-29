@@ -1,5 +1,5 @@
 """Writes content/computer-course: course.json, and every section from its own script make_computer_course_s1.py to _s11.py
-(Computer Basics, Beginner, /computer-course/). A section whose script is not there yet is left out.
+(Computer Essentials Basic, /computer-course/). A section whose script is not there yet is left out.
 Run this after a change of words, then WIN_OUT=content/computer-course node scripts/test_win_course.js, then generate.py. Never edit the JSON."""
 import importlib
 import importlib.util
@@ -21,7 +21,7 @@ SECTIONS = [
     ("Look After Your PC", "How to clean your PC, tidy and back up your files, install updates and recycle an old PC."),
 ]
 COURSE = {
-    "title": "Computer Basics: Start from Zero",
+    "title": "Computer Essentials: Start from Zero",
     "page_title": "Computer course for complete beginners: free",
     "intro": "Learn to use a computer from the very start. You practise on a safe pretend PC on the page, so you can click anything without harming your own computer. You start with what a computer is and finish by looking after one.",
     "description": "A free computer course for complete beginners on Windows PCs. Learn the parts, the mouse, files, the internet and staying safe.",

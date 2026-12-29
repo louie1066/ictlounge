@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 6: Re-encode Video. See computer_course3_lib.py."""
+"""Computer Essentials Advanced, Section 6: Re-encode Video. See computer_course3_lib.py."""
 from computer_course3_lib import *
 
 # The pictures of this section: drawn by computer_diagrams3_s6.py.
@@ -404,7 +404,7 @@ final = lesson("computer-3-section-6-quiz-and-project", "Section 6 Quiz and Proj
          "Look, make the folder, loop, then cut. Press Enter after each line.", project=True),
     learn("What you know now", "<p>You can look inside a video, make smaller copies for sharing, cut a clip and repeat a job on a whole folder. "
           "All of this is called <strong>re-encoding</strong> when the picture or sound is packed again.</p><!--term-->"
-          "<p>To practise more with commands, try the <a href=\"../cmd-course/index.html\">Command Prompt course</a>.</p>",
+          "<p>To practise more with commands, try the <a href=\"../cmd-course/index.html\">Command Prompt Basic course</a>.</p>",
           terms=[term("Re-encode", "To unpack picture or sound and pack it again, often with new settings.")],
           remember=["Look first with ffprobe.", "Keep originals and check the copies.", "Share only videos you may copy."]),
 )

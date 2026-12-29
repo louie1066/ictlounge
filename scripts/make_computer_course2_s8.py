@@ -1,4 +1,4 @@
-"""Computer Basics Intermediate, Section 8: Find and Fix (the last section). See computer_course2_lib.py."""
+"""Computer Essentials Intermediate, Section 8: Find and Fix (the last section). See computer_course2_lib.py."""
 from computer_course2_lib import *
 
 # The pictures of this section: file name in images/computer-course-2/ -> drawing brief. Own drawings only, 640x480, text 20px or more.
@@ -629,7 +629,7 @@ quiz_lesson = lesson("final-quiz-intermediate", "Final Quiz and Certificate", "E
           "Put the copy card in Windows Backup."],
          "Think about where you did each job before."),
     learn("What you know now", "<p>Well done. You can now look after a PC and help others with theirs. Claim your certificate below.</p>"
-          "<p><strong>What next?</strong> Carry on with <a href=\"../computer-course-3/index.html\">Computer Basics Advanced</a>, or learn "
+          "<p><strong>What next?</strong> Carry on with <a href=\"../computer-course-3/index.html\">Computer Essentials Advanced</a>, or learn "
           "more about everyday Windows in the <a href=\"../windows-course/index.html\">Windows 11 course</a>. Practise on your own PC a "
           "little at a time, with a backup ready.</p>",
           remember=["Back up before big changes.", "Small steps, then test.", "Asking for help is a good skill."]),

@@ -1,5 +1,5 @@
 """Writes content/computer-course-3: course.json, and every section from its own script make_computer_course3_s1.py to _s7.py
-(Computer Basics, Advanced, /computer-course-3/). A section whose script is not there yet is left out.
+(Computer Essentials Advanced, /computer-course-3/). A section whose script is not there yet is left out.
 Run this after a change of words, then WIN_OUT=content/computer-course-3 node scripts/test_win_course.js, then generate.py. Never edit the JSON."""
 import importlib
 import importlib.util
@@ -17,14 +17,14 @@ SECTIONS = [
     ("Automate and Final Project", "How to write a backup script, run it on a schedule and bring everything together in one plan."),
 ]
 COURSE = {
-    "title": "Computer Basics: Power User",
+    "title": "Computer Essentials: Power User",
     "page_title": "Advanced computer course: Windows power user, free",
     "intro": "Use the tools that repair shops use. You practise on the page, so a mistake cannot harm your own computer. Tess now looks after all the PCs at the garden, and Ivan wants to learn too.",
     "description": "Free advanced computer course: Windows system tools, repair commands, encryption, virtual machines, bootable USB sticks, FFmpeg and automatic backups.",
     "level": "Advanced",
     "lang": "win",
     "teaches": "Event Viewer, services, partitions, UEFI and the registry, chkdsk, DISM, sfc and winget, accounts, encryption, firewall and permissions, virtual machines, clean installs, bootable USB sticks, re-encoding video with FFmpeg, backup scripts and Task Scheduler",
-    "before": "Do <a href=\"../computer-course-2/index.html\">Computer Basics Intermediate</a> first. The <a href=\"../cmd-course/index.html\">Command Prompt course</a> also helps. For ages 12 and up, and for adults of any age.",
+    "before": "Do <a href=\"../computer-course-2/index.html\">Computer Essentials Intermediate</a> first. The <a href=\"../cmd-course/index.html\">Command Prompt Basic course</a> also helps. For ages 12 and up, and for adults of any age.",
     "device_note": "Best on a computer or tablet with a bigger screen. It works on a phone too.",
     "how": [
         "<strong>Learn:</strong> each lesson explains one idea and then lets you try it.",
@@ -36,7 +36,7 @@ COURSE = {
         "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Start again</strong> gives you a fresh practice PC.",
     ],
     "trademark": "Microsoft and Windows are trademarks of the Microsoft group of companies. Linux is a registered trademark of Linus Torvalds. This course is not made or endorsed by any company it names.",
-    "next_course": {"href": "../cmd-course/index.html", "label": "Next: Command Prompt"},
+    "next_course": {"href": "../cmd-course/index.html", "label": "Next: Command Prompt Basic"},
     "sections": [],
 }
 

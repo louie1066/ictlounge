@@ -228,7 +228,7 @@ L = [
         learn("What you know now", "<p>You built a real tool: a menu, a backup, an error count, a tidy-up and a log.</p>",
               remember=["Look with <code>echo</code> before a loop changes files.", "<code>&gt;&gt;</code> with <code>%date%</code> and <code>%time%</code> makes a simple log.", "Test every menu key."]),
     ),
-    lesson("final-quiz-and-certificate", "Final Quiz and Certificate", "Nine questions about the whole course, your certificate and what to learn next.",
+    lesson("final-quiz-and-certificate", "Final Quiz and Certificate", "Nine questions about all three Command Prompt courses, your certificate and what to learn next.",
         quiz("Which command shows the files in the folder you are in?", ["dir", "cd", "tree", "type"], "dir lists the files and folders."),
         quiz("You want to go up one folder. What do you type?", ["cd ..", "cd \\", "cd up", "dir .."], "Two dots mean the folder above. cd \\ goes to the top of the drive."),
         quiz("What does > do in echo Hello > note.txt?", ["Puts Hello in the file, replacing old text", "Adds Hello to the end of the old text", "Shows Hello and then opens the file", "Compares Hello with the file"], "One > replaces. Two, >>, add to the end."),

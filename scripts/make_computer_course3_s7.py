@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 7: Automate and Final Project (the last section of the series). See computer_course3_lib.py."""
+"""Computer Essentials Advanced, Section 7: Automate and Final Project (the last section of the series). See computer_course3_lib.py."""
 from computer_course3_lib import *
 
 # The pictures of this section: drawn by computer_diagrams3_s7.py.
@@ -453,9 +453,9 @@ quiz_lesson = lesson("final-quiz-advanced", "Final Quiz and Certificate", "Quest
          ["Put the last night card in Event Viewer.", "Put the Friday card in Task Scheduler.", "Put the video card in FFmpeg.",
           "Put the other system card in Virtual machine."],
          "Think about where you did each job."),
-    learn("What you know now", "<p>Well done. You have finished the whole Computer Basics series, from the first click to scripts that run "
+    learn("What you know now", "<p>Well done. You have finished the whole Computer Essentials series, from the first click to scripts that run "
           "by themselves. Claim your certificate below.</p>"
-          "<p><strong>What next?</strong> Go further with commands in the <a href=\"../cmd-course/index.html\">Command Prompt course</a>, or "
+          "<p><strong>What next?</strong> Go further with commands in the <a href=\"../cmd-course/index.html\">Command Prompt Basic course</a>, or "
           "explore everyday Windows in the <a href=\"../windows-course/index.html\">Windows 11 course</a>.</p>",
           remember=["Look first, back up, then change.", "Test on copies before real files.", "Ask for help when a risk is too big."]),
     certificate=True, certificate_text="and can use advanced Windows tools to repair, protect and automate a PC with care.",

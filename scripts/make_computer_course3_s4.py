@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 4: Virtual Machines and a Clean Install. See computer_course3_lib.py."""
+"""Computer Essentials Advanced, Section 4: Virtual Machines and a Clean Install. See computer_course3_lib.py."""
 from computer_course3_lib import *
 
 # The pictures of this section (drawn by computer_diagrams3_s4.py): file name in images/computer-course-3/ -> what it shows.
@@ -546,7 +546,7 @@ final = lesson("computer-3-section-4-quiz-and-project", "Section 4 Quiz and Proj
           "Press Install trial app.", "Press Restore snapshot."],
          "Build, close the doors, save the moment, then test.", project=True),
     learn("What you know now", "<p>You can build a guest, test inside it with care and plan a clean install. To go further with Windows tools, try "
-          "the <a href=\"../cmd-course/index.html\">Command Prompt course</a>.</p>",
+          "the <a href=\"../cmd-course/index.html\">Command Prompt Basic course</a>.</p>",
           remember=["A VM is a place to practise.", "Snapshot first, and keep real backups.", "Close the doors for risky tests.",
                     "Check the backup and the drive before Setup."]),
 )

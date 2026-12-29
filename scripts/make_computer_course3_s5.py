@@ -1,4 +1,4 @@
-"""Computer Basics Advanced, Section 5: Portable Systems on USB. See computer_course3_lib.py."""
+"""Computer Essentials Advanced, Section 5: Portable Systems on USB. See computer_course3_lib.py."""
 from computer_course3_lib import *
 
 # The pictures of this section: drawn by computer_diagrams3_s5.py.
@@ -481,7 +481,7 @@ final = lesson("computer-3-section-5-quiz-and-project", "Section 5 Quiz and Proj
           "In 4 Linux, choose Delete it and download again.", "In 5 Start, choose UEFI: USB Drive."],
          "Go in order, and match sizes and letters.", project=True),
     learn("What you know now", "<p>You can boot a PC from a stick, prepare one safely and make Windows, Windows PE and Linux sticks. To practise "
-          "more typed commands, try the <a href=\"../cmd-course/index.html\">Command Prompt course</a>.</p>",
+          "more typed commands, try the <a href=\"../cmd-course/index.html\">Command Prompt Basic course</a>.</p>",
           remember=["Choose a stick from the boot menu.", "Check the disk before you erase.", "Check downloads before you use them.", "Try Linux before installing."]),
 )
 

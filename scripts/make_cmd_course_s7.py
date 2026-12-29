@@ -160,6 +160,8 @@ L = [
              ["tasklist", "taskkill /f /im jingle-maker.exe", "ipconfig", "ipconfig /renew", "ping 192.168.1.1", "ping www.example.com", 'ipconfig | findstr "IPv4" > report.txt'],
              "Take the steps in order. Each one uses a command from this section.", cmd={"start": COMET, "net": "off"}, project=True),
         learn("On air!", "<p>The show starts on time. You found two problems and fixed them, one step at a time.</p><p>In Section 8, you will put commands in a file, so that one word runs them all.</p>"),
+        certificate=True, certificate_text="and found and fixed PC problems by typing commands.",
+        certificate_note="This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft.",
     ),
 ]
 if __name__ == "__main__":

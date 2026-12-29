@@ -1,4 +1,5 @@
-"""Shared helpers for the Command Prompt course (/cmd-course/). Each make_cmd_course_sN.py writes one content/cmd-course/section-N.json.
+"""Shared helpers for the three Command Prompt courses: /cmd-course/ (Basic, Sections 1-4), /cmd-course-2/ (Intermediate, 5-7) and
+/cmd-course-3/ (Advanced, 8-9). Each make_cmd_course_sN.py writes one section-N.json into its course folder.
 Change the words in those scripts and run them again (or run make_cmd_course.py for all of them). Never edit the JSON.
 screen() runs the commands on the practice PC (js/cmd-run.js) and returns the real result, so a lesson never shows an invented one."""
 import html
@@ -8,7 +9,12 @@ import pathlib
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = pathlib.Path(os.environ.get("CMD_OUT", ROOT / "content" / "cmd-course"))
+CONTENT = pathlib.Path(os.environ.get("CMD_OUT", ROOT / "content"))   # holds the three course folders
+FOLDERS = {"cmd-course": (1, 2, 3, 4), "cmd-course-2": (5, 6, 7), "cmd-course-3": (8, 9)}
+
+
+def folder(number):
+    return CONTENT / next(f for f, numbers in FOLDERS.items() if number in numbers)
 HOME = "C:\\Users\\Sam"
 COMET = HOME + "\\Comet"
 POS = [2, 0, 3, 1]      # where the right answer of each quiz goes (0 = A), so no letter is favoured
@@ -90,7 +96,8 @@ def lesson(id, title, summary, *parts, **more):
 
 
 def write(number, lessons):
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"section-{number}.json").write_text(json.dumps({"lessons": lessons}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out = folder(number)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"section-{number}.json").write_text(json.dumps({"lessons": lessons}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"section-{number}.json: {len(lessons)} lessons, {sum(len(l['steps']) for l in lessons)} steps, "
           f"{sum(s['type'] == 'code' for l in lessons for s in l['steps'])} tasks, {sum(s['type'] == 'quiz' for l in lessons for s in l['steps'])} quizzes")
