@@ -2205,7 +2205,7 @@ def papers_section(key):
     if not papers:
         return ""
     unit = slug(PAPER_CARD)
-    links = "".join(f'<li class="is-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>'
+    links = "".join(f'<li class="is-paper-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>'
                     f'<li class="is-test"><a href="../{p["solved_url"]}">{esc(p["title"])} Solved</a></li>' for p in papers)
     return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><div class="grid"><div class="card card-unit" id="{unit}">'
             f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="{unit}-lessons">'
