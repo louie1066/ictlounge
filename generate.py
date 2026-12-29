@@ -10979,7 +10979,7 @@ def main():
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f'{part["title"] if part["slug"] else g["title"]}: {g["web"].get("page_title") or ("Free Clackety Project" if part["slug"] else "Free Clackety Guide")} | Compute Lounge',
                 description=part.get("description") or g["summary"], nav_active="guides", content=web_guide_page(g, number), path=page, share=True,
-                extra_head='<link rel="stylesheet" href="../css/guides.css">\n  ' + (f'<link rel="stylesheet" href="../css/{g["web"]["css"]}">\n  ' if g["web"].get("css") else "") + ('<meta name="robots" content="noindex">\n  ' if g.get("hidden") else "")))
+                extra_head='<link rel="stylesheet" href="../css/guides.css">\n  <script src="../js/guides.js" defer></script>\n  ' + (f'<link rel="stylesheet" href="../css/{g["web"]["css"]}">\n  ' if g["web"].get("css") else "") + ('<meta name="robots" content="noindex">\n  ' if g.get("hidden") else "")))
             if not g.get("hidden"):
                 paths.append(page)
                 page_images[page] = sorted(set(re.findall(r'images/(guides/[A-Za-z0-9_./-]+-finished\.webp)', web_guide_page(g, number))))
