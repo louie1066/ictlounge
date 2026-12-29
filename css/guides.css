@@ -2,6 +2,9 @@
 .sg-guide .sg-kicker { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
 .sg-pdf { font-weight: 700; }
 .lesson .lesson-card.sg-guide nav.credit-units.sg-menu { padding: 0; }
+/* Long guides (many chapters): the buttons wrap onto more rows. */
+.lesson .lesson-card nav.credit-units.sg-menu .credit-row { max-width: 100%; }
+.lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: wrap; justify-content: center; min-width: 0; }
 
 /* Start page: a card for each project */
 .lesson .sg-guide .sg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; margin: 16px 0; padding: 0; list-style: none; }

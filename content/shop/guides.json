@@ -1,21 +1,5 @@
 [
   {
-    "id": "ai-step-by-step",
-    "title": "Artificial Intelligence, Step by Step",
-    "tag": "PDF guide",
-    "kind": "paid",
-    "hidden": true,
-    "summary": "Learn to use AI chat assistants well, one step at a time. 101 pages, 23 lessons, with a free sample."
-  },
-  {
-    "id": "make-it-with-ai",
-    "title": "Make It with AI",
-    "tag": "PDF guide",
-    "kind": "paid",
-    "hidden": true,
-    "summary": "Make web pages, documents, pictures and more with free AI chat assistants. 57 pages, 8 projects, with a free sample."
-  },
-  {
     "id": "five-silly-programs",
     "title": "Five Seriously Silly Programs",
     "tag": "Web guide and PDF",
@@ -23,7 +7,7 @@
     "summary": "Build five silly programs in Clackety, one step at a time, from a giant sneeze to a chase game. Free for ages 10 and up: read it online or download the PDF.",
     "web": {
       "pdf": "files/guides/Five_Seriously_Silly_Programs.pdf",
-      "pdf_note": "40 pages, 9.6 MB",
+      "pdf_note": "40 pages, 9.4 MB",
       "intro": "Build games, music and a magic trick with Clackety, our block programming tool. No experience needed. For ages 10 and up.",
       "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
       "contents_note": "The projects go from easiest to hardest. Each one starts from a blank project, so you can also jump straight to the one you like best.",
@@ -98,6 +82,408 @@
           "kind": "Chase game · about 20 minutes",
           "summary": "Smash the space key to outrun a hungry goo monster, then escape in a rocket.",
           "description": "Free Clackety project for beginners: make a chase game with a goo monster and a rocket. 30 short steps with pictures."
+        }
+      ]
+    }
+  },
+  {
+    "id": "make-it-with-ai",
+    "title": "Make It with AI",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "Make web pages, documents, pictures and more with free AI chat assistants, one step at a time. Eight projects for beginners: read online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/Make_It_with_AI.pdf",
+      "pdf_note": "57 pages, 1.5 MB",
+      "unit": "chapter",
+      "contents_heading": "The chapters",
+      "card_pictures": false,
+      "page_title": "Free AI Guide",
+      "css": "guide-make-it-with-ai.css",
+      "intro": "Create useful things with a free AI chat assistant. No experience needed. Check each chatbot’s minimum age first.",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "Start with chapters 1 to 3, then try any project. Do chapter 7 before chapters 8 and 9.",
+      "pages": [
+        {
+          "title": "Before you start",
+          "slug": "",
+          "label": "Start",
+          "kind": "",
+          "summary": "",
+          "description": ""
+        },
+        {
+          "title": "Getting started",
+          "slug": "getting-started",
+          "label": "Chapter 1",
+          "kind": "Start here · about 15 minutes",
+          "summary": "Choose a chatbot, open a free account and send your first message.",
+          "description": "Free AI chatbot guide for beginners, chapter 1: Choose a chatbot, open a free account and send your first message."
+        },
+        {
+          "title": "Writing a prompt",
+          "slug": "writing-a-prompt",
+          "label": "Chapter 2",
+          "kind": "Start here · about 10 minutes",
+          "summary": "A clear prompt gets a useful reply. This formula works for every project in this guide.",
+          "description": "Free AI chatbot guide for beginners, chapter 2: A clear prompt gets a useful reply. This formula works for every project in this guide."
+        },
+        {
+          "title": "Improving a result",
+          "slug": "improving-a-result",
+          "label": "Chapter 3",
+          "kind": "Start here · about 10 minutes",
+          "summary": "The first reply is a draft. A short second message often turns it into what you wanted.",
+          "description": "Free AI chatbot guide for beginners, chapter 3: The first reply is a draft. A short second message often turns it into what you wanted."
+        },
+        {
+          "title": "Write an article",
+          "slug": "write-an-article",
+          "label": "Chapter 4",
+          "kind": "Project 1",
+          "summary": "Make a short article with a clear title and headings, ready for a newsletter or blog.",
+          "description": "Free AI chatbot guide for beginners, chapter 4: Make a short article with a clear title and headings, ready for a newsletter or blog."
+        },
+        {
+          "title": "Write a document",
+          "slug": "write-a-document",
+          "label": "Chapter 5",
+          "kind": "Project 2",
+          "summary": "Make a formal letter with gaps for your private details. Then adapt the prompt for a report or a CV.",
+          "description": "Free AI chatbot guide for beginners, chapter 5: Make a formal letter with gaps for your private details. Then adapt the prompt for a report or a CV."
+        },
+        {
+          "title": "Summarise a long text",
+          "slug": "summarise-a-long-text",
+          "label": "Chapter 6",
+          "kind": "Project 3",
+          "summary": "Turn long notes or a file into the few points that matter to you.",
+          "description": "Free AI chatbot guide for beginners, chapter 6: Turn long notes or a file into the few points that matter to you."
+        },
+        {
+          "title": "Make a web page",
+          "slug": "make-a-web-page",
+          "label": "Chapter 7",
+          "kind": "Project 4",
+          "summary": "Make a real web page as one file on your computer, and open it in your browser.",
+          "description": "Free AI chatbot guide for beginners, chapter 7: Make a real web page as one file on your computer, and open it in your browser."
+        },
+        {
+          "title": "Make a picture and plan a video",
+          "slug": "make-a-picture-and-plan-a-video",
+          "label": "Chapter 8",
+          "kind": "Project 5",
+          "summary": "Make a picture for the top of a web page. Then write a storyboard for a 30-second video.",
+          "description": "Free AI chatbot guide for beginners, chapter 8: Make a picture for the top of a web page. Then write a storyboard for a 30-second video."
+        },
+        {
+          "title": "Make a spreadsheet",
+          "slug": "make-a-spreadsheet",
+          "label": "Chapter 9",
+          "kind": "Project 6 · extra",
+          "summary": "Make a budget that adds up by itself. You will also learn how to check a chatbot’s sums.",
+          "description": "Free AI chatbot guide for beginners, chapter 9: Make a budget that adds up by itself. You will also learn how to check a chatbot’s sums."
+        },
+        {
+          "title": "Make a presentation",
+          "slug": "make-a-presentation",
+          "label": "Chapter 10",
+          "kind": "Project 7 · extra",
+          "summary": "Turn a few facts into five clear slides, with notes that tell you what to say.",
+          "description": "Free AI chatbot guide for beginners, chapter 10: Turn a few facts into five clear slides, with notes that tell you what to say."
+        },
+        {
+          "title": "Make a quiz",
+          "slug": "make-a-quiz",
+          "label": "Chapter 11",
+          "kind": "Project 8 · extra",
+          "summary": "Let the chatbot ask you questions one at a time. Then turn them into a quiz that you can print.",
+          "description": "Free AI chatbot guide for beginners, chapter 11: Let the chatbot ask you questions one at a time. Then turn them into a quiz that you can print."
+        },
+        {
+          "title": "Checking the work",
+          "slug": "checking-the-work",
+          "label": "Chapter 12",
+          "kind": "Use it well",
+          "summary": "You are responsible for what you use and share. These checks take a few minutes.",
+          "description": "Free AI chatbot guide for beginners, chapter 12: You are responsible for what you use and share. These checks take a few minutes."
+        },
+        {
+          "title": "Fixing common problems",
+          "slug": "fixing-common-problems",
+          "label": "Chapter 13",
+          "kind": "Use it well",
+          "summary": "Find your problem in the first column. Then type the words in the last column.",
+          "description": "Free AI chatbot guide for beginners, chapter 13: Find your problem in the first column. Then type the words in the last column."
+        },
+        {
+          "title": "Cheat sheet",
+          "slug": "cheat-sheet",
+          "label": "Chapter 14",
+          "kind": "Use it well",
+          "summary": "The formula and every template on one page.",
+          "description": "Free AI chatbot guide for beginners, chapter 14: The formula and every template on one page."
+        }
+      ]
+    }
+  },
+  {
+    "id": "ai-step-by-step",
+    "title": "Artificial Intelligence, Step by Step",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "From absolute beginner to accomplished user in 23 hands-on lessons with free AI chat tools. Read online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/AI_Step_by_Step.pdf",
+      "pdf_note": "101 pages, 1.2 MB",
+      "unit": "lesson",
+      "contents_heading": "The lessons",
+      "card_pictures": false,
+      "page_title": "Free AI Course Guide",
+      "css": "guide-ai-step-by-step.css",
+      "intro": "Learn to use free AI chat tools, from your first message to your own AI workflow. Check each tool’s minimum age first.",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "Work in order: each lesson uses skills from the ones before it.",
+      "pages": [
+        {
+          "title": "How to use this guide",
+          "slug": "",
+          "label": "Start",
+          "kind": "Start here",
+          "summary": "What you need and how each lesson works.",
+          "description": ""
+        },
+        {
+          "title": "Choose a free AI assistant and send your first message",
+          "slug": "1-1",
+          "label": "1.1",
+          "kind": "Level 1 · Absolute beginner",
+          "summary": "You will be able to choose a free AI tool, open it at its official address and send it your first message.",
+          "description": "Free AI course guide: Choose a free AI assistant and send your first message. You will be able to choose a free AI tool, open it at its official address…"
+        },
+        {
+          "title": "Understand what AI is and how the key terms fit together",
+          "slug": "1-2",
+          "label": "1.2",
+          "kind": "Level 1 · Absolute beginner",
+          "summary": "You will be able to explain five common AI terms and say which of them fit an everyday example.",
+          "description": "Free AI course guide: Understand what AI is and how the key terms fit together. You will be able to explain five common AI terms and say which of them fit…"
+        },
+        {
+          "title": "See how a chatbot generates an answer",
+          "slug": "1-3",
+          "label": "1.3",
+          "kind": "Level 1 · Absolute beginner",
+          "summary": "You will be able to describe how a chatbot builds a reply and explain why a smooth reply still needs checking.",
+          "description": "Free AI course guide: See how a chatbot generates an answer. You will be able to describe how a chatbot builds a reply and explain why a smooth reply…"
+        },
+        {
+          "title": "Hold your first real conversation",
+          "slug": "1-4",
+          "label": "1.4",
+          "kind": "Level 1 · Absolute beginner",
+          "summary": "You will be able to build on a response with follow-on messages, start afresh when you need to and save what is useful.",
+          "description": "Free AI course guide: Hold your first real conversation. You will be able to build on a response with follow-on messages, start afresh when you need to…"
+        },
+        {
+          "title": "Give the task and the context",
+          "slug": "2-1",
+          "label": "2.1",
+          "kind": "Level 2 · Developing",
+          "summary": "You will be able to write a prompt that states exactly what you want done and gives the background needed to do it well.",
+          "description": "Free AI course guide: Give the task and the context. You will be able to write a prompt that states exactly what you want done and gives the background…"
+        },
+        {
+          "title": "Choose the format and length",
+          "slug": "2-2",
+          "label": "2.2",
+          "kind": "Level 2 · Developing",
+          "summary": "You will be able to ask for a reply in the layout, length and style that suit the person who will read it.",
+          "description": "Free AI course guide: Choose the format and length. You will be able to ask for a reply in the layout, length and style that suit the person who will read…"
+        },
+        {
+          "title": "Set clear constraints",
+          "slug": "2-3",
+          "label": "2.3",
+          "kind": "Level 2 · Developing",
+          "summary": "You will be able to tell an AI tool what a reply must include, what it must avoid and what to do when it cannot meet your terms.",
+          "description": "Free AI course guide: Set clear constraints. You will be able to tell an AI tool what a reply must include, what it must avoid and what to do when it…"
+        },
+        {
+          "title": "Show an example of what you want",
+          "slug": "2-4",
+          "label": "2.4",
+          "kind": "Level 2 · Developing",
+          "summary": "You will be able to guide the style and shape of a reply by putting one or two examples in your prompt.",
+          "description": "Free AI course guide: Show an example of what you want. You will be able to guide the style and shape of a reply by putting one or two examples in your…"
+        },
+        {
+          "title": "Refine with follow-up messages",
+          "slug": "2-5",
+          "label": "2.5",
+          "kind": "Level 2 · Developing",
+          "summary": "You will be able to improve a reply through specific feedback, one change at a time, and recognise when to start a new chat.",
+          "description": "Free AI course guide: Refine with follow-up messages. You will be able to improve a reply through specific feedback, one change at a time, and recognise…"
+        },
+        {
+          "title": "Repair a weak prompt, step by step",
+          "slug": "2-6",
+          "label": "2.6",
+          "kind": "Level 2 · Developing",
+          "summary": "You will be able to find out why a prompt gave a disappointing reply and fix the part that caused it.",
+          "description": "Free AI course guide: Repair a weak prompt, step by step. You will be able to find out why a prompt gave a disappointing reply and fix the part that…"
+        },
+        {
+          "title": "Know what AI tools get wrong",
+          "slug": "3-1",
+          "label": "3.1",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to recognise the common kinds of error in AI replies and decide when an answer needs a second source.",
+          "description": "Free AI course guide: Know what AI tools get wrong. You will be able to recognise the common kinds of error in AI replies and decide when an answer needs…"
+        },
+        {
+          "title": "Check facts in four steps",
+          "slug": "3-2",
+          "label": "3.2",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to check the facts in an AI reply against sources you find yourself and record what you discover.",
+          "description": "Free AI course guide: Check facts in four steps. You will be able to check the facts in an AI reply against sources you find yourself and record what you…"
+        },
+        {
+          "title": "Spot bias and missing viewpoints",
+          "slug": "3-3",
+          "label": "3.3",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to notice when a reply leans one way, test for unfair differences and ask for viewpoints that are missing.",
+          "description": "Free AI course guide: Spot bias and missing viewpoints. You will be able to notice when a reply leans one way, test for unfair differences and ask for…"
+        },
+        {
+          "title": "Protect your privacy",
+          "slug": "3-4",
+          "label": "3.4",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to remove identifying details before you paste text into an AI tool and find the settings that control your chats.",
+          "description": "Free AI course guide: Protect your privacy. You will be able to remove identifying details before you paste text into an AI tool and find the settings…"
+        },
+        {
+          "title": "Use AI honestly and respect copyright",
+          "slug": "3-5",
+          "label": "3.5",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to decide when to say that AI helped you, write a short note saying so and avoid misusing other people’s work.",
+          "description": "Free AI course guide: Use AI honestly and respect copyright. You will be able to decide when to say that AI helped you, write a short note saying so and…"
+        },
+        {
+          "title": "Write and edit with AI in your own voice",
+          "slug": "3-6",
+          "label": "3.6",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to get useful comments on your own writing and improve it while keeping it sounding like you.",
+          "description": "Free AI course guide: Write and edit with AI in your own voice. You will be able to get useful comments on your own writing and improve it while keeping…"
+        },
+        {
+          "title": "Learn a new topic with AI as a study partner",
+          "slug": "3-7",
+          "label": "3.7",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to use an AI tool to explain a topic at your level, question you on it and help you find gaps in your understanding.",
+          "description": "Free AI course guide: Learn a new topic with AI as a study partner. You will be able to use an AI tool to explain a topic at your level, question you on…"
+        },
+        {
+          "title": "Plan with AI",
+          "slug": "3-8",
+          "label": "3.8",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to turn a goal into a dated plan with your AI tool, and check the guesses and risks behind it.",
+          "description": "Free AI course guide: Plan with AI. You will be able to turn a goal into a dated plan with your AI tool, and check the guesses and risks behind it."
+        },
+        {
+          "title": "Analyse information you paste in",
+          "slug": "3-9",
+          "label": "3.9",
+          "kind": "Level 3 · Confident",
+          "summary": "You will be able to ask an AI tool to group a set of comments, check its counts and separate what they say from what it guesses.",
+          "description": "Free AI course guide: Analyse information you paste in. You will be able to ask an AI tool to group a set of comments, check its counts and separate what…"
+        },
+        {
+          "title": "Break a complex task into stages",
+          "slug": "4-1",
+          "label": "4.1",
+          "kind": "Level 4 · Accomplished",
+          "summary": "You will be able to split a larger piece of work into stages, check each result and carry the right information into the next prompt.",
+          "description": "Free AI course guide: Break a complex task into stages. You will be able to split a larger piece of work into stages, check each result and carry the…"
+        },
+        {
+          "title": "Build reusable prompt templates",
+          "slug": "4-2",
+          "label": "4.2",
+          "kind": "Level 4 · Accomplished",
+          "summary": "You will be able to turn a prompt that works into a template you can fill in, test and use again.",
+          "description": "Free AI course guide: Build reusable prompt templates. You will be able to turn a prompt that works into a template you can fill in, test and use again."
+        },
+        {
+          "title": "Compare tools fairly",
+          "slug": "4-3",
+          "label": "4.3",
+          "kind": "Level 4 · Accomplished",
+          "summary": "You will be able to compare two sets of replies using the same test and a simple scoring table.",
+          "description": "Free AI course guide: Compare tools fairly. You will be able to compare two sets of replies using the same test and a simple scoring table."
+        },
+        {
+          "title": "Build your personal AI workflow",
+          "slug": "4-4",
+          "label": "4.4",
+          "kind": "Level 4 · Accomplished",
+          "summary": "You will be able to write down a repeatable routine that shows what AI does, what you do, what you check and when to stop.",
+          "description": "Free AI course guide: Build your personal AI workflow. You will be able to write down a repeatable routine that shows what AI does, what you do, what you…"
+        },
+        {
+          "title": "Capstone project",
+          "slug": "capstone",
+          "label": "Capstone",
+          "kind": "Final project",
+          "summary": "Put your skills together: make a one-page guide for a real audience.",
+          "description": "Free AI course guide: Capstone project: a one-page guide for a real audience. Put your skills together: make a one-page guide for a real audience."
+        },
+        {
+          "title": "Glossary",
+          "slug": "glossary",
+          "label": "Glossary",
+          "kind": "Reference",
+          "summary": "The key terms from all the lessons, in alphabetical order.",
+          "description": "Free AI course guide: Glossary. The key terms from all the lessons, in alphabetical order."
+        },
+        {
+          "title": "Prompt template library",
+          "slug": "templates",
+          "label": "Templates",
+          "kind": "Reference",
+          "summary": "Ready-made prompts to copy and fill in.",
+          "description": "Free AI course guide: Prompt template library. Ready-made prompts to copy and fill in."
+        },
+        {
+          "title": "Troubleshooting",
+          "slug": "troubleshooting",
+          "label": "Help",
+          "kind": "Reference",
+          "summary": "Fixes for common problems with AI chat tools.",
+          "description": "Free AI course guide: Troubleshooting. Fixes for common problems with AI chat tools."
+        },
+        {
+          "title": "Answers",
+          "slug": "answers",
+          "label": "Answers",
+          "kind": "Reference",
+          "summary": "Answers to the quick checks in every lesson.",
+          "description": "Free AI course guide: Answers. Answers to the quick checks in every lesson."
+        },
+        {
+          "title": "Sources",
+          "slug": "sources",
+          "label": "Sources",
+          "kind": "Reference",
+          "summary": "Where the facts in this guide come from.",
+          "description": "Free AI course guide: Sources. Where the facts in this guide come from."
         }
       ]
     }

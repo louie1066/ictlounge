@@ -1,0 +1,96 @@
+/* Made by web.py from the PDF's styles. The guide text stays on white in light and dark mode. */
+.sg-guide .miw{--slate:#435d75;--ink:#22364a;--accent:#36587f;--tint:#e9eff5;--line:#b9c4d0;--text:#2b2f33;--soft:#4c5763;--link:#1558a8;background:#fff;color:var(--text);border-radius:8px;padding:clamp(10px,3vw,24px);margin:16px 0;overflow-wrap:anywhere}
+.sg-guide .miw *{box-sizing:border-box}
+.sg-guide .miw a{color:var(--link)}
+.sg-guide .miw h2,.sg-guide .miw h3{color:var(--ink);border:0}
+.sg-guide .miw h2{font-size:16pt;font-weight:700;padding-top:4.5mm;padding-bottom:1.6mm}
+.sg-guide .miw h3{font-size:12.5pt;font-weight:700;padding-top:3mm;padding-bottom:1mm}
+.sg-guide .miw p{margin:0 0 2.6mm}
+.sg-guide .miw ul.b{margin:0 0 2.6mm;padding-left:5.5mm}
+.sg-guide .miw ul.b li{margin-bottom:1mm}
+.sg-guide .miw code,.sg-guide .miw .k{font-family:"Liberation Mono",monospace;font-size:.92em;background:#eef1f4;border:.2mm solid var(--line);border-radius:1mm;padding:0 1mm;white-space:nowrap}
+.sg-guide .miw .open{display:grid;grid-template-columns:19mm 1fr;gap:0 5mm;align-items:start;padding-bottom:4mm;margin-bottom:4mm;border-bottom:.6mm solid var(--slate)}
+.sg-guide .miw .open .n{background:var(--slate);color:#fff;border-radius:3mm;height:19mm;display:grid;place-items:center;font:750 25pt/1 "Lounge Display"}
+.sg-guide .miw .open .kick{font-weight:700;font-size:9.5pt;color:var(--accent);margin:0 0 1mm}
+.sg-guide .miw .lead{font-size:12pt;margin:2mm 0 0;color:var(--soft)}
+.sg-guide .miw .facts{display:grid;grid-template-columns:44mm 1fr;margin:1mm 0 3mm;border:.3mm solid var(--line);border-radius:2mm;overflow:hidden}
+.sg-guide .miw .facts>div{padding:2.6mm 3.5mm}
+.sg-guide .miw .facts>div+div{border-left:.3mm solid var(--line)}
+.sg-guide .miw .facts b{display:block;color:var(--ink);font-family:"Lounge Display"}
+.sg-guide .miw .step{display:grid;grid-template-columns:8.5mm 1fr;gap:0 3mm;padding:1.3mm 0}
+.sg-guide .miw .step>.no{width:7.4mm;height:7.4mm;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:10.5pt;display:grid;place-items:center;margin-top:-.4mm}
+.sg-guide .miw .step p{margin:0}
+.sg-guide .miw .see{margin-top:1.2mm!important;padding:1.3mm 3mm;border-left:.9mm solid #2e7d32;background:#f0f8f0;font-size:11pt}
+.sg-guide .miw .see b{color:#1b5e20}
+.sg-guide .miw .prompt{margin:2.2mm 0 3mm;border:.4mm solid #8b9bab;border-radius:2mm;overflow:hidden;background:#e4e8ec}
+.sg-guide .miw .prompt .lab{background:var(--slate);color:#fff;font-weight:700;font-size:10pt;padding:1.4mm 3.5mm;display:flex;justify-content:space-between}
+.sg-guide .miw .prompt .lab span{font-weight:400}
+.sg-guide .miw .prompt .t{padding:2.8mm 3.5mm 3mm;font-size:11pt;line-height:1.42;color:#15191d;white-space:pre-wrap}
+.sg-guide .miw .prompt.follow .lab{background:#5b3a86}
+.sg-guide .miw .note{display:grid;grid-template-columns:7mm 1fr;gap:0 2.5mm;margin:2mm 0 3mm;padding:2.6mm 3.5mm;border:.35mm solid;border-radius:2mm}
+.sg-guide .miw .note svg{width:6.5mm;height:6.5mm}
+.sg-guide .miw .note p{margin:0 0 1mm}
+.sg-guide .miw .note p:last-child{margin:0}
+.sg-guide .miw .tip{border-color:#1565c0;background:#edf5fd}
+.sg-guide .miw .tip b.l{color:#0f4c92}
+.sg-guide .miw .warn{border-color:#b71c1c;background:#fff0f0;border-width:.6mm}
+.sg-guide .miw .warn b.l{color:#a01616}
+.sg-guide .miw .tw{margin:1.5mm 0 3.2mm}
+.sg-guide .miw table{border-collapse:collapse;width:100%;font-size:10.5pt;line-height:1.35}
+.sg-guide .miw th{background:var(--slate);color:#fff;text-align:left;font-weight:700}
+.sg-guide .miw th,.sg-guide .miw td{border:.3mm solid var(--line);padding:1.7mm 2.3mm;vertical-align:top}
+.sg-guide .miw tbody th{background:var(--tint);color:var(--ink)}
+.sg-guide .miw .chk{display:inline-block;font-size:9.5pt;color:#6b3f00;border:.3mm solid #b57a14;background:#fff8e6;border-radius:1mm;padding:.5mm 2mm;margin-top:1.4mm}
+.sg-guide .miw .figure{margin:2mm 0 3.4mm}
+.sg-guide .miw .figure>svg,.sg-guide .miw .figure>img{display:block;width:100%;height:auto}
+.sg-guide .miw .cap{font-size:9.5pt;color:var(--soft);margin-top:1.4mm;line-height:1.35}
+.sg-guide .miw .cap b{color:var(--ink)}
+.sg-guide .miw .paper{border:.35mm solid #98a5b2;border-radius:1mm;box-shadow:0 .6mm 2mm rgba(30,50,70,.18);background:#fff;padding:5mm 7mm;font-size:9pt;line-height:1.4;color:#222}
+.sg-guide .miw .paper h1,.sg-guide .miw .paper h2,.sg-guide .miw .paper h3{font-family:inherit;padding:0;margin:1.6mm 0 .7mm;color:#111;letter-spacing:0;font-weight:700}
+.sg-guide .miw .paper h1{font-size:14pt;margin-top:0}
+.sg-guide .miw .paper h2,.sg-guide .miw .paper h3{font-size:10.3pt}
+.sg-guide .miw .paper p{margin:0 0 1.4mm}
+.sg-guide .miw .paper ul,.sg-guide .miw .paper ol{margin:0 0 1.4mm;padding-left:5mm}
+.sg-guide .miw .paper table{font-size:8.6pt}
+.sg-guide .miw .paper th{background:#e6eaee;color:#111}
+.sg-guide .miw .paper th,.sg-guide .miw .paper td{padding:.9mm 1.6mm}
+.sg-guide .miw .paper hr{display:none}
+.sg-guide .miw .shot{border:.35mm solid #98a5b2;border-radius:1mm}
+.sg-guide .miw .two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}
+.sg-guide .miw .col>.h{font-weight:700;padding:1.4mm 3mm;color:#fff;border-radius:1.5mm 1.5mm 0 0;font-size:10pt}
+.sg-guide .miw .col>.c{border:.35mm solid var(--line);border-top:0;padding:2.6mm 3mm;border-radius:0 0 1.5mm 1.5mm;font-size:10.5pt;white-space:pre-wrap;line-height:1.38}
+.sg-guide .miw .bad .h{background:#8a3b12}
+.sg-guide .miw .good .h{background:#1b5e20}
+.sg-guide .miw .bub{border-radius:2.5mm;padding:2mm 3mm;font-size:9.6pt;line-height:1.38;margin-bottom:1.6mm;white-space:pre-line}
+.sg-guide .miw .bub.you{background:#d9e4ef;margin-left:22mm}
+.sg-guide .miw .bub.ai{background:#f3f4f6;border:.25mm solid var(--line);margin-right:12mm}
+.sg-guide .miw .bub b.w{display:block;font-size:8.6pt;color:var(--soft)}
+.sg-guide .miw .try{border:.6mm solid var(--slate);border-radius:2.5mm;margin:3mm 0;overflow:hidden}
+.sg-guide .miw .try .lab{background:var(--slate);color:#fff;font:700 13pt/1.2 "Lounge Display";padding:2mm 4mm}
+.sg-guide .miw .try .c{padding:3mm 4mm}
+.sg-guide .miw .ck{list-style:none;margin:1mm 0 0;padding:0}
+.sg-guide .miw .ck li{padding:.8mm 0 .8mm 7mm;position:relative}
+.sg-guide .miw .ck li:before{content:"";position:absolute;left:0;top:1.6mm;width:3.8mm;height:3.8mm;border:.4mm solid var(--ink);border-radius:.6mm}
+.sg-guide .miw .form{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.sg-guide .miw .form>div{border:.4mm solid var(--slate);border-radius:2mm;padding:3mm;font-size:10pt;line-height:1.35;background:#fff}
+.sg-guide .miw .form .i{display:grid;place-items:center;width:8mm;height:8mm;border-radius:2mm;background:var(--slate);color:#fff;font:750 12pt/1 "Lounge Display"}
+.sg-guide .miw .form b{display:block;font:700 13pt/1.3 "Lounge Display";color:var(--ink)}
+.sg-guide .miw .start{border:1mm solid #e8a80c;background:#fffaea;border-radius:3mm;padding:5mm 7mm;margin:0 0 3mm}
+.sg-guide .miw .start h1{margin-bottom:3mm}
+.sg-guide .miw .go{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}
+.sg-guide .miw .go>div{background:#fff;border:.4mm solid #c79a2b;border-radius:2mm;padding:4mm}
+.sg-guide .miw .go b.q{display:block;font:700 13pt/1.25 "Lounge Display";color:var(--ink);margin-bottom:1.5mm}
+.sg-guide .miw .btn{display:inline-block;background:var(--ink);color:#fff!important;font-weight:700;text-decoration:none;border-radius:1.6mm;padding:2mm 4mm;margin-top:2mm}
+.sg-guide .miw .cheat h1{font-size:20pt}
+.sg-guide .miw .cheat .form{gap:2mm;margin:2mm 0 2.5mm}
+.sg-guide .miw .cheat .form>div{padding:1.6mm 2.2mm;font-size:10.5pt;line-height:1.25}
+.sg-guide .miw .cheat .form .i{display:none}
+.sg-guide .miw .cheat .form b{font-size:11pt}
+.sg-guide .miw .cheat td,.sg-guide .miw .cheat th{padding:1.5mm 2.2mm;font-size:11pt;line-height:1.3}
+.sg-guide .miw .tw{overflow-x:auto;overflow-wrap:normal}
+.sg-guide .miw svg{max-width:100%;height:auto}
+.sg-guide .miw .note svg{flex:none;width:28px;height:28px}
+.sg-guide .miw .figure img{max-width:100%;height:auto}
+.sg-guide .miw .btn{color:#fff}
+.sg-guide .miw .see,.sg-guide .miw .see *{min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){.sg-guide .miw .go,.sg-guide .miw .two,.sg-guide .miw .form,.sg-guide .miw .facts{grid-template-columns:1fr}.sg-guide .miw .paper{overflow-x:auto}.sg-guide .miw .see{white-space:normal}.sg-guide .miw .see .k{white-space:normal}.sg-guide .miw .bub.you{margin-left:24px !important;width:auto !important}.sg-guide .miw .bub.ai{margin-right:12px}}

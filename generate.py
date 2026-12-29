@@ -2473,7 +2473,7 @@ def web_guide_menu(guide, current):
         far = "" if start <= n < start + 3 else ' class="is-far"'
         rows += (f'<li{far}><span aria-current="page">{esc(part["label"])}</span></li>' if n == current
                  else f'<li{far}><a href="{web_guide_url(guide, part)}" title="{esc(part["title"])}">{esc(part["label"])}</a></li>')
-    contents = f'<p><a href="{guide["id"]}.html#projects">All projects</a></p>'
+    contents = f'<p><a href="{guide["id"]}.html#projects">All {guide["web"].get("unit", "project")}s</a></p>'
     return (f'<nav class="credit-units sg-menu" aria-label="Pages of this guide"><div class="credit-row">{arrow(current - 1, "&lt;", "Previous", "prev")}'
             f'<ul>{rows}</ul>{arrow(current + 1, "&gt;", "Next", "next")}</div>{contents}</nav>\n')
 
@@ -2492,12 +2492,13 @@ def web_guide_page(guide, number):
     else:
         crumb += f'<span aria-current="page">{esc(guide["title"])}</span>'
         head = (f'<h1>{esc(guide["title"])}</h1>\n<p class="lead no-clamp">{esc(web["intro"])}</p>\n'
-                f'<p><strong>This guide is free.</strong> Read it here, one project at a time, or {pdf.replace("Download", "download", 1)} ({esc(web["pdf_note"])}). {esc(web["terms"])}</p>\n')
+                f'<p><strong>This guide is free.</strong> Read it here, one {web.get("unit", "project")} at a time, or {pdf.replace("Download", "download", 1)} ({esc(web["pdf_note"])}). {esc(web["terms"])}</p>\n')
         cards = "".join(
-            f'<li><a href="{web_guide_url(guide, p)}"><img src="../images/guides/{guide["id"]}/{p["slug"]}-finished.webp" alt="" width="800" height="500" loading="lazy" decoding="async">'
-            f'<span class="sg-card-label">{esc(p["label"])}</span><span class="sg-card-title">{esc(p["title"])}</span><span class="sg-card-kind">{esc(p["kind"])}</span></a></li>'
+            f'<li><a href="{web_guide_url(guide, p)}">'
+            + (f'<img src="../images/guides/{guide["id"]}/{p["slug"]}-finished.webp" alt="" width="800" height="500" loading="lazy" decoding="async">' if web.get("card_pictures", True) else "")
+            + f'<span class="sg-card-label">{esc(p["label"])}</span><span class="sg-card-title">{esc(p["title"])}</span><span class="sg-card-kind">{esc(p["kind"])}</span></a></li>'
             for p in web["pages"] if p["slug"])
-        body = (f'<h2 id="projects">The five projects</h2>\n<p>{esc(web["contents_note"])}</p>\n<ul class="sg-cards">{cards}</ul>\n'
+        body = (f'<h2 id="projects">{esc(web.get("contents_heading", "The five projects"))}</h2>\n<p>{esc(web["contents_note"])}</p>\n<ul class="sg-cards">{cards}</ul>\n'
                 f'<h2>{esc(part["title"])}</h2>\n{body}')
     menu = web_guide_menu(guide, number)
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card sg-guide">\n'
@@ -10153,12 +10154,12 @@ def pc_cheat_sheet(section, lesson):
 
 def pc_bonus(course):
     """A stand-out link to a free extra at the end of a course (course.json "bonus": {"href", "title", "text", "label", "image"})."""
-    b = course.get("bonus")
-    if not b:
+    extras = course.get("bonus")
+    if not extras:
         return ""
-    return (f'<aside class="pc-bonus" aria-label="{esc(b["title"])}"><img src="{esc(b["image"])}" alt="" width="800" height="500" loading="lazy" decoding="async">'
+    return "".join(f'<aside class="pc-bonus" aria-label="{esc(b["title"])}"><img src="{esc(b["image"])}" alt="" width="800" height="500" loading="lazy" decoding="async">'
             f'<div><p class="pc-bonus-tag">Free guide</p><h2>{esc(b["title"])}</h2><p>{esc(b["text"])}</p>'
-            f'<p><a class="pc-bonus-link" href="{esc(b["href"])}">{esc(b["label"])} <span aria-hidden="true">&rarr;</span></a></p></div></aside>\n')
+            f'<p><a class="pc-bonus-link" href="{esc(b["href"])}">{esc(b["label"])} <span aria-hidden="true">&rarr;</span></a></p></div></aside>\n' for b in (extras if isinstance(extras, list) else [extras]))
 
 
 def pc_certificate(section, lesson):
@@ -10976,9 +10977,9 @@ def main():
         for number, part in enumerate(g["web"]["pages"] if g.get("web") else []):
             page = f"guides/{web_guide_url(g, part)}"
             write(OUT_DIR / page, render_page(
-                template, root="../", title=f'{part["title"] + ": Free Clackety Project" if part["slug"] else g["title"] + ": Free Clackety Guide"} | Compute Lounge',
+                template, root="../", title=f'{part["title"] if part["slug"] else g["title"]}: {g["web"].get("page_title") or ("Free Clackety Project" if part["slug"] else "Free Clackety Guide")} | Compute Lounge',
                 description=part.get("description") or g["summary"], nav_active="guides", content=web_guide_page(g, number), path=page, share=True,
-                extra_head='<link rel="stylesheet" href="../css/guides.css">\n  ' + ('<meta name="robots" content="noindex">\n  ' if g.get("hidden") else "")))
+                extra_head='<link rel="stylesheet" href="../css/guides.css">\n  ' + (f'<link rel="stylesheet" href="../css/{g["web"]["css"]}">\n  ' if g["web"].get("css") else "") + ('<meta name="robots" content="noindex">\n  ' if g.get("hidden") else "")))
             if not g.get("hidden"):
                 paths.append(page)
                 page_images[page] = sorted(set(re.findall(r'images/(guides/[A-Za-z0-9_./-]+-finished\.webp)', web_guide_page(g, number))))
