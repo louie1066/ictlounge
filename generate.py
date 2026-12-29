@@ -2048,6 +2048,11 @@ def test_body(test):
 PAPER_DIR = ROOT / "content" / "past-papers"
 PAPER_CARD = "Past Paper Practice"
 PAPERS = []   # filled by main()
+# Landing screen of the card: <course>/past-paper-practice.html, text in content/past-papers/overview.html.
+PAPER_OVERVIEW = "past-paper-practice.html"
+PAPER_OVERVIEW_TITLE = "Paper 1 (Theory) Past Paper Questions"
+PAPER_SYLLABUS_NOTE = ("Some tests contain questions from older editions of the syllabus, so they may differ slightly from what the "
+                       "current syllabus asks for. Most of the questions are still useful for practice.")
 
 
 def load_papers(lessons):
@@ -2235,15 +2240,48 @@ def paper_content(paper, lessons, preview, solved=False):
     )
 
 
+def paper_overview(key, lessons, preview):
+    """The landing screen for the past paper tests, laid out like a unit overview page: title, picture and text,
+    then one row for each test and solved paper, with the list of papers on the right. Returns (description, content)."""
+    papers = [p for p in PAPERS if p["course_key"] == key]
+    course = CATEGORIES[key][0]
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html"><span class="crumb-full">{esc(course)}</span>'
+             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <span aria-current="page">'
+             f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></span>')
+    body = (PAPER_DIR / "overview.html").read_text(encoding="utf-8").replace("{{syllabus_note}}", PAPER_SYLLABUS_NOTE)
+    hero = ('<div class="unit-hero"><img src="../images/units/past-paper-practice-overview.svg" alt="Illustration of an exam past '
+            'paper with multiple choice answers A to D, tick boxes, a pencil and a green tick." width="480" height="360"></div>')
+    rows = "".join(
+        f'<li class="is-paper-test"><a href="../{p["url"]}">{esc(p["title"])} test ({paper_marks(p)} marks)</a></li>'
+        f'<li class="is-test"><a href="../{p["solved_url"]}">{esc(p["title"])} Solved</a></li>' for p in papers)
+    side_rows = "".join(f'<li class="is-test"><a href="../{p["url"]}"><span class="unit-title">{esc(p["title"])}</span></a></li>'
+                        for p in papers)
+    content = (
+        '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{PAPER_OVERVIEW_TITLE}</h1>\n{hero}{body}</section>\n'
+        f'<section class="lesson-card">\n<h2>Choose a paper</h2>\n<ul class="unit-lessons">{rows}</ul>\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
+        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
+        f'<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Past papers</h2>\n<ul class="unit-list">{side_rows}</ul>\n'
+        f'<p class="unit-back unit-back--course"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
+        f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+    description = (f"Practise {course} Paper 1 (Theory) past papers online in multiple choice format, with your score, "
+                   "feedback and a solved version of each paper.")
+    return description, content
+
+
 def papers_section(key):
     """The "Past Paper Practice" card on a course page: the same open-and-close card as a unit, with one link for each paper."""
     papers = [p for p in PAPERS if p["course_key"] == key]
     if not papers:
         return ""
     unit = slug(PAPER_CARD)
-    links = "".join(f'<li class="is-paper-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>'
+    links = f'<li><a href="{PAPER_OVERVIEW}">Overview</a></li>' + "".join(f'<li class="is-paper-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>'
                     f'<li class="is-test"><a href="../{p["solved_url"]}">{esc(p["title"])} Solved</a></li>' for p in papers)
-    return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><div class="grid"><div class="card card-unit" id="{unit}">'
+    return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><p class="section-note">{PAPER_SYLLABUS_NOTE}</p><div class="grid"><div class="card card-unit" id="{unit}">'
             f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="{unit}-lessons">'
             f'<span class="unit-icon">{unit_icon(unit)}</span><span class="unit-text"><span class="card-title">{PAPER_CARD}</span>'
             f'<span class="card-label">{len(papers)} paper{"" if len(papers) == 1 else "s"}</span></span>'
@@ -3684,7 +3722,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                 nested = f'<ul>{lesson_items}</ul>' if lesson_items else ""
                 units.append(f'<li><a href="{unit_href}">{esc(topic)}</a>{nested}</li>')
             groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
-        paper_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["title"])}</a></li>'
+        paper_links = "".join(f'<li><a href="{key}/{PAPER_OVERVIEW}">Overview</a></li>' for p in PAPERS[:1] if p["course_key"] == key) + "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["title"])}</a></li>'
                               f'<li class="is-test"><a href="{p["solved_url"]}">{esc(p["title"])} Solved</a></li>'
                               for p in PAPERS if p["course_key"] == key)
         if paper_links:
@@ -3832,6 +3870,9 @@ def search_records(guides, lessons=(), preview=False, news=()):
             lesson.get("summary", ""), CATEGORIES[lesson["course_key"]][0],
             topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
             lesson.get("keywords", ""), body))
+    for key in sorted({p["course_key"] for p in PAPERS}):
+        records.append(record("Page", "pages", f"{PAPER_CARD}: {PAPER_OVERVIEW_TITLE}", f"{key}/{PAPER_OVERVIEW}",
+                              PAPER_SYLLABUS_NOTE, CATEGORIES[key][0], PAPER_CARD, "past paper, exam practice, overview"))
     for p in PAPERS:
         records.append(record("Test", "tests", f'{PAPER_CARD}: {p["title"]}', p["url"], paper_summary(p),
                               CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, exam practice, mark scheme"))
@@ -10998,6 +11039,14 @@ def main():
         paths.append(f"lessons/{lesson['id']}.html")
         if lesson_updated(lesson) or iso_date(lesson.get("updated")):
             LASTMOD[f"lessons/{lesson['id']}.html"] = lesson_updated(lesson) or iso_date(lesson.get("updated"))
+        page_count += 1
+    for key in sorted({p["course_key"] for p in PAPERS}):
+        description, content = paper_overview(key, lessons, preview)
+        write(OUT_DIR / key / PAPER_OVERVIEW, render_page(
+            template, root="../", title=f"{CATEGORIES[key][0]} {PAPER_OVERVIEW_TITLE} | Compute Lounge", description=description,
+            nav_active=key, content=content, path=f"{key}/{PAPER_OVERVIEW}", share=True,
+        ))
+        paths.append(f"{key}/{PAPER_OVERVIEW}")
         page_count += 1
     for paper in PAPERS:
         write(OUT_DIR / paper["url"], render_page(
