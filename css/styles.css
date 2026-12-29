@@ -12068,3 +12068,11 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .lesson .lesson-card nav.credit-units p { margin: 0.5rem 0 0; }
 @media (max-width: 699px) { .lesson .lesson-card nav.credit-units ul li.is-far { display: none; } }
 @media (max-width: 379px) { .lesson .lesson-card nav.credit-units .credit-row, .lesson .lesson-card nav.credit-units ul { gap: 0.25rem; } .lesson .lesson-card nav.credit-units ul li > *, .lesson .lesson-card nav.credit-units .credit-arrow { min-width: 2.25rem; padding: 0 0.25rem; font-size: 0.85rem; } }
+
+/* Lesson pictures, desktop: when two pictures share a row, each is one third of the card width (KS3, IGCSE ICT and
+   IGCSE CS; Mark, 29 Dec 2026). Single pictures are not affected. */
+@media (min-width: 1024px) {
+  .lesson-card .figure-group.figure-group.figure-group:has(> .lesson-figure:nth-child(2):last-child):not(:has(> .lesson-figure--phone:not(.lesson-figure--even))),
+  .lesson-card .figure-group.figure-group.figure-group:has(> :is(.lesson-figure--pair, .lesson-figure--four, .lesson-figure--desk-pair):nth-of-type(2)),
+  .lesson-card .clock-pair { grid-template-columns: repeat(2, calc((100% - 32px) / 3)); column-gap: 16px; clear: right; }
+}
