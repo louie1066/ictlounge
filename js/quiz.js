@@ -8,7 +8,9 @@
       clears the test and shows the other set.
    5. Order: the questions and the answers inside each question are shuffled on every page load and every reset
       (True / False questions always keep True first, then False).
-      The answer key still matches, because each radio keeps its original number and each question keeps its data-q. */
+      The answer key still matches, because each radio keeps its original number and each question keeps its data-q.
+   6. Past papers (<form data-paper>): the questions keep the order and numbers of the paper, and only the answers are
+      shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1. */
 (function () {
   "use strict";
   var form = document.getElementById("quiz");
@@ -16,6 +18,7 @@
   var result = document.getElementById("quiz-result");
   if (!form || !keyEl || !result) return;
   var reviewLink = result.querySelector(".quiz-review-link");
+  var isPaper = form.hasAttribute("data-paper");
 
   var key;
   try {
@@ -56,10 +59,13 @@
     if (!cards.length) return;
     var parent = cards[0].parentNode;
     var end = cards[cards.length - 1].nextSibling; // the cards are put back in front of this node
-    shuffle(cards).forEach(function (card, i) {
-      parent.insertBefore(card, end);
-      card.querySelector(".quiz-num").textContent = "Question " + (i + 1) + " of " + cards.length;
+    (isPaper ? cards : shuffle(cards)).forEach(function (card, i) {
+      if (!isPaper) {
+        parent.insertBefore(card, end);
+        card.querySelector(".quiz-num").textContent = "Question " + (i + 1) + " of " + cards.length;
+      }
       var list = card.querySelector(".quiz-options");
+      if (!list) return; // a tick table
       var opts = Array.prototype.slice.call(list.children);
       // True / False questions (two options) keep True first and False second; only four-option answers are shuffled.
       (opts.length === 2 ? opts : shuffle(opts)).forEach(function (li, pos) {
@@ -97,12 +103,24 @@
   // Smooth scrolling only when the visitor has not asked for reduced motion.
   var motion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
+  // The answer picked in a question, or null. A tick table gives a list with one pick for each row, or null if a row is empty.
   function chosen(fs) {
+    var rows = Array.prototype.slice.call(fs.querySelectorAll(".pp-ticks tbody tr"));
+    if (rows.length) {
+      var picks = rows.map(function (tr) { var c = tr.querySelector("input:checked"); return c ? Number(c.value) : null; });
+      return picks.indexOf(null) === -1 ? picks : null;
+    }
     var picked = fs.querySelector("input:checked");
     return picked ? Number(picked.value) : null;
   }
 
   function band(pct) {
+    if (isPaper) {
+      if (pct >= 85) return "Excellent work. You know this paper well.";
+      if (pct >= 70) return "Good result. Check the questions you missed and revise those topics.";
+      if (pct >= 50) return "A fair start. Revise the topics linked next to the questions you missed, then try again.";
+      return "Keep going. Work back through the topics linked next to each question, then try the paper again.";
+    }
     if (pct >= 85) return "Excellent work. You know this unit well.";
     if (pct >= 70) return "Good result. Check the questions you missed and revise those lessons.";
     if (pct >= 50) return "A fair start. Revise the lessons linked next to the questions you missed, then try again.";
@@ -140,18 +158,37 @@
     mark();
   });
 
+  // Mark a tick table: colour the cells and return the number of rows ticked correctly.
+  function markRows(fs, answers) {
+    var good = 0;
+    fs.querySelectorAll(".pp-ticks tbody tr").forEach(function (tr, r) {
+      tr.querySelectorAll("input").forEach(function (input) {
+        var cell = input.closest(".pp-tick");
+        if (Number(input.value) === answers[r]) {
+          cell.classList.add("is-answer");
+          if (input.checked) good++;
+        } else if (input.checked) cell.classList.add("is-picked-wrong");
+      });
+    });
+    return good;
+  }
+
   function mark() {
-    var score = 0;
+    var score = 0, total = 0;
     questions.forEach(function (fs) {
       var k = key[current][Number(fs.getAttribute("data-q"))];
       var pick = chosen(fs);
-      var right = pick === k.a;
-      if (right) score++;
+      var good = k.rows ? markRows(fs, k.rows) : 0;
+      var right = k.rows ? good === k.rows.length : pick === k.a;
+      total += k.rows ? 2 : 1;
+      if (k.rows) score += right ? 2 : good * 2 >= k.rows.length ? 1 : 0;
+      else if (right) score++;
       fs.classList.remove("is-unanswered");
       fs.classList.add(right ? "is-correct" : "is-wrong");
       fs.querySelectorAll("input").forEach(function (input) {
         input.disabled = true;
         var label = input.closest(".quiz-option");
+        if (!label) return; // a tick table, already marked
         if (Number(input.value) === k.a) label.classList.add("is-answer");
         else if (input.checked) label.classList.add("is-picked-wrong");
       });
@@ -161,7 +198,11 @@
       var strong = document.createElement("strong");
       strong.textContent = right ? "Correct." : (pick === null ? "Not answered." : "Incorrect.");
       verdict.appendChild(strong);
-      if (!right) verdict.appendChild(document.createTextNode(" The correct answer is: " + k.text + "."));
+      if (k.rows) {
+        if (!right) strong.textContent = good ? "Partly correct." : "Incorrect.";
+        verdict.appendChild(document.createTextNode(" You ticked " + good + " of " + k.rows.length + " rows correctly, for " +
+          (right ? "2 marks." : good * 2 >= k.rows.length ? "1 mark." : "0 marks.") + (right ? "" : " The correct boxes are green.")));
+      } else if (!right) verdict.appendChild(document.createTextNode(" The correct answer is: " + k.text + "."));
       var why = document.createElement("p");
       why.textContent = k.explain;
       var rev = document.createElement("p");
@@ -176,7 +217,6 @@
       box.appendChild(rev);
       box.hidden = false;
     });
-    var total = questions.length;
     var pct = Math.round(score / total * 100);
     result.querySelector(".quiz-score").innerHTML = "";
     var s = document.createElement("strong");
@@ -219,7 +259,7 @@
     form.querySelectorAll(".quiz-q").forEach(function (fs) {
       fs.classList.remove("is-correct", "is-wrong", "is-unanswered");
       fs.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
-      fs.querySelectorAll(".quiz-option").forEach(function (l) { l.classList.remove("is-answer", "is-picked-wrong"); });
+      fs.querySelectorAll(".quiz-option, .pp-tick").forEach(function (l) { l.classList.remove("is-answer", "is-picked-wrong"); });
       var box = fs.querySelector(".quiz-feedback");
       box.hidden = true;
       box.innerHTML = "";

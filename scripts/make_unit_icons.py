@@ -461,6 +461,17 @@ def _(i):
 
 # ----------------------------------------------------------- fallback
 
+@unit("past-paper-practice")         # exam paper with ticks and a pencil
+def _(i):
+    i.rect(2, 1, 9, 14, W)                                                   # paper
+    i.rect(3, 2, 5, 1, D)                                                    # heading
+    for y in (5, 8, 11):
+        i.dot(3, y, N); i.rect(5, y, 5, 1, G)                                # question lines
+    for k in range(6):
+        i.rect(13 - k, 5 + k, 2, 1, A)                                       # pencil
+    i.dot(14, 4, R); i.dot(7, 11, K)
+
+
 @unit("document")                    # generic icon, used when a unit has no icon file
 def _(i):
     i.rect(3, 1, 8, 1, W); i.rect(3, 2, 9, 1, W); i.rect(3, 3, 10, 12, W)

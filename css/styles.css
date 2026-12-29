@@ -12242,3 +12242,88 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .ocr ul.chips, .ocr ul#files, .ocr ul.lost { padding-left: 0; }
 .ocr .chips li, .ocr #files li { margin: 0; }
 .ocr h2, .ocr section.step > h2 { border: 0; padding-top: 0; margin-top: 0; }
+
+/* ---------- Past paper practice (lessons/<course>-<paper>-test.html) ----------
+   The unit test styles (.quiz-) with the number from the paper, a scenario box, tick tables and the drawings.
+   The drawings are HTML files in content/past-papers/<paper>/ and use these classes, so a new paper can reuse them. */
+.quiz [data-no].quiz-ask { padding-left: 0; line-height: 1.5; }
+.quiz [data-no].quiz-ask::before { content: attr(data-no); position: static; display: inline-block; width: auto; min-width: 28px; padding: 0 9px; margin-right: 8px; border-radius: 14px; line-height: 28px; box-sizing: border-box; }
+.quiz[data-paper] .quiz-options > li, .quiz[data-paper] .quiz-text { min-width: 0; overflow-wrap: anywhere; }   /* a long web address wraps on phones */
+.pp-scene { margin: 0 0 14px; padding: 10px 14px; background: var(--panel-blue-bg); border-radius: 6px; }
+.pp-scene p { margin: 0 0 8px; }
+.pp-scene p:last-child { margin-bottom: 0; }
+.pp-scene summary { cursor: pointer; font-weight: 700; color: var(--title); }
+.pp-scene[open] summary { margin-bottom: 8px; }
+.quiz .pp-figure { margin: 0 0 14px; }
+.pp-figure figcaption, .quiz .lesson-table caption { margin: 6px 0 0; font-size: 0.9rem; text-align: left; color: var(--text-muted); }
+.quiz .lesson-table caption { caption-side: bottom; }
+.quiz .table-wrap { margin: 0 0 14px; }
+.quiz .table-wrap .lesson-table { margin: 0; }
+.quiz .pp-data :is(th, td):nth-child(n+3) { text-align: right; }
+.quiz .pp-entry { width: auto; min-width: min(100%, 22rem); }
+.quiz .pp-entry th { text-align: left; }
+.quiz .pp-entry td { text-align: center; }
+@media (max-width: 767.98px) { .quiz .pp-data { font-size: 0.82rem; } .quiz .pp-data :is(th, td) { padding: 6px 5px; } }
+@media (max-width: 359.98px) { .quiz .pp-data { font-size: 0.72rem; } .quiz .pp-data :is(th, td) { padding: 6px 3px; } .quiz .pp-sheet table { font-size: 0.7rem; } }
+
+/* Tick table: each cell holds a radio button drawn as a tick box. After marking, the right box is green and a wrong tick is red with a cross. */
+.quiz .pp-ticks { width: min(100%, 40rem); margin: 0; }
+.quiz .pp-ticks tbody th { vertical-align: middle; text-align: left; font-weight: 400; background: none; color: var(--text); }
+.quiz .pp-ticks thead th { width: 7.5rem; text-align: center; }
+.quiz .pp-ticks tbody td { padding: 0; text-align: center; }
+.pp-tick { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.pp-tick input { appearance: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border: 2px solid var(--text-muted); border-radius: 4px; background: var(--surface); color: var(--text); cursor: pointer; }
+.pp-tick input:checked { border-color: var(--accent-cyan); }
+.pp-tick input:checked::before { content: "\2713"; font-size: 1.15rem; font-weight: 700; line-height: 1; }
+.pp-tick input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.pp-tick.is-answer { background: var(--panel-green-bg); }
+.pp-tick.is-answer input { border-color: var(--panel-green-border); }
+.pp-tick.is-answer input::before { content: "\2713"; font-size: 1.15rem; font-weight: 700; line-height: 1; }
+.pp-tick.is-picked-wrong { background: var(--panel-red-bg); }
+.pp-tick.is-picked-wrong input { border-color: var(--panel-red-border); }
+.pp-tick.is-picked-wrong input:checked::before { content: "\2717"; }
+.pp-tick input:disabled { cursor: default; }
+@media (max-width: 767.98px) { .quiz .pp-ticks thead th { width: 5.6rem; padding: 6px 4px; font-size: 0.8rem; } }
+
+/* An input form shown as a picture (always white, like a screenshot). The small serif labels and uneven boxes are part of the question. */
+.pp-form { max-width: 480px; aspect-ratio: 4 / 3; box-sizing: border-box; padding: 8px 14px 8px 18px; border: 1px solid #1f2937; border-radius: 12px; background: #ffffff; color: #111827; font: 11px/1.2 "Times New Roman", Times, serif; }
+.pp-form div { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.pp-form span { flex: none; }
+.pp-form div:nth-child(3n+2) span { margin-right: 6px; }
+.pp-form div:nth-child(5) span { margin-right: 20px; }
+.pp-form i { flex: 1 1 auto; height: 13px; border: 1px solid #111827; }
+
+.pp-code { max-width: 100%; box-sizing: border-box; margin: 0; padding: 12px 14px; overflow-x: auto; font: 0.88rem/1.55 Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); background: var(--table-head); border: 1px solid var(--border); border-radius: 6px; }
+.pp-code code { font: inherit; }
+
+/* A spreadsheet with its chart: the chart covers cells D13 to I27 on tablets and desktops, and sits under the sheet on phones. */
+.pp-sheet { position: relative; max-width: 720px; border: 1px solid var(--text-muted); background: var(--surface); }
+.quiz .pp-sheet table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; line-height: 1.1; }
+.quiz .pp-sheet :is(th, td) { height: 22px; box-sizing: border-box; padding: 0 5px; border: 1px solid var(--border); text-align: left; font-weight: 400; color: var(--text); background: none; white-space: nowrap; }
+.quiz .pp-sheet thead :is(th, td), .quiz .pp-sheet tbody th { text-align: center; background: var(--table-head); }
+.pp-sheet thead td { width: 28px; }
+.quiz .pp-sheet .pp-sheet-title { text-align: center; font-size: 1rem; white-space: normal; }
+.quiz .pp-sheet .pp-num { text-align: right; }
+.pp-chart { background: var(--surface); }
+.pp-chart svg { display: block; width: 100%; height: 100%; }
+.pp-chart text { font-size: 13px; fill: var(--text); }
+.pp-chart .pp-axis { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.pp-chart .pp-bar { fill: var(--accent-cyan); }
+@media (min-width: 768px) {
+  .pp-sheet thead th:nth-child(3), .pp-sheet thead th:nth-child(5), .pp-sheet thead th:nth-child(6) { width: 15%; }
+  .pp-chart { position: absolute; right: 8px; bottom: 6px; width: 57%; height: 54%; border: 1px solid var(--text); }
+}
+@media (max-width: 767.98px) {
+  .pp-sheet :is(th, td):nth-child(n+7), .pp-sheet tr:first-child td:nth-child(n+3), .pp-sheet-spare { display: none; }
+  .pp-chart { padding: 8px 4px 0; border-top: 1px solid var(--text-muted); }
+}
+
+/* Text before and after it was reformatted: side by side on desktop. Always the page colours, so bold and spacing are easy to compare. */
+.pp-compare { display: grid; gap: 0 20px; margin-bottom: 4px; }
+@media (min-width: 1024px) { .pp-compare { grid-template-columns: 1fr 1fr; } }
+.quiz .pp-text { padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 0.86rem; line-height: 1.25; text-align: left; hyphens: none; }
+.quiz .pp-text p { margin: 0 0 1em; font: inherit; line-height: inherit; }
+.quiz .pp-text p:last-child { margin-bottom: 0; }
+.quiz .pp-text--after { line-height: 2; text-align: justify; }
+.quiz .pp-text--after p { text-indent: 2.6em; }
+@media print { .pp-scene, .pp-figure { break-inside: avoid; } }
