@@ -2075,6 +2075,8 @@ def load_papers(lessons):
         if problems:
             sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
         papers.append({**data, "stem": path.stem, "url": f"lessons/{key}-{path.stem}-test.html", "lessons": ids, "units": units})
+    for p in papers:
+        p["solved_url"] = f'lessons/{p["course_key"]}-{p["stem"]}-solved.html'
     return sorted(papers, key=lambda p: (-p["year"], p["paper"], p["stem"]))
 
 
@@ -2089,8 +2091,15 @@ def paper_summary(paper):
             "or a tick table, with your score and feedback on each answer.")
 
 
-def paper_question(q, n, slot, part, first_scene, paper):
-    """One question card and its entry in the answer key. part: (place, number of questions with the same paper number)."""
+def paper_solved_summary(paper):
+    """The meta description and search text of a solved past paper page."""
+    return (f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} from {paper["year"]} solved: every question with the correct '
+            "answer and a short explanation.")
+
+
+def paper_question(q, n, slot, part, first_scene, paper, solved=False):
+    """One question card and its entry in the answer key. part: (place, number of questions with the same paper number).
+    solved: the card shows the right answer and the explanation, and nothing can be changed."""
     ref = q["lesson"]
     title, href = ((paper["units"][ref[5:]], f'../{paper["course_key"]}/{ref[5:]}.html') if ref.startswith("unit:")
                    else (paper["lessons"][ref], f"{ref}.html"))
@@ -2110,25 +2119,30 @@ def paper_question(q, n, slot, part, first_scene, paper):
         heads = "".join(f'<th scope="col">{esc(c)} <span aria-hidden="true">(&#10003;)</span></th>' for c in q["columns"])
         rows = "".join(
             f'<tr><th scope="row">{esc(text)}</th>' + "".join(
-                f'<td><label class="pp-tick"><input type="radio" name="q{n}-{r}" value="{c}" aria-label="{esc(text)} {esc(col)}"></label></td>'
+                f'<td><label class="pp-tick{" is-answer" if solved and c == right else ""}"><input type="radio" name="q{n}-{r}" value="{c}" '
+                f'aria-label="{esc(text)} {esc(col)}"{(" checked" if c == right else "") + " disabled" if solved else ""}></label></td>'
                 for c, col in enumerate(q["columns"])) + "</tr>"
-            for r, (text, _) in enumerate(q["rows"]))
+            for r, (text, right) in enumerate(q["rows"]))
         answers = (f'<table class="lesson-table pp-ticks"><thead><tr><td></td>{heads}</tr></thead><tbody>{rows}</tbody></table>')
     else:
         options, answer = test_options(q, slot)
         entry.update({"a": answer, "text": options[answer]})
         answers = '<ul class="quiz-options">' + "".join(
-            f'<li><label class="quiz-option"><input type="radio" name="q{n}" value="{k}">'
+            f'<li><label class="quiz-option{" is-answer" if solved and k == answer else ""}"><input type="radio" name="q{n}" value="{k}"'
+            f'{(" checked" if k == answer else "") + " disabled" if solved else ""}>'
             f'<span class="quiz-letter" aria-hidden="true">{"ABCD"[k]}</span><span class="quiz-text">{esc(text)}</span></label></li>'
             for k, text in enumerate(options)) + "</ul>"
+    feedback = (f'<div class="quiz-feedback"><p>{esc(q["explain"])}</p><p>Revise: <a href="{href}">{esc(title)}</a></p></div>'
+                if solved else '<div class="quiz-feedback" hidden></div>')
     return (f'<fieldset class="quiz-q" id="q{n}" data-q="{n - 1}">'
             f'<legend><span class="quiz-num">Question {esc(q["no"])}</span>'
             f'<span class="quiz-ask" data-no="{esc(q["no"])}">{esc(q["q"])}</span></legend>'
-            f'<p class="quiz-kind">{kind}</p>{stem}{answers}<div class="quiz-feedback" hidden></div></fieldset>'), entry
+            f'<p class="quiz-kind">{kind}</p>{stem}{answers}{feedback}</fieldset>'), entry
 
 
-def paper_content(paper, lessons, preview):
-    """A past paper page, laid out like a unit test page: one white card, then the course menu and the list of papers."""
+def paper_content(paper, lessons, preview, solved=False):
+    """A past paper page, laid out like a unit test page: one white card, then the course menu and the list of papers.
+    solved: the same paper with every answer shown, for reading after the test."""
     key = paper["course_key"]
     course = CATEGORIES[key][0]
     qs = paper["questions"]
@@ -2138,31 +2152,42 @@ def paper_content(paper, lessons, preview):
     used, scenes, cards, answers = {}, set(), [], []
     for n, q in enumerate(qs, 1):
         used[q["no"]] = used.get(q["no"], 0) + 1
-        card, entry = paper_question(q, n, slots[n - 1], (used[q["no"]], counts[q["no"]]), q.get("scene") not in scenes, paper)
+        card, entry = paper_question(q, n, slots[n - 1], (used[q["no"]], counts[q["no"]]), q.get("scene") not in scenes, paper, solved)
         scenes.add(q.get("scene"))
         cards.append(card)
         answers.append(entry)
     crumb = (f'<a href="../index.html">Home</a> / <a href="../{key}/index.html"><span class="crumb-full">{esc(course)}</span>'
              f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/index.html#{slug(PAPER_CARD)}">'
-             f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></a> / {esc(paper["title"])}')
+             f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></a> / {esc(paper["title"])}{" Solved" if solved else ""}')
+    name = paper["title"] + (" Solved" if solved else "")
+    if solved:
+        intro = ('<div class="quiz-intro">\n<p>Every question from the paper with the correct answer marked and a short explanation. '
+                 f'<a href="../{paper["url"]}">Take the test</a> first if you have not tried it yet.</p>\n</div>\n')
+        main = intro + '<div class="quiz" data-paper>\n<div class="quiz-card">\n' + "\n".join(cards) + '\n</div>\n</div>\n</div>\n'
+        lead = "The solved paper: check your answers and see why each one is right."
+    else:
+        main = ('<div class="quiz-intro">\n<h2>How the test works</h2>\n'
+                '<p>The questions are in the same order as the paper and keep its numbers. A question worth several marks is split into points, '
+                'so you will see some numbers more than once. Only one answer is correct for each question.</p>\n'
+                f'<p>The test is out of {paper_marks(paper)}. Each question is worth 1 mark and each tick table is worth 2: four correct ticks earn '
+                '2 marks, and two or three earn 1 mark.</p>\n'
+                '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
+                'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
+                '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
+                + quiz_form("\n".join(cards), [answers], attrs=' data-paper')
+                + f'\n<p><a href="../{paper["solved_url"]}">See the solved paper with all the answers</a></p>\n')
+        lead = "Every question from the paper, as multiple choice or a tick table. Answer them all, then press Submit to see your score."
     here = '<li class="is-test"><span class="unit-current" aria-current="page"><span class="unit-title">{}</span></span></li>'
     link = '<li class="is-test"><a href="../{}"><span class="unit-title">{}</span></a></li>'
     rows = "".join(here.format(esc(p["title"])) if p is paper else link.format(p["url"], esc(p["title"]))
-                   for p in PAPERS if p["course_key"] == key)
+                   for p in PAPERS if p["course_key"] == key) if not solved else "".join(
+        link.format(p["url"], esc(p["title"])) for p in PAPERS if p["course_key"] == key)
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(course)} Past Paper Practice: {esc(paper["title"])}</h1>\n'
-        f'<p class="lead">Every question from the paper, as multiple choice or a tick table. Answer them all, then press Submit to see your score.</p>\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(course)} Past Paper Practice: {esc(name)}</h1>\n'
+        f'<p class="lead">{lead}</p>\n'
         f'<p class="lesson-byline">{esc(paper["source"])}</p>\n<p class="view-count" data-view-count hidden></p>\n'
-        '<div class="quiz-page">\n<div class="quiz-intro">\n<h2>How the test works</h2>\n'
-        '<p>The questions are in the same order as the paper and keep its numbers. A question worth several marks is split into points, '
-        'so you will see some numbers more than once. Only one answer is correct for each question.</p>\n'
-        f'<p>The test is out of {paper_marks(paper)}. Each question is worth 1 mark and each tick table is worth 2: four correct ticks earn '
-        '2 marks, and two or three earn 1 mark.</p>\n'
-        '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
-        'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
-        '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
-        + quiz_form("\n".join(cards), [answers], attrs=' data-paper') +
+        '<div class="quiz-page">\n' + main +
         '</section>\n<section class="lesson-card lesson-foot">\n'
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
@@ -2180,7 +2205,8 @@ def papers_section(key):
     if not papers:
         return ""
     unit = slug(PAPER_CARD)
-    links = "".join(f'<li class="is-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>' for p in papers)
+    links = "".join(f'<li class="is-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>'
+                    f'<li class="is-test"><a href="../{p["solved_url"]}">{esc(p["title"])} Solved</a></li>' for p in papers)
     return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><div class="grid"><div class="card card-unit" id="{unit}">'
             f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="{unit}-lessons">'
             f'<span class="unit-icon">{unit_icon(unit)}</span><span class="unit-text"><span class="card-title">{PAPER_CARD}</span>'
@@ -3542,7 +3568,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                 nested = f'<ul>{lesson_items}</ul>' if lesson_items else ""
                 units.append(f'<li><a href="{unit_href}">{esc(topic)}</a>{nested}</li>')
             groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
-        paper_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["title"])}</a></li>' for p in PAPERS if p["course_key"] == key)
+        paper_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["title"])}</a></li>'
+                              f'<li class="is-test"><a href="{p["solved_url"]}">{esc(p["title"])} Solved</a></li>'
+                              for p in PAPERS if p["course_key"] == key)
         if paper_links:
             groups.append(f'<li>{PAPER_CARD}<ul>{paper_links}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
@@ -3691,6 +3719,8 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for p in PAPERS:
         records.append(record("Test", "tests", f'{PAPER_CARD}: {p["title"]}', p["url"], paper_summary(p),
                               CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, exam practice, mark scheme"))
+        records.append(record("Test", "tests", f'{PAPER_CARD}: {p["title"]} Solved', p["solved_url"], paper_solved_summary(p),
+                              CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, solved, answers"))
     # Information pages (About us, Contact us and so on) can be found by name, but have no filter button.
     for slug_, title, description in PAGES:
         records.append(record("Page", "pages", title, f"{slug_}.html", description))
@@ -10855,7 +10885,13 @@ def main():
             path=paper["url"], share=True, extra_head='<script src="../js/quiz.js" defer></script>',
         ))
         paths.append(paper["url"])
-        page_count += 1
+        write(OUT_DIR / paper["solved_url"], render_page(
+            template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper["year"]} Solved: Answers | Compute Lounge',
+            description=paper_solved_summary(paper), nav_active=paper["course_key"],
+            content=paper_content(paper, lessons, preview, solved=True), path=paper["solved_url"], share=True,
+        ))
+        paths.append(paper["solved_url"])
+        page_count += 2
     if any(lesson.get("status") == "published" or preview for lesson in lessons if lesson["migrated"]) \
             and (LESSON_DIR / "images").exists():
         shutil.copytree(LESSON_DIR / "images", OUT_DIR / "images" / "lessons")  # only when a lesson page uses them
