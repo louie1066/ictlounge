@@ -1494,6 +1494,7 @@ html.js .print-btn {
   .drawer-group--blog { --dc: #be185d; --dc-ink: #be185d; }
   .drawer-group--tools { --dc: #0f766e; --dc-ink: #0f6b64; }
   .drawer-group--games { --dc: #8a5a00; --dc-ink: #7a5000; }
+  .drawer-group--guides { --dc: #6d28d9; --dc-ink: #5b21b6; }
   :root[data-theme="dark"] .drawer-home,
   :root[data-theme="dark"] .drawer-group--info { --dc-ink: #cbd5e1; }
   :root[data-theme="dark"] .drawer-group--courses { --dc-ink: #93c5fd; }
@@ -1503,6 +1504,7 @@ html.js .print-btn {
   :root[data-theme="dark"] .drawer-group--blog { --dc-ink: #f9a8d4; }
   :root[data-theme="dark"] .drawer-group--tools { --dc-ink: #5eead4; }
   :root[data-theme="dark"] .drawer-group--games { --dc-ink: #fcd34d; }
+  :root[data-theme="dark"] .drawer-group--guides { --dc-ink: #c4b5fd; }
 
   .drawer-link {
     display: flex;
@@ -12332,3 +12334,8 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .quiz .pp-text--after { line-height: 2; text-align: justify; }
 .quiz .pp-text--after p { text-indent: 2.6em; }
 @media print { .pp-scene, .pp-figure { break-inside: avoid; } }
+
+/* Narrow tablets: Guides now has an arrow too, so the menu buttons need less side padding to stay on screen. */
+@media (min-width: 768px) and (max-width: 819.98px) {
+  html.js .nav-row > .nav-group > .nav-group-btn { padding-left: 3px; padding-right: 3px; }
+}

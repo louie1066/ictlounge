@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="An open guide book with coding blocks on one page and an AI chat on the other">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4f8"/><stop offset="1" stop-color="#c9e2ec"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<g transform="translate(600 450) scale(.82) translate(-600 -450)">
+<circle cx="600" cy="450" r="330" fill="#fff" opacity=".55"/>
+<ellipse cx="600" cy="716" rx="330" ry="24" fill="#22364a" opacity=".14"/>
+<!-- cover -->
+<path d="M268 318Q440 270 600 336Q760 270 932 318V676Q760 634 600 708Q440 634 268 676Z" fill="#2b4560" stroke="#1b2b3c" stroke-width="12" stroke-linejoin="round"/>
+<!-- pages -->
+<path d="M292 290Q450 244 600 322V678Q450 604 292 648Z" fill="#fff" stroke="#1b2b3c" stroke-width="9" stroke-linejoin="round"/>
+<path d="M908 290Q750 244 600 322V678Q750 604 908 648Z" fill="#fff" stroke="#1b2b3c" stroke-width="9" stroke-linejoin="round"/>
+<path d="M600 322V678" stroke="#1b2b3c" stroke-width="7"/>
+<!-- left page: coding blocks -->
+<g stroke="#1b2b3c" stroke-width="6" stroke-linejoin="round">
+<path d="M344 348h40l12 14h30l12-14h106v62h-106l-12 14h-30l-12-14h-40z" fill="#f4a024"/>
+<path d="M344 410h40l12 14h30l12-14h70v62h-70l-12 14h-30l-12-14h-40z" fill="#7c4dd8"/>
+<path d="M344 472h40l12 14h30l12-14h94v62h-94l-12 14h-30l-12-14h-40z" fill="#12a594"/>
+</g>
+<g stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M446 384h64M446 446h28M446 508h52"/></g>
+<g fill="none" stroke="#b7c4d1" stroke-width="11" stroke-linecap="round"><path d="M346 582q60-14 130 2"/></g>
+<!-- right page: AI chat -->
+<g stroke="#1b2b3c" stroke-width="7" stroke-linejoin="round">
+<rect x="648" y="346" width="212" height="120" rx="28" fill="#dbeafe"/>
+<path d="M690 462l-12 38 52-36z" fill="#dbeafe"/>
+</g>
+<path d="M754 362q8 36 44 44-36 8-44 44-8-36-44-44 36-8 44-44z" fill="#7c4dd8"/>
+<path d="M822 362q3 14 17 17-14 3-17 17-3-14-17-17 14-3 17-17z" fill="#f4a024"/>
+<g fill="none" stroke="#b7c4d1" stroke-width="11" stroke-linecap="round"><path d="M658 524q90-24 196-6M658 560q90-24 196-6M658 596q56-16 112-14"/></g>
+<!-- bookmark -->
+<path d="M566 316h68v-108h-68z" fill="#e5484d"/><path d="M566 316v-118h68v118" fill="none" stroke="#1b2b3c" stroke-width="8" stroke-linejoin="round"/>
+<path d="M566 198l34 28 34-28z" fill="#c9e2ec" stroke="#1b2b3c" stroke-width="8" stroke-linejoin="round"/>
+<!-- sparkles -->
+<path d="M350 186q7 31 38 38-31 7-38 38-7-31-38-38 31-7 38-38z" fill="#f4a024"/>
+<path d="M862 176q6 24 30 30-24 6-30 30-6-24-30-30 24-6 30-30z" fill="#12a594"/>
+<circle cx="454" cy="164" r="12" fill="#7c4dd8"/><circle cx="756" cy="222" r="10" fill="#e5484d"/>
+</g>
+</svg>

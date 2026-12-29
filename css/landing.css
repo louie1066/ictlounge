@@ -442,4 +442,3 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx .lx-guides .stories--grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .lx .lx-guides .stories--grid :is(.story-title, .story-meta) { min-height: 0; }
 .lx .lx-guides .stories--grid .story-text { display: block; overflow: visible; -webkit-line-clamp: unset; }
-.lx-hero-pic img[src*="images/guides/"] { object-position: 100% 100%; }
