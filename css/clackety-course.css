@@ -70,9 +70,14 @@ html.clk-full-open .site-header { visibility: hidden; }
   .clk-side-result strong { display: block; margin-top: 8px; }
 }
 
-/* While a task is on screen, js/clackety-course.js puts the cheat sheet button in the step guide, so it never covers the tool */
+/* The cheat sheet button is bottom right of the screen. In full screen js/clackety-course.js puts it in the step guide (Mark, 29 Dec 2026) */
 .clk-guide-keys .pc-cheat-fab { position: static; min-height: 44px; padding: 6px 14px; font-size: 0.9rem; box-shadow: none; }
 html.clk-full-open .pc-cheat-panel { z-index: 1001; }
+/* Laptops: the space beside the lesson is too narrow for the words, so the button is the round icon of tablets and stays off the tool */
+@media (min-width: 1024px) and (max-width: 1559.98px) {
+  html:not(.clk-full-open) .pc-cheat-fab { right: 8px; padding: 11px; }
+  html:not(.clk-full-open) .pc-cheat-fab .calc-fab-label { display: none; }
+}
 
 /* Portrait tablets: the tool uses the full width of the screen */
 @media (min-width: 768px) and (max-width: 1023.98px) {
