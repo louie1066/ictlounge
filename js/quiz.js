@@ -12,7 +12,8 @@
    6. Past papers (<form data-paper>): the questions keep the order and numbers of the paper, and only the answers are
       shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
       A table with more marks ("m" in the key) gives 1 for each right row. A table with data-pick (list "pick" in the key)
-      has one column of tick boxes: the visitor ticks that many, for 1 mark each. */
+      has one column of tick boxes: the visitor ticks that many, for 1 mark each.
+      The order of the answers is saved in the browser, so the solved page (js/paper-solved.js) shows the same letters. */
 (function () {
   "use strict";
   var form = document.getElementById("quiz");
@@ -80,6 +81,23 @@
   // Every set gets a new order on page load and on each reset (pages with no sets use the form itself).
   function shuffleAll() {
     (sets.length ? sets : [form]).forEach(shuffleSet);
+    if (isPaper) saveOrder();
+  }
+
+  // Past papers: save the order of the answers in each question, as {question: [radio values]}, for the solved page.
+  function saveOrder() {
+    var order = {};
+    form.querySelectorAll(".quiz-q").forEach(function (card) {
+      var inputs = card.querySelectorAll(".quiz-options input");
+      if (inputs.length) order[card.getAttribute("data-q")] = Array.prototype.map.call(inputs, function (i) { return i.value; });
+    });
+    try { localStorage.setItem("paper-order:" + form.getAttribute("data-paper"), JSON.stringify(order)); } catch (e) { /* storage is off: the solved page keeps its own order */ }
+  }
+
+  // The letter now shown beside the right answer of a question, such as "B: ".
+  function answerLetter(fs, value) {
+    var input = fs.querySelector('.quiz-options input[value="' + value + '"]');
+    return input ? input.closest(".quiz-option").querySelector(".quiz-letter").textContent + ": " : "";
   }
 
   // Question set buttons above the questions. Answers already given are kept when switching;
@@ -232,7 +250,7 @@
         if (!right) strong.textContent = good ? "Partly correct." : "Incorrect.";
         verdict.appendChild(document.createTextNode(" You ticked " + good + " of " + parts.length + (k.pick ? " boxes" : " rows") + " correctly, for " +
           earned + (earned === 1 ? " mark." : " marks.") + (right ? "" : " The correct boxes are green.")));
-      } else if (!right) verdict.appendChild(document.createTextNode(" The correct answer is: " + k.text + "."));
+      } else if (!right) verdict.appendChild(document.createTextNode(" The correct answer is " + answerLetter(fs, k.a) + k.text + "."));
       var why = document.createElement("p");
       why.textContent = k.explain;
       var rev = document.createElement("p");

@@ -1,6 +1,6 @@
 # Past paper practice
 
-One file per paper: `content/past-papers/<year>-paper-<n>.json`. `generate.py` builds it as `lessons/<course>-<year>-paper-<n>-test.html`, plus a solved page (`...-solved.html`, every answer shown, linked from the end of the test), and adds both links to the "Past Paper Practice" card on the course page, the "Past papers" box, the site map and search. The newest year is listed first. `js/quiz.js` marks it.
+One file per paper: `content/past-papers/<year>-paper-<n>.json`. `generate.py` builds it as `lessons/<course>-<year>-paper-<n>-test.html`, plus a solved page (`...-solved.html`, every answer shown, in the same order as the last test taken in that browser, linked from the end of the test), and adds both links to the "Past Paper Practice" card on the course page, the "Past papers" box, the site map and search. The newest year is listed first. `js/quiz.js` marks it.
 
 ## Add a paper
 
