@@ -53,6 +53,7 @@
   --remember-bg: #10302c; --remember-border: #2dd4bf; --remember-title: #5eead4;   /* "Remember" box at the end of a lesson */
   --current-row: #2b3a4f; /* v292: current lesson and current unit rows, and row hover: the card header bar colour (dark mode) */
   --test-row: #173d2a; --test-row-hover: #20543a; /* multiple choice test rows in menus (dark mode) */
+  --paper-row: #3a2229; --paper-row-hover: #4d2a33; /* past paper test rows */
 }
 
 /* Light theme: the colours of the original Compute Lounge site (scripts/styles.css in the old upload).
@@ -99,6 +100,7 @@
   --def-border: #b07d00; --def-chip-bg: #7a5300; --def-chip-text: #ffffff;   /* Definition cards: border 3.5:1, label 6.9:1 */
   --note-border: #1976d2; --note-chip-bg: #1565c0; --note-chip-text: #ffffff; /* Note and Example cards: border 4.6:1, label 5.8:1 */
   --test-row: #f0fdf4; --test-row-hover: #dcfce7; /* multiple choice test rows in menus: lighter green */
+  --paper-row: #fff5f5; --paper-row-hover: #ffe6e6; /* past paper test rows: very light red */
   --current-row: #dfe7ef;        /* v292: current lesson and current unit rows, and row hover: the card header bar blue-grey (grey #CCCCCC clashed with the blue links) */
   --pixel-bg: #eef2f6;
   --focus: #36587f;
@@ -4477,6 +4479,9 @@ html.js .carousel-btn { display: flex; }
 .unit-box .unit-list li.is-test > a:focus-visible,
 .unit-box .unit-list li.is-test > .unit-current,
 .unit-lessons li.is-test:hover { background: var(--test-row-hover) !important; }
+/* Past Paper Practice card: the test link is very light red, its solved link keeps the green of a test row. */
+.unit-lessons li.is-paper-test { background: var(--paper-row) !important; }
+.unit-lessons li.is-paper-test:hover { background: var(--paper-row-hover) !important; }
 
 /* "Question set 1 of 2" above the questions when a test has two sets. */
 .quiz-set-label { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--text-muted); }   /* line under the set label */
