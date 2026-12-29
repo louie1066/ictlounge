@@ -93,13 +93,13 @@
     },
     {
       "q": "How does optical media store data?",
-      "correct": "A laser burns pits and lands onto the surface of a disc",
+      "correct": "As pits and lands on the surface of a disc, read by a laser",
       "wrong": [
         "The surface is magnetised to hold the bits",
         "Transistors either conduct a current or do not",
         "Holes are punched in a strip of paper"
       ],
-      "explain": "A high-powered laser burns the pits and lands, and a lower-powered laser reads them by how the light reflects.",
+      "explain": "A low-powered laser reads the pits and lands by how the light reflects. Recordable discs are burned by a laser; ROM discs are pressed.",
       "lesson": "introduction-to-storage-medium"
     },
     {
@@ -295,13 +295,13 @@
     },
     {
       "q": "Which is a disadvantage of direct access compared with serial access?",
-      "correct": "Important data could be missed or skipped",
+      "correct": "It usually costs more per GB than magnetic tape",
       "wrong": [
         "It is a very slow way to find any data",
         "It can only be used on magnetic tape",
         "Data must always be read from the start"
       ],
-      "explain": "Direct access is fast, but data could be missed. Serial access is slow, but no data is missed.",
+      "explain": "Direct access is very fast, but magnetic tape, which uses serial access, is cheaper for each GB.",
       "lesson": "how-data-is-stored-and-read"
     },
     {

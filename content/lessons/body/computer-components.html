@@ -55,7 +55,7 @@
 <figure class="lesson-figure lesson-figure--third lesson-figure--even lesson-figure--cropped"><img alt="Diagram of the system bus. A blue bar called System bus runs across the middle. Arrows go both ways between it and the RAM, CPU, ROM, hard disk, graphics card and sound card" loading="lazy" src="{{root}}images/lessons/computer-components-system-bus.svg"/><figcaption>The BUS allows the CPU to communicate data and instructions to other system hardware</figcaption></figure>
 <figure class="lesson-figure lesson-figure--cropped lesson-figure--desktop lesson-figure--lead"><img alt="The metal top of a CPU, next to the underside of the same CPU with rows of small gold contacts" loading="lazy" src="{{root}}images/lessons/computer-components-cpu-front-back.jpg"/><figcaption>A Central Processing Unit. The gold contacts connect it to the motherboard</figcaption></figure>
 <h2>2. Central Processing Unit (CPU)</h2>
-<p>The CPU (also known as a microprocessor) is the brain of the computer. It is involved in everything we do on a computer. For example:</p>
+<p>The CPU (central processing unit) is the brain of the computer. It is involved in everything we do on a computer. For example:</p>
 <ul>
 <li><strong>Performing system tasks and arithmetic calculations.</strong></li>
 <li><strong>Executing programs</strong> - the CPU carries out instructions found in computer programs.</li>
@@ -94,20 +94,20 @@
 <p>A CPU's clock rate (in hertz) is linked to the number of Instructions Per Second (IPS) it can perform.</p>
 <p>Instructions Per Second = Clock rate (Hz) x Instructions Per Cycle (IPC):</p>
 <ul>
-<li><strong>Single-core CPUs</strong> - can carry out 1 Instruction Per Cycle.</li>
-<li><strong>Multi-core CPUs</strong> - can carry out multiple Instructions Per Cycle.</li>
+<li><strong>One core</strong> - the number of instructions it completes in each cycle depends on the CPU design. Modern cores can complete more than one.</li>
+<li><strong>Multi-core CPUs</strong> - several cores work at the same time, so more instructions are completed in each cycle.</li>
 </ul>
-<p>A 4 GHz single-core CPU will perform 4 billion IPS:</p>
+<p>A simple example: a 4 GHz single-core CPU that completes 1 instruction per cycle performs 4 billion IPS:</p>
 <ul>
 <li>4,000,000,000 Hz x 1 IPC = 4,000,000,000 IPS</li>
 </ul>
-<p>A 4 GHz 4-core CPU will perform 16 billion IPS if all four cores are used:</p>
+<p>A 4 GHz 4-core CPU of the same design performs 16 billion IPS if all four cores are used:</p>
 <ul>
 <li>4,000,000,000 Hz x 4 IPC = 16,000,000,000 IPS</li>
 </ul>
 <h3 class="section-divider">Single-Core and Multi-Core CPUs</h3>
-<figure class="lesson-figure lesson-figure--third lesson-figure--cropped"><img alt="Diagram: a single-core CPU has one core and works on one instruction at a time" loading="lazy" src="{{root}}images/lessons/computer-components-single-core.svg"/><figcaption>Single-core CPUs can carry out 1 Instruction Per Cycle.</figcaption></figure>
-<figure class="lesson-figure lesson-figure--third lesson-figure--cropped"><img alt="Diagram: a multi-core CPU with four cores can work on four instructions at a time" loading="lazy" src="{{root}}images/lessons/computer-components-multi-core.svg"/><figcaption>A 4-core CPU can carry out more Instructions Per Cycle.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--third lesson-figure--cropped"><img alt="Diagram: a single-core CPU has one core, which does all the processing" loading="lazy" src="{{root}}images/lessons/computer-components-single-core-2.svg"/><figcaption>A single-core CPU has one processing core.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--third lesson-figure--cropped"><img alt="Diagram: a multi-core CPU with four cores, which can work at the same time" loading="lazy" src="{{root}}images/lessons/computer-components-multi-core-2.svg"/><figcaption>A 4-core CPU can carry out more instructions at the same time.</figcaption></figure>
 <h3 class="section-divider">Comparing CPU speeds</h3>
 <figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="Cartoon of three CPUs in a running race. The 1 GHz CPU is last, the 2 GHz CPU is second and the 3 GHz CPU is winning" loading="lazy" src="{{root}}images/lessons/computer-components-cpu-speeds.svg"/></figure>
 <p>Faster CPUs can execute more instructions per second than slower CPUs.</p>

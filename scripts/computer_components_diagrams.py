@@ -62,7 +62,7 @@ def cores():
         "".join(R(x - 120 + (i % 2)*124, 114 + (i//2)*124, 116, 116, "#111827", 8) + mid(x - 62 + (i % 2)*124, 181 + (i//2)*124, f"Core {i+1}", 28, "#ffffff", True) for i in range(4)))
     body = B(0, 0, 1000, 500, "#ffffff") + B(10, 10, 480, 480, "#dbe7f7", 16) + B(510, 10, 480, 480, "#cde8c4", 16)
     body += mid(250, 60, "Single-core CPU", 36, INK, True) + mid(750, 60, "Multi-core CPU (4 cores)", 36, INK, True) + chip(250, 1) + chip(750, 4)
-    save("single-multi-core", 1000, 500, body + mid(250, 430, "One core works on", 30) + mid(250, 466, "one instruction at a time", 30) + mid(750, 430, "Four cores can work on", 30) + mid(750, 466, "four instructions at a time", 30))
+    save("single-multi-core", 1000, 500, body + mid(250, 430, "One core", 30) + mid(250, 466, "does all the processing", 30) + mid(750, 430, "Four cores can work on", 30) + mid(750, 466, "at the same time", 30))
 
 # ---------- 5. CPU speeds: chips running a race ----------
 def runner(face):

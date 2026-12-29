@@ -29,7 +29,7 @@ def surface():
     b = R(330, 150, 560, 400, "#cbd5e1", 4, INK, 5) + dots(333, 153, 554, 394, 36, 26, 17)
     b += lead(180, 190, 400, 246) + tag(196, 180, 350, ["*Different patterns*", "of dots store", "different data"], 34) + lead(1050, 320, 836, 320) + tag(1090, 330, 380, ["The data is stored", "as *pits* and *lands*.", "A low-power laser", "beam reads them"], 34)
     b += tag(610, 634, 900, ["Some discs let a disc burner *erase* the data and add", "new data. This is called *re-writing*"], 34)
-    save("disc-surface-32", 1300, 710, b + tag(1010, 78, 520, ["*Up to 128GB capacity*", "(about 64 million pages of text)"], 34, "#bbf7d0"))
+    save("disc-surface-100", 1300, 710, b + tag(1010, 78, 520, ["*Up to 100GB capacity*", "(about 50 million pages of text)"], 34, "#bbf7d0"))
 def cd_dvd():
     b = ""
     for x, name, tr, pit, wide, gap, small, tint, words in ((0, "CD", 48, 25, 15, "1.6 µm", "0.83 µm", "#fecaca", ("Bigger dots,", "further apart")), (630, "DVD", 22.2, 12, 9, "0.74 µm", "0.4 µm", "#fef3c7", ("Smaller dots,", "closer together"))):
