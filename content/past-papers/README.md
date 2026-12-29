@@ -4,7 +4,7 @@ One file per paper: `content/past-papers/<year>-paper-<n>.json`. `generate.py` b
 
 ## Add a paper
 
-1. Copy `2016-paper-1.json`, rename it, and change `title`, `year`, `paper` and `source`.
+1. Copy `2016-paper-1.json`, rename it, and change `title`, `year`, `paper` and `source`. When a year has more than one Paper 1, name the file `2024-paper-1-version-2.json` and add `"version": 2`, so that the page titles differ.
 2. Replace the `scenes` and `questions`. Keep the order of the paper.
 3. Put each drawing in `content/past-papers/<year>-paper-<n>/<name>.html` and list its name in `show` for every question that needs it. The `.pp-` classes at the end of `css/styles.css` (table, form, code, spreadsheet with a chart, spreadsheet, before and after) can be used again. Do not use `id` in a drawing, because it can appear more than once on the page.
 4. Run `python3 generate.py`, then `python3 check.py`. The build stops and names the question if something is missing.

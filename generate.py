@@ -2104,6 +2104,11 @@ def load_papers(lessons):
     return sorted(papers, key=lambda p: (-p["year"], p["paper"], p["stem"]))
 
 
+def paper_edition(paper):
+    """The year, with the version when a year has more than one Paper 1: "2023" or "2024 Version 2"."""
+    return f'{paper["year"]} Version {paper["version"]}' if paper.get("version") else str(paper["year"])
+
+
 def paper_marks(paper):
     """Total marks for a paper (see question_marks)."""
     return sum(question_marks(q) for q in paper["questions"])
@@ -2125,13 +2130,13 @@ def paper_marking(paper):
 
 def paper_summary(paper):
     """The meta description and search text of a past paper page."""
-    return (f'Practise {CATEGORIES[paper["course_key"]][0]} {paper["paper"]} from {paper["year"]} online: every question as multiple choice '
+    return (f'Practise {CATEGORIES[paper["course_key"]][0]} {paper["paper"]} from {paper_edition(paper)} online: every question as multiple choice '
             "or a tick table, with your score and feedback on each answer.")
 
 
 def paper_solved_summary(paper):
     """The meta description and search text of a solved past paper page."""
-    return (f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} from {paper["year"]} solved: every question with the correct '
+    return (f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} from {paper_edition(paper)} solved: every question with the correct '
             "answer and a short explanation.")
 
 
@@ -11091,13 +11096,13 @@ def main():
         page_count += 1
     for paper in PAPERS:
         write(OUT_DIR / paper["url"], render_page(
-            template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper["year"]}: Past Paper Practice | Compute Lounge',
+            template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper_edition(paper)}: Past Paper Practice | Compute Lounge',
             description=paper_summary(paper), nav_active=paper["course_key"], content=paper_content(paper, lessons, preview),
             path=paper["url"], share=True, extra_head='<script src="../js/quiz.js" defer></script>',
         ))
         paths.append(paper["url"])
         write(OUT_DIR / paper["solved_url"], render_page(
-            template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper["year"]} Solved: Answers | Compute Lounge',
+            template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper_edition(paper)} Solved: Answers | Compute Lounge',
             description=paper_solved_summary(paper), nav_active=paper["course_key"],
             content=paper_content(paper, lessons, preview, solved=True), path=paper["solved_url"], share=True,
             extra_head='<script src="../js/paper-solved.js" defer></script>',
