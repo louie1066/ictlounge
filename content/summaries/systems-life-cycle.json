@@ -4,62 +4,78 @@
     {
       "heading": "The systems life cycle",
       "points": [
-        "<strong>Six stages</strong>: analysis, design, development and testing, implementation, documentation and evaluation; after evaluation the cycle starts again"
+        "<strong>Systems life cycle</strong>: steps that study an existing system and create a better one",
+        "<strong>Why plan</strong>: faults found after a system is built are expensive and slow to fix",
+        "<strong>Six stages in order</strong>:<ul><li><strong>1. Analysis</strong>: study the existing system and find improvements</li><li><strong>2. Design</strong>: plan the new system</li><li><strong>3. Development and testing</strong>: build it and test it</li><li><strong>4. Implementation</strong>: install it</li><li><strong>5. Documentation</strong>: write guides for users and developers</li><li><strong>6. Evaluation</strong>: decide how well it works; improvements are found and the cycle starts again</li></ul>"
       ]
     },
     {
       "heading": "Analysis",
       "points": [
-        "<strong>Purpose</strong>: study the current system: its inputs, processing and outputs, its problems, and what users need from the new system",
-        "<strong>Observation</strong>: watch the system in use<ul><li><strong>Advantages</strong>: true picture; cheap</li><li><strong>Disadvantages</strong>: people may act differently; slow; rare problems missed</li></ul>",
-        "<strong>Interviews</strong>: face-to-face questions<ul><li><strong>Advantages</strong>: detailed; questions can be explained</li><li><strong>Disadvantages</strong>: slow; costly; not anonymous</li></ul>",
-        "<strong>Questionnaires</strong>: written questions for many people<ul><li><strong>Advantages</strong>: quick; cheap; anonymous, so more honest</li><li><strong>Disadvantages</strong>: often not returned; questions cannot be explained</li></ul>",
-        "<strong>Examination of existing documents</strong>: reading forms, reports and manuals<ul><li><strong>Advantages</strong>: shows current inputs, processing and outputs</li><li><strong>Disadvantages</strong>: slow to read; may not be relevant</li></ul>",
-        "<strong>System specification</strong>: lists the hardware and software the new system needs, with a reason for each choice"
+        "<strong>Purpose</strong>: find the problems, inputs, processing and outputs of the current system, and the requirements of the new one; a cost-benefit analysis shows if it is worth the money",
+        "<strong>Fact-finding methods</strong>:<ul><li><strong>Questionnaire</strong>: users complete prepared, simple questions</li><li><strong>Interview</strong>: the analyst asks managers and staff detailed questions face to face</li><li><strong>Observation</strong>: the analyst watches people using the current system</li><li><strong>Examination of existing documents</strong>: the analyst reads paperwork and technical documentation for the current system</li></ul>",
+        "<strong>Advantages and disadvantages</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>Questionnaire</strong></td></tr><tr><td>Quick; cheap; anonymous, so more honest; OMR can read the answers</td><td>Often not returned; questions cannot be explained, so may be misunderstood; poor for technical questions</td></tr><tr><td colspan=\"2\"><strong>Interview</strong></td></tr><tr><td>Questions can be explained, complex and changed for each person; full answers</td><td>Slow; expensive, as staff leave their work; not anonymous, so may be less honest</td></tr><tr><td colspan=\"2\"><strong>Observation</strong></td></tr><tr><td>Shows exactly what works well and badly; cheap, as staff keep working</td><td>People may work differently when watched; can take days; rare problems are missed</td></tr><tr><td colspan=\"2\"><strong>Existing documents</strong></td></tr><tr><td>Can save time by reusing earlier analysis; shows inputs, processing and outputs; helps predict system size</td><td>Slow to read; analyst's time costs money; may not be relevant</td></tr></tbody></table></div>",
+        "<strong>System specification</strong>: the hardware and software the new system needs, with a justification (reason) for each, such as a barcode scanner because it is fast and accurate"
       ]
     },
     {
       "heading": "Design",
       "points": [
-        "<strong>File structures</strong>: each field has a field name, data type (text, number, date) and field length; coding of data uses short codes such as M and F",
-        "<strong>Input formats</strong>: data capture forms and data entry screens: clear title and instructions, boxes for each item, fields in a logical order",
-        "<strong>Output formats</strong>: screen layouts and report layouts: clear headings, tidy columns, easy-to-read fonts and totals where needed",
-        "<strong>Validation routines</strong>: check that entered data is sensible:<ul><li><strong>Range check</strong>: between two values, such as an age from 17 to 90</li><li><strong>Limit check</strong>: not above or below one limit, such as an age of at least 17</li><li><strong>Character check</strong>: only allowed characters, such as digits in a phone number</li><li><strong>Length check</strong>: the right number of characters</li><li><strong>Type check</strong>: the right data type, such as a number</li><li><strong>Format check</strong>: a set pattern, such as dd/mm/yyyy</li><li><strong>Presence check</strong>: data has not been left out</li><li><strong>Consistency check</strong>: two fields agree, such as Male and the title Mr</li><li><strong>Check digit</strong>: an extra digit worked out from the others, such as on a barcode</li></ul>",
-        "<strong>Verification</strong>: checks data matches its source: double entry (typed twice and compared) or a visual check against the original"
+        "<strong>Purpose</strong>: plan every part before building, to reduce faults: data entry screens, menus, outputs, file structures, validation and verification",
+        "<strong>File structure</strong>: for each field, choose the field name, data type (text, number, date) and field length (maximum characters)<ul><li><strong>Coding of data</strong>: short codes, such as M and F, save storage, speed up entry and reduce errors</li></ul>",
+        "<strong>Data capture form</strong>: a paper form for collecting data; clear title and instructions, one box per character, tick boxes, enough space, fields in the same order as the screen",
+        "<strong>Output formats</strong>:<ul><li><strong>Screen layout</strong>: clear heading, readable fonts, good contrast, easy-to-find buttons, same layout on every screen, not crowded</li><li><strong>Report layout</strong>: title, column headings, data in rows and columns, totals, date, page numbers, company details</li></ul>",
+        "<strong>Validation</strong>: the computer checks that data is sensible and rejects it if not; it cannot tell if the data is true<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Check</th><th>What it checks</th><th>Example</th></tr></thead><tbody><tr><td><strong>Presence</strong></td><td>Data has been entered</td><td>A required field is not empty</td></tr><tr><td><strong>Length</strong></td><td>Number of characters</td><td>A date has 10 characters (dd/mm/yyyy)</td></tr><tr><td><strong>Range</strong></td><td>Between two values</td><td>Age from 17 to 90</td></tr><tr><td><strong>Limit</strong></td><td>Not above or below one limit</td><td>Age at least 17</td></tr><tr><td><strong>Format</strong></td><td>Set pattern</td><td>dd/mm/yyyy</td></tr><tr><td><strong>Type</strong></td><td>Correct data type</td><td>No text in a number field</td></tr><tr><td><strong>Consistency</strong></td><td>Two fields agree</td><td>Male does not go with Mrs</td></tr><tr><td><strong>Character</strong></td><td>Only allowed characters</td><td>Only digits in a phone number</td></tr><tr><td><strong>Check digit</strong></td><td>Recalculates the extra last digit; rejects the number if it does not match</td><td>Last digit of a barcode</td></tr></tbody></table></div>",
+        "<strong>Verification</strong>: checks that entered data exactly matches its source<ul><li><strong>Double entry</strong>: data is typed twice and the computer compares the two</li><li><strong>Visual check</strong>: the user compares the screen with the original document</li></ul>"
       ]
     },
     {
-      "heading": "Development and testing",
+      "heading": "Development",
       "points": [
-        "<strong>Form controls</strong>: text boxes (free typing), option buttons (choose one), check boxes (choose several), drop-down lists (choose from a list) and command buttons (such as Save)",
-        "<strong>Why test</strong>: to find and fix errors before the system is used with real data",
-        "<strong>Test designs</strong>: test the data and file structures, input formats, output formats and validation routines",
-        "<strong>Test strategy</strong>: test each module, then each function, then the whole system",
-        "<strong>Test plan</strong>: lists the test data, expected outcome, actual outcome and any remedial action",
-        "<strong>Test data</strong>: normal data (should be accepted), extreme data (on the boundary, accepted), abnormal data (should be rejected), and live data (real data, used to test the whole system)"
+        "<strong>Development</strong>: building the system from the designs",
+        "<strong>File structures</strong>: tables hold records (rows) made of fields; key fields link tables, which reduces repeated data (redundancy)",
+        "<strong>Validation rules</strong>: tested with data that should be accepted and data that should be rejected",
+        "<strong>Data entry forms</strong>: screens for entering data, with all the required fields, clear instructions and suitable form controls:<ul><li><strong>Text box</strong>: type any text, such as a name</li><li><strong>Option button</strong>: choose only one option</li><li><strong>Check box</strong>: choose more than one option</li><li><strong>Combo box (drop-down list)</strong>: choose one item from a list</li><li><strong>Command button</strong>: carry out a command, such as save</li></ul>",
+        "<strong>Output formats</strong>: on-screen and printed; must be clear, complete and correct"
+      ]
+    },
+    {
+      "heading": "Testing",
+      "points": [
+        "<strong>Why test</strong>: finds errors before real data is at risk; cheaper than fixing faults later; shows that requirements are met",
+        "<strong>Test strategy</strong>: the overall plan and order: each module (unit testing), then each function, then the whole system (integration testing)",
+        "<strong>What is tested</strong>: file structures store data, validation rules reject errors, inputs are captured correctly, outputs are correct and complete",
+        "<strong>Test plan</strong>: lists the test number, test data, type of test, expected outcome, actual outcome and remedial action (how to fix a failed test, which is then retested)",
+        "<strong>Test data, for example for a field that accepts 1 to 5</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>Normal</strong></td><td>Should be accepted</td><td>3</td></tr><tr><td><strong>Extreme</strong></td><td>On the limit; should be accepted</td><td>1 and 5</td></tr><tr><td><strong>Abnormal</strong></td><td>Should be rejected</td><td>0, 6, Two</td></tr><tr><td><strong>Live</strong></td><td>Real company data with known results; tests the whole system</td><td>Current records</td></tr></tbody></table></div>"
       ]
     },
     {
       "heading": "Implementation",
       "points": [
-        "<strong>Direct changeover</strong>: the old system stops and the new one starts at once<ul><li><strong>Advantages</strong>: fastest; cheapest; used straight away</li><li><strong>Disadvantages</strong>: data lost if it fails; training must be done first</li></ul>",
-        "<strong>Parallel running</strong>: both systems run together until the new one is trusted<ul><li><strong>Advantages</strong>: old system as backup; gradual training; compare results</li><li><strong>Disadvantages</strong>: expensive to run two systems</li></ul>",
-        "<strong>Pilot running</strong>: one department or branch uses the new system first<ul><li><strong>Advantages</strong>: only one part affected if it fails; cheaper than parallel</li><li><strong>Disadvantages</strong>: slower to roll out; pilot data at risk</li></ul>",
-        "<strong>Phased implementation</strong>: the new system is introduced one part at a time<ul><li><strong>Advantages</strong>: gradual training; errors easier to find</li><li><strong>Disadvantages</strong>: slow; costly; only for systems that split into parts</li></ul>"
+        "<strong>Before changeover</strong>: train staff and transfer files (scan, type or import them)",
+        "<strong>Direct changeover</strong>: the old system stops and the new one starts the next day",
+        "<strong>Parallel running</strong>: old and new run side by side until the new one is proven",
+        "<strong>Pilot running</strong>: one department uses the new system first, then the others",
+        "<strong>Phased implementation</strong>: the new system replaces the old one part at a time",
+        "<strong>Comparing the methods</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>Direct</strong></td></tr><tr><td>Fastest; cheap, as only one system runs; benefits at once</td><td>Riskiest: no old system to go back to, so data can be lost; training and data transfer must be done first</td></tr><tr><td colspan=\"2\"><strong>Parallel</strong></td></tr><tr><td>Old system is a back-up, so no data is lost; gradual training; results can be compared</td><td>Expensive: extra staff and costs for two systems</td></tr><tr><td colspan=\"2\"><strong>Pilot</strong></td></tr><tr><td>A failure affects only one department; easier to manage; pilot staff can train others; cheaper than parallel</td><td>Slow to reach the whole company; the pilot department can lose data</td></tr><tr><td colspan=\"2\"><strong>Phased</strong></td></tr><tr><td>Gradual training; errors are easier to find; rest of the old system still works</td><td>Slow; costs more than direct, as each phase is tested; only for systems that can be split</td></tr></tbody></table></div>",
+        "<strong>Choosing a method</strong>:<ul><li><strong>Direct</strong>: small systems, or the old one is failing</li><li><strong>Parallel</strong>: critical systems, such as banks and hospitals</li><li><strong>Pilot</strong>: companies with several branches or departments</li><li><strong>Phased</strong>: systems that split into parts</li></ul>"
       ]
     },
     {
       "heading": "Documentation",
       "points": [
-        "<strong>Technical documentation</strong>: for people who maintain the system: purpose, limitations, program listing and language, flowcharts and algorithms, hardware and software requirements, file structures, list of variables, input and output formats, test runs and validation routines",
-        "<strong>User documentation</strong>: for people who use the system: purpose, limitations, hardware and software requirements, how to install, run, save, print, add, edit and delete records, input and output formats, sample runs, error messages, troubleshooting, FAQs and a glossary"
+        "<strong>Technical documentation</strong>: helps developers maintain, repair and improve the system",
+        "<strong>User documentation</strong>: helps users learn and use the system",
+        "<strong>What each contains</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Technical only</th><th>User only</th><th>Both</th></tr></thead><tbody><tr><td><strong>Program language and code listing; flowcharts and algorithms; list of variables; file structures; validation rules; test plans and results; known bugs; screen designs</strong></td><td>How to install, open, log in, search, add, edit, delete, sort, save and print; troubleshooting guide; FAQs; tutorials; helpline; glossary</td><td>Purpose; limitations; hardware and software requirements; input and output formats; sample runs; meaning of error messages</td></tr></tbody></table></div>",
+        "<strong>Requirements specification</strong>: minimum requirements (needed for the system to work) and recommended requirements (needed to run smoothly)"
       ]
     },
     {
       "heading": "Evaluation",
       "points": [
-        "<strong>What is checked</strong>: efficiency, ease of use and appropriateness",
-        "<strong>How</strong>: compare the system with the original requirements, list its limitations and improvements, and ask users about their experience of the testing results"
+        "<strong>What is checked</strong>:<ul><li><strong>Efficiency</strong>: fast; runs smoothly; saves time, money and paper</li><li><strong>Ease of use</strong>: friendly interface; little training needed</li><li><strong>Appropriateness</strong>: does the job it was designed for; clients are happy</li></ul>",
+        "<strong>How it is done</strong>: compare the system with the original requirements; ask users about their experience, as they may find problems that testing missed; list limitations; recommend improvements",
+        "<strong>Improvements</strong>: fix errors, add functions, upgrade hardware or software; then the cycle begins again"
       ]
     }
   ],

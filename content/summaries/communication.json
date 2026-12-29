@@ -4,33 +4,61 @@
     {
       "heading": "Email",
       "points": [
-        "<strong>Email</strong>:<ul><li><strong>Features</strong>: fast; cheap; reaches many people at once; can carry attachments; keeps a record</li></ul>",
-        "<strong>Constraints</strong>: follow the law and use acceptable language; follow guidelines set by an employer (professional tone, work use only); keep passwords strong for security; follow netiquette (polite, no capitals, clear subject lines)",
-        "<strong>Email groups</strong>: send to many people by choosing one group name",
-        "<strong>CC and BCC</strong>: CC sends a copy that all recipients can see; BCC addresses are hidden from the other people who get the email",
-        "<strong>Forward and attachments</strong>: forward sends a received email on; attachments are files sent with an email, but they can carry viruses and have size limits",
-        "<strong>Spam</strong>: unwanted junk email<ul><li><strong>Prevention</strong>: spam filters; do not post your email address online; report spam</li><li><strong>Disadvantages</strong>: fills inboxes; viruses; scams; wastes time</li></ul>"
+        "<strong>Email</strong>: an electronic message sent from a device or website; needs an internet connection and an email account; used for messages, sending files and marketing",
+        "<strong>Email software</strong>: dedicated (installed on the computer) or web browser email",
+        "<strong>Address book</strong>: stores the email addresses of people you often contact",
+        "<strong>Characteristics</strong>: fast; cheap; one email can go to many people; read when it suits the receiver; can carry attachments; keeps a record",
+        "<strong>Email group</strong>: a set of addresses saved under one name, so many people can be emailed without typing each address",
+        "<strong>CC (carbon copy)</strong>: sends an exact copy; everyone can see the To and CC addresses",
+        "<strong>BCC (blind carbon copy)</strong>: sends a copy but hides the BCC addresses from the other people, which protects privacy",
+        "<strong>Forward</strong>: sends an email you received to someone else; do not forward chain emails, spam or, without permission, private messages",
+        "<strong>Attachment</strong>: a file sent with an email; most services limit the size (10 MB to 25 MB); can carry viruses",
+        "<strong>Constraints on using email</strong>:<ul><li><strong>Laws</strong>: some countries monitor email and prosecute misuse; bullying or threats can be harassment; emails can be traced and used as evidence</li><li><strong>Acceptable language</strong>: no bad language, threats or offensive content</li><li><strong>Copyright</strong>: do not send copyrighted text, music, books or software without permission</li><li><strong>Security</strong>: use strong passwords and change them if someone knows them; do not open links or attachments from strangers; emails may be monitored for threats to national security</li></ul>",
+        "<strong>Employer guidelines</strong>: breaking them can lead to being disciplined<ul><li>Use a professional tone and appropriate content</li><li>Keep information confidential</li><li>Use company email for work only</li><li>Write clear subject lines and reply in reasonable time</li><li>Send only to the people who need it</li><li>Take care with attachments (malware, copyright) and follow rules on how long to keep emails</li></ul>",
+        "<strong>Netiquette</strong>: agreed rules for communicating online respectfully: no typing all in capitals (seems aggressive); correct greeting and closing; polite; short; clear subject; no large files or images; no hatred",
+        "<strong>Spam</strong>: unwanted email sent to many people, to advertise, spread viruses, or for phishing or pharming<ul><li><strong>Problems</strong>: hides real emails; viruses; scams; wastes time and bandwidth</li><li><strong>Prevention</strong>: spam filters; do not post your address online; avoid sites without a privacy policy; strong password; report spam</li></ul>"
       ]
     },
     {
-      "heading": "The internet",
+      "heading": "How the internet works",
       "points": [
-        "<strong>Internet, intranet and extranet</strong>: the internet is a public worldwide network; an intranet is private to one organisation; an extranet also lets some outsiders in",
-        "<strong>World Wide Web (WWW)</strong>: the websites and pages shared over the internet; the internet is the network, the web is the content",
-        "<strong>The internet</strong>:<ul><li><strong>Advantages</strong>: instant worldwide communication; information 24/7; online shopping and banking</li><li><strong>Disadvantages</strong>: crime and viruses; unreliable information; unsuitable content; addictive</li></ul>",
-        "<strong>Blog</strong>: an online diary by one author<ul><li><strong>Features</strong>: newest posts first; readers comment but cannot edit</li></ul>",
-        "<strong>Wiki</strong>: pages anyone can edit, such as Wikipedia<ul><li><strong>Features</strong>: many authors; up to date; may contain errors</li></ul>",
-        "<strong>Forum</strong>: an online discussion board<ul><li><strong>Features</strong>: posts grouped into threads; moderated or unmoderated</li></ul>",
-        "<strong>Social networking</strong>: sites and apps that build online communities<ul><li><strong>Features</strong>: profiles; friends or followers; sharing photos and videos; privacy controls</li></ul>",
-        "<strong>ISP</strong>: a company that provides internet access for a fee",
-        "<strong>URL and web address</strong>: the address of a page: the protocol (https://), www, the domain name and the domain type such as .com, .org or .gov",
-        "<strong>Domain types</strong>: .com (company), .org (organisation), .gov (government), .edu (education), .co.uk (UK company). Country code: .mo (Macau)",
-        "<strong>Hyperlink and web browser</strong>: a hyperlink opens another page or file when clicked; a web browser is the software that displays web pages",
-        "<strong>Web page languages</strong>: HTML for structure and content, CSS for appearance, JavaScript for interactive parts such as drop-down menus",
-        "<strong>Search engines</strong>:<ul><li><strong>Advantages</strong>: very fast; huge amount of information; ranked by relevance</li><li><strong>Disadvantages</strong>: too many results; not all reliable; adverts at the top</li></ul>",
-        "<strong>Evaluating information</strong>: check that it is up to date, reliable, not biased and valid",
-        "<strong>Protocols</strong>: HTTP transfers web pages; HTTPS is the secure, encrypted version; FTP transfers files; SSL encrypts the link between computer and website",
-        "<strong>Risks</strong>: inappropriate and criminal material can be restricted by parental, educational and ISP controls"
+        "<strong>Internet</strong>: a global network of linked computers and networks; carries many services, such as the web, email and file transfer",
+        "<strong>World Wide Web (WWW)</strong>: the websites and pages stored on web servers, joined by hyperlinks and viewed in a browser; only one of the services on the internet",
+        "<strong>Internet service provider (ISP)</strong>: a company that provides internet access, usually for a monthly fee",
+        "<strong>Web browser</strong>: software that requests web pages from web servers and displays them, such as Google Chrome",
+        "<strong>Search engine</strong>: a website that finds pages from key words, such as Google or Bing",
+        "<strong>Web page languages</strong>: HTML for structure and content; CSS for appearance; JavaScript for interactive parts",
+        "<strong>Hyperlink</strong>: text or an image you click to open a page, jump to a place on the page, download a file or start an email",
+        "<strong>Protocol</strong>: rules that control how data is transferred, so computers understand each other<ul><li><strong>HTTP</strong>: transfers web pages between a server and a browser</li><li><strong>HTTPS</strong>: HTTP with encryption, used for passwords and payments</li><li><strong>SSL</strong>: encrypts the connection to a website; https:// shows it is in use, but does not prove the site can be trusted; never enter private data on an http:// site; the newer version is TLS</li><li><strong>FTP</strong>: uploads and downloads files</li></ul>",
+        "<strong>URL (web address)</strong>: the exact location of a web page or file, such as https://www.google.com<ul><li>https:// is the protocol; www is the World Wide Web</li><li>google is the registered name; .com is the domain type</li><li>Longer URLs may add a country code, folder and file name</li></ul>",
+        "<strong>Domain types</strong>: .com commercial; .org organisation; .gov government; .edu education; .co.uk UK company; country code example: .mo (Macau)"
+      ]
+    },
+    {
+      "heading": "Internet, intranet and extranet",
+      "points": [
+        "<strong>Comparison</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th></th><th>Internet</th><th>Intranet</th><th>Extranet</th></tr></thead><tbody><tr><td><strong>Access</strong></td><td>Public</td><td>Private: members with a login</td><td>Private, plus limited access for trusted outsiders</td></tr><tr><td><strong>Content</strong></td><td>Wide range of topics</td><td>About one organisation</td><td>About one organisation</td></tr><tr><td><strong>Example</strong></td><td>Public websites</td><td>School timetables and homework</td><td>Suppliers checking stock; parents seeing reports</td></tr></tbody></table></div>",
+        "<strong>Why use an intranet</strong>: more secure (login needed); more relevant (all about the organisation); more reliable (from the organisation itself); less unsuitable content (the organisation controls it)",
+        "<strong>Advantages and disadvantages of the internet</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Instant worldwide communication; huge amount of information 24 hours a day; online shopping and banking; working and learning from home</td><td>Hacking, viruses and phishing; unreliable or inappropriate content; addictive, with less face-to-face contact; useless without a connection</td></tr></tbody></table></div>"
+      ]
+    },
+    {
+      "heading": "Types of website",
+      "points": [
+        "<strong>Blogs, wikis, forums and social networking</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Type</th><th>What it is</th><th>Features</th></tr></thead><tbody><tr><td><strong>Blog</strong></td><td>Online diary</td><td>Usually one author; personal opinions; newest posts first; readers can comment but not edit</td></tr><tr><td><strong>Wiki</strong></td><td>Information pages that readers can edit, such as Wikipedia</td><td>Many authors; many topics; internal and external links; up to date but may contain errors</td></tr><tr><td><strong>Forum</strong></td><td>Discussion board</td><td>Posts and replies grouped in threads; many members; moderated (posts are checked) or unmoderated (nobody checks)</td></tr><tr><td><strong>Social networking</strong></td><td>Online community</td><td>Profiles; friends or followers; share, like and comment; privacy settings</td></tr></tbody></table></div>"
+      ]
+    },
+    {
+      "heading": "Finding and checking information",
+      "points": [
+        "<strong>Finding information</strong>: type the URL if you know it, as this goes straight to the page; otherwise use a search engine with good key words",
+        "<strong>Search engines</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Very fast; huge amount of information; most relevant results first; no need to know the URL</td><td>Too many results; results are not checked; adverts may be at the top; slower than typing a known URL</td></tr></tbody></table></div>",
+        "<strong>Online information</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Updated more often than books; covers almost any topic; available anywhere, any time</td><td>Anyone can publish, so may be wrong, out of date or fake news (made to mislead); too much to search through; distractions</td></tr></tbody></table></div>",
+        "<strong>Evaluating information</strong>:<ul><li><strong>Up to date</strong>: when was it written or updated?</li><li><strong>Reliable</strong>: is it from an expert or trusted source, and do other sites agree?</li><li><strong>Biased</strong>: does it show only one side or try to sell something?</li><li><strong>Valid</strong>: is it accurate, supported by evidence and relevant?</li></ul>",
+        "<strong>Reliable sites</strong>: use well-known ones, such as official sites, online newspapers, .gov and .edu",
+        "<strong>Signs of an unreliable site</strong>: spelling mistakes; poor design; not updated",
+        "<strong>Unsuitable content</strong>: most websites are not checked, so some show violence, hatred, pornography or illegal material",
+        "<strong>Restricting access</strong>:<ul><li><strong>Parental control</strong>: blocks websites, turns on safe search, sets time limits</li><li><strong>Educational control</strong>: schools use filters and firewalls</li><li><strong>ISP control</strong>: blocks sites for all customers and offers family filters</li></ul>"
       ]
     }
   ],

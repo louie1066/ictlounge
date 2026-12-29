@@ -2,56 +2,67 @@
   "unit": "storage-devices",
   "sections": [
     {
-      "heading": "Storage devices and media",
+      "heading": "Data storage and backing up",
       "points": [
-        "<strong>Storage medium</strong>: holds the data, such as a DVD; the storage device reads and writes it, such as a DVD drive",
-        "<strong>Backing storage</strong>: keeps data without power (non-volatile), unlike RAM",
-        "<strong>Three types</strong>: magnetic (a magnetised surface), optical (lasers read and write) and solid-state (no moving parts)",
-        "<strong>Backing up</strong>: copying files to another medium, kept in a different place, so they can be recovered if lost"
+        "<strong>Writing and reading</strong>: writing saves data; reading gets it back",
+        "<strong>Temporary and permanent storage</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th></th><th>RAM (primary memory)</th><th>Backing storage (secondary memory)</th></tr></thead><tbody><tr><td><strong>Keeps data?</strong></td><td>Temporary; volatile, so data is lost without power</td><td>Permanent; non-volatile, so data is kept without power</td></tr><tr><td><strong>Holds</strong></td><td>Open programs and unsaved files</td><td>Operating system, software and saved files</td></tr><tr><td><strong>Speed</strong></td><td>Very fast, so the CPU works on data held in RAM</td><td>Slower</td></tr></tbody></table></div>",
+        "<strong>Backing up</strong>: copying files to a different storage medium so they can be recovered if the originals are lost or damaged",
+        "<strong>Ways data is lost</strong>: deleted or overwritten by accident; hackers; viruses; damaged, lost or stolen device; fire or flood",
+        "<strong>Keep backups in a different place</strong>: otherwise the same fire or flood could destroy both copies",
+        "<strong>Infected files</strong>: if a file has a virus when it is backed up, the copy is infected too"
       ]
     },
     {
       "heading": "How data is stored and read",
       "points": [
-        "<strong>Serial access</strong>: data is read in order from the start until it is found; slow, used by magnetic tape for backups and batch processing such as payroll",
-        "<strong>Direct access</strong>: the computer goes straight to the data; fast, used by hard disks, optical discs and solid-state media",
-        "<strong>Capacity units</strong>: 8 bits = 1 byte; 1 KB = 1024 bytes; then MB, GB and TB, each 1024 times the one before"
+        "<strong>Binary</strong>: all computer data is stored as 1s and 0s; each one is a bit (binary digit)",
+        "<strong>Serial and direct access</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th></th><th>Serial (sequential) access</th><th>Direct (random) access</th></tr></thead><tbody><tr><td><strong>How it works</strong></td><td>Starts at the beginning and reads in order until the data is found</td><td>Goes straight to the data</td></tr><tr><td><strong>Speed</strong></td><td>Very slow</td><td>Very fast</td></tr><tr><td><strong>Used by</strong></td><td>Magnetic tape</td><td>Hard disks, optical discs, solid-state media</td></tr><tr><td><strong>Used for</strong></td><td>Large backups; batch processing (many jobs run together), such as payroll and utility bills</td><td>Jobs needing fast access, such as online booking and shop tills</td></tr><tr><td><strong>Main advantage</strong></td><td>No data is missed</td><td>Data is found almost instantly</td></tr></tbody></table></div>"
+      ]
+    },
+    {
+      "heading": "Storage media and capacity",
+      "points": [
+        "<strong>Storage medium</strong>: holds the data, such as a DVD",
+        "<strong>Storage device</strong>: reads and writes data on the medium, such as a DVD drive",
+        "<strong>Internal or external</strong>: inside the computer, or plugged in from outside",
+        "<strong>Three types of media</strong>:<ul><li><strong>Magnetic</strong>: a magnetised surface holds the bits</li><li><strong>Optical</strong>: a high-power laser burns dots onto a disc; a low-power laser reads them</li><li><strong>Solid-state</strong>: no moving parts</li></ul>",
+        "<strong>Storage capacity</strong>: the maximum amount of data a medium can hold<ul><li>8 bits = 1 byte (one character)</li><li>1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB</li></ul>"
       ]
     },
     {
       "heading": "Magnetic storage",
       "points": [
-        "<strong>Fixed hard disk drive</strong>: inside the computer; stores the operating system, software and files<ul><li><strong>Advantages</strong>: fast; huge capacity; easy to update</li><li><strong>Disadvantages</strong>: can crash; not portable</li></ul>",
-        "<strong>Portable hard disk drive</strong>: connects by USB; used for backups and moving big files<ul><li><strong>Advantages</strong>: fast; huge capacity; small and light</li><li><strong>Disadvantages</strong>: easy to lose or steal; costly</li></ul>",
-        "<strong>Magnetic tape</strong>: serial access; used for large backups and batch processing such as payroll<ul><li><strong>Advantages</strong>: cheap per GB; robust; huge capacity</li><li><strong>Disadvantages</strong>: very slow to read and write</li></ul>"
+        "<strong>Fixed hard disk drive</strong>: main storage inside many PCs and laptops; read/write heads store data on spinning platters coated in magnetic film; also used in file servers and in real-time and online systems, which need fast access",
+        "<strong>Portable hard disk drive</strong>: works the same way but connects by USB and has a protective case; used for off-site backups and moving large files",
+        "<strong>Magnetic tape</strong>: a plastic strip with a magnetic coating, read by serial access; used for very large backups and batch processing (payslips, cheques); too slow for real-time systems",
+        "<strong>Advantages and disadvantages</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>Fixed hard disk</strong></td></tr><tr><td>Fast; huge capacity; easy to update and delete files</td><td>Damaged if not shut down properly; not portable</td></tr><tr><td colspan=\"2\"><strong>Portable hard disk</strong></td></tr><tr><td>Fast; huge capacity; small and light; works with almost any computer</td><td>Easy to lose or steal; can break if dropped; costs more per GB than tape</td></tr><tr><td colspan=\"2\"><strong>Magnetic tape</strong></td></tr><tr><td>Tape is cheaper than a hard disk of the same size; robust; add cartridges for more capacity</td><td>Very slow; tapes must be changed when full; the tape drive is very expensive</td></tr></tbody></table></div>"
       ]
     },
     {
       "heading": "Optical storage",
       "points": [
-        "<strong>How it works</strong>: a laser burns pits and lands into the disc surface, and a weaker laser reads them",
-        "<strong>CD-ROM and DVD-ROM</strong>: read-only discs for music, films and software (CD about 700 MB, DVD about 4.7 GB)<ul><li><strong>Advantages</strong>: cheap; cannot be erased by mistake; light</li><li><strong>Disadvantages</strong>: small capacity; slow; cannot add files</li></ul>",
-        "<strong>CD-R and DVD-R</strong>: record once, then read-only; used for playlists, home video and backups<ul><li><strong>Advantages</strong>: cheap; data cannot be deleted</li><li><strong>Disadvantages</strong>: record once only; slow to write</li></ul>",
-        "<strong>CD-RW and DVD-RW</strong>: can be rewritten many times<ul><li><strong>Advantages</strong>: reusable; data can be updated</li><li><strong>Disadvantages</strong>: cost more; data can be overwritten</li></ul>",
-        "<strong>Blu-ray</strong>: uses a blue laser, so data is packed closer (25 to 100 GB); used for HD films and games<ul><li><strong>Advantages</strong>: huge capacity; faster than other discs</li><li><strong>Disadvantages</strong>: expensive; needs a Blu-ray drive</li></ul>"
+        "<strong>How it works</strong>: data is stored as pits (grooves) and lands (flat areas), burned by a high-power laser; a low-power laser reads the way light reflects back",
+        "<strong>Types of disc</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Disc</th><th>Can you write to it?</th><th>Uses</th></tr></thead><tbody><tr><td><strong>CD-ROM and DVD-ROM</strong></td><td>No: read only, sold with data on</td><td>CD: music, software, audiobooks; DVD: films, games, encyclopaedias</td></tr><tr><td><strong>CD-R and DVD-R</strong></td><td>Once: the laser marks a layer of dye permanently</td><td>Playlists, home video, backups</td></tr><tr><td><strong>CD-RW and DVD-RW</strong></td><td>Up to 1000 times: a phase-change metal layer can be changed back</td><td>Editable playlists, TV recordings, CCTV, backups</td></tr><tr><td><strong>Blu-ray</strong></td><td>BD-R once; BD-RE many times</td><td>HD films, modern games, hard disk backups</td></tr></tbody></table></div>",
+        "<strong>Capacity</strong>: CD 700MB; DVD 4.7GB (dual-layer about 8.5GB); Blu-ray 25GB, 50GB or 100GB",
+        "<strong>Why capacity differs</strong>: DVD lasers put the dots closer together than on a CD; the blue laser in Blu-ray puts them closer still, so more fits on a disc of the same size",
+        "<strong>Advantages and disadvantages</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>CD-ROM and DVD-ROM</strong></td></tr><tr><td>Cheap; cannot be erased by accident; small and light; not affected by magnets</td><td>Less capacity than hard disks; slow; cannot add files</td></tr><tr><td colspan=\"2\"><strong>CD-R and DVD-R</strong></td></tr><tr><td>Cheap; data cannot be deleted by accident; easy to carry</td><td>Record once only; a failed burn wastes the disc; slow to write; some players cannot read them</td></tr><tr><td colspan=\"2\"><strong>CD-RW and DVD-RW</strong></td></tr><tr><td>Reusable; data can be updated; less waste</td><td>Cost more than R discs; data can be overwritten by accident; slow to write</td></tr><tr><td colspan=\"2\"><strong>Blu-ray</strong></td></tr><tr><td>Huge capacity; faster than other discs</td><td>Expensive; needs a Blu-ray drive, which costs more</td></tr></tbody></table></div>"
       ]
     },
     {
       "heading": "Solid-state storage",
       "points": [
-        "<strong>How it works</strong>: data is held in transistors with no moving parts",
-        "<strong>Solid-state drive (SSD)</strong>: fixed or portable; replaces hard disks<ul><li><strong>Advantages</strong>: fast; silent; robust; long life; low power</li><li><strong>Disadvantages</strong>: costs more per GB; smaller capacity than hard disks</li></ul>",
-        "<strong>Pen drive (flash drive)</strong>: small USB stick for moving and backing up files<ul><li><strong>Advantages</strong>: small; robust; works with any USB port</li><li><strong>Disadvantages</strong>: easy to lose; data can be overwritten</li></ul>",
-        "<strong>Memory cards</strong>: SD and micro SD cards for phones and cameras; xD cards in old cameras; CFast cards in high-end cameras<ul><li><strong>Advantages</strong>: very small; robust</li><li><strong>Disadvantages</strong>: costly per GB; easy to lose; desktops need a card reader</li></ul>"
+        "<strong>How it works</strong>: flash memory stores data in transistors (current flows = 1, no current = 0) with no moving parts, so it is fast, silent, robust and uses little power",
+        "<strong>Solid-state drive (SSD)</strong>: replaces the hard disk inside a computer; portable SSDs connect by USB for backups and fast transfers",
+        "<strong>Memory stick (pen drive)</strong>: small USB storage for moving and backing up files",
+        "<strong>Memory cards</strong>: removable storage for portable devices<ul><li><strong>SD and microSD</strong>: the most common; used in phones, cameras, drones and games consoles; up to about 2TB; microSD is smaller and can use an adapter</li><li><strong>xD</strong>: obsolete; replaced by SD because it was slower, held only 2GB and cost more</li><li><strong>CFast</strong>: very fast, up to 1TB; used in professional cameras</li></ul>",
+        "<strong>Advantages and disadvantages</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>SSD (compared with a hard disk)</strong></td></tr><tr><td>Lasts longer; faster, so computers start quicker; less power and heat; silent</td><td>Smaller capacity; more expensive</td></tr><tr><td colspan=\"2\"><strong>Memory stick</strong></td></tr><tr><td>Small and light; robust; works with almost any computer; large capacity</td><td>Easy to lose; most have no write protection, so data can be overwritten; costs more per GB than a hard disk</td></tr><tr><td colspan=\"2\"><strong>Memory card</strong></td></tr><tr><td>Very small; robust; fits mobile devices</td><td>Costs more per GB and holds less than a hard disk; easy to lose or steal; most desktop PCs need a card reader</td></tr></tbody></table></div>"
       ]
     },
     {
       "heading": "Comparing storage media",
       "points": [
-        "<strong>Capacity</strong>: highest: hard disks and magnetic tape; middle: DVD, Blu-ray, SSDs, memory cards and pen drives; lowest: CDs",
-        "<strong>Access speed</strong>: fastest: solid-state; middle: hard disks and optical discs; slowest: magnetic tape",
-        "<strong>Portability</strong>: most portable: discs, memory cards and pen drives; not portable: fixed hard disks and fixed SSDs",
-        "<strong>Cost</strong>: discs are very cheap; drives and fast memory cards cost more; a tape drive is the most expensive"
+        "<strong>From lowest to highest</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th></th><th>Low</th><th>Medium</th><th>High</th></tr></thead><tbody><tr><td><strong>Capacity</strong></td><td>CDs, xD</td><td>DVDs, Blu-ray, memory cards, memory sticks, SSDs, portable hard disks</td><td>Fixed hard disks, magnetic tape</td></tr><tr><td><strong>Access speed</strong></td><td>Magnetic tape</td><td>Optical discs, hard disks, xD</td><td>SSDs, memory sticks, SD and CFast cards</td></tr><tr><td><strong>Portability</strong></td><td>Fixed hard disks, fixed SSDs</td><td>Portable SSDs and hard disks, tape, CFast, xD</td><td>Optical discs, SD cards, memory sticks</td></tr><tr><td><strong>Cost</strong></td><td>CDs and DVDs</td><td>Blu-ray, memory sticks, SD cards</td><td>Hard disks, SSDs, CFast, xD; highest: tape, because of the tape drive</td></tr></tbody></table></div>",
+        "<strong>Choosing</strong>: depends on the job, such as a memory stick for carrying files or tape for large backups"
       ]
     }
   ],
@@ -66,7 +77,7 @@
     ],
     [
       "CFast card",
-      "Memory card for high-end digital cameras, holding up to 512GB."
+      "Memory card for high-end digital cameras, holding up to 1TB."
     ],
     [
       "DVD",
@@ -114,7 +125,7 @@
     ],
     [
       "Solid-state drive (SSD, fixed SSD)",
-      "Solid-state drive that replaces a magnetic hard disk drive inside a computer."
+      "Storage with no moving parts that replaces a magnetic hard disk drive inside a computer."
     ],
     [
       "Solid-state storage media (solid-state media)",
