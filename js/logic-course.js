@@ -1115,7 +1115,7 @@
       if (!bad.length) { bd.win(); catchGlitch(); }
       if (!bad.length && opts.onPass) { opts.onPass(); }
       if (pic && !fullBox.classList.contains("hc-full")) { setTimeout(showPicture, 60); }   // full screen hides the picture
-      else if (!bad.length && kit.revealFinish) { kit.revealFinish(bd.root); } else if (kit.reveal) { kit.reveal(result, false); }
+      else if (!bad.length && kit.resultThenContinue) { kit.resultThenContinue(result); } else if (kit.reveal) { kit.reveal(result, false); }
     }
 
     // Glitch, the gremlin who broke this circuit (glitch() in scripts/make_logic_section1.py), is caught when the circuit is fixed
