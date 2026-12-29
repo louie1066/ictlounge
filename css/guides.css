@@ -1,16 +1,17 @@
 /* Guides that are read on the site (guides/, "web" in content/shop/guides.json). The page menu uses the image credits styles (.credit-units in styles.css). */
 .sg-guide .sg-kicker { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
 .sg-pdf { font-weight: 700; }
-.lesson .lesson-card.sg-guide nav.credit-units.sg-menu { padding: 0; }
-/* Small, quiet page buttons between two dividing lines. Hover is the same grey as other site buttons. */
-.lesson .lesson-card nav.credit-units.sg-menu { margin: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.lesson .lesson-card.sg-guide nav.credit-units.sg-menu { padding: 12px 0; }
-.lesson .lesson-card nav.credit-units.sg-menu ul li > *, .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; min-height: 2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+/* Small page buttons between two dividing lines, on a light blue band. Hover is the same grey as other site buttons. Also used on the image credits unit pages. */
+:root { --menu-band: #dff0fd; }
+:root[data-theme="dark"] { --menu-band: #1b3556; }
+.lesson .lesson-card nav.credit-units.sg-menu { margin: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--menu-band); }
+.lesson .lesson-card nav.credit-units.sg-menu { padding: 12px; }
+.lesson .lesson-card nav.credit-units.sg-menu ul li > *, .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; min-height: 2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; background: var(--surface); }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { font-size: 1rem; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:hover, .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:focus-visible { background: var(--current-row); color: var(--link); text-decoration: none; }
 .lesson .lesson-card nav.credit-units.sg-menu p { margin-top: 6px; font-size: 0.85rem; }
 /* A heading straight after the menu drops its own line, so there are not two lines together. */
-.lesson .lesson-card.sg-guide nav.sg-menu + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.lesson .lesson-card nav.credit-units.sg-menu + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 /* One row of buttons. When they do not all fit, the row scrolls (swipe, trackpad or keyboard) and fades where more are hidden. js/guides.js brings the open page to the middle. */
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row { max-width: 100%; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: nowrap; justify-content: safe center; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 4px; }
