@@ -1,0 +1,22 @@
+/* Guide text stays on white in light and dark mode, as in the PDF. */
+.sg-guide .ais{background:#fff;color:#1d232b;border-radius:8px;padding:clamp(10px,3vw,24px);margin:16px 0;overflow-wrap:anywhere}
+.sg-guide .ais *{box-sizing:border-box}
+.sg-guide .ais a{color:#1558a8}
+.sg-guide .ais h2,.sg-guide .ais h3,.sg-guide .ais h4{color:var(--lv);border:0}
+.sg-guide .ais strong{color:inherit}
+.sg-guide .ais .cite{font-size:.75em;vertical-align:super}
+.sg-guide .ais .tw{overflow-x:auto;margin:12px 0;overflow-wrap:normal}
+.sg-guide .ais table{border-collapse:collapse;width:100%;font-size:.93em}
+.sg-guide .ais th,.sg-guide .ais td{border:1px solid #c9d1db;padding:6px 8px;text-align:left;vertical-align:top;color:#1d232b}
+.sg-guide .ais th{background:#eef1f5}
+.sg-guide .ais .bx,.sg-guide .ais .level{border:1px solid var(--lv);border-radius:8px;padding:10px 14px;margin:16px 0}
+.sg-guide .ais .bx-h{font-weight:700;color:var(--lv);margin:0 0 6px}
+.sg-guide .ais .bx-goal,.sg-guide .ais .level{background:#f2f5f8;border-width:0 0 0 5px;border-radius:0 8px 8px 0}
+.sg-guide .ais .bx-warn{border-width:4px 1px 1px}
+.sg-guide .ais .bx-wrong{border-style:dashed}
+.sg-guide .ais pre{white-space:pre-wrap;background:#f4f5f7;color:#1d232b;border:0;border-radius:6px;padding:10px 12px;margin:0;font-size:.9em;user-select:all}
+.sg-guide .ais ul.checks{list-style:none;padding-left:4px}
+.sg-guide .ais ul.checks li::before{content:"\2610";margin-right:8px}
+.sg-guide .ais ul.opts{list-style:none;padding-left:4px}
+.sg-guide .ais img.diagram{display:block;max-width:100%;height:auto;margin:16px auto}
+.sg-guide .ais .cap{font-size:.85em;color:#4c5763}

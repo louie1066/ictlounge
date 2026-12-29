@@ -50,9 +50,12 @@ if __name__ == "__main__":
             write(n, importlib.import_module(f"make_ai_course_s{n}").L)
             entry["file"] = f"section-{n}.json"
         COURSE["sections"].append(entry)
-    COURSE["bonus"] = {"href": "../guides/make-it-with-ai.html", "title": "Make It with AI",
+    COURSE["bonus"] = [{"href": "../guides/make-it-with-ai.html", "title": "Make It with AI",
                        "text": "Ready to make things? Eight projects with a free AI chatbot: an article, a document, a summary, a web page, pictures, a spreadsheet, slides and a quiz.",
-                       "label": "Start the free guide", "image": "../images/guides/make-it-with-ai/cover-800.webp"}
+                       "label": "Start the free guide", "image": "../images/guides/make-it-with-ai/cover-800.webp"},
+                      {"href": "../guides/ai-step-by-step.html", "title": "Artificial Intelligence, Step by Step",
+                       "text": "Want to go further? 23 hands-on lessons take you from your first message to your own AI workflow.",
+                       "label": "Start the free guide", "image": "../images/guides/ai-step-by-step/cover-800.webp"}]
     old = OUT / "course.json"
     if old.exists():   # keeps the section pictures that make_ai_diagrams.py added
         pictures = {s["number"]: s["picture"] for s in json.loads(old.read_text(encoding="utf-8"))["sections"] if s.get("picture")}

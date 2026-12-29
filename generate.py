@@ -9987,12 +9987,12 @@ def pc_cheat_sheet(section, lesson):
 
 def pc_bonus(course):
     """A stand-out link to a free extra at the end of a course (course.json "bonus": {"href", "title", "text", "label", "image"})."""
-    b = course.get("bonus")
-    if not b:
+    extras = course.get("bonus")
+    if not extras:
         return ""
-    return (f'<aside class="pc-bonus" aria-label="{esc(b["title"])}"><img src="{esc(b["image"])}" alt="" width="800" height="500" loading="lazy" decoding="async">'
+    return "".join(f'<aside class="pc-bonus" aria-label="{esc(b["title"])}"><img src="{esc(b["image"])}" alt="" width="800" height="500" loading="lazy" decoding="async">'
             f'<div><p class="pc-bonus-tag">Free guide</p><h2>{esc(b["title"])}</h2><p>{esc(b["text"])}</p>'
-            f'<p><a class="pc-bonus-link" href="{esc(b["href"])}">{esc(b["label"])} <span aria-hidden="true">&rarr;</span></a></p></div></aside>\n')
+            f'<p><a class="pc-bonus-link" href="{esc(b["href"])}">{esc(b["label"])} <span aria-hidden="true">&rarr;</span></a></p></div></aside>\n' for b in (extras if isinstance(extras, list) else [extras]))
 
 
 def pc_certificate(section, lesson):
