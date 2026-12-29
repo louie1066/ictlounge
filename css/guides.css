@@ -1,12 +1,12 @@
 /* Guides that are read on the site (guides/, "web" in content/shop/guides.json). The page menu uses the image credits styles (.credit-units in styles.css). */
 .sg-guide .sg-kicker { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
 .sg-pdf { font-weight: 700; }
-/* Small page buttons between two dividing lines, on a light blue band. Hover is the same grey as other site buttons. Also used on the image credits unit pages. */
-:root { --menu-band: #dff0fd; }
-:root[data-theme="dark"] { --menu-band: #1b3556; }
-.lesson .lesson-card nav.credit-units.sg-menu { margin: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--menu-band); }
+/* Small page buttons inside a box with a dark border. Hover is the same grey as other site buttons. Also used on the image credits unit pages. */
+:root { --menu-border: #3a3a3a; }
+:root[data-theme="dark"] { --menu-border: #cbd5e1; }   /* a dark line would not show on the dark page */
+.lesson .lesson-card nav.credit-units.sg-menu { margin: 24px 0; border: 2px solid var(--menu-border); border-radius: 8px; }
 .lesson .lesson-card nav.credit-units.sg-menu { padding: 12px; }
-.lesson .lesson-card nav.credit-units.sg-menu ul li > *, .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; min-height: 2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; background: var(--surface); }
+.lesson .lesson-card nav.credit-units.sg-menu ul li > *, .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; min-height: 2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { font-size: 1rem; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:hover, .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:focus-visible { background: var(--current-row); color: var(--link); text-decoration: none; }
 .lesson .lesson-card nav.credit-units.sg-menu p { margin-top: 6px; font-size: 0.85rem; }
