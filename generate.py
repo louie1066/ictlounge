@@ -1954,6 +1954,28 @@ def test_options(q, slot):
     return options, slot
 
 
+def quiz_form(cards, keys, new_link="", attrs=""):
+    """The form around the question cards, the Submit button, the (hidden until marked) results card and the answer key.
+    Used by the unit tests and the past papers. attrs: extra attributes for the form, read by js/quiz.js."""
+    data = base64.b64encode(json.dumps(keys, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    return (
+        f'<form class="quiz" id="quiz" novalidate{attrs}>\n'
+        '<div class="quiz-card">\n' + cards + '\n'
+        '<div class="quiz-actions"><p class="quiz-status" role="status" aria-live="polite"></p>'
+        '<button type="submit" class="quiz-button quiz-submit">Submit answers</button></div>\n'
+        '</div>\n</form>\n'
+        '<div class="quiz-result" id="quiz-result" hidden tabindex="-1" aria-live="polite">\n'
+        '<h2>Your result</h2>\n<p class="quiz-score"></p>\n'
+        '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
+        '<div class="progress-bar" style="width:0%">0%</div></div>\n'
+        '<p class="quiz-message"></p>\n<p class="quiz-review"><a href="#quiz" class="quiz-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
+        f'<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>{new_link}</div>\n'
+        '</div>\n'
+        '</div>\n'
+        f'<script type="application/json" id="quiz-key">"{data}"</script>'
+    )
+
+
 def test_body(test):
     """The question cards, the Submit button and the (hidden until marked) results card for a test page.
     A unit can have two sets of questions (questions and questions_b in its JSON file). Both are on the page;
@@ -1992,7 +2014,6 @@ def test_body(test):
                  if len(sets) > 1 else "")
         hidden = " hidden" if set_no else ""
         groups.append(f'<div class="quiz-set" data-set="{set_no}"{hidden}>\n{label}' + "\n".join(cards) + '\n</div>')
-    data = base64.b64encode(json.dumps(keys, ensure_ascii=False).encode("utf-8")).decode("ascii")
     total = len(sets[0])
     # Link to the other question set, shown under the result. Its text is set by js/quiz.js after marking.
     # The other question set is a button beside "Try the test again". Hidden until the test is marked (js/quiz.js).
@@ -2013,22 +2034,159 @@ def test_body(test):
         '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, '
         f'the correct answer for every question and the lesson to revise. You can then try the test again{new_text}.</p>\n'
         '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n'
-        '</div>\n'
-        '<form class="quiz" id="quiz" novalidate>\n'
-        '<div class="quiz-card">\n' + picker + "\n".join(groups) + '\n'
-        '<div class="quiz-actions"><p class="quiz-status" role="status" aria-live="polite"></p>'
-        '<button type="submit" class="quiz-button quiz-submit">Submit answers</button></div>\n'
-        '</div>\n</form>\n'
-        '<div class="quiz-result" id="quiz-result" hidden tabindex="-1" aria-live="polite">\n'
-        '<h2>Your result</h2>\n<p class="quiz-score"></p>\n'
-        '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
-        '<div class="progress-bar" style="width:0%">0%</div></div>\n'
-        '<p class="quiz-message"></p>\n<p class="quiz-review"><a href="#quiz" class="quiz-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
-        f'<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>{new_link}</div>\n'
-        '</div>\n'
-        '</div>\n'
-        f'<script type="application/json" id="quiz-key">"{data}"</script>'
+        '</div>\n' + quiz_form(picker + "\n".join(groups), keys, new_link)
     )
+
+
+# ---------- Past paper practice (content/past-papers) ----------
+# One file per paper, content/past-papers/<paper>.json, becomes lessons/<course>-<paper>-test.html and a link in the
+# "Past Paper Practice" card on the course page. The drawings of a paper are HTML files in content/past-papers/<paper>/.
+# See content/past-papers/README.md for the format. The page uses the unit test cards, js/quiz.js and the .quiz- styles.
+PAPER_DIR = ROOT / "content" / "past-papers"
+PAPER_CARD = "Past Paper Practice"
+PAPERS = []   # filled by main()
+
+
+def load_papers(lessons):
+    """The past papers, newest year first. The build stops if a question breaks the format."""
+    papers = []
+    for path in sorted(PAPER_DIR.glob("*.json")) if PAPER_DIR.exists() else []:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        key = data["course_key"]
+        ids = {i["id"]: i["title"] for i in lessons if i["course_key"] == key and lesson_link(i, False)}
+        units = {slug(t): t for _, topics in MENU.get(key, []) for t in topics if unit_has_overview(slug(t))}
+        problems = []
+        for q in data["questions"]:
+            where = f'{q.get("no", "?")} "{q.get("q", "")[:40]}"'
+            if not (q.get("no") and q.get("q") and q.get("explain")):
+                problems.append(f"{where}: needs no, q and explain")
+            if "rows" in q:
+                if len(q.get("columns", [])) != 2 or any(len(r) != 2 or r[1] not in (0, 1) for r in q["rows"]):
+                    problems.append(f"{where}: a tick table needs two columns, and rows of [text, 0 or 1]")
+            elif "tf" not in q and (not q.get("correct") or len({q["correct"], *q.get("wrong", [])}) != 4 or len(q["wrong"]) != 3):
+                problems.append(f"{where}: needs correct and three different wrong answers")
+            if q.get("scene") and q["scene"] not in data.get("scenes", {}):
+                problems.append(f"{where}: no scene {q['scene']}")
+            problems += [f"{where}: no file {path.stem}/{name}.html" for name in q.get("show", [])
+                         if not (PAPER_DIR / path.stem / f"{name}.html").exists()]
+            ref = q.get("lesson", "")
+            if (ref[5:] not in units) if ref.startswith("unit:") else (ref not in ids):
+                problems.append(f"{where}: '{ref}' is not a published lesson or a unit page")
+        if problems:
+            sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
+        papers.append({**data, "stem": path.stem, "url": f"lessons/{key}-{path.stem}-test.html", "lessons": ids, "units": units})
+    return sorted(papers, key=lambda p: (-p["year"], p["paper"], p["stem"]))
+
+
+def paper_marks(paper):
+    """Total marks: 2 for each tick table and 1 for every other question."""
+    return sum(2 if "rows" in q else 1 for q in paper["questions"])
+
+
+def paper_summary(paper):
+    """The meta description and search text of a past paper page."""
+    return (f'Practise {CATEGORIES[paper["course_key"]][0]} {paper["paper"]} from {paper["year"]} online: every question as multiple choice '
+            "or a tick table, with your score and feedback on each answer.")
+
+
+def paper_question(q, n, slot, part, first_scene, paper):
+    """One question card and its entry in the answer key. part: (place, number of questions with the same paper number)."""
+    ref = q["lesson"]
+    title, href = ((paper["units"][ref[5:]], f'../{paper["course_key"]}/{ref[5:]}.html') if ref.startswith("unit:")
+                   else (paper["lessons"][ref], f"{ref}.html"))
+    entry = {"explain": q["explain"], "lesson": title, "href": href}
+    kind = "Tick one box in each row" if "rows" in q else "True or false" if "tf" in q else "Choose one answer"
+    if part[1] > 1:
+        kind = f"Point {part[0]} of {part[1]}. {kind}"
+    stem = ""
+    if q.get("scene"):
+        text = "".join(f"<p>{t}</p>" for t in paper["scenes"][q["scene"]])
+        # The scenario is shown in full the first time, then folded away in the questions that share it.
+        stem = (f'<div class="pp-scene">{text}</div>' if first_scene
+                else f'<details class="pp-scene"><summary>Read the scenario again</summary>{text}</details>')
+    stem += "".join((PAPER_DIR / paper["stem"] / f"{name}.html").read_text(encoding="utf-8") for name in q.get("show", []))
+    if "rows" in q:
+        entry["rows"] = [r[1] for r in q["rows"]]
+        heads = "".join(f'<th scope="col">{esc(c)} <span aria-hidden="true">(&#10003;)</span></th>' for c in q["columns"])
+        rows = "".join(
+            f'<tr><th scope="row">{esc(text)}</th>' + "".join(
+                f'<td><label class="pp-tick"><input type="radio" name="q{n}-{r}" value="{c}" aria-label="{esc(text)} {esc(col)}"></label></td>'
+                for c, col in enumerate(q["columns"])) + "</tr>"
+            for r, (text, _) in enumerate(q["rows"]))
+        answers = (f'<table class="lesson-table pp-ticks"><thead><tr><td></td>{heads}</tr></thead><tbody>{rows}</tbody></table>')
+    else:
+        options, answer = test_options(q, slot)
+        entry.update({"a": answer, "text": options[answer]})
+        answers = '<ul class="quiz-options">' + "".join(
+            f'<li><label class="quiz-option"><input type="radio" name="q{n}" value="{k}">'
+            f'<span class="quiz-letter" aria-hidden="true">{"ABCD"[k]}</span><span class="quiz-text">{esc(text)}</span></label></li>'
+            for k, text in enumerate(options)) + "</ul>"
+    return (f'<fieldset class="quiz-q" id="q{n}" data-q="{n - 1}">'
+            f'<legend><span class="quiz-num">Question {esc(q["no"])}</span>'
+            f'<span class="quiz-ask" data-no="{esc(q["no"])}">{esc(q["q"])}</span></legend>'
+            f'<p class="quiz-kind">{kind}</p>{stem}{answers}<div class="quiz-feedback" hidden></div></fieldset>'), entry
+
+
+def paper_content(paper, lessons, preview):
+    """A past paper page, laid out like a unit test page: one white card, then the course menu and the list of papers."""
+    key = paper["course_key"]
+    course = CATEGORIES[key][0]
+    qs = paper["questions"]
+    slots = answer_slots([4] * len(qs), hashlib.sha256(json.dumps(qs, sort_keys=True).encode("utf-8")).hexdigest(),
+                         [0 if "rows" in q else (0 if q["tf"] else 1) if "tf" in q else None for q in qs])
+    counts = {no: sum(1 for q in qs if q["no"] == no) for no in {q["no"] for q in qs}}
+    used, scenes, cards, answers = {}, set(), [], []
+    for n, q in enumerate(qs, 1):
+        used[q["no"]] = used.get(q["no"], 0) + 1
+        card, entry = paper_question(q, n, slots[n - 1], (used[q["no"]], counts[q["no"]]), q.get("scene") not in scenes, paper)
+        scenes.add(q.get("scene"))
+        cards.append(card)
+        answers.append(entry)
+    crumb = (f'<a href="../index.html">Home</a> / <a href="../{key}/index.html"><span class="crumb-full">{esc(course)}</span>'
+             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/index.html#{slug(PAPER_CARD)}">'
+             f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></a> / {esc(paper["title"])}')
+    here = '<li class="is-test"><span class="unit-current" aria-current="page"><span class="unit-title">{}</span></span></li>'
+    link = '<li class="is-test"><a href="../{}"><span class="unit-title">{}</span></a></li>'
+    rows = "".join(here.format(esc(p["title"])) if p is paper else link.format(p["url"], esc(p["title"]))
+                   for p in PAPERS if p["course_key"] == key)
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(course)} Past Paper Practice: {esc(paper["title"])}</h1>\n'
+        f'<p class="lead">Every question from the paper, as multiple choice or a tick table. Answer them all, then press Submit to see your score.</p>\n'
+        f'<p class="lesson-byline">{esc(paper["source"])}</p>\n<p class="view-count" data-view-count hidden></p>\n'
+        '<div class="quiz-page">\n<div class="quiz-intro">\n<h2>How the test works</h2>\n'
+        '<p>The questions are in the same order as the paper and keep its numbers. A question worth several marks is split into points, '
+        'so you will see some numbers more than once. Only one answer is correct for each question.</p>\n'
+        f'<p>The test is out of {paper_marks(paper)}. Each question is worth 1 mark and each tick table is worth 2: four correct ticks earn '
+        '2 marks, and two or three earn 1 mark.</p>\n'
+        '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
+        'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
+        '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
+        + quiz_form("\n".join(cards), [answers], attrs=' data-paper') +
+        '</section>\n<section class="lesson-card lesson-foot">\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
+        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
+        f'<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Past papers</h2>\n<ul class="unit-list">{rows}</ul>\n'
+        f'<p class="unit-back unit-back--course"><a href="../{key}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
+        f'{esc(course)} main page</a></p>\n</div>\n</aside>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def papers_section(key):
+    """The "Past Paper Practice" card on a course page: the same open-and-close card as a unit, with one link for each paper."""
+    papers = [p for p in PAPERS if p["course_key"] == key]
+    if not papers:
+        return ""
+    unit = slug(PAPER_CARD)
+    links = "".join(f'<li class="is-test"><a href="../{p["url"]}">{esc(p["title"])}</a></li>' for p in papers)
+    return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><div class="grid"><div class="card card-unit" id="{unit}">'
+            f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="{unit}-lessons">'
+            f'<span class="unit-icon">{unit_icon(unit)}</span><span class="unit-text"><span class="card-title">{PAPER_CARD}</span>'
+            f'<span class="card-label">{len(papers)} paper{"" if len(papers) == 1 else "s"}</span></span>'
+            f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
+            f'<div class="unit-panel" id="{unit}-lessons"><ul class="unit-lessons">{links}</ul></div></div></div></section>')
 
 
 def li_open(item):
@@ -2536,6 +2694,8 @@ def course_content(key, lessons, preview=False):
         cards = "".join(unit_card(key, topic, lessons, preview) for topic in topics)
         sections.append(f'<section class="course-section"><h2 class="section-title">{esc(heading)}</h2>'
                         f'<div class="grid">{cards}</div></section>')
+    if papers_section(key):
+        sections.append(papers_section(key))
     bottom = f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
     if sections:
         # The bottom breadcrumb sits inside the last section card (Mark, 20 Dec 2026).
@@ -3382,6 +3542,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                 nested = f'<ul>{lesson_items}</ul>' if lesson_items else ""
                 units.append(f'<li><a href="{unit_href}">{esc(topic)}</a>{nested}</li>')
             groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
+        paper_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["title"])}</a></li>' for p in PAPERS if p["course_key"] == key)
+        if paper_links:
+            groups.append(f'<li>{PAPER_CARD}<ul>{paper_links}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
     school = len(sections)  # the school lessons come first and get their own heading
@@ -3525,6 +3688,9 @@ def search_records(guides, lessons=(), preview=False, news=()):
             lesson.get("summary", ""), CATEGORIES[lesson["course_key"]][0],
             topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
             lesson.get("keywords", ""), body))
+    for p in PAPERS:
+        records.append(record("Test", "tests", f'{PAPER_CARD}: {p["title"]}', p["url"], paper_summary(p),
+                              CATEGORIES[p["course_key"]][0], PAPER_CARD, "past paper, exam practice, mark scheme"))
     # Information pages (About us, Contact us and so on) can be found by name, but have no filter button.
     for slug_, title, description in PAGES:
         records.append(record("Page", "pages", title, f"{slug_}.html", description))
@@ -10528,6 +10694,7 @@ def main():
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
     lessons = sorted(lessons + load_summaries(lessons) + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
+    PAPERS[:] = load_papers(lessons)
     # News sections: Tech News is always built. AI News and Gaming News are built and linked only once they have a weekly page.
     news = []   # [(section key, weekly pages, newest first)]
     for key in NEWS_SECTIONS:
@@ -10680,6 +10847,14 @@ def main():
         paths.append(f"lessons/{lesson['id']}.html")
         if lesson_updated(lesson) or iso_date(lesson.get("updated")):
             LASTMOD[f"lessons/{lesson['id']}.html"] = lesson_updated(lesson) or iso_date(lesson.get("updated"))
+        page_count += 1
+    for paper in PAPERS:
+        write(OUT_DIR / paper["url"], render_page(
+            template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper["year"]}: Past Paper Practice | Compute Lounge',
+            description=paper_summary(paper), nav_active=paper["course_key"], content=paper_content(paper, lessons, preview),
+            path=paper["url"], share=True, extra_head='<script src="../js/quiz.js" defer></script>',
+        ))
+        paths.append(paper["url"])
         page_count += 1
     if any(lesson.get("status") == "published" or preview for lesson in lessons if lesson["migrated"]) \
             and (LESSON_DIR / "images").exists():
