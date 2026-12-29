@@ -40,6 +40,18 @@ def types():
     gui = f'<svg width="488" height="298" viewBox="0 0 780 476">{wall(780, 476)}{folder(74, 70, 1.3)}{folder(74, 190, 1.3)}{file(74, 310, 1.2)}{win(170, 40, 540, 330, "My files", "#1e3a5f", folder(110, 90, 1.7) + folder(270, 90, 1.7) + file(420, 90, 1.5) + lines(60, 190, 3, 400, 34))}{pointer(420, 260, 1.7)}</svg>'
     save("cli-and-gui", 1160, 480, pc(20, cli) + pc(620, gui) + mid(280, 52, "Command Line Interface (CLI)", 36, INK, True) + mid(880, 52, "Graphical User Interface (GUI)", 36, INK, True))
 
+def dialogue():      # a voice conversation with the computer, in the same monitor frame as the CLI and GUI examples
+    def bubble(x, y, w, t, fill, col, left):
+        tail = f"M{x + 26} {y + 52} l-14 18 l34 -18 Z" if left else f"M{x + w - 26} {y + 52} l14 18 l-34 -18 Z"
+        return R(x, y, w, 56, fill, 18, "none", 0) + P(tail, fill, "none", 0) + mid(x + w/2, y + 38, t, 30, col, True)
+    mic = (C(244, 262, 28, "#dc2626", "#ffffff", 3) + R(235, 244, 18, 28, "#ffffff", 9, "none", 0)
+           + P("M228 262 Q228 280 244 280 Q260 280 260 262 M244 280 V286", s="#ffffff", sw=4)
+           + "".join(P(f"M{244 + d*x} {262 - h} V{262 + h}", s="#38bdf8", sw=7) for d in (-1, 1) for x, h in ((48, 9), (68, 20), (88, 12), (108, 6))))
+    screen = (B(0, 0, 488, 298, "#0f2740", 4) + bubble(174, 16, 298, "Set alarm for 07:30", "#38bdf8", INK, False)
+              + bubble(16, 112, 332, "Alarm set for 07:30.", "#ffffff", INK, True) + mic)
+    frame = R(20, 80, 520, 330, "#1f2933", 14) + f'<g transform="translate(36 96)">{screen}</g>' + R(240, 410, 80, 40, "#6b7280") + R(170, 446, 220, 18, "#6b7280", 6)
+    save("example-dialogue", 540, 404, f'<g transform="translate(-10 -70)">{frame}</g>')
+
 # ---------- 2. Nine tasks of an operating system ----------
 def tasks():
     run = win(-70, -50, 140, 100, "", "#1e3a5f", P("M56 8 L88 28 L56 48 Z", "#22c55e", INK, 2))
@@ -75,9 +87,9 @@ def cli():
 def cli_steps():
     scr = lambda *t: B(-126, -86, 252, 172, "#05070d", 8) + "".join(code(-110, -40 + i*44, s, 29, c) for i, (s, c) in enumerate(t))
     body = ""
-    for x, art, l in ((166, G(0, 0, 1.75, keyboard()), ("A keyboard is", "used to type...")), (500, scr(("C:\\>md Music", "#ffffff")), ("...a command at", "the prompt")), (834, scr(("C:\\>md Music", "#ffffff"), ("", "#fff"), ("C:\\>_", "#4ade80")), ("The computer does", "it and waits again"))):
-        body += B(x - 152, 10, 304, 330, "#dbe7f7", 14) + f'<g transform="translate({x} 120)">{art}</g>' + mid(x, 268, l[0], 30, INK, True) + mid(x, 308, l[1], 30, INK, True)
-    save("cli-steps", 1000, 350, body + "".join(P(f"M{x} 94 L{x + 26} 120 L{x} 146 Z", INK, "#ffffff", 3) for x in (320, 654)))
+    for x, art, l in ((166, G(0, 0, 1.75, keyboard()), ("A keyboard is", "used to type...")), (500, scr(("C:\\>md Music", "#ffffff")), ("in commands...",)), (834, scr(("C:\\>md Music", "#ffffff"), ("", "#fff"), ("C:\\>_", "#4ade80")), ("at the command", "prompt..."))):
+        body += B(x - 152, 10, 304, 330, "#dbe7f7", 14) + f'<g transform="translate({x} 120)">{art}</g>' + "".join(mid(x, (268 if len(l) > 1 else 288) + i*40, t, 30, INK, True) for i, t in enumerate(l))
+    save("cli-steps-2", 1000, 350, body + "".join(P(f"M{x} 94 L{x + 26} 120 L{x} 146 Z", INK, "#ffffff", 3) for x in (320, 654)))
 
 # ---------- 6. A graphical desktop ----------
 def gui_scene():
@@ -180,4 +192,4 @@ def kinetic():   # after Mark's original photo: player seen from behind, big scr
     save("kinetic-2", 800, 600, body)
 
 if __name__ == "__main__":
-    for draw in (types, tasks, interface, cli, cli_steps, gui_screen, wimp, gui_labels, examples, gestures, kinetic): draw()
+    for draw in (types, dialogue, tasks, interface, cli, cli_steps, gui_screen, wimp, gui_labels, examples, gestures, kinetic): draw()
