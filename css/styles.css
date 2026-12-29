@@ -2619,13 +2619,17 @@ h3 { font-size: 1.375em; }
 /* All text in yellow definition boxes is italic (Mark, 2026-12-02). */
 .callout-yellow, .callout-yellow p, .callout-yellow li { font-style: italic; }
 
-/* Square bullets with a smaller indent (unit lists keep their own style). */
+/* Square bullets (unit lists keep their own style). One shared indent for every bulleted list (Mark, 2026-12-29). */
+:root { --list-indent: 2em; }
 .lesson ul:not(.unit-list),
 .callout ul {
   list-style: square;
-  padding-left: 1.25em;
+  padding-left: var(--list-indent);
   margin: 0.5em 0;
 }
+/* Lists without bullets (menus, checklists, legends) keep their old spacing. */
+.lesson ul.wd-nav-list, .lesson ul.wa-checks, .lesson ul.cc-contrast, .lesson ul.eb-ways, .lesson ul.qr-legend { padding-left: 1.25em; }
+.bc-corner ul { padding-left: var(--list-indent); }
 /* Bullet points on every page are #EF5D15 (Mark's colour). */
 ul li::marker,
 ol li::marker { color: #EF5D15; }
@@ -2898,6 +2902,7 @@ html.js .header-tools #searchToggle[aria-expanded="true"] { background: rgba(255
 .lesson ul:not(.unit-list) ul,
 .callout ul ul {
   list-style-type: "- ";
+  padding-left: 1.5em;
 }
 .lesson ul:not(.unit-list) ul li::marker,
 .callout ul ul li::marker { color: #EF5D15; }
@@ -4281,7 +4286,7 @@ html.js .carousel-btn { display: flex; }
 /* Blog lists (article lists, sources and picture credits): slightly indented, with each marker outside the text so the
    text sits close to its marker and wrapped lines line up with the text. Bold markers in body text colour. */
 .lesson .blog-body ul, .lesson .blog-body ol,
-.lesson .blog-sources, .lesson .blog-credits { margin-left: 0; padding-left: 1.6em; list-style-position: outside; }
+.lesson .blog-sources, .lesson .blog-credits { margin-left: 0; padding-left: var(--list-indent); list-style-position: outside; }
 .lesson .blog-body ul li::marker, .lesson .blog-body ol li::marker,
 .lesson .blog-sources li::marker, .lesson .blog-credits li::marker { color: var(--text); font-weight: 700; }
 /* Article cards on the category and news lists: a dividing line between one article and the next, and a line between
@@ -6533,7 +6538,7 @@ html.js .share { display: block; }
   white-space: pre; tab-size: 4;   /* no "Courier New": on phones it is a thin font that looks pale */
 }
 :root[data-theme="light"] .pc-code { --ce-text: #0b1220; --ce-num: #7c2d12; --ce-str: #14532d; --ce-com: #475569; --ce-kw: #6b21a8; --ce-fn: #1e40af; }   /* darker colours on white */
-.lesson ul.pc-points { margin: 14px 0 0; padding-left: 1.3em; }
+.lesson ul.pc-points { margin: 14px 0 0; padding-left: var(--list-indent); }
 .lesson ul.pc-points > li + li { margin-top: 0.5em; }
 .pc-code code { font: inherit; background: none; padding: 0; color: inherit; }
 /* Line numbers (Python Course 2 steps with "lines": true): a narrow column left of the code, not copied or read aloud */
@@ -6668,7 +6673,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-test-table tr.is-fail td:first-child { box-shadow: inset 5px 0 var(--panel-red-border); }
 .pc-test-verdict { display: block; }
 .pc-test-result .pc-check-msg { font-weight: 400; }
-.pc-fail-list, .lesson .lesson-card ul.pc-fail-list { margin: 8px 0 0; padding-left: 1.2em; }
+.pc-fail-list, .lesson .lesson-card ul.pc-fail-list { margin: 8px 0 0; padding-left: var(--list-indent); }
 .pc-fail-list li { margin: 0 0 4px; }
 @media (max-width: 639.98px) {
   .pc-test-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -6992,7 +6997,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 .pc-notes-buttons { margin-top: 14px; }
 .pc-notes-toc { margin: 18px 0 0; padding: 14px 18px; border: 2px solid var(--notes-toc-border); border-radius: 8px; background: var(--current-row); }
 .lesson .pc-notes-toc-title { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.1rem; }
-.pc-notes-toc ul { margin: 0; padding-left: 1.4em; list-style: disc; }
+.pc-notes-toc ul { margin: 0; padding-left: var(--list-indent); list-style: disc; }
 .pc-notes-toc li + li { margin-top: 4px; }
 .pc-notes-card { scroll-margin-top: 90px; }
 .pc-notes-card .callout { margin: 14px 0 0; }
@@ -7569,7 +7574,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .callout-yellow .callout-chip { background: var(--def-chip-bg); color: var(--def-chip-text); }
 .callout-card > .callout-chip + * { margin-top: 0; }
 .remember-title svg { width: 20px; height: 20px; flex: none; }
-.remember ul { margin: 0; padding-left: 1.3em; }
+.remember ul { margin: 0; padding-left: var(--list-indent); }
 .remember li + li { margin-top: 0.35em; }
 .remember li { overflow-wrap: anywhere; }   /* long formulas with no spaces must wrap on a phone */
 .pc-remember-later { display: none; }   /* a Remember box on a quiz or gap task can give the answer away, so it shows after the right answer */
@@ -8505,7 +8510,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
    the sticker grid without lesson bullets and indent, and the plain bullets in "For grown-ups". */
 .lesson .bc-home h2 { border-top: 0; padding-top: 0; margin-top: 0; color: var(--accent-cyan); }
 .lesson .bc-home ul.bc-stickers { list-style: none; padding: 0; margin: 12px 0 8px; }
-.lesson .bc-home ul.pc-how { list-style: disc; padding-left: 1.25em; margin: 0 0 4px; }
+.lesson .bc-home ul.pc-how { list-style: disc; padding-left: var(--list-indent); margin: 0 0 4px; }
 
 /* Video Game Articles (Mark, 20 Dec 2026): each numbered game section is laid out like a magazine feature
    (generate.py magazine_games adds only wrappers, the article text is unchanged). Phones keep one column. */
@@ -10111,7 +10116,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .is-small .acc-qtop.is-two, .is-small .acc-relbox { gap: 2.5rem; padding-left: 8px; padding-right: 8px; } .is-small :is(.is-two, .acc-relbox) > .acc-qtable { width: auto; flex: 1 1 0; } .is-small :is(.is-two, .acc-relbox) .acc-qtable li { flex: 1 1 100%; } .is-small :is(.is-two, .acc-relbox) .acc-qfield { gap: 4px; padding: 2px 6px; font-size: 0.88rem; } .is-small :is(.is-two, .acc-relbox) .acc-qname { padding: 5px 6px; }
 .acc-option { display: flex; align-items: center; gap: 10px; min-height: 40px; margin: 0 0 6px; cursor: pointer; } .acc-option input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--wd-bar); } .acc-option input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .acc-values { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; resize: vertical; } .acc-values:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
-.lesson .lesson-card ul.acc-found, ul.acc-found { margin: 0 0 12px; padding-left: 1.3em; } .acc-preview { margin: 0 0 12px; }
+.lesson .lesson-card ul.acc-found, ul.acc-found { margin: 0 0 12px; padding-left: var(--list-indent); } .acc-preview { margin: 0 0 12px; }
 /* A query, form or report to look at, and tables in questions and solutions */
 .lesson .lesson-card table.acc-static, table.acc-static { width: auto; min-width: 0; margin: 0; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .lesson .lesson-card .acc-static :is(th, td), .acc-static :is(th, td) { padding: 5px 10px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); } .lesson .lesson-card .acc-static th, .acc-static th { font-weight: 700; background: var(--table-head); }
