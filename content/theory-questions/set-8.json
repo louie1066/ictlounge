@@ -1,0 +1,1816 @@
+{
+ "course_key": "igcse-ict",
+ "set": 8,
+ "keywords": {
+  "Compare": "Say how things are alike, how they are different, or both. Write about both things.",
+  "Describe": "Say what something is like, or what happens, giving the main points.",
+  "Discuss": "Write about a topic in depth, looking at more than one side.",
+  "Explain": "Say how or why. Give reasons and link them with words such as “so” and “because”.",
+  "Give": "Write an answer from what you know or from the information in the question.",
+  "Identify": "Name it or pick it out.",
+  "State": "Write a short, clear fact.",
+  "Suggest": "Use what you know to give a sensible idea. There can be more than one right answer."
+ },
+ "multiple_choice": {
+  "scenes": {},
+  "questions": [
+   {
+    "no": "1",
+    "q": "Tick where each item is held.",
+    "columns": [
+     "RAM",
+     "ROM",
+     "Backing storage"
+    ],
+    "rows": [
+     [
+      "Holiday photos from last year",
+      2
+     ],
+     [
+      "A letter that is being typed and has not been saved",
+      0
+     ],
+     [
+      "The instructions that start the computer",
+      1
+     ],
+     [
+      "A game that is installed but not open",
+      2
+     ]
+    ],
+    "explain": "RAM holds the work in use, ROM holds the start-up instructions, and backing storage keeps files and programs until they are needed.",
+    "lesson": "computer-components"
+   },
+   {
+    "no": "2",
+    "q": "A CPU has a clock speed of 3 GHz. What does this tell you?",
+    "correct": "It has 3 billion cycles each second",
+    "wrong": [
+     "It can store 3 billion files",
+     "It must be replaced after 3 years",
+     "It uses 3 billion watts of power"
+    ],
+    "explain": "Clock speed is measured in hertz (Hz), which means cycles per second. The G in GHz stands for giga, or one billion.",
+    "lesson": "computer-components"
+   },
+   {
+    "no": "3",
+    "q": "Tick two positive impacts of artificial intelligence (AI) on everyday life.",
+    "items": [
+     "People forget how to do simple tasks",
+     "Robot vacuum cleaners give people more free time",
+     "Some workers are no longer needed",
+     "Weather forecasts are more accurate",
+     "Poor data leads to unfair decisions"
+    ],
+    "pick": [
+     "Robot vacuum cleaners give people more free time",
+     "Weather forecasts are more accurate"
+    ],
+    "explain": "Robot vacuums save time, and AI can find patterns in huge amounts of weather data. The other three are negative impacts.",
+    "lesson": "emerging-technologies"
+   },
+   {
+    "no": "4",
+    "q": "A man is afraid of heights. His doctor uses a virtual reality (VR) headset to help him. Why is VR useful here?",
+    "correct": "He can face his fear in small steps while he is safe",
+    "wrong": [
+     "He can see the real street below him at all times",
+     "He does not need to wear any equipment",
+     "He can climb real buildings without a rope"
+    ],
+    "explain": "In VR, nothing that he sees is real, so he cannot fall. The height can be increased a little at a time.",
+    "lesson": "emerging-technologies"
+   },
+   {
+    "no": "5",
+    "q": "A designer wants to draw on the screen with a light pen. Which monitor does she need?",
+    "correct": "A CRT monitor",
+    "wrong": [
+     "A TFT monitor",
+     "A curved TFT monitor",
+     "A phone screen"
+    ],
+    "explain": "A light pen detects the light that a CRT screen produces. It does not work with TFT screens.",
+    "lesson": "output-devices"
+   },
+   {
+    "no": "6",
+    "q": "What must be made on a computer before a 3D printer can build a new kind of plastic hook?",
+    "correct": "A 3D design of the hook",
+    "wrong": [
+     "A plastic copy of the hook",
+     "A sound recording of the hook",
+     "A spreadsheet of hook prices"
+    ],
+    "explain": "The printer follows a 3D design, made with computer aided design (CAD) software, and builds the object in layers.",
+    "lesson": "output-devices-2"
+   },
+   {
+    "no": "7",
+    "q": "Why is a dot matrix printer a poor choice for a silent reading room?",
+    "correct": "Its pins make a loud noise as they hit the ribbon",
+    "wrong": [
+     "It must be used in a dark room",
+     "It prints only on very large sheets of paper",
+     "Its laser is too bright for the readers"
+    ],
+    "explain": "A dot matrix printer is an impact printer. The pins hit an inked ribbon against the paper, which is noisy.",
+    "lesson": "output-devices-2"
+   },
+   {
+    "no": "8",
+    "q": "What does the read/write head do when a file is saved on a hard disk drive?",
+    "correct": "It magnetises tiny areas of the disk",
+    "wrong": [
+     "It burns small marks with a laser",
+     "It prints the data on a paper strip",
+     "It cuts grooves into a plastic layer"
+    ],
+    "explain": "A hard disk stores 1s and 0s as tiny magnetised areas on its spinning platters. Lasers are used with optical discs.",
+    "lesson": "magnetic-storage-media"
+   },
+   {
+    "no": "9",
+    "q": "Tick two jobs that suit magnetic tape.",
+    "items": [
+     "Making payslips for 5,000 workers overnight",
+     "Finding one passenger’s seat in a second",
+     "Carrying homework to school in a pocket",
+     "Backing up all the files of a university every week",
+     "Running a computer game"
+    ],
+    "pick": [
+     "Making payslips for 5,000 workers overnight",
+     "Backing up all the files of a university every week"
+    ],
+    "explain": "Tape is cheap and holds huge amounts of data, but it is slow. It suits large jobs that can run overnight.",
+    "lesson": "magnetic-storage-media"
+   },
+   {
+    "no": "10",
+    "q": "A furniture designer shows a new chair to a customer in a video-conference. What can the customer NOT do?",
+    "correct": "Sit on the chair to see if it is comfortable",
+    "wrong": [
+     "Ask the designer a question",
+     "Hear the designer describe the chair",
+     "See the colour of the chair"
+    ],
+    "explain": "People in a video-conference can see and hear each other, but objects cannot be passed round or touched.",
+    "lesson": "electronic-conferencing"
+   },
+   {
+    "no": "11",
+    "q": "Thousands of people watch a web-conference at the same moment. The picture becomes blurred. What is the most likely reason?",
+    "correct": "So many viewers slow down the connection",
+    "wrong": [
+     "The viewers have turned off their webcams",
+     "The speaker is standing too still",
+     "The slides contain too few words"
+    ],
+    "explain": "Sending live video to a very large number of viewers needs a lot of data. If the connection cannot cope, the quality falls.",
+    "lesson": "electronic-conferencing"
+   },
+   {
+    "no": "12",
+    "q": "Tick two disadvantages of a wide area network (WAN) compared with a local area network (LAN).",
+    "items": [
+     "It can only cover one building",
+     "It is harder to monitor",
+     "It cannot be used to share files",
+     "Data usually travels more slowly",
+     "All its users must be in the same room"
+    ],
+    "pick": [
+     "It is harder to monitor",
+     "Data usually travels more slowly"
+    ],
+    "explain": "A WAN joins a huge number of computers over a large area, so it is slower than a LAN and difficult to watch over.",
+    "lesson": "types-of-computer-networks"
+   },
+   {
+    "no": "13",
+    "q": "One computer on a school’s local area network (LAN) has a virus. Why should the network manager act quickly?",
+    "correct": "The virus can spread to the other computers",
+    "wrong": [
+     "The virus will make the cables too hot",
+     "The school will lose its web address",
+     "The other computers will run too fast"
+    ],
+    "explain": "The computers on a LAN are joined together, so a virus can copy itself from one to another.",
+    "lesson": "types-of-computer-networks"
+   },
+   {
+    "no": "14",
+    "q": "Why is it usually cheaper to set up a wireless LAN (WLAN) than a wired LAN?",
+    "correct": "There are fewer cables to buy and fit",
+    "wrong": [
+     "It works without any electricity",
+     "Wireless computers cost nothing",
+     "It never needs a router"
+    ],
+    "explain": "A WLAN uses radio signals, so there is no need to pay for long cables and for the work of fitting them.",
+    "lesson": "types-of-computer-networks"
+   },
+   {
+    "no": "15",
+    "q": "Tick the health problem that each situation is most likely to cause.",
+    "columns": [
+     "RSI",
+     "Back pain",
+     "Eye strain"
+    ],
+    "rows": [
+     [
+      "The screen flickers all day",
+      2
+     ],
+     [
+      "A worker clicks a mouse thousands of times a day",
+      0
+     ],
+     [
+      "A chair has no backrest",
+      1
+     ],
+     [
+      "A typist’s fingers repeat the same small movements all day",
+      0
+     ]
+    ],
+    "explain": "Repeated small movements cause repetitive strain injury (RSI), poor seating causes back pain, and flicker tires the eyes.",
+    "lesson": "effects-of-ict-on-health"
+   },
+   {
+    "no": "16",
+    "q": "A short man finds that his feet do not reach the floor when he sits at his desk. His back hurts. What does he need?",
+    "correct": "A footrest",
+    "wrong": [
+     "A wrist rest",
+     "A larger mouse",
+     "An anti-glare cover"
+    ],
+    "explain": "Feet should rest flat on the floor or on a footrest. This helps the back to stay in a good position.",
+    "lesson": "effects-of-ict-on-health"
+   },
+   {
+    "no": "17",
+    "q": "A customer pays with a chip and PIN card. Tick three checks that are made before the payment is accepted.",
+    "items": [
+     "Has the card been reported stolen?",
+     "Has the customer bought this product before?",
+     "Is there enough money in the account?",
+     "Does the customer live near the shop?",
+     "Is the card still in date?"
+    ],
+    "pick": [
+     "Has the card been reported stolen?",
+     "Is there enough money in the account?",
+     "Is the card still in date?"
+    ],
+    "explain": "The system checks the card, the PIN and the money available. If one check fails, the payment is declined.",
+    "lesson": "computers-in-the-retail-industry"
+   },
+   {
+    "no": "18",
+    "q": "Why do banks set a spending limit for each contactless payment?",
+    "correct": "A thief can only make small payments with a stolen card",
+    "wrong": [
+     "The shop has room for only a few coins",
+     "The reader cannot send large numbers",
+     "The customer must always type a PIN as well"
+    ],
+    "explain": "No PIN is needed for a small contactless payment, so the limit reduces the money that could be lost.",
+    "lesson": "computers-in-the-retail-industry"
+   },
+   {
+    "no": "19",
+    "q": "A customer pays with her phone by near field communication (NFC). Later, a hacker steals data from the shop. Why is her card number still safe?",
+    "correct": "The phone sent a token and not the card number",
+    "wrong": [
+     "The shop prints all its card numbers on paper",
+     "The phone deleted her bank account",
+     "The hacker can only steal data at night"
+    ],
+    "explain": "A digital wallet sends a random number, called a token. The shop never receives the real card number.",
+    "lesson": "computers-in-the-retail-industry"
+   },
+   {
+    "no": "20",
+    "q": "A museum makes a 20-minute talk that people can follow while they are driving or washing up. Which medium suits this best?",
+    "correct": "A podcast",
+    "wrong": [
+     "A newsletter",
+     "A poster",
+     "An e-book"
+    ],
+    "explain": "A podcast is sound only, so people can listen while their eyes and hands are busy.",
+    "lesson": "applications-communication"
+   },
+   {
+    "no": "21",
+    "q": "Why might a reader with poor eyesight choose an e-book instead of a printed book?",
+    "correct": "The size of the text can be increased",
+    "wrong": [
+     "The book can be read without a device",
+     "The pages are made of thicker paper",
+     "The battery never needs to be charged"
+    ],
+    "explain": "Text on an e-reader can be made larger. The size of printed text cannot be changed.",
+    "lesson": "applications-communication"
+   },
+   {
+    "no": "22",
+    "q": "Tick the validation check that each rule needs.",
+    "columns": [
+     "Format",
+     "Consistency",
+     "Limit"
+    ],
+    "rows": [
+     [
+      "The weight of a parcel must not be more than 30 kg",
+      2
+     ],
+     [
+      "A code must be two letters and then four digits",
+      0
+     ],
+     [
+      "The check-out date must be after the check-in date",
+      1
+     ],
+     [
+      "A time must be typed as HH:MM",
+      0
+     ]
+    ],
+    "explain": "A format check looks at the pattern, a consistency check compares two fields, and a limit check has only one boundary.",
+    "lesson": "stage-2-design"
+   },
+   {
+    "no": "23",
+    "q": "A pupil’s score is 58, but 85 is typed by mistake. The range check allows scores from 0 to 100. Why is there no error message?",
+    "correct": "85 is also a sensible score",
+    "wrong": [
+     "85 has more digits than 58",
+     "Range checks work only on text",
+     "The pupil has two scores"
+    ],
+    "explain": "Validation checks that data is reasonable, not that it is true. Verification could find this mistake.",
+    "lesson": "stage-2-design"
+   },
+   {
+    "no": "24",
+    "q": "Why does user documentation list the minimum hardware that a system needs?",
+    "correct": "So that users can check that it will run on their computer",
+    "wrong": [
+     "So that programmers can find errors in the code",
+     "So that users can write their own version of it",
+     "So that nobody else can buy the same computer"
+    ],
+    "explain": "If a computer has less than the minimum, for example too little RAM, the system may not work.",
+    "lesson": "stage-5-documentation"
+   },
+   {
+    "no": "25",
+    "q": "A library has 9,000 records on paper cards. What must happen before a new computer system can replace the cards?",
+    "correct": "The data on the cards must be entered into the new system",
+    "wrong": [
+     "The cards must be sold to another library",
+     "The new system must be evaluated by its users",
+     "The cards must be sorted by colour"
+    ],
+    "explain": "Files are transferred before changeover, for example by typing or scanning. Evaluation takes place after the system has been used.",
+    "lesson": "stage-4-implementation"
+   },
+   {
+    "no": "26",
+    "q": "Why does parallel running cost more than direct changeover?",
+    "correct": "Staff must do the work on two systems",
+    "wrong": [
+     "The new system is never switched on",
+     "Only one member of staff is trained",
+     "The old system must be bought again"
+    ],
+    "explain": "The old and the new system run side by side, so the work and the running costs are doubled for a time.",
+    "lesson": "stage-4-implementation"
+   },
+   {
+    "no": "27",
+    "q": "A traveller sees that the card slot of a cash machine is loose and looks different from usual. What should she do?",
+    "correct": "Leave the machine and tell the bank",
+    "wrong": [
+     "Push her card in as hard as she can",
+     "Ask a stranger to type her PIN",
+     "Use the machine quickly before it breaks"
+    ],
+    "explain": "A loose part could be a skimmer, which copies the data on cards. She should not put her card in.",
+    "lesson": "threats-to-data"
+   },
+   {
+    "no": "28",
+    "q": "Tick whether each item is sensitive data, or personal data that is not sensitive.",
+    "columns": [
+     "Sensitive",
+     "Personal, not sensitive"
+    ],
+    "rows": [
+     [
+      "Political opinions",
+      0
+     ],
+     [
+      "A mobile phone number",
+      1
+     ],
+     [
+      "Medical history",
+      0
+     ],
+     [
+      "A home address",
+      1
+     ]
+    ],
+    "explain": "All four are personal data. Sensitive data could lead to serious harm or unfair treatment if other people saw it.",
+    "lesson": "personal-data-and-the-data-protection-act"
+   },
+   {
+    "no": "29",
+    "q": "A shop asks a customer for her date of birth but refuses to say why. Which rule does the shop break?",
+    "correct": "People must be told why their data is collected",
+    "wrong": [
+     "Data must be stored on paper only",
+     "Data must be sent to other countries",
+     "Dates of birth must never be stored"
+    ],
+    "explain": "Data must be collected lawfully. The person must agree and must know the reason.",
+    "lesson": "personal-data-and-the-data-protection-act"
+   },
+   {
+    "no": "30",
+    "q": "What does a face recognition system usually store about a person’s face?",
+    "correct": "A set of numbers based on its measurements",
+    "wrong": [
+     "A list of the person’s friends",
+     "A plastic model of the head",
+     "A recording of the person’s voice"
+    ],
+    "explain": "Features such as the distance between the eyes are turned into a template. A new scan is compared with this template.",
+    "lesson": "recognition-systems"
+   },
+   {
+    "no": "31",
+    "q": "A museum writes labels for visitors who know very little about science. Which label suits them best?",
+    "correct": "“This stone fell from space. It is older than the Earth.”",
+    "wrong": [
+     "“Chondritic specimen. Radiometric age: 4.56 Ga.”",
+     "“See the catalogue for the petrographic analysis.”",
+     "“Object 41-B. Ordinary chondrite, class H5.”"
+    ],
+    "explain": "Short sentences and everyday words suit an audience with no special knowledge.",
+    "lesson": "audience-appreciation"
+   },
+   {
+    "no": "32",
+    "q": "What do the privacy settings of a social networking site let a user control?",
+    "correct": "Who can see the user’s posts",
+    "wrong": [
+     "How fast the internet connection is",
+     "Which adverts are shown on television",
+     "How many websites exist"
+    ],
+    "explain": "A user can choose, for example, that only friends can see posts and photos.",
+    "lesson": "effective-use-of-the-internet"
+   },
+   {
+    "no": "33",
+    "q": "Tick two disadvantages of using a search engine to find information.",
+    "items": [
+     "There may be thousands of results to look through",
+     "It works only if you know the full web address",
+     "It can search only one website",
+     "Adverts may appear above the most useful pages",
+     "It takes several days to give an answer"
+    ],
+    "pick": [
+     "There may be thousands of results to look through",
+     "Adverts may appear above the most useful pages"
+    ],
+    "explain": "A search engine is fast, but it may list far too many pages, and some of the first results may be paid adverts.",
+    "lesson": "effective-use-of-the-internet"
+   },
+   {
+    "no": "34",
+    "q": "The search criteria Built < 1930 AND Working = Yes are used on the table. How many trams are found?",
+    "correct": "2",
+    "wrong": [
+     "1",
+     "3",
+     "4"
+    ],
+    "explain": "Trams T1 and T3 were built before 1930 and are working. Tram T4 is old enough, but it is not working.",
+    "lesson": "unit:data-manipulation",
+    "show": [
+     "tram-table"
+    ]
+   },
+   {
+    "no": "35",
+    "q": "The table is printed as a report. How should the numbers in the Seats column be lined up?",
+    "correct": "On the right",
+    "wrong": [
+     "On the left",
+     "In the centre",
+     "At a different place in each row"
+    ],
+    "explain": "Numeric data is right aligned, so that the units, tens and hundreds are under each other.",
+    "lesson": "unit:data-manipulation",
+    "show": [
+     "tram-table"
+    ]
+   },
+   {
+    "no": "36",
+    "q": "A web page contains the code <img src=\"tram.png\" alt=\"A red tram\" height=\"200\">. The width is not set. What happens?",
+    "correct": "The width changes in proportion",
+    "wrong": [
+     "The picture is not shown at all",
+     "The picture fills the whole screen",
+     "The width is set to zero"
+    ],
+    "explain": "If only one size is given, the browser works out the other one and keeps the aspect ratio.",
+    "lesson": "unit:website-authoring"
+   },
+   {
+    "no": "37",
+    "q": "Tick the web development layer that each item belongs to.",
+    "columns": [
+     "Content",
+     "Presentation",
+     "Behaviour"
+    ],
+    "rows": [
+     [
+      "The colour of the menu",
+      1
+     ],
+     [
+      "The words that give the opening times",
+      0
+     ],
+     [
+      "A script that makes a photo grow when it is clicked",
+      2
+     ],
+     [
+      "The space around a table",
+      1
+     ]
+    ],
+    "explain": "The content layer holds text and structure, the presentation layer sets the look, and the behaviour layer uses scripts.",
+    "lesson": "unit:website-authoring"
+   },
+   {
+    "no": "38",
+    "q": "An external stylesheet makes all h1 text blue. One h1 on the page has an inline style that makes it red. Which colour is this h1?",
+    "correct": "Red",
+    "wrong": [
+     "Black",
+     "Blue",
+     "Purple"
+    ],
+    "explain": "An inline style has a higher priority than an external stylesheet, so it wins for this one heading.",
+    "lesson": "unit:website-authoring"
+   },
+   {
+    "no": "39",
+    "q": "All the headings in a report use the same heading style. The writer changes the colour in this style to green. What happens?",
+    "correct": "All the headings turn green",
+    "wrong": [
+     "All the text in the report turns green",
+     "Only the first heading turns green",
+     "The headings are deleted"
+    ],
+    "explain": "Every heading that uses the style is updated at the same time. This keeps the report consistent.",
+    "lesson": "unit:styles"
+   },
+   {
+    "no": "40",
+    "q": "Tick two settings that can be saved as part of a paragraph style.",
+    "items": [
+     "The name of the file",
+     "The space between the lines",
+     "The number of pages in the document",
+     "The spelling of a word",
+     "The alignment of the text"
+    ],
+    "pick": [
+     "The space between the lines",
+     "The alignment of the text"
+    ],
+    "explain": "A style can hold the font, the size, the colour, the alignment and the spacing. It does not hold facts about the file.",
+    "lesson": "unit:styles"
+   }
+  ]
+ },
+ "exam_style": {
+  "questions": [
+   {
+    "no": "1",
+    "context": "<p>Bilal makes short animated films with clay puppets. He is choosing a new computer that can run his large animation program.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "State",
+      "q": "State the purpose of ROM in the computer.",
+      "marks": 1,
+      "points": [
+       "It stores the instructions that start (boot) the computer",
+       "It loads the operating system when the computer is switched on"
+      ],
+      "asks": "Write one short fact.",
+      "model": [
+       [
+        "It stores the instructions that start the computer.",
+        1
+       ]
+      ],
+      "why": "It says what ROM holds and when it is needed.",
+      "mistake": "Writing “It stores his films”. Films are kept on backing storage.",
+      "lesson": "computer-components"
+     },
+     {
+      "no": "(b)",
+      "word": "Explain",
+      "q": "Explain why a CPU with several cores and a high clock speed would suit Bilal.",
+      "marks": 2,
+      "points": [
+       "Several cores can work on several instructions at the same time",
+       "A high clock speed means that more instructions are carried out each second",
+       "So his large program and films are processed faster (less waiting)"
+      ],
+      "asks": "Say what cores or clock speed do and how this helps Bilal. Two points earn 2 marks.",
+      "model": [
+       [
+        "Several cores can work on several instructions at the same time.",
+        1
+       ],
+       [
+        "A high clock speed means more instructions each second, so his films are processed faster.",
+        1
+       ]
+      ],
+      "why": "It explains both features and links them to his films.",
+      "mistake": "Writing “It is more powerful”. Say what the CPU can do because of its cores or its clock speed.",
+      "lesson": "computer-components"
+     },
+     {
+      "no": "(c)",
+      "word": "Explain",
+      "q": "Explain why the animation program is copied from the hard disk to RAM before it runs.",
+      "marks": 2,
+      "points": [
+       "RAM is much faster than a hard disk",
+       "The CPU can access RAM directly",
+       "So the CPU does not have to wait for the next instructions"
+      ],
+      "asks": "Give a fact about RAM and the effect that it has. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "RAM is much faster than a hard disk.",
+        1
+       ],
+       [
+        "This means that the CPU does not have to wait for instructions.",
+        1
+       ]
+      ],
+      "why": "It compares the speed of the two and gives the result.",
+      "mistake": "Writing “So that the program is not lost”. RAM loses its contents when the power is off.",
+      "lesson": "computer-components"
+     }
+    ]
+   },
+   {
+    "no": "2",
+    "context": "<p>A company sells wallpaper. Its phone app uses augmented reality (AR).</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe how a customer could use the AR app to see what a wallpaper would look like at home.",
+      "marks": 2,
+      "points": [
+       "The customer points the phone’s camera at a wall",
+       "The screen shows the real room",
+       "The app puts an image of the wallpaper on top of the real wall",
+       "The customer can change to another pattern or move around the room"
+      ],
+      "asks": "Say what the customer does and what the app shows. Two points earn 2 marks.",
+      "model": [
+       [
+        "The customer points the camera of the phone at a wall.",
+        1
+       ],
+       [
+        "The app shows the real room with the wallpaper on top of the wall.",
+        1
+       ]
+      ],
+      "why": "It shows that AR adds a computer image to the real world.",
+      "mistake": "Writing that the customer wears a headset and enters another room. That is virtual reality (VR).",
+      "lesson": "emerging-technologies"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give one benefit of the AR app for the company.",
+      "marks": 1,
+      "points": [
+       "Fewer customers send wallpaper back",
+       "More people may buy, because they can try before they pay",
+       "People far from a shop can choose a wallpaper",
+       "Fewer paper samples have to be sent"
+      ],
+      "asks": "Write one benefit for the company, not for the customer.",
+      "model": [
+       [
+        "Fewer customers will return wallpaper that does not suit their room.",
+        1
+       ]
+      ],
+      "why": "Returns cost the company time and money.",
+      "mistake": "Writing “They can see the wallpaper at home”. This is a benefit for the customer.",
+      "lesson": "emerging-technologies"
+     }
+    ]
+   },
+   {
+    "no": "3",
+    "context": "<p>Noor arranges flowers for weddings. She works in a small room at home. She has a computer with a thin TFT monitor, an inkjet printer and a speaker.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two reasons, apart from its size, why a TFT monitor is better for Noor than an old CRT monitor.",
+      "marks": 2,
+      "points": [
+       "It gives off less heat, so the room and the flowers stay cooler",
+       "It uses less power, so it costs less to run",
+       "It has less glare, so it is easier on her eyes",
+       "It is lighter, so it is easier to move",
+       "It gives off less radiation"
+      ],
+      "asks": "Write two separate reasons that do not depend on size. Each one earns 1 mark.",
+      "model": [
+       [
+        "It gives off less heat, so her flowers stay cooler.",
+        1
+       ],
+       [
+        "It uses less power, so it costs less to run.",
+        1
+       ]
+      ],
+      "why": "Both reasons compare the two monitors and fit her work.",
+      "mistake": "Writing “It is thinner”. The question says “apart from its size”.",
+      "lesson": "output-devices"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Noor prints about ten colour photos a week to show to customers. Give two reasons why an inkjet printer is suitable.",
+      "marks": 2,
+      "points": [
+       "It prints photos in high-quality colour",
+       "It is cheap to buy",
+       "It is small, so it fits in her room",
+       "She prints only a few pages, so its slow speed does not matter",
+       "It is quiet"
+      ],
+      "asks": "Write two separate reasons that fit her work. Each one earns 1 mark.",
+      "model": [
+       [
+        "It prints colour photos of high quality.",
+        1
+       ],
+       [
+        "It is small, so it fits in her room.",
+        1
+       ]
+      ],
+      "why": "Both reasons fit a person who prints a few photos at home.",
+      "mistake": "Writing “It is fast”. Inkjet printers are slow, but this is not a problem for ten photos.",
+      "lesson": "output-devices-2"
+     },
+     {
+      "no": "(c)",
+      "word": "Give",
+      "q": "The computer reads Noor’s emails aloud through the speaker. Give one advantage and one disadvantage of using the speaker in this way.",
+      "marks": 2,
+      "points": [
+       "Advantage: she can listen while her hands are busy with the flowers",
+       "Advantage: she does not have to look at the screen",
+       "Disadvantage: other people can hear private messages",
+       "Disadvantage: the sound can disturb other people in the house",
+       "Disadvantage: it is hard to hear if there is a lot of noise"
+      ],
+      "asks": "Write one good point and one problem. Each one earns 1 mark.",
+      "model": [
+       [
+        "Advantage: she can listen while she arranges the flowers.",
+        1
+       ],
+       [
+        "Disadvantage: other people at home could hear a private message.",
+        1
+       ]
+      ],
+      "why": "It has one point for each side, and both fit the situation.",
+      "mistake": "Giving two advantages. The question asks for one of each.",
+      "lesson": "output-devices-2"
+     }
+    ]
+   },
+   {
+    "no": "4",
+    "context": "<p>An airline sells seats on its website. The data about the seats is stored on fixed magnetic hard disk drives.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain why hard disk drives are more suitable than magnetic tape for the data about the seats.",
+      "marks": 2,
+      "points": [
+       "A hard disk has direct access, so the data is found quickly (tape has slow serial access)",
+       "Customers need to see the free seats at once",
+       "The data changes all the time, and a hard disk is quick to update"
+      ],
+      "asks": "Compare how the two media find data, then link this to the website. Two points earn 2 marks.",
+      "model": [
+       [
+        "A hard disk goes straight to the data, but tape must be read from the start.",
+        1
+       ],
+       [
+        "This is needed because customers want to see the free seats at once.",
+        1
+       ]
+      ],
+      "why": "It gives the difference in access and why speed matters here.",
+      "mistake": "Writing “Tape is old”. Give a feature of tape that makes it unsuitable.",
+      "lesson": "magnetic-storage-media"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "A manager copies some of the data to a portable hard disk drive. Give one disadvantage of using this type of drive.",
+      "marks": 1,
+      "points": [
+       "It is easy to lose or steal",
+       "It can be damaged if it is dropped",
+       "It costs more for each gigabyte than tape"
+      ],
+      "asks": "Write one problem.",
+      "model": [
+       [
+        "It is small, so it is easy to lose.",
+        1
+       ]
+      ],
+      "why": "The data on a lost drive could be seen by other people.",
+      "mistake": "Writing “It cannot be moved”. A portable drive is made to be moved.",
+      "lesson": "magnetic-storage-media"
+     }
+    ]
+   },
+   {
+    "no": "5",
+    "context": "<p>An astronaut on a space station gives a talk to 900 schools by web-conference. The next day, she has a video-conference with one class.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two advantages of using a web-conference for the talk to the 900 schools.",
+      "marks": 2,
+      "points": [
+       "Many people can watch at the same time",
+       "The schools can be in any part of the world",
+       "Nobody has to travel to hear her",
+       "She has to give the talk only once",
+       "The schools can use most kinds of computer or phone",
+       "There are no travel costs"
+      ],
+      "asks": "Write two separate points that fit a very large audience. Each one earns 1 mark.",
+      "model": [
+       [
+        "All 900 schools can watch at the same time.",
+        1
+       ],
+       [
+        "Nobody has to travel to hear the talk.",
+        1
+       ]
+      ],
+      "why": "Both points show why this kind of conference suits one speaker and many viewers.",
+      "mistake": "Writing “It is good for talking”. Say what is good about it for so many schools.",
+      "lesson": "electronic-conferencing"
+     },
+     {
+      "no": "(b)",
+      "word": "Compare",
+      "q": "Compare what the pupils can do in the web-conference with what they can do in the video-conference.",
+      "marks": 2,
+      "points": [
+       "In a web-conference, the pupils mostly watch and listen, but in a video-conference they can talk with her",
+       "In a video-conference, she can see the pupils, but in a web-conference she usually cannot",
+       "In both, the pupils can see and hear her live"
+      ],
+      "asks": "Write about both kinds of conference in each point. Two comparisons earn 2 marks.",
+      "model": [
+       [
+        "In the web-conference the pupils mostly listen, but in the video-conference they can talk with her.",
+        1
+       ],
+       [
+        "In both, they can see and hear her live.",
+        1
+       ]
+      ],
+      "why": "It gives one difference and one thing that is the same.",
+      "mistake": "Writing about only the video-conference. A comparison needs both.",
+      "lesson": "electronic-conferencing"
+     }
+    ]
+   },
+   {
+    "no": "6",
+    "context": "<p>A company makes boots. The computers in its office are joined in a local area network (LAN). The company also has a factory in another country. The office and the factory are linked by a wide area network (WAN).</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two advantages for the office staff of having their computers in a LAN instead of using computers that are not connected.",
+      "marks": 2,
+      "points": [
+       "They can share a printer or a scanner",
+       "They can share files",
+       "They can open their files from any computer on the network",
+       "They can share one internet connection",
+       "Files can be backed up from one place",
+       "They can send messages and data to each other quickly"
+      ],
+      "asks": "Write two different things that the network makes possible. Each one earns 1 mark.",
+      "model": [
+       [
+        "They can all use the same printer.",
+        1
+       ],
+       [
+        "They can open their files from any computer in the office.",
+        1
+       ]
+      ],
+      "why": "Both points need the computers to be connected.",
+      "mistake": "Writing “They can use a word processor”. This does not need a network.",
+      "lesson": "types-of-computer-networks"
+     },
+     {
+      "no": "(b)",
+      "word": "Compare",
+      "q": "Compare a LAN with a WAN.",
+      "marks": 3,
+      "points": [
+       "A LAN covers a small area such as one building, but a WAN covers a large area such as several countries",
+       "A LAN is usually faster than a WAN",
+       "A LAN costs less to set up than a WAN",
+       "A LAN is easier to monitor (or keep secure) than a WAN",
+       "A LAN uses its own cables or Wi-Fi, but a WAN uses telephone lines, fibre-optic cables or satellites",
+       "Both let people share data",
+       "A LAN joins a limited number of computers, but a WAN can join a huge number",
+       "Viruses and hackers are a bigger risk on a WAN than on a LAN"
+      ],
+      "asks": "Write about both networks in every point. Three comparisons earn 3 marks.",
+      "model": [
+       [
+        "A LAN covers one building, but a WAN can join offices in different countries.",
+        1
+       ],
+       [
+        "A LAN usually sends data faster than a WAN.",
+        1
+       ],
+       [
+        "A LAN is easier to monitor than a WAN.",
+        1
+       ]
+      ],
+      "why": "Each sentence gives the same feature for both networks.",
+      "mistake": "Writing “A LAN is small” and stopping there. Say what a WAN is like too.",
+      "lesson": "types-of-computer-networks"
+     }
+    ]
+   },
+   {
+    "no": "7",
+    "context": "<p>Hugo writes subtitles for films. He plays each scene again and again and types the words. He sits on a kitchen stool that has no backrest for seven hours a day. His old screen flickers.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain why Hugo might get back pain.",
+      "marks": 2,
+      "points": [
+       "The stool has no backrest, so his back is not supported (he may slouch)",
+       "He sits like this for many hours without moving, which strains his back"
+      ],
+      "asks": "Say what is wrong with his seat and how it affects his back. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "The stool has no backrest, so his back is not supported.",
+        1
+       ],
+       [
+        "He sits like this for seven hours, which strains his back.",
+        1
+       ]
+      ],
+      "why": "It uses facts from the question and links them to the pain.",
+      "mistake": "Writing “He uses a computer too much”. Say how his seat causes the pain.",
+      "lesson": "effects-of-ict-on-health"
+     },
+     {
+      "no": "(b)",
+      "word": "Suggest",
+      "q": "Suggest two changes that would help to prevent eye strain.",
+      "marks": 2,
+      "points": [
+       "Use a screen of high quality that does not flicker",
+       "Take regular breaks to rest his eyes",
+       "Fit an anti-glare cover to the screen",
+       "Work in a room with good lighting",
+       "Clean the screen",
+       "Have his eyes tested"
+      ],
+      "asks": "Write two sensible changes. Each one earns 1 mark.",
+      "model": [
+       [
+        "He should use a new screen that does not flicker.",
+        1
+       ],
+       [
+        "He should take a break every hour to rest his eyes.",
+        1
+       ]
+      ],
+      "why": "One change removes the flicker, and the other gives his eyes a rest.",
+      "mistake": "Writing “Sit on a better chair”. This helps his back, not his eyes.",
+      "lesson": "effects-of-ict-on-health"
+     }
+    ]
+   },
+   {
+    "no": "8",
+    "context": "<p>A garden centre has a point of sale (POS) terminal at the checkout. There are 13 packs of a popular grass seed in stock, and its re-order level is 12. A customer buys one pack.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Describe",
+      "q": "Describe how the computer updates the stock file and orders more grass seed when the barcode is scanned.",
+      "marks": 5,
+      "points": [
+       "The barcode reader reads the number of the product",
+       "The computer searches the stock file for this number (it is the primary key)",
+       "The number of packs in stock is reduced by one",
+       "The new number is compared with the re-order level",
+       "If it is at or below the re-order level, an order is sent to the supplier automatically",
+       "A flag is set, so that the same order is not sent twice",
+       "When the new packs arrive, the number in stock is increased",
+       "The details of the supplier are found in the supplier file"
+      ],
+      "asks": "Write the steps in order. Five steps earn 5 marks.",
+      "model": [
+       [
+        "The barcode reader reads the product number.",
+        1
+       ],
+       [
+        "The computer finds the record with this number in the stock file.",
+        1
+       ],
+       [
+        "It reduces the number in stock by one.",
+        1
+       ],
+       [
+        "It compares the new number with the re-order level.",
+        1
+       ],
+       [
+        "The number is at or below this level, so an order is sent to the supplier automatically.",
+        1
+       ]
+      ],
+      "why": "It follows the data from the scan to the order.",
+      "mistake": "Writing about how the customer pays. The question asks about the stock.",
+      "lesson": "computers-in-the-retail-industry"
+     }
+    ]
+   },
+   {
+    "no": "9",
+    "context": "<p>A magazine about model trains is printed every month and posted to 10,000 readers. Many of the readers are over 70. The owner is thinking about stopping the printed magazine and selling only an ePublication (a digital magazine that is read on a screen).</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Discuss",
+      "q": "Discuss the advantages and disadvantages of changing from the printed magazine to an ePublication.",
+      "marks": 6,
+      "points": [
+       "Advantage: there are no costs for printing and postage",
+       "Advantage: readers get each issue in seconds, in any country",
+       "Advantage: it can include video and sound of the trains, and links",
+       "Advantage: the text can be made larger, which helps readers with poor eyesight",
+       "Advantage: readers can search for a word and store many issues on one device",
+       "Advantage: mistakes can be corrected quickly, and no paper is used",
+       "Disadvantage: readers need a device and the internet to get it",
+       "Disadvantage: some older readers may not have the skills or may prefer paper",
+       "Disadvantage: a bright screen can tire the eyes, and the battery can run out",
+       "Disadvantage: files are easy to copy illegally, so the owner could lose money",
+       "Disadvantage: it is hard to lend or collect like a paper magazine",
+       "Conclusion: a decision with a reason that fits the magazine"
+      ],
+      "asks": "Write about both sides, then give a conclusion. Each good point earns 1 mark, up to 6.",
+      "model": [
+       [
+        "The owner would not have to pay to print and post 10,000 copies.",
+        1
+       ],
+       [
+        "The magazine could include videos of the trains.",
+        1
+       ],
+       [
+        "Readers with poor eyesight could make the text larger.",
+        1
+       ],
+       [
+        "However, some older readers may not have a tablet or know how to use one.",
+        1
+       ],
+       [
+        "The files are also easy to copy, so some people may read the magazine without paying.",
+        1
+       ],
+       [
+        "In conclusion, the owner should sell both for a time, because many readers may prefer paper.",
+        1
+       ]
+      ],
+      "why": "It has points for both sides, and they fit the older readers and the owner.",
+      "mistake": "Writing only about the owner. Think about the readers too.",
+      "lesson": "applications-communication"
+     }
+    ]
+   },
+   {
+    "no": "10",
+    "context": "<p>A driving school is getting a new computer system. Every learner has a Learner_code made of two letters and then three digits, such as KM482. The date of the driving test must be later than the date of the first lesson.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe how a format check is used on the Learner_code field.",
+      "marks": 2,
+      "points": [
+       "The check compares each character with the pattern: two letters, then three digits",
+       "If the code does not fit the pattern, it is rejected (an error message is shown)",
+       "If the code fits the pattern, it is accepted"
+      ],
+      "asks": "Say what is checked and what happens next. Two points earn 2 marks.",
+      "model": [
+       [
+        "The computer checks that the code has two letters and then three digits.",
+        1
+       ],
+       [
+        "If it does not fit this pattern, the code is rejected.",
+        1
+       ]
+      ],
+      "why": "It gives the pattern and the result of the check.",
+      "mistake": "Writing “It checks that there are 5 characters”. That is a length check.",
+      "lesson": "stage-2-design"
+     },
+     {
+      "no": "(b)",
+      "word": "Identify",
+      "q": "Identify the validation check that compares the two dates.",
+      "marks": 1,
+      "points": [
+       "Consistency check"
+      ],
+      "asks": "Write the name of one check.",
+      "model": [
+       [
+        "A consistency check",
+        1
+       ]
+      ],
+      "why": "This check looks at two fields and tests if they agree with each other.",
+      "mistake": "Writing “range check”. A range check tests one field against two fixed limits.",
+      "lesson": "stage-2-design"
+     },
+     {
+      "no": "(c)",
+      "word": "State",
+      "q": "State why a code that passes the format check could still be wrong.",
+      "marks": 1,
+      "points": [
+       "It can have the correct pattern but belong to another learner (or a letter or digit was typed wrongly)"
+      ],
+      "asks": "Write one short reason.",
+      "model": [
+       [
+        "The user could type KM428 instead of KM482, which has the same pattern.",
+        1
+       ]
+      ],
+      "why": "The example shows that the check tests the pattern and not the truth.",
+      "mistake": "Writing “The computer made a mistake”. The check works, but it cannot know the right code.",
+      "lesson": "stage-2-design"
+     }
+    ]
+   },
+   {
+    "no": "11",
+    "context": "<p>The driving school’s new system has three parts: lessons, payments and cars. The school will change to the new system by phased implementation.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe how the school would change to the new system by phased implementation.",
+      "marks": 2,
+      "points": [
+       "One part of the new system, such as lessons, replaces the same part of the old system",
+       "The other parts of the old system stay in use",
+       "When the first part works well, the next part is introduced, until the whole system is new"
+      ],
+      "asks": "Use the parts of this system and write the steps in order. Two steps earn 2 marks.",
+      "model": [
+       [
+        "The lessons part is used first, and the old system still does the other jobs.",
+        1
+       ],
+       [
+        "When it works well, payments and then cars are added.",
+        1
+       ]
+      ],
+      "why": "It shows what is new and what is still old at each step.",
+      "mistake": "Writing that one office uses the whole system first. That is pilot running.",
+      "lesson": "stage-4-implementation"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give one advantage and one disadvantage for the school of phased implementation.",
+      "marks": 2,
+      "points": [
+       "Advantage: if the new part fails, the rest of the old system still works",
+       "Advantage: staff can be trained a little at a time",
+       "Advantage: errors are easier to find in one part",
+       "Disadvantage: it takes a long time to change the whole system",
+       "Disadvantage: it costs more than direct changeover, because each part is tested",
+       "Disadvantage: the old and new parts may not work well together"
+      ],
+      "asks": "Write one good point and one problem. Each one earns 1 mark.",
+      "model": [
+       [
+        "Advantage: the staff can learn one part at a time.",
+        1
+       ],
+       [
+        "Disadvantage: it takes a long time before the whole system is new.",
+        1
+       ]
+      ],
+      "why": "There is one point for each side.",
+      "mistake": "Writing “It is cheap”. Phased implementation usually costs more than direct changeover.",
+      "lesson": "stage-4-implementation"
+     }
+    ]
+   },
+   {
+    "no": "12",
+    "context": "<p>The driving instructors will get user documentation with the new system.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain how a troubleshooting guide in the documentation would help the instructors.",
+      "marks": 2,
+      "points": [
+       "It lists common problems (or error messages) and how to solve them",
+       "So the instructors can solve a problem themselves",
+       "They do not have to wait for (or pay) a technician"
+      ],
+      "asks": "Say what the guide contains and what this lets the instructors do. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "It lists common problems and tells the user how to solve them.",
+        1
+       ],
+       [
+        "This means that the instructors do not have to wait for a technician.",
+        1
+       ]
+      ],
+      "why": "It says what is in the guide and why it is useful.",
+      "mistake": "Writing “It fixes the problems”. A guide cannot fix anything. It tells the user what to do.",
+      "lesson": "stage-5-documentation"
+     },
+     {
+      "no": "(b)",
+      "word": "Identify",
+      "q": "Identify one item that should be in both the user documentation and the technical documentation.",
+      "marks": 1,
+      "points": [
+       "The purpose of the system",
+       "The limitations of the system",
+       "The hardware and software that are needed",
+       "The input and output formats (or sample runs)",
+       "The meaning of error messages"
+      ],
+      "asks": "Write one item.",
+      "model": [
+       [
+        "The purpose of the system",
+        1
+       ]
+      ],
+      "why": "Users and programmers both need to know what the system is for.",
+      "mistake": "Writing “program code”. This is only for the technical documentation.",
+      "lesson": "stage-5-documentation"
+     }
+    ]
+   },
+   {
+    "no": "13",
+    "context": "<p>Mr Lund takes cash from an ATM in a busy station. A man stands very close behind him and watches his fingers on the keypad.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Identify",
+      "q": "Identify the type of card fraud that the man may be trying to use.",
+      "marks": 1,
+      "points": [
+       "Shoulder surfing"
+      ],
+      "asks": "Write the name of one method.",
+      "model": [
+       [
+        "Shoulder surfing",
+        1
+       ]
+      ],
+      "why": "The man looks over a shoulder to learn the PIN.",
+      "mistake": "Writing “hacking”. The man does not break into a computer.",
+      "lesson": "threats-to-data"
+     },
+     {
+      "no": "(b)",
+      "word": "Suggest",
+      "q": "Suggest two things that Mr Lund could do to keep his PIN secret.",
+      "marks": 2,
+      "points": [
+       "Cover the keypad with his hand",
+       "Stand close to the machine, so that his body hides the keypad",
+       "Ask the man to move back, or let him go first",
+       "Use another ATM in a quieter place",
+       "Stop and come back later"
+      ],
+      "asks": "Write two sensible actions. Each one earns 1 mark.",
+      "model": [
+       [
+        "He could cover the keypad with his other hand.",
+        1
+       ],
+       [
+        "He could cancel and use an ATM in a quieter place.",
+        1
+       ]
+      ],
+      "why": "Both actions stop the man from seeing the PIN.",
+      "mistake": "Writing “Change the PIN every day”. This does not stop somebody from watching.",
+      "lesson": "threats-to-data"
+     }
+    ]
+   },
+   {
+    "no": "14",
+    "context": "<p>A summer language school has an application form for new students. The form asks for a name, an emergency phone number, any food allergies and the salaries of both parents. The school uses the data only to look after the students.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain why the school should not ask for the salaries of the parents.",
+      "marks": 2,
+      "points": [
+       "The school does not need this data to look after the students",
+       "Data protection rules say that data must be relevant and not excessive (an organisation must not collect extra data)",
+       "If the data was stolen, it could be used by criminals"
+      ],
+      "asks": "Say what is wrong with this question and name the rule. Two points earn 2 marks.",
+      "model": [
+       [
+        "The school does not need to know the salaries to look after a student.",
+        1
+       ],
+       [
+        "Data protection rules say that only relevant data may be collected.",
+        1
+       ]
+      ],
+      "why": "It uses the purpose in the question and links it to a rule.",
+      "mistake": "Writing “It is rude”. Give a reason that comes from data protection.",
+      "lesson": "personal-data-and-the-data-protection-act"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State why the data about allergies must be correct.",
+      "marks": 1,
+      "points": [
+       "A student could be given food that makes them ill (a mistake could cause serious harm)"
+      ],
+      "asks": "Write one short reason.",
+      "model": [
+       [
+        "A wrong entry could mean that a student eats food that is dangerous for them.",
+        1
+       ]
+      ],
+      "why": "It says what harm a mistake could cause.",
+      "mistake": "Writing “It is the law”. The question asks why it matters for this data.",
+      "lesson": "personal-data-and-the-data-protection-act"
+     }
+    ]
+   },
+   {
+    "no": "15",
+    "context": "<p>Parents collect their children from a nursery. The door opens when a parent puts a finger on a fingerprint scanner. Before this, each parent had a plastic key card.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give two advantages for the nursery of using fingerprints instead of key cards.",
+      "marks": 2,
+      "points": [
+       "A fingerprint cannot be lost or left at home",
+       "A fingerprint cannot be lent to another person or stolen like a card",
+       "Every fingerprint is unique, so the nursery knows who came in",
+       "Fingerprints are very hard to copy",
+       "There is no cost for new cards"
+      ],
+      "asks": "Write two separate points that compare the two methods. Each one earns 1 mark.",
+      "model": [
+       [
+        "A parent cannot lose a fingerprint or leave it at home.",
+        1
+       ],
+       [
+        "A fingerprint cannot be given to another person.",
+        1
+       ]
+      ],
+      "why": "Both points show a weakness of cards that fingerprints do not have.",
+      "mistake": "Writing “It is more secure” and stopping there. Say why.",
+      "lesson": "authentication-techniques"
+     },
+     {
+      "no": "(b)",
+      "word": "Give",
+      "q": "Give one reason why the scanner might not recognise a parent.",
+      "marks": 1,
+      "points": [
+       "The parent’s finger is cut, dirty or wet",
+       "The scanner is dirty or damaged",
+       "The parent’s fingerprint has not been stored yet"
+      ],
+      "asks": "Write one possible cause.",
+      "model": [
+       [
+        "The parent may have a cut on the finger.",
+        1
+       ]
+      ],
+      "why": "A cut changes the pattern of ridges, so the scan does not match.",
+      "mistake": "Writing “The parent forgot the fingerprint”. Fingerprints cannot be forgotten.",
+      "lesson": "recognition-systems"
+     }
+    ]
+   },
+   {
+    "no": "16",
+    "context": "<p>A hospital is making a multimedia presentation about healthy food. It will be shown to pupils aged 14 to 16.</p>",
+    "parts": [
+     {
+      "no": "",
+      "word": "Suggest",
+      "q": "Suggest two features of the presentation that would suit this audience.",
+      "marks": 2,
+      "points": [
+       "Images or examples that interest teenagers, such as sport or school meals",
+       "Short text with clear bullet points",
+       "A mixture of text, pictures and short videos",
+       "Clear language that is not childish and has few medical words",
+       "An attractive design that is not too bright or crowded",
+       "Clear fonts that are easy to read"
+      ],
+      "asks": "Write two features that fit teenagers. Each one earns 1 mark.",
+      "model": [
+       [
+        "It could use examples from school life, such as quick lunches.",
+        1
+       ],
+       [
+        "The language should be clear but not childish.",
+        1
+       ]
+      ],
+      "why": "Both features fit the age and the interests of the pupils.",
+      "mistake": "Writing “It should have cartoon animals and nursery rhymes”. This suits much younger children.",
+      "lesson": "audience-appreciation"
+     }
+    ]
+   },
+   {
+    "no": "17",
+    "context": "<p>The Moreau family has two children, aged 6 and 9. They have just got an internet connection at home, and the parents want the children to use it safely.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe two ways in which parental control software could protect the children.",
+      "marks": 2,
+      "points": [
+       "It can block websites that are not suitable for children",
+       "It can turn on a safe search, so that unsuitable results are not shown",
+       "It can limit how long, or at what time, the children are online"
+      ],
+      "asks": "Write two different things that the software can do. Each one earns 1 mark.",
+      "model": [
+       [
+        "It can block websites that are not suitable for children.",
+        1
+       ],
+       [
+        "It can limit how long the children are online each day.",
+        1
+       ]
+      ],
+      "why": "Both are actions of the software, not of the parents.",
+      "mistake": "Writing “The parents can sit with them”. This is sensible, but it is not done by software.",
+      "lesson": "effective-use-of-the-internet"
+     },
+     {
+      "no": "(b)",
+      "word": "Describe",
+      "q": "Describe the difference between a web browser and a search engine.",
+      "marks": 2,
+      "points": [
+       "A web browser is software that requests (opens) and displays web pages",
+       "A search engine is a website that finds pages that match key words"
+      ],
+      "asks": "Write one sentence about each. Each one earns 1 mark.",
+      "model": [
+       [
+        "A web browser is software that opens and displays web pages.",
+        1
+       ],
+       [
+        "A search engine is a website that finds pages when you type key words.",
+        1
+       ]
+      ],
+      "why": "It says what each one is and what it does.",
+      "mistake": "Writing that they are the same. You need a browser to open a search engine.",
+      "lesson": "effective-use-of-the-internet"
+     }
+    ]
+   },
+   {
+    "no": "18",
+    "context": "<p>A museum has a collection of meteorites (stones that have fallen from space). Part of its METEORITE table is shown.</p>",
+    "show": [
+     "meteorite-table"
+    ],
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Give",
+      "q": "Give the search criteria that find meteorites that were found before 1990 and have a mass of more than 5 kg.",
+      "marks": 2,
+      "points": [
+       "Year_found < 1990",
+       "AND Mass_kg > 5"
+      ],
+      "asks": "Write one criterion for each field and join them with AND. Each correct part earns 1 mark.",
+      "model": [
+       [
+        "Year_found < 1990",
+        1
+       ],
+       [
+        "AND Mass_kg > 5",
+        1
+       ]
+      ],
+      "why": "Both things must be true, so AND is needed.",
+      "mistake": "Writing Year_found > 1990. The word “before” needs the sign for less than.",
+      "lesson": "unit:data-manipulation"
+     },
+     {
+      "no": "(b)",
+      "word": "Identify",
+      "q": "Identify the most suitable type of number for the Mass_kg field.",
+      "marks": 1,
+      "points": [
+       "Decimal (real)"
+      ],
+      "asks": "Write the name of one number type.",
+      "model": [
+       [
+        "Decimal",
+        1
+       ]
+      ],
+      "why": "Values such as 2.4 have a decimal part.",
+      "mistake": "Writing “integer”. An integer is a whole number, so 2.4 could not be stored.",
+      "lesson": "unit:data-manipulation"
+     },
+     {
+      "no": "(c)",
+      "word": "Give",
+      "q": "The museum prints a report from the table for its visitors. Give two features that would make the report easy to read.",
+      "marks": 2,
+      "points": [
+       "A clear title",
+       "Clear labels (column headings) instead of field names such as Mass_kg",
+       "All the data and labels are shown in full",
+       "Enough space between the columns",
+       "Numbers are right aligned (or show the same number of decimal places)",
+       "The records are in a sensible order"
+      ],
+      "asks": "Write two different features. Each one earns 1 mark.",
+      "model": [
+       [
+        "A clear title at the top",
+        1
+       ],
+       [
+        "Column headings that are shown in full",
+        1
+       ]
+      ],
+      "why": "Both features help a visitor to understand the data.",
+      "mistake": "Writing “It should have a lot of colours”. This can make a report harder to read.",
+      "lesson": "unit:data-manipulation"
+     }
+    ]
+   },
+   {
+    "no": "19",
+    "context": "<p>The home page of a skate park contains this HTML:</p><p><strong>&lt;a href=\"mailto:hello@skate.example\"&gt;Write to us&lt;/a&gt;</strong></p><p><strong>&lt;a href=\"#prices\"&gt;Our prices&lt;/a&gt;</strong></p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Describe",
+      "q": "Describe what happens when a visitor clicks each link: (i) Write to us, (ii) Our prices.",
+      "marks": 2,
+      "points": [
+       "(i) The visitor’s email software opens with a new message to hello@skate.example",
+       "(ii) The browser moves to the prices section (bookmark) on the same page"
+      ],
+      "asks": "Write one sentence for each link. Each one earns 1 mark.",
+      "model": [
+       [
+        "(i) The email program opens with a new message to the skate park.",
+        1
+       ],
+       [
+        "(ii) The browser jumps to the prices section of the same page.",
+        1
+       ]
+      ],
+      "why": "It says what mailto does and what the # sign does.",
+      "mistake": "Writing that the second link opens a new page. The # sign points to a place on the same page.",
+      "lesson": "unit:website-authoring"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "State what must be added to the prices section so that the second link works.",
+      "marks": 1,
+      "points": [
+       "An id attribute with the value prices (id=\"prices\")"
+      ],
+      "asks": "Write one short fact or the code.",
+      "model": [
+       [
+        "An id attribute: id=\"prices\"",
+        1
+       ]
+      ],
+      "why": "The name in the link and the id must be exactly the same.",
+      "mistake": "Writing “a class”. A link to a place on a page needs an id.",
+      "lesson": "unit:website-authoring"
+     },
+     {
+      "no": "(c)",
+      "word": "Explain",
+      "q": "The stylesheet of the website contains a class called .warning, which makes text red and bold. Explain why the designer used a class and did not change the style of the p tag.",
+      "marks": 2,
+      "points": [
+       "A change to p would make every paragraph on the page red and bold",
+       "The class changes only the elements that the designer chooses",
+       "The same class can be used again on other elements, such as list items"
+      ],
+      "asks": "Say what each choice would change. Two linked points earn 2 marks.",
+      "model": [
+       [
+        "A change to p would make all the paragraphs red and bold.",
+        1
+       ],
+       [
+        "The class is added only to the text that is a warning.",
+        1
+       ]
+      ],
+      "why": "It shows the effect of both choices.",
+      "mistake": "Writing “A class is easier”. Say what it lets the designer do.",
+      "lesson": "unit:website-authoring"
+     }
+    ]
+   },
+   {
+    "no": "20",
+    "context": "<p>Yara is writing a 60-page guidebook about a national park with a word processor. She has made a style called Park-heading for all the headings.</p>",
+    "parts": [
+     {
+      "no": "(a)",
+      "word": "Explain",
+      "q": "Explain why Yara should use this style instead of formatting each heading by hand.",
+      "marks": 2,
+      "points": [
+       "All the headings look the same (consistent)",
+       "If she changes the style, every heading changes at once",
+       "So she saves time and does not miss a heading"
+      ],
+      "asks": "Say what the style does and why this is better in a long book. Two points earn 2 marks.",
+      "model": [
+       [
+        "All the headings will have the same look.",
+        1
+       ],
+       [
+        "If she changes the style, every heading is updated at once, which saves time.",
+        1
+       ]
+      ],
+      "why": "It gives two effects of a style that matter in 60 pages.",
+      "mistake": "Writing “It looks nice”. A heading can also look nice without a style.",
+      "lesson": "unit:styles"
+     },
+     {
+      "no": "(b)",
+      "word": "State",
+      "q": "Park-heading sets the size and the colour of the font. State one other setting that it could contain.",
+      "marks": 1,
+      "points": [
+       "Font face (or serif / sans-serif)",
+       "Bold, italic or underline",
+       "Alignment",
+       "Space before or after the paragraph (or line spacing)"
+      ],
+      "asks": "Write one setting.",
+      "model": [
+       [
+        "The alignment of the text",
+        1
+       ]
+      ],
+      "why": "A style can hold settings for the paragraph as well as the font.",
+      "mistake": "Writing “the page number”. This is not part of a heading style.",
+      "lesson": "unit:styles"
+     }
+    ]
+   }
+  ]
+ }
+}
