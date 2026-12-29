@@ -2,6 +2,13 @@
 .sg-guide .sg-kicker { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
 .sg-pdf { font-weight: 700; }
 .lesson .lesson-card.sg-guide nav.credit-units.sg-menu { padding: 0; }
+/* Small, quiet page buttons between two dividing lines. Hover is the same grey as other site buttons. */
+.lesson .lesson-card nav.credit-units.sg-menu { margin: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.lesson .lesson-card.sg-guide nav.credit-units.sg-menu { padding: 12px 0; }
+.lesson .lesson-card nav.credit-units.sg-menu ul li > *, .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { min-width: 2rem; min-height: 2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+.lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { font-size: 1rem; }
+.lesson .lesson-card nav.credit-units.sg-menu .credit-row a:hover, .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:focus-visible { background: var(--current-row); color: var(--link); text-decoration: none; }
+.lesson .lesson-card nav.credit-units.sg-menu p { margin-top: 6px; font-size: 0.85rem; }
 /* Long guides (many chapters): the buttons wrap onto more rows. */
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row { max-width: 100%; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: wrap; justify-content: center; min-width: 0; }
