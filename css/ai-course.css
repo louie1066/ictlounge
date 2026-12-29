@@ -15,7 +15,7 @@
 .aic p, .aic h3, .aic ul, .aic ol, .aic li, .aic pre, .aic figure { margin: 0; padding: 0; }
 /* the lesson's square bullets and indents are for lesson text, not for the lists that lay out the tool */
 .lesson .aic ul:not(.aic-list) { list-style: none; margin: 0; padding-left: 0; }
-.lesson .aic ul.aic-list { list-style: disc; margin: 0; padding-left: 1.4em; }
+.lesson .aic ul.aic-list { list-style: disc; margin: 0; padding-left: var(--list-indent); }
 .aic button { font: inherit; cursor: pointer; }
 .aic button:disabled, .aic button[aria-disabled="true"] { cursor: default; }
 .aic button:focus-visible, .aic textarea:focus-visible, .aic input:focus-visible, .aic summary:focus-visible, .aic [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
