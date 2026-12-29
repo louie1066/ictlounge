@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+<title>A line of days with a flag at a restore point and an arrow going back to it from today</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1e2f55" flood-opacity=".22"/></filter><clipPath id="c4a36f0"><rect x="0" y="0" width="640" height="420" rx="18" fill="#fff"/></clipPath><linearGradient id="g7895d7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0a8"/><stop offset="1" stop-color="#2f9a55"/></linearGradient><linearGradient id="g8dca8b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#edfcf2"/><stop offset="1" stop-color="#c5f0d3"/></linearGradient></defs>
+<g clip-path="url(#c4a36f0)"><rect x="0" y="0" width="640" height="420" rx="18" fill="url(#g8dca8b)"/>
+<path d="M50 260H590" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90" cy="260" r="14" fill="#ffffff" stroke="#334155" stroke-width="5"/>
+<circle cx="205" cy="260" r="14" fill="#ffffff" stroke="#334155" stroke-width="5"/>
+<circle cx="320" cy="260" r="14" fill="#ffffff" stroke="#334155" stroke-width="5"/>
+<circle cx="435" cy="260" r="14" fill="#ffffff" stroke="#334155" stroke-width="5"/>
+<circle cx="550" cy="260" r="14" fill="#ffffff" stroke="#334155" stroke-width="5"/>
+<path d="M205 246V140" fill="none" stroke="#17663a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#sh)"><path d="M208 140L282 164L208 190Z" fill="url(#g7895d7)" stroke="#0f5c2c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="550" cy="260" r="16" fill="#d62f2f" stroke="#ffffff" stroke-width="4"/>
+<path d="M550 228C520 50 320 60 280 128" fill="none" stroke="#2360d8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(264 152) rotate(120) scale(1.3)"><path d="M4 0L-20 -15Q-14 0 -20 15Z" fill="#2360d8"/></g>
+<text x="205" y="312" font-size="26" text-anchor="middle" fill="#0f5c2c" font-weight="700">Restore point</text>
+<text x="550" y="312" font-size="26" text-anchor="middle" fill="#8f1919" font-weight="700">Today</text>
+<text x="320" y="376" font-size="26" text-anchor="middle" fill="#16213a" font-weight="700">Go back to a day that worked</text></g>
+</svg>
