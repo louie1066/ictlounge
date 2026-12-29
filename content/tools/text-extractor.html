@@ -1,0 +1,124 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool ocr">
+<section class="step" aria-labelledby="h-add">
+  <h2 id="h-add"><span class="n">1</span> Add files</h2>
+  <div id="drop">
+    <strong>Drop files here</strong>
+    <div class="bar">
+      <button type="button" class="main big" id="pick">Choose files</button>
+      <button type="button" class="big" id="cam" hidden>Take a photo</button>
+      <button type="button" class="big" id="pasteBtn">Paste a picture</button>
+    </div>
+    <p class="soft small" style="margin:0">PNG, JPG, WebP, BMP, GIF, TIFF, HEIC, PDF, Word (.docx) or TXT. You can add several at once.</p>
+    <input type="file" id="file" multiple hidden aria-label="Choose files" accept=".png,.jpg,.jpeg,.jfif,.webp,.bmp,.gif,.tif,.tiff,.heic,.heif,.pdf,.docx,.txt,image/*,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <input type="file" id="camfile" accept="image/*" capture="environment" hidden aria-label="Take a photo">
+  </div>
+  <ul id="files" aria-label="Files added"></ul>
+  <button type="button" class="plain" id="clear" hidden>Remove all files</button>
+</section>
+
+<section class="step" aria-labelledby="h-ext">
+  <h2 id="h-ext"><span class="n">2</span> Extract the text</h2>
+  <div class="bar end" style="gap:1rem 1.5rem">
+    <div class="field"><span class="lab" id="l-lang">Languages in your files</span><ul class="chips" id="langs" aria-labelledby="l-lang"></ul></div>
+    <div class="field"><label for="addlang">Add another language</label><select id="addlang"></select></div>
+  </div>
+  <p class="soft small" style="margin:.5rem 0 0">Only choose languages that are in your files. Extra ones make reading slower and less accurate.</p>
+  <details id="cleanbox"><summary>Improve poor pictures (optional)</summary>
+    <div><p class="soft small">For photos that are sideways, crooked, dark or faint. These settings apply to every page read from a picture. You can also change them for one page later.</p><div id="cleanmain"></div></div>
+  </details>
+  <button type="button" class="main big" id="go" disabled>Extract text</button>
+  <p class="soft small" id="gohint" style="margin:.6rem 0 0">Add a file first.</p>
+  <div id="prog" hidden>
+    <div class="bar" style="justify-content:space-between"><strong id="progtext">Starting</strong><button type="button" id="cancel">Cancel</button></div>
+    <progress id="progbar" max="1" value="0" aria-labelledby="progtext"></progress>
+    <span class="small" id="progsub"></span>
+  </div>
+</section>
+
+<section class="step" id="s-edit" aria-labelledby="h-edit" hidden>
+  <h2 id="h-edit" tabindex="-1"><span class="n">3</span> Check and edit</h2>
+  <div class="bar end">
+    <div class="field" id="docwrap" style="min-width:0"><label for="docsel">File</label><select id="docsel"></select></div>
+    <div class="bar"><button type="button" id="prev">Previous page</button><button type="button" id="next">Next page</button><span id="where"></span></div>
+  </div>
+  <div id="strip" role="group" aria-label="Pages, with how sure the reader was"></div>
+  <div class="note" id="flagnote" hidden></div>
+  <div class="note" id="pagenote" hidden></div>
+  <div class="tools bar end">
+    <button type="button" id="undo">Undo</button>
+    <button type="button" id="redo">Redo</button>
+    <button type="button" id="findbtn" aria-expanded="false" aria-controls="findbar">Find and replace</button>
+    <button type="button" id="join" title="Merges lines that were split in the middle of a sentence and mends words split by a hyphen">Join broken lines</button>
+    <button type="button" id="reread">Read this page again</button>
+    <div class="field"><label for="scope">Find, replace and join in</label><select id="scope"><option value="page">This page</option><option value="doc">This file</option><option value="all">All files</option></select></div>
+    <div class="field"><label for="enc">Characters</label><select id="enc"><option value="uni">Unicode (default)</option><option value="ascii">ASCII only</option></select></div>
+  </div>
+  <form id="findbar" hidden>
+    <div class="bar end">
+      <div class="field"><label for="fq">Find</label><input type="search" id="fq" autocomplete="off" enterkeyhint="search"></div>
+      <div class="field"><label for="fr">Replace with</label><input type="text" id="fr" autocomplete="off"></div>
+      <label class="tick"><input type="checkbox" id="fcase"> Match capitals</label>
+      <button type="submit" id="fnext">Next</button><button type="button" id="fprev">Previous</button>
+      <button type="button" id="frep">Replace</button><button type="button" id="fall">Replace all</button>
+      <button type="button" id="fclose">Close</button>
+      <span id="fcount" role="status"></span>
+    </div>
+  </form>
+  <div class="panes">
+    <div class="pane">
+      <div class="top"><h3 id="srclabel" style="margin:0">Original page</h3><span class="bar" id="zoom"><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit">Fit</button><button type="button" id="zin" aria-label="Zoom in">+</button></span></div>
+      <div id="src" tabindex="0" role="region" aria-labelledby="srclabel"></div>
+    </div>
+    <div class="pane">
+      <div class="top"><label for="ta" id="talabel"><strong>Text</strong></label><button type="button" id="copypage">Copy this page</button></div>
+      <div class="ed"><div class="hl" id="hl" aria-hidden="true"></div><textarea id="ta" dir="auto" spellcheck="true"></textarea></div>
+      <p class="soft small" id="counts" style="margin:.5rem 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="s-out" aria-labelledby="h-out" hidden>
+  <h2 id="h-out"><span class="n">4</span> Copy or download</h2>
+  <div class="out">
+    <fieldset id="whatbox"><legend>What to export</legend>
+      <label class="tick"><input type="radio" name="what" value="combined" checked> <span>All files in one document</span></label>
+      <label class="tick"><input type="radio" name="what" value="zip"> <span>Separate files in a ZIP</span></label>
+      <label class="tick"><input type="radio" name="what" value="one"> <span id="oneLabel">Only the file on screen</span></label>
+    </fieldset>
+    <div>
+      <div class="field"><label for="fmt">Format</label><select id="fmt"><option value="txt">Plain text (.txt)</option><option value="docx">Word (.docx)</option><option value="pdf">PDF (.pdf)</option><option value="md">Markdown (.md)</option><option value="rtf">Rich text (.rtf)</option><option value="html">Web page (.html)</option></select></div>
+      <label class="tick" id="w-heads"><input type="checkbox" id="heads" checked> <span>Put each file name above its text</span></label>
+      <label class="tick" id="w-breaks" hidden><input type="checkbox" id="breaks"> <span>Start each original page on a new page</span></label>
+      <div class="field" id="w-paper" hidden><label for="paper">Paper size</label><select id="paper"><option value="A4">A4</option><option value="LETTER">US Letter</option></select></div>
+    </div>
+    <div>
+      <div class="field"><label for="oname" id="onamelab">File name</label><input type="text" id="oname" autocomplete="off" spellcheck="false"></div>
+      <div id="names" class="names" hidden></div>
+    </div>
+  </div>
+  <div class="bar"><button type="button" class="main big" id="dl">Download</button><button type="button" class="big" id="copyall">Copy all text</button><span id="outmsg" role="status"></span></div>
+</section>
+<div id="toast" hidden></div><div class="sr" id="live" role="status"></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+</div>
+
+<h2>How to get text from a picture or PDF</h2>
+<ol>
+<li>Choose your files, drag them onto the box, paste a picture or take a photo.</li>
+<li>Choose the language in your files, then press <strong>Extract text</strong>.</li>
+<li>Compare the text with the original page and correct any mistakes.</li>
+<li>Copy the text, or download it as TXT, Word, PDF, Markdown, RTF or HTML.</li>
+</ol>
+
+<h2>Your files stay on your device</h2>
+<aside class="callout callout-blue"><p>Your files are read inside your own browser. They are never sent to Compute Lounge or to any other server. The reading software is downloaded from a public library host (jsDelivr or unpkg) the first time it is needed.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Always check the text against the original. Pages marked as low confidence need the most care.</li>
+<li>Handwriting is usually not read well.</li>
+<li>Tables and pages with several columns may come out in the wrong order.</li>
+<li>Bold, font sizes and page design are not kept.</li>
+<li>You need an internet connection to load the reading software.</li>
+</ul>
