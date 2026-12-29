@@ -10,7 +10,9 @@
       (True / False questions always keep True first, then False).
       The answer key still matches, because each radio keeps its original number and each question keeps its data-q.
    6. Past papers (<form data-paper>): the questions keep the order and numbers of the paper, and only the answers are
-      shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1. */
+      shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
+      A table with more marks ("m" in the key) gives 1 for each right row. A table with data-pick (list "pick" in the key)
+      has one column of tick boxes: the visitor ticks that many, for 1 mark each. */
 (function () {
   "use strict";
   var form = document.getElementById("quiz");
@@ -105,6 +107,11 @@
 
   // The answer picked in a question, or null. A tick table gives a list with one pick for each row, or null if a row is empty.
   function chosen(fs) {
+    var pick = fs.querySelector("[data-pick]");
+    if (pick) {
+      var ticks = pick.querySelectorAll("input:checked").length;
+      return ticks === Number(pick.getAttribute("data-pick")) ? ticks : null;
+    }
     var rows = Array.prototype.slice.call(fs.querySelectorAll(".pp-ticks tbody tr"));
     if (rows.length) {
       var picks = rows.map(function (tr) { var c = tr.querySelector("input:checked"); return c ? Number(c.value) : null; });
@@ -139,6 +146,13 @@
   form.addEventListener("change", function (e) {
     var fs = e.target.closest(".quiz-q");
     if (fs) fs.classList.remove("is-unanswered");
+    // "Tick four": when four boxes are ticked, the others are switched off until one is cleared.
+    var pick = e.target.closest("[data-pick]");
+    if (pick) {
+      var full = pick.querySelectorAll("input:checked").length >= Number(pick.getAttribute("data-pick"));
+      pick.classList.toggle("is-full", full);
+      pick.querySelectorAll("input:not(:checked)").forEach(function (box) { box.disabled = full; });
+    }
     if (warned) {
       var left = questions.filter(function (q) { return chosen(q) === null; }).length;
       status.textContent = left ? warning(left) : "";
@@ -173,16 +187,32 @@
     return good;
   }
 
+  // Mark a "tick four" table: right boxes are green, wrong ticks red. Returns the number of right ticks.
+  function markPicks(fs, answers) {
+    var good = 0;
+    fs.querySelector("[data-pick]").classList.remove("is-full");
+    fs.querySelectorAll(".pp-tick input").forEach(function (input) {
+      var right = answers.indexOf(Number(input.value)) !== -1;
+      if (right) input.closest(".pp-tick").classList.add("is-answer");
+      else if (input.checked) input.closest(".pp-tick").classList.add("is-picked-wrong");
+      if (right && input.checked) good++;
+    });
+    return good;
+  }
+
   function mark() {
     var score = 0, total = 0;
     questions.forEach(function (fs) {
       var k = key[current][Number(fs.getAttribute("data-q"))];
       var pick = chosen(fs);
-      var good = k.rows ? markRows(fs, k.rows) : 0;
-      var right = k.rows ? good === k.rows.length : pick === k.a;
-      total += k.rows ? 2 : 1;
-      if (k.rows) score += right ? 2 : good * 2 >= k.rows.length ? 1 : 0;
-      else if (right) score++;
+      var parts = k.rows || k.pick;   // a table: the list of right answers
+      var good = k.rows ? markRows(fs, k.rows) : k.pick ? markPicks(fs, k.pick) : 0;
+      var right = parts ? good === parts.length : pick === k.a;
+      var marks = parts ? k.m || parts.length : 1;
+      // One mark for each right tick, or 2 marks for the whole table (1 if at least half is right).
+      var earned = !parts ? (right ? 1 : 0) : marks === parts.length ? good : right ? marks : good * 2 >= parts.length ? 1 : 0;
+      total += marks;
+      score += earned;
       fs.classList.remove("is-unanswered");
       fs.classList.add(right ? "is-correct" : "is-wrong");
       fs.querySelectorAll("input").forEach(function (input) {
@@ -198,10 +228,10 @@
       var strong = document.createElement("strong");
       strong.textContent = right ? "Correct." : (pick === null ? "Not answered." : "Incorrect.");
       verdict.appendChild(strong);
-      if (k.rows) {
+      if (parts) {
         if (!right) strong.textContent = good ? "Partly correct." : "Incorrect.";
-        verdict.appendChild(document.createTextNode(" You ticked " + good + " of " + k.rows.length + " rows correctly, for " +
-          (right ? "2 marks." : good * 2 >= k.rows.length ? "1 mark." : "0 marks.") + (right ? "" : " The correct boxes are green.")));
+        verdict.appendChild(document.createTextNode(" You ticked " + good + " of " + parts.length + (k.pick ? " boxes" : " rows") + " correctly, for " +
+          earned + (earned === 1 ? " mark." : " marks.") + (right ? "" : " The correct boxes are green.")));
       } else if (!right) verdict.appendChild(document.createTextNode(" The correct answer is: " + k.text + "."));
       var why = document.createElement("p");
       why.textContent = k.explain;
@@ -255,6 +285,7 @@
   // Clear every mark and answer. With a set number, switch to that set first.
   function reset(setNo) {
     form.reset();
+    form.querySelectorAll(".is-full").forEach(function (t) { t.classList.remove("is-full"); });
     warned = false;
     form.querySelectorAll(".quiz-q").forEach(function (fs) {
       fs.classList.remove("is-correct", "is-wrong", "is-unanswered");
