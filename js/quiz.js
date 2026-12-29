@@ -9,7 +9,7 @@
    5. Order: the questions and the answers inside each question are shuffled on every page load and every reset
       (True / False questions always keep True first, then False).
       The answer key still matches, because each radio keeps its original number and each question keeps its data-q.
-   6. Past papers (<form data-paper>): the questions keep the order and numbers of the paper, and only the answers are
+   6. Past papers and theory questions (<form data-paper>): the questions keep their order and numbers, and only the answers are
       shuffled. A question can be a tick table (.pp-ticks, "rows" in the key) worth 2 marks: all rows right = 2, half = 1.
       A table with more marks ("m" in the key) gives 1 for each right row. A table with data-pick (list "pick" in the key)
       has one column of tick boxes: the visitor ticks that many, for 1 mark each.
@@ -141,10 +141,10 @@
 
   function band(pct) {
     if (isPaper) {
-      if (pct >= 85) return "Excellent work. You know this paper well.";
+      if (pct >= 85) return "Excellent work. You know this test well.";
       if (pct >= 70) return "Good result. Check the questions you missed and revise those topics.";
       if (pct >= 50) return "A fair start. Revise the topics linked next to the questions you missed, then try again.";
-      return "Keep going. Work back through the topics linked next to each question, then try the paper again.";
+      return "Keep going. Work back through the topics linked next to each question, then try the test again.";
     }
     if (pct >= 85) return "Excellent work. You know this unit well.";
     if (pct >= 70) return "Good result. Check the questions you missed and revise those lessons.";

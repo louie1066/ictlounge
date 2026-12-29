@@ -12363,3 +12363,69 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 
 /* Phone menu: the Past Paper Practice link is as bold as the Theory and Practical rows above it. */
 .drawer-exam { font-weight: 700; }
+
+/* ---------- Theory questions: exam style (lessons/<course>-theory-questions-<n>-exam-style.html) ----------
+   A key words box, one card for each question, and a total. js/exam-style.js does the marking. */
+.ex-page .quiz-page h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.ex-words dl { margin: 0; border: 1px solid var(--border); border-radius: 8px; }
+.ex-words dl div { display: grid; gap: 2px 14px; padding: 8px 12px; }
+.ex-words dl div + div { border-top: 1px solid var(--border); }
+.ex-words dt { font-weight: 700; color: var(--title); }
+.ex-words dd { margin: 0; }
+@media (min-width: 600px) { .ex-words dl div { grid-template-columns: 9rem minmax(0, 1fr); } }
+.ex-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.ex-card { min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: break-word; }
+@media (max-width: 479.98px) { .ex-card { padding: 12px 10px; } }
+.ex-context > * { max-width: 100%; }
+.ex-context:empty { display: none; }
+.ex-part { min-width: 0; padding-top: 14px; }
+.ex-part + .ex-part { margin-top: 18px; border-top: 1px solid var(--border); }
+.ex-ask { display: flex; align-items: flex-start; gap: 10px; }
+.ex-ask p { margin: 0 0 8px; }
+.ex-ask p:first-child { flex: 1 1 auto; min-width: 0; }
+.ex-ask .ex-marks { flex: none; margin-left: auto; font-weight: 700; }
+.ex-partno { font-weight: 700; }
+.ex-word { padding: 0 3px; border-radius: 3px; background: var(--panel-yellow-bg); color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+.ex-label { display: block; margin-bottom: 4px; font-size: 0.9rem; color: var(--text-muted); }
+.ex-answer { display: block; box-sizing: border-box; width: 100%; padding: 8px 10px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: max(16px, 1em); line-height: 1.5; resize: vertical; overflow: hidden; }
+.ex-answer:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.ex-lines { display: none; }
+.ex-tools { margin: 8px 0 0; }
+.ex-points { margin-top: 10px; padding: 10px 12px; background: var(--panel-green-bg); border-left: 4px solid var(--panel-green-border); border-radius: 4px; }
+.ex-points fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ex-points legend { padding: 0; font-weight: 700; }
+.lesson .lesson-card .ex-points ul { list-style: none; margin: 6px 0; padding: 0; }
+.lesson .lesson-card .ex-points li { margin: 0; }
+.ex-points label { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; }
+.ex-points input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.15em 0 0; accent-color: var(--accent-cyan); }
+.ex-points label span { min-width: 0; }
+.ex-cap { margin: 0 0 4px; font-size: 0.9rem; }
+.ex-score { margin: 0; font-weight: 700; }
+.ex-total .quiz-buttons { margin-top: 12px; }
+/* The quiet buttons stay white with a grey outline here (.quiz-page .quiz-button would make them solid blue). */
+.ex-page .quiz-page .quiz-button.pdf-secondary { background: var(--surface); border-color: var(--btn-extra-border); color: var(--text); }
+.ex-page .quiz-page .quiz-button.pdf-secondary:hover { background: var(--current-row); }
+/* Solved page: four labelled blocks under each question. The model answer is green; a badge names each mark. */
+.ex-block { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; }
+.ex-page .ex-block h3 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1rem; color: var(--title); }
+.ex-block p { margin: 0; }
+.ex-page .ex-model { background: var(--panel-green-bg); border-color: var(--panel-green-border); }
+.lesson .lesson-card .ex-model ul { list-style: none; margin: 0; padding: 0; }
+.lesson .lesson-card .ex-model li { margin: 0; padding: 4px 0; }
+.ex-badge { display: inline-block; margin-left: 4px; padding: 0 8px; border: 2px solid var(--panel-green-border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 0.8rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.ex-mistake { background: var(--panel-yellow-bg); }
+.ex-revise { margin: 10px 0 0; }
+
+/* Printing the exam style test: the questions with ruled lines to write on, always black on white. */
+@media print {
+  body:has(.ex-page) { padding-top: 0 !important; }
+  .ex-page .quiz-page, .ex-page .quiz-page > * { margin-top: 12px; padding-top: 0; border-top: 0; }
+  .ex-page .lesson-card, .ex-page .lesson-card * { background: transparent !important; color: #000000 !important; box-shadow: none !important; }
+  .ex-page .lesson-card { border: 0 !important; padding: 0 !important; }
+  .ex-intro, .ex-label, .ex-answer, .ex-tools, .ex-points, .ex-total, .ex-page .view-count, .ex-page .lesson-foot, .ex-page .quiz-page > p:last-child { display: none !important; }
+  .ex-card { border-color: #999999 !important; }
+  .ex-part, .ex-words dl, .ex-block, .ex-context, .ex-card .table-wrap { break-inside: avoid; }
+  .ex-card h2, .ex-context { break-after: avoid; }
+  .ex-lines { display: block; }
+  .ex-lines span { display: block; height: 8mm; border-bottom: 1px solid #888888; }
+}
