@@ -5209,7 +5209,7 @@
         : "<p><strong>Not yet.</strong> Read the red notes in the list above, change your cells, then click Submit again.</p>";
       sh.say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
       if (passed && opts.onPass) { opts.onPass(); }
-      var go = function () { if (passed && kit.revealFinish) { kit.revealFinish(sh.root); } else if (kit.reveal) { kit.reveal(result, false); } };
+      var go = function () { if (passed && kit.resultThenContinue) { kit.resultThenContinue(result); } else if (kit.reveal) { kit.reveal(result, false); } };   // a pass shows the result, then glides to Continue (the sheet is too tall to show both)
       if (typing && kit.waitForSettle) { kit.waitForSettle(go); } else { go(); }
     });
     resetBtn.addEventListener("click", function () {

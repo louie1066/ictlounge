@@ -333,7 +333,7 @@ def lessons():
                      "<p>Make the chart a pie of <strong>A5:B7</strong> only.</p>",
              "sheet": sheet(done, 3, 10, target=["A5"], widths=WB, charts=True, fmt_=BOLDS,
                             chart=ch("pie", "A5:B8", "Where my money goes", legend=True)),
-             "hint": "Type A5:B7 in the Name Box and press Enter, then click Pie.",
+             "hint": "Press and hold A5, drag to B7, then tap the Pie button. On a computer, drag from A5 to B7, then click Pie. The Name Box shows only A5. This is correct.",
              "checks": [chart_check("The pie chart is drawn from A5:B7: the items and their amounts", "Make a pie chart of A5:B7. Now {got}.", kind="pie", range="A5:B7")],
              "solution": ["Chart A5:B7: Pie", "Chart title: Where my money goes"]},
             {"type": "code", "title": "Your turn: money and shares",
