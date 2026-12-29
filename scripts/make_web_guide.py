@@ -271,7 +271,7 @@ def convert(pdf, first, last, title, slug):
                     out.append(f"<p>{text}</p>")
             else:
                 sys.exit(f"page {n}: {kind} is not known")
-        lost = [page.text(page.chars[m]) for m in page.chars if m not in page.taken and m not in mcids(items[-1]) and page.text(page.chars[m]).strip(" •")]
+        lost = [page.text(page.chars[m]) for m in page.chars if m is not None and m not in page.taken and m not in mcids(items[-1]) and page.text(page.chars[m]).strip(" •")]
         if lost:
             print(f"page {n}: not on the web page:", lost)
     close()
