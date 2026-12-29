@@ -3915,7 +3915,7 @@
         : "<p><strong>Not yet.</strong> Read the red notes in the list above, change your database, then click Submit again.</p>";
       pg.say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
       if (passed && opts.onPass) { opts.onPass(); }
-      var go = function () { if (passed && kit.revealFinish) { kit.revealFinish(pg.root); } else if (kit.reveal) { kit.reveal(result, false); } };
+      var go = function () { if (passed && kit.resultThenContinue) { kit.resultThenContinue(result); } else if (kit.reveal) { kit.reveal(result, false); } };   // a pass shows the result, then glides to Continue (the page is too tall to show both)
       if (typing && kit.waitForSettle) { kit.waitForSettle(go); } else { go(); }
     }
     if (box) {   // the help ladder in js/py-course.js uses the same three functions as for a Word Basic page
