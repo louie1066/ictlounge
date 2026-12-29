@@ -2488,8 +2488,11 @@ def web_guide_menu(guide, current):
     parts = guide["web"]["pages"]
     start = max(0, min(current - 1, len(parts) - 3))
 
-    def arrow(step, sign, word):   # scrolls the row of links; js/guides.js shows and works the buttons
-        return f'<button type="button" class="credit-arrow" data-step="{step}" aria-label="Scroll the links {word}">{sign}</button>'
+    def arrow(index, sign, word, rel):
+        if 0 <= index < len(parts):
+            return (f'<a class="credit-arrow" rel="{rel}" href="{web_guide_url(guide, parts[index])}" '
+                    f'aria-label="{word} page: {esc(parts[index]["title"])}">{sign}</a>')
+        return f'<span class="credit-arrow is-off" aria-hidden="true">{sign}</span>'
 
     rows = ""
     for n, part in enumerate(parts):
@@ -2497,8 +2500,8 @@ def web_guide_menu(guide, current):
         rows += (f'<li{far}><span aria-current="page">{esc(part["label"])}</span></li>' if n == current
                  else f'<li{far}><a href="{web_guide_url(guide, part)}" title="{esc(part["title"])}">{esc(part["label"])}</a></li>')
     contents = f'<p><a href="{guide["id"]}.html#projects">All {guide["web"].get("unit", "project")}s</a></p>'
-    return (f'<nav class="credit-units sg-menu" aria-label="Pages of this guide"><div class="credit-row">{arrow(-1, "&lt;", "left")}'
-            f'<ul>{rows}</ul>{arrow(1, "&gt;", "right")}</div>{contents}</nav>\n')
+    return (f'<nav class="credit-units sg-menu" aria-label="Pages of this guide"><div class="credit-row">{arrow(current - 1, "&lt;", "Previous", "prev")}'
+            f'<ul>{rows}</ul>{arrow(current + 1, "&gt;", "Next", "next")}</div>{contents}</nav>\n')
 
 
 def web_guide_page(guide, number):
