@@ -12447,3 +12447,34 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .unit-revision { flex-wrap: nowrap; }
   .unit-revision .quiz-button { flex: 1 1 auto; padding: 8px 6px; font-size: 0.8rem; text-align: center; }
 }
+
+/* Theory questions: one table of sets, on the landing page (igcse-ict/theory-questions.html) and, smaller, in the course page card.
+   Tests are solid blue buttons and solved pages are light green, so the two are easy to tell apart. */
+.tq-table { width: 100%; border-collapse: collapse; }
+.tq-table th, .tq-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.tq-table thead th { background: var(--table-head); color: var(--title); }
+.tq-table tbody th { white-space: nowrap; color: var(--title); }
+.tq-table tbody tr:hover { background: var(--current-row); }
+.tq-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.tq-links a { flex: 0 1 120px; box-sizing: border-box; padding: 8px 6px; border: 1px solid var(--btn-main-bg); border-radius: 6px; font-weight: 700; text-align: center; text-decoration: none; }
+.tq-links .tq-test { background: var(--btn-main-bg); color: var(--btn-main-text); }
+.tq-links .tq-test:hover { background: var(--btn-main-hover); color: var(--btn-main-text); }
+.tq-links .tq-solved { background: var(--test-row); border-color: var(--panel-green-border); color: var(--text); }
+.tq-links .tq-solved:hover { background: var(--test-row-hover); color: var(--text); }
+.tq-links a:focus-visible, a.tq-set:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.tq-panel { padding: 0 8px 12px; }
+.tq-table--card { table-layout: fixed; font-size: 0.85rem; }
+.tq-table--card th:first-child { width: 34px; text-align: center; }
+.tq-table--card .tq-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* the column heading already says Set */
+.tq-table--card th, .tq-table--card td { padding: 6px 4px; }
+.tq-table--card .tq-links { flex-wrap: nowrap; gap: 4px; }
+.tq-table--card .tq-links a { flex: 1 1 0; padding: 6px 0; font-size: 0.75rem; }
+.tq-all { margin: 12px 0; text-align: center; }
+/* The box beside a test: numbered buttons for the other sets. */
+.unit-box .tq-more { margin: 12px 0 8px; padding: 0; border: 0; font-size: 1rem; color: var(--title); }
+.tq-sets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tq-sets li { margin: 0; }
+.tq-set { display: block; padding: 8px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--link); font-weight: 700; text-align: center; text-decoration: none; }
+a.tq-set:hover { background: var(--current-row); color: var(--link); }
+.tq-set[aria-current] { background: var(--accent-cyan); border-color: var(--accent-cyan); color: var(--bg); }
+@media (max-width: 479.98px) { .tq-table:not(.tq-table--card) .tq-links a { flex: 1 1 100%; } }

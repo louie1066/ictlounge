@@ -885,7 +885,7 @@ def courses_nav_group(root, nav_active):
         if theory_list(key):
             sets = len({p["set"] for p in theory_list(key)})
             sections[0] = sections[0].removesuffix('</div>') + (f'<p class="nav-tool-heading">{esc(course)} · Exam Practice</p>'
-                            f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/index.html#{THEORY_ID}">{unit_icon("past-paper-practice", root)}'
+                            f'<a class="nav-chip nav-tool nav-unit" href="{root}{key}/{THEORY_PAGE}">{unit_icon("past-paper-practice", root)}'
                             f'<span class="nav-tool-text"><span class="nav-tool-name">{THEORY_CARD}</span>'
                             f'<span class="nav-tool-blurb">{sets} set{"" if sets == 1 else "s"}</span></span></a></div>')
         if mind_maps(key):
@@ -1148,7 +1148,7 @@ def drawer_group(root, key, nav_active):
     if any(p["course_key"] == key for p in PAPERS):
         inner.append(drawer_link(f"{root}{key}/{PAPER_OVERVIEW}", PAPER_CARD, False, " drawer-sub drawer-exam"))
     if theory_list(key):
-        inner.append(drawer_link(f"{root}{key}/index.html#{THEORY_ID}", THEORY_CARD, False, " drawer-sub drawer-exam"))
+        inner.append(drawer_link(f"{root}{key}/{THEORY_PAGE}", THEORY_CARD, False, " drawer-sub drawer-exam"))
     if mind_maps(key):
         inner.append(drawer_link(f"{root}{key}/{MIND_PAGE}", MIND_CARD, False, " drawer-sub drawer-exam"))
     return drawer_sublist(name, "".join(inner))
@@ -2369,6 +2369,7 @@ def papers_section(key):
 THEORY_DIR = ROOT / "content" / "theory-questions"
 THEORY_CARD = "Theory Questions"
 THEORY_ID = "theory-questions"   # id of the card on the course page, so menu links can open it
+THEORY_PAGE = "theory-questions.html"   # landing page with every set, in the course folder
 THEORY_BYLINE = "Original questions written for Compute Lounge. Not made or endorsed by Cambridge."
 THEORY_NOTE = "New questions written for Compute Lounge, as multiple choice and written answers, each with a solved page."
 THEORY_MC_COUNT, THEORY_EXAM_MARKS = 40, 80
@@ -2484,17 +2485,75 @@ def theory_list(key=None):
     return [page for item in THEORY if key in (None, item["course_key"]) for page in item["pages"]]
 
 
+def theory_label(page):
+    """"Multiple Choice", "Multiple Choice Solved" and so on: the page name without "Theory Questions 3: "."""
+    return page["name"].split(": ", 1)[1]
+
+
+def theory_side_menu(page):
+    """The box beside a test: the four pages of this set, then a numbered button for each set (it opens the same kind of page)."""
+    pages = theory_list(page["course_key"])
+    rows = "".join(
+        f'<li><span class="unit-current" aria-current="page"><span class="unit-title">{theory_label(p)}</span></span></li>' if p["url"] == page["url"] else
+        f'<li><a href="../{p["url"]}"><span class="unit-title">{theory_label(p)}</span></a></li>'
+        for p in pages if p["set"] == page["set"])
+    sets = "".join(
+        f'<li><span class="tq-set" aria-current="true"><span class="visually-hidden">Set </span>{p["set"]}</span></li>' if p["set"] == page["set"] else
+        f'<li><a class="tq-set" href="../{p["url"]}"><span class="visually-hidden">Set </span>{p["set"]}</a></li>'
+        for p in pages if theory_label(p) == theory_label(page))
+    return (f'<ul class="unit-list">{rows}</ul>\n<h3 class="tq-more">Choose a set</h3>\n<ul class="tq-sets">{sets}</ul>\n'
+            f'<p class="tq-all"><a href="../{page["course_key"]}/{THEORY_PAGE}">See all the sets</a></p>\n')
+
+
+def theory_table(key, extra=""):
+    """Every set in one table: a row for each set, with the test and its solved page under Multiple choice and Exam style.
+    Used on the landing page and, smaller (extra=" tq-table--card"), in the card on the course page."""
+    def cell(test, solved):
+        return (f'<td><span class="tq-links"><a class="tq-test" href="../{test["url"]}">Test<span class="visually-hidden">: {esc(test["name"])}</span></a>'
+                f'<a class="tq-solved" href="../{solved["url"]}">Solved<span class="visually-hidden">: {esc(test["name"])}</span></a></span></td>')
+    rows = "".join(f'<tr><th scope="row"><span class="tq-word">Set </span>{i["set"]}</th>{cell(*i["pages"][:2])}{cell(*i["pages"][2:])}</tr>' for i in THEORY if i["course_key"] == key)
+    return (f'<table class="tq-table{extra}"><thead><tr><th scope="col">Set</th><th scope="col">Multiple choice</th>'
+            f'<th scope="col">Exam style</th></tr></thead><tbody>{rows}</tbody></table>')
+
+
+def theory_page(key, lessons, preview):
+    """The Theory Questions landing page, in the style of the mind maps page. Returns (description, content, structured data)."""
+    course, sets = CATEGORIES[key][0], [i for i in THEORY if i["course_key"] == key]
+    crumb = f'<a href="../index.html">Home</a> / <a href="index.html">{esc(course)}</a> / <span aria-current="page">{THEORY_CARD}</span>'
+    content = (
+        '<div class="lesson-layout course-layout">\n<article class="lesson">\n<div class="course-card course-card--tiles">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<section class="intro"><h1>{esc(course)} {THEORY_CARD}</h1>'
+        f'<p class="lead no-clamp">Practise the theory units with {len(sets)} sets of original questions. Each set has a multiple choice test and an '
+        'exam style test on the same skills. Take a test first, then open its solved page to check your answers.</p>'
+        f'<p class="lesson-byline">{THEORY_BYLINE}</p></section>'
+        f'<section class="course-section"><h2 class="section-title">Choose a set</h2>{theory_table(key)}</section>'
+        '<section class="course-section"><h2 class="section-title">Which test should I take?</h2><ul>'
+        f'<li><strong>Multiple choice:</strong> {THEORY_MC_COUNT} questions, marked for you, with your score and the lesson to revise.</li>'
+        f'<li><strong>Exam style:</strong> {THEORY_EXAM_MARKS} marks of written answers. You type your answers and tick the marking points you made.</li>'
+        '<li><strong>Solved:</strong> every answer explained. The exam style pages also show model answers and common mistakes.</li></ul>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p></section></div>\n</article>\n'
+        '<aside class="lesson-side page-side" aria-label="Course and site links">\n'
+        f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}{explore_card(inside=f"{key}/index.html")}</aside>\n</div>\n')
+    description = (f"Free {course} 0417 theory practice: {len(sets)} sets of original questions, each with a multiple choice test, "
+                   "an exam style test and solved answers.")
+    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{course} {THEORY_CARD}", "url": f"{SITE_URL}/{key}/{THEORY_PAGE}",
+            "description": description, "inLanguage": "en-GB", "isAccessibleForFree": True, "educationalLevel": course,
+            "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": p["name"], "url": f"{SITE_URL}/{p['url']}"}
+                for n, p in enumerate((p for p in theory_list(key) if not p["solved"]), 1)]}}
+    return description, content, f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
 def theory_layout(page, lead, main, lessons, preview, extra=""):
     """A theory questions page, laid out like a past paper page: one white card, then the course menu and the list of tests."""
     key = page["course_key"]
     course = CATEGORIES[key][0]
     crumb = (f'<a href="../index.html">Home</a> / <a href="../{key}/index.html"><span class="crumb-full">{esc(course)}</span>'
-             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <span aria-current="page">{esc(page["name"])}</span>')
-    rows = "".join(
-        f'<li class="is-test"><span class="unit-current" aria-current="page"><span class="unit-title">{esc(p["name"])}</span></span></li>'
-        if p["url"] == page["url"] else
-        f'<li class="is-test"><a href="../{p["url"]}"><span class="unit-title">{esc(p["name"])}</span></a></li>'
-        for p in theory_list(key))
+             f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/{THEORY_PAGE}"><span class="crumb-full">{THEORY_CARD}</span>'
+             f'<span class="crumb-short">Theory</span></a> / <span aria-current="page"><span class="crumb-full">Set {page["set"]}: {theory_label(page)}</span>'
+             f'<span class="crumb-short">Set {page["set"]}</span></span>')
     return (
         f'<div class="lesson-layout">\n<article class="lesson{extra}">\n<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(course)} {esc(page["name"])}</h1>\n'
@@ -2505,8 +2564,8 @@ def theory_layout(page, lead, main, lessons, preview, extra=""):
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links({"course_key": key, "unit": ""}, lessons, preview)}'
-        '<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Theory questions</h2>\n'
-        f'<ul class="unit-list">{rows}</ul>\n'
+        f'<div class="unit-box">\n<h2 class="unit-box-title" id="unit-box-title">Theory Questions {page["set"]}</h2>\n'
+        f'{theory_side_menu(page)}'
         f'<p class="unit-back unit-back--course"><a href="../{key}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
         f'{esc(course)} main page</a></p>\n{mind_back(key)}</div>\n</aside>\n</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
@@ -2634,14 +2693,14 @@ def theory_section(key):
     if not pages:
         return ""
     count = len({p["set"] for p in pages})
-    links = "".join(f'<li class="{"is-test" if p["solved"] else "is-paper-test"}"><a href="../{p["url"]}">{esc(p["name"])}</a></li>' for p in pages)
     return (f'<section class="course-section"><h2 class="section-title">Exam Practice</h2><p class="section-note">{THEORY_NOTE}</p>'
             f'<div class="grid"><div class="card card-unit" id="{THEORY_ID}">'
             f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" aria-controls="{THEORY_ID}-lessons">'
             f'<span class="unit-icon">{unit_icon("past-paper-practice")}</span><span class="unit-text"><span class="card-title">{THEORY_CARD}</span>'
             f'<span class="card-label">{count} set{"" if count == 1 else "s"}</span></span>'
             f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
-            f'<div class="unit-panel" id="{THEORY_ID}-lessons"><ul class="unit-lessons">{links}</ul></div></div></div></section>')
+            f'<div class="unit-panel" id="{THEORY_ID}-lessons"><div class="tq-panel">{theory_table(key, " tq-table--card")}'
+            f'<p class="tq-all"><a href="{THEORY_PAGE}">About these tests</a></p></div></div></div></div></section>')
 
 
 # ---------- Mind maps (files/mind-maps and images/mind-maps, made by scripts/make_mind_maps.py) ----------
@@ -4193,7 +4252,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             groups.append(f'<li><a href="{key}/{MIND_PAGE}">{MIND_CARD}</a></li>')
         theory_links = "".join(f'<li class="is-test"><a href="{p["url"]}">{esc(p["name"])}</a></li>' for p in theory_list(key))
         if theory_links:
-            groups.append(f'<li>{THEORY_CARD}<ul>{theory_links}</ul></li>')
+            groups.append(f'<li><a href="{key}/{THEORY_PAGE}">{THEORY_CARD}</a><ul>{theory_links}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
     school = len(sections)  # the school lessons come first and get their own heading
@@ -4349,6 +4408,9 @@ def search_records(guides, lessons=(), preview=False, news=()):
         if mind_maps(key):
             records.append(record("Page", "pages", f"{CATEGORIES[key][0]} {MIND_CARD}", f"{key}/{MIND_PAGE}", MIND_NOTE,
                                   CATEGORIES[key][0], MIND_CARD, "mind map, revision, summary, printable"))
+        if theory_list(key):
+            records.append(record("Page", "pages", f"{CATEGORIES[key][0]} {THEORY_CARD}", f"{key}/{THEORY_PAGE}", THEORY_NOTE,
+                                  CATEGORIES[key][0], THEORY_CARD, "exam practice, multiple choice, exam style, solved"))
     for p in theory_list():
         records.append(record("Test", "tests", p["name"], p["url"], p["description"],
                               CATEGORIES[p["course_key"]][0], THEORY_CARD, p["keywords"]))
@@ -11559,6 +11621,16 @@ def main():
         ))
         paths.append(f"{key}/{MIND_PAGE}")
         page_images[f"{key}/{MIND_PAGE}"] = [m["thumb"].removeprefix("images/") for m in mind_maps(key)]
+        page_count += 1
+    for key in CATEGORIES:
+        if not theory_list(key):
+            continue
+        description, content, head = theory_page(key, lessons, preview)
+        write(OUT_DIR / key / THEORY_PAGE, render_page(
+            template, root="../", title=f"{CATEGORIES[key][0]} 0417 Theory Questions and Answers | Compute Lounge", description=description,
+            nav_active=key, content=content, path=f"{key}/{THEORY_PAGE}", share=True, extra_head=head,
+        ))
+        paths.append(f"{key}/{THEORY_PAGE}")
         page_count += 1
     for item in THEORY:
         changed = git_file_dates().get(f'content/theory-questions/set-{item["set"]}.json')   # no date until committed
