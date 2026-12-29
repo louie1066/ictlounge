@@ -295,13 +295,13 @@
     },
     {
       "q": "Which is a disadvantage of direct access compared with serial access?",
-      "correct": "Important data could be missed or skipped",
+      "correct": "It usually costs more per GB than magnetic tape",
       "wrong": [
         "It is a very slow way to find any data",
         "It can only be used on magnetic tape",
         "Data must always be read from the start"
       ],
-      "explain": "Direct access is fast, but data could be missed. Serial access is slow, but no data is missed.",
+      "explain": "Direct access is very fast, but magnetic tape, which uses serial access, is cheaper for each GB.",
       "lesson": "how-data-is-stored-and-read"
     },
     {
