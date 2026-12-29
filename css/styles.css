@@ -12357,3 +12357,6 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (min-width: 768px) and (max-width: 819.98px) {
   html.js .nav-row > .nav-group > .nav-group-btn { padding-left: 3px; padding-right: 3px; }
 }
+
+/* Past paper syllabus note: under the Exam Practice heading and on the overview page. */
+.section-note { margin: 0 0 12px; color: var(--text-muted); }
