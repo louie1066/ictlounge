@@ -4,60 +4,82 @@
     {
       "heading": "Hardware and software",
       "points": [
-        "<strong>Hardware</strong>: the physical parts you can touch, such as the monitor, keyboard, system case and cables",
-        "<strong>Software</strong>: the programs that tell the hardware what to do",
-        "<strong>Application software</strong>: does a task for the user: word processing, spreadsheets, databases, control and measuring software, apps and applets, video, graphics and audio editing, and computer aided design (CAD)",
-        "<strong>System software</strong>: lets the computer run: operating systems, compilers, linkers, device drivers and utilities such as antivirus"
+        "<strong>Computer</strong>: a device that accepts data and processes it to produce a result",
+        "<strong>Computer system</strong>: hardware and software working together; one is useless without the other<ul><li><strong>Input</strong>: sends data in</li><li><strong>Processing</strong>: turns data into useful information</li><li><strong>Memory and storage</strong>: hold data and information</li><li><strong>Output</strong>: presents the results to the user</li></ul>",
+        "<strong>Hardware</strong>: the parts you can touch; they carry out the physical job",
+        "<strong>Software</strong>: coded instructions that tell the hardware what to do; it cannot be touched",
+        "<strong>Performance</strong>: newer components are faster and store more, because newer software demands more; this is why older systems seem slow",
+        "<strong>Application software</strong>: programs used to produce something useful or solve a task<ul><li><strong>Word processing</strong>: creates and formats typed documents</li><li><strong>Spreadsheet</strong>: stores data in cells, sorts it and calculates with formulas</li><li><strong>Database management system</strong>: stores organised data that can be searched</li><li><strong>Presentation software</strong>: creates slides for giving a talk</li><li><strong>Control software</strong>: tells devices such as washing machines how to do their jobs</li><li><strong>Measuring software</strong>: tells sensors how to measure quantities such as temperature and pressure</li><li><strong>Apps</strong>: programs for smartphones and tablets, usually from an app store</li><li><strong>Applets</strong>: small programs that do one or two specific tasks, such as showing the weather on a web page</li><li><strong>Photo and graphics editing</strong>: improves photos (crop, resize, recolour) or creates digital images such as logos</li><li><strong>Video editing</strong>: trims, cuts and arranges clips; adds effects</li><li><strong>Audio editing</strong>: records and mixes sound; adds effects</li><li><strong>Computer aided design (CAD)</strong>: draws accurate designs such as building plans and machine parts</li></ul>",
+        "<strong>System software</strong>: provides the services the computer needs to run<ul><li><strong>Operating system</strong>: lets people control and command the computer</li><li><strong>Compiler</strong>: changes program code (such as C++) into binary so the computer can run it</li><li><strong>Linker</strong>: combines separate sections of code into one program</li><li><strong>Device driver</strong>: tells hardware, such as a printer or mouse, how to do its job</li><li><strong>Utility software</strong>: keeps the system running smoothly: antivirus (removes viruses), firewall (blocks hackers and malicious software), junk cleaner (removes unneeded files), defragmenter (puts related data together so files open faster), file compression</li></ul>",
+        "<strong>Exam tip</strong>: use general names such as \"word processor\", never brand names"
       ]
     },
     {
       "heading": "Computer components",
       "points": [
-        "<strong>Motherboard</strong>: the main circuit board that all the other parts connect to",
-        "<strong>CPU (processor)</strong>: carries out instructions, processes data and controls the flow of data",
-        "<strong>RAM</strong>: holds the programs and data in use<ul><li><strong>Features</strong>: temporary; read/write; volatile (loses data with no power); fast</li></ul>",
-        "<strong>ROM</strong>: holds the start-up instructions<ul><li><strong>Features</strong>: permanent; read only; non-volatile</li></ul>",
-        "<strong>Cards</strong>: a graphics card sends images to the monitor; a sound card inputs and outputs sound; a network interface card (NIC) connects to a network",
-        "<strong>Backing storage</strong>: keeps files and programs permanently<ul><li><strong>Features</strong>: non-volatile; internal or external</li><li><strong>Advantages</strong>: larger; cheaper per GB than RAM</li><li><strong>Disadvantages</strong>: slower than RAM</li></ul>",
-        "<strong>Input and output devices</strong>: input devices send data into the computer; output devices show or send out the results"
+        "<strong>Motherboard</strong>: the main circuit board; every component connects to it, directly or through ports such as USB",
+        "<strong>System bus</strong>: the wires that carry signals between the CPU and the other components",
+        "<strong>CPU (processor)</strong>: the brain of the computer; carries out program instructions, does calculations, processes data and controls inputs, outputs and the flow of data",
+        "<strong>CPU speed</strong>: clock rate is the number of cycles per second, measured in hertz (Hz); 1 GHz is a billion cycles per second<ul><li>A higher clock rate means more instructions per second, so a faster computer</li><li>A multi-core CPU can work on several instructions at once</li></ul>",
+        "<strong>Internal (primary) memory</strong>: RAM and ROM, which the CPU accesses directly<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th></th><th>RAM</th><th>ROM</th></tr></thead><tbody><tr><td><strong>Holds</strong></td><td>Programs and data in use now</td><td>Start-up (boot) instructions</td></tr><tr><td><strong>Can it be changed?</strong></td><td>Yes: read and write</td><td>No: read only</td></tr><tr><td><strong>When the power is off</strong></td><td>Volatile: contents are lost</td><td>Non-volatile: contents are kept</td></tr><tr><td><strong>Speed</strong></td><td>Very fast</td><td>Fast, but slower than RAM</td></tr></tbody></table></div>",
+        "<strong>More RAM</strong>: lets you run more programs at once without slowing the computer down",
+        "<strong>Other uses of ROM</strong>: fonts in printers; shop-bought music, film and game discs that cannot be altered",
+        "<strong>Backing (secondary) storage</strong>: keeps files and programs permanently, and can hold back-up copies<ul><li><strong>Internal</strong>: fixed inside the system case, such as a hard disk</li><li><strong>External</strong>: removable; connects from outside, usually by USB</li></ul>",
+        "<strong>Internal memory compared with backing storage</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th></th><th>Internal memory</th><th>Backing storage</th></tr></thead><tbody><tr><td><strong>Connection</strong></td><td>Directly on the motherboard, so fast access</td><td>Through a cable or port, so slower access</td></tr><tr><td><strong>Capacity</strong></td><td>Smaller</td><td>Much larger</td></tr><tr><td><strong>Power off</strong></td><td>RAM loses its data; ROM keeps it</td><td>Keeps its data</td></tr><tr><td><strong>Cost for the data stored</strong></td><td>Higher</td><td>Lower</td></tr></tbody></table></div>",
+        "<strong>Graphics card</strong>: outputs images to the monitor; high-end cards have their own processor (GPU), which frees the CPU for other tasks",
+        "<strong>Sound card</strong>: inputs sound (microphone) and outputs sound (speakers), converting between analogue and digital",
+        "<strong>Network interface card (NIC)</strong>: connects the computer to a network by cable or Wi-Fi; usually built into the motherboard",
+        "<strong>Peripherals</strong>: devices connected from outside through ports, usually for input or output; non-essential, as the computer still works without them<ul><li><strong>Input device</strong>: sends data in, such as a keyboard, mouse, camera or scanner</li><li><strong>Output device</strong>: sends results out, such as a monitor, printer or speakers</li></ul>"
       ]
     },
     {
       "heading": "Analogue and digital data",
       "points": [
-        "<strong>Analogue data</strong>: changes smoothly, such as sound and temperature",
-        "<strong>Digital data</strong>: stored as 1s and 0s and changes in steps; the only form a computer can process",
-        "<strong>Converting</strong>: an ADC changes analogue to digital so a computer can process it; a DAC changes digital to analogue so a computer can control devices such as speakers"
-      ]
-    },
-    {
-      "heading": "Operating systems",
-      "points": [
-        "<strong>Operating system</strong>: manages inputs, outputs, files, memory and security, and runs software",
-        "<strong>Command line interface (CLI)</strong>: typed commands<ul><li><strong>Advantages</strong>: needs little computer power</li><li><strong>Disadvantages</strong>: commands must be remembered and typed exactly</li></ul>",
-        "<strong>Graphical user interface (GUI)</strong>: windows, icons, menus and pointers<ul><li><strong>Advantages</strong>: easy to use</li><li><strong>Disadvantages</strong>: needs more computer power</li></ul>",
-        "<strong>Gesture-based</strong>: touch gestures such as tap, swipe and pinch, or body movements read by cameras",
-        "<strong>Dialogue-based</strong>: spoken commands, such as virtual assistants<ul><li><strong>Advantages</strong>: hands-free</li><li><strong>Disadvantages</strong>: can fail in noisy places</li></ul>"
+        "<strong>Analogue data</strong>: changes smoothly and continuously, such as sound, temperature and the speed of a car; a computer cannot store it in this form",
+        "<strong>Digital data</strong>: stored as binary (1s and 0s) and jumps from one value to the next, such as MP3 music and typed text; the only form a computer can store",
+        "<strong>Clocks</strong>: the hands of an analogue clock move smoothly; a digital clock jumps from one second to the next",
+        "<strong>Analogue to digital converter (ADC)</strong>: changes analogue signals to digital so a computer can store and process them, such as sound from a microphone",
+        "<strong>Digital to analogue converter (DAC)</strong>: changes digital data to analogue signals so a computer can use speakers or headphones, or control devices such as heaters",
+        "<strong>Sound card</strong>: uses an ADC to record sound and a DAC to play it"
       ]
     },
     {
       "heading": "Types of computer",
       "points": [
-        "<strong>Desktop</strong>: used for office work, education, gaming and entertainment<ul><li><strong>Advantages</strong>: cheaper; easy to upgrade; comfortable</li><li><strong>Disadvantages</strong>: large; not portable; needs mains power</li></ul>",
-        "<strong>Laptop</strong>:<ul><li><strong>Features</strong>: built-in screen, keyboard, battery and Wi-Fi</li><li><strong>Advantages</strong>: portable; works on battery</li><li><strong>Disadvantages</strong>: limited battery life; can overheat; easy to steal</li></ul>",
-        "<strong>Tablet</strong>:<ul><li><strong>Features</strong>: touchscreen over 7 inches</li><li><strong>Advantages</strong>: very portable; long battery life</li><li><strong>Disadvantages</strong>: less power and storage than a laptop</li></ul>",
-        "<strong>Smartphone</strong>:<ul><li><strong>Features</strong>: touchscreen under 6.5 inches</li><li><strong>Advantages</strong>: smallest; best for calls and messages</li><li><strong>Disadvantages</strong>: small screen; easy to lose</li></ul>",
-        "<strong>Phablet</strong>:<ul><li><strong>Features</strong>: screen of about 6.5 to 7 inches</li><li><strong>Advantages</strong>: more powerful than a smartphone</li><li><strong>Disadvantages</strong>: bulky; less practical for calls</li></ul>",
-        "<strong>Portability and expandability</strong>: smaller devices are easier to carry but harder to upgrade; desktops are the easiest to expand"
+        "<strong>Desktop</strong>: fits on a desk; needs mains power<ul><li><strong>Standalone</strong>: used by one person at a time</li><li><strong>Networked</strong>: joined to other computers to share printers, programs and information</li><li><strong>Uses</strong>: school and office work, communication, online shopping, entertainment, gaming</li></ul>",
+        "<strong>Laptop</strong>: portable all-in-one unit with a thin, low-power LCD screen, keyboard, touchpad, battery and Wi-Fi; almost as powerful as a desktop and used for similar tasks",
+        "<strong>Tablet</strong>: hand-held touchscreen with an on-screen keyboard, Wi-Fi, Bluetooth, sensors (such as GPS) and biometric security (fingerprint or face unlock)<ul><li><strong>Uses</strong>: apps, web, e-books, films, drawing with a stylus, satellite navigation, remote control for home devices</li></ul>",
+        "<strong>Smartphone</strong>: pocket-sized touchscreen computer with cameras, sensors, Wi-Fi, Bluetooth and biometric security<ul><li><strong>Uses</strong>: calls, messages, web, calendar, photos and video, satellite navigation, checking security cameras</li></ul>",
+        "<strong>Phablet</strong>: a cross between a smartphone and a tablet, with similar features and uses",
+        "<strong>Screen sizes</strong>: smartphone under 6.5 inches; phablet 6.5 to 7 inches; tablet over 7 inches",
+        "<strong>Advantages and disadvantages</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>Desktop with a laptop</strong></td></tr><tr><td>Cheaper for the same performance; easy to upgrade; larger keyboard and adjustable screen; stays cooler</td><td>Bulky, not portable; needs constant mains power; files must be copied or emailed to work elsewhere</td></tr><tr><td colspan=\"2\"><strong>Laptop with a desktop</strong></td></tr><tr><td>Portable; works on battery; built-in Wi-Fi; no need to copy files to work elsewhere</td><td>Limited battery life; small keyboard; can overheat; easy to steal</td></tr><tr><td colspan=\"2\"><strong>Tablet with a laptop</strong></td></tr><tr><td>Smaller and lighter; longer battery life; draw on the screen; built-in cameras</td><td>Less storage and power; on-screen keyboard and detailed work are harder</td></tr><tr><td colspan=\"2\"><strong>Smartphone with a tablet</strong></td></tr><tr><td>Fits in a pocket; usually cheaper; better for calls and texts; longer battery life</td><td>Small screen is hard to see; easy to lose or steal; less powerful</td></tr><tr><td colspan=\"2\"><strong>Phablet with a smartphone</strong></td></tr><tr><td>Faster processor; larger screen; two apps side by side; longer battery life</td><td>Bulkier; less practical for calls</td></tr></tbody></table></div>",
+        "<strong>Portability and expandability</strong>: how easy a computer is to carry, and how easily parts such as RAM can be added<ul><li><strong>Desktop</strong>: not portable; easy to expand</li><li><strong>Laptop</strong>: portable; limited expansion, perhaps RAM and storage</li><li><strong>Tablet and phablet</strong>: very portable; very limited expansion</li><li><strong>Smartphone</strong>: the most portable; very limited expansion</li></ul>",
+        "<strong>3G, 4G and 5G</strong>: a SIM card gives internet access through mobile phone masts where there is no Wi-Fi; each generation is faster, and 5G also has less delay and connects more devices"
+      ]
+    },
+    {
+      "heading": "Operating systems",
+      "points": [
+        "<strong>Operating system (OS)</strong>: system software that manages the computer and lets people use it; almost all computers need one",
+        "<strong>Tasks</strong>:<ul><li><strong>Inputs and outputs</strong>: accepts input from devices such as the keyboard; manages output to the monitor, speakers and printer</li><li><strong>Peripherals</strong>: recognises devices and checks that their software is installed</li><li><strong>Software</strong>: loads programs into RAM and runs them; lets software communicate with hardware</li><li><strong>Memory</strong>: shares memory between programs, so several can be open at once (multitasking)</li><li><strong>Files</strong>: names, creates, moves, finds and deletes files and folders; saves and finds data on storage</li><li><strong>Security</strong>: manages passwords</li><li><strong>Problems</strong>: warns the user, for example when a printer jams</li></ul>",
+        "<strong>Interface</strong>: the part of the OS that lets a person and a computer communicate",
+        "<strong>Command line interface (CLI)</strong>: the user types exact commands at a prompt, such as md (make a folder), cd (open a folder) or del (delete); no graphics",
+        "<strong>Graphical user interface (GUI)</strong>: the user points and clicks; its main features are WIMP<ul><li><strong>Windows</strong>: separate areas of the screen, so you can work on several tasks</li><li><strong>Icons</strong>: small pictures for files, folders and commands</li><li><strong>Menus</strong>: lists of options to choose from</li><li><strong>Pointers</strong>: arrows moved by the mouse to select things</li></ul>",
+        "<strong>Gesture-based interface</strong>: the user moves their body instead of using a mouse and keyboard<ul><li><strong>Touchscreen</strong>: tap, swipe, pinch (zoom) and rotate with the fingers; the screen is both input and output</li><li><strong>Kinetic</strong>: cameras and depth sensors read body movements, for example to play games or control robots</li></ul>",
+        "<strong>Dialogue-based interface</strong>: a microphone picks up spoken commands, for example for virtual assistants, car controls and smart homes",
+        "<strong>Comparing interfaces</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>CLI</strong></td></tr><tr><td>Wide range of commands; direct control; needs very little computer power, so runs on old computers</td><td>Commands must be remembered; a lot of typing; one spelling mistake and the command fails</td></tr><tr><td colspan=\"2\"><strong>GUI</strong></td></tr><tr><td>Quick and easy; nothing to remember; fewer errors</td><td>Fewer commands; needs more computer power</td></tr><tr><td colspan=\"2\"><strong>Touchscreen</strong></td></tr><tr><td>Little training; fast; portable, as no mouse or keyboard is needed</td><td>Complex tasks are slower; screen gets dirty</td></tr><tr><td colspan=\"2\"><strong>Kinetic</strong></td></tr><tr><td>Touch-free; natural; works from a distance</td><td>Needs cameras, sensors and software, which cost more; may misread movements; needs space</td></tr><tr><td colspan=\"2\"><strong>Dialogue-based</strong></td></tr><tr><td>Hands-free; helps physically disabled people</td><td>Limited commands; noise or a cold can cause errors</td></tr></tbody></table></div>"
       ]
     },
     {
       "heading": "Emerging technologies",
       "points": [
-        "<strong>Artificial intelligence (AI)</strong>: computers that copy human intelligence<ul><li><strong>Advantages</strong>: better forecasts; safer transport; better medical care; easier learning</li><li><strong>Disadvantages</strong>: job losses; unfair results; loss of privacy; over-reliance</li></ul>",
-        "<strong>Virtual reality (VR)</strong>: an artificial world entered through a headset<ul><li><strong>Advantages</strong>: training; design; treating phobias</li><li><strong>Disadvantages</strong>: health problems; high cost; isolation</li></ul>",
-        "<strong>Augmented reality (AR)</strong>: computer images added to the real world, seen through a camera and screen such as a phone<ul><li><strong>Advantages</strong>: shopping; navigation; games</li><li><strong>Disadvantages</strong>: distraction; less privacy</li></ul>",
-        "<strong>Extended reality</strong>: VR and AR together"
+        "<strong>Emerging technology</strong>: a new technology that will change business and society; its impact is the change it causes",
+        "<strong>Artificial intelligence (AI)</strong>: computer systems that simulate human intelligence<ul><li><strong>Used in</strong>: game playing, expert systems (decisions based on experts' knowledge, such as diagnosing illness), language translation, robotics</li></ul>",
+        "<strong>Extended reality</strong>: the name for virtual reality and augmented reality together",
+        "<strong>Virtual reality (VR)</strong>: an artificial world that users interact with as if it were real<ul><li><strong>Equipment</strong>: headset (3D view), gloves or controllers (detect hand movements), headphones (sound), powerful computer</li><li><strong>Used in</strong>: architecture, military training, medical training, gaming</li></ul>",
+        "<strong>Augmented reality (AR)</strong>: computer images or data placed on top of the real world<ul><li><strong>Equipment</strong>: a camera, processor and display, such as a smartphone, AR glasses or a head-up display</li><li><strong>Used in</strong>: trying on clothes, placing furniture, games, navigation, measuring, photo filters</li></ul>",
+        "<strong>VR compared with AR</strong>: in VR nothing the user sees is real; AR adds to the real world",
+        "<strong>Impacts on everyday life</strong>:<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th>Positive impacts</th><th>Negative impacts</th></tr></thead><tbody><tr><td colspan=\"2\"><strong>AI</strong></td></tr><tr><td>Accurate weather forecasts; more leisure time (robot vacuums); safer transport, with less human error; smarter home alarms; precise surgery; easier learning</td><td>Job losses; wrong or unfair results from poor data; loss of privacy; over-reliance, so skills are lost</td></tr><tr><td colspan=\"2\"><strong>VR</strong></td></tr><tr><td>Surgeons practise without risk; buildings are tested before they are built; phobias are treated gradually; safe training for dangers such as fires; interactive lessons</td><td>Dizziness and eye strain; high cost; isolation; trips and bumps, as users cannot see the real world</td></tr><tr><td colspan=\"2\"><strong>AR</strong></td></tr><tr><td>Shoppers try before they buy, so fewer returns; interactive games; faster routes; new jobs; new ways to socialise; live player and match facts at sports events</td><td>Distraction can cause accidents; cameras record people without permission; high cost; too much screen time</td></tr></tbody></table></div>"
       ]
     }
   ],
