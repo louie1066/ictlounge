@@ -9,6 +9,8 @@
 .lesson .lesson-card nav.credit-units.sg-menu .credit-arrow { font-size: 1rem; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:hover, .lesson .lesson-card nav.credit-units.sg-menu .credit-row a:focus-visible { background: var(--current-row); color: var(--link); text-decoration: none; }
 .lesson .lesson-card nav.credit-units.sg-menu p { margin-top: 6px; font-size: 0.85rem; }
+/* A heading straight after the menu drops its own line, so there are not two lines together. */
+.lesson .lesson-card.sg-guide nav.sg-menu + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 /* Long guides (many chapters): the buttons wrap onto more rows. */
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row { max-width: 100%; }
 .lesson .lesson-card nav.credit-units.sg-menu .credit-row ul { flex-wrap: wrap; justify-content: center; min-width: 0; }
