@@ -105,6 +105,13 @@
     return items;
   }
 
+  // Multiple choice: the letter now shown beside the right answer, such as " B: ". Typed answers have no letter.
+  function answerLetter(q) {
+    var right = Array.prototype.filter.call(q.querySelectorAll(".quiz-option input"), function (i) { return i.value === q.getAttribute("data-answer"); })[0];
+    var letter = right && right.closest(".quiz-option").querySelector(".quiz-letter");
+    return letter ? " " + letter.textContent + ": " : ": ";
+  }
+
   function setUp(section) {
     var form = section.querySelector(".activity-form");
     var items = Array.prototype.slice.call(section.querySelectorAll(".activity-q"));
@@ -156,7 +163,7 @@
         box.innerHTML = "";
         var show = q.getAttribute("data-show") || q.getAttribute("data-answer");
         if (r.right) box.appendChild(para("", "Correct."));
-        else box.appendChild(para("The correct answer is: " + show + ".", value === null ? "Not answered." : "Incorrect."));
+        else box.appendChild(para("The correct answer is" + answerLetter(q) + show + ".", value === null ? "Not answered." : "Incorrect."));
         if (r.note) box.appendChild(para(r.note));
         var explain = q.getAttribute("data-explain");
         if (explain) box.appendChild(para(explain));

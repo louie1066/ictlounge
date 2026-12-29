@@ -2195,10 +2195,12 @@ def paper_content(paper, lessons, preview, solved=False):
              f'<span class="crumb-short">{esc(course.replace("IGCSE ", ""))}</span></a> / <a href="../{key}/index.html#{slug(PAPER_CARD)}">'
              f'<span class="crumb-full">{PAPER_CARD}</span><span class="crumb-short">Past papers</span></a> / {esc(paper["title"])}{" Solved" if solved else ""}')
     name = paper["title"] + (" Solved" if solved else "")
+    paper_id = esc(f'{key}-{paper["stem"]}')   # joins the test and its solved page: js/quiz.js saves the answer order under this name
     if solved:
         intro = ('<div class="quiz-intro">\n<p>Every question from the paper with the correct answer marked and a short explanation. '
-                 f'<a href="../{paper["url"]}">Take the test</a> first if you have not tried it yet.</p>\n</div>\n')
-        main = intro + '<div class="quiz" data-paper>\n<div class="quiz-card">\n' + "\n".join(cards) + '\n</div>\n</div>\n</div>\n'
+                 f'<a href="../{paper["url"]}">Take the test</a> first if you have not tried it yet.</p>\n'
+                 '<p class="pp-order-note" hidden>The answers have the same letters and order as the last time you opened the test in this browser.</p>\n</div>\n')
+        main = intro + '<div class="quiz" data-paper="' + paper_id + '">\n<div class="quiz-card">\n' + "\n".join(cards) + '\n</div>\n</div>\n</div>\n'
         lead = "The solved paper: check your answers and see why each one is right."
     else:
         main = ('<div class="quiz-intro">\n<h2>How the test works</h2>\n'
@@ -2208,7 +2210,7 @@ def paper_content(paper, lessons, preview, solved=False):
                 '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, the correct answer for '
                 'every question and the lesson or unit to revise. You can then try the test again.</p>\n'
                 '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n</div>\n'
-                + quiz_form("\n".join(cards), [answers], attrs=' data-paper')
+                + quiz_form("\n".join(cards), [answers], attrs=f' data-paper="{paper_id}"')
                 + f'\n<p><a href="../{paper["solved_url"]}">See the solved paper with all the answers</a></p>\n')
         lead = "Every question from the paper, as multiple choice or a tick table. Answer them all, then press Submit to see your score."
     here = '<li class="is-test"><span class="unit-current" aria-current="page"><span class="unit-title">{}</span></span></li>'
@@ -11001,6 +11003,7 @@ def main():
             template, root="../", title=f'{CATEGORIES[paper["course_key"]][0]} {paper["paper"]} {paper["year"]} Solved: Answers | Compute Lounge',
             description=paper_solved_summary(paper), nav_active=paper["course_key"],
             content=paper_content(paper, lessons, preview, solved=True), path=paper["solved_url"], share=True,
+            extra_head='<script src="../js/paper-solved.js" defer></script>',
         ))
         paths.append(paper["solved_url"])
         page_count += 2
