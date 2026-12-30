@@ -322,6 +322,12 @@
   $("[data-wipe]").addEventListener("click", () => {   // the lower button also goes back to the top of the builder
     clearQuiz(); (FOUR ? $("[role=tab][aria-selected=true]") : $("[data-title]")).focus({ preventScroll: true }); (FOUR ? $("#bb-step1").closest("section") : $(".bb-top")).scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
+  const barWipe = $("[data-bar-wipe]"); let barArmed = 0;   // the bar's Clear needs a second press, so one slip does not empty the quiz
+  const barDisarm = () => { clearTimeout(barArmed); barArmed = 0; barWipe.textContent = "Clear"; };
+  barWipe.addEventListener("click", () => {
+    if (!barArmed) { barWipe.textContent = "Confirm?"; barArmed = setTimeout(barDisarm, 4000); return; }
+    barDisarm(); $("[data-wipe]").click();
+  });
   $("[data-to-play]").addEventListener("click", () => {   // the bar's Play button goes down to the last step
     ($("[data-start-game]") || $(".bb-play button")).focus({ preventScroll: true }); $(".bb-play").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
