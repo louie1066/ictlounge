@@ -215,7 +215,7 @@
     ["octopus", "Octopus", "#f573c0", octopus],
     ["bunny", "Bunny", "#7fe0c3", bunny],
     ["vampire", "Vampire", "#a3122f", vampire],
-    ["chef", "Chef", "#ff7a59", chef]
+    ["chef", "Chef Lyn", "#ff7a59", chef]
   ];
 
   g.SnakesCharacters = {
