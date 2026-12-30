@@ -1,4 +1,4 @@
-"""Put the faded ComputeLounge logo in the top right corner of every mind map PDF.
+"""Put the ComputeLounge header logo, faded as a watermark, in the top right corner of every mind map PDF.
 
 Run from the repo root after new maps are imported:  python3 scripts/stamp_mind_maps.py   (needs: pip install pymupdf)
 Each page is shrunk by a few per cent to make a clear strip for the logo, so nothing is covered.
@@ -6,50 +6,50 @@ The maps stay vectors with searchable text. A stamped PDF is marked and skipped 
 Then run scripts/make_mind_maps.py again if the thumbnails need the logo.
 """
 import pathlib
-import xml.etree.ElementTree as ET
+import re
 
 import pymupdf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAPS = ROOT / "files" / "mind-maps"
-LOGO = ROOT / "images" / "brand" / "computelounge-logo-faded-light.svg"
-MARK = "computelounge-logo"
-OPACITY = 0.45   # a little stronger than on the web pages, so it still shows when printed
-VIEW = (30, 30, 410, 200)   # the logo file's viewBox
+LOGO = ROOT / "images" / "brand" / "computelounge-logo-header-v6.svg"   # the desktop header logo
+MARK = "computelounge-header-logo"
+STRENGTH = 0.45   # 1 is full colour; lower is a fainter watermark
+INK = {"#ffffff": "#435a6e", "#e0f2fe": "#435a6e"}   # the header's white lettering would not show on paper
 
 
-def draw_logo(page, box):
-    """Redraw the logo's squares and polygons inside box."""
-    scale = box.width / VIEW[2]
-    point = lambda x, y: pymupdf.Point(box.x0 + (x - VIEW[0]) * scale, box.y0 + (y - VIEW[1]) * scale)
-    shape = page.new_shape()
-    for el in ET.parse(LOGO).iter():
-        tag, a = el.tag.split("}")[-1], el.attrib
-        if tag == "rect":
-            x, y, w, h = (float(a[k]) for k in ("x", "y", "width", "height"))
-            shape.draw_rect(pymupdf.Rect(point(x, y), point(x + w, y + h)))
-        elif tag == "polygon":
-            n = [float(v) for v in a["points"].replace(",", " ").split()]
-            shape.draw_polyline([point(x, y) for x, y in zip(n[::2], n[1::2])] + [point(n[0], n[1])])
-        else:
-            continue
-        shape.finish(fill=tuple(int(a["fill"][i:i + 2], 16) / 255 for i in (1, 3, 5)), color=None,
-                     fill_opacity=OPACITY, closePath=True)
-    shape.commit()
+def watermark_logo():
+    """The header logo as a faded vector PDF page, trimmed to the drawing."""
+    def fade(match):
+        colour = INK.get(match.group(1).lower(), match.group(1))
+        rgb = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+        return 'fill="#%02x%02x%02x"' % tuple(round(255 - (255 - c) * STRENGTH) for c in rgb)
+
+    svg = re.sub(r'fill="(#[0-9a-fA-F]{6})"', fade, LOGO.read_text(encoding="utf-8"))
+    with pymupdf.open(stream=svg.encode(), filetype="svg") as drawing:
+        logo = pymupdf.open("pdf", drawing.convert_to_pdf())
+    used = pymupdf.Rect()
+    for item in logo[0].get_drawings():
+        used |= item["rect"]
+    logo[0].set_cropbox(used)
+    return logo
 
 
 def stamp(src):
     out = pymupdf.open()
+    logo = watermark_logo()
+    aspect = logo[0].rect.width / logo[0].rect.height
     for n, old in enumerate(src):
         w, h = old.rect.width, old.rect.height
         big = w > 1000                                      # A3, otherwise A4
-        logo_w, logo_h, top = (62, 30.2, 8) if big else (46, 22.4, 6)
+        logo_h, top = (27, 8) if big else (20, 6)
+        logo_w = logo_h * aspect
         margin = 22.9 if big else 17.6                      # white space already above the map
         strip = top + logo_h + 3 - margin                   # extra room the logo needs
         k = (h - strip) / h
         page = out.new_page(width=w, height=h)
         page.show_pdf_page(pymupdf.Rect((w - w * k) / 2, strip, (w + w * k) / 2, h), src, n)
-        draw_logo(page, pymupdf.Rect(w - margin - logo_w, top, w - margin, top + logo_h))
+        page.show_pdf_page(pymupdf.Rect(w - margin - logo_w, top, w - margin, top + logo_h), logo, 0)
     out.set_toc(src.get_toc())
     out.set_metadata({**src.metadata, "keywords": MARK})
     return out
