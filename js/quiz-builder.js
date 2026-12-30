@@ -37,7 +37,7 @@
     filled.forEach((o, i) => { if (o) { if (i === q.correct) correct = options.length; options.push(o); } });
     return { q: q.q.trim(), options: options, correct: correct, secs: q.secs, explain: q.explain.trim(), img: q.img, alt: q.alt.trim() };
   }
-  const ALL_OF = /\b(all|none|both|neither|either|any) of (the above|these|them)\b/i;
+  const ALL_OF = /^\s*(all|none|both|neither|either|any) of (the above|these|them)\b/i;
   function problem(q) {
     const t = tidy(q);
     if (!t.q) return "Type the question.";

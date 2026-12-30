@@ -7865,7 +7865,7 @@ QUIZ_SET_SKIP = re.compile(r"\b(this (course|site|case)|than by 100 here|(the|th
                            r"(games|customers|orders|order_items|flat_orders|staff|visits) table|(FROM|points at the) games)\b", re.I)
 
 
-QUIZ_ALL_OF = re.compile(r"\b(all|none|both|neither|either|any) of (the above|these|them)\b", re.I)   # the same words as ALL_OF in js/quiz-builder.js
+QUIZ_ALL_OF = re.compile(r"^(all|none|both|neither|either|any) of (the above|these|them)\b", re.I)   # the same words as ALL_OF in js/quiz-builder.js
 
 
 def quiz_set_row(ask, right, wrong, explain, secs=0):
