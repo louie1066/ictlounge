@@ -12481,3 +12481,29 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 a.tq-set:hover { background: var(--current-row); color: var(--link); }
 .tq-set[aria-current] { background: var(--accent-cyan); border-color: var(--accent-cyan); color: var(--bg); }
 @media (max-width: 479.98px) { .tq-table:not(.tq-table--card) .tq-links a { flex: 1 1 100%; } }
+
+/* ---------- Tablet portrait pictures (768px to 1023px), pages marked .tablet-pics by generate.py ---------- */
+/* Pictures sit as on desktop: beside the text, or half width, instead of filling the card. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  /* Show the beside-the-text copy of a picture and hide the full width one. */
+  .tablet-pics .figure-group:has(> .lesson-figure--desktop:only-child) { display: grid; }
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--desktop { display: block; }
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--cropped.lesson-figure--desktop:not(.is-wide) { display: flex; }
+  .tablet-pics .figure-group:has(> .lesson-figure--phone:only-child) { display: none; }
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--phone.lesson-figure--phone { display: none; }
+  /* A single picture floats to the right of the text. */
+  .tablet-pics .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
+    float: right; width: 40%; margin: 4px 0 16px 24px; grid-template-columns: 1fr;
+  }
+  /* Lists and boxes stop at the floated picture; headings with lines start below it. */
+  .tablet-pics .lesson-card :is(ul, ol, .callout, .keyterm, .remember, .table-wrap, .keywords) { display: flow-root; }
+  .tablet-pics .lesson-card :is(h3.section-divider, .numbered-section, .activity) { clear: right; }
+  .tablet-pics .lesson-card > .figure-group + h2 { border-top: 0; margin-top: 0; padding-top: 0; }
+  /* Labelled diagrams that are half width on desktop are half width here too. */
+  .tablet-pics .lesson-card .lesson-figure.lesson-figure--half { width: 50%; margin-left: 0; margin-right: auto; }
+  .tablet-pics .lesson-card .figure-group.figure-group:has(> .lesson-figure--half-card) {
+    width: 50%; margin: 28px auto 28px 0; grid-template-columns: minmax(0, 1fr);
+  }
+  /* The picture on the unit page floats beside the introduction. */
+  .tablet-pics .unit-hero { float: right; width: 40%; margin: 4px 0 16px 24px; }
+}
