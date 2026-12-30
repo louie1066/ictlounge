@@ -335,3 +335,13 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 /* "Untick all" removes everything at once, so it stands out in solid red. */
 .bb-chosen [data-untick-all] { border-color: #b42318; background: #b42318; color: #fff; font-weight: 800; }
 .bb-chosen [data-untick-all]:hover { border-color: #8a1a12; background: #8a1a12; color: #fff; }
+
+/* The join-by-code box: its own purple panel, so players find it at once. */
+.sl-joinform { gap: 12px; margin-top: 8px; padding: 16px; border: 3px solid #6a35e8; border-radius: 16px; background: rgba(106, 53, 232, 0.12); box-shadow: 0 6px 18px rgba(106, 53, 232, 0.28); }
+.sl-joinform h3 { margin: 0; font-size: 1.45rem; }
+.sl-joinform .bb-row { align-items: flex-end; }
+.sl-joinform .np-field { flex: 1 1 8rem; min-width: 0; max-width: 18rem; }
+.sl-joinform .pdf-text { width: 100%; min-width: 0; min-height: 56px; border: 2px solid #6a35e8; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.12em; text-align: center; }
+.sl-joinform .pdf-text::placeholder { font-weight: 400; opacity: 0.6; }
+.sl-joinform .quiz-button { min-height: 56px; padding-inline: 28px; border-color: #6a35e8; background: #6a35e8; color: #fff; font-size: 1.2rem; font-weight: 800; }
+.sl-joinform .quiz-button:hover { border-color: #5326c4; background: #5326c4; color: #fff; }
