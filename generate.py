@@ -11410,6 +11410,10 @@ MD_SCRIPTS = ("vendor/markdown-it/markdown-it-15.2.0.umd.min.js", "vendor/markdo
               "vendor/markdown-it/markdown-it-task-lists-2.1.1.min.js", "md-run.js")
 
 
+# Full screen tasks with the instructions on the left (js/full-steps.js): every course lesson page except Code with Clackety, which has its own version
+PC_FULL_STEPS = '<link rel="stylesheet" href="../css/full-steps.css">\n  <script src="../js/full-steps.js" defer></script>\n  '
+
+
 def pc_scripts(course, start=False):
     """The two scripts of a course page (start: the start page, which can have a "Check what you know" quiz). py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
@@ -11946,7 +11950,7 @@ def main():
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{lesson['title']}: {course['crumb']} Section {section['number']} | Compute Lounge",
                 description=lesson["summary"], nav_active=course["nav"], content=pycourse_lesson_content(section, lesson),
-                path=page, share=True, extra_head=scripts))
+                path=page, share=True, extra_head=scripts + ("" if course["lang"] == "clack" else PC_FULL_STEPS)))
             paths.append(page)
             page_count += 1
         for section in course["sections"]:   # section notes pages (content/<course>/notes-N.json)
