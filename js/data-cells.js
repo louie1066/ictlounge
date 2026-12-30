@@ -326,6 +326,7 @@
       return Py.run(c.n, c.area.value, function (t) {
         if (!c.text) { c.text = el("pre", "dp-text"); c.out.appendChild(c.text); c.out.hidden = false; }
         c.text.textContent += t;
+        c.text.classList.toggle("dp-cols", (c.text.textContent.match(/^.{0,100}\S {2,}\S.{0,100}$/gm) || []).length > 1);   // columns, as info() prints them
       }).then(function (r) { return r; }, function () { return { ended: "stop" }; }).then(function (r) {
         showRunning(c, false);
         c.ran = !r.ended && !r.broken;

@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=2", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=3", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -88,7 +88,10 @@
     case "NameError":
       if (LIBS[e.name]) { return "Python does not know " + e.name + " yet. First run a cell with: import " + LIBS[e.name] + " as " + e.name; }
       return "Python does not know the name " + e.name + "." + (did || " If you make it in another cell, run that cell first. If not, check the spelling.");
-    case "KeyError": return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
+    case "KeyError":
+      if (/^\('/.test(e.name)) { return "To choose more than one column, use two pairs of square brackets: df[[\"name\", \"bikes\"]]"; }
+      if (/not found in axis/.test(m) && e.near === e.name) { return "drop looks for a row called " + e.name + ". To leave out a column, write: columns=\"" + e.name + "\""; }
+      return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
     case "FileNotFoundError": return "There is no file called " + e.name + "." + (did || " Check the file name.");
     case "ModuleNotFoundError": return "There is no library called " + e.name + " here." + did;
     case "AttributeError": return (e.name ? "This value has nothing called " + e.name + "." : "This value cannot do that.") + (did || " Check the spelling.");
@@ -103,13 +106,15 @@
     case "ZeroDivisionError": return "You cannot divide by zero.";
     case "IndexError": return "There is no value at this position. Positions start at 0.";
     case "TypeError":
+      if (/for [&|]:|'r?(and|or)_'/.test(m)) { return "Python works out & and | first. Put round brackets around each test: (test 1) & (test 2)"; }
       if (/^ufunc|did not contain a loop/.test(m)) { return "This array holds text, so Python cannot do maths with it. Look for quote marks around a number."; }
       if (/between instances of 'list'/.test(m)) { return "You cannot compare a whole list with a number. Turn the list into an array first: np.array(...)"; }
       if (/must be str|concatenate str|unsupported operand/.test(m)) { return "Text and numbers cannot be used together here. Check the type of each value."; }
       return "One of the values has the wrong type for this.";
     case "ValueError":
       if (/broadcast|lengths must match|same length/i.test(m)) { return "The two arrays do not have the same length."; }
-      if (/truth value/.test(m)) { return "This is many True and False values, not one. Use the mask inside square brackets."; }
+      if (/truth value/.test(m)) { return "This is many True and False values, not one. Use the mask inside square brackets. To join two tests, use & or | and put round brackets around each test."; }
+      if (/Location based indexing/.test(m)) { return "iloc needs positions, which are numbers. To use a label or a column name, write loc."; }
       return "The type is right, but the value is not possible here.";
     case "MemoryError": return "This needs more memory than the browser has.";
     case "TooMuch": return "The program printed too much, so it was stopped. Look for a loop that never ends.";

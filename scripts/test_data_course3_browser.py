@@ -3,6 +3,7 @@ Run python3 generate.py first, then: python3 scripts/test_data_course3_browser.p
 For each step: Try it and Run all work (or stop with the error that the lesson plans), the starter does not pass, the solution passes, Continue opens the next step, and nothing is wider than the screen."""
 import http.server
 import json
+import re
 import sys
 import threading
 from functools import partial
@@ -80,7 +81,7 @@ with sync_playwright() as p:
             if st["type"] == "fill":
                 answers = json.loads(step.locator("[data-pc-fill]").get_attribute("data-answers"))
                 for a in answers:
-                    step.locator(".pc-tile:not([disabled])").filter(has_text=a).first.click() if not step.locator("[data-pc-tile]", has_text=a).count() == 0 else say(where, "no tile", a)
+                    step.locator(".pc-tile:not([disabled])").filter(has_text=re.compile(rf"^\s*{re.escape(a)}\s*$")).first.click() if not step.locator("[data-pc-tile]", has_text=a).count() == 0 else say(where, "no tile", a)
                 check = step.locator("[data-pc-action]")
                 if check.count() and check.first.is_visible():
                     check.first.click()

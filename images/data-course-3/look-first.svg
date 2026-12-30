@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three ways to look at a new table. A table of stations with the columns name, bikes and area starts with Harbour, Castle and Market. head() shows the first 5 rows, index 0 to 4. info() lists the columns, how many values are filled and the types: name has 11 values of the type str, bikes has 11 of the type int64 and area has 11 of the type str. describe() sums up the bikes numbers: mean 23.2, median 22, smallest 10 and biggest 40.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three ways to look at a new table</text>
+  <rect x="150" y="54" width="340" height="112" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="151" y="55" width="338" height="27" fill="#f1f5f9"/>
+  <text x="158" y="73.04" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="198" y="73.04" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="328" y="73.04" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="398" y="73.04" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area</text>
+  <text x="158" y="101.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="198" y="101.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="328" y="101.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="398" y="101.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <text x="158" y="129.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="198" y="129.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="328" y="129.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="398" y="129.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <text x="158" y="157.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="198" y="157.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="328" y="157.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">25</text>
+  <text x="398" y="157.04" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <path d="M190 54V166" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 54V166" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M390 54V166" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 82H490" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 110H490" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 138H490" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 166V182" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M114 182H526" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M114 182V212" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M320 182V212" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M526 182V212" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="216" width="196" height="252" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="40" y="228" width="148" height="40" rx="10" fill="#0b1220"/>
+  <text x="78.0 90.0 102.0 114.0 126.0 138.0" y="255.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">head()</tspan></text>
+  <text x="114" y="294" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">the first</text>
+  <text x="114" y="318" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">5 rows</text>
+  <rect x="26" y="334" width="176" height="124" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="222" y="216" width="196" height="252" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="246" y="228" width="148" height="40" rx="10" fill="#0b1220"/>
+  <text x="284.0 296.0 308.0 320.0 332.0 344.0" y="255.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">info()</tspan></text>
+  <text x="320" y="294" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">columns, filled</text>
+  <text x="320" y="318" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">values, types</text>
+  <rect x="232" y="334" width="176" height="124" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="428" y="216" width="196" height="252" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="452" y="228" width="148" height="40" rx="10" fill="#0b1220"/>
+  <text x="466.0 478.0 490.0 502.0 514.0 526.0 538.0 550.0 562.0 574.0" y="255.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">describe()</tspan></text>
+  <text x="526" y="294" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">mean, median,</text>
+  <text x="526" y="318" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">min, max</text>
+  <rect x="438" y="334" width="176" height="124" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="44" y="357" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="62" y="344" width="120" height="15" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="44" y="380" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="62" y="367" width="60" height="15" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="44" y="403" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="62" y="390" width="75" height="15" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="44" y="426" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="62" y="413" width="36" height="15" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="44" y="449" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="62" y="436" width="54" height="15" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="240" y="366" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="308" y="366" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">11</text>
+  <text x="340" y="366" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">str</text>
+  <text x="240" y="400" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="308" y="400" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">11</text>
+  <text x="340" y="400" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">int64</text>
+  <text x="240" y="434" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area</text>
+  <text x="308" y="434" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">11</text>
+  <text x="340" y="434" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">str</text>
+  <text x="456" y="360" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">mean</text>
+  <text x="596" y="360" font-size="17" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">23.2</text>
+  <text x="456" y="388" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">median</text>
+  <text x="596" y="388" font-size="17" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">22</text>
+  <text x="456" y="416" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">min</text>
+  <text x="596" y="416" font-size="17" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <text x="456" y="444" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">max</text>
+  <text x="596" y="444" font-size="17" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+</svg>

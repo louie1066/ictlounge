@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One or two pairs of brackets. df["bikes"], with one pair, gives a Series: one column, 40, 20 and 25, with the index 0, 1, 2. df[["name", "bikes"]], with two pairs, gives a table with the columns name and bikes: Harbour 40, Castle 20 and Market 25.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One pair of brackets, or two?</text>
+  <rect x="16" y="56" width="608" height="188" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="90" font-size="21" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">One pair: a Series</text>
+  <text x="36" y="222" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">one column, with index</text>
+  <rect x="36" y="124" width="280" height="48" rx="10" fill="#0b1220"/>
+  <text x="110.0 122.0 134.0 146.0 158.0 170.0 182.0 194.0 206.0 218.0 230.0" y="155.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df[</tspan><tspan fill="#86efac">"bikes"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <path d="M330 148H436" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="466" y="117" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="490" y="90" width="90" height="40" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="535.0" y="117.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <text x="466" y="157" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="490" y="130" width="90" height="40" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="535.0" y="157.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <text x="466" y="197" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="490" y="170" width="90" height="40" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="535.0" y="197.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">25</text>
+  <rect x="16" y="260" width="608" height="204" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="294" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Two pairs: a table</text>
+  <text x="36" y="436" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">names in a list</text>
+  <rect x="36" y="338" width="280" height="48" rx="10" fill="#0b1220"/>
+  <text x="62.6 73.4 84.2 95.0 105.8 116.6 127.4 138.2 149.0 159.8 170.6 181.4 192.2 203.0 213.8 224.6 235.4 246.2 257.0 267.8 278.6" y="368.48" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df[[</tspan><tspan fill="#86efac">"name"</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#86efac">"bikes"</tspan><tspan fill="#e2e8f0">]]</tspan></text>
+  <path d="M330 362H368" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="376" y="290" width="236" height="152" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="377" y="291" width="234" height="37" fill="#f1f5f9"/>
+  <text x="384" y="315.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="424" y="315.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="540" y="315.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="384" y="353.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="424" y="353.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="540" y="353.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="384" y="391.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="424" y="391.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="540" y="391.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="384" y="429.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="424" y="429.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="540" y="429.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">25</text>
+  <path d="M416 290V442" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M532 290V442" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 328H612" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 366H612" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 404H612" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>
