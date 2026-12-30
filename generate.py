@@ -2753,18 +2753,21 @@ def mind_back(key):
 
 
 def unit_revision_links(key, unit, built):
-    """The row under the intro of a unit overview page: Summary Notes, Mind Map, Summary Test. A part the unit does not have is left out."""
+    """The unit's revision links for the "Study for this unit" card: (Summary Notes and Mind Map, Summary Test), as two
+    strings so the quiz sits between them. A part the unit does not have is "". IGCSE ICT only."""
     summary = next((i for i in built if i.get("is_summary")), None)
     test = next((i for i in built if i.get("is_test")), None)
     found = mind_map(key, unit)
-    links = []
+    links, after = [], ""
+    if key != MIND_COURSE:
+        return "", ""
     if summary:
         links.append(f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(summary["id"])}.html">Summary Notes</a>')
     if found:
         links.append(f'<a class="quiz-button pdf-secondary" href="../{found["pdf"]}" {NEW_TAB}>Mind Map</a>')
     if test:
-        links.append(f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(test["id"])}.html">Summary Test</a>')
-    return f'\n<p class="quiz-buttons unit-revision">{"".join(links)}</p>' if links and key == MIND_COURSE else ""
+        after = f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(test["id"])}.html">Summary Test</a>'
+    return "".join(links), after
 
 
 def mind_terms():
@@ -3237,15 +3240,19 @@ def shop_page(guide=None):
             f'{body}</article>\n<aside class="lesson-side" aria-label="Explore the site">\n{explore_card()}</aside>\n</div>')
 
 
-def unit_tools_card(key, topic):
-    """Links from a unit page to the quiz (with this unit ticked) and the past paper builder. "" if the unit has no questions."""
+def unit_tools_card(key, topic, built):
+    """The "Study for this unit" card: Summary Notes, Mind Map, the quiz (with this unit ticked), Summary Test and the past
+    paper builder, in the order a student would use them. "" if the unit has none of them."""
+    notes, test = unit_revision_links(key, slug(topic), built)
+    quiz = paper = ""
     if key == "igcse-ict" and (ROOT / "content" / "tests" / f"{slug(topic)}.json").exists():
         query = f"part={key}&unit={urllib.parse.quote(topic)}"
-    else:
+        quiz = f'<a class="quiz-button pdf-secondary" href="../tools/blast-off-quiz.html?{esc(query)}">Play a quiz on this unit</a>'
+        paper = '<a class="quiz-button pdf-secondary" href="../tools/past-paper-finder.html">Build a topic past paper</a>'
+    links = notes + quiz + test + paper
+    if not links:
         return ""
-    return ('<section class="lesson-card unit-practise">\n<h2>Test this unit</h2>\n<p class="quiz-buttons">'
-            f'<a class="quiz-button" href="../tools/blast-off-quiz.html?{esc(query)}">Play a quiz on this unit</a>'
-            '<a class="quiz-button pdf-secondary" href="../tools/past-paper-finder.html">Build a topic past paper</a></p>\n</section>\n')
+    return f'<section class="lesson-card unit-practise">\n<h2>Study for this unit</h2>\n<p class="quiz-buttons">{links}</p>\n</section>\n'
 
 
 def unit_page(key, topic, lessons, preview):
@@ -3260,8 +3267,6 @@ def unit_page(key, topic, lessons, preview):
     description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
     if len(description) < 90:
         description += f" Lessons, notes and syllabus requirements for {name}."
-    if lead:   # Summary Notes, Mind Map and Summary Test, straight under the intro paragraph
-        body = body[:lead.end()] + unit_revision_links(key, unit, built) + body[lead.end():]
     unit_title = built[0]["unit_title"] if built else topic
     name = CATEGORIES[key][0]
     # Same full/short names as the lesson breadcrumb: full names on desktop, short names on one line on phones.
@@ -3340,7 +3345,7 @@ def unit_page(key, topic, lessons, preview):
         f'{intro}\n'
         '</section>\n'
         f'{booklet_card(unit)}'
-        f'{unit_tools_card(key, topic)}'
+        f'{unit_tools_card(key, topic, built)}'
         f'{syllabus}\n'
         f'{foot}'
         '</article>\n'
