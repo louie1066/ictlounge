@@ -3333,7 +3333,7 @@ def unit_page(key, topic, lessons, preview):
             f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n') if pager else ""
     content = (
         '<div class="lesson-layout">\n'
-        '<article class="lesson">\n'
+        f'<article class="lesson{" tablet-pics" if unit in TABLET_PICTURE_UNITS else ""}">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(unit_title)}</h1>\n'
@@ -4925,6 +4925,10 @@ def lesson_byline(lesson):
     return f'<p class="lesson-byline">Written and checked by a practising IT teacher.{when}</p>\n'
 
 
+# Units whose pictures follow the desktop layout on tablets too (css .tablet-pics). Unit 1 is the trial (30 Dec 2026).
+TABLET_PICTURE_UNITS = {"types-of-computers"}
+
+
 def lesson_content(lesson, lessons, preview=False):
     """Body of one teaching lesson: breadcrumb, title, summary, key words, the converted lesson body,
     and the right column: course units, "In this unit" and "On this page". On desktop the last card is sticky (see the
@@ -4996,7 +5000,7 @@ def lesson_content(lesson, lessons, preview=False):
     stacked = bool(on_page) and lesson["course_key"] == "igcse-ict"
     return (
         '<div class="lesson-layout">\n'
-        '<article class="lesson">\n'
+        f'<article class="lesson{" tablet-pics" if lesson["unit"] in TABLET_PICTURE_UNITS else ""}">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(lesson["unit_title"] + ": Multiple Choice Test" if lesson.get("is_test") else lesson["unit_title"] + ": Unit Summary" if lesson.get("is_summary") else lesson["title"])}</h1>\n'
