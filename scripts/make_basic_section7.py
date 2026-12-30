@@ -244,7 +244,7 @@ lessons = [
     "after": "<ul><li>The meteor and the alien take two lives. The astronaut is saved.</li><li>Delete line 60 and run it again. Now lives is 0, because the astronaut took a life too.</li></ul>", "remember": REM7[4]},
    quiz("A meteor is at row 12, in the same column as the ship. What does line 615 do?", ["It skips the ship check", "It takes a life", "It adds 1 to saved", "It moves the ship"], 2, "12 is less than 19, so the meteor is too high to touch the ship."),
    quiz("What will this program show?", ["2", "3", "1", "0"], 0, "Only k=2 is less than 3, so only one life is lost.", predict=True, code=L("10 LET lives=3", "20 FOR k=2 TO 4", "30 IF k<3 THEN LET lives=lives-1", "40 NEXT k", "50 PRINT lives")),
-   quiz("What is line 1130, GO TO 1200, for?", ["It jumps over the crash lines after a catch", "It ends the game", "It makes the border black", "It starts a new astronaut"], 1, "Without it, the program goes on to line 1140, and a catch costs a life."),
+   quiz("What is line 1130, GO TO 1200, for?", ["It jumps over the crash lines after a catch", "It jumps back to the start after a game ends", "It jumps to the crash lines so a life is lost", "It waits for 1200 frames before the next catch"], 1, "Without it, the program goes on to line 1140, and a catch costs a life."),
    true_false("An astronaut that touches the ship takes one life.", False, "False. An astronaut adds 1 to saved. Only meteors and aliens take a life."),
    {"type": "fill", "ask": "Complete the crash lines. The border is red for a moment.", "code": L("1140 LET lives=[[lives-1]]", "1150 BORDER [[2]]", "1160 [[PAUSE]] 10", "1170 BORDER [[0]]"), "extra": ["lives+1", "STOP"],
     "explain": "Take one life, make the border red (2), wait, and make it black (0) again."},

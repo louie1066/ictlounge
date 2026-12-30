@@ -932,8 +932,8 @@
      "options": [
       "All 40 games",
       "Only game 1",
-      "None of them",
-      "Only the games with a price already"
+      "No games at all",
+      "Only the last game added"
      ],
      "answer": 0,
      "explain": "With no WHERE, UPDATE changes every row. All 40 games cost 4.99 now, and there is no undo."

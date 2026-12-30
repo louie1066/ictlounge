@@ -446,7 +446,7 @@ lessons.append({"id": "section-7-quiz-and-project", "title": "Quiz and Project: 
    "options": ["It must always have a value", "It can only hold numbers", "It cannot be changed", "It is the primary key"], "answer": 0,
    "explain": "NOT NULL is a rule: a row with that column empty is refused."},
   {"type": "quiz", "ask": "What does DEFAULT do?",
-   "options": ["Gives a value for when the column is left out of the INSERT", "Makes the column the primary key", "Stops anyone changing the column", "Deletes the column"], "answer": 0,
+   "options": ["Gives a value for when the column is left out of the INSERT", "Gives a value that replaces whatever you type in the INSERT", "Makes sure that no two rows have the same value in that column", "Stops a row being added when the column is left out of INSERT"], "answer": 0,
    "explain": "DEFAULT is the starting value. It is used when you do not give the column a value."},
   {"type": "quiz", "ask": "True or false? After ADD COLUMN, the rows that were already there get NULL in the new column, unless the column has a DEFAULT.",
    "options": ["True", "False"], "answer": 0,

@@ -168,7 +168,7 @@ def lessons():
              "html": "<p>The quickest report takes two clicks.</p><!--term--><p>Try it:</p><ol><li>Click the table <strong>Animals</strong> in the Navigation Pane. (On a phone, tap it. It opens, and that is fine.)</li><li>Click the button <strong>Report</strong>.</li><li>Scroll to the right. Do you see a dashed line?</li></ol>",
              "terms": [term("Report tool")], "image": img("report-in-one-click"), "base": rescue(),
              "after": "<p>There is a column for each of the 7 fields, and a line for each of the 8 records. The dashed line is the edge of the page. This report is too wide for the paper. You will mend that in Lesson 6.</p>"},
-            {"type": "quiz", "ask": "What do you do before you click Report?", "options": ["Click the table or query you want", "Open Print Preview", "Type the title", "Delete the old form"], "answer": 0,
+            {"type": "quiz", "ask": "What do you do before you click Report?", "options": ["Click the table or query you want", "Open a blank page in Print Preview", "Type the report title into a table", "Save the table as a new database"], "answer": 0,
              "explain": "Access makes the report for the table or query that you clicked in the Navigation Pane.", "pos": 1},
             {"type": "learn", "title": "Read it, then save it",
              "html": "<p>A new report opens in Layout View, the view for changing how it looks. To read it, use a different view.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Report View</strong>. The boxes around the headings are gone.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> or click <strong>Save</strong>. Type the name <strong>Animal report</strong>.</li><li>Close the report, and open it again from the Navigation Pane.</li></ol>",

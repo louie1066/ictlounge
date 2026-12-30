@@ -365,9 +365,9 @@
      "ask": "In foreach ($games as $game), what does $game hold?",
      "options": [
       "One item, a new one in each repeat",
-      "The whole list",
-      "The number of items",
-      "The index of the item"
+      "The whole list, again in each repeat",
+      "The number of items in the list so far",
+      "The position of the item in the list"
      ],
      "answer": 0,
      "explain": "$games is the whole list. In each repeat, $game holds the next item.",

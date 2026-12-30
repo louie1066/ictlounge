@@ -211,7 +211,7 @@ lessons = [
         ["This code has a mistake on purpose. Press Try it, then Run. It shows `12`, then an error.", "`tax` works only inside `bill`. Delete the last line to fix the program."],
         ("js-local-variable", "local"), [("let tax = 2;", "Inside a function, this is local.")], rem=5,
         py="Python has local variables too. A variable made inside a function is not available outside it."),
-  quiz("Why is reuse a good idea?", ["You write and fix the code in one place", "It makes the code longer", "It stops all errors", "It makes the text bigger"], "One function means one place to write the code and one place to fix it."),
+  quiz("Why is reuse a good idea?", ["You write and fix the code in one place", "The code runs faster each time you use it", "You can never get an error in your code", "The browser writes the function for you"], "One function means one place to write the code and one place to fix it."),
   quiz("", ["3, 5", "1, 1", "3, 3", "2, 4"], "The function adds 1 each time: 2 + 1 is 3, and 4 + 1 is 5.",
        code=L("function next(n) {", "  let answer = n + 1;", "  return answer;", "}", "console.log(next(2));", "console.log(next(4));")),
   fill("Show the price of 1, 2 and 3 tickets.", L("function cost(n) {", "  return n * 4;", "}", "[[for]] (let i = 1; i <= 3; i++) {", "  console.log([[cost]]([[i]]));", "}"), ["if", "return", "n"],

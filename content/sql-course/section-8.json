@@ -1598,10 +1598,10 @@
      "type": "quiz",
      "ask": "What does ON do in a JOIN?",
      "options": [
-      "It picks the first row",
-      "It sorts the result",
+      "It says which table comes first",
+      "It says what order to sort rows in",
       "It says which two columns must match",
-      "It counts the rows"
+      "It says which columns to show"
      ],
      "answer": 2,
      "explain": "ON gives the matching rule, such as orders.customer_id = customers.customer_id."

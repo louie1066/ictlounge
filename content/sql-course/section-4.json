@@ -328,8 +328,8 @@
      "options": [
       "genre",
       "price",
-      "Both at the same time",
-      "Neither of them"
+      "id",
+      "title"
      ],
      "answer": 0,
      "explain": "SQL sorts by the first column. It only looks at price when two games have the same genre."
@@ -1541,9 +1541,9 @@
      "ask": "What does ORDER BY genre, price DESC do?",
      "options": [
       "Sorts by genre, then biggest price first inside each genre",
-      "Sorts by price, then by genre",
-      "Shows only the genre and price columns",
-      "Shows the biggest genre first"
+      "Sorts by price, biggest first, then by genre inside each price",
+      "Sorts by genre, then smallest price first inside each genre",
+      "Sorts by genre and price, with the biggest first for both of them"
      ],
      "answer": 0,
      "explain": "The first column is sorted first. The second column only sorts rows that have the same genre."
@@ -1565,9 +1565,9 @@
      "ask": "Why add a tie-breaker to a top 10 list?",
      "options": [
       "Tied rows then always come out in the same order",
-      "The list gets longer",
-      "SQL counts the rows faster",
-      "Empty values are hidden"
+      "The list then shows more than ten rows when there is a tie",
+      "Tied rows are then removed so that only one of them is shown",
+      "SQL can then find the top ten without sorting all of the rows"
      ],
      "answer": 0,
      "explain": "Without a tie-breaker, SQL can put tied rows in any order, so the top 10 may change."

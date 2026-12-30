@@ -93,9 +93,9 @@
      "ask": "Why does style=\"background-colour: pink\" not colour the background?",
      "options": [
       "Code must use the American spelling: background-color",
-      "Pink is not a colour name",
-      "The colon should be an equals sign",
-      "Styles cannot go in a p tag"
+      "The name needs a capital letter: Background-Colour",
+      "Pink is too light to be used as a background colour",
+      "The colon after the name should be an equals sign"
      ],
      "answer": 0,
      "explain": "The browser only knows background-color. It skips background-colour without any message, so the background stays white."
@@ -953,9 +953,9 @@
      "ask": "Why is red text on a green background a bad choice?",
      "options": [
       "The two colours are about equally light, so the text does not stand out",
-      "Red and green are not colour names",
-      "You cannot use two colours at once",
-      "Green is too dark for any text"
+      "Red and green are colours that most screens cannot show together",
+      "The browser cannot colour the text and the background at once",
+      "Green is darker than any text colour, so it hides all of the letters"
      ],
      "answer": 0,
      "explain": "Contrast comes from one colour being light and one being dark. Red and green are about the same lightness, so the text is hard to see."
@@ -1105,9 +1105,9 @@
      "ask": "How many numbers are inside rgb( )?",
      "options": [
       "Three: red, green and blue",
-      "Two",
-      "Four",
-      "One"
+      "Three: red, yellow and blue",
+      "Six: two for each colour",
+      "Two: a colour and a shade"
      ],
      "answer": 0,
      "explain": "An rgb code has three numbers, for red, green and blue, each from 0 to 255."

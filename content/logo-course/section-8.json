@@ -662,9 +662,9 @@
      "ask": "What makes each line of a spiral longer than the one before?",
      "options": [
       "Adding to a variable every time round",
-      "A bigger REPEAT number",
-      "Lifting the pen",
-      "A bigger turn"
+      "Using a bigger number after the word REPEAT",
+      "Turning a little further every time round",
+      "Writing a longer list inside the brackets"
      ],
      "answer": 0,
      "explain": "MAKE \"len :len + 6 makes the number in the box bigger, so the next FD :len goes further."
@@ -997,9 +997,9 @@
      "ask": "Why does the colourful ring use SETBG black?",
      "options": [
       "So that every colour can be seen, even white",
-      "To make the pen thicker",
-      "To make the ring bigger",
-      "Because Logo needs it"
+      "So that the pen draws thicker, brighter lines",
+      "Because the pen cannot draw on a white screen",
+      "So that black lines can be seen more clearly"
      ],
      "answer": 0,
      "explain": "Colour 7 is white. On a white screen it cannot be seen, but on black it shows up well."
@@ -1324,9 +1324,9 @@
      "ask": "What does symmetry mean?",
      "options": [
       "The pattern looks the same after you turn it",
-      "The pattern is very big",
-      "The pen is thick",
-      "The pattern is one colour"
+      "The pattern is made using one shape and one colour",
+      "The pattern gets bigger each time that you turn it",
+      "The pattern fills the whole screen from edge to edge"
      ],
      "answer": 0,
      "explain": "A symmetrical pattern, like a snowflake, looks the same after a part turn."
@@ -1984,9 +1984,9 @@
      "ask": "What happens if a procedure that uses itself has no STOP?",
      "options": [
       "It keeps going until Logo stops it with a message",
-      "It draws a perfect picture",
-      "It stops after 10 times",
-      "Nothing happens"
+      "It runs just once and then stops by itself without a message",
+      "It draws nothing because Logo will not start the procedure",
+      "It goes back to the start and then stops after ten repeats"
      ],
      "answer": 0,
      "explain": "Without a STOP it never finishes. Logo stops the program for you and shows a message."
@@ -2028,9 +2028,9 @@
      "ask": "Why does TREE stop with IF :size < 10 [STOP]?",
      "options": [
       "The branches get smaller until they are shorter than 10",
-      "10 is the biggest tree",
-      "It runs 10 times",
-      "Because of the pen"
+      "The turtle stops after it has drawn ten branches on the tree",
+      "The branches grow longer until one of them is longer than 10",
+      "The turtle reaches the edge of the screen after 10 branches"
      ],
      "answer": 0,
      "explain": "Each tree is 0.7 times the one before. The size gets smaller and smaller until it is below 10, and then STOP ends the procedure."
@@ -2230,9 +2230,9 @@
      "ask": "In RT 360 * 2 / 5, what does the 2 mean?",
      "options": [
       "The turtle goes round the middle 2 times",
-      "The star has 2 points",
-      "The lines are 2 long",
-      "Draw 2 stars"
+      "The star that is drawn has only 2 points",
+      "Each line of the star is drawn over 2 times",
+      "The turtle draws 2 separate stars"
      ],
      "answer": 0,
      "explain": "The star rule is 360 * rounds / points. The 2 is the number of rounds."
@@ -2242,9 +2242,9 @@
      "ask": "What does ARC 360 30 draw?",
      "options": [
       "A whole circle with the turtle in the middle",
-      "A half circle",
-      "A line of 360",
-      "A circle with 30 corners"
+      "A circle with a radius of 360 around the turtle",
+      "An arc of 30 degrees with the turtle in the middle",
+      "A whole circle that starts and ends at the turtle"
      ],
      "answer": 0,
      "explain": "360 is all the way round, and 30 is the radius. The turtle stays in the middle."

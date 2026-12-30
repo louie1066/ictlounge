@@ -347,7 +347,7 @@ def lessons():
             {"type": "quiz", "ask": "A title in a standard colour stays the same when you change the theme.", "options": ["True", "False"], "answer": 0,
              "explain": "True. Theme colours change with the theme. Standard colours do not."},
             {"type": "quiz", "ask": "What does Reset do?",
-             "options": ["Gives the boxes on a slide their usual look", "Deletes the words on a slide", "Takes you back to slide 1", "Closes PowerPoint"],
+             "options": ["Gives the boxes on a slide their usual look", "Deletes all the text and pictures on a slide", "Takes the show back to the very first slide", "Undoes the last change that you made to a slide"],
              "answer": 0, "explain": "Reset takes away the fonts, sizes and colours that somebody chose by hand. The words stay."},
             {"type": "fill", "ask": "Complete the sentences about themes and backgrounds.",
              "code": ["The [[Design]] tab has themes.", "Use a [[plain]] background", "behind text."],

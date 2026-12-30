@@ -168,7 +168,7 @@ lessons.append({"id": "the-foreach-loop", "title": "The foreach Loop",
         after=ul("Try it and press Run. There are three items, so the block runs three times.", "Add <code>\"Quiz\",</code> on a new line under <code>\"Golf\",</code> and run it again. You did not change the loop."),
         cheat=[{"code": "foreach ($games as $game) { }", "say": "Runs the block once for each item. $game holds the item."}]),
   quiz("In foreach ($games as $game), what does $game hold?",
-       ["One item, a new one in each repeat", "The whole list", "The number of items", "The index of the item"],
+       ["One item, a new one in each repeat", "The whole list, again in each repeat", "The number of items in the list so far", "The position of the item in the list"],
        "$games is the whole list. In each repeat, $game holds the next item."),
   learn("Build a list from an array",
         "<p>In Section 5 you built HTML lists with a counter. Now the words can come from an array. The rule is the same: <code>&lt;ul&gt;</code> goes before the loop, and <code>&lt;/ul&gt;</code> goes after it.</p>"

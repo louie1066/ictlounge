@@ -395,7 +395,7 @@ L5 = {
          "explain": "SETBG colours the screen navy. SETPC makes the pen white. The square is drawn in the pen colour."},
         {"type": "quiz", "ask": "SETBG rubs out the lines that you have already drawn.", "options": ["True", "False"], "answer": 1,
          "explain": "False. SETBG changes the colour behind the drawing. The lines stay."},
-        {"type": "quiz", "ask": "After SETBG black, why can you not see a drawing made with the normal pen?", "options": ["The pen is black too, so the lines match the background", "Black is not a colour", "SETBG is a mistake", "The screen is too small"], "answer": 0,
+        {"type": "quiz", "ask": "After SETBG black, why can you not see a drawing made with the normal pen?", "options": ["The pen is black too, so the lines match the background", "The pen is white at first, so it needs a white background", "SETBG black lifts the pen up, so no lines are drawn at all", "The background is drawn on top, so it covers up your lines"], "answer": 0,
          "explain": "The pen starts black. Black lines on a black background have no contrast, so choose a different pen."},
         {"type": "fill", "ask": "Draw a white square on a navy screen.", "code": ["[[SETBG]] navy", "SETPC [[white]]", "REPEAT 4 [FD 70 RT 90]"], "extra": ["SETPC", "black"],
          "explain": "SETBG sets the screen colour. White shows up well on navy."},

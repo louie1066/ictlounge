@@ -330,7 +330,7 @@ L6 = {
                  "<li>Fill in the gaps in two pieces of code.</li><li>Build the section project in two parts: a dashed line and a window.</li></ol>"
                  "<p>If you get stuck, go back to the lesson and read it again.</p>"},
         {"type": "quiz", "ask": "What does PU do?",
-         "options": ["Lifts the pen, so the turtle does not draw", "Makes the turtle go up", "Puts the pen down", "Hides the turtle"], "answer": 0,
+         "options": ["Lifts the pen, so the turtle does not draw", "Puts the pen down, so the turtle draws a line", "Moves the turtle up the screen without turning", "Rubs out lines as the turtle moves over them"], "answer": 0,
          "explain": "PU is pen up. The turtle can move, but it does not draw."},
         {"type": "quiz", "ask": "Which command makes the pen purple?", "options": ["SETPC purple", "SETFC purple", "PU purple", "HT purple"], "answer": 0,
          "explain": "SETPC sets the pen colour. SETFC sets the colour that FILL uses."},

@@ -273,7 +273,7 @@ def lessons():
              "after": "<p>The boxes did not move on the slide. Only their turns changed: 1, 2, 3.</p>",
              "powerpoint": ORDER, "cheat": [{"code": "Animation Pane", "say": "The list of animations"}, {"code": "Move Earlier", "say": "It comes before the one in front of it"}, {"code": "Move Later", "say": "It comes after the next one"}], "remember": REM[4]},
             {"type": "quiz", "ask": "A picture has the number 3. When does it appear?",
-             "options": ["With the third click on that slide", "On slide 3", "After 3 seconds", "Three times"],
+             "options": ["With the third click on that slide", "On the third slide of the show", "Three seconds after the slide opens", "After the third picture in the file"],
              "answer": 0, "explain": "The numbers count the clicks on one slide. Clicks 1 and 2 bring something else first."},
             {"type": "fill", "ask": "Complete the sentences.",
              "code": ["One at a time: [[By Paragraph]].", "All the animations: the [[pane]].", "Its turn: the [[number]]."],

@@ -78,7 +78,7 @@ S.lesson("keep-the-original", "Keep the Original, and Write a Cleaning Log", "Wo
         {T}
         A good line in the log says **where**, **what** and **why**. Look at this example. Could you repeat the work with it?""",
         ["Cleaning log"], sheet(table(["Where", "What I changed", "Why"], [["B3", "Harbor to Harbour", "Spelling"], ["Row 9", "Deleted", "Trip 104 was there twice"], ["C6", "Left empty", "Nobody knows the minutes"]]), 3, 4, widths=(64, 150, 184)), remember=2),
-    quiz("Which line is the most useful in a cleaning log?", ["B3: Harbor to Harbour, spelling", "Fixed some things", "Cleaned on Monday", "All good now"], "It says where, what and why. Another person can check it."),
+    quiz("Which line is the most useful in a cleaning log?", ["B3: Harbor to Harbour, spelling", "I fixed a few spelling mistakes", "Column B was checked and tidied", "Cleaned all the data on Monday"], "It says where, what and why. Another person can check it."),
     task("Your turn: complete the log", """
         Compare the **Raw** list (column A) with the **Clean** list (column B). Two cells changed. Fill in the log:
         - **D2** and **D3**: the row numbers of the two changes, with the smaller number first

@@ -308,7 +308,7 @@ def lessons():
                       "to see the rows get mixed up, then click <strong>Undo</strong>.</p>",
              "excel": WARN_BOX},
             {"type": "quiz", "ask": "Only the Points column is sorted. The Name column stays as it was. What happens?",
-             "options": ["The points end up next to the wrong names", "The names are sorted too", "Excel deletes the names", "Nothing changes"],
+             "options": ["The points end up next to the wrong names", "The names move to stay with their own points", "Excel clears the names that do not match now", "The points go back to their old order later"],
              "answer": 0, "explain": "The points move but the names do not, so each name gets someone else's points. Always sort the whole table."},
             {"type": "learn", "title": "The Sort box, and formats that move",
              "html": "<p>The <strong>Sort</strong> button opens the Sort box. It lets you choose the column to sort by, the order, and tick "
@@ -446,7 +446,7 @@ def lessons():
              "options": ["The largest number", "The smallest number", "The first number you typed", "An empty cell"],
              "answer": 0, "explain": "Largest to Smallest is descending order, so the biggest number comes first."},
             {"type": "quiz", "ask": "Where do empty cells go when you sort a column?",
-             "options": ["To the bottom, whichever order you choose", "To the top", "To the top for Z to A", "They are deleted"],
+             "options": ["To the bottom, whichever order you choose", "To the top, whichever order you choose", "To the top for A to Z, the bottom for Z to A", "They stay in the same rows as before"],
              "answer": 0, "explain": "Empty cells always go last, for A to Z and for Z to A."},
             {"type": "quiz", "ask": "Excel shows a Sort Warning. Which choice keeps each row together?",
              "options": ["Expand the selection", "Continue with the current selection", "Cancel and sort again", "Clear Filter"],

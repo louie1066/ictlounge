@@ -890,9 +890,9 @@
      "ask": "Why should headings go in order: <h1>, then <h2>, then <h3>?",
      "options": [
       "They show the plan of the page to readers, search engines and screen readers",
-      "It makes the page load faster",
-      "The browser hides an <h3> if there is no <h2>",
-      "Headings out of order show an error message"
+      "They make the page load faster because the browser reads the big text first",
+      "The browser cannot show a smaller heading until it has read a bigger one",
+      "They set the order in which the pages of a website are listed in the menu"
      ],
      "answer": 0,
      "explain": "Headings in order work like a contents page. People, search engines and screen readers use them to understand the page."

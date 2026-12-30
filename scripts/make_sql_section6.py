@@ -300,7 +300,7 @@ lessons.append({"id": "why-update-needs-where", "title": "Why UPDATE Needs WHERE
    "cheat": [{"code": "SELECT * FROM games\nWHERE game_id = 11;", "say": "Look at the rows first, with the same WHERE."}],
    "remember": REM6[4]},
   {"type": "quiz", "ask": "You run UPDATE games SET price = 4.99; with no WHERE. How many games now cost 4.99?",
-   "options": ["All 40 games", "Only game 1", "None of them", "Only the games with a price already"], "answer": 0,
+   "options": ["All 40 games", "Only game 1", "No games at all", "Only the last game added"], "answer": 0,
    "explain": "With no WHERE, UPDATE changes every row. All 40 games cost 4.99 now, and there is no undo."},
   {"type": "quiz", "predict": True, "ask": "Predict: the yellow box will say how many rows were changed. Which number? Choose, then run it to check.",
    "code": L("UPDATE games", "SET stock = 0", "WHERE platform = 'Console';"),

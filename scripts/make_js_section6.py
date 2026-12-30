@@ -301,7 +301,7 @@ lessons = [
   learn("Section 6 review", "<p>Time to check what you have learned in Section 6.</p><ol><li>Answer six quiz questions.</li><li>Fill in the gaps in one piece of code.</li><li>Build the project: Class high scores.</li></ol>",
         pic=("js-array-index", "index"), rem=8),
   quiz("True or false? In an array with 4 items, the last item has index 4.", ["True", "False"], "The indexes are 0, 1, 2 and 3. The last index is the length minus 1.", answer=1),
-  quiz("What does pop do?", ["Removes the last item and gives it back", "Removes the first item", "Adds an item to the end", "Empties the whole array"], "push adds to the end, and pop takes from the end."),
+  quiz("What does pop do?", ["Removes the last item and gives it back", "Removes the first item and gives it back", "Adds a new item to the end of the array", "Shows the last item but leaves it there"], "push adds to the end, and pop takes from the end."),
   quiz("", ["3", "2", "4", "1"], "The array starts with 2 items. push adds one, so there are 3. Changing an item does not change the length.",
        code=L('const pets = ["cat", "dog"];', 'pets.push("fish");', 'pets[0] = "hen";', "console.log(pets.length);")),
   quiz("", ["7", "2", "4", "10"], "The loop shows only the items that are more than 5. That is just 7.",

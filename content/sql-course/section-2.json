@@ -474,9 +474,9 @@
      "ask": "In a result, what is a duplicate?",
      "options": [
       "A row that is exactly the same as another",
-      "A column with no name",
-      "A table with no rows",
-      "A query with an error"
+      "A column that has the same name as another one",
+      "A row that has an empty value in every column",
+      "A value that is bigger than all of the others"
      ],
      "answer": 0,
      "explain": "A duplicate is a repeat. The genre Racing appears nine times, so Racing is repeated nine times in that result."
@@ -1105,9 +1105,9 @@
      "ask": "What does the || operator do?",
      "options": [
       "Joins pieces of text together",
-      "Adds two numbers",
-      "Starts a comment",
-      "Ends a query"
+      "Adds two numbers to make a total",
+      "Compares two pieces of text",
+      "Splits a piece of text into two"
      ],
      "answer": 0,
      "explain": "Two bars join text: 'Hi ' || 'Sam' makes 'Hi Sam'. Numbers are added with +."

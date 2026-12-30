@@ -517,9 +517,9 @@
      "ask": "Two games both cost 59.99. How do you make a top list that is the same every time?",
      "options": [
       "Add a tie-breaker to ORDER BY",
-      "Remove the LIMIT",
-      "Use AVG",
-      "Use DISTINCT"
+      "Add a LIMIT after the WHERE line",
+      "Use DISTINCT on the price column",
+      "Sort by price in DESC order only"
      ],
      "answer": 0,
      "explain": "A tie-breaker, such as the title, decides which row comes first when two rows tie."
@@ -1226,8 +1226,8 @@
      "options": [
       "bands",
       "gigs",
-      "both of them",
-      "neither of them"
+      "venues",
+      "towns"
      ],
      "answer": 1,
      "explain": "gigs is the child table, so it holds band_id as a foreign key. Many gigs can point at one band."
@@ -1236,9 +1236,9 @@
      "type": "quiz",
      "ask": "What is test data?",
      "options": [
-      "The final answer to a question",
-      "A column that is never empty",
-      "A table with no rows",
+      "Real customer records copied in to fill up your tables",
+      "The column names and data types that you plan for a table",
+      "A spare copy of a database that is kept in case it is lost",
       "Made-up rows used to check that your tables work"
      ],
      "answer": 3,
@@ -1565,9 +1565,9 @@
      "ask": "What is a primary key?",
      "options": [
       "A column whose value is different in every row",
-      "A column that holds only text",
-      "A list of every table",
-      "A rule that sorts the rows"
+      "A column that holds the key of a row in another table",
+      "The first column that was typed into any of your tables",
+      "A column that is used to sort the rows in every query"
      ],
      "answer": 0,
      "explain": "A primary key identifies one row, so no two rows share it."

@@ -451,9 +451,9 @@
      "ask": "Why is a variable good for the size of a drawing?",
      "options": [
       "You change one number and the whole drawing changes",
-      "The turtle moves faster",
-      "The drawing gets colour",
-      "Logo cannot draw without one"
+      "You type one number and the turtle picks the colour for you",
+      "The number saves itself, so you never need to save your code",
+      "The turtle draws faster because it has less code to read"
      ],
      "answer": 0,
      "explain": "Every :size in your code uses the same box. Change the number in the box once, and they all change."
@@ -707,9 +707,9 @@
      "ask": "Why is REPCOUNT useful?",
      "options": [
       "It lets each time round the loop be a little different",
-      "It makes the loop run faster",
-      "It counts the lines on the screen",
-      "It stops the loop"
+      "It lets you choose how many times the loop is going to repeat",
+      "It makes each time round the loop run faster than the last one",
+      "It lets the loop stop early when the drawing reaches the edge"
      ],
      "answer": 0,
      "explain": "Use REPCOUNT in a sum, and every time round changes a little."
@@ -1226,9 +1226,9 @@
      "ask": "The variable n holds 3. What does IF :n > 5 [FD 50] do?",
      "options": [
       "Nothing. The commands in [ ] are skipped",
-      "FD 50",
-      "FD 3",
-      "It shows a mistake"
+      "The turtle moves forward 50 because n is a number",
+      "The turtle moves forward 3, the value held in n",
+      "Logo shows a message because n is less than 5"
      ],
      "answer": 0,
      "explain": "Is 3 more than 5? No. So Logo skips the commands in [ ]."

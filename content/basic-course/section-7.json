@@ -1826,9 +1826,9 @@
      "ask": "What is line 1130, GO TO 1200, for?",
      "options": [
       "It jumps over the crash lines after a catch",
-      "It ends the game",
-      "It makes the border black",
-      "It starts a new astronaut"
+      "It jumps back to the start after a game ends",
+      "It jumps to the crash lines so a life is lost",
+      "It waits for 1200 frames before the next catch"
      ],
      "answer": 0,
      "pos": 1,

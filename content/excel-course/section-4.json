@@ -445,9 +445,9 @@
      "ask": "Where is the fill handle?",
      "options": [
       "The small square at the bottom-right corner of the selected cell",
-      "The arrow at the top of each column letter",
-      "The box to the left of the formula bar",
-      "The tab at the bottom of the window"
+      "The small arrow at the right-hand side of a column heading cell",
+      "The small box at the left-hand end of the formula bar, above A1",
+      "The small plus button next to the sheet tabs at the bottom edge"
      ],
      "answer": 0,
      "explain": "The fill handle is the small square at the bottom-right corner of the selected cell. Drag it to copy the cell.",
@@ -1726,8 +1726,8 @@
      "options": [
       "E2",
       "B2",
-      "Both B2 and E2",
-      "Neither of them"
+      "C2",
+      "D2"
      ],
      "answer": 0,
      "explain": "E2 must stay the same in every row, so it becomes $E$2. B2 must move to B3, B4 and so on, so it stays relative.",
@@ -1738,9 +1738,9 @@
      "ask": "When do you need $ signs in a formula you are going to copy?",
      "options": [
       "When every copy must use the same cell, such as a tax rate",
-      "When the formula adds up two cells",
-      "Every time you type any formula",
-      "When the cell next to it holds text"
+      "When every copy must move down to use the cell in its own row",
+      "When the answer in every copy must be shown as money, such as a price",
+      "When the formula uses a function, such as SUM or AVERAGE"
      ],
      "answer": 0,
      "explain": "Use $ when every copy of the formula must point at one cell, such as an input cell with a rate in it."
@@ -2026,9 +2026,9 @@
      "ask": "What is the fill handle?",
      "options": [
       "The small square at the bottom-right corner of the selected cell",
-      "A button that saves the file",
-      "The bar where you type formulas",
-      "The row numbers down the left side"
+      "The small arrow at the right-hand side of a column heading cell",
+      "The small box at the left-hand end of the formula bar, above A1",
+      "The thin bar at the top of the window that holds the Save button"
      ],
      "answer": 0,
      "explain": "The fill handle is the small square at the bottom-right corner of the selected cell. You drag it to copy."

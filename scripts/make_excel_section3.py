@@ -94,7 +94,7 @@ def lessons():
                        "cols": 3, "rows": 7, "bold": ["A1", "B1"], "lock_all": True, "widths": {"A": 90}},
              "after": "<p>The answer is 10 both times. With 20 cells, =SUM(B2:B21) is still short, but the long way would fill the whole formula bar.</p>"},
             {"type": "quiz", "ask": "What is a function in Excel?",
-             "options": ["A ready-made formula with a name, such as SUM", "A button that closes Excel", "A cell that holds only words", "Another name for a column"],
+             "options": ["A ready-made formula with a name, such as SUM", "A ready-made chart with a title, such as a pie chart", "A group of cells with a name, such as a price list", "A button with a picture that changes the text style"],
              "answer": 0, "explain": "A function is a ready-made formula with a name. SUM, AVERAGE, MIN and MAX are all functions."},
             {"type": "learn", "title": "The parts of a function",
              "html": "<p>Every function is written the same way:</p>"

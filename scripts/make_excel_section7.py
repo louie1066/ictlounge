@@ -181,7 +181,7 @@ def lessons():
              "excel": INSERT_BOX,
              "cheat": [{"code": "Insert > Charts", "say": "Make a column, bar, line or pie chart of the selected data"}, {"code": "Alt + F1", "say": "A quick column chart"}]},
             {"type": "quiz", "ask": "What should the data range of a chart include?",
-             "options": ["The numbers and their headings", "Only the numbers", "Only the headings", "The whole sheet"],
+             "options": ["The numbers and their headings", "The numbers without any headings", "The headings and the totals only", "Every filled cell on the whole sheet"],
              "answer": 0, "explain": "Include the headings: Excel uses them as the labels and the chart title. Leave out empty rows and totals you do not want to draw."},
             {"type": "learn", "title": "Series and categories",
              "html": "<p>Excel reads a data range in two parts:</p>"

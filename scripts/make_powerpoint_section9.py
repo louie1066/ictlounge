@@ -325,7 +325,7 @@ def lessons():
              "after": "<p>Leave some time at the end. Questions take time too, and most people need longer on the real day.</p>",
              "cheat": [{"code": "Too long?", "say": "Cut a slide. Do not talk faster"}]},
             {"type": "quiz", "ask": "Your talk is two minutes too long. What is the best thing to do?",
-             "options": ["Take out a slide that repeats an idea", "Say everything faster", "Make the letters smaller", "Leave out the end"],
+             "options": ["Take out a slide that repeats an idea", "Read every slide out much faster", "Make the text on each slide smaller", "Stop early and skip the last slides"],
              "answer": 0, "explain": "People do not miss a slide that repeats something. They do miss the end, and they cannot follow very fast talking."},
             {"type": "learn", "title": "Look at people, not at the screen",
              "html": "<p>Your audience wants to see your face. Look at a cue in your notes, look up, and then talk.</p><!--term-->"

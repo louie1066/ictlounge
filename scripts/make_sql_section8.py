@@ -396,7 +396,7 @@ lessons.append({"id": "section-8-quiz-and-project", "title": "Quiz and Project: 
    "options": ["orders", "customers", "order_items", "games"], "answer": 1,
    "explain": "The parent table owns the primary key. orders is the child table, because it holds the foreign key."},
   {"type": "quiz", "ask": "What does ON do in a JOIN?",
-   "options": ["It picks the first row", "It sorts the result", "It says which two columns must match", "It counts the rows"], "answer": 2,
+   "options": ["It says which table comes first", "It says what order to sort rows in", "It says which two columns must match", "It says which columns to show"], "answer": 2,
    "explain": "ON gives the matching rule, such as orders.customer_id = customers.customer_id."},
   {"type": "quiz", "ask": "True or false? An order for a customer who does not exist is an orphan row.",
    "options": ["True", "False"], "answer": 0,

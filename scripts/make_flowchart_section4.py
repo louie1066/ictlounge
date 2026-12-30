@@ -278,7 +278,7 @@ LESSONS = [
          "Password is always cat, because the input is not in the loop. This is an infinite loop. Press Play and watch.", title="Predict, then run", watch=run(chart("Back to the wrong place", *DOOR_STUCK), {"cat": ["cat"]}, wait=True, forever=12)),
     quiz("This dice question has OR in place of AND. You type 9. What does the screen show?", ["Move 9", "Move 6", "Nothing. It asks again", "Move"], 2,
          "9 >= 1 is true, and with OR one true is enough. So 9 gets out of the loop. Press Play and watch.", title="Predict, then run", watch=run(chart("The dice with OR", *DICE_OR), {"9": [9]}, wait=True)),
-    quiz("The program asks for a number until it is 10 or more. You type 3, 10, 12. Which number ends the loop?", ["10", "3", "12", "None of them"], 0, "10 is 10 or more, so the program leaves the loop. It never asks for 12."),
+    quiz("The program asks for a number until it is 10 or more. You type 3, 10, 12. Which number ends the loop?", ["10", "3", "12", "13"], 0, "10 is 10 or more, so the program leaves the loop. It never asks for 12."),
     fill("Tap the words to finish each sentence.", ["A wrong answer goes back to the [[input]].", "A loop that never stops is an [[infinite]] loop.", "The Yes arrow is the way [[out]].", "Something in the loop must [[change]] the answer."], ["output", "START"],
          "Ask, check, and go back. A new input can change the answer."),
     loop("Your turn: join the loop",
@@ -395,7 +395,7 @@ LESSONS = [
           "<p>You started with the steps to wrap a present. Now you can make programs that decide and repeat.</p>"
           "<p>First, there are 12 questions from all four sections. You can try each one again until it is right.</p>"
           "<p>Then you make your last project. Your certificate is waiting at the end. Good luck!</p>"),
-    quiz("Which symbol starts and stops a flowchart?", ["A terminator, with round ends", "A rectangle", "A diamond", "A parallelogram"], 2, "START and STOP go in a terminator.", title="Question 1 of 12"),
+    quiz("Which symbol starts and stops a flowchart?", ["A terminator, with round ends", "A rectangle, with square corners", "A diamond, with four sharp points", "A parallelogram, with slanted sides"], 2, "START and STOP go in a terminator.", title="Question 1 of 12"),
     quiz("What goes in a rectangle?", ["Something to do", "A question", "An input", "An output"], 0, "A rectangle is a process symbol. It has one step to do.", title="Question 2 of 12"),
     quiz("The program does Score ← 10 and then Score ← 15. What is in Score now?", ["15", "10", "25", "10 and 15"], 3, "A variable keeps one value at a time. The new value takes the place of the old one.", title="Question 3 of 12"),
     quiz("Name is a variable with the value Ana. What does OUTPUT \"Name\" show?", ["Name", "Ana", "\"Ana\"", "Nothing"], 1, "Text in speech marks shows as it is. Without speech marks, you see the value.", title="Question 4 of 12"),
@@ -404,7 +404,7 @@ LESSONS = [
     quiz("The heat must be from 18 to 25. Which condition is right?", ["Heat >= 18 AND Heat <= 25", "Heat >= 18 OR Heat <= 25", "Heat >= 18 AND <= 25", "Heat > 18 AND Heat < 25"], 1, "Both must be true, so use AND. 18 and 25 are both good, so both signs need the equal part.", title="Question 7 of 12"),
     quiz("What does this program show?", ["2, 4, 6, 8", "2, 4, 6", "4, 6, 8", "2, 4, 6, 8, 10"], 2, "It shows 8, and then Count is 10. 10 > 8 is true, so the loop stops.", title="Question 8 of 12", chart=chart("Count in twos", *TWOS)),
     quiz("Which box belongs inside the loop?", ["Total ← Total + Price", "Total ← 0", "OUTPUT Total", "START"], 1, "The program adds each price in the loop. The starting value comes before it, and the output comes after it.", title="Question 9 of 12"),
-    quiz("Why does an infinite loop never stop?", ["Nothing in the loop changes the answer", "It has no START", "It has too many symbols", "The input is a word"], 0, "The question always gets the same answer, so the program never finds the way out.", title="Question 10 of 12"),
+    quiz("Why does an infinite loop never stop?", ["Nothing in the loop changes the answer", "The loop has no STOP symbol inside it", "The loop has too many steps to finish", "The answer changes every time round"], 0, "The question always gets the same answer, so the program never finds the way out.", title="Question 10 of 12"),
     fill("Tap the missing parts. This program adds numbers until you type 0.", ["Total ← [[0]]", "[[INPUT]] Number", "Total ← [[Total]] + Number", "Number [[=]] 0? No: go back", "[[OUTPUT]] Total"], ["1", ">"],
          "Start at 0, add each number to the old total, and stop at 0.", title="Question 11 of 12: fill in the blanks"),
     fill("Tap the words to finish each sentence.", ["Doing steps again and again is [[iteration]].", "Choosing which steps to do is [[selection]].", "A [[trace table]] shows how the variables change."], ["algorithm", "bug"],

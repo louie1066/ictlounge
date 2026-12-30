@@ -99,7 +99,7 @@
          "cheat": [{"code": "t.backward(50)", "say": "Moves the turtle 50 pixels back without turning round."}]},
 
         {"type": "quiz", "ask": "The turtle starts in the middle, facing right. What does t.forward(150) do?",
-         "options": ["It turns the turtle 150 degrees", "It moves the turtle 150 pixels to the right and draws a line", "It moves the turtle 150 pixels up", "It makes 150 new turtles"],
+         "options": ["It turns the turtle 150 degrees to the right and draws a line", "It moves the turtle 150 pixels to the right and draws a line", "It moves the turtle 150 pixels upwards and draws a line", "It moves the turtle 150 pixels right without drawing a line"],
          "answer": 1,
          "explain": "forward() moves the turtle the way it is facing. It starts facing right, so it moves 150 pixels to the right and draws a line as it goes."},
 
