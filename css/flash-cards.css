@@ -18,7 +18,9 @@
 .fc-next { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
 .fc-next [data-next], .fc-next [data-confirm] { margin-left: auto; }
 .fc-next [data-next] { scroll-margin-bottom: 90px; }
-.fc-next .fc-again { width: auto; flex: 1 1 12rem; max-width: 18rem; }
+.fc-next .fc-again { display: grid; gap: 4px; flex: 1 1 12rem; max-width: 18rem; font-weight: 700; text-align: left; }
+.fc-next .fc-again select { font-weight: 400; }
+.fc-next:has(.fc-again) { align-items: flex-end; }
 .fc .quiz-button { min-height: 44px; }
 .fc .fc-skip { margin-left: auto; }
 /* The button to press now: the same orange glow as in the courses (colours and keyframes are in styles.css). */
