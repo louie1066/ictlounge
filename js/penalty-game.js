@@ -80,7 +80,7 @@
       if (!live || !X.box) return;
       const now = performance.now(); if (!X.driver.online && X.box.querySelector(".bq-ask")) live.whistleAt += now - live.last;   // one screen: the game waits while "End the game?" is open
       live.last = now; const t = since(); if (t < 0) return;
-      if (!live.blown) { live.blown = true; BQ.sound.play("whistle"); if (live.mine) X.note("Click, tap or press Space to lock your aim."); }
+      if (!live.blown) { live.blown = true; BQ.sound.play("whistle"); BQ.sound.play("murmur", S.timeLimit + 1); if (live.mine) X.note("Click, tap or press Space to lock your aim."); }
       if (live.mine && t >= S.timeLimit && live.powered === null) { if (live.aimed === null) live.aimed = S.timeLimit; live.powered = S.timeLimit; }
       if (live.mine && live.powered !== null && now - live.sent > 1500) { live.sent = now; X.driver.shoot(live.aimed, live.powered); }   // sent again if the connection has dropped
       if (!live) return;
@@ -192,17 +192,20 @@
       const shL = side(q.chest, -0.19), shR = side(q.chest, 0.19), hiL = side(q.hip, -0.1), hiR = side(q.hip, 0.1);
       const low = P(q.hip[0], 0, z); c2.fillStyle = "rgba(0,0,0,.28)"; c2.beginPath(); c2.ellipse(low[0], low[1], k * (0.35 + Math.abs(q.chest[0] - q.hip[0]) * 0.9), k * 0.1, 0, 0, 7); c2.fill();
       [["L", hiL], ["R", hiR]].forEach(([s, h]) => { const kn = q["knee" + s], f = q["foot" + s]; limb([h, kn, f], 0.17 + edge * 2, "#141a33"); limb([h, kn, f], 0.17, c.skin); limb([between(kn, f, 0.25), f], 0.17, c.socks); limb([between(kn, f, 0.93), f], 0.2, "#111"); limb([h, between(h, kn, 0.7)], 0.24, c.shorts); });
-      const arm = (sh, h) => { const el = between(sh, h, 0.5); el[1] -= Math.max(0, 0.62 - Math.hypot(sh[0] - h[0], sh[1] - h[1])) * 0.3; limb([sh, el, h], 0.12 + edge * 2, "#141a33"); limb([sh, el, h], 0.12, c.sleeve || c.skin); limb([sh, between(sh, el, 0.8)], 0.16, c.shirt); limb([h, h], c.gloves ? 0.25 : 0.13, c.gloves || c.skin); };
+      const arm = (sh, h) => { const el = between(sh, h, 0.5); el[1] -= Math.max(0, 0.62 - Math.hypot(sh[0] - h[0], sh[1] - h[1])) * 0.3; limb([sh, el, h], 0.12 + edge * 2, "#141a33"); limb([sh, el, h], 0.12, c.sleeve || c.skin); limb([sh, between(sh, el, 0.8)], 0.16, c.shirt); limb([h, h], c.gloves ? 0.3 : 0.13, c.gloves || c.skin); if (c.gloves) glove(sh, h); };
+      const glove = (sh, h) => { const dx = h[0] - sh[0], dy = h[1] - sh[1], L = Math.hypot(dx, dy) || 1, u = [dx / L, dy / L]; [-0.07, 0, 0.07].forEach((o) => limb([[h[0] - u[1] * o, h[1] + u[0] * o], [h[0] + u[0] * 0.19 - u[1] * o * 1.35, h[1] + u[1] * 0.19 + u[0] * o * 1.35]], 0.065, c.gloves)); limb([between(sh, h, 0.83), between(sh, h, 0.9)], 0.19, c.trim); limb([h, h], 0.12, c.trim); };
       const body = () => { const pts = [shL, shR, hiR, hiL].map(at); c2.lineJoin = "round"; c2.beginPath(); pts.forEach((p, i) => c2[i ? "lineTo" : "moveTo"](p[0], p[1])); c2.closePath(); c2.lineWidth = (0.14 + edge * 2) * k; c2.strokeStyle = "#141a33"; c2.stroke(); c2.lineWidth = 0.14 * k; c2.strokeStyle = c2.fillStyle = c.shirt; c2.stroke(); c2.fill(); };
       if (c.number) { arm(shL, q.handL); arm(shR, q.handR); body(); } else { body(); arm(shL, q.handL); arm(shR, q.handR); }
       if (c.number) { const m = at(between(q.chest, q.hip, 0.42)); c2.fillStyle = c.dark; c2.font = "800 " + 0.34 * k + "px Verdana, sans-serif"; c2.textAlign = "center"; c2.textBaseline = "middle"; c2.fillText(c.number, m[0], m[1]); }
-      limb([between(q.chest, q.head, 0.3), q.head], 0.12, c.skin); const h = at(q.head), r = 0.135 * k;
+      if (c.gloves) { limb([side(between(q.chest, q.hip, 0.18), -0.19), side(between(q.chest, q.hip, 0.18), 0.19)], 0.09, c.trim); const m = at(between(q.chest, q.hip, 0.6)); c2.fillStyle = c.trim; c2.font = "800 " + 0.27 * k + "px Verdana, sans-serif"; c2.textAlign = "center"; c2.textBaseline = "middle"; c2.fillText("1", m[0], m[1]); }
+      limb([between(q.chest, q.head, 0.3), q.head], 0.12, c.skin); const h = at(q.head), r = (c.gloves ? 0.15 : 0.135) * k;
       c2.fillStyle = "#141a33"; c2.beginPath(); c2.arc(h[0], h[1], r + edge * k * 0.8, 0, 7); c2.fill(); c2.fillStyle = c.number ? c.hair : c.skin; c2.beginPath(); c2.arc(h[0], h[1], r, 0, 7); c2.fill();
-      if (!c.number) { const tilt = Math.atan2(q.head[0] - q.chest[0], q.head[1] - q.chest[1]); c2.save(); c2.translate(h[0], h[1]); c2.rotate(tilt); c2.fillStyle = c.hair; c2.beginPath(); c2.arc(0, 0, r, Math.PI * 1.05, Math.PI * 1.95); c2.fill(); c2.fillStyle = "#111"; [-0.35, 0.35].forEach((e) => { c2.beginPath(); c2.arc(r * e, r * 0.12, Math.max(0.8, r * 0.12), 0, 7); c2.fill(); }); c2.restore(); }
+      if (!c.number) { const tilt = Math.atan2(q.head[0] - q.chest[0], q.head[1] - q.chest[1]); c2.save(); c2.translate(h[0], h[1]); c2.rotate(tilt); c2.fillStyle = c.hair; c2.beginPath(); c2.arc(0, 0, r, Math.PI * 1.05, Math.PI * 1.95); c2.fill(); c2.fillStyle = "#111"; [-0.35, 0.35].forEach((e) => { c2.beginPath(); c2.arc(r * e, r * 0.12, Math.max(0.8, r * 0.12), 0, 7); c2.fill(); }); c2.strokeStyle = c.hair; c2.lineWidth = Math.max(1, r * 0.11); c2.beginPath(); [-1, 1].forEach((e) => { c2.moveTo(e * r * 0.56, -r * 0.2); c2.lineTo(e * r * 0.16, -r * 0.07); }); c2.moveTo(-r * 0.24, r * 0.52); c2.lineTo(r * 0.24, r * 0.52); c2.stroke(); c2.restore(); }
       else { c2.fillStyle = c.skin; c2.beginPath(); c2.ellipse(h[0], h[1] + r * 0.85, r * 0.55, r * 0.35, 0, 0, 7); c2.fill(); }
     }
-    const KEEPER = { shirt: "#ff7a1a", sleeve: "#ff7a1a", shorts: "#30343f", socks: "#ff7a1a", skin: "#c68a63", hair: "#3b2417", gloves: "#f4ffe0" };
-    const stand = (t) => { const b = BQ.calm ? 0 : Math.sin(t * 5) * 0.03; return { hip: [0, 0.86 + b], chest: [0, 1.36 + b], head: [0, 1.7 + b], handL: [-0.55, 1.05 + b * 2], handR: [0.55, 1.05 + b * 2], kneeL: [-0.27, 0.48], kneeR: [0.27, 0.48], footL: [-0.3, 0.06], footR: [0.3, 0.06] }; };
+    const KEEPER = { shirt: "#ff7a1a", sleeve: "#ff7a1a", shorts: "#1f2433", socks: "#ff7a1a", skin: "#c68a63", hair: "#3b2417", gloves: "#eaff5c", trim: "#161c38" };
+    const stand = (t) => { const on = BQ.calm ? 0 : 1, b = on * Math.abs(Math.sin(t * 6)) * 0.07, x = on * Math.sin(t * 2.6) * 0.22, w = on * Math.sin(t * 4.2) * 0.1;
+      return movePose({ hip: [0, 0.8 + b], chest: [0, 1.28 + b], head: [0, 1.63 + b], handL: [-0.82, 1.22 + b + w], handR: [0.82, 1.22 + b - w], kneeL: [-0.34, 0.46 + b / 2], kneeR: [0.34, 0.46 + b / 2], footL: [-0.38, 0.06 + b / 3], footR: [0.38, 0.06 + b / 3] }, x, 0); };
     // The keeper at full stretch: his feet and hands are where js/penalty-engine.js says they are.
     function stretched(d) {
       const f = [d.feet.x, d.feet.y], h = [d.hands.x, d.hands.y], L = Math.hypot(h[0] - f[0], h[1] - f[1]), u = [(h[0] - f[0]) / L, (h[1] - f[1]) / L], v = [-u[1] * d.side, u[0] * d.side];   // v: towards the sky
@@ -223,6 +226,7 @@
         for (const k in o) o[k][1] = Math.max(0.1, o[k][1]); if (ev.touch === "hands") { o["hand" + lead] = [b.x, b.y]; o["hand" + other] = [b.x - d.side * 0.12, b.y + 0.12]; } else o["foot" + other] = [b.x, b.y];
         Object.assign(full, o);
       }
+      const dip = Math.sin(Math.PI * part(T - DIVE - 0.16, 0.24)) * 0.15; for (const k of ["hip", "chest", "head"]) ready[k][1] -= dip;
       return mixPose(mixPose(ready, full, ease(part(T - DIVE, DIVE))), onFloor(full), Math.pow(part(T + 0.06, 0.42), 2));
     }
     // The player taking the penalty, seen from behind. t: seconds from the start of the run-up. Gives [pose, z].
