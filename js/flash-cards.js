@@ -404,6 +404,12 @@
   $("[data-confirm]").addEventListener("click", async (e) => {
     const over = overflows();
     if (over.length && !(await window.siteConfirm({ title: "Some words do not fit", message: plural(over.length, "card") + " will have words cut off. Do you want to make the file anyway?", confirmText: "Make it anyway", cancelText: "Go back" }))) return;
+    makeFile();
+  });
+  // A new file type chosen on the download step makes the new file straight away.
+  $("[data-again]").addEventListener("change", (e) => { design.format = e.target.value; fillForm(); changed(); makeFile(); });
+  async function makeFile() {
+    $("[data-again]").value = design.format;
     const name = (title.normalize("NFC").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "") || "Flash cards"), kind = design.format, d = Object.assign({}, design), list = cards.map((c) => Object.assign({}, c)), text = $("[data-file-text]");
     file = { name: name + NAMES[kind][1] }; const mine = file; show(6); $("[data-file-box]").hidden = true; $("[data-making]").hidden = false; bar($("[data-file-bar]"), 0); text.textContent = "Making your file...";
     try {
@@ -416,7 +422,7 @@
       $("[data-file-box]").hidden = false; text.textContent = "Your file is ready."; a.focus({ preventScroll: true }); scrollTo(a);
     } catch (err) { console.error(err); file = null; count(); text.textContent = "The file could not be made. Check your internet connection, then go back and try again."; }
     $("[data-making]").hidden = true;
-  });
+  }
   $("[data-quizlet]").addEventListener("click", async () => { try { await navigator.clipboard.writeText(X.quizlet(cards, design)); say("Copied. Paste it into Quizlet's import box."); } catch (e) { say("Your browser did not allow copying. Open the CSV file and copy the cards from there.", true); } });
 
   /* ---------- 9. Starting up ---------- */
