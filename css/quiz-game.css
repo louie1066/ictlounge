@@ -85,6 +85,10 @@ label.bb-open:has(input:focus-visible) { outline: 3px solid var(--focus); outlin
 .bb-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 16px; max-height: 17rem; padding: 8px 12px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .bb-units > strong { grid-column: 1 / -1; margin-top: 6px; }
 .bb-units .bb-check { min-height: 44px; }
+.bb-fold { grid-column: 1 / -1; margin-top: 6px; }
+.bb-fold summary { display: list-item; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.bb-fold-in { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 16px; }
+.bb-fold-in > strong { grid-column: 1 / -1; margin-top: 6px; }
 .bb-units span { min-width: 0; overflow-wrap: anywhere; }
 .bb-chosen { display: flex; flex-wrap: wrap; gap: 8px; }
 .bb-chosen .pdf-small { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
@@ -223,9 +227,25 @@ html.bq-open { overflow: hidden; }
 @keyframes bq-stall { 0% { left: 5%; bottom: 0; } 60% { left: 10%; bottom: 50%; } 100% { left: 5%; bottom: 0; } }
 .bq-mission { font-size: clamp(1.8rem, 4.4vw, 4.4rem); color: var(--sun) !important; animation: bq-pop 0.7s 0.4s ease-out both; }
 .bq-podium { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 1.6vw, 24px); }
-.bq-podium li { display: grid; justify-items: center; width: clamp(6rem, 15vw, 14rem); padding: 10px 6px; border-radius: 20px 20px 0 0; background: rgba(255, 255, 255, 0.16); animation: bq-pop 0.6s 2.4s ease-out both; }
+.bq-podium li { display: grid; justify-items: center; flex: 0 1 14rem; min-width: 0; padding: 10px 6px; border-radius: 20px 20px 0 0; background: rgba(255, 255, 255, 0.16); animation: bq-pop 0.6s 2.4s ease-out both; }
 .bq-podium .bq-ship { width: clamp(50px, 7vw, 110px); } .bq-podium b { overflow-wrap: anywhere; } .bq-podium i { font-style: normal; color: var(--sun); font-weight: 700; }
-.bq-p1 { order: 2; padding-bottom: 44px !important; animation-delay: 3s !important; } .bq-p2 { order: 1; padding-bottom: 24px !important; animation-delay: 2.7s !important; } .bq-p3 { order: 3; }
+.bq-p1 { order: 3; padding-bottom: 56px !important; animation-delay: 3s !important; } .bq-p2 { order: 2; padding-bottom: 36px !important; animation-delay: 2.7s !important; } .bq-p3 { order: 4; padding-bottom: 20px !important; } .bq-p4 { order: 1; } .bq-p5 { order: 5; }
+/* Phones: the top five as a list, first at the top. */
+@media (max-width: 600px) {
+  .bq-podium { flex-direction: column; align-items: stretch; width: 100%; gap: 6px; }
+  .bq-podium li { order: 0; flex: none; grid-template-columns: 3em 44px 1fr auto; gap: 10px; align-items: center; justify-items: start; padding: 6px 12px !important; border-radius: 14px; }
+  .bq-podium .bq-ship { width: 44px; grid-column: 2; grid-row: 1; } .bq-podium b { grid-column: 3; grid-row: 1; } .bq-podium span { grid-column: 4; grid-row: 1; } .bq-podium i { grid-column: 1; grid-row: 1; }
+}
+.is-again, .is-again * { animation: none !important; }
+.is-again .bq-rocket { display: none; }
+.bq-report { display: grid; justify-items: center; gap: 12px; width: 100%; max-width: 900px; }
+.bq-shares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.bq-shares p { padding: 14px 8px; border-radius: 18px; background: rgba(255, 255, 255, 0.16); font-weight: 700; } .bq-shares b { display: block; font-size: 2.4em; color: var(--sun); }
+.bq-note { font-size: 0.8em; }
+.bq-report table { width: 100%; border-collapse: collapse; background: rgba(12, 5, 48, 0.6); font-size: 0.9em; }
+.bq-report th, .bq-report td { padding: 8px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); background: none; color: inherit; text-align: left; overflow-wrap: anywhere; }
+.bq-report th { color: var(--sun); }
+.bq-report tr.is-me td { background: rgba(255, 255, 255, 0.18); }
 .bq-hard { width: 100%; max-width: 900px; padding: 14px 20px; border-radius: 18px; background: rgba(12, 5, 48, 0.6); text-align: left; font-size: 0.85em; } .bq-hard h3 { font-size: 1.2em; } .bq-hard li { margin: 0; padding: 6px 0; } .bq-hard li b { color: var(--sun); }
 .bq-ask { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 16px; background: rgba(12, 5, 48, 0.8); }
 .bq-ask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 560px; padding: 26px; border-radius: 22px; background: #3a1b9c; text-align: center; } .bq-ask p { width: 100%; font-size: 1.2em; font-weight: 700; }
@@ -331,3 +351,13 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 /* "Untick all" removes everything at once, so it stands out in solid red. */
 .bb-chosen [data-untick-all] { border-color: #b42318; background: #b42318; color: #fff; font-weight: 800; }
 .bb-chosen [data-untick-all]:hover { border-color: #8a1a12; background: #8a1a12; color: #fff; }
+
+/* The join-by-code box: its own purple panel, so players find it at once. */
+.sl-joinform { gap: 12px; margin-top: 8px; padding: 16px; border: 3px solid #6a35e8; border-radius: 16px; background: rgba(106, 53, 232, 0.12); box-shadow: 0 6px 18px rgba(106, 53, 232, 0.28); }
+.sl-joinform h3 { margin: 0; font-size: 1.45rem; }
+.sl-joinform .bb-row { align-items: flex-end; }
+.sl-joinform .np-field { flex: 1 1 8rem; min-width: 0; max-width: 18rem; }
+.sl-joinform .pdf-text { width: 100%; min-width: 0; min-height: 56px; border: 2px solid #6a35e8; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.12em; text-align: center; }
+.sl-joinform .pdf-text::placeholder { font-weight: 400; opacity: 0.6; }
+.sl-joinform .quiz-button { min-height: 56px; padding-inline: 28px; border-color: #6a35e8; background: #6a35e8; color: #fff; font-size: 1.2rem; font-weight: 800; }
+.sl-joinform .quiz-button:hover { border-color: #5326c4; background: #5326c4; color: #fff; }
