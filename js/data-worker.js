@@ -11,7 +11,7 @@
                  { op: "reset", id }
                  { op: "check", id, cells: [code], tests: [python expression] }   every cell in order with no old variables, then the tests.
                    A test can also use _out (all printed text) and _last (the value on the last line of the last cell)
-   Messages out: { type: "progress", loaded, total }, { type: "starting" }, { type: "ready", ms }, { type: "failed", message }
+   Messages out: { type: "progress", loaded, total, net } (net is false while every file came from the cache), { type: "starting" }, { type: "ready", ms }, { type: "failed", message }
                  { type: "out", id, text }                             printed text, while the code runs
                  { type: "done", id, ms, value, error, broken, tests } value: see show() in SETUP. error: { type, message, cell, line, code, name, near } */
 import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
@@ -22,7 +22,7 @@ const SIZES = { "pyodide.asm.wasm": 3533632, "python_stdlib.zip": 2545550, numpy
 const MAX_OUT = 200000;   // characters printed by one run
 
 const post = self.postMessage.bind(self), realFetch = self.fetch.bind(self), store = self.caches;
-let py = null, api = null, current = 0, loaded = 0, total = 0, shown = 0;
+let py = null, api = null, current = 0, loaded = 0, total = 0, shown = 0, net = false;   // net: something had to be downloaded
 
 /* ---------- Getting the files ---------- */
 
@@ -32,6 +32,7 @@ async function get(name) {
   try { cache = store ? await store.open(CACHE) : null; } catch (e) { /* refused in some private windows */ }
   const hit = cache && await cache.match(at).catch(() => null);
   if (hit) { loaded += Number(hit.headers.get("X-Size")) || 0; tell(); return hit.arrayBuffer(); }
+  net = true;
   const r = await realFetch(at);
   if (!r.ok || !r.body) { throw new Error("network " + r.status); }
   const reader = r.body.getReader(), parts = [];
@@ -54,7 +55,7 @@ async function get(name) {
   return blob.arrayBuffer();
 }
 function tell() {
-  if (loaded - shown > 65536) { shown = loaded; post({ type: "progress", loaded: Math.min(loaded, total), total: total }); }
+  if (loaded - shown > 65536) { shown = loaded; post({ type: "progress", loaded: Math.min(loaded, total), total: total, net: net }); }
 }
 // Pyodide asks for its files with fetch(). They come from get(), and the zipped program file is unzipped on the way.
 self.fetch = async function (what, options) {
@@ -145,7 +146,8 @@ def explain(e, codes, ns):
     elif isinstance(e, FileNotFoundError): name = str(e.filename or ""); guess = near(name, os.listdir("."))
     elif isinstance(e, AttributeError): name = e.name or ""; guess = near(name, dir(e.obj)) if e.obj is not None else ""
     lines = codes.get(cell, "").split("\\n")
-    return {"type": type(e).__name__, "message": str(e)[:600], "cell": cell, "line": line, "code": lines[line - 1].strip() if 0 < line <= len(lines) else "", "name": name, "near": guess}
+    kind = next(c.__name__ for c in type(e).__mro__ if c.__module__ == "builtins" or not c.__name__.startswith("_") and "numpy" not in c.__module__)   # NumPy has its own hidden error types: say TypeError
+    return {"type": kind, "message": str(e)[:600], "cell": cell, "line": line, "code": lines[line - 1].strip() if 0 < line <= len(lines) else "", "name": name, "near": guess}
 
 codes = {}
 def run(cell, code, ns, seen):
@@ -199,7 +201,7 @@ function lock() {
 async function load(d) {
   const t0 = performance.now(), names = d.packages || [];
   total = SIZES["pyodide.asm.wasm"] + SIZES["python_stdlib.zip"] + (names.includes("pandas") ? SIZES.numpy + SIZES.pandas : names.includes("numpy") ? SIZES.numpy : 0);
-  post({ type: "progress", loaded: 0, total: total });
+  post({ type: "progress", loaded: 0, total: total, net: false });
   // The packages are fetched at the same time as Python itself
   py = await loadPyodide({ indexURL: BASE, packages: names, lockFileURL: BASE + "pyodide-lock.json" });
   post({ type: "starting" });
