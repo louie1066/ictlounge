@@ -7,7 +7,7 @@
   "use strict";
   const BQ = window.BQ, E = window.SnakesEngine, B = window.SnakesBoard, C = window.SnakesCharacters, N = window.PlayerNames, esc = BQ.esc;
   const NAME = 15, SEAT = "computelounge-snakes";
-  const SPEED = { step: 260, dice: 950, slide: 1300, climb: 1200, spin: 2600 };   // milliseconds for each animation
+  const SPEED = { step: 260, dice: 1300, slide: 1300, climb: 1200, spin: 2600 };   // milliseconds for each animation
   const FACES = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   const rnd = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
   const same = (a, b) => a.normalize("NFKC").toLowerCase().replace(/\s+/g, "") === b.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
@@ -47,6 +47,7 @@
   }
   function shut() {
     if (!box) return;
+    stopClock();
     hide(); box.remove(); box = null; view = shown = null; queue = []; images = {}; busy = false; nudge = null;
     if (back && back.isConnected) back.focus({ preventScroll: true });
   }
@@ -121,6 +122,7 @@
   // Every message from the driver comes here. Messages wait in a queue, so an animation always finishes before the next one starts.
   function receive(state) {
     if (!box) return;
+    state.got = performance.now();
     if (driver && driver.online) presence(state);
     queue.push(state); if (nudge) nudge(); if (!busy) work();
   }
@@ -154,14 +156,24 @@
     reel.innerHTML = '<div class="sl-name is-first">' + line(G.turn) + "</div>"; $("h2").textContent = (view.me === G.turn ? "You go" : G.players[G.turn].name + " goes") + " first!"; tell($("h2").textContent); BQ.sound.play("go");
     await wait(quick() ? 500 : 1500);
   }
+  // A big dice is thrown across the board, tumbles, bounces and stops on the number rolled.
+  const TURN = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };   // turns that bring each side to the front
+  async function throwDice(n) {
+    const el = document.createElement("div"); el.className = "sl-throw"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="sl-shadow"></div><div class="sl-die"><div class="sl-tilt"><div class="sl-cube">' + [1, 2, 3, 4, 5, 6].map((s) => '<div class="sl-side sl-side' + s + '">' + face(s) + "</div>").join("") + "</div></div></div>";
+    $("[data-square]").appendChild(el); $("[data-dice]").classList.add("is-away");
+    const ms = SPEED.dice, at = (x, y, s) => "translate(" + x + "cqw, " + y + "cqw) scale(" + s + ")";
+    el.querySelector(".sl-die").animate([{ transform: at(-52, 30, 0.7), offset: 0 }, { transform: at(-16, -20, 1.15), offset: 0.3 }, { transform: at(2, 8, 1), offset: 0.55 }, { transform: at(5, -8, 1.04), offset: 0.72 }, { transform: at(1, 3, 1), offset: 0.86 }, { transform: at(0, 0, 1), offset: 1 }], { duration: ms, easing: "ease-in-out", fill: "both" });
+    el.querySelector(".sl-cube").animate([{ transform: "rotateX(0deg) rotateY(0deg) rotateZ(0deg)" }, { transform: "rotateX(" + (720 + TURN[n][0]) + "deg) rotateY(" + (1080 + TURN[n][1]) + "deg) rotateZ(360deg)" }], { duration: ms, easing: "cubic-bezier(0.2, 0.6, 0.3, 1)", fill: "both" });
+    [0, 0.55, 0.86].forEach((t) => setTimeout(() => { if (box) BQ.sound.play("tick"); }, ms * t));
+    await wait(ms); el.classList.add("is-done"); await wait(450);
+    el.remove(); if (box) { const d = $("[data-dice]"); if (d) d.classList.remove("is-away"); }
+  }
+
   async function rolled(ev) {
     const G = view.game, p = G.players[ev.who], kind = ev.kind.replace("roll:", ""), who = view.me === ev.who ? "You" : p.name, dice = $("[data-dice]");
     $("[data-roll]").disabled = true; clearOver();
-    if (!quick()) {
-      dice.classList.add("is-rolling");
-      for (let t = 0, last = 0; t < SPEED.dice; t += 95) { let n; do n = 1 + Math.floor(Math.random() * 6); while (n === last); last = n; dice.innerHTML = face(n); BQ.sound.play("tick"); await wait(95); if (!box) return; }
-      dice.classList.remove("is-rolling");
-    }
+    if (!quick()) { await throwDice(ev.dice); if (!box) return; }
     dice.innerHTML = face(ev.dice); note(who + " rolled a " + ev.dice + "."); BQ.sound.play("count"); await wait(quick() ? 30 : 350);
     const el = stage.querySelector('[data-piece="' + ev.who + '"]'); el.classList.add("is-moving"); el.classList.remove("is-sharing");
     for (let n = ev.from + 1; n <= ev.land; n++) {
@@ -186,24 +198,45 @@
   });
 
   /* ---------- 5. Questions ---------- */
-  const clearOver = () => { const o = $("[data-over]"); if (o) o.innerHTML = ""; };
+  let clock = 0;
+  const stopClock = () => { clearInterval(clock); clock = 0; };
+  const clearOver = () => { stopClock(); const o = $("[data-over]"); if (o) o.innerHTML = ""; };
+  // The time limit. A game on one screen waits while "End the game?" is open. On two devices the server has the last word.
+  function countdown(q, me) {
+    stopClock(); if (!q.limit) return;
+    const full = q.limit * 1000, el = $("[data-timer]"), bar = el.querySelector("i"), num = el.querySelector("b"), seq = view.seq;
+    let left = q.until && driver.online ? Math.min(full, Math.max(0, q.until - view.now - (performance.now() - view.got))) : full;
+    let last = performance.now(), secs = -1, sent = 0;
+    const tick = () => {
+      if (!box || !el.isConnected || view.seq !== seq) return stopClock();
+      const now = performance.now(); if (driver.online || !$(".bq-ask")) left -= now - last; last = now;
+      const s = Math.max(0, Math.ceil(left / 1000));
+      if (s !== secs) { secs = s; num.textContent = s; el.classList.toggle("is-low", s <= 5); if (s <= 5 && s > 0) BQ.sound.play("tick"); if (s === 10 && full > 10000) tell("10 seconds left."); }
+      bar.style.transform = "scaleX(" + Math.max(0, left / full) + ")";
+      // This screen's player ends the turn at once. The other screen only steps in if nothing has happened some seconds later.
+      if (left <= (me ? 0 : -6000) && now - sent > 2000) { sent = now; stage.querySelectorAll("[data-pick]").forEach((x) => { x.disabled = true; }); if (!driver.online) stopClock(); driver.late(); }
+    };
+    clock = setInterval(tick, 100); tick();
+  }
   function question() {
     const G = view.game, q = G.ask, p = G.players[G.turn], me = mine(), img = driver.image(q.i) || images[q.i];
-    $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-question" role="group" aria-labelledby="sl-q"><p class="sl-for">' + character(p.char) + "<b>" + esc(view.me === G.turn || G.players.length < 2 ? "Question for you" : "Question for " + p.name) + '</b></p><h2 id="sl-q" tabindex="-1">' + esc(q.q) + '</h2><div data-img></div>' +
+    $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-question" role="group" aria-labelledby="sl-q"><p class="sl-for">' + character(p.char) + "<b>" + esc(view.me === G.turn || G.players.length < 2 ? "Question for you" : "Question for " + p.name) + '</b></p><h2 id="sl-q" tabindex="-1">' + esc(q.q) + '</h2>' + (q.limit ? '<div class="sl-timer" data-timer><span><i></i></span><b></b><em class="visually-hidden">seconds left</em></div>' : "") + '<div data-img></div>' +
       '<div class="sl-answers">' + q.options.map((o, i) => '<button type="button" class="bq-answer bq-a' + i + '" data-pick="' + i + '"' + (me ? "" : " disabled") + "><b>" + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span></button>").join("") + '</div><div class="sl-after" data-after role="status">' + (me ? "" : "<p>" + esc(p.name) + " is answering...</p>") + "</div></section></div>";
     if (img) picture(img, q.alt);
     stage.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { if (driver.answer(Number(b.dataset.pick))) stage.querySelectorAll("[data-pick]").forEach((x) => { x.disabled = true; }); }));
     $("#sl-q").focus(); if (me) BQ.sound.play("reveal");
+    countdown(q, me);
   }
   function picture(src, alt) { const d = $("[data-img]"); if (d) d.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt || "Picture for this question") + '">'; }
   async function answered(ev) {
     const G = view.game, p = G.players[ev.who], actor = view.me === "all" || view.me === ev.who, after = $("[data-after]"); if (!after) { table(); return; }
+    stopClock();
     stage.querySelectorAll("[data-pick]").forEach((b, i) => {
       b.disabled = true; b.classList.add(i === ev.correct ? "is-right" : "is-wrong"); if (i === ev.choice && !ev.right) b.classList.add("is-bad-pick");
       if (i === ev.correct || i === ev.choice) b.insertAdjacentHTML("beforeend", "<em>" + (i === ev.correct ? "Right answer" : actor && G.players.length < 2 || view.me === ev.who ? "Your answer" : esc(p.name)) + "</em>");
     });
     BQ.sound.play(ev.right ? "right" : "wrong"); panelScores();
-    after.innerHTML = '<p class="sl-verdict ' + (ev.right ? "is-right" : "is-wrong") + '">' + (ev.right ? "Correct!" : "Not this time.") + "</p>" + (ev.explain ? "<p>" + esc(ev.explain) + "</p>" : "") + '<button type="button" class="bq-btn bq-btn--go" data-next>' + (ev.right && actor ? "Roll again" : "Continue") + "</button>";
+    after.innerHTML = '<p class="sl-verdict ' + (ev.right ? "is-right" : "is-wrong") + '">' + (ev.right ? "Correct!" : ev.choice < 0 ? "Time is up!" : "Not this time.") + "</p>" + (ev.explain ? "<p>" + esc(ev.explain) + "</p>" : "") + '<button type="button" class="bq-btn bq-btn--go" data-next>' + (ev.right && actor ? "Roll again" : "Continue") + "</button>";
     const b = $("[data-next]"); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" });
     // Waits for the button. On the other device it also moves on when the next thing happens.
     const pressed = await new Promise((ok) => { b.addEventListener("click", () => ok(true)); nudge = () => { if (!actor) setTimeout(() => ok(false), 900); }; if (queue.length) nudge(); });
@@ -233,7 +266,7 @@
 
   /* ---------- 7. One screen ---------- */
   let people = [];   // names and characters, kept for the next game on this page
-  function local(count, questions) {
+  function local(count, questions, limit) {
     const setup = (i) => choose({ title: count > 1 ? "Player " + (i + 1) : "Choose your player", name: people[i] ? people[i].name : "", char: people[i] ? people[i].char : -1, button: i + 1 < count ? "Next player" : "Start the game", taken: () => (i ? people[0].char : -1), ready: (raw, char) => {
       const t = N.check(raw, NAME), first = i ? people[0] : null; if (t.why) return t.why;
       if (first && t.name && same(t.name, first.name)) return "same";
@@ -244,11 +277,12 @@
     } });
     let G = null, seq = 0;
     const send = (event) => receive({ me: "all", seq: seq, event: event, again: [false, false], seats: [], game: Object.assign({}, G, { players: G.players.map((p) => Object.assign({}, p)), ask: E.asked(G, questions) }) });
-    const begin = () => { G = E.newGame(people.slice(0, count), questions.length, null, Date.now(), G); seq++; send({ kind: "start" }); };
+    const begin = () => { G = E.newGame(people.slice(0, count), questions.length, null, Date.now(), G, limit); seq++; send({ kind: "start" }); };
     driver = {
       online: false, image: (i) => questions[i].img, leave: () => {}, again: begin, change: () => { driver = null; shut(); page.change(); },
       roll: () => { const e = E.roll(G, questions, null, Date.now()); if (!e) return false; e.kind = "roll:" + e.kind; seq++; send(e); return true; },
-      answer: (c) => { const e = E.answer(G, questions, c); if (!e) return false; e.kind = "answer"; seq++; send(e); return true; }
+      answer: (c) => { const e = E.answer(G, questions, c); if (!e) return false; e.kind = "answer"; seq++; send(e); return true; },
+      late: () => driver.answer(-1)
     };
     view = null; open(); BQ.sound.wake(); setup(0);
   }
@@ -258,18 +292,18 @@
   const BYE = { nogame: ["No game found", "There is no game with that code. Check the numbers and try again."], full: ["This game is full", "Two players have already joined."], left: ["The game has ended", "The other player has left."], expired: ["The game has ended", "It was closed because nobody had played for a while."], moved: ["Game moved", "You opened this game in another tab, so this one has stopped."], size: ["Something went wrong", "Please start a new game."] };
   const joinUrl = (code) => location.origin + location.pathname + "?code=" + code;
 
-  async function host(questions) {
+  async function host(questions, limit) {
     let made; try { const r = await fetch("/api/board", { method: "POST" }); if (!r.ok) throw new Error(String(r.status)); made = await r.json(); } catch (e) { return /429/.test(e.message) ? "Too many games were started at once. Wait a minute and try again." : "The game could not be started. Check your internet connection and try again."; }
-    connect(made.code, made.token, questions); return "";
+    connect(made.code, made.token, questions, limit); return "";
   }
-  function connect(code, token, questions) {
+  function connect(code, token, questions, limit) {
     let link = null, sent = false, over = false; view = null; open(); BQ.sound.wake(); message("Connecting...", "");
-    const upload = (qs) => { link.send({ t: "quiz", quiz: { title: "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
+    const upload = (qs) => { link.send({ t: "quiz", limit: limit, quiz: { title: "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
     const d = driver = {
-      online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), again: () => link.send({ t: "again" }),
+      online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), again: () => link.send({ t: "again" }),
       pick: (c) => link.send({ t: "pick", c: c }), ready: (name) => link.send({ t: "ready", name: name }),
       change: () => { link.send({ t: "changing" }); hide(); page.change(view.seats[1] ? view.seats[1].name : ""); },
-      next: (qs) => { questions = qs; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
+      next: (qs, secs) => { questions = qs; limit = secs; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
       leave: () => { keep.set(null); if (!over) link.send({ t: "leave" }); setTimeout(link.stop, 300); }
     };
     link = BQ.connect(code, () => { sent = false; return { t: "join", token: token }; }, (m) => {
@@ -315,5 +349,5 @@
   }
 
   const page = { closed: () => {}, change: () => {} };   // filled in by js/snakes-setup.js
-  window.SnakesGame = { page: page, local: local, host: host, join: (code, token) => connect(code, token || "", null), saved: keep.get, waiting: () => !!(driver && driver.online && box && box.hidden), next: (qs) => driver.next(qs), end: leave };
+  window.SnakesGame = { page: page, local: local, host: host, join: (code, token) => connect(code, token || "", null), saved: keep.get, waiting: () => !!(driver && driver.online && box && box.hidden), next: (qs, secs) => driver.next(qs, secs), end: leave };
 })();

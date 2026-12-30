@@ -262,7 +262,17 @@
   // Ready-made questions. The filter and its tick boxes are in js/unit-filter.js, shared with Flash Card Builder.
   // A game that needs four answers leaves out True or False questions, and those marked z ("all of these"). p.f has how many are left in each unit.
   const fits4 = (q) => q.w && q.w.length === 3 && !q.z;
-  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions" }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
+  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions", changed: fitCount }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
+  // "How many?" never offers more questions than the ticked boxes hold (or than a quiz can have).
+  const countBox = $("[data-ready-count]"), SIZES = [...countBox.options].map((o) => Number(o.value));
+  let chosenCount = 10;
+  countBox.addEventListener("change", () => { chosenCount = Number(countBox.value); });
+  function fitCount() {
+    const total = filter.ticked.size ? filter.total() : 0, most = total ? Math.min(total, MAX) : SIZES[SIZES.length - 1];
+    const sizes = SIZES.filter((n) => n < most).concat(most);
+    countBox.replaceChildren(...sizes.map((n) => new Option(String(n), String(n), n === 10, n === 10)));
+    countBox.value = String(sizes.filter((n) => n <= chosenCount).pop() || sizes[0]);
+  }
   async function addReady(button, units, wanted, title) {   // adds ready-made questions from these units to the quiz
     const n = Math.min(wanted, room());
     if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
@@ -302,7 +312,7 @@
   $("[data-save-low]").addEventListener("click", () => $("[data-save]").click());   // the same Save as at the top
   function resetFilters() {   // puts every ready-made menu and tick box back to how the page first loads
     $("[data-difficulty]").value = "";
-    $("[data-ready-count]").value = "10"; $("[data-ready-pick]").hidden = false; filter.reset();
+    chosenCount = 10; countBox.value = "10"; $("[data-ready-pick]").hidden = false; filter.reset();
   }
   function clearQuiz() {   // empties the quiz and the filters. An empty quiz never replaces the one kept for undo.
     if (!BQ.builder.isEmpty()) undoAll = quiz;
