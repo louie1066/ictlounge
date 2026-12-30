@@ -1,0 +1,47 @@
+/* Full screen tasks with the instructions on the left (js/full-steps.js). The look follows Code with Clackety (css/clackety-course.css).
+   .fs-on: the full screen box while the script is in charge. .fs-open: the instructions show. Without .fs-open only a bar with the
+   Cheat sheet and Show instructions buttons is left above the editor.
+   The panel is fixed and the box gets padding, so each editor keeps its own layout in the room that is left.
+   This file loads before styles.css, so its rules name .fs-on or .fs-open to win. */
+.fs-on { --fs-w: clamp(256px, calc(100vw - 1040px), 340px); --fs-bar: 54px; }
+.fs-panel { box-sizing: border-box; position: fixed; z-index: 30; top: 0; left: 0; }
+.fs-on .fs-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; }
+.fs-on .fs-head .pc-cheat-fab, .fs-on .fs-head .fs-toggle { position: static; display: inline-flex; align-items: center; min-height: 38px; margin: 0; padding: 4px 12px; font-size: 0.88rem; box-shadow: none; transform: none !important; }
+html.hc-full-open .fs-on .fs-head .pc-cheat-fab { display: inline-flex; }
+.fs-on .fs-body[hidden], .fs-on .fs-foot[hidden] { display: none; }
+
+/* Instructions hidden: a bar across the top */
+.fs-on:not(.fs-open) { padding-top: var(--fs-bar) !important; }   /* !important: the boards set their own full screen padding */
+.fs-on:not(.fs-open) > .fs-panel { right: 18px; background: var(--bg); }
+.hc-full.fs-on:not(.fs-open) { --hc-chrome: calc(11.2rem + var(--fs-bar)); }
+
+/* Instructions shown */
+.fs-on.fs-open { padding-left: calc(var(--fs-w) + 16px) !important; }
+.hc-full.fs-open { --hc-chrome: 11.7rem; }   /* the checks and the hint are not above the editor any more */
+.fs-open > .fs-panel { bottom: 0; width: var(--fs-w); display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border); }
+.fs-open .fs-head { flex: none; border-bottom: 1px solid var(--border); }
+.fs-open .fs-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px; font-size: 0.95rem; overflow-wrap: anywhere; }
+.fs-open .fs-body:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.fs-open .fs-foot { flex: none; max-height: 40%; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; border-top: 1px solid var(--border); font-size: 0.92rem; }
+.fs-open .fs-body > .pc-step-title { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.2rem; }
+.fs-open .fs-body img, .fs-open .fs-body svg { max-width: 100%; }
+.fs-open .fs-body .pc-test { display: block; }
+.fs-open .fs-body .pc-checks-title { margin: 14px 0 6px; }
+.lesson .lesson-card .fs-open .fs-body ul.pc-checks { display: block; margin: 0 0 12px; }
+.fs-open .fs-body .pc-checks li { margin: 0 0 6px; }
+.fs-open .fs-body .pc-hint { margin: 0 0 12px; }
+.fs-open .fs-body .pc-ladder { padding: 10px 12px; }
+.fs-open .fs-foot .pc-submit { margin: 0; }
+.fs-open .fs-foot .pc-result { margin: 10px 0 0; padding: 8px 12px; }
+.fs-on .fs-next { display: none; margin: 8px 0 0; font-weight: 700; }
+.fs-open .fs-foot .pc-result.is-pass:not([hidden]) ~ .fs-next { display: block; }
+
+/* The cheat sheet opens beside its button, above the full screen view */
+.fs-on > .pc-cheat-shade { z-index: 2100; }
+.fs-on > .image-viewer { z-index: 2102; }
+.fs-on > #pc-cheat.calc-panel { z-index: 2101; top: calc(var(--fs-bar) + 4px); right: auto; bottom: auto; left: 12px; max-height: calc(100vh - var(--fs-bar) - 20px); max-height: calc(100dvh - var(--fs-bar) - 20px); }
+.fs-open > #pc-cheat.calc-panel { top: 12px; left: calc(var(--fs-w) + 12px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+/* Inside the lesson the cheat sheet meets the rules for lesson headings, lists and code: these keep its own look */
+.fs-on > #pc-cheat .unit-box-title { padding-top: 12px; border-top: 0; }
+.fs-on > #pc-cheat .pc-cheat-list { display: block; margin: 0; padding: 0; list-style: none; }
+.fs-on > #pc-cheat .pc-cheat-code { padding: 4px 8px; font-weight: 400; overflow-wrap: normal; background: var(--ce-bg); color: var(--ce-text); }
