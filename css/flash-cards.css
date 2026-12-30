@@ -18,6 +18,11 @@
 .fc-next { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
 .fc-next [data-next], .fc-next [data-confirm] { margin-left: auto; }
 .fc .quiz-button { min-height: 44px; }
+.fc .fc-skip { margin-left: auto; }
+/* The button to press now: the same orange glow as in the courses (colours and keyframes are in styles.css). */
+.fc .quiz-button.is-next-action:not(:disabled) { background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text); box-shadow: 0 0 0 4px var(--btn-next-glow); }
+.fc .quiz-button.is-next-action:hover:not(:disabled) { background: var(--btn-next-hover); border-color: var(--btn-next-hover); }
+@media (prefers-reduced-motion: no-preference) { .fc .quiz-button.is-next-action:not(:disabled) { animation: btn-next-glow 1.8s ease-in-out infinite; } }
 .fc a.quiz-button, .fc a.quiz-button:visited { display: inline-flex; align-items: center; color: var(--btn-main-text); text-decoration: none; }
 
 /* 1. Material */

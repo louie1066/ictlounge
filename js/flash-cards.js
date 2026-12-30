@@ -38,7 +38,11 @@
     const el = $("[data-counter]"), text = cards.length + " of " + LIMIT + " cards"; if (el.textContent !== text) el.textContent = text; el.classList.toggle("is-full", cards.length >= LIMIT);
     all("[data-steps] button").forEach((b) => { const n = Number(b.dataset.go); b.disabled = !can(n); b.toggleAttribute("aria-current", n === step); if (n === step) b.setAttribute("aria-current", "step"); b.parentElement.classList.toggle("is-done", n < step); });
     $("[data-add]").disabled = cards.length >= LIMIT;
+    all("[data-next]").forEach((b) => b.classList.toggle("is-next-action", b.dataset.next === "2" ? usable().length > 0 : cards.length > 0));
+    $("[data-make]").classList.toggle("is-next-action", !cards.length);
   }
+  const scrollTo = (el) => el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
+  const toNext = () => scrollTo($('[data-step="' + step + '"] .fc-next [data-next]'));
   function changed() { file = null; count(); keep(); }   // a change to the cards or the design means that the last file is out of date
 
   /* ---------- 2. Steps and tabs ---------- */
@@ -90,6 +94,7 @@
     });
     if (!title && made) setTitle((units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 60));
     filter.ticked.clear(); filter.apply(); drawTray(); say(made ? plural(made, "unit") + " added." : "There are no cards of that type here.", !made);
+    if (made) toNext();
   });
   function setTitle(t) { title = t; $("[data-title]").value = t; }
   $("[data-title]").addEventListener("input", (e) => { title = e.target.value; file = null; count(); keep(); });
@@ -115,7 +120,7 @@
       if (m.tables.length) fromTables(m);
       m.state = "ok"; if (!title && material.includes(m)) setTitle(f.name.replace(/\.[^.]+$/, "").replace(/[_\s]+/g, " ").trim().slice(0, 60));
     } catch (e) { m.state = "bad"; m.code = e.code; m.msg = e.friendly ? e.message : "This file could not be read. Try saving it again, or paste the text instead."; if (!e.friendly) console.error(e); }
-    m.done = 1; if (material.includes(m)) { drawTray(); if (step === 2) drawSections(); }
+    m.done = 1; if (material.includes(m)) { drawTray(); if (step === 2) drawSections(); if (step === 1 && m.type === "file" && m.state === "ok" && !reading()) toNext(); }
   }
   const fromTables = (m) => { m.sections = m.tables.map((t) => ({ title: t.name, on: true, cards: M.fromColumns(t.rows, t.front, t.back, t.head) })); };
 
@@ -124,7 +129,7 @@
     const m = { id: nextId++, type: "text", name: "Pasted text: " + M.tidy(text).slice(0, 40) + (text.length > 40 ? "..." : ""), state: "reading", sections: [] }, list = M.fromLines(text);
     material.push(m); box.value = "";
     if (list) { m.sections = [{ title: "Pasted list", on: true, cards: list }]; m.state = "ok"; drawTray(); } else { drawTray(); await read(m, new File([text], "Pasted text" + (/^#{1,4} |\*\*\S/m.test(text) ? ".md" : ".txt"))); }
-    if (m.state === "ok") say("Text added."); else { box.value = text; say(m.msg, true); material = material.filter((x) => x !== m); drawTray(); }
+    if (m.state === "ok") { say("Text added."); toNext(); } else { box.value = text; say(m.msg, true); material = material.filter((x) => x !== m); drawTray(); }
   });
   const rowsBox = $("[data-rows]"); let rowId = 0;
   function addRow(focus) {
@@ -140,7 +145,7 @@
     if (half >= 0) { rowsBox.children[half].querySelectorAll("input")[rows[half][0] ? 1 : 0].focus(); return say("Row " + (half + 1) + " needs a front and a back.", true); }
     if (!full.length) return say("Type a front and a back first.", true);
     material.push({ id: nextId++, type: "text", name: plural(full.length, "typed card"), state: "ok", sections: [{ title: "Typed cards", on: true, cards: full.map((r) => ({ front: r[0], back: r[1], kind: /\?$/.test(r[0]) ? "qa" : "term" })) }] });
-    freshRows(); drawTray(); say(plural(full.length, "card") + " added to your material.");
+    freshRows(); drawTray(); say(plural(full.length, "card") + " added to your material."); toNext();
   });
 
   function drawTray() {
@@ -213,7 +218,7 @@
       startStage();
       while (reading()) { stage(null, "Reading your files..."); await new Promise((r) => setTimeout(r, 120)); }
       drawSections(); await (ai ? byAi(wanted()) : byRules(wanted()));
-    } finally { busy = false; buttons.forEach((b) => { b.disabled = false; }); count(); if (part === 1) { $('[data-step="2"] [data-next]').focus({ preventScroll: true }); showStage(); } }
+    } finally { busy = false; buttons.forEach((b) => { b.disabled = false; }); count(); if (part === 1) { $('[data-step="2"] [data-next]').focus({ preventScroll: true }); toNext(); } }
   }
   async function byRules(n, note) {
     const list = chosen(); let last = performance.now();
@@ -374,7 +379,7 @@
       const a = $("[data-file-link]"), size = blob.size < 1e6 ? Math.max(1, Math.round(blob.size / 1000)) + " KB" : (blob.size / 1e6).toFixed(1) + " MB"; a.href = link; a.download = file.name; a.textContent = "Download " + NAMES[kind][1].slice(1).toUpperCase();
       $("[data-file-facts]").innerHTML = [["File", file.name], ["Format", NAMES[kind][0]], ["Cards", list.length], ["Size", size]].map((r) => "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>").join("");
       $("[data-quizlet]").hidden = kind !== "csv"; $("[data-file-help]").textContent = kind === "pdf" ? "Print at Actual size (100%)" + (d.sides === "fold" ? ", on one side." : ", on both sides, flipped on the " + d.sides + " edge. Try one sheet first.") : kind === "csv" ? "In Anki, choose File, Import. For Quizlet, copy the cards and paste them into its import box." : "";
-      $("[data-file-box]").hidden = false; text.textContent = "Your file is ready."; a.focus({ preventScroll: true });
+      $("[data-file-box]").hidden = false; text.textContent = "Your file is ready."; a.focus({ preventScroll: true }); scrollTo(a);
     } catch (err) { console.error(err); file = null; count(); text.textContent = "The file could not be made. Check your internet connection, then go back and try again."; }
     $("[data-making]").hidden = true;
   });

@@ -107,6 +107,7 @@
 <div class="nt-buttons">
 <button type="button" class="quiz-button pdf-secondary" data-shuffle>Shuffle</button>
 <button type="button" class="quiz-button pdf-secondary" data-undo hidden>Put the card back</button>
+<button type="button" class="quiz-button fc-skip" data-next="4">Next: design</button>
 </div>
 <ol class="fc-list" data-list></ol>
 <div><button type="button" class="quiz-button pdf-secondary" data-add>+ Add a card</button></div>
@@ -168,7 +169,7 @@
 </div>
 <div id="fc-pane-cards" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-cards" data-pane="cards"><p class="bb-size">Press a card to turn it over.</p><ol class="fc-flips" data-flips></ol></div>
 <div id="fc-pane-pages" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-pages" data-pane="pages" hidden><p class="bb-size" data-pages-note></p><ol class="fc-pages" data-pages></ol></div>
-<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="4">Back</button><button type="button" class="quiz-button" data-confirm>This looks right: make my file</button></div>
+<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="4">Back</button><button type="button" class="quiz-button is-next-action" data-confirm>This looks right: make my file</button></div>
 </section>
 
 <section class="bb-panel" data-step="6" aria-labelledby="fc-h6" hidden>
@@ -177,7 +178,7 @@
 <p data-file-text role="status" aria-live="polite"></p>
 <div class="fc-file" data-file-box hidden>
 <dl data-file-facts></dl>
-<div class="nt-buttons"><a class="quiz-button" data-file-link>Download</a><button type="button" class="quiz-button pdf-secondary" data-quizlet hidden>Copy for Quizlet</button></div>
+<div class="nt-buttons"><a class="quiz-button is-next-action" data-file-link>Download</a><button type="button" class="quiz-button pdf-secondary" data-quizlet hidden>Copy for Quizlet</button></div>
 <div class="bb-size" data-file-help></div>
 </div>
 <div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="5">Back</button><button type="button" class="quiz-button pdf-secondary" data-back="4">Choose another file type</button></div>
