@@ -84,9 +84,9 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-word { font: 800 21px Rockwell, "Roboto Slab", Georgia, serif; text-anchor: middle; }
 .sl-q { font: 800 44px Verdana, sans-serif; text-anchor: middle; fill: #ffd84d; }
 @container (max-width: 480px) { .sl-n { font-size: 35px; stroke-width: 2.4px; } .sl-n-edge { stroke-width: 11px; } }   /* phones: bigger numbers */
-.sl-piece { position: absolute; z-index: 2; width: 8.4%; transform: translate(-50%, -88%); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 0.7cqw var(--ring)) drop-shadow(0 0 1.1cqw var(--ring)); transition: left 0.22s ease-in-out, top 0.22s ease-in-out, width 0.2s; pointer-events: none; }
+.sl-piece { position: absolute; z-index: 2; width: 8.4%; transform: translate(-50%, -88%); transition: left 0.22s ease-in-out, top 0.22s ease-in-out, width 0.2s; pointer-events: none; }
 .sl-piece.is-turn { z-index: 20 !important; } .sl-piece.is-moving { z-index: 21 !important; width: 9.4%; }
-.sl-piece .sl-char { position: relative; display: block; }
+.sl-piece .sl-char { position: relative; display: block; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 0.7cqw var(--ring)) drop-shadow(0 0 1.1cqw var(--ring)); }   /* on the character only, so the pulsing light behind it does not redraw the glow */
 /* The player whose turn it is stands in a pulsing light. */
 .sl-piece.is-turn::before { content: ""; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; border: 0.7cqw solid var(--ring); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 20%, transparent 72%); transform: translate(-50%, -50%); animation: sl-pulse 1.3s ease-in-out infinite; }
 @keyframes sl-pulse { 50% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.55; } }
@@ -96,6 +96,11 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-piece.is-sliding { transition: width 0.2s; }
 .sl-piece.is-hop .sl-char { animation: sl-hop 0.24s ease-out; }
 @keyframes sl-hop { 50% { transform: translateY(-26%); } }
+/* Shown the moment a button is pressed, while the server is still replying. */
+.sl-dice.is-waiting { animation: sl-wait 0.3s linear infinite; }
+@keyframes sl-wait { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+.sl-answers .is-chosen { outline: 4px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sl-dice.is-waiting { animation: none; opacity: 0.6; } }
 
 /* ---------- The panel ---------- */
 .sl-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; width: 100%; max-width: 640px; justify-self: center; padding: 8px 12px; border-radius: 18px; background: #2a1674; }
@@ -120,10 +125,11 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-players { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
 .sl-players li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding: 4px 8px; border: 3px solid var(--ring); border-radius: 12px; background: rgba(255, 255, 255, 0.12); font-size: 0.85rem; }
 .sl-players li:not(.is-turn) { opacity: 0.78; }
-.sl-players .is-turn { background: rgba(255, 255, 255, 0.24); animation: sl-glow 1.3s ease-in-out infinite; }
-@keyframes sl-glow { 0%, 100% { box-shadow: 0 0 4px 1px var(--ring); } 50% { box-shadow: 0 0 14px 4px var(--ring); } }
+.sl-players .is-turn { position: relative; background: rgba(255, 255, 255, 0.24); box-shadow: 0 0 4px 1px var(--ring); }
+.sl-players .is-turn::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 14px 4px var(--ring); pointer-events: none; animation: sl-glow 1.3s ease-in-out infinite; }
+@keyframes sl-glow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }   /* only opacity changes, which is cheap to draw */
 .sl-players:is([data-n="3"], [data-n="4"]) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sl-players[data-n="1"] .is-turn, .sl-piece:only-of-type.is-turn::before { animation: none; }
+.sl-players[data-n="1"] .is-turn::after, .sl-piece:only-of-type.is-turn::before { animation: none; }
 .sl-without { min-height: 44px; margin: 4px; padding: 4px 16px; border: 0; border-radius: 10px; background: #1b1057; color: #fff; font: 700 1rem Verdana, sans-serif; cursor: pointer; }
 .sl-players .sl-char { grid-row: span 2; } .sl-players b { grid-column: 2 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sl-players li > span { white-space: nowrap; }
@@ -209,7 +215,7 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 @media (max-width: 600px) {   /* waiting for players: small cards, so the Start button is in view */
   .sl-ready { gap: 8px; } .sl-ready li { width: calc(50% - 4px); padding: 6px 4px; gap: 0; font-size: 0.9rem; } .sl-ready .sl-char, .sl-blank { width: 46px; } .sl-blank { height: 52px; font-size: 1.8rem; }
 }
-@media (prefers-reduced-motion: reduce) { .sl-piece.is-turn::before, .sl-players .is-turn { animation: none; box-shadow: 0 0 10px 3px var(--ring); } }
+@media (prefers-reduced-motion: reduce) { .sl-piece.is-turn::before, .sl-players .is-turn::after { animation: none; } .sl-piece.is-turn::before, .sl-players .is-turn { box-shadow: 0 0 10px 3px var(--ring); } }
 @media (max-width: 380px) { .sl-players li { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 5px; padding: 4px 6px; font-size: 0.74rem; } }
 @media (max-width: 460px) {   /* room for four buttons beside the name of the game */
   .sl-game .bq-top { gap: 6px; } .sl-game .bq-top-code:empty { display: none; } .sl-game .bq-logo { white-space: normal; line-height: 1.1; } .sl-game .bq-tools { gap: 4px; flex: none; }
