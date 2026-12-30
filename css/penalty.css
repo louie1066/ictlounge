@@ -1,0 +1,51 @@
+/* Penalty Shootout (tools/penalty-shootout.html). The page, the questions and the end card use css/quiz-game.css and css/snakes.css. */
+.lesson .pk-need { margin: 0; font-weight: 700; }
+.lesson .pk-need.is-short { padding: 8px 12px; border-left: 5px solid #b3261e; }
+
+/* The game: the scores, the pitch, then one line that says what to do. */
+.sl-game .sl-stage[data-screen="play"]:has(.pk-scene) { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 6px; align-items: stretch; padding: 0 8px 8px; overflow: hidden; }
+.pk-hud { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px 12px; width: 100%; max-width: 1200px; justify-self: center; }
+.pk-hud[data-n="1"] { grid-template-columns: minmax(0, 1fr) auto; max-width: 760px; }
+.pk-count { text-align: center; font-size: 0.85rem; font-weight: 700; line-height: 1.3; }
+.pk-count b { display: block; color: var(--sun); font-size: 1.05rem; }
+.pk-side { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; min-width: 0; padding: 4px 10px; border: 3px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, 0.12); }
+.pk-side.is-turn { border-color: var(--ring); background: rgba(255, 255, 255, 0.22); }
+.pk-side > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-side > b small { display: block; color: var(--ring); font-size: 0.72rem; line-height: 1.2; min-height: 1.2em; }
+.pk-goals { font: 800 1.9rem/1 "Lounge Display", Verdana, sans-serif; color: var(--sun); }
+.pk-hud .pk-marks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--each), minmax(0, 22px)); gap: 3px; }
+.pk-marks li { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 50%; }
+.pk-marks li.is-now { border-color: var(--sun); box-shadow: 0 0 0 2px var(--sun); }
+.pk-marks svg { width: 78%; height: 78%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pk-marks .is-goal { border-color: #6dffc4; background: #6dffc4; color: #0a3b28; }
+.pk-marks .is-saved { border-color: #ffb03a; background: #ffb03a; color: #3f2500; }
+.pk-marks .is-missed { border-color: #ff9d9d; background: #ff9d9d; color: #5a0808; }
+.pk-marks .is-none { border-style: dashed; color: rgba(255, 255, 255, 0.8); }
+
+.pk-scene { position: relative; min-width: 0; min-height: 0; border-radius: 16px; overflow: hidden; background: #123a1c; }
+.pk-pitch { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.pk-pitch.is-live { cursor: pointer; touch-action: none; }
+.sl-game .pk-pitch:focus-visible { outline-offset: -4px; }
+.pk-banner { position: absolute; left: 0; right: 0; top: 50%; z-index: 2; padding: 6px 10px; background: rgba(27, 16, 87, 0.88); text-align: center; pointer-events: none; animation: bq-pop 0.35s ease-out both; }
+.pk-banner b { display: block; font: 800 clamp(1.8rem, 7vw, 3.4rem)/1.1 "Lounge Display", Verdana, sans-serif; color: var(--sun); }
+.pk-banner.is-goal b { color: var(--mint); }
+.pk-next { position: absolute; inset: 0; z-index: 3; display: grid; place-content: end center; justify-items: center; padding: 16px; }
+.pk-next p { padding: 8px 18px; border-radius: 12px; background: rgba(27, 16, 87, 0.88); font-weight: 700; }
+.sl-game .pk-note { min-height: 1.4em; text-align: center; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .pk-hud, .pk-hud[data-n="1"] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 6px; }
+  .sl-game .pk-note { min-height: 2.8em; font-size: 0.9rem; }   /* always room for two lines, so the goal never moves during a shot */
+  .pk-scene .sl-end :is(th, td) { padding: 6px 4px; font-size: 0.88rem; } .pk-scene .sl-end th span { overflow-wrap: break-word; } .pk-scene .sl-end th .sl-char { display: none; }
+  .pk-count { grid-column: 1 / -1; order: -1; display: flex; justify-content: center; gap: 0.6em; } .pk-count b { display: inline; font-size: inherit; }
+  .pk-side { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 5px; padding: 3px 7px; font-size: 0.85rem; } .pk-goals { font-size: 1.5rem; }
+  .pk-hud[data-n="2"] .pk-marks { grid-template-columns: repeat(10, minmax(0, 18px)); gap: 2px; } .pk-hud[data-n="2"] .pk-marks li { border-width: 1px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {   /* phones on their side: the scores share the top line with the buttons */
+  .sl-game:has(.pk-scene) .sl-stage[data-screen="play"] { padding: 4px 8px; gap: 3px; } .sl-game:has(.pk-scene) .bq-tools { gap: 4px; }
+  .pk-hud, .pk-hud[data-n="1"] { max-width: none; justify-self: start; width: calc(100% - 150px); gap: 4px 8px; }
+  .pk-side { grid-template-columns: 22px minmax(0, 1fr) auto; padding: 1px 6px; font-size: 0.75rem; border-width: 2px; } .pk-goals { font-size: 1.2rem; } .pk-count { font-size: 0.7rem; } .pk-count b { font-size: 0.8rem; }
+  .pk-side > b small { display: inline; margin-left: 4px; } .pk-hud .pk-marks, .pk-hud[data-n="2"] .pk-marks { grid-template-columns: repeat(var(--each), minmax(0, 13px)); gap: 2px; } .pk-marks li { border-width: 1px; }
+  .sl-game .pk-note { font-size: 0.78rem; line-height: 1.2; min-height: 1.2em; } .pk-banner b { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pk-banner { animation: none; } }
