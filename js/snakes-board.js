@@ -18,7 +18,8 @@
   // Numbers sit in the top left corner, above the snakes and ladders, with an edge in the square's colour so they can always be read.
   function number(n) {
     const c = E.centre(n), tint = TINTS[ORDER[(E.colOf(n) + E.rowOf(n) * 2) % 5]];
-    return '<text class="sl-n" x="' + ((c.x - 0.5) * 100 + 6) + '" y="' + ((c.y - 0.5) * 100 + 30) + '" fill="' + tint[1] + '" stroke="' + tint[0] + '">' + n + "</text>";
+    const text = (cls, line) => '<text class="sl-n' + cls + '" x="' + ((c.x - 0.5) * 100 + 6) + '" y="' + ((c.y - 0.5) * 100 + 30) + '" fill="' + tint[1] + '" stroke="' + line + '">' + n + "</text>";
+    return text(" sl-n-edge", tint[0]) + text("", tint[1]);   // the second one is a little thicker than the font's own bold
   }
   function ladder(l, i) {
     const a = E.centre(l[0]), b = E.centre(l[1]), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), w = E.LADDER - 0.045, nx = -dy / len * w, ny = dx / len * w, colour = RAILS[i % RAILS.length];
