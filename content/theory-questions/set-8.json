@@ -327,11 +327,11 @@
     "columns": [
      "Format",
      "Consistency",
-     "Limit"
+     "Range"
     ],
     "rows": [
      [
-      "The weight of a parcel must not be more than 30 kg",
+      "The weight of a parcel must be from 1 kg to 30 kg",
       2
      ],
      [
@@ -347,7 +347,7 @@
       0
      ]
     ],
-    "explain": "A format check looks at the pattern, a consistency check compares two fields, and a limit check has only one boundary.",
+    "explain": "A format check looks at the pattern, a consistency check compares two fields, and a range check has a lowest and a highest value.",
     "lesson": "stage-2-design"
    },
    {
