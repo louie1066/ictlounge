@@ -326,6 +326,7 @@
     const el = e.target, k = el.name; if (!k) return;
     design[k] = el.type === "checkbox" ? el.checked : k === "per" ? Number(el.value) : el.value;
     if (k === "theme") { Object.assign(design, themeColours(el.value)); fillForm(); }
+    if (k === "turn" && design.sides !== "fold") { design.sides = el.value === "landscape" ? "short" : "long"; fillForm(); }   // the flip edge that suits this direction
     if (!["format", "slides", "cut", "theme", "front", "back", "ink", "line"].includes(k)) cards.forEach((c) => { c.fitFront = c.fitBack = 1; });   // the words may fit now, so shrinking starts again
     changed(); redesign();
   });
