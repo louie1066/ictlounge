@@ -301,6 +301,6 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 .bb-settings[open] > * + * { margin-top: 8px; }
 /* An empty message and an empty row of undo buttons take no room. */
 .bb-message:empty, .bb > .nt-buttons:not(:has(button:not([hidden]))) { position: absolute; }
-.bb-message:not(:empty) { position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: min(720px, calc(100% - 16px)); z-index: 1000; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+.bb-message:not(:empty) { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; text-align: center; width: min(720px, calc(100% - 16px)); z-index: 1000; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
 .bb-message:not(:empty) { padding: 8px 12px; border: 2px solid #6a35e8; border-radius: 10px; background: #e9defc; color: #1b1057; }
 .bb-message.is-bad:not(:empty) { color: #8a1010; }
