@@ -73,5 +73,5 @@ function player(off, careful) {
 }
 const beginner = player(0.14, false), expert = player(0.045, true);
 console.log("First-time player: " + beginner.text + "\nPractised player:  " + expert.text + "\nSaved: near the middle " + Math.round(mid * 100) + "%, top corner " + Math.round(corner * 100) + "%, bottom corner " + Math.round(low * 100) + "%. Whole goal: good power " + Math.round(firm * 100) + "%, slow " + Math.round(weak * 100) + "%");
-ok(beginner.rate >= 0.38 && beginner.rate <= 0.52, "a first-time player should score 40 to 50%"); ok(expert.rate >= 0.68 && expert.rate <= 0.82, "a practised player should score 70 to 80%");
+ok(beginner.rate >= 0.27 && beginner.rate <= 0.39, "a first-time player should score about 30 to 35%"); ok(expert.rate >= 0.58 && expert.rate <= 0.72, "a practised player should score about 65%");
 console.log(bad ? bad + " problems" : "All tests passed."); process.exit(bad ? 1 : 0);

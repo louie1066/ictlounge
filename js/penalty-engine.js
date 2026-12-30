@@ -12,24 +12,24 @@
     whistle: [1, 2],               // the wait before the whistle: a random time between these two
     timeLimit: 5,                  // from the whistle to the shot
     crosshair: {                   // a smaller number of seconds is a faster crosshair
-      across: 2.4, up: 1.75,        // seconds to go from side to side and back, and from bottom to top and back
+      across: 2.1, up: 1.55,        // seconds to go from side to side and back, and from bottom to top and back
       width: 4.7,                  // how far it goes to each side. The posts are at 3.66
       low: 0.15, high: 3.1         // lowest and highest point. The bar is at 2.44
     },
-    meter: { seconds: 1.3 },       // seconds for the power to go from 0 to 100 and back
+    meter: { seconds: 1.15 },       // seconds for the power to go from 0 to 100 and back
     power: {
-      weak: 35, strong: 78,        // good power is between these two
+      weak: 40, strong: 76,        // good power is between these two
       rise: 2.4,                   // how far above the aim a shot at power 100 goes. It starts from 0 at "strong"
       slowest: 1.35, slow: 0.95, good: 0.62, fastest: 0.46   // flight times at power 0, "weak", "strong" and 100
     },
     keeper: {
-      body: 0.55, head: 1.95,      // a crosshair this close to the middle, and no higher than this, is straight at the keeper
+      body: 0.65, head: 2,         // a crosshair this close to the middle, and no higher than this, is straight at the keeper
       dive: [1.4, 3.5],            // how far to the side his hands get: a random distance between these two
       height: [0.35, 2],           // how high his hands get: a random height between these two
-      reach: 0.9,                  // he can touch a ball this close to his arms and body
-      slowReach: 1.7              // the same for a shot with too little power, because he has more time
+      reach: 1,                    // he can touch a ball this close to his arms and body
+      slowReach: 1.9              // the same for a shot with too little power, because he has more time
     },
-    save: { centre: 0.95, corner: 0.7, slow: 1 }   // the chance that he keeps out a ball he can touch: near the middle, in a corner, and a slow one
+    save: { centre: 0.97, corner: 0.8, slow: 1 }   // the chance that he keeps out a ball he can touch: near the middle, in a corner, and a slow one
   };
   const S = SETTINGS, POST = 3.66, BAR = 2.44, BALL = 0.16, LENGTH = 2.5;   // LENGTH: the keeper from his feet to his hands at full stretch
   const LEAD = 4000;   // time for the "Correct!" message and a slow connection before a shot on two devices counts as too late

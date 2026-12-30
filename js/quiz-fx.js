@@ -98,6 +98,7 @@
     wake() { ready(); },   // browsers only allow sound after a click or tap
     play(name, extra) { if (!muted && ready()) FX[name](extra); },
     note: note, noise: noise,
+    live() { return ready() ? { ctx: ctx, out: master } : null; },   // for a game that builds its own sounds, through the same mute button
     add(effects, tunes) { Object.assign(FX, effects); Object.assign(TUNES, tunes); },   // a game's own sounds, such as js/snakes-sound.js
     music(name) {
       if (loop && loop.name === name) return;
