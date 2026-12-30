@@ -1264,7 +1264,7 @@ def site_json_ld():
             {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/", "inLanguage": "en",
              "publisher": {"@id": f"{SITE_URL}/#organization"}},
             {"@type": "Organization", "@id": f"{SITE_URL}/#organization", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/",
-             "logo": f"{SITE_URL}/images/brand/computelounge-logo.svg"},
+             "logo": f"{SITE_URL}/images/brand/computelounge-logo-light.svg"},
         ],
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
@@ -7317,7 +7317,7 @@ def blog_json_ld(post):
         "articleSection": BLOG_CATEGORIES[post["category"]]["label"], "wordCount": post["words"],
         "author": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
         "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/",
-                      "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/brand/computelounge-logo.svg"}},
+                      "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/brand/computelounge-logo-light.svg"}},
     }
     if post["keywords"]:
         data["keywords"] = post["keywords"]
@@ -7556,7 +7556,7 @@ def timeline_json_ld(tl, entry):
         "isPartOf": {"@type": "CreativeWorkSeries", "name": tl["title"], "url": f"{SITE_URL}/{timeline_url(tl)}"},
         "author": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
         "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/",
-                      "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/brand/computelounge-logo.svg"}},
+                      "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/brand/computelounge-logo-light.svg"}},
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
 
