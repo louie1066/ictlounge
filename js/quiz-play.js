@@ -27,6 +27,7 @@
       if (v.length !== 6) { $(".bp-error").textContent = "The code has 6 numbers."; return; }
       BQ.sound.wake(); start(v);
     });
+    $("input").focus({ preventScroll: true });   // ready for the code
   }
   function start(v) {
     code = v; history.replaceState(null, "", location.pathname + "?code=" + v);   // so a reload comes back to the same game
