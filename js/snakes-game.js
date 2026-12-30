@@ -101,10 +101,13 @@
   // opts = { title, name, char, taken: () => a list of the other players' characters, top: html, pick(c), ready(name, char) => "" or what is wrong }
   const WRONG = { rude: "Please choose a different name.", name: "Use letters or numbers in your name.", same: "Another player has that name. Please choose a different one.", taken: "Another player has just taken that character. Choose another one." };
   let form = null;
+  // The menu order is shuffled once each time the page loads, so it does not jump about while players are choosing.
+  const order = C.LIST.map((c, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   function choose(opts) {
     form = opts;
     screen("choose", (opts.top || "") + '<form class="sl-card sl-choose" novalidate><h2 tabindex="-1">' + esc(opts.title) + '</h2><label for="sl-name">Your name</label><input id="sl-name" aria-label="Your name" maxlength="' + NAME + '" autocomplete="off" autocapitalize="words" spellcheck="false" value="' + esc(opts.name || "") + '" aria-describedby="sl-name-help sl-error"><p id="sl-name-help" class="sl-small">Up to ' + NAME + ' letters. Leave it empty for a surprise name.</p>' +
-      '<fieldset><legend>Your character</legend><div class="sl-grid">' + C.LIST.map((c, i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(c.name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset><p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
+      '<fieldset><legend>Your character</legend><div class="sl-grid">' + order.map((i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(C.LIST[i].name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset><p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
     const el = $(".sl-choose"); if (opts.char >= 0) el.elements["sl-char"].value = String(opts.char);
     el.addEventListener("change", (e) => { if (e.target.name === "sl-char") { BQ.sound.play("pop"); $("#sl-error").textContent = ""; opts.char = Number(e.target.value); if (opts.pick) opts.pick(opts.char); marks(); } });
     el.addEventListener("submit", (e) => { e.preventDefault(); $("#sl-error").textContent = ""; const why = opts.ready($("#sl-name").value, opts.char); if (why) problem(why); });
