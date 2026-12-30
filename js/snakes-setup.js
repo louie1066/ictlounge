@@ -58,6 +58,8 @@
   function bar() {
     const qs = b.quiz().questions, need = qs.filter(gaps).length, look = qs.filter((q) => q.check).length, el = $("[data-fill]");
     el.hidden = !need && !look;
+    // The orange button is the next thing to do: Play and Start once there are questions and nothing is left to check.
+    const go = b.filled().length > 0 && !need && !look; $("[data-to-play]").classList.toggle("is-next", go); $("[data-start-game]").classList.toggle("is-next", go);
     const html = (need ? "<p>" + BQ.plural(need, "question does", "questions do") + ' not have four answers yet.</p><button type="button" class="quiz-button" data-make>Suggest the missing wrong answers</button>' : "") +
       (look ? "<p><strong>" + BQ.plural(look, "question has", "questions have") + ' suggested wrong answers to check.</strong> Open each card. An answer must not be right as well.</p><ul class="sl-look">' + qs.filter((q) => q.check).map((q) => "<li><b>" + esc(q.q) + "</b><br>Right: " + esc(right(q)) + "<br>Suggested: " + esc(q.check) + "</li>").join("") + '</ul><button type="button" class="quiz-button pdf-secondary" data-accept>I have checked them all</button>' : "");
     if (el.innerHTML !== html) el.innerHTML = html;
@@ -72,18 +74,32 @@
   const note = (text, bad) => { const n = $("[data-play-note]"); n.textContent = text; n.classList.toggle("is-bad", !!bad); };
   const ready = () => { const qs = b.readyToPlay(); return qs; };
   const limit = () => Number($("[data-limit]").value);
-  root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", async () => {
+  // Step 1 chooses how to play and glides to the next thing to do: adding questions, or starting if there are some already.
+  const NAMES = { 1: ["1 player", "Start the game"], 2: ["2 players, 1 device", "Start the game"], remote: ["2 players, 2 devices", "Create the game and get a code"] };
+  const glide = (el, focus) => { focus.focus({ preventScroll: true }); el.scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" }); };
+  const heading = (id) => { const h = $(id); h.tabIndex = -1; glide(h.closest("section"), h); };
+  let mode = "1";
+  function choose(m) {
+    mode = m; root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
+    $("[data-chosen]").textContent = NAMES[m][0]; $("[data-start-game]").textContent = NAMES[m][1];
+  }
+  choose(mode);
+  root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => { choose(el.dataset.mode); if (b.filled().length) glide($(".bb-play"), $("[data-start-game]")); else heading("#bb-step1"); }));
+  $("[data-change-mode]").addEventListener("click", () => glide($("[data-how]"), $('[data-mode="' + mode + '"]')));
+  $("[data-open-saved]").addEventListener("click", () => $("[data-open]").click());
+  $("[data-start-game]").addEventListener("click", async (e) => {
     const qs = ready(); if (!qs) return; note("");
-    if (el.dataset.mode !== "remote") return S.local(Number(el.dataset.mode), qs, limit());
-    el.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit()); el.disabled = false; note(error, !!error);
-  }));
-  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; $("[data-waiting]").hidden = true; $("[data-modes]").hidden = false; S.next(qs, limit()); });
+    if (mode !== "remote") return S.local(Number(mode), qs, limit());
+    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit()); e.target.disabled = false; note(error, !!error);
+  });
+  const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on two devices
+  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
   S.page.change = (other) => {   // "Change questions" on the performance card
-    if (other !== undefined) { $("[data-waiting]").hidden = false; $("[data-modes]").hidden = true; $("[data-waiting] p").textContent = (other || "The other player") + " is waiting. Choose the questions, then carry on. You keep your names and characters."; }
-    const top = $("#bb-step1"); top.tabIndex = -1; top.focus({ preventScroll: true }); top.closest("section").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+    if (other !== undefined) { waiting(true); $("[data-waiting] p").textContent = (other || "The other player") + " is waiting. Choose the questions, then carry on. You keep your names and characters."; }
+    heading("#bb-step1");
   };
-  S.page.closed = (text) => { $("[data-waiting]").hidden = true; $("[data-modes]").hidden = false; note(text || ""); if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname); };
+  S.page.closed = (text) => { waiting(false); note(text || ""); if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname); };
 
   const join = $("[data-join]");
   join.addEventListener("submit", (e) => {

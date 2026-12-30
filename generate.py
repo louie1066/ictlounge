@@ -8031,6 +8031,7 @@ def board_game_builder(body):
         (r'<button type="button" role="tab" id="bb-tab-notes".*?</button>\n', ""),
         (r'<div id="bb-pane-notes".*?(?=<input type="file" data-csv-file)', ""),
         (r"Quiz name", "Name of your question set"),
+        (r">1\. Add questions<", ">2. Add questions<"), (r">2\. Check your questions<", ">3. Check your questions<"),
         (r">General knowledge quiz</button>", ">Add general knowledge</button>"),
         (r"up to 30\. The", "up to 100. The"),
         (r"<option>30</option></select>", "<option>30</option><option>50</option><option>100</option></select>"),
@@ -8038,6 +8039,7 @@ def board_game_builder(body):
          "<p>Add questions from a CSV, TXT, Word, PDF, Excel, PowerPoint or Markdown file. The file is read in your browser and is not uploaded. "
          "Wrong answers can be missing: the game suggests them for you to check.</p>"),
         (r"Import a CSV file", "Choose a file"),
+        (r"Download the CSV template</button>", 'Download the CSV template</button>\n<button type="button" class="quiz-button pdf-secondary" data-open-saved>Open saved questions</button>'),
         (r'accept="\.csv,\.tsv,[^"]*" hidden aria-label="Import questions from a CSV file"',
          'accept=".csv,.txt,.docx,.pdf,.xlsx,.pptx,.md" hidden aria-label="Import questions from a file"'),
         (r">Save the quiz<", ">Save the questions<"), (r">Clear the quiz<", ">Clear the questions<"), (r">Bring back my last quiz<", ">Bring back my last questions<"),
@@ -8049,7 +8051,11 @@ def board_game_builder(body):
         part, n = re.subn(find, lambda m: put, part, flags=re.S)
         if start < 0 or end < 0 or n != 1:
             sys.exit(f"Snakes and Ladders: board_game_builder() cannot find {find!r} in blast-off-quiz.html")
-    return part
+    # The name and the file buttons are optional, so they close up at the end of step 3 and the page starts with the numbered steps.
+    cut = part.index('<section class="bb-panel" aria-labelledby="bb-step1">')
+    files, part = part[:cut].strip(), part[cut:]
+    last = part.rindex("</section>")
+    return part[:last] + '<details class="sl-files">\n<summary>Name, save or open these questions</summary>\n' + files + "\n</details>\n" + part[last:]
 
 
 # Questions that only make sense beside their answers ("Which of these is an input device?") are no use on a flash card.

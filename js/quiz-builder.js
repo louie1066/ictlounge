@@ -320,10 +320,10 @@
   }
   $("[data-wipe-top]").addEventListener("click", clearQuiz);
   $("[data-wipe]").addEventListener("click", () => {   // the lower button also goes back to the top of the builder
-    clearQuiz(); $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+    clearQuiz(); (FOUR ? $("[role=tab][aria-selected=true]") : $("[data-title]")).focus({ preventScroll: true }); (FOUR ? $("#bb-step1").closest("section") : $(".bb-top")).scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
-  $("[data-to-play]").addEventListener("click", () => {   // the bar's Play button goes down to "3. Play"
-    $(".bb-play button").focus({ preventScroll: true }); $(".bb-play").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+  $("[data-to-play]").addEventListener("click", () => {   // the bar's Play button goes down to the last step
+    ($("[data-start-game]") || $(".bb-play button")).focus({ preventScroll: true }); $(".bb-play").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
