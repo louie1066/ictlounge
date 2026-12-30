@@ -263,7 +263,7 @@
   // Ready-made questions. The filter and its tick boxes are in js/unit-filter.js, shared with Flash Card Builder.
   // A game that needs four answers leaves out True or False questions, and those marked z ("all of these"). p.f has how many are left in each unit.
   const fits4 = (q) => q.w && q.w.length === 3 && !q.z;
-  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions", changed: fitCount }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
+  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions", changed: fitCount, fold: 50 }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
   // "How many?" never offers more questions than the ticked boxes hold (or than a quiz can have).
   const countBox = $("[data-ready-count]"), SIZES = [...countBox.options].map((o) => Number(o.value));
   let chosenCount = 10;
