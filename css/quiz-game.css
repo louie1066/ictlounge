@@ -323,7 +323,6 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 .sl-joinform .np-field { flex: 0 1 12rem; margin: 0; }
 .sl-joinform .quiz-button { min-height: 44px; margin: 0; }
 .sl-start { display: grid; gap: 14px; justify-items: start; }
-.sl-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .sl-limit { width: 100%; max-width: 18rem; margin: 0; }
 .sl-files summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
 .bb .quiz-button.is-next { background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text); box-shadow: 0 0 0 4px var(--btn-next-glow); }

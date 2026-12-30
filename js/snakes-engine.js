@@ -8,7 +8,7 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3, long: 5, short: 2 };
+  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3 };
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -68,6 +68,10 @@
       say(big.length === 1 && big[0] <= LIMITS.long + 1, "there must be one long one, of 5 or 6 rows"); say(rows.every((n) => n >= LIMITS.short), "one is too short"); });
     const on = occupied(board), free = []; for (let n = 2; n < 100; n++) if (!on.has(n)) free.push(n);
     say(on.size <= LIMITS.covered, "too many squares covered");
+    // Spread out, but not evenly: each quarter of the board (5 by 5) has some of the drawings and some of their ends.
+    const quarter = (n) => (rowOf(n) < 5 ? 0 : 2) + (colOf(n) < 5 ? 0 : 1), inQuarters = (list) => [0, 1, 2, 3].map((k) => list.filter((n) => quarter(n) === k).length);
+    say(inQuarters([...on]).every((k) => k >= LIMITS.quarter), "a quarter of the board is nearly empty");
+    say(inQuarters(ends).every((k) => k >= LIMITS.quarterEnds), "a quarter has too few heads, tails or ladder ends");
     say(board.cards.length >= LIMITS.cards, "too few Question squares");
     const heads = board.snakes.filter((s) => rowOf(s[0]) === 9).length;
     say(heads >= 1, "no snake head on the top row"); say(heads <= LIMITS.topHeads, "too many snake heads on the top row");

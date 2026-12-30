@@ -75,21 +75,23 @@
   const ready = () => { const qs = b.readyToPlay(); return qs; };
   const limit = () => Number($("[data-limit]").value);
   // Step 1 chooses how to play and glides to the next thing to do: adding questions, or starting if there are some already.
-  const NAMES = { 1: ["1 player", "Start the game"], local: ["", "Start the game"], remote: ["2 to 4 players, separate devices", "Create the game and get a code"] };
+  // The same choice can be changed in step 4, from the Players list.
+  const START = { 1: "Start the game", local: "Start the game", remote: "Create the game and get a code" };
   const glide = (el, focus) => { focus.focus({ preventScroll: true }); el.scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" }); };
   const heading = (id) => { const h = $(id); h.tabIndex = -1; glide(h.closest("section"), h); };
+  const count = $("[data-players-count]");
   let mode = "1";
   function choose(m) {
     mode = m; root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
-    $("[data-players-field]").hidden = m !== "local"; $("[data-chosen]").textContent = NAMES[m][0] || $("[data-players-count]").value + " players, 1 device"; $("[data-start-game]").textContent = NAMES[m][1];
+    if (m !== "local") count.value = m; else if (!(Number(count.value) > 1)) count.value = "2";
+    $("[data-start-game]").textContent = START[m];
   }
-  choose(mode); $("[data-players-count]").addEventListener("change", () => choose(mode));
+  choose(mode); count.addEventListener("change", () => choose(count.value === "remote" ? "remote" : count.value === "1" ? "1" : "local"));
   root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => { choose(el.dataset.mode); if (b.filled().length) glide($(".bb-play"), $("[data-start-game]")); else heading("#bb-step1"); }));
-  $("[data-change-mode]").addEventListener("click", () => glide($("[data-how]"), $('[data-mode="' + mode + '"]')));
   $("[data-open-saved]").addEventListener("click", () => $("[data-open]").click());
   $("[data-start-game]").addEventListener("click", async (e) => {
     const qs = ready(); if (!qs) return; note("");
-    if (mode !== "remote") return S.local(mode === "1" ? 1 : Number($("[data-players-count]").value), qs, limit());
+    if (mode !== "remote") return S.local(Number(count.value), qs, limit());
     e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit()); e.target.disabled = false; note(error, !!error);
   });
   const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on separate devices

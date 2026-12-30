@@ -383,14 +383,14 @@
       root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
       root.querySelectorAll("[data-live]").forEach((el) => { el.hidden = !live; });
       $("[data-host-name-box]").hidden = !live || !$("[data-host-plays]").checked;
-      $("[data-chosen]").textContent = live ? "Live quiz" : "Play on your own"; start.textContent = live ? "Create the game and get a code" : "Start the quiz";
+      $("[data-game]").value = m; start.textContent = live ? "Create the game and get a code" : "Start the quiz";
     };
     root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => {
       choose(el.dataset.mode);
       if (!BQ.builder.isEmpty()) return glide($(".bb-play"), start);
       const h = $("#bb-step1"); h.tabIndex = -1; glide(h.closest("section"), h);
     }));
-    $("[data-change-mode]").addEventListener("click", () => glide($("[data-how]"), $('[data-mode="' + mode + '"]')));
+    $("[data-game]").addEventListener("change", (e) => choose(e.target.value));
     start.addEventListener("click", async () => {
       const qs = readyToPlay(); if (!qs) return;
       if (mode === "solo") { say(""); return BQ.solo({ questions: qs }); }
