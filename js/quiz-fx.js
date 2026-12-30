@@ -96,7 +96,9 @@
     },
     get muted() { return muted; },
     wake() { ready(); },   // browsers only allow sound after a click or tap
-    play(name) { if (!muted && ready()) FX[name](); },
+    play(name, extra) { if (!muted && ready()) FX[name](extra); },
+    note: note, noise: noise,
+    add(effects, tunes) { Object.assign(FX, effects); Object.assign(TUNES, tunes); },   // a game's own sounds, such as js/snakes-sound.js
     music(name) {
       if (loop && loop.name === name) return;
       if (loop) { clearInterval(loop.timer); loop = null; }
@@ -106,8 +108,9 @@
       me.timer = setInterval(() => {   // books the next few notes a little early, so the beat stays steady
         if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
         while (next < ctx.currentTime + 0.3) {
-          const at = next - ctx.currentTime, k = i % t.lead.length;
-          if (!muted) {
+          const at = next - ctx.currentTime, k = i % (t.length || t.lead.length);
+          if (!muted && t.play) t.play(k, at);
+          else if (!muted) {
             if (t.lead[k]) note(t.lead[k], at, t.step * 1.5, "square", 0.045);
             if (t.bass[k]) note(t.bass[k], at, t.step * 1.3, "triangle", 0.16);
             if (k % 4 === 2) noise(at, 0.04, 0.05, 6000, 8000);

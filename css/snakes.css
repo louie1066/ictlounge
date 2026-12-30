@@ -211,3 +211,7 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 }
 @media (prefers-reduced-motion: reduce) { .sl-piece.is-turn::before, .sl-players .is-turn { animation: none; box-shadow: 0 0 10px 3px var(--ring); } }
 @media (max-width: 380px) { .sl-players li { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 5px; padding: 4px 6px; font-size: 0.74rem; } }
+@media (max-width: 460px) {   /* room for four buttons beside the name of the game */
+  .sl-game .bq-top { gap: 6px; } .sl-game .bq-top-code:empty { display: none; } .sl-game .bq-logo { white-space: normal; line-height: 1.1; } .sl-game .bq-tools { gap: 4px; flex: none; }
+}
+@media (max-width: 380px) { .sl-game .bq-icon { width: 40px; height: 40px; } }
