@@ -274,6 +274,11 @@
     countBox.replaceChildren(...sizes.map((n) => new Option(String(n), String(n), n === 10, n === 10)));
     countBox.value = String(sizes.filter((n) => n <= chosenCount).pop() || sizes[0]);
   }
+  // Ready-made questions already added on this device, oldest first. Short fingerprints only, shared with Snakes and Ladders.
+  const SEEN = "computelounge-quiz-used", KEEP = 1500;
+  const tag = (text) => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+  function recent() { try { const a = JSON.parse(localStorage.getItem(SEEN)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function remember(tags) { try { localStorage.setItem(SEEN, JSON.stringify(recent().filter((t) => !tags.includes(t)).concat(tags).slice(-KEEP))); } catch (e) { /* storage is off or full */ } }
   async function addReady(button, units, wanted, title) {   // adds ready-made questions from these units to the quiz
     const n = Math.min(wanted, room());
     if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
@@ -283,17 +288,23 @@
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
     const hard = $("[data-difficulty]").value;   // only general knowledge questions have a level (q.l); the rest always pass
-    let piles = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
-    while (some.length < n && piles.length) {
-      piles = piles.filter((pile) => {
-        while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
-        if (!pile.length) return false;
-        if (some.length < n) { const x = pile.pop(); used.add(key(x.q, x.c)); some.push(x); }
-        return true;
-      });
+    const all = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
+    // New questions first. If there are not enough, the ones used longest ago fill the gap.
+    const age = new Map(recent().map((t, i) => [t, i])), last = (x) => { const a = age.get(tag(key(x.q, x.c))); return a === undefined ? -1 : a; };
+    const fresh = all.map((pile) => pile.filter((x) => last(x) < 0)), old = all.map((pile) => pile.filter((x) => last(x) >= 0).sort((a, b) => last(b) - last(a)));   // taken from the end
+    for (let piles of [fresh, old]) {
+      while (some.length < n && piles.length) {
+        piles = piles.filter((pile) => {
+          while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
+          if (!pile.length) return false;
+          if (some.length < n) { const x = pile.pop(); used.add(key(x.q, x.c)); some.push(x); }
+          return true;
+        });
+      }
     }
     if (!some.length) return say("All of these questions are already in your quiz. Tick something else.", true);
     if (!quiz.title) quiz.title = title || (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
+    remember(some.map((x) => tag(key(x.q, x.c))));
     add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
     if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in what you ticked." : "A quiz can have " + MAX + " at most."));
   }
