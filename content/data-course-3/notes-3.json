@@ -1,0 +1,922 @@
+{
+ "title": "Section 3 notes: Clean with pandas",
+ "summary": "Step-by-step notes for Section 3: missing values, text with .str, data types, dates, duplicates and a cleaning function in pandas, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "missing-values",
+   "lesson": "find-and-fill-missing-values",
+   "title": "Missing values",
+   "intro": "<p>Find the gaps first. Then decide: leave the row out, fill the gap with a word, or keep it and say so.</p>",
+   "terms": [
+    {
+     "term": "NaN",
+     "say": "How pandas shows a missing value. It is short for “not a number”."
+    },
+    {
+     "term": "isna",
+     "say": "Gives True for every missing value and False for the others."
+    },
+    {
+     "term": "dropna",
+     "say": "Gives you the table without the rows that have a missing value."
+    },
+    {
+     "term": "fillna",
+     "say": "Puts a value that you choose in the empty places."
+    }
+   ],
+   "steps": [
+    "Count the gaps in each column with <code>df.isna().sum()</code>.",
+    "Look for a pattern. Do the gaps come from one place or one day?",
+    "If the row is no help without the value, use <code>dropna</code> with <code>subset</code>.",
+    "If you want to keep the row, use <code>fillna</code> with a clear text such as “not given”.",
+    "Say in your report how many values were missing."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/gaps-three-tools.svg",
+     "alt": "Three tools for a gap. A table with index 0, 1, 2 has the columns job (101, 102, 103) and cost (12, NaN, 20). isna() finds the gap: False for index 0, True for index 1 and False for index 2. dropna() leaves the row out: job 101 with cost 12 keeps index 0, and job 103 with cost 20 keeps index 2. fillna(\"not given\") fills the gap. It is shown on a text column, problem: index 0 chain, index 1 not given, index 2 brakes."
+    },
+    {
+     "src": "data-course-3/empty-is-not-zero.svg",
+     "alt": "The costs are 10, 20 and one missing. Leave the gap out, which is right: the mean is (10 + 20) / 2 = 15. Fill the gap with 0, which is wrong: the mean is (10 + 20 + 0) / 3 = 10. \"We do not know\" is not zero."
+    }
+   ],
+   "example": {
+    "title": "two ways to deal with a gap",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Compare the two tables.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"jobs_oct.csv\"",
+     "jobs = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "jobs.dropna(",
+     "    subset=[\"cost\"]",
+     ").tail(9)",
+     "",
+     "# Cell 3",
+     "p = jobs[\"problem\"]",
+     "jobs[\"problem\"] = p.fillna(",
+     "    \"not given\"",
+     ")",
+     "jobs.head(9)"
+    ],
+    "explain": [
+     "Cell 2 leaves out job 111, which has no cost.",
+     "Cell 3 keeps job 107 and says that its problem is not given."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p.fillna(\"not given\")",
+     "why": "The new column is not saved.",
+     "right": "p = p.fillna(\"not given\")"
+    },
+    {
+     "wrong": "cost.fillna(0)",
+     "why": "The mean gets too small. 0 is a real cost.",
+     "right": "cost.mean()"
+    },
+    {
+     "wrong": "jobs.dropna()",
+     "why": "Without subset, a gap in any column takes the row out.",
+     "right": "jobs.dropna(\n    subset=[\"cost\"]\n)"
+    }
+   ],
+   "remember": [
+    "A missing value means “we do not know”. Zero is a real number.",
+    "The mean and the median leave out missing values.",
+    "Do not fill a gap with a guess. Leave the row out or write “not given”, and say how many there are."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rows with a gap",
+     "task": "<p>Show only the row of the notebook that has no <code>problem</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "gap = jobs[\"problem\"].isna()",
+      "jobs[gap]"
+     ],
+     "explain": "<ul><li>Job 107 of bike 118.</li><li>The mask chooses the rows, as in Section 2.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Gaps in percent",
+     "task": "<p>What percentage of the trips has no minutes? The mean of a mask gives the part that is True.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "gap = trips[\"minutes\"].isna()",
+      "gap.mean() * 100"
+     ],
+     "explain": "<ul><li>0.5 percent: 500 of 100,000 trips.</li><li>True counts as 1 and False as 0, so the mean is the part of the rows that is True.</li></ul>"
+    }
+   ],
+   "db": "jobs_oct.csv trips.csv.gz"
+  },
+  {
+   "id": "clean-text",
+   "lesson": "clean-text-with-str",
+   "title": "Clean text",
+   "intro": "<p>Write <strong>.str</strong> to use a text tool on a whole column. Count the different values before and after.</p>",
+   "terms": [
+    {
+     "term": ".str",
+     "say": "Uses a text tool on every value in a column."
+    },
+    {
+     "term": "str.strip",
+     "say": "Takes away the spaces at the start and the end."
+    },
+    {
+     "term": "str.lower",
+     "say": "Turns all the letters into small letters."
+    },
+    {
+     "term": "str.replace",
+     "say": "Changes one piece of text into another."
+    }
+   ],
+   "steps": [
+    "Count the spellings with <code>value_counts()</code> or <code>nunique()</code>.",
+    "Take the spaces away with <code>.str.strip()</code>.",
+    "Make all the letters small with <code>.str.lower()</code>.",
+    "Change or take out pieces with <code>.str.replace()</code>.",
+    "Save the column in the table, and count again."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/strip-and-lower.svg",
+     "alt": "Three texts are cleaned in two steps. A marked box shows a space. As typed: \" Flat tyre\" with a space in front, \"FLAT TYRE\", and \"flat tyre \" with a space at the end. Step 1, .str.strip(), gives Flat tyre, FLAT TYRE and flat tyre. Step 2, .str.lower(), gives flat tyre three times. 3 spellings become 1."
+    }
+   ],
+   "example": {
+    "title": "from 12 spellings to 5",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away the line with strip and run it again.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"jobs_oct.csv\"",
+     "jobs = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "p = jobs[\"problem\"]",
+     "print(p.nunique())",
+     "p = p.str.strip()",
+     "p = p.str.lower()",
+     "print(p.nunique())",
+     "jobs[\"problem\"] = p"
+    ],
+    "explain": [
+     "Before: 12 different texts. After: 5.",
+     "Without strip, more than 5 are left, because the spaces still make a difference."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p.strip()",
+     "why": "p is a column, not one text.",
+     "right": "p.str.strip()"
+    },
+    {
+     "wrong": "p.str.lower",
+     "why": "Without brackets, the tool does not do its job.",
+     "right": "p.str.lower()"
+    },
+    {
+     "wrong": "c.replace(\"£\", \"\")",
+     "why": "Without .str, pandas changes only values that are exactly “£”.",
+     "right": "c.str.replace(\"£\", \"\")"
+    }
+   ],
+   "remember": [
+    "Count the different values before and after you clean.",
+    "Take out the spaces and change the letters first. Then count or compare.",
+    "Save the result in the column. If you do not, the table stays as it was."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "In capitals",
+     "task": "<p>Show the column <code>problem</code> in capital letters, without spaces at the ends.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "p = jobs[\"problem\"]",
+      "p = p.str.strip()",
+      "p.str.upper()"
+     ],
+     "explain": "<ul><li>Row 11 says CHAIN now, without the space.</li><li>The missing value in row 7 stays NaN.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find a word",
+     "task": "<p>How many jobs are about a tyre? <code>.str.contains(\"tyre\")</code> gives True if the word is in the text. Make the letters small first.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "p = jobs[\"problem\"]",
+      "p = p.str.lower()",
+      "p.str.contains(\"tyre\").sum()"
+     ],
+     "explain": "<ul><li>10 rows. The duplicates are still in this table.</li><li>You do not need strip here, because contains looks inside the text.</li></ul>"
+    }
+   ],
+   "db": "jobs_oct.csv"
+  },
+  {
+   "id": "types",
+   "lesson": "change-data-types",
+   "title": "Change the type",
+   "intro": "<p><strong>to_numeric</strong> makes numbers from text. <strong>astype</strong> changes the type of a column that has no problems.</p>",
+   "terms": [
+    {
+     "term": "astype",
+     "say": "Changes the type of a whole column."
+    },
+    {
+     "term": "to_numeric",
+     "say": "Turns text into numbers. It stops if a value is not a number."
+    },
+    {
+     "term": "errors=\"coerce\"",
+     "say": "Makes a value empty if it cannot be changed. Without it, the code stops."
+    }
+   ],
+   "steps": [
+    "Check the types with <code>df.dtypes</code>.",
+    "Take out signs such as £, % or a space.",
+    "Use <code>pd.to_numeric</code>. If it stops, read which value is the problem.",
+    "If this value really means “not known”, use <code>errors=\"coerce\"</code>.",
+    "Count the gaps, and look at the raw values that you lost."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/text-or-number-sum.svg",
+     "alt": "The plus sign does two different things. Adding text joins: \"12\" + \"5\" gives \"125\". Adding numbers adds: 12 + 5 gives 17."
+    },
+    {
+     "src": "data-course-3/pound-sign-first.svg",
+     "alt": "The values £12.50 and ? are changed to numbers in two ways. Wrong order: pd.to_numeric with errors=\"coerce\" at once gives NaN and NaN, so the 12.50 is lost. Right order: first str.replace(\"£\", \"\") gives \"12.50\" and \"?\", then pd.to_numeric with errors=\"coerce\" gives 12.5 and NaN."
+    }
+   ],
+   "example": {
+    "title": "from text to a total",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away the line with replace and look at the numbers again.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"jobs_oct.csv\"",
+     "jobs = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "c = jobs[\"cost\"]",
+     "c = c.str.replace(\"£\", \"\")",
+     "n = pd.to_numeric(",
+     "    c, errors=\"coerce\"",
+     ")",
+     "print(n.isna().sum())",
+     "n.sum()"
+    ],
+    "explain": [
+     "2 costs are missing and the total is 314.0.",
+     "Without replace, 18 costs are missing and the total is only 30.5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "cost.sum()",
+     "why": "If cost is text, sum joins the texts.",
+     "right": "pd.to_numeric(cost).sum()"
+    },
+    {
+     "wrong": "n.astype(int)",
+     "why": "This stops if a value is missing.",
+     "right": "n.dropna().astype(int)"
+    },
+    {
+     "wrong": "n.fillna(0)",
+     "why": "A cost that nobody knows is not 0.",
+     "right": "n.isna().sum()"
+    }
+   ],
+   "remember": [
+    "The sum of a text column joins the texts together, without an error.",
+    "Take out signs such as £ before you use to_numeric.",
+    "Count the missing values before and after <code>errors=\"coerce\"</code>. Then look at the values that you lost."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Decimals to whole numbers",
+     "task": "<p>Turn this column into whole numbers with <code>astype(int)</code>. What happens to 2.9?</p>",
+     "starter": [
+      "import pandas as pd",
+      "s = pd.Series([1.2, 2.9])"
+     ],
+     "solution": [
+      "import pandas as pd",
+      "s = pd.Series([1.2, 2.9])",
+      "s.astype(int)"
+     ],
+     "explain": "<ul><li>2.9 becomes 2. astype(int) cuts off the decimals. It does not round.</li><li>To round first, write <code>s.round().astype(int)</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Percent signs",
+     "task": "<p>Turn this column into numbers and show the mean.</p>",
+     "starter": [
+      "import pandas as pd",
+      "s = pd.Series(",
+      "    [\"20%\", \"35%\", \"n/a\"]",
+      ")"
+     ],
+     "solution": [
+      "import pandas as pd",
+      "s = pd.Series(",
+      "    [\"20%\", \"35%\", \"n/a\"]",
+      ")",
+      "s = s.str.replace(\"%\", \"\")",
+      "n = pd.to_numeric(",
+      "    s, errors=\"coerce\"",
+      ")",
+      "n.mean()"
+     ],
+     "explain": "<ul><li>27.5: the mean of 20 and 35.</li><li>“n/a” means “not available”, so it is right to make it empty.</li></ul>"
+    }
+   ],
+   "db": "jobs_oct.csv"
+  },
+  {
+   "id": "dates",
+   "lesson": "work-with-dates",
+   "title": "Dates",
+   "intro": "<p>Turn text into real dates with <strong>to_datetime</strong>, and always say the order. Then <strong>.dt</strong> gives you the parts.</p>",
+   "terms": [
+    {
+     "term": "to_datetime",
+     "say": "Turns text into real dates."
+    },
+    {
+     "term": "format",
+     "say": "Tells pandas the order of the day, the month and the year in your text."
+    },
+    {
+     "term": ".dt",
+     "say": "Takes one part out of every date, such as the year, the month or the weekday."
+    }
+   ],
+   "steps": [
+    "Look at some dates. Which part goes above 12? That is the day.",
+    "Write the format with <code>%d</code>, <code>%m</code> and <code>%Y</code>, and the same signs as in the text.",
+    "Check the first and the last date with <code>min()</code> and <code>max()</code>.",
+    "Take the parts with <code>.dt.year</code>, <code>.dt.month</code> or <code>.dt.day_name()</code>.",
+    "Before you compare months, check how often each month is in the data."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/day-or-month-first.svg",
+     "alt": "The text 03/10/2026 is read in two ways. With format=\"%d/%m/%Y\" the day comes first: a calendar page shows 3 October 2026. Without a format, pandas guesses that the month comes first: a calendar page shows 10 March 2026, which is wrong here."
+    },
+    {
+     "src": "data-course-3/date-parts.svg",
+     "alt": "d holds one real date, 2026-10-03. Three arrows take out parts of it. d.dt.year gives 2026, d.dt.month gives 10 and d.dt.day_name() gives Saturday."
+    }
+   ],
+   "example": {
+    "title": "real dates for the notebook",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away the line with format and read the yellow box.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"jobs_oct.csv\"",
+     "jobs = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "d = pd.to_datetime(",
+     "    jobs[\"day\"],",
+     "    format=\"%d/%m/%Y\"",
+     ")",
+     "print(d.min())",
+     "print(d.max())",
+     "",
+     "# Cell 3",
+     "d.dt.day_name()"
+    ],
+    "explain": [
+     "The first job is from 3 October and the last from 27 October. That fits.",
+     "<code>print</code> also shows the time, 00:00:00, because a pandas date always has one."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "format=\"%d/%m/%y\"",
+     "why": "Small y is a year with two digits, such as 26.",
+     "right": "format=\"%d/%m/%Y\""
+    },
+    {
+     "wrong": "d.dt.month()",
+     "why": "month is a part of the date, so it has no brackets.",
+     "right": "d.dt.month"
+    },
+    {
+     "wrong": "jobs[\"day\"].dt.month",
+     "why": "The column is still text. Change it first.",
+     "right": "d.dt.month"
+    }
+   ],
+   "remember": [
+    "03/10/2026 can be 3 October or 10 March. Always give the format.",
+    "In the format, <code>%d</code> is the day, <code>%m</code> is the month and <code>%Y</code> is the year with four digits.",
+    "Before you compare months, check that each month is in the data the same number of times."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trips in each year",
+     "task": "<p>How many trips are there in each year?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "d.dt.year.value_counts()"
+     ],
+     "explain": "<ul><li>51,500 in 2025 and 48,500 in 2026.</li><li>Is that fair? No: 2026 has only 11 months in this file.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Days between two dates",
+     "task": "<p>How many days are there from 3 October 2026 to 25 December 2026? Take one date away from the other and use <code>.days</code>.</p>",
+     "starter": [
+      "import pandas as pd",
+      "a = \"2026-10-03\"",
+      "b = \"2026-12-25\""
+     ],
+     "solution": [
+      "import pandas as pd",
+      "a = \"2026-10-03\"",
+      "b = \"2026-12-25\"",
+      "a = pd.to_datetime(a)",
+      "b = pd.to_datetime(b)",
+      "(b - a).days"
+     ],
+     "explain": "<ul><li>83 days.</li><li>With text, <code>b - a</code> stops with an error.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Weekend trips",
+     "task": "<p>How many trips are on a <strong>Saturday or Sunday</strong>? <code>.isin([...])</code> gives True if a value is in your list.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "d = pd.to_datetime(",
+      "    trips[\"trip_date\"]",
+      ")",
+      "day = d.dt.day_name()",
+      "end = [\"Saturday\", \"Sunday\"]",
+      "day.isin(end).sum()"
+     ],
+     "explain": "<ul><li>25,575 trips: 12,927 on Saturdays and 12,648 on Sundays.</li><li>isin is shorter than two masks with <code>|</code>.</li></ul>"
+    }
+   ],
+   "db": "jobs_oct.csv trips.csv.gz"
+  },
+  {
+   "id": "duplicates",
+   "lesson": "drop-duplicates",
+   "title": "Duplicates",
+   "intro": "<p>Clean the text first. Then find the rows that repeat, look at them, and keep only the first.</p>",
+   "terms": [
+    {
+     "term": "duplicated",
+     "say": "Gives True for every row that is the same as an earlier row."
+    },
+    {
+     "term": "drop_duplicates",
+     "say": "Gives you the table with only the first of the equal rows."
+    }
+   ],
+   "steps": [
+    "Clean the text, so that equal rows are really equal.",
+    "Count the duplicates with <code>duplicated().sum()</code>.",
+    "Look at them before you take them out.",
+    "If every record has an ID, compare the ID with <code>subset</code>.",
+    "Use <code>drop_duplicates()</code>, and count the rows before and after."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/hidden-duplicate.svg",
+     "alt": "Two rows of job 110, both costing £17.00. Before cleaning, the problem is Chain in one row and chain with a space at the end in the other. The texts are different, so duplicated() says False, False. After .str.strip() and .str.lower(), both are chain, and duplicated() says False, True."
+    },
+    {
+     "src": "data-course-3/same-or-not.svg",
+     "alt": "A table with the columns job, bike_id and problem has two rows: 103, 140, flat tyre and 116, 140, flat tyre. drop_duplicates() compares every column, so 2 rows stay. This is right, because the job numbers are different. With subset=[\"bike_id\", \"problem\"], only 1 row stays, job 103. Job 116 is crossed out: a real job is lost."
+    }
+   ],
+   "example": {
+    "title": "all the rows of a duplicate",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. With <code>keep=False</code>, every row of the group gets True, also the first one.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"jobs_oct.csv\"",
+     "jobs = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "both = jobs.duplicated(",
+     "    subset=\"job\", keep=False",
+     ")",
+     "jobs[both]"
+    ],
+    "explain": [
+     "Six rows: jobs 105, 110 and 115, two rows each.",
+     "Side by side, you can see the difference: a space or a small letter."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "jobs.drop_duplicates()\nlen(jobs)",
+     "why": "The new table is not saved.",
+     "right": "one = jobs.drop_duplicates()\nlen(one)"
+    },
+    {
+     "wrong": "subset=\"bike_id\"",
+     "why": "One bike can have many jobs.",
+     "right": "subset=\"job\""
+    },
+    {
+     "wrong": "drop first, clean later",
+     "why": "The hidden duplicates stay.",
+     "right": "clean first, drop later"
+    }
+   ],
+   "remember": [
+    "Clean the text first. Then look for duplicates.",
+    "Two rows can look almost the same and both be right. Check the ID.",
+    "With subset, pandas compares only the columns that you name."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Keep the last",
+     "task": "<p>Sometimes the later row is the better one. Keep the <strong>last</strong> row of each job with <code>keep=\"last\"</code>, and show the table.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "jobs.drop_duplicates(",
+      "    subset=\"job\", keep=\"last\"",
+      ")"
+     ],
+     "explain": "<ul><li>17 rows. Row 11 stays and row 10 is gone.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How many bikes?",
+     "task": "<p>How many <strong>different</strong> bikes are in the October notebook? Use drop_duplicates or nunique.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "jobs[\"bike_id\"].nunique()"
+     ],
+     "explain": "<ul><li>13 bikes. Bikes 12, 33, 87 and 140 had two jobs.</li><li><code>len(jobs.drop_duplicates(subset=\"bike_id\"))</code> gives the same number.</li></ul>"
+    }
+   ],
+   "db": "jobs_oct.csv"
+  },
+  {
+   "id": "cleaning-function",
+   "lesson": "turn-your-steps-into-a-function",
+   "title": "A cleaning function",
+   "intro": "<p>Put the steps under one name. Then every new file needs only one line, and every file gets the same steps.</p>",
+   "terms": [
+    {
+     "term": "Cleaning function",
+     "say": "All your cleaning steps under one name. One line then cleans a whole table."
+    }
+   ],
+   "steps": [
+    "Write the steps in normal cells first, and check each one.",
+    "Put them under <code>def clean(df):</code>, with four spaces in front of each line.",
+    "Start with <code>df = df.copy()</code>, and end with <code>return df</code>.",
+    "Test it: rows, types and missing values.",
+    "With a new file, look at the raw values that became empty."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/cleaning-function.svg",
+     "alt": "One function cleans two files. jobs_oct.csv, with 20 messy rows, and jobs_nov.csv, with 12 messy rows, go into the box def clean(df). Its steps are: copy, tidy text, numbers, dates, no duplicates, return. Out come 17 clean rows for October and 10 clean rows for November."
+    }
+   ],
+   "example": {
+    "title": "one function, two months",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. The loop runs the same function on both files.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "f = \"jobs_%s.csv\"",
+     "a = pd.read_csv(f % \"oct\")",
+     "b = pd.read_csv(f % \"nov\")",
+     "",
+     "# Cell 2",
+     "def clean(df):",
+     "    df = df.copy()",
+     "    p = df[\"problem\"]",
+     "    p = p.str.strip()",
+     "    p = p.str.lower()",
+     "    df[\"problem\"] = p",
+     "    c = df[\"cost\"]",
+     "    c = c.str.replace(\"£\", \"\")",
+     "    c = pd.to_numeric(",
+     "        c, errors=\"coerce\"",
+     "    )",
+     "    df[\"cost\"] = c",
+     "    d = pd.to_datetime(",
+     "        df[\"day\"],",
+     "        format=\"%d/%m/%Y\"",
+     "    )",
+     "    df[\"day\"] = d",
+     "    df = df.drop_duplicates()",
+     "    return df",
+     "",
+     "# Cell 3",
+     "for t in [a, b]:",
+     "    new = clean(t)",
+     "    print(len(t), len(new))",
+     "    print(new[\"cost\"].sum())"
+    ],
+    "explain": [
+     "October: 20 rows become 17, and the total is 273.5.",
+     "November: 12 rows become 10, and the total is 160.0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "def clean(df)",
+     "why": "The colon is missing.",
+     "right": "def clean(df):"
+    },
+    {
+     "wrong": "clean(jobs)\njobs",
+     "why": "The function gives back a new table. jobs is still raw.",
+     "right": "new = clean(jobs)\nnew"
+    },
+    {
+     "wrong": "print(df)",
+     "why": "print only shows the table. return gives it back.",
+     "right": "return df"
+    }
+   ],
+   "remember": [
+    "Start with a copy and end with return.",
+    "“No error” does not mean “right”. Check the rows, the types and the missing values.",
+    "Keep the raw table, so that you can go back and look."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A function for names",
+     "task": "<p>Write a function <code>tidy</code> that takes the spaces away and gives every word a capital letter with <code>.str.title()</code>. Test it on this column.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.Series(",
+      "    [\" harbour\", \"PARK \"]",
+      ")",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "s = pd.Series(",
+      "    [\" harbour\", \"PARK \"]",
+      ")",
+      "",
+      "# Cell 2",
+      "def tidy(p):",
+      "    p = p.str.strip()",
+      "    return p.str.title()",
+      "",
+      "tidy(s)"
+     ],
+     "explain": "<ul><li>Harbour and Park.</li><li>You can write a tool on the same line as return.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Before and after",
+     "task": "<p>Write a function <code>check</code> that prints two numbers for a table: the number of rows, and the number of missing values in the <strong>whole</strong> table. <code>df.isna().sum().sum()</code> adds up all the columns.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "def check(df):",
+      "    print(len(df))",
+      "    gaps = df.isna().sum()",
+      "    print(gaps.sum())",
+      "",
+      "check(jobs)"
+     ],
+     "explain": "<ul><li>20 rows and 2 missing values.</li><li>This function only prints, so it needs no return.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Which problem costs most?",
+     "task": "<p>Clean the October notebook with the function. Then show the three most expensive jobs, with the highest cost first.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "def clean(df):",
+      "    df = df.copy()",
+      "    p = df[\"problem\"]",
+      "    p = p.str.strip()",
+      "    p = p.str.lower()",
+      "    df[\"problem\"] = p",
+      "    c = df[\"cost\"]",
+      "    c = c.str.replace(\"£\", \"\")",
+      "    c = pd.to_numeric(",
+      "        c, errors=\"coerce\"",
+      "    )",
+      "    df[\"cost\"] = c",
+      "    d = pd.to_datetime(",
+      "        df[\"day\"],",
+      "        format=\"%d/%m/%Y\"",
+      "    )",
+      "    df[\"day\"] = d",
+      "    df = df.drop_duplicates()",
+      "    return df",
+      "",
+      "# Cell 3",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"jobs_oct.csv\"",
+      "jobs = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "def clean(df):",
+      "    df = df.copy()",
+      "    p = df[\"problem\"]",
+      "    p = p.str.strip()",
+      "    p = p.str.lower()",
+      "    df[\"problem\"] = p",
+      "    c = df[\"cost\"]",
+      "    c = c.str.replace(\"£\", \"\")",
+      "    c = pd.to_numeric(",
+      "        c, errors=\"coerce\"",
+      "    )",
+      "    df[\"cost\"] = c",
+      "    d = pd.to_datetime(",
+      "        df[\"day\"],",
+      "        format=\"%d/%m/%Y\"",
+      "    )",
+      "    df[\"day\"] = d",
+      "    df = df.drop_duplicates()",
+      "    return df",
+      "",
+      "# Cell 3",
+      "new = clean(jobs)",
+      "top = new.sort_values(",
+      "    \"cost\", ascending=False",
+      ")",
+      "top.head(3)"
+     ],
+     "explain": "<ul><li>A wheel for 55.0, brakes for 26.5 and brakes for 25.0.</li><li>With text, the order would be wrong: “9.00” would come before “55.00”.</li></ul>"
+    }
+   ],
+   "db": "jobs_oct.csv jobs_nov.csv"
+  }
+ ]
+}

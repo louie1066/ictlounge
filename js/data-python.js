@@ -11,7 +11,7 @@
   /* ---------- 1. The engine ---------- */
 
   var LIMIT = 30000;   // ms for one job, not counting the start of Python
-  var SRC = new URL("data-worker.js?v=3", document.currentScript.src).href;
+  var SRC = new URL("data-worker.js?v=4", document.currentScript.src).href;
   var worker = null, ready = null, settle = null, jobs = {}, nextId = 1, wanted = ["pandas"], folder = {};
   var api = { onstate: null, startMs: 0 };
 
@@ -94,7 +94,12 @@
       return "There is no column or label called " + e.name + "." + (did || " Check the spelling and the capital letters.");
     case "FileNotFoundError": return "There is no file called " + e.name + "." + (did || " Check the file name.");
     case "ModuleNotFoundError": return "There is no library called " + e.name + " here." + did;
-    case "AttributeError": return (e.name ? "This value has nothing called " + e.name + "." : "This value cannot do that.") + (did || " Check the spelling.");
+    case "AttributeError":
+      if (/\.dt accessor/.test(m)) { return "This column holds text, not real dates. Change it with pd.to_datetime first."; }
+      if (/\.str accessor/.test(m)) { return ".str works only on a column of text. This column has another type."; }
+      if (/'NoneType'/.test(m)) { return "There is nothing here (None). If it comes from your own function, check that the function ends with return."; }
+      if (/^'Series'/.test(m) && /^(strip|lower|upper|title|capitalize|contains|startswith)$/.test(e.name)) { return "To use a text tool on a whole column, write .str first: .str." + e.name + "()"; }
+      return (e.name ? "This value has nothing called " + e.name + "." : "This value cannot do that.") + (did || " Check the spelling.");
     case "IndentationError": case "TabError": return "Check the spaces at the start of the line. The lines inside a block need the same number of spaces.";
     case "SyntaxError":
       if (/never closed/.test(m)) { return "A bracket is opened but not closed. Count the brackets on this line."; }
@@ -111,7 +116,10 @@
       if (/between instances of 'list'/.test(m)) { return "You cannot compare a whole list with a number. Turn the list into an array first: np.array(...)"; }
       if (/must be str|concatenate str|unsupported operand/.test(m)) { return "Text and numbers cannot be used together here. Check the type of each value."; }
       return "One of the values has the wrong type for this.";
+    case "IntCastingNaNError": return "Whole numbers cannot hold missing values. Leave out those rows with dropna first, or keep the decimals.";
     case "ValueError":
+      if (/Unable to parse string|could not convert string to float|invalid literal for int/.test(m)) { return "This text is not a number. Take out signs such as £ first. With pd.to_numeric, errors=\"coerce\" makes a value that is not a number empty."; }
+      if (/match format|unconverted data/.test(m)) { return "A date does not fit this order of day, month and year. Say the right order with format, such as format=\"%d/%m/%Y\"."; }
       if (/broadcast|lengths must match|same length/i.test(m)) { return "The two arrays do not have the same length."; }
       if (/truth value/.test(m)) { return "This is many True and False values, not one. Use the mask inside square brackets. To join two tests, use & or | and put round brackets around each test."; }
       if (/Location based indexing/.test(m)) { return "iloc needs positions, which are numbers. To use a label or a column name, write loc."; }

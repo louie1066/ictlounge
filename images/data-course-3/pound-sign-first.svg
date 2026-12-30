@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The values £12.50 and ? are changed to numbers in two ways. Wrong order: pd.to_numeric with errors="coerce" at once gives NaN and NaN, so the 12.50 is lost. Right order: first str.replace("£", "") gives "12.50" and "?", then pd.to_numeric with errors="coerce" gives 12.5 and NaN.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Take out the £ first</text>
+  <rect x="16" y="52" width="296" height="414" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="80" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong order</text>
+  <rect x="50" y="92" width="108" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="104.0" y="115.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">£12.50</text>
+  <rect x="170" y="92" width="108" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="224.0" y="115.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">?</text>
+  <rect x="328" y="52" width="296" height="414" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="80" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Right order</text>
+  <rect x="362" y="92" width="108" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="416.0" y="115.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">£12.50</text>
+  <rect x="482" y="92" width="108" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="536.0" y="115.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">?</text>
+  <path d="M43 65L61 83M43 83L61 65" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <path d="M355 74l8 8l15 -17" fill="none" stroke="#15803d" stroke-width="5"/>
+  <path d="M164 128V290" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="62" y="294" width="204" height="52" rx="10" fill="#0b1220"/>
+  <text x="82.0 92.2 102.4 112.6 122.8 133.0 143.2 153.4 163.6 173.8 184.0 194.2 204.4 214.6 224.8 235.0" y="315" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">pd.to_numeric(c,</tspan></text>
+  <text x="82.0 92.2 102.4 112.6 122.8 133.0 143.2 153.4 163.6 173.8 184.0 194.2 204.4 214.6 224.8 235.0" y="337" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">errors="coerce")</tspan></text>
+  <path d="M164 348V376" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="50" y="380" width="108" height="34" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="104.0" y="403.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <rect x="170" y="380" width="108" height="34" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="224.0" y="403.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <text x="164" y="446" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">12.50 is lost</text>
+  <path d="M476 128V156" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="336" y="160" width="280" height="32" rx="10" fill="#0b1220"/>
+  <text x="363.8 374.0 384.2 394.4 404.6 414.8 425.0 435.2 445.4 455.6 465.8 476.0 486.2 496.4 506.6 516.8 527.0 537.2 547.4 557.6 567.8 578.0" y="182.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">c.str.replace(</tspan><tspan fill="#86efac">"£"</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#86efac">""</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M476 194V222" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="362" y="226" width="108" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="416.0" y="249.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12.50</text>
+  <rect x="482" y="226" width="108" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="536.0" y="249.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">?</text>
+  <path d="M476 262V290" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="374" y="294" width="204" height="52" rx="10" fill="#0b1220"/>
+  <text x="394.0 404.2 414.4 424.6 434.8 445.0 455.2 465.4 475.6 485.8 496.0 506.2 516.4 526.6 536.8 547.0" y="315" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">pd.to_numeric(c,</tspan></text>
+  <text x="394.0 404.2 414.4 424.6 434.8 445.0 455.2 465.4 475.6 485.8 496.0 506.2 516.4 526.6 536.8 547.0" y="337" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">errors="coerce")</tspan></text>
+  <path d="M476 348V376" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="362" y="380" width="108" height="34" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="416.0" y="403.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12.5</text>
+  <rect x="482" y="380" width="108" height="34" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="536.0" y="403.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <text x="476" y="446" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">12.50 is saved</text>
+</svg>
