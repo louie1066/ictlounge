@@ -9,7 +9,7 @@
 (function (g) {
   "use strict";
   const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3,
-    early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [93, 98] };   // early ladders, late snakes and the snake near 100
+    early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99] };   // early ladders, late snakes and the snake near 100
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -148,9 +148,10 @@
   // game = { board, players: [{ name, char, pos, right, wrong, turns }], turn, phase: "roll" | "question" | "end", bonus, deck, last, ask, dice, winner, started, ended }
   // questions = [{ q, options (4), correct, explain, ... }]. "ask" is the question on screen: { i, order, correct }, where order says
   // which answer is shown in each place. The right answer is only given in the result of answer().
-  function newGame(players, count, random, now, old, limit) {   // limit: seconds to answer, 0 for none
+  function newGame(players, count, random, now, old, limit, each, bounce) {   // limit: seconds to answer, 0 for none. each: Penalty Shootout only. bounce: an exact roll is needed to finish
     random = random || inBrowser;
     return { board: makeBoard(random), players: players.map((p, i) => ({ name: p.name, char: p.char, col: p.col === undefined ? i : p.col, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
+      bounce: bounce === undefined ? !!(old && old.bounce) : !!bounce,
       limit: limit === undefined ? (old && old.limit) || 0 : limit,
       count: count, deck: old ? old.deck : [], places: (old && old.places) || {}, last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
   }
@@ -176,10 +177,11 @@
   function roll(game, questions, random, now) {
     random = random || inBrowser;
     if (game.phase !== "roll") return null;
-    const who = game.turn, p = game.players[who], dice = 1 + random(6), from = p.pos, land = Math.min(100, from + dice), bonus = game.bonus;
+    const who = game.turn, p = game.players[who], dice = 1 + random(6), from = p.pos, past = from + dice - 100, bonus = game.bonus;
+    const bounced = game.bounce && past > 0, land = bounced ? 100 - past : Math.min(100, from + dice);   // bounce: the extra steps go back from 100
     game.dice = dice; if (!bonus) p.turns += 1;
     const snake = game.board.snakes.find((s) => s[0] === land), ladder = game.board.ladders.find((l) => l[0] === land);
-    const out = { who: who, dice: dice, from: from, land: land, bonus: bonus, kind: "none", to: land, over: true, won: false };
+    const out = { who: who, dice: dice, from: from, land: land, bonus: bonus, kind: "none", to: land, over: true, won: false, bounced: bounced };
     if (snake) { out.kind = "snake"; out.to = snake[1]; } else if (ladder) { out.kind = "ladder"; out.to = ladder[1]; }
     else if (land === 100) out.kind = "finish"; else if (game.board.cards.includes(land)) { out.kind = "question"; out.over = false; }
     p.pos = out.to;

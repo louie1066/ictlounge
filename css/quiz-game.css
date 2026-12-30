@@ -344,6 +344,9 @@ body.bp { position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; 
 .sl-joinform .quiz-button { min-height: 44px; margin: 0; }
 .sl-start { display: grid; gap: 14px; justify-items: start; }
 .sl-limit { width: 100%; max-width: 18rem; margin: 0; }
+.sl-bounce { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.sl-bounce input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #6a35e8; }
+.sl-bounce small { display: block; font-weight: 400; }
 .sl-files summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
 .bb .quiz-button.is-next { background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text); box-shadow: 0 0 0 4px var(--btn-next-glow); }
 .bb .quiz-button.is-next:hover { background: var(--btn-next-hover); }

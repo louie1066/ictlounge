@@ -30,7 +30,7 @@ for (let b = 0; b < N; b++) {
   ok(board.ladders.filter((l) => l[0] <= 30 && rows(l) <= 3).length >= 2, why + "fewer than 2 short ladders from squares 1 to 30");
   ok(board.ladders.some((l) => rows(l) >= 5 && l[0] <= 50 && l[1] >= 51), why + "no long comeback ladder");
   ok(board.snakes.some((s) => rows(s) >= 5 && s[0] >= 81) && board.snakes.filter((s) => rows(s) >= 4 && s[0] >= 81).length >= 2, why + "big snakes are not near the end");
-  ok(board.snakes.some((s) => s[0] >= 93 && s[0] <= 98), why + "no snake head on 93 to 98");
+  ok(board.snakes.some((s) => s[0] >= 96 && s[0] <= 99), why + "no snake head on 96 to 99");
   const quarter = (n) => (inRow(n) <= 5 ? 0 : 2) + ((((inRow(n) % 2) ? (n - 1) % 10 : 9 - ((n - 1) % 10))) < 5 ? 0 : 1), tips = [...board.snakes, ...board.ladders].flatMap((x) => [x[0], x[1]]);
   ok([0, 1, 2, 3].every((k) => tips.filter((n) => quarter(n) === k).length >= 3), why + "a quarter has fewer than 3 ends");
   [board.snakes, board.ladders].forEach((list) => { const rows = list.map((x) => Math.abs(inRow(x[0]) - inRow(x[1])) + 1);
@@ -62,6 +62,15 @@ ok(!r.right && G.turn === 1 && !G.bonus && G.players[0].right === 2 && G.players
 G = game(97); r = E.roll(G, qs, dice(6), 9000); ok(r.won && r.land === 100 && G.phase === "end" && G.winner === 0 && G.ended === 9000 && !E.roll(G, qs), "a roll past 100 stops on 100 and wins");
 G = game(94); r = E.roll(G, qs, dice(1), 9000); ok(r.won && r.kind === "ladder" && G.winner === 0, "a ladder to 100 wins");
 G = game(7, 1); r = E.roll(G, qs, dice(1), 1); ok(G.turn === 0 && G.phase === "roll" && !G.bonus, "1 player: the next turn begins"); E.roll(G, qs, dice(2), 1); ok(G.players[0].turns === 2, "1 player: turns are counted");
+
+/* ---------- Exact roll to finish, with bounce back ---------- */
+{
+  const B = (pos, n) => { const X = game(pos); X.bounce = true; return { X: X, r: E.roll(X, qs, dice(n), 9000) }; };
+  let t = B(99, 2); ok(t.r.bounced && t.r.land === 99 && t.X.players[0].pos === 99 && !t.r.won, "99 and a roll of 2 bounces back to 99");
+  t = B(99, 1); ok(t.r.won && !t.r.bounced, "the exact roll wins");
+  t = B(97, 5); ok(t.r.land === 98 && t.r.kind === "snake" && t.r.to === 50, "a bounce onto a snake's head slides down");
+  ok(E.newGame(t.X.players, qs.length, null, 0, t.X).bounce === true && E.newGame(t.X.players, qs.length, null, 0, t.X, 0, 0, false).bounce === false, "a new game keeps or changes the bounce rule");
+}
 
 /* ---------- A player leaves ---------- */
 {
