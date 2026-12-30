@@ -4,6 +4,8 @@
   "use strict";
   const S = window.SnakesSound = { level: 1 };   // level: how loud the music is. The game turns it down while a question is open.
   const note = window.BQ.sound.note, noise = window.BQ.sound.noise;
+  // iPad and iPhone: play even in Silent Mode, as video and music do. The speaker button in the game still mutes it.
+  if (navigator.audioSession) navigator.audioSession.type = "playback";
 
   /* ---------- 1. The tune ---------- */
   // One line is one bar: the chord, then the melody with one number for each half beat (0 is silence).

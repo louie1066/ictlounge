@@ -73,7 +73,7 @@ self.fetch = async function (what, options) {
 /* ---------- The Python side ---------- */
 
 const SETUP = `
-import sys, os, time, difflib, builtins
+import sys, os, re, time, difflib, builtins, warnings
 from pyodide.code import CodeRunner
 
 class TooMuch(BaseException):
@@ -98,9 +98,21 @@ out = Out()
 sys.stdout = sys.stderr = out
 def _input(*a): raise RuntimeError("input() does not work here")
 builtins.input = _input
+def _warn(message, category, *a, **k):   # one short line. pandas writes ten
+    text = str(message)
+    print(f"{category.__name__}: " + text.split("\\n")[0] + (' Write it in one step: df.loc[mask, "column"] = value' if "row_indexer" in text else ""))
+warnings.showwarning = _warn
 space = {"__name__": "__main__"}
 
-def column(values, floats):
+def stamp(v):   # a date without a time: 2026-10-03, not 2026-10-03 00:00:00
+    pd = sys.modules.get("pandas")
+    return str(v.date()) if pd and isinstance(v, pd.Timestamp) and v == v.normalize() and v.tz is None else str(v)
+
+def column(values, floats, dates=False):
+    if dates:
+        empty = [v != v for v in values]
+        whole = all(e or v == v.normalize() for v, e in zip(values, empty))   # one time in the column: show all the times
+        return ["NaT" if e else stamp(v) if whole else str(v) for v, e in zip(values, empty)]
     if not floats: return ["NaN" if v is None or v != v else str(v) for v in values]
     text = ["NaN" if v != v else f"{v:.6f}" for v in values]
     while all(t == "NaN" or t.endswith("0") and t[-2] != "." for t in text) and any(t != "NaN" for t in text): text = [t if t == "NaN" else t[:-1] for t in text]
@@ -115,11 +127,11 @@ def show(v):
         t = v.to_frame() if series else v
         gap = 10 if len(t) > 20 else -1
         part = pd.concat([t.head(10), t.tail(5)]) if gap > 0 else t
-        cols = [column(part.iloc[:, k].tolist(), part.dtypes.iloc[k].kind == "f") for k in range(min(part.shape[1], 30))]
-        return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [str(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
+        cols = [column(part.iloc[:, k].tolist(), part.dtypes.iloc[k].kind == "f", part.dtypes.iloc[k].kind == "M") for k in range(min(part.shape[1], 30))]
+        return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [stamp(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
                 "gap": gap, "total": len(t), "width": t.shape[1], "name": "" if not series or v.name is None else str(v.name)}
     np = sys.modules.get("numpy")
-    text = str(v) if np and isinstance(v, np.number) else repr(v)   # 2.36, not np.float64(2.36)
+    text = str(v) if np and isinstance(v, np.number) else stamp(v) if isinstance(v, getattr(pd, "Timestamp", ())) else repr(v)   # 2.36, not np.float64(2.36)
     return {"kind": "text", "text": text if len(text) < 20000 else text[:20000] + " ..."}
 
 def near(word, words):
@@ -141,6 +153,9 @@ def explain(e, codes, ns):
     if isinstance(e, NameError): name = e.name or ""; guess = near(name, [*ns, *dir(builtins)])
     elif isinstance(e, KeyError) and e.args:
         name = str(e.args[0])
+        lost = re.search(r"\\['([^']+)'.*\\b(?:not in index|not found in axis|are in the)", name)   # some of a list of columns: name the first one
+        lost = lost or re.match(r"(?:Index\\()?\\['([^']+)'", name)   # dropna and drop_duplicates: subset has a wrong name
+        if lost: name = lost[1]
         guess = near(name, [c for v in list(ns.values()) if pd and isinstance(v, pd.DataFrame) for c in v.columns])
     elif isinstance(e, ModuleNotFoundError): name = e.name or ""; guess = near(name, ["pandas", "numpy"])
     elif isinstance(e, FileNotFoundError): name = str(e.filename or ""); guess = near(name, os.listdir("."))
@@ -209,6 +224,7 @@ async function load(d) {
   space.set("send", function (text) { post({ type: "out", id: current, text: text }); });
   py.runPython(SETUP, { globals: space });
   names.forEach(function (n) { py.runPython("import " + n, { globals: space }); });   // the slow part, done before the learner presses Run
+  if (names.includes("pandas")) { py.runPython("warnings.simplefilter('always', pandas.errors.ChainedAssignmentError)", { globals: space }); }   // again on each run, not only on the first
   py.runPython("sys.modules['js'] = sys.modules['pyodide_js'] = None", { globals: space });
   api = {};
   ["one", "reset", "check", "files"].forEach(function (n) { api[n] = space.get(n); });

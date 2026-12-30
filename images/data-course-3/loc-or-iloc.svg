@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same table with index 0 Harbour, 1 Castle, 2 Market and 3 Park is shown twice. df.loc[0:2] picks the labels 0 to 2. The last one is included, so there are 3 rows. df.iloc[0:2] picks positions 0 and 1 and stops before 2, so there are 2 rows.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">loc or iloc?</text>
+  <rect x="16" y="56" width="296" height="408" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="64" y="70" width="200" height="46" rx="10" fill="#0b1220"/>
+  <text x="91.4 104.6 117.8 131.0 144.2 157.4 170.6 183.8 197.0 210.2 223.4" y="100.92" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df.loc[0:2]</tspan></text>
+  <rect x="64" y="132" width="200" height="200" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="65" y="133" width="198" height="39" fill="#f1f5f9"/>
+  <text x="72" y="159.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="120" y="159.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <rect x="66" y="174" width="44" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="72" y="199.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="114" y="174" width="148" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="199.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="66" y="214" width="44" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="72" y="239.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="114" y="214" width="148" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="239.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <rect x="66" y="254" width="44" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="72" y="279.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="114" y="254" width="148" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="279.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="72" y="319.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="120" y="319.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Park</text>
+  <path d="M112 132V332" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M64 172H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M64 212H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M64 252H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M64 292H264" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="164" y="370" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">labels 0 to 2</text>
+  <text x="164" y="399" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the last one is included</text>
+  <text x="164" y="444" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">3 rows</text>
+  <rect x="328" y="56" width="296" height="408" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="376" y="70" width="200" height="46" rx="10" fill="#0b1220"/>
+  <text x="396.8 410.0 423.2 436.4 449.6 462.8 476.0 489.2 502.4 515.6 528.8 542.0" y="100.92" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df.iloc[0:2]</tspan></text>
+  <rect x="376" y="132" width="200" height="200" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="377" y="133" width="198" height="39" fill="#f1f5f9"/>
+  <text x="384" y="159.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="432" y="159.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <rect x="378" y="174" width="44" height="36" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="384" y="199.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="426" y="174" width="148" height="36" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="432" y="199.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="378" y="214" width="44" height="36" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="384" y="239.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="426" y="214" width="148" height="36" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="432" y="239.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="384" y="279.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="432" y="279.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="384" y="319.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="432" y="319.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Park</text>
+  <path d="M424 132V332" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 172H576" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 212H576" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 252H576" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 292H576" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="476" y="370" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">positions 0 and 1</text>
+  <text x="476" y="399" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">stops before 2</text>
+  <text x="476" y="444" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">2 rows</text>
+</svg>

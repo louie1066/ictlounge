@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The line df["hours"] = df["min"] / 60 makes a new column. A table with the column min, holding 30, 90 and 120, becomes the same table with a new highlighted column, hours, holding 0.5, 1.5 and 2.0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Making a new column</text>
+  <rect x="70" y="62" width="500" height="54" rx="10" fill="#0b1220"/>
+  <text x="135.2 148.4 161.6 174.8 188.0 201.2 214.4 227.6 240.8 254.0 267.2 280.4 293.6 306.8 320.0 333.2 346.4 359.6 372.8 386.0 399.2 412.4 425.6 438.8 452.0 465.2 478.4 491.6" y="96.92" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df[</tspan><tspan fill="#86efac">"hours"</tspan><tspan fill="#e2e8f0">] = df[</tspan><tspan fill="#86efac">"min"</tspan><tspan fill="#e2e8f0">] / </tspan><tspan fill="#fca5a5">60</tspan></text>
+  <text x="105" y="172" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">before</text>
+  <rect x="40" y="186" width="130" height="192" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="41" y="187" width="128" height="47" fill="#f1f5f9"/>
+  <text x="48" y="218.64" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="92" y="218.64" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">min</text>
+  <text x="48" y="266.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="92" y="266.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">30</text>
+  <text x="48" y="314.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="92" y="314.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">90</text>
+  <text x="48" y="362.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="92" y="362.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">120</text>
+  <path d="M84 186V378" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 234H170" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 282H170" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 330H170" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M190 282H298" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="244" y="264" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">/ 60</text>
+  <text x="460" y="172" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">after</text>
+  <rect x="320" y="186" width="280" height="192" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="321" y="187" width="278" height="47" fill="#f1f5f9"/>
+  <text x="328" y="218.64" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="372" y="218.64" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">min</text>
+  <rect x="462" y="188" width="136" height="44" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="468" y="218.64" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">hours</text>
+  <text x="328" y="266.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="372" y="266.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">30</text>
+  <rect x="462" y="236" width="136" height="44" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="468" y="266.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">0.5</text>
+  <text x="328" y="314.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="372" y="314.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">90</text>
+  <rect x="462" y="284" width="136" height="44" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="468" y="314.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1.5</text>
+  <text x="328" y="362.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="372" y="362.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">120</text>
+  <rect x="462" y="332" width="136" height="44" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="468" y="362.64" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2.0</text>
+  <path d="M364 186V378" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M460 186V378" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 234H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 282H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 330H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One line works out every row.</text>
+</svg>

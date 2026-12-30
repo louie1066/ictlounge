@@ -7,8 +7,10 @@ B, I, P = "../data-course/", "../data-course-2/", "../python-course/"
 SECTIONS = [   # title, summary, CSV files, picture file, alt text
     ("Python for Data", "Run Python one cell at a time, do maths on many numbers at once, and open your first CSV file with pandas.", "rain.csv", "section-1-python-for-data",
      "A small code window with two cells. An arrow leads to a table with one highlighted column, and a raindrop is next to it"),
-    ("Look, Select and Sort", "Look at a new table, choose the columns and rows you need, sort them, and make new columns."),
-    ("Clean with pandas", "Deal with missing values, untidy text, wrong types, dates and duplicates, and turn your steps into a function."),
+    ("Look, Select and Sort", "Look at a new table, choose the columns and rows you need, sort them, and make new columns.", "trips.csv.gz stations.csv repairs.csv", "section-2-look-select-and-sort",
+     "A table with one highlighted row and one highlighted column under a magnifying glass. Next to it, four bars go from big to small"),
+    ("Clean with pandas", "Deal with missing values, untidy text, wrong types, dates and duplicates, and turn your steps into a function.", "trips.csv.gz jobs_oct.csv jobs_nov.csv harbour.csv castle.csv beach.csv", "section-3-clean-with-pandas",
+     "A messy table with crooked marks, one gap and a repeated row. A brush and an arrow lead to a tidy green table with a tick"),
     ("Group, Join and Reshape", "Get one answer for each group, join two tables safely, and change the shape of a table."),
     ("Explore the Data", "Plan an exploration, look at one column and then at two, follow time, and write down what you find."),
     ("Charts with Matplotlib", "Draw bars, lines, histograms and scatter plots that are easy to read, for everybody."),

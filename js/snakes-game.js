@@ -129,7 +129,11 @@
     shown = { seq: view.seq, board: JSON.stringify(G.board), pos: G.players.map((p) => p.pos) };
     stand(); panel(); SnakesSound.level = 1; music();
   }
-  function rollNow() { const b = $("[data-roll]"); if (!b || b.disabled) return; b.disabled = true; BQ.sound.wake(); if (!driver.roll()) b.disabled = false; }
+  function rollNow() {
+    const b = $("[data-roll]"); if (!b || b.disabled) return; b.disabled = true; BQ.sound.wake();
+    if (driver.online) $("[data-dice]").classList.add("is-waiting");
+    if (!driver.roll()) { b.disabled = false; $("[data-dice]").classList.remove("is-waiting"); }
+  }
   function panel(note) {
     const G = view.game, p = G.players[G.turn];
     $("[data-turn]").style.cssText = ring(G.phase === "end" ? G.players[G.winner] : p);
@@ -181,6 +185,7 @@
     if (box && view && view.game && stage.dataset.screen === "play" && view.game.phase !== "end") panel();
   }
   const quick = () => BQ.calm || document.hidden || queue.length > 2;   // no animation: reduced motion, a hidden tab, or a screen that has fallen behind
+  const pace = (ms) => (queue.some((s) => s.event) ? ms / 2 : ms);   // twice as fast while the next move is already waiting
   async function show(s) {
     const old = view, ev = s.event; view = s;
     if (ev && ev.kind === "changing" && s.played) return s.me ? newQuestions(s) : undefined;
@@ -230,19 +235,19 @@
 
   async function rolled(ev) {
     const G = view.game, p = G.players[ev.who], kind = ev.kind.replace("roll:", ""), who = view.me === ev.who ? "You" : p.name, dice = $("[data-dice]");
-    $("[data-roll]").disabled = true; clearOver();
+    $("[data-roll]").disabled = true; dice.classList.remove("is-waiting"); clearOver();
     if (!quick()) { await throwDice(ev.dice); if (!box) return; }
     dice.innerHTML = face(ev.dice); note(who + " rolled a " + ev.dice + "."); BQ.sound.play("count"); await wait(quick() ? 30 : 350);
     const el = stage.querySelector('[data-piece="' + ev.who + '"]'); el.classList.add("is-moving"); el.classList.remove("is-sharing"); el.style.setProperty("--up", 0);
     if (BQ.calm) BQ.sound.play("step");
     for (let n = ev.from + 1; n <= ev.land; n++) {
-      if (!quick() && box) { const c = E.centre(n); el.classList.remove("is-hop"); void el.offsetWidth; el.classList.add("is-hop"); move(ev.who, { x: c.x, y: c.y + 0.3 }); BQ.sound.play("step", n - ev.from); await wait(SPEED.step); if (!box) return; }
+      if (!quick() && box) { const c = E.centre(n); el.classList.remove("is-hop"); void el.offsetWidth; el.classList.add("is-hop"); move(ev.who, { x: c.x, y: c.y + 0.3 }); BQ.sound.play("step", n - ev.from); await wait(pace(SPEED.step)); if (!box) return; }
     }
     shown.pos[ev.who] = ev.land;
     if (kind === "snake" || kind === "ladder") {
       const up = kind === "ladder", line = up ? E.ladderLine(G.board.ladders.find((l) => l[0] === ev.land), 60) : E.snakeLine(G.board.snakes.find((s) => s[0] === ev.land), 60);
       note(who + (up ? " climbed the ladder to square " : " slid down the snake to square ") + ev.to + "."); BQ.sound.play(up ? "ladder" : "snake");
-      if (!quick()) { el.classList.add("is-sliding"); await along(ev.who, line, up ? SPEED.climb : SPEED.slide); if (!box) return; el.classList.remove("is-sliding"); }
+      if (!quick()) { el.classList.add("is-sliding"); await along(ev.who, line, pace(up ? SPEED.climb : SPEED.slide)); if (!box) return; el.classList.remove("is-sliding"); }
       shown.pos[ev.who] = ev.to;
     } else if (kind === "none") note(who + " landed on square " + ev.to + ".");
     el.classList.remove("is-moving", "is-hop"); stand();
@@ -282,7 +287,7 @@
     $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-question" role="group" aria-labelledby="sl-q"><p class="sl-for">' + character(p.char) + "<b>" + esc(view.me === G.turn || G.players.length < 2 ? "Question for you" : "Question for " + p.name) + '</b></p><h2 id="sl-q" tabindex="-1">' + esc(q.q) + '</h2>' + (q.limit ? '<div class="sl-timer" data-timer><span><i></i></span><b></b><em class="visually-hidden">seconds left</em></div>' : "") + '<div data-img></div>' +
       '<div class="sl-answers">' + q.options.map((o, i) => '<button type="button" class="bq-answer bq-a' + i + '" data-pick="' + i + '"' + (me ? "" : " disabled") + "><b>" + BQ.LETTERS[i] + "</b><span>" + esc(o) + "</span></button>").join("") + '</div><div class="sl-after" data-after role="status">' + (me ? "" : "<p>" + esc(p.name) + " is answering...</p>") + "</div></section></div>";
     if (img) picture(img, q.alt);
-    stage.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { if (driver.answer(Number(b.dataset.pick))) stage.querySelectorAll("[data-pick]").forEach((x) => { x.disabled = true; }); }));
+    stage.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { if (driver.answer(Number(b.dataset.pick))) b.classList.add("is-chosen"), stage.querySelectorAll("[data-pick]").forEach((x) => { x.disabled = true; }); }));
     SnakesSound.level = 0.4; $("#sl-q").focus(); if (me) BQ.sound.play("reveal");
     countdown(q, me);
   }
@@ -291,7 +296,7 @@
     const G = view.game, p = G.players[ev.who] || {}, actor = view.me === "all" || view.me === ev.who, after = $("[data-after]"); if (!after) { table(); return; }
     stopClock();
     stage.querySelectorAll("[data-pick]").forEach((b, i) => {
-      b.disabled = true; b.classList.add(i === ev.correct ? "is-right" : "is-wrong"); if (i === ev.choice && !ev.right) b.classList.add("is-bad-pick");
+      b.disabled = true; b.classList.remove("is-chosen"); b.classList.add(i === ev.correct ? "is-right" : "is-wrong"); if (i === ev.choice && !ev.right) b.classList.add("is-bad-pick");
       if (i === ev.correct || i === ev.choice) b.insertAdjacentHTML("beforeend", "<em>" + (i === ev.correct ? "Right answer" : actor && G.players.length < 2 || view.me === ev.who ? "Your answer" : esc(p.name)) + "</em>");
     });
     BQ.sound.play(ev.right ? "right" : "wrong"); panelScores();

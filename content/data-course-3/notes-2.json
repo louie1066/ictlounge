@@ -1,0 +1,783 @@
+{
+ "title": "Section 2 notes: Look, Select and Sort",
+ "summary": "Step-by-step notes for Section 2: head, info and describe, choosing columns and rows, loc and iloc, sorting, ranking and new columns in pandas, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "look-first",
+   "lesson": "head-info-describe",
+   "title": "Look at a new table",
+   "intro": "<p>Before you ask a question, find out what is in the table: some rows, the types, the missing values and the size of the numbers.</p>",
+   "terms": [
+    {
+     "term": "info",
+     "say": "Lists the columns, how many values are filled in, and the type of each column."
+    },
+    {
+     "term": "describe",
+     "say": "Shows the mean, the median, the smallest and the biggest value of each number column."
+    },
+    {
+     "term": "dtype",
+     "say": "The type of the values in a column."
+    }
+   ],
+   "steps": [
+    "Open the file and look at some rows with <code>head()</code>.",
+    "Use <code>info()</code>. Compare the filled-in values with the number of rows.",
+    "Check the types. A number that has the type str is text.",
+    "Use <code>describe()</code>. Compare the mean with the median (50%), and look at the min and the max.",
+    "Leave out the ID columns. Their mean says nothing."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/look-first.svg",
+     "alt": "Three ways to look at a new table. A table of stations with the columns name, bikes and area starts with Harbour, Castle and Market. head() shows the first 5 rows, index 0 to 4. info() lists the columns, how many values are filled and the types: name has 11 values of the type str, bikes has 11 of the type int64 and area has 11 of the type str. describe() sums up the bikes numbers: mean 23.2, median 22, smallest 10 and biggest 40."
+    }
+   ],
+   "example": {
+    "title": "the first minute with a table",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change stations to trips in cell 1, and run it again.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"stations.csv\"",
+     "df = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "df.info()",
+     "",
+     "# Cell 3",
+     "df.describe()"
+    ],
+    "explain": [
+     "Cell 2: 11 rows, and every column has 11 values. Nothing is missing.",
+     "Cell 3: the stations have between 10 and 40 bikes, with a median of 22."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "df.info",
+     "why": "Without brackets, info does not do its job.",
+     "right": "df.info()"
+    },
+    {
+     "wrong": "df.dtypes()",
+     "why": "dtypes is a fact about the table, so it has no brackets.",
+     "right": "df.dtypes"
+    },
+    {
+     "wrong": "The mean bike_id is 122.6",
+     "why": "An ID is a name, not an amount.",
+     "right": "Describe only real amounts"
+    }
+   ],
+   "remember": [
+    "Start every new table with head, info and describe.",
+    "If info shows fewer values than rows, some values are missing.",
+    "The mean of an ID number means nothing."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The last rows",
+     "task": "<p>Show the last 4 rows of the stations. Which station opened last?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "df.tail(4)"
+     ],
+     "explain": "<ul><li>Northgate is in the last row. It opened on 1 December 2026.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the bikes",
+     "task": "<p>Show the summary of the column <code>bikes</code> only. What is the median?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "df[\"bikes\"].describe()"
+     ],
+     "explain": "<ul><li>The row 50% is the median: 22 bikes.</li><li>The mean is about 23.2.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "How many are missing?",
+     "task": "<p>Work out how many trips have no minutes, with one short sum. <code>count()</code> gives the number of filled-in values of a column, and <code>len(trips)</code> gives the number of rows.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "m = trips[\"minutes\"]",
+      "len(trips) - m.count()"
+     ],
+     "explain": "<ul><li>100,000 rows minus 99,500 values leaves 500.</li></ul>"
+    }
+   ],
+   "db": "stations.csv trips.csv.gz"
+  },
+  {
+   "id": "columns",
+   "lesson": "choose-columns",
+   "title": "Choose columns",
+   "intro": "<p>Keep the columns that your question needs. Write a list of the ones you want, or drop the ones you do not want.</p>",
+   "terms": [
+    {
+     "term": "Column list",
+     "say": "The names of the columns you want, in a second pair of square brackets. You get a smaller table."
+    },
+    {
+     "term": "drop",
+     "say": "Gives you the table without the columns you name."
+    }
+   ],
+   "steps": [
+    "For one column, write its name in one pair of brackets. You get a Series.",
+    "For more columns, write a list of names, so there are two pairs of brackets. You get a table.",
+    "If you want almost all the columns, use <code>drop(columns=...)</code>.",
+    "Save the new table under a new name."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/choose-columns.svg",
+     "alt": "One or two pairs of brackets. df[\"bikes\"], with one pair, gives a Series: one column, 40, 20 and 25, with the index 0, 1, 2. df[[\"name\", \"bikes\"]], with two pairs, gives a table with the columns name and bikes: Harbour 40, Castle 20 and Market 25."
+    }
+   ],
+   "example": {
+    "title": "two ways to a smaller table",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change the order of the names in cell 2.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"stations.csv\"",
+     "df = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "df[[\"name\", \"area\"]]",
+     "",
+     "# Cell 3",
+     "df.drop(columns=\"opened\")"
+    ],
+    "explain": [
+     "Cell 2 keeps two columns, in the order of the list.",
+     "Cell 3 keeps every column except <code>opened</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "df[\"name\", \"bikes\"]",
+     "why": "Two names need a list with its own brackets.",
+     "right": "df[[\"name\", \"bikes\"]]"
+    },
+    {
+     "wrong": "df.drop(\"area\")",
+     "why": "Without columns=, pandas looks for a row called area.",
+     "right": "df.drop(columns=\"area\")"
+    },
+    {
+     "wrong": "df.drop(columns=\"area\")\ndf",
+     "why": "The result is not saved, so df still has the column.",
+     "right": "df = df.drop(columns=\"area\")\ndf"
+    }
+   ],
+   "remember": [
+    "One pair of brackets gives a Series. Two pairs give a table.",
+    "The columns come in the order of your list.",
+    "drop does not change the old table. Save the result under a name."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name and opening date",
+     "task": "<p>Show only the columns <code>name</code> and <code>opened</code> of the stations.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "df[[\"name\", \"opened\"]]"
+     ],
+     "explain": "<ul><li>Two pairs of brackets, because it is a list of names.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Four columns less",
+     "task": "<p>Make a table of trips without <code>trip_id</code>, <code>bike_id</code>, <code>rider</code> and <code>trip_date</code>. Use <code>drop</code>. Then show its shape.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "out = [\"trip_id\", \"bike_id\",",
+      "       \"rider\", \"trip_date\"]",
+      "small = trips.drop(",
+      "    columns=out",
+      ")",
+      "small.shape"
+     ],
+     "explain": "<ul><li>(100000, 2): the columns <code>station</code> and <code>minutes</code> are left.</li><li>A list with these two names would be shorter here. Choose the way with less typing.</li></ul>"
+    }
+   ],
+   "db": "stations.csv trips.csv.gz"
+  },
+  {
+   "id": "rows",
+   "lesson": "choose-rows-with-loc",
+   "title": "Choose rows",
+   "intro": "<p>Use <strong>loc</strong> with a mask or with labels, and <strong>iloc</strong> with positions. Join two masks to ask two questions at once.</p>",
+   "terms": [
+    {
+     "term": "loc",
+     "say": "Chooses rows by label or with a mask. You can choose columns at the same time."
+    },
+    {
+     "term": "iloc",
+     "say": "Chooses rows by position. The first position is 0."
+    },
+    {
+     "term": "& and |",
+     "say": "Join two masks. With <code>&amp;</code>, both must be true. With <code>|</code>, at least one must be true."
+    }
+   ],
+   "steps": [
+    "Write each question as a mask, and give it a name.",
+    "Join the masks: <code>&amp;</code> for both, <code>|</code> for at least one.",
+    "Write <code>df.loc[mask, columns]</code>. The rows come first.",
+    "For the first or the last rows by position, use <code>iloc</code>."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/loc-rows-columns.svg",
+     "alt": "In df.loc[big, \"name\"], the first part, big, says which rows and the second part, \"name\", says which columns. big is df[\"bikes\"] > 25. In a table of Harbour 40 bikes, Castle 20, Park 12 and University 30, the rows with index 0 and 5 are highlighted. The result is a Series with 0 Harbour and 5 University."
+    },
+    {
+     "src": "data-course-3/loc-or-iloc.svg",
+     "alt": "The same table with index 0 Harbour, 1 Castle, 2 Market and 3 Park is shown twice. df.loc[0:2] picks the labels 0 to 2. The last one is included, so there are 3 rows. df.iloc[0:2] picks positions 0 and 1 and stops before 2, so there are 2 rows."
+    },
+    {
+     "src": "data-course-3/two-masks.svg",
+     "alt": "Two tests are joined. Test a is bikes over 22 and test b is bikes under 38. Castle, 20: a False, b True, a & b False, a | b True. Market, 25: all True. Station Road, 35: all True. Harbour, 40: a True, b False, a & b False, a | b True. & needs both tests. | needs at least one."
+    }
+   ],
+   "example": {
+    "title": "stations in the centre with many bikes",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change <code>&amp;</code> to <code>|</code>.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"stations.csv\"",
+     "df = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "mid = df[\"area\"] == \"Centre\"",
+     "big = df[\"bikes\"] > 25",
+     "df.loc[mid & big, \"name\"]"
+    ],
+    "explain": [
+     "Harbour, Station Road and Beach pass both tests.",
+     "With <code>|</code>, seven stations pass at least one test."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "df[a > 20 & a < 35]",
+     "why": "Python works out &amp; first.",
+     "right": "df[(a > 20) & (a < 35)]"
+    },
+    {
+     "wrong": "df[mid and big]",
+     "why": "The word and wants one True or False, not a column.",
+     "right": "df[mid & big]"
+    },
+    {
+     "wrong": "df.loc[\"name\", big]",
+     "why": "The rows must come first.",
+     "right": "df.loc[big, \"name\"]"
+    },
+    {
+     "wrong": "df.loc(big)",
+     "why": "loc has square brackets.",
+     "right": "df.loc[big]"
+    }
+   ],
+   "remember": [
+    "In loc, rows come first and columns second.",
+    "<code>loc[0:2]</code> gives three rows, but <code>iloc[0:2]</code> gives two.",
+    "Put round brackets around each test when you use <code>&amp;</code> or <code>|</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The last station",
+     "task": "<p>Show the last row of the stations with <code>iloc</code>. As in a list, the position -1 is the last one.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "df.iloc[-1]"
+     ],
+     "explain": "<ul><li>Northgate. The position -1 always gives the last row.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Very small or very big",
+     "task": "<p>Show the whole rows of the stations with fewer than 15 <strong>or</strong> more than 30 bikes.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "a = df[\"bikes\"]"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "a = df[\"bikes\"]",
+      "df[(a < 15) | (a > 30)]"
+     ],
+     "explain": "<ul><li>Harbour, Park, Station Road and Northgate.</li><li>With <code>&amp;</code> you would get no rows, because no number is both under 15 and over 30.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Long trips from the Beach",
+     "task": "<p>How many trips from <strong>Beach</strong> by <strong>visitors</strong> took more than 60 minutes? Join three masks.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "place = trips[\"station\"]",
+      "who = trips[\"rider\"]",
+      "b = place == \"Beach\"",
+      "v = who == \"Visitor\"",
+      "m = trips[\"minutes\"] > 60",
+      "(b & v & m).sum()"
+     ],
+     "explain": "<ul><li>You can join more than two masks.</li><li>The sum counts the rows where all three are True: 626.</li></ul>"
+    }
+   ],
+   "db": "stations.csv trips.csv.gz"
+  },
+  {
+   "id": "sorting",
+   "lesson": "sort-and-rank",
+   "title": "Sort and rank",
+   "intro": "<p><strong>sort_values</strong> puts the rows in order. <strong>rank</strong> leaves the rows where they are and gives each value its place.</p>",
+   "terms": [
+    {
+     "term": "sort_values",
+     "say": "Puts the rows in order by one column, smallest first."
+    },
+    {
+     "term": "ascending=False",
+     "say": "Turns the order round, so the biggest comes first."
+    },
+    {
+     "term": "rank",
+     "say": "Gives each value its place. 1 is the smallest, unless you add ascending=False."
+    }
+   ],
+   "steps": [
+    "Choose the column that decides the order.",
+    "For the biggest first, add <code>ascending=False</code>.",
+    "Save the sorted table under a new name.",
+    "Use <code>head()</code> for the top rows, or <code>iloc[0]</code> for the top row.",
+    "If you need places and not a new order, use <code>rank</code>."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/sort-keeps-labels.svg",
+     "alt": "Before sorting, the rows are 0 Harbour 40, 1 Castle 20, 2 Market 25 and 3 Park 12. After s = df.sort_values(\"bikes\"), they are 3 Park 12, 1 Castle 20, 2 Market 25 and 0 Harbour 40, so each label moves with its row. s.iloc[0] is the top row, Park. s.loc[0] is still Harbour."
+    },
+    {
+     "src": "data-course-3/rank-ties.svg",
+     "alt": "Four stations are ranked by trips, biggest first, with ascending=False. A has 90 trips, B 120, C 90 and D 60. The normal rank is A 2.5, B 1, C 2.5 and D 4. With method=\"min\" it is A 2, B 1, C 2 and D 4. A and C are a tie."
+    }
+   ],
+   "example": {
+    "title": "the top three stations",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then take away <code>ascending=False</code>.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "file = \"stations.csv\"",
+     "df = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "top = df.sort_values(",
+     "    \"bikes\", ascending=False",
+     ")",
+     "top.head(3)"
+    ],
+    "explain": [
+     "Harbour, Station Road and University.",
+     "Without <code>ascending=False</code>, you get the three smallest stations."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "df.sort_values(\"bikes\")\ndf.head(3)",
+     "why": "The sorted table is not saved, so df has the old order.",
+     "right": "top = df.sort_values(\"bikes\")\ntop.head(3)"
+    },
+    {
+     "wrong": "top.loc[0]",
+     "why": "This is the row with the label 0, not the top row.",
+     "right": "top.iloc[0]"
+    },
+    {
+     "wrong": "ascending=false",
+     "why": "Python writes False with a capital F.",
+     "right": "ascending=False"
+    }
+   ],
+   "remember": [
+    "Sorting gives a new table. The old one keeps its order.",
+    "The labels move with their rows, so <code>iloc[0]</code> is the top row after a sort. <code>loc[0]</code> is not always the top row.",
+    "Empty values go to the end, in both directions."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "From A to Z",
+     "task": "<p>Sort the stations by their name. Text goes from A to Z.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "df.sort_values(\"name\")"
+     ],
+     "explain": "<ul><li>Beach is first and University is last.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Area first, then bikes",
+     "task": "<p>Sort the stations by area, and inside each area by bikes. Give <code>sort_values</code> a list of the two columns.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "by = [\"area\", \"bikes\"]",
+      "df.sort_values(by)"
+     ],
+     "explain": "<ul><li>All the stations in the centre come first.</li><li>Inside each area, the smallest number of bikes comes first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A column with the place",
+     "task": "<p>Make a new column <code>place</code> with the rank of each station by its bikes. The station with the most bikes is number 1. Then sort by <code>place</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "b = df[\"bikes\"]",
+      "df[\"place\"] = b.rank(",
+      "    ascending=False",
+      ")",
+      "df.sort_values(\"place\")"
+     ],
+     "explain": "<ul><li>Harbour is 1.0 and Northgate is 11.0.</li><li>rank gives decimals, because equal values can share a place, such as 2.5.</li></ul>"
+    }
+   ],
+   "db": "stations.csv"
+  },
+  {
+   "id": "new-columns",
+   "lesson": "make-new-columns",
+   "title": "New columns and copies",
+   "intro": "<p>Work out a <strong>new column</strong> from the old ones, or let <strong>np.where</strong> choose a value for each row. Use <strong>copy</strong> before you try something out.</p>",
+   "terms": [
+    {
+     "term": "New column",
+     "say": "A column that you work out from other columns."
+    },
+    {
+     "term": "np.where",
+     "say": "Chooses one of two values for each row, like IF in Excel."
+    },
+    {
+     "term": "copy",
+     "say": "Makes a second table. A change in one does not touch the other."
+    }
+   ],
+   "steps": [
+    "Write the new name on the left and the sum on the right.",
+    "For two groups, make a mask and use <code>np.where(mask, yes, no)</code>.",
+    "Check for empty values first. They get the second value.",
+    "To change some rows, write <code>df.loc[mask, column] = value</code>.",
+    "To try something out, work on <code>df.copy()</code>."
+   ],
+   "images": [
+    {
+     "src": "data-course-3/new-column.svg",
+     "alt": "The line df[\"hours\"] = df[\"min\"] / 60 makes a new column. A table with the column min, holding 30, 90 and 120, becomes the same table with a new highlighted column, hours, holding 0.5, 1.5 and 2.0."
+    },
+    {
+     "src": "data-course-3/where-chooses.svg",
+     "alt": "np.where(long, \"Long\", \"Short\") chooses a word for each row, where long is df[\"min\"] > 60. 75 is True and gets Long. 20 is False and gets Short. An empty cell is False and also gets Short, marked in red with the note: we do not know this one. 130 is True and gets Long."
+    },
+    {
+     "src": "data-course-3/copy-or-same.svg",
+     "alt": "Two cases. With b = a, the names a and b point to one table, so after a change to row 0 of b, both names show Suburb in row 0. With b = a.copy(), there are two tables: after the same change, b shows Suburb and a still shows Centre."
+    }
+   ],
+   "example": {
+    "title": "a share and a label",
+    "intro": "<p>Click <strong>Try it</strong> and press <strong>Run all</strong>. Then change 10 to 5.</p>",
+    "code": [
+     "# Cell 1",
+     "import pandas as pd",
+     "import numpy as np",
+     "file = \"stations.csv\"",
+     "df = pd.read_csv(file)",
+     "",
+     "# Cell 2",
+     "b = df[\"bikes\"]",
+     "part = b / b.sum()",
+     "df[\"share\"] = part * 100",
+     "big = df[\"share\"] > 10",
+     "df[\"size\"] = np.where(",
+     "    big, \"Big\", \"Small\"",
+     ")",
+     "df[[\"name\", \"share\", \"size\"]]"
+    ],
+    "explain": [
+     "Each share is a part of all 255 bikes.",
+     "Four stations have more than 10 percent of the bikes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "new = df",
+     "why": "This is the same table with a second name.",
+     "right": "new = df.copy()"
+    },
+    {
+     "wrong": "df[big][\"bikes\"] = 0",
+     "why": "This changes a table that nobody keeps.",
+     "right": "df.loc[big, \"bikes\"] = 0"
+    },
+    {
+     "wrong": "np.where(big, \"Big\")",
+     "why": "np.where needs a value for False too.",
+     "right": "np.where(big, \"Big\", \"Small\")"
+    }
+   ],
+   "remember": [
+    "A new column is in your table, not in the file.",
+    "To change some rows, use loc with a mask.",
+    "An empty value fails a test such as &gt; 60, so np.where gives it the second value."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Half of the bikes",
+     "task": "<p>Half of the bikes at each station will be electric. Make a new column <code>half</code> with half of the bikes, and show the table.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "df[\"half\"] = df[\"bikes\"] / 2",
+      "df"
+     ],
+     "explain": "<ul><li>Market gets 12.5. A half bike is not possible, so a real plan must round the numbers.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Weather for a picnic",
+     "task": "<p>In rain.csv, make a new column <code>picnic</code> with “Yes” for the days with 0 mm of rain and “No” for the others. Count both.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "file = \"rain.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "file = \"rain.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "dry = df[\"rain_mm\"] == 0",
+      "df[\"picnic\"] = np.where(",
+      "    dry, \"Yes\", \"No\"",
+      ")",
+      "df[\"picnic\"].value_counts()"
+     ],
+     "explain": "<ul><li>17 days are dry and 14 days have rain.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A new plan for the suburbs",
+     "task": "<p>Make a copy of the stations. In the copy, give every station in the <strong>Suburb</strong> 8 more bikes. How many bikes are there in the copy, and how many in the first table?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "# Your code here"
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"stations.csv\"",
+      "df = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "new = df.copy()",
+      "sub = new[\"area\"] == \"Suburb\"",
+      "new.loc[sub, \"bikes\"] += 8",
+      "print(new[\"bikes\"].sum())",
+      "print(df[\"bikes\"].sum())"
+     ],
+     "explain": "<ul><li><code>+= 8</code> means “add 8 to the old value”.</li><li>The copy has 295 bikes: 5 stations times 8 is 40 more. The first table still has 255.</li></ul>"
+    }
+   ],
+   "db": "stations.csv rain.csv"
+  }
+ ]
+}

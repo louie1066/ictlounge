@@ -24,6 +24,8 @@ for (let b = 0; b < N; b++) {
   ok(board.cards.every((n) => n > 1 && n < 100 && !on.has(n)), why + "Question square on an occupied square");
   ok(board.cards.length >= 40 && board.cards.length / free.length > 0.75 && board.cards.length / free.length < 0.85, why + "share " + board.cards.length + "/" + free.length);
   ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
+  ok(board.snakes.filter((s) => inRow(s[0]) === 10).length <= 2, why + "more than two snake heads on the top row");
+  ok(board.ladders.some((l) => inRow(l[1]) >= 9 && inRow(l[1]) - inRow(l[0]) >= 3), why + "no medium or long ladder to the top two rows");
   ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");
   const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
   cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));

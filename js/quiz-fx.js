@@ -51,7 +51,7 @@
       ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : 0.5;
       const soft = ctx.createDynamicsCompressor(); master.connect(soft); soft.connect(ctx.destination);
     }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running") { const r = ctx.resume(); if (r) r.catch(() => {}); }   // Safari says "interrupted" after a call or a switch to another app
     return true;
   };
   const note = (n, at, len, type, vol, slideTo) => {

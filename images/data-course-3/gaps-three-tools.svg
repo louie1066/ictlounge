@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three tools for a gap. A table with index 0, 1, 2 has the columns job (101, 102, 103) and cost (12, NaN, 20). isna() finds the gap: False for index 0, True for index 1 and False for index 2. dropna() leaves the row out: job 101 with cost 12 keeps index 0, and job 103 with cost 20 keeps index 2. fillna("not given") fills the gap. It is shown on a text column, problem: index 0 chain, index 1 not given, index 2 brakes.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three tools for a gap</text>
+  <rect x="220" y="54" width="200" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="221" y="55" width="198" height="29" fill="#f1f5f9"/>
+  <text x="228" y="74.4" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="272" y="74.4" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">job</text>
+  <text x="348" y="74.4" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">cost</text>
+  <text x="228" y="104.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="272" y="104.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">101</text>
+  <text x="348" y="104.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <text x="228" y="134.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="272" y="134.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">102</text>
+  <rect x="342" y="116" width="76" height="26" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="348" y="134.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">NaN</text>
+  <text x="228" y="164.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="272" y="164.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">103</text>
+  <text x="348" y="164.4" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M264 54V174" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M340 54V174" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M220 84H420" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M220 114H420" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M220 144H420" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="190" y="120" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">df</text>
+  <text x="522" y="136" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">one gap</text>
+  <path d="M472 129H424" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M320 174V192" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M114 192H526" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M114 192V228" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M320 192V228" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M526 192V228" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="232" width="196" height="232" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="22" y="242" width="184" height="40" rx="10" fill="#0b1220"/>
+  <text x="78.0 90.0 102.0 114.0 126.0 138.0" y="269.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">isna()</tspan></text>
+  <text x="114" y="450" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">finds the gap</text>
+  <rect x="222" y="232" width="196" height="232" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="228" y="242" width="184" height="40" rx="10" fill="#0b1220"/>
+  <text x="272.0 284.0 296.0 308.0 320.0 332.0 344.0 356.0" y="269.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">dropna()</tspan></text>
+  <text x="320" y="450" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">leaves the row out</text>
+  <rect x="428" y="232" width="196" height="232" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="434" y="242" width="184" height="40" rx="10" fill="#0b1220"/>
+  <text x="434.8 444.4 454.0 463.6 473.2 482.8 492.4 502.0 511.6 521.2 530.8 540.4 550.0 559.6 569.2 578.8 588.4 598.0 607.6" y="267.76" font-size="16" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">fillna("not given")</tspan></text>
+  <text x="526" y="450" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">fills the gap</text>
+  <text x="72" y="342" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="94" y="320" width="90" height="32" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="139.0" y="342.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <text x="72" y="378" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="94" y="356" width="90" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="139.0" y="378.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <text x="72" y="414" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="94" y="392" width="90" height="32" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="139.0" y="414.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="232" y="308" width="176" height="102" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="233" y="309" width="174" height="33" fill="#f1f5f9"/>
+  <text x="240" y="331.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="280" y="331.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">job</text>
+  <text x="346" y="331.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">cost</text>
+  <text x="240" y="365.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="280" y="365.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">101</text>
+  <text x="346" y="365.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <text x="240" y="399.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="280" y="399.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">103</text>
+  <text x="346" y="399.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M272 308V410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M338 308V410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M232 342H408" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M232 376H408" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="438" y="290" width="176" height="136" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="439" y="291" width="174" height="33" fill="#f1f5f9"/>
+  <text x="446" y="313.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="482" y="313.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <text x="446" y="347.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="482" y="347.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">chain</text>
+  <text x="446" y="381.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="476" y="360" width="136" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="482" y="381.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">not given</text>
+  <text x="446" y="415.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="482" y="415.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">brakes</text>
+  <path d="M474 290V426" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M438 324H614" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M438 358H614" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M438 392H614" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>
