@@ -1,0 +1,724 @@
+{
+ "title": "Section 7 Notes: Numbers, Variables and Random",
+ "summary": "Detailed notes for Section 7 of Logo Basic: sums, variables, REPCOUNT, RANDOM, IF and IFELSE, with diagrams, worked examples, common mistakes and practice.",
+ "concepts": [
+  {
+   "id": "sums-in-commands",
+   "lesson": "maths-in-commands",
+   "title": "Sums inside your commands",
+   "intro": "<p>You can write a sum where a number goes. Logo works out the answer and then uses it. It is like having a calculator inside the turtle.</p>",
+   "terms": [
+    {
+     "term": "Sum",
+     "say": "A little piece of maths that Logo works out first.",
+     "eg": "FD 30 * 4",
+     "mark": "30 * 4"
+    },
+    {
+     "term": "*",
+     "say": "The star means times.",
+     "eg": "FD 30 * 4",
+     "mark": "*"
+    },
+    {
+     "term": "/",
+     "say": "The slash means divide.",
+     "eg": "RT 360 / 10",
+     "mark": "/"
+    }
+   ],
+   "steps": [
+    "Pick a command that needs a number.",
+    "Write the sum in place of the number.",
+    "Use <code>+</code> <code>-</code> <code>*</code> or <code>/</code>.",
+    "Put a space on each side of the sign.",
+    "For a shape, write <code>360 /</code> and the number of sides as the turn."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-maths-signs.svg",
+     "alt": "The four maths signs in Logo. Plus: FD 40 + 10 goes 50 steps. Minus: FD 40 - 10 goes 30 steps. Times is a star: FD 40 * 2 goes 80 steps. Divide is a slash: FD 40 / 2 goes 20 steps.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-maths-turn.svg",
+     "alt": "The code REPEAT 7 [FD 60 RT 360 / 7] draws a seven sided shape. 360 divided by 7 is about 51.4, and seven turns of 51.4 make one full turn, so the shape closes.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a tall door",
+    "intro": "<p>Every side of this door is a sum.</p>",
+    "code": [
+     "FD 40 * 3",
+     "RT 90",
+     "FD 120 / 2",
+     "RT 90",
+     "FD 60 + 60",
+     "RT 90",
+     "FD 90 - 30"
+    ],
+    "explain": [
+     "The two tall sides are 40 * 3 = 120 and 60 + 60 = 120.",
+     "The two short sides are 120 / 2 = 60 and 90 - 30 = 60.",
+     "Matching sides make the door close up."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FD 100 -30",
+     "why": "The minus sign has a space before it but none after it. Logo shows a message.",
+     "right": "FD 100 - 30"
+    },
+    {
+     "wrong": "FD 6 x 10",
+     "why": "The letter x is not a times sign. Logo shows a message.",
+     "right": "FD 6 * 10"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Times for a line",
+     "task": "<p>Draw a line <code>90</code> long. Write the number as 9 times 10.</p>",
+     "starter": [
+      "; 9 times 10"
+     ],
+     "solution": [
+      "FD 9 * 10"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Logo works out 90 first.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Ten sides",
+     "task": "<p>Draw a shape with 10 sides, each <code>35</code> long. Let Logo work out the turn.</p>",
+     "starter": [
+      "REPEAT 10 []"
+     ],
+     "solution": [
+      "REPEAT 10 [FD 35 RT 360 / 10]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>360 / 10 is 36.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Half and triple",
+     "task": "<p>Draw a rectangle. Write the tall sides as <code>50 * 3</code> and the wide sides as <code>150 / 3</code>. Use <code>REPEAT 2</code>.</p>",
+     "starter": [
+      "REPEAT 2 []"
+     ],
+     "solution": [
+      "REPEAT 2 [",
+      "  FD 50 * 3 RT 90",
+      "  FD 150 / 3 RT 90",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The tall sides are 150.</li><li>The wide sides are 50.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Logo can do sums where a number goes: <code>+</code> <code>-</code> <code>*</code> <code>/</code>.",
+    "Put a space on each side of the sign."
+   ]
+  },
+  {
+   "id": "order-of-sums",
+   "lesson": "maths-in-commands",
+   "title": "Which sum goes first?",
+   "intro": "<p>Some commands have more than one sign. Logo has a rule about which sum to do first. Round brackets let you choose the order.</p>",
+   "terms": [
+    {
+     "term": "Brackets",
+     "say": "Round brackets make Logo do the sum inside them first.",
+     "eg": "FD (15 + 5) * 6",
+     "mark": "(15 + 5)"
+    }
+   ],
+   "steps": [
+    "Do any sum inside round brackets first.",
+    "Next, do times and divide.",
+    "Last, do plus and minus.",
+    "If you want plus first, put brackets round it."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-maths-order.svg",
+     "alt": "FD 20 + 10 * 4 does the times first: 10 times 4 is 40, then 20 plus 40 is 60. FD (20 + 10) * 4 does the brackets first: 30 times 4 is 120.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "same numbers, two answers",
+    "intro": "<p>Compare these two lines.</p>",
+    "code": [
+     "FD 15 + 5 * 6",
+     "RT 90",
+     "FD (15 + 5) * 6"
+    ],
+    "explain": [
+     "The first line does 5 * 6 = 30, then adds 15. It is 45 long.",
+     "The second line does 15 + 5 = 20, then times 6. It is 120 long."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FD 10 + 20 * 3",
+     "why": "You wanted 90. Logo does the times first and draws only 70. There is no message.",
+     "right": "FD (10 + 20) * 3"
+    },
+    {
+     "wrong": "FD (40 + 20 * 2",
+     "why": "The closing bracket is missing, so Logo shows a message.",
+     "right": "FD (40 + 20) * 2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Times first",
+     "task": "<p>Draw a line with <code>FD 30 + 20 * 4</code>. Work out its length before you run it.</p>",
+     "starter": [
+      "; guess the length, then run"
+     ],
+     "solution": [
+      "FD 30 + 20 * 4"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>20 * 4 is 80.</li><li>80 + 30 is 110.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add first",
+     "task": "<p>Change <code>FD 25 + 15 * 3</code> so that the plus happens first.</p>",
+     "starter": [
+      "FD 25 + 15 * 3"
+     ],
+     "solution": [
+      "FD (25 + 15) * 3"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The line is now 120 long.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A bracket square",
+     "task": "<p>Draw a square with <code>REPEAT</code>. Write each side as 4 plus 6, times 8. The side must be <code>80</code>.</p>",
+     "starter": [
+      "REPEAT 4 []"
+     ],
+     "solution": [
+      "REPEAT 4 [FD (4 + 6) * 8 RT 90]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The brackets make 10.</li><li>10 * 8 is 80.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Times and divide go <strong>before</strong> plus and minus. Round brackets go first of all."
+   ]
+  },
+  {
+   "id": "variables",
+   "lesson": "variables",
+   "title": "Variables: keep a number",
+   "intro": "<p>A <strong>variable</strong> is a box with a name that keeps a number. You can use the number many times. Change it in one place and the whole drawing changes.</p>",
+   "terms": [
+    {
+     "term": "Variable",
+     "say": "A named box that keeps a number.",
+     "eg": "MAKE \"gap 25",
+     "mark": "gap"
+    },
+    {
+     "term": "MAKE",
+     "say": "Puts a number into a variable.",
+     "eg": "MAKE \"gap 25",
+     "mark": "MAKE"
+    },
+    {
+     "term": ":gap",
+     "say": "A colon and a name gives you the number in the box.",
+     "eg": "FD :gap",
+     "mark": ":gap"
+    }
+   ],
+   "steps": [
+    "Write <code>MAKE</code>, a quote mark, the name and the number.",
+    "Use a colon to read the number: <code>:step</code>.",
+    "To change it, use <code>MAKE</code> again with the same name.",
+    "Choose a name that says what the number is."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-variable-box.svg",
+     "alt": "MAKE \"size 50 makes a box called size that holds the number 50. FD :size takes the number out of the box, so the turtle goes forward 50.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-variable-change.svg",
+     "alt": "MAKE \"size :size + 10 takes the number 50 out of the box called size, adds 10 and puts 60 back in the box.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "climbing steps",
+    "intro": "<p>One variable sets the size of every step.</p>",
+    "code": [
+     "MAKE \"step 30",
+     "REPEAT 4 [",
+     "  FD :step RT 90",
+     "  FD :step LT 90",
+     "]"
+    ],
+    "explain": [
+     "The box called step holds 30.",
+     "Each time round draws one step up and one step across.",
+     "Change 30 to 40 and all the steps grow."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "MAKE size 50",
+     "why": "The name needs a quote mark in front. Without it, Logo shows a message.",
+     "right": "MAKE \"size 50"
+    },
+    {
+     "wrong": "MAKE \"size 50\nFD size",
+     "why": "To read the box, write a colon before the name. Without it, Logo shows a message.",
+     "right": "MAKE \"size 50\nFD :size"
+    },
+    {
+     "wrong": "MAKE \"my size 40",
+     "why": "A name cannot have a space in it. Logo shows a message.",
+     "right": "MAKE \"mysize 40"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A long line",
+     "task": "<p>Make a variable called <code>long</code> that holds 120. Use it to draw a line.</p>",
+     "starter": [
+      "MAKE \"long"
+     ],
+     "solution": [
+      "MAKE \"long 120",
+      "FD :long"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The colon takes the number out.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A wide box",
+     "task": "<p>Make <code>wide</code> hold 120 and <code>tall</code> hold 50. Draw a rectangle with them.</p>",
+     "starter": [
+      "MAKE \"wide 120"
+     ],
+     "solution": [
+      "MAKE \"wide 120",
+      "MAKE \"tall 50",
+      "REPEAT 2 [",
+      "  FD :tall RT 90",
+      "  FD :wide RT 90",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two boxes keep two different numbers.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Triangle spiral",
+     "task": "<p>Start <code>side</code> at 20. Draw 9 lines, turning <code>RT 120</code> after each. Add 20 to <code>side</code> every time.</p>",
+     "starter": [
+      "MAKE \"side 20"
+     ],
+     "solution": [
+      "MAKE \"side 20",
+      "REPEAT 9 [",
+      "  FD :side RT 120",
+      "  MAKE \"side :side + 20",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The change goes inside the REPEAT.</li><li>The last line is 180 long.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A <strong>variable</strong> is a box with a name. <code>MAKE \"size 50</code> puts 50 in it.",
+    "Write a colon to use the number: <code>:size</code>.",
+    "<code>MAKE \"size :size + 10</code> changes the number in the box."
+   ]
+  },
+  {
+   "id": "repcount",
+   "lesson": "repcount",
+   "title": "REPCOUNT: which time round?",
+   "intro": "<p><code>REPCOUNT</code> tells you which time round a <code>REPEAT</code> is. It counts 1, 2, 3 and so on. It is like counting your laps on a running track.</p>",
+   "terms": [
+    {
+     "term": "REPCOUNT",
+     "say": "The number of the time round the loop, starting at 1.",
+     "eg": "FD REPCOUNT * 15",
+     "mark": "REPCOUNT"
+    }
+   ],
+   "steps": [
+    "Write a <code>REPEAT</code> with its square brackets.",
+    "Put <code>REPCOUNT</code> where a number goes, inside the brackets.",
+    "Use a sum such as <code>REPCOUNT * 15</code> to make bigger jumps.",
+    "Use <code>SETPC REPCOUNT</code> for a new colour each time."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-repcount-counter.svg",
+     "alt": "REPEAT 4 [LABEL REPCOUNT FD 40]: REPCOUNT is 1 the first time round, 2 the second time, 3 the third time and 4 the fourth time.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-repcount-spiral.svg",
+     "alt": "REPEAT 20 [FD REPCOUNT * 8 RT 90]: the first step is 8, then 16, then 24 and so on up to 160, so the turtle draws a square spiral that grows.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a bar chart",
+    "intro": "<p>Each bar is taller than the one before.</p>",
+    "code": [
+     "REPEAT 6 [",
+     "  FD REPCOUNT * 15",
+     "  BK REPCOUNT * 15",
+     "  PU RT 90 FD 25 LT 90 PD",
+     "]"
+    ],
+    "explain": [
+     "The first bar is 15 tall and the last is 90 tall.",
+     "<code>BK</code> brings the turtle back down.",
+     "The pen lifts while the turtle moves to the next bar."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "REPEAT 4 [FD REPCOUNT RT 90]",
+     "why": "The steps are only 1, 2, 3 and 4 long, so you can hardly see them. There is no message.",
+     "right": "REPEAT 4 [FD REPCOUNT * 30 RT 90]"
+    },
+    {
+     "wrong": "REPEAT 4 [FD :REPCOUNT]",
+     "why": "<code>REPCOUNT</code> needs no colon. With one, Logo looks for a box and shows a message.",
+     "right": "REPEAT 4 [FD REPCOUNT * 20]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count across",
+     "task": "<p>Face right. With the pen up, write the numbers 1 to 5, each <code>30</code> steps apart.</p>",
+     "starter": [
+      "RT 90",
+      "PU"
+     ],
+     "solution": [
+      "RT 90",
+      "PU",
+      "REPEAT 5 [LABEL REPCOUNT FD 30]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>REPCOUNT gives the next number each time.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Thicker and thicker",
+     "task": "<p>Draw a hexagon with sides of <code>70</code>. Make the pen size 2 times REPCOUNT.</p>",
+     "starter": [
+      "REPEAT 6 []"
+     ],
+     "solution": [
+      "REPEAT 6 [",
+      "  SETPENSIZE REPCOUNT * 2",
+      "  FD 70 RT 60",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first side is thin and the last is thick.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A colour curl",
+     "task": "<p>Draw 6 lines, turning <code>RT 60</code> after each. Line lengths are REPCOUNT times 20. Each line gets colour number REPCOUNT.</p>",
+     "starter": [
+      "REPEAT 6 []"
+     ],
+     "solution": [
+      "REPEAT 6 [",
+      "  SETPC REPCOUNT",
+      "  FD REPCOUNT * 20",
+      "  RT 60",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The lines grow from 20 to 120.</li><li>The colours run from 1 to 6.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>REPCOUNT</code> is the number of the time round a REPEAT. It starts at 1.",
+    "It only works inside the <code>[ ]</code> of a REPEAT."
+   ]
+  },
+  {
+   "id": "random-numbers",
+   "lesson": "random",
+   "title": "RANDOM: a surprise number",
+   "intro": "<p><code>RANDOM</code> picks a number that you cannot know before. It is like rolling a dice. Your drawing can be different every time you run it.</p>",
+   "terms": [
+    {
+     "term": "RANDOM",
+     "say": "Picks a whole number from 0 up to one less than your number.",
+     "eg": "FD RANDOM 50",
+     "mark": "RANDOM 50"
+    }
+   ],
+   "steps": [
+    "<code>RANDOM 50</code> picks from 0 to 49.",
+    "Add a number to move the range up: <code>20 + RANDOM 60</code> gives 20 to 79.",
+    "Take away to get minus numbers too.",
+    "To use one pick twice, keep it in a variable."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-random-pick.svg",
+     "alt": "RANDOM 10 picks one number from 0 up to 9. It never picks 10. Each time you press Run it may pick a different number, like 7 the first time and 2 the second time.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-random-keep.svg",
+     "alt": "Two separate RANDOM numbers go out and back different distances, so the turtle does not get home. One RANDOM kept in a variable called len and used twice takes the turtle out and back home.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "long grass",
+    "intro": "<p>Fifteen blades of grass, each a different height.</p>",
+    "code": [
+     "PU SETX -90 PD",
+     "SETPC green",
+     "REPEAT 15 [",
+     "  MAKE \"h 20 + RANDOM 60",
+     "  FD :h BK :h",
+     "  PU RT 90 FD 12 LT 90 PD",
+     "]"
+    ],
+    "explain": [
+     "<code>20 + RANDOM 60</code> gives a height from 20 to 79.",
+     "The variable <code>h</code> takes the turtle up and back by the same amount.",
+     "Run it again for new grass."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FD RANDOM 60\nBK RANDOM 60",
+     "why": "Each <code>RANDOM</code> picks a new number. The turtle does not usually get back to the start.",
+     "right": "MAKE \"n RANDOM 60\nFD :n BK :n"
+    },
+    {
+     "wrong": "SETPC RANDOM 8 + 8",
+     "why": "You wanted colours 8 to 15. Logo adds 8 + 8 first and picks from 0 to 15.",
+     "right": "SETPC 8 + RANDOM 8"
+    },
+    {
+     "wrong": "FD RANDOM",
+     "why": "<code>RANDOM</code> needs a number to say how big the choice is. Logo shows a message.",
+     "right": "FD RANDOM 100"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A mystery line",
+     "task": "<p>Draw a line with a random length from 0 to 149.</p>",
+     "starter": [
+      "FD"
+     ],
+     "solution": [
+      "FD RANDOM 150"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>150 is never picked.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A wobbly walk",
+     "task": "<p>Repeat 12 times. Turn right by a random amount up to 359, then walk <code>15</code>.</p>",
+     "starter": [
+      "REPEAT 12 []"
+     ],
+     "solution": [
+      "REPEAT 12 [",
+      "  RT RANDOM 360",
+      "  FD 15",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The path is new each time.</li><li>12 steps of 15 cannot leave the screen.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bright dots",
+     "task": "<p>Draw 8 fat dots, pen size <code>10</code>. Pick x and y from -100 to 99. Pick a colour from 8 to 15.</p>",
+     "starter": [
+      "SETPENSIZE 10",
+      "PU"
+     ],
+     "solution": [
+      "SETPENSIZE 10",
+      "PU",
+      "REPEAT 8 [",
+      "  SETPC 8 + RANDOM 8",
+      "  MAKE \"x RANDOM 200",
+      "  MAKE \"y RANDOM 200",
+      "  SETXY :x - 100 :y - 100",
+      "  PD FD 1 PU",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Taking away 100 allows left and down.</li><li>Lift the pen after each dot.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>RANDOM 10</code> picks a whole number from 0 up to 9. It is different each time you run.",
+    "To use a random number twice, keep it in a variable."
+   ]
+  },
+  {
+   "id": "if-and-ifelse",
+   "lesson": "if",
+   "title": "IF and IFELSE: make a choice",
+   "intro": "<p>Logo can ask a yes or no question. <code>IF</code> does something only when the answer is yes. <code>IFELSE</code> picks one of two things, like choosing a coat or a T-shirt.</p>",
+   "terms": [
+    {
+     "term": "IF",
+     "say": "Runs a list of commands only when the answer is yes.",
+     "eg": "IF :n > 2 [FD 50]",
+     "mark": "IF"
+    },
+    {
+     "term": "IFELSE",
+     "say": "Runs the first list for yes and the second list for no.",
+     "eg": "IFELSE :n > 2 [FD 50] [BK 50]",
+     "mark": "IFELSE"
+    }
+   ],
+   "steps": [
+    "Write <code>IF</code> or <code>IFELSE</code>.",
+    "Write the question with <code>&gt;</code>, <code>&lt;</code> or <code>=</code>.",
+    "Put the commands for yes inside <code>[ ]</code>.",
+    "For <code>IFELSE</code>, add a second list for no."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-if-question.svg",
+     "alt": "IF asks a question. In IF :size > 50 [SETPC red], if the answer to is :size more than 50 is yes, SETPC red runs. If the answer is no, the commands in the square brackets are skipped.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-ifelse-fork.svg",
+     "alt": "IFELSE chooses one of two lists. If the answer to is :size more than 50 is yes, SETPC red runs. If it is no, SETPC blue runs. Then the program carries on with the next command.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "square or triangle",
+    "intro": "<p>The number in the box chooses the shape.</p>",
+    "code": [
+     "MAKE \"age 9",
+     "IFELSE :age > 7 [",
+     "  REPEAT 4 [FD 80 RT 90]",
+     "] [",
+     "  REPEAT 3 [FD 80 RT 120]",
+     "]"
+    ],
+    "explain": [
+     "9 is bigger than 7, so the answer is yes.",
+     "The turtle draws the square and skips the triangle.",
+     "Change 9 to 6 to get the triangle."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "IF 8 > 5 SETPC red",
+     "why": "The commands must be inside square brackets. Without them, Logo shows a message.",
+     "right": "IF 8 > 5 [SETPC red]"
+    },
+    {
+     "wrong": "IF 3 > 10 [FD 50]",
+     "why": "You wanted the line, but 3 is not bigger than 10. Nothing is drawn and there is no message.",
+     "right": "IF 3 < 10 [FD 50]"
+    },
+    {
+     "wrong": "IFELSE 2 = 2 [FD 50]",
+     "why": "<code>IFELSE</code> needs two lists. With only one, Logo shows a message.",
+     "right": "IF 2 = 2 [FD 50]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Well done",
+     "task": "<p>Put 12 in <code>score</code>. If the score is more than 10, write <code>Well done</code>.</p>",
+     "starter": [
+      "MAKE \"score 12"
+     ],
+     "solution": [
+      "MAKE \"score 12",
+      "IF :score > 10 [",
+      "  LABEL [Well done]",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>12 is more than 10, so the words appear.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Green or orange",
+     "task": "<p>Put 3 in <code>n</code>. If <code>n</code> is 4, use a green pen. If not, use orange. Draw a square of <code>60</code>.</p>",
+     "starter": [
+      "MAKE \"n 3"
+     ],
+     "solution": [
+      "MAKE \"n 3",
+      "IFELSE :n = 4 [",
+      "  SETPC green",
+      "] [",
+      "  SETPC orange",
+      "]",
+      "REPEAT 4 [FD 60 RT 90]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 is not 4, so the pen is orange.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Thick then thin",
+     "task": "<p>Draw a shape with 10 sides of <code>30</code>. The first 5 sides use pen size 8. The other 5 use pen size 2.</p>",
+     "starter": [
+      "REPEAT 10 []"
+     ],
+     "solution": [
+      "REPEAT 10 [",
+      "  IFELSE REPCOUNT < 6 [",
+      "    SETPENSIZE 8",
+      "  ] [",
+      "    SETPENSIZE 2",
+      "  ]",
+      "  FD 30 RT 36",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>REPCOUNT is less than 6 for sides 1 to 5.</li><li>360 / 10 is 36.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>IF</code> runs the commands in [ ] only when the answer is yes.",
+    "<code>&gt;</code> is bigger than, <code>&lt;</code> is smaller than and <code>=</code> is the same as.",
+    "<code>IFELSE</code> has two lists. Only one of them runs."
+   ]
+  }
+ ]
+}

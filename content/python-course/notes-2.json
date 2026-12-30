@@ -1,0 +1,673 @@
+{
+  "title": "Section 2 Notes: Variables and Data Types",
+  "summary": "Detailed notes for Section 2 of Python Basic: variables, changing values, variables with the turtle, data types, good names and constants, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "making-variables",
+      "lesson": "variables",
+      "title": "Making a variable",
+      "intro": "<p>A <strong>variable</strong> is a named place in memory that holds a value. It is like a jar with a label on the front. You use the label to find what is inside. Variables let a program remember things and use them again.</p>",
+      "terms": [
+        {
+          "term": "Variable",
+          "say": "A named place in memory that holds a value. The value can change while the program runs.",
+          "eg": "books = 4",
+          "mark": "books"
+        },
+        {
+          "term": "Assignment",
+          "say": "Giving a variable a value with the <code>=</code> sign.",
+          "eg": "books = 4",
+          "mark": "="
+        }
+      ],
+      "steps": [
+        "Choose a name for the variable, such as <code>planet</code>.",
+        "Type the name, then <code>=</code>, then the value. The name always goes on the left.",
+        "Put text inside quote marks: <code>planet = \"Mars\"</code>. A number has no quote marks: <code>moons = 2</code>.",
+        "Use the name later in your program. <code>print(planet)</code> shows the value inside it.",
+        "Make the variable before you use it. Python reads from the top line down."
+      ],
+      "images": [
+        {
+          "src": "python-course/variable-box.svg",
+          "alt": "Two labelled boxes. The box labelled score holds the value 10. The box labelled name holds the string Sam.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "a planet fact file",
+        "intro": "<p>This program stores two facts about a planet, then shows them.</p>",
+        "code": [
+          "planet = \"Mars\"",
+          "moons = 2",
+          "print(planet)",
+          "print(moons)",
+          "print(\"planet\")"
+        ],
+        "out": ["Mars\n2\nplanet"],
+        "explain": [
+          "<code>planet</code> holds the text Mars and <code>moons</code> holds the number 2.",
+          "<code>print(planet)</code> has no quote marks, so Python looks inside the variable and shows Mars.",
+          "<code>print(\"planet\")</code> has quote marks, so Python shows the word planet itself."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "7 = days",
+          "why": "The name must go on the left of <code>=</code> and the value on the right. Python shows a <strong>SyntaxError</strong>.",
+          "right": "days = 7"
+        },
+        {
+          "wrong": "print(cake)\ncake = \"carrot\"",
+          "why": "The variable is used before it is made. Python does not know <code>cake</code> yet, so it shows a <strong>NameError</strong>.",
+          "right": "cake = \"carrot\"\nprint(cake)"
+        },
+        {
+          "wrong": "hero = Robin",
+          "why": "Without quote marks, Python thinks <code>Robin</code> is the name of a variable. There is no such variable, so you get a <strong>NameError</strong>.",
+          "right": "hero = \"Robin\""
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Favourite book",
+          "task": "<p>Store the title of a book in a variable called <code>title</code>. Then show the value of the variable.</p>",
+          "starter": [
+            "# Store a title, then show it",
+            ""
+          ],
+          "solution": [
+            "title = \"The Hobbit\"",
+            "print(title)"
+          ],
+          "out": ["The Hobbit"],
+          "explain": "<ul class=\"pc-points\"><li>Your book title can be different.</li><li>The title is text, so it needs quote marks.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Bike facts",
+          "task": "<p>Make a variable <code>bike_colour</code> for a colour and a variable <code>gears</code> for a number of gears. Show each value on its own line.</p>",
+          "starter": [
+            "# Two facts about a bike",
+            ""
+          ],
+          "solution": [
+            "bike_colour = \"green\"",
+            "gears = 18",
+            "print(bike_colour)",
+            "print(gears)"
+          ],
+          "out": ["green\n18"],
+          "explain": "<ul class=\"pc-points\"><li>The colour is text, so it has quote marks.</li><li>The number of gears has no quote marks.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Fix the zoo sign",
+          "task": "<p>The starter has two mistakes. Fix it so that it shows <code>Panda</code> on one line and <code>3</code> on the next.</p>",
+          "starter": [
+            "# Fix the two mistakes",
+            "animal = Panda",
+            "count = 3",
+            "print(animal)",
+            "print(\"count\")"
+          ],
+          "solution": [
+            "animal = \"Panda\"",
+            "count = 3",
+            "print(animal)",
+            "print(count)"
+          ],
+          "out": ["Panda\n3"],
+          "explain": "<ul class=\"pc-points\"><li>Panda is text, so it needs quote marks.</li><li>To show the value in <code>count</code>, remove the quote marks in print().</li></ul>"
+        }
+      ],
+      "remember": [
+        "A <strong>variable</strong> is a named place that holds a value. The value can change.",
+        "<code>=</code> stores a value. The name goes on the left and the value goes on the right.",
+        "Use quote marks for text. Do not use them when you print a variable."
+      ]
+    },
+    {
+      "id": "changing-and-printing",
+      "lesson": "variables",
+      "title": "Changing and showing values",
+      "intro": "<p>The value in a variable can change. The new value takes the place of the old one, like wiping a whiteboard and writing again. You can also show words and values together on one line.</p>",
+      "steps": [
+        "Give the variable a new value with <code>=</code>. The old value is gone.",
+        "You can use the old value to make the new one: <code>stars = stars + 1</code>.",
+        "Python works out the right side first. Then it stores the answer in the name on the left.",
+        "Put commas between items in <code>print()</code> to show them on one line.",
+        "Python adds one space between the items for you."
+      ],
+      "images": [
+        {
+          "src": "python-course/assign-update.svg",
+          "alt": "How lives = lives - 1 works: first look inside lives, which holds 2. Then work out 2 - 1, which is 1. Then store 1 in lives. The old value 2 is gone.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "a sticker collection",
+        "intro": "<p>The number of stickers goes up, then down.</p>",
+        "code": [
+          "stickers = 12",
+          "stickers = stickers + 5",
+          "print(\"Now I have\", stickers)",
+          "stickers = stickers - 3",
+          "print(\"I kept\", stickers)"
+        ],
+        "out": ["Now I have 17\nI kept 14"],
+        "explain": [
+          "<code>stickers</code> starts at 12.",
+          "Python works out 12 + 5 and stores 17. The first message shows <strong>Now I have 17</strong>.",
+          "Then it works out 17 - 3 and stores 14. The second message shows <strong>I kept 14</strong>."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "eggs = 6\neggs - 1\nprint(eggs)",
+          "why": "The answer is worked out but not stored. There is no error, but the program still shows 6.",
+          "right": "eggs = 6\neggs = eggs - 1\nprint(eggs)"
+        },
+        {
+          "wrong": "print(\"Eggs: eggs\")",
+          "why": "Everything inside quote marks is shown as it is. You see the word eggs, not the number.",
+          "right": "print(\"Eggs:\", eggs)"
+        },
+        {
+          "wrong": "print(\"Eggs:\" eggs)",
+          "why": "The comma between the two items is missing. Python shows a <strong>SyntaxError</strong>.",
+          "right": "print(\"Eggs:\", eggs)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "One more page",
+          "task": "<p>Store 30 in <code>page</code>. Add 1 to <code>page</code>, then show <code>Page</code> followed by the new number.</p>",
+          "starter": [
+            "page = 30",
+            "# Add 1, then show the page",
+            ""
+          ],
+          "solution": [
+            "page = 30",
+            "page = page + 1",
+            "print(\"Page\", page)"
+          ],
+          "out": ["Page 31"]
+        },
+        {
+          "level": "Medium",
+          "title": "Bus stops",
+          "task": "<p>A bus starts with 9 people. At one stop, 4 get on. At the next stop, 6 get off. Keep the number in <code>riders</code>. Show <code>On the bus:</code> and the number after each stop.</p>",
+          "starter": [
+            "riders = 9",
+            "# 4 get on, then 6 get off",
+            ""
+          ],
+          "solution": [
+            "riders = 9",
+            "riders = riders + 4",
+            "print(\"On the bus:\", riders)",
+            "riders = riders - 6",
+            "print(\"On the bus:\", riders)"
+          ],
+          "out": ["On the bus: 13\nOn the bus: 7"],
+          "explain": "<ul class=\"pc-points\"><li>9 + 4 = 13, then 13 - 6 = 7.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Swap the cups",
+          "task": "<p><code>left_cup</code> holds <code>\"tea\"</code> and <code>right_cup</code> holds <code>\"milk\"</code>. Swap the values, using a third variable called <code>spare</code>. Then show both cups on one line.</p>",
+          "starter": [
+            "left_cup = \"tea\"",
+            "right_cup = \"milk\"",
+            "# Swap them, using spare",
+            ""
+          ],
+          "solution": [
+            "left_cup = \"tea\"",
+            "right_cup = \"milk\"",
+            "spare = left_cup",
+            "left_cup = right_cup",
+            "right_cup = spare",
+            "print(left_cup, right_cup)"
+          ],
+          "out": ["milk tea"],
+          "explain": "<ul class=\"pc-points\"><li><code>spare</code> keeps a copy of tea, so it is not lost.</li><li>Without it, both cups would end up holding milk.</li></ul>"
+        }
+      ],
+      "remember": [
+        "A new value replaces the old one.",
+        "Python works out the right side of <code>=</code> first.",
+        "Commas in <code>print()</code> show words and values on one line."
+      ]
+    },
+    {
+      "id": "variables-with-the-turtle",
+      "lesson": "variables-and-the-turtle",
+      "title": "Variables and the turtle",
+      "intro": "<p>The turtle can read its distances and colours from variables. You set a value once at the top and use its name many times. To change the drawing, you only change one line.</p>",
+      "steps": [
+        "Make a variable after the two turtle lines, such as <code>width = 140</code>.",
+        "Use the name where you would type the number: <code>t.forward(width)</code>.",
+        "For a colour, store the colour name as a string: <code>ink = \"orange\"</code>. Then write <code>t.color(ink)</code>.",
+        "Do not put quote marks round a variable name inside the brackets.",
+        "You can work out a value too: <code>tall = width * 2</code>. The <code>*</code> sign means multiply."
+      ],
+      "images": [
+        {
+          "src": "python-course/turns.svg",
+          "alt": "Three turns: 90 degrees is a quarter turn, 180 degrees is a half turn so the turtle faces the other way, and 360 degrees is a full turn back to where it started.",
+          "width": 640,
+          "height": 480,
+          "caption": "A reminder from Section 1: a corner of a rectangle needs a quarter turn, 90 degrees."
+        }
+      ],
+      "example": {
+        "title": "a door shape",
+        "intro": "<p>A door is taller than it is wide. Here the height is worked out from the width.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "width = 70",
+          "height = width * 2",
+          "t.forward(width)",
+          "t.left(90)",
+          "t.forward(height)",
+          "t.left(90)",
+          "t.forward(width)",
+          "t.left(90)",
+          "t.forward(height)",
+          "t.left(90)"
+        ],
+        "explain": [
+          "<code>width</code> is 70, so <code>height</code> is 140.",
+          "The turtle draws width, height, width, height, turning 90 degrees each time.",
+          "Change <code>width</code> to 40 and run it again. The door gets smaller but keeps its shape."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "leg = 90\nt.forward(\"leg\")",
+          "why": "With quote marks, <code>\"leg\"</code> is just text, not the number in <code>leg</code>. There is no error message, but the line is not drawn.",
+          "right": "leg = 90\nt.forward(leg)"
+        },
+        {
+          "wrong": "Leg = 90\nt.forward(leg)",
+          "why": "Capital letters matter. <code>Leg</code> and <code>leg</code> are different names, so Python shows a <strong>NameError</strong>.",
+          "right": "leg = 90\nt.forward(leg)"
+        },
+        {
+          "wrong": "ink = red\nt.color(ink)",
+          "why": "The colour name is text, so it needs quote marks. Without them, Python shows a <strong>NameError</strong>.",
+          "right": "ink = \"red\"\nt.color(ink)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Ruler line",
+          "task": "<p>Store 175 in a variable called <code>ruler</code>. Draw a straight line that long, using the variable.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# Store 175, then draw",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "ruler = 175",
+            "t.forward(ruler)"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Flag shape",
+          "task": "<p>Draw a rectangle that is <code>long_side = 160</code> wide and <code>short_side = 100</code> tall. Draw the lines in a colour stored in <code>ink</code>.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "long_side = 160",
+            "# Add short_side and ink",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "long_side = 160",
+            "short_side = 100",
+            "ink = \"green\"",
+            "t.color(ink)",
+            "t.forward(long_side)",
+            "t.left(90)",
+            "t.forward(short_side)",
+            "t.left(90)",
+            "t.forward(long_side)",
+            "t.left(90)",
+            "t.forward(short_side)",
+            "t.left(90)"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Growing steps",
+          "task": "<p>Draw three steps going up to the right. The first step is <code>step</code> across and up. The second is twice as big and the third is three times as big. Set <code>step = 20</code>.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "step = 20",
+            "# Draw three growing steps",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "step = 20",
+            "t.forward(step)",
+            "t.left(90)",
+            "t.forward(step)",
+            "t.right(90)",
+            "t.forward(step * 2)",
+            "t.left(90)",
+            "t.forward(step * 2)",
+            "t.right(90)",
+            "t.forward(step * 3)",
+            "t.left(90)",
+            "t.forward(step * 3)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The steps are 20, 40 and 60 pixels.</li><li>Change <code>step</code> to 30 and all three steps grow.</li></ul>"
+        }
+      ],
+      "remember": [
+        "A variable can hold a number for the turtle, such as <code>side = 100</code>.",
+        "Use the variable name with no quote marks: <code>t.forward(side)</code>.",
+        "Change the variable once and every line that uses it changes too."
+      ]
+    },
+    {
+      "id": "data-types",
+      "lesson": "data-types",
+      "title": "Data types",
+      "intro": "<p>Every value has a <strong>data type</strong>. It tells the computer what kind of value it is and what can be done with it. It is like sorting recycling: paper, glass and metal are each handled in their own way.</p>",
+      "terms": [
+        {
+          "term": "Integer",
+          "say": "A whole number with no decimal point. Python calls it <code>int</code>.",
+          "eg": "seats = 48",
+          "mark": "48"
+        },
+        {
+          "term": "Real number",
+          "say": "A number with a decimal point. Python calls it <code>float</code>.",
+          "eg": "mass = 0.5",
+          "mark": "0.5"
+        },
+        {
+          "term": "Boolean",
+          "say": "A value that is only <code>True</code> or <code>False</code>, with a capital first letter and no quote marks.",
+          "eg": "is_open = True",
+          "mark": "True"
+        }
+      ],
+      "steps": [
+        "Is it text? Then it is a <strong>string</strong> (<code>str</code>) and needs quote marks. One single character, such as <code>\"K\"</code>, is a string too.",
+        "Is it only True or False? Then it is a <strong>Boolean</strong> (<code>bool</code>).",
+        "Is it a number with a decimal point? Then it is a <strong>real number</strong> (<code>float</code>).",
+        "Is it a whole number that you count with? Then it is an <strong>integer</strong> (<code>int</code>).",
+        "Not sure? <code>print(type(value))</code> shows the data type."
+      ],
+      "images": [
+        {
+          "src": "python-course/data-types.svg",
+          "alt": "Four data types. An integer is a whole number such as 15. A real is a decimal number such as 3.75. A string is text such as Hello. A Boolean is True or False.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "a library book record",
+        "intro": "<p>One book can have facts of all four types.</p>",
+        "code": [
+          "book = \"Night Sky\"",
+          "pages = 96",
+          "price = 4.25",
+          "on_loan = False",
+          "print(type(book))",
+          "print(type(pages))",
+          "print(type(price))",
+          "print(type(on_loan))"
+        ],
+        "out": ["str", "int", "float", "bool"],
+        "explain": [
+          "The title is a string, the page count is an integer and the price is a real number.",
+          "<code>on_loan</code> is a Boolean, because a book is either on loan or not.",
+          "The four lines of output name the types: <code>str</code>, <code>int</code>, <code>float</code> and <code>bool</code>."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "is_sunny = true",
+          "why": "A Boolean starts with a capital letter. Python does not know <code>true</code>, so it shows a <strong>NameError</strong>.",
+          "right": "is_sunny = True"
+        },
+        {
+          "wrong": "tickets = \"25\"",
+          "why": "The quote marks make this a string, not a number. There is no error here, but Python treats it as text.",
+          "right": "tickets = 25"
+        },
+        {
+          "wrong": "weight = 2,5",
+          "why": "Use a point, not a comma, in a decimal number. With a comma, Python stores two numbers, 2 and 5, and gives no error.",
+          "right": "weight = 2.5"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Check two types",
+          "task": "<p>Show the data type of <code>8.0</code> and the data type of <code>\"8\"</code>. Guess both before you run it.</p>",
+          "starter": [
+            "# Show the types of 8.0, \"8\"",
+            ""
+          ],
+          "solution": [
+            "print(type(8.0))",
+            "print(type(\"8\"))"
+          ],
+          "out": ["float", "str"],
+          "explain": "<ul class=\"pc-points\"><li>8.0 has a decimal point, so it is a float.</li><li>\"8\" has quote marks, so it is a str.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Plant diary",
+          "task": "<p>Make variables for a plant: its name (string), leaves (integer), height in centimetres (real) and whether it was watered (Boolean). Show all four values on one line.</p>",
+          "starter": [
+            "# Four facts about a plant",
+            "plant = \"Basil\"",
+            ""
+          ],
+          "solution": [
+            "plant = \"Basil\"",
+            "leaves = 14",
+            "height_cm = 9.5",
+            "watered = True",
+            "print(plant, leaves,",
+            "      height_cm, watered)"
+          ],
+          "out": ["Basil 14 9.5 True"],
+          "explain": "<ul class=\"pc-points\"><li>A long print() can go over two lines, as long as the break is inside the brackets.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Right types",
+          "task": "<p>Every value in the starter has the wrong type. Change them so that <code>floor</code> is an integer, <code>ticket</code> a real number and <code>is_full</code> a Boolean. Then show the three types.</p>",
+          "starter": [
+            "floor = \"3\"",
+            "ticket = \"6.5\"",
+            "is_full = \"False\"",
+            "# Fix the types, then check",
+            ""
+          ],
+          "solution": [
+            "floor = 3",
+            "ticket = 6.5",
+            "is_full = False",
+            "print(type(floor))",
+            "print(type(ticket))",
+            "print(type(is_full))"
+          ],
+          "out": ["int", "float", "bool"],
+          "explain": "<ul class=\"pc-points\"><li>Removing the quote marks is enough to change all three.</li></ul>"
+        }
+      ],
+      "remember": [
+        "The four main data types are <code>int</code>, <code>float</code>, <code>str</code> and <code>bool</code>.",
+        "<strong>Integer</strong> = whole number. <strong>Real</strong> = has a decimal point. <strong>String</strong> = text. <strong>Boolean</strong> = True or False.",
+        "<code>type()</code> tells you the data type of a value."
+      ]
+    },
+    {
+      "id": "names-and-constants",
+      "lesson": "names-and-constants",
+      "title": "Good names and constants",
+      "intro": "<p>You choose the names in your program. A clear name is like a label on a drawer: you know what is inside without opening it. Some values never change, and we call those <strong>constants</strong>.</p>",
+      "terms": [
+        {
+          "term": "Identifier",
+          "say": "The name you give to a variable, a constant or another part of a program.",
+          "eg": "top_speed = 30",
+          "mark": "top_speed"
+        },
+        {
+          "term": "Constant",
+          "say": "A named value that does not change while the program runs.",
+          "eg": "WHEELS = 4",
+          "mark": "WHEELS"
+        }
+      ],
+      "steps": [
+        "Use letters, digits and <code>_</code>. Do not start with a digit.",
+        "Do not use spaces. Join words with <code>_</code>, as in <code>team_name</code>.",
+        "Do not use a word that Python already uses, such as <code>if</code>, <code>for</code> or <code>True</code>.",
+        "Choose a name that says what the value means. <code>ticket_price</code> is better than <code>x</code>.",
+        "Keep capitals the same every time. <code>age</code> and <code>Age</code> are two different names.",
+        "Write a constant in CAPITALS, such as <code>HOURS_IN_DAY = 24</code>. Python does not stop a change, so you must not make one."
+      ],
+      "images": [
+        {
+          "src": "python-course/variable-vs-constant.svg",
+          "alt": "A variable and a constant. The variable lives held 3 and now holds 2, because its value can change. The constant SIDE holds 100 and has a padlock, because its value never changes.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "weeks into days",
+        "intro": "<p>A week always has 7 days, so that value is a constant.</p>",
+        "code": [
+          "DAYS_IN_WEEK = 7",
+          "weeks = 6",
+          "days = weeks * DAYS_IN_WEEK",
+          "print(\"Days of holiday:\", days)"
+        ],
+        "out": ["Days of holiday: 42"],
+        "explain": [
+          "<code>DAYS_IN_WEEK</code> is in capitals, so a reader knows it stays at 7.",
+          "<code>weeks</code> can be different each time, so it is an ordinary variable.",
+          "6 &times; 7 is 42. The names make the sum easy to follow."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "2nd_score = 40",
+          "why": "A name cannot start with a digit. Python shows a <strong>SyntaxError</strong>.",
+          "right": "score_2 = 40"
+        },
+        {
+          "wrong": "team name = \"Owls\"",
+          "why": "A name cannot have a space. Python shows a <strong>SyntaxError</strong>.",
+          "right": "team_name = \"Owls\""
+        },
+        {
+          "wrong": "MAX_SEATS = 30\nprint(Max_Seats)",
+          "why": "The capitals do not match, so this is a different name. Python shows a <strong>NameError</strong>.",
+          "right": "MAX_SEATS = 30\nprint(MAX_SEATS)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Better names",
+          "task": "<p>The starter uses the names <code>a</code> and <code>b</code>. Change them to <code>apples</code> and <code>baskets</code> everywhere.</p>",
+          "starter": [
+            "a = 24",
+            "b = 3",
+            "print(a, \"apples\")",
+            "print(b, \"baskets\")"
+          ],
+          "solution": [
+            "apples = 24",
+            "baskets = 3",
+            "print(apples, \"apples\")",
+            "print(baskets, \"baskets\")"
+          ],
+          "out": ["24 apples\n3 baskets"],
+          "explain": "<ul class=\"pc-points\"><li>The output is the same. Only the code is easier to read.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Minutes of music",
+          "task": "<p>Make a constant <code>SECONDS</code> with the value 60. Store 5 in <code>minutes</code>. Work out the total seconds in <code>total</code> and show it.</p>",
+          "starter": [
+            "# One minute is always 60 s",
+            ""
+          ],
+          "solution": [
+            "SECONDS = 60",
+            "minutes = 5",
+            "total = minutes * SECONDS",
+            "print(total)"
+          ],
+          "out": ["300"]
+        },
+        {
+          "level": "Challenge",
+          "title": "Road sign triangle",
+          "task": "<p>Draw a triangle with three equal sides. Use a constant <code>EDGE</code> with the value 130. Use a variable <code>border</code> to hold the colour red, with a pen size of 8.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# EDGE, border, then triangle",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "EDGE = 130",
+            "border = \"red\"",
+            "t.color(border)",
+            "t.pensize(8)",
+            "t.forward(EDGE)",
+            "t.left(120)",
+            "t.forward(EDGE)",
+            "t.left(120)",
+            "t.forward(EDGE)",
+            "t.left(120)"
+          ]
+        }
+      ],
+      "remember": [
+        "A name can use letters, digits and <code>_</code>. It cannot have spaces or start with a digit.",
+        "Choose a name that says what the variable holds, such as <code>high_score</code>.",
+        "A <strong>constant</strong> does not change. Write its name in CAPITALS."
+      ]
+    }
+  ]
+}

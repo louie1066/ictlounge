@@ -1,0 +1,334 @@
+{
+  "title": "Section 9 Notes: Random, Maths and Simulations",
+  "summary": "Detailed notes for Section 9 of Python Basic: random numbers, random turtle art, maths routines, simulations and a guessing game, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "picking-random-numbers",
+      "lesson": "random-numbers",
+      "title": "Picking random numbers",
+      "intro": "<p>A <strong>random</strong> number is picked by chance, so you cannot know it before the program runs. It is like pulling a ticket out of a hat. Games use random numbers for dice, cards and surprises.</p>",
+      "terms": [
+        {"term": "Library", "say": "A collection of ready-made routines that someone else has written and tested.", "eg": "import random", "mark": "random"},
+        {"term": "randint", "say": "A routine that picks a whole number between two numbers, with both ends included.", "eg": "random.randint(1, 10)", "mark": "randint"}
+      ],
+      "steps": [
+        "Write <code>import random</code> at the top of your program.",
+        "Call <code>random.randint(low, high)</code> with your smallest and largest numbers.",
+        "Store the pick in a variable, so you can use it again.",
+        "Use an <code>if</code> to turn the number into a choice."
+      ],
+      "images": [{"src": "python-course/random-dice-range.svg", "alt": "The call random.randint(1, 6) picks one whole number from 1 to 6, like rolling a die. Both 1 and 6 can be picked, and the number can be different each time the program runs.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a weekend picker",
+        "intro": "<p>This program chooses one of three things to do.</p>",
+        "code": [
+          "import random",
+          "",
+          "pick = random.randint(1, 3)",
+          "if pick == 1:",
+          "    print(\"Go cycling\")",
+          "elif pick == 2:",
+          "    print(\"Bake a cake\")",
+          "else:",
+          "    print(\"Read a comic\")"
+        ],
+        "explain": [
+          "<code>pick</code> can be 1, 2 or 3.",
+          "Each number leads to a different message.",
+          "Run it several times. The message can change, and it can repeat."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "n = random.randint(1, 6)", "why": "With no <code>import random</code> line above it, Python does not know the name <code>random</code>. It shows a <strong>NameError</strong>.", "right": "import random\nn = random.randint(1, 6)"},
+        {"wrong": "import random\nn = randint(1, 6)", "why": "The library name is missing in front of <code>randint</code>. Python shows a <strong>NameError</strong>.", "right": "import random\nn = random.randint(1, 6)"},
+        {"wrong": "import random\nif random.randint(1,2) == 1:\n    print(\"Heads\")\nif random.randint(1,2) == 2:\n    print(\"Tails\")", "why": "This flips two coins, so it can show both words or neither. There is no error. Pick once and store it.", "right": "import random\nflip = random.randint(1, 2)\nif flip == 1:\n    print(\"Heads\")\nif flip == 2:\n    print(\"Tails\")"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Raffle ticket", "task": "<p>Pick a random ticket number from 100 to 199. Print <code>Ticket:</code> and the number.</p>",
+          "starter": ["# Pick and print a ticket number"],
+          "solution": ["import random", "", "num = random.randint(100, 199)", "print(\"Ticket:\", num)"],
+          "out": ["Ticket: "],
+          "explain": "<ul class=\"pc-points\"><li>Both 100 and 199 can be picked.</li></ul>"},
+        {"level": "Medium", "title": "Eight-sided die", "task": "<p>Roll a die with 8 sides and print the number. If it is more than 5, print <code>Big roll</code>. If not, print <code>Small roll</code>.</p>",
+          "starter": ["import random", "", "# Roll, print and judge"],
+          "solution": ["import random", "", "roll = random.randint(1, 8)", "print(roll)", "if roll > 5:", "    print(\"Big roll\")", "else:", "    print(\"Small roll\")"],
+          "explain": "<ul class=\"pc-points\"><li>6, 7 and 8 are big rolls. 1 to 5 are small rolls.</li></ul>"},
+        {"level": "Challenge", "title": "Sum quiz", "task": "<p>Pick two random numbers from 2 to 9. Ask the player to add them, using a question that shows both numbers. Print <code>Right</code> or <code>No, it is</code> and the answer.</p>", "inputs": ["7"],
+          "starter": ["import random", "", "a = random.randint(2, 9)", "# Pick b, then ask and check"],
+          "solution": ["import random", "", "a = random.randint(2, 9)", "b = random.randint(2, 9)", "print(\"What is\", a, \"+\", b)", "guess = int(input(\"Answer: \"))", "if guess == a + b:", "    print(\"Right\")", "else:", "    print(\"No, it is\", a + b)"],
+          "explain": "<ul class=\"pc-points\"><li>Store the two numbers, so the question and the check use the same ones.</li></ul>"}
+      ],
+      "remember": [
+        "<code>import random</code> loads the library. <code>random.randint(1, 6)</code> picks a whole number from 1 to 6, and both ends are included.",
+        "Turn a random number into a choice with <code>if</code>."
+      ]
+    },
+    {
+      "id": "random-turtle-art",
+      "lesson": "random-art-with-the-turtle",
+      "title": "Random art with the turtle",
+      "intro": "<p>Random numbers can choose where the turtle goes, how big a shape is and what colour it has. Each run makes a new picture. It is like scattering sequins on a card.</p>",
+      "terms": [
+        {"term": "random.random", "say": "A routine that gives a random decimal from 0 up to, but not including, 1.", "eg": "x = random.random()", "mark": "random.random()"}
+      ],
+      "steps": [
+        "Import <code>turtle</code> and <code>random</code>, and lift the pen.",
+        "Start a loop for the number of shapes you want.",
+        "Inside the loop, pick a random <code>x</code> and <code>y</code>.",
+        "Pick a random colour with three calls of <code>random.random()</code>.",
+        "Go to the spot and draw."
+      ],
+      "images": [{"src": "python-course/random-art-recipe.svg", "alt": "Random art recipe. A random position, a random colour and a random size all feed into one dot on the canvas. Repeating this gives dots of different colours and sizes scattered around. The code picks x and y with random.randint and then goes to that spot with t.goto.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a night sky",
+        "intro": "<p>This draws white stars of different sizes on a dark blue square.</p>",
+        "code": [
+          "import turtle",
+          "import random",
+          "t = turtle.Turtle()",
+          "t.penup()",
+          "",
+          "t.color(\"navy\")",
+          "t.goto(-120, -120)",
+          "t.pendown()",
+          "t.begin_fill()",
+          "for i in range(4):",
+          "    t.forward(240)",
+          "    t.left(90)",
+          "t.end_fill()",
+          "t.penup()",
+          "",
+          "t.color(\"white\")",
+          "for i in range(40):",
+          "    x = random.randint(-99, 99)",
+          "    y = random.randint(-99, 99)",
+          "    t.goto(x, y)",
+          "    t.dot(random.randint(3, 8))"
+        ],
+        "explain": [
+          "The first part fills a square for the sky.",
+          "The loop draws 40 stars, one at a time.",
+          "Each star gets a new position and a new size.",
+          "The positions stay inside the square."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "s = random.randint(5, 20)\nfor i in range(9):\n    t.dot(s)", "why": "The size is picked once, before the loop. There is no error, but all 9 dots are the same size.", "right": "for i in range(9):\n    s = random.randint(5, 20)\n    t.dot(s)"},
+        {"wrong": "for i in range(9):\n    x = i * 20\n    t.goto(x, 0)\n    t.dot(10)", "why": "The pen is still down, so lines join the dots. There is no error. Lift the pen first.", "right": "t.penup()\nfor i in range(9):\n    x = i * 20\n    t.goto(x, 0)\n    t.dot(10)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Green bubbles", "task": "<p>Set the colour to green and lift the pen. Draw 12 dots of size 20 in random places. Keep x and y from -99 to 99.</p>",
+          "starter": ["import turtle", "import random", "t = turtle.Turtle()", "t.penup()", "", "# Draw 12 green dots"],
+          "solution": ["import turtle", "import random", "t = turtle.Turtle()", "t.penup()", "", "t.color(\"green\")", "for i in range(12):", "    x = random.randint(-99, 99)", "    y = random.randint(-99, 99)", "    t.goto(x, y)", "    t.dot(20)"],
+          "explain": "<ul class=\"pc-points\"><li>Some dots may overlap. That is down to chance.</li></ul>"},
+        {"level": "Medium", "title": "Building skyline", "task": "<p>Lift the pen, go to (-150, -100) and put the pen down. Repeat 6 times: pick a height from 40 to 150. Then turn left 90, forward the height, right 90, forward 50, right 90, forward the height, left 90.</p>",
+          "starter": ["import turtle", "import random", "t = turtle.Turtle()", "", "# Draw 6 buildings"],
+          "solution": ["import turtle", "import random", "t = turtle.Turtle()", "t.penup()", "t.goto(-150, -100)", "t.pendown()", "", "for i in range(6):", "    h = random.randint(40, 150)", "    t.left(90)", "    t.forward(h)", "    t.right(90)", "    t.forward(50)", "    t.right(90)", "    t.forward(h)", "    t.left(90)"],
+          "explain": "<ul class=\"pc-points\"><li>Each building goes up, across and back down.</li><li>Storing the height in <code>h</code> makes the up and down sides match.</li></ul>"},
+        {"level": "Challenge", "title": "Colourful squares", "task": "<p>Draw 10 filled squares. Each one has a random colour, a random side from 20 to 60, and a random start with x and y from -120 to 60. Lift the pen to move.</p>",
+          "starter": ["import turtle", "import random", "t = turtle.Turtle()", "", "# Draw 10 filled squares"],
+          "solution": ["import turtle", "import random", "t = turtle.Turtle()", "", "for i in range(10):", "    r = random.random()", "    g = random.random()", "    b = random.random()", "    t.color(r, g, b)", "    t.penup()", "    x = random.randint(-120, 60)", "    y = random.randint(-120, 60)", "    t.goto(x, y)", "    t.pendown()", "    s = random.randint(20, 60)", "    t.begin_fill()", "    for j in range(4):", "        t.forward(s)", "        t.left(90)", "    t.end_fill()"],
+          "explain": "<ul class=\"pc-points\"><li>The colour, place and size are all picked inside the outer loop.</li><li>The inner loop draws the four sides.</li></ul>"}
+      ],
+      "remember": [
+        "Use random numbers for places and colours.",
+        "<code>random.random()</code> gives a number from 0 up to 1. Three of them make a random colour.",
+        "Pick new numbers inside the loop."
+      ]
+    },
+    {
+      "id": "maths-toolbox",
+      "lesson": "maths-routines",
+      "title": "The maths toolbox",
+      "intro": "<p>A <strong>routine</strong> is a ready-made subroutine that does a job for you. It is like the buttons on a calculator. Some need <code>import math</code> first, and some are always ready.</p>",
+      "terms": [
+        {"term": "floor", "say": "A routine that always rounds down to a whole number.", "eg": "math.floor(4.8)", "mark": "floor"},
+        {"term": "ceil", "say": "A routine that always rounds up to a whole number.", "eg": "math.ceil(4.2)", "mark": "ceil"}
+      ],
+      "steps": [
+        "Add <code>import math</code> for <code>sqrt</code>, <code>pi</code>, <code>floor</code> and <code>ceil</code>.",
+        "Write <code>math.</code> in front of those names.",
+        "Use <code>round</code>, <code>abs</code>, <code>min</code> and <code>max</code> with no import.",
+        "Put the values inside the brackets. <code>math.pi</code> has no brackets.",
+        "Store or print the answer."
+      ],
+      "images": [{"src": "python-course/math-toolbox.svg", "alt": "A maths toolbox. math.sqrt(16) gives 4.0, math.pi gives 3.14159, math.floor(3.9) gives 3, round(3.67) gives 4, round(3.14159, 2) gives 3.14 and abs(-5) gives 5. The math routines need import math first. round and abs are always ready.", "width": 640, "height": 480}],
+      "example": {
+        "title": "planning a school trip",
+        "intro": "<p>50 people travel in minibuses with 16 seats each.</p>",
+        "code": [
+          "import math",
+          "",
+          "buses = math.ceil(50 / 16)",
+          "full = math.floor(50 / 16)",
+          "print(\"Buses needed:\", buses)",
+          "print(\"Full buses:\", full)",
+          "print(abs(16 - 50))"
+        ],
+        "out": ["Buses needed: 4\nFull buses: 3\n34\n"],
+        "explain": [
+          "<code>50 / 16</code> is 3.125.",
+          "You cannot leave people behind, so <code>ceil</code> rounds up to 4.",
+          "<code>floor</code> gives 3, the number of buses that are full.",
+          "<code>abs</code> turns -34 into 34."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "print(sqrt(64))", "why": "Python does not find <code>sqrt</code> on its own. It shows a <strong>NameError</strong>.", "right": "import math\nprint(math.sqrt(64))"},
+        {"wrong": "import math\nprint(math.pi())", "why": "<code>math.pi</code> is a stored number, not a routine. The brackets cause a <strong>TypeError</strong>.", "right": "import math\nprint(math.pi)"},
+        {"wrong": "import math\nboxes = math.floor(20 / 6)", "why": "20 eggs need 4 boxes of 6, but <code>floor</code> gives 3. There is no error, only a wrong answer.", "right": "import math\nboxes = math.ceil(20 / 6)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Best and worst", "task": "<p>Three quiz scores are 14, 19 and 11. Print the highest with <code>max</code> and then the lowest with <code>min</code>.</p>",
+          "starter": ["# Scores: 14, 19, 11"],
+          "solution": ["print(max(14, 19, 11))", "print(min(14, 19, 11))"],
+          "out": ["19\n11\n"],
+          "explain": "<ul class=\"pc-points\"><li>These two routines need no import.</li></ul>"},
+        {"level": "Medium", "title": "Square garden", "task": "<p>A square garden has an area of 144 square metres. Use <code>math.sqrt</code> to find one side. Then print the distance around the garden.</p>",
+          "starter": ["import math", "area = 144", "", "# Find the side and the fence"],
+          "solution": ["import math", "area = 144", "", "side = math.sqrt(area)", "print(side * 4)"],
+          "out": ["48.0\n"],
+          "explain": "<ul class=\"pc-points\"><li>The side is 12.0, so four sides make 48.0.</li><li>A square root is shown as a decimal.</li></ul>"},
+        {"level": "Challenge", "title": "Paint tins", "task": "<p>A round table top has a radius of 60 cm. Find its area with <code>math.pi * radius * radius</code>. One tin covers 5000 square cm. Print the area rounded to 1 decimal place, then the number of tins needed.</p>",
+          "starter": ["import math", "radius = 60", "", "# Find the area and the tins"],
+          "solution": ["import math", "radius = 60", "", "area = math.pi * radius * radius", "print(round(area, 1))", "print(math.ceil(area / 5000))"],
+          "out": ["11309.7\n3\n"],
+          "explain": "<ul class=\"pc-points\"><li>2 tins cover 10000, which is not enough, so you need 3.</li></ul>"}
+      ],
+      "remember": [
+        "<code>import math</code> loads the maths library. <code>math.sqrt()</code> finds a square root.",
+        "<code>math.floor()</code> rounds down. <code>math.ceil()</code> rounds up. <code>round()</code> rounds to the nearest.",
+        "<code>min()</code> and <code>max()</code> find the smallest and largest."
+      ]
+    },
+    {
+      "id": "running-simulations",
+      "lesson": "counting-with-simulations",
+      "title": "Simulations and counting",
+      "intro": "<p>A <strong>simulation</strong> is a program that imitates something from real life. The computer can flip a coin 1000 times in a moment. You count what happens and look for a pattern.</p>",
+      "terms": [
+        {"term": "Counter", "say": "A variable that goes up by 1 each time something happens.", "eg": "wins = wins + 1", "mark": "+ 1"},
+        {"term": "Total", "say": "A variable that has each new value added to it.", "eg": "total = total + roll", "mark": "+ roll"}
+      ],
+      "steps": [
+        "Set each counter or total to 0 <strong>before</strong> the loop.",
+        "Loop as many times as you want to try.",
+        "Pick a random number inside the loop.",
+        "Add to the counter if the event happens, or add the value to the total.",
+        "Print the results <strong>after</strong> the loop."
+      ],
+      "images": [{"src": "python-course/tally-flow.svg", "alt": "A counting loop. Repeat 60 times: roll a die with random.randint. If it is a six, add 1 to the sixes counter. If not, skip. Then go back to the top and repeat.", "width": 640, "height": 480}],
+      "example": {
+        "title": "counting doubles",
+        "intro": "<p>A double is when two dice show the same number. How often does it happen?</p>",
+        "code": [
+          "import random",
+          "",
+          "doubles = 0",
+          "for i in range(600):",
+          "    a = random.randint(1, 6)",
+          "    b = random.randint(1, 6)",
+          "    if a == b:",
+          "        doubles = doubles + 1",
+          "print(\"Doubles:\", doubles)"
+        ],
+        "explain": [
+          "Each time round, both dice are rolled again.",
+          "A double comes up about 1 time in 6.",
+          "Expect about 100 doubles in 600 goes. The exact number changes each run."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "for i in range(10):\n    total = 0\n    total = total + 2\nprint(total)", "why": "The total is set back to 0 every time round. There is no error, but it shows 2 instead of 20.", "right": "total = 0\nfor i in range(10):\n    total = total + 2\nprint(total)"},
+        {"wrong": "for i in range(10):\n    wins = wins + 1", "why": "<code>wins</code> has no starting value. Python shows a <strong>NameError</strong>.", "right": "wins = 0\nfor i in range(10):\n    wins = wins + 1"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Count the ones", "task": "<p>Roll a die 30 times. Count how often it shows 1. Print <code>Ones:</code> and the count.</p>",
+          "starter": ["import random", "ones = 0", "", "# Roll 30 times and count"],
+          "solution": ["import random", "ones = 0", "", "for i in range(30):", "    n = random.randint(1, 6)", "    if n == 1:", "        ones = ones + 1", "print(\"Ones:\", ones)"],
+          "out": ["Ones: "],
+          "explain": "<ul class=\"pc-points\"><li>About 5 is expected, but any number from 0 to 30 is possible.</li></ul>"},
+        {"level": "Medium", "title": "Rainy days", "task": "<p>Each day has a 3 in 10 chance of rain: pick 1 to 10, and 1, 2 or 3 means rain. Simulate 30 days. Print <code>Rainy:</code> and <code>Dry:</code> with their counts.</p>",
+          "starter": ["import random", "", "# Simulate 30 days"],
+          "solution": ["import random", "", "rainy = 0", "for day in range(30):", "    sky = random.randint(1, 10)", "    if sky <= 3:", "        rainy = rainy + 1", "print(\"Rainy:\", rainy)", "print(\"Dry:\", 30 - rainy)"],
+          "out": ["Rainy: ", "Dry: "],
+          "explain": "<ul class=\"pc-points\"><li>Every day is rainy or dry, so the dry days are 30 take away the rainy days.</li></ul>"},
+        {"level": "Challenge", "title": "Spinner scores", "task": "<p>A spinner gives a whole number from 1 to 9. Spin it 200 times. Keep a total and the highest spin. Print the average rounded to 1 decimal place, then the highest.</p>",
+          "starter": ["import random", "total = 0", "best = 0", "", "# Spin 200 times"],
+          "solution": ["import random", "total = 0", "best = 0", "", "for i in range(200):", "    spin = random.randint(1, 9)", "    total = total + spin", "    best = max(best, spin)", "print(round(total / 200, 1))", "print(best)"],
+          "explain": "<ul class=\"pc-points\"><li>The average is usually close to 5.</li><li><code>max</code> keeps whichever is bigger, the old best or the new spin.</li></ul>"}
+      ],
+      "remember": [
+        "A <strong>simulation</strong> imitates real life, so you can study what happens.",
+        "Use a counter: start at 0 before the loop and add 1 inside the loop when the event happens.",
+        "A running total adds a new random value each time."
+      ]
+    },
+    {
+      "id": "building-a-guessing-game",
+      "lesson": "guess-the-number",
+      "title": "Building a guessing game",
+      "intro": "<p>A guessing game joins random numbers, <code>input</code>, <code>if</code> and loops. The computer hides a number and gives clues. It is like the party game where someone says warmer or colder.</p>",
+      "steps": [
+        "Pick the secret number once, before the loop.",
+        "Ask for a guess and turn it into a number with <code>int()</code>.",
+        "Compare the guess with the secret.",
+        "Give a clue: too low or too high.",
+        "Loop until the guess is right, or until the turns run out."
+      ],
+      "images": [{"src": "python-course/guess-flow.svg", "alt": "Guessing game flowchart. The program picks a secret number with random.randint, asks for a guess and checks it. If the guess is the secret, the player wins. If not, the program says too high or too low and asks again.", "width": 640, "height": 480}],
+      "example": {
+        "title": "guess the jar of sweets",
+        "intro": "<p>This game gives four guesses. A win stops the loop with <code>break</code>.</p>",
+        "code": [
+          "import random",
+          "",
+          "sweets = random.randint(20, 40)",
+          "for turn in range(4):",
+          "    n = int(input(\"Sweets? \"))",
+          "    if n == sweets:",
+          "        print(\"You win!\")",
+          "        break",
+          "    elif n < sweets:",
+          "        print(\"More than that\")",
+          "    else:",
+          "        print(\"Fewer than that\")",
+          "print(\"The jar had\", sweets)"
+        ],
+        "inputs": ["1", "2", "3", "4"],
+        "out": ["The jar had"],
+        "explain": [
+          "The number of sweets is picked before the loop, so it stays the same.",
+          "Each guess gets one of three replies.",
+          "<code>break</code> leaves the loop early when you win.",
+          "The last line runs after a win or after four misses."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "g = input(\"Guess: \")\nif g < secret:\n    print(\"Low\")", "why": "<code>input</code> gives text, and text cannot be compared with a number using <code>&lt;</code>. Python shows a <strong>TypeError</strong>.", "right": "g = int(input(\"Guess: \"))\nif g < secret:\n    print(\"Low\")"},
+        {"wrong": "g = 0\nwhile g != secret:\n    print(\"Try again\")\ng = int(input())", "why": "The <code>input</code> line is outside the loop, so <code>g</code> never changes inside it. The loop does not end.", "right": "g = 0\nwhile g != secret:\n    print(\"Try again\")\n    g = int(input())"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Guess the side", "task": "<p>Pick 1 or 2 for a coin. Ask the player to type 1 or 2 as their guess. Print <code>Yes</code> if it matches and <code>No</code> if not.</p>", "inputs": ["1"],
+          "starter": ["import random", "", "# Pick, ask and check"],
+          "solution": ["import random", "", "coin = random.randint(1, 2)", "guess = int(input(\"1 or 2? \"))", "if guess == coin:", "    print(\"Yes\")", "else:", "    print(\"No\")"],
+          "explain": "<ul class=\"pc-points\"><li>You should win about half the time.</li></ul>"},
+        {"level": "Medium", "title": "Clue giver", "task": "<p>Pick a secret from 1 to 8. Give 2 guesses with a <code>for</code> loop. After each, print <code>Yes</code>, <code>Higher</code> or <code>Lower</code>. Stop early with <code>break</code> after <code>Yes</code>. Then print <code>It was</code> and the secret.</p>", "inputs": ["6", "4"],
+          "starter": ["import random", "", "secret = random.randint(1, 8)", "# Two guesses, then the answer"],
+          "solution": ["import random", "", "secret = random.randint(1, 8)", "for turn in range(2):", "    g = int(input(\"Guess: \"))", "    if g == secret:", "        print(\"Yes\")", "        break", "    elif g < secret:", "        print(\"Higher\")", "    else:", "        print(\"Lower\")", "print(\"It was\", secret)"],
+          "out": ["It was"],
+          "explain": "<ul class=\"pc-points\"><li><code>Higher</code> tells the player to guess a bigger number next.</li></ul>"},
+        {"level": "Challenge", "title": "Score the game", "task": "<p>Pick a secret from 1 to 4. Use a <code>while</code> loop until the player gets it. Start <code>points</code> at 10 and take away 2 for each wrong guess, printing <code>No</code>. At the end, print <code>Points:</code> and the score.</p>", "inputs": ["2"],
+          "starter": ["import random", "", "secret = random.randint(1, 4)", "points = 10", "", "# Loop until the guess is right"],
+          "solution": ["import random", "", "secret = random.randint(1, 4)", "points = 10", "", "guess = 0", "while guess != secret:", "    guess = int(input())", "    if guess != secret:", "        points = points - 2", "        print(\"No\")", "print(\"Points:\", points)"],
+          "out": ["Points: "],
+          "explain": "<ul class=\"pc-points\"><li>A right first guess keeps all 10 points.</li><li>Starting with <code>guess = 0</code> makes sure the loop begins.</li></ul>"}
+      ],
+      "remember": [
+        "Pick the secret number once, before the loop.",
+        "A <code>while</code> loop keeps asking until <code>guess == secret</code>.",
+        "Count the tries inside the loop."
+      ]
+    }
+  ]
+}

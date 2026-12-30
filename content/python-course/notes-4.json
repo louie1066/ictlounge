@@ -1,0 +1,689 @@
+{
+  "title": "Section 4 Notes: Making Decisions",
+  "summary": "Detailed notes for Section 4 of Python Basic: comparisons, if, else, elif, and, or, not and range checks, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "conditions",
+      "lesson": "true-or-false",
+      "title": "Conditions and comparisons",
+      "intro": "<p>A program can ask a question about its values. The answer is always <code>True</code> or <code>False</code>. It is like a height marker at a fair: you are tall enough, or you are not.</p>",
+      "terms": [
+        {
+          "term": "Condition",
+          "say": "A question in a program that is either True or False.",
+          "eg": "battery < 20"
+        },
+        {
+          "term": "Comparison operator",
+          "say": "A symbol that compares two values, such as <code>&gt;</code> or <code>==</code>.",
+          "eg": "pin == 4321",
+          "mark": "=="
+        }
+      ],
+      "steps": [
+        "Write the first value, then the operator, then the second value: <code>speed &gt; 30</code>.",
+        "Use <code>==</code> for equal to and <code>!=</code> for not equal to.",
+        "Use <code>&gt;</code> for greater than and <code>&lt;</code> for less than.",
+        "Use <code>&gt;=</code> and <code>&lt;=</code> when an equal value should count too.",
+        "Remember: one <code>=</code> stores a value. Two, <code>==</code>, compare values."
+      ],
+      "images": [
+        {
+          "src": "python-course/comparison-operators.svg",
+          "alt": "The comparison operators with examples: 3 == 3 is True, 3 != 3 is False, 5 > 3 is True, 5 < 3 is False, 5 >= 5 is True and 4 <= 2 is False.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "phone battery",
+        "intro": "<p>This program asks three questions about a battery level.</p>",
+        "code": [
+          "battery = 35",
+          "print(battery < 20)",
+          "print(battery >= 35)",
+          "print(battery != 100)"
+        ],
+        "out": ["False\nTrue\nTrue"],
+        "explain": [
+          "35 is not less than 20, so the first line shows <code>False</code>.",
+          "35 is equal to 35, and <code>&gt;=</code> allows that, so the second line shows <code>True</code>.",
+          "35 is not equal to 100, so the third line shows <code>True</code>."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "print(level = 5)",
+          "why": "One <code>=</code> does not ask a question. Inside <code>print()</code> like this, Python shows a <strong>TypeError</strong>.",
+          "right": "print(level == 5)"
+        },
+        {
+          "wrong": "print(age => 11)",
+          "why": "The symbols are in the wrong order, so you get a <strong>SyntaxError</strong>. Write <code>&gt;=</code>, as you say it: greater than, or equal.",
+          "right": "print(age >= 11)"
+        },
+        {
+          "wrong": "n = input(\"Pets? \")\nprint(n == 2)",
+          "why": "<code>n</code> is a string, and a string is never equal to a number. You always see False, with no error.",
+          "right": "n = int(input(\"Pets? \"))\nprint(n == 2)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Predict three",
+          "task": "<p>Guess the three answers first. Then run the starter to check. Change <code>lamps</code> to 6 and guess again.</p>",
+          "starter": [
+            "lamps = 4",
+            "print(lamps > 4)",
+            "print(lamps <= 4)",
+            "print(lamps == 6)"
+          ],
+          "solution": [
+            "lamps = 6",
+            "print(lamps > 4)",
+            "print(lamps <= 4)",
+            "print(lamps == 6)"
+          ],
+          "out": ["True\nFalse\nTrue"],
+          "explain": "<ul class=\"pc-points\"><li>With 4 you see False, True, False.</li><li>With 6 you see True, False, True.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Old enough to swim",
+          "task": "<p>Ask for an age. Show <code>True</code> if the age is at least 8, and <code>False</code> if not. Do not use <code>if</code>.</p>",
+          "starter": [
+            "age = int(input(\"Age: \"))",
+            "# Show True for 8 or over",
+            ""
+          ],
+          "solution": [
+            "age = int(input(\"Age: \"))",
+            "print(age >= 8)"
+          ],
+          "inputs": ["8"],
+          "out": ["True"],
+          "explain": "<ul class=\"pc-points\"><li>At least 8 includes 8 itself, so use &gt;=.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Same word",
+          "task": "<p>Ask the user for two words. Show <code>True</code> if they are exactly the same. Then show <code>True</code> if they are different.</p>",
+          "starter": [
+            "first = input(\"Word 1: \")",
+            "# Ask again, then compare twice",
+            ""
+          ],
+          "solution": [
+            "first = input(\"Word 1: \")",
+            "second = input(\"Word 2: \")",
+            "print(first == second)",
+            "print(first != second)"
+          ],
+          "inputs": ["Kite", "kite"],
+          "out": ["False\nTrue"],
+          "explain": "<ul class=\"pc-points\"><li>Capitals matter, so Kite and kite are different words.</li></ul>"
+        }
+      ],
+      "remember": [
+        "A <strong>condition</strong> is a question that is either True or False.",
+        "<code>=</code> stores a value. <code>==</code> compares two values.",
+        "The comparison operators are <code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>."
+      ]
+    },
+    {
+      "id": "if-statements",
+      "lesson": "making-a-choice-with-if",
+      "title": "Making a choice with if",
+      "intro": "<p>With <code>if</code>, some lines run only when a condition is True. Think of the rule: if it is raining, take a coat. When it is not raining, you skip that step and carry on.</p>",
+      "terms": [
+        {
+          "term": "Selection",
+          "say": "Choosing which code to run, depending on whether a condition is True or False.",
+          "eg": "if fine > 0:",
+          "mark": "if"
+        },
+        {
+          "term": "Indentation",
+          "say": "Spaces at the start of a line. They show which lines belong to the <code>if</code>."
+        }
+      ],
+      "steps": [
+        "Type <code>if</code>, a space, then your condition.",
+        "End the line with a colon <code>:</code>.",
+        "On the next line, start with 4 spaces.",
+        "Give every line that belongs to the <code>if</code> the same 4 spaces.",
+        "Go back to the left edge for lines that must always run."
+      ],
+      "images": [
+        {
+          "src": "python-course/if-indent.svg",
+          "alt": "Indentation in an if. The two lines indented by 4 spaces under if answer == \"yes\": are inside the if and run only when the condition is True. The line print(\"Finished\") is not indented, so it always runs.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "library fine",
+        "intro": "<p>A library charges for books that come back late.</p>",
+        "code": [
+          "days = int(input(\"Days late: \"))",
+          "if days > 0:",
+          "    print(\"Your book is late.\")",
+          "    print(\"Fine:\", days * 5)",
+          "print(\"Thank you!\")"
+        ],
+        "inputs": ["3"],
+        "out": ["Your book is late.\nFine: 15\nThank you!"],
+        "explain": [
+          "Type 3. The condition <code>3 &gt; 0</code> is True, so both indented lines run. The fine is 15.",
+          "Type 0. The condition is False, so both indented lines are skipped.",
+          "The last line has no indent, so it runs every time."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "if days > 7\n    print(\"Very late\")",
+          "why": "The colon is missing at the end of the <code>if</code> line. Python shows a <strong>SyntaxError</strong>.",
+          "right": "if days > 7:\n    print(\"Very late\")"
+        },
+        {
+          "wrong": "if days > 7:\nprint(\"Very late\")",
+          "why": "The line under <code>if</code> is not indented. Python shows a <strong>SyntaxError</strong>.",
+          "right": "if days > 7:\n    print(\"Very late\")"
+        },
+        {
+          "wrong": "if gold > 9:\n    print(\"Rich!\")\n    print(\"The end\")",
+          "why": "The last line is indented, so it only runs when the condition is True. There is no error.",
+          "right": "if gold > 9:\n    print(\"Rich!\")\nprint(\"The end\")"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Low battery",
+          "task": "<p>Ask for a battery level. If it is below 15, show <code>Please charge me</code>.</p>",
+          "starter": [
+            "level = int(input(\"Level: \"))",
+            "# Warn when below 15",
+            ""
+          ],
+          "solution": [
+            "level = int(input(\"Level: \"))",
+            "if level < 15:",
+            "    print(\"Please charge me\")"
+          ],
+          "inputs": ["9"],
+          "out": ["Please charge me"]
+        },
+        {
+          "level": "Medium",
+          "title": "Secret square",
+          "task": "<p>Ask for a word. Only if it is <code>open</code>, draw a square with sides of 90. Always show <code>Done</code> at the end.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "word = input(\"Word: \")",
+            "# Draw only if the word is open",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "word = input(\"Word: \")",
+            "if word == \"open\":",
+            "    t.forward(90)",
+            "    t.left(90)",
+            "    t.forward(90)",
+            "    t.left(90)",
+            "    t.forward(90)",
+            "    t.left(90)",
+            "    t.forward(90)",
+            "    t.left(90)",
+            "print(\"Done\")"
+          ],
+          "inputs": ["open"],
+          "out": ["Done"]
+        },
+        {
+          "level": "Challenge",
+          "title": "Free delivery",
+          "task": "<p>Ask for the price of an order. Start <code>delivery</code> at 4. If the price is 30 or more, change <code>delivery</code> to 0. Show the total to pay.</p>",
+          "starter": [
+            "price = int(input(\"Price: \"))",
+            "delivery = 4",
+            "# Free delivery from 30",
+            ""
+          ],
+          "solution": [
+            "price = int(input(\"Price: \"))",
+            "delivery = 4",
+            "if price >= 30:",
+            "    delivery = 0",
+            "total = price + delivery",
+            "print(\"Total:\", total)"
+          ],
+          "inputs": ["30"],
+          "out": ["Total: 30"],
+          "explain": "<ul class=\"pc-points\"><li>A price of 30 gets free delivery, because &gt;= includes 30.</li><li>A price of 20 gives a total of 24.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>if</code> runs its indented lines only when the condition is True.",
+        "The <code>if</code> line ends with a colon.",
+        "Indented lines (4 spaces) belong to the <code>if</code>."
+      ]
+    },
+    {
+      "id": "if-else",
+      "lesson": "if-and-else",
+      "title": "Two paths with else",
+      "intro": "<p><code>else</code> gives your program a second path. It is like a fork in a road: you go one way or the other, never both. Then the paths join up again.</p>",
+      "steps": [
+        "Write the <code>if</code> part first, with its indented lines.",
+        "Go back to the left edge and write <code>else:</code>.",
+        "Do not put a condition after <code>else</code>.",
+        "Indent the lines that belong to <code>else</code>.",
+        "Lines after both parts, with no indent, run every time."
+      ],
+      "images": [
+        {
+          "src": "python-course/if-else-flow.svg",
+          "alt": "A flowchart. The condition points >= 50 is checked. If it is True, the if block runs. If it is False, the else block runs. Then the program carries on.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "plant helper",
+        "intro": "<p>The soil is given a number. A low number means it is dry.</p>",
+        "code": [
+          "soil = int(input(\"Soil: \"))",
+          "if soil < 40:",
+          "    print(\"Water the plant\")",
+          "else:",
+          "    print(\"The soil is damp\")",
+          "print(\"Check again tomorrow\")"
+        ],
+        "inputs": ["25"],
+        "out": ["Water the plant\nCheck again tomorrow"],
+        "explain": [
+          "Type 25. The condition is True, so you see <strong>Water the plant</strong>.",
+          "Type 60. The condition is False, so the <code>else</code> line runs.",
+          "The last line runs in both cases."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "else soil >= 40:",
+          "why": "<code>else</code> takes no condition. It already means every other case. Python shows a <strong>SyntaxError</strong>.",
+          "right": "else:"
+        },
+        {
+          "wrong": "if x > 5:\n    print(\"High\")\n    else:\n    print(\"Low\")",
+          "why": "<code>else</code> must line up with its <code>if</code>. Here it is indented, so Python shows a <strong>SyntaxError</strong>.",
+          "right": "if x > 5:\n    print(\"High\")\nelse:\n    print(\"Low\")"
+        },
+        {
+          "wrong": "if x > 5:\n    print(\"High\")\nprint(\"Low\")",
+          "why": "Without <code>else</code>, the last line always runs. A big number shows High and then Low.",
+          "right": "if x > 5:\n    print(\"High\")\nelse:\n    print(\"Low\")"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Warm or not",
+          "task": "<p>Ask for a temperature. If it is more than 18, show <code>T-shirt day</code>. If not, show <code>Jumper day</code>.</p>",
+          "starter": [
+            "temp = int(input(\"Degrees: \"))",
+            "# Two messages",
+            ""
+          ],
+          "solution": [
+            "temp = int(input(\"Degrees: \"))",
+            "if temp > 18:",
+            "    print(\"T-shirt day\")",
+            "else:",
+            "    print(\"Jumper day\")"
+          ],
+          "inputs": ["12"],
+          "out": ["Jumper day"]
+        },
+        {
+          "level": "Medium",
+          "title": "Fill a box",
+          "task": "<p>Ask how many balls fit in a box and how many you have. If there is no remainder, show <code>All boxes full</code>. If not, show <code>Some left over</code>.</p>",
+          "starter": [
+            "size = int(input(\"Per box: \"))",
+            "balls = int(input(\"Balls: \"))",
+            "# Use MOD to decide",
+            ""
+          ],
+          "solution": [
+            "size = int(input(\"Per box: \"))",
+            "balls = int(input(\"Balls: \"))",
+            "if balls % size == 0:",
+            "    print(\"All boxes full\")",
+            "else:",
+            "    print(\"Some left over\")"
+          ],
+          "inputs": ["6", "20"],
+          "out": ["Some left over"],
+          "explain": "<ul class=\"pc-points\"><li>20 % 6 is 2, so some balls are left over.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Arrow chooser",
+          "task": "<p>Ask for <code>left</code> or <code>right</code>. Draw 80 forward. For <code>left</code>, turn left 90 and use blue. For anything else, turn right 90 and use orange. Then draw 80 more.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "way = input(\"left or right? \")",
+            "t.forward(80)",
+            "# Turn and pick the colour",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "way = input(\"left or right? \")",
+            "t.forward(80)",
+            "if way == \"left\":",
+            "    t.left(90)",
+            "    t.color(\"blue\")",
+            "else:",
+            "    t.right(90)",
+            "    t.color(\"orange\")",
+            "t.forward(80)"
+          ],
+          "inputs": ["left"],
+          "explain": "<ul class=\"pc-points\"><li>The first line is drawn before the colour changes, so only the second line is blue or orange.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>else</code> runs when the <code>if</code> condition is False.",
+        "Exactly one of the two paths runs."
+      ]
+    },
+    {
+      "id": "elif",
+      "lesson": "more-choices-with-elif",
+      "title": "More choices with elif",
+      "intro": "<p><code>elif</code> is short for else if. It lets a program choose between three or more paths. Python checks each condition from the top, like trying keys until one fits.</p>",
+      "steps": [
+        "Start with <code>if</code> and your first condition.",
+        "Add <code>elif</code>, a condition and a colon for each extra choice.",
+        "Finish with <code>else:</code> to catch every other case.",
+        "Python runs only the first block that is True, then skips the rest.",
+        "With numbers and <code>&gt;=</code>, put the biggest limit first."
+      ],
+      "images": [
+        {
+          "src": "python-course/elif-ladder.svg",
+          "alt": "An if, elif, else ladder. Python checks score >= 80 first: if True, Gold medal. If False it checks score >= 60 for Silver medal, then score >= 40 for Bronze medal. If all are False, else gives Keep practising. Only the first True condition runs.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "bike ride planner",
+        "intro": "<p>The planner gives advice from the distance in kilometres.</p>",
+        "code": [
+          "km = int(input(\"Distance: \"))",
+          "if km >= 30:",
+          "    print(\"Pack a lunch\")",
+          "elif km >= 10:",
+          "    print(\"Take water\")",
+          "elif km >= 1:",
+          "    print(\"A short spin\")",
+          "else:",
+          "    print(\"Fix the bike first\")"
+        ],
+        "inputs": ["14"],
+        "out": ["Take water"],
+        "explain": [
+          "Type 14. It is not 30 or more, so Python checks the next condition.",
+          "14 is 10 or more, so you see <strong>Take water</strong>. The other blocks are skipped.",
+          "Type 0 and every condition is False, so <code>else</code> runs."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "else if km >= 10:",
+          "why": "Python uses one word, <code>elif</code>. Writing <code>else if</code> here gives a <strong>SyntaxError</strong>.",
+          "right": "elif km >= 10:"
+        },
+        {
+          "wrong": "if n > 0:\n    print(\"Some\")\nelif n > 50:\n    print(\"Lots\")",
+          "why": "A big number passes the first test, so <strong>Lots</strong> can never show. There is no error.",
+          "right": "if n > 50:\n    print(\"Lots\")\nelif n > 0:\n    print(\"Some\")"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Animal sounds",
+          "task": "<p>Ask for an animal. Show <code>Woof</code> for <code>dog</code>, <code>Meow</code> for <code>cat</code> and <code>Moo</code> for <code>cow</code>. Show <code>Hmm</code> for anything else.</p>",
+          "starter": [
+            "pet = input(\"Animal: \")",
+            "# if, elif, elif, else",
+            ""
+          ],
+          "solution": [
+            "pet = input(\"Animal: \")",
+            "if pet == \"dog\":",
+            "    print(\"Woof\")",
+            "elif pet == \"cat\":",
+            "    print(\"Meow\")",
+            "elif pet == \"cow\":",
+            "    print(\"Moo\")",
+            "else:",
+            "    print(\"Hmm\")"
+          ],
+          "inputs": ["cow"],
+          "out": ["Moo"]
+        },
+        {
+          "level": "Medium",
+          "title": "Parcel size",
+          "task": "<p>Ask for a weight in grams. Up to 100 is <code>Small</code>. Up to 1000 is <code>Medium</code>. Anything heavier is <code>Large</code>.</p>",
+          "starter": [
+            "g = int(input(\"Grams: \"))",
+            "# Smallest limit first",
+            ""
+          ],
+          "solution": [
+            "g = int(input(\"Grams: \"))",
+            "if g <= 100:",
+            "    print(\"Small\")",
+            "elif g <= 1000:",
+            "    print(\"Medium\")",
+            "else:",
+            "    print(\"Large\")"
+          ],
+          "inputs": ["1000"],
+          "out": ["Medium"],
+          "explain": "<ul class=\"pc-points\"><li>With &lt;=, put the smallest limit first.</li><li>A parcel of 1000 grams is Medium, and 1001 grams is Large.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Weather picture",
+          "task": "<p>Ask for <code>sun</code>, <code>rain</code> or <code>snow</code>. Set the colour to gold, blue or grey to match. Use black for any other word. Then draw a line of 120 with pen size 10.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sky = input(\"Weather: \")",
+            "# Pick a colour, then draw",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sky = input(\"Weather: \")",
+            "if sky == \"sun\":",
+            "    t.color(\"gold\")",
+            "elif sky == \"rain\":",
+            "    t.color(\"blue\")",
+            "elif sky == \"snow\":",
+            "    t.color(\"grey\")",
+            "else:",
+            "    t.color(\"black\")",
+            "t.pensize(10)",
+            "t.forward(120)"
+          ],
+          "inputs": ["rain"]
+        }
+      ],
+      "remember": [
+        "<code>elif</code> means else if. It gives another condition to check.",
+        "Python checks from the top and runs only the <strong>first</strong> True one.",
+        "Order matters."
+      ]
+    },
+    {
+      "id": "combining-conditions",
+      "lesson": "combining-conditions",
+      "title": "and, or, not and range checks",
+      "intro": "<p>You can join conditions to ask a bigger question. To borrow a boat, you may need a ticket <code>and</code> a life jacket. To get in free, you may be very young <code>or</code> very old.</p>",
+      "terms": [
+        {
+          "term": "Boolean operator",
+          "say": "A word that joins or changes conditions: <code>and</code>, <code>or</code> or <code>not</code>.",
+          "eg": "age < 5 or age > 65",
+          "mark": "or"
+        },
+        {
+          "term": "Range check",
+          "say": "A test that a value is between a lowest and a highest value.",
+          "eg": "n >= 1 and n <= 6",
+          "mark": "and"
+        }
+      ],
+      "steps": [
+        "Use <code>and</code> when both conditions must be True.",
+        "Use <code>or</code> when one True condition is enough.",
+        "Use <code>not</code> to turn True into False, and False into True.",
+        "Write a full comparison on each side: <code>x == 1 or x == 2</code>.",
+        "For a range, join the lowest and highest limits with <code>and</code>."
+      ],
+      "images": [
+        {
+          "src": "python-course/and-or-table.svg",
+          "alt": "A table for and and or. a and b is True only when a and b are both True. a or b is True when at least one of them is True, so it is only False when both are False.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "museum entry",
+        "intro": "<p>Entry is free for children under 5 and adults over 65.</p>",
+        "code": [
+          "age = int(input(\"Age: \"))",
+          "if age < 5 or age > 65:",
+          "    print(\"Free entry\")",
+          "else:",
+          "    print(\"Please buy a ticket\")"
+        ],
+        "inputs": ["70"],
+        "out": ["Free entry"],
+        "explain": [
+          "Type 70. <code>age &lt; 5</code> is False, but <code>age &gt; 65</code> is True. With <code>or</code>, one is enough.",
+          "Type 30. Both are False, so you are asked to buy a ticket.",
+          "Ages 5 and 65 need a ticket, because <code>&lt;</code> and <code>&gt;</code> do not include the limit."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "if age > 9 and < 13:",
+          "why": "Each side of <code>and</code> needs a full comparison. Python shows a <strong>SyntaxError</strong>.",
+          "right": "if age > 9 and age < 13:"
+        },
+        {
+          "wrong": "if a == \"y\" or \"yes\":",
+          "why": "Python treats <code>\"yes\"</code> on its own as True, so the condition is always met. There is no error.",
+          "right": "if a == \"y\" or a == \"yes\":"
+        },
+        {
+          "wrong": "if n >= 1 or n <= 6:",
+          "why": "Every number passes at least one of these tests. A range check needs <code>and</code>.",
+          "right": "if n >= 1 and n <= 6:"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Dice check",
+          "task": "<p>Ask for a number. If it is from 1 to 6, show <code>On the dice</code>. If not, show <code>Not on the dice</code>.</p>",
+          "starter": [
+            "n = int(input(\"Number: \"))",
+            "# Range check from 1 to 6",
+            ""
+          ],
+          "solution": [
+            "n = int(input(\"Number: \"))",
+            "if n >= 1 and n <= 6:",
+            "    print(\"On the dice\")",
+            "else:",
+            "    print(\"Not on the dice\")"
+          ],
+          "inputs": ["6"],
+          "out": ["On the dice"]
+        },
+        {
+          "level": "Medium",
+          "title": "Ready for the walk",
+          "task": "<p>Ask two yes or no questions: boots and water. Show <code>Off we go</code> only if both answers are <code>yes</code>. If not, show <code>Not ready</code>.</p>",
+          "starter": [
+            "boots = input(\"Boots? \")",
+            "# Ask about water, then decide",
+            ""
+          ],
+          "solution": [
+            "boots = input(\"Boots? \")",
+            "water = input(\"Water? \")",
+            "a = boots == \"yes\"",
+            "b = water == \"yes\"",
+            "if a and b:",
+            "    print(\"Off we go\")",
+            "else:",
+            "    print(\"Not ready\")"
+          ],
+          "inputs": ["yes", "no"],
+          "out": ["Not ready"],
+          "explain": "<ul class=\"pc-points\"><li><code>a</code> and <code>b</code> are Booleans that store the two answers. This keeps the if line short.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Safe pen size",
+          "task": "<p>Ask for a pen size. Sizes from 1 to 20 are allowed. If the size is not allowed, show <code>Using 5</code> and use 5. Then draw a line of 150.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "w = int(input(\"Pen size: \"))",
+            "# Use not with a range check",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "w = int(input(\"Pen size: \"))",
+            "if not (w >= 1 and w <= 20):",
+            "    print(\"Using 5\")",
+            "    w = 5",
+            "t.pensize(w)",
+            "t.forward(150)"
+          ],
+          "inputs": ["99"],
+          "out": ["Using 5"],
+          "explain": "<ul class=\"pc-points\"><li>The brackets are checked first, then <code>not</code> flips the answer.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>and</code> needs both conditions True. <code>or</code> needs at least one. <code>not</code> flips True and False.",
+        "Each side of <code>and</code> and <code>or</code> needs a full comparison.",
+        "A range check uses <code>and</code>: <code>mark &gt;= 0 and mark &lt;= 100</code>."
+      ]
+    }
+  ]
+}

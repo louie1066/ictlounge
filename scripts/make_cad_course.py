@@ -357,10 +357,10 @@ COURSE = {
             "<strong>Save:</strong> your progress and your designs are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
             "<strong>Design your own:</strong> the full <a href=\"../tools/3d-designer.html\">3D CAD Designer</a> is free to use at any time."],
     "sections": [
-        {"number": 1, "title": "Flat or Solid?", "summary": "Learn what 1D, 2D and 3D mean, what CAD is, and how a design becomes a real object.", "file": "section-1.json"},
-        {"number": 2, "title": "Build a Phone Stand", "summary": "Learn the 3D CAD tool with one big project: shapes, sizes, holes, turning and text.", "file": "section-2.json"},
-        {"number": 3, "title": "Four Small Projects", "summary": "Make a key ring, a pencil pot, a medal and an object of your own.", "file": "section-3.json"},
-        {"number": 4, "title": "From Screen to 3D Printer", "summary": "See how a 3D printer works, check your design, export it, slice it and print it safely.", "file": "section-4.json"},
+        {"number": 1, "title": "Flat or Solid?", "summary": "Learn what 1D, 2D and 3D mean, what CAD is, and how a design becomes a real object.", "file": "section-1.json", "notes": "notes-1.json"},
+        {"number": 2, "title": "Build a Phone Stand", "summary": "Learn the 3D CAD tool with one big project: shapes, sizes, holes, turning and text.", "file": "section-2.json", "notes": "notes-2.json"},
+        {"number": 3, "title": "Four Small Projects", "summary": "Make a key ring, a pencil pot, a medal and an object of your own.", "file": "section-3.json", "notes": "notes-3.json"},
+        {"number": 4, "title": "From Screen to 3D Printer", "summary": "See how a 3D printer works, check your design, export it, slice it and print it safely.", "file": "section-4.json", "notes": "notes-4.json"},
     ],
 }
 

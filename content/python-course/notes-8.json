@@ -1,0 +1,335 @@
+{
+  "title": "Section 8 Notes: Procedures and Functions",
+  "summary": "Detailed notes for Section 8 of Python Basic: def, parameters, return, local and global variables, and procedures that call each other, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "defining-and-calling",
+      "lesson": "writing-procedures",
+      "title": "Defining and calling a procedure",
+      "intro": "<p>A <strong>procedure</strong> is a set of instructions with a name. You write it once and run it whenever you like. It is like the chorus of a song: written once, sung many times.</p>",
+      "terms": [
+        {"term": "Define", "say": "To write a procedure and give it a name, using <code>def</code>.", "eg": "def show_line():", "mark": "def"},
+        {"term": "Call", "say": "To run a procedure by writing its name with brackets.", "eg": "show_line()", "mark": "()"}
+      ],
+      "steps": [
+        "Type <code>def</code>, a space, then a name for your procedure.",
+        "Add brackets and a colon: <code>def chorus():</code>",
+        "Indent the lines that belong to the procedure. These lines are its <strong>body</strong>.",
+        "Go back to the left edge and call it: <code>chorus()</code>",
+        "Keep the <code>def</code> above every line that calls it."
+      ],
+      "images": [{"src": "python-course/function-call-flow.svg", "alt": "Defining and calling a procedure. The main program calls draw_square, the program jumps to the def and runs its instructions, then comes back to the next line of the main program. The def only writes the instructions. Calling runs them.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a song with a chorus",
+        "intro": "<p>This song has two verses. The same chorus follows each one.</p>",
+        "code": [
+          "def chorus():",
+          "    print(\"Row, row, row!\")",
+          "    print(\"Splash, splash!\")",
+          "",
+          "print(\"Verse 1: the river\")",
+          "chorus()",
+          "print(\"Verse 2: the lake\")",
+          "chorus()"
+        ],
+        "out": ["Verse 1: the river\nRow, row, row!\nSplash, splash!\nVerse 2: the lake\nRow, row, row!\nSplash, splash!\n"],
+        "explain": [
+          "Python reads the <code>def</code> first. It remembers the chorus but shows nothing yet.",
+          "The first line shown is <code>Verse 1: the river</code>.",
+          "Each <code>chorus()</code> runs the two indented lines. Then the program carries on.",
+          "To change the chorus, you edit it in one place only."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "def wave()\n    print(\"~~~\")", "why": "The colon is missing from the end of the <code>def</code> line. Python shows a <strong>SyntaxError</strong>.", "right": "def wave():\n    print(\"~~~\")"},
+        {"wrong": "wave", "why": "Without brackets this is not a call. There is no error, but the procedure does not run.", "right": "wave()"},
+        {"wrong": "wave()\ndef wave():\n    print(\"~~~\")", "why": "The call comes before the <code>def</code>, so Python does not know the name yet. It shows a <strong>NameError</strong>.", "right": "def wave():\n    print(\"~~~\")\nwave()"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Border line", "task": "<p>Write a procedure called <code>border</code> that prints <code>==========</code> (ten equals signs). Call it, print <code>MENU</code>, then call it again.</p>",
+          "starter": ["# Write the procedure border", "", "# Call it, print MENU, call it"],
+          "solution": ["def border():", "    print(\"==========\")", "", "border()", "print(\"MENU\")", "border()"],
+          "out": ["==========\nMENU\n==========\n"],
+          "explain": "<ul class=\"pc-points\"><li>The border code is written once and used twice.</li></ul>"},
+        {"level": "Medium", "title": "Dashed line", "task": "<p>Write a turtle procedure called <code>dash</code>. It moves forward 20 with the pen down, then forward 10 with the pen up. It ends by putting the pen down. Call it 6 times with a loop.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Write dash, call it 6 times"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def dash():", "    t.forward(20)", "    t.penup()", "    t.forward(10)", "    t.pendown()", "", "for i in range(6):", "    dash()"],
+          "explain": "<ul class=\"pc-points\"><li>Each call draws one dash and leaves one gap.</li><li>The loop calls the procedure, so you write the call once.</li></ul>"},
+        {"level": "Challenge", "title": "Row of flags", "task": "<p>Write a procedure called <code>flag</code>. It draws a pole: turn left 90, forward 60. It then draws a triangle: turn right 120, forward 30, turn right 120, forward 30. Finish with left 60, forward 30 and left 90. Then the turtle is back at the bottom, facing right. Call <code>flag</code> 3 times, moving forward 60 with the pen up after each.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Write flag", "# Draw 3 flags with gaps"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def flag():", "    t.left(90)", "    t.forward(60)", "    t.right(120)", "    t.forward(30)", "    t.right(120)", "    t.forward(30)", "    t.left(60)", "    t.forward(30)", "    t.left(90)", "", "for i in range(3):", "    flag()", "    t.penup()", "    t.forward(60)", "    t.pendown()"],
+          "explain": "<ul class=\"pc-points\"><li>The procedure ends at its start point, facing the same way.</li><li>That makes it easy to repeat side by side.</li></ul>"}
+      ],
+      "remember": [
+        "<code>def</code> makes a procedure. Write it once, then call it by name whenever you need it.",
+        "Define a procedure <strong>above</strong> the line that calls it.",
+        "A call needs brackets."
+      ]
+    },
+    {
+      "id": "parameters-and-arguments",
+      "lesson": "parameters",
+      "title": "Parameters and arguments",
+      "intro": "<p>A <strong>parameter</strong> lets each call give a procedure different information. It is like a gap on a party invitation where you write the guest's name. One procedure can then do many versions of a job.</p>",
+      "terms": [
+        {"term": "Parameter", "say": "A variable in the <code>def</code> line that receives a value.", "eg": "def invite(name):", "mark": "name"},
+        {"term": "Argument", "say": "The value you give when you call the procedure.", "eg": "invite(\"Sam\")", "mark": "\"Sam\""}
+      ],
+      "steps": [
+        "Decide what should change from one call to the next.",
+        "Put a name for it inside the brackets of the <code>def</code> line.",
+        "Use that name in the body, like any other variable.",
+        "Give a value inside the brackets when you call: <code>invite(\"Sam\")</code>",
+        "With two or more parameters, use commas. The values go in <strong>in order</strong>."
+      ],
+      "images": [{"src": "python-course/parameter-flow.svg", "alt": "Parameters and arguments. The call draw_square(50) gives the value 50, the argument, to the variable size, the parameter, in the def line. The call draw_square(80) makes size equal 80.", "width": 640, "height": 480}],
+      "example": {
+        "title": "party invitations",
+        "intro": "<p>This procedure has two parameters: a name and a day.</p>",
+        "code": [
+          "def invite(name, day):",
+          "    print(\"Dear \" + name)",
+          "    print(\"Party on\", day)",
+          "",
+          "invite(\"Priya\", \"Friday\")",
+          "invite(\"Leo\", \"Sunday\")"
+        ],
+        "out": ["Dear Priya\nParty on Friday\nDear Leo\nParty on Sunday\n"],
+        "explain": [
+          "In the first call, <code>name</code> is <code>\"Priya\"</code> and <code>day</code> is <code>\"Friday\"</code>.",
+          "In the second call, both variables get new values.",
+          "The same two print lines make both invitations."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "def hop(n):\n    print(n)\nhop()", "why": "The call gives no value for <code>n</code>. Python shows a <strong>TypeError</strong>.", "right": "def hop(n):\n    print(n)\nhop(4)"},
+        {"wrong": "def pet(name, age):\n    print(name, age)\npet(3, \"Milo\")", "why": "The values are in the wrong order. There is no error, but it shows <code>3 Milo</code>.", "right": "def pet(name, age):\n    print(name, age)\npet(\"Milo\", 3)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Cheer for a team", "task": "<p>Write a procedure called <code>cheer</code> with one parameter, <code>team</code>. It prints <code>Go</code> and then the team, using a comma in <code>print()</code>. Call it with <code>\"Reds\"</code> and then <code>\"Blues\"</code>.</p>",
+          "starter": ["# Write cheer(team)", "", "# Call it twice"],
+          "solution": ["def cheer(team):", "    print(\"Go\", team)", "", "cheer(\"Reds\")", "cheer(\"Blues\")"],
+          "out": ["Go Reds\nGo Blues\n"],
+          "explain": "<ul class=\"pc-points\"><li>The comma adds the space between the two parts.</li></ul>"},
+        {"level": "Medium", "title": "Rectangles", "task": "<p>Write a turtle procedure <code>rectangle(width, height)</code>. Use a loop that runs 2 times: forward <code>width</code>, left 90, forward <code>height</code>, left 90. Call it with 120 and 40, then with 40 and 100.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Write rectangle, then call it"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def rectangle(width, height):", "    for i in range(2):", "        t.forward(width)", "        t.left(90)", "        t.forward(height)", "        t.left(90)", "", "rectangle(120, 40)", "rectangle(40, 100)"],
+          "explain": "<ul class=\"pc-points\"><li>The first shape is wide and the second is tall.</li><li>Both start at the same corner.</li></ul>"},
+        {"level": "Challenge", "title": "Coloured dots", "task": "<p>Write a procedure <code>dots(colour, count)</code>. It sets the turtle colour to <code>colour</code>. Then, <code>count</code> times, it draws a dot of size 20 and moves forward 30. Lift the pen and start at (-90, 0). Call it with <code>\"red\"</code> and 3, then <code>\"blue\"</code> and 4.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "t.penup()", "t.goto(-90, 0)", "", "# Write dots, then call it"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "t.penup()", "t.goto(-90, 0)", "", "def dots(colour, count):", "    t.color(colour)", "    for i in range(count):", "        t.dot(20)", "        t.forward(30)", "", "dots(\"red\", 3)", "dots(\"blue\", 4)"],
+          "explain": "<ul class=\"pc-points\"><li>You see 3 red dots and then 4 blue dots in one row.</li><li>A parameter can set how many times a loop runs.</li></ul>"}
+      ],
+      "remember": [
+        "A <strong>parameter</strong> is a variable in the <code>def</code> line. It receives a value.",
+        "An <strong>argument</strong> is the value you give when you call the procedure.",
+        "With two parameters, the arguments are matched in order."
+      ]
+    },
+    {
+      "id": "returning-values",
+      "lesson": "functions-that-return",
+      "title": "Functions that return a value",
+      "intro": "<p>A <strong>function</strong> works out an answer and sends it back. It is like asking a friend to add up a bill and tell you the total. You can then keep the answer or use it in more work.</p>",
+      "terms": [
+        {"term": "Function", "say": "A subroutine that returns a value. A subroutine is a named block of code.", "eg": "def half(n):"},
+        {"term": "return", "say": "The word that sends a value back and ends the function.", "eg": "return n / 2", "mark": "return"}
+      ],
+      "steps": [
+        "Define the function with <code>def</code> and any parameters it needs.",
+        "Work out the answer inside the body.",
+        "Send it back with <code>return</code>.",
+        "Catch the answer in a variable, print it, or use it in an <code>if</code>."
+      ],
+      "images": [{"src": "python-course/function-return.svg", "alt": "A function returning a value. The call double(7) sends 7 into the function. The function works out 7 times 2 and return sends 14 back, so answer becomes 14.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a hot day checker",
+        "intro": "<p>One function changes hours to minutes. The other answers True or False.</p>",
+        "code": [
+          "def minutes(hours):",
+          "    return hours * 60",
+          "",
+          "def is_hot(degrees):",
+          "    return degrees > 30",
+          "",
+          "film = minutes(2) + 15",
+          "print(film)",
+          "if is_hot(34):",
+          "    print(\"Take water\")"
+        ],
+        "out": ["135\nTake water\n"],
+        "explain": [
+          "<code>minutes(2)</code> returns 120, so <code>film</code> is 135.",
+          "<code>34 &gt; 30</code> is <code>True</code>, so <code>is_hot(34)</code> returns <code>True</code>.",
+          "The <code>if</code> then runs its indented line."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "def half(n):\n    n / 2\nprint(half(8))", "why": "The answer is never sent back. There is no error, but it shows <code>None</code>, which means nothing.", "right": "def half(n):\n    return n / 2\nprint(half(8))"},
+        {"wrong": "def half(n):\n    return n / 2\nhalf(8)", "why": "The answer comes back but is not used. There is no error, and nothing is shown.", "right": "def half(n):\n    return n / 2\nprint(half(8))"},
+        {"wrong": "def six():\n    return 6\n    print(\"Done\")", "why": "<code>return</code> ends the function, so the <code>print</code> never runs. There is no error.", "right": "def six():\n    print(\"Done\")\n    return 6"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Legs on a farm", "task": "<p>Write a function <code>legs(sheep)</code> that returns the number of legs: 4 for each sheep. Print <code>legs(7)</code>.</p>",
+          "starter": ["# Write the function legs", "", "# Print legs(7)"],
+          "solution": ["def legs(sheep):", "    return sheep * 4", "", "print(legs(7))"],
+          "out": ["28\n"],
+          "explain": "<ul class=\"pc-points\"><li>7 sheep have 28 legs.</li></ul>"},
+        {"level": "Medium", "title": "Ticket price", "task": "<p>Write a function <code>price(age)</code>. It returns 4 if <code>age</code> is less than 12, and 7 if not. Print the total for two people, aged 10 and 35.</p>",
+          "starter": ["# Write the function price", "", "# Print the total for 10 and 35"],
+          "solution": ["def price(age):", "    if age < 12:", "        return 4", "    else:", "        return 7", "", "print(price(10) + price(35))"],
+          "out": ["11\n"],
+          "explain": "<ul class=\"pc-points\"><li>The function can have two <code>return</code> lines. Only one of them runs.</li><li>4 + 7 is 11.</li></ul>"},
+        {"level": "Challenge", "title": "Longest jump", "task": "<p>Write a function <code>longest(a, b)</code> that returns the bigger number, using <code>if</code>. Ask for two jump lengths as whole numbers. Print <code>Best:</code> and the answer.</p>", "inputs": ["245", "310"],
+          "starter": ["# Write the function longest", "", "first = int(input(\"Jump 1: \"))", "second = int(input(\"Jump 2: \"))"],
+          "solution": ["def longest(a, b):", "    if a > b:", "        return a", "    else:", "        return b", "", "first = int(input(\"Jump 1: \"))", "second = int(input(\"Jump 2: \"))", "best = longest(first, second)", "print(\"Best:\", best)"],
+          "out": ["Best: 310"],
+          "explain": "<ul class=\"pc-points\"><li>If both numbers are equal, <code>b</code> is returned. The answer is still right.</li></ul>"}
+      ],
+      "remember": [
+        "A <strong>function</strong> sends a value back with <code>return</code>, and <code>return</code> ends the function.",
+        "Keep the answer: <code>result = half(8)</code>.",
+        "A function that returns True or False can be used straight in an <code>if</code>."
+      ]
+    },
+    {
+      "id": "local-and-global",
+      "lesson": "local-and-global-variables",
+      "title": "Local and global variables",
+      "intro": "<p>Where you make a variable decides where you can use it. A local variable is like a note kept in one classroom. A global variable is like a notice in the school hall that every class can read.</p>",
+      "terms": [
+        {"term": "Local variable", "say": "A variable made inside a subroutine. It can only be used there."},
+        {"term": "Global variable", "say": "A variable made outside any subroutine. It can be read anywhere."},
+        {"term": "global", "say": "A word that lets a procedure change a global variable.", "eg": "global coins", "mark": "global"}
+      ],
+      "steps": [
+        "Look at where the variable is first made.",
+        "Inside a <code>def</code> it is local. It is gone when the procedure ends.",
+        "Outside every <code>def</code> it is global. Procedures can read it.",
+        "To change a global inside a procedure, write <code>global</code> and its name first.",
+        "A tidier way is to pass the value in and <code>return</code> the new one."
+      ],
+      "images": [{"src": "python-course/scope-boxes.svg", "alt": "Local and global variables. The variable score is global, made outside any def, and the function can read it. The variable bonus is local, made inside the def add_point, and does not exist outside it.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a coin jar",
+        "intro": "<p>The jar total is global. The gift amount is local.</p>",
+        "code": [
+          "jar = 20",
+          "",
+          "def birthday():",
+          "    global jar",
+          "    gift = 15",
+          "    jar = jar + gift",
+          "",
+          "birthday()",
+          "print(\"In the jar:\", jar)"
+        ],
+        "out": ["In the jar: 35\n"],
+        "explain": [
+          "<code>jar</code> is made outside the procedure, so it is global.",
+          "<code>global jar</code> lets <code>birthday()</code> change it.",
+          "<code>gift</code> is local. You cannot use it after the call ends."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "cups = 0\ndef drink():\n    cups = cups + 1\ndrink()", "why": "Python treats <code>cups</code> as a new local variable that has no value yet. It shows an <strong>UnboundLocalError</strong>.", "right": "cups = 0\ndef drink():\n    global cups\n    cups = cups + 1\ndrink()"},
+        {"wrong": "def bake():\n    cakes = 12\nbake()\nprint(cakes)", "why": "<code>cakes</code> is local, so it does not exist outside <code>bake</code>. Python shows a <strong>NameError</strong>.", "right": "def bake():\n    return 12\ncakes = bake()\nprint(cakes)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Read a global", "task": "<p>Make a global variable <code>town</code> with the value <code>\"York\"</code>. Write a procedure <code>sign</code> that prints <code>Welcome to</code> and the town, using a comma. Call it.</p>",
+          "starter": ["# Make town, write sign, call it"],
+          "solution": ["town = \"York\"", "", "def sign():", "    print(\"Welcome to\", town)", "", "sign()"],
+          "out": ["Welcome to York\n"],
+          "explain": "<ul class=\"pc-points\"><li>You do not need <code>global</code> here, because you only read the variable.</li></ul>"},
+        {"level": "Medium", "title": "Door counter", "task": "<p>Start a global variable <code>visitors</code> at 0. Write a procedure <code>door</code> that adds 1 to it. Call <code>door</code> 5 times with a loop, then print <code>visitors</code>.</p>",
+          "starter": ["visitors = 0", "", "# Write door, call it 5 times"],
+          "solution": ["visitors = 0", "", "def door():", "    global visitors", "    visitors = visitors + 1", "", "for i in range(5):", "    door()", "print(visitors)"],
+          "out": ["5\n"],
+          "explain": "<ul class=\"pc-points\"><li>Without the <code>global</code> line, this program would stop with an error.</li></ul>"},
+        {"level": "Challenge", "title": "No globals needed", "task": "<p>Write a function <code>water(height)</code> that returns <code>height + 3</code>. Start with <code>plant = 10</code>. Use the function 4 times in a loop, storing the answer in <code>plant</code>. Print <code>plant</code>. Do not use the word <code>global</code>.</p>",
+          "starter": ["# Write the function water", "", "plant = 10"],
+          "solution": ["def water(height):", "    return height + 3", "", "plant = 10", "for i in range(4):", "    plant = water(plant)", "print(plant)"],
+          "out": ["22\n"],
+          "explain": "<ul class=\"pc-points\"><li>The value goes in through the parameter and comes back with <code>return</code>.</li><li>10 grows by 3 four times, which makes 22.</li></ul>"}
+      ],
+      "remember": [
+        "A <strong>local</strong> variable is made inside a subroutine and only works there.",
+        "A <strong>global</strong> variable is made outside and can be read anywhere.",
+        "Pass the value in and store the answer that comes back, instead of using <code>global</code>."
+      ]
+    },
+    {
+      "id": "procedures-calling-procedures",
+      "lesson": "procedures-that-call-procedures",
+      "title": "Procedures that call procedures",
+      "intro": "<p>A procedure can call other procedures. You build small parts first, then join them into something bigger. It is like building a train from one carriage used again and again.</p>",
+      "steps": [
+        "Split your picture or job into small parts.",
+        "Write one procedure for each part and test it.",
+        "Write a bigger procedure that calls the small ones in order.",
+        "Move the turtle between parts so they join in the right place.",
+        "Use <code>t.setheading(0)</code> when you need the turtle to face right again."
+      ],
+      "images": [{"src": "python-course/calls-tree.svg", "alt": "A function that calls other functions. The function draw_house calls draw_square to draw the walls and draw_triangle to draw the roof.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a toy train",
+        "intro": "<p><code>carriage</code> draws a box and two wheels. <code>train</code> calls it for each carriage.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "",
+          "def box():",
+          "    for i in range(2):",
+          "        t.forward(60)",
+          "        t.left(90)",
+          "        t.forward(30)",
+          "        t.left(90)",
+          "",
+          "def carriage():",
+          "    box()",
+          "    t.penup()",
+          "    t.forward(15)",
+          "    t.dot(14)",
+          "    t.forward(30)",
+          "    t.dot(14)",
+          "    t.forward(25)",
+          "    t.pendown()",
+          "",
+          "def train(count):",
+          "    for i in range(count):",
+          "        carriage()",
+          "",
+          "train(2)"
+        ],
+        "explain": [
+          "<code>box()</code> ends where it started, facing right.",
+          "<code>carriage()</code> draws the box, adds two wheels and moves on 70.",
+          "<code>train(2)</code> calls <code>carriage()</code> twice, so <code>box()</code> runs twice too."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "def day():\n    wake()\nday()\ndef wake():\n    print(\"Up!\")", "why": "<code>day()</code> runs before <code>wake</code> has been defined. Python shows a <strong>NameError</strong>.", "right": "def wake():\n    print(\"Up!\")\ndef day():\n    wake()\nday()"},
+        {"wrong": "def a():\n    print(\"A\")\ndef b():\n    a\nb()", "why": "The line <code>a</code> has no brackets, so it does not call anything. There is no error, and nothing is shown.", "right": "def a():\n    print(\"A\")\ndef b():\n    a()\nb()"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Morning routine", "task": "<p>Write <code>wash()</code> to print <code>Wash</code> and <code>eat()</code> to print <code>Eat</code>. Write <code>morning()</code> that calls <code>wash</code> and then <code>eat</code>. Call <code>morning()</code> once.</p>",
+          "starter": ["# Write wash, eat and morning", "", "# Call morning"],
+          "solution": ["def wash():", "    print(\"Wash\")", "", "def eat():", "    print(\"Eat\")", "", "def morning():", "    wash()", "    eat()", "", "morning()"],
+          "out": ["Wash\nEat\n"],
+          "explain": "<ul class=\"pc-points\"><li>One call runs all three procedures.</li></ul>"},
+        {"level": "Medium", "title": "Flower", "task": "<p>Write <code>petal()</code>: a loop of 4 that moves forward 50 and turns left 90. Write <code>flower()</code> that calls <code>petal()</code> 8 times, turning left 45 after each. Call <code>flower()</code>.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Write petal and flower"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def petal():", "    for i in range(4):", "        t.forward(50)", "        t.left(90)", "", "def flower():", "    for i in range(8):", "        petal()", "        t.left(45)", "", "flower()"],
+          "explain": "<ul class=\"pc-points\"><li>8 turns of 45 make 360, one full turn.</li></ul>"},
+        {"level": "Challenge", "title": "Flower bed", "task": "<p>Write <code>petal()</code> as a triangle with sides of 30 (turn left 120). Write <code>flower()</code> to call it 6 times, turning left 60 after each. Draw flowers at x = -100, 0 and 100, with y = 0.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Write petal and flower", "# Draw 3 flowers"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def petal():", "    for i in range(3):", "        t.forward(30)", "        t.left(120)", "", "def flower():", "    for i in range(6):", "        petal()", "        t.left(60)", "", "for i in range(3):", "    t.penup()", "    t.goto(-100 + i * 100, 0)", "    t.pendown()", "    flower()"],
+          "explain": "<ul class=\"pc-points\"><li>The loop works out each x position: -100, 0, then 100.</li><li>Each flower turns a full 360, so the next one starts facing right.</li></ul>"}
+      ],
+      "remember": [
+        "A procedure can call other procedures. Small jobs build a bigger one.",
+        "<code>setheading(0)</code> makes the turtle face right again."
+      ]
+    }
+  ]
+}

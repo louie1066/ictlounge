@@ -1,0 +1,464 @@
+{
+ "title": "Section 2 Notes: Build a Phone Stand",
+ "summary": "Detailed notes for Section 2 of 3D Design Basic: the 3D CAD Designer, sizes and places, overlaps, holes and groups, turning, text and saving, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "tool-and-view",
+   "lesson": "meet-the-designer",
+   "title": "The tool and your view",
+   "intro": "<p>The <strong>3D CAD Designer</strong> is where you build your designs. Its base plate is like a table: your shapes stand on it. You can walk your view round that table without moving anything.</p>",
+   "terms": [
+    {"term": "Base plate", "say": "The flat grid that your design stands on."},
+    {"term": "Undo", "say": "The button that takes back your last change."}
+   ],
+   "steps": [
+    "Press a shape button, such as <strong>Box</strong> or <strong>Sphere</strong>, to add it.",
+    "Press a shape to select it. Its sizes are then in the settings.",
+    "Type exact sizes in <strong>Width</strong>, <strong>Depth</strong> and <strong>Height</strong>.",
+    "Turn the view: hold the right mouse button and drag. On a touchscreen, drag an empty part with one finger.",
+    "Lost your design? Press <strong>Fit to the view</strong>."
+   ],
+   "images": [
+    {"src": "cad-course/tool-parts.webp", "alt": "The 3D CAD Designer with five numbered parts. 1, the shape buttons on the left. 2, the base plate in the middle, with a red box on it. 3, the edit buttons above the view. 4, the settings on the right. 5, the Undo button at the top.", "width": 1200, "height": 780}
+   ],
+   "example": {
+    "title": "a large ball",
+    "intro": "<p>Add one ball, make it bigger and look at it from above.</p>",
+    "explain": [
+     "Press <strong>Sphere</strong>.",
+     "Press the ball to select it.",
+     "Type <strong>30</strong> in Width, <strong>30</strong> in Depth and <strong>30</strong> in Height.",
+     "Choose <strong>Top</strong> in the View list. You see the ball as a circle.",
+     "Choose <strong>Corner</strong> to go back."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I turned the view, so my box has moved.", "why": "Looking round changes only your view. The box keeps its place on the plate.", "right": "I turned the view, and my box stayed where it was."},
+    {"wrong": "I made a mistake, so I start the whole design again.", "why": "<strong>Undo</strong> takes back your last change.", "right": "I made a mistake, so I press Undo."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A tall box",
+     "task": "<p>Add a box. Make it 10 mm wide, 10 mm deep and 40 mm high.</p>",
+     "solution": ["Press Box.", "Press the box to select it.", "Type 10 in Width, 10 in Depth and 40 in Height."],
+     "explain": "<ul class=\"pc-points\"><li>The height is the large number, so the box looks like a tower.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Medium",
+     "title": "Two views",
+     "task": "<p>Add a box and a ball. Drag the ball away from the box. Look from the <strong>Top</strong>, then from the <strong>Front</strong>.</p>",
+     "solution": ["Press Box, then Sphere.", "Drag the ball to a new place.", "Choose Top in the View list.", "Choose Front in the View list."],
+     "explain": "<ul class=\"pc-points\"><li>From the top you see the places on the plate.</li><li>From the front you see the heights.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Lost and found",
+     "task": "<p>Add a box. Zoom in very close and slide the view until the box is hard to find. Then bring it back with one button.</p>",
+     "solution": ["Press Box.", "Zoom in with the + button.", "Slide the view with both mouse buttons, or with two fingers.", "Press Fit to the view."],
+     "explain": "<ul class=\"pc-points\"><li><strong>Fit to the view</strong> brings your design back to the middle.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Press a shape to select it. Then type its exact size.",
+    "Looking round does not change your design."
+   ]
+  },
+  {
+   "id": "places",
+   "lesson": "meet-the-designer",
+   "title": "Three directions and places",
+   "intro": "<p>Every place in the tool needs three numbers. It is like giving a room, a shelf and a height to find a box. You find these boxes under <strong>Position and turn</strong>.</p>",
+   "terms": [
+    {"term": "Left / right", "say": "The X direction: 0 is the middle, and numbers below 0 are to the left."},
+    {"term": "Front / back", "say": "The Y direction: 0 is the middle, and numbers below 0 are nearer to you."},
+    {"term": "Above base", "say": "How high the lowest point of a shape is above the plate."}
+   ],
+   "steps": [
+    "Select a shape.",
+    "Press <strong>Position and turn</strong> to open the boxes, if they are closed.",
+    "Type <strong>Left / right</strong> and <strong>Front / back</strong>. These place the middle of the shape.",
+    "Type <strong>Above base</strong>. Use 0 to stand the shape on the plate."
+   ],
+   "images": [
+    {"src": "cad-course/axes.svg", "alt": "A base plate with three arrows from its middle. The red X arrow goes left and right. The green Y arrow goes to the front and the back. The blue Z arrow goes up.", "width": 640, "height": 480},
+    {"src": "cad-course/stand-1.webp", "alt": "A thin, flat blue box on the base plate: 60 mm wide, 80 mm deep and 5 mm high.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "two goal posts",
+    "intro": "<p>Build two thin posts, the same distance from the middle.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type Width <strong>5</strong>, Depth <strong>5</strong>, Height <strong>30</strong>.",
+     "Type Left / right <strong>-25</strong>, Front / back <strong>0</strong>, Above base <strong>0</strong>.",
+     "Press <strong>Box</strong> again. Type the same three sizes.",
+     "Type Left / right <strong>25</strong>, Front / back <strong>0</strong>, Above base <strong>0</strong>.",
+     "The middles are 50 mm apart, so the space between the posts is 45 mm."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "To move a shape to the left, I type 20 in Left / right.", "why": "Numbers above 0 go to the right. Left needs a minus sign.", "right": "To move a shape to the left, I type -20."},
+    {"wrong": "To bring a shape nearer to me, I type 20 in Front / back.", "why": "The front is the side below 0.", "right": "To bring a shape nearer to me, I type -20."},
+    {"wrong": "Above base is the height of the middle of the shape.", "why": "It measures to the lowest point of the shape.", "right": "Above base is the height of the lowest point."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Move left",
+     "task": "<p>Add a box. Put it 30 mm left of the middle, at Front / back 0, on the plate.</p>",
+     "solution": ["Press Box.", "Open Position and turn.", "Type -30 in Left / right, 0 in Front / back and 0 in Above base."],
+     "explain": "<ul class=\"pc-points\"><li>Left is a number below 0.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Medium",
+     "title": "A neat gap",
+     "task": "<p>Add two boxes that are 20 mm on every side. Put them side by side on the plate with a 10 mm gap, around the middle.</p>",
+     "solution": ["Press Box. Type 20, 20 and 20.", "Type Position -15, 0 and 0.", "Press Box. Type 20, 20 and 20.", "Type Position 15, 0 and 0."],
+     "explain": "<ul class=\"pc-points\"><li>The middles are 30 mm apart.</li><li>Each box takes 10 mm of that, which leaves a 10 mm gap.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Line at the front",
+     "task": "<p>Make a bar 40 mm wide, 10 mm deep and 5 mm high. Put its front edge at -30 on Front / back, on the plate, in the middle from left to right.</p>",
+     "solution": ["Press Box. Type Width 40, Depth 10 and Height 5.", "Half of the depth is 5, so the middle is at -30 + 5 = -25.", "Type Position 0, -25 and 0."],
+     "explain": "<ul class=\"pc-points\"><li>The position is the middle of the shape, not its edge.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Left / right 0 and Front / back 0 is the middle of the plate.",
+    "Above base 0 is on the plate."
+   ]
+  },
+  {
+   "id": "overlap",
+   "lesson": "build-the-back",
+   "title": "Join shapes with an overlap",
+   "intro": "<p>A design must be <strong>one solid piece</strong>, or the parts print loose. So you push one shape a little way into the other. Think of a candle pushed into a cake.</p>",
+   "terms": [
+    {"term": "Overlap", "say": "When two shapes share some space."}
+   ],
+   "steps": [
+    "Find the height of the top of the lower shape.",
+    "Take away 1 or 2 mm.",
+    "Type that number in <strong>Above base</strong> for the upper shape.",
+    "To centre shapes, press <strong>Select several</strong>, tap each one, then use <strong>Line up</strong>."
+   ],
+   "images": [
+    {"src": "cad-course/overlap.svg", "alt": "Two drawings from the side. On the left, a wall floats above a base with a gap: two pieces, marked with a cross. On the right, the wall goes 2 mm into the base: one piece, marked with a tick.", "width": 640, "height": 480},
+    {"src": "cad-course/stand-2.webp", "alt": "The blue base with a tall, thin yellow wall standing across the middle of it.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a shop sign on a foot",
+    "intro": "<p>A foot holds up a flat board. The board goes 2 mm into the foot.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type Width <strong>50</strong>, Depth <strong>20</strong>, Height <strong>6</strong>. Position 0, 0, 0.",
+     "Press <strong>Box</strong>. Type Width <strong>40</strong>, Depth <strong>4</strong>, Height <strong>30</strong>.",
+     "The foot is 6 mm high, and 6 - 2 = 4.",
+     "Type Left / right <strong>0</strong>, Front / back <strong>0</strong>, Above base <strong>4</strong>.",
+     "The whole sign is 4 + 30 = 34 mm high."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "The base is 6 mm high, so I put the wall 8 mm above the plate.", "why": "This leaves a 2 mm gap. You get two loose parts.", "right": "I put the wall 4 mm above the plate."},
+    {"wrong": "The two shapes look close, so they will print as one.", "why": "Looking close is not enough. A tiny gap still gives two parts.", "right": "The two shapes share 1 or 2 mm of space."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Work out the number",
+     "task": "<p>A base is 10 mm high. A post must go 1 mm into it. What is Above base for the post?</p>",
+     "solution": ["10 - 1 = 9.", "Above base is 9."],
+     "explain": "<ul class=\"pc-points\"><li>The bottom 1 mm of the post is inside the base.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A flag pole",
+     "task": "<p>Make a base 30 mm wide, 30 mm deep and 4 mm high. Add a pole 8 by 8 by 20 mm that goes 2 mm into it. Keep both in the middle.</p>",
+     "solution": ["Press Box. Type 30, 30 and 4. Position 0, 0, 0.", "Press Box. Type 8, 8 and 20.", "Type Position 0, 0 and 2."],
+     "explain": "<ul class=\"pc-points\"><li>4 - 2 = 2, so the pole starts 2 mm above the plate.</li><li>The whole model is 22 mm high.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Side by side",
+     "task": "<p>Join two boxes, each 20 mm on every side, from left to right. They must overlap by 2 mm, with the join in the middle of the plate.</p>",
+     "solution": ["Press Box. Type 20, 20 and 20. Position -9, 0, 0.", "Press Box. Type 20, 20 and 20. Position 9, 0, 0."],
+     "explain": "<ul class=\"pc-points\"><li>The left box ends at 1 and the right box starts at -1.</li><li>They share 2 mm, and the model is 38 mm wide.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Push shapes 1 or 2 mm into each other.",
+    "A gap means that you get two loose parts."
+   ]
+  },
+  {
+   "id": "holes-and-groups",
+   "lesson": "cut-a-window",
+   "title": "Holes and groups",
+   "intro": "<p>In CAD you use one shape to cut another, like a cookie cutter in dough. The cutter is called a <strong>hole</strong>. It only cuts after you group it with the solid shape.</p>",
+   "terms": [
+    {"term": "Hole", "say": "A shape that cuts other shapes in its group.", "eg": "Make hole"},
+    {"term": "Group", "say": "Shapes that are joined and act as one.", "eg": "Group"}
+   ],
+   "steps": [
+    "Add a shape that is the size of the hole.",
+    "Press <strong>Make hole</strong>. It turns grey and see-through.",
+    "Move it into the solid shape. Let it stick out on both sides.",
+    "Press <strong>Select several</strong>, tap both shapes, then press <strong>Group</strong>.",
+    "To change it later, press <strong>Ungroup</strong>."
+   ],
+   "images": [
+    {"src": "cad-course/hole-before-after.webp", "alt": "Two pictures from the 3D tool. Before: a grey, see-through diamond shape goes through a yellow wall. After: the wall has a diamond window.", "width": 1000, "height": 480},
+    {"src": "cad-course/window-shapes.svg", "alt": "Two walls with windows. The square window has a flat top, which can sag when it is printed. The diamond window has a sloping top, so each layer has something under it.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a small photo frame",
+    "intro": "<p>Cut a diamond in an upright square wall. A diamond has a sloping top, which prints well.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type Width <strong>40</strong>, Depth <strong>6</strong>, Height <strong>40</strong>. Position 0, 0, 0.",
+     "Press <strong>Box</strong>. Type Width <strong>18</strong>, Depth <strong>20</strong>, Height <strong>18</strong>.",
+     "In Position and turn, type <strong>45</strong> in Turn <strong>Y (green)</strong>.",
+     "Type Left / right <strong>0</strong>, Front / back <strong>0</strong>, Above base <strong>7</strong>.",
+     "Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I pressed Make hole, so the window is cut.", "why": "A hole cuts only when it is in the same <strong>group</strong> as the solid shape.", "right": "I press Make hole, then group the hole with the wall."},
+    {"wrong": "The wall is 6 mm deep, so the hole is 4 mm deep.", "why": "The hole stops inside the wall and does not go all the way through.", "right": "The hole is deeper than the wall and sticks out on both sides."},
+    {"wrong": "I group the hole with every shape in the design.", "why": "The hole then cuts all the solid shapes that it touches in that group.", "right": "I group the hole with only the shapes that it should cut."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which depth?",
+     "task": "<p>A wall is 8 mm deep. Which hole depth goes all the way through for sure: 5, 8 or 14 mm?</p>",
+     "solution": ["14 mm."],
+     "explain": "<ul class=\"pc-points\"><li>With the hole in the middle, it sticks out 3 mm at the front and the back.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A square ring",
+     "task": "<p>Make a block 40 by 40 by 10 mm. Cut a square hole, 20 by 20 mm, straight down through its middle.</p>",
+     "solution": ["Press Box. Type 40, 40 and 10. Position 0, 0, 0.", "Press Box. Type 20, 20 and 20. Position 0, 0, -5.", "Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The hole goes from -5 to 15, so it sticks out below and above.</li><li>The wall left on each side is 10 mm.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Two windows",
+     "task": "<p>Make a wall 60 mm wide, 5 mm deep and 30 mm high. Cut two diamond windows. Use 12 by 20 by 12 mm boxes, 15 mm left and right of the middle, 6 mm above the plate.</p>",
+     "solution": ["Press Box. Type 60, 5 and 30. Position 0, 0, 0.", "Press Box. Type 12, 20 and 12. Type 45 in Turn Y. Position -15, 0, 6. Press Make hole.", "Press Box. Type 12, 20 and 12. Type 45 in Turn Y. Position 15, 0, 6. Press Make hole.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>One group can hold more than one hole.</li><li>There is solid wall between the two windows.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Make hole, move it in, select both, Group.",
+    "A hole only cuts the shapes in its own group.",
+    "The hole must stick out on both sides to go all the way through."
+   ]
+  },
+  {
+   "id": "turning",
+   "lesson": "lean-it-back",
+   "title": "Turning shapes",
+   "intro": "<p>Every shape can turn in three ways. Think of a rocking chair, a wheel that faces you and a door. You measure each turn in <strong>degrees</strong>, and a quarter turn is 90.</p>",
+   "terms": [
+    {"term": "Degree", "say": "The unit for angles. A quarter turn is 90 degrees."}
+   ],
+   "steps": [
+    "Select the shape and open <strong>Position and turn</strong>.",
+    "Use <strong>X (red)</strong> to lean forwards or backwards.",
+    "Use <strong>Y (green)</strong> to turn like a wheel that faces you.",
+    "Use <strong>Z (blue)</strong> to turn like a door.",
+    "Check <strong>Above base</strong> again, because turning can move the lowest point."
+   ],
+   "images": [
+    {"src": "cad-course/lean-side-view.svg", "alt": "The phone stand from the side. The back leans away from the lip by 20 degrees. A phone rests on the base, against the lip, and leans on the back.", "width": 640, "height": 480},
+    {"src": "cad-course/stand-4.webp", "alt": "The phone stand. The yellow back with the diamond window now leans away from you.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a toy car ramp",
+    "intro": "<p>Tip a flat board so that its back end goes up.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type Width <strong>30</strong>, Depth <strong>60</strong>, Height <strong>4</strong>.",
+     "In Position and turn, type <strong>15</strong> in Turn <strong>X (red)</strong>.",
+     "Type <strong>0</strong> in Above base, so the low end rests on the plate.",
+     "Choose <strong>Right</strong> in the View list to see the slope from the side."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I want the top to lean away from me, so I type 20 in Turn X.", "why": "A number above 0 leans the top towards you. The minus sign changes the direction.", "right": "I type -20 in Turn X."},
+    {"wrong": "I turned the shape, so it is still at the right height.", "why": "A shape turns round its own middle, so its bottom edge moves.", "right": "I turned the shape, then checked Above base again."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make a diamond",
+     "task": "<p>Add a box. Turn it 45 degrees on Y, then stand it on the plate.</p>",
+     "solution": ["Press Box.", "Type 45 in Turn Y (green).", "Type 0 in Above base."],
+     "explain": "<ul class=\"pc-points\"><li>The box now rests on one edge.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Medium",
+     "title": "Turn like a door",
+     "task": "<p>Make a wall 40 mm wide, 6 mm deep and 30 mm high. Turn it so that it runs from front to back.</p>",
+     "solution": ["Press Box. Type 40, 6 and 30.", "Type 90 in Turn Z (blue)."],
+     "explain": "<ul class=\"pc-points\"><li>The long side now goes from front to back.</li><li>The height does not change.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "A leaning board",
+     "task": "<p>Make a board 40 mm wide, 4 mm deep and 50 mm high. Lean its top 30 degrees away from you and stand it on the plate.</p>",
+     "solution": ["Press Box. Type 40, 4 and 50.", "Type -30 in Turn X (red).", "Type 0 in Above base."],
+     "explain": "<ul class=\"pc-points\"><li>The minus sign leans the top away from you.</li><li>Choose Right in the View list to check it.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Turn X leans a shape forwards or backwards.",
+    "After you turn a shape, check Above base again.",
+    "A minus sign changes the direction."
+   ]
+  },
+  {
+   "id": "text",
+   "lesson": "add-your-name",
+   "title": "Text as a solid shape",
+   "intro": "<p>Text in the tool is a solid shape, so you can print it. <strong>Raised letters</strong> stick out, like the letters on a toy brick. New text lies flat, like a sheet of paper on a table.</p>",
+   "terms": [
+    {"term": "Letter height", "say": "How tall the letters are."},
+    {"term": "Thickness", "say": "How deep the letter shapes are, from one flat face to the other."}
+   ],
+   "steps": [
+    "Press <strong>Text</strong>. On a small screen, press <strong>Text and draw</strong> first.",
+    "Type your words in <strong>Your words</strong>.",
+    "Set the <strong>Letter height</strong> and the <strong>Thickness</strong>.",
+    "For an upright front, type <strong>90</strong> in Turn <strong>X (red)</strong>.",
+    "Sink the letters a little into the object, then group them."
+   ],
+   "images": [
+    {"src": "cad-course/raised-letters.svg", "alt": "Two blocks from the side. On the first, a letter sticks out and its bottom part is sunk into the block. On the second, a letter is cut into the block.", "width": 640, "height": 480},
+    {"src": "cad-course/text-turn.webp", "alt": "Two pictures from the 3D tool. On the left, the word ALEX lies flat on the plate. On the right, the same word stands up and faces the front.", "width": 1000, "height": 480}
+   ],
+   "example": {
+    "title": "a sign for a lab",
+    "intro": "<p>Put raised letters on the front of an upright board. The front of this board is at -3.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type Width <strong>80</strong>, Depth <strong>6</strong>, Height <strong>20</strong>. Position 0, 0, 0.",
+     "Press <strong>Text</strong> and type <strong>LAB</strong>. Letter height <strong>10</strong>, Thickness <strong>2</strong>.",
+     "Type <strong>90</strong> in Turn <strong>X (red)</strong>.",
+     "Type Left / right <strong>0</strong>, Front / back <strong>-3.5</strong>, Above base <strong>5</strong>.",
+     "The letters stick out 1.5 mm, and 0.5 mm is inside the board.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I put new text on the front of a wall without turning it.", "why": "The letters lie flat, so they do not face the front.", "right": "I turn the text 90 degrees on X first."},
+    {"wrong": "The letters float just in front of the wall.", "why": "A gap leaves the letters as loose pieces.", "right": "The letters go 0.5 mm into the wall."},
+    {"wrong": "I make the text a hole but do not group it.", "why": "Cut letters need a group, like every other hole.", "right": "I make the text a hole, sink it in and group it."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Flat letters",
+     "task": "<p>Add the word HI. Make the letters 15 mm high and 3 mm thick, and leave them lying flat.</p>",
+     "solution": ["Press Text.", "Type HI in Your words.", "Type 15 in Letter height and 3 in Thickness."],
+     "explain": "<ul class=\"pc-points\"><li>Flat text stands on the plate with its letters facing up.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Medium",
+     "title": "A desk label",
+     "task": "<p>Make a tag 60 by 30 by 4 mm. Add ART on top, 10 mm high and 2 mm thick, sunk 0.5 mm. Then group.</p>",
+     "solution": ["Press Box. Type 60, 30 and 4. Position 0, 0, 0.", "Press Text. Type ART. Letter height 10, Thickness 2.", "Type Position 0, 0 and 3.5.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The tag is 4 mm high, so 3.5 sinks the letters by 0.5 mm.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "A zoo sign",
+     "task": "<p>Make a board 70 mm wide, 5 mm deep and 25 mm high. Add ZOO to its front, 10 mm high, 2 mm thick, sunk 0.5 mm, 7.5 mm above the plate.</p>",
+     "solution": ["Press Box. Type 70, 5 and 25. Position 0, 0, 0.", "Press Text. Type ZOO. Letter height 10, Thickness 2.", "Type 90 in Turn X.", "Type Position 0, -3 and 7.5.", "Press Select several, then All, then Group."],
+     "explain": "<ul class=\"pc-points\"><li>The front of the board is at -2.5.</li><li>The letters go from -4 to -2, so 0.5 mm is inside the board.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Text is a solid shape. Sink it in a little so it is joined.",
+    "Turn text 90 degrees on X to make it stand up."
+   ]
+  },
+  {
+   "id": "save-and-export",
+   "lesson": "add-your-name",
+   "title": "Save it or export it",
+   "intro": "<p>The tool can make two kinds of file. <strong>Save</strong> keeps your design so that you can change it later. <strong>Export STL</strong> makes a file for a 3D printer.</p>",
+   "terms": [
+    {"term": "Design file", "say": "The file from Save, which keeps the separate parts."},
+    {"term": "STL file", "say": "A file for a 3D printer that holds only the finished shape."}
+   ],
+   "steps": [
+    "Group everything when the design is finished.",
+    "Press <strong>Save</strong> to get a design file.",
+    "Later, press <strong>File</strong>, then <strong>Open a design or STL file</strong>.",
+    "Press <strong>Export STL</strong> when you want a file to print."
+   ],
+   "images": [
+    {"src": "cad-course/stand-6.webp", "alt": "The finished phone stand. A blue base, a yellow back with a diamond window, and a green lip with the name ALEX in raised white letters.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "a sign with a new word",
+    "intro": "<p>You made a door sign last week. Now it needs a different word.</p>",
+    "explain": [
+     "Press <strong>File</strong>, then <strong>Open a design or STL file</strong>.",
+     "Choose your design file.",
+     "Select the group and press <strong>Ungroup</strong>.",
+     "Select the text and type the new word in <strong>Your words</strong>.",
+     "Group everything again, then press <strong>Save</strong>."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I keep only the STL file, so I can change the letters later.", "why": "An STL file holds only the finished shape. It has no separate parts.", "right": "I keep the design file from Save as well."},
+    {"wrong": "The course keeps my design, so I never need a copy.", "why": "The course keeps it only in this browser. A file is a safe extra copy.", "right": "I also press Save and keep the file."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which button?",
+     "task": "<p>You want to finish your design tomorrow on the same or another computer. Which button do you press?</p>",
+     "solution": ["Press Save.", "Take the design file with you."],
+     "explain": "<ul class=\"pc-points\"><li>A design file can be opened again and changed.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "For the printer",
+     "task": "<p>A friend with a 3D printer asks for your design. Which file do you send, and which button makes it?</p>",
+     "solution": ["Send the STL file.", "Press Export STL to make it."],
+     "explain": "<ul class=\"pc-points\"><li>Printer programs can open STL files.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Save and open",
+     "task": "<p>Make a box and save the design. Delete the box. Then get it back from your file.</p>",
+     "solution": ["Press Box, then Save.", "Select the box and press Delete.", "Press File, then Open a design or STL file.", "Choose the file that you saved."],
+     "explain": "<ul class=\"pc-points\"><li>Your file keeps the design even after you delete the shape.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Save keeps the design. Export STL is for the printer.",
+    "Group everything when the design is finished."
+   ]
+  }
+ ]
+}
