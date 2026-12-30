@@ -200,21 +200,21 @@
   }
 
   var CHARS = [
-    ["astro-orange", "Orange astronaut", "#f57c00", astroOrange],
-    ["astro-purple", "Purple astronaut", "#7b3fd1", astroPurple],
-    ["robot-box", "Teal box robot", "#00a3ad", robotBox],
-    ["robot-dome", "Raspberry dome robot", "#c2185b", robotDome],
-    ["robot-round", "Lime round robot", "#b4d61f", robotRound],
-    ["panda", "Panda", "#d92626", panda],
-    ["fox", "Fox", "#e8501e", fox],
-    ["otter", "Otter", "#85572f", otter],
-    ["owl", "Owl", "#2f6fe0", owl],
-    ["penguin", "Penguin", "#1f3358", penguin],
-    ["frog", "Frog", "#3fae3a", frog],
-    ["tiger", "Tiger", "#ffc21a", tiger],
-    ["octopus", "Octopus", "#f573c0", octopus],
-    ["bunny", "Bunny", "#7fe0c3", bunny],
-    ["vampire", "Vampire", "#a3122f", vampire],
+    ["astro-orange", "Astronaut Alan", "#f57c00", astroOrange],
+    ["astro-purple", "Astronaut Ava", "#7b3fd1", astroPurple],
+    ["robot-box", "Robot Rex", "#00a3ad", robotBox],
+    ["robot-dome", "Robot Ruby", "#c2185b", robotDome],
+    ["robot-round", "Robot Rio", "#b4d61f", robotRound],
+    ["panda", "Panda Penny", "#d92626", panda],
+    ["fox", "Freddie Fox", "#e8501e", fox],
+    ["otter", "Oscar Otter", "#85572f", otter],
+    ["owl", "Olly Owl", "#2f6fe0", owl],
+    ["penguin", "Penguin Pete", "#1f3358", penguin],
+    ["frog", "Freya Frog", "#3fae3a", frog],
+    ["tiger", "Tiger Tess", "#ffc21a", tiger],
+    ["octopus", "Octopus Opal", "#f573c0", octopus],
+    ["bunny", "Bunny Bella", "#7fe0c3", bunny],
+    ["vampire", "Vampire Vinny", "#a3122f", vampire],
     ["chef", "Chef Lyn", "#ff7a59", chef]
   ];
 
