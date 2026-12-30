@@ -2763,6 +2763,27 @@ def unit_revision_links(key, unit, built):
     return f'\n<p class="quiz-buttons unit-revision">{"".join(links)}</p>' if links and key == MIND_COURSE else ""
 
 
+def mind_terms():
+    """Terms of use shown under the mind maps; in line with the site's Terms of use and Licence pages."""
+    return (
+        '<section class="course-section"><h2 class="section-title">Terms of use for the mind maps</h2>'
+        '<p>These mind maps are free for everyone who wants to learn. They belong to Compute Lounge. By opening, '
+        'downloading or printing them, you agree to these terms.</p>'
+        '<h3>You may</h3><ul><li>view, download and print them for your own study</li>'
+        '<li>use them when you teach in a school or college</li>'
+        '<li>give printed or digital copies to your own students, free of charge</li>'
+        '<li>link to this page.</li></ul>'
+        '<h3>You may not, unless we have agreed first</h3><ul><li>sell them or charge people to see them</li>'
+        '<li>upload them to other websites or publish them again</li>'
+        '<li>change them and share the changed copy</li>'
+        '<li>remove, cover or crop the Compute Lounge logo</li>'
+        '<li>present them as your own work.</li></ul>'
+        '<p>The mind maps are a revision aid. We check them carefully, but cannot promise they are complete or up to '
+        'date, so always check the current Cambridge syllabus. Compute Lounge is not part of or endorsed by Cambridge.</p>'
+        '<p>See also our <a href="../terms.html">Terms of use</a> and <a href="../licence.html">Licence</a>. '
+        'To ask for permission, email <a href="mailto:info@computelounge.com">info@computelounge.com</a>.</p></section>')
+
+
 def mind_page(key, lessons, preview):
     """The mind maps landing page, in the style of the course page. Returns (description, content, structured data)."""
     course, maps = CATEGORIES[key][0], mind_maps(key)
@@ -2779,8 +2800,8 @@ def mind_page(key, lessons, preview):
         f'<section class="intro"><h1>{esc(course)} {MIND_CARD}</h1>'
         '<p class="lead no-clamp">Each mind map shows the key points of one theory unit on a page or two, so you can revise the whole unit at a '
         f'glance. Choose a unit to open its mind map in a new tab, then read it on screen or print it.</p>{everything}</section>'
-        f'<section class="course-section"><h2 class="section-title">Choose a unit</h2><ul class="mind-grid">{tiles}</ul>'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p></section></div>\n</article>\n'
+        f'<section class="course-section"><h2 class="section-title">Choose a unit</h2><ul class="mind-grid">{tiles}</ul></section>{mind_terms()}'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p></div>\n</article>\n'
         '<aside class="lesson-side page-side" aria-label="Course and site links">\n'
         f'{quick_links({"course_key": key, "unit": ""}, lessons, preview, here=MIND_PAGE)}{explore_card(inside=f"{key}/index.html")}</aside>\n</div>\n')
     description = (f"Free {course} 0417 mind maps for theory units {maps[0]['number']} to {maps[-1]['number']}. "
