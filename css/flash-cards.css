@@ -42,7 +42,7 @@
 .fc-stage { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); text-align: center; scroll-margin: 120px 0 40px; }
 /* Loose words on the left, sorted into a stack on the right. --p of the way along comes from the real progress (js/flash-cards.js). */
 .fc-sort { position: relative; height: 150px; margin-bottom: 10px; overflow: hidden; }
-.fc-sort i { position: absolute; left: var(--x); top: var(--y); max-width: 8rem; padding: 3px 9px; overflow: hidden; border-radius: 6px; font-style: normal; font-size: 0.82rem; white-space: nowrap; text-overflow: ellipsis; color: var(--text); background: var(--current-row); transform: rotate(var(--r)); transition: all 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) calc(var(--n) * 60ms); }
+.fc-sort i { position: absolute; left: var(--x); top: var(--y); max-width: 8rem; padding: 3px 9px; overflow: hidden; border-radius: 6px; font-style: normal; font-size: 0.82rem; white-space: nowrap; text-overflow: ellipsis; color: var(--text); background: var(--current-row); transform: rotate(var(--r)); transition: all 1.5s cubic-bezier(0.3, 0.9, 0.4, 1) calc(var(--n) * 150ms); }
 .fc-sort i.is-in { left: calc(min(78% - 4.5rem, 100% - 11.5rem) + var(--n) * 2px); top: calc(28px + var(--n) * 3px); width: 9rem; max-width: 9rem; height: 72px; padding: 24px 8px 0; background: #fff; color: #1b2738; font-weight: 700; box-shadow: 0 0 0 2px #6a35e8; transform: rotate(calc(var(--r) / 12)); }
 @media (prefers-reduced-motion: reduce) { .fc-sort { display: none; } .fc .pdf-bar > span { transition: none; } }
 
