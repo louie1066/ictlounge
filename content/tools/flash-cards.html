@@ -83,7 +83,10 @@
 <div class="fc-sections" data-sections role="group" aria-label="Sections"></div>
 </details>
 <div class="bb-row">
-<div class="np-field bb-time"><label for="fc-n">How many cards?</label><input type="number" id="fc-n" class="pdf-text" data-n min="1" inputmode="numeric"></div>
+<div class="np-field fc-many"><label for="fc-n">How many cards?</label>
+<p class="bb-size" id="fc-n-help">Tap a number, or type your own in the box.</p>
+<div class="fc-quick" data-quick role="group" aria-label="Quick choices for the number of cards"></div>
+<input type="number" id="fc-n" class="pdf-text" data-n min="1" inputmode="numeric" aria-describedby="fc-n-help"></div>
 <div class="np-field"><label for="fc-pick">Which ones?</label><select id="fc-pick" class="pdf-text" data-pick><option value="">The first ones, in order</option><option value="even">Spread evenly over the sections</option></select></div>
 <div class="np-field" data-put-box hidden><label for="fc-put">You already have cards</label><select id="fc-put" class="pdf-text" data-put><option value="add">Add to my cards</option><option value="replace">Replace my cards</option></select></div>
 </div>
