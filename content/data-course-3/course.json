@@ -1,0 +1,169 @@
+{
+ "title": "Data Analysis Advanced: Python and pandas",
+ "page_title": "Data Analysis with Python and pandas: Free Course",
+ "intro": "Take the step from spreadsheets and SQL to Python. You work with real Python and pandas on the page, with nothing to install, and open files with up to 100,000 bike trips. You learn to clean, explore and chart data, to test an idea, and to let a script do the boring work. Each section ends with a project.",
+ "description": "A free data analysis course with Python and pandas. Run real code in your browser, open CSV files, and clean, explore and chart 100,000 bike trips.",
+ "level": "Advanced",
+ "teaches": "Data analysis with Python: NumPy arrays, pandas DataFrames, reading CSV files, selecting and sorting, cleaning data, grouping, joining and reshaping, exploring data, charts with Matplotlib, hypothesis tests, simple prediction and automation",
+ "device_note": "Best on a computer. The lessons work on a phone too, but Python can take a minute to start.",
+ "before": "You need a little Python and the ideas from the first two data courses: <a href=\"../python-course/index.html\">Python Basic</a>, <a href=\"../data-course/index.html\">Data Analysis Basic</a> and the statistics in <a href=\"../data-course-2/index.html\">Data Analysis Intermediate</a>, Sections 6 to 8. See <a href=\"#before-you-start\">Before you start</a> to check. You do not need to know NumPy or pandas.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with examples. Click <strong>Try it</strong> to open an example and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what code will show, spot the bug and fill in the gaps as you go.",
+  "<strong>Code:</strong> you write Python in small blocks, called cells. Press <strong>Run</strong> on one cell, or <strong>Run all</strong>. <strong>Submit</strong> runs your code from the top and checks it. A yellow box explains any error in plain words.",
+  "<strong>Real Python:</strong> it runs inside your browser. The first lesson downloads it once (about 14 MB). After that, your browser keeps it, but it needs a moment to start on each page.",
+  "<strong>One story:</strong> the data is from Saltmarsh Bikes, a bike-hire company that we made up. No real people are in the data.",
+  "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below)."
+ ],
+ "should_know": {
+  "intro": "You should be able to:",
+  "items": [
+   {
+    "text": "use variables and print in Python;",
+    "link": "Python Basic, Section 2",
+    "href": "../python-course/index.html#section-2"
+   },
+   {
+    "text": "make a list in Python and get a value from it;",
+    "link": "Python Basic, Section 10",
+    "href": "../python-course/index.html#section-10"
+   },
+   {
+    "text": "explain why an empty value is not the same as zero;",
+    "link": "Data Analysis Basic, Section 2",
+    "href": "../data-course/index.html#section-2"
+   },
+   {
+    "text": "choose between the mean and the median;",
+    "link": "Data Analysis Intermediate, Section 6",
+    "href": "../data-course-2/index.html#section-6"
+   },
+   {
+    "text": "say why a small sample can give a wrong answer.",
+    "link": "Data Analysis Intermediate, Section 7",
+    "href": "../data-course-2/index.html#section-7"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Five quick questions. Answer them all, then click the button. Each wrong answer links to the lesson that teaches it.",
+  "questions": [
+   {
+    "ask": "price = 3 and hires = 5. What does print(price * hires) show?",
+    "options": [
+     "15",
+     "price * hires",
+     "8",
+     "35"
+    ],
+    "skill": "Variables",
+    "href": "../python-course/variables.html"
+   },
+   {
+    "ask": "days = [\"Mon\", \"Tue\", \"Wed\"]. What is days[0]?",
+    "options": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "3"
+    ],
+    "skill": "What is a list?",
+    "href": "../python-course/what-is-a-list.html"
+   },
+   {
+    "ask": "One trip has an empty cell for its minutes. What does the empty cell mean?",
+    "options": [
+     "We do not know the minutes",
+     "The trip took 0 minutes",
+     "The trip was cancelled",
+     "The trip was very long"
+    ],
+    "skill": "Missing Values: Empty Is Not Zero",
+    "href": "../data-course/missing-values.html"
+   },
+   {
+    "ask": "Most trips take about 20 minutes, but a few take many hours. Which number describes a normal trip best?",
+    "options": [
+     "The median",
+     "The mean",
+     "The biggest value",
+     "The total"
+    ],
+    "skill": "Mean or Median? Skewed Data",
+    "href": "../data-course-2/mean-or-median.html"
+   },
+   {
+    "ask": "You ask 5 customers and all of them are happy. What can you say about all 2,000 customers?",
+    "options": [
+     "Very little, because the sample is small",
+     "All of them are happy",
+     "Exactly 5 of them are happy",
+     "None of them are unhappy"
+    ],
+    "skill": "Bigger Samples, Smaller Error",
+    "href": "../data-course-2/bigger-samples-smaller-error.html"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Python for Data",
+   "summary": "Run Python one cell at a time, do maths on many numbers at once, and open your first CSV file with pandas.",
+   "picture": {
+    "src": "data-course-3/section-1-python-for-data.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A small code window with two cells. An arrow leads to a table with one highlighted column, and a raindrop is next to it"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "db": "rain.csv"
+  },
+  {
+   "number": 2,
+   "title": "Look, Select and Sort",
+   "summary": "Look at a new table, choose the columns and rows you need, sort them, and make new columns."
+  },
+  {
+   "number": 3,
+   "title": "Clean with pandas",
+   "summary": "Deal with missing values, untidy text, wrong types, dates and duplicates, and turn your steps into a function."
+  },
+  {
+   "number": 4,
+   "title": "Group, Join and Reshape",
+   "summary": "Get one answer for each group, join two tables safely, and change the shape of a table."
+  },
+  {
+   "number": 5,
+   "title": "Explore the Data",
+   "summary": "Plan an exploration, look at one column and then at two, follow time, and write down what you find."
+  },
+  {
+   "number": 6,
+   "title": "Charts with Matplotlib",
+   "summary": "Draw bars, lines, histograms and scatter plots that are easy to read, for everybody."
+  },
+  {
+   "number": 7,
+   "title": "Test an Idea",
+   "summary": "Find out if a difference is real or only chance, with shuffling, a t-test and an A/B test."
+  },
+  {
+   "number": 8,
+   "title": "Predict",
+   "summary": "Draw the best line through your data, measure how wrong it is, and make a simple forecast."
+  },
+  {
+   "number": 9,
+   "title": "Save Time with Automation",
+   "summary": "Read a whole folder of files, stop bad data, and let a script write the monthly report."
+  },
+  {
+   "number": 10,
+   "title": "Final Project: Where Should the New Station Go?",
+   "summary": "Plan, clean, join, test and report. Then take the final quiz and get your certificate."
+  }
+ ]
+}

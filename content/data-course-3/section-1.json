@@ -1,0 +1,1908 @@
+{
+ "lessons": [
+  {
+   "id": "why-analysts-use-python",
+   "title": "Why Analysts Use Python",
+   "summary": "See what a script does better than a spreadsheet, and run your first one on 100,000 bike trips.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same report, every Monday",
+     "html": "<p>Saltmarsh Bikes wants a report every Monday. By hand, someone opens the file, cleans it, counts the trips and writes the numbers down. The next Monday, it all starts again.</p><p>A person can forget a step. A <strong>script</strong> does not. It is a list of instructions that you write once and run again each week.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Script",
+       "say": "A list of instructions in a file. You can run it again at any time.",
+       "eg": "monday_report.py",
+       "mark": "monday_report.py"
+      }
+     ],
+     "image": {
+      "src": "data-course-3/script-or-by-hand.svg",
+      "alt": "Two ways to make a Monday report. By hand, you open, clean, count and write, then do it all again next Monday. With one script, you run the file monday_report.py and get the reports for Week 1, Week 2 and Week 3 with the same steps in the same order every time.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is the best one for a script?",
+     "options": [
+      "The same sales report, made every week",
+      "Adding up three numbers once",
+      "Choosing a colour for a poster",
+      "Writing a birthday card"
+     ],
+     "answer": 0,
+     "explain": "A script is most useful for a job with the same steps that comes back again and again."
+    },
+    {
+     "type": "learn",
+     "title": "Use code that is ready",
+     "html": "<p>You already know some Python. For data, you do not have to write everything yourself. You use a <strong>library</strong>.</p><!--term--><p>The most important library in this course is <strong>pandas</strong>. The name has nothing to do with the animal. It comes from “panel data”, a kind of table.</p><!--term--><p>This script opens a file with 100,000 trips and shows the table. Do not worry about each word yet. The next lessons explain them.</p>",
+     "terms": [
+      {
+       "word": "Library",
+       "say": "Code that other people wrote, ready for you to use.",
+       "eg": "pandas, NumPy",
+       "mark": "pandas, NumPy"
+      },
+      {
+       "word": "pandas",
+       "say": "A Python library for working with tables of data.",
+       "eg": "100,000 trips in one table",
+       "mark": "100,000 trips"
+      }
+     ],
+     "code": [
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "trips"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>. The first time, your browser gets Python (about 14 MB). It can take a minute on a phone.</li><li>Press <strong>Run</strong>. You see the first and the last rows, and the size of the table.</li><li>The names at the top, such as <code>trip_id</code> and <code>station</code>, are the columns.</li></ul>",
+     "cheat": [
+      {
+       "code": "import pandas as pd",
+       "say": "Gets pandas ready, with the short name pd."
+      },
+      {
+       "code": "pd.read_csv(file)",
+       "say": "Opens a CSV file as a table."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One question, one line",
+     "html": "<p>Which station is the busiest? In Excel, you would make a PivotTable. In SQL, you would write GROUP BY. In pandas, one short line counts the trips for each station.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "place = trips[\"station\"]",
+      "place.value_counts()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>. The code is in two blocks here. You learn about them in the next lesson.</li><li>Harbour is the busiest station, with 21,842 trips.</li><li>If the company sends a new file next week, you run the same script again. The steps stay the same.</li></ul>",
+     "cheat": [
+      {
+       "code": "place.value_counts()",
+       "say": "Counts how often each value comes, biggest first."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? When a script opens a file and counts the rows, the file on the disk changes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The script works on a copy in the computer’s memory. The file stays the same, unless your code saves something over it."
+    },
+    {
+     "type": "learn",
+     "title": "Three tools, three jobs",
+     "html": "<p>Python does not replace the tools you know. Good analysts choose the tool for the job.</p><ul><li><strong>Excel:</strong> a small table, a quick look, or a sheet that other people type in.</li><li><strong>SQL:</strong> getting the right rows out of a big database.</li><li><strong>Python:</strong> many steps, many rows, or a job that you repeat.</li></ul><p>A script is also a record. Another person can read it and see exactly what you did.</p>",
+     "remember": [
+      "A script does the same steps in the same way every time.",
+      "Your raw file does not change unless you save over it.",
+      "Excel is still a good choice for a small, quick job."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your friend has a list of 12 party guests and wants to sort it once. Which tool is enough?",
+     "options": [
+      "Excel",
+      "A Python script",
+      "A database",
+      "A new library"
+     ],
+     "answer": 0,
+     "explain": "It is a small job that you do once. A script would take longer to write than the job itself."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: members or visitors?",
+     "html": "<p>This script counts the trips for each station. The manager has a new question: <strong>how many trips were by members, and how many by visitors?</strong></p><ul><li>The answer is in the column <code>rider</code>.</li><li>Change <strong>one word</strong>, then press <strong>Run all</strong>.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "place = trips[\"station\"]",
+      "place.value_counts()"
+     ],
+     "hint": "In cell 2, change station to rider. Keep the quote marks.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Counts the trips of members and of visitors",
+       "test": "_last.to_dict() == {\"Member\": 61396, \"Visitor\": 38604}",
+       "fail": "Use the column <code>\"rider\"</code> and keep <code>value_counts()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "place = trips[\"rider\"]",
+      "place.value_counts()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the lost file",
+     "html": "<p>This script stops with an error. Press <strong>Run</strong> and read the yellow box. Then fix the file name.</p>",
+     "starter": [
+      "import pandas as pd",
+      "file = \"trip.csv\"",
+      "trips = pd.read_csv(file)",
+      "trips"
+     ],
+     "hint": "The file is called trips.csv, with an s.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the table with 100,000 trips",
+       "test": "len(_last) == 100000",
+       "fail": "Write the file name exactly: <code>\"trips.csv\"</code>. Keep <code>trips</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "trips"
+     ]
+    }
+   ],
+   "db": "trips.csv.gz"
+  },
+  {
+   "id": "run-a-data-page",
+   "title": "Run a Data Page, One Cell at a Time",
+   "summary": "Write code in small blocks, run them in the right order, and get your libraries ready.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Small blocks of code",
+     "html": "<p>Analysts do not write one long program and hope for the best. They write a little, run it, look at the answer, and then decide what to do next.</p><p>So a data page is made of <strong>cells</strong>.</p><!--term--><p>Python remembers what each cell made. The next cells can use it.</p>",
+     "terms": [
+      {
+       "word": "Cell",
+       "say": "A small block of code that you run on its own.",
+       "eg": "Cell 1 opens the file, cell 2 counts the rows",
+       "mark": "Cell 1"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "bikes = 30",
+      "",
+      "# Cell 2",
+      "trips = bikes * 4",
+      "trips"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>. Press <strong>Run</strong> on cell 1, then on cell 2.</li><li>Cell 1 says that it has nothing to show. It only made <code>bikes</code>.</li><li>Cell 2 shows 120. A cell shows the value on its <strong>last line</strong>, even without print.</li></ul>",
+     "cheat": [
+      {
+       "code": "trips",
+       "say": "A name alone on the last line of a cell shows its value."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/cells-share-memory.svg",
+      "alt": "Three cells are run from top to bottom. Cell 1, a = 30, puts a into what Python remembers. Cell 2, b = a * 2, uses a and puts in b, which is 60. Cell 3, print(b), uses b.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this cell show? Choose, then run it to check.",
+     "options": [
+      "7",
+      "5",
+      "6 and 7",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "A cell shows only the value on its last line. To show more than one value, use print.",
+     "predict": true,
+     "code": [
+      "a = 5",
+      "a + 1",
+      "a + 2"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The order matters",
+     "html": "<p>What if you run cell 2 before cell 1? Python does not know <code>bikes</code> yet, so it stops with a <strong>NameError</strong>. You did not break anything. Run the cells from the top.</p><p><strong>Restart Python</strong> makes Python forget every variable. Use it to check that your page still works from top to bottom.</p>",
+     "code": [
+      "# Cell 1",
+      "price = 3",
+      "",
+      "# Cell 2",
+      "hires = 250",
+      "price * hires"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>. Press <strong>Run</strong> on cell 2 only, and read the message.</li><li>Now press <strong>Run all</strong>. It runs every cell in order, so it works.</li><li>Press <strong>Restart Python</strong> and run cell 2 again. The NameError is back.</li></ul>",
+     "cheat": [
+      {
+       "code": "Run all",
+       "say": "Forgets the old variables, then runs every cell in order."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Cell 1 is bikes = 30 and cell 2 shows bikes * 4. You change 30 to 40 and run only cell 1. What does cell 2 show now?",
+     "options": [
+      "Still 120, until you run it again",
+      "160, because it changes by itself",
+      "An error",
+      "Nothing, because it is empty"
+     ],
+     "answer": 0,
+     "explain": "A spreadsheet works everything out again by itself. A data page does not. Run the cells below your change."
+    },
+    {
+     "type": "learn",
+     "title": "Get your libraries ready",
+     "html": "<p>A library is on the computer, but Python does not open it by itself. You <strong>import</strong> it once, in the first cell.</p><!--term--><p>The names are long, and you use them all the time. So everybody uses the same short names, called an <strong>alias</strong>.</p><!--term--><p>To use something from a library, write the alias, a full stop and the name: <code>np.mean</code> means “mean, from NumPy”.</p>",
+     "terms": [
+      {
+       "word": "Import",
+       "say": "Makes a library ready to use in your code.",
+       "eg": "import pandas as pd",
+       "mark": "import pandas"
+      },
+      {
+       "word": "Alias",
+       "say": "A short name for a library.",
+       "eg": "pd for pandas, np for NumPy",
+       "mark": "pd"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "import numpy as np",
+      "",
+      "# Cell 2",
+      "np.mean([4, 8, 6])"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The average of 4, 8 and 6 is 6.0.</li><li>After a restart, run the import cell first. Python has forgotten the libraries too.</li></ul>",
+     "cheat": [
+      {
+       "code": "import numpy as np",
+       "say": "Gets NumPy ready, with the short name np."
+      },
+      {
+       "code": "np.mean([4, 8, 6])",
+       "say": "Gives the average of the numbers."
+      }
+     ],
+     "remember": [
+      "Run the cells from top to bottom.",
+      "A cell can use what earlier cells made.",
+      "If you change a cell, run it again, and then run the cells below it."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the first cell of a data page.",
+     "code": [
+      "[[import]] pandas as [[pd]]",
+      "import [[numpy]] as np"
+     ],
+     "extra": [
+      "open",
+      "np",
+      "excel"
+     ],
+     "explain": "The word import comes first. pd is the alias for pandas, and np is the alias for NumPy."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The alias pd is a rule of Python. No other name would work.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "You could choose another name, but everybody uses pd and np. Your code is easier for other people to read if you do the same."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: put the cells in order",
+     "html": "<p>This page cannot run from top to bottom. Cell 1 uses <code>hires</code>, but cell 2 makes it.</p><ul><li>Change the cells so that <strong>Run all</strong> works.</li><li>The last cell should show the <code>income</code>: 3 for each hire.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "income = hires * 3",
+      "income",
+      "",
+      "# Cell 2",
+      "hires = 250"
+     ],
+     "hint": "Swap the code: hires = 250 goes in cell 1. The two lines with income go in cell 2.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last cell shows the income, 750",
+       "test": "_last == 750",
+       "fail": "Make <code>hires</code> in cell 1. In cell 2, work out <code>income</code> and put its name on the last line."
+      },
+      {
+       "type": "py",
+       "label": "Works out the income from the 250 hires",
+       "test": "hires == 250 and income == hires * 3",
+       "fail": "Keep <code>hires = 250</code> and <code>income = hires * 3</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "hires = 250",
+      "",
+      "# Cell 2",
+      "income = hires * 3",
+      "income"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: who is np?",
+     "html": "<p>Press <strong>Run all</strong> and read the message under cell 2. Something is missing in <strong>cell 1</strong>. Add it.</p>",
+     "starter": [
+      "# Cell 1",
+      "hires = [40, 55, 30]",
+      "",
+      "# Cell 2",
+      "np.sum(hires)"
+     ],
+     "hint": "np is the alias for NumPy. Write import numpy as np at the top of cell 1.",
+     "checks": [
+      {
+       "type": "code_has",
+       "label": "Imports NumPy with its alias",
+       "pattern": "^\\s*import\\s+numpy\\s+as\\s+np\\b",
+       "fail": "Write <code>import numpy as np</code> in cell 1."
+      },
+      {
+       "type": "py",
+       "label": "The last cell shows the total, 125",
+       "test": "_last == 125",
+       "fail": "Keep <code>np.sum(hires)</code> on the last line of cell 2."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import numpy as np",
+      "hires = [40, 55, 30]",
+      "",
+      "# Cell 2",
+      "np.sum(hires)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lists-and-numpy-arrays",
+   "title": "Lists and NumPy Arrays",
+   "summary": "Find out why a list is not enough for maths, and make your first array.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list is not made for maths",
+     "html": "<p>You know lists from Python Basic. They can hold anything: numbers, words, or other lists.</p><p>Here is the rain of three days, in millimetres. You want to double every number. Try <code>* 2</code>.</p>",
+     "code": [
+      "rain = [0, 4, 12]",
+      "rain * 2"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong> and press <strong>Run</strong>.</li><li>You get the list twice: <code>[0, 4, 12, 0, 4, 12]</code>. For a list, <code>* 2</code> means “repeat”.</li><li>With only a list, you would need a loop to double each number.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "An array is",
+     "html": "<p><strong>NumPy</strong> gives you something better for numbers.</p><!--term--><p>You turn a list into an <strong>array</strong>. Then <code>* 2</code> doubles every value.</p><!--term-->",
+     "terms": [
+      {
+       "word": "NumPy",
+       "say": "A Python library for fast maths with many numbers.",
+       "eg": "import numpy as np",
+       "mark": "numpy"
+      },
+      {
+       "word": "Array",
+       "say": "A row of values of one type, made for maths.",
+       "eg": "np.array([0, 4, 12])",
+       "mark": "np.array"
+      }
+     ],
+     "code": [
+      "import numpy as np",
+      "rain = np.array([0, 4, 12])",
+      "rain * 2"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong> and press <strong>Run</strong>: <code>array([ 0,  8, 24])</code>.</li><li>The spaces only line up the numbers. They do not matter.</li><li>Note the two pairs of brackets: round ones for <code>np.array</code>, square ones for the list inside.</li></ul>",
+     "cheat": [
+      {
+       "code": "np.array([0, 4, 12])",
+       "say": "Turns a list of numbers into an array."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/list-or-array.svg",
+      "alt": "Multiplying by 2 does different things. The list [0, 4, 12] * 2 gives [0, 4, 12, 0, 4, 12], so the list is repeated. The array [0, 4, 12] * 2 gives [0, 8, 24], so every number is doubled.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this code show? Choose, then run it to check.",
+     "options": [
+      "array([10, 20, 30])",
+      "[1, 2, 3, 1, 2, 3]",
+      "array([1, 2, 3])",
+      "60"
+     ],
+     "answer": 0,
+     "explain": "It is an array, so the sum works on every value: each number is multiplied by 10.",
+     "predict": true,
+     "code": [
+      "import numpy as np",
+      "a = np.array([1, 2, 3])",
+      "a * 10"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask the array for facts",
+     "html": "<p>An array can answer the usual questions itself. Write its name, a full stop and the question, with empty brackets at the end.</p><p>To get one value, use its position. As in a list, the first position is <strong>0</strong>.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "rain = np.array([0, 4, 12, 8])",
+      "",
+      "# Cell 2",
+      "print(\"Total:\", rain.sum())",
+      "print(\"Mean:\", rain.mean())",
+      "print(\"Most:\", rain.max())",
+      "print(\"First:\", rain[0])"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The total is 24, the mean is 6.0 and the most is 12.</li><li>Change a number in cell 1 and press <strong>Run all</strong> again. All the answers change.</li></ul>",
+     "cheat": [
+      {
+       "code": "rain.sum()",
+       "say": "Adds up all the values."
+      },
+      {
+       "code": "rain.mean()",
+       "say": "Gives the average."
+      },
+      {
+       "code": "rain.max()",
+       "say": "Gives the biggest value. min() gives the smallest."
+      },
+      {
+       "code": "rain[0]",
+       "say": "Gives the first value. Positions start at 0."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "temps = np.array([21, 25, 20]). What is temps[1]?",
+     "options": [
+      "25",
+      "21",
+      "20",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Position 0 is 21, so position 1 is the second value, 25."
+    },
+    {
+     "type": "learn",
+     "title": "One type of value",
+     "html": "<p>All the values in an array have the same type. If one of them is a word, NumPy turns <strong>all</strong> of them into text. Then you cannot do maths with them any more.</p>",
+     "code": [
+      "import numpy as np",
+      "np.array([0, \"none\", 12])"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong> and press <strong>Run</strong>. Look at the quote marks: <code>'0'</code> and <code>'12'</code> are text now.</li><li>The <code>U</code> in <code>dtype</code> tells you that the type is text.</li><li>Real files often have a word in a column of numbers. You learn to clean them in Section 3.</li></ul>",
+     "remember": [
+      "A list times 2 repeats the list. An array times 2 doubles every number.",
+      "Keep one type of value in an array. One word turns all the numbers into text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? np.array([5, \"ten\", 15]) can still add up 5 and 15, because those two are numbers.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The word changes the whole array into text. The 5 and the 15 are now text too."
+    },
+    {
+     "type": "fill",
+     "ask": "Make an array of temperatures and show the average.",
+     "code": [
+      "import numpy as np",
+      "t = np.[[array]]([21, 25, 20])",
+      "t.[[mean]]()"
+     ],
+     "extra": [
+      "list",
+      "sum",
+      "average"
+     ],
+     "explain": "np.array makes the array. NumPy calls the average the mean."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a warm week",
+     "html": "<p>The highest temperatures of four days were <strong>21, 25, 20 and 22</strong> degrees.</p><ul><li>Put them into an array called <code>temps</code>.</li><li>Show the <strong>mean</strong> on the last line.</li></ul>",
+     "starter": [
+      "import numpy as np",
+      "",
+      "# Your code here"
+     ],
+     "hint": "temps = np.array([21, 25, 20, 22]) makes the array. Then write temps.mean() on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "temps is an array with the four values",
+       "test": "type(temps).__name__ == \"ndarray\" and temps.tolist() == [21, 25, 20, 22]",
+       "fail": "Write <code>temps = np.array([21, 25, 20, 22])</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows the mean, 22.0",
+       "test": "abs(float(_last) - 22) < 0.001",
+       "fail": "Write <code>temps.mean()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import numpy as np",
+      "temps = np.array(",
+      "    [21, 25, 20, 22]",
+      ")",
+      "temps.mean()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a number in disguise",
+     "html": "<p>This code should show the total number of hires, but it stops with an error. One of the values is not a number. Find it and fix it.</p>",
+     "starter": [
+      "import numpy as np",
+      "hires = np.array(",
+      "    [40, 55, \"30\"]",
+      ")",
+      "hires.sum()"
+     ],
+     "hint": "\"30\" has quote marks, so it is text. Take the quote marks away.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows the total, 125",
+       "test": "int(_last) == 125",
+       "fail": "Change <code>\"30\"</code> to <code>30</code>, and keep <code>hires.sum()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import numpy as np",
+      "hires = np.array(",
+      "    [40, 55, 30]",
+      ")",
+      "hires.sum()"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "array-maths-and-masks",
+   "title": "Array Maths and Masks",
+   "summary": "Do one sum on every value at once, and keep only the values you want.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One sum for every value",
+     "html": "<p>Rain is measured in millimetres (mm). The manager wants centimetres (cm), and 10 mm is 1 cm. With <strong>array maths</strong>, you divide the whole array by 10 in one go.</p><!--term--><p>You can also add two arrays. Then NumPy adds the first value to the first, the second to the second, and so on.</p>",
+     "terms": [
+      {
+       "word": "Array maths",
+       "say": "One sum that works on every value at once.",
+       "eg": "rain * 2",
+       "mark": "rain * 2"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "am = np.array([2, 0, 5, 1])",
+      "pm = np.array([3, 4, 0, 1])",
+      "",
+      "# Cell 2",
+      "am + pm",
+      "",
+      "# Cell 3",
+      "am / 10"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 2 adds the rain of the morning (am) and the evening (pm): 5, 4, 5 and 2 mm.</li><li>Cell 3 gives the morning rain in centimetres. NumPy writes 0.0 as <code>0.</code> to save space.</li></ul>",
+     "cheat": [
+      {
+       "code": "am + pm",
+       "say": "Adds two arrays, value by value."
+      },
+      {
+       "code": "am / 10",
+       "say": "Divides every value by 10."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/array-maths.svg",
+      "alt": "Two arrays are added position by position. Morning 2, 0, 5, 1 plus evening 3, 4, 0, 1 gives day 5, 4, 5, 2. Lines join the boxes in the same position.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: two stations have 40 and 30 trips, with 10 and 15 bikes. What will this code show? Choose, then run it to check.",
+     "options": [
+      "array([4., 2.])",
+      "array([4., 3.])",
+      "array([50, 45])",
+      "2.8"
+     ],
+     "answer": 0,
+     "explain": "The first value is divided by the first, and the second by the second: 40 / 10 = 4 and 30 / 15 = 2. NumPy writes 4.0 as 4. to save space.",
+     "predict": true,
+     "code": [
+      "import numpy as np",
+      "trips = np.array([40, 30])",
+      "bikes = np.array([10, 15])",
+      "trips / bikes"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two arrays need the same length",
+     "html": "<p>Value by value works only if every value has a partner. This code has three mornings but only two evenings, so it stops with an error <strong>on purpose</strong>.</p>",
+     "code": [
+      "import numpy as np",
+      "am = np.array([2, 0, 5])",
+      "pm = np.array([3, 4])",
+      "am + pm"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, press <strong>Run</strong> and read the yellow box.</li><li>Add a third number to <code>pm</code> and run it again. Now it works.</li><li>This error is useful. It tells you that some data is missing.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Ask a yes or no question",
+     "html": "<p>Which days had more than 5 mm of rain? Ask the array: <code>rain &gt; 5</code>. You get one answer for each day, True or False. This row of answers is a <strong>mask</strong>.</p><!--term--><p>Put the mask in square brackets after the array. You keep only the values where the mask is True.</p>",
+     "terms": [
+      {
+       "word": "Mask",
+       "say": "A True or False for each value. It chooses which values to keep.",
+       "eg": "rain > 5",
+       "mark": "rain > 5"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "rain = np.array(",
+      "    [0, 4, 12, 0, 7]",
+      ")",
+      "",
+      "# Cell 2",
+      "wet = rain > 5",
+      "wet",
+      "",
+      "# Cell 3",
+      "rain[wet]"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 2 shows the mask. The third and the fifth answer are True.</li><li>Cell 3 shows the values that stay: 12 and 7.</li></ul>",
+     "cheat": [
+      {
+       "code": "wet = rain > 5",
+       "say": "Makes a mask: True or False for each value."
+      },
+      {
+       "code": "rain[wet]",
+       "say": "Keeps the values where the mask is True."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/mask.svg",
+      "alt": "The rain values are 0, 4, 12, 0 and 7. The question rain > 5 makes a mask: False, False, True, False, True. Only 12 and 7 are kept. True counts as 1, so the sum of the mask is 2.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which mask is True for the days with no rain at all?",
+     "options": [
+      "rain == 0",
+      "rain = 0",
+      "rain > 0",
+      "rain < 0"
+     ],
+     "answer": 0,
+     "explain": "Two equals signs compare. One equals sign gives a value to a name, so rain = 0 would replace your data with 0."
+    },
+    {
+     "type": "learn",
+     "title": "Count with a mask",
+     "html": "<p>True counts as 1 and False counts as 0. So the <strong>sum</strong> of a mask tells you how many values pass the test.</p><p>The <strong>mean</strong> of a mask is the share. 0.4 means 40 percent.</p>",
+     "code": [
+      "# Cell 1",
+      "import numpy as np",
+      "rain = np.array(",
+      "    [0, 4, 12, 0, 7]",
+      ")",
+      "wet = rain > 5",
+      "",
+      "# Cell 2",
+      "print(\"Days:\", wet.sum())",
+      "print(\"Share:\", wet.mean())"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>2 of the 5 days had more than 5 mm of rain. That is a share of 0.4.</li><li>Change 5 to 0 in cell 1 and run it again: 3 days had some rain.</li></ul>",
+     "cheat": [
+      {
+       "code": "wet.sum()",
+       "say": "Counts how many are True."
+      },
+      {
+       "code": "wet.mean()",
+       "say": "Gives the share that is True, such as 0.4."
+      }
+     ],
+     "remember": [
+      "A mask is the answer to a yes or no question about every value.",
+      "True counts as 1, so the sum of a mask tells you how many.",
+      "Two arrays must have the same length before you add them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "mask = np.array([True, False, True, True]). What is mask.sum()?",
+     "options": [
+      "3",
+      "4",
+      "1",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "Three values are True, and each True counts as 1."
+    },
+    {
+     "type": "fill",
+     "ask": "Count the days with 25 degrees or more.",
+     "code": [
+      "import numpy as np",
+      "t = np.array([21, 25, 20, 26])",
+      "hot = t [[>=]] 25",
+      "hot.[[sum]]()"
+     ],
+     "extra": [
+      ">",
+      "==",
+      "max",
+      "mean"
+     ],
+     "explain": ">= means “25 or more”, so the day with exactly 25 counts too. The sum of the mask is 2."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the long trips",
+     "html": "<p>Here are the minutes of six trips. Show only the trips that took <strong>more than 40 minutes</strong>.</p><ul><li>Make a mask called <code>long</code>.</li><li>On the last line, show the minutes that you keep.</li></ul>",
+     "starter": [
+      "import numpy as np",
+      "minutes = np.array(",
+      "    [12, 45, 8, 75, 30, 62]",
+      ")"
+     ],
+     "hint": "First long = minutes > 40. Then minutes[long] on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "long is a mask with True for the trips over 40 minutes",
+       "test": "long.tolist() == [False, True, False, True, False, True]",
+       "fail": "Write <code>long = minutes &gt; 40</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows 45, 75 and 62",
+       "test": "_last.tolist() == [45, 75, 62]",
+       "fail": "Put the mask in square brackets: <code>minutes[long]</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import numpy as np",
+      "minutes = np.array(",
+      "    [12, 45, 8, 75, 30, 62]",
+      ")",
+      "long = minutes > 40",
+      "minutes[long]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing day",
+     "html": "<p>A busy day has <strong>at least 300</strong> hires. This code should count the busy days, but it finds only 1. Look at the data. There are 2. Fix the mask.</p>",
+     "starter": [
+      "import numpy as np",
+      "hires = np.array(",
+      "    [210, 300, 180, 405]",
+      ")",
+      "busy = hires > 300",
+      "busy.sum()"
+     ],
+     "hint": "“At least 300” includes 300 itself. Use >= instead of >.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "busy is True for 300 and for 405",
+       "test": "busy.tolist() == [False, True, False, True]",
+       "fail": "“At least 300” means 300 or more: <code>hires &gt;= 300</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows 2",
+       "test": "int(_last) == 2",
+       "fail": "Keep <code>busy.sum()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import numpy as np",
+      "hires = np.array(",
+      "    [210, 300, 180, 405]",
+      ")",
+      "busy = hires >= 300",
+      "busy.sum()"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "series-and-dataframes",
+   "title": "Series and DataFrames",
+   "summary": "Build a table in pandas, take one column out of it, and use masks on it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table in pandas",
+     "html": "<p>An array is one row of values. Real data has columns with names, such as the day and the rain. For this, pandas has the <strong>DataFrame</strong>.</p><!--term--><p>You can build a small one from lists. In the curly brackets, write each column name, a colon and the list of its values.</p>",
+     "terms": [
+      {
+       "word": "DataFrame",
+       "say": "A table in pandas, with named columns.",
+       "eg": "days and rain",
+       "mark": "days and rain"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "day = [\"Mon\", \"Tue\", \"Wed\"]",
+      "mm = [0, 4, 12]",
+      "df = pd.DataFrame(",
+      "    {\"day\": day, \"rain\": mm}",
+      ")",
+      "df"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong> and press <strong>Run</strong>.</li><li>Each list is now a column, with its name at the top.</li><li>People often use the name <code>df</code> for a DataFrame. You can choose a clearer name, such as <code>days</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.DataFrame({...})",
+       "say": "Builds a table. Each name in the {} is a column."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Rows have labels too",
+     "html": "<p>Look at the numbers 0, 1 and 2 on the left. They are not a column of your data. They are the <strong>index</strong>.</p><!--term--><p>You can choose your own labels. Here, the days are the index.</p>",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "The labels of the rows. They start at 0 if you do not choose your own.",
+       "eg": "0, 1, 2",
+       "mark": "0, 1, 2"
+      }
+     ],
+     "code": [
+      "import pandas as pd",
+      "day = [\"Mon\", \"Tue\", \"Wed\"]",
+      "mm = [0, 4, 12]",
+      "df = pd.DataFrame(",
+      "    {\"rain\": mm}, index=day",
+      ")",
+      "df"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong> and press <strong>Run</strong>.</li><li>Mon, Tue and Wed are the labels now. The table has only one column, rain.</li><li>In this section, you keep the numbers that pandas gives you.</li></ul>",
+     "cheat": [
+      {
+       "code": "index=day",
+       "say": "Uses your own labels for the rows."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A DataFrame with 5 rows has the usual index. What is the label of the last row?",
+     "options": [
+      "4",
+      "5",
+      "0",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The labels start at 0, so five rows have the labels 0, 1, 2, 3 and 4."
+    },
+    {
+     "type": "learn",
+     "title": "One column is a Series",
+     "html": "<p>To take one column out of the table, write its name in square brackets, with quote marks. You get a <strong>Series</strong>.</p><!--term--><p>A Series can do everything that an array can: sum, mean, max and array maths. It also keeps its index.</p>",
+     "terms": [
+      {
+       "word": "Series",
+       "say": "One column of a DataFrame.",
+       "eg": "df[\"rain\"]",
+       "mark": "df[\"rain\"]"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "day = [\"Mon\", \"Tue\", \"Wed\"]",
+      "mm = [0, 4, 12]",
+      "df = pd.DataFrame(",
+      "    {\"day\": day, \"rain\": mm}",
+      ")",
+      "",
+      "# Cell 2",
+      "df[\"rain\"]",
+      "",
+      "# Cell 3",
+      "df[\"rain\"].sum()",
+      "",
+      "# Cell 4",
+      "df[\"rain\"] / 10"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 2 shows the column with its index.</li><li>Cell 3 shows the total, 16. Cell 4 shows the rain in centimetres.</li></ul>",
+     "cheat": [
+      {
+       "code": "df[\"rain\"]",
+       "say": "Takes one column out of the table."
+      },
+      {
+       "code": "df[\"rain\"].sum()",
+       "say": "Adds up the column."
+      }
+     ],
+     "image": {
+      "src": "data-course-3/dataframe-parts.svg",
+      "alt": "A pandas table with index 0, 1, 2 and columns day (Mon, Tue, Wed) and rain (0, 4, 12). Labels show the index, the column names, the highlighted rain column as one Series, df[\"rain\"], and the whole table as a DataFrame.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The table has the columns day and rain. What happens with df[\"Rain\"]?",
+     "options": [
+      "Python stops with a KeyError",
+      "You get the column rain",
+      "You get an empty column",
+      "pandas makes a new column"
+     ],
+     "answer": 0,
+     "explain": "A column name must match exactly, with the same capital letters. The yellow box says “Did you mean rain?”"
+    },
+    {
+     "type": "learn",
+     "title": "Masks on a table",
+     "html": "<p>A mask works on a DataFrame too. Ask the question about <strong>one column</strong>. Then put the mask in the square brackets of the <strong>table</strong>. You keep the whole rows.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "day = [\"Mon\", \"Tue\", \"Wed\"]",
+      "mm = [0, 4, 12]",
+      "df = pd.DataFrame(",
+      "    {\"day\": day, \"rain\": mm}",
+      ")",
+      "",
+      "# Cell 2",
+      "wet = df[\"rain\"] > 3",
+      "wet",
+      "",
+      "# Cell 3",
+      "df[wet]"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>Cell 3 shows two whole rows, Tuesday and Wednesday.</li><li>Look at the index: 1 and 2. The rows keep their labels, so you can find them again in the big table.</li></ul>",
+     "cheat": [
+      {
+       "code": "df[wet]",
+       "say": "Keeps the whole rows where the mask is True."
+      }
+     ],
+     "remember": [
+      "A DataFrame is the table. A Series is one column.",
+      "Write a column name exactly as it is in the table. “Rain” and “rain” are different.",
+      "Array maths and masks work on a Series too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? After df[wet], the rows that you left out are deleted from df.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "df[wet] gives a new, smaller table. The table df still has all its rows."
+    },
+    {
+     "type": "fill",
+     "ask": "A table called shops has the columns name and bikes. Complete the code.",
+     "code": [
+      "import pandas as pd",
+      "shops = pd.[[DataFrame]](",
+      "    {\"name\": [\"Park\", \"Pier\"],",
+      "     \"bikes\": [12, 25]}",
+      ")",
+      "shops[\"[[bikes]]\"].[[sum]]()"
+     ],
+     "extra": [
+      "Series",
+      "name",
+      "total"
+     ],
+     "explain": "pd.DataFrame builds the table. The brackets with the column name take out one Series, and sum adds it up: 37 bikes."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: build a table",
+     "html": "<p>The two lists are ready. Make a DataFrame called <code>stations</code>.</p><ul><li>The columns are called <code>name</code> and <code>bikes</code>.</li><li>Show the table on the last line.</li></ul>",
+     "starter": [
+      "import pandas as pd",
+      "n = [\"Harbour\", \"Castle\"]",
+      "b = [40, 20]"
+     ],
+     "hint": "stations = pd.DataFrame({\"name\": n, \"bikes\": b}), then stations on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "stations has the columns name and bikes",
+       "test": "list(stations.columns) == [\"name\", \"bikes\"]",
+       "fail": "Write the column names in quote marks: <code>{\"name\": n, \"bikes\": b}</code>."
+      },
+      {
+       "type": "py",
+       "label": "The table has the right values",
+       "test": "stations[\"name\"].tolist() == [\"Harbour\", \"Castle\"] and stations[\"bikes\"].tolist() == [40, 20]",
+       "fail": "Use the list <code>n</code> for the names and the list <code>b</code> for the bikes."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows the table",
+       "test": "type(_last).__name__ == \"DataFrame\" and _last.equals(stations)",
+       "fail": "Write <code>stations</code> alone on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import pandas as pd",
+      "n = [\"Harbour\", \"Castle\"]",
+      "b = [40, 20]",
+      "stations = pd.DataFrame(",
+      "    {\"name\": n, \"bikes\": b}",
+      ")",
+      "stations"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the big stations",
+     "html": "<p>Show the <strong>whole rows</strong> of the stations with <strong>more than 22</strong> bikes.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "n = [\"Harbour\", \"Castle\",",
+      "     \"Market\"]",
+      "b = [40, 20, 25]",
+      "df = pd.DataFrame(",
+      "    {\"name\": n, \"bikes\": b}",
+      ")",
+      "",
+      "# Cell 2",
+      "# Your mask here"
+     ],
+     "hint": "big = df[\"bikes\"] > 22 makes the mask. Then df[big] on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the rows of Harbour and Market",
+       "test": "_last[\"name\"].tolist() == [\"Harbour\", \"Market\"] and list(_last.columns) == [\"name\", \"bikes\"]",
+       "fail": "Ask about one column, <code>df[\"bikes\"] &gt; 22</code>, and put the mask in <code>df[...]</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "n = [\"Harbour\", \"Castle\",",
+      "     \"Market\"]",
+      "b = [40, 20, 25]",
+      "df = pd.DataFrame(",
+      "    {\"name\": n, \"bikes\": b}",
+      ")",
+      "",
+      "# Cell 2",
+      "big = df[\"bikes\"] > 22",
+      "df[big]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the capital letter",
+     "html": "<p>This code should show the total number of bikes. Press <strong>Run</strong>, read the yellow box and fix the code.</p>",
+     "starter": [
+      "import pandas as pd",
+      "n = [\"Park\", \"Beach\"]",
+      "b = [12, 25]",
+      "df = pd.DataFrame(",
+      "    {\"name\": n, \"bikes\": b}",
+      ")",
+      "df[\"Bikes\"].sum()"
+     ],
+     "hint": "The column is called bikes, with a small b.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows the total, 37",
+       "test": "int(_last) == 37",
+       "fail": "Use the exact name of the column: <code>df[\"bikes\"].sum()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import pandas as pd",
+      "n = [\"Park\", \"Beach\"]",
+      "b = [12, 25]",
+      "df = pd.DataFrame(",
+      "    {\"name\": n, \"bikes\": b}",
+      ")",
+      "df[\"bikes\"].sum()"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "read-a-csv-file",
+   "title": "Read a CSV File",
+   "summary": "Open real files with pandas, check their size, and ask them a question.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table in a text file",
+     "html": "<p>Nobody types 100,000 trips into a list. The data comes in a file, and the most common kind is the <strong>CSV file</strong>. The letters stand for “comma-separated values”.</p><!--term--><p>Open one in a text editor and you see only plain text. Each line is a row, and a comma starts the next column. Excel, Google Sheets and databases can all save CSV files.</p>",
+     "terms": [
+      {
+       "word": "CSV file",
+       "say": "A text file that holds a table, with commas between the values.",
+       "eg": "2026-08-01,7.2,21",
+       "mark": "2026-08-01,7.2,21"
+      }
+     ],
+     "image": {
+      "src": "data-course-3/csv-to-dataframe.svg",
+      "alt": "The text file rain.csv has the headings date, rain_mm and max_temp and three lines of values. A comma starts the next column and a new line starts the next row. pd.read_csv turns it into a table with index 0, 1, 2: 2026-08-01, 7.2, 21; 2026-08-02, 4.3, 25; and 2026-08-03, 0.0, 20.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is usually on the first line of a CSV file?",
+     "options": [
+      "The names of the columns",
+      "The biggest value",
+      "The name of the file",
+      "The number of rows"
+     ],
+     "answer": 0,
+     "explain": "pandas uses the first line for the column names, unless you tell it something else."
+    },
+    {
+     "type": "learn",
+     "title": "Open it with pandas",
+     "html": "<p>One line of code opens the file and gives you a DataFrame.</p><!--term--><p>The file <code>rain.csv</code> has the weather of August 2026 at Saltmarsh Bikes, one row for each day. Always look at the first rows before you do anything else. <code>head()</code> shows the first five.</p>",
+     "terms": [
+      {
+       "word": "read_csv",
+       "say": "Opens a CSV file as a DataFrame.",
+       "eg": "pd.read_csv(\"rain.csv\")",
+       "mark": "read_csv"
+      }
+     ],
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "rain.head()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>There are three columns: the date, the rain in millimetres and the highest temperature in degrees.</li><li>Write <code>rain.head(10)</code> to see ten rows.</li></ul>",
+     "cheat": [
+      {
+       "code": "pd.read_csv(\"rain.csv\")",
+       "say": "Opens the file as a DataFrame."
+      },
+      {
+       "code": "rain.head()",
+       "say": "Shows the first 5 rows."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Check what you have",
+     "html": "<p>Did the whole file arrive? <code>shape</code> tells you the number of rows and the number of columns, in this order. August has 31 days, so you expect 31 rows.</p><p>Write <code>shape</code> <strong>without</strong> brackets at the end. It is a fact about the table, not a job for it to do.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "rain.shape"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>: <code>(31, 3)</code>.</li><li>31 rows and 3 columns. Nothing is missing.</li><li>The line with the column names does not count as a row.</li></ul>",
+     "cheat": [
+      {
+       "code": "rain.shape",
+       "say": "Gives (rows, columns). No brackets at the end."
+      }
+     ],
+     "remember": [
+      "Look at the first rows before you do anything else.",
+      "Check the number of rows and columns with shape.",
+      "“FileNotFoundError” usually means that the file name is wrong."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "trips.shape gives (100000, 6). What does the 6 mean?",
+     "options": [
+      "The table has 6 columns",
+      "The table has 6 rows",
+      "6 values are missing",
+      "The first trip took 6 minutes"
+     ],
+     "answer": 0,
+     "explain": "shape always gives the rows first and the columns second."
+    },
+    {
+     "type": "learn",
+     "title": "Ask a big file a question",
+     "html": "<p>Everything you know works on a file too. This page opens 100,000 trips and keeps only the ones of more than 60 minutes.</p>",
+     "code": [
+      "# Cell 1",
+      "import pandas as pd",
+      "file = \"trips.csv\"",
+      "trips = pd.read_csv(file)",
+      "",
+      "# Cell 2",
+      "long = trips[\"minutes\"] > 60",
+      "trips[long]",
+      "",
+      "# Cell 3",
+      "long.mean()"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run all</strong>.</li><li>The line under the table says that there are 5,076 long trips.</li><li>Cell 3 shows 0.05076. About 5 percent of the trips took more than an hour.</li><li>Change 60 to 120 and run it again.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? read_csv changes the file rain.csv into a pandas file.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The file stays as it is. pandas makes a DataFrame in the computer’s memory."
+    },
+    {
+     "type": "fill",
+     "ask": "Open the file and show the first rows.",
+     "code": [
+      "import pandas as pd",
+      "rain = pd.[[read_csv]](",
+      "    \"[[rain.csv]]\"",
+      ")",
+      "rain.[[head]]()"
+     ],
+     "extra": [
+      "open_csv",
+      "rain",
+      "first",
+      "shape"
+     ],
+     "explain": "read_csv opens the file. The name needs its ending, .csv, and quote marks. head() shows the first five rows."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how big is the file?",
+     "html": "<p>Open the file <strong>trips.csv</strong> and show how many rows and columns it has.</p>",
+     "starter": [
+      "import pandas as pd",
+      "",
+      "# Open trips.csv"
+     ],
+     "hint": "trips = pd.read_csv(\"trips.csv\"), then trips.shape on the last line, without brackets.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows the size of the table",
+       "test": "tuple(_last) == (100000, 6)",
+       "fail": "Open <code>\"trips.csv\"</code> with <code>pd.read_csv</code> and put <code>shape</code> on the last line."
+      },
+      {
+       "type": "code_has",
+       "label": "Opens the file with read_csv",
+       "pattern": "\\bread_csv\\s*\\(",
+       "fail": "Use <code>pd.read_csv</code> to open the file."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import pandas as pd",
+      "trips = pd.read_csv(",
+      "    \"trips.csv\"",
+      ")",
+      "trips.shape"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the hottest day",
+     "html": "<p>What was the highest temperature in August 2026? Show the <strong>biggest</strong> value of the column <code>max_temp</code>.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "rain.head()"
+     ],
+     "hint": "rain[\"max_temp\"] takes out the column. Add .max() at the end.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last line shows 26",
+       "test": "int(_last) == 26",
+       "fail": "Take out the column <code>rain[\"max_temp\"]</code>, then ask for <code>.max()</code>."
+      },
+      {
+       "type": "code_has",
+       "label": "Works it out from the column",
+       "pattern": "max_temp",
+       "fail": "Use the column <code>max_temp</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "rain[\"max_temp\"].max()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: not found",
+     "html": "<p>This page cannot open its file. Press <strong>Run all</strong> and read the message. Fix cell 1.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.cvs\")",
+      "",
+      "# Cell 2",
+      "rain.shape"
+     ],
+     "hint": "The last three letters are in the wrong order: .csv, not .cvs.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "The last cell shows (31, 3)",
+       "test": "tuple(_last) == (31, 3)",
+       "fail": "The file is called <code>\"rain.csv\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "rain.shape"
+     ]
+    }
+   ],
+   "db": "rain.csv trips.csv.gz"
+  },
+  {
+   "id": "rain-gauge",
+   "title": "Quiz and Project: Rain Gauge",
+   "summary": "Check what you know, then study the rain of one month for the manager.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 in a nutshell",
+     "html": "<ul><li>A <strong>script</strong> repeats the same steps every time. A <strong>library</strong> is code that is ready to use.</li><li>Run the <strong>cells</strong> from top to bottom. The last line of a cell shows its value.</li><li><strong>Array maths</strong> works on every value at once. A <strong>mask</strong> answers a yes or no question about every value.</li><li>A <strong>DataFrame</strong> is a table, and a <strong>Series</strong> is one column.</li><li><strong>read_csv</strong> opens a file. Check it with <code>head()</code> and <code>shape</code>.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line gets pandas ready with its usual alias?",
+     "options": [
+      "import pandas as pd",
+      "import pd as pandas",
+      "open pandas as pd",
+      "pandas = import(pd)"
+     ],
+     "answer": 0,
+     "explain": "First the real name of the library, then as, then the short name."
+    },
+    {
+     "type": "quiz",
+     "ask": "You press Restart Python and then run only cell 3. You get a NameError. What should you do?",
+     "options": [
+      "Run the cells from the top",
+      "Write cell 3 again",
+      "Load the page again",
+      "Delete cell 1"
+     ],
+     "answer": 0,
+     "explain": "Python has forgotten what the cells above made. Run all does it for you."
+    },
+    {
+     "type": "quiz",
+     "ask": "a = np.array([1, 5]). What is a * 3?",
+     "options": [
+      "array([ 3, 15])",
+      "[1, 5, 1, 5, 1, 5]",
+      "18",
+      "array([1, 5, 3])"
+     ],
+     "answer": 0,
+     "explain": "Array maths multiplies every value: 1 times 3 and 5 times 3."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does (rain > 10).sum() tell you?",
+     "options": [
+      "How many days had more than 10 mm",
+      "The total rain of the wet days",
+      "The rain of the wettest day",
+      "The average rain"
+     ],
+     "answer": 0,
+     "explain": "rain > 10 is a mask. Each True counts as 1, so the sum is the number of days."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? df[\"rain\"] is a DataFrame with one column.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It is a Series: one column on its own, with its index."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code gives the number of rows and columns of df?",
+     "options": [
+      "df.shape",
+      "df.shape()",
+      "df.head()",
+      "df.size(rows)"
+     ],
+     "answer": 0,
+     "explain": "shape has no brackets at the end. With brackets, Python stops with a TypeError."
+    },
+    {
+     "type": "code",
+     "title": "Rain Gauge 1 of 7: open the file (1 mark)",
+     "html": "<p>It is 1 September 2026. The manager asks: <strong>how wet was August?</strong> The answer is in the file <code>rain.csv</code>.</p><ul><li>Open the file as a DataFrame called <code>rain</code>.</li><li>Show the first five rows.</li></ul>",
+     "starter": [
+      "import pandas as pd",
+      "",
+      "# Open rain.csv"
+     ],
+     "hint": "rain = pd.read_csv(\"rain.csv\"), then rain.head() on the last line.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "rain holds the file",
+       "test": "rain.equals(__import__(\"pandas\").read_csv(\"rain.csv\"))",
+       "fail": "Write <code>rain = pd.read_csv(\"rain.csv\")</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows the first five rows",
+       "test": "_last.equals(rain.head())",
+       "fail": "Write <code>rain.head()</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "rain.head()"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Rain Gauge 2 of 7: check the size (1 mark)",
+     "html": "<p>Before you trust the file, check it. August has 31 days. How many rows and columns does the table have?</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "# Rows and columns"
+     ],
+     "hint": "rain.shape, without brackets at the end.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "Shows 31 rows and 3 columns",
+       "test": "tuple(_last) == (31, 3)",
+       "fail": "Use <code>rain.shape</code> on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "rain.shape"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Rain Gauge 3 of 7: how much rain? (2 marks)",
+     "html": "<p>Work out two numbers from the column <code>rain_mm</code>.</p><ul><li><code>total</code>: the rain of the whole month</li><li><code>most</code>: the most rain on one day</li><li>Print both of them.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]"
+     ],
+     "hint": "total = mm.sum() and most = mm.max(). Then print(total, most).",
+     "checks": [
+      {
+       "type": "py",
+       "label": "total is the rain of the whole month",
+       "test": "abs(float(total) - __import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"].sum()) < 0.05",
+       "fail": "Add up the column with <code>mm.sum()</code>."
+      },
+      {
+       "type": "py",
+       "label": "most is the rain of the wettest day",
+       "test": "abs(float(most) - __import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"].max()) < 0.05",
+       "fail": "Find the biggest value with <code>mm.max()</code>."
+      },
+      {
+       "type": "py",
+       "label": "Prints both numbers",
+       "test": "\"73.1\" in _out and \"20.2\" in _out",
+       "fail": "Write <code>print(total, most)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]",
+      "total = mm.sum()",
+      "most = mm.max()",
+      "print(total, most)"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Rain Gauge 4 of 7: the rainy days (2 marks)",
+     "html": "<p>On how many days did it rain? A rainy day has <strong>more than 0</strong> mm.</p><ul><li>Make a mask called <code>wet</code>.</li><li>Show the number of rainy days on the last line.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]"
+     ],
+     "hint": "wet = mm > 0 makes the mask. wet.sum() counts the True values.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "wet is True for the days with rain",
+       "test": "list(wet) == list(__import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"] > 0)",
+       "fail": "Write <code>wet = mm &gt; 0</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows the number of rainy days",
+       "test": "int(_last) == 14",
+       "fail": "The sum of the mask is the number of days: <code>wet.sum()</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]",
+      "wet = mm > 0",
+      "wet.sum()"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Rain Gauge 5 of 7: in centimetres (1 mark)",
+     "html": "<p>The poster in the office uses centimetres. 10 mm is 1 cm. Make a Series called <code>cm</code> with the rain of every day in centimetres, and show it.</p>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]"
+     ],
+     "hint": "cm = mm / 10 divides every value at once.",
+     "checks": [
+      {
+       "type": "py",
+       "label": "cm holds the rain in centimetres",
+       "test": "type(cm).__name__ == \"Series\" and len(cm) == 31 and ((cm - __import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"] / 10).abs() < 0.0001).all()",
+       "fail": "Divide the whole column by 10: <code>cm = mm / 10</code>."
+      },
+      {
+       "type": "py",
+       "label": "The last line shows cm",
+       "test": "_last is cm",
+       "fail": "Write <code>cm</code> alone on the last line."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]",
+      "cm = mm / 10",
+      "cm"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Rain Gauge 6 of 7: two averages (2 marks)",
+     "html": "<p>“2 mm on a normal day” and “5 mm when it rains” are different answers. Work out both.</p><ul><li><code>every</code>: the mean of all 31 days</li><li><code>rainy</code>: the mean of the rainy days only</li><li>Print both of them.</li></ul>",
+     "starter": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]",
+      "wet = mm > 0"
+     ],
+     "hint": "every = mm.mean(). For the rainy days, use the mask first: rainy = mm[wet].mean().",
+     "checks": [
+      {
+       "type": "py",
+       "label": "every is the mean of all the days",
+       "test": "abs(float(every) - __import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"].mean()) < 0.05",
+       "fail": "Write <code>every = mm.mean()</code>."
+      },
+      {
+       "type": "py",
+       "label": "rainy is the mean of the rainy days",
+       "test": "abs(float(rainy) - __import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"][__import__(\"pandas\").read_csv(\"rain.csv\")[\"rain_mm\"] > 0].mean()) < 0.05",
+       "fail": "Keep the rainy days with the mask, then ask for the mean: <code>mm[wet].mean()</code>."
+      },
+      {
+       "type": "py",
+       "label": "Prints both numbers",
+       "test": "(\"2.3\" in _out or \"2.4\" in _out) and \"5.2\" in _out",
+       "fail": "Write <code>print(every, rainy)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Every cell runs without an error",
+       "fail": "Read the yellow box under the cell. It says what went wrong."
+      }
+     ],
+     "solution": [
+      "# Cell 1",
+      "import pandas as pd",
+      "rain = pd.read_csv(\"rain.csv\")",
+      "",
+      "# Cell 2",
+      "mm = rain[\"rain_mm\"]",
+      "wet = mm > 0",
+      "every = mm.mean()",
+      "rainy = mm[wet].mean()",
+      "print(every, rainy)"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Rain Gauge, step 7 of 7 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "It rained on 14 of 31 days, with about 5 mm on a rainy day.",
+      "It rained on 14 of 31 days, with about 2 mm on a rainy day.",
+      "It rained on 17 of 31 days, with about 5 mm on a rainy day.",
+      "It rained every day, with about 2 mm each day."
+     ],
+     "answer": 0,
+     "explain": "14 days had rain, and the mean of those days is 5.2 mm. The 2.4 mm is the mean of all 31 days, dry days too.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have opened a file, checked it and answered a real question with Python. Add up your marks: the project has 10.</p><p>Your code is a script now. In September, the manager only has to give you a new file.</p><p>In Section 2, you learn to look at a table more closely: choose columns and rows, sort them, and make new columns.</p>"
+    }
+   ],
+   "db": "rain.csv"
+  }
+ ]
+}

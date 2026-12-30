@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The text file rain.csv has the headings date, rain_mm and max_temp and three lines of values. A comma starts the next column and a new line starts the next row. pd.read_csv turns it into a table with index 0, 1, 2: 2026-08-01, 7.2, 21; 2026-08-02, 4.3, 25; and 2026-08-03, 0.0, 20.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a CSV file to a table</text>
+  <text x="154" y="76" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rain.csv</text>
+  <rect x="16" y="88" width="276" height="130" rx="10" fill="#0b1220"/>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4 227.8 239.2 250.6 262.0" y="118" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">date,rain_mm,max_temp</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4" y="147" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">2026-08-01,7.2,21</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4" y="176" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">2026-08-02,4.3,25</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4" y="205" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">2026-08-03,0.0,20</tspan></text>
+  <rect x="310" y="88" width="314" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="467.0" y="113.5" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">a comma</text>
+  <text x="467.0" y="139.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">starts the next column</text>
+  <rect x="310" y="158" width="314" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="467.0" y="183.5" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">a new line</text>
+  <text x="467.0" y="209.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">starts the next row</text>
+  <path d="M154 224V276" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="174" y="256" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pd.read_csv</text>
+  <rect x="135" y="288" width="370" height="168" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="136" y="289" width="368" height="41" fill="#f1f5f9"/>
+  <text x="143" y="316.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="187" y="316.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">date</text>
+  <text x="313" y="316.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rain_mm</text>
+  <text x="409" y="316.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">max_temp</text>
+  <rect x="137" y="332" width="40" height="38" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="143" y="358.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="187" y="358.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-08-01</text>
+  <text x="313" y="358.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">7.2</text>
+  <text x="409" y="358.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">21</text>
+  <rect x="137" y="374" width="40" height="38" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="143" y="400.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="187" y="400.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-08-02</text>
+  <text x="313" y="400.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">4.3</text>
+  <text x="409" y="400.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">25</text>
+  <rect x="137" y="416" width="40" height="38" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="143" y="442.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="187" y="442.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-08-03</text>
+  <text x="313" y="442.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">0.0</text>
+  <text x="409" y="442.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M179 288V456" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M305 288V456" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M401 288V456" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M135 330H505" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M135 372H505" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M135 414H505" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>

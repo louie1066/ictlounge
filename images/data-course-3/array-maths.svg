@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two arrays are added position by position. Morning 2, 0, 5, 1 plus evening 3, 4, 0, 1 gives day 5, 4, 5, 2. Lines join the boxes in the same position.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Adding two arrays</text>
+  <text x="150" y="116" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">morning</text>
+  <rect x="196" y="80" width="84" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="238.0" y="116.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="302" y="80" width="84" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="344.0" y="116.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="408" y="80" width="84" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="450.0" y="116.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="514" y="80" width="84" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="556.0" y="116.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="150" y="224" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">evening</text>
+  <rect x="196" y="188" width="84" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="238.0" y="224.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="302" y="188" width="84" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="344.0" y="224.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="408" y="188" width="84" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="450.0" y="224.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="514" y="188" width="84" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="556.0" y="224.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="150" y="346" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">day</text>
+  <rect x="196" y="310" width="84" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="238.0" y="346.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="302" y="310" width="84" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="344.0" y="346.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="408" y="310" width="84" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="450.0" y="346.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="514" y="310" width="84" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="556.0" y="346.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <path d="M238 136V188" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M238 244V310" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M344 136V188" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M344 244V310" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M450 136V188" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M450 244V310" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M556 136V188" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M556 244V310" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="171" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="44" y="289" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="16" y="404" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each place is added to the same place.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pandas table with index 0, 1, 2 and columns day (Mon, Tue, Wed) and rain (0, 4, 12). Labels show the index, the column names, the highlighted rain column as one Series, df["rain"], and the whole table as a DataFrame.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a table</text>
+  <rect x="150" y="142" width="284" height="200" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="151" y="143" width="282" height="49" fill="#f1f5f9"/>
+  <text x="158" y="176.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="222" y="176.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">day</text>
+  <rect x="326" y="144" width="106" height="46" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="332" y="176.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rain</text>
+  <rect x="152" y="194" width="60" height="46" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="158" y="226.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="222" y="226.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Mon</text>
+  <rect x="326" y="194" width="106" height="46" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="332" y="226.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="152" y="244" width="60" height="46" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="158" y="276.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="222" y="276.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Tue</text>
+  <rect x="326" y="244" width="106" height="46" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="332" y="276.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="152" y="294" width="60" height="46" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="158" y="326.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="222" y="326.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Wed</text>
+  <rect x="326" y="294" width="106" height="46" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="332" y="326.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <path d="M214 142V342" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M324 142V342" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 192H434" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 242H434" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M150 292H434" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="324" y="84" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column names</text>
+  <path d="M300 96L269 142" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M350 96L379 142" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="66" y="254" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Index</text>
+  <path d="M98 247L150 217" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M98 247H150" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M98 247L150 317" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="536" y="228" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">One Series:</text>
+  <text x="536" y="258" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">df["rain"]</text>
+  <path d="M434 242H468" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M150 354V368H434V354" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M292 368V386" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="390" width="608" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="422" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">DataFrame: the whole table</text>
+</svg>
