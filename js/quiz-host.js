@@ -166,17 +166,31 @@
     press("[data-main]", () => link.send(end ? { t: "finish" } : { t: "next", n: m.n })); press("[data-stop]", () => ask("Finish now and show the final scores?", "Finish", () => link.send({ t: "finish" })));
   }
 
-  /* ---------- The end: the class rocket, the top three and what to teach again ---------- */
-  function end(m) {
+  /* ---------- The end: the class rocket, the top five and what to teach again ---------- */
+  function end(m, again) {   // again: coming back from the full report, so no second launch
     finalData = m; const won = m.fuel >= m.mission, played = m.questions.filter((q) => q.played), n = m.results.length;
     const hard = played.map((q, i) => ({ q: q, i: i })).filter((x) => x.q.right < n).sort((a, b) => a.q.right - b.q.right).slice(0, 3);
-    show('<div class="bq-final ' + (won ? "is-won" : "is-lost") + '"><div class="bq-launch" aria-hidden="true"><span class="bq-moon"></span><span class="bq-rocket">' + BQ.ship(0) + '</span></div><h2 class="bq-mission">' + (won ? "Mission complete!" : "So close to the Moon!") + "</h2><p>The class got " + Math.round(m.fuel * 100) + "% of answers right. " + (won ? "That is enough fuel to reach the Moon." : "The Moon needs " + Math.round(m.mission * 100) + "%. Try again to get there.") + "</p>" +
-      '<ol class="bq-podium">' + m.results.slice(0, 3).map((p, i) => '<li class="bq-p' + (i + 1) + '">' + BQ.ship(p.ship) + "<b>" + esc(p.name) + "</b><span>" + BQ.points(p.score) + '</span><i>' + BQ.place(i + 1) + "</i></li>").join("") + "</ol>" +
+    show('<div class="bq-final ' + (won ? "is-won" : "is-lost") + (again ? " is-again" : "") + '"><div class="bq-launch" aria-hidden="true"><span class="bq-moon"></span><span class="bq-rocket">' + BQ.ship(0) + '</span></div><h2 class="bq-mission">' + (won ? "Mission complete!" : "So close to the Moon!") + "</h2><p>The class got " + Math.round(m.fuel * 100) + "% of answers right. " + (won ? "That is enough fuel to reach the Moon." : "The Moon needs " + Math.round(m.mission * 100) + "%. Try again to get there.") + "</p>" +
+      '<ol class="bq-podium">' + m.results.slice(0, 5).map((p, i) => '<li class="bq-p' + (i + 1) + '">' + BQ.ship(p.ship) + "<b>" + esc(p.name) + "</b><span>" + BQ.points(p.score) + '</span><i>' + BQ.place(i + 1) + "</i></li>").join("") + "</ol>" +
       (saved.me ? m.results.map((p, i) => (p.id === saved.me.id ? "<p>You finished <b>" + BQ.place(i + 1) + "</b> of " + n + ".</p>" : "")).join("") : "") +
       (hard.length ? '<section class="bq-hard"><h3>Worth going over again</h3><ul>' + hard.map((x) => "<li><b>" + x.q.right + " of " + n + " right</b> " + esc(x.q.q) + "<br>Answer: " + esc(x.q.options[x.q.correct]) + "</li>").join("") + "</ul></section>" : "") + "</div>", "end",
-      '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--go" data-main>Close the game</button>');
-    press("[data-save]", save); press("[data-main]", quit);
+      '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--plain" data-report>Full report</button><button type="button" class="bq-btn bq-btn--go" data-main>Close the game</button>');
+    press("[data-save]", save); press("[data-report]", report); press("[data-main]", quit);
+    if (again) return;
     BQ.sound.music(null); BQ.sound.play("launch"); setTimeout(() => { if (box && phase === "end") { BQ.sound.play("win"); BQ.confetti(box, 120); } }, BQ.calm ? 0 : 2200);
+  }
+  // The full report: the share of right and wrong answers across all players, then everyone by number of right answers.
+  function report() {
+    const m = finalData, asked = m.questions.filter((q) => q.played).length, all = asked * m.results.length;
+    const right = m.results.reduce((t, p) => t + p.right, 0), pc = all ? Math.round(100 * right / all) : 0;
+    const list = m.results.slice().sort((a, b) => b.right - a.right || b.score - a.score);
+    let place = 0;   // players with the same number right share a place
+    show('<div class="bq-report"><h2 class="bq-mission">Full report</h2><p class="bq-facts">' + BQ.plural(m.results.length, "player") + ", " + BQ.plural(asked, "question") + "</p>" +
+      '<div class="bq-shares"><p><b>' + pc + '%</b>correct on average</p><p><b>' + (all ? 100 - pc : 0) + '%</b>incorrect on average</p></div><p class="bq-note">A question with no answer counts as incorrect.</p>' +
+      '<table><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Correct</th><th scope="col">Score</th></tr></thead><tbody>' +
+      list.map((p, i) => { if (!i || p.right !== list[i - 1].right) place = i + 1; return "<tr" + (saved.me && p.id === saved.me.id ? ' class="is-me"' : "") + "><td>" + place + "</td><td>" + esc(p.name) + "</td><td>" + p.right + " of " + asked + "</td><td>" + BQ.points(p.score) + "</td></tr>"; }).join("") + "</tbody></table></div>", "end",
+      '<button type="button" class="bq-btn bq-btn--plain" data-save>Download the results</button><button type="button" class="bq-btn bq-btn--go" data-main>Back to final scores</button>');
+    press("[data-save]", save); press("[data-main]", () => end(m, true));
   }
   // Results as a CSV file. A cell that starts with = + - or @ gets a ' first, so a spreadsheet shows it instead of running it.
   function save() {
