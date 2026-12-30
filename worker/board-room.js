@@ -12,6 +12,7 @@ import "../js/snakes-engine.js";   // globalThis.SnakesEngine
 
 const Names = globalThis.PlayerNames, Engine = globalThis.SnakesEngine;
 const CHARACTERS = 14, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
+const LIMITS = [0, 10, 15, 20, 30, 45, 60, 90, 120], LATE_MS = 3000;   // seconds to answer; allowance for a slow connection
 const WAIT_MS = 30 * 60e3, IDLE_MS = 2 * 3600e3;
 const secret = () => crypto.randomUUID().replace(/-/g, "");
 const random = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
@@ -106,7 +107,7 @@ export class BoardRoom extends DurableObject {
       const quiz = cleanQuiz(m.quiz, MAX_QUESTIONS);
       if (!quiz || quiz.questions.some((q) => q.options.length !== 4)) return no("quiz");
       await this.ctx.storage.delete([...(await this.ctx.storage.list({ prefix: "img:" })).keys()]);
-      this.questions = quiz.questions; r.loaded = false; r.game = null; r.again = [false, false];
+      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.loaded = false; r.game = null; r.again = [false, false];
       await this.ctx.storage.put("questions", this.questions);
       await this.save();
       return this.tell({ kind: "changing" });
@@ -140,8 +141,16 @@ export class BoardRoom extends DurableObject {
       return this.begin();
     }
 
+    if (playing && g.phase === "question" && m.n === r.seq && m.t === "late" && g.ask.until) {   // time is up
+      if (g.turn !== at && Date.now() < g.ask.until) return;   // the other player can only say so once the time has really gone
+      const event = Engine.answer(g, this.questions, -1);
+      event.kind = "answer"; r.seq += 1;
+      await this.save();
+      return this.tell(event);
+    }
+
     if (playing && g.turn === at && m.n === r.seq) {   // m.n stops a double click counting twice
-      const event = m.t === "roll" ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, m.c) : null;
+      const event = m.t === "roll" ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, g.ask && g.ask.until && Date.now() > g.ask.until + LATE_MS ? -1 : m.c) : null;
       if (!event) return;
       if (m.t === "roll") event.kind = "roll:" + event.kind; else event.kind = "answer";
       r.seq += 1;
@@ -175,7 +184,7 @@ export class BoardRoom extends DurableObject {
   async begin(old) {
     const r = this.room, go = r.loaded && r.seats.every((s) => s && s.ready);
     if (go) {
-      r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old);
+      r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old, r.limit || 0);
       r.seq += 1; r.again = [false, false];
     }
     await this.save();

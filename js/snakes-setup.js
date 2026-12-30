@@ -71,12 +71,13 @@
   /* ---------- 3. Playing ---------- */
   const note = (text, bad) => { const n = $("[data-play-note]"); n.textContent = text; n.classList.toggle("is-bad", !!bad); };
   const ready = () => { const qs = b.readyToPlay(); return qs; };
+  const limit = () => Number($("[data-limit]").value);
   root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", async () => {
     const qs = ready(); if (!qs) return; note("");
-    if (el.dataset.mode !== "remote") return S.local(Number(el.dataset.mode), qs);
-    el.disabled = true; note("Starting your game..."); const error = await S.host(qs); el.disabled = false; note(error, !!error);
+    if (el.dataset.mode !== "remote") return S.local(Number(el.dataset.mode), qs, limit());
+    el.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit()); el.disabled = false; note(error, !!error);
   }));
-  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; $("[data-waiting]").hidden = true; $("[data-modes]").hidden = false; S.next(qs); });
+  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; $("[data-waiting]").hidden = true; $("[data-modes]").hidden = false; S.next(qs, limit()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
   S.page.change = (other) => {   // "Change questions" on the performance card
     if (other !== undefined) { $("[data-waiting]").hidden = false; $("[data-modes]").hidden = true; $("[data-waiting] p").textContent = (other || "The other player") + " is waiting. Choose the questions, then carry on. You keep your names and characters."; }

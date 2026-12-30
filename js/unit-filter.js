@@ -65,6 +65,7 @@ window.UnitFilter = function (root, opts) {
     load: load, apply: apply, unitOf: unitOf, ticked: ticked, sets: sets,
     core: () => coreBox.checked,
     units: () => [...ticked].map(unitOf),
+    total: () => [...ticked].map(unitOf).reduce((sum, u) => sum + u.part.u.reduce((n, x, i) => n + (u.at === "all" || u.at === i ? count(x, coreBox.checked, u.part, i) : 0), 0), 0),   // questions in the ticked boxes
     getSets: (units) => Promise.all([...new Set(units.map((u) => u.part.k))].map(async (k) => { sets[k] = sets[k] || await getJson(k); })),
     reset() { levelBox.value = subjectBox.value = findBox.value = ""; coreBox.checked = false; ticked.clear(); return apply(); },
     async tickFromAddress() {   // a unit page links here with ?part=igcse-ict&unit=Storage%20Devices, to tick that unit

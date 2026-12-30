@@ -16,6 +16,8 @@
 {{quiz_builder}}
 <section class="bb-panel bb-play" aria-labelledby="bb-step3">
 <h3 id="bb-step3">3. Play</h3>
+<div class="np-field sl-limit"><label for="sl-limit">Time to answer each question</label>
+<select id="sl-limit" class="pdf-text" data-limit><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option><option value="0">No time limit</option></select></div>
 <div class="sl-modes" data-modes>
 <button type="button" class="bb-launch" data-mode="1">1 player<small>Race to square 100</small></button>
 <button type="button" class="bb-launch" data-mode="2">2 players<small>Share this screen</small></button>
@@ -42,7 +44,7 @@
 <table class="lesson-table">
 <thead><tr><th>You land on</th><th>What happens</th></tr></thead>
 <tbody>
-<tr><td>A card with a question mark</td><td>Answer a question. If you are right, you roll again. If you are wrong, you see the right answer and your turn ends.</td></tr>
+<tr><td>A card with a question mark</td><td>Answer a question. If you are right, you roll again. If you are wrong or the time runs out, you see the right answer and your turn ends.</td></tr>
 <tr><td>A snake's head</td><td>You slide down to its tail. Your turn ends.</td></tr>
 <tr><td>The bottom of a ladder</td><td>You climb to the top. Your turn ends.</td></tr>
 <tr><td>Any other square</td><td>Nothing happens. Your turn ends.</td></tr>

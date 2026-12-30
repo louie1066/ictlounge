@@ -120,9 +120,10 @@
   // game = { board, players: [{ name, char, pos, right, wrong, turns }], turn, phase: "roll" | "question" | "end", bonus, deck, last, ask, dice, winner, started, ended }
   // questions = [{ q, options (4), correct, explain, ... }]. "ask" is the question on screen: { i, order, correct }, where order says
   // which answer is shown in each place. The right answer is only given in the result of answer().
-  function newGame(players, count, random, now, old) {
+  function newGame(players, count, random, now, old, limit) {   // limit: seconds to answer, 0 for none
     random = random || inBrowser;
     return { board: makeBoard(random), players: players.map((p) => ({ name: p.name, char: p.char, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
+      limit: limit === undefined ? (old && old.limit) || 0 : limit,
       count: count, deck: old ? old.deck : [], last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
   }
   // The next question, in random order. Nothing repeats until every question has been used. Then they are mixed again.
@@ -134,6 +135,7 @@
     game.last = game.deck.pop();
     return game.last;
   }
+  const LEAD = 4000;   // the dice and the move are shown before the question, so that time is not counted
   function pass(game) { game.turn = (game.turn + 1) % game.players.length; game.bonus = false; game.phase = "roll"; }
 
   // Rolls for the player whose turn it is. Gives what happened: { who, dice, from, land, kind, to, bonus, over, won }.
@@ -151,15 +153,15 @@
     if (p.pos === 100) { out.won = true; game.phase = "end"; game.winner = who; game.ended = now; }
     else if (out.kind === "question") {
       const i = deal(game, random), order = mix([0, 1, 2, 3], random);
-      game.phase = "question"; game.ask = { i: i, order: order, correct: order.indexOf(questions[i].correct) };
+      game.phase = "question"; game.ask = { i: i, order: order, correct: order.indexOf(questions[i].correct), until: game.limit ? now + game.limit * 1000 + LEAD : 0 };
     } else pass(game);
     return out;
   }
   // The question on screen, without saying which answer is right.
-  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i } : null; };
-  // Marks an answer (0 to 3, as shown). Gives { who, choice, correct, right, explain }. Right: the same player rolls again.
+  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i, limit: game.limit, until: a.until } : null; };
+  // Marks an answer (0 to 3, as shown, or -1 when the time ran out). Gives { who, choice, correct, right, explain }. Right: the same player rolls again.
   function answer(game, questions, choice) {
-    if (game.phase !== "question" || !Number.isInteger(choice) || choice < 0 || choice > 3) return null;
+    if (game.phase !== "question" || !Number.isInteger(choice) || choice < -1 || choice > 3) return null;
     const a = game.ask, p = game.players[game.turn], right = choice === a.correct, out = { who: game.turn, choice: choice, correct: a.correct, right: right, explain: questions[a.i].explain || "" };
     game.ask = null;
     if (right) { p.right += 1; game.bonus = true; game.phase = "roll"; } else { p.wrong += 1; pass(game); }

@@ -50,6 +50,14 @@ G = game(97); r = E.roll(G, qs, dice(6), 9000); ok(r.won && r.land === 100 && G.
 G = game(94); r = E.roll(G, qs, dice(1), 9000); ok(r.won && r.kind === "ladder" && G.winner === 0, "a ladder to 100 wins");
 G = game(7, 1); r = E.roll(G, qs, dice(1), 1); ok(G.turn === 0 && G.phase === "roll" && !G.bonus, "1 player: the next turn begins"); E.roll(G, qs, dice(2), 1); ok(G.players[0].turns === 2, "1 player: turns are counted");
 
+/* ---------- The time limit ---------- */
+{
+  const T = game(2); T.limit = 30; E.roll(T, qs, dice(1), 1000);
+  ok(E.asked(T, qs).limit === 30 && T.ask.until === 35000, "the time limit starts when the question is asked");
+  const late = E.answer(T, qs, -1); ok(late && !late.right && T.turn === 1 && T.players[0].wrong === 1, "time up counts as wrong and ends the turn");
+  ok(E.newGame(T.players, qs.length, null, 0, T).limit === 30 && E.newGame(T.players, qs.length, null, 0, T, 0).limit === 0, "a new game keeps or changes the limit");
+}
+
 /* ---------- Questions: no repeats until all are used, and answers move about ---------- */
 G = game(2); const order = [], places = [0, 0, 0, 0];
 for (let i = 0; i < 300; i++) { G.players[G.turn].pos = 2; E.roll(G, qs, dice(1), 1); order.push(G.ask.i); places[G.ask.correct]++; E.answer(G, qs, 0); }
