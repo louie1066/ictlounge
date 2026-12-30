@@ -85,6 +85,10 @@ label.bb-open:has(input:focus-visible) { outline: 3px solid var(--focus); outlin
 .bb-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 16px; max-height: 17rem; padding: 8px 12px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .bb-units > strong { grid-column: 1 / -1; margin-top: 6px; }
 .bb-units .bb-check { min-height: 44px; }
+.bb-fold { grid-column: 1 / -1; margin-top: 6px; }
+.bb-fold summary { display: list-item; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.bb-fold-in { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 16px; }
+.bb-fold-in > strong { grid-column: 1 / -1; margin-top: 6px; }
 .bb-units span { min-width: 0; overflow-wrap: anywhere; }
 .bb-chosen { display: flex; flex-wrap: wrap; gap: 8px; }
 .bb-chosen .pdf-small { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
