@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>d holds one real date, 2026-10-03. Three arrows take out parts of it. d.dt.year gives 2026, d.dt.month gives 10 and d.dt.day_name() gives Saturday.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a date</text>
+  <text x="320" y="82" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">d holds a real date</text>
+  <rect x="200" y="96" width="240" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320.0" y="137.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2026-10-03</text>
+  <path d="M232 160L124 248" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M320 160V248" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M408 160L516 248" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="254" width="196" height="180" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="24" y="266" width="180" height="42" rx="10" fill="#0b1220"/>
+  <text x="68.1 78.3 88.5 98.7 108.9 119.1 129.3 139.5 149.7" y="293.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">d.dt.year</tspan></text>
+  <rect x="40" y="328" width="148" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="114.0" y="362.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2026</text>
+  <text x="114" y="414" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the year</text>
+  <rect x="222" y="254" width="196" height="180" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="230" y="266" width="180" height="42" rx="10" fill="#0b1220"/>
+  <text x="269.0 279.2 289.4 299.6 309.8 320.0 330.2 340.4 350.6 360.8" y="293.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">d.dt.month</tspan></text>
+  <rect x="246" y="328" width="148" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320.0" y="362.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <text x="320" y="414" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the month</text>
+  <rect x="428" y="254" width="196" height="180" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="436" y="266" width="180" height="42" rx="10" fill="#0b1220"/>
+  <text x="449.5 459.7 469.9 480.1 490.3 500.5 510.7 520.9 531.1 541.3 551.5 561.7 571.9 582.1 592.3" y="293.12" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">d.dt.day_name()</tspan></text>
+  <rect x="452" y="328" width="148" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="526.0" y="362.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Saturday</text>
+  <text x="526" y="414" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the weekday</text>
+</svg>

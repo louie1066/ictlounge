@@ -17,9 +17,10 @@ import data_course2_lib as two   # noqa: E402
 from data_course2_lib import card, gaps, inline, plain, quiz, rich, tf   # noqa: E402,F401
 from make_data_course3_pics import ALT as ALT1   # noqa: E402
 from make_data_course3_pics2 import ALT as ALT2   # noqa: E402
+from make_data_course3_pics3 import ALT as ALT3   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-ALT = ALT1 | ALT2
+ALT = ALT1 | ALT2 | ALT3
 DC3, DATA, MAX = ROOT / "content" / "data-course-3", ROOT / "files" / "data-course-3", 30
 
 

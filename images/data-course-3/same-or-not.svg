@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table with the columns job, bike_id and problem has two rows: 103, 140, flat tyre and 116, 140, flat tyre. drop_duplicates() compares every column, so 2 rows stay. This is right, because the job numbers are different. With the subset ["bike_id", "problem"], only 1 row stays, job 103. Job 116 is crossed out: a real job is lost.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same row, or a real new job?</text>
+  <rect x="185" y="56" width="270" height="102" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="186" y="57" width="268" height="33" fill="#f1f5f9"/>
+  <text x="193" y="79.12" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">job</text>
+  <text x="245" y="79.12" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="347" y="79.12" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <text x="193" y="113.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">103</text>
+  <text x="245" y="113.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">140</text>
+  <text x="347" y="113.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">flat tyre</text>
+  <text x="193" y="147.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">116</text>
+  <text x="245" y="147.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">140</text>
+  <text x="347" y="147.12" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">flat tyre</text>
+  <path d="M237 56V158" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M339 56V158" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M185 90H455" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M185 124H455" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M230 160L190 196" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M410 160L450 196" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="200" width="296" height="264" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="328" y="200" width="296" height="264" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="24" y="212" width="280" height="42" rx="10" fill="#0b1220"/>
+  <text x="50.0 61.4 72.8 84.2 95.6 107.0 118.4 129.8 141.2 152.6 164.0 175.4 186.8 198.2 209.6 221.0 232.4 243.8 255.2 266.6" y="239.84" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df.drop_duplicates()</tspan></text>
+  <text x="164" y="280" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">compares every column</text>
+  <rect x="29" y="292" width="270" height="96" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="30" y="293" width="268" height="31" fill="#f1f5f9"/>
+  <text x="37" y="313.76" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">job</text>
+  <text x="89" y="313.76" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="191" y="313.76" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <text x="37" y="345.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">103</text>
+  <text x="89" y="345.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">140</text>
+  <text x="191" y="345.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">flat tyre</text>
+  <text x="37" y="377.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">116</text>
+  <text x="89" y="377.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">140</text>
+  <text x="191" y="377.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">flat tyre</text>
+  <path d="M81 292V388" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M183 292V388" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M29 324H299" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M29 356H299" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M59 415l8 8l15 -17" fill="none" stroke="#15803d" stroke-width="5"/>
+  <text x="92" y="422" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2 rows stay: right</text>
+  <text x="164" y="450" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">the job numbers differ</text>
+  <rect x="336" y="212" width="280" height="42" rx="10" fill="#0b1220"/>
+  <text x="350.6 362.0 373.4 384.8 396.2 407.6 419.0 430.4 441.8 453.2 464.6 476.0 487.4 498.8 510.2 521.6 533.0 544.4 555.8 567.2 578.6 590.0" y="239.84" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">[</tspan><tspan fill="#86efac">"bike_id"</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#86efac">"problem"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <text x="476" y="280" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">subset: only two columns</text>
+  <rect x="341" y="292" width="270" height="96" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="342" y="293" width="268" height="31" fill="#f1f5f9"/>
+  <text x="349" y="313.76" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">job</text>
+  <text x="401" y="313.76" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="503" y="313.76" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <text x="349" y="345.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">103</text>
+  <text x="401" y="345.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">140</text>
+  <text x="503" y="345.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">flat tyre</text>
+  <rect x="343" y="358" width="48" height="28" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="349" y="377.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">116</text>
+  <rect x="395" y="358" width="98" height="28" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="401" y="377.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">140</text>
+  <rect x="497" y="358" width="112" height="28" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="503" y="377.76" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">flat tyre</text>
+  <path d="M393 292V388" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M495 292V388" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M341 324H611" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M341 356H611" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M345 372H607" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M369 406L387 424M369 424L387 406" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <text x="398" y="422" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1 row stays</text>
+  <text x="476" y="450" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">a real job is lost</text>
+</svg>
