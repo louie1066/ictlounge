@@ -1,0 +1,248 @@
+/* Data Analysis Advanced (/data-course-3/): runs real Python with NumPy and pandas (Pyodide, js/vendor/pyodide) in this Web Worker,
+   so slow code never freezes the page. The page side is js/data-python.js. It ends this worker with terminate() on Stop or at its time limit.
+
+   - Files are downloaded once, with progress, and kept in the browser's cache "computelounge-python" (get below).
+   - All the cells of a data page share one set of variables, as in a real notebook. "reset" clears them without starting Python again.
+   - Before any learner code runs, lock() switches off this worker's network and storage. The code can only reach the files we give it.
+
+   Messages in:  { op: "load", packages: ["pandas"] }
+                 { op: "files", files: { "rain.csv": Uint8Array } }   the learner's folder: old files are removed first
+                 { op: "run", id, cell, code }                         cell: its number, for error messages
+                 { op: "reset", id }
+                 { op: "check", id, cells: [code], tests: [python expression] }   every cell in order with no old variables, then the tests.
+                   A test can also use _out (all printed text) and _last (the value on the last line of the last cell)
+   Messages out: { type: "progress", loaded, total }, { type: "starting" }, { type: "ready", ms }, { type: "failed", message }
+                 { type: "out", id, text }                             printed text, while the code runs
+                 { type: "done", id, ms, value, error, broken, tests } value: see show() in SETUP. error: { type, message, cell, line, code, name, near } */
+import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
+
+// Sizes: printed by scripts/make_python_engine.py. V: change it when that script makes new files.
+const V = "314.0.8-1", CACHE = "computelounge-python", BASE = new URL("vendor/pyodide/", self.location.href).href;
+const SIZES = { "pyodide.asm.wasm": 3533632, "python_stdlib.zip": 2545550, numpy: 2960568, pandas: 4929180 };
+const MAX_OUT = 200000;   // characters printed by one run
+
+const post = self.postMessage.bind(self), realFetch = self.fetch.bind(self), store = self.caches;
+let py = null, api = null, current = 0, loaded = 0, total = 0, shown = 0;
+
+/* ---------- Getting the files ---------- */
+
+async function get(name) {
+  const at = BASE + name + "?v=" + V;
+  let cache = null;
+  try { cache = store ? await store.open(CACHE) : null; } catch (e) { /* refused in some private windows */ }
+  const hit = cache && await cache.match(at).catch(() => null);
+  if (hit) { loaded += Number(hit.headers.get("X-Size")) || 0; tell(); return hit.arrayBuffer(); }
+  const r = await realFetch(at);
+  if (!r.ok || !r.body) { throw new Error("network " + r.status); }
+  const reader = r.body.getReader(), parts = [];
+  let size = 0;
+  for (;;) {
+    const step = await reader.read();
+    if (step.done) { break; }
+    parts.push(step.value);
+    size += step.value.length;
+    loaded += step.value.length;
+    tell();
+  }
+  const blob = new Blob(parts);
+  if (cache) {
+    try {   // remove older versions, then keep this one
+      for (const k of await cache.keys()) { if (!k.url.endsWith("?v=" + V)) { await cache.delete(k); } }
+      await cache.put(at, new Response(blob, { headers: { "X-Size": String(size) } }));
+    } catch (e) { /* not kept: it downloads again next time */ }
+  }
+  return blob.arrayBuffer();
+}
+function tell() {
+  if (loaded - shown > 65536) { shown = loaded; post({ type: "progress", loaded: Math.min(loaded, total), total: total }); }
+}
+// Pyodide asks for its files with fetch(). They come from get(), and the zipped program file is unzipped on the way.
+self.fetch = async function (what, options) {
+  const url = typeof what === "string" ? what : what.url || String(what);
+  if (!url.startsWith(BASE)) { return realFetch(what, options); }
+  const name = url.slice(BASE.length).split("?")[0];
+  if (name !== "pyodide.asm.wasm") { return new Response(await get(name)); }
+  const data = new Uint8Array(await get(name + ".gz"));
+  const wasm = { headers: { "Content-Type": "application/wasm" } };
+  if (data[0] !== 0x1f || data[1] !== 0x8b) { return new Response(data, wasm); }   // some servers unzip .gz files on the way
+  if (typeof DecompressionStream === "undefined") { throw new Error("old browser"); }
+  return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip")), wasm);
+};
+
+/* ---------- The Python side ---------- */
+
+const SETUP = `
+import sys, os, time, difflib, builtins
+from pyodide.code import CodeRunner
+
+class TooMuch(BaseException):
+    pass
+
+class Out:
+    encoding = "utf-8"
+    def __init__(self): self.start()
+    def start(self): self.parts, self.size, self.at, self.all = [], 0, 0, []
+    def write(self, s):
+        self.size += len(s)
+        if self.size > MAX: raise TooMuch()
+        self.parts.append(s)
+        if time.monotonic() - self.at > 0.05: self.flush()
+        return len(s)
+    def flush(self):
+        if self.parts:
+            text = "".join(self.parts); self.all.append(text); self.parts = []; self.at = time.monotonic(); send(text)
+    def isatty(self): return False
+
+out = Out()
+sys.stdout = sys.stderr = out
+def _input(*a): raise RuntimeError("input() does not work here")
+builtins.input = _input
+space = {"__name__": "__main__"}
+
+def column(values, floats):
+    if not floats: return ["NaN" if v is None or v != v else str(v) for v in values]
+    text = ["NaN" if v != v else f"{v:.6f}" for v in values]
+    while all(t == "NaN" or t.endswith("0") and t[-2] != "." for t in text) and any(t != "NaN" for t in text): text = [t if t == "NaN" else t[:-1] for t in text]
+    return text
+
+def show(v):
+    """What a cell shows for the value on its last line: { kind: "table", columns, index, rows, gap, total, name } or { kind: "text", text }"""
+    if v is None: return None
+    pd = sys.modules.get("pandas")
+    if pd and isinstance(v, (pd.DataFrame, pd.Series)):
+        series = isinstance(v, pd.Series)
+        t = v.to_frame() if series else v
+        gap = 10 if len(t) > 20 else -1
+        part = pd.concat([t.head(10), t.tail(5)]) if gap > 0 else t
+        cols = [column(part.iloc[:, k].tolist(), part.dtypes.iloc[k].kind == "f") for k in range(min(part.shape[1], 30))]
+        return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [str(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
+                "gap": gap, "total": len(t), "width": t.shape[1], "name": "" if not series or v.name is None else str(v.name)}
+    np = sys.modules.get("numpy")
+    text = str(v) if np and isinstance(v, np.number) else repr(v)   # 2.36, not np.float64(2.36)
+    return {"kind": "text", "text": text if len(text) < 20000 else text[:20000] + " ..."}
+
+def near(word, words):
+    words = [w for w in map(str, words) if not w.startswith("_")]
+    same = [w for w in words if w.lower().strip() == str(word).lower().strip()]
+    return (same or difflib.get_close_matches(str(word), words, 1, 0.6) or [""])[0]
+
+def explain(e, codes, ns):
+    cell = line = 0
+    if isinstance(e, SyntaxError): cell, line = int((e.filename or "<cell 0>").strip("<>").split()[-1]) if str(e.filename).startswith("<cell") else 0, e.lineno or 0
+    else:
+        tb = e.__traceback__
+        while tb:
+            f = tb.tb_frame.f_code.co_filename
+            if f.startswith("<cell"): cell, line = int(f.strip("<>").split()[-1]), tb.tb_lineno
+            tb = tb.tb_next
+    pd = sys.modules.get("pandas")
+    name = guess = ""
+    if isinstance(e, NameError): name = e.name or ""; guess = near(name, [*ns, *dir(builtins)])
+    elif isinstance(e, KeyError) and e.args:
+        name = str(e.args[0])
+        guess = near(name, [c for v in list(ns.values()) if pd and isinstance(v, pd.DataFrame) for c in v.columns])
+    elif isinstance(e, ModuleNotFoundError): name = e.name or ""; guess = near(name, ["pandas", "numpy"])
+    elif isinstance(e, FileNotFoundError): name = str(e.filename or ""); guess = near(name, os.listdir("."))
+    elif isinstance(e, AttributeError): name = e.name or ""; guess = near(name, dir(e.obj)) if e.obj is not None else ""
+    lines = codes.get(cell, "").split("\\n")
+    return {"type": type(e).__name__, "message": str(e)[:600], "cell": cell, "line": line, "code": lines[line - 1].strip() if 0 < line <= len(lines) else "", "name": name, "near": guess}
+
+codes = {}
+def run(cell, code, ns, seen):
+    seen[cell] = code
+    return CodeRunner(code, return_mode="last_expr", filename=f"<cell {cell}>").compile().run(ns)
+
+def one(cell, code):
+    out.start()
+    try: value, error = show(run(cell, code, space, codes)), None
+    except TooMuch: value, error = None, {"type": "TooMuch", "message": "", "cell": cell, "line": 0, "code": "", "name": "", "near": ""}
+    except BaseException as e: value, error = None, explain(e, codes, space)
+    out.flush()
+    return {"value": value, "error": error}
+
+def reset():
+    space.clear(); space["__name__"] = "__main__"; codes.clear()
+
+def check(cells, tests):
+    ns, seen, last = {"__name__": "__main__"}, {}, None
+    out.start()
+    try:
+        for k, code in enumerate(cells, 1): last = run(k, code, ns, seen)
+        value, error = show(last), None
+    except TooMuch: return {"value": None, "error": {"type": "TooMuch", "message": "", "cell": 0, "line": 0, "code": "", "name": "", "near": ""}, "tests": []}
+    except BaseException as e: value, error = None, explain(e, seen, ns)
+    out.flush()
+    ns["_out"], ns["_last"], done = "".join(out.all), last, []
+    for t in tests:
+        try: done.append(bool(eval(t, ns)))
+        except BaseException: done.append(False)
+    return {"value": value, "error": error, "tests": done}
+
+def files(names):
+    for f in os.listdir("."):
+        if os.path.isfile(f) and f not in names: os.remove(f)
+`;
+
+/* ---------- Locking the worker ---------- */
+
+function lock() {
+  ["fetch", "XMLHttpRequest", "WebSocket", "WebSocketStream", "WebTransport", "EventSource", "indexedDB", "caches", "cookieStore", "importScripts", "Worker", "SharedWorker",
+    "BroadcastChannel", "navigator", "postMessage", "Notification", "webkitRequestFileSystem"].forEach(function (name) {
+    for (let o = self; o && o !== Object.prototype; o = Object.getPrototypeOf(o)) { try { delete o[name]; } catch (e) { /* covered next */ } }
+    try { Object.defineProperty(self, name, { value: undefined, writable: false, configurable: false }); } catch (e) { /* checked next */ }
+    if (self[name] !== undefined) { throw new Error("lock " + name); }
+  });
+}
+
+/* ---------- Start and run ---------- */
+
+async function load(d) {
+  const t0 = performance.now(), names = d.packages || [];
+  total = SIZES["pyodide.asm.wasm"] + SIZES["python_stdlib.zip"] + (names.includes("pandas") ? SIZES.numpy + SIZES.pandas : names.includes("numpy") ? SIZES.numpy : 0);
+  post({ type: "progress", loaded: 0, total: total });
+  // The packages are fetched at the same time as Python itself
+  py = await loadPyodide({ indexURL: BASE, packages: names, lockFileURL: BASE + "pyodide-lock.json" });
+  post({ type: "starting" });
+  const space = py.toPy({ MAX: MAX_OUT });
+  space.set("send", function (text) { post({ type: "out", id: current, text: text }); });
+  py.runPython(SETUP, { globals: space });
+  names.forEach(function (n) { py.runPython("import " + n, { globals: space }); });   // the slow part, done before the learner presses Run
+  py.runPython("sys.modules['js'] = sys.modules['pyodide_js'] = None", { globals: space });
+  api = {};
+  ["one", "reset", "check", "files"].forEach(function (n) { api[n] = space.get(n); });
+  lock();
+  post({ type: "ready", ms: Math.round(performance.now() - t0) });
+}
+function plain(result) {
+  const o = result.toJs({ dict_converter: Object.fromEntries });
+  result.destroy();
+  return o;
+}
+self.onmessage = function (e) {
+  const d = e.data || {};
+  if (d.op === "load") {
+    load(d).catch(function (err) {
+      const m = String(err && err.message || err);
+      post({ type: "failed", message: /old browser/.test(m) ? "old" : /network|fetch|load failed/i.test(m) ? "network" : /memory|allocat/i.test(m) ? "memory" : m });
+    });
+    return;
+  }
+  if (!api) { return; }
+  const t0 = performance.now();
+  current = d.id;
+  let done = { value: null, error: null };
+  try {
+    if (d.op === "files") {
+      const keep = py.toPy(Object.keys(d.files));
+      api.files(keep);
+      keep.destroy();
+      Object.keys(d.files).forEach(function (name) { py.FS.writeFile(name, d.files[name]); });
+    } else if (d.op === "run") { done = plain(api.one(d.cell, d.code)); }
+    else if (d.op === "reset") { api.reset(); }
+    else if (d.op === "check") {
+      const cells = py.toPy(d.cells), tests = py.toPy(d.tests || []);
+      done = plain(api.check(cells, tests));
+    }
+  } catch (err) { done = { value: null, error: null, broken: true }; }   // Python itself has stopped, for example with no memory left
+  post(Object.assign({ type: "done", id: d.id, ms: Math.round(performance.now() - t0) }, done));
+};

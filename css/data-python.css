@@ -1,0 +1,32 @@
+/* The data page of Data Analysis Advanced (js/data-python.js): cells, output and result tables. Colours come from styles.css. */
+.dp { --dp-code-bg: #0b1220; --dp-code-text: #e2e8f0; --dp-main: #2563eb; min-width: 0; }
+:root[data-theme="light"] .dp { --dp-code-bg: #f8fafc; --dp-code-text: #0f172a; --dp-main: #1d4ed8; }
+.dp [hidden] { display: none !important; }
+.dp-state { margin: 0 0 8px; min-height: 1.5em; font-weight: 600; }
+.dp-bar { display: block; width: 100%; height: 10px; margin: 0 0 12px; accent-color: var(--dp-main); }
+.dp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.dp-btn { min-height: 44px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.dp-btn.dp-main { background: var(--dp-main); border-color: var(--dp-main); color: #ffffff; }
+.dp-btn:disabled { opacity: 0.5; cursor: default; }
+.dp-btn:focus-visible, .dp-code:focus-visible, .dp-table:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dp-cell { margin: 0 0 16px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.dp-cell-top { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; background: var(--table-head); }
+.dp-count { margin-right: auto; font-size: 0.9rem; }
+.dp-code { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 10px 12px; border: 0; border-radius: 0; background: var(--dp-code-bg); color: var(--dp-code-text);
+  font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace; resize: none; overflow-x: auto; tab-size: 4; }
+.dp-out { padding: 10px 12px; border-top: 1px solid var(--border); }
+.dp-out > * + * { margin-top: 10px; }
+.dp-out p { margin: 0; }
+.dp-text { margin: 0; max-height: 320px; overflow: auto; font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp-table { max-height: 420px; overflow: auto; border: 1px solid var(--border); }
+.dp-table table { width: auto; min-width: 0; margin: 0; border-collapse: collapse; font-size: 0.95rem; }
+.dp-table th, .dp-table td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.dp-table thead th, .dp-table thead td { position: sticky; top: 0; background: var(--table-head); }
+.dp-gap td { text-align: center; }
+.dp-size, .dp-quiet { font-size: 0.9rem; }
+.dp .dp-out .dp-size { margin-top: 6px; }
+.dp-error { padding: 10px 12px; border-left: 4px solid var(--panel-yellow-border); background: var(--panel-yellow-bg); }
+.dp-error > * + * { margin-top: 6px !important; }
+.dp-error-head { font-weight: 700; }
+.dp-error-code { display: block; overflow-x: auto; white-space: pre; }
+.dp-error-raw { font-size: 0.9rem; overflow-wrap: anywhere; }
