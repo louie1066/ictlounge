@@ -7612,6 +7612,7 @@ TOOL_ICONS = {
     "accessible-colour-finder": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7a5 5 0 0 1 0 10",
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
     "group-maker": "M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8zM5 7.5h4M15 7.5h4M5 16.5h4M15 16.5h4",
+    "flash-cards": "M3 8h13v12H3zM7 8V4h14v12h-5M6.5 12h6M6.5 16h4",
     "blast-off-quiz": "M12 2.5c3.5 3 4.500 7 4 11l-1.500 3h-5L8 13.500c-.5-4 .5-8 4-11zM12 7.500a1.500 1.500 0 1 0 .01 0zM8 12l-3.500 4.500 4 0M16 12l3.500 4.500-4 0M10.500 19l1.500 3 1.500-3",
     "past-paper-finder": "M5 3h9l4 4v5M14 3v4h4M5 3v18h7M8 9h6M8 12h4M16 13a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM18.5 18.5l2.5 2.5",
     "logic-gate-simulator": "M2 9h5M2 15h5M7 5h5a7 7 0 0 1 0 14H7zM19 12h3",
@@ -7665,7 +7666,7 @@ TOOL_SUBGROUPS = {
     "Design tools": [("Colour", ("colour-converter", "accessible-colour-finder")),
                      ("Make and build", ("cv-maker", "3d-designer"))],
     "Teacher tools": [("In the classroom", ("name-picker", "group-maker")),
-                      ("Quizzes and papers", ("blast-off-quiz", "past-paper-finder"))],
+                      ("Quizzes and papers", ("blast-off-quiz", "flash-cards", "past-paper-finder"))],
     "Codes and ciphers": [("Ciphers", ("caesar-cipher",)),
                           ("Codes", ("morse-code", "base64"))],
 }
@@ -7963,11 +7964,9 @@ def quiz_set_bank(key):
     return out
 
 
-def write_blast_off(template_dir):
-    """Live Quiz Maker: the players' page (/play/, from content/play/index.html) and the ready-made questions, one JSON file for
-    each part of the site (tools/quiz-sets/<part>.json): [{"n": unit, lesson or section, "qs": [quiz_set_row, ...]}, ...].
-    A part is listed on the page as soon as it has questions, so KS3 ICT appears with its first unit test."""
-    write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
+def quiz_set_groups():
+    """The parts of the site with ready-made questions, for Live Quiz Maker and Flash Card Builder: [(heading, [(key, name, read)])],
+    where read() gives [(unit, rows)], the level and subject of each part, and the syllabus notes. Hidden courses are left out."""
     groups = [("School courses", [(key, label, lambda key=key: quiz_set_tests(key) + (quiz_set_cs_lessons() if key == "igcse-cs" else []))
                                   for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
@@ -7978,6 +7977,15 @@ def write_blast_off(template_dir):
     tags = {"igcse-ict": ("gcse", "computing"), "igcse-cs": ("gcse", "computing"), "ks3-ict": ("ks3", "computing")}
     tags.update({key: (level, subject) for key, _, level, subject, _ in QUIZ_BANKS})
     notes = {key: note for key, *_, note in QUIZ_BANKS if note}
+    return groups, tags, notes
+
+
+def write_blast_off(template_dir):
+    """Live Quiz Maker: the players' page (/play/, from content/play/index.html) and the ready-made questions, one JSON file for
+    each part of the site (tools/quiz-sets/<part>.json): [{"n": unit, lesson or section, "qs": [quiz_set_row, ...]}, ...].
+    A part is listed on the page as soon as it has questions, so KS3 ICT appears with its first unit test."""
+    write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
+    groups, tags, notes = quiz_set_groups()
     index = []
     for heading, parts in groups:
         for key, label, read in parts:
@@ -7999,6 +8007,78 @@ def write_blast_off(template_dir):
     write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page
     for tool in TOOLS:   # the stylesheet's version, on the tool page
         if tool["id"] == "blast-off-quiz":
+            tool["body"] = tool["body"].replace("{{version}}", asset_version())
+
+
+# Questions that only make sense beside their answers ("Which of these is an input device?") are no use on a flash card.
+CARD_SKIP = re.compile(r"\b(which|what|who|where) (one )?of (these|the)\b|\b(these|following|above|below|statement|sentence)\b|^(which|what) (is|are) (true|false|right|correct|wrong|best)\b|"
+                       r"^which (is|are|one|two|three|pair|list|option|answer|line|example|set|group|order|formula|code)\b|\bnot\b", re.I)
+CARD_SKIP_BACK = re.compile(r"\b(all|none|both|neither|either) (of|the)\b|\bboth\b.*\band\b", re.I)
+CARD_FRONT, CARD_BACK = 15, 40   # the most words on each side of a ready-made flash card
+
+
+def card_text(s):
+    """Words for a flash card: course terms can hold tags and entities."""
+    return " ".join(html.unescape(re.sub(r"</?(strong|em|code|b|i|span|kbd|sub|sup|br)\b[^>]*>", "", s or "")).split())
+
+
+def card_terms(key):
+    """The key terms of one part of the site: {unit or section: [[term, meaning], ...]}. IGCSE ICT uses the key words of its unit
+    summaries (content/summaries), and a course uses the word cards in its lessons."""
+    out = {}
+    if key in MENU:
+        for _, topics in MENU[key]:
+            for topic in topics:
+                path = ROOT / "content" / "summaries" / (topic.lower().replace(" ", "-") + ".json")
+                if path.exists() and key == "igcse-ict":
+                    out[topic] = json.loads(path.read_text(encoding="utf-8")).get("keywords", [])
+    elif (ROOT / "content" / key / "course.json").exists():
+        folder = ROOT / "content" / key
+        for number, section in enumerate(json.loads((folder / "course.json").read_text(encoding="utf-8"))["sections"], 1):
+            if section.get("file"):
+                lessons = json.loads((folder / section["file"]).read_text(encoding="utf-8")).get("lessons", [])
+                out[f"{number}. {section['title']}"] = [[t["word"], t["say"]] for lesson in lessons for step in lesson.get("steps", []) for t in step.get("terms", [])]
+    return {unit: [[card_text(a), card_text(b)] for a, b in rows] for unit, rows in out.items()}
+
+
+def write_card_sets():
+    """Flash Card Builder: ready-made cards, one JSON file for each part of the site (tools/card-sets/<part>.json):
+    [{"n": unit, "t": [[term, meaning], ...], "q": [[question, answer, 1 for Supplement], ...]}, ...], and units.json with each
+    unit's [name, questions, Core questions, terms]. They come from the same files as the quiz questions and the lessons, so new
+    questions and key words join by themselves."""
+    groups, tags, notes = quiz_set_groups()
+    index = []
+    short = lambda front, back: front and back and len(front.split()) <= CARD_FRONT and len(back.split()) <= CARD_BACK
+    for heading, parts in groups:
+        for key, label, read in parts:
+            terms, questions, seen, units = card_terms(key), dict(read()), set(), []
+            for name in [*terms, *(n for n in questions if n not in terms)] if key not in MENU else [t for _, topics in MENU[key] for t in topics if t in terms or t in questions] + [n for n in questions if n not in terms]:
+                if any(u["n"] == name for u in units):
+                    continue
+                unit = {"n": name, "t": [], "q": []}
+                for front, back in terms.get(name, []):
+                    if short(front, back) and front.lower() not in seen:
+                        seen.add(front.lower())
+                        unit["t"].append([front, back])
+                for r in questions.get(name, []):
+                    if r and "w" in r and short(r["q"], r["c"]) and not CARD_SKIP.search(r["q"]) and not CARD_SKIP_BACK.search(r["c"]) and r["q"].lower() not in seen:
+                        seen.add(r["q"].lower())
+                        unit["q"].append([r["q"], r["c"]] + ([1] if r.get("x") else []))
+                if unit["t"] or unit["q"]:
+                    units.append(unit)
+            if units:
+                write(OUT_DIR / "tools" / "card-sets" / f"{key}.json", json.dumps(units, ensure_ascii=False, separators=(",", ":")))
+                level, subject = tags.get(key, ("", "computing"))
+                part = {"k": key, "p": label, "l": level, "s": subject,
+                        "u": [[u["n"], len(u["q"]), sum(len(q) < 3 for q in u["q"]), len(u["t"])] for u in units]}
+                if key not in tags:
+                    part["h"] = heading
+                if key in notes:
+                    part["note"] = notes[key]
+                index.append(part)
+    write(OUT_DIR / "tools" / "card-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+    for tool in TOOLS:
+        if tool["id"] == "flash-cards":
             tool["body"] = tool["body"].replace("{{version}}", asset_version())
 
 
@@ -11764,6 +11844,7 @@ def main():
     # Tools: the landing page and one page per tool (content/tools).
     if TOOLS:
         write_blast_off(ROOT / "content" / "play")
+        write_card_sets()
         write(OUT_DIR / "tools" / "index.html", render_page(
             template, root="../", title="Free Online Tools: PDF and Number Converters | Compute Lounge", description=TOOLS_INTRO,
             nav_active="tools", content=tools_index_content(), path="tools/"))

@@ -539,6 +539,25 @@
     ]
   },
   {
+    "id": "flash-cards",
+    "title": "Flash Card Builder",
+    "group": "Teacher tools",
+    "blurb": "Make flash cards to print or study",
+    "page_title": "Flash Card Maker: Free Printable Cards from Your Notes",
+    "app_category": "EducationalApplication",
+    "summary": "Turn notes, files or ready-made key words into flash cards. Edit them, choose a design, check the preview, then print them or download them as PDF, PowerPoint, pictures or CSV.",
+    "description": "Free flash card maker, no sign-up. Turn PDF, Word, PowerPoint or Excel notes into double-sided printable cards, or export to Anki and Quizlet.",
+    "pdf": false,
+    "scripts": [
+      "unit-filter.js",
+      "flash-read.js",
+      "flash-make.js",
+      "flash-print.js",
+      "flash-export.js",
+      "flash-cards.js"
+    ]
+  },
+  {
     "id": "blast-off-quiz",
     "title": "Live Quiz Maker",
     "group": "Teacher tools",
@@ -553,6 +572,7 @@
       "quiz-fx.js",
       "quiz-host.js",
       "quiz-solo.js",
+      "unit-filter.js",
       "quiz-builder.js",
       "confirm-dialog.js",
       "quiz-teacher.js",

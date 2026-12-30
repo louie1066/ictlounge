@@ -1,0 +1,128 @@
+/* Flash Card Builder (tools/flash-cards.html). The panels, tabs, filters and tick boxes come from css/quiz-game.css (.bb-). */
+.fc h4 { margin: 0 0 8px; font-size: 1rem; }
+.fc .bb-panel > h3:focus { outline: none; }
+.fc .bb-panel { scroll-margin-top: 90px; }
+.fc-tall { min-height: 44px; }
+.lesson ol.fc-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lesson .fc-steps li { margin: 0; padding: 0; }
+.fc-steps { scroll-margin-top: 100px; }
+.fc-steps button { display: grid; justify-items: center; gap: 2px; width: 100%; min-height: 56px; padding: 6px 2px; border: 0; border-bottom: 4px solid var(--border); background: none; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.fc-steps b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--border); color: var(--text); }
+.fc-steps button[aria-current] { border-color: #6a35e8; font-weight: 700; }
+.fc-steps button[aria-current] b, .fc-steps .is-done b { background: #6a35e8; color: #fff; }
+.fc-steps button:hover:not(:disabled) { background: var(--current-row); }
+.fc-steps button:disabled { color: var(--text-muted); cursor: not-allowed; }
+.fc-steps button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.fc-counter { margin: 0; font-weight: 700; }
+.fc-counter.is-full { color: var(--warn-title); }
+.fc-next { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+.fc-next [data-next], .fc-next [data-confirm] { margin-left: auto; }
+.fc .quiz-button { min-height: 44px; }
+.fc a.quiz-button, .fc a.quiz-button:visited { display: inline-flex; align-items: center; color: var(--btn-main-text); text-decoration: none; }
+
+/* 1. Material */
+.fc .bb-pane .pdf-drop p { margin: 0 0 12px; }
+.fc .bb-pane .pdf-drop .pdf-hint { margin: 12px 0 0; }
+.fc fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.fc legend { padding: 0 6px; font-weight: 700; color: var(--title); }
+.fc-typed { display: grid; gap: 10px; }
+.fc-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+.lesson ul.fc-tray { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lesson .fc-tray > li { display: grid; gap: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.fc-tray-top { display: flex; align-items: center; gap: 10px; }
+.fc-tray-top > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fc-tray small { display: block; color: var(--text-muted); font-size: 0.9rem; }
+.fc-tray .is-bad small { color: var(--warn-title); font-weight: 700; }
+.fc-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 10px; }
+
+/* 2. Making the cards */
+.fc-sections { display: grid; gap: 0 16px; max-height: 20rem; margin-top: 8px; overflow: auto; }
+.fc-sections > strong { margin-top: 8px; overflow-wrap: anywhere; }
+.fc-sections span { min-width: 0; overflow-wrap: anywhere; }
+.fc-stage { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); text-align: center; scroll-margin: 120px 0 40px; }
+/* Loose words on the left, sorted into a stack on the right. --p of the way along comes from the real progress (js/flash-cards.js). */
+.fc-sort { position: relative; height: 150px; margin-bottom: 10px; overflow: hidden; }
+.fc-sort i { position: absolute; left: var(--x); top: var(--y); max-width: 8rem; padding: 3px 9px; overflow: hidden; border-radius: 6px; font-style: normal; font-size: 0.82rem; white-space: nowrap; text-overflow: ellipsis; color: var(--text); background: var(--current-row); transform: rotate(var(--r)); transition: all 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) calc(var(--n) * 60ms); }
+.fc-sort i.is-in { left: calc(min(78% - 4.5rem, 100% - 11.5rem) + var(--n) * 2px); top: calc(28px + var(--n) * 3px); width: 9rem; max-width: 9rem; height: 72px; padding: 24px 8px 0; background: #fff; color: #1b2738; font-weight: 700; box-shadow: 0 0 0 2px #6a35e8; transform: rotate(calc(var(--r) / 12)); }
+@media (prefers-reduced-motion: reduce) { .fc-sort { display: none; } .fc .pdf-bar > span { transition: none; } }
+
+/* 3. Editing */
+.fc-ai-warn, .fc-over { margin: 0; padding: 10px 14px; border: 1px solid var(--panel-yellow-border); border-left-width: 5px; border-radius: 8px; background: var(--panel-yellow-bg); }
+.lesson ol.fc-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.lesson .fc-card { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 8px; margin: 0; padding: 10px 10px 10px 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); scroll-margin-top: 100px; }
+.fc-card.is-moving { opacity: 0.6; border: 2px dashed #6a35e8; }
+.fc-side { display: grid; justify-items: center; align-content: start; gap: 4px; }
+.fc-side b { font-size: 0.95rem; }
+.fc-side em { padding: 0 5px; border-radius: 4px; background: #6a35e8; color: #fff; font-size: 0.72rem; font-style: normal; font-weight: 700; }
+.fc-grip { display: grid; place-items: center; width: 36px; height: 44px; border: 0; border-radius: 6px; background: none; color: var(--text-muted); font-size: 1.3rem; line-height: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.fc-grip:hover { background: var(--current-row); }
+.fc-body { display: grid; gap: 8px; min-width: 0; }
+.fc-pair { display: grid; gap: 8px; }
+.fc .pdf-text { max-width: none; min-height: 44px; width: 100%; }
+.fc textarea.pdf-text { resize: vertical; field-sizing: content; min-height: 60px; }
+.fc-pair label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.fc-pair textarea { font-weight: 400; font-size: 1rem; }
+.fc-note { margin: 0; font-size: 0.9rem; }
+.fc-note:empty { display: none; }
+.fc-note.is-bad, .fc-warn { color: var(--warn-title); font-weight: 700; }
+.fc-warn { margin: 0; }
+.fc-warn:empty { display: none; }
+.fc-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.fc-tools .pdf-small { min-height: 40px; }
+.fc-pic { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.fc-pic img { width: 90px; height: 70px; object-fit: contain; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.fc-pic .np-field { flex: 1 1 12rem; }
+
+/* 4. Design */
+.fc-form { display: grid; gap: 14px; }
+.fc-design { display: grid; gap: 16px; }
+.fc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fc-wide { grid-column: 1 / -1; }
+.fc-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: 8px; }
+.fc-choice { position: relative; display: grid; align-content: center; gap: 2px; min-height: 52px; padding: 8px 10px; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.fc-choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.fc-choice strong { font-size: 0.95rem; }
+.fc-choice small { font-size: 0.82rem; color: var(--text-muted); }
+.fc-choice:has(input:checked) { border-color: #6a35e8; box-shadow: inset 0 0 0 1px #6a35e8; background: var(--current-row); }
+.fc-choice:has(input:checked) small { color: var(--text); }
+.fc-choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fc-swatch { display: grid; place-items: center; height: 34px; border: 2px solid; border-radius: 5px; font-weight: 700; }
+.fc-colours { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 6px; }
+.fc-colours label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.fc-colours input { width: 44px; height: 36px; padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.fc-colours input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fc [data-slides-box] { margin-top: 12px; }
+.fc-form p { margin: 8px 0; }
+.fc-sample-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.fc canvas { display: block; width: 100%; height: auto; }
+
+/* 5. Preview */
+.fc-over ul { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 15rem; overflow: auto; }
+.lesson .fc-over li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; }
+.fc-over li span { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.fc-over p { margin: 0; }
+.lesson ol.fc-flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; align-items: start; }
+.lesson ol.fc-pages { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.lesson :is(.fc-flips, .fc-pages) li { margin: 0; padding: 0; min-width: 0; }
+.fc-flip { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; perspective: 900px; border-radius: 8px; }
+.fc-flip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.fc-flip > span { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.5s; }
+.fc-flip canvas { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc-flip canvas + canvas { position: absolute; inset: 0; transform: rotateY(180deg); }
+.fc-flip[aria-pressed="true"] > span { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .fc-flip > span { transition: none; } }
+.fc-cap { display: flex; justify-content: space-between; gap: 6px; margin: 4px 0 0; font-size: 0.88rem; color: var(--text-muted); }
+.fc-cap.is-bad { color: var(--warn-title); font-weight: 700; }
+.fc-pages canvas { border: 1px solid #8a94a3; background: #fff; }
+.fc-pages h4 { margin-bottom: 6px; }
+
+/* 6. Download */
+.fc-file { display: grid; gap: 12px; padding: 14px; border: 2px solid #16a34a; border-radius: 10px; background: var(--panel-green-bg); }
+.fc-file dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+.fc-file dt { font-weight: 700; }
+.fc-file dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 479.98px) { .fc-steps button { font-size: 0.72rem; } .fc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 768px) { .fc-steps { scroll-margin-top: 136px; } }
+@media (min-width: 640px) { .fc-pair { grid-template-columns: 2fr 3fr; } .fc-row { grid-template-columns: 2fr 3fr; } .lesson ol.fc-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fc-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fc-sections > strong { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .fc-design { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } .fc-sample { position: sticky; top: 90px; align-self: start; } .fc-sample-cards { grid-template-columns: minmax(0, 1fr); max-width: 17rem; } }
