@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A wide table becomes a tidy table with melt. The wide table has one row for each station and the columns June, July and August. The tidy table has the columns station, month and target, with one row for each station and month. For Harbour: June 1200, July 1300 and August 1400.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wide or tidy?</text>
+  <text x="320" y="74" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">wide: one column for each month</text>
+  <rect x="100" y="86" width="440" height="102" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="101" y="87" width="438" height="33" fill="#f1f5f9"/>
+  <text x="108" y="109.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station</text>
+  <text x="248" y="109.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">June</text>
+  <text x="348" y="109.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">July</text>
+  <text x="448" y="109.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">August</text>
+  <text x="108" y="143.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="242" y="122" width="96" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="248" y="143.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1200</text>
+  <rect x="342" y="122" width="96" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="348" y="143.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1300</text>
+  <rect x="442" y="122" width="96" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="143.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1400</text>
+  <text x="108" y="177.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="248" y="177.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">500</text>
+  <text x="348" y="177.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">600</text>
+  <text x="448" y="177.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">600</text>
+  <path d="M240 86V188" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M340 86V188" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 86V188" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M100 120H540" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M100 154H540" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M320 196V250" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="342" y="228" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">melt</text>
+  <text x="320" y="276" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">tidy: one row for each record</text>
+  <rect x="130" y="288" width="380" height="170" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="131" y="289" width="378" height="33" fill="#f1f5f9"/>
+  <text x="138" y="311.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station</text>
+  <text x="298" y="311.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">month</text>
+  <text x="418" y="311.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">target</text>
+  <text x="138" y="345.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="298" y="345.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">June</text>
+  <rect x="412" y="324" width="96" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="418" y="345.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1200</text>
+  <text x="138" y="379.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="298" y="379.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">July</text>
+  <rect x="412" y="358" width="96" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="418" y="379.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1300</text>
+  <text x="138" y="413.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="298" y="413.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">August</text>
+  <rect x="412" y="392" width="96" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="418" y="413.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1400</text>
+  <text x="138" y="447.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="298" y="447.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">June</text>
+  <text x="418" y="447.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">500</text>
+  <path d="M290 288V458" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M410 288V458" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 322H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 356H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 390H510" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M130 424H510" stroke="#cbd5e1" stroke-width="1.5"/>
+</svg>

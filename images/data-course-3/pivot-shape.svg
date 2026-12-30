@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pivot table turns a long list into a grid. The list has the columns day and rider, with one row for each trip. index="day" makes the rows of the grid and columns="rider" makes its columns. In each box is the count of trips: Sunday, 6608 members and 6040 visitors, and Monday, 9457 members and 5346 visitors.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a long list to a grid</text>
+  <text x="122" y="76" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">one row for each trip</text>
+  <rect x="36" y="88" width="180" height="204" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="37" y="89" width="178" height="33" fill="#f1f5f9"/>
+  <text x="44" y="111.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">day</text>
+  <text x="134" y="111.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rider</text>
+  <rect x="38" y="124" width="86" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="44" y="145.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Sunday</text>
+  <text x="134" y="145.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <text x="44" y="179.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Monday</text>
+  <rect x="128" y="158" width="86" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="134" y="179.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Visitor</text>
+  <rect x="38" y="192" width="86" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="44" y="213.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Sunday</text>
+  <text x="134" y="213.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <text x="44" y="247.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Monday</text>
+  <text x="134" y="247.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <text x="44" y="281.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="134" y="281.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <path d="M126 88V292" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M36 122H216" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M36 156H216" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M36 190H216" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M36 224H216" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M36 258H216" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M222 190H286" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="254" y="172" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">pivot</text>
+  <text x="466" y="100" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">columns="rider"</text>
+  <path d="M466 110V134" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="304" y="140" width="324" height="132" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="305" y="141" width="322" height="43" fill="#f1f5f9"/>
+  <text x="312" y="169.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">day</text>
+  <rect x="422" y="142" width="100" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="428" y="169.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Member</text>
+  <rect x="526" y="142" width="100" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="532" y="169.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Visitor</text>
+  <rect x="306" y="186" width="112" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="312" y="213.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sunday</text>
+  <text x="428" y="213.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">6608</text>
+  <text x="532" y="213.92000000000002" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">6040</text>
+  <rect x="306" y="230" width="112" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="312" y="257.92" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Monday</text>
+  <text x="428" y="257.92" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">9457</text>
+  <text x="532" y="257.92" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">5346</text>
+  <path d="M420 140V272" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M524 140V272" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M304 184H628" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M304 228H628" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M362 302V278" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="362" y="326" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">index="day"</text>
+  <rect x="300" y="352" width="332" height="44" rx="10" fill="#0b1220"/>
+  <text x="376.0 388.0 400.0 412.0 424.0 436.0 448.0 460.0 472.0 484.0 496.0 508.0 520.0 532.0 544.0" y="381.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">aggfunc=</tspan><tspan fill="#86efac">"count"</tspan></text>
+  <text x="466" y="424" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">what goes in each box</text>
+</svg>

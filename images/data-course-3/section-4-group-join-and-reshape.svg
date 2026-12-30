@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A table with rows of two colours is split into two small groups, which are then joined into one new table with a tick. groupby, merge and melt.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="22" y="56" width="46" height="30" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <path d="M33 71h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="56" width="46" height="30" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <path d="M79 71h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="86" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M33 101h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="86" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M79 101h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="116" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M33 131h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="116" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M79 131h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="146" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M33 161h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="146" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M79 161h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="176" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M33 191h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="176" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M79 191h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="22" y="206" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M33 221h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="68" y="206" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M79 221h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M122 120L168 86" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M122 176L168 204" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="176" y="50" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M187 65h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="222" y="50" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M233 65h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="176" y="80" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M187 95h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="222" y="80" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M233 95h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="176" y="110" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M187 125h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="222" y="110" width="46" height="30" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M233 125h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="176" y="174" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M187 189h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="222" y="174" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M233 189h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="176" y="204" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M187 219h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="222" y="204" width="46" height="30" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M233 219h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M274 92L318 130" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M274 204L318 162" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="326" y="100" width="46" height="30" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <path d="M337 115h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="372" y="100" width="46" height="30" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <path d="M383 115h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="418" y="100" width="46" height="30" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <path d="M429 115h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="326" y="130" width="46" height="30" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M337 145h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="372" y="130" width="46" height="30" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M383 145h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="418" y="130" width="46" height="30" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M429 145h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="326" y="160" width="46" height="30" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M337 175h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="372" y="160" width="46" height="30" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M383 175h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="418" y="160" width="46" height="30" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M429 175h24" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="440" cy="66" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M431.9 66.9L438.2 74.1L449.0 58.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="14" y="280" width="452" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="309" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">groupby, merge, melt</text>
+</svg>

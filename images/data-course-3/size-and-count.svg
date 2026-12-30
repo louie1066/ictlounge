@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>size and count on the member trips. A small group of four rows has the minutes 12, 9, an empty value and 15. size counts all the rows and gives 4. count of the minutes leaves out the empty value and gives 3. In trips.csv, size gives 61,396 member trips and count gives 61,086.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">size or count?</text>
+  <text x="320" y="76" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">One group: four member trips</text>
+  <rect x="132" y="92" width="84" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="174.0" y="126.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12</text>
+  <rect x="228" y="92" width="84" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="270.0" y="126.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <rect x="324" y="92" width="84" height="54" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="366.0" y="126.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NaN</text>
+  <rect x="420" y="92" width="84" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="462.0" y="126.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">15</text>
+  <path d="M260 154L190 190" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M380 154L450 190" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="16" y="196" width="296" height="190" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="34" y="210" width="260" height="44" rx="10" fill="#0b1220"/>
+  <text x="118.4 129.8 141.2 152.6 164.0 175.4 186.8 198.2" y="238.84" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">g.size()</tspan></text>
+  <text x="164" y="320" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="164" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">counts every row</text>
+  <rect x="328" y="196" width="296" height="190" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="346" y="210" width="260" height="44" rx="10" fill="#0b1220"/>
+  <text x="362.0 373.4 384.8 396.2 407.6 419.0 430.4 441.8 453.2 464.6 476.0 487.4 498.8 510.2 521.6 533.0 544.4 555.8 567.2 578.6" y="238.84" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">g["minutes"].count()</tspan></text>
+  <text x="476" y="320" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="476" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">leaves out the gap</text>
+  <rect x="16" y="404" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="436" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In trips.csv: 61,396 rows, 61,086 minutes</text>
+</svg>

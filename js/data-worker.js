@@ -108,6 +108,9 @@ def stamp(v):   # a date without a time: 2026-10-03, not 2026-10-03 00:00:00
     pd = sys.modules.get("pandas")
     return str(v.date()) if pd and isinstance(v, pd.Timestamp) and v == v.normalize() and v.tz is None else str(v)
 
+def label(i):   # a row label with two keys: Beach, Member
+    return ", ".join(stamp(x) for x in i) if isinstance(i, tuple) else stamp(i)
+
 def column(values, floats, dates=False):
     if dates:
         empty = [v != v for v in values]
@@ -122,13 +125,15 @@ def show(v):
     """What a cell shows for the value on its last line: { kind: "table", columns, index, rows, gap, total, name } or { kind: "text", text }"""
     if v is None: return None
     pd = sys.modules.get("pandas")
+    if type(v).__name__ in ("DataFrameGroupBy", "SeriesGroupBy"):   # groups, and no tool after groupby
+        return {"kind": "text", "text": "The groups are ready, but a tool is missing. Add one after groupby, such as .size() or .sum()."}
     if pd and isinstance(v, (pd.DataFrame, pd.Series)):
         series = isinstance(v, pd.Series)
         t = v.to_frame() if series else v
         gap = 10 if len(t) > 20 else -1
         part = pd.concat([t.head(10), t.tail(5)]) if gap > 0 else t
         cols = [column(part.iloc[:, k].tolist(), part.dtypes.iloc[k].kind == "f", part.dtypes.iloc[k].kind == "M") for k in range(min(part.shape[1], 30))]
-        return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [stamp(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
+        return {"kind": "table", "series": series, "columns": [str(c) for c in t.columns[:30]], "index": [label(i) for i in part.index], "rows": [list(r) for r in zip(*cols)],
                 "gap": gap, "total": len(t), "width": t.shape[1], "name": "" if not series or v.name is None else str(v.name)}
     np = sys.modules.get("numpy")
     text = str(v) if np and isinstance(v, np.number) else stamp(v) if isinstance(v, getattr(pd, "Timestamp", ())) else repr(v)   # 2.36, not np.float64(2.36)
@@ -155,6 +160,7 @@ def explain(e, codes, ns):
         name = str(e.args[0])
         lost = re.search(r"\\['([^']+)'.*\\b(?:not in index|not found in axis|are in the)", name)   # some of a list of columns: name the first one
         lost = lost or re.match(r"(?:Index\\()?\\['([^']+)'", name)   # dropna and drop_duplicates: subset has a wrong name
+        lost = lost or re.match(r"(?:(?:Label|Column)\\(s\\) |The following id_vars or value_vars are not present in the DataFrame: )\\['([^']+)'", name) or re.match(r"Column not found: (.+)", name)   # agg and melt
         if lost: name = lost[1]
         guess = near(name, [c for v in list(ns.values()) if pd and isinstance(v, pd.DataFrame) for c in v.columns])
     elif isinstance(e, ModuleNotFoundError): name = e.name or ""; guess = near(name, ["pandas", "numpy"])
