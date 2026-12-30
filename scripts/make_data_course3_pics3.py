@@ -36,7 +36,7 @@ ALT = {
                         "both are chain, and duplicated() says False, True.",
     "same-or-not": "A table with the columns job, bike_id and problem has two rows: 103, 140, flat tyre and 116, 140, flat tyre. "
                    "drop_duplicates() compares every column, so 2 rows stay. This is right, because the job numbers are different. "
-                   "With subset=[\"bike_id\", \"problem\"], only 1 row stays, job 103. Job 116 is crossed out: a real job is lost.",
+                   "With the subset [\"bike_id\", \"problem\"], only 1 row stays, job 103. Job 116 is crossed out: a real job is lost.",
     "cleaning-function": "One function cleans two files. jobs_oct.csv, with 20 messy rows, and jobs_nov.csv, with 12 messy rows, go into the box "
                          "def clean(df). Its steps are: copy, tidy text, numbers, dates, no duplicates, return. "
                          "Out come 17 clean rows for October and 10 clean rows for November.",
@@ -210,7 +210,7 @@ def hidden_duplicate():
 
 def same_or_not():
     p = title("Same row, or a real new job?")
-    widths = [54, 90, 126]
+    widths = [52, 102, 116]
     head, a, b = ["job", "bike_id", "problem"], [103, 140, "flat tyre"], [116, 140, "flat tyre"]
     p += grid(185, 56, head, [a, b], widths, size=19, rh=34)
     p += [arrow("M230 160L190 196"), arrow("M410 160L450 196")]
@@ -219,8 +219,8 @@ def same_or_not():
     p.append(label(164, 280, "compares every column", size=19, bold=False))
     p += grid(29, 292, head, [a, b], widths, size=18, rh=32)
     p += [tick(70, 415), label(92, 422, "2 rows stay: right", size=21, anchor="start"), label(164, 450, "the job numbers differ", size=18, bold=False)]
-    p += code(336, 212, 280, [("subset=[", NAME), ('"bike_id"', STR), (", ", PUN), ('"problem"', STR), ("]", NAME)], size=16, h=42)
-    p.append(label(476, 280, "compares two columns", size=19, bold=False))
+    p += code(336, 212, 280, [("[", NAME), ('"bike_id"', STR), (", ", PUN), ('"problem"', STR), ("]", NAME)], size=19, h=42)
+    p.append(label(476, 280, "subset: only two columns", size=19, bold=False))
     p += grid(341, 292, head, [a, b], widths, size=18, rh=32, hl={(1, c): RED for c in range(3)})
     p += [f'<path d="M345 372H607" stroke="{RED[1]}" stroke-width="2"/>',
           cross(378, 415), label(398, 422, "1 row stays", size=21, anchor="start"), label(476, 450, "a real job is lost", size=20, fill=RED[1])]

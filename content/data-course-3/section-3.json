@@ -1689,7 +1689,7 @@
      ],
      "image": {
       "src": "data-course-3/same-or-not.svg",
-      "alt": "A table with the columns job, bike_id and problem has two rows: 103, 140, flat tyre and 116, 140, flat tyre. drop_duplicates() compares every column, so 2 rows stay. This is right, because the job numbers are different. With subset=[\"bike_id\", \"problem\"], only 1 row stays, job 103. Job 116 is crossed out: a real job is lost.",
+      "alt": "A table with the columns job, bike_id and problem has two rows: 103, 140, flat tyre and 116, 140, flat tyre. drop_duplicates() compares every column, so 2 rows stay. This is right, because the job numbers are different. With the subset [\"bike_id\", \"problem\"], only 1 row stays, job 103. Job 116 is crossed out: a real job is lost.",
       "width": 640,
       "height": 480
      }
