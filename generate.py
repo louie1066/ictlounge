@@ -5602,7 +5602,7 @@ def blog_nav_group(root, nav_active):
     # Each row is also a link to its own landing page (BLOG_GROUP_PAGES, or the Video Game Articles page)
     hrefs = {"nav-blog-all": f"{root}blog/index.html"}
     for heading, links in rows:
-        hrefs[f"nav-blog-{slug(heading)}"] = links[0][0]
+        hrefs[f"nav-blog-{slug(heading)}"] = f"{root}blog/index.html"   # a row with no page of its own goes to the Blog page
         if heading in BLOG_GROUP_PAGES:
             hrefs[f"nav-blog-{slug(heading)}"] = blog_group_url(heading, root)
         if heading == VGA_LANDING["label"]:   # the row on the left goes to the Video Game Articles page, its card (Top 10 Bestselling Games) to that page (Mark, 21 Dec 2026)
@@ -6893,13 +6893,8 @@ def shelf_cards(sections, root, prefix=""):
         for href, image, alt, name, n, text in ((h, i, a, m, c, SHELF_TEXT.get(h.split("/")[0], t)) for h, i, a, m, c, t in sections))
 
 
-# Landing pages for the Blog menu rows that hold more than one section. Keyed by the row heading in BLOG_MENU_ROWS.
+# Landing pages for Blog menu rows that have their own page. Keyed by the row heading in BLOG_MENU_ROWS.
 BLOG_GROUP_PAGES = {
-    "Computer and Gaming History": {
-        "slug": "history",
-        "description": "Computing history and gaming history articles: the machines, companies and games that changed things, with sources.",
-        "intro": "Stories about how computers and video games developed. Choose computing or gaming. Every article lists its sources and the credit for every picture.",
-    },
     "Historical Timelines": {
         "slug": "timelines",
         "description": "Interactive timelines of computing and gaming history, with one short page for each key development and its sources.",
@@ -11919,7 +11914,7 @@ def main():
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
     folders = sorted(folders + ["clackety"])   # the app is copied in at the end (write_clackety)
-    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n/file-to-pdf/ /tools/file-to-pdf.html 301\n/file-to-pdf /tools/file-to-pdf.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n/blog/history/ /blog/ 301\n/blog/history /blog/ 301\n/blog/history/index.html /blog/ 301\n/file-to-pdf/ /tools/file-to-pdf.html 301\n/file-to-pdf /tools/file-to-pdf.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
           # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
           + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
                     for c, last in (("logic-course", 4), ("logic-course-2", 5), ("flowchart-course", 4), ("flowchart-course-2", 5))
