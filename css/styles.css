@@ -12497,7 +12497,10 @@ a.tq-set:hover { background: var(--current-row); color: var(--link); }
   .tablet-pics .figure-group > .lesson-figure.lesson-figure--desktop { display: block; }
   .tablet-pics .figure-group > .lesson-figure.lesson-figure--cropped.lesson-figure--desktop:not(.is-wide) { display: flex; }
   .tablet-pics .figure-group:has(> .lesson-figure--phone:only-child) { display: none; }
-  .tablet-pics .figure-group > .lesson-figure.lesson-figure--phone.lesson-figure--phone { display: none; }
+  /* Phone copies are hidden, except those that sit in a picture row on desktop (--even). */
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--phone.lesson-figure--phone:not(.lesson-figure--even),
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--phone:has(~ .lesson-figure--row2) { display: none; }
+  .tablet-pics .lesson-figure.lesson-figure--phone-only { display: none !important; }
   /* A single picture floats to the right of the text. */
   .tablet-pics .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
     float: right; width: 40%; margin: 4px 0 16px 24px; grid-template-columns: 1fr;
