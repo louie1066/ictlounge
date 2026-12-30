@@ -131,7 +131,7 @@ export class BoardRoom extends DurableObject {
       const each = Penalty.SETTINGS.questions.includes(m.each) ? m.each : Penalty.SETTINGS.usual;
       if (r.kind === "penalty" && quiz.questions.length < each * 2) return no("quiz");   // no question is used twice in one game
       await this.ctx.storage.delete([...(await this.ctx.storage.list({ prefix: "img:" })).keys()]);
-      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.each = each; r.loaded = false; r.game = null; r.again = []; r.hold = null;
+      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.each = each; r.bounce = m.bounce === true; r.loaded = false; r.game = null; r.again = []; r.hold = null;
       await this.ctx.storage.put("questions", this.questions);
       await this.save();
       return this.tell({ kind: "changing" });
@@ -245,7 +245,7 @@ export class BoardRoom extends DurableObject {
   async begin(old) {
     const Engine = this.engine, r = this.room, go = r.loaded && r.seats.length > 1 && r.seats.every((s) => s.ready);
     if (go) {
-      r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old, r.limit || 0, r.each);
+      r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old, r.limit || 0, r.each, !!r.bounce);
       r.seq += 1; r.again = []; r.hold = null; r.played = true;
     }
     await this.save();

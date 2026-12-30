@@ -82,6 +82,7 @@
   function need() { const el = $("[data-need]"); if (!el) return; const short = whole() < wanted(); el.textContent = short ? few() : "You have " + BQ.plural(whole(), "question") + " ready. That is enough to play."; el.classList.toggle("is-short", short); }
   const ready = () => { const qs = b.readyToPlay(); if (qs && qs.length < wanted()) { note(few(), true); return null; } return qs; };
   const limit = () => Number($("[data-limit]").value);
+  const bounce = () => !!($("[data-bounce]") && $("[data-bounce]").checked);   // Penalty Shootout has no such box
   // Step 1 chooses how to play and glides to the next thing to do: adding questions, or starting if there are some already.
   // The same choice can be changed in step 4, from the Players list.
   const START = { 1: "Start the game", local: "Start the game", remote: "Create the game and get a code" };
@@ -100,11 +101,11 @@
   $("[data-open-saved]").addEventListener("click", () => $("[data-open]").click());
   $("[data-start-game]").addEventListener("click", async (e) => {
     const qs = ready(); if (!qs) return; note("");
-    if (mode !== "remote") return S.local(Number(count.value), qs, limit(), each());
-    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit(), each()); e.target.disabled = false; note(error, !!error);
+    if (mode !== "remote") return S.local(Number(count.value), qs, limit(), each(), bounce());
+    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit(), each(), bounce()); e.target.disabled = false; note(error, !!error);
   });
   const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on separate devices
-  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit(), each()); });
+  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit(), each(), bounce()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
   S.page.change = (others) => {   // others: the names of the players on other devices.  "Change questions" on the performance card
     if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names and characters."; }
