@@ -26,6 +26,8 @@ for (let b = 0; b < N; b++) {
   ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
   ok(board.snakes.filter((s) => inRow(s[0]) === 10).length <= 2, why + "more than two snake heads on the top row");
   ok(board.ladders.some((l) => inRow(l[1]) >= 9 && inRow(l[1]) - inRow(l[0]) >= 3), why + "no medium or long ladder to the top two rows");
+  [board.snakes, board.ladders].forEach((list) => { const rows = list.map((x) => Math.abs(inRow(x[0]) - inRow(x[1])) + 1);
+    ok(rows.filter((r) => r === 5 || r === 6).length === 1 && rows.every((r) => r >= 2 && r <= 6), why + "lengths: " + rows); });
   ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");
   const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
   cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));

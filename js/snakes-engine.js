@@ -8,7 +8,7 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3 };
+  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3, long: 5, short: 2 };
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -63,7 +63,9 @@
     say(ends.every((n) => Number.isInteger(n) && n > 1 && n <= 100), "an end on square 1 or off the board");
     say(new Set(ends).size === ends.length, "two share an end square");
     const spans = (list) => list.map((x) => Math.abs(rowOf(x[0]) - rowOf(x[1])));
-    [board.snakes, board.ladders].forEach((list) => say(spans(list).some((n) => n <= 2) && spans(list).some((n) => n >= 3), "lengths are too alike"));
+    // Rows are counted with both ends: one snake and one ladder cover 5 or 6 rows (LIMITS.long), all the others 2 to 4.
+    [board.snakes, board.ladders].forEach((list) => { const rows = spans(list).map((n) => n + 1), big = rows.filter((n) => n >= LIMITS.long);
+      say(big.length === 1 && big[0] <= LIMITS.long + 1, "there must be one long one, of 5 or 6 rows"); say(rows.every((n) => n >= LIMITS.short), "one is too short"); });
     const on = occupied(board), free = []; for (let n = 2; n < 100; n++) if (!on.has(n)) free.push(n);
     say(on.size <= LIMITS.covered, "too many squares covered");
     say(board.cards.length >= LIMITS.cards, "too few Question squares");
@@ -81,13 +83,13 @@
 
   // One try at a layout, or null when it runs out of room.
   function attempt(random, snakes, ladders) {
-    const board = { snakes: [], ladders: [], cards: [] }, many = snakes + ladders > 11;
-    // How many rows each one spans: some long and some short. With more of them, more are short, or they would cover too much of the board.
-    const spans = (n) => [many ? 3 + random(3) : 4 + random(4), many ? 2 : 3 + random(2), 2].concat(Array.from({ length: n - 3 }, () => 1 + (random(4) > (many ? 2 : 1) ? 1 : 0)));
+    const board = { snakes: [], ladders: [], cards: [] };
+    // How far each one climbs (rows covered, less one): the first is the long one (5 or 6 rows), the rest are 2 to 4 rows at random.
+    const spans = (n) => [4 + random(2)].concat(Array.from({ length: n - 1 }, () => 1 + random(3)));
     const jobs = [...spans(snakes).map((rows) => ({ rows: rows, snake: true })), ...spans(ladders).map((rows) => ({ rows: rows, snake: false }))].sort((a, b) => b.rows - a.rows);
     const placed = [], all = new Set(), ends = new Set();
     const high = jobs.filter((j) => j.snake)[random(snakes)];   // this snake's head goes on the top row
-    const climb = jobs.filter((j) => !j.snake && j.rows >= LIMITS.climb)[0];   // this ladder ends on one of the top two rows
+    const tall = jobs.filter((j) => !j.snake && j.rows >= LIMITS.climb), climb = tall[random(tall.length)];   // this ladder ends on one of the top two rows
     for (const [i, job] of jobs.entries()) {
       const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left
       let done = false;
