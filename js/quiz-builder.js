@@ -1,12 +1,15 @@
 /* Blast Off Quiz, the builder (tools/blast-off-quiz.html). Makes the list of questions, then hands it to BQ.host (js/quiz-host.js).
    1. The quiz and its draft copy   2. Question cards   3. Pictures   4. CSV import and template   5. Quiz files and ready-made quizzes
-   6. Checking and starting. The quiz stays in the visitor's browser until they press Launch. */
+   6. Checking and starting. The quiz stays in the visitor's browser until they press Launch.
+   Snakes and Ladders uses this builder too (generate.py copies steps 1 and 2 to its page). There data-options="4" asks for four
+   answers to every question, data-max sets the most questions, data-draft names its own stored draft, and js/snakes-setup.js
+   does the rest: BQ.importFile reads more kinds of file, and the page has its own Play section instead of Launch. */
 (function () {
   "use strict";
   const root = document.querySelector("[data-blastoff]"), BQ = window.BQ;
   if (!root || !BQ) return;
   root.hidden = false;
-  const $ = (s) => root.querySelector(s), esc = BQ.esc, DRAFT = "computelounge-blast-off-draft", MAX = 30, TIMES = [10, 15, 20, 30, 45, 60, 90, 120];
+  const $ = (s) => root.querySelector(s), esc = BQ.esc, FOUR = root.dataset.options === "4", DRAFT = root.dataset.draft || "computelounge-blast-off-draft", MAX = Number(root.dataset.max) || 30, TIMES = [10, 15, 20, 30, 45, 60, 90, 120];
   let sayTimer = 0;
   const list = $("[data-list]"), say = (text, bad) => { const m = $("[data-message]"); m.textContent = text; m.classList.toggle("is-bad", !!bad); clearTimeout(sayTimer); sayTimer = setTimeout(() => { m.textContent = ""; }, 5000); };   // it floats over the list, so it does not stay
   BQ.sound.init("bq-host-muted", false);
@@ -14,7 +17,7 @@
   /* ---------- 1. The quiz ---------- */
   let quiz = { title: "", questions: [] }, open = 0, saveTimer = 0;
   let picking = false, undo = null; const picked = new Set();   // choosing questions to delete, and the last ones deleted
-  const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: Number($("[data-secs]").value), explain: "", img: "", alt: "", check: "" });   // "check" is the sentence from the notes behind a question AI wrote. It is emptied when the teacher accepts it.
+  const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: FOUR ? 20 : Number($("[data-secs]").value), explain: "", img: "", alt: "", check: "" });   // "check" is the sentence from the notes behind a question AI wrote. It is emptied when the teacher accepts it.
   const empty = (q) => !q.q.trim() && !q.options.some((o) => o.trim()) && !q.img;
   // A short text that changes whenever the quiz does, used to see if there is anything to save. Long pictures are sampled.
   const mark = () => JSON.stringify([quiz.title.trim(), quiz.questions.filter((q) => !empty(q)).map((q) => [q.q, q.options, q.correct, q.secs, q.explain, q.alt, q.img.length, q.img.slice(q.img.length / 2, q.img.length / 2 + 60), q.img.slice(-60)].concat(q.check ? [q.check] : []))]);
@@ -34,11 +37,15 @@
     filled.forEach((o, i) => { if (o) { if (i === q.correct) correct = options.length; options.push(o); } });
     return { q: q.q.trim(), options: options, correct: correct, secs: q.secs, explain: q.explain.trim(), img: q.img, alt: q.alt.trim() };
   }
+  const ALL_OF = /^\s*(all|none|both|neither|either|any) of (the above|these|them)\b/i;
   function problem(q) {
     const t = tidy(q);
     if (!t.q) return "Type the question.";
-    if (t.options.length < 2) return "Type at least 2 answers.";
+    if (FOUR && !t.options.length) return "Type the right answer.";
+    if (!FOUR && t.options.length < 2) return "Type at least 2 answers.";
     if (t.correct < 0) return "Choose which answer is right.";
+    if (FOUR && t.options.length < 4) return "This needs " + BQ.plural(4 - t.options.length, "more wrong answer") + ".";
+    if (FOUR && t.options.some((o) => ALL_OF.test(o))) return "Change the answer that means \"all\" or \"none\" of the others.";
     if (new Set(t.options.map((o) => (o.length <= 3 ? o : o.toLowerCase()))).size < t.options.length) return "Two answers are the same.";   // short ones keep capitals: BB, Bb and bb are different
     return "";
   }
@@ -53,7 +60,7 @@
       '<fieldset class="bb-options"><legend>Answers. Mark the right one with the circle.</legend>' + q.options.map((o, k) => '<div class="bb-option bq-a' + k + '"><label class="bb-right"><input type="radio" name="' + id + '-right" data-right="' + k + '"' + (q.correct === k ? " checked" : "") + '><span class="visually-hidden">Answer ' + BQ.LETTERS[k] + ' is right</span></label><b aria-hidden="true">' + BQ.LETTERS[k] + '</b><input type="text" class="pdf-text" data-o="' + k + '" maxlength="120" value="' + esc(o) + '" aria-label="Answer ' + BQ.LETTERS[k] + '"' + (k > 1 ? ' placeholder="Optional"' : "") + "></div>").join("") + "</fieldset>" +
       '<div class="bb-row"><div class="np-field bb-time"><label for="' + id + '-s">Time to answer</label><select id="' + id + '-s" class="pdf-text" data-f="secs">' + TIMES.concat(TIMES.includes(q.secs) ? [] : [q.secs]).sort((a, b) => a - b).map((t) => '<option value="' + t + '"' + (t === q.secs ? " selected" : "") + ">" + t + " seconds</option>").join("") + "</select></div>" +
       '<div class="np-field"><label for="' + id + '-e">Why it is right (optional, shown after the question)</label><input id="' + id + '-e" type="text" class="pdf-text" data-f="explain" maxlength="300" value="' + esc(q.explain) + '"></div></div>' +
-      (q.check ? '<div class="bb-verify"><p><strong>Check this question.</strong> AI wrote it, and AI can mark a wrong answer as right. It used this sentence from your notes:</p><blockquote>' + esc(q.check) + '</blockquote><div class="nt-buttons"><button type="button" class="quiz-button" data-do="accept">Accept</button><button type="button" class="quiz-button pdf-secondary" data-do="delete">Delete</button></div></div>' : "") +
+      (q.check && FOUR ? '<div class="bb-verify"><p><strong>Check the new wrong answers:</strong> ' + esc(q.check) + '. Each one must be believable, but clearly wrong. Change any that could also be right.</p><div class="nt-buttons"><button type="button" class="quiz-button" data-do="accept">Accept</button></div></div>' : q.check ? '<div class="bb-verify"><p><strong>Check this question.</strong> AI wrote it, and AI can mark a wrong answer as right. It used this sentence from your notes:</p><blockquote>' + esc(q.check) + '</blockquote><div class="nt-buttons"><button type="button" class="quiz-button" data-do="accept">Accept</button><button type="button" class="quiz-button pdf-secondary" data-do="delete">Delete</button></div></div>' : "") +
       '<div class="bb-pic">' + (q.img ? '<img src="' + esc(q.img) + '" alt=""><div class="np-field"><label for="' + id + '-a">Describe the picture, for anyone who cannot see it</label><input id="' + id + '-a" type="text" class="pdf-text" data-f="alt" maxlength="160" value="' + esc(q.alt) + '"></div>' : "") + '<button type="button" class="quiz-button pdf-secondary" data-do="pic">' + (q.img ? "Change the picture" : "Add a picture") + "</button>" + (q.img ? '<button type="button" class="quiz-button pdf-secondary" data-do="nopic">Remove the picture</button>' : "") + "</div>" +
       '<p class="bb-problem" data-problem>' + esc(empty(q) ? "" : bad) + '</p><div class="bb-tools"><button type="button" class="pdf-small" data-do="up"' + (i ? "" : " disabled") + '>Move up</button><button type="button" class="pdf-small" data-do="down"' + (i < quiz.questions.length - 1 ? "" : " disabled") + '>Move down</button><button type="button" class="pdf-small" data-do="copy">Copy</button><button type="button" class="pdf-small" data-do="delete">Delete</button></div></div>') + "</li>";
   }
@@ -127,8 +134,8 @@
   });
 
   // Selecting several questions to delete at once. Each card becomes one big tick box, and a bar with the buttons stays in view.
-  $("[data-host-plays]").addEventListener("change", (e) => { $("[data-host-name-box]").hidden = !e.target.checked; });
-  $("[data-host-name-box]").hidden = !$("[data-host-plays]").checked;   // a browser can keep the tick after a reload
+  if ($("[data-host-plays]")) $("[data-host-plays]").addEventListener("change", (e) => { $("[data-host-name-box]").hidden = !e.target.checked; });
+  if ($("[data-host-plays]")) $("[data-host-name-box]").hidden = !$("[data-host-plays]").checked;   // a browser can keep the tick after a reload
   $("[data-shuffle]").addEventListener("click", () => {
     const before = quiz.questions.slice();
     do quiz.questions = mix(before); while (quiz.questions.every((q, i) => q === before[i]));   // never the same order again
@@ -144,7 +151,7 @@
   });
   $("[data-add]").addEventListener("click", () => { if (!(quiz.questions.length === 1 && empty(quiz.questions[0]))) quiz.questions.push(blank()); open = quiz.questions.length - 1; draw("textarea"); });
   $("[data-title]").addEventListener("input", (e) => { quiz.title = e.target.value; keep(); });
-  $("[data-secs]").addEventListener("change", (e) => { quiz.questions.forEach((q) => { q.secs = Number(e.target.value); }); draw(); say("Every question now has " + e.target.value + " seconds."); });
+  if (!FOUR) $("[data-secs]").addEventListener("change", (e) => { quiz.questions.forEach((q) => { q.secs = Number(e.target.value); }); draw(); say("Every question now has " + e.target.value + " seconds."); });
 
   /* ---------- 3. Pictures: made smaller here (about 100 KB at most), so games stay quick ---------- */
   async function shrink(file) {
@@ -191,15 +198,19 @@
     const v = value.toLowerCase(), exact = options.indexOf(value), words = exact >= 0 && value ? exact : options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
     return words >= 0 ? words : k >= 0 && options[k] ? k : -1;
   }
-  function importCsv(text) {
-    const rows = rowsOf(text), top = rows.findIndex((r) => r.some(Boolean));
+  const importCsv = (text) => importRows(rowsOf(text));
+  function importRows(rows) {
+    const top = rows.findIndex((r) => r.some(Boolean));
     if (top < 0) return say("That file is empty.", true);
     const named = columns(rows[top]), col = named || { q: 0, options: [1, 2, 3, 4], correct: 5, secs: 6, explain: 7 }, get = (r, i) => (i >= 0 && r[i]) || "", good = [], bad = [];
     rows.forEach((r, n) => {
       if (n < top || (named && n === top) || !r.some(Boolean)) return;
       const q = blank(); q.q = get(r, col.q).slice(0, 240); q.options = col.options.map((i) => get(r, i).slice(0, 120)); q.explain = get(r, col.explain).slice(0, 300);
-      q.correct = whichIsRight(get(r, col.correct).slice(0, 120), q.options); const s = parseInt(get(r, col.secs), 10); if (s) q.secs = Math.min(120, Math.max(5, s));
-      const why = problem(q); if (why) bad.push("Row " + (n + 1) + ": " + (q.correct < 0 && q.q ? "the right answer does not match an answer." : why.toLowerCase())); else good.push(q);
+      q.correct = whichIsRight(get(r, col.correct).slice(0, 120), q.options);
+      const gap = q.options.findIndex((o) => !o), alone = get(r, col.correct).slice(0, 120);
+      if (FOUR && q.correct < 0 && alone && gap >= 0 && (named || gap === 0) && !(gap > 0 && /^[a-d1-4]$/i.test(alone))) { q.options[gap] = alone; q.correct = gap; }   // only the right answer is given: the wrong ones are added later
+      const s = parseInt(get(r, col.secs), 10); if (s) q.secs = Math.min(120, Math.max(5, s));
+      const why = FOUR && q.q && q.correct >= 0 && q.options[q.correct] ? "" : problem(q); if (why) bad.push("Row " + (n + 1) + ": " + (q.correct < 0 && q.q ? "the right answer does not match an answer." : why.toLowerCase())); else good.push(q);
     });
     add(good, bad);
   }
@@ -222,6 +233,7 @@
   $("[data-csv]").addEventListener("click", () => $("[data-csv-file]").click());
   $("[data-csv-file]").addEventListener("change", async (e) => {
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (BQ.importFile) return BQ.importFile(f);
     if (/\.xlsx?$/i.test(f.name)) return say("That is an Excel file. In Excel, choose File, Save As, then CSV UTF-8, and open that file here.", true);
     if (f.size > 1e6) return say("That file is too big. A quiz CSV is normally under 100 KB.", true);
     importCsv(await readText(f));
@@ -248,7 +260,9 @@
   }
   const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // Ready-made questions. The filter and its tick boxes are in js/unit-filter.js, shared with Flash Card Builder.
-  const filter = window.UnitFilter(root, { dir: "quiz-sets/", thing: "questions" }), sets = filter.sets;
+  // A game that needs four answers leaves out True or False questions, and those marked z ("all of these"). p.f has how many are left in each unit.
+  const fits4 = (q) => q.w && q.w.length === 3 && !q.z;
+  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions" }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
   async function addReady(button, units, wanted, title) {   // adds ready-made questions from these units to the quiz
     const n = Math.min(wanted, room());
     if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
@@ -258,7 +272,7 @@
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
     const hard = $("[data-difficulty]").value;   // only general knowledge questions have a level (q.l); the rest always pass
-    let piles = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(hard && q.l && q.l !== hard))));
+    let piles = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
     while (some.length < n && piles.length) {
       piles = piles.filter((pile) => {
         while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
@@ -299,7 +313,7 @@
     clearQuiz(); $("[data-title]").focus({ preventScroll: true }); $(".bb-top").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   $("[data-to-play]").addEventListener("click", () => {   // the bar's Play button goes down to "3. Play"
-    $("[data-launch]").focus({ preventScroll: true }); $(".bb-play").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+    $(".bb-play button").focus({ preventScroll: true }); $(".bb-play").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   $("[data-undo-all]").addEventListener("click", (e) => { if (undoAll) { quiz = undoAll; undoAll = null; open = -1; draw(); say("Your last quiz is back."); } e.target.hidden = true; });
 
@@ -338,12 +352,13 @@
     const look = quiz.questions.findIndex((q) => q.check);
     if (look >= 0) { open = look; draw(".bb-open"); say("Question " + (look + 1) + " still needs checking. Accept or delete it, then play.", true); return null; }
     let qs = used.map(tidy);
+    if (FOUR) return qs;   // the board game mixes the questions and answers itself
     if ($("[data-mix-q]").checked) qs = mix(qs);
     if ($("[data-mix-a]").checked) qs = spread(qs);
     return qs;
   }
-  $("[data-solo]").addEventListener("click", () => { const qs = readyToPlay(); if (qs) { say(""); BQ.solo({ questions: qs }); } });
-  $("[data-launch]").addEventListener("click", async (e) => {
+  if (!FOUR) $("[data-solo]").addEventListener("click", () => { const qs = readyToPlay(); if (qs) { say(""); BQ.solo({ questions: qs }); } });
+  if (!FOUR) $("[data-launch]").addEventListener("click", async (e) => {
     const qs = readyToPlay(); if (!qs) return;
     e.target.disabled = true; say("Starting your game...");
     const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, hostName: $("[data-host-plays]").checked ? $("[data-host-name]").value.trim() || "Host" : "", questions: qs });
@@ -360,6 +375,6 @@
   filter.tickFromAddress();   // a unit page can link here with one unit ticked
   // For js/quiz-teacher.js. quiz.saved says which saved quiz this is ({ id, updated, mark }). It travels with the draft and with
   // "Bring back my last quiz", but a new quiz or a quiz file starts without it, so it can never overwrite the wrong one.
-  BQ.builder = { room: room, addToCheck: addToCheck, quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };
-  if (BQ.hostSaved()) { const b = $("[data-resume]"); b.hidden = false; b.addEventListener("click", () => { b.hidden = true; BQ.hostResume(); }); }
+  BQ.builder = { say: say, draw: () => { open = -1; draw(); }, readyToPlay: readyToPlay, blank: blank, add: add, importRows: importRows, tidy: tidy, whichIsRight: whichIsRight, room: room, addToCheck: addToCheck, quiz: () => quiz, load: load, mark: mark, keep: keep, isEmpty: () => !quiz.questions.some((q) => !empty(q)), filled: () => quiz.questions.filter((q) => !empty(q)) };
+  if (BQ.hostSaved && BQ.hostSaved()) { const b = $("[data-resume]"); b.hidden = false; b.addEventListener("click", () => { b.hidden = true; BQ.hostResume(); }); }
 })();

@@ -7612,6 +7612,7 @@ TOOL_ICONS = {
     "accessible-colour-finder": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7a5 5 0 0 1 0 10",
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
     "group-maker": "M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8zM5 7.5h4M15 7.5h4M5 16.5h4M15 16.5h4",
+    "snakes-and-ladders": "M4 21V5M10 21V5M4 9h6M4 13h6M4 17h6M20 5.500a2 2 0 1 0-4 0c0 3.500 4.500 3 4.500 6.500S15 15 15 18a3 3 0 0 0 5 2",
     "flash-cards": "M3 8h13v12H3zM7 8V4h14v12h-5M6.5 12h6M6.5 16h4",
     "blast-off-quiz": "M12 2.5c3.5 3 4.500 7 4 11l-1.500 3h-5L8 13.500c-.5-4 .5-8 4-11zM12 7.500a1.500 1.500 0 1 0 .01 0zM8 12l-3.500 4.500 4 0M16 12l3.500 4.500-4 0M10.500 19l1.500 3 1.500-3",
     "past-paper-finder": "M5 3h9l4 4v5M14 3v4h4M5 3v18h7M8 9h6M8 12h4M16 13a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM18.5 18.5l2.5 2.5",
@@ -7666,7 +7667,7 @@ TOOL_SUBGROUPS = {
     "Design tools": [("Colour", ("colour-converter", "accessible-colour-finder")),
                      ("Make and build", ("cv-maker", "3d-designer"))],
     "Teacher tools": [("In the classroom", ("name-picker", "group-maker")),
-                      ("Quizzes and papers", ("blast-off-quiz", "flash-cards", "past-paper-finder"))],
+                      ("Quizzes and papers", ("blast-off-quiz", "snakes-and-ladders", "flash-cards", "past-paper-finder"))],
     "Codes and ciphers": [("Ciphers", ("caesar-cipher",)),
                           ("Codes", ("morse-code", "base64"))],
 }
@@ -7864,14 +7865,20 @@ QUIZ_SET_SKIP = re.compile(r"\b(this (course|site|case)|than by 100 here|(the|th
                            r"(games|customers|orders|order_items|flat_orders|staff|visits) table|(FROM|points at the) games)\b", re.I)
 
 
+QUIZ_ALL_OF = re.compile(r"^(all|none|both|neither|either|any) of (the above|these|them)\b", re.I)   # the same words as ALL_OF in js/quiz-builder.js
+
+
 def quiz_set_row(ask, right, wrong, explain, secs=0):
     """One ready-made question for Live Quiz Maker, or None if it does not fit on the game screen.
-    q = question, c = right answer, w = wrong answers (none for True or False), e = why, s = seconds, for questions that need working out."""
+    q = question, c = right answer, w = wrong answers (none for True or False), e = why, s = seconds, for questions that need working out,
+    z = has an answer such as "All of these", so Snakes and Ladders leaves it out."""
     row = {"q": ask, "c": right, "e": explain or ""}
     if {right, *wrong} != {"True", "False"}:
         row["w"] = wrong
     if secs:
         row["s"] = secs
+    if len(wrong) == 3 and any(QUIZ_ALL_OF.search(a) for a in [right, *wrong]):
+        row["z"] = 1
     fits = len(ask) <= 240 and all(len(a) <= 120 for a in [right, *wrong])
     same = {a.strip() if len(a.strip()) <= 3 else a.strip().lower() for a in [right, *wrong]}   # short ones keep capitals: BB, Bb and bb are different genotypes
     return row if fits and len(same) == len(wrong) + 1 else None   # js/quiz-builder.js problem() uses the same rule
@@ -7998,6 +8005,8 @@ def write_blast_off(template_dir):
                 write(OUT_DIR / "tools" / "quiz-sets" / f"{key}.json", json.dumps(units, ensure_ascii=False, separators=(",", ":")))
                 level, subject = tags.get(key, ("", "computing"))
                 part = {"k": key, "p": label, "l": level, "s": subject, "u": [[u["n"], len(u["qs"])] for u in units]}
+                four = [[q for q in u["qs"] if len(q.get("w", [])) == 3 and "z" not in q] for u in units]
+                part["f"] = [[len(qs), sum("x" not in q for q in qs)] for qs in four]   # with four answers (all, Core only), for Snakes and Ladders
                 if key not in tags:   # an online or computer skills course is ticked whole, under this heading
                     part["h"] = heading
                 if key in notes:   # the syllabus is shown, and each unit also says how many of its questions are Core
@@ -8005,9 +8014,42 @@ def write_blast_off(template_dir):
                     part["u"] = [[u["n"], len(u["qs"]), sum("x" not in q for q in u["qs"])] for u in units]
                 index.append(part)
     write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page
-    for tool in TOOLS:   # the stylesheet's version, on the tool page
-        if tool["id"] == "blast-off-quiz":
-            tool["body"] = tool["body"].replace("{{version}}", asset_version())
+    bodies = {tool["id"]: tool for tool in TOOLS}
+    if "snakes-and-ladders" in bodies:
+        bodies["snakes-and-ladders"]["body"] = bodies["snakes-and-ladders"]["body"].replace("{{quiz_builder}}", board_game_builder(bodies["blast-off-quiz"]["body"]))
+    for key in {"blast-off-quiz", "snakes-and-ladders"} & set(bodies):   # the stylesheet's version, on the tool page
+        bodies[key]["body"] = bodies[key]["body"].replace("{{version}}", asset_version())
+
+
+def board_game_builder(body):
+    """Steps 1 and 2 of Live Quiz Maker (content/tools/blast-off-quiz.html) for the Snakes and Ladders page, so both pages share one
+    question builder. Only the parts named here differ. The build stops if one of them has changed on the quiz page."""
+    start, end = body.find('<div class="bb-top">'), body.find('<section class="bb-panel bb-play"')
+    part = body[start:end]
+    swaps = [
+        (r'<div class="bb-panel" data-mine-save hidden>.*?</div>\n<p class="bb-saved".*?</div>\n', ""),   # teacher sign in only
+        (r'<button type="button" role="tab" id="bb-tab-notes".*?</button>\n', ""),
+        (r'<div id="bb-pane-notes".*?(?=<input type="file" data-csv-file)', ""),
+        (r"Quiz name", "Name of your question set"),
+        (r">General knowledge quiz</button>", ">Add general knowledge</button>"),
+        (r"up to 30\. The", "up to 100. The"),
+        (r"<option>30</option></select>", "<option>30</option><option>50</option><option>100</option></select>"),
+        (r"<p>Add your own questions from a spreadsheet saved as CSV\.</p>",
+         "<p>Add questions from a CSV, TXT, Word, PDF, Excel, PowerPoint or Markdown file. The file is read in your browser and is not uploaded. "
+         "Wrong answers can be missing: the game suggests them for you to check.</p>"),
+        (r"Import a CSV file", "Choose a file"),
+        (r'accept="\.csv,\.tsv,[^"]*" hidden aria-label="Import questions from a CSV file"',
+         'accept=".csv,.txt,.docx,.pdf,.xlsx,.pptx,.md" hidden aria-label="Import questions from a file"'),
+        (r">Save the quiz<", ">Save the questions<"), (r">Clear the quiz<", ">Clear the questions<"), (r">Bring back my last quiz<", ">Bring back my last questions<"),
+        (r'aria-label="Quiz file"', 'aria-label="Question file"'),
+        (r"before you play, and edit any that need it\.</p>\n", 'before you play, and edit any that need it.</p>\n<div class="sl-fill" data-fill hidden></div>\n'),
+        (r'Press a question to change it, or write your own\.', "Press a question to change it, or write your own. Every question needs four answers. Type at least the right one, and the game can suggest the rest."),
+    ]
+    for find, put in swaps:
+        part, n = re.subn(find, lambda m: put, part, flags=re.S)
+        if start < 0 or end < 0 or n != 1:
+            sys.exit(f"Snakes and Ladders: board_game_builder() cannot find {find!r} in blast-off-quiz.html")
+    return part
 
 
 # Questions that only make sense beside their answers ("Which of these is an input device?") are no use on a flash card.

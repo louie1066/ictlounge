@@ -580,6 +580,33 @@
     ]
   },
   {
+    "id": "snakes-and-ladders",
+    "title": "Snakes and Ladders Quiz",
+    "group": "Teacher tools",
+    "blurb": "A revision board game for 1 or 2 players",
+    "page_title": "Snakes and Ladders Quiz Game: Free Revision Game",
+    "app_category": "EducationalApplication",
+    "summary": "Revise by playing Snakes and Ladders. Answer a question right to roll again, climb the ladders and race to square 100. Play on your own, share a screen, or play a friend on another device.",
+    "description": "Free Snakes and Ladders revision game for 1 or 2 players. Use ready-made IGCSE and KS3 questions or upload your own. Play online with a code, no sign-up.",
+    "pdf": false,
+    "scripts": [
+      "qr-code.js",
+      "quiz-fx.js",
+      "unit-filter.js",
+      "quiz-builder.js",
+      "flash-read.js",
+      "flash-make.js",
+      "quiz-import.js",
+      "quiz-options.js",
+      "player-names.js",
+      "snakes-engine.js",
+      "snakes-characters.js",
+      "snakes-board.js",
+      "snakes-game.js",
+      "snakes-setup.js"
+    ]
+  },
+  {
     "id": "cv-maker",
     "title": "CV Maker",
     "group": "Design tools",

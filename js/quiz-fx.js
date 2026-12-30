@@ -147,10 +147,11 @@
 
   /* ---------- 5. Connection ---------- */
   // hello() gives the first message, onMessage gets every message, onState(false) means "trying to reconnect".
-  BQ.connect = (code, hello, onMessage, onState) => {
+  // room is the game server's address: "game" (worker/quiz-room.js) or "board" (worker/board-room.js).
+  BQ.connect = (code, hello, onMessage, onState, room) => {
     let ws = null, tries = 0, done = false, ping = 0, again = 0;
     const open = () => {
-      ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/game/" + code + "/ws");
+      ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/" + (room || "game") + "/" + code + "/ws");
       ws.onopen = () => { ws.send(JSON.stringify(hello())); clearInterval(ping); ping = setInterval(() => { if (ws.readyState === 1) ws.send("ping"); }, 25000); };
       ws.onmessage = (e) => {
         if (e.data === "pong") return;

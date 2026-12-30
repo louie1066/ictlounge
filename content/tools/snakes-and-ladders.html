@@ -1,0 +1,79 @@
+<link rel="stylesheet" href="../css/quiz-game.css?v={{version}}">
+<link rel="stylesheet" href="../css/snakes.css?v={{version}}">
+<noscript><p class="tool-noscript">This game needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="bb sl-page" data-blastoff data-options="4" data-max="100" data-draft="computelounge-snakes-draft" hidden>
+
+<form class="bb-panel sl-joinform" data-join novalidate>
+<h3>Join a friend's game</h3>
+<div class="bb-row">
+<div class="np-field"><label for="sl-code">Game code</label>
+<input type="text" id="sl-code" name="code" class="pdf-text" inputmode="numeric" maxlength="7" placeholder="123456" autocomplete="off"></div>
+<button type="submit" class="quiz-button">Join</button>
+</div>
+<p class="bb-problem" role="alert"></p>
+</form>
+
+{{quiz_builder}}
+<section class="bb-panel bb-play" aria-labelledby="bb-step3">
+<h3 id="bb-step3">3. Play</h3>
+<div class="sl-modes" data-modes>
+<button type="button" class="bb-launch" data-mode="1">1 player<small>Race to square 100</small></button>
+<button type="button" class="bb-launch" data-mode="2">2 players<small>Share this screen</small></button>
+<button type="button" class="bb-launch" data-mode="remote">2 players<small>On two devices, with a code</small></button>
+</div>
+<div data-waiting hidden>
+<p></p>
+<div class="nt-buttons"><button type="button" class="quiz-button" data-next-game>Play with these questions</button><button type="button" class="quiz-button pdf-secondary" data-end-game>End that game</button></div>
+</div>
+<p data-play-note role="status" aria-live="polite"></p>
+</section>
+
+</div>
+
+<h2>How to play</h2>
+<ol>
+<li>Add questions in step 1. Use ready-made ones, a file or your own. Then check them in step 2.</li>
+<li>Choose 1 player, 2 players on one screen, or 2 players on two devices.</li>
+<li>Each player chooses a name and a character. Leave the name empty for a surprise.</li>
+<li>Roll the dice and move. The first player to reach square 100 wins. You do not need an exact roll to finish.</li>
+</ol>
+
+<h2>What the squares do</h2>
+<table class="lesson-table">
+<thead><tr><th>You land on</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>A card with a question mark</td><td>Answer a question. If you are right, you roll again. If you are wrong, you see the right answer and your turn ends.</td></tr>
+<tr><td>A snake's head</td><td>You slide down to its tail. Your turn ends.</td></tr>
+<tr><td>The bottom of a ladder</td><td>You climb to the top. Your turn ends.</td></tr>
+<tr><td>Any other square</td><td>Nothing happens. Your turn ends.</td></tr>
+</tbody>
+</table>
+
+<h2>Play on two devices</h2>
+<ol>
+<li>One player adds the questions and chooses <strong>2 players, on two devices</strong>. The screen shows a 6-number code and a QR code.</li>
+<li>The other player scans the QR code, or opens this page and types the code under <strong>Join a friend's game</strong>.</li>
+<li>Both screens show the same board, dice and questions. Only the player whose turn it is can roll or answer.</li>
+</ol>
+<p>If a connection drops, the other player sees a message. The game carries on when the player comes back.</p>
+
+<h2>Using your own questions</h2>
+<p>You can type questions or choose a CSV, TXT, Word, PDF, Excel, PowerPoint or Markdown file. These layouts work best:</p>
+<ul>
+<li><strong>Multiple choice:</strong> the question, then A) B) C) D) on their own lines, then <strong>Answer: B</strong>.</li>
+<li><strong>Question and answer:</strong> <strong>Q: What does CPU stand for?</strong> on one line and <strong>A: Central processing unit</strong> on the next.</li>
+<li><strong>Key words:</strong> one on each line, such as <strong>Router - a device that joins networks</strong>.</li>
+<li><strong>A spreadsheet:</strong> use the CSV template in step 1.</li>
+</ul>
+<p>Every question needs four answers. If some wrong answers are missing, the game suggests related words. Always check these before you play. If there are not enough related words, you are asked to write your own.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Every game has a new board, with 5 to 7 snakes, 5 to 7 ladders and at least 40 question squares.</li>
+<li>Questions come in a random order. None is repeated until they have all been used.</li>
+<li>True or false questions are left out of the ready-made sets, because every question here has four answers.</li>
+<li>Games on one screen stay in your browser. In a game on two devices, the questions, names and scores are held on our game server. They are deleted when a player leaves, or 2 hours after the last move.</li>
+<li>You do not need an account. Use a first name or a nickname, not your full name.</li>
+<li>If your device is set to reduce motion, the animations are turned off.</li>
+<li>Want to play with a whole class? Use the <a href="blast-off-quiz.html">Live Quiz Maker</a>.</li>
+</ul>

@@ -1,0 +1,171 @@
+/* Snakes and Ladders, the rules (tools/snakes-and-ladders.html). No page code here: the browser uses it for games on one screen,
+   and the game server (worker/board-room.js) uses the same file for games on two devices, so both always play by the same rules.
+   1. Squares   2. Shapes of snakes and ladders, and the squares they touch   3. Making and checking a board   4. Playing a game
+   Tested by scripts/test_snakes.js.
+
+   Values to change: LIMITS (how many snakes, ladders and Question squares), just below.
+   A board is { snakes: [[head, tail, bend], ...], ladders: [[bottom, top], ...], cards: [Question squares] }. "bend" is the shape
+   of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
+(function (g) {
+  "use strict";
+  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40 };
+
+  /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
+  const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
+  const colOf = (n) => (rowOf(n) % 2 ? 9 - ((n - 1) % 10) : (n - 1) % 10);
+  const centre = (n) => ({ x: colOf(n) + 0.5, y: 9.5 - rowOf(n) });
+  const squareAt = (x, y) => { const row = 9 - Math.floor(y), col = Math.floor(x); return row < 0 || row > 9 || col < 0 || col > 9 ? 0 : row * 10 + (row % 2 ? 9 - col : col) + 1; };
+
+  /* ---------- 2. Shapes ---------- */
+  const LADDER = 0.21, HEAD = 0.27, TONGUE = 0.45;   // half the width of a ladder, the size of a snake's head, and how far its tongue reaches
+  const thick = (t) => 0.15 * Math.min(1, (1.04 - t) * 2.2) + 0.012;   // half the width of a snake's body: thin at the tail (t = 1)
+  // The middle line of a snake from its head (t = 0) to its tail (t = 1), as points. It waves from side to side, but not at the ends.
+  function snakeLine(s, steps) {
+    const a = centre(s[0]), b = centre(s[1]), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), out = [];
+    const waves = Math.max(1, Math.round(len / 2.1)), size = s[2] * Math.min(0.3, 0.12 * len);
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, off = size * Math.sin(Math.PI * 2 * waves * t) * Math.min(1, t * 5, (1 - t) * 5);
+      out.push({ x: a.x + dx * t - dy / len * off, y: a.y + dy * t + dx / len * off, t: t });
+    }
+    return out;
+  }
+  // Every square touched by any part of a snake or ladder, with a little to spare for its outline.
+  function touched(line, half) {
+    const on = new Set(), spare = 0.015;
+    line.forEach((p) => {
+      const r = half(p.t) + spare;
+      for (let k = 0; k < 16; k++) { const a = Math.PI * k / 8, n = squareAt(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); if (n) on.add(n); }
+      const n = squareAt(p.x, p.y); if (n) on.add(n);
+    });
+    return on;
+  }
+  function snakeSquares(s) {
+    const line = snakeLine(s, 120), on = touched(line, thick), a = line[0], b = line[5], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    touched([a], () => HEAD).forEach((n) => on.add(n));
+    on.add(squareAt(a.x + (a.x - b.x) / d * TONGUE, a.y + (a.y - b.y) / d * TONGUE));
+    return on;
+  }
+  function ladderLine(l, steps) {
+    const a = centre(l[0]), b = centre(l[1]), out = [];
+    for (let i = 0; i <= steps; i++) out.push({ x: a.x + (b.x - a.x) * i / steps, y: a.y + (b.y - a.y) * i / steps, t: i / steps });
+    return out;
+  }
+  const ladderSquares = (l) => touched(ladderLine(l, 120), () => LADDER);
+  const occupied = (board) => { const on = new Set(); board.snakes.forEach((s) => snakeSquares(s).forEach((n) => on.add(n))); board.ladders.forEach((l) => ladderSquares(l).forEach((n) => on.add(n))); return on; };
+
+  /* ---------- 3. Making a board ---------- */
+  // Gives a list of the rules this board breaks. An empty list means it is ready to play.
+  function problems(board) {
+    const bad = [], say = (ok, what) => { if (!ok) bad.push(what); }, ends = [], between = (n) => n >= LIMITS.least && n <= LIMITS.most;
+    say(between(board.snakes.length), "number of snakes"); say(between(board.ladders.length), "number of ladders");
+    board.snakes.forEach((s) => { ends.push(s[0], s[1]); say(rowOf(s[0]) > rowOf(s[1]), "a snake must go down a row"); say(s[0] !== 100, "snake head on 100"); });
+    board.ladders.forEach((l) => { ends.push(l[0], l[1]); say(rowOf(l[1]) > rowOf(l[0]), "a ladder must go up a row"); });
+    say(ends.every((n) => Number.isInteger(n) && n > 1 && n <= 100), "an end on square 1 or off the board");
+    say(new Set(ends).size === ends.length, "two share an end square");
+    const spans = (list) => list.map((x) => Math.abs(rowOf(x[0]) - rowOf(x[1])));
+    [board.snakes, board.ladders].forEach((list) => say(spans(list).some((n) => n <= 2) && spans(list).some((n) => n >= 3), "lengths are too alike"));
+    const on = occupied(board), free = []; for (let n = 2; n < 100; n++) if (!on.has(n)) free.push(n);
+    say(on.size <= LIMITS.covered, "too many squares covered");
+    say(board.cards.length >= LIMITS.cards, "too few Question squares");
+    say(Math.abs(board.cards.length / free.length - LIMITS.share) < 0.03, "wrong share of Question squares");
+    say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => free.includes(n)), "a Question square is on 1, 100 or an occupied square");
+    return bad;
+  }
+
+  const inBrowser = (n) => { const b = new Uint32Array(1); g.crypto.getRandomValues(b); return b[0] % n; };   // a fair random whole number from 0 to n - 1
+  const mix = (list, random) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = random(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // One try at a layout, or null when it runs out of room.
+  function attempt(random, snakes, ladders) {
+    const board = { snakes: [], ladders: [], cards: [] }, many = snakes + ladders > 11;
+    // How many rows each one spans: some long and some short. With more of them, more are short, or they would cover too much of the board.
+    const spans = (n) => [many ? 3 + random(3) : 4 + random(4), many ? 2 : 3 + random(2), 2].concat(Array.from({ length: n - 3 }, () => 1 + (random(4) > (many ? 2 : 1) ? 1 : 0)));
+    const jobs = [...spans(snakes).map((rows) => ({ rows: rows, snake: true })), ...spans(ladders).map((rows) => ({ rows: rows, snake: false }))].sort((a, b) => b.rows - a.rows);
+    const placed = [], all = new Set(), ends = new Set();
+    for (const [i, job] of jobs.entries()) {
+      const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left
+      let done = false;
+      for (let k = 0; k < 40 && !done; k++) {
+        const low = random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
+        const c1 = random(10), c2 = c1 + sideways; if (c2 < 0 || c2 > 9) continue;
+        const at = (row, col) => row * 10 + (row % 2 ? 9 - col : col) + 1, bottom = at(low, c1), top = at(low + job.rows, c2);
+        if (bottom === 1 || (job.snake && top === 100) || all.has(bottom) || all.has(top)) continue;
+        const item = job.snake ? [top, bottom, (random(2) ? 1 : -1) * (0.7 + random(4) / 10)] : [bottom, top], on = job.snake ? snakeSquares(item) : ladderSquares(item);
+        const extra = [...on].filter((n) => !all.has(n)).length;
+        if (extra > most) continue;
+        const line = job.snake ? snakeLine(item, 40) : ladderLine(item, 40);
+        // No drawing covers the end of another one, and no two cross, so it is always clear where each one leads.
+        if ([...ends].some((n) => on.has(n)) || placed.some((p) => p.line.some((a) => line.some((b) => Math.abs(a.x - b.x) < 0.5 && Math.hypot(a.x - b.x, a.y - b.y) < 0.5)))) continue;
+        on.forEach((n) => all.add(n)); ends.add(bottom); ends.add(top); placed.push({ on: on, line: line });
+        (job.snake ? board.snakes : board.ladders).push(item); done = true;
+      }
+      if (!done) return null;
+    }
+    // About one free square in five stays empty. The free squares are cut into equal stretches and each stretch gets one empty square,
+    // so the empty ones are spread along the whole path.
+    const free = []; for (let n = 2; n < 100; n++) if (!all.has(n)) free.push(n);
+    const empty = Math.round(free.length * (1 - LIMITS.share)), gaps = new Set();
+    for (let i = 0; i < empty; i++) { const from = Math.floor(i * free.length / empty), to = Math.floor((i + 1) * free.length / empty); gaps.add(free[from + random(to - from)]); }
+    board.cards = free.filter((n) => !gaps.has(n));
+    return board;
+  }
+  function makeBoard(random) {
+    random = random || inBrowser;
+    const count = () => LIMITS.least + random(LIMITS.most - LIMITS.least + 1), snakes = count(), ladders = count();
+    for (let i = 0; i < 20000; i++) { const board = attempt(random, snakes, ladders); if (board && !problems(board).length) return board; }
+    throw new Error("No board could be made");
+  }
+
+  /* ---------- 4. Playing ---------- */
+  // game = { board, players: [{ name, char, pos, right, wrong, turns }], turn, phase: "roll" | "question" | "end", bonus, deck, last, ask, dice, winner, started, ended }
+  // questions = [{ q, options (4), correct, explain, ... }]. "ask" is the question on screen: { i, order, correct }, where order says
+  // which answer is shown in each place. The right answer is only given in the result of answer().
+  function newGame(players, count, random, now, old) {
+    random = random || inBrowser;
+    return { board: makeBoard(random), players: players.map((p) => ({ name: p.name, char: p.char, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
+      count: count, deck: old ? old.deck : [], last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
+  }
+  // The next question, in random order. Nothing repeats until every question has been used. Then they are mixed again.
+  function deal(game, random) {
+    if (!game.deck.length) {
+      game.deck = mix(Array.from({ length: game.count }, (_, i) => i), random);
+      if (game.count > 1 && game.deck[game.count - 1] === game.last) game.deck.unshift(game.deck.pop());   // not the same one twice in a row
+    }
+    game.last = game.deck.pop();
+    return game.last;
+  }
+  function pass(game) { game.turn = (game.turn + 1) % game.players.length; game.bonus = false; game.phase = "roll"; }
+
+  // Rolls for the player whose turn it is. Gives what happened: { who, dice, from, land, kind, to, bonus, over, won }.
+  // kind is "snake", "ladder", "question", "finish" or "none". over says the turn has ended.
+  function roll(game, questions, random, now) {
+    random = random || inBrowser;
+    if (game.phase !== "roll") return null;
+    const who = game.turn, p = game.players[who], dice = 1 + random(6), from = p.pos, land = Math.min(100, from + dice), bonus = game.bonus;
+    game.dice = dice; if (!bonus) p.turns += 1;
+    const snake = game.board.snakes.find((s) => s[0] === land), ladder = game.board.ladders.find((l) => l[0] === land);
+    const out = { who: who, dice: dice, from: from, land: land, bonus: bonus, kind: "none", to: land, over: true, won: false };
+    if (snake) { out.kind = "snake"; out.to = snake[1]; } else if (ladder) { out.kind = "ladder"; out.to = ladder[1]; }
+    else if (land === 100) out.kind = "finish"; else if (game.board.cards.includes(land)) { out.kind = "question"; out.over = false; }
+    p.pos = out.to;
+    if (p.pos === 100) { out.won = true; game.phase = "end"; game.winner = who; game.ended = now; }
+    else if (out.kind === "question") {
+      const i = deal(game, random), order = mix([0, 1, 2, 3], random);
+      game.phase = "question"; game.ask = { i: i, order: order, correct: order.indexOf(questions[i].correct) };
+    } else pass(game);
+    return out;
+  }
+  // The question on screen, without saying which answer is right.
+  const asked = (game, questions) => { const a = game.ask, q = a && questions[a.i]; return q ? { q: q.q, options: a.order.map((k) => q.options[k]), alt: q.alt || "", i: a.i } : null; };
+  // Marks an answer (0 to 3, as shown). Gives { who, choice, correct, right, explain }. Right: the same player rolls again.
+  function answer(game, questions, choice) {
+    if (game.phase !== "question" || !Number.isInteger(choice) || choice < 0 || choice > 3) return null;
+    const a = game.ask, p = game.players[game.turn], right = choice === a.correct, out = { who: game.turn, choice: choice, correct: a.correct, right: right, explain: questions[a.i].explain || "" };
+    game.ask = null;
+    if (right) { p.right += 1; game.bonus = true; game.phase = "roll"; } else { p.wrong += 1; pass(game); }
+    return out;
+  }
+
+  g.SnakesEngine = { LIMITS: LIMITS, HEAD: HEAD, TONGUE: TONGUE, LADDER: LADDER, rowOf: rowOf, colOf: colOf, centre: centre, squareAt: squareAt, thick: thick, snakeLine: snakeLine, ladderLine: ladderLine,
+    snakeSquares: snakeSquares, ladderSquares: ladderSquares, occupied: occupied, problems: problems, makeBoard: makeBoard, newGame: newGame, roll: roll, asked: asked, answer: answer };
+})(globalThis);

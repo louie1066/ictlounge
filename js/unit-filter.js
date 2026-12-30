@@ -5,7 +5,7 @@
    dir     folder with units.json (every unit, so the filter works before anything else is loaded) and one <part>.json for each
            part of the site, fetched only when it is needed. All are made by generate.py.
    thing   what the number in brackets counts.
-   count   (optional) gives that number for one unit: (unit, core) => n. A unit with 0 is left out.
+   count   (optional) gives that number for one unit: (unit, core, part, place in the part) => n. A unit with 0 is left out.
    changed (optional) is called after a tick changes.
    A ticked unit is "part/number", or "part/all" for a course that is ticked whole. */
 window.UnitFilter = function (root, opts) {
@@ -30,12 +30,12 @@ window.UnitFilter = function (root, opts) {
     let heading = "";
     unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s)).map((p) => {
       if (p.h) {   // one tick box for the whole course; a typed word can match the course or any lesson in it
-        const all = (p.p + " " + p.u.map((u) => u[0]).join(" ")).toLowerCase(), first = p.h !== heading, n = p.u.reduce((sum, u) => sum + count(u, false), 0);
+        const all = (p.p + " " + p.u.map((u) => u[0]).join(" ")).toLowerCase(), first = p.h !== heading, n = p.u.reduce((sum, u, i) => sum + count(u, false, p, i), 0);
         if (!n || !words.every((w) => all.includes(w))) return "";
         heading = p.h; shown.push(p.k + "/all");
         return (first ? "<strong>" + esc(p.h) + "</strong>" : "") + box(p.k + "/all", p.p, n);
       }
-      const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: count(u, core) })).filter((u) => u.n && words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
+      const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: count(u, core, p, i) })).filter((u) => u.n && words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
       shown = shown.concat(rows.map((u) => u.id));
       return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => box(u.id, u.name, u.n)).join("") : "";
     }).join("");
