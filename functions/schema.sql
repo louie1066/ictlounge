@@ -23,3 +23,9 @@ CREATE TABLE IF NOT EXISTS quiz_pictures (
   added INTEGER NOT NULL,
   PRIMARY KEY (quiz, hash)
 );
+
+-- Flash cards (worker/flash-ai.js): Workers AI Neurons used each day (UTC), for the daily cap. Nothing about who or what.
+CREATE TABLE IF NOT EXISTS flash_use (
+  day     TEXT PRIMARY KEY,
+  neurons INTEGER NOT NULL
+);

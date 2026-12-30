@@ -40,7 +40,7 @@ async function signedIn(request, env) {
 const cookie = (value, seconds) => ({ "Set-Cookie": COOKIE + "=" + value + "; Path=/api/teacher; HttpOnly; Secure; SameSite=Strict" + (seconds == null ? "" : "; Max-Age=" + seconds) });
 
 // One home or school connection. An IPv6 connection owns a whole block of addresses, so only the first half is used.
-function connection(request) {
+export function connection(request) {
   const ip = request.headers.get("CF-Connecting-IP") || "local";
   if (!ip.includes(":")) return ip;
   const [start, end = ""] = ip.split("::"), a = start ? start.split(":") : [], b = end ? end.split(":") : [];

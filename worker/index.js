@@ -4,6 +4,7 @@ import { onRequestPost as countView } from "../functions/api/views.js";
 import { handleGame, QuizRoom } from "./quiz-room.js";   // Blast Off Quiz: live games
 import { handleChess, ChessRoom } from "./chess-room.js"; // Deep Blue chess: two players online
 import { handleTeacher } from "./teacher.js";            // Blast Off Quiz: teacher sign in and saved quizzes
+import { handleFlash } from "./flash-ai.js";             // Flash cards from study notes
 
 export { QuizRoom, ChessRoom };
 
@@ -13,6 +14,7 @@ export default {
     if (path === "/api/game" || path.startsWith("/api/game/")) return handleGame(request, env);
     if (path === "/api/chess" || path.startsWith("/api/chess/")) return handleChess(request, env);
     if (path.startsWith("/api/teacher/")) return handleTeacher(request, env);
+    if (path === "/api/flash") return handleFlash(request, env);
     if (path === "/api/views") {
       if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
       return countView({ request, env });

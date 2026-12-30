@@ -1,0 +1,218 @@
+<link rel="stylesheet" href="../css/quiz-game.css?v={{version}}">
+<link rel="stylesheet" href="../css/flash-cards.css?v={{version}}">
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="bb fc" data-flash hidden>
+
+<div class="bb-top">
+<div class="np-field"><label for="fc-title">Name of your set</label>
+<input type="text" id="fc-title" class="pdf-text" data-title maxlength="60" placeholder="For example, Storage devices" autocomplete="off"></div>
+<button type="button" class="pdf-small fc-tall" data-clear>Start again</button>
+</div>
+
+<nav aria-label="Steps"><ol class="fc-steps" data-steps>
+<li><button type="button" data-go="1"><b>1</b> <span>Add</span></button></li>
+<li><button type="button" data-go="2"><b>2</b> <span>Make</span></button></li>
+<li><button type="button" data-go="3"><b>3</b> <span>Edit</span></button></li>
+<li><button type="button" data-go="4"><b>4</b> <span>Design</span></button></li>
+<li><button type="button" data-go="5"><b>5</b> <span>Preview</span></button></li>
+<li><button type="button" data-go="6"><b>6</b> <span>Download</span></button></li>
+</ol></nav>
+<p class="fc-counter" data-counter role="status" aria-live="polite"></p>
+<p class="bb-message" data-message role="status" aria-live="polite"></p>
+
+<section class="bb-panel" data-step="1" aria-labelledby="fc-h1">
+<h3 id="fc-h1" tabindex="-1">1. Add your material</h3>
+<p class="bb-size">Use one of these or mix them. Everything you add goes into one set.</p>
+<div class="bb-tabs" role="tablist" aria-label="Where the material comes from">
+<button type="button" role="tab" id="fc-tab-site" aria-controls="fc-pane-site" aria-selected="true" tabindex="0" data-tab="site">Ready-made</button>
+<button type="button" role="tab" id="fc-tab-file" aria-controls="fc-pane-file" aria-selected="false" tabindex="-1" data-tab="file">Upload files</button>
+<button type="button" role="tab" id="fc-tab-type" aria-controls="fc-pane-type" aria-selected="false" tabindex="-1" data-tab="type">Type or paste</button>
+</div>
+
+<div id="fc-pane-site" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-site" data-pane="site">
+<div class="bb-filters">
+<div class="np-field"><label for="fc-level">Level</label>
+<select id="fc-level" class="pdf-text" data-ready-level><option value="">Any level</option><option value="ks3">KS3</option><option value="gcse">GCSE / IGCSE</option><option value="alevel" disabled>A Level (coming later)</option></select></div>
+<div class="np-field"><label for="fc-subject">Subject</label>
+<select id="fc-subject" class="pdf-text" data-ready-subject><option value="">Any subject</option><option value="computing">Computing and ICT</option><option value="science">Science</option><option value="biology">Biology</option><option value="geography">Geography</option><option value="history">History</option><option value="general">General knowledge</option></select></div>
+<div class="np-field"><label for="fc-find">Find a topic</label>
+<input type="search" id="fc-find" class="pdf-text" data-ready-find placeholder="For example, storage" autocomplete="off" maxlength="60"></div>
+<div class="np-field"><label for="fc-want">Card type</label>
+<select id="fc-want" class="pdf-text" data-want><option value="">Key words and questions</option><option value="t">Key words only</option><option value="q">Questions only</option></select></div>
+</div>
+<p class="bb-size" data-ready-note role="status" aria-live="polite">Choose a level or subject, or type a word. Then tick one or more boxes.</p>
+<label class="bb-check" data-ready-core-row hidden><input type="checkbox" data-ready-core> Core only: leave out Biology Supplement (Extended) questions</label>
+<div class="bb-units" data-ready-units role="group" aria-label="Courses and units" hidden></div>
+<div class="bb-chosen" data-ready-chosen role="group" aria-label="What you ticked" hidden></div>
+<div><button type="button" class="quiz-button" data-ready>Add these units</button></div>
+</div>
+
+<div id="fc-pane-file" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-file" data-pane="file" hidden>
+<div class="pdf-drop" data-drop>
+<p>Drop your files here, or choose them from your device.</p>
+<button type="button" class="quiz-button" data-choose>Choose files</button>
+<p class="pdf-hint">PDF, Word, PowerPoint, Excel, CSV, TXT or Markdown. Up to <span data-max-files></span> files, <span data-max-mb></span> MB each. Files are read in your browser and are not uploaded.</p>
+</div>
+<input type="file" data-file multiple hidden aria-label="Choose files">
+</div>
+
+<div id="fc-pane-type" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-type" data-pane="type" hidden>
+<div class="np-field"><label for="fc-paste">Paste notes or a list</label>
+<textarea id="fc-paste" class="pdf-text" data-paste rows="6" placeholder="Router - joins two networks together&#10;Switch - sends data to one device on a network"></textarea></div>
+<p class="bb-size">For a list, put one card on each line: the term, a dash, then the meaning.</p>
+<div><button type="button" class="quiz-button" data-add-paste>Add this text</button></div>
+<fieldset class="fc-typed"><legend>Or type cards one by one</legend>
+<div data-rows></div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-more-rows>+ Another row</button><button type="button" class="quiz-button" data-add-rows>Add these cards</button></div>
+</fieldset>
+</div>
+
+<div data-tray hidden>
+<h4>Your material</h4>
+<ul class="fc-tray" data-tray-list></ul>
+</div>
+<div class="fc-next"><button type="button" class="quiz-button" data-next="2">Next: make the cards</button></div>
+</section>
+
+<section class="bb-panel" data-step="2" aria-labelledby="fc-h2" hidden>
+<h3 id="fc-h2" tabindex="-1">2. Make the cards</h3>
+<p data-found role="status" aria-live="polite"></p>
+<details class="bb-settings" data-sections-box>
+<summary>Choose which sections to use</summary>
+<div class="nt-buttons"><button type="button" class="pdf-small fc-tall" data-all>Tick all</button><button type="button" class="pdf-small fc-tall" data-none>Untick all</button></div>
+<div class="fc-sections" data-sections role="group" aria-label="Sections"></div>
+</details>
+<div class="bb-row">
+<div class="np-field bb-time"><label for="fc-n">How many cards?</label><input type="number" id="fc-n" class="pdf-text" data-n min="1" inputmode="numeric"></div>
+<div class="np-field"><label for="fc-pick">Which ones?</label><select id="fc-pick" class="pdf-text" data-pick><option value="">The first ones, in order</option><option value="even">Spread evenly over the sections</option></select></div>
+<div class="np-field" data-put-box hidden><label for="fc-put">You already have cards</label><select id="fc-put" class="pdf-text" data-put><option value="add">Add to my cards</option><option value="replace">Replace my cards</option></select></div>
+</div>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-make>Make my cards</button>
+<button type="button" class="quiz-button pdf-secondary" data-make-ai hidden>Make cards with AI</button>
+</div>
+<p class="bb-size" data-ai-note hidden><strong>Make my cards</strong> looks for terms and meanings, and nothing leaves your device. <strong>Make cards with AI</strong> is better for long paragraphs. It sends the text of the files and notes you ticked to our server and to Cloudflare, which runs the AI. We do not keep it. Leave out names and private details.</p>
+<div class="fc-stage" data-stage hidden>
+<div class="fc-sort" data-sort aria-hidden="true"></div>
+<div class="pdf-bar" role="progressbar" aria-label="Making the cards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-bar><span></span></div>
+<p class="pdf-progress-text" data-stage-text role="status" aria-live="polite"></p>
+</div>
+<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="1">Back</button><button type="button" class="quiz-button" data-next="3">Next: check and edit</button></div>
+</section>
+
+<section class="bb-panel" data-step="3" aria-labelledby="fc-h3" hidden>
+<h3 id="fc-h3" tabindex="-1">3. Check and edit</h3>
+<p class="bb-size">Read every card and correct anything that is wrong. To hide chosen words on a fill in the blank card, put them in double brackets: a byte is [[8]] bits.</p>
+<p class="fc-ai-warn" data-ai-warn hidden><strong>AI wrote some of these cards.</strong> They are marked AI. Compare them with your notes, because AI can make mistakes.</p>
+<div class="nt-buttons">
+<button type="button" class="quiz-button pdf-secondary" data-shuffle>Shuffle</button>
+<button type="button" class="quiz-button pdf-secondary" data-undo hidden>Put the card back</button>
+</div>
+<ol class="fc-list" data-list></ol>
+<div><button type="button" class="quiz-button pdf-secondary" data-add>+ Add a card</button></div>
+<input type="file" data-pic-file accept="image/*" hidden aria-label="Choose a picture for this card">
+<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="2">Back</button><button type="button" class="quiz-button" data-next="4">Next: design</button></div>
+</section>
+
+<section class="bb-panel" data-step="4" aria-labelledby="fc-h4" hidden>
+<h3 id="fc-h4" tabindex="-1">4. Choose the design</h3>
+<div class="fc-design">
+<div data-form-home><form class="fc-form" data-form>
+<fieldset><legend>Card layout</legend><div class="fc-choices" data-choices="layout"></div></fieldset>
+<fieldset><legend>Theme</legend><div class="fc-choices" data-choices="theme"></div></fieldset>
+<fieldset><legend>Text and colours</legend>
+<div class="fc-grid">
+<div class="np-field"><label for="fc-font">Font</label><select id="fc-font" class="pdf-text" name="font"></select></div>
+<div class="np-field"><label for="fc-size">Text size</label><select id="fc-size" class="pdf-text" name="size"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></div>
+<div class="np-field"><label for="fc-border">Border</label><select id="fc-border" class="pdf-text" name="border"><option value="none">None</option><option value="thin">Thin line</option><option value="thick">Thick line</option><option value="dashed">Dashed line</option><option value="double">Double line</option></select></div>
+<div class="np-field"><label for="fc-corner">Corners</label><select id="fc-corner" class="pdf-text" name="corner"><option value="square">Square</option><option value="round">Rounded</option><option value="extra">Very rounded</option></select></div>
+</div>
+<div class="fc-colours">
+<label><input type="color" name="front"> Front</label><label><input type="color" name="back"> Back</label><label><input type="color" name="ink"> Text</label><label><input type="color" name="line"> Border and labels</label>
+</div>
+<p class="fc-warn" data-contrast role="status" aria-live="polite"></p>
+<label class="bb-check"><input type="checkbox" name="labels"> Show a small label, such as Term or Answer</label>
+</fieldset>
+<fieldset><legend>Paper</legend>
+<div class="fc-grid">
+<div class="np-field"><label for="fc-paper">Paper size</label><select id="fc-paper" class="pdf-text" name="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
+<div class="np-field"><label for="fc-turn">Direction</label><select id="fc-turn" class="pdf-text" name="turn"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+<div class="np-field"><label for="fc-per">Cards on a page</label><select id="fc-per" class="pdf-text" name="per"><option>2</option><option>4</option><option>6</option><option>8</option><option>9</option></select></div>
+<div class="np-field"><label for="fc-margin">Margins</label><select id="fc-margin" class="pdf-text" name="margin"><option value="none">None</option><option value="small">Small (5 mm)</option><option value="normal">Normal (10 mm)</option><option value="wide">Wide (15 mm)</option></select></div>
+<div class="np-field fc-wide"><label for="fc-sides">Fronts and backs</label><select id="fc-sides" class="pdf-text" name="sides"><option value="long">Print on both sides, flip on the long edge</option><option value="short">Print on both sides, flip on the short edge</option><option value="fold">Print on one side, then fold each card</option></select></div>
+</div>
+<p class="bb-size" data-sides-help></p>
+<label class="bb-check"><input type="checkbox" name="cut"> Show cut lines</label>
+</fieldset>
+<fieldset><legend>File to download</legend><div class="fc-choices" data-choices="format"></div>
+<div class="np-field" data-slides-box hidden><label for="fc-slides">PowerPoint slides</label><select id="fc-slides" class="pdf-text" name="slides"><option value="sheets">Pages to print, as in the preview</option><option value="cards">One side of a card on each slide, to show on a screen</option></select></div>
+<p class="bb-size" data-format-help></p>
+</fieldset>
+</form></div>
+<div class="fc-sample" data-sample-box>
+<h4>Your first card</h4>
+<div class="fc-sample-cards" data-sample></div>
+</div>
+</div>
+<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="3">Back</button><button type="button" class="quiz-button" data-next="5">Next: preview</button></div>
+</section>
+
+<section class="bb-panel" data-step="5" aria-labelledby="fc-h5" hidden>
+<h3 id="fc-h5" tabindex="-1">5. Check the preview</h3>
+<div class="fc-over" data-over hidden></div>
+<p class="fc-warn" data-missing hidden></p>
+<details class="bb-settings" data-form-details><summary>Change the design</summary><div data-form-guest></div></details>
+<div class="bb-tabs" role="tablist" aria-label="Preview">
+<button type="button" role="tab" id="fc-tab-cards" aria-controls="fc-pane-cards" aria-selected="true" tabindex="0" data-tab="cards">Cards</button>
+<button type="button" role="tab" id="fc-tab-pages" aria-controls="fc-pane-pages" aria-selected="false" tabindex="-1" data-tab="pages">Printed pages</button>
+</div>
+<div id="fc-pane-cards" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-cards" data-pane="cards"><p class="bb-size">Press a card to turn it over.</p><ol class="fc-flips" data-flips></ol></div>
+<div id="fc-pane-pages" class="bb-pane" role="tabpanel" aria-labelledby="fc-tab-pages" data-pane="pages" hidden><p class="bb-size" data-pages-note></p><ol class="fc-pages" data-pages></ol></div>
+<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="4">Back</button><button type="button" class="quiz-button" data-confirm>This looks right: make my file</button></div>
+</section>
+
+<section class="bb-panel" data-step="6" aria-labelledby="fc-h6" hidden>
+<h3 id="fc-h6" tabindex="-1">6. Download</h3>
+<div data-making hidden><div class="pdf-bar" role="progressbar" aria-label="Making your file" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-file-bar><span></span></div></div>
+<p data-file-text role="status" aria-live="polite"></p>
+<div class="fc-file" data-file-box hidden>
+<dl data-file-facts></dl>
+<div class="nt-buttons"><a class="quiz-button" data-file-link>Download</a><button type="button" class="quiz-button pdf-secondary" data-quizlet hidden>Copy for Quizlet</button></div>
+<div class="bb-size" data-file-help></div>
+</div>
+<div class="fc-next"><button type="button" class="quiz-button pdf-secondary" data-back="5">Back</button><button type="button" class="quiz-button pdf-secondary" data-back="4">Choose another file type</button></div>
+</section>
+</div>
+
+<h2>Make flash cards from your own notes or our courses</h2>
+<ul>
+<li><strong>Ready-made:</strong> key words from our IGCSE ICT units and computer courses, and questions in ICT, Science, Geography, History and general knowledge.</li>
+<li><strong>Your files:</strong> PDF, Word, PowerPoint, Excel, CSV, TXT and Markdown.</li>
+<li><strong>Typing:</strong> paste a list or notes, or type the front and back of each card.</li>
+</ul>
+
+<h2>How to print the cards</h2>
+<ol>
+<li>Choose <strong>PDF to print</strong>, then open the file and press Print.</li>
+<li>Set the size to <strong>Actual size</strong> or 100%, not "Fit to page".</li>
+<li>For both sides, turn on two-sided printing and pick the same edge, long or short, that you chose here. Print one sheet first to test it.</li>
+<li>Cut along the dashed lines. For folded cards, cut first, then fold along the dotted line.</li>
+</ol>
+<p>A printer cannot print right to the edge of the paper, so use margins of 5 mm or more. If your printer only prints on one side, choose <strong>Print on one side, then fold each card</strong>.</p>
+
+<h2>Using the cards in Anki or Quizlet</h2>
+<ul>
+<li><strong>Anki:</strong> choose the CSV file, then use File, Import in Anki and open it.</li>
+<li><strong>Quizlet:</strong> choose the CSV file, press <strong>Copy for Quizlet</strong>, then paste into the import box when you create a set. Keep Tab between the term and definition, and New line between cards.</li>
+</ul>
+<p>Pictures and colours are not part of a CSV file.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>A set can have up to <span data-limit-text></span> cards. If your material makes more, choose the sections you want.</li>
+<li>Your files are read in your browser. Text is only sent to our server if you press <strong>Make cards with AI</strong>, and we do not keep it.</li>
+<li>The AI has a limit for each day, shared by everyone. When it is used up, <strong>Make my cards</strong> still works.</li>
+<li>Your cards stay in this browser tab, so a refresh does not lose them. They are deleted when you close the tab. Uploaded files are not kept after a refresh.</li>
+<li>A scanned PDF is a picture of each page. Use our <a href="text-extractor.html">Text Extractor</a> first, then paste the text here.</li>
+<li>Only upload notes and pictures that you made or have permission to use.</li>
+</ul>
