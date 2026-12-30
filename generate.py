@@ -7628,6 +7628,7 @@ TOOL_ICONS = {
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
     "group-maker": "M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8zM5 7.5h4M15 7.5h4M5 16.5h4M15 16.5h4",
     "snakes-and-ladders": "M4 21V5M10 21V5M4 9h6M4 13h6M4 17h6M20 5.500a2 2 0 1 0-4 0c0 3.500 4.500 3 4.500 6.500S15 15 15 18a3 3 0 0 0 5 2",
+    "penalty-shootout": "M2 19V5h20v14M12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12.500l1.500 1.100-.6 1.800h-1.800l-.6-1.800z",
     "flash-cards": "M3 8h13v12H3zM7 8V4h14v12h-5M6.5 12h6M6.5 16h4",
     "blast-off-quiz": "M12 2.5c3.5 3 4.500 7 4 11l-1.500 3h-5L8 13.500c-.5-4 .5-8 4-11zM12 7.500a1.500 1.500 0 1 0 .01 0zM8 12l-3.500 4.500 4 0M16 12l3.500 4.500-4 0M10.500 19l1.500 3 1.500-3",
     "past-paper-finder": "M5 3h9l4 4v5M14 3v4h4M5 3v18h7M8 9h6M8 12h4M16 13a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM18.5 18.5l2.5 2.5",
@@ -7682,7 +7683,7 @@ TOOL_SUBGROUPS = {
     "Design tools": [("Colour", ("colour-converter", "accessible-colour-finder")),
                      ("Make and build", ("cv-maker", "3d-designer"))],
     "Teacher tools": [("In the classroom", ("name-picker", "group-maker")),
-                      ("Quizzes and papers", ("blast-off-quiz", "snakes-and-ladders", "flash-cards", "past-paper-finder"))],
+                      ("Quizzes and papers", ("blast-off-quiz", "snakes-and-ladders", "penalty-shootout", "flash-cards", "past-paper-finder"))],
     "Codes and ciphers": [("Ciphers", ("caesar-cipher",)),
                           ("Codes", ("morse-code", "base64"))],
 }
@@ -8030,9 +8031,9 @@ def write_blast_off(template_dir):
                 index.append(part)
     write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page
     bodies = {tool["id"]: tool for tool in TOOLS}
-    if "snakes-and-ladders" in bodies:
-        bodies["snakes-and-ladders"]["body"] = bodies["snakes-and-ladders"]["body"].replace("{{quiz_builder}}", board_game_builder(bodies["blast-off-quiz"]["body"]))
-    for key in {"blast-off-quiz", "snakes-and-ladders"} & set(bodies):   # the stylesheet's version, on the tool page
+    for key in {"snakes-and-ladders", "penalty-shootout"} & set(bodies):   # the board game and the penalty game share the builder
+        bodies[key]["body"] = bodies[key]["body"].replace("{{quiz_builder}}", board_game_builder(bodies["blast-off-quiz"]["body"]))
+    for key in {"blast-off-quiz", "snakes-and-ladders", "penalty-shootout"} & set(bodies):   # the stylesheet's version, on the tool page
         bodies[key]["body"] = bodies[key]["body"].replace("{{version}}", asset_version())
 
 
@@ -12101,7 +12102,8 @@ def main():
     folders = sorted(folders + ["clackety"])   # the app is copied in at the end (write_clackety)
     write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n/blog/history/ /blog/ 301\n/blog/history /blog/ 301\n/blog/history/index.html /blog/ 301\n/file-to-pdf/ /tools/file-to-pdf.html 301\n/file-to-pdf /tools/file-to-pdf.html 301\n"
           # the short address to join a Snakes and Ladders game. Phones often start with a capital letter, so both work
-          + "".join(f"/{s} /tools/snakes-and-ladders.html#join 302\n" for s in ("snakes", "snakes/", "Snakes", "Snakes/")) + "/Play /play/ 302\n/Play/ /play/ 302\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
+          + "".join(f"/{s} /tools/snakes-and-ladders.html#join 302\n" for s in ("snakes", "snakes/", "Snakes", "Snakes/"))
+          + "".join(f"/{s} /tools/penalty-shootout.html#join 302\n" for s in ("penalty", "penalty/", "Penalty", "Penalty/")) + "/Play /play/ 302\n/Play/ /play/ 302\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
           # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
           + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
                     for c, last in (("logic-course", 4), ("logic-course-2", 5), ("flowchart-course", 4), ("flowchart-course-2", 5))

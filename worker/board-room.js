@@ -1,3 +1,4 @@
+// Penalty Shootout uses the same rooms (POST /api/board?game=penalty): 2 players, with the rules in js/penalty-engine.js.
 // Snakes and Ladders: 2 to 4 players, each on their own device (a Cloudflare Durable Object). Every game code has its own BoardRoom. It makes the
 // board, rolls the dice and marks the answers with js/snakes-engine.js, the same rules a game on one screen uses, and tells every
 // screen what happened. The right answer is never sent before the player has answered.
@@ -10,8 +11,9 @@ import { DurableObject } from "cloudflare:workers";
 import { cleanQuiz } from "./quiz-room.js";
 import "../js/player-names.js";    // globalThis.PlayerNames
 import "../js/snakes-engine.js";   // globalThis.SnakesEngine
+import "../js/penalty-engine.js";  // globalThis.PenaltyEngine
 
-const Names = globalThis.PlayerNames, Engine = globalThis.SnakesEngine;
+const Names = globalThis.PlayerNames, Snakes = globalThis.SnakesEngine, Penalty = globalThis.PenaltyEngine;
 const CHARACTERS = 14, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
 const LIMITS = [0, 10, 15, 20, 30, 45, 60, 90, 120], LATE_MS = 3000;   // seconds to answer; allowance for a slow connection
 const SEATS = 4, HOLD_MS = 15e3, AWAY_MS = 10e3;   // most players; how long an answer stays up without a press; how long someone must be gone before the others can carry on
@@ -31,7 +33,7 @@ export async function handleBoard(request, env) {
   if (url.pathname === "/api/board") {
     if (request.method !== "POST") return json({ error: "method" }, 405);
     for (let i = 0; i < 6; i++) {
-      const code = String(100000 + random(900000)), token = await env.BOARD_ROOM.get(env.BOARD_ROOM.idFromName(code)).create(code);
+      const code = String(100000 + random(900000)), token = await env.BOARD_ROOM.get(env.BOARD_ROOM.idFromName(code)).create(code, url.searchParams.get("game") === "penalty" ? "penalty" : "");
       if (token) return json({ code, token });
     }
     return json({ error: "busy" }, 503);
@@ -56,9 +58,11 @@ export class BoardRoom extends DurableObject {
 
   // room = { code, seats: [{ token, name, char, ready }, ...], loaded: the questions are here, game, seq: counts what has happened,
   //          again: [who wants another game], played: the first game has started, so nobody new can join, hold: { who, until } while an answer is on screen }
-  async create(code) {
+  get engine() { return this.room.kind === "penalty" ? Penalty : Snakes; }
+  get most() { return this.room.kind === "penalty" ? 2 : SEATS; }
+  async create(code, kind) {   // kind: "" for Snakes and Ladders, or "penalty"
     if (this.room) return null;   // this code is in use
-    this.room = { code, seats: [this.seat(0)], loaded: false, game: null, seq: 0, again: [], played: false, hold: null };
+    this.room = { code, kind, seats: [this.seat(0)], loaded: false, game: null, seq: 0, again: [], played: false, hold: null };
     await this.save(WAIT_MS);
     return this.room.seats[0].token;
   }
@@ -83,10 +87,10 @@ export class BoardRoom extends DurableObject {
   open(without) { return this.ctx.getWebSockets().filter((ws) => ws !== without && ws.readyState === 1 && this.seatOf(ws) >= 0); }
   // Everyone gets the whole game each time, so a dropped connection never leaves the two screens out of step. "event" is what just happened.
   tell(event, without, only) {
-    const r = this.room, open = this.open(without), here = new Set(open.map((ws) => this.seatOf(ws))), g = r.game;
+    const Engine = this.engine, r = this.room, open = this.open(without), here = new Set(open.map((ws) => this.seatOf(ws))), g = r.game;
     const data = { t: "state", code: r.code, loaded: r.loaded, seq: r.seq, again: r.seats.map((s, i) => !!r.again[i]), played: !!r.played, hold: r.hold ? { who: r.hold.who, left: r.hold.until - Date.now() } : null, event: event || null, now: Date.now(),
       seats: r.seats.map((s, i) => ({ name: s.name, char: s.char, ready: s.ready, col: s.col, on: here.has(i), away: s.away ? Date.now() - s.away : 0 })),
-      game: g && { board: g.board, players: g.players, turn: g.turn, phase: g.phase, bonus: g.bonus, dice: g.dice, winner: g.winner, started: g.started, ended: g.ended, ask: Engine.asked(g, this.questions) } };
+      game: g && { board: g.board, players: g.players, turn: g.turn, phase: g.phase, bonus: g.bonus, dice: g.dice, winner: g.winner, started: g.started, ended: g.ended, ask: Engine.asked(g, this.questions), each: g.each, shot: Engine.ready ? Engine.ready(g) : undefined } };
     (only ? [only] : open).forEach((ws) => this.send(ws, Object.assign({ me: this.seatOf(ws), token: r.seats[this.seatOf(ws)].token }, data)));
   }
   async picture(sockets) {   // the picture of the question on screen, sent on its own because it is big
@@ -104,7 +108,7 @@ export class BoardRoom extends DurableObject {
     if (!r) return this.bye(ws, "nogame");
     const at = this.seatOf(ws);
     if (at < 0) return m.t === "join" ? this.join(ws, m) : undefined;
-    const me = r.seats[at], others = r.seats.filter((s, i) => i !== at), g = r.game, playing = g && g.phase !== "end", no = (why) => this.send(ws, { t: "no", why });
+    const Engine = this.engine, me = r.seats[at], others = r.seats.filter((s, i) => i !== at), g = r.game, playing = g && g.phase !== "end", no = (why) => this.send(ws, { t: "no", why });
 
     if (m.t === "leave") {
       if (!r.played) return at ? this.drop(at, "left", ws) : this.close("host", ws);
@@ -124,8 +128,10 @@ export class BoardRoom extends DurableObject {
     if (at === 0 && !playing && m.t === "quiz") {   // the host's questions, before a game or between two games
       const quiz = cleanQuiz(m.quiz, MAX_QUESTIONS);
       if (!quiz || quiz.questions.some((q) => q.options.length !== 4)) return no("quiz");
+      const each = Penalty.SETTINGS.questions.includes(m.each) ? m.each : Penalty.SETTINGS.usual;
+      if (r.kind === "penalty" && quiz.questions.length < each * 2) return no("quiz");   // no question is used twice in one game
       await this.ctx.storage.delete([...(await this.ctx.storage.list({ prefix: "img:" })).keys()]);
-      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.loaded = false; r.game = null; r.again = []; r.hold = null;
+      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.each = each; r.loaded = false; r.game = null; r.again = []; r.hold = null;
       await this.ctx.storage.put("questions", this.questions);
       await this.save();
       return this.tell({ kind: "changing" });
@@ -170,6 +176,14 @@ export class BoardRoom extends DurableObject {
       return this.tell(event);
     }
 
+    // Penalty Shootout: the shot was never taken, so it is taken with the crosshair and the power at the end of the time limit.
+    if (playing && g.phase === "shot" && m.n === r.seq && m.t === "late" && g.turn !== at && Date.now() > g.shot.until + LATE_MS) {
+      const event = Engine.shoot(g, NaN, NaN, Date.now());
+      r.seq += 1; r.hold = null;
+      await this.save();
+      return this.tell(event);
+    }
+
     // The player who answered presses the button and every screen moves on. After HOLD_MS any screen may ask, so nobody gets stuck.
     if (r.hold && m.t === "next" && m.n === r.seq && (at === r.hold.who || Date.now() >= r.hold.until)) {
       r.hold = null; r.seq += 1;
@@ -178,10 +192,11 @@ export class BoardRoom extends DurableObject {
     }
 
     if (playing && g.turn === at && m.n === r.seq && (!r.hold || r.hold.who === at)) {   // m.n stops a double click counting twice
-      const event = m.t === "roll" ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, g.ask && g.ask.until && Date.now() > g.ask.until + LATE_MS ? -1 : m.c) : null;
+      const event = m.t === "roll" ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, g.ask && g.ask.until && Date.now() > g.ask.until + LATE_MS ? -1 : m.c)
+        : m.t === "shoot" && Engine.shoot ? (g.shot && Date.now() > g.shot.until + LATE_MS ? Engine.shoot(g, NaN, NaN, Date.now()) : Engine.shoot(g, m.aimed, m.powered, Date.now())) : null;
       if (!event) return;
-      if (m.t === "roll") event.kind = "roll:" + event.kind; else event.kind = "answer";
-      r.seq += 1; r.hold = event.kind === "answer" ? { who: at, until: Date.now() + HOLD_MS } : null;
+      if (m.t === "roll") event.kind = "roll:" + event.kind; else if (m.t === "answer") event.kind = "answer";
+      r.seq += 1; r.hold = event.kind === "answer" && g.phase !== "shot" ? { who: at, until: Date.now() + HOLD_MS } : null;
       await this.save();
       this.tell(event);
       return this.picture(this.open());
@@ -196,10 +211,11 @@ export class BoardRoom extends DurableObject {
 
   async join(ws, m) {
     const r = this.room;
+    if ((m.game || "") !== (r.kind || "")) return this.bye(ws, "nogame");   // a code from the other game
     let at = r.seats.findIndex((s) => s && s.token === m.token);
     if (at < 0) {
       if (r.played) return this.bye(ws, "started");
-      if (r.seats.length >= SEATS) return this.bye(ws, "full");
+      if (r.seats.length >= this.most) return this.bye(ws, "full");
       at = r.seats.push(this.seat([0, 1, 2, 3].find((c) => !r.seats.some((s) => s.col === c)))) - 1;
     }
     r.seats[at].away = 0;
@@ -212,7 +228,7 @@ export class BoardRoom extends DurableObject {
 
   // Takes one player out. The others carry on, and the seats after it move up.
   async drop(i, why, quiet) {
-    const r = this.room, g = r.game, name = r.seats[i].name;
+    const Engine = this.engine, r = this.room, g = r.game, name = r.seats[i].name;
     this.ctx.getWebSockets().forEach((ws) => {
       const s = this.seatOf(ws);
       if (s === i) this.bye(ws, ws === quiet ? "bye" : why); else if (s > i) ws.serializeAttachment({ seat: s - 1 });
@@ -227,9 +243,9 @@ export class BoardRoom extends DurableObject {
 
   // Starts a game when everyone is ready and the questions are here. Otherwise it only passes on the news.
   async begin(old) {
-    const r = this.room, go = r.loaded && r.seats.length > 1 && r.seats.every((s) => s.ready);
+    const Engine = this.engine, r = this.room, go = r.loaded && r.seats.length > 1 && r.seats.every((s) => s.ready);
     if (go) {
-      r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old, r.limit || 0);
+      r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old, r.limit || 0, r.each);
       r.seq += 1; r.again = []; r.hold = null; r.played = true;
     }
     await this.save();

@@ -608,6 +608,34 @@
     ]
   },
   {
+    "id": "penalty-shootout",
+    "title": "Penalty Shootout Quiz",
+    "group": "Teacher tools",
+    "blurb": "A football revision game for 1 or 2 players",
+    "page_title": "Penalty Shootout Quiz: Free Football Revision Game",
+    "app_category": "EducationalApplication",
+    "summary": "Revise by taking penalties. Answer a question right to earn a shot, then aim, set your power and try to beat the keeper. Play on your own, share a screen, or play a friend on another device.",
+    "description": "Free penalty shootout revision game for 1 or 2 players. Use ready-made IGCSE and KS3 questions or upload your own. Play online with a code, no sign-up.",
+    "pdf": false,
+    "scripts": [
+      "qr-code.js",
+      "quiz-fx.js",
+      "unit-filter.js",
+      "quiz-builder.js",
+      "flash-read.js",
+      "flash-make.js",
+      "quiz-import.js",
+      "quiz-options.js",
+      "player-names.js",
+      "penalty-engine.js",
+      "snakes-characters.js",
+      "penalty-sound.js",
+      "penalty-game.js",
+      "snakes-game.js",
+      "snakes-setup.js"
+    ]
+  },
+  {
     "id": "cv-maker",
     "title": "CV Maker",
     "group": "Design tools",
