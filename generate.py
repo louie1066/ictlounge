@@ -12056,6 +12056,17 @@ def main():
         content=static_card("Hidden courses", '<h1>Hidden courses</h1><p class="lead">Open a course to check it.</p>'
                             f'<ul class="sitemap">{hidden_rows}</ul>\n', static_side(None)),
     ))
+    # Data Analysis Advanced: the Python phone test (30 Dec 2026). Nothing links to it. Remove it, with js/data-test.js, once the course pages use the engine.
+    write(OUT_DIR / "data-python-test.html", render_page(
+        template, root="", title="Python phone test | Compute Lounge",
+        description="A test of Python in the browser for a course that is being made. This page is not listed anywhere on Compute Lounge.",
+        nav_active="", path=None,
+        extra_head='<meta name="robots" content="noindex">\n  <link rel="stylesheet" href="css/data-python.css">\n  <script src="js/data-python.js" defer></script>\n  <script src="js/data-test.js" defer></script>\n  ',
+        content=static_card("Python phone test", '<h1>Python phone test</h1><p class="lead">This page runs real Python with pandas on your device. Follow the five steps, then copy the results.</p>'
+                            '<ol><li>Wait for "Python is ready".</li><li>Press <strong>Run all</strong>.</li><li>Change something in Cell 3, such as Harbour to Park, and press its <strong>Run</strong> button.</li>'
+                            '<li>Load this page again and wait for "Python is ready". The second start should need no download.</li><li>Run Cell 5 and Cell 6. They have mistakes on purpose. Press <strong>Stop</strong> for Cell 6.</li></ol>'
+                            '<div id="data-test"></div><h2>Results</h2><pre id="data-test-results" class="dp-text"></pre><p><button type="button" class="dp-btn" id="data-test-copy">Copy the results</button></p>\n', static_side(None)),
+    ))
     add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
     write(OUT_DIR / "sitemap.xml", sitemap_xml([p for p in paths if not is_hidden(p)], page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
