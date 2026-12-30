@@ -247,16 +247,20 @@
     dice.innerHTML = face(ev.dice); note(who + " rolled a " + ev.dice + "."); BQ.sound.play("count"); await wait(quick() ? 30 : 350);
     const el = stage.querySelector('[data-piece="' + ev.who + '"]'); el.classList.add("is-moving"); el.classList.remove("is-sharing"); el.style.setProperty("--up", 0);
     if (BQ.calm) BQ.sound.play("step");
-    for (let n = ev.from + 1; n <= ev.land; n++) {
-      if (!quick() && box) { const c = E.centre(n); el.classList.remove("is-hop"); void el.offsetWidth; el.classList.add("is-hop"); move(ev.who, { x: c.x, y: c.y + 0.3 }); BQ.sound.play("step", n - ev.from); await wait(pace(SPEED.step)); if (!box) return; }
+    const path = [];   // every square walked over. A bounce goes up to 100 and then back.
+    for (let n = ev.from + 1; n <= (ev.bounced ? 100 : ev.land); n++) path.push(n);
+    if (ev.bounced) { for (let n = 99; n >= ev.land; n--) path.push(n); }
+    for (const [k, n] of path.entries()) {
+      if (!quick() && box) { const c = E.centre(n); el.classList.remove("is-hop"); void el.offsetWidth; el.classList.add("is-hop"); move(ev.who, { x: c.x, y: c.y + 0.3 }); BQ.sound.play("step", k + 1); await wait(pace(SPEED.step)); if (!box) return; }
     }
     shown.pos[ev.who] = ev.land;
+    if (ev.bounced) note(who + " bounced back to square " + ev.land + ".");
     if (kind === "snake" || kind === "ladder") {
       const up = kind === "ladder", line = up ? E.ladderLine(G.board.ladders.find((l) => l[0] === ev.land), 60) : E.snakeLine(G.board.snakes.find((s) => s[0] === ev.land), 60);
       note(who + (up ? " climbed the ladder to square " : " slid down the snake to square ") + ev.to + "."); BQ.sound.play(up ? "ladder" : "snake");
       if (!quick()) { el.classList.add("is-sliding"); await along(ev.who, line, pace(up ? SPEED.climb : SPEED.slide)); if (!box) return; el.classList.remove("is-sliding"); }
       shown.pos[ev.who] = ev.to;
-    } else if (kind === "none") note(who + " landed on square " + ev.to + ".");
+    } else if (kind === "none" && !ev.bounced) note(who + " landed on square " + ev.to + ".");
     el.classList.remove("is-moving", "is-hop"); stand();
     if (ev.won) { panel(); note(who + " reached square 100!"); music(); BQ.sound.play("finish"); await wait(quick() ? 30 : 900); if (box) card(false, true); return; }
     if (kind === "question") { await wait(quick() ? 30 : 350); if (box) { panel(); question(); } return; }
@@ -339,7 +343,7 @@
 
   /* ---------- 7. One screen ---------- */
   let people = [];   // names and characters, kept for the next game on this page
-  function local(count, questions, limit, each) {   // each: questions for each player (Penalty Shootout)
+  function local(count, questions, limit, each, bounce) {   // each: questions for each player (Penalty Shootout)
     const setup = (i) => choose({ title: count > 1 ? "Player " + (i + 1) : "Choose your player", name: people[i] ? people[i].name : "", char: people[i] ? people[i].char : -1, button: i + 1 < count ? "Next player" : "Start the game", taken: () => people.slice(0, i).map((p) => p.char), ready: (raw, char) => {
       const t = N.check(raw, NAME), before = people.slice(0, i), has = (c) => before.some((p) => p.char === c); if (t.why) return t.why;
       if (t.name && before.some((p) => same(t.name, p.name))) return "same";
@@ -350,7 +354,7 @@
     } });
     let G = null, seq = 0;
     const send = (event) => receive({ me: "all", seq: seq, event: event, again: [], seats: [], game: Object.assign({}, G, { players: G.players.map((p) => Object.assign({}, p)), ask: E.asked(G, questions) }) });
-    const begin = () => { G = E.newGame(people.slice(0, count), questions.length, null, Date.now(), G, limit, each); seq++; send({ kind: "start" }); };
+    const begin = () => { G = E.newGame(people.slice(0, count), questions.length, null, Date.now(), G, limit, each, bounce); seq++; send({ kind: "start" }); };
     driver = {
       online: false, image: (i) => questions[i].img, leave: () => {}, again: begin, change: () => { driver = null; shut(); page.change(); },
       roll: () => { const e = E.roll(G, questions, null, Date.now()); if (!e) return false; e.kind = "roll:" + e.kind; seq++; send(e); return true; },
@@ -366,18 +370,18 @@
   const BYE = { nogame: ["No game found", "There is no game with that code. Check the numbers and try again."], full: ["This game is full", (MOST < 3 ? "Two" : "Four") + " players have already joined."], started: ["The game has started", "Players can only join before the first game starts."], left: ["The game has ended", "There are not enough players left."], host: ["The game has ended", "The player who made the game has left."], expired: ["The game has ended", "It was closed because nobody had played for a while."], moved: ["Game moved", "You opened this game in another tab, so this one has stopped."], size: ["Something went wrong", "Please start a new game."] };
   const joinUrl = (code) => location.origin + location.pathname + "?code=" + code;
 
-  async function host(questions, limit, each) {
+  async function host(questions, limit, each, bounce) {
     let made; try { const r = await fetch("/api/board" + (KIND.id ? "?game=" + KIND.id : ""), { method: "POST" }); if (!r.ok) throw new Error(String(r.status)); made = await r.json(); } catch (e) { return /429/.test(e.message) ? "Too many games were started at once. Wait a minute and try again." : "The game could not be started. Check your internet connection and try again."; }
-    connect(made.code, made.token, questions, limit, each); return "";
+    connect(made.code, made.token, questions, limit, each, bounce); return "";
   }
-  function connect(code, token, questions, limit, each) {
+  function connect(code, token, questions, limit, each, bounce) {
     let link = null, sent = false, over = false; view = null; open(); BQ.sound.wake(); message("Connecting...", "");
-    const upload = (qs) => { link.send({ t: "quiz", limit: limit, each: each, quiz: { title: KIND.name || "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
+    const upload = (qs) => { link.send({ t: "quiz", limit: limit, each: each, bounce: bounce, quiz: { title: KIND.name || "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
     const d = driver = {
       online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), shoot: (aimed, powered) => link.send({ t: "shoot", n: view.seq, aimed: aimed, powered: powered }), again: () => link.send({ t: "again" }), skip: (n) => link.send({ t: "next", n: n }), begin: () => link.send({ t: "start" }), without: (i, name) => link.send({ t: "without", i: i, name: name }),
       pick: (c) => link.send({ t: "pick", c: c }), ready: (name) => link.send({ t: "ready", name: name }),
       change: () => { link.send({ t: "changing" }); hide(); page.change(view.seats.slice(1).map((s) => s.name)); },
-      next: (qs, secs, count) => { questions = qs; limit = secs; each = count; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
+      next: (qs, secs, count, back) => { questions = qs; limit = secs; each = count; bounce = back; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
       leave: () => { keep.set(null); if (!over) link.send({ t: "leave" }); setTimeout(link.stop, 300); }
     };
     link = BQ.connect(code, () => { sent = false; return { t: "join", token: token, game: KIND.id }; }, (m) => {

@@ -8,7 +8,8 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3 };
+  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3,
+    early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99] };   // early ladders, late snakes and the snake near 100
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -76,6 +77,13 @@
     const heads = board.snakes.filter((s) => rowOf(s[0]) === 9).length;
     say(heads >= 1, "no snake head on the top row"); say(heads <= LIMITS.topHeads, "too many snake heads on the top row");
     say(board.ladders.some((l) => rowOf(l[1]) >= 8 && rowOf(l[1]) - rowOf(l[0]) >= LIMITS.climb), "no medium or long ladder to the top two rows");
+    // Early momentum, comeback lane, late drama and finish-line tension. "height" is the number of rows covered, counting both ends.
+    const height = (x) => Math.abs(rowOf(x[0]) - rowOf(x[1])) + 1;
+    say(board.ladders.filter((l) => l[0] <= LIMITS.earlyTop && height(l) <= 3).length >= LIMITS.early, "too few short ladders in the lower rows");
+    say(board.ladders.some((l) => height(l) >= LIMITS.long && l[0] <= 50 && l[1] > 50), "the long ladder must climb from the lower half to the upper half");
+    say(board.snakes.some((s) => height(s) >= LIMITS.long && s[0] >= LIMITS.lateHead), "the long snake must start near the end");
+    say(board.snakes.filter((s) => height(s) >= LIMITS.lateRows && s[0] >= LIMITS.lateHead).length >= 2, "too few big snakes near the end");
+    say(board.snakes.some((s) => s[0] >= LIMITS.finish[0] && s[0] <= LIMITS.finish[1]), "no snake head just before 100");
     say(Array.from({ length: 10 }, (_, row) => board.cards.filter((n) => rowOf(n) === row).length).every((k) => k >= LIMITS.row), "a row has too few Question squares");
     say(Math.abs(board.cards.length / free.length - LIMITS.share) < 0.03, "wrong share of Question squares");
     say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => free.includes(n)), "a Question square is on 1, 100 or an occupied square");
@@ -88,20 +96,28 @@
   // One try at a layout, or null when it runs out of room.
   function attempt(random, snakes, ladders) {
     const board = { snakes: [], ladders: [], cards: [] };
-    // How far each one climbs (rows covered, less one): the first is the long one (5 or 6 rows), the rest are 2 to 4 rows at random.
-    const spans = (n) => [4 + random(2)].concat(Array.from({ length: n - 1 }, () => 1 + random(3)));
-    const jobs = [...spans(snakes).map((rows) => ({ rows: rows, snake: true })), ...spans(ladders).map((rows) => ({ rows: rows, snake: false }))].sort((a, b) => b.rows - a.rows);
+    // How far each one climbs (rows covered, less one). One snake and one ladder are long (5 or 6 rows), the rest are 2 to 4 rows.
+    // Each job also says where it may start, so that the board keeps the placement rules in problems().
+    const long = () => 4 + random(2), any = () => 1 + random(3);
+    const snakeJobs = [long(), 3].concat(Array.from({ length: snakes - 2 }, any)).map((rows) => ({ rows: rows, snake: true }));
+    const ladderJobs = [long(), 1 + random(2), 1 + random(2), 3].concat(Array.from({ length: ladders - 4 }, any)).map((rows) => ({ rows: rows, snake: false }));
+    const top2 = (job) => () => 8 + random(2) - job.rows;   // ends on one of the top two rows
+    const drop = snakeJobs[random(2)];   // of the two big late snakes, this one has its head just before 100
+    snakeJobs.slice(0, 2).forEach((job) => { job.low = job === drop ? () => 9 - job.rows : top2(job); });
+    drop.finish = true;
+    ladderJobs[0].low = () => { const from = 5 - ladderJobs[0].rows; return from + random(5 - from); };   // lower half to upper half
+    ladderJobs[1].low = ladderJobs[2].low = () => random(3);   // early momentum
+    ladderJobs[3].low = top2(ladderJobs[3]);
+    const jobs = [...snakeJobs, ...ladderJobs].sort((a, b) => b.rows - a.rows);
     const placed = [], all = new Set(), ends = new Set();
-    const high = jobs.filter((j) => j.snake)[random(snakes)];   // this snake's head goes on the top row
-    const tall = jobs.filter((j) => !j.snake && j.rows >= LIMITS.climb), climb = tall[random(tall.length)];   // this ladder ends on one of the top two rows
     for (const [i, job] of jobs.entries()) {
       const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left
       let done = false;
       for (let k = 0; k < 40 && !done; k++) {
-        const low = job === high ? 9 - job.rows : job === climb ? 9 - job.rows - random(2) : random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
+        const low = job.low ? job.low() : random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
         const c1 = random(10), c2 = c1 + sideways; if (c2 < 0 || c2 > 9) continue;
         const at = (row, col) => row * 10 + (row % 2 ? 9 - col : col) + 1, bottom = at(low, c1), top = at(low + job.rows, c2);
-        if (bottom === 1 || (job.snake && top === 100) || all.has(bottom) || all.has(top)) continue;
+        if (bottom === 1 || (job.finish && (top < LIMITS.finish[0] || top > LIMITS.finish[1])) || (job.snake && top === 100) || all.has(bottom) || all.has(top)) continue;
         const item = job.snake ? [top, bottom, (random(2) ? 1 : -1) * (0.7 + random(4) / 10)] : [bottom, top], on = job.snake ? snakeSquares(item) : ladderSquares(item);
         const extra = [...on].filter((n) => !all.has(n)).length;
         if (extra > most) continue;
@@ -132,9 +148,10 @@
   // game = { board, players: [{ name, char, pos, right, wrong, turns }], turn, phase: "roll" | "question" | "end", bonus, deck, last, ask, dice, winner, started, ended }
   // questions = [{ q, options (4), correct, explain, ... }]. "ask" is the question on screen: { i, order, correct }, where order says
   // which answer is shown in each place. The right answer is only given in the result of answer().
-  function newGame(players, count, random, now, old, limit) {   // limit: seconds to answer, 0 for none
+  function newGame(players, count, random, now, old, limit, each, bounce) {   // limit: seconds to answer, 0 for none. each: Penalty Shootout only. bounce: an exact roll is needed to finish
     random = random || inBrowser;
     return { board: makeBoard(random), players: players.map((p, i) => ({ name: p.name, char: p.char, col: p.col === undefined ? i : p.col, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
+      bounce: bounce === undefined ? !!(old && old.bounce) : !!bounce,
       limit: limit === undefined ? (old && old.limit) || 0 : limit,
       count: count, deck: old ? old.deck : [], places: (old && old.places) || {}, last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
   }
@@ -160,10 +177,11 @@
   function roll(game, questions, random, now) {
     random = random || inBrowser;
     if (game.phase !== "roll") return null;
-    const who = game.turn, p = game.players[who], dice = 1 + random(6), from = p.pos, land = Math.min(100, from + dice), bonus = game.bonus;
+    const who = game.turn, p = game.players[who], dice = 1 + random(6), from = p.pos, past = from + dice - 100, bonus = game.bonus;
+    const bounced = game.bounce && past > 0, land = bounced ? 100 - past : Math.min(100, from + dice);   // bounce: the extra steps go back from 100
     game.dice = dice; if (!bonus) p.turns += 1;
     const snake = game.board.snakes.find((s) => s[0] === land), ladder = game.board.ladders.find((l) => l[0] === land);
-    const out = { who: who, dice: dice, from: from, land: land, bonus: bonus, kind: "none", to: land, over: true, won: false };
+    const out = { who: who, dice: dice, from: from, land: land, bonus: bonus, kind: "none", to: land, over: true, won: false, bounced: bounced };
     if (snake) { out.kind = "snake"; out.to = snake[1]; } else if (ladder) { out.kind = "ladder"; out.to = ladder[1]; }
     else if (land === 100) out.kind = "finish"; else if (game.board.cards.includes(land)) { out.kind = "question"; out.over = false; }
     p.pos = out.to;
