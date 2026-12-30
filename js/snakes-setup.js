@@ -75,28 +75,28 @@
   const ready = () => { const qs = b.readyToPlay(); return qs; };
   const limit = () => Number($("[data-limit]").value);
   // Step 1 chooses how to play and glides to the next thing to do: adding questions, or starting if there are some already.
-  const NAMES = { 1: ["1 player", "Start the game"], 2: ["2 players, 1 device", "Start the game"], remote: ["2 players, 2 devices", "Create the game and get a code"] };
+  const NAMES = { 1: ["1 player", "Start the game"], local: ["", "Start the game"], remote: ["2 to 4 players, separate devices", "Create the game and get a code"] };
   const glide = (el, focus) => { focus.focus({ preventScroll: true }); el.scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" }); };
   const heading = (id) => { const h = $(id); h.tabIndex = -1; glide(h.closest("section"), h); };
   let mode = "1";
   function choose(m) {
     mode = m; root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
-    $("[data-chosen]").textContent = NAMES[m][0]; $("[data-start-game]").textContent = NAMES[m][1];
+    $("[data-players-field]").hidden = m !== "local"; $("[data-chosen]").textContent = NAMES[m][0] || $("[data-players-count]").value + " players, 1 device"; $("[data-start-game]").textContent = NAMES[m][1];
   }
-  choose(mode);
+  choose(mode); $("[data-players-count]").addEventListener("change", () => choose(mode));
   root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => { choose(el.dataset.mode); if (b.filled().length) glide($(".bb-play"), $("[data-start-game]")); else heading("#bb-step1"); }));
   $("[data-change-mode]").addEventListener("click", () => glide($("[data-how]"), $('[data-mode="' + mode + '"]')));
   $("[data-open-saved]").addEventListener("click", () => $("[data-open]").click());
   $("[data-start-game]").addEventListener("click", async (e) => {
     const qs = ready(); if (!qs) return; note("");
-    if (mode !== "remote") return S.local(Number(mode), qs, limit());
+    if (mode !== "remote") return S.local(mode === "1" ? 1 : Number($("[data-players-count]").value), qs, limit());
     e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit()); e.target.disabled = false; note(error, !!error);
   });
-  const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on two devices
+  const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on separate devices
   $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
-  S.page.change = (other) => {   // "Change questions" on the performance card
-    if (other !== undefined) { waiting(true); $("[data-waiting] p").textContent = (other || "The other player") + " is waiting. Choose the questions, then carry on. You keep your names and characters."; }
+  S.page.change = (others) => {   // others: the names of the players on other devices.  "Change questions" on the performance card
+    if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names and characters."; }
     heading("#bb-step1");
   };
   S.page.closed = (text) => { waiting(false); note(text || ""); if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname); };
@@ -109,4 +109,6 @@
   // A link or QR code with ?code= joins at once. A reload in the middle of a game goes back to it.
   const given = (/[?&]code=(\d{6})\b/.exec(location.search) || [])[1], saved = S.saved();
   if (saved && (!given || given === saved.code)) S.join(saved.code, saved.token); else if (given) S.join(given);
+  // computelounge.com/snakes opens this page at #join: the cursor waits in the code box.
+  else if (location.hash === "#join") addEventListener("load", () => setTimeout(() => join.elements.code.focus({ preventScroll: true }), 300));   // after the browser has jumped to the box
 })();

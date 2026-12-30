@@ -12068,7 +12068,9 @@ def main():
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
     folders = sorted(folders + ["clackety"])   # the app is copied in at the end (write_clackety)
-    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n/blog/history/ /blog/ 301\n/blog/history /blog/ 301\n/blog/history/index.html /blog/ 301\n/file-to-pdf/ /tools/file-to-pdf.html 301\n/file-to-pdf /tools/file-to-pdf.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n/blog/history/ /blog/ 301\n/blog/history /blog/ 301\n/blog/history/index.html /blog/ 301\n/file-to-pdf/ /tools/file-to-pdf.html 301\n/file-to-pdf /tools/file-to-pdf.html 301\n"
+          # the short address to join a Snakes and Ladders game. Phones often start with a capital letter, so both work
+          + "".join(f"/{s} /tools/snakes-and-ladders.html#join 302\n" for s in ("snakes", "snakes/", "Snakes", "Snakes/")) + "/Play /play/ 302\n/Play/ /play/ 302\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
           # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
           + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
                     for c, last in (("logic-course", 4), ("logic-course-2", 5), ("flowchart-course", 4), ("flowchart-course-2", 5))

@@ -13,7 +13,7 @@
 .sl-mode:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sl-mode[aria-pressed="true"] { border-color: #6a35e8; box-shadow: inset 0 0 0 2px #6a35e8; }
 .sl-mode[aria-pressed="true"]::after { content: "\2713"; display: grid; place-items: center; flex: none; width: 26px; height: 26px; margin-left: auto; border-radius: 50%; background: #6a35e8; color: #fff; }
-.sl-joinform { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); }
+.sl-joinform { scroll-margin-top: 90px; display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); }
 .sl-joinform .bb-row { flex-wrap: nowrap; }
 .sl-joinform .np-field { flex: 0 1 12rem; margin: 0; }
 .sl-joinform .quiz-button { min-height: 44px; margin: 0; }
@@ -63,8 +63,8 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-join { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; max-width: 760px; padding: 12px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.14); text-align: center; }
 .sl-join .bq-qr { flex: none; width: clamp(100px, 18vw, 150px); } .sl-join .bq-code { font-size: clamp(2.2rem, 7vw, 3.6rem); }
 .sl-url { font-weight: 700; color: var(--mint) !important; overflow-wrap: anywhere; }
-.sl-ready { display: flex; justify-content: center; gap: 16px; }
-.sl-ready li { display: grid; justify-items: center; gap: 4px; width: 9.5rem; padding: 12px 6px; border-radius: 16px; background: rgba(255, 255, 255, 0.12); overflow-wrap: anywhere; } .sl-ready .is-ready { outline: 3px solid var(--mint); }
+.sl-ready { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.sl-ready li { display: grid; justify-items: center; gap: 4px; width: 9.5rem; padding: 12px 6px; border-radius: 16px; background: rgba(255, 255, 255, 0.12); overflow-wrap: anywhere; } .sl-ready .is-ready { outline: 3px solid var(--ring); }
 .sl-ready .sl-char, .sl-blank { width: 74px; } .sl-blank { display: grid; place-items: center; height: 83px; font-size: 2.6rem; opacity: 0.6; }
 
 /* ---------- Who goes first ---------- */
@@ -77,15 +77,21 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-stage[data-screen="play"] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; padding: 0 8px 10px; overflow: hidden; }
 .sl-stage[data-screen="play"] > * { margin: 0; }
 .sl-board { min-width: 0; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
-.sl-square { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); container-type: inline-size; }
+.sl-square { position: relative; isolation: isolate; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); container-type: inline-size; }
 .sl-svg { display: block; width: 100%; height: 100%; }
 .sl-n { font: 900 28px Rockwell, "Roboto Slab", Georgia, serif; stroke-width: 1.6px; stroke-linejoin: round; }
 .sl-n-edge { stroke-width: 10px; }
 .sl-word { font: 800 21px Rockwell, "Roboto Slab", Georgia, serif; text-anchor: middle; }
 .sl-q { font: 800 44px Verdana, sans-serif; text-anchor: middle; fill: #ffd84d; }
 @container (max-width: 480px) { .sl-n { font-size: 35px; stroke-width: 2.4px; } .sl-n-edge { stroke-width: 11px; } }   /* phones: bigger numbers */
-.sl-piece { position: absolute; z-index: 2; width: 8.4%; transform: translate(-50%, -88%); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); transition: left 0.22s ease-in-out, top 0.22s ease-in-out, width 0.2s; pointer-events: none; }
-.sl-piece.is-turn { z-index: 3; } .sl-piece.is-moving { z-index: 4; width: 9.4%; }
+.sl-piece { position: absolute; z-index: 2; width: 8.4%; transform: translate(-50%, -88%); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 0.7cqw var(--ring)) drop-shadow(0 0 1.1cqw var(--ring)); transition: left 0.22s ease-in-out, top 0.22s ease-in-out, width 0.2s; pointer-events: none; }
+.sl-piece.is-turn { z-index: 20 !important; } .sl-piece.is-moving { z-index: 21 !important; width: 9.4%; }
+.sl-piece .sl-char { position: relative; display: block; }
+/* The player whose turn it is stands in a pulsing light. */
+.sl-piece.is-turn::before { content: ""; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; border: 0.7cqw solid var(--ring); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 20%, transparent 72%); transform: translate(-50%, -50%); animation: sl-pulse 1.3s ease-in-out infinite; }
+@keyframes sl-pulse { 50% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.55; } }
+.sl-tag { position: absolute; z-index: 1; left: 50%; bottom: 100%; max-width: 26cqw; padding: 0 0.45em; border: 1.5px solid var(--ring); border-radius: 99px; background: #1b1057; color: #fff; font: 700 clamp(10px, 2.3cqw, 15px)/1.35 Verdana, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: translate(calc(-50% + var(--dx, 0px)), calc(var(--up, 0) * -100%)); }
+.sl-piece.is-turn .sl-tag { background: var(--ring); color: #1b1057; border-color: #1b1057; }
 .sl-piece.is-sharing { width: 6.6%; }
 .sl-piece.is-sliding { transition: width 0.2s; }
 .sl-piece.is-hop .sl-char { animation: sl-hop 0.24s ease-out; }
@@ -93,7 +99,7 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 
 /* ---------- The panel ---------- */
 .sl-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; width: 100%; max-width: 640px; justify-self: center; padding: 8px 12px; border-radius: 18px; background: #2a1674; }
-.sl-turn { display: flex; align-items: center; gap: 8px; min-width: 0; font: 800 1.2rem "Lounge Display", Verdana, sans-serif; color: var(--sun) !important; } .sl-turn .sl-char { flex: none; width: 36px; } .sl-turn b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
+.sl-turn { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 12px 4px 8px; border-radius: 14px; background: var(--ring); font: 800 1.2rem "Lounge Display", Verdana, sans-serif; color: #1b1057 !important; } .sl-turn .sl-char { flex: none; width: 36px; } .sl-turn b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
 .sl-roll { display: flex; align-items: center; gap: 10px; grid-column: 2; grid-row: 1; }
 .sl-roll .bq-btn { min-height: 48px; padding: 6px 16px; font-size: 1.05rem; white-space: nowrap; }
 .sl-dice { flex: none; width: 50px; } .sl-dice svg { display: block; width: 100%; }
@@ -112,8 +118,15 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-shadow { top: var(--h); height: calc(0.7 * var(--h)); border-radius: 50%; background: radial-gradient(rgba(0, 0, 0, 0.55), transparent 70%); animation: sl-shadow 1.3s ease-in-out both; }
 @keyframes sl-shadow { 0%, 30% { transform: scale(0.5); opacity: 0.4; } 55% { transform: scale(1.15); opacity: 1; } 72% { transform: scale(0.85); opacity: 0.75; } 100% { transform: scale(1.1); opacity: 1; } }
 .sl-players { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-.sl-players li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding: 4px 8px; border: 3px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, 0.12); font-size: 0.85rem; } .sl-players .is-turn { border-color: var(--ring); background: rgba(255, 255, 255, 0.22); }
+.sl-players li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding: 4px 8px; border: 3px solid var(--ring); border-radius: 12px; background: rgba(255, 255, 255, 0.12); font-size: 0.85rem; }
+.sl-players li:not(.is-turn) { opacity: 0.78; }
+.sl-players .is-turn { background: rgba(255, 255, 255, 0.24); animation: sl-glow 1.3s ease-in-out infinite; }
+@keyframes sl-glow { 0%, 100% { box-shadow: 0 0 4px 1px var(--ring); } 50% { box-shadow: 0 0 14px 4px var(--ring); } }
+.sl-players:is([data-n="3"], [data-n="4"]) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sl-players[data-n="1"] .is-turn, .sl-piece:only-of-type.is-turn::before { animation: none; }
+.sl-without { min-height: 44px; margin: 4px; padding: 4px 16px; border: 0; border-radius: 10px; background: #1b1057; color: #fff; font: 700 1rem Verdana, sans-serif; cursor: pointer; }
 .sl-players .sl-char { grid-row: span 2; } .sl-players b { grid-column: 2 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-players li > span { white-space: nowrap; }
 .sl-score i { font-style: normal; font-weight: 800; color: var(--sun); }
 .sl-note { grid-column: 1 / -1; min-height: 1.35em; font-size: 0.95rem; }
 
@@ -122,7 +135,7 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
   .sl-stage[data-screen="play"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(210px, 26vw, 340px); gap: clamp(8px, 1.6vw, 24px); }
   .sl-panel { grid-template-columns: minmax(0, 1fr); align-self: center; gap: clamp(6px, 2vh, 18px); max-height: 100%; overflow: auto; }
   .sl-roll { grid-column: 1; grid-row: auto; flex-wrap: wrap; justify-content: center; }
-  .sl-players { grid-auto-flow: row; }
+  .sl-players, .sl-players:is([data-n="3"], [data-n="4"]) { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
   .sl-note { text-align: center; min-height: 2.7em; }
 }
 @media (orientation: landscape) and (min-height: 560px) {
@@ -133,7 +146,7 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
   .sl-game .bq-top { position: absolute; right: 0; top: 0; padding: 4px 8px; z-index: 6; } .sl-game .bq-logo { display: none; } .sl-game .bq-icon { width: 40px; height: 40px; }
   .sl-stage[data-screen="play"] { padding: 4px 8px; } .sl-panel { margin-top: 44px !important; padding: 6px 10px; align-self: start; max-height: calc(100% - 44px); } .sl-note { min-height: 1.35em; font-size: 0.85rem; }
   .sl-turn { font-size: 1rem; } .sl-turn .sl-char { width: 28px; } .sl-roll { flex-wrap: nowrap; } .sl-dice { width: 42px; } .sl-roll .bq-btn { min-height: 44px; padding: 4px 10px; font-size: 0.95rem; }
-  .sl-players li { padding: 2px 8px; }
+  .sl-players li { padding: 2px 8px; } .sl-players:is([data-n="3"], [data-n="4"]) { gap: 4px; } .sl-players:is([data-n="3"], [data-n="4"]) li { padding: 0 6px; font-size: 0.75rem; line-height: 1.15; grid-template-columns: 20px minmax(0, 1fr) auto; }
 }
 
 /* ---------- Questions and the performance card, over the board ---------- */
@@ -188,3 +201,13 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 @media (max-width: 600px) and (max-height: 600px) {
   .sl-choose .sl-grid { gap: 4px; } .sl-choose .sl-pick > span { width: 5vh; } .sl-choose .sl-pick b { font-size: 0.62rem; line-height: 1.15; }
 }
+/* Two devices: the card with the code is above the characters, so on a phone they are smaller. */
+@media (max-width: 600px) {
+  .sl-join { padding: 8px 10px; } .sl-join + .sl-choose { padding-block: 8px; } .sl-join + .sl-choose > .sl-small, .sl-join + .sl-choose legend { display: none; }
+  .sl-join + .sl-choose .sl-grid { gap: 4px; } .sl-join + .sl-choose .sl-pick { gap: 0; padding-block: 2px; } .sl-join + .sl-choose .sl-pick > span { width: min(52px, 4.8vh); } .sl-join + .sl-choose .sl-pick b { font-size: 0.64rem; line-height: 1.15; }
+}
+@media (max-width: 600px) {   /* waiting for players: small cards, so the Start button is in view */
+  .sl-ready { gap: 8px; } .sl-ready li { width: calc(50% - 4px); padding: 6px 4px; gap: 0; font-size: 0.9rem; } .sl-ready .sl-char, .sl-blank { width: 46px; } .sl-blank { height: 52px; font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-piece.is-turn::before, .sl-players .is-turn { animation: none; box-shadow: 0 0 10px 3px var(--ring); } }
+@media (max-width: 380px) { .sl-players li { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 5px; padding: 4px 6px; font-size: 0.74rem; } }
