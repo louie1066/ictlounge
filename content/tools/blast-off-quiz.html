@@ -11,25 +11,26 @@
 <ul class="bb-mine-list" data-mine-list></ul>
 </section>
 
-<div class="bb-top">
-<div class="np-field"><label for="bb-title">Quiz name</label>
-<input type="text" id="bb-title" class="pdf-text" data-title maxlength="80" placeholder="For example, Storage devices" autocomplete="off"></div>
-<div class="bb-group" role="group" aria-label="Quiz file">
-<button type="button" class="pdf-small" data-open>Open</button>
-<button type="button" class="pdf-small" data-save>Save</button>
-<button type="button" class="pdf-small" data-wipe-top>Clear</button>
+<section class="bb-panel sl-how" data-how aria-labelledby="sl-how">
+<h3 id="sl-how">1. Set up a quiz</h3>
+<p>How do you want to play?</p>
+<div class="sl-modes" role="group" aria-labelledby="sl-how">
+<button type="button" class="sl-mode" data-mode="live" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.500"/><path d="M1.500 20c0-4 2.800-6.500 6.500-6.500s6.500 2.500 6.500 6.500"/><circle cx="17" cy="8" r="3"/><path d="M17 13c3.200 0 5.500 2.200 5.500 6"/></svg><span>Live quiz<small>Up to 50 players join with a code</small></span></button>
+<button type="button" class="sl-mode" data-mode="solo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8"/></svg><span>Play on your own<small>No code and no time limit</small></span></button>
 </div>
+<form class="sl-joinform" data-join action="../play/" method="get" novalidate>
+<h3>Or join a live quiz</h3>
+<div class="bb-row">
+<div class="np-field"><label for="bb-code">Game code</label>
+<input type="text" id="bb-code" name="code" class="pdf-text" inputmode="numeric" maxlength="7" placeholder="123456" autocomplete="off"></div>
+<button type="submit" class="quiz-button pdf-secondary">Join</button>
 </div>
-<div class="bb-panel" data-mine-save hidden>
-<div class="nt-buttons">
-<button type="button" class="quiz-button" data-mine-put>Save to My quizzes</button>
-<button type="button" class="quiz-button pdf-secondary" data-mine-copy>Save as a copy</button>
-</div>
-<p class="bb-saved" data-mine-state role="status" aria-live="polite"></p>
-</div>
+<p class="bb-problem" role="alert"></p>
+</form>
+</section>
 
 <section class="bb-panel" aria-labelledby="bb-step1">
-<h3 id="bb-step1">1. Add questions</h3>
+<h3 id="bb-step1">2. Add questions</h3>
 <div class="bb-tabs" role="tablist" aria-label="Where the questions come from">
 <button type="button" role="tab" id="bb-tab-ready" aria-controls="bb-pane-ready" aria-selected="true" tabindex="0" data-tab="ready">Ready-made</button>
 <button type="button" role="tab" id="bb-tab-file" aria-controls="bb-pane-file" aria-selected="false" tabindex="-1" data-tab="file">Import a file</button>
@@ -100,7 +101,7 @@
 <div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-undo hidden>Put the question back</button><button type="button" class="quiz-button pdf-secondary" data-undo-all hidden>Bring back my last quiz</button></div>
 
 <section class="bb-panel" aria-labelledby="bb-step2">
-<h3 id="bb-step2">2. Check your questions</h3>
+<h3 id="bb-step2">3. Check your questions</h3>
 <p class="bb-size">Press a question to change it, or write your own.</p>
 <p class="bb-size"><strong>Teachers:</strong> always check every question and answer for accuracy before you play, and edit any that need it.</p>
 <div class="nt-buttons">
@@ -117,26 +118,46 @@
 <button type="button" class="quiz-button pdf-secondary" data-save-low hidden>Save the quiz</button>
 <button type="button" class="quiz-button pdf-secondary" data-wipe hidden>Clear the quiz</button>
 </div>
+<details class="sl-files">
+<summary>Name, save or open this quiz</summary>
+<div class="bb-top">
+<div class="np-field"><label for="bb-title">Quiz name</label>
+<input type="text" id="bb-title" class="pdf-text" data-title maxlength="80" placeholder="For example, Storage devices" autocomplete="off"></div>
+<div class="bb-group" role="group" aria-label="Quiz file">
+<button type="button" class="pdf-small" data-open>Open</button>
+<button type="button" class="pdf-small" data-save>Save</button>
+<button type="button" class="pdf-small" data-wipe-top>Clear</button>
+</div>
+</div>
+<div class="bb-panel" data-mine-save hidden>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-mine-put>Save to My quizzes</button>
+<button type="button" class="quiz-button pdf-secondary" data-mine-copy>Save as a copy</button>
+</div>
+<p class="bb-saved" data-mine-state role="status" aria-live="polite"></p>
+</div>
+</details>
 </section>
 <div class="bb-playbar" data-play-bar hidden><strong data-play-count></strong><span class="bb-playbar-buttons"><button type="button" class="quiz-button pdf-secondary" data-bar-wipe>Clear</button><button type="button" class="quiz-button" data-to-play>Play <span aria-hidden="true">&darr;</span></button></span></div>
 <section class="bb-panel bb-play" aria-labelledby="bb-step3">
-<h3 id="bb-step3">3. Play</h3>
-<details class="bb-settings">
-<summary>Game settings: time, mixing and names</summary>
-<div class="np-field bb-time"><label for="bb-secs">Time for every question</label>
+<h3 id="bb-step3">4. Start the quiz</h3>
+<div class="np-field sl-limit" data-live><label for="bb-secs">Time for every question</label>
 <select id="bb-secs" class="pdf-text" data-secs><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select></div>
+<details class="bb-settings">
+<summary>Game settings: mixing and names</summary>
 <div>
 <label class="bb-check"><input type="checkbox" data-mix-q> Mix up the order of the questions</label>
 <label class="bb-check"><input type="checkbox" data-mix-a checked> Mix up the answers, so the right ones are spread evenly from A to D</label>
-<label class="bb-check"><input type="checkbox" data-made-up> Give players made-up names, such as Turbo Otter</label>
+<label class="bb-check" data-live><input type="checkbox" data-made-up> Give players made-up names, such as Turbo Otter</label>
 </div>
 </details>
-<label class="bb-check"><input type="checkbox" data-host-plays> Play too: I answer on this screen and appear in the ranking</label>
+<label class="bb-check" data-live><input type="checkbox" data-host-plays> Play too: I answer on this screen and appear in the ranking</label>
 <div class="np-field" data-host-name-box hidden><label for="bb-host-name">Your nickname</label>
 <input type="text" id="bb-host-name" class="pdf-text" data-host-name maxlength="16" placeholder="Host" autocomplete="off"></div>
-<button type="button" class="bb-launch" data-launch>Launch the game</button>
-<p class="bb-size">On your own? Play here with no code and no time limit.</p>
-<button type="button" class="quiz-button pdf-secondary bb-start" data-solo>Play on your own</button>
+<div class="sl-start">
+<p class="sl-chosen"><span>Game: <strong data-chosen>Live quiz</strong></span> <button type="button" class="pdf-small" data-change-mode>Change</button></p>
+<button type="button" class="quiz-button" data-start-game>Create the game and get a code</button>
+</div>
 </section>
 
 <button type="button" class="bb-signin-link" data-signin-open aria-expanded="false">Teacher sign in</button>
@@ -164,8 +185,9 @@
 
 <h2>How to play</h2>
 <ol>
-<li>Make your questions, or add ready-made ones under <strong>1. Add questions</strong>. Each question needs 2 to 4 answers, with one marked as right.</li>
-<li>Press <strong>Launch the game</strong> and show your screen to the class. It shows a 6-number code and a QR code.</li>
+<li>Choose <strong>Live quiz</strong> in step 1.</li>
+<li>Make your questions, or add ready-made ones under <strong>2. Add questions</strong>. Each question needs 2 to 4 answers, with one marked as right.</li>
+<li>Press <strong>Create the game and get a code</strong> in step 4 and show your screen to the class. It shows a 6-number code and a QR code.</li>
 <li>Players go to <strong>computelounge.com/play</strong> on a phone, tablet or computer, type the code and choose a nickname and a ship. Up to 50 can play.</li>
 <li>Press <strong>Start the countdown</strong>. Everyone gets 4 seconds to read each question before the answers appear.</li>
 <li>After each question, the big screen shows the right answer. Each player's screen rings the right answer in green and their own wrong answer in red. The flight map then shows the leading ships climbing.</li>
@@ -173,7 +195,7 @@
 </ol>
 
 <h2>How to play on your own</h2>
-<p>Add some questions, then press <strong>Play on your own</strong>. You see one question at a time, with no time limit. After each answer you see whether it was right and why. At the end you get your score and the questions to go over again.</p>
+<p>Choose <strong>Play on your own</strong> in step 1, add some questions, then press <strong>Start the quiz</strong>. You see one question at a time, with no time limit. After each answer you see whether it was right and why. At the end you get your score and the questions to go over again.</p>
 
 <h2>How scoring works in a live game</h2>
 <ul>
@@ -201,7 +223,7 @@
 <li>While a game is running, the questions, nicknames and answers are held on our game server so every screen stays in step. They are deleted when you close the game, or after 2 hours at the latest. Download the results first if you want them.</li>
 <li>Players do not need an account or an email address. Ask them to use a first name or nickname, or turn on made-up names.</li>
 <li>The answers are mixed every time you launch, so the letters change from game to game. True or false questions, and answers such as "All of the above", keep their order. Untick <strong>Mix up the answers</strong> to keep your own order.</li>
-<li>For mixed revision, tick several boxes under <strong>1. Add questions</strong>. The questions are picked at random and shared evenly between the ones you tick.</li>
+<li>For mixed revision, tick several boxes under <strong>2. Add questions</strong>. The questions are picked at random and shared evenly between the ones you tick.</li>
 <li>The Biology questions are original questions for Cambridge IGCSE Biology 0610, exams 2026 to 2028. Tick <strong>Core only</strong> for students who are not taking the Extended course.</li>
 <li>The KS3 Science questions are original questions in Biology, Chemistry and Physics for ages 11 to 14. Choose <strong>Science</strong> under Subject to see them with the IGCSE Biology questions.</li>
 <li>The Geography questions are original questions for KS3 (ages 11 to 14) and Cambridge IGCSE Geography 0460, exams 2027 to 2029.</li>

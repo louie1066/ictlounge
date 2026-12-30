@@ -47,6 +47,7 @@
   function show(on) {
     signed = on; hint(on);
     $("[data-mine]").hidden = $("[data-mine-save]").hidden = $("[data-tab=notes]").hidden = !on;
+    if (on) $(".sl-files").open = true;   // a signed-in teacher sees the Save buttons without opening anything
     if (!on && !$("[data-notes]").hidden) $("[data-tab=ready]").click(); $("[data-signin-open]").hidden = on;
     if (on) state(); else { quizzes = []; removed = null; $("[data-mine-undo]").hidden = true; $("[data-mine-list]").textContent = ""; }
   }

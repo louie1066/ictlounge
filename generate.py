@@ -8039,14 +8039,14 @@ def write_blast_off(template_dir):
 def board_game_builder(body):
     """Steps 1 and 2 of Live Quiz Maker (content/tools/blast-off-quiz.html) for the Snakes and Ladders page, so both pages share one
     question builder. Only the parts named here differ. The build stops if one of them has changed on the quiz page."""
-    start, end = body.find('<div class="bb-top">'), body.find('<section class="bb-panel bb-play"')
+    start, end = body.find('<section class="bb-panel" aria-labelledby="bb-step1">'), body.find('<section class="bb-panel bb-play"')
     part = body[start:end]
     swaps = [
         (r'<div class="bb-panel" data-mine-save hidden>.*?</div>\n<p class="bb-saved".*?</div>\n', ""),   # teacher sign in only
         (r'<button type="button" role="tab" id="bb-tab-notes".*?</button>\n', ""),
         (r'<div id="bb-pane-notes".*?(?=<input type="file" data-csv-file)', ""),
         (r"Quiz name", "Name of your question set"),
-        (r">1\. Add questions<", ">2. Add questions<"), (r">2\. Check your questions<", ">3. Check your questions<"),
+        (r">Name, save or open this quiz<", ">Name, save or open these questions<"),
         (r">General knowledge quiz</button>", ">Add general knowledge</button>"),
         (r"up to 30\. The", "up to 100. The"),
         (r"<option>30</option></select>", "<option>30</option><option>50</option><option>100</option></select>"),
@@ -8066,11 +8066,7 @@ def board_game_builder(body):
         part, n = re.subn(find, lambda m: put, part, flags=re.S)
         if start < 0 or end < 0 or n != 1:
             sys.exit(f"Snakes and Ladders: board_game_builder() cannot find {find!r} in blast-off-quiz.html")
-    # The name and the file buttons are optional, so they close up at the end of step 3 and the page starts with the numbered steps.
-    cut = part.index('<section class="bb-panel" aria-labelledby="bb-step1">')
-    files, part = part[:cut].strip(), part[cut:]
-    last = part.rindex("</section>")
-    return part[:last] + '<details class="sl-files">\n<summary>Name, save or open these questions</summary>\n' + files + "\n</details>\n" + part[last:]
+    return part
 
 
 # Questions that only make sense beside their answers ("Which of these is an input device?") are no use on a flash card.

@@ -54,7 +54,7 @@
     bar();
     if (first) ($("[data-fill]").hidden ? $("[data-list] .bb-card") : $("[data-fill]")).scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });   // down to the new questions
   }
-  // The bar in "2. Check your questions": how many wrong answers are missing, and how many suggestions still need checking.
+  // The bar in "3. Check your questions": how many wrong answers are missing, and how many suggestions still need checking.
   function bar() {
     const qs = b.quiz().questions, need = qs.filter(gaps).length, look = qs.filter((q) => q.check).length, el = $("[data-fill]");
     el.hidden = !need && !look;
