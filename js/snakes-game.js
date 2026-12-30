@@ -73,7 +73,7 @@
   let form = null;
   function choose(opts) {
     form = opts;
-    screen("choose", (opts.top || "") + '<form class="sl-card sl-choose" novalidate><h2 tabindex="-1">' + esc(opts.title) + '</h2><label for="sl-name">Your name</label><input id="sl-name" maxlength="' + NAME + '" autocomplete="off" autocapitalize="words" spellcheck="false" value="' + esc(opts.name || "") + '" aria-describedby="sl-name-help sl-error"><p id="sl-name-help" class="sl-small">Up to ' + NAME + ' letters. Leave it empty for a surprise name.</p>' +
+    screen("choose", (opts.top || "") + '<form class="sl-card sl-choose" novalidate><h2 tabindex="-1">' + esc(opts.title) + '</h2><label for="sl-name">Your name</label><input id="sl-name" aria-label="Your name" maxlength="' + NAME + '" autocomplete="off" autocapitalize="words" spellcheck="false" value="' + esc(opts.name || "") + '" aria-describedby="sl-name-help sl-error"><p id="sl-name-help" class="sl-small">Up to ' + NAME + ' letters. Leave it empty for a surprise name.</p>' +
       '<fieldset><legend>Your character</legend><div class="sl-grid">' + C.LIST.map((c, i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(c.name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset><p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
     const el = $(".sl-choose"); if (opts.char >= 0) el.elements["sl-char"].value = String(opts.char);
     el.addEventListener("change", (e) => { if (e.target.name === "sl-char") { BQ.sound.play("pop"); $("#sl-error").textContent = ""; opts.char = Number(e.target.value); if (opts.pick) opts.pick(opts.char); marks(); } });
@@ -156,14 +156,14 @@
     reel.innerHTML = '<div class="sl-name is-first">' + line(G.turn) + "</div>"; $("h2").textContent = (view.me === G.turn ? "You go" : G.players[G.turn].name + " goes") + " first!"; tell($("h2").textContent); BQ.sound.play("go");
     await wait(quick() ? 500 : 1500);
   }
-  // A big dice is thrown across the board, tumbles, bounces and stops on the number rolled.
+  // The dice in the panel becomes a cube: it hops, tumbles, bounces and stops on the number rolled.
   const TURN = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };   // turns that bring each side to the front
   async function throwDice(n) {
     const el = document.createElement("div"); el.className = "sl-throw"; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<div class="sl-shadow"></div><div class="sl-die"><div class="sl-tilt"><div class="sl-cube">' + [1, 2, 3, 4, 5, 6].map((s) => '<div class="sl-side sl-side' + s + '">' + face(s) + "</div>").join("") + "</div></div></div>";
-    $("[data-square]").appendChild(el); $("[data-dice]").classList.add("is-away");
-    const ms = SPEED.dice, at = (x, y, s) => "translate(" + x + "cqw, " + y + "cqw) scale(" + s + ")";
-    el.querySelector(".sl-die").animate([{ transform: at(-52, 30, 0.7), offset: 0 }, { transform: at(-16, -20, 1.15), offset: 0.3 }, { transform: at(2, 8, 1), offset: 0.55 }, { transform: at(5, -8, 1.04), offset: 0.72 }, { transform: at(1, 3, 1), offset: 0.86 }, { transform: at(0, 0, 1), offset: 1 }], { duration: ms, easing: "ease-in-out", fill: "both" });
+    el.innerHTML = '<div class="sl-die"><div class="sl-tilt"><div class="sl-cube">' + [1, 2, 3, 4, 5, 6].map((s) => '<div class="sl-side sl-side' + s + '">' + face(s) + "</div>").join("") + "</div></div></div>";
+    const box3d = $("[data-dice]"); box3d.appendChild(el); box3d.classList.add("is-away");
+    const ms = SPEED.dice, at = (y, s) => "translateY(" + y + "%) scale(" + s + ")";
+    el.querySelector(".sl-die").animate([{ transform: at(0, 1), offset: 0 }, { transform: at(-45, 1.2), offset: 0.3 }, { transform: at(8, 1), offset: 0.55 }, { transform: at(-20, 1.08), offset: 0.72 }, { transform: at(3, 1), offset: 0.86 }, { transform: at(0, 1), offset: 1 }], { duration: ms, easing: "ease-in-out", fill: "both" });
     el.querySelector(".sl-cube").animate([{ transform: "rotateX(0deg) rotateY(0deg) rotateZ(0deg)" }, { transform: "rotateX(" + (720 + TURN[n][0]) + "deg) rotateY(" + (1080 + TURN[n][1]) + "deg) rotateZ(360deg)" }], { duration: ms, easing: "cubic-bezier(0.2, 0.6, 0.3, 1)", fill: "both" });
     [0, 0.55, 0.86].forEach((t) => setTimeout(() => { if (box) BQ.sound.play("tick"); }, ms * t));
     await wait(ms); el.classList.add("is-done"); await wait(450);
