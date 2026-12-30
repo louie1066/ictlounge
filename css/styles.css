@@ -2624,7 +2624,10 @@ h3 { font-size: 1.375em; }
 .callout-yellow, .callout-yellow p, .callout-yellow li { font-style: italic; }
 
 /* Square bullets (unit lists keep their own style). One shared indent for every bulleted list (Mark, 2026-12-29). */
-:root { --list-indent: 2em; }
+/* Indent reduced from 2em (Mark, 2026-12-30). :where() gives this no weight, so it only replaces the
+   browser's own 40px indent on lists (mostly numbered ones) that no other rule styles. */
+:root { --list-indent: 1.5em; }
+:where(ul, ol) { padding-inline-start: var(--list-indent); }
 .lesson ul:not(.unit-list),
 .callout ul {
   list-style: square;
@@ -2906,7 +2909,7 @@ html.js .header-tools #searchToggle[aria-expanded="true"] { background: rgba(255
 .lesson ul:not(.unit-list) ul,
 .callout ul ul {
   list-style-type: "- ";
-  padding-left: 1.5em;
+  padding-left: 1.25em;
 }
 .lesson ul:not(.unit-list) ul li::marker,
 .callout ul ul li::marker { color: #EF5D15; }
@@ -7412,7 +7415,7 @@ body.ppf-viewing { overflow: hidden; }
 @media (max-width: 767px) { .tl-index-foot .guide-nav { margin-top: 20px; } }   /* phones: the cards have no boxes, so keep a gap under the hint line */
 .tl-entry-sources { margin-top: 4px; font-size: 0.9rem; }   /* the Sources h2 brings its own dividing line */
 .tl-entry-sources h2 { margin-bottom: 8px; font-size: 1.05rem; color: var(--text-muted); }
-.tl-entry-sources ol { margin: 0; padding-left: 1.6em; }
+.tl-entry-sources ol { margin: 0; padding-left: var(--list-indent); }
 .tl-entry-sources li::marker { color: var(--text); font-weight: 700; }
 .unit-box ol.tl-side a, .unit-box ol.tl-side .unit-current { display: block; }   /* date above the title (beats the flex row of .unit-box links) */
 .tl-side-date { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
