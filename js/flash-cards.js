@@ -41,8 +41,8 @@
     all("[data-next]").forEach((b) => b.classList.toggle("is-next-action", b.dataset.next === "2" ? usable().length > 0 : cards.length > 0));
     $("[data-make]").classList.toggle("is-next-action", !cards.length);
   }
-  const scrollTo = (el) => el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
-  const toNext = () => scrollTo($('[data-step="' + step + '"] .fc-next [data-next]'));
+  const scrollTo = (el, to) => el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: to || "center" });
+  const toNext = (to) => scrollTo($('[data-step="' + step + '"] .fc-next [data-next]'), to);
   function changed() { file = null; count(); keep(); }   // a change to the cards or the design means that the last file is out of date
 
   /* ---------- 2. Steps and tabs ---------- */
@@ -176,23 +176,33 @@
     $("[data-make-ai]").hidden = $("[data-ai-note]").hidden = !list.some((m) => m.sections.some((s) => s.blocks));
     found();
   }
+  $("[data-quick]").innerHTML = Array.from({ length: Math.floor(LIMIT / 10) }, (x, i) => '<button type="button" class="pdf-small" value="' + (i + 1) * 10 + '">' + (i + 1) * 10 + "</button>").join("");
+  function quick() {   // shows which quick number is chosen, and switches off those that would not fit
+    const space = LIMIT - had().length, n = Number($("[data-n]").value);
+    all("[data-quick] button").forEach((b) => { b.disabled = Number(b.value) > space; b.setAttribute("aria-pressed", Number(b.value) === n); });
+  }
+  $("[data-quick]").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("[data-n]").value = b.value; nTouched = true; quick(); });
   function found() {   // how many cards the ticked sections can make
     const space = LIMIT - had().length, total = M.choose(chosen(), LIMIT, false, had()).total, box = $("[data-n]");
     if (!nTouched) box.value = Math.max(1, Math.min(space, total || 20));
+    quick();
     $("[data-found]").textContent = reading() ? "Your files are still being read..." : !chosen().length ? "Tick at least one section." : (had().length ? "New cards" : "Cards") + " found in what you ticked: " + total + "." + (total > space ? " A set holds " + LIMIT + (had().length ? " and you have " + had().length : "") + ", so " + (space ? "only the first " + space + " fit. Choose the sections you want below." : "there is no room for more.") : "");
   }
   $("[data-sections]").addEventListener("change", (e) => { const [id, i] = e.target.value.split("/").map(Number); material.find((m) => m.id === id).sections[i].on = e.target.checked; found(); });
   const tickAll = (on) => { usable().forEach((m) => m.sections.forEach((s) => { s.on = on; })); all("[data-sections] input").forEach((x) => { x.checked = on; }); found(); };
   $("[data-all]").addEventListener("click", () => tickAll(true)); $("[data-none]").addEventListener("click", () => tickAll(false));
-  $("[data-n]").addEventListener("input", () => { nTouched = true; }); $("[data-put]").addEventListener("change", () => { nTouched = false; found(); });
+  $("[data-n]").addEventListener("input", () => { nTouched = true; quick(); }); $("[data-put]").addEventListener("change", () => { nTouched = false; found(); });
 
-  // The picture: loose words fly to the stack as the real work goes on. "part" is how much is done, from 0 to 1. Nothing waits for it.
+  // The picture: cards are dealt from a deck as the real work goes on. "part" is how much is done, from 0 to 1. Nothing waits for it.
   let scraps = [], part = 0;
+  const DEAL = ["#6a35e8", "#1f6fd1", "#0b7a53", "#b45309", "#b0175b"];
   function startStage() {
-    const words = chosen().flatMap((s) => (s.cards.length ? s.cards.map((c) => c.front) : (s.blocks || []).map((b) => M.tidy(b.text || (b.cells || []).join(" ")).split(" ").slice(0, 4).join(" ")))).filter(Boolean), box = $("[data-sort]"), n = Math.min(14, words.length);
+    const words = chosen().flatMap((s) => (s.cards.length ? s.cards.map((c) => c.front) : (s.blocks || []).map((b) => M.tidy(b.text || (b.cells || []).join(" ")).split(" ").slice(0, 4).join(" ")))).filter(Boolean), box = $("[data-sort]"), n = Math.min(12, words.length);
     box.textContent = ""; part = 0;
-    scraps = calm() ? [] : Array.from({ length: n }, (x, i) => { const el = document.createElement("i"); el.textContent = words[Math.floor((i * words.length) / n)].slice(0, 40); el.style.cssText = "--x:" + ((i * 37) % 48) + "%;--y:" + (6 + ((i * 53) % 108)) + "px;--r:" + (((i * 47) % 50) - 25) + "deg;--n:" + i; box.appendChild(el); return el; });
-    $("[data-stage]").hidden = false; stage(0, ""); void box.offsetWidth;
+    scraps = calm() ? [] : Array.from({ length: n }, (x, i) => { const el = document.createElement("i"); el.textContent = words[Math.floor((i * words.length) / n)].slice(0, 40); el.style.cssText = "--c:" + DEAL[i % DEAL.length] + ";--r:" + (((i * 47) % 14) - 7) + "deg;--n:" + i; box.appendChild(el); return el; });
+    $("[data-stage]").hidden = false; stage(0, "");
+    scraps.forEach((el) => { el.style.setProperty("--dx", box.clientWidth / 2 - el.offsetLeft - el.offsetWidth / 2 + "px"); el.style.setProperty("--dy", box.clientHeight / 2 - el.offsetTop - el.offsetHeight / 2 + "px"); });   // every card starts in the deck, in the middle
+    void box.offsetWidth;
     showStage();
   }
   const showStage = () => $("[data-stage]").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
@@ -218,7 +228,7 @@
       startStage();
       while (reading()) { stage(null, "Reading your files..."); await new Promise((r) => setTimeout(r, 120)); }
       drawSections(); await (ai ? byAi(wanted()) : byRules(wanted()));
-    } finally { busy = false; buttons.forEach((b) => { b.disabled = false; }); count(); if (part === 1) { $('[data-step="2"] [data-next]').focus({ preventScroll: true }); toNext(); } }
+    } finally { busy = false; buttons.forEach((b) => { b.disabled = false; }); count(); if (part === 1) { $('[data-step="2"] [data-next]').focus({ preventScroll: true }); toNext("end"); } }   // "end" leaves room above for the dealt cards
   }
   async function byRules(n, note) {
     const list = chosen(); let last = performance.now();
@@ -319,10 +329,29 @@
   const SIDES = { long: "Your printer turns the paper like the page of a book, along its long edge. This is the most common setting.", short: "Your printer turns the paper along its short edge. The backs are turned to match.", fold: "Each card has its front and back side by side. Cut it out, fold it on the dotted line and glue it." };
   const FORMAT = { pdf: "", pptx: "The words stay as text that you can change in PowerPoint, Google Slides or Keynote.", png: "Each side is its own picture, in the shape shown in the preview.", csv: "Only the words are saved, not the pictures, colours or paper settings." };
   let turn = 0;
+  // Each layout choice shows the front of a sample card, drawn like the real ones in the chosen colours.
+  let samples = null;
+  function samplePicture() {   // a simple router, for "Picture and text"
+    const v = document.createElement("canvas"), x = v.getContext("2d"); v.width = 400; v.height = 260;
+    x.fillStyle = x.strokeStyle = "#2f5f9e"; x.lineWidth = 12; x.lineCap = "round";
+    x.beginPath(); x.roundRect(60, 150, 280, 70, 14); x.fill(); x.beginPath(); x.moveTo(110, 150); x.lineTo(90, 60); x.moveTo(290, 150); x.lineTo(310, 60); x.stroke();
+    [110, 150, 190].forEach((at, i) => { x.fillStyle = i < 2 ? "#4ade80" : "#facc15"; x.beginPath(); x.arc(at, 185, 11, 0, 7); x.fill(); });
+    return v.toDataURL();
+  }
+  async function thumbs() {
+    samples = samples || { term: { front: "Router", back: "", kind: "term" }, qa: { front: "What does a router do?", back: "", kind: "qa" }, image: { front: "Name it", back: "", kind: "term", img: samplePicture(), iw: 400, ih: 260 }, cloze: { front: "A router joins [[two networks]] together", back: "", kind: "term" } };
+    const list = Object.values(samples); await P.ready(list, design.font); const pics = await P.loadPictures(list);
+    all('[data-choices="layout"] input').forEach((input) => {
+      const d = Object.assign({}, design, { layout: input.value, size: "xl" }), g = P.page(d), v = canvasFor(g.w, g.h, 220);
+      P.paint(v.getContext("2d"), P.scene(samples[input.value], "front", d, g.w, g.h), pics); v.setAttribute("aria-hidden", "true");
+      const old = input.parentElement.querySelector("canvas"); if (old) old.replaceWith(v); else input.after(v);
+    });
+  }
   async function redesign() {   // runs after every change. "turn" stops a slow old one from drawing over a new one.
     const mine = ++turn, low = ["front", "back"].filter((s) => P.contrast(design[s], design.ink) < 4.5), faint = ["front", "back"].filter((s) => P.contrast(design[s], design.line) < (design.labels ? 4.5 : 3));
     $("[data-contrast]").textContent = low.length ? "The text is hard to read on the " + low.join(" and ") + ". Choose a lighter or darker colour." : faint.length ? "The border and labels are hard to see on the " + faint.join(" and ") + "." : "";
     $("[data-sides-help]").textContent = SIDES[design.sides]; $("[data-format-help]").textContent = FORMAT[design.format]; $("[data-slides-box]").hidden = design.format !== "pptx";
+    thumbs().catch((e) => console.error(e));
     let missing = [];
     try { missing = await P.ready(cards, design.font); } catch (e) { say("The font could not be loaded. Check your internet connection.", true); }
     const pics = await P.loadPictures(cards); if (mine !== turn) return;
