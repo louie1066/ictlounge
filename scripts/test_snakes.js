@@ -23,6 +23,8 @@ for (let b = 0; b < N; b++) {
   ok(new Set(ends).size === ends.length && !ends.includes(1), why + "ends");
   ok(board.cards.every((n) => n > 1 && n < 100 && !on.has(n)), why + "Question square on an occupied square");
   ok(board.cards.length >= 40 && board.cards.length / free.length > 0.75 && board.cards.length / free.length < 0.85, why + "share " + board.cards.length + "/" + free.length);
+  ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
+  ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");
   const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
   cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));
 }
@@ -63,6 +65,11 @@ G = game(2); const order = [], places = [0, 0, 0, 0];
 for (let i = 0; i < 300; i++) { G.players[G.turn].pos = 2; E.roll(G, qs, dice(1), 1); order.push(G.ask.i); places[G.ask.correct]++; E.answer(G, qs, 0); }
 for (let i = 0; i < 300; i += 3) ok(new Set(order.slice(i, i + 3)).size === 3, "a question came back too soon");
 ok(order.every((q, i) => !i || q !== order[i - 1]), "the same question twice in a row"); ok(places.every((n) => n > 45), "right answers are not spread out: " + places);
+
+{
+  const P = game(2), last = {};
+  for (let i = 0; i < 600; i++) { P.players[P.turn].pos = 2; E.roll(P, qs, dice(1), 1); ok(P.ask.correct !== last[P.ask.i], "right answer in the same place as last time"); ok(P.ask.order[P.ask.correct] === qs[P.ask.i].correct, "wrong answer marked right"); last[P.ask.i] = P.ask.correct; E.answer(P, qs, 0); }
+}
 
 /* ---------- Whole games, with players who are right 70% of the time ---------- */
 const lengths = [], asks = [], one = [];

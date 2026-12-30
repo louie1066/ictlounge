@@ -8,7 +8,7 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40 };
+  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2 };
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -67,6 +67,8 @@
     const on = occupied(board), free = []; for (let n = 2; n < 100; n++) if (!on.has(n)) free.push(n);
     say(on.size <= LIMITS.covered, "too many squares covered");
     say(board.cards.length >= LIMITS.cards, "too few Question squares");
+    say(board.snakes.some((s) => rowOf(s[0]) === 9), "no snake head on the top row");
+    say(Array.from({ length: 10 }, (_, row) => board.cards.filter((n) => rowOf(n) === row).length).every((k) => k >= LIMITS.row), "a row has too few Question squares");
     say(Math.abs(board.cards.length / free.length - LIMITS.share) < 0.03, "wrong share of Question squares");
     say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => free.includes(n)), "a Question square is on 1, 100 or an occupied square");
     return bad;
@@ -82,11 +84,12 @@
     const spans = (n) => [many ? 3 + random(3) : 4 + random(4), many ? 2 : 3 + random(2), 2].concat(Array.from({ length: n - 3 }, () => 1 + (random(4) > (many ? 2 : 1) ? 1 : 0)));
     const jobs = [...spans(snakes).map((rows) => ({ rows: rows, snake: true })), ...spans(ladders).map((rows) => ({ rows: rows, snake: false }))].sort((a, b) => b.rows - a.rows);
     const placed = [], all = new Set(), ends = new Set();
+    const high = jobs.filter((j) => j.snake)[random(snakes)];   // this snake's head goes on the top row
     for (const [i, job] of jobs.entries()) {
       const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left
       let done = false;
       for (let k = 0; k < 40 && !done; k++) {
-        const low = random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
+        const low = job === high ? 9 - job.rows : random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
         const c1 = random(10), c2 = c1 + sideways; if (c2 < 0 || c2 > 9) continue;
         const at = (row, col) => row * 10 + (row % 2 ? 9 - col : col) + 1, bottom = at(low, c1), top = at(low + job.rows, c2);
         if (bottom === 1 || (job.snake && top === 100) || all.has(bottom) || all.has(top)) continue;
@@ -124,7 +127,7 @@
     random = random || inBrowser;
     return { board: makeBoard(random), players: players.map((p) => ({ name: p.name, char: p.char, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
       limit: limit === undefined ? (old && old.limit) || 0 : limit,
-      count: count, deck: old ? old.deck : [], last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
+      count: count, deck: old ? old.deck : [], places: (old && old.places) || {}, last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
   }
   // The next question, in random order. Nothing repeats until every question has been used. Then they are mixed again.
   function deal(game, random) {
@@ -152,8 +155,11 @@
     p.pos = out.to;
     if (p.pos === 100) { out.won = true; game.phase = "end"; game.winner = who; game.ended = now; }
     else if (out.kind === "question") {
-      const i = deal(game, random), order = mix([0, 1, 2, 3], random);
-      game.phase = "question"; game.ask = { i: i, order: order, correct: order.indexOf(questions[i].correct), until: game.limit ? now + game.limit * 1000 + LEAD : 0 };
+      const i = deal(game, random), order = mix([0, 1, 2, 3], random), right = questions[i].correct;
+      // A question that comes back never has its right answer in the same place as last time.
+      const at = order.indexOf(right); if (at === game.places[i]) { const to = (at + 1 + random(3)) % 4; [order[at], order[to]] = [order[to], order[at]]; }
+      game.places[i] = order.indexOf(right);
+      game.phase = "question"; game.ask = { i: i, order: order, correct: game.places[i], until: game.limit ? now + game.limit * 1000 + LEAD : 0 };
     } else pass(game);
     return out;
   }
