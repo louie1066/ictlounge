@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two cases. With b = a, the names a and b point to one table, so after a change to row 0 of b, both names show Suburb in row 0. With b = a.copy(), there are two tables: after the same change, b shows Suburb and a still shows Centre.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same table, or a copy?</text>
+  <rect x="16" y="54" width="296" height="410" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="64" y="66" width="200" height="42" rx="10" fill="#0b1220"/>
+  <text x="132.5 145.1 157.7 170.3 182.9" y="94.56" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">b = a</tspan></text>
+  <text x="164" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">then row 0 of b changes</text>
+  <rect x="328" y="54" width="296" height="410" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="376" y="66" width="200" height="42" rx="10" fill="#0b1220"/>
+  <text x="400.4 413.0 425.6 438.2 450.8 463.4 476.0 488.6 501.2 513.8 526.4 539.0" y="94.56" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">b = a.copy()</tspan></text>
+  <text x="476" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">then row 0 of b changes</text>
+  <rect x="76" y="170" width="56" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="104.0" y="199.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a</text>
+  <rect x="196" y="170" width="56" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="224.0" y="199.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">b</text>
+  <rect x="372" y="170" width="56" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400.0" y="199.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a</text>
+  <rect x="524" y="170" width="56" height="42" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="552.0" y="199.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">b</text>
+  <path d="M104 214L138 260" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M224 214L190 260" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M400 214V260" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M552 214V260" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="106" y="264" width="116" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="107" y="265" width="114" height="37" fill="#f1f5f9"/>
+  <text x="114" y="289.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="144" y="289.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area</text>
+  <text x="114" y="327.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="138" y="304" width="82" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="144" y="327.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Suburb</text>
+  <text x="114" y="365.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="144" y="365.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <path d="M136 264V378" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M106 302H222" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M106 340H222" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="342" y="264" width="116" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="343" y="265" width="114" height="37" fill="#f1f5f9"/>
+  <text x="350" y="289.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="380" y="289.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area</text>
+  <text x="350" y="327.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="380" y="327.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <text x="350" y="365.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="380" y="365.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <path d="M372 264V378" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M342 302H458" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M342 340H458" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="494" y="264" width="116" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="495" y="265" width="114" height="37" fill="#f1f5f9"/>
+  <text x="502" y="289.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"></text>
+  <text x="532" y="289.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area</text>
+  <text x="502" y="327.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="526" y="304" width="82" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="532" y="327.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Suburb</text>
+  <text x="502" y="365.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="532" y="365.84000000000003" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Centre</text>
+  <path d="M524 264V378" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M494 302H610" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M494 340H610" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="164" y="418" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One table</text>
+  <text x="164" y="446" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">both names see it</text>
+  <text x="476" y="418" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two tables</text>
+  <text x="476" y="446" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">a does not change</text>
+</svg>

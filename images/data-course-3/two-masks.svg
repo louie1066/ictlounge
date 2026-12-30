@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two tests are joined. Test a is bikes over 22 and test b is bikes under 38. Castle, 20: a False, b True, a &amp; b False, a | b True. Market, 25: all True. Station Road, 35: all True. Harbour, 40: a True, b False, a &amp; b False, a | b True. &amp; needs both tests. | needs at least one.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Join two tests</text>
+  <rect x="32" y="54" width="280" height="36" rx="10" fill="#0b1220"/>
+  <text x="64.0 74.8 85.6 96.4 107.2 118.0 128.8 139.6 150.4 161.2 172.0 182.8 193.6 204.4 215.2 226.0 236.8 247.6 258.4 269.2" y="78.48" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">a = df[</tspan><tspan fill="#86efac">"bikes"</tspan><tspan fill="#e2e8f0">] &gt; </tspan><tspan fill="#fca5a5">22</tspan></text>
+  <rect x="328" y="54" width="280" height="36" rx="10" fill="#0b1220"/>
+  <text x="360.0 370.8 381.6 392.4 403.2 414.0 424.8 435.6 446.4 457.2 468.0 478.8 489.6 500.4 511.2 522.0 532.8 543.6 554.4 565.2" y="78.48" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">b = df[</tspan><tspan fill="#86efac">"bikes"</tspan><tspan fill="#e2e8f0">] &lt; </tspan><tspan fill="#fca5a5">38</tspan></text>
+  <text x="99.0" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">station</text>
+  <text x="217.0" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="305.0" y="122" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a</text>
+  <text x="305.0" y="146" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">over 22</text>
+  <text x="401.0" y="122" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">b</text>
+  <text x="401.0" y="146" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">under 38</text>
+  <text x="491.0" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a &amp; b</text>
+  <text x="576.0" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a | b</text>
+  <rect x="24" y="160" width="150" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="99.0" y="190.84" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Castle</text>
+  <rect x="180" y="160" width="74" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="217.0" y="191.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <rect x="260" y="160" width="90" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="305.0" y="190.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="356" y="160" width="90" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="401.0" y="190.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="452" y="160" width="78" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="491.0" y="190.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="536" y="160" width="80" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="576.0" y="190.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="24" y="220" width="150" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="99.0" y="250.84" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Market</text>
+  <rect x="180" y="220" width="74" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="217.0" y="251.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">25</text>
+  <rect x="260" y="220" width="90" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="305.0" y="250.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="356" y="220" width="90" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="401.0" y="250.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="452" y="220" width="78" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="491.0" y="250.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="536" y="220" width="80" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="576.0" y="250.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="24" y="280" width="150" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="99.0" y="310.84" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Station Road</text>
+  <rect x="180" y="280" width="74" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="217.0" y="311.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">35</text>
+  <rect x="260" y="280" width="90" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="305.0" y="310.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="356" y="280" width="90" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="401.0" y="310.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="452" y="280" width="78" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="491.0" y="310.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="536" y="280" width="80" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="576.0" y="310.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="24" y="340" width="150" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="99.0" y="370.84" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="180" y="340" width="74" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="217.0" y="371.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <rect x="260" y="340" width="90" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="305.0" y="370.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="356" y="340" width="90" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="401.0" y="370.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="452" y="340" width="78" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="491.0" y="370.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="536" y="340" width="80" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="576.0" y="370.84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="16" y="412" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">&amp; needs both.  | needs at least one.</text>
+</svg>

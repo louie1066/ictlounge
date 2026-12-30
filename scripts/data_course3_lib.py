@@ -15,9 +15,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import data_course2_lib as two   # noqa: E402
 from data_course2_lib import card, gaps, inline, plain, quiz, rich, tf   # noqa: E402,F401
-from make_data_course3_pics import ALT   # noqa: E402
+from make_data_course3_pics import ALT as ALT1   # noqa: E402
+from make_data_course3_pics2 import ALT as ALT2   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+ALT = ALT1 | ALT2
 DC3, DATA, MAX = ROOT / "content" / "data-course-3", ROOT / "files" / "data-course-3", 30
 
 
@@ -126,8 +128,8 @@ def finish(n, lessons, notes):
         bad += 1
         print("BAD", *a)
 
-    def look(where, code, stops=None):
-        code = [x.replace("[[", "").replace("]]", "") for x in code]
+    def look(where, code, stops=None, fill=False):   # [[ ]] marks a gap in a fill step. In other code it chooses columns
+        code = [x.replace("[[", "").replace("]]", "") for x in code] if fill else code
         for line in code:
             if len(line) > MAX:
                 say("long line", len(line), where, repr(line))
@@ -152,7 +154,7 @@ def finish(n, lessons, notes):
                     if len(line) > MAX:
                         say("long line", where, repr(line))
             elif st.get("code"):
-                look(where, st["code"], stops)
+                look(where, st["code"], stops, st["type"] == "fill")
             for c in st.get("cheat", []):
                 if len(c["code"]) > MAX:
                     say("long cheat", where, c["code"])

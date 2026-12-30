@@ -73,7 +73,7 @@ self.fetch = async function (what, options) {
 /* ---------- The Python side ---------- */
 
 const SETUP = `
-import sys, os, time, difflib, builtins
+import sys, os, re, time, difflib, builtins, warnings
 from pyodide.code import CodeRunner
 
 class TooMuch(BaseException):
@@ -98,6 +98,10 @@ out = Out()
 sys.stdout = sys.stderr = out
 def _input(*a): raise RuntimeError("input() does not work here")
 builtins.input = _input
+def _warn(message, category, *a, **k):   # one short line. pandas writes ten
+    text = str(message)
+    print(f"{category.__name__}: " + text.split("\\n")[0] + (' Write it in one step: df.loc[mask, "column"] = value' if "row_indexer" in text else ""))
+warnings.showwarning = _warn
 space = {"__name__": "__main__"}
 
 def column(values, floats):
@@ -141,6 +145,8 @@ def explain(e, codes, ns):
     if isinstance(e, NameError): name = e.name or ""; guess = near(name, [*ns, *dir(builtins)])
     elif isinstance(e, KeyError) and e.args:
         name = str(e.args[0])
+        lost = re.search(r"\\['([^']+)'.*\\b(?:not in index|not found in axis|are in the)", name)   # some of a list of columns: name the first one
+        if lost: name = lost[1]
         guess = near(name, [c for v in list(ns.values()) if pd and isinstance(v, pd.DataFrame) for c in v.columns])
     elif isinstance(e, ModuleNotFoundError): name = e.name or ""; guess = near(name, ["pandas", "numpy"])
     elif isinstance(e, FileNotFoundError): name = str(e.filename or ""); guess = near(name, os.listdir("."))
@@ -209,6 +215,7 @@ async function load(d) {
   space.set("send", function (text) { post({ type: "out", id: current, text: text }); });
   py.runPython(SETUP, { globals: space });
   names.forEach(function (n) { py.runPython("import " + n, { globals: space }); });   // the slow part, done before the learner presses Run
+  if (names.includes("pandas")) { py.runPython("warnings.simplefilter('always', pandas.errors.ChainedAssignmentError)", { globals: space }); }   // again on each run, not only on the first
   py.runPython("sys.modules['js'] = sys.modules['pyodide_js'] = None", { globals: space });
   api = {};
   ["one", "reset", "check", "files"].forEach(function (n) { api[n] = space.get(n); });
