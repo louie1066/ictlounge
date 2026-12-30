@@ -214,7 +214,7 @@
   }
   function add(made, note, ai) {
     if ($("[data-put]").value === "replace") cards = [];
-    made = made.slice(0, room()).map((c) => ({ front: c.front, back: c.back, kind: c.kind, ai: !!ai })); cards = cards.concat(made); undo = null; nTouched = false; $("[data-put]").value = "add"; $("[data-put-box]").hidden = !cards.length;
+    made = made.slice(0, room()).map((c) => ({ front: c.front, back: c.back, kind: c.kind, ai: !!ai })); cards = cards.concat(made); past = []; nTouched = false; $("[data-put]").value = "add"; $("[data-put-box]").hidden = !cards.length;
     changed(); stage(1, plural(made.length, "card") + " ready." + (note ? " " + note : "")); found(); showStage();
   }
   function wanted() { const n = Math.round(Number($("[data-n]").value)); if (!(n >= 1)) { say("Type how many cards you want.", true); $("[data-n]").focus(); return 0; } return Math.min(n, LIMIT - had().length); }
@@ -268,7 +268,9 @@
   $("[data-make]").addEventListener("click", () => make(false)); $("[data-make-ai]").addEventListener("click", () => make(true));
 
   /* ---------- 5. Step 3: editing ---------- */
-  const listBox = $("[data-list]"); let undo = null, picFor = 0;
+  const listBox = $("[data-list]"); let past = [], typing = null, picFor = 0;
+  // Undo keeps a copy of the cards from before each change (the last 50). "typing" means a whole edit of one box is one step.
+  function remember(before) { past.push((before || cards).map((c) => Object.assign({}, c))); if (past.length > 50) past.shift(); typing = null; $("[data-undo]").disabled = false; }
   const lengthNote = (c) => { const f = M.words(c.front), b = M.words(c.back); return f > 15 || b > 40 ? "Long card: a short " + (f > 15 ? "front" : "back") + " is easier to remember." : ""; };
   function cardHtml(c, i) {
     const n = i + 1;
@@ -276,19 +278,20 @@
       (c.img ? '<div class="fc-pic"><img src="' + esc(c.img) + '" alt=""><div class="np-field"><label for="fc-alt' + i + '">Describe the picture</label><input type="text" id="fc-alt' + i + '" class="pdf-text" data-f="alt" maxlength="160" value="' + esc(c.alt) + '"></div></div>' : "") +
       '<p class="fc-note" data-long>' + lengthNote(c) + '</p><div class="fc-tools"><button type="button" class="pdf-small" data-do="up" aria-label="Move card ' + n + ' up"' + (i ? "" : " disabled") + '>Up</button><button type="button" class="pdf-small" data-do="down" aria-label="Move card ' + n + ' down"' + (i < cards.length - 1 ? "" : " disabled") + '>Down</button><button type="button" class="pdf-small" data-do="pic" aria-label="' + (c.img ? "Change picture on card " : "Add picture to card ") + n + '">' + (c.img ? "Change picture" : "Add picture") + "</button>" + (c.img ? '<button type="button" class="pdf-small" data-do="nopic" aria-label="Remove picture from card ' + n + '">Remove picture</button>' : "") + '<button type="button" class="pdf-small" data-do="delete" aria-label="Delete card ' + n + '">Delete</button></div></div></li>';
   }
-  function draw() { listBox.innerHTML = cards.map(cardHtml).join(""); $("[data-undo]").hidden = !undo; $("[data-shuffle]").disabled = cards.length < 2; $("[data-ai-warn]").hidden = !cards.some((c) => c.ai); count(); }
+  function draw() { listBox.innerHTML = cards.map(cardHtml).join(""); $("[data-undo]").disabled = !past.length; $("[data-shuffle]").disabled = cards.length < 2; $("[data-ai-warn]").hidden = !cards.some((c) => c.ai); count(); }
   function focusCard(i, what) { const li = listBox.children[i]; if (!li) return; li.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); const el = li.querySelector(what[0] === "[" ? what : '[data-f="' + what + '"]') || li.querySelector("textarea"); el.focus({ preventScroll: true }); }
-  listBox.addEventListener("input", (e) => { const li = e.target.closest("li"), c = cards[li.dataset.i], f = e.target.dataset.f; c[f] = e.target.value; if (f === "front") c.fitFront = 1; if (f === "back") c.fitBack = 1; li.querySelector("[data-long]").textContent = lengthNote(c); changed(); });
+  listBox.addEventListener("input", (e) => { const li = e.target.closest("li"), c = cards[li.dataset.i], f = e.target.dataset.f; if (typing !== e.target) { remember(); typing = e.target; } c[f] = e.target.value; if (f === "front") c.fitFront = 1; if (f === "back") c.fitBack = 1; li.querySelector("[data-long]").textContent = lengthNote(c); changed(); });
+  listBox.addEventListener("focusout", () => { typing = null; });
   listBox.addEventListener("click", (e) => {
     const b = e.target.closest("[data-do]"); if (!b) return; const i = Number(b.closest("li").dataset.i), does = b.dataset.do;
-    if (does === "up" || does === "down") { const j = i + (does === "up" ? -1 : 1); [cards[i], cards[j]] = [cards[j], cards[i]]; draw(); changed(); return focusCard(j, "[data-do=" + does + "]:not(:disabled)"); }
+    if (does === "up" || does === "down") { const j = i + (does === "up" ? -1 : 1); remember(); [cards[i], cards[j]] = [cards[j], cards[i]]; draw(); changed(); return focusCard(j, "[data-do=" + does + "]:not(:disabled)"); }
     if (does === "pic") { picFor = i; return $("[data-pic-file]").click(); }
-    if (does === "nopic") { cards[i].img = cards[i].alt = ""; draw(); changed(); return focusCard(i, "[data-do=pic]"); }
-    undo = { card: cards.splice(i, 1)[0], at: i }; draw(); changed(); say("Card deleted."); if (cards.length) focusCard(Math.min(i, cards.length - 1), "[data-do=delete]"); else $("[data-undo]").focus();
+    if (does === "nopic") { remember(); cards[i].img = cards[i].alt = ""; draw(); changed(); return focusCard(i, "[data-do=pic]"); }
+    remember(); cards.splice(i, 1); draw(); changed(); say("Card deleted. Press Undo to bring it back."); if (cards.length) focusCard(Math.min(i, cards.length - 1), "[data-do=delete]"); else $("[data-undo]").focus();
   });
-  $("[data-undo]").addEventListener("click", () => { if (!undo) return; if (!room()) return say("There is no room to put it back.", true); const at = undo.at; cards.splice(at, 0, undo.card); undo = null; draw(); changed(); focusCard(at, "front"); });
-  $("[data-add]").addEventListener("click", () => { if (!room()) return say("A set can have " + LIMIT + " cards at most.", true); cards.push({ front: "", back: "", kind: "term" }); draw(); changed(); focusCard(cards.length - 1, "front"); });
-  $("[data-shuffle]").addEventListener("click", () => { for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; } undo = null; draw(); changed(); say("Cards shuffled."); });
+  $("[data-undo]").addEventListener("click", () => { if (!past.length) return; cards = past.pop(); typing = null; draw(); changed(); say("Undone."); if (!past.length) $("[data-list] textarea, [data-add]").focus({ preventScroll: true }); });
+  $("[data-add]").addEventListener("click", () => { if (!room()) return say("A set can have " + LIMIT + " cards at most.", true); remember(); cards.push({ front: "", back: "", kind: "term" }); draw(); changed(); focusCard(cards.length - 1, "front"); });
+  $("[data-shuffle]").addEventListener("click", () => { remember(); for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; } draw(); changed(); say("Cards shuffled."); });
 
   // Dragging a card by its dots, with a mouse or a finger. The Up and Down buttons do the same from the keyboard.
   let drag = null;
@@ -296,14 +299,14 @@
   listBox.addEventListener("pointermove", (e) => { if (drag) { drag.y = e.clientY; place(); } });
   function place() { const y = drag.y; for (const li of listBox.children) { if (li === drag.li) continue; const b = li.getBoundingClientRect(); if (y < b.top || y > b.bottom) continue; const before = y < b.top + b.height / 2; if (before && li.previousElementSibling !== drag.li) listBox.insertBefore(drag.li, li); else if (!before && li.nextElementSibling !== drag.li) listBox.insertBefore(drag.li, li.nextElementSibling); break; } }
   function roll() { if (!drag) return; const by = drag.y < 130 ? -12 : drag.y > innerHeight - 70 ? 12 : 0; if (by) { window.scrollBy(0, by); place(); } requestAnimationFrame(roll); }   // the page moves when the card reaches the top or bottom
-  ["pointerup", "pointercancel"].forEach((t) => listBox.addEventListener(t, () => { if (!drag) return; const order = [...listBox.children].map((li) => cards[li.dataset.i]); drag = null; cards = order; draw(); changed(); }));
+  ["pointerup", "pointercancel"].forEach((t) => listBox.addEventListener(t, () => { if (!drag) return; const order = [...listBox.children].map((li) => cards[li.dataset.i]); drag = null; if (order.some((c, i) => c !== cards[i])) remember(); cards = order; draw(); changed(); }));
 
   $("[data-pic-file]").addEventListener("change", async (e) => {
     const f = e.target.files[0], c = cards[picFor]; e.target.value = ""; if (!f || !c) return;
     const url = URL.createObjectURL(f);
     try {   // drawn again at 900 dots at most, which also removes hidden details such as where a photo was taken
       const img = new Image(); img.src = url; await img.decode(); const k = Math.min(1, 900 / Math.max(img.width, img.height)), v = document.createElement("canvas"); v.width = Math.max(1, Math.round(img.width * k)); v.height = Math.max(1, Math.round(img.height * k));
-      const x = v.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, v.width, v.height); x.drawImage(img, 0, 0, v.width, v.height); c.img = v.toDataURL("image/jpeg", 0.85); c.iw = v.width; c.ih = v.height; c.alt = c.alt || "";
+      const x = v.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, v.width, v.height); x.drawImage(img, 0, 0, v.width, v.height); remember(); c.img = v.toDataURL("image/jpeg", 0.85); c.iw = v.width; c.ih = v.height; c.alt = c.alt || "";
       draw(); changed(); focusCard(picFor, "alt"); say("Picture added.");
     } catch (err) { say("That picture could not be opened. Try a JPG or PNG file.", true); } finally { URL.revokeObjectURL(url); }
   });
@@ -417,7 +420,7 @@
   /* ---------- 9. Starting up ---------- */
   $("[data-clear]").addEventListener("click", async () => {
     if ((cards.length || material.length) && !(await window.siteConfirm({ title: "Start again?", message: "Your material and all your cards will be deleted.", confirmText: "Start again" }))) return;
-    cards = []; material = []; undo = file = null; nTouched = false; design = Object.assign({}, DESIGN, themeColours("classic")); setTitle(""); fillForm(); freshRows(); wantBox.value = ""; $("[data-paste]").value = ""; $("[data-stage]").hidden = true; $("[data-put]").value = "add"; if (link) URL.revokeObjectURL(link); link = "";
+    cards = []; material = []; past = []; file = null; nTouched = false; design = Object.assign({}, DESIGN, themeColours("classic")); setTitle(""); fillForm(); freshRows(); wantBox.value = ""; $("[data-paste]").value = ""; $("[data-stage]").hidden = true; $("[data-put]").value = "add"; if (link) URL.revokeObjectURL(link); link = "";
     filter.reset(); drawTray(); show(1); clearTimeout(keepTimer); try { sessionStorage.removeItem(KEEP); } catch (e) { /* storage is off */ }
   });
   try {   // bring the cards back after a refresh. Only known parts with the right types are used.
