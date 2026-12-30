@@ -1,0 +1,133 @@
+/* Snakes and Ladders (tools/snakes-and-ladders.html). The page and the space background come from css/quiz-game.css.
+   .sl-page: the page. .sl-game: the game window (js/snakes-game.js). The board is always a square that fits the screen. */
+
+/* ---------- The page ---------- */
+.sl-page .bb-body .bb-time { display: none; }   /* there is no timer in this game */
+.sl-joinform .np-field { flex: 0 1 12rem; }
+.sl-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 14px; }
+.sl-modes .bb-launch { justify-self: stretch; padding: 10px 14px; }
+.sl-modes small { display: block; font: 700 0.85rem/1.4 Verdana, sans-serif; }
+.sl-fill { scroll-margin-top: 90px; display: grid; gap: 10px; justify-items: start; padding: 12px; border: 2px dashed #6a35e8; border-radius: 10px; }
+.lesson ul.sl-look { width: 100%; max-height: 18rem; margin: 0; padding: 0 0 0 1.2rem; overflow: auto; overflow-wrap: anywhere; }
+.lesson ul.sl-look li { margin: 0 0 8px; }
+
+/* ---------- The window ---------- */
+html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
+.sl-game { font-size: 1rem; }
+.sl-game .bq-top { padding: 6px clamp(8px, 1.5vw, 24px); }
+.sl-stage { position: relative; width: 100%; max-width: none; z-index: 1; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 12px 16px; }
+.sl-stage > :first-child { margin-top: auto; } .sl-stage > :last-child { margin-bottom: auto; }
+.sl-game h2:focus { outline: none; }
+.sl-char { display: block; width: 100%; height: auto; }
+.sl-card { width: 100%; max-width: 760px; padding: clamp(14px, 2.4vw, 28px); border-radius: 22px; background: #2a1674; text-align: center; }
+.sl-card h2 { font-size: clamp(1.4rem, 3.4vw, 2.2rem); line-height: 1.2; overflow-wrap: anywhere; }
+.sl-card > * + * { margin-top: 14px !important; }
+.sl-game .sl-small { font-size: 0.9rem; }
+
+/* ---------- Name and character ---------- */
+.sl-choose label { font-weight: 700; }
+.sl-choose > label { display: block; }
+.sl-choose #sl-name { display: block; width: 100%; max-width: 340px; min-height: 52px; margin: 6px auto 0 !important; padding: 4px 12px; border: 4px solid #fff; border-radius: 14px; background: #fff; color: #1b1057; font: 700 1.3rem Verdana, sans-serif; text-align: center; }
+.sl-choose .sl-small { margin-top: 6px !important; }
+.sl-choose fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.sl-choose legend { width: 100%; margin-bottom: 8px; padding: 0; font-weight: 700; }
+.sl-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.sl-pick { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 4px; border: 3px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, 0.14); cursor: pointer; }
+.sl-pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.sl-pick > span { width: min(64px, 90%); }
+.sl-pick b { font-size: 0.72rem; line-height: 1.25; }
+.sl-pick:hover { background: rgba(255, 255, 255, 0.26); }
+.sl-pick:has(:focus-visible) { outline: 4px solid var(--sun); outline-offset: 2px; }
+.sl-pick.is-on { border-color: var(--sun); background: #fff; color: #1b1057; }
+.sl-pick.is-on::after { content: "\2713"; position: absolute; top: -8px; right: -6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sun); color: #1b1057; font-weight: 800; }
+.sl-pick.is-taken { cursor: not-allowed; } .sl-pick.is-taken > span, .sl-pick.is-taken b { opacity: 0.3; }
+.sl-pick em { position: absolute; top: 34%; padding: 2px 8px; border-radius: 8px; background: #ffd3d3; color: #7a0c0c; font-size: 0.8rem; font-style: normal; font-weight: 700; }
+.sl-game .sl-error { min-height: 1.4em; color: var(--sun); font-weight: 700; }
+.sl-join { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; max-width: 760px; padding: 12px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.14); text-align: center; }
+.sl-join .bq-qr { flex: none; width: clamp(100px, 18vw, 150px); } .sl-join .bq-code { font-size: clamp(2.2rem, 7vw, 3.6rem); }
+.sl-url { font-weight: 700; color: var(--mint) !important; overflow-wrap: anywhere; }
+.sl-ready { display: flex; justify-content: center; gap: 16px; }
+.sl-ready li { display: grid; justify-items: center; gap: 4px; width: 9.5rem; padding: 12px 6px; border-radius: 16px; background: rgba(255, 255, 255, 0.12); overflow-wrap: anywhere; } .sl-ready .is-ready { outline: 3px solid var(--mint); }
+.sl-ready .sl-char, .sl-blank { width: 74px; } .sl-blank { display: grid; place-items: center; height: 83px; font-size: 2.6rem; opacity: 0.6; }
+
+/* ---------- Who goes first ---------- */
+.sl-reel { height: 190px; overflow: hidden; border-radius: 18px; background: #1b1057; }
+.sl-name { display: grid; justify-items: center; align-content: center; gap: 6px; height: 100%; font-size: 1.5rem; animation: sl-reel 0.09s linear both; } .sl-name .sl-char { width: 100px; }
+.sl-name.is-first { color: var(--sun); animation: bq-pop 0.5s ease-out both; }
+@keyframes sl-reel { from { transform: translateY(-60%); opacity: 0.4; } }
+
+/* ---------- The board ---------- */
+.sl-stage[data-screen="play"] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; padding: 0 8px 10px; overflow: hidden; }
+.sl-stage[data-screen="play"] > * { margin: 0; }
+.sl-board { min-width: 0; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
+.sl-square { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); container-type: inline-size; }
+.sl-svg { display: block; width: 100%; height: 100%; }
+.sl-n { font: 800 27px Rockwell, "Roboto Slab", Georgia, serif; paint-order: stroke; stroke-width: 8px; stroke-linejoin: round; }
+.sl-word { font: 800 21px Rockwell, "Roboto Slab", Georgia, serif; text-anchor: middle; }
+.sl-q { font: 800 44px Verdana, sans-serif; text-anchor: middle; fill: #ffd84d; }
+@container (max-width: 480px) { .sl-n { font-size: 34px; } }   /* phones: bigger numbers */
+.sl-piece { position: absolute; z-index: 2; width: 8.4%; transform: translate(-50%, -88%); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); transition: left 0.22s ease-in-out, top 0.22s ease-in-out, width 0.2s; pointer-events: none; }
+.sl-piece.is-turn { z-index: 3; } .sl-piece.is-moving { z-index: 4; width: 9.4%; }
+.sl-piece.is-sharing { width: 6.6%; }
+.sl-piece.is-sliding { transition: width 0.2s; }
+.sl-piece.is-hop .sl-char { animation: sl-hop 0.24s ease-out; }
+@keyframes sl-hop { 50% { transform: translateY(-26%); } }
+
+/* ---------- The panel ---------- */
+.sl-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; width: 100%; max-width: 640px; justify-self: center; padding: 8px 12px; border-radius: 18px; background: #2a1674; }
+.sl-turn { display: flex; align-items: center; gap: 8px; min-width: 0; font: 800 1.2rem "Lounge Display", Verdana, sans-serif; color: var(--sun) !important; } .sl-turn .sl-char { flex: none; width: 36px; } .sl-turn b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
+.sl-roll { display: flex; align-items: center; gap: 10px; grid-column: 2; grid-row: 1; }
+.sl-roll .bq-btn { min-height: 48px; padding: 6px 16px; font-size: 1.05rem; white-space: nowrap; }
+.sl-dice { flex: none; width: 50px; } .sl-dice svg { display: block; width: 100%; }
+.sl-dice.is-rolling svg { animation: sl-dice 0.19s linear infinite; }
+@keyframes sl-dice { from { transform: rotate(-24deg) scale(1.08); } 50% { transform: rotate(20deg) translateY(-8px); } to { transform: rotate(-24deg) scale(1.08); } }
+.sl-players { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.sl-players li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; padding: 4px 8px; border: 3px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, 0.12); font-size: 0.85rem; } .sl-players .is-turn { border-color: var(--ring); background: rgba(255, 255, 255, 0.22); }
+.sl-players .sl-char { grid-row: span 2; } .sl-players b { grid-column: 2 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-score i { font-style: normal; font-weight: 800; color: var(--sun); }
+.sl-note { grid-column: 1 / -1; min-height: 1.35em; font-size: 0.95rem; }
+
+/* Wide screens and phones on their side: the panel goes beside the board */
+@media (orientation: landscape) {
+  .sl-stage[data-screen="play"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(210px, 26vw, 340px); gap: clamp(8px, 1.6vw, 24px); }
+  .sl-panel { grid-template-columns: minmax(0, 1fr); align-self: center; gap: clamp(6px, 2vh, 18px); max-height: 100%; overflow: auto; }
+  .sl-roll { grid-column: 1; grid-row: auto; flex-wrap: wrap; justify-content: center; }
+  .sl-players { grid-auto-flow: row; }
+  .sl-note { text-align: center; min-height: 2.7em; }
+}
+@media (orientation: landscape) and (min-height: 560px) {
+  .sl-turn { font-size: 1.5rem; } .sl-turn .sl-char { width: 60px; } .sl-dice { width: 92px; } .sl-roll { flex-direction: column; gap: 14px; } .sl-roll .bq-btn { min-height: 58px; padding: 8px 24px; font-size: 1.25rem; }
+  .sl-players li { grid-template-columns: 44px minmax(0, 1fr) auto; font-size: 1rem; padding: 8px 12px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {   /* phones on their side: every bit of height goes to the board */
+  .sl-game .bq-top { position: absolute; right: 0; top: 0; padding: 4px 8px; z-index: 6; } .sl-game .bq-logo { display: none; } .sl-game .bq-icon { width: 40px; height: 40px; }
+  .sl-stage[data-screen="play"] { padding: 4px 8px; } .sl-panel { margin-top: 44px !important; padding: 6px 10px; align-self: start; max-height: calc(100% - 44px); } .sl-note { min-height: 1.35em; font-size: 0.85rem; }
+  .sl-turn { font-size: 1rem; } .sl-turn .sl-char { width: 28px; } .sl-roll { flex-wrap: nowrap; } .sl-dice { width: 42px; } .sl-roll .bq-btn { min-height: 44px; padding: 4px 10px; font-size: 0.95rem; }
+  .sl-players li { padding: 2px 8px; }
+}
+
+/* ---------- Questions and the performance card, over the board ---------- */
+.sl-over { position: absolute; inset: 0; z-index: 5; display: flex; overflow: auto; padding: 10px; background: rgba(12, 5, 48, 0.72); }
+.sl-question { margin: auto; width: 100%; max-width: 860px; padding: clamp(12px, 2.4vw, 28px); border: 3px solid var(--sun); border-radius: 22px; background: #2a1674; text-align: center; animation: bq-pop 0.35s ease-out both; }
+.sl-for { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--mint) !important; } .sl-for .sl-char { width: 34px; }
+.sl-question h2 { margin: 10px 0 14px; font: 700 clamp(1.15rem, 2.6vw, 1.8rem)/1.3 Verdana, sans-serif; overflow-wrap: anywhere; }
+.sl-question img { max-width: 100%; max-height: 24vh; margin-bottom: 12px; border-radius: 12px; background: #fff; }
+.sl-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 12px; }
+.sl-answers .bq-answer { position: relative; width: 100%; min-height: 58px; font: inherit; font-size: 1.05rem; cursor: pointer; } .sl-answers .bq-answer:disabled { cursor: default; }
+.sl-answers em { position: absolute; top: -0.8em; right: 10px; width: auto !important; padding: 1px 8px; border-radius: 8px; background: #fff; color: #1b1057; font-size: 0.8rem; font-weight: 700; }
+.sl-after > * { margin-top: 12px !important; }
+.sl-verdict { font: 800 1.5rem "Lounge Display", Verdana, sans-serif; } .sl-verdict.is-right { color: var(--mint) !important; } .sl-verdict.is-wrong { color: var(--sun) !important; }
+.sl-end { margin: auto; max-width: 560px; border: 3px solid var(--sun); animation: bq-pop 0.5s ease-out both; }
+.sl-winner { width: clamp(80px, 16vh, 130px); margin: 0 auto; }
+.sl-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; } .sl-facts div { flex: 1 1 10rem; padding: 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.12); } .sl-facts dt { font-size: 0.85rem; } .sl-facts dd { margin: 0; font-size: 1.4rem; font-weight: 800; color: var(--sun); }
+.sl-end table { width: 100%; border-collapse: collapse; } .sl-end :is(th, td) { padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); background: none; color: #fff; text-align: center; } .sl-end :is(th:first-child) { text-align: left; }
+.sl-end th span { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; } .sl-end th .sl-char { flex: none; width: 34px; }
+.sl-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sl-game .sl-small:empty { display: none; }
+
+@media (max-width: 600px) {
+  .sl-game .bq-logo { font-size: 1.05rem; }
+  .sl-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; } .sl-pick { padding: 6px 2px; } .sl-pick > span { width: 52px; } .sl-pick b { font-size: 0.68rem; }
+  .sl-join { gap: 12px; padding: 10px; } .sl-ready li { width: 8rem; }
+  .sl-roll .bq-btn { padding: 6px 12px; font-size: 1rem; } .sl-turn { font-size: 1rem; } .sl-turn .sl-char { width: 30px; } .sl-players li { grid-template-columns: 26px minmax(0, 1fr) auto; font-size: 0.78rem; }
+}

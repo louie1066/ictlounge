@@ -18,8 +18,8 @@
   // (worker/flash-ai.js): cards from anyone's notes, with a daily cap. Free up to 10,000 Neurons a day.
   "ai": { "binding": "AI" },
   // Blast Off Quiz: each live game is one QuizRoom (worker/quiz-room.js). One connection can start 10 games a minute at most.
-  "durable_objects": { "bindings": [{ "name": "QUIZ_ROOM", "class_name": "QuizRoom" }, { "name": "CHESS_ROOM", "class_name": "ChessRoom" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuizRoom"] }, { "tag": "v2", "new_sqlite_classes": ["ChessRoom"] }],
+  "durable_objects": { "bindings": [{ "name": "QUIZ_ROOM", "class_name": "QuizRoom" }, { "name": "CHESS_ROOM", "class_name": "ChessRoom" }, { "name": "BOARD_ROOM", "class_name": "BoardRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuizRoom"] }, { "tag": "v2", "new_sqlite_classes": ["ChessRoom"] }, { "tag": "v3", "new_sqlite_classes": ["BoardRoom"] }],
   // Teacher sign in (worker/teacher.js): one connection can try 5 passwords a minute. The password itself is the secret
   // TEACHER_PASSWORD, typed in the Cloudflare dashboard. It is never written in this file or anywhere else in the repository.
   "ratelimits": [
@@ -28,6 +28,8 @@
     // Two player chess (worker/chess-room.js): making and joining games.
     { "name": "CHESS_LIMIT", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
     // Flash cards (worker/flash-ai.js), no sign in: 60 requests a minute, high because a whole class can share one school address.
-    { "name": "FLASH_LIMIT", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } }
+    { "name": "FLASH_LIMIT", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } },
+    // Snakes and Ladders on two devices (worker/board-room.js): making and joining games.
+    { "name": "BOARD_LIMIT", "namespace_id": "1005", "simple": { "limit": 60, "period": 60 } }
   ]
 }

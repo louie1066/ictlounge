@@ -1,0 +1,68 @@
+// Tests the rules of Snakes and Ladders (js/snakes-engine.js). Run: node scripts/test_snakes.js [boards]
+// The board rules are measured again here in a different way (a fine grid of points), so a mistake in the engine shows up.
+require("../js/snakes-engine.js");
+const E = globalThis.SnakesEngine, N = Number(process.argv[2]) || 100;
+let bad = 0;
+const ok = (yes, what) => { if (!yes) { bad++; console.log("FAIL " + what); } };
+const inRow = (n) => Math.ceil(n / 10);
+
+/* ---------- Boards ---------- */
+const cards = [], covered = [], snakes = {}, ladders = {}, seen = new Set(); let slowest = 0;
+for (let b = 0; b < N; b++) {
+  const t = performance.now(), board = E.makeBoard(); slowest = Math.max(slowest, performance.now() - t);
+  // every point of a 0.02 grid that is inside a snake or ladder marks its square
+  const on = new Set(), dots = [];
+  board.snakes.forEach((s) => { const line = E.snakeLine(s, 300), a = line[0], c = line[12], d = Math.hypot(a.x - c.x, a.y - c.y); line.forEach((p) => dots.push([p.x, p.y, E.thick(p.t)])); dots.push([a.x, a.y, E.HEAD]); for (let k = 0; k <= 10; k++) dots.push([a.x + (a.x - c.x) / d * E.TONGUE * k / 10, a.y + (a.y - c.y) / d * E.TONGUE * k / 10, 0.01]); });
+  board.ladders.forEach((l) => E.ladderLine(l, 300).forEach((p) => dots.push([p.x, p.y, E.LADDER])));
+  dots.forEach(([x, y, r]) => { for (let i = Math.floor(x - r); i <= Math.floor(x + r); i++) for (let j = Math.floor(y - r); j <= Math.floor(y + r); j++) { const nx = Math.max(i, Math.min(x, i + 1)), ny = Math.max(j, Math.min(y, j + 1)); if (Math.hypot(nx - x, ny - y) < r) { const n = E.squareAt(i + 0.5, j + 0.5); if (n) on.add(n); } } });
+  const ends = [...board.snakes.flatMap((s) => [s[0], s[1]]), ...board.ladders.flat()], free = Array.from({ length: 98 }, (_, i) => i + 2).filter((n) => !on.has(n));
+  const why = "board " + (b + 1) + ": ";
+  ok(board.snakes.length >= 5 && board.snakes.length <= 7 && board.ladders.length >= 5 && board.ladders.length <= 7, why + "numbers");
+  ok(on.size <= 45, why + "covers " + on.size);
+  ok(board.snakes.every((s) => inRow(s[0]) > inRow(s[1]) && s[0] !== 100) && board.ladders.every((l) => inRow(l[1]) > inRow(l[0])), why + "direction");
+  ok(new Set(ends).size === ends.length && !ends.includes(1), why + "ends");
+  ok(board.cards.every((n) => n > 1 && n < 100 && !on.has(n)), why + "Question square on an occupied square");
+  ok(board.cards.length >= 40 && board.cards.length / free.length > 0.75 && board.cards.length / free.length < 0.85, why + "share " + board.cards.length + "/" + free.length);
+  const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
+  cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));
+}
+const facts = (a) => "lowest " + Math.min(...a) + ", highest " + Math.max(...a) + ", average " + (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);
+ok(seen.size === N, "two boards were the same");
+console.log(N + " boards. Question squares: " + facts(cards) + ". Squares covered: " + facts(covered) + ". Snakes " + JSON.stringify(snakes) + ", ladders " + JSON.stringify(ladders) + ". Slowest " + slowest.toFixed(0) + " ms.");
+
+/* ---------- Numbering ---------- */
+ok(E.squareAt(0.5, 9.5) === 1 && E.squareAt(9.5, 9.5) === 10 && E.squareAt(9.5, 8.5) === 11 && E.squareAt(0.5, 8.5) === 20 && E.squareAt(9.5, 0.5) === 91 && E.squareAt(0.5, 0.5) === 100, "numbering");
+
+/* ---------- Turns: a made-up board and loaded dice ---------- */
+const board = { snakes: [[17, 4, 1], [98, 50, 1]], ladders: [[5, 25], [95, 100]], cards: [3, 6, 9, 12] }, qs = Array.from({ length: 3 }, (_, i) => ({ q: "Q" + i, options: ["a", "b", "c", "d"], correct: i }));
+const game = (pos, players = 2) => { const G = E.newGame(Array.from({ length: players }, (_, i) => ({ name: "P" + i, char: i })), qs.length, null, 1000); G.board = board; G.turn = 0; G.players[0].pos = pos; return G; };
+const dice = (n) => (max) => (max === 6 ? n - 1 : Math.floor(Math.random() * max));
+let G = game(14), r = E.roll(G, qs, dice(3), 2000); ok(r.kind === "snake" && r.to === 4 && G.players[0].pos === 4 && G.turn === 1 && G.phase === "roll" && !G.ask && !G.bonus, "snake's head: goes to the tail, turn ends");
+G = game(1); r = E.roll(G, qs, dice(4), 2000); ok(r.kind === "ladder" && r.to === 25 && G.players[0].pos === 25 && G.turn === 1 && G.phase === "roll" && !G.ask, "ladder: goes to the top, turn ends");
+G = game(2); r = E.roll(G, qs, dice(2), 2000); ok(r.kind === "none" && G.players[0].pos === 4 && G.turn === 1, "a snake's tail does nothing");
+G = game(24); r = E.roll(G, qs, dice(1), 2000); ok(r.kind === "none" && G.turn === 1, "the top of a ladder does nothing");
+G = game(1); r = E.roll(G, qs, dice(2), 2000); ok(r.kind === "question" && G.phase === "question" && G.turn === 0 && !E.roll(G, qs, dice(1), 1) && !("correct" in E.asked(G, qs)), "Question square asks, and nobody can roll");
+r = E.answer(G, qs, G.ask.correct); ok(r.right && G.turn === 0 && G.phase === "roll" && G.bonus, "right answer: same player rolls again");
+r = E.roll(G, qs, dice(3), 2000); ok(r.kind === "question" && r.bonus && G.players[0].turns === 1, "a chain of questions is one turn");
+E.answer(G, qs, G.ask.correct); r = E.roll(G, qs, dice(3), 2000); r = E.answer(G, qs, (G.ask.correct + 1) % 4);
+ok(!r.right && G.turn === 1 && !G.bonus && G.players[0].right === 2 && G.players[0].wrong === 1 && G.players[0].turns === 1, "wrong answer: turn ends and the totals are right");
+G = game(97); r = E.roll(G, qs, dice(6), 9000); ok(r.won && r.land === 100 && G.phase === "end" && G.winner === 0 && G.ended === 9000 && !E.roll(G, qs), "a roll past 100 stops on 100 and wins");
+G = game(94); r = E.roll(G, qs, dice(1), 9000); ok(r.won && r.kind === "ladder" && G.winner === 0, "a ladder to 100 wins");
+G = game(7, 1); r = E.roll(G, qs, dice(1), 1); ok(G.turn === 0 && G.phase === "roll" && !G.bonus, "1 player: the next turn begins"); E.roll(G, qs, dice(2), 1); ok(G.players[0].turns === 2, "1 player: turns are counted");
+
+/* ---------- Questions: no repeats until all are used, and answers move about ---------- */
+G = game(2); const order = [], places = [0, 0, 0, 0];
+for (let i = 0; i < 300; i++) { G.players[G.turn].pos = 2; E.roll(G, qs, dice(1), 1); order.push(G.ask.i); places[G.ask.correct]++; E.answer(G, qs, 0); }
+for (let i = 0; i < 300; i += 3) ok(new Set(order.slice(i, i + 3)).size === 3, "a question came back too soon");
+ok(order.every((q, i) => !i || q !== order[i - 1]), "the same question twice in a row"); ok(places.every((n) => n > 45), "right answers are not spread out: " + places);
+
+/* ---------- Whole games, with players who are right 70% of the time ---------- */
+const lengths = [], asks = [], one = [];
+for (let k = 0; k < 400; k++) {
+  const players = k % 2 + 1, H = E.newGame(Array.from({ length: players }, (_, i) => ({ name: "P" + i, char: i })), 100, null, 0); let n = 0, q = 0, turns = [0, 0], last = -1;
+  while (H.phase !== "end" && n++ < 3000) { if (H.phase === "roll") { const who = H.turn, fresh = !H.bonus; if (fresh) turns[who]++; E.roll(H, Array(100).fill(qs[0])); } else { q++; E.answer(H, Array(100).fill(qs[0]), Math.random() < 0.7 ? H.ask.correct : (H.ask.correct + 1) % 4); } }
+  ok(H.phase === "end" && H.players[H.winner].pos === 100, "game " + k + " did not finish"); ok(H.players.every((p, i) => p.turns === turns[i]) && H.players.reduce((s, p) => s + p.right + p.wrong, 0) === q, "totals in game " + k);
+  lengths.push(H.players[H.winner].turns); (players === 1 ? one : asks).push(q);
+}
+console.log("400 whole games. Winner's turns: " + facts(lengths) + ". Questions with 1 player: " + facts(one) + "; with 2: " + facts(asks) + ".");
+console.log(bad ? bad + " FAILED" : "All passed."); process.exit(bad ? 1 : 0);

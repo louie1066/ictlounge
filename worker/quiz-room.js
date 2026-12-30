@@ -2,13 +2,14 @@
 // and all the players in step over WebSockets. It marks the answers itself, so the right answer is never sent to a player early.
 //
 // Parts of this file:
-//   1. Limits and small helpers (cleaning text, names, the name filter)
+//   1. Limits and small helpers (cleaning text; names and the name filter are in js/player-names.js)
 //   2. handleGame: the web addresses (POST /api/game makes a game, /api/game/<code>/ws joins it)
 //   3. QuizRoom: storage, messages from the host, messages from players, marking, the end of a game
 //
 // What is stored: the quiz, nicknames, answers and scores, only while the game is open. All of it is deleted when the host closes
 // the game, 20 minutes after the final scores, or 2 hours after the start. No IP address or other detail about a player is kept.
 import { DurableObject } from "cloudflare:workers";
+import "../js/player-names.js";   // made-up names and the name filter, shared with the board game: globalThis.PlayerNames
 
 /* ---------- 1. Limits and helpers ---------- */
 
@@ -22,20 +23,10 @@ const text = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007
 const random = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
 const secret = () => crypto.randomUUID().replace(/-/g, "");
 
-const FIRST = ["Turbo", "Cosmic", "Pixel", "Solar", "Lunar", "Mega", "Rapid", "Binary", "Neon", "Super", "Quantum", "Starry", "Zippy", "Brave", "Clever", "Jolly"];
-const SECOND = ["Otter", "Panda", "Falcon", "Tiger", "Robot", "Comet", "Koala", "Dolphin", "Dragon", "Penguin", "Fox", "Gecko", "Rocket", "Badger", "Owl", "Yak"];
-// Rude words that may not appear in a nickname, written in ROT13 so nobody has to read them here. The host can also remove a player.
-const RUDE = "shpx fuvg phag ovgpu avttre avttn snttbg jnaxre cravf intvan qvpxurnq nffubyr onfgneq juber fyhg encvfg uvgyre cbea pbpx gjng chffl ergneq xxx"
-  .split(" ").map((w) => w.replace(/[a-z]/g, (c) => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97)));
-const rude = (name) => {
-  const plain = name.toLowerCase().normalize("NFKD").replace(/[013457@$!]/g, (c) => ({ 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", "@": "a", $: "s", "!": "i" })[c]).replace(/[^a-z]/g, "");
-  return RUDE.some((w) => plain.includes(w));
-};
-const cleanName = (v) => text(v, 40).normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .'-]/gu, "").trim().slice(0, 16).trim();
-
 // Returns a checked copy of the host's quiz, or null when something is wrong with it.
-function cleanQuiz(raw) {
-  if (!raw || !Array.isArray(raw.questions) || !raw.questions.length || raw.questions.length > MAX_QUESTIONS) return null;
+// Snakes and Ladders (worker/board-room.js) uses it too, with its own limit.
+export function cleanQuiz(raw, most = MAX_QUESTIONS) {
+  if (!raw || !Array.isArray(raw.questions) || !raw.questions.length || raw.questions.length > most) return null;
   const questions = [];
   for (const q of raw.questions) {
     const options = Array.isArray(q && q.options) ? q.options.map((o) => text(o, 120)) : [];
@@ -214,11 +205,11 @@ export class QuizRoom extends DurableObject {
     const taken = new Set([...this.players.values()].map((p) => p.name.toLowerCase()));
     let name = "";
     if (g.madeUp) {
-      do { name = FIRST[random(FIRST.length)] + " " + SECOND[random(SECOND.length)]; } while (taken.has(name.toLowerCase()));   // 256 names, 50 players at most
+      name = globalThis.PlayerNames.madeUp(taken, random);   // 256 names, 50 players at most
     } else {
-      name = cleanName(m.name);
-      if (!name || !/[\p{L}\p{N}]/u.test(name)) return no("name");
-      if (rude(name)) return no("rude");
+      const typed = globalThis.PlayerNames.check(m.name);   // the filter needs the name as it was typed
+      if (typed.why || !typed.name) return no(typed.why || "name");
+      name = typed.name;
       for (let i = 2, base = name.slice(0, 13).trim(); taken.has(name.toLowerCase()); i++) name = base + " " + i;
     }
     const p = { id: secret().slice(0, 10), token: secret(), name, ship: Math.abs(Math.trunc(Number(m.ship)) || 0) % 48, score: 0, right: 0, ms: 0, streak: 0, boosts: this.boosts(), answers: {} };
