@@ -1,0 +1,74 @@
+/* Circuit Bench (js/circuit-bench.js), Electronics Basic. The buttons and the frame use the Logic Gates styles in css/styles.css. */
+.cb { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.cb-add svg { width: 44px !important; }
+.cb-frame { overflow: auto; max-height: 82vh; }
+.cb-board { display: block; max-width: none; margin: 0 auto; touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; }
+.cb-back { fill: var(--surface); }
+.cb-grid { fill: var(--text-muted); opacity: 0.35; }
+.cb-clear, .cb-hit { fill: transparent; }
+.cb-bb { fill: #f6f3ea; stroke: #b9b3a2; stroke-width: 1.5; }
+.cb-gap { fill: #e2dccb; }
+.cb-hole { fill: #4b4f57; pointer-events: none; }
+.cb-letter, .cb-rail, .cb-ink, .cb-sign, .cb-name { text-anchor: middle; pointer-events: none; font: 700 11px system-ui, sans-serif; }
+.cb-letter { fill: #55513f; font-weight: 600; }
+.cb-rail { font-size: 15px; }
+.cb-ink { fill: #1d1f24; font-size: 12px; }
+.cb-ink--light { fill: #fff; }
+.cb-ink--small { font-size: 10px; }
+.cb-sign { fill: var(--text); font-size: 16px; }
+.cb-sign--small { font-size: 13px; }
+.cb-board--bread .cb-part:not([data-part^="B"]) .cb-sign { fill: #1d1f24; }
+.cb-name { fill: var(--text); font-size: 12px; }
+.cb-part { cursor: grab; touch-action: none; outline: none; }
+.cb-part--press { cursor: pointer; }
+.cb-part.is-picked > .cb-hit { stroke: #2563eb; stroke-width: 2.5; stroke-dasharray: 6 4; fill: rgba(37, 99, 235, 0.08); }
+.cb-part:focus-visible > .cb-hit { stroke: #ea580c; stroke-width: 3; }
+.cb-leg { fill: none; stroke: #8a8f98; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cb-line { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cb-line--thick { stroke-width: 3.2; }
+.cb-line--dash { stroke-dasharray: 3 4; }
+.cb-node { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.cb-arm { fill: none; stroke: #6b7280; stroke-width: 6; stroke-linecap: round; }
+.cb-post { fill: #c98a1b; stroke: #6b4a10; }
+.cb-glow { pointer-events: none; }
+.cb-burst { display: none; fill: #ff7a00; stroke: #7c2d12; stroke-width: 1.5; pointer-events: none; }
+.cb-burst.is-on { display: block; }
+.cb-waves { fill: none; stroke: #d9730d; stroke-width: 3; stroke-linecap: round; visibility: hidden; }
+.cb-waves.is-on { visibility: visible; animation: cb-shake 0.18s linear infinite alternate; }
+@keyframes cb-shake { from { opacity: 0.45; } to { opacity: 1; } }
+.cb--calm .cb-waves.is-on { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cb-waves.is-on { animation: none; } }
+.cb-cap.is-down { transform: scale(0.8); stroke-width: 5; }
+.cb-dot { cursor: crosshair; touch-action: none; }
+.cb-dot circle:last-child { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+.cb-dot.is-now circle:last-child { fill: #2563eb; stroke: #2563eb; }
+.cb-board [data-hole] { cursor: crosshair; }
+.cb-joined { fill: #93c5fd; pointer-events: none; }
+.cb-now { fill: #2563eb; stroke: #fff; stroke-width: 2; pointer-events: none; }
+.cb-cursor { fill: none; stroke: none; pointer-events: none; outline: none; }
+.cb-cursor:focus-visible { stroke: #ea580c; stroke-width: 3.5; }
+.cb-wire { cursor: pointer; outline: none; }
+.cb-wire path { fill: none; stroke-linecap: round; }
+.cb-wire-hit { stroke: transparent; stroke-width: 16; }
+.cb-wire-edge { stroke: #fff; stroke-width: 6.5; opacity: 0.75; }
+.cb-wire-line { stroke-width: 4.2; }
+.cb-wire.is-picked .cb-wire-line { stroke-dasharray: 8 6; }
+.cb-wire.is-picked .cb-wire-edge { stroke: #2563eb; stroke-width: 9; opacity: 0.5; }
+.cb-wire:focus-visible .cb-wire-edge { stroke: #ea580c; stroke-width: 10; opacity: 0.9; }
+.cb-rubber { fill: none; stroke: #2563eb; stroke-width: 3; stroke-dasharray: 6 5; pointer-events: none; }
+.cb-lead { fill: none; stroke-width: 3; opacity: 0.8; pointer-events: none; }
+.cb-probe { cursor: grab; touch-action: none; outline: none; }
+.cb-probe.is-picked .cb-clear { stroke: #2563eb; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.cb-probe:focus-visible .cb-clear { stroke: #ea580c; stroke-width: 3; }
+.cb-choose { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.cb-choose:empty { display: none; }
+.cb .quiz-button.is-on, .cb .quiz-button.is-on:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.cb .quiz-button { min-height: 44px; }
+.cb-info { margin: 4px 0 8px !important; min-height: 1.5em; }
+.cb-info[hidden] { display: none; }
+.cb-meter { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; background: #f2b705; }
+.cb-screen { flex: 1 1 9rem; padding: 6px 14px; border: 3px solid #3a3f47; border-radius: 6px; background: #cfdcc6; color: #14210f; font: 700 1.6rem/1.4 Consolas, "Courier New", monospace; text-align: right; white-space: nowrap; }
+.cb-modes { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 479.98px) { .cb-modes { flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); } .cb-modes .quiz-button { padding-left: 4px; padding-right: 4px; min-width: 0; } }
+.cb .cb-add { flex-direction: column; gap: 0; padding: 4px 2px; font-size: 0.9rem; line-height: 1.2; }
+.cb-add svg { height: 28px !important; }
