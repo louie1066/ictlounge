@@ -34,6 +34,20 @@
   const SIZES = { s: 0.082, m: 0.105, l: 0.135, xl: 0.17 }, MARGINS = { none: 0, small: 5, normal: 10, wide: 15 };   // text: part of the card's height. Margins: mm.
   const INSET = 2 * MM, SMALLEST = 6;   // the gap between a card and its cut line, and the smallest text that shrinking may use (points)
 
+  // The Compute Lounge icon (images/brand/computelounge-icon-transparent.svg), printed faintly in each card's top right corner.
+  // 44 by 40 units, starting at 10, 12. A part with no colour of its own takes the card's text colour, so it shows on light and dark cards.
+  const MARK = [[null, "M14 12h12v4H14zM10 16h4v20h-4zM26 16h4v4h-4zM26 32h4v4h-4zM14 36h12v4H14zM34 12h4v24h16v4H34z"]].concat(["#e8201a", "#ff7a1a", "#f5e51b", "#22c03a", "#22d3ee"].map((c, i) => [c, "M" + (10 + i * 8.08).toFixed(2) + " 52h8.08l3.6-6h-8.08z"])), FAINT = 0.5;
+  function drawMark(ctx, m) {
+    ctx.save(); ctx.globalAlpha = FAINT; ctx.translate(m.x, m.y); ctx.scale(m.w / 44, m.w / 44); ctx.translate(-10, -12);
+    for (const part of MARK) { ctx.fillStyle = part[0] || m.color; ctx.fill(new Path2D(part[1])); }
+    ctx.restore();
+  }
+  const marks = {};
+  function markPicture(color) {   // the same as a PNG, for PowerPoint
+    if (!marks[color]) { const c = document.createElement("canvas"); c.width = 440; c.height = 400; drawMark(c.getContext("2d"), { x: 0, y: 0, w: 440, color: color }); marks[color] = c.toDataURL(); }
+    return marks[color];
+  }
+
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const light = (hex) => { const c = rgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const contrast = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -119,8 +133,11 @@
     const out = { w: w, h: h, fill: front ? d.front : d.back, items: [], border: null, radius: { square: 0, round: unit * 0.06, extra: unit * 0.15 }[d.corner], over: false };
     if (d.border !== "none") out.border = { color: d.line, style: d.border, width: { thin: 1, thick: 3, dashed: 1.5, double: 1 }[d.border] * Math.max(0.7, Math.min(1.6, unit / 180)) };
     const edge = pad + (d.border === "double" ? unit * 0.03 : 0) + (d.corner === "extra" ? unit * 0.02 : 0); let top = edge;
+    const mh = unit * 0.11, mw = mh * 1.1;
+    out.items.push({ t: "mark", x: w - edge * 0.85 - mw, y: edge * 0.85, w: mw, h: mh, color: d.ink });
     const label = d.labels ? s.labels[front ? 0 : 1] : "";
     if (label) { const size = Math.max(6, unit * 0.052) * k; out.items.push({ t: "text", role: "label", text: label, x: edge, y: top + size, size: size, bold: true, color: d.line, runs: runs(label, d.font, true) }); top += size * 1.5; }
+    top = Math.max(top, edge * 0.85 + mh);   // words and pictures stay below the watermark
     if (front && card.img) {   // the picture goes above the words
       const room = h - top - edge, box = room * (card.front.trim() ? (d.layout === "image" ? 0.68 : 0.5) : 1), fit = Math.min((w - edge * 2) / card.iw, box / card.ih);
       out.items.push({ t: "img", src: card.img, alt: card.alt || "", x: (w - card.iw * fit) / 2, y: top + (box - card.ih * fit) / 2, w: card.iw * fit, h: card.ih * fit }); top += box + unit * 0.02;
@@ -154,6 +171,7 @@
     }
     outline(ctx, 0, 0, s.w, s.h, s.radius); ctx.clip();
     for (const i of s.items) {
+      if (i.t === "mark") { drawMark(ctx, i); continue; }
       if (i.t === "img") { const p = pics && pics.get(i.src); if (p) ctx.drawImage(p, i.x, i.y, i.w, i.h); continue; }
       ctx.fillStyle = i.color; ctx.textBaseline = "alphabetic"; let x = i.x;
       for (const r of i.runs) { setFont(ctx, r.font, i.size, i.bold); ctx.fillText(r.text, x, i.y); x += ctx.measureText(r.text).width; }
@@ -236,6 +254,7 @@
           line(b.width / 2); if (b.style === "double") line(b.width * 3);
         }
         for (const i of s.items) {
+          if (i.t === "mark") { const k = i.w / 44; MARK.forEach((part) => p.drawSvgPath(part[1], { x: i.x - 10 * k, y: 12 * k - i.y, scale: k, color: col(part[0] || i.color), opacity: FAINT })); continue; }
           if (i.t === "img") { p.drawImage(await image(i.src), { x: i.x, y: -i.y - i.h, width: i.w, height: i.h }); continue; }
           let x = i.x;
           for (const r of i.runs) { const f = await font(r.font, i.bold), has = fonts[r.font].has[i.bold && fonts[r.font].has[1] ? 1 : 0], t = [...r.text].filter((ch) => ch === " " || has(ch.codePointAt(0))).join(""); if (t) p.drawText(t, { x: x, y: -i.y, size: i.size, font: f, color: col(i.color) }); x += width(r.text, r.font, i.size, i.bold); }
@@ -247,5 +266,5 @@
     return new Blob([await doc.save()], { type: "application/pdf" });
   }
 
-  window.FlashPrint = { THEMES: THEMES, FONTS: FONTS, PAPER: PAPER, contrast: contrast, ready: ready, sides: sides, scene: scene, shrink: shrink, paint: paint, loadPictures: loadPictures, page: page, sheets: sheets, guides: guides, paintSheet: paintSheet, pdf: pdf, script: script, here: here };
+  window.FlashPrint = { THEMES: THEMES, FONTS: FONTS, PAPER: PAPER, contrast: contrast, ready: ready, sides: sides, scene: scene, shrink: shrink, paint: paint, markPicture: markPicture, loadPictures: loadPictures, page: page, sheets: sheets, guides: guides, paintSheet: paintSheet, pdf: pdf, script: script, here: here };
 })();

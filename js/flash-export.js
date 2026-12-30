@@ -24,6 +24,7 @@
       if (line && s.border.style === "double") slide.addShape(kind, Object.assign(box(s.border.width * 3), { line: line }));
       const words = { fontFace: face, margin: 0, fit: "none" };
       for (const i of s.items) {
+        if (i.t === "mark") slide.addImage(Object.assign(at(i.x, i.y, i.w, i.h), { data: P.markPicture(i.color), altText: "Compute Lounge" }));
         if (i.t === "img") slide.addImage(Object.assign(at(i.x, i.y, i.w, i.h), { data: i.src, altText: plain(i.alt) || "Picture" }));
         if (i.role === "label") slide.addText(plain(i.text), Object.assign(at(i.x, i.y - i.size, s.w - i.x * 2, i.size * 1.4), words, { fontSize: i.size * zoom, bold: true, color: hex(i.color), valign: "top" }));
       }
