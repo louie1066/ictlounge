@@ -277,7 +277,7 @@ lessons.append({"id": "what-sql-is", "title": "What SQL Is",
    "after": "<ul><li>Try it and press Run.</li><li>Now change the code to small letters: <code>select * from games;</code> and run it again. It still works.</li><li>Capitals just make SQL easier to read.</li></ul>",
    "cheat": [{"code": "SELECT  FROM", "say": "Keywords: written in capitals."}]},
   {"type": "quiz", "ask": "What is a query?",
-   "options": ["A question you ask a database, written in SQL", "A table with no rows", "A mistake in your code", "The name of a column"], "answer": 0,
+   "options": ["A question you ask a database, written in SQL", "A table in a database where the answers are kept", "A mistake that stops your SQL code from running", "The name you give to a column when you make a table"], "answer": 0,
    "explain": "A query is a question for the database. SELECT * FROM games; asks: show me everything in the games table."},
   {"type": "learn", "title": "The SQL editor",
    "html": "<p>Here is how the editor works.</p>"

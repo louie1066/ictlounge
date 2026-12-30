@@ -255,7 +255,7 @@ lessons = [
     "html": "<p>A colour is a number, so a counter can choose it.</p><p>In this program, <code>c</code> goes from 1 to 7. Each turn uses a new ink on black paper.</p>",
     "code": L("10 PAPER 0", "20 CLS", "30 FOR c=1 TO 7", "40 INK c", '50 PRINT "Colour ";c', "60 NEXT c"),
     "after": "<ul><li>The loop starts at 1. Why not at 0? Black text on black paper would not show.</li><li>Dark blue is hard to read on black. Choose colours that are easy to see.</li></ul>", "remember": REM3[5]},
-   quiz("What does PAPER 2 do?", ["Makes the colour behind the text red", "Makes the text red", "Makes the edge red", "Starts a second page"], 3, "PAPER is behind the text, INK is the text and BORDER is the edge. Number 2 is red."),
+   quiz("What does PAPER 2 do?", ["Makes the colour behind the text red", "Makes the colour of the letters red", "Makes the border round the screen red", "Makes the colour behind the text blue"], 3, "PAPER is behind the text, INK is the text and BORDER is the edge. Number 2 is red."),
    quiz("What colour is the word Hi?", ["Green", "Black", "White", "Red"], 1, "INK sets the colour of the text. INK 4 is green. The paper behind it is black.", predict=True, code=L("10 PAPER 0", "20 INK 4", "30 CLS", '40 PRINT "Hi"')),
    true_false("With INK 1 and PAPER 1, you cannot see the text.", True, "True. Both are blue, so the text has the same colour as the screen behind it."),
    {"type": "fill", "ask": "Complete the program: white text on a whole black screen, with a blue edge.", "code": L("10 [[BORDER]] 1", "20 [[PAPER]] 0", "30 [[INK]] 7", "40 [[CLS]]", '50 PRINT "Night"'), "extra": ["PRINT", "RUN"],

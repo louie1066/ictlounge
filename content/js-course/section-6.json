@@ -1608,9 +1608,9 @@
      "ask": "What does pop do?",
      "options": [
       "Removes the last item and gives it back",
-      "Removes the first item",
-      "Adds an item to the end",
-      "Empties the whole array"
+      "Removes the first item and gives it back",
+      "Adds a new item to the end of the array",
+      "Shows the last item but leaves it there"
      ],
      "answer": 0,
      "explain": "push adds to the end, and pop takes from the end."

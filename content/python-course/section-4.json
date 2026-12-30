@@ -165,7 +165,7 @@
          "explain": "25 is not more than 30, so Hot is skipped. 25 is more than 20, so Warm is shown. Python then stops checking, so Cool is not shown."},
 
         {"type": "quiz", "ask": "A program has if, two elif parts and an else. How many of the blocks can run each time?",
-         "options": ["Exactly one", "All of them", "Up to two", "None of them"],
+         "options": ["Exactly one", "Exactly two", "Up to two", "Exactly four"],
          "answer": 0,
          "explain": "Python runs the first block whose condition is True. If none is True, the else block runs. So exactly one block runs."},
 
@@ -266,7 +266,7 @@
          "html": "<p>Time to check what you have learned in Section 4.</p><ol><li>Answer six quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>Build the section project: a traffic light helper.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"},
 
         {"type": "quiz", "ask": "What is selection?",
-         "options": ["Choosing which code to run, depending on a condition", "Running lines one after another", "Repeating the same code", "Storing a value in a variable"],
+         "options": ["Choosing which code to run, depending on a condition", "Running each line of code once, in the order it is written", "Repeating a block of code while a condition stays true", "Choosing a name for a value and storing it in a variable"],
          "answer": 0,
          "explain": "Selection uses a condition to choose which code runs. Running lines in order is sequence."},
 

@@ -115,7 +115,7 @@ def lessons():
              "terms": [term("Data"), term("Database")], "image": img("what-a-database-is"),
              "after": "<p>You use databases every day, often without seeing them:</p><ul><li>a library knows who has each book</li><li>a shop knows how many pens are left</li><li>a sports club knows how to contact its members</li><li>a game keeps the best scores</li></ul>"},
             {"type": "quiz", "ask": "What is a database?",
-             "options": ["An organised store of data that you can search", "A page for writing letters", "A set of slides for a talk", "A drawing made on a computer"],
+             "options": ["An organised store of data that you can search", "A program that writes and formats letters and reports", "A set of slides that shows facts to people during a talk", "A set of web pages that are linked to each other"],
              "answer": 0, "explain": "A database keeps facts in order, so you can find the ones you need quickly.", "pos": 2},
             {"type": "learn", "title": "Spreadsheet or database?",
              "html": "<p>A spreadsheet also has rows and columns. So why use a database?</p>"

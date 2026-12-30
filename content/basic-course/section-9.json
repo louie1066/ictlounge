@@ -7068,9 +7068,9 @@
      "ask": "What is different about GO SUB and GO TO?",
      "options": [
       "GO SUB remembers where to come back to",
-      "GO SUB is faster",
-      "GO TO works only once",
-      "GO TO needs a RETURN"
+      "GO SUB jumps to a line much faster than GO TO",
+      "GO TO remembers which line to come back to later",
+      "GO SUB can only jump forwards in the program"
      ],
      "answer": 0,
      "pos": 0,

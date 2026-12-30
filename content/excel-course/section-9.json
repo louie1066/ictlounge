@@ -711,9 +711,9 @@
      "ask": "Why does the formula use $B$4 and not B4?",
      "options": [
       "So it keeps pointing at the total income when filled down",
-      "So the answer shows as dollars",
-      "So the cell turns bold",
-      "So Excel adds the numbers up"
+      "So it moves down to the next income cell when filled down",
+      "So the total income is shown as money in every row below",
+      "So the formula is protected and nobody else can change it"
      ],
      "answer": 0,
      "explain": "The $ signs lock the reference. Without them, B4 would move to B5, B6 and so on as the formula is filled down."
@@ -1622,9 +1622,9 @@
      "ask": "Sam saved the budget as CSV and sent it to a friend. The friend sees no pie chart and no colours. What went wrong?",
      "options": [
       "A CSV file keeps only the values, so Sam should have kept it as .xlsx",
-      "Sam did not press Ctrl + S",
-      "The friend has no printer",
-      "Sam made the pie chart too small"
+      "A CSV file hides charts until they are turned on, so the friend should click Enable",
+      "A CSV file keeps charts but not colours, so Sam should have made the chart again",
+      "Email removes colours and charts from any file, so Sam should have printed it"
      ],
      "answer": 0,
      "explain": "CSV loses formats and charts. Send the .xlsx file when you want them to see the colours and the chart."
@@ -1677,9 +1677,9 @@
      "ask": "A table is too wide for the paper. What can you try first?",
      "options": [
       "Landscape orientation, or Width: 1 page",
-      "Delete some columns",
-      "Save it as CSV",
-      "Make the font bigger"
+      "A header on each page, or page numbers",
+      "Portrait orientation, or a larger font",
+      "A bigger paper margin on the left and right"
      ],
      "answer": 0,
      "explain": "Landscape gives a wider page, and Scale to Fit shrinks the sheet to the width of the page. Both keep all your data."
@@ -1851,9 +1851,9 @@
      "ask": "What does =B5/$B$4 do when it is filled down?",
      "options": [
       "The first part changes row by row and $B$4 stays",
-      "Both parts stay the same",
-      "Both parts change row by row",
-      "It adds the cells"
+      "The first part stays and $B$4 changes row by row",
+      "Both parts stay on the same cells in every row",
+      "Both parts move down by one cell in each new row"
      ],
      "answer": 0,
      "explain": "B5 is relative, so it becomes B6, B7 and so on. $B$4 is absolute, so it stays on the total income."
@@ -1887,9 +1887,9 @@
      "ask": "Which rows go in the pie chart?",
      "options": [
       "The items and their amounts, without the total",
-      "The total spending only",
-      "Every row, totals too",
-      "Just the heading row"
+      "The total row only, without any of the items",
+      "The items and their amounts, with the total too",
+      "The headings and the item names, without amounts"
      ],
      "answer": 0,
      "explain": "A pie shows parts of a whole. The total is the whole, so it is not a slice."
@@ -1901,7 +1901,7 @@
       ".xlsx",
       "CSV",
       "A text file",
-      "All of them do"
+      ".pdf"
      ],
      "answer": 0,
      "explain": ".xlsx is the normal Excel file and keeps everything. CSV and text files keep only values."

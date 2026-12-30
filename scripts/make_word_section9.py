@@ -178,7 +178,7 @@ def lessons():
              "after": "<p>The words and the picture share the space. The alt text does not show on the page, but a screen reader reads it aloud.</p>",
              "word": PICTURE, "cheat": [{"code": "Wrap Text > Square", "say": "Puts the words beside the picture"}, {"code": "Alt Text", "say": "Says what the picture shows, for people who cannot see it"}]},
             {"type": "quiz", "ask": "Which alt text is the best for the picture of the lighthouse?",
-             "options": ["A red and white lighthouse on a rock by the sea", "Picture", "lighthouse-final-2.png", "Click here to see more"],
+             "options": ["A red and white lighthouse on a rock by the sea", "A nice picture that I found and added to my guide", "Picture of a lighthouse, file name lighthouse.png", "Look at this amazing photo, it is my favourite one"],
              "answer": 0, "explain": "Good alt text says what is in the picture. A file name or the word Picture does not help anybody."},
             {"type": "learn", "title": "A table that is easy to read",
              "html": "<p>The top row of a table should say what is in each column.</p>"

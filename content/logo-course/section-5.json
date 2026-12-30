@@ -125,9 +125,9 @@
      "ask": "What does the turtle do when it reads TO SQUARE ... END?",
      "options": [
       "Learns the word SQUARE, but draws nothing yet",
-      "Draws a square",
-      "Draws a triangle",
-      "Shows a mistake"
+      "Draws a square straight away and then stops",
+      "Writes the word SQUARE on the drawing screen",
+      "Runs a SQUARE command that was saved before"
      ],
      "answer": 0,
      "explain": "TO ... END only teaches the word. The turtle draws when you call it by writing SQUARE."
@@ -690,9 +690,9 @@
      "ask": "Why does HOUSE end with LT 30 and BK 60?",
      "options": [
       "To put the turtle back where it began",
-      "To draw a door",
-      "To make the house bigger",
-      "To hide the turtle"
+      "To draw the last two sides of the roof",
+      "To move the turtle to start a new house",
+      "To rub out the lines that are not needed"
      ],
      "answer": 0,
      "explain": "LT 30 and BK 60 undo the tilt and the walk up the wall. This is tidying up."
@@ -1481,9 +1481,9 @@
      "ask": "What does it mean to tidy up at the end of a procedure?",
      "options": [
       "Put the turtle back where it began, facing the same way",
-      "Clear the screen",
-      "Hide the turtle",
-      "Change the pen colour"
+      "Clear away the lines so the screen is empty for the next shape",
+      "Delete the commands in the procedure that are not being used",
+      "Lift the pen and leave the turtle where the drawing finished"
      ],
      "answer": 0,
      "explain": "Tidying up means the next thing you draw can start in the right place."

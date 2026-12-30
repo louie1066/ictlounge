@@ -46,9 +46,9 @@
      "ask": "In <p style=\"color: blue\">, which part is the attribute?",
      "options": [
       "style=\"color: blue\"",
-      "<p>",
-      "blue",
-      "</p>"
+      "<p style=\"color: blue\">",
+      "the value \"color: blue\"",
+      "the tag name, p, alone"
      ],
      "answer": 0,
      "explain": "The attribute is the name style, the equals sign and the value in quote marks. p is the tag name."

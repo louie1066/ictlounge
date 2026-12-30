@@ -433,7 +433,7 @@
       "Green",
       "Red",
       "Blue",
-      "None of them, because it starts with 00"
+      "White"
      ],
      "answer": 0,
      "explain": "The pairs are red, green, blue. Here red is 00, green is ff and blue is 00, so only green is full."
@@ -2116,9 +2116,9 @@
      "ask": "In <code>hsl(240, 100%, 50%)</code>, what does 240 set?",
      "options": [
       "The hue, a place on the colour wheel",
-      "The lightness",
-      "How see-through it is",
-      "The saturation"
+      "The brightness, from dark to light",
+      "The strength of the colour, or saturation",
+      "The amount of blue mixed into the colour"
      ],
      "answer": 0,
      "explain": "The first number in hsl() is the hue. 240 is blue on the colour wheel."

@@ -715,9 +715,9 @@
      "ask": "Only the Points column is sorted. The Name column stays as it was. What happens?",
      "options": [
       "The points end up next to the wrong names",
-      "The names are sorted too",
-      "Excel deletes the names",
-      "Nothing changes"
+      "The names move to stay with their own points",
+      "Excel clears the names that do not match now",
+      "The points go back to their old order later"
      ],
      "answer": 0,
      "explain": "The points move but the names do not, so each name gets someone else's points. Always sort the whole table.",
@@ -1461,9 +1461,9 @@
      "ask": "Where do empty cells go when you sort a column?",
      "options": [
       "To the bottom, whichever order you choose",
-      "To the top",
-      "To the top for Z to A",
-      "They are deleted"
+      "To the top, whichever order you choose",
+      "To the top for A to Z, the bottom for Z to A",
+      "They stay in the same rows as before"
      ],
      "answer": 0,
      "explain": "Empty cells always go last, for A to Z and for Z to A."

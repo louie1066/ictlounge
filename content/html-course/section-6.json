@@ -375,9 +375,9 @@
      "ask": "This link is broken: <a href=\"www.nasa.gov\">NASA</a>. What is missing?",
      "options": [
       "https:// at the start of the address",
-      "A closing quote mark",
-      "The word target",
-      "A capital letter"
+      "www. written a second time in the address",
+      ".html added to the very end of the address",
+      "target=\"_blank\" after the address in the tag"
      ],
      "answer": 0,
      "explain": "The address needs https:// at the start. Without it, the browser looks for a file called www.nasa.gov in your own folder."

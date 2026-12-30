@@ -574,7 +574,7 @@ def lessons():
              "options": ["20%", "0.2%", "2%", "200%"],
              "answer": 0, "explain": "Percentage shows the number times 100 with a % sign: 0.2 \u00d7 100 = 20, so 20%."},
             {"type": "quiz", "ask": "A title should sit in the middle of a table that is four columns wide. What should you use?",
-             "options": ["Merge and Centre over the four cells", "Wrap text", "A bottom border", "A bigger font size"],
+             "options": ["Merge and Centre over the four cells", "Wrap Text in each of the four cells", "Centre alignment in the first cell only", "A wider first column with a bigger font"],
              "answer": 0, "explain": "Merge and Centre joins the four cells into one and centres the title over the table."},
             {"type": "quiz", "ask": "B1 holds 01/09/2027 and B2 holds 08/09/2027. What does =B2-B1 give?",
              "options": ["7", "8", "6", "09/09/2027"],

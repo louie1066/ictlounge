@@ -146,10 +146,10 @@ lessons.append({"id": "web-layers", "title": "The Layers of a Web Page",
    "cheat": [{"code": "body { background-color: azure; }", "say": "CSS changes the look. The HTML stays the same."}],
    "remember": REM[0]},
   {"type": "quiz", "ask": "A page has a button that adds 1 to a score each time you click it. Which layer makes the button work?",
-   "options": ["HTML", "CSS", "JavaScript", "None of them"], "answer": 2,
+   "options": ["HTML", "CSS", "JavaScript", "SQL queries"], "answer": 2,
    "explain": "JavaScript is the behaviour layer. HTML can show the button and CSS can colour it, but JavaScript makes the score change."},
   {"type": "quiz", "ask": "All the CSS is taken away from a web page. What happens?",
-   "options": ["The words and pictures stay, but the page looks plain", "The page disappears", "The HTML changes to match", "The page shows an error message"], "answer": 0,
+   "options": ["The words and pictures stay, but the page looks plain", "The words stay, but all of the pictures disappear", "The page goes blank because the HTML cannot be shown", "The browser shows the HTML tags instead of the page"], "answer": 0,
    "explain": "The content comes from the HTML, so it stays. Without CSS the browser uses plain default styles."},
  ]})
 

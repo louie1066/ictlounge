@@ -164,7 +164,7 @@ S.lesson("a-title-that-says-what-you-found", "A Title That Says What You Found",
         \u201cTrips per station\u201d tells the reader what is **in** the chart. It does not tell them what you **found**.
         {T}""",
         ["Headline title"], img=("label-or-headline", "The same column chart twice. The title Trips per station only names the data. The title Harbour has twice as many trips as Castle says what you found"), after="Read only the second title. You know the answer before you look at the columns."),
-    quiz("Which one is a headline title?", ["\u201cVisitors ride for almost three times as long as members\u201d", "\u201cMinutes by rider\u201d", "\u201cChart 4\u201d", "\u201cData for June\u201d"], "It is a full sentence with a finding."),
+    quiz("Which one is a headline title?", ["\u201cVisitors ride for almost three times as long as members\u201d", "\u201cAverage minutes per ride for visitors and for members\u201d", "\u201cChart 4: ride length in minutes, by type of rider, June\u201d", "\u201cA bar chart to show how long each group of riders rides\u201d"], "It is a full sentence with a finding."),
     learn("Units and names", """
         The chart below shows 160 and 73. But 160 what? Trips, minutes, people?
         1. Add the vertical axis title **Trips in April**.

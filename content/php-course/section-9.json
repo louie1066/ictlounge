@@ -70,9 +70,9 @@
      "ask": "A visitor sends the form with an empty name. What should the page show?",
      "options": [
       "The errors, and the form with the other values",
-      "The receipt with no name",
-      "An empty form with no message",
-      "Only the word error"
+      "The receipt, with a blank space for the name",
+      "An empty form, so they can start all over again",
+      "The errors only, with no form to fill in again"
      ],
      "answer": 0,
      "explain": "The visitor must see what is wrong, and repair only that box.",
@@ -469,9 +469,9 @@
      "ask": "Why does a game need an ID, when it already has a name?",
      "options": [
       "The ID is short, and it stays the same if the name changes",
-      "PHP cannot store names",
-      "The visitor must type it",
-      "It makes the page faster"
+      "The ID is secret, so visitors cannot find out the game's price",
+      "PHP cannot use a name as a key if the name has spaces in it",
+      "The ID is needed because two visitors may have the same name"
      ],
      "answer": 0,
      "explain": "You can write Lava Maze 2 on the page, and the ID maze still finds the game.",
@@ -3012,9 +3012,9 @@
      "ask": "A page shows: Undefined array key \"game\". What is the most likely reason?",
      "options": [
       "The form was not sent yet, and the code does not use ??",
-      "The semicolon is missing",
-      "The game is sold out",
-      "The server is switched off"
+      "The code uses double quotes where only single quotes work",
+      "The visitor chose a game that costs more than they can pay",
+      "The page has no HTML form, so PHP cannot make any arrays"
      ],
      "answer": 0,
      "explain": "On the first visit, $_POST is empty. Give a second value: $_POST[\"game\"] ?? \"\"",

@@ -1199,7 +1199,7 @@
       "<!-- by Ana -->",
       "// by Ana",
       "/* by Ana */",
-      "None of them"
+      "<?php # by Ana ?>"
      ],
      "answer": 0,
      "explain": "<!-- --> is an HTML comment. HTML is sent as it is, so visitors can find it. PHP comments are not sent.",

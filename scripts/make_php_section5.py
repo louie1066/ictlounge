@@ -256,7 +256,7 @@ lessons.append({"id": "stopping-an-endless-loop", "title": "Stopping an Endless 
        ["for ($i = 1; $i <= 9; $i--)", "for ($i = 9; $i >= 1; $i--)", "for ($i = 1; $i <= 9; $i += 3)", "for ($i = 9; $i <= 1; $i++)"],
        "It starts at 1 and counts down: 0, -1, -2. That is always less than 9. The last loop never starts, because 9 <= 1 is false."),
   quiz("Your code does not stop. What do you do first?",
-       ["Press Stop, then look at the condition and the update", "Turn off the computer", "Press Run again", "Delete all the code"],
+       ["Press Stop, then look at the condition and the update", "Press Run again, then wait longer for the code to finish", "Delete the whole loop, then type it again from the start", "Turn off the computer, then open your code and run it again"],
        "Stop ends the code. Then ask: which value does the condition test, and which line changes it?"),
   true_false("A loop with the condition $i !== 10 is safe when $i goes 0, 3, 6, 9, 12.", False,
              "$i is never exactly 10, so the condition stays true. Use $i < 10."),

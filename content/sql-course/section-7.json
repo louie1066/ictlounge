@@ -1801,9 +1801,9 @@
      "ask": "What does DEFAULT do?",
      "options": [
       "Gives a value for when the column is left out of the INSERT",
-      "Makes the column the primary key",
-      "Stops anyone changing the column",
-      "Deletes the column"
+      "Gives a value that replaces whatever you type in the INSERT",
+      "Makes sure that no two rows have the same value in that column",
+      "Stops a row being added when the column is left out of INSERT"
      ],
      "answer": 0,
      "explain": "DEFAULT is the starting value. It is used when you do not give the column a value."

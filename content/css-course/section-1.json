@@ -112,7 +112,7 @@
       "HTML",
       "CSS",
       "JavaScript",
-      "None of them"
+      "SQL queries"
      ],
      "answer": 2,
      "explain": "JavaScript is the behaviour layer. HTML can show the button and CSS can colour it, but JavaScript makes the score change."
@@ -122,9 +122,9 @@
      "ask": "All the CSS is taken away from a web page. What happens?",
      "options": [
       "The words and pictures stay, but the page looks plain",
-      "The page disappears",
-      "The HTML changes to match",
-      "The page shows an error message"
+      "The words stay, but all of the pictures disappear",
+      "The page goes blank because the HTML cannot be shown",
+      "The browser shows the HTML tags instead of the page"
      ],
      "answer": 0,
      "explain": "The content comes from the HTML, so it stays. Without CSS the browser uses plain default styles."

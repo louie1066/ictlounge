@@ -741,9 +741,9 @@
      "ask": "Which is the best alt text for a picture of a rocket taking off?",
      "options": [
       "A red and white rocket taking off",
-      "rocket.png",
-      "image",
-      "Click here"
+      "A picture file called rocket.png",
+      "Click here to see the big rocket",
+      "A really nice image for my page"
      ],
      "answer": 0,
      "explain": "Good alt text says what the picture shows. A file name, the word image, and click here tell a listener nothing."
@@ -1089,9 +1089,9 @@
      "ask": "What is alt text for?",
      "options": [
       "Describing the picture for people who cannot see it",
-      "Making the picture bigger",
-      "Choosing the picture's file",
-      "Adding a link to the picture"
+      "Showing a title in large letters above the picture",
+      "Telling the browser where the picture file is saved",
+      "Choosing how wide and tall the picture is on the page"
      ],
      "answer": 0,
      "explain": "Alt text describes the picture. It shows if the picture is missing, and it is read aloud for people who cannot see it."
@@ -1113,9 +1113,9 @@
      "ask": "The file is called robot.png. Why does src=\"Robot.png\" not work?",
      "options": [
       "A capital letter makes it a different file name",
-      "Pictures cannot be png files",
-      "The src needs a closing tag",
-      "Names must start with a capital"
+      "Picture file names can only use lower case letters",
+      "The browser cannot open a png file using src",
+      "The file name in src needs https:// in front of it"
      ],
      "answer": 0,
      "explain": "File names must match exactly, capital letters included. Robot.png is not the same name as robot.png."

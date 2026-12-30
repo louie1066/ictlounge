@@ -516,9 +516,9 @@
      "ask": "Why is =B2+B3 better than =3+4?",
      "options": [
       "The answer changes when B2 or B3 changes",
-      "It is shorter to type",
-      "It shows a bigger number",
-      "Excel will not accept =3+4"
+      "The answer stays the same if B2 or B3 changes",
+      "It is quicker to type than a sum with numbers",
+      "Excel cannot add numbers typed into a formula"
      ],
      "answer": 0,
      "explain": "=B2+B3 uses whatever is in the cells, so the answer is always up to date. =3+4 always shows 7.",
@@ -1602,9 +1602,9 @@
      "ask": "B4 holds =B1*B2. You change the number in B1. What happens to B4?",
      "options": [
       "Excel works it out again with the new number",
-      "It keeps the old answer",
-      "It shows #DIV/0!",
-      "It becomes text"
+      "It keeps the old answer until you type it again",
+      "It shows an error because B1 has been changed",
+      "Excel swaps the formula for the new number"
      ],
      "answer": 0,
      "explain": "B4 uses a cell reference to B1, so Excel recalculates it as soon as B1 changes."

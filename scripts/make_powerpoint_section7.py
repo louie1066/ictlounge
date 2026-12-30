@@ -368,8 +368,8 @@ def lessons():
              "after": "<p>The slice for Walk is a little less than half of the circle. All the slices together are the whole class. A pie shows only <strong>one series</strong>.</p>",
              "powerpoint": KIND, "cheat": [{"code": "Change Chart Type", "say": "Column to pie, or back again"}, {"code": "Pie chart", "say": "For parts of a whole"}]},
             {"type": "quiz", "ask": "Which of these fits a pie chart?",
-             "options": ["What a class of 30 eats for lunch, one answer each", "The height of five mountains", "The temperature on seven days", "The price of three phones"],
-             "answer": 0, "explain": "All the answers together make one whole: the class. Mountains, days and phones do not add up to anything."},
+             "options": ["What a class of 30 eats for lunch, one answer each", "How tall one plant grows each week over a term of school", "The test scores of five pupils, each one marked out of 30", "The temperature outside at noon on each day of one week"],
+             "answer": 0, "explain": "All the answers together make one whole: the class. Heights, separate scores and temperatures do not make one whole."},
             {"type": "learn", "title": "Write the numbers on the chart",
              "html": "<p>Two slices can look nearly the same. Then a number helps.</p><!--term-->"
                      "<p>Try it: click the chart and click <strong>Chart Elements</strong>. Choose <strong>Value</strong>. Then open the list again and choose <strong>Percentage</strong>.</p>",

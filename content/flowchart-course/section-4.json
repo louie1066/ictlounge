@@ -1101,7 +1101,7 @@
       "10",
       "3",
       "12",
-      "None of them"
+      "13"
      ],
      "answer": 0,
      "explain": "10 is 10 or more, so the program leaves the loop. It never asks for 12.",
@@ -2165,9 +2165,9 @@
      "ask": "Which symbol starts and stops a flowchart?",
      "options": [
       "A terminator, with round ends",
-      "A rectangle",
-      "A diamond",
-      "A parallelogram"
+      "A rectangle, with square corners",
+      "A diamond, with four sharp points",
+      "A parallelogram, with slanted sides"
      ],
      "answer": 0,
      "explain": "START and STOP go in a terminator.",
@@ -2295,9 +2295,9 @@
      "ask": "Why does an infinite loop never stop?",
      "options": [
       "Nothing in the loop changes the answer",
-      "It has no START",
-      "It has too many symbols",
-      "The input is a word"
+      "The loop has no STOP symbol inside it",
+      "The loop has too many steps to finish",
+      "The answer changes every time round"
      ],
      "answer": 0,
      "explain": "The question always gets the same answer, so the program never finds the way out.",

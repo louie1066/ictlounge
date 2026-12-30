@@ -402,7 +402,7 @@ def lessons():
              "options": ["Insert", "Design", "View", "Slide Show"],
              "answer": 0, "explain": "Click Insert, then Pictures."},
             {"type": "quiz", "ask": "What does a corner handle do?",
-             "options": ["Changes the size and keeps the proportions", "Changes only the width", "Moves the picture", "Hides a part of the picture"],
+             "options": ["Changes the size and keeps the proportions", "Changes the width and keeps the same height", "Turns the picture round about its centre point", "Cuts off the edges and keeps the middle part"],
              "answer": 0, "explain": "The width and the height change together, so the picture is not stretched."},
             {"type": "quiz", "ask": "The parts that you crop can still be in the file.", "options": ["True", "False"], "answer": 0,
              "explain": "True. Crop hides them. Compress Pictures can delete them."},

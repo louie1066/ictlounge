@@ -182,7 +182,7 @@ lessons = [
         ["Try it and press Run. It shows `Pass`, which is wrong for 95.", "Swap the two tests and their messages, then run it again."],
         None, [("mark >= 80", "Test the highest number first.")], rem=4,
         py="Python joins the two words into `elif`. JavaScript keeps them apart: `else if`."),
-  quiz("How many blocks run in a chain that ends with else?", ["One", "All of them", "None", "Two"],
+  quiz("How many blocks run in a chain that ends with else?", ["One", "Three", "None", "Two"],
        "JavaScript runs the first block with a true condition. If none is true, it runs else."),
   quiz("", ["Warm", "Hot", "Cold", "Hot, then Warm"], "20 is not 25 or more, but it is 15 or more, so Warm is shown and the chain stops.",
        code=L("let temp = 20;", "if (temp >= 25) {", '  console.log("Hot");', "} else if (temp >= 15) {", '  console.log("Warm");', "} else {", '  console.log("Cold");', "}")),

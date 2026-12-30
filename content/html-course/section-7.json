@@ -748,9 +748,9 @@
      "ask": "Why is it a good idea to test after every stage?",
      "options": [
       "If something breaks, you know it was the last stage",
-      "It makes the page load faster",
-      "The browser needs it",
-      "It adds a background colour"
+      "The page saves itself each time that you run a test",
+      "If something breaks, you have to start the page again",
+      "The browser only shows new code after it has been tested"
      ],
      "answer": 0,
      "explain": "Each stage only adds a few lines. If the page breaks, the bug must be in those lines, so it is quick to find."
@@ -965,9 +965,9 @@
      "ask": "What should alt text do?",
      "options": [
       "Describe the picture for people who cannot see it",
-      "Give the picture's file name",
-      "Make the picture load faster",
-      "Turn the picture into a link"
+      "Give the file name of the picture and where it is saved",
+      "Add a heading that appears in large text above the picture",
+      "Tell the browser how big the picture should be on the page"
      ],
      "answer": 0,
      "explain": "A screen reader reads the alt text out loud, and it shows if the picture cannot load."
@@ -1001,9 +1001,9 @@
      "ask": "You add a new picture and the page breaks. What is the best thing to do?",
      "options": [
       "Look at the code you just added, fix one thing, and test again",
-      "Start the whole page again",
-      "Delete all the pictures",
-      "Leave it, the page will fix itself"
+      "Delete the whole page and type all of it again from the very start",
+      "Change several things at once, then test the page when you finish",
+      "Keep adding new code, then test the whole page again at the end"
      ],
      "answer": 0,
      "explain": "The bug is almost certainly in the lines you just added. Fix one thing at a time and run the page after each fix."

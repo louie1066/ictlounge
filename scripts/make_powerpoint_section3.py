@@ -199,7 +199,7 @@ def lessons():
              "after": "<p>Look at the second point. The word <strong>Urgent</strong> says that it is important. If you only made it red, some people would miss it, because not everyone can see the difference between red and other colours.</p>",
              "powerpoint": COLOUR, "cheat": [{"code": "Home > Font Color", "say": "Changes the colour of the letters"}]},
             {"type": "quiz", "ask": "A speaker says: The points in red are the most important. Why is that a problem?",
-             "options": ["Some people cannot tell red from other colours", "Red text uses more memory", "PowerPoint has no red", "Red text is always small"],
+             "options": ["Some people cannot tell red from other colours", "Red text is hard to print on most printers", "PowerPoint may change red to black in a show", "Red letters look smaller than other letters"],
              "answer": 0, "explain": "Use a word as well, such as Important, or make the text bold. Then everyone can see it."},
             {"type": "learn", "title": "Left, center or right",
              "html": "<p><strong>Alignment</strong> is about where the text sits in its box.</p><!--term-->"
@@ -410,7 +410,7 @@ def lessons():
             {"type": "quiz", "ask": "A title should be bigger than the points under it.", "options": ["True", "False"], "answer": 0,
              "explain": "True. People read the biggest text first, and the title tells them what the slide is about."},
             {"type": "quiz", "ask": "Your points do not fit in the box. What is the best thing to do?",
-             "options": ["Cut words, or use a second slide", "Make the text 10 pt", "Take out the title", "Use pale letters"],
+             "options": ["Cut words, or use a second slide", "Shrink the text until it fits", "Stretch the box off the slide", "Put the lines much closer together"],
              "answer": 0, "explain": "Small text only moves the problem to your audience. Fewer words help everyone."},
             {"type": "quiz", "ask": "Which text is the easiest to read on a white slide?",
              "options": ["Dark blue, 28 pt", "Yellow, 40 pt", "Black, 10 pt", "Light grey, 18 pt"],

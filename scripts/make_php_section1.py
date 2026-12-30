@@ -427,7 +427,7 @@ lessons.append({"id": "section-1-quiz-and-project", "title": "Section 1 Quiz and
           ["Two paragraphs: Cat and Dog", "Two paragraphs with the note between them", "One paragraph: Cat", "Nothing, because of the note"],
           "PHP skips the comment, so it is not sent. The two echo lines send two paragraphs.", sent="<p>Cat</p><p>Dog</p>"),
   quiz("Which note is sent to the browser?",
-       ["<!-- by Ana -->", "// by Ana", "/* by Ana */", "None of them"],
+       ["<!-- by Ana -->", "// by Ana", "/* by Ana */", "<?php # by Ana ?>"],
        "<!-- --> is an HTML comment. HTML is sent as it is, so visitors can find it. PHP comments are not sent."),
   quiz("PHP says: Parse error, on line 4. Line 4 is right. What is a likely mistake?",
        ["Line 3 has no semicolon", "Line 5 has no semicolon", "The page has too many comments", "The server is switched off"],
