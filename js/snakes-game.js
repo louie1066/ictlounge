@@ -329,7 +329,7 @@
   // Before the game: choose a name and character, then wait. The host sees the code on both screens.
   function lobby(s) {
     const me = s.seats[s.me], other = s.seats[1 - s.me];
-    const code = s.me === 0 ? '<section class="sl-join">' + qr(joinUrl(s.code)) + "<div><p>" + (other ? "<b>The other player has joined.</b>" : "On the other device, scan this or go to") + "</p>" + (other ? "" : '<p class="sl-url">' + esc(location.host.replace(/^www\./, "") + location.pathname) + "</p><p>and type this code</p>") + '<p class="bq-code">' + s.code.slice(0, 3) + " " + s.code.slice(3) + "</p></div></section>" : "";
+    const code = s.me === 0 ? '<section class="sl-join">' + qr(joinUrl(s.code)) + "<div><p>" + (other ? "<b>The other player has joined.</b>" : "On the other device, scan this or go to") + "</p>" + (other ? "" : '<p class="sl-url">' + esc(location.host.replace(/^www\./, "")) + "/snakes" + "</p><p>and type this code</p>") + '<p class="bq-code">' + s.code.slice(0, 3) + " " + s.code.slice(3) + "</p></div></section>" : "";
     if (!me.ready) {
       if (stage.dataset.screen === "choose") {   // only change what is new, so typing is not lost
         const top = stage.querySelector(".sl-join"); if (top && other) { const t = document.createElement("div"); t.innerHTML = code; top.replaceWith(t.firstChild); }

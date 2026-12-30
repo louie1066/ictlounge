@@ -109,4 +109,6 @@
   // A link or QR code with ?code= joins at once. A reload in the middle of a game goes back to it.
   const given = (/[?&]code=(\d{6})\b/.exec(location.search) || [])[1], saved = S.saved();
   if (saved && (!given || given === saved.code)) S.join(saved.code, saved.token); else if (given) S.join(given);
+  // computelounge.com/snakes opens this page at #join: the cursor waits in the code box.
+  else if (location.hash === "#join") addEventListener("load", () => setTimeout(() => join.elements.code.focus({ preventScroll: true }), 300));   // after the browser has jumped to the box
 })();
