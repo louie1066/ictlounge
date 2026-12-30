@@ -151,9 +151,10 @@ window.PenaltyArt = function (E) {
 
   /* ---------- 6. People ---------- */
   // q: points in metres { hip, chest, head, handL, handR, kneeL, kneeR, footL, footR }, each [x, y]. z: how far away.
-  // k: colours and kit { shirt, trim, shorts, socks, skin, hair, boots, gloves, number, name }. With gloves, he faces us.
+  // k: colours and kit { shirt, trim, shorts, socks, skin, hair, boots, gloves, number, name, size }. size 1.1 is 10% bigger. With gloves, he faces us.
   A.person = (q, z, k) => {
-    const m = P(0, 0, z)[2], px = (p) => P(p[0], p[1], z), faces = !!k.gloves, edge = 0.014;
+    if (k.size) { const o = {}; for (const n in q) o[n] = [q[n][0] / k.size, q[n][1] / k.size]; q = o; }   // the points are real metres, and the body is drawn bigger round them
+    const big = k.size || 1, m = P(0, 0, z)[2] * big, px = (p) => P(p[0] * big, p[1] * big, z), faces = !!k.gloves, edge = 0.014;
     // A part of the body: wide at one end, narrower at the other, with light from the top left.
     const part = (a, b, ra, rb, col, flat) => {
       const A1 = px(a), B1 = px(b), t = Math.atan2(B1[1] - A1[1], B1[0] - A1[0]), R = Math.max(ra, rb) * m, sx = -Math.sin(t), sy = Math.cos(t), s = sx * 0.55 + sy < 0 ? 1 : -1, mx = (A1[0] + B1[0]) / 2, my = (A1[1] + B1[1]) / 2;
@@ -167,7 +168,7 @@ window.PenaltyArt = function (E) {
     };
     const ux = q.chest[0] - q.hip[0], uy = q.chest[1] - q.hip[1], len = Math.hypot(ux, uy) || 1, u = [ux / len, uy / len], v = [u[1], -u[0]], on = (a, b) => [q.hip[0] + u[0] * a * len + v[0] * b, q.hip[1] + u[1] * a * len + v[1] * b];   // on(0 at the hips to 1 at the chest, distance to the right)
     // Shadows: a soft one below, and long faint ones from the floodlights.
-    const g0 = P(q.hip[0], 0, z), high = clamp((Math.min(q.footL[1], q.footR[1], q.hip[1] - 0.3)) * 0.6, 0, 0.6), wide = m * (0.42 + Math.abs(ux) * 0.9); c.save(); c.translate(g0[0], g0[1]);
+    const g0 = P(q.hip[0] * big, 0, z), high = clamp((Math.min(q.footL[1], q.footR[1], q.hip[1] - 0.3)) * 0.6, 0, 0.6), wide = m * (0.42 + Math.abs(ux) * 0.9); c.save(); c.translate(g0[0], g0[1]);
     [[0.35, 1.5], [Math.PI - 0.35, 1.5]].forEach((s) => { c.save(); c.scale(1, 0.4); c.rotate(s[0]); const f = c.createLinearGradient(0, 0, m * s[1], 0); f.addColorStop(0, "rgba(0,22,8,.26)"); f.addColorStop(1, "rgba(0,22,8,0)"); c.fillStyle = f; c.beginPath(); c.ellipse(m * s[1] / 2, 0, m * s[1] / 2, m * 0.2, 0, 0, TAU); c.fill(); c.restore(); });
     c.scale(1, 0.24); c.fillStyle = fade(c, 0, 0, wide, [[0, "rgba(0,18,6," + (0.62 - high * 0.5) + ")"], [0.6, "rgba(0,18,6," + (0.36 - high * 0.3) + ")"], [1, "rgba(0,18,6,0)"]]); c.fillRect(-wide, -wide, wide * 2, wide * 2); c.restore();
 
@@ -180,7 +181,7 @@ window.PenaltyArt = function (E) {
     };
     leg("L", -1); leg("R", 1);
     const arm = (s, e) => {   // the elbow bends so that the arm keeps its length
-      const sh = on(0.97, e * 0.175), h = q["hand" + s], dx = h[0] - sh[0], dy = h[1] - sh[1], D = Math.hypot(dx, dy) || 0.01, bend = Math.sqrt(Math.max(0, 0.092 - D * D / 4)), w = [-dy / D, dx / D], way = w[0] * e * 0.7 - w[1] > 0 ? 1 : -1, el = [sh[0] + dx / 2 + w[0] * bend * way, sh[1] + dy / 2 + w[1] * bend * way], wrist = between(el, h, 0.86);
+      const sh = on(0.97, e * 0.175), h = q["hand" + s], dx = h[0] - sh[0], dy = h[1] - sh[1], D = Math.hypot(dx, dy) || 0.01, bend = Math.sqrt(Math.max(0, 0.092 - D * D / 4)), w = [-dy / D, dx / D], way = w[0] * e * (faces ? 1.6 : 0.7) - w[1] > 0 ? 1 : -1, el = [sh[0] + dx / 2 + w[0] * bend * way, sh[1] + dy / 2 + w[1] * bend * way], wrist = between(el, h, 0.86);
       if (faces) { limb([[sh, el, 0.078, 0.062, k.shirt], [el, wrist, 0.062, 0.047, k.shirt]]); band(el, h, 0.4, 0.056, 0.03); glove(el, h, e); }
       else { limb([[el, between(el, wrist, 0.3), 0.05, 0.053, k.skin], [between(el, wrist, 0.3), wrist, 0.053, 0.034, k.skin], [wrist, h, 0.036, 0.046, k.skin], [sh, el, 0.066, 0.05, k.skin], [sh, between(sh, el, 0.72), 0.082, 0.08, k.shirt]]); band(sh, el, 0.86, 0.077, 0.035); }
     };
@@ -214,7 +215,8 @@ window.PenaltyArt = function (E) {
       }
       c.restore();
     };
-    if (faces) { body(); head(); arm("L", -1); arm("R", 1); } else { arm("L", -1); arm("R", 1); head(); body(); }
+    if (faces) { body(); const flat = u[1] < 0.8; if (!flat) head(); arm("L", -1); arm("R", 1); if (flat) head(); }   // in a dive his arms are behind his head, so his face shows
+    else { arm("L", -1); arm("R", 1); head(); body(); }
   };
 
   /* ---------- 7. Crosshair, power meter and time bar ---------- */

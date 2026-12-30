@@ -49,6 +49,14 @@
       if (murmur) { (murmur.gain.cancelAndHoldAtTime || murmur.gain.cancelScheduledValues).call(murmur.gain, t); murmur.gain.setTargetAtTime(0.0001, t, 0.12); murmur.list.forEach((s) => s.stop(t + 0.6)); murmur = null; }
       tone(t, 0.18, "sine", 170, 48, hit(t, 0.18, 1)); wind(t, 0.05, "lowpass", 2500, 0.7, hit(t, 0.05, 0.9)); wind(t, 0.12, "lowpass", 400, 0.7, hit(t, 0.12, 0.8));
     }),
+    // A fluffed shot. n: 0 a slip, 1 a miss, 2 a kick at the ground. Then a bump, and some of the crowd laugh.
+    fluff: make((t, n) => {
+      if (n === 0) tone(t, 0.42, "sine", 1300, 260, shape(t, [[0.03, 0.12], [0.36, 0.1], [0.42, 0]]));
+      if (n === 1) wind(t - 0.01, 0.3, "bandpass", 900, 1.2, shape(t, [[0.12, 0.5], [0.3, 0]]));
+      const land = t + [0.42, 0.5, 0][n]; tone(land, 0.2, "sine", 120, 42, hit(land, 0.2, 0.9)); wind(land, 0.14, "lowpass", 500, 0.7, hit(land, 0.14, 0.7));
+      for (let i = 0; i < 6; i++) voices(t + 0.75 + i * 0.17, 6, 0.24, [230, 460], 0.85, [750, 1250], 0.05 * (1 - i * 0.12));
+      crowd(t + 0.55, 1.6, 0.12, [[0.2, 1], [1, 0.7], [1.6, 0]]);
+    }),
     net: make((t) => {
       wind(t, 0.5, "highpass", 2600, 0.7, shape(t, [[0.03, 0.45], [0.12, 0.2], [0.5, 0]]));
       for (let i = 0; i < 9; i++) { const at = t + rand(0.02, 0.3); wind(at, 0.04, "bandpass", rand(1500, 4500), 2, hit(at, 0.04, rand(0.1, 0.35))); }
