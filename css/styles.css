@@ -3864,21 +3864,21 @@ main ul:not([class]) > li + li {
   }
 }
 
-/* v310 (2026-12-05): phones (under 768px), unit overview pages only. Order: text, unit picture (under the text), lesson links
-   ("In this unit" box), syllabus requirements, then the Previous/Next unit buttons. The page is an article (heading card,
+/* v310 (2026-12-05): phones and tablets (under 1024px), unit overview pages only. Order: text, unit picture (under the text),
+   lesson links ("In this unit" box), Study for this unit, syllabus requirements, then the Previous/Next unit buttons. The page is an article (heading card,
    syllabus, pager) followed by the side box, so display: contents lets the cards and the side box be ordered as
-   one column. Desktop and tablets keep the existing layout. */
-@media (max-width: 767.98px) {
+   one column. Desktop keeps the existing layout. */
+@media (max-width: 1023.98px) {
   .lesson-layout:has(.unit-syllabus) { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) > .lesson { display: contents; }
   .lesson-layout:has(.unit-syllabus) .lesson-head { order: 1; }
   .lesson-layout:has(.unit-syllabus) .unit-booklet { order: 2; }   /* v314: the booklet card sits straight under the heading card */
-  .lesson-layout:has(.unit-syllabus) .unit-practise { order: 2; }
   .lesson-layout:has(.unit-syllabus) > .lesson-side { order: 3; }
-  .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 4; margin-top: 8px; }
-  .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 5; }
+  .lesson-layout:has(.unit-syllabus) .unit-practise { order: 4; }
+  .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 5; margin-top: 8px; }
+  .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 6; }
   /* Units with no lessons yet: the Explore the Site card goes last, after the syllabus and the pager (Mark, 22 Dec 2026). */
-  .lesson-layout:has(.unit-syllabus) > .unit-side-explore { order: 6; }
+  .lesson-layout:has(.unit-syllabus) > .unit-side-explore { order: 7; }
   /* Booklet card: the free practice files come before the price and buy buttons. The booklet's two columns are
      laid out as one column of items, so the files can sit between the description and the price. */
   .unit-booklet { display: flex; flex-direction: column; gap: 12px; }
@@ -3889,6 +3889,12 @@ main ul:not([class]) > li + li {
   .unit-booklet .bk-info > .bk-buttons { order: 4; }
   .unit-booklet .bk-info > :is(.bk-preview-note, .bk-points) { order: 5; }
   .unit-booklet .bk-files { order: 6; }
+}
+/* Tablets: a gap between the "In this unit" card and the card under it. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .lesson-layout:has(.unit-syllabus) > .lesson-side { margin-bottom: 16px; }
+}
+@media (max-width: 767.98px) {
   /* Inside the heading card: breadcrumb, title and lead text first, then the unit picture. */
   .lesson-layout:has(.unit-syllabus) .lesson-head { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) .lesson-head > .unit-hero { order: 1; margin: 16px 0 24px; }
@@ -12444,11 +12450,12 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .mind-link { display: inline-block; padding: 8px 4px; }
 @media (min-width: 768px) { .lesson .course-card ul.mind-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; } }
 @media (min-width: 1024px) { .lesson .course-card ul.mind-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* Unit overview pages: the Summary Notes, Mind Map and Summary Test row stays on one line on phones. */
-.unit-revision { margin-bottom: 16px; }
+/* Unit overview pages, "Study for this unit" card: outlined buttons in the site link colour; two per row on phones. */
+.unit-practise .quiz-button, .unit-practise .quiz-button:visited { color: var(--link); border-color: var(--link); }
+.unit-practise .quiz-button:hover { color: var(--link); background: var(--current-row); }
 @media (max-width: 479.98px) {
-  .unit-revision { flex-wrap: nowrap; }
-  .unit-revision .quiz-button { flex: 1 1 auto; padding: 8px 6px; font-size: 0.8rem; text-align: center; }
+  .unit-practise .quiz-buttons { align-items: stretch; }
+  .unit-practise .quiz-button { flex: 1 1 40%; display: flex; align-items: center; justify-content: center; padding: 8px 6px; font-size: 0.9rem; text-align: center; }
 }
 
 /* Theory questions: one table of sets, on the landing page (igcse-ict/theory-questions.html) and, smaller, in the course page card.
