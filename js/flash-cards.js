@@ -30,8 +30,9 @@
   function keep() {   // a copy for this browser tab only, so a refresh does not lose the work
     clearTimeout(keepTimer);
     keepTimer = setTimeout(() => {
-      const save = (list) => sessionStorage.setItem(KEEP, JSON.stringify({ title: title, cards: list, design: design }));
-      try { save(cards); } catch (e) { try { save(cards.map((c) => Object.assign({}, c, { img: "" }))); } catch (e2) { /* storage is off or full */ } }
+      const save = (list, more) => sessionStorage.setItem(KEEP, JSON.stringify({ title: title, cards: list, design: design, material: more }));
+      const more = material.filter((m) => m.state === "ok" && m.type !== "file");   // units and typed text, so more cards can be made. Uploaded files are not kept.
+      try { save(cards, more); } catch (e) { try { save(cards.map((c) => Object.assign({}, c, { img: "" }))); } catch (e2) { /* storage is off or full */ } }
     }, 400);
   }
   function count() {
@@ -156,7 +157,7 @@
       const columns = m.state !== "ok" || !m.tables ? "" : m.tables.map((t, k) => (wide(t) < 2 ? '<p class="fc-note is-bad">' + esc(t.name) + " has only one column, so it needs a second one for the backs.</p>" : '<fieldset><legend>' + esc(t.name) + '</legend><div class="fc-columns">' + ["front", "back"].map((side) => '<div class="np-field"><label for="fc-c' + m.id + "-" + k + side + '">' + (side === "front" ? "Front" : "Back") + ' of the card</label><select class="pdf-text" id="fc-c' + m.id + "-" + k + side + '" data-table="' + k + '" data-side="' + side + '">' + Array.from({ length: wide(t) }, (x, c) => '<option value="' + c + '"' + (t[side] === c ? " selected" : "") + ">" + String.fromCharCode(65 + c) + ": " + esc((M.tidy((t.rows[0] || [])[c]) || "(empty)").slice(0, 40)) + "</option>").join("") + "</select></div>").join("") + '</div><label class="bb-check"><input type="checkbox" data-table="' + k + '" data-side="head"' + (t.head ? " checked" : "") + "> The first row is headings</label></fieldset>")).join("");
       return '<li data-id="' + m.id + '" class="' + (m.state === "bad" ? "is-bad" : "") + '"><div class="fc-tray-top"><span><strong>' + esc(m.name) + "</strong><small>" + info + '</small></span><button type="button" class="pdf-small fc-tall" data-remove aria-label="Remove ' + esc(m.name) + '">Remove</button></div>' + columns + "</li>";
     }).join("");
-    count();
+    count(); keep();
   }
   $("[data-tray-list]").addEventListener("click", (e) => { if (!e.target.closest("[data-remove]")) return; const id = Number(e.target.closest("li").dataset.id); material = material.filter((m) => m.id !== id); drawTray(); ($("[data-remove]") || $("[data-tab][aria-selected=true]")).focus(); });
   $("[data-tray-list]").addEventListener("change", (e) => {
@@ -426,13 +427,15 @@
   });
   try {   // bring the cards back after a refresh. Only known parts with the right types are used.
     const d = JSON.parse(sessionStorage.getItem(KEEP)), str = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
-    if (d && Array.isArray(d.cards) && d.cards.length) {
+    if (d && Array.isArray(d.cards)) {
+      material = (Array.isArray(d.material) ? d.material : []).filter((m) => m && m.state === "ok" && Number.isInteger(m.id) && Array.isArray(m.sections) && m.sections.every((s) => s && Array.isArray(s.cards)));
+      nextId = Math.max(0, ...material.map((m) => m.id)) + 1;
       cards = d.cards.slice(0, LIMIT).map((c) => { const pic = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img) && c.iw > 0 && c.ih > 0; return { front: str(c.front, 300), back: str(c.back, 600), kind: c.kind === "qa" ? "qa" : "term", ai: c.ai === true, img: pic ? c.img : "", iw: Number(c.iw), ih: Number(c.ih), alt: str(c.alt, 160), fitFront: Number(c.fitFront) || 1, fitBack: Number(c.fitBack) || 1 }; });
       fillForm(); Object.keys(design).forEach((k) => { const v = d.design && d.design[k], el = form.elements[k]; if (typeof v !== typeof design[k]) return; if (/^(front|back|ink|line)$/.test(k) ? /^#[0-9a-f]{6}$/i.test(v) : typeof v === "boolean" || (el.options ? [...el.options].some((o) => o.value === String(v)) : [...el].some((r) => r.value === v))) design[k] = v; });
       setTitle(str(d.title, 60));
     }
   } catch (e) { /* storage is off or the copy is broken */ }
   all(".bb-filters select, [data-put], [data-pick]").forEach((s) => { s.selectedIndex = 0; }); $("[data-ready-find]").value = ""; $("[data-ready-core]").checked = false;
-  fillForm(); freshRows(); drawTray(); show(cards.length ? 3 : 1, true); if (cards.length) say("Your cards are back.");
+  fillForm(); freshRows(); drawTray(); show(cards.length ? 3 : 1, true); if (cards.length) say("Your cards are back." + (material.length ? "" : " To make more, add your material again."));
   filter.tickFromAddress();   // a unit page can link here with one unit ticked: ?part=igcse-ict&unit=Storage%20Devices
 })();
