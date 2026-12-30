@@ -26,6 +26,11 @@ for (let b = 0; b < N; b++) {
   ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
   ok(board.snakes.filter((s) => inRow(s[0]) === 10).length <= 2, why + "more than two snake heads on the top row");
   ok(board.ladders.some((l) => inRow(l[1]) >= 9 && inRow(l[1]) - inRow(l[0]) >= 3), why + "no medium or long ladder to the top two rows");
+  const rows = (x) => Math.abs(inRow(x[0]) - inRow(x[1])) + 1;
+  ok(board.ladders.filter((l) => l[0] <= 30 && rows(l) <= 3).length >= 2, why + "fewer than 2 short ladders from squares 1 to 30");
+  ok(board.ladders.some((l) => rows(l) >= 5 && l[0] <= 50 && l[1] >= 51), why + "no long comeback ladder");
+  ok(board.snakes.some((s) => rows(s) >= 5 && s[0] >= 81) && board.snakes.filter((s) => rows(s) >= 4 && s[0] >= 81).length >= 2, why + "big snakes are not near the end");
+  ok(board.snakes.some((s) => s[0] >= 93 && s[0] <= 98), why + "no snake head on 93 to 98");
   const quarter = (n) => (inRow(n) <= 5 ? 0 : 2) + ((((inRow(n) % 2) ? (n - 1) % 10 : 9 - ((n - 1) % 10))) < 5 ? 0 : 1), tips = [...board.snakes, ...board.ladders].flatMap((x) => [x[0], x[1]]);
   ok([0, 1, 2, 3].every((k) => tips.filter((n) => quarter(n) === k).length >= 3), why + "a quarter has fewer than 3 ends");
   [board.snakes, board.ladders].forEach((list) => { const rows = list.map((x) => Math.abs(inRow(x[0]) - inRow(x[1])) + 1);
