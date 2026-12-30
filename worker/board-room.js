@@ -14,7 +14,7 @@ import "../js/snakes-engine.js";   // globalThis.SnakesEngine
 import "../js/penalty-engine.js";  // globalThis.PenaltyEngine
 
 const Names = globalThis.PlayerNames, Snakes = globalThis.SnakesEngine, Penalty = globalThis.PenaltyEngine;
-const CHARACTERS = 14, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
+const CHARACTERS = 16, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
 const LIMITS = [0, 10, 15, 20, 30, 45, 60, 90, 120], LATE_MS = 3000;   // seconds to answer; allowance for a slow connection
 const SEATS = 4, HOLD_MS = 15e3, AWAY_MS = 10e3;   // most players; how long an answer stays up without a press; how long someone must be gone before the others can carry on
 const WAIT_MS = 30 * 60e3, IDLE_MS = 2 * 3600e3;

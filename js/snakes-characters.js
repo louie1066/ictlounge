@@ -178,6 +178,27 @@
       both(L("M15 40L5 38M15 43L6 45", 1.400));
   }
 
+  /* ---- people ---- */
+  function vampire(c) { /* tall-collared cape, widow's peak, two little fangs */
+    return P("M20 42L5 34Q2 54 8 65Q14 60 20 65Q26 61 32 65Q38 61 44 65Q50 60 56 65Q62 54 59 34L44 42Z", c) +
+      body("#2b2140", "#2b2140") + P("M26 47L32 58L38 47Z", "#fff") + P("M28 49l4 2.500 4-2.500v6l-4-2.500-4 2.500Z", "#e53935") +
+      both(P("M9 27L3 17L15 22Z", "#d9d4f2")) +
+      E(32, 29, 23, 21, "#e6e1fa") +
+      P("M9 29C5 -1 59 -1 55 29C51 17 45 15 40 16L32 26L24 16C19 15 13 17 9 29Z", "#1f1830") +
+      eyes(31) + cheeks(37) + smile(37) +
+      P("M28.800 38.500l1.500 4.500 1.500-3.700ZM35.200 38.500l-1.500 4.500-1.500-3.700Z", "#fff", 0);
+  }
+  function chef(c) { /* puffy white hat, hair bun, apron */
+    return C(54, 37, 7.500, "#8a4b27") + body("#fff", "#fff") +
+      P("M24 53h16l3 12q-11 3-22 0Z", c) + L("M24 53l-2-6M40 53l2-6", 2) +
+      P("M9 36C6 14 58 14 55 36C57 46 52 50 48 46H16C12 50 7 46 9 36Z", "#8a4b27") +
+      E(32, 34, 19, 16.500, "#ffd9b8") +
+      P("M13.500 31C17 17 47 17 50.500 31C42 22 34 28 28 23C24 29 18 27 13.500 31Z", "#8a4b27") +
+      P("M19 21L17 14C8 12 10 1 20 4C23 -1 41 -1 44 4C54 1 56 12 47 14L45 21Z", "#fff") +
+      L("M19 17.500h26M27 13V8M37 13V8", 1.600) +
+      eyes(33) + L("M19.500 31.500L16 29.500M20 29L17.500 26.500M44.500 31.500L48 29.500M44 29L46.500 26.500", 1.500) + cheeks(39) + smile(39);
+  }
+
   var CHARS = [
     ["astro-orange", "Orange astronaut", "#f57c00", astroOrange],
     ["astro-purple", "Purple astronaut", "#7b3fd1", astroPurple],
@@ -192,7 +213,9 @@
     ["frog", "Frog", "#3fae3a", frog],
     ["tiger", "Tiger", "#ffc21a", tiger],
     ["octopus", "Octopus", "#f573c0", octopus],
-    ["bunny", "Bunny", "#7fe0c3", bunny]
+    ["bunny", "Bunny", "#7fe0c3", bunny],
+    ["vampire", "Vampire", "#a3122f", vampire],
+    ["chef", "Chef Lyn", "#ff7a59", chef]
   ];
 
   g.SnakesCharacters = {
