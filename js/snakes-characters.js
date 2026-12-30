@@ -211,10 +211,10 @@
     ["owl", "Olly Owl", "#2f6fe0", owl],
     ["penguin", "Penguin Pete", "#1f3358", penguin],
     ["frog", "Freya Frog", "#3fae3a", frog],
-    ["tiger", "Tiger Tess", "#ffc21a", tiger],
+    ["tiger", "Tiger Sam", "#ffc21a", tiger],
     ["octopus", "Octopus Opal", "#f573c0", octopus],
     ["bunny", "Bunny Bella", "#7fe0c3", bunny],
-    ["vampire", "Vampire Vinny", "#a3122f", vampire],
+    ["vampire", "Vampire Clark", "#a3122f", vampire],
     ["chef", "Chef Lyn", "#ff7a59", chef]
   ];
 
