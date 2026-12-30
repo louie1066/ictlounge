@@ -8,7 +8,7 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2 };
+  const LIMITS = { least: 5, most: 7, covered: 45, share: 0.8, cards: 40, row: 2, topHeads: 2, climb: 3 };
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -67,7 +67,9 @@
     const on = occupied(board), free = []; for (let n = 2; n < 100; n++) if (!on.has(n)) free.push(n);
     say(on.size <= LIMITS.covered, "too many squares covered");
     say(board.cards.length >= LIMITS.cards, "too few Question squares");
-    say(board.snakes.some((s) => rowOf(s[0]) === 9), "no snake head on the top row");
+    const heads = board.snakes.filter((s) => rowOf(s[0]) === 9).length;
+    say(heads >= 1, "no snake head on the top row"); say(heads <= LIMITS.topHeads, "too many snake heads on the top row");
+    say(board.ladders.some((l) => rowOf(l[1]) >= 8 && rowOf(l[1]) - rowOf(l[0]) >= LIMITS.climb), "no medium or long ladder to the top two rows");
     say(Array.from({ length: 10 }, (_, row) => board.cards.filter((n) => rowOf(n) === row).length).every((k) => k >= LIMITS.row), "a row has too few Question squares");
     say(Math.abs(board.cards.length / free.length - LIMITS.share) < 0.03, "wrong share of Question squares");
     say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => free.includes(n)), "a Question square is on 1, 100 or an occupied square");
@@ -85,11 +87,12 @@
     const jobs = [...spans(snakes).map((rows) => ({ rows: rows, snake: true })), ...spans(ladders).map((rows) => ({ rows: rows, snake: false }))].sort((a, b) => b.rows - a.rows);
     const placed = [], all = new Set(), ends = new Set();
     const high = jobs.filter((j) => j.snake)[random(snakes)];   // this snake's head goes on the top row
+    const climb = jobs.filter((j) => !j.snake && j.rows >= LIMITS.climb)[0];   // this ladder ends on one of the top two rows
     for (const [i, job] of jobs.entries()) {
       const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left
       let done = false;
       for (let k = 0; k < 40 && !done; k++) {
-        const low = job === high ? 9 - job.rows : random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
+        const low = job === high ? 9 - job.rows : job === climb ? 9 - job.rows - random(2) : random(10 - job.rows), sideways = job.rows > 3 ? random(3) - 1 : random(5) - 2;   // long ones stay steep
         const c1 = random(10), c2 = c1 + sideways; if (c2 < 0 || c2 > 9) continue;
         const at = (row, col) => row * 10 + (row % 2 ? 9 - col : col) + 1, bottom = at(low, c1), top = at(low + job.rows, c2);
         if (bottom === 1 || (job.snake && top === 100) || all.has(bottom) || all.has(top)) continue;
