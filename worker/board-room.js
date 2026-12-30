@@ -1,10 +1,11 @@
-// Snakes and Ladders: two players on two devices (a Cloudflare Durable Object). Every game code has its own BoardRoom. It makes the
-// board, rolls the dice and marks the answers with js/snakes-engine.js, the same rules a game on one screen uses, and tells both
-// screens what happened. The right answer is never sent before the player has answered.
+// Snakes and Ladders: 2 to 4 players, each on their own device (a Cloudflare Durable Object). Every game code has its own BoardRoom. It makes the
+// board, rolls the dice and marks the answers with js/snakes-engine.js, the same rules a game on one screen uses, and tells every
+// screen what happened. The right answer is never sent before the player has answered.
 //
-// Addresses: POST /api/board makes a game, /api/board/<code>/ws joins it. Seat 0 is the host, seat 1 the player who joins.
-// What is stored: the questions, two names, two characters and the score, only while the game is open. Everything is deleted when
-// a player leaves, 30 minutes after the code was made if nobody joins, or 2 hours after the last move. No IP address is kept.
+// Addresses: POST /api/board makes a game, /api/board/<code>/ws joins it. Seat 0 is the host, who starts the game.
+// If a player leaves a game of 3 or 4, the others carry on. If the host leaves, the next player becomes seat 0.
+// What is stored: the questions, the names, characters and scores, only while the game is open. Everything is deleted when
+// fewer than two players are left, 30 minutes after the code was made if nobody joins, or 2 hours after the last move. No IP address is kept.
 import { DurableObject } from "cloudflare:workers";
 import { cleanQuiz } from "./quiz-room.js";
 import "../js/player-names.js";    // globalThis.PlayerNames
@@ -13,6 +14,7 @@ import "../js/snakes-engine.js";   // globalThis.SnakesEngine
 const Names = globalThis.PlayerNames, Engine = globalThis.SnakesEngine;
 const CHARACTERS = 14, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
 const LIMITS = [0, 10, 15, 20, 30, 45, 60, 90, 120], LATE_MS = 3000;   // seconds to answer; allowance for a slow connection
+const SEATS = 4, HOLD_MS = 15e3, AWAY_MS = 10e3;   // most players; how long an answer stays up without a press; how long someone must be gone before the others can carry on
 const WAIT_MS = 30 * 60e3, IDLE_MS = 2 * 3600e3;
 const secret = () => crypto.randomUUID().replace(/-/g, "");
 const random = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
@@ -48,17 +50,19 @@ export class BoardRoom extends DurableObject {
     ctx.blockConcurrencyWhile(async () => {   // the game may have been asleep, so read it back
       this.room = (await ctx.storage.get("room")) || null;
       this.questions = (await ctx.storage.get("questions")) || [];
+      if (this.room) this.room.seats = this.room.seats.filter(Boolean);
     });
   }
 
-  // room = { code, seats: [{ token, name, char, ready }, ...], loaded: the questions are here, game, seq: counts what has happened, again: [] }
+  // room = { code, seats: [{ token, name, char, ready }, ...], loaded: the questions are here, game, seq: counts what has happened,
+  //          again: [who wants another game], played: the first game has started, so nobody new can join, hold: { who, until } while an answer is on screen }
   async create(code) {
     if (this.room) return null;   // this code is in use
-    this.room = { code, seats: [this.seat(), null], loaded: false, game: null, seq: 0, again: [false, false] };
+    this.room = { code, seats: [this.seat(0)], loaded: false, game: null, seq: 0, again: [], played: false, hold: null };
     await this.save(WAIT_MS);
     return this.room.seats[0].token;
   }
-  seat() { return { token: secret(), name: "", char: -1, ready: false }; }
+  seat(col) { return { token: secret(), name: "", char: -1, ready: false, col, away: 0 }; }   // col: the player's colour, 0 to 3
   async save(life = this.room.seats[1] ? IDLE_MS : WAIT_MS) {
     await this.ctx.storage.put("room", this.room);
     await this.ctx.storage.setAlarm(Date.now() + life);
@@ -66,7 +70,7 @@ export class BoardRoom extends DurableObject {
 
   async fetch() {
     const [client, server] = Object.values(new WebSocketPair());
-    if (this.ctx.getWebSockets().length >= 8) return json({ error: "full" }, 503);
+    if (this.ctx.getWebSockets().length >= 12) return json({ error: "full" }, 503);
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment({ seat: -1 });
     return new Response(null, { status: 101, webSocket: client });
@@ -80,8 +84,8 @@ export class BoardRoom extends DurableObject {
   // Everyone gets the whole game each time, so a dropped connection never leaves the two screens out of step. "event" is what just happened.
   tell(event, without, only) {
     const r = this.room, open = this.open(without), here = new Set(open.map((ws) => this.seatOf(ws))), g = r.game;
-    const data = { t: "state", code: r.code, loaded: r.loaded, seq: r.seq, again: r.again, event: event || null, now: Date.now(),
-      seats: r.seats.map((s, i) => (s ? { name: s.name, char: s.char, ready: s.ready, on: here.has(i) } : null)),
+    const data = { t: "state", code: r.code, loaded: r.loaded, seq: r.seq, again: r.seats.map((s, i) => !!r.again[i]), played: !!r.played, hold: r.hold ? { who: r.hold.who, left: r.hold.until - Date.now() } : null, event: event || null, now: Date.now(),
+      seats: r.seats.map((s, i) => ({ name: s.name, char: s.char, ready: s.ready, col: s.col, on: here.has(i), away: s.away ? Date.now() - s.away : 0 })),
       game: g && { board: g.board, players: g.players, turn: g.turn, phase: g.phase, bonus: g.bonus, dice: g.dice, winner: g.winner, started: g.started, ended: g.ended, ask: Engine.asked(g, this.questions) } };
     (only ? [only] : open).forEach((ws) => this.send(ws, Object.assign({ me: this.seatOf(ws), token: r.seats[this.seatOf(ws)].token }, data)));
   }
@@ -100,14 +104,28 @@ export class BoardRoom extends DurableObject {
     if (!r) return this.bye(ws, "nogame");
     const at = this.seatOf(ws);
     if (at < 0) return m.t === "join" ? this.join(ws, m) : undefined;
-    const me = r.seats[at], other = r.seats[1 - at], g = r.game, playing = g && g.phase !== "end", no = (why) => this.send(ws, { t: "no", why });
+    const me = r.seats[at], others = r.seats.filter((s, i) => i !== at), g = r.game, playing = g && g.phase !== "end", no = (why) => this.send(ws, { t: "no", why });
 
-    if (m.t === "leave") return this.close("left", ws);
+    if (m.t === "leave") {
+      if (!r.played) return at ? this.drop(at, "left", ws) : this.close("host", ws);
+      return r.seats.length > 2 && (g || at) ? this.drop(at, "left", ws) : this.close("left", ws);
+    }
+    if (m.t === "without") {   // carry on without a player whose connection has been gone for a while
+      const s = r.seats[m.i], here = this.open().some((x) => this.seatOf(x) === m.i);
+      if (!s || here || !s.away || s.name !== m.name || Date.now() - s.away < AWAY_MS || !(r.played ? r.seats.length > 2 && (g || m.i) : at === 0)) return;
+      return this.drop(m.i, "left");
+    }
+    if (at === 0 && !r.played && m.t === "start" && r.loaded) {   // the host starts the first game when everyone is ready
+      const here = new Set(this.open().map((x) => this.seatOf(x)));
+      if (r.seats.some((s, i) => !s.ready && here.has(i)) || r.seats.filter((s) => s.ready).length < 2) return;
+      for (let i = r.seats.length - 1; i > 0; i--) if (!r.seats[i].ready) await this.drop(i, "left");   // someone who joined and went away
+      return this.begin();
+    }
     if (at === 0 && !playing && m.t === "quiz") {   // the host's questions, before a game or between two games
       const quiz = cleanQuiz(m.quiz, MAX_QUESTIONS);
       if (!quiz || quiz.questions.some((q) => q.options.length !== 4)) return no("quiz");
       await this.ctx.storage.delete([...(await this.ctx.storage.list({ prefix: "img:" })).keys()]);
-      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.loaded = false; r.game = null; r.again = [false, false];
+      this.questions = quiz.questions; r.limit = LIMITS.includes(m.limit) ? m.limit : 0; r.loaded = false; r.game = null; r.again = []; r.hold = null;
       await this.ctx.storage.put("questions", this.questions);
       await this.save();
       return this.tell({ kind: "changing" });
@@ -120,13 +138,15 @@ export class BoardRoom extends DurableObject {
     if (at === 0 && !playing && !r.loaded && m.t === "loaded" && this.questions.length) {
       r.loaded = true;
       await this.ctx.storage.put("questions", this.questions);
-      return this.begin();
+      if (r.played) return this.begin();   // the next game starts by itself. The first one waits for the host.
+      await this.save();
+      return this.tell();
     }
     if (at === 0 && g && g.phase === "end" && m.t === "changing") return this.tell({ kind: "changing" });
 
     if (!g && m.t === "pick" && !me.ready) {   // holds a character. The first message to arrive gets it.
       if (!Number.isInteger(m.c) || m.c < 0 || m.c >= CHARACTERS) return;
-      if (other && other.char === m.c) { no("taken"); return this.tell(null, null, ws); }
+      if (others.some((s) => s.char === m.c)) { no("taken"); return this.tell(null, null, ws); }
       me.char = m.c;
       await this.save();
       return this.tell();
@@ -134,33 +154,41 @@ export class BoardRoom extends DurableObject {
     if (!g && m.t === "ready" && !me.ready) {
       const typed = Names.check(m.name, NAME);
       if (typed.why) return no(typed.why);
-      if (typed.name && other && other.name && same(typed.name, other.name)) return no("same");
-      me.name = typed.name || Names.madeUp(new Set(other && other.name ? [other.name.toLowerCase()] : []), random);
-      if (me.char < 0) do me.char = random(CHARACTERS); while (other && other.char === me.char);
+      if (typed.name && others.some((s) => s.name && same(typed.name, s.name))) return no("same");
+      me.name = typed.name || Names.madeUp(new Set(others.filter((s) => s.name).map((s) => s.name.toLowerCase())), random);
+      if (me.char < 0) do me.char = random(CHARACTERS); while (others.some((s) => s.char === me.char));
       me.ready = true;
-      return this.begin();
+      await this.save();
+      return this.tell();
     }
 
     if (playing && g.phase === "question" && m.n === r.seq && m.t === "late" && g.ask.until) {   // time is up
       if (g.turn !== at && Date.now() < g.ask.until) return;   // the other player can only say so once the time has really gone
       const event = Engine.answer(g, this.questions, -1);
-      event.kind = "answer"; r.seq += 1;
+      event.kind = "answer"; r.seq += 1; r.hold = { who: event.who, until: Date.now() + HOLD_MS };
       await this.save();
       return this.tell(event);
     }
 
-    if (playing && g.turn === at && m.n === r.seq) {   // m.n stops a double click counting twice
+    // The player who answered presses the button and every screen moves on. After HOLD_MS any screen may ask, so nobody gets stuck.
+    if (r.hold && m.t === "next" && m.n === r.seq && (at === r.hold.who || Date.now() >= r.hold.until)) {
+      r.hold = null; r.seq += 1;
+      await this.save();
+      return this.tell({ kind: "next" });
+    }
+
+    if (playing && g.turn === at && m.n === r.seq && (!r.hold || r.hold.who === at)) {   // m.n stops a double click counting twice
       const event = m.t === "roll" ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, g.ask && g.ask.until && Date.now() > g.ask.until + LATE_MS ? -1 : m.c) : null;
       if (!event) return;
       if (m.t === "roll") event.kind = "roll:" + event.kind; else event.kind = "answer";
-      r.seq += 1;
+      r.seq += 1; r.hold = event.kind === "answer" ? { who: at, until: Date.now() + HOLD_MS } : null;
       await this.save();
       this.tell(event);
       return this.picture(this.open());
     }
-    if (g && g.phase === "end" && m.t === "again" && r.loaded) {   // both players have to want another game
+    if (g && g.phase === "end" && m.t === "again" && r.loaded) {   // everyone has to want another game
       r.again[at] = true;
-      if (r.again[1 - at]) return this.begin(g);
+      if (r.seats.every((s, i) => r.again[i])) return this.begin(g);
       await this.save();
       return this.tell();
     }
@@ -170,28 +198,45 @@ export class BoardRoom extends DurableObject {
     const r = this.room;
     let at = r.seats.findIndex((s) => s && s.token === m.token);
     if (at < 0) {
-      if (r.seats[1]) return this.bye(ws, "full");
-      r.seats[1] = this.seat(); at = 1;
-      await this.save();
+      if (r.played) return this.bye(ws, "started");
+      if (r.seats.length >= SEATS) return this.bye(ws, "full");
+      at = r.seats.push(this.seat([0, 1, 2, 3].find((c) => !r.seats.some((s) => s.col === c)))) - 1;
     }
+    r.seats[at].away = 0;
+    await this.save();
     this.open().forEach((old) => { if (this.seatOf(old) === at) this.bye(old, "moved"); });
     ws.serializeAttachment({ seat: at });
     this.tell();
     return this.picture([ws]);
   }
 
-  // Starts a game when both players are ready and the questions are here. Otherwise it only passes on the news.
+  // Takes one player out. The others carry on, and the seats after it move up.
+  async drop(i, why, quiet) {
+    const r = this.room, g = r.game, name = r.seats[i].name;
+    this.ctx.getWebSockets().forEach((ws) => {
+      const s = this.seatOf(ws);
+      if (s === i) this.bye(ws, ws === quiet ? "bye" : why); else if (s > i) ws.serializeAttachment({ seat: s - 1 });
+    });
+    r.seats.splice(i, 1); r.again.splice(i, 1); r.seq += 1;
+    if (g && g.phase !== "end") Engine.remove(g, i);   // the last game's card keeps everyone's score
+    if (r.hold) { if (r.hold.who === i) r.hold = null; else if (r.hold.who > i) r.hold.who -= 1; }
+    if (g && g.phase === "end" && r.loaded && r.seats.every((s, k) => r.again[k])) return this.begin(g);
+    await this.save();
+    this.tell({ kind: "left", name });
+  }
+
+  // Starts a game when everyone is ready and the questions are here. Otherwise it only passes on the news.
   async begin(old) {
-    const r = this.room, go = r.loaded && r.seats.every((s) => s && s.ready);
+    const r = this.room, go = r.loaded && r.seats.length > 1 && r.seats.every((s) => s.ready);
     if (go) {
       r.game = Engine.newGame(r.seats, this.questions.length, random, Date.now(), old, r.limit || 0);
-      r.seq += 1; r.again = [false, false];
+      r.seq += 1; r.again = []; r.hold = null; r.played = true;
     }
     await this.save();
     this.tell(go ? { kind: "start" } : null);
   }
 
-  // Ends the game for both and deletes everything that was stored.
+  // Ends the game for everyone and deletes everything that was stored.
   async close(why, quiet) {
     this.ctx.getWebSockets().forEach((ws) => this.bye(ws, ws === quiet ? "bye" : why));
     this.room = null; this.questions = [];
@@ -199,6 +244,10 @@ export class BoardRoom extends DurableObject {
     await this.ctx.storage.deleteAll();
   }
   async alarm() { if (this.room) await this.close("expired"); }
-  async webSocketClose(ws) { if (this.room && this.seatOf(ws) >= 0) this.tell(null, ws); }
+  async webSocketClose(ws) {
+    const at = this.seatOf(ws), s = this.room && this.room.seats[at]; if (!s) return;
+    s.away = Date.now(); await this.save();
+    this.tell(null, ws);
+  }
   async webSocketError(ws) { return this.webSocketClose(ws); }
 }

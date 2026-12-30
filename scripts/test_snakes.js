@@ -52,6 +52,13 @@ G = game(97); r = E.roll(G, qs, dice(6), 9000); ok(r.won && r.land === 100 && G.
 G = game(94); r = E.roll(G, qs, dice(1), 9000); ok(r.won && r.kind === "ladder" && G.winner === 0, "a ladder to 100 wins");
 G = game(7, 1); r = E.roll(G, qs, dice(1), 1); ok(G.turn === 0 && G.phase === "roll" && !G.bonus, "1 player: the next turn begins"); E.roll(G, qs, dice(2), 1); ok(G.players[0].turns === 2, "1 player: turns are counted");
 
+/* ---------- A player leaves ---------- */
+{
+  const L = (turn, out) => { const X = E.newGame([0, 1, 2, 3].map((i) => ({ name: "P" + i, char: i })), 3, null, 0); X.turn = turn; X.phase = "question"; X.ask = {}; E.remove(X, out); return X.players[X.turn].name + X.phase; };
+  ok(L(1, 1) === "P2roll", "the next player rolls when the player whose turn it is leaves"); ok(L(3, 3) === "P0roll", "the last player leaves"); ok(L(2, 0) === "P2question" && L(1, 3) === "P1question", "someone else leaves: the turn stays");
+  const c = E.newGame([0, 1, 2, 3].map((i) => ({ name: "P" + i, char: i })), 3, null, 0).players.map((p) => p.col); ok(new Set(c).size === 4, "every player has a different colour");
+}
+
 /* ---------- The time limit ---------- */
 {
   const T = game(2); T.limit = 30; E.roll(T, qs, dice(1), 1000);
@@ -74,10 +81,10 @@ ok(order.every((q, i) => !i || q !== order[i - 1]), "the same question twice in 
 /* ---------- Whole games, with players who are right 70% of the time ---------- */
 const lengths = [], asks = [], one = [];
 for (let k = 0; k < 400; k++) {
-  const players = k % 2 + 1, H = E.newGame(Array.from({ length: players }, (_, i) => ({ name: "P" + i, char: i })), 100, null, 0); let n = 0, q = 0, turns = [0, 0], last = -1;
+  const players = k % 4 + 1, H = E.newGame(Array.from({ length: players }, (_, i) => ({ name: "P" + i, char: i })), 100, null, 0); let n = 0, q = 0, turns = [0, 0, 0, 0], last = -1;
   while (H.phase !== "end" && n++ < 3000) { if (H.phase === "roll") { const who = H.turn, fresh = !H.bonus; if (fresh) turns[who]++; E.roll(H, Array(100).fill(qs[0])); } else { q++; E.answer(H, Array(100).fill(qs[0]), Math.random() < 0.7 ? H.ask.correct : (H.ask.correct + 1) % 4); } }
   ok(H.phase === "end" && H.players[H.winner].pos === 100, "game " + k + " did not finish"); ok(H.players.every((p, i) => p.turns === turns[i]) && H.players.reduce((s, p) => s + p.right + p.wrong, 0) === q, "totals in game " + k);
   lengths.push(H.players[H.winner].turns); (players === 1 ? one : asks).push(q);
 }
-console.log("400 whole games. Winner's turns: " + facts(lengths) + ". Questions with 1 player: " + facts(one) + "; with 2: " + facts(asks) + ".");
+console.log("400 whole games. Winner's turns: " + facts(lengths) + ". Questions with 1 player: " + facts(one) + "; with 2 to 4: " + facts(asks) + ".");
 console.log(bad ? bad + " FAILED" : "All passed."); process.exit(bad ? 1 : 0);

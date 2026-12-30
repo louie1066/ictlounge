@@ -125,7 +125,7 @@
   // which answer is shown in each place. The right answer is only given in the result of answer().
   function newGame(players, count, random, now, old, limit) {   // limit: seconds to answer, 0 for none
     random = random || inBrowser;
-    return { board: makeBoard(random), players: players.map((p) => ({ name: p.name, char: p.char, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
+    return { board: makeBoard(random), players: players.map((p, i) => ({ name: p.name, char: p.char, col: p.col === undefined ? i : p.col, pos: 1, right: 0, wrong: 0, turns: 0 })), turn: random(players.length), phase: "roll", bonus: false,
       limit: limit === undefined ? (old && old.limit) || 0 : limit,
       count: count, deck: old ? old.deck : [], places: (old && old.places) || {}, last: old ? old.last : -1, ask: null, dice: 1, winner: -1, started: now, ended: 0 };
   }
@@ -139,6 +139,11 @@
     return game.last;
   }
   const LEAD = 4000;   // the dice and the move are shown before the question, so that time is not counted
+  // A player goes home in the middle of a game. If it was their turn, the next player rolls.
+  function remove(game, i) {
+    game.players.splice(i, 1);
+    if (game.turn === i) { game.turn = i % game.players.length; game.bonus = false; game.phase = "roll"; game.ask = null; } else if (game.turn > i) game.turn -= 1;
+  }
   function pass(game) { game.turn = (game.turn + 1) % game.players.length; game.bonus = false; game.phase = "roll"; }
 
   // Rolls for the player whose turn it is. Gives what happened: { who, dice, from, land, kind, to, bonus, over, won }.
@@ -175,5 +180,5 @@
   }
 
   g.SnakesEngine = { LIMITS: LIMITS, HEAD: HEAD, TONGUE: TONGUE, LADDER: LADDER, rowOf: rowOf, colOf: colOf, centre: centre, squareAt: squareAt, thick: thick, snakeLine: snakeLine, ladderLine: ladderLine,
-    snakeSquares: snakeSquares, ladderSquares: ladderSquares, occupied: occupied, problems: problems, makeBoard: makeBoard, newGame: newGame, roll: roll, asked: asked, answer: answer };
+    snakeSquares: snakeSquares, ladderSquares: ladderSquares, occupied: occupied, problems: problems, makeBoard: makeBoard, newGame: newGame, roll: roll, asked: asked, answer: answer, remove: remove };
 })(globalThis);
