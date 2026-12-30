@@ -191,7 +191,7 @@
   $("[data-sections]").addEventListener("change", (e) => { const [id, i] = e.target.value.split("/").map(Number); material.find((m) => m.id === id).sections[i].on = e.target.checked; found(); });
   const tickAll = (on) => { usable().forEach((m) => m.sections.forEach((s) => { s.on = on; })); all("[data-sections] input").forEach((x) => { x.checked = on; }); found(); };
   $("[data-all]").addEventListener("click", () => tickAll(true)); $("[data-none]").addEventListener("click", () => tickAll(false));
-  $("[data-n]").addEventListener("input", () => { nTouched = true; quick(); }); $("[data-put]").addEventListener("change", () => { nTouched = false; found(); });
+  $("[data-n]").addEventListener("input", () => { nTouched = true; quick(); }); $("[data-put]").addEventListener("change", found);
 
   // The picture: cards are dealt from a deck as the real work goes on. "part" is how much is done, from 0 to 1. Nothing waits for it.
   let scraps = [], part = 0;
@@ -214,7 +214,7 @@
   }
   function add(made, note, ai) {
     if ($("[data-put]").value === "replace") cards = [];
-    made = made.slice(0, room()).map((c) => ({ front: c.front, back: c.back, kind: c.kind, ai: !!ai })); cards = cards.concat(made); past = []; nTouched = false; $("[data-put]").value = "add"; $("[data-put-box]").hidden = !cards.length;
+    made = made.slice(0, room()).map((c) => ({ front: c.front, back: c.back, kind: c.kind, ai: !!ai })); cards = cards.concat(made); past = []; $("[data-put]").value = "add"; $("[data-put-box]").hidden = !cards.length;
     changed(); stage(1, plural(made.length, "card") + " ready." + (note ? " " + note : "")); found(); showStage();
   }
   function wanted() { const n = Math.round(Number($("[data-n]").value)); if (!(n >= 1)) { say("Type how many cards you want.", true); $("[data-n]").focus(); return 0; } return Math.min(n, LIMIT - had().length); }
@@ -326,6 +326,7 @@
     const el = e.target, k = el.name; if (!k) return;
     design[k] = el.type === "checkbox" ? el.checked : k === "per" ? Number(el.value) : el.value;
     if (k === "theme") { Object.assign(design, themeColours(el.value)); fillForm(); }
+    if (k === "turn" && design.sides !== "fold") { design.sides = el.value === "landscape" ? "short" : "long"; fillForm(); }   // the flip edge that suits this direction
     if (!["format", "slides", "cut", "theme", "front", "back", "ink", "line"].includes(k)) cards.forEach((c) => { c.fitFront = c.fitBack = 1; });   // the words may fit now, so shrinking starts again
     changed(); redesign();
   });
