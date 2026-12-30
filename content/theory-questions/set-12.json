@@ -1266,24 +1266,24 @@
    },
    {
     "no": "11",
-    "context": "<p>People must weigh at least 50 kg to give blood. The staff type the weight into the Weight_kg field. The Phone field must not be left empty.</p>",
+    "context": "<p>Only people aged from 18 to 60 can give blood. The staff type the age into the Age field. The Phone field must not be left empty.</p>",
     "parts": [
      {
       "no": "(a)",
       "word": "Identify",
-      "q": "Identify the validation check that makes sure that a person is heavy enough to give blood.",
+      "q": "Identify the validation check that makes sure the age is one that is allowed.",
       "marks": 1,
       "points": [
-       "Limit check"
+       "Range check"
       ],
       "asks": "Write the name of one check.",
       "model": [
        [
-        "A limit check",
+        "A range check",
         1
        ]
       ],
-      "why": "The rule has only one limit, which is the lowest weight.",
+      "why": "The rule has a lowest value and a highest value.",
       "mistake": "Writing “length check”. This counts the characters and does not test the value.",
       "lesson": "stage-2-design"
      },
