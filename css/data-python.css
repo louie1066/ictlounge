@@ -26,6 +26,9 @@
 .dp-out > * + * { margin-top: 10px; }
 .dp-out p { margin: 0; }
 .dp-out .dp-text { margin: 0; max-height: 320px; overflow: auto; font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Printed columns, such as info(): no wrapping, or the columns do not line up. The smaller letters fit a phone */
+.dp-out .dp-cols { white-space: pre; overflow-wrap: normal; }
+@media (max-width: 767.98px) { .dp-out .dp-cols { font-size: 0.8rem; } }
 .dp-table { max-height: 420px; overflow: auto; border: 1px solid var(--border); }
 .dp-table table { width: auto; min-width: 0; margin: 0; border-collapse: collapse; font-size: 0.95rem; }
 .dp-table th, .dp-table td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four stations are ranked by trips, biggest first, with ascending=False. A has 90 trips, B 120, C 90 and D 60. The normal rank is A 2.5, B 1, C 2.5 and D 4. With method="min" it is A 2, B 1, C 2 and D 4. A and C are a tie.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ranking when there is a tie</text>
+  <rect x="60" y="56" width="520" height="44" rx="10" fill="#0b1220"/>
+  <text x="122.0 134.0 146.0 158.0 170.0 182.0 194.0 206.0 218.0 230.0 242.0 254.0 266.0 278.0 290.0 302.0 314.0 326.0 338.0 350.0 362.0 374.0 386.0 398.0 410.0 422.0 434.0 446.0 458.0 470.0 482.0 494.0 506.0" y="85.2" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">df[</tspan><tspan fill="#86efac">"trips"</tspan><tspan fill="#e2e8f0">].rank(ascending=</tspan><tspan fill="#93c5fd">False</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <rect x="40" y="120" width="560" height="220" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="41" y="121" width="558" height="43" fill="#f1f5f9"/>
+  <text x="48" y="149.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station</text>
+  <text x="178" y="149.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trips</text>
+  <text x="288" y="149.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rank</text>
+  <text x="418" y="149.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">method="min"</text>
+  <rect x="42" y="166" width="126" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="48" y="193.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">A</text>
+  <rect x="172" y="166" width="106" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="178" y="193.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">90</text>
+  <rect x="282" y="166" width="126" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="288" y="193.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2.5</text>
+  <rect x="412" y="166" width="186" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="418" y="193.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="48" y="237.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">B</text>
+  <text x="178" y="237.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">120</text>
+  <text x="288" y="237.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="418" y="237.92000000000002" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="42" y="254" width="126" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="48" y="281.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">C</text>
+  <rect x="172" y="254" width="106" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="178" y="281.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">90</text>
+  <rect x="282" y="254" width="126" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="288" y="281.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2.5</text>
+  <rect x="412" y="254" width="186" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="418" y="281.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="48" y="325.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">D</text>
+  <text x="178" y="325.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">60</text>
+  <text x="288" y="325.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="418" y="325.92" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <path d="M170 120V340" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M280 120V340" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M410 120V340" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 164H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 208H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 252H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 296H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="358" width="296" height="106" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="164.0" y="394.0" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Normal rank</text>
+  <text x="164.0" y="420.0" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">A and C share places</text>
+  <text x="164.0" y="446.0" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">2 and 3: both get 2.5</text>
+  <rect x="328" y="358" width="296" height="106" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="476.0" y="394.0" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">method="min"</text>
+  <text x="476.0" y="420.0" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">A and C both get</text>
+  <text x="476.0" y="446.0" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">the smaller place: 2</text>
+</svg>
