@@ -1,0 +1,58 @@
+{
+ "title": "Chatbots Basic: Build a Bot That Talks Back",
+ "page_title": "Build a Chatbot in Python: Free Beginner Course",
+ "intro": "Build a chatbot in Python, one new skill at a time. You start with a bot that says two lines and finish with one that has its own topic, jokes and personality. Everything runs on the page.",
+ "description": "A free Python chatbot course for ages 12 and up. Build a rule-based bot with keywords, random replies and memory, and run it in your browser.",
+ "level": "Beginner",
+ "teaches": "Building a rule-based chatbot in Python: input and replies, loops, keywords, dictionaries, lists, importing a file, random replies, functions and testing",
+ "before": "You need a little Python: variables, input and print, if statements and loops. New to Python? Do Sections 1 to 6 of <a href=\"../python-course/index.html\">Python Basic</a> first. For ages 12 and up, and for adults.",
+ "device_note": "Works on a computer, tablet or phone. A keyboard makes the typing easier.",
+ "how": [
+  "<strong>One bot:</strong> you build a cheerful bot called Biscuit. Every lesson gives it one new ability.",
+  "<strong>Learn:</strong> each lesson explains one idea. Click <strong>Try it</strong> to run and change the example.",
+  "<strong>Practise:</strong> in a task, you write the code. <strong>Submit</strong> chats with your bot, checks its replies and tells you what to fix.",
+  "<strong>Rules, not AI:</strong> your bot follows rules that you write. It is not a real AI, and it sends nothing anywhere.",
+  "<strong>Bonus challenges:</strong> these are extra. You can skip them.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the task.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
+  "<strong>Certificate:</strong> finish the last lesson to claim it."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Your First Chatbot",
+   "summary": "Plan a short chat, reply to what people type, keep the chat going and write your first rules.",
+   "file": "section-1.json",
+   "picture": {
+    "src": "chatbot-course/section-1-first-chatbot.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Biscuit the chatbot answers Hello with Hi, Zoe"
+   }
+  },
+  {
+   "number": 2,
+   "title": "A Bot with Lots to Say",
+   "summary": "Tidy up messages, keep rules in a dictionary, import ten more and make replies random.",
+   "file": "section-2.json",
+   "picture": {
+    "src": "chatbot-course/section-2-lots-to-say.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A rule book with the keywords cat, joke and pizza, a dice and Biscuit"
+   }
+  },
+  {
+   "number": 3,
+   "title": "Finish It Like a Pro",
+   "summary": "Split the bot into functions, test it with strange messages, then design a bot of your own.",
+   "file": "section-3.json",
+   "picture": {
+    "src": "chatbot-course/section-3-finish-like-a-pro.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A tested chatbot: a checklist with ticks, a gear, a wrench and Biscuit"
+   }
+  }
+ ]
+}

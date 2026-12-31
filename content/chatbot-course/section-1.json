@@ -1,0 +1,1675 @@
+{
+ "lessons": [
+  {
+   "id": "meet-a-chatbot",
+   "title": "Meet a Chatbot",
+   "summary": "Talk to a finished bot, find out how it picks a reply and write its first lines.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Say hello to Biscuit",
+     "html": "<p>This is Biscuit, a finished chatbot. Click <strong>Try it</strong>, then <strong>Run</strong>, and have a chat.</p>",
+     "code": [
+      "my_rules = {",
+      "    \"cat\": [\"Meow!\"],",
+      "    \"game\": [\"I win at tag.\"],",
+      "    \"pizza\": [\"Save me a slice!\"],",
+      "    \"robot\": [\"Beep. I mean, hello.\"],",
+      "    \"space\": [\"I get spacesick.\"],",
+      "}",
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \").lower()",
+      "    for mark in \"!?.,'\":",
+      "        msg = msg.replace(mark, \"\")",
+      "    words = msg.split()",
+      "    if \"bye\" in words:",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    reply = \"Try cat or game.\"",
+      "    for key in my_rules:",
+      "        if key in words:",
+      "            reply = my_rules[key][0]",
+      "            break",
+      "    print(bot, reply)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: I have a cat\nBiscuit: Meow!\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li>Type your name first.</li><li>Try the words <code>cat</code>, <code>game</code>, <code>pizza</code>, <code>robot</code> or <code>space</code>.</li><li>Type <code>bye</code> to end the chat.</li><li>The code may look long. You will understand every line by the end of Section 2.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "How a rule bot picks a reply",
+     "html": "<p>Biscuit is a chatbot that follows rules.</p><!--term--><p>Each time you send a message, Biscuit looks through its rules.</p><!--term--><!--term--><ul><li>Biscuit reads your message.</li><li>It looks for a keyword that it knows.</li><li>It sends the reply that goes with that keyword.</li><li>It does not think about what you mean. It only looks for words.</li></ul>",
+     "terms": [
+      {
+       "word": "Chatbot",
+       "say": "A program you talk to by sending messages."
+      },
+      {
+       "word": "Rule",
+       "say": "A keyword and the reply that goes with it.",
+       "eg": "cat: Meow!",
+       "mark": "cat"
+      },
+      {
+       "word": "Keyword",
+       "say": "A word the bot looks for in your message.",
+       "eg": "I have a cat",
+       "mark": "cat"
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/chatbot-finds-keyword.svg",
+      "alt": "A speech bubble holds the message Do you like pizza? with the word pizza highlighted. An arrow points down to a rule box that reads: keyword pizza, reply Save me a slice!",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Biscuit has these rules. cat: Meow! game: I win at tag. pizza: Save me a slice! If nothing matches: Try cat or game. You type: Do you like pizza? What does Biscuit reply?",
+     "options": [
+      "Save me a slice!",
+      "Meow!",
+      "I win at tag.",
+      "Try cat or game."
+     ],
+     "answer": 0,
+     "explain": "The message holds the keyword pizza, so Biscuit uses the pizza rule.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Plan a short chat",
+     "html": "<p>Good bots start on paper. Write down what the user says and what the bot says back.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What you say</th><th scope=\"col\">What Biscuit says</th></tr></thead><tbody><tr><td>(you open the chat)</td><td>Hello, I am Biscuit.<br>I love crumbs.<br>What is your name?</td></tr><tr><td>Zoe</td><td>Hi Zoe</td></tr><tr><td>Do you like pizza?</td><td>Save me a slice!</td></tr><tr><td>bye</td><td>Bye Zoe</td></tr></tbody></table></div><ul><li>A plan shows you which lines you need to write.</li><li>You will write the first three lines of this plan soon.</li><li>The other lines come in later lessons.</li></ul>",
+     "image": {
+      "src": "chatbot-course/plan-a-chat.svg",
+      "alt": "A chat plan in two columns headed You say and Biscuit says. The first row pairs open the chat with Hello, I am Biscuit. The second row pairs Zoe with Hi Zoe, and the third pairs bye with Bye Zoe.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make your bot speak",
+     "html": "<p>A bot speaks with <code>print()</code>. The bot's name is kept in a variable called <code>bot</code>.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Hello!\")",
+      "print(bot, \"I like crumbs.\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Biscuit: Hello!\nBiscuit: I like crumbs.</code></pre><ul><li><code>bot = \"Biscuit:\"</code> stores the name once.</li><li><code>print(bot, \"Hello!\")</code> shows the name, then the words.</li><li>The comma puts one space between them.</li><li>Words inside quotes are shown just as you type them.</li></ul>",
+     "cheat": [
+      {
+       "code": "bot = \"Biscuit:\"",
+       "say": "Stores the bot's name in a variable."
+      },
+      {
+       "code": "print(bot, \"Hello!\")",
+       "say": "Shows the name and then the words."
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so that Biscuit says two lines.",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "[[print]](bot, \"Hello!\")",
+      "print([[bot]], \"I like crumbs.\")"
+     ],
+     "extra": [
+      "input",
+      "\"bot\""
+     ],
+     "explain": "print shows a line. bot without quotes is the variable, so it gives Biscuit: on screen."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the runaway words",
+     "html": "<p>Biscuit should say three lines. Run the program. You get an error and no chat at all.</p><p>One line has lost a quote mark. Find it and fix it. Do not change the words.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Hello!\")",
+      "print(bot, \"I found a crumb.)",
+      "print(bot, \"It is mine now.\")"
+     ],
+     "hint": "Text needs a quote mark at the start and at the end. Check each print line for both.",
+     "tests": [
+      {
+       "name": "The chat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Biscuit: Hello",
+         "label": "Says Hello!",
+         "fail": "The first line should say Hello! after the bot's name."
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: I found a crumb",
+         "label": "Says I found a crumb.",
+         "fail": "The second line should say I found a crumb."
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: It is mine now",
+         "label": "Says It is mine now.",
+         "fail": "The last line should say It is mine now."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Hello!\")",
+      "print(bot, \"I found a crumb.\")",
+      "print(bot, \"It is mine now.\")"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "Biscuit: Moo",
+      "bot Moo",
+      "Biscuit:Moo",
+      "bot: Moo"
+     ],
+     "answer": 0,
+     "explain": "bot has no quotes, so Python shows what is stored in it. The comma adds one space. Biscuit is not really a cow.",
+     "pos": 3,
+     "code": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Moo\")"
+     ],
+     "predict": true
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Biscuit's first three lines",
+     "html": "<p>Make Biscuit say the first three lines of the plan, in this order. Use <code>print(bot, ...)</code> for each one.</p><ol><li><code>Hello, I am Biscuit.</code></li><li><code>I love crumbs.</code></li><li><code>What is your name?</code></li></ol><p>Biscuit cannot hear the answer yet. That is the next lesson.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "# Write three print lines here",
+      ""
+     ],
+     "hint": "Each line looks like print(bot, \"...\"). Put the words inside the quotes.",
+     "tests": [
+      {
+       "name": "The first lines",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Biscuit: Hello, I am Biscuit",
+         "label": "Says Hello, I am Biscuit.",
+         "fail": "Add the line print(bot, \"Hello, I am Biscuit.\")"
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: I love crumbs",
+         "label": "Says I love crumbs.",
+         "fail": "Add a second line that says I love crumbs."
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: What is your name",
+         "label": "Says What is your name?",
+         "fail": "Add a third line that says What is your name?"
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^print\\(\\s*bot\\s*,",
+       "min": 3,
+       "label": "Uses print(bot, ...) three times",
+       "fail": "Start each of the three lines with print(bot, and then the words."
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Hello, I am Biscuit.\")",
+      "print(bot, \"I love crumbs.\")",
+      "print(bot, \"What is your name?\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): a grumpy Biscuit",
+     "html": "<p>This task is extra. You can go on without it.</p><p>Biscuit got out of bed on the wrong side. Write <strong>three or more</strong> grumpy lines of your own, each with <code>print(bot, \"...\")</code>.</p><p>Leave out <code>I love crumbs</code>. Grumpy bots do not admit to loving anything.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "# Write three grumpy lines here",
+      ""
+     ],
+     "hint": "Write three lines like print(bot, \"Oh. It is you.\"), with your own words.",
+     "tests": [
+      {
+       "name": "Grumpy chat",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Biscuit:",
+         "label": "Biscuit speaks",
+         "fail": "Print your lines with print(bot, ...)."
+        },
+        {
+         "type": "output_lacks",
+         "text": "I love crumbs",
+         "label": "Does not say I love crumbs",
+         "fail": "Take out I love crumbs. This Biscuit is too grumpy for that."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^print\\(\\s*bot\\s*,\\s*[\\\"']",
+       "min": 3,
+       "label": "Has three or more lines",
+       "fail": "Write at least three lines that start with print(bot, and then your words in quotes."
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Oh. It is you.\")",
+      "print(bot, \"My crumbs are stale.\")",
+      "print(bot, \"Go away, please.\")"
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>You have met Biscuit, planned a chat and written its first lines. Next, Biscuit learns to listen.</p>",
+     "remember": [
+      "A rule-based bot does not understand you. It looks for keywords.",
+      "Plan the chat first, then write the code.",
+      "<code>print(bot, \"...\")</code> makes your bot speak."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-listen-reply",
+   "title": "Ask, Listen, Reply",
+   "summary": "Use input() so that Biscuit can ask a question, remember the answer and greet you by name.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A bot that listens",
+     "html": "<p>Biscuit can now ask questions. Click <strong>Try it</strong>, then <strong>Run</strong>, and answer them.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "snack = input(\"Best snack? \")",
+      "print(bot, \"I love\", snack)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nBest snack? toast\nBiscuit: I love toast</code></pre><ul><li>Biscuit asks for your name and uses it.</li><li>Then it asks for your best snack.</li><li>Biscuit loves every snack. It has no standards.</li></ul>",
+     "new": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask, store, reply",
+     "html": "<p>A chat has three moves: ask a question, store the answer, reply.</p><p><code>input()</code> shows the question and waits for you to type.</p>",
+     "code": [
+      "name = input(\"Your name? \")",
+      "print(\"Nice name,\", name)"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Sam\nNice name, Sam</code></pre><ul><li><code>input(\"Your name? \")</code> asks the question.</li><li>It gives back the words that you typed.</li><li><code>name =</code> stores those words in a variable.</li><li><code>print()</code> uses the variable in the reply.</li></ul>",
+     "cheat": [
+      {
+       "code": "name = input(\"Your name? \")",
+       "say": "Asks a question and stores the answer in name."
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/ask-store-reply.svg",
+      "alt": "Three steps from left to right, joined by arrows. Ask: the bot says Your name? Store: a box labelled name holds Zoe. Reply: the bot says Hi Zoe.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Join words neatly",
+     "html": "<p>Sometimes a comma leaves a space where you do not want one. Use <code>+</code> to join pieces of text exactly.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name, \"!\")",
+      "print(bot, \"Hi \" + name + \"!\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Sam\nBiscuit: Hi Sam !\nBiscuit: Hi Sam!</code></pre><ul><li>A comma in <code>print()</code> adds a space, even before the <code>!</code>.</li><li><code>+</code> joins text and adds nothing.</li><li>With <code>+</code>, type the space yourself: <code>\"Hi \"</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"Hi \" + name + \"!\"",
+       "say": "Joins text with no extra spaces."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the last line shows if you type Rex. Choose your answer, then run it to check.",
+     "options": [
+      "Hi name",
+      "Hi Rex",
+      "Rex Hi",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "\"name\" is in quotes, so it is just the word name. Without the quotes, Python would show Rex.",
+     "pos": 1,
+     "code": [
+      "name = input(\"Pet name? \")",
+      "print(\"Hi\", \"name\")"
+     ],
+     "predict": true,
+     "answers": [
+      "Rex"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Put the conversation in order. The bot asks, listens and then replies.",
+     "code": [
+      "Biscuit: [[Your name?]]",
+      "You: Zoe",
+      "Biscuit: [[Hi Zoe]]",
+      "Biscuit: [[Best snack?]]",
+      "You: toast",
+      "Biscuit: I love toast"
+     ],
+     "extra": [
+      "I love Zoe",
+      "Hi toast"
+     ],
+     "explain": "First the bot asks for the name, then it greets you. Only then does it ask about snacks."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the forgetful bot",
+     "html": "<p>Biscuit asks for your name, then says <code>Hi nobody</code>. Rude.</p><p>The answer is typed but never stored. Fix the program so that Biscuit says <code>Hi</code> and the name you typed.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = \"nobody\"",
+      "input(\"Your name? \")",
+      "print(bot, \"Hi\", name)"
+     ],
+     "hint": "input() gives back what was typed. Put name = in front of it.",
+     "tests": [
+      {
+       "name": "Zoe",
+       "inputs": [
+        "Zoe"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hi Zoe",
+         "label": "Says Hi Zoe",
+         "fail": "Store what input() gives back in the variable name."
+        }
+       ]
+      },
+      {
+       "name": "Sam",
+       "inputs": [
+        "Sam"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hi Sam",
+         "label": "Says Hi Sam",
+         "fail": "Biscuit should use whatever name is typed."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does input() give back?",
+     "options": [
+      "The words the user typed",
+      "The question it showed",
+      "The name of the bot",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "input() shows the question, waits, then gives back what the user typed. Store it in a variable to use it later.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: greet and snack",
+     "html": "<p>Teach your bot to listen. Add code below its first two lines.</p><ol><li>Ask <code>Your name?</code> with <code>input()</code> and store the answer.</li><li>Say <code>Hi</code> and then the name.</li><li>Ask <code>Best snack?</code> and store the answer.</li><li>Say <code>I love</code> and then the snack.</li></ol>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Hello, I am Biscuit.\")",
+      "print(bot, \"I love crumbs.\")",
+      "# Ask for a name and say Hi",
+      "",
+      "# Ask for a snack and reply",
+      ""
+     ],
+     "hint": "Use name = input(\"Your name? \") and then print(bot, \"Hi\", name). Do the same for the snack.",
+     "tests": [
+      {
+       "name": "Zoe likes toast",
+       "inputs": [
+        "Zoe",
+        "toast"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hi Zoe",
+         "label": "Says Hi Zoe",
+         "fail": "After the name, say Hi and then the name."
+        },
+        {
+         "type": "output_has",
+         "text": "I love toast",
+         "label": "Says I love toast",
+         "fail": "After the snack, say I love and then the snack."
+        }
+       ]
+      },
+      {
+       "name": "Sam likes soup",
+       "inputs": [
+        "Sam",
+        "soup"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hi Sam",
+         "label": "Says Hi Sam",
+         "fail": "Use the variable in your greeting, not one fixed name."
+        },
+        {
+         "type": "output_has",
+         "text": "I love soup",
+         "label": "Says I love soup",
+         "fail": "Use the variable for the snack, not one fixed snack."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Hello, I am Biscuit.\")",
+      "print(bot, \"I love crumbs.\")",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "snack = input(\"Best snack? \")",
+      "print(bot, \"I love\", snack)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): two answers, one line",
+     "html": "<p>This task is extra. You can go on without it.</p><p>Ask two questions: <code>Best colour?</code> and then <code>Best animal?</code> Reply with <strong>one line</strong> that has the colour and then the animal side by side.</p><p>For the answers blue and cat, Biscuit could say <code>Wow, a blue cat</code>.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "# Ask two questions",
+      "",
+      "# Reply with both answers",
+      ""
+     ],
+     "hint": "Store the answers in two variables, then print them one after the other: print(bot, \"A\", colour, animal)",
+     "tests": [
+      {
+       "name": "Red dog",
+       "inputs": [
+        "red",
+        "dog"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "red dog",
+         "label": "Says red dog",
+         "fail": "Put the colour and then the animal next to each other in one line."
+        }
+       ]
+      },
+      {
+       "name": "Green frog",
+       "inputs": [
+        "green",
+        "frog"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "green frog",
+         "label": "Says green frog",
+         "fail": "Use your two variables, so that any answers work."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "colour = input(\"Best colour? \")",
+      "animal = input(\"Best animal? \")",
+      "print(bot, \"A\", colour, animal)"
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Biscuit can ask, listen and reply. The chat still ends very quickly, so next you make it last.</p>",
+     "remember": [
+      "input() gives back what the user typed. Store it in a variable to use it later.",
+      "Ask, store, reply: that is one turn of a chat.",
+      "<code>+</code> joins text with no extra spaces."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keep-the-chat-going",
+   "title": "Keep the Chat Going",
+   "summary": "Use while True, an exit word and break so that the chat lasts until you say bye.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A chat that lasts",
+     "html": "<p>Now Biscuit keeps chatting until you say <code>bye</code>. Click <strong>Try it</strong>, then <strong>Run</strong>.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    print(bot, \"Tell me more.\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: I like rain\nBiscuit: Tell me more.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li>The snack question is gone for now, to keep the program short.</li><li>The new lines make a loop.</li><li>Biscuit says <code>Tell me more.</code> to everything. It is a very good listener.</li></ul>",
+     "new": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Loop until the exit word",
+     "html": "<p><code>while True:</code> repeats the indented lines again and again. <code>break</code> jumps out of the loop.</p><!--term-->",
+     "code": [
+      "while True:",
+      "    word = input(\"Type a word: \")",
+      "    if word == \"stop\":",
+      "        break",
+      "    print(\"Round we go:\", word)",
+      "print(\"All done\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Type a word: jam\nRound we go: jam\nType a word: socks\nRound we go: socks\nType a word: stop\nAll done</code></pre><ul><li><code>input()</code> is inside the loop, so it asks on every turn.</li><li>When the word is <code>stop</code>, <code>break</code> ends the loop.</li><li>Lines after the loop then run.</li></ul>",
+     "terms": [
+      {
+       "word": "Exit word",
+       "say": "A word that ends the chat.",
+       "eg": "if msg == \"bye\":",
+       "mark": "bye"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "while True:",
+       "say": "Repeats the indented lines until a break."
+      },
+      {
+       "code": "break",
+       "say": "Leaves the loop at once."
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/chat-loop.svg",
+      "alt": "A flowchart of a chat loop. Ask for a message leads to the question Is it bye? No leads to Reply, with an arrow back to Ask for a message. Yes leads to Stop.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does break do inside a loop?",
+     "options": [
+      "Leaves the loop at once",
+      "Starts the loop again",
+      "Pauses for one second",
+      "Deletes the message"
+     ],
+     "answer": 0,
+     "explain": "break jumps straight out of the loop. Python carries on with the code after it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "n goes 1, 2, 3. When n is 3, break ends the loop, and print shows 3.",
+     "pos": 3,
+     "code": [
+      "n = 0",
+      "while True:",
+      "    n = n + 1",
+      "    if n == 3:",
+      "        break",
+      "print(n)"
+     ],
+     "predict": true
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the chat loop. It must end when the user types bye.",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "[[while]] True:",
+      "    msg = input(\"You: \")",
+      "    if msg [[==]] \"bye\":",
+      "        [[break]]",
+      "    print(bot, \"Tell me more.\")"
+     ],
+     "extra": [
+      "=",
+      "for",
+      "stop"
+     ],
+     "explain": "while True keeps going. == compares the message with bye. break leaves the loop."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the bot that never stops",
+     "html": "<p>Run this program and type <code>bye</code>. Biscuit says goodbye, then carries on chatting. Some guests are like that.</p><p>Fix it so the program ends after <code>bye</code>. Click <strong>Stop</strong> if you need to end a run.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye!\")",
+      "    print(bot, \"Tell me more.\")"
+     ],
+     "hint": "Which word leaves a loop? Put it under the goodbye line, inside the if.",
+     "tests": [
+      {
+       "name": "Say hi, then bye",
+       "inputs": [
+        "hi",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Biscuit: Bye",
+         "label": "Says goodbye",
+         "fail": "Keep the goodbye line that says Bye!"
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: Tell me more",
+         "label": "Replies before the goodbye",
+         "fail": "Biscuit should still say Tell me more. to other messages."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye!\")",
+      "        break",
+      "    print(bot, \"Tell me more.\")"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: A while True loop stops by itself after ten turns.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It never stops by itself. Something inside it, such as break, has to end it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: keep Biscuit talking",
+     "html": "<p>Add a loop to your bot. On every turn:</p><ul><li>Ask <code>You:</code> with <code>input()</code>.</li><li>If the message is <code>bye</code>, say <code>Bye</code> and the name, then stop.</li><li>If not, say <code>Tell me more.</code></li></ul>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "# Write your chat loop here",
+      ""
+     ],
+     "hint": "Start with while True: and indent the rest. Inside, use msg = input(\"You: \"), then if msg == \"bye\":",
+     "tests": [
+      {
+       "name": "A short chat",
+       "inputs": [
+        "Zoe",
+        "hello",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hi Zoe",
+         "label": "Greets the user",
+         "fail": "Keep the greeting at the top."
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: Tell me more",
+         "label": "Says Tell me more.",
+         "fail": "For any message that is not bye, say Tell me more."
+        },
+        {
+         "type": "output_has",
+         "text": "Biscuit: Bye Zoe",
+         "label": "Says Bye and the name",
+         "fail": "When the message is bye, say Bye and the name."
+        }
+       ]
+      },
+      {
+       "name": "Bye at once",
+       "inputs": [
+        "Sam",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Biscuit: Bye Sam",
+         "label": "Says Bye Sam",
+         "fail": "Use the name variable in the goodbye."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Tell me more",
+         "label": "No extra reply after bye",
+         "fail": "Leave the loop with break, so nothing else is said after bye."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    print(bot, \"Tell me more.\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): count the messages",
+     "html": "<p>This task is extra. You can go on without it.</p><p>Count the messages sent before <code>bye</code>. After the goodbye, Biscuit says <code>You sent</code>, the number and <code>messages</code>.</p><p>Do not count <code>bye</code> itself.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    print(bot, \"Tell me more.\")"
+     ],
+     "hint": "Set count = 0 before the loop. Add 1 to it for each message that is not bye. Print it after the loop.",
+     "tests": [
+      {
+       "name": "Three messages",
+       "inputs": [
+        "Zoe",
+        "a",
+        "b",
+        "c",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "You sent 3 messages",
+         "label": "Counts 3 messages",
+         "fail": "Add 1 to your counter for each message that is not bye."
+        }
+       ]
+      },
+      {
+       "name": "No messages",
+       "inputs": [
+        "Sam",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "You sent 0 messages",
+         "label": "Counts 0 messages",
+         "fail": "Start the counter at 0, and do not count bye."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "count = 0",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    count = count + 1",
+      "    print(bot, \"Tell me more.\")",
+      "print(bot, \"You sent\", count,",
+      "      \"messages\")"
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Your bot can now chat for as long as you like. Next, it learns to give different replies to different messages.</p>",
+     "remember": [
+      "while True repeats until break. Always give the user a way out.",
+      "Check for the exit word before you reply."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "your-first-rules",
+   "title": "Your First Rules",
+   "summary": "Use in, if, elif and else to give your bot rules and a fallback reply.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Biscuit gets rules",
+     "html": "<p>Biscuit now has replies for cats, games and pizza. Click <strong>Try it</strong>, then <strong>Run</strong>, and test each one.</p>",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>Your name? Zoe\nBiscuit: Hi Zoe\nYou: my cat is tiny\nBiscuit: Meow!\nYou: pizza time\nBiscuit: Save me a slice!\nYou: hmm\nBiscuit: Try cat or game.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li>Each rule has a keyword and a reply.</li><li>Any other message gets <code>Try cat or game.</code></li><li><code>HELLO</code> in capitals will not match <code>hello</code> yet. You fix capitals in lesson 6.</li></ul>",
+     "new": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Is the word in there?",
+     "html": "<p>Python's <code>in</code> checks whether one piece of text is inside another. The answer is <code>True</code> or <code>False</code>.</p><!--term-->",
+     "code": [
+      "msg = \"I have a cat\"",
+      "print(\"cat\" in msg)",
+      "print(\"dog\" in msg)",
+      "print(\"hello\" in \"HELLO\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>True\nFalse\nFalse</code></pre><ul><li><code>cat</code> is inside the message, so you see <code>True</code>.</li><li><code>dog</code> is not there, so you see <code>False</code>.</li><li>Capital letters count: <code>hello</code> is not in <code>HELLO</code>.</li></ul>",
+     "terms": [
+      {
+       "word": "Keyword",
+       "say": "A word the bot looks for in your message.",
+       "eg": "\"cat\" in msg",
+       "mark": "cat"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "\"cat\" in msg",
+       "say": "True if the text cat is inside msg."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One rule after another",
+     "html": "<p>Use <code>if</code> for the first rule, <code>elif</code> for each extra rule and <code>else</code> when nothing matches.</p><!--term-->",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "msg = input(\"You: \")",
+      "if \"cat\" in msg:",
+      "    print(bot, \"Meow!\")",
+      "elif \"game\" in msg:",
+      "    print(bot, \"I win at tag.\")",
+      "else:",
+      "    print(bot, \"Try cat or game.\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>You: a game with my cat\nBiscuit: Meow!</code></pre><ul><li>Python checks the rules from the top.</li><li>It runs the first one that is true and skips the rest.</li><li><code>else</code> has no keyword. It catches everything else.</li></ul>",
+     "terms": [
+      {
+       "word": "Fallback reply",
+       "say": "What the bot says when no rule matches.",
+       "eg": "else:",
+       "mark": "else"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "if \"cat\" in msg:",
+       "say": "The first rule."
+      },
+      {
+       "code": "elif \"game\" in msg:",
+       "say": "Another rule, checked only if the ones above did not match."
+      },
+      {
+       "code": "else:",
+       "say": "The fallback, for when no rule matches."
+      }
+     ],
+     "image": {
+      "src": "chatbot-course/first-match-wins.svg",
+      "alt": "The message a game with my cat goes down a stack of three boxes. The top box, cat, matches and replies Meow! The game box and the fallback box below are greyed out and marked skipped.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "I win at tag.",
+      "Save me a slice!",
+      "Hmm.",
+      "Both replies"
+     ],
+     "answer": 0,
+     "explain": "Both keywords are in the message. The game rule comes first in the code, so it wins. The order of the words in the message does not matter.",
+     "pos": 2,
+     "code": [
+      "msg = \"pizza and a game\"",
+      "if \"game\" in msg:",
+      "    print(\"I win at tag.\")",
+      "elif \"pizza\" in msg:",
+      "    print(\"Save me a slice!\")",
+      "else:",
+      "    print(\"Hmm.\")"
+     ],
+     "predict": true
+    },
+    {
+     "type": "fill",
+     "ask": "Match each keyword to its rule.",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "msg = input(\"You: \")",
+      "if \"[[cat]]\" in msg:",
+      "    print(bot, \"Meow!\")",
+      "elif \"[[game]]\" in msg:",
+      "    print(bot, \"I win at tag.\")",
+      "[[else]]:",
+      "    print(bot, \"Try cat or game.\")"
+     ],
+     "extra": [
+      "elif",
+      "pizza"
+     ],
+     "explain": "Meow! goes with cat and tag goes with game. The last part is else, because it has no keyword."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two replies at once",
+     "html": "<p>Run this and type <code>my cat</code>. Biscuit says <code>Meow!</code> and then the fallback too.</p><p>The two rules are not joined together. Fix the program so that each message gets one reply.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "msg = input(\"You: \")",
+      "if \"cat\" in msg:",
+      "    print(bot, \"Meow!\")",
+      "if \"game\" in msg:",
+      "    print(bot, \"I win at tag.\")",
+      "else:",
+      "    print(bot, \"Try cat or game.\")"
+     ],
+     "hint": "An else belongs only to the if just above it. Change the second if into a word that joins it to the first.",
+     "tests": [
+      {
+       "name": "A cat",
+       "inputs": [
+        "my cat"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "Says Meow!",
+         "fail": "Keep the cat rule."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Try cat or game",
+         "label": "No fallback for cat",
+         "fail": "The cat message still gets the fallback. Join the rules with elif."
+        }
+       ]
+      },
+      {
+       "name": "A game",
+       "inputs": [
+        "a game"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "I win at tag",
+         "label": "Says I win at tag.",
+         "fail": "Keep the game rule."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Try cat or game",
+         "label": "No fallback for game",
+         "fail": "The fallback is only for messages with no keyword."
+        }
+       ]
+      },
+      {
+       "name": "Something else",
+       "inputs": [
+        "hmm"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Try cat or game",
+         "label": "Gives the fallback",
+         "fail": "Keep the else part with its reply."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Meow",
+         "label": "No Meow here",
+         "fail": "Only a message with cat should get Meow!"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "msg = input(\"You: \")",
+      "if \"cat\" in msg:",
+      "    print(bot, \"Meow!\")",
+      "elif \"game\" in msg:",
+      "    print(bot, \"I win at tag.\")",
+      "else:",
+      "    print(bot, \"Try cat or game.\")"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "msg holds the text I like cake. Which check is True?",
+     "options": [
+      "\"cake\" in msg",
+      "\"Cake\" in msg",
+      "\"cakes\" in msg",
+      "\"cape\" in msg"
+     ],
+     "answer": 0,
+     "explain": "Only cake appears in the message exactly as typed. A capital C or an extra s does not match.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three rules of your own",
+     "html": "<p>Add <strong>three new rules</strong> with your own keywords and replies. Write each one as an <code>elif</code> line, such as <code>elif \"dog\" in msg:</code>, above the <code>else</code>.</p><p>Keep the old rules. Use <strong>Run</strong> to try each new keyword.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    # Add three elif rules here",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "hint": "Copy the two lines of the pizza rule. Paste them three times above else, then change the keywords and replies.",
+     "tests": [
+      {
+       "name": "Old rules still work",
+       "inputs": [
+        "Zoe",
+        "cat",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Meow",
+         "label": "Still says Meow!",
+         "fail": "Keep the cat rule as it was."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye Zoe",
+         "label": "Still says goodbye",
+         "fail": "Keep the bye rule at the top of the loop."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*elif\\s+[\\\"'][^\\\"'\\n]+[\\\"']\\s+in\\s+msg",
+       "min": 6,
+       "label": "Has at least six elif rules (three old, three new)",
+       "fail": "You need three new lines like elif \"dog\" in msg: with a reply under each one."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^\\s*else\\s*:",
+       "min": 1,
+       "label": "Keeps a fallback",
+       "fail": "Keep else: and its reply at the end of the rules."
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    elif \"dog\" in msg:",
+      "        print(bot, \"Woof!\")",
+      "    elif \"rain\" in msg:",
+      "        print(bot, \"Bring a hat.\")",
+      "    elif \"book\" in msg:",
+      "        print(bot, \"I ate page two.\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus challenge (optional): two keywords, one reply",
+     "html": "<p>This task is extra. You can go on without it.</p><p>Add one rule that answers <code>Hello there!</code> when the message has <code>hi</code> <strong>or</strong> <code>hey</code>.</p><p>Each keyword needs its own <code>in msg</code>, as in <code>\"hi\" in msg or ...</code>. If you write only <code>\"hi\" or \"hey\" in msg</code>, it is always true.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "hint": "The line is elif \"hi\" in msg or \"hey\" in msg: and it goes above else.",
+     "tests": [
+      {
+       "name": "Says hello",
+       "inputs": [
+        "Zoe",
+        "hey",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hello there",
+         "label": "Answers hey",
+         "fail": "The word hey should get Hello there!"
+        }
+       ]
+      },
+      {
+       "name": "Says hi",
+       "inputs": [
+        "Sam",
+        "hi",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hello there",
+         "label": "Answers hi",
+         "fail": "The word hi should get Hello there!"
+        }
+       ]
+      },
+      {
+       "name": "Other words",
+       "inputs": [
+        "Kim",
+        "zzz",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_lacks",
+         "text": "Hello there",
+         "label": "Only for hi and hey",
+         "fail": "Your rule answers every message. Write in msg after both keywords."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "[\\\"']\\s+in\\s+msg\\s+or\\s+[\\\"'][^\\\"'\\n]+[\\\"']\\s+in\\s+msg",
+       "min": 1,
+       "label": "Joins two checks with or",
+       "fail": "Use one line like elif \"hi\" in msg or \"hey\" in msg:"
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"cat\" in msg:",
+      "        print(bot, \"Meow!\")",
+      "    elif \"game\" in msg:",
+      "        print(bot, \"I win at tag.\")",
+      "    elif \"pizza\" in msg:",
+      "        print(bot, \"Save me a slice!\")",
+      "    elif \"hi\" in msg or \"hey\" in msg:",
+      "        print(bot, \"Hello there!\")",
+      "    else:",
+      "        print(bot, \"Try cat or game.\")"
+     ],
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What you know now",
+     "html": "<p>Biscuit has rules and a fallback reply. It still cannot tell <code>CAT</code> from <code>cat</code>, and Section 2 sorts that out.</p>",
+     "remember": [
+      "Python uses the first rule that matches. The fallback goes last.",
+      "<code>\"cat\" in msg</code> is True when cat is inside the message.",
+      "Capital letters count when you match text."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Check what you know, then build a Snack Shop Bot of your own.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The whole section in ten lines",
+     "html": "<p>Here is a tiny bot that uses the ideas from this section. Click <strong>Try it</strong>, then <strong>Run</strong>, and order some tea.</p><!--term-->",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        break",
+      "    elif \"tea\" in msg:",
+      "        print(bot, \"Milk, please.\")",
+      "    else:",
+      "        print(bot, \"Say tea or bye.\")",
+      "print(bot, \"Bye!\")"
+     ],
+     "after": "<p class=\"pc-new-note pc-new-note--out\">What you see</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"What you see\"><code>You: tea?\nBiscuit: Milk, please.\nYou: soup\nBiscuit: Say tea or bye.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li><code>while True:</code> keeps the chat going.</li><li><code>input()</code> listens.</li><li><code>if</code> and <code>elif</code> hold the rules, and <code>else</code> is the fallback.</li><li><code>break</code> ends the chat, so the last line can say goodbye.</li></ul>",
+     "terms": [
+      {
+       "word": "Rule",
+       "say": "A keyword and the reply that goes with it.",
+       "eg": "elif \"tea\" in msg:",
+       "mark": "tea"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line asks for a name and keeps the answer?",
+     "options": [
+      "name = input(\"Name? \")",
+      "input(\"name = Name? \")",
+      "name = print(\"Name? \")",
+      "print(input, \"name\")"
+     ],
+     "answer": 0,
+     "explain": "input() asks and gives back the answer. name = stores it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "Cake time",
+      "Tea time",
+      "No time",
+      "I want cake"
+     ],
+     "answer": 0,
+     "explain": "tea is not in the message, so Python moves on. cake is in it, so that rule runs.",
+     "pos": 1,
+     "code": [
+      "msg = \"I want cake\"",
+      "if \"tea\" in msg:",
+      "    print(\"Tea time\")",
+      "elif \"cake\" in msg:",
+      "    print(\"Cake time\")",
+      "else:",
+      "    print(\"No time\")"
+     ],
+     "predict": true
+    },
+    {
+     "type": "quiz",
+     "ask": "What are the two parts of a rule?",
+     "options": [
+      "A keyword and a reply",
+      "A loop and a break",
+      "A name and a number",
+      "A quote and a comma"
+     ],
+     "answer": 0,
+     "explain": "A rule joins a keyword to the reply that goes with it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "n goes up to 4. Then 4 > 3 is True, so break ends the loop and print shows 4.",
+     "pos": 0,
+     "code": [
+      "n = 1",
+      "while True:",
+      "    if n > 3:",
+      "        break",
+      "    n = n + 1",
+      "print(n)"
+     ],
+     "predict": true
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: A rule-based bot understands what you mean.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It only looks for keywords. It would say Meow! to I do not have a cat."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the fallback reply go?",
+     "options": [
+      "In else, after the rules",
+      "In if, before the rules",
+      "Above the while line",
+      "Inside the input line"
+     ],
+     "answer": 0,
+     "explain": "else runs only when none of the checks above it were true.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete this small shop bot.",
+     "code": [
+      "bot = \"Biscuit:\"",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        [[break]]",
+      "    elif \"tea\" [[in]] msg:",
+      "        print(bot, \"Tea is 50p.\")",
+      "    [[else]]:",
+      "        print(bot, \"I sell tea.\")"
+     ],
+     "extra": [
+      "stop",
+      "on",
+      "elif"
+     ],
+     "explain": "break leaves the loop, in looks for the keyword, and else gives the fallback."
+    },
+    {
+     "type": "code",
+     "title": "Project: Snack Shop Bot",
+     "html": "<p>Biscuit has a job at a snack shop and has promised not to eat the stock. Build the bot.</p><ol><li>Say a greeting that has the words <code>Snack Shop</code>.</li><li>Ask <code>Your name?</code> and say <code>Hi</code> and the name.</li><li>Chat in a loop, asking <code>You:</code> each time.</li><li>Add the three rules in the table.</li><li>For any other message, say <code>I sell apples, juice and cake.</code></li><li>When the message is <code>bye</code>, say <code>Bye</code> and the name, then stop.</li></ol><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Keyword</th><th scope=\"col\">The reply must have</th></tr></thead><tbody><tr><td>apple</td><td><code>30p</code></td></tr><tr><td>juice</td><td><code>80p</code></td></tr><tr><td>cake</td><td><code>90p</code></td></tr></tbody></table></div><p>Word the price replies as you like. Only say a price in the reply for that snack.</p>",
+     "starter": [
+      "bot = \"Biscuit:\"",
+      "# 1. Greet the customer",
+      "",
+      "# 2. Ask the name and say Hi",
+      "",
+      "# 3. Loop: bye, three snacks",
+      "#    and a fallback",
+      ""
+     ],
+     "hint": "Build one part at a time and click Run. The loop starts with while True:, then msg = input(\"You: \"), then if msg == \"bye\":",
+     "tests": [
+      {
+       "name": "One apple",
+       "inputs": [
+        "Zoe",
+        "apple",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Snack Shop",
+         "label": "Greets with Snack Shop",
+         "fail": "Start with a greeting that has the words Snack Shop."
+        },
+        {
+         "type": "output_has",
+         "text": "Hi Zoe",
+         "label": "Says Hi Zoe",
+         "fail": "Ask for the name and say Hi and the name."
+        },
+        {
+         "type": "output_has",
+         "text": "30p",
+         "label": "Gives the apple price",
+         "fail": "A message with apple should get a reply with 30p."
+        },
+        {
+         "type": "output_lacks",
+         "text": "80p",
+         "label": "No juice price for apple",
+         "fail": "Only give the juice price when the message has juice."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye Zoe",
+         "label": "Says Bye Zoe",
+         "fail": "When the message is bye, say Bye and the name."
+        }
+       ]
+      },
+      {
+       "name": "Juice and cake",
+       "inputs": [
+        "Sam",
+        "some juice please",
+        "one cake",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "80p",
+         "label": "Gives the juice price",
+         "fail": "A message with juice should get a reply with 80p, even inside a longer message."
+        },
+        {
+         "type": "output_has",
+         "text": "90p",
+         "label": "Gives the cake price",
+         "fail": "A message with cake should get a reply with 90p."
+        },
+        {
+         "type": "output_lacks",
+         "text": "30p",
+         "label": "No apple price here",
+         "fail": "Only give the apple price when the message has apple."
+        }
+       ]
+      },
+      {
+       "name": "Not on the menu",
+       "inputs": [
+        "Kim",
+        "soup",
+        "bye"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "I sell apples, juice and cake",
+         "label": "Gives the fallback",
+         "fail": "For other messages, say I sell apples, juice and cake."
+        },
+        {
+         "type": "output_lacks",
+         "text": "30p",
+         "label": "No apple price for soup",
+         "fail": "The fallback should not give a price."
+        },
+        {
+         "type": "output_lacks",
+         "text": "90p",
+         "label": "No cake price for soup",
+         "fail": "The fallback should not give a price."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye Kim",
+         "label": "Says Bye Kim",
+         "fail": "Use the name variable in the goodbye."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "bot = \"Biscuit:\"",
+      "print(bot, \"Welcome to the\")",
+      "print(bot, \"Snack Shop!\")",
+      "name = input(\"Your name? \")",
+      "print(bot, \"Hi\", name)",
+      "while True:",
+      "    msg = input(\"You: \")",
+      "    if msg == \"bye\":",
+      "        print(bot, \"Bye\", name)",
+      "        break",
+      "    elif \"apple\" in msg:",
+      "        print(bot, \"Apple: 30p\")",
+      "    elif \"juice\" in msg:",
+      "        print(bot, \"Juice: 80p\")",
+      "    elif \"cake\" in msg:",
+      "        print(bot, \"Cake: 90p\")",
+      "    else:",
+      "        print(bot, \"I sell apples,\",",
+      "              \"juice and cake.\")"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}
