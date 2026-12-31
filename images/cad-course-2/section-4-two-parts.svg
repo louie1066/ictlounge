@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A tube and its cap, with an arrow to show that the cap goes into the tube</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M70 110V280C70 318 210 318 210 280V110" fill="#69db7c" stroke="#14532d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="140" cy="110" rx="70" ry="24" fill="#b2f2bb" stroke="#14532d" stroke-width="3"/><ellipse cx="140" cy="111" rx="54" ry="17" fill="#2b8a3e"/>
+  <path d="M300 90V104C300 128 400 128 400 104V90" fill="#ffa94d" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="350" cy="90" rx="50" ry="17" fill="#ffd8a8" stroke="#7c2d12" stroke-width="3"/>
+  <path d="M312 68V88C312 104 388 104 388 88V68" fill="#ffa94d" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="350" cy="68" rx="38" ry="13" fill="#ffd8a8" stroke="#7c2d12" stroke-width="3"/>
+  <path d="M296 62C250 36 196 42 162 78" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

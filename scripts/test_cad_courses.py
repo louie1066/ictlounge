@@ -28,18 +28,18 @@ MOUNT = """() => new Promise((done, fail) => {
 
 class Tool:
     """The 3D tool, used as a learner uses it."""
-    def __init__(self, page):
-        self.page = page
+    def __init__(self, page, scope=".shot"):
+        self.page, self.scope = page, scope
 
     def at(self, sel):
-        return self.page.locator(".shot " + sel)
+        return self.page.locator(f"{self.scope} {sel}")
 
     def type(self, box, value):
         box.fill(str(value))
         box.press("Tab")
 
     def section(self, name):
-        s = self.page.locator(".shot .c3-section").filter(has=self.page.locator("h3", has_text=name)).first
+        s = self.at(".c3-section").filter(has=self.page.locator("h3", has_text=name)).first
         fold = s.locator("xpath=ancestor::details[1]")
         if fold.count() and not fold.evaluate("d => d.open"):
             fold.locator("summary").click()
@@ -49,7 +49,10 @@ class Tool:
         k, a = op[0], op[1:]
         items = self.at(".c3-list .c3-item")
         if k == "add":
-            self.at(".c3-shape").filter(has=self.page.get_by_text(a[0], exact=True)).click()
+            b = self.at(".c3-shape").filter(has=self.page.get_by_text(a[0], exact=True))
+            if not b.is_visible():         # a narrow screen shows one kind of shape at a time
+                self.at(f'[data-tab="{"draw" if a[0] == "Text" else "flat" if a[0] in ("Star", "Heart", "Hexagon") else "solid"}"]').click()
+            b.click()
         elif k == "field":
             label = self.at("label.c3-field").filter(has=self.page.locator("span", has_text=a[0])).first
             self.type(label.locator("input"), a[1])

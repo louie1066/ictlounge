@@ -1,0 +1,1000 @@
+{
+ "lessons": [
+  {
+   "id": "the-box",
+   "title": "The Box",
+   "summary": "Plan the walls with a short sum, then make a hollow box.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>You will make a small box for keys or coins, with a lid that stays on. The box and the lid are two separate parts, printed side by side.</p>",
+     "image": {
+      "src": "cad-course-2/box-3.webp",
+      "alt": "The finished box and lid. The open purple box has a half round notch in the top of its front wall, and the yellow lid lies in front of it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Walls from two sizes",
+     "html": "<p>You choose the outside size and the <strong>wall thickness</strong>. The inside is smaller by two walls, one on each side.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Direction</th><th scope=\"col\">Sum</th><th scope=\"col\">Inside</th></tr></thead><tbody><tr><td>Width</td><td>80 - 3 - 3</td><td>74 mm</td></tr><tr><td>Depth</td><td>60 - 3 - 3</td><td>54 mm</td></tr></tbody></table></div><p>The hole for the inside starts at Above base 3, so the floor is 3 mm thick.</p>",
+     "terms": [
+      {
+       "word": "Wall thickness",
+       "say": "How thick the side of a hollow object is.",
+       "eg": "3 mm"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/box-walls.svg",
+      "alt": "The box cut in half, seen from the front. It is 80 mm wide outside and 74 mm wide inside, with walls and a floor 3 mm thick.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Inside size",
+       "say": "Outside size - 2 × wall thickness"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A box is 100 mm wide outside, with walls 2 mm thick. How wide is the inside?",
+     "options": [
+      "96 mm",
+      "98 mm",
+      "104 mm",
+      "50 mm"
+     ],
+     "answer": 0,
+     "explain": "There are two walls: 100 - 2 - 2 = 96 mm.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Box 1: the hollow box",
+     "html": "<p>The inside is a hole that is taller than the space left in the box, so the top is open.</p><ol><li>Press <strong>Box</strong>. Size: <strong>80, 60, 40</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Purple</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>74, 54, 40</strong>. Position: <strong>0, 0, 3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "box",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "box",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "The box is hollow, with a floor",
+       "fail": "Make the inside a hole and group it with the box.",
+       "kind": "box",
+       "middle": true,
+       "floor": 3
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 80, 60, 40. Position: 0, 0, 0. Pick Purple.",
+      "Press Box. Size: 74, 54, 40. Position: 0, 0, 3. Press Make hole.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "No floor? The hole's Above base must be 3. Select it before you group, and check its Position.",
+     "done": "The box is hollow, with 3 mm walls and floor.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/box-1.webp",
+      "alt": "An open purple box with thin walls and a floor.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Write down your inside size. The lid depends on it.</p>",
+     "remember": [
+      "Inside size is the outside size take away two walls.",
+      "The hole starts as high as the floor is thick."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-lid-that-fits",
+   "title": "A Lid That Fits",
+   "summary": "Leave a small gap round the lip, so the lid goes on without getting stuck.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same size will not fit",
+     "html": "<p>The lid has a <strong>lip</strong>: a raised ring that goes inside the box.</p><!--term--><p>A lip of 74 mm will not go into a 74 mm box. Printed plastic spreads a little, so you must leave room. This room is the <strong>clearance</strong>. Designers also talk about <strong>tolerance</strong>: how far a real size may be from the planned size.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Lip",
+       "say": "A raised edge on a lid that goes inside the box.",
+       "eg": "Under the lid of a lunch box"
+      },
+      {
+       "word": "Clearance",
+       "say": "A small gap left so that two parts can fit together.",
+       "eg": "0.3 mm on each side"
+      },
+      {
+       "word": "Tolerance",
+       "say": "How far a real size may be from the planned size.",
+       "eg": "A print 0.2 mm too wide"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/lid-gap.svg",
+      "alt": "The lid on the box, cut in half. The inside of the box is 74 mm and the lip is 73.4 mm, so there is a gap of 0.3 mm on each side. The gap is drawn larger than it is.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Lip",
+       "say": "The raised edge of a lid that goes inside the box"
+      },
+      {
+       "code": "Clearance",
+       "say": "The gap between two parts that fit together"
+      },
+      {
+       "code": "Tolerance",
+       "say": "How far a real size may be from the plan"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The inside of a box is 50 mm wide. You want 0.3 mm of clearance on each side. How wide is the lip?",
+     "options": [
+      "49.4 mm",
+      "49.7 mm",
+      "50.6 mm",
+      "50.3 mm"
+     ],
+     "answer": 0,
+     "explain": "There is a gap on each side: 50 - 0.3 - 0.3 = 49.4 mm.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "The lid sum",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "Our box is [[74]] mm wide inside.",
+      "Our lip is [[73.4]] mm wide.",
+      "So the gap on each side is [[0.3]] mm."
+     ],
+     "extra": [
+      "0.6",
+      "80"
+     ],
+     "explain": "74 - 73.4 = 0.6, and half of 0.6 is 0.3."
+    },
+    {
+     "type": "code",
+     "title": "Box 2: the lid",
+     "html": "<p>The lid is printed upside down, with its flat top on the plate and the lip pointing up.</p><ol><li>Press <strong>Box</strong>. Size: <strong>80, 60, 3</strong>. Position: <strong>0, −70, 0</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>73.4, 53.4, 6</strong>. Position: <strong>0, −70, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>67.4, 47.4, 10</strong>. Position: <strong>0, −70, 3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong>, <strong>Box 2</strong> and <strong>Box 3 (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "box",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           3
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           73.4,
+           53.4,
+           6
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": 2,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 3",
+          "size": [
+           67.4,
+           47.4,
+           10
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "box",
+      "stand": 2,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "Is in two separate parts",
+       "fail": "The two parts must not touch. Check their places in the steps.",
+       "is": 2
+      },
+      {
+       "type": "part",
+       "label": "The lip is 73.4 × 53.4 mm",
+       "fail": "Add the lip of the lid.",
+       "kind": "box",
+       "size": [
+        73.4,
+        53.4,
+        6
+       ]
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 80, 60, 3. Position: 0, −70, 0. Pick Yellow.",
+      "Press Box. Size: 73.4, 53.4, 6. Position: 0, −70, 2. Pick Yellow.",
+      "Press Box. Size: 67.4, 47.4, 10. Position: 0, −70, 3. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press Box, Box 2 and Box 3 (hole). Press Group."
+     ],
+     "hint": "Did the box change too? Press Undo. Select only Box, Box 2 and Box 3 (hole) before you group.",
+     "done": "You have a box and a lid with a 0.3 mm gap on each side.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/box-2.webp",
+      "alt": "An open purple box. In front of it, the yellow lid lies upside down, with its raised lip facing up.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>The gap is small, but it decides if the lid fits.</p>",
+     "remember": [
+      "Parts that fit need clearance.",
+      "0.6 mm smaller gives 0.3 mm on each side.",
+      "Printers differ, so test the fit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mend-a-tight-lid",
+   "title": "Mend a Tight Lid",
+   "summary": "Ungroup a finished part, change one size and group it again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change one part of a group",
+     "html": "<p>A group acts as one shape, so you cannot type a new size for one part of it. <strong>Ungroup</strong> gives you the parts again.</p><ol><li>Select the group.</li><li>Press <strong>Ungroup</strong>.</li><li>Change the part that is wrong.</li><li>Select the same parts and press <strong>Group</strong>.</li></ol>",
+     "image": {
+      "src": "cad-course-2/tool-ungroup.webp",
+      "alt": "A box with its lid after Ungroup. The list of shapes is outlined, and the two parts of the lid, Box and Box 2, are selected.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Ungroup, change, Group",
+       "say": "How to mend one part of a finished shape"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A lip is the same width as the inside of its box, 74 mm. What width gives 0.3 mm on each side?",
+     "options": [
+      "73.4 mm",
+      "73.7 mm",
+      "74.6 mm",
+      "68 mm"
+     ],
+     "answer": 0,
+     "explain": "Take the gap off twice: 74 - 0.3 - 0.3 = 73.4 mm.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Mend the tight lid",
+     "html": "<p>This lid has a lip as wide as the inside of the box, so it would jam. Make the lip smaller in both directions.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>, the lid. Press <strong>Ungroup</strong>.</li><li>In <strong>Shapes in your design</strong>, press <strong>Box 2</strong>. Width: <strong>73.4</strong>. Depth: <strong>53.4</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Box 2</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "design",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           3
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 40.5,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           73.4,
+           53.4,
+           6
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 35.5,
+          "color": "#f5c211"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           3
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 40.5,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           6
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 35.5,
+          "color": "#f5c211"
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "The lid does not touch the box",
+       "fail": "The lip is still too wide.",
+       "is": 2
+      },
+      {
+       "type": "part",
+       "label": "The lip is 73.4 × 53.4 mm",
+       "fail": "Change the lip, not the top of the lid.",
+       "kind": "box",
+       "size": [
+        73.4,
+        53.4,
+        6
+       ]
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "In Shapes in your design, press the second Group, the lid. Press Ungroup.",
+      "In Shapes in your design, press Box 2. Width: 73.4. Depth: 53.4.",
+      "Press Select several, then None. In Shapes in your design, press Box and Box 2. Press Group."
+     ],
+     "hint": "Is the message still about one piece? Change Box 2, the lip, not Box. Set both Width and Depth.",
+     "done": "The lip now has a gap all round.",
+     "image": {
+      "src": "cad-course-2/tight-lid.webp",
+      "alt": "A purple box with its yellow lid on top.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Designers often print, find a tight part and change one number.</p>",
+     "remember": [
+      "Ungroup to change one part, then group again.",
+      "Change the width and the depth of a lip."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notch-and-label",
+   "title": "Notch and Label",
+   "summary": "Add a finger notch to the box and cut a label into the top of the lid.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A finger notch",
+     "html": "<p>A tight, neat lid can be hard to lift. A <strong>notch</strong> in the front wall gives your finger a place to push the lid up.</p><!--term--><p>It is a cylinder hole lying on its side, half above the top of the box.</p>",
+     "terms": [
+      {
+       "word": "Notch",
+       "say": "A small cut in an edge.",
+       "eg": "A half circle in a box wall"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/box-3.webp",
+      "alt": "The finished box and lid. The open purple box has a half round notch in the top of its front wall, and the yellow lid lies in front of it.",
+      "width": 800,
+      "height": 600
+     },
+     "cheat": [
+      {
+       "code": "Notch",
+       "say": "A small cut in an edge, for a finger"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Words on the underside",
+     "html": "<p>The lid lies upside down, so the face on the plate is its <strong>top</strong>. The label is cut into that face.</p><ul><li><strong>Flip</strong> the text <strong>Front / back</strong>. It then reads correctly when you turn the lid over.</li><li>The text starts at Above base -1, so it cuts 1 mm deep.</li></ul>",
+     "cheat": [
+      {
+       "code": "Flip, Front / back",
+       "say": "Mirrors words that are cut underneath"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The text hole is 2 mm thick and its Above base is -1. How deep does it cut into the lid?",
+     "options": [
+      "1 mm",
+      "2 mm",
+      "3 mm",
+      "0.5 mm"
+     ],
+     "answer": 0,
+     "explain": "The hole goes from -1 to 1. Only the part above the plate, from 0 to 1, is inside the lid.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Box 3: notch and label",
+     "html": "<p>The notch helps you open the box, and the label says what is inside. You can type your own short word in place of KEYS.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>20, 20, 10</strong>. Turn <strong>X</strong>: <strong>90</strong>. Position: <strong>0, −30, 30</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the box) and <strong>Cylinder (hole)</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Text</strong>. Type <strong>KEYS</strong> in <strong>Your words</strong>. Letter height: <strong>14</strong>. Thickness: <strong>2</strong>. Open <strong>Flip and centre</strong> and press <strong>Front / back</strong>. Position: <strong>0, −70, −1</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the lid) and <strong>Text (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "box",
+      "answer": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             80,
+             60,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#7048e8"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             74,
+             54,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           20,
+           20,
+           10
+          ],
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           -30
+          ],
+          "above": 30,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             80,
+             60,
+             3
+            ],
+            "at": [
+             0,
+             -70
+            ],
+            "above": 0,
+            "color": "#f5c211"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             73.4,
+             53.4,
+             6
+            ],
+            "at": [
+             0,
+             -70
+            ],
+            "above": 2,
+            "color": "#f5c211"
+           },
+           {
+            "t": "box",
+            "name": "Box 3",
+            "size": [
+             67.4,
+             47.4,
+             10
+            ],
+            "at": [
+             0,
+             -70
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "t": "text",
+          "name": "Text",
+          "letter": 14,
+          "thick": 2,
+          "params": {
+           "text": "KEYS",
+           "font": "sans",
+           "bold": true
+          },
+          "flip": [
+           1,
+           -1,
+           1
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": -1,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "box",
+      "stand": 3,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           74,
+           54,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           60,
+           3
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           73.4,
+           53.4,
+           6
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": 2,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 3",
+          "size": [
+           67.4,
+           47.4,
+           10
+          ],
+          "at": [
+           0,
+           -70
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "words",
+       "label": "Has your own words",
+       "fail": "Press Text to add a label."
+      },
+      {
+       "type": "cut",
+       "label": "The words are cut into the lid",
+       "fail": "Make the text a hole and group it with the lid.",
+       "kind": "text"
+      },
+      {
+       "type": "cut",
+       "label": "The box has a round notch",
+       "fail": "Make the cylinder a hole and group it with the box.",
+       "kind": "cylinder"
+      },
+      {
+       "type": "pieces",
+       "label": "Is in two separate parts",
+       "fail": "The two parts must not touch. Check their places in the steps.",
+       "is": 2
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Size: 20, 20, 10. Turn X: 90. Position: 0, −30, 30. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press the first Group (the box) and Cylinder (hole). Press Group.",
+      "Press Text. Type KEYS in Your words. Letter height: 14. Thickness: 2. Open Flip and centre and press Front / back. Position: 0, −70, −1. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press the first Group (the lid) and Text (hole). Press Group."
+     ],
+     "hint": "Did the box and lid join into one group? Press Undo. Each time, select only the two shapes in the step.",
+     "done": "Your box and lid are finished.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/box-3.webp",
+      "alt": "The finished box and lid. The open purple box has a half round notch in the top of its front wall, and the yellow lid lies in front of it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Read it from below",
+     "html": "<p>Choose <strong>Below</strong> in the View list to check your label. The words should read the right way round. Then choose <strong>Corner</strong> again.</p>",
+     "image": {
+      "src": "cad-course-2/box-3-below.webp",
+      "alt": "The box and lid seen from below. The word KEYS can be read on the underside of the lid.",
+      "width": 800,
+      "height": 600
+     },
+     "remember": [
+      "A notch gives your finger a place to push.",
+      "Check words underneath with the Below view."
+     ]
+    }
+   ]
+  }
+ ]
+}

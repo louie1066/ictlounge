@@ -1,0 +1,1985 @@
+{
+ "lessons": [
+  {
+   "id": "plan-the-lantern",
+   "title": "Plan the Lantern",
+   "summary": "Learn to build from a table of parts, then make the hollow body of a lantern.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>This lantern is a round pot with 12 tall slots. A small battery light stands inside and shines through them.</p><p>This course gives you less help than the courses before it. You get a <strong>table of parts</strong> with their sizes. Written steps cover only joining and new moves.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> use a battery LED light only. Never put a candle or any flame in a printed lantern.</p></aside>",
+     "image": {
+      "src": "cad-course-3/lantern-3.webp",
+      "alt": "The finished lantern in the 3D tool: a round orange pot, open at the top, with tall narrow slots all the way round.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Read the drawing",
+     "html": "<p>A <strong>dimensioned drawing</strong> is a drawing with the sizes written on it. All sizes are in mm.</p><!--term--><ul><li>The body is 70 wide and 80 high.</li><li>The space inside is 64 wide.</li><li>The floor is 3 thick.</li><li>Each slot is 8 wide and 40 high. It starts 20 above the plate.</li></ul>",
+     "image": {
+      "src": "cad-course-3/lantern-plan.svg",
+      "alt": "A drawing of the lantern from the front, cut in half, with sizes: 70 wide outside, 64 wide inside, 80 high, a 3 mm floor, and slots 40 high that start 20 above the plate.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Dimensioned drawing",
+       "say": "A drawing with the sizes written on it.",
+       "eg": "70 mm wide"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Dimensioned drawing",
+       "say": "A drawing with the sizes on it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read the table",
+     "html": "<p>Each row of a table is one shape. Add the shapes in order, from A downwards.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Column</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><td>Shape</td><td>Press the button with this name.</td></tr><tr><td>Size</td><td>Type Width, Depth and Height.</td></tr><tr><td>Position</td><td>Type Left / right, Front / back and Above base.</td></tr><tr><td>Settings</td><td>Do what it says, such as pick a colour or press <strong>Make hole</strong>.</td></tr></tbody></table></div><p>Then follow the numbered steps under the table.</p>",
+     "cheat": [
+      {
+       "code": "Parts table",
+       "say": "One row for each shape: size, position and settings"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The body is 70 mm wide outside and 64 mm wide inside. How thick is the wall?",
+     "options": [
+      "3 mm",
+      "6 mm",
+      "7 mm",
+      "12 mm"
+     ],
+     "answer": 0,
+     "explain": "70 - 64 = 6. There is a wall on each side, so each one is 3 mm thick.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Lantern 1: the body",
+     "html": "<p>The body holds the light. Its floor keeps the light from falling through.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Outside</td><td>Cylinder</td><td>70, 70, 80</td><td>0, 0, 0</td><td>Orange</td></tr><tr><td><strong>B</strong> Inside</td><td>Cylinder</td><td>64, 64, 80</td><td>0, 0, 3</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "lantern",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           70,
+           70,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           64,
+           64,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "lantern",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "The lantern is hollow, with a floor",
+       "fail": "Group the holes with the solid shape."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Size: 70, 70, 80. Position: 0, 0, 0. Pick Orange.",
+      "Press Cylinder. Size: 64, 64, 80. Position: 0, 0, 3. Press Make hole.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "No floor? The inside cylinder needs Above base 3. Press Undo and type it again.",
+     "done": "The body is hollow and ready for its slots.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/lantern-1.webp",
+      "alt": "A round orange pot with thin walls, a floor and an open top.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>A good plan saves time. Check each row before you move to the next one.</p>",
+     "remember": [
+      "A dimensioned drawing shows every size you need.",
+      "Each row of the table is one shape.",
+      "Use a battery LED light only, never a flame."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copies-round-a-centre",
+   "title": "Copies Round a Centre",
+   "summary": "Cut 12 evenly spaced slots by turning copies of one cutter round the middle.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One bar, two slots",
+     "html": "<p>A long bar through the middle of a pot goes through the wall twice. So one bar cuts <strong>2</strong> slots.</p><p>Turn a copy by 90 degrees and you have a cross. A cross cuts <strong>4</strong> slots.</p><p>You want 12 slots, all the same distance apart. A full turn is 360 degrees, so the angle between two slots is 360 ÷ 12 = <strong>30 degrees</strong>.</p><!--term-->",
+     "image": {
+      "src": "cad-course-3/angles.svg",
+      "alt": "Three rings seen from above. One bar through the middle cuts 2 slots. A cross cuts 4 slots. Three crosses, turned by 30 degrees each time, cut 12 slots.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Circular pattern",
+       "say": "Copies spaced evenly round a centre point.",
+       "eg": "12 slots, 30 degrees apart"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Circular pattern",
+       "say": "Copies spaced evenly round a centre"
+      },
+      {
+       "code": "360 ÷ number",
+       "say": "The angle between the copies"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Turn a copy",
+     "html": "<p>Press <strong>Duplicate</strong>, then type an angle in Turn <strong>Z (blue)</strong>. The copy turns round its own middle.</p><p>Keep the cutter at Left / right 0 and Front / back 0. Then every copy turns round the middle of the lantern.</p>",
+     "image": {
+      "src": "cad-course-3/tool-turn-copy.webp",
+      "alt": "The 3D CAD Designer after Duplicate. A second slot cutter crosses the first one. The Turn boxes are outlined, with Z (blue) set to 90.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Duplicate, then Turn Z",
+       "say": "Makes a turned copy round the middle"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want 8 slots. You build them from crosses of 4 slots. How far do you turn the second cross?",
+     "options": [
+      "45 degrees",
+      "30 degrees",
+      "60 degrees",
+      "90 degrees"
+     ],
+     "answer": 0,
+     "explain": "360 ÷ 8 = 45. A turn of 90 degrees would put the second cross on top of the first one.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Lantern 2: the first cross",
+     "html": "<p>You group two bars into one cutter. Then you can copy four slots at once.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Slot cutter</td><td>Box</td><td>8, 100, 40</td><td>0, 0, 20</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add part <strong>A</strong> from the table.</li><li>Press <strong>Duplicate</strong>. Turn <strong>Z</strong>: <strong>90</strong>. Position: <strong>0, 0, 20</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press both <strong>Box (hole)</strong> shapes. Press <strong>Group</strong>. You have a cross that cuts four slots.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "lantern",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           70,
+           70,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           64,
+           64,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           8,
+           100,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20,
+          "hole": true
+         },
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           8,
+           100,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20,
+          "hole": true,
+          "turn": [
+           0,
+           0,
+           90
+          ]
+         }
+        ],
+        "name": "Group",
+        "hole": true
+       }
+      ],
+      "run": "lantern",
+      "stand": 2,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           70,
+           70,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           64,
+           64,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a cross-shaped cutter: 100 × 100 × 40 mm",
+       "fail": "Make both slot cutters holes, then group them.",
+       "kind": "group",
+       "hole": true,
+       "size": [
+        100,
+        100,
+        40
+       ]
+      },
+      {
+       "type": "match",
+       "label": "The cutter is in the middle",
+       "fail": "Add the slot cutter and press Make hole.",
+       "holes": true
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 8, 100, 40. Position: 0, 0, 20. Press Make hole.",
+      "Press Duplicate. Turn Z: 90. Position: 0, 0, 20.",
+      "Press Select several, then None. In Shapes in your design, press both Box (hole) shapes. Press Group. You have a cross that cuts four slots."
+     ],
+     "hint": "Only two slots showing? The copy has not turned. Select it and type 90 in Turn Z.",
+     "done": "You have a cross that cuts four slots.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/lantern-2.webp",
+      "alt": "The orange lantern with two grey see-through bars through it, crossed at right angles.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "code",
+     "title": "Lantern 3: all 12 slots",
+     "html": "<p>Two more crosses fill the gaps between the first four slots.</p><ol><li>In <strong>Shapes in your design</strong>, press <strong>Group (hole)</strong>. Press <strong>Duplicate</strong>. Turn <strong>Z</strong>: <strong>30</strong>. Position: <strong>0, 0, 20</strong>.</li><li>Press <strong>Duplicate</strong>. Turn <strong>Z</strong>: <strong>60</strong>. Position: <strong>0, 0, 20</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "lantern",
+      "answer": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             70,
+             70,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#f08c00"
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             64,
+             64,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             8,
+             100,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 20,
+            "hole": true
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             8,
+             100,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 20,
+            "hole": true,
+            "turn": [
+             0,
+             0,
+             90
+            ]
+           }
+          ],
+          "name": "Group",
+          "hole": true
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             8,
+             100,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 20,
+            "hole": true
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             8,
+             100,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 20,
+            "hole": true,
+            "turn": [
+             0,
+             0,
+             90
+            ]
+           }
+          ],
+          "name": "Group",
+          "hole": true,
+          "turn": [
+           0,
+           0,
+           30
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             8,
+             100,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 20,
+            "hole": true
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             8,
+             100,
+             40
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 20,
+            "hole": true,
+            "turn": [
+             0,
+             0,
+             90
+            ]
+           }
+          ],
+          "name": "Group",
+          "hole": true,
+          "turn": [
+           0,
+           0,
+           60
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "lantern",
+      "stand": 3,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           70,
+           70,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           64,
+           64,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           8,
+           100,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20,
+          "hole": true
+         },
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           8,
+           100,
+           40
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20,
+          "hole": true,
+          "turn": [
+           0,
+           0,
+           90
+          ]
+         }
+        ],
+        "name": "Group",
+        "hole": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "The slots are cut",
+       "fail": "Group the holes with the solid shape."
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "There are 12 slots, 30 degrees apart",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "In Shapes in your design, press Group (hole). Press Duplicate. Turn Z: 30. Position: 0, 0, 20.",
+      "Press Duplicate. Turn Z: 60. Position: 0, 0, 20.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "Are some slots very wide? Two crosses have nearly the same angle. Undo, then check that you typed 30 and 60.",
+     "done": "Your lantern is finished.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/lantern-3.webp",
+      "alt": "The orange lantern with 12 tall slots spaced evenly round it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p><strong>Make it your own:</strong> use two crosses, turned 45 degrees apart, for 8 wider gaps between the slots.</p>",
+     "remember": [
+      "The angle between copies is 360 divided by the number.",
+      "Put the cutter in the middle before you turn copies of it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-gear",
+   "title": "Make a Gear",
+   "summary": "Turn a star into a gear with a middle hole and a handle.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>A <strong>gear</strong> is a wheel with teeth. The teeth of one gear push the teeth of the next one.</p><!--term--><p>You will make two gears and a base with two pegs. Each gear turns on a peg.</p>",
+     "image": {
+      "src": "cad-course-3/gears-4.webp",
+      "alt": "A yellow gear and a teal gear side by side on two blue pegs. Each gear has a small handle, and their teeth fit into each other.",
+      "width": 800,
+      "height": 600
+     },
+     "terms": [
+      {
+       "word": "Gear",
+       "say": "A wheel with teeth that turns another wheel.",
+       "eg": "The gears in a bicycle"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Gear",
+       "say": "A toothed wheel that turns another"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A star with many points",
+     "html": "<p>Press <strong>Star</strong>. It has two settings that make it into a gear.</p><ul><li><strong>Points:</strong> the number of teeth. We use 12.</li><li><strong>Inner size:</strong> how far in the gaps go. We use 70%.</li></ul>",
+     "image": {
+      "src": "cad-course-3/tool-star.webp",
+      "alt": "The 3D CAD Designer with a yellow star selected. The Shape settings are outlined: Points is 12 and Inner size is 70 percent.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Points",
+       "say": "The number of teeth on a star gear"
+      },
+      {
+       "code": "Inner size",
+       "say": "How deep the gaps between the teeth go"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sizes of the gear",
+     "html": "<p>The gear is 48 mm wide across the points. The peg is 8 mm wide, but the hole is <strong>8.6 mm</strong>. That leaves a gap of 0.3 mm on each side, so the gear can turn.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> small gears are a choking risk. They are not for children under 3.</p></aside>",
+     "image": {
+      "src": "cad-course-3/gear-plan.svg",
+      "alt": "A gear with 12 teeth seen from above, with sizes: 48 mm across the points, 33.6 mm across the gaps, a middle hole 8.6 mm wide, and a handle 11 mm from the middle.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the numbers to finish each sentence.",
+     "code": [
+      "The gear has [[12]] teeth.",
+      "The peg is [[8]] mm wide.",
+      "The hole is [[8.6]] mm wide.",
+      "The gap on each side is [[0.3]] mm."
+     ],
+     "extra": [
+      "0.6",
+      "70"
+     ],
+     "explain": "The hole is 0.6 mm wider than the peg. Half of that is on each side."
+    },
+    {
+     "type": "code",
+     "title": "Gears 1: the first gear",
+     "html": "<p>The middle hole lets the gear turn on its peg. The handle lets you turn it with one finger.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Gear</td><td>Star</td><td>48, 48, 8</td><td>−21, 0, 0</td><td>Points 12; Inner size 70%; Yellow</td></tr><tr><td><strong>B</strong> Middle hole</td><td>Cylinder</td><td>8.6, 8.6, 20</td><td>−21, 0, −5</td><td><strong>Make hole</strong></td></tr><tr><td><strong>C</strong> Handle</td><td>Cylinder</td><td>6, 6, 12</td><td>−10, 0, 7</td><td>Red</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong> and <strong>C</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "gears",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "gears",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a gear with 12 teeth: 48 mm wide and 8 mm high",
+       "fail": "Press Star to add the gear.",
+       "kind": "star",
+       "size": [
+        48,
+        48,
+        8
+       ]
+      },
+      {
+       "type": "cut",
+       "label": "The middle hole is cut",
+       "fail": "Group the holes with the solid shape."
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Star. Points: 12. Inner size: 70. Size: 48, 48, 8. Position: −21, 0, 0. Pick Yellow.",
+      "Press Cylinder. Size: 8.6, 8.6, 20. Position: −21, 0, −5. Press Make hole.",
+      "Press Cylinder. Size: 6, 6, 12. Position: −10, 0, 7. Pick Red.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "Does the star have the wrong number of points? Type 12 in Points and 70 in Inner size, then type the size again.",
+     "done": "The first gear is ready.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/gears-1.webp",
+      "alt": "A flat yellow gear with 12 pointed teeth, a round hole in the middle and a short red handle.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>The gear looks sharp, but it only needs to turn slowly by hand.</p>",
+     "remember": [
+      "A star with many points makes a simple gear.",
+      "A hole must be a little wider than its peg so the part can turn."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gears-that-mesh",
+   "title": "Gears That Mesh",
+   "summary": "Place a second gear so that its teeth sit in the gaps of the first one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Closer than the width",
+     "html": "<p>Each gear is 48 mm wide. If their middles were 48 mm apart, only the tips could touch. So we put the middles <strong>42 mm</strong> apart, and the teeth go into the gaps.</p><!--term-->",
+     "image": {
+      "src": "cad-course-3/gears-mesh.svg",
+      "alt": "Two drawings of two gears from above, with middles 42 mm apart. On the left, two teeth crash into each other. On the right, the second gear is turned by 15 degrees and a tooth sits in a gap.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Mesh",
+       "say": "When the teeth of one gear sit in the gaps of another.",
+       "eg": "Two gears that turn together"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Mesh",
+       "say": "Teeth of one gear sit in the gaps of the other"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Half a tooth turn",
+     "html": "<p>A copy of a gear has its teeth in the same places. So two teeth would meet tip to tip.</p><p>Turn the copy by <strong>half a tooth</strong>. One tooth takes 360 ÷ 12 = 30 degrees. Half of that is <strong>15 degrees</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Half a tooth",
+       "say": "360 ÷ teeth ÷ 2"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two gears each have 10 teeth. How far do you turn the copy so that the teeth fit into the gaps?",
+     "options": [
+      "18 degrees",
+      "36 degrees",
+      "15 degrees",
+      "10 degrees"
+     ],
+     "answer": 0,
+     "explain": "One tooth takes 360 ÷ 10 = 36 degrees. Half of that is 18 degrees.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Gears 2: the second gear",
+     "html": "<p>The second gear is a copy, so it fits the first one exactly.</p><ol><li>In <strong>Shapes in your design</strong>, press <strong>Group</strong>. Press <strong>Duplicate</strong>. Turn <strong>Z</strong>: <strong>15</strong>. Position: <strong>21, 0, 0</strong>. Pick <strong>Teal</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "gears",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group",
+        "turn": [
+         0,
+         0,
+         15
+        ],
+        "at": [
+         21,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       }
+      ],
+      "run": "gears",
+      "stand": 2,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has two gears",
+       "fail": "Duplicate the gear.",
+       "kind": "group",
+       "min": 2
+      },
+      {
+       "type": "pieces",
+       "label": "The teeth sit in the gaps and do not touch",
+       "fail": "It should be in 2 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 2
+      },
+      {
+       "type": "match",
+       "label": "The second gear is 42 mm away and turned by 15 degrees",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "In Shapes in your design, press Group. Press Duplicate. Turn Z: 15. Position: 21, 0, 0. Pick Teal."
+     ],
+     "hint": "Are the teeth crashing into each other? Select the teal gear and check that Turn Z is 15.",
+     "done": "The two gears mesh without touching.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/gears-2.webp",
+      "alt": "A yellow gear and a teal gear side by side, with the teeth of one in the gaps of the other.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Both gears have 12 teeth. You turn the yellow gear once, the same way as a clock. What does the teal gear do?",
+     "options": [
+      "Turns once, the other way",
+      "Turns once, the same way",
+      "Turns twice, the other way",
+      "Turns half a turn, the same way"
+     ],
+     "answer": 0,
+     "explain": "Each tooth pushes one tooth, so 12 teeth move 12 teeth. Where the gears meet, they move together, so they turn in opposite directions.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>A small gear that drives a big one turns it more slowly. With 12 teeth driving 24, the big gear turns once for every two turns of the small one.</p>",
+     "remember": [
+      "Meshing gears have middles closer than their width.",
+      "Turn the copy by half a tooth.",
+      "Two meshing gears turn in opposite directions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-on-the-pegs",
+   "title": "Test on the Pegs",
+   "summary": "Make a base with two pegs and try the gears on it before you print.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Pegs in the right places",
+     "html": "<p>The pegs must be the same distance apart as the middles of the gears: 42 mm. So they go 21 mm left and 21 mm right of the middle.</p><p>Each peg is 14 high and starts 3 above the plate, inside a base that is 4 high.</p>",
+     "image": {
+      "src": "cad-course-3/gears-3.webp",
+      "alt": "The two gears lying flat, and in front of them a blue base with two round pegs standing on it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Test before you print",
+     "html": "<p>In a <strong>virtual test</strong> you move the parts on screen into the places they will have when you use them. It costs no plastic.</p><!--term--><ul><li>Lift each gear onto its peg.</li><li>Set Above base to 4.3. The top of the base is at 4, so the gap is 0.3 mm.</li><li>Look from every side. Nothing should touch.</li></ul>",
+     "terms": [
+      {
+       "word": "Virtual test",
+       "say": "Moving parts on screen to see if they will fit.",
+       "eg": "Gears on their pegs"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Virtual test",
+       "say": "Try the fit on screen before you print"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The top of the base is 4 mm above the plate. A gear has Above base 4.3. How big is the gap under it?",
+     "options": [
+      "0.3 mm",
+      "4.3 mm",
+      "0.7 mm",
+      "No gap"
+     ],
+     "answer": 0,
+     "explain": "4.3 - 4 = 0.3. The gap shows on screen that the gear does not stick to the base.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Gears 3: the base",
+     "html": "<p>The base holds the gears at the right distance from each other.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Base</td><td>Box</td><td>80, 20, 4</td><td>0, −45, 0</td><td>Rounded edges 1; Blue</td></tr><tr><td><strong>B</strong> Left peg</td><td>Cylinder</td><td>8, 8, 14</td><td>−21, −45, 3</td><td>Blue</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Duplicate</strong>. Position: <strong>21, −45, 3</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and both <strong>Cylinder</strong> shapes. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "gears",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group",
+        "turn": [
+         0,
+         0,
+         15
+        ],
+        "at": [
+         21,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           20,
+           4
+          ],
+          "params": {
+           "round": 1
+          },
+          "at": [
+           0,
+           -45
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           14
+          ],
+          "at": [
+           -21,
+           -45
+          ],
+          "above": 3,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           14
+          ],
+          "at": [
+           21,
+           -45
+          ],
+          "above": 3,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "gears",
+      "stand": 3,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group",
+        "turn": [
+         0,
+         0,
+         15
+        ],
+        "at": [
+         21,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "Is in three separate parts",
+       "fail": "It should be in 3 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 3
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 80, 20, 4. Rounded edges: 1. Position: 0, −45, 0. Pick Blue.",
+      "Press Cylinder. Size: 8, 8, 14. Position: −21, −45, 3. Pick Blue.",
+      "Press Duplicate. Position: 21, −45, 3.",
+      "Press Select several, then None. In Shapes in your design, press Box and both Cylinder shapes. Press Group."
+     ],
+     "hint": "Did a gear join the base? Press Undo, then select only the Box and the two Cylinder shapes before you press Group.",
+     "done": "You have three separate parts, ready to print flat.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/gears-3.webp",
+      "alt": "Two flat gears and, in front of them, a blue base with two round pegs.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "code",
+     "title": "Gears 4: the virtual test",
+     "html": "<p>Now check that both gears fit on their pegs and mesh.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>first Group</strong>. Position: <strong>−21, −45, 4.3</strong>.</li><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>. Position: <strong>21, −45, 4.3</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "gears",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group",
+        "at": [
+         -21,
+         -45
+        ],
+        "above": 4.3
+       },
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group",
+        "turn": [
+         0,
+         0,
+         15
+        ],
+        "at": [
+         21,
+         -45
+        ],
+        "above": 4.3,
+        "color": "#0c8599"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           20,
+           4
+          ],
+          "params": {
+           "round": 1
+          },
+          "at": [
+           0,
+           -45
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           14
+          ],
+          "at": [
+           -21,
+           -45
+          ],
+          "above": 3,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           14
+          ],
+          "at": [
+           21,
+           -45
+          ],
+          "above": 3,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "gears",
+      "stand": 4,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "star",
+          "name": "Star",
+          "size": [
+           48,
+           48,
+           8
+          ],
+          "params": {
+           "points": 12,
+           "inner": 70
+          },
+          "at": [
+           -21,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8.6,
+           8.6,
+           20
+          ],
+          "at": [
+           -21,
+           0
+          ],
+          "above": -5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           6,
+           6,
+           12
+          ],
+          "at": [
+           -10,
+           0
+          ],
+          "above": 7,
+          "color": "#e03131"
+         }
+        ],
+        "name": "Group",
+        "turn": [
+         0,
+         0,
+         15
+        ],
+        "at": [
+         21,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           80,
+           20,
+           4
+          ],
+          "params": {
+           "round": 1
+          },
+          "at": [
+           0,
+           -45
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           14
+          ],
+          "at": [
+           -21,
+           -45
+          ],
+          "above": 3,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           14
+          ],
+          "at": [
+           21,
+           -45
+          ],
+          "above": 3,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "Nothing touches when the gears are on their pegs",
+       "fail": "It should be in 3 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 3
+      },
+      {
+       "type": "match",
+       "label": "Both gears are on the pegs, just above the base",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "In Shapes in your design, press the first Group. Position: −21, −45, 4.3.",
+      "In Shapes in your design, press the second Group. Position: 21, −45, 4.3."
+     ],
+     "hint": "Is a peg not through its hole? Check Left / right: -21 for the first gear and 21 for the second.",
+     "done": "Both gears fit on their pegs. The test has passed.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/gears-4.webp",
+      "alt": "Both gears sit on the blue pegs, side by side, with their teeth meshed.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Lay them flat again",
+     "html": "<p>The gears now float above the base, so do not export them like this. Press <strong>Undo</strong> until all three parts lie flat again. (Did you reload the page? Then press <strong>Start this task again</strong>.) Then press <strong>Export STL</strong>.</p><p>A printer gets very hot. Ask an adult, and see Section 4 of <a href=\"../cad-course/index.html\">3D Design Basic</a> before you print.</p><p>Printers differ. If a gear is too tight on its peg, make the hole 0.1 mm wider. If it is too loose, make it 0.1 mm narrower.</p>",
+     "remember": [
+      "Test the fit on screen before you print.",
+      "Undo the test so that all parts lie flat before Export STL.",
+      "Print a small test piece and change the gap by 0.1 mm if needed."
+     ]
+    }
+   ]
+  }
+ ]
+}

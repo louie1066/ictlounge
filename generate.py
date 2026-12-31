@@ -72,7 +72,9 @@ HIDDEN_COURSES = {"igcse-cs",
                   # Artificial Intelligence (27 Dec 2026)
                   "ai-course",
                   # Clackety Intermediate and Advanced, hidden until Mark has checked them (29 Dec 2026)
-                  "clackety-course-2", "clackety-course-3"}
+                  "clackety-course-2", "clackety-course-3",
+                  # 3D Design Intermediate and Advanced, hidden until Mark has checked them (31 Dec 2026)
+                  "cad-course-2", "cad-course-3"}
 SOON_COURSES = HIDDEN_COURSES - {"igcse-cs"}   # listed in the menus as "Coming soon", with no link (27 Dec 2026)
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]

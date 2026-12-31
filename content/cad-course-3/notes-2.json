@@ -1,0 +1,218 @@
+{
+ "title": "Section 2 Notes: A Ball in a Cage",
+ "summary": "Detailed notes for Section 2 of 3D Design Advanced: windows cut right through, inside-out cutters and printing moving parts in place, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "through-windows",
+   "lesson": "hollow-it-out",
+   "title": "Windows right through",
+   "intro": "<p>A long cylinder that pokes out of both sides of a block cuts two openings at once. Turn it to reach the other sides.</p>",
+   "steps": [
+    "Make the block.",
+    "Add a cylinder longer than the block and make it a hole.",
+    "Turn copies or new cylinders on X or Y.",
+    "Group everything."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/cage-1.webp",
+     "alt": "A purple block with a round window in each face.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a block with one tunnel",
+    "intro": "<p>This block has a tunnel from top to bottom.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type 30, 30 and 30. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 20, 20 and 50. Position 0, 0, -10. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The cylinder is exactly as long as the block is wide.",
+     "why": "A very thin skin may be left over the opening.",
+     "right": "Make the cylinder longer, so it sticks out at both ends."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the openings",
+     "task": "<p>You cut three long cylinders through a block, one in each direction. How many openings are there?</p>",
+     "solution": [
+      "6."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each cylinder opens two faces.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three tunnels",
+     "task": "<p>Make a 30 mm cube with a round window 18 mm wide in all six faces.</p>",
+     "solution": [
+      "Press Box. Type 30, 30 and 30. Position 0, 0, 0.",
+      "Press Cylinder. Type 18, 18 and 50. Position 0, 0, -10. Press Make hole.",
+      "Press Cylinder. Type 18, 18 and 50. Turn X 90. Position 0, 0, 6. Press Make hole.",
+      "Press Cylinder. Type 18, 18 and 50. Turn Y 90. Position 0, 0, 6. Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The middle of each window is 15 mm above the plate.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Make through cutters longer than the block."
+   ]
+  },
+  {
+   "id": "inside-out",
+   "lesson": "the-inside-out-cutter",
+   "title": "Inside-out cutters",
+   "intro": "<p>An inside-out cutter keeps what is inside a shape and removes all the rest. It is like pressing a pastry cutter and keeping only the middle.</p>",
+   "terms": [
+    {
+     "term": "Inside-out cutter",
+     "say": "A big hole with a space in it, which keeps only what is inside that space."
+    }
+   ],
+   "steps": [
+    "Add a block much bigger than your object.",
+    "Add the shape to keep and make it a hole.",
+    "Group the two, then press <strong>Make hole</strong>.",
+    "Group the result with your object."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/inside-out.svg",
+     "alt": "A block with a round space is laid over a square cage, leaving a cage with rounded corners.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a rounded cube",
+    "intro": "<p>A ball keeps the middle of a 30 mm cube and trims its corners.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type 30, 30 and 30. Position 0, 0, 0.",
+     "Press <strong>Box</strong>. Type 60, 60 and 60. Position 0, 0, -15.",
+     "Press <strong>Sphere</strong>. Type 40, 40 and 40. Position 0, 0, -5. Press <strong>Make hole</strong>.",
+     "Select only the big box and the sphere. Press <strong>Group</strong>, then <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I group everything at once.",
+     "why": "The ball then just cuts a hole in the middle.",
+     "right": "Group the block and ball first, and make that group a hole."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What stays",
+     "task": "<p>A cutter has a round space 50 mm wide. Which parts of your object stay?</p>",
+     "solution": [
+      "Only the parts inside the space."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Everything outside is cut away.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Round tile",
+     "task": "<p>Make a 40 by 40 by 5 mm tile with rounded corners, using a 48 mm cylinder as the shape to keep.</p>",
+     "solution": [
+      "Press Box. Type 40, 40 and 5. Position 0, 0, 0.",
+      "Press Box. Type 80, 80 and 10. Position 0, 0, -2.",
+      "Press Cylinder. Type 48, 48 and 20. Position 0, 0, -7. Press Make hole.",
+      "Select only the big box and the cylinder. Press Group, then Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The sides of the tile stay flat, and the corners are cut round.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Group the cutter first, then make it a hole."
+   ]
+  },
+  {
+   "id": "print-in-place",
+   "lesson": "trap-the-ball",
+   "title": "Moving parts in one print",
+   "intro": "<p>Print in place means that the parts come off the printer already put together. A gap round each moving part keeps them from sticking.</p>",
+   "terms": [
+    {
+     "term": "Print in place",
+     "say": "Printing parts that move as one job, already put together."
+    },
+    {
+     "term": "Flat foot",
+     "say": "A small flat bottom that helps a round part stick to the plate."
+    }
+   ],
+   "steps": [
+    "Work out the gap round the moving part.",
+    "Check that the part cannot pass through any opening.",
+    "Give round parts a flat foot.",
+    "Group the moving part on its own."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/cage-cutaway.svg",
+     "alt": "The cage cut in half, showing a 2.5 mm gap round the ball and its flat foot.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-3/cage-3.webp",
+     "alt": "A rounded purple cage with a loose yellow ball inside.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a ball with a flat foot",
+    "intro": "<p>Cutting 1 mm off the bottom of a 20 mm ball gives it a foot.</p>",
+    "explain": [
+     "Press <strong>Sphere</strong>. Type 20, 20 and 20. Position 0, 0, -1.",
+     "Press <strong>Box</strong>. Type 30, 30 and 10. Position 0, 0, -10. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The smaller the gap, the better.",
+     "why": "A very small gap can melt together, and then nothing moves.",
+     "right": "Leave a gap, and test it with a small print."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ball gap",
+     "task": "<p>A ball is 25 mm wide in a round room 30 mm wide, with the same middle. What is the gap?</p>",
+     "solution": [
+      "2.5 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>(30 - 25) ÷ 2 = 2.5.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Room size",
+     "task": "<p>A ball is 36 mm wide. You want a 2 mm gap all round. How wide is the room?</p>",
+     "solution": [
+      "40 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>36 + 2 + 2 = 40.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Every moving part needs a gap all round.",
+    "Loose small parts are not for children under 3."
+   ]
+  }
+ ]
+}

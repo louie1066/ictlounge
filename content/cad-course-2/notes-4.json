@@ -1,0 +1,240 @@
+{
+ "title": "Section 4 Notes: Your Own Two-Part Design",
+ "summary": "Detailed notes for Section 4 of 3D Design Intermediate: loose, sliding and tight fits, test pieces, briefs, parts lists and improving a design.",
+ "concepts": [
+  {
+   "id": "fits",
+   "lesson": "test-the-fit",
+   "title": "Loose, sliding and tight fits",
+   "intro": "<p>The gap between two parts decides how they move. Printers differ, so treat these gaps as <strong>starting points</strong> and test them.</p>",
+   "terms": [
+    {
+     "term": "Tight fit",
+     "say": "Parts that push together and stay."
+    },
+    {
+     "term": "Sliding fit",
+     "say": "Parts that move on and off by hand."
+    },
+    {
+     "term": "Loose fit",
+     "say": "Parts that move freely."
+    },
+    {
+     "term": "Test piece",
+     "say": "A small print that checks one thing before the whole object."
+    }
+   ],
+   "steps": [
+    "Decide how the parts should move.",
+    "Start with 0.1 mm, 0.3 mm or 0.5 mm on each side.",
+    "Print a small test piece.",
+    "Change the gap by 0.1 mm and try again."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/fits.svg",
+     "alt": "Three pegs in holes, cut in half. The tight fit has a gap of 0.1 mm on each side, the sliding fit 0.3 mm and the loose fit 0.5 mm. The gaps are drawn larger than they are.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a fit tester",
+    "intro": "<p>One 8 mm peg and three holes show you which gap your printer needs. The tester was checked in the tool, not printed.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 50, 20, 5. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Size 8.2, 8.2, 10. Position -15, 0, -3. Press <strong>Make hole</strong>.",
+     "Press <strong>Cylinder</strong>. Size 8.6, 8.6, 10. Position 0, 0, -3. Press <strong>Make hole</strong>.",
+     "Press <strong>Cylinder</strong>. Size 9, 9, 10. Position 15, 0, -3. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.",
+     "Press <strong>Cylinder</strong>. Size 8, 8, 12. Position 0, 25, 0. This is the peg."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I print the whole box to find out if the lid fits.",
+     "why": "A wrong gap then wastes hours and plastic.",
+     "right": "I print a small test piece first."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the fit",
+     "task": "<p>A wheel must turn freely on a rod. Which fit do you choose?</p>",
+     "solution": [
+      "A loose fit, about 0.5 mm on each side."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Moving parts need the most room.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Hole for a peg",
+     "task": "<p>A 12 mm peg needs a sliding fit. How wide is the hole?</p>",
+     "solution": [
+      "12 + 0.3 + 0.3 = 12.6 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add a gap for each side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Too tight",
+     "task": "<p>A 6 mm peg will not go into a 6.2 mm hole. Which hole do you try next, with 0.1 mm more on each side?</p>",
+     "solution": [
+      "6.2 + 0.2 = 6.4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change one thing, then test again.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Start with 0.1, 0.3 or 0.5 mm on each side.",
+    "Print a small test piece."
+   ]
+  },
+  {
+   "id": "brief-and-parts",
+   "lesson": "plan-two-parts",
+   "title": "A brief and a parts list",
+   "intro": "<p>A plan saves time, like a shopping list saves a second trip. A <strong>brief</strong> says what the design must do. A <strong>parts list</strong> says what to build.</p>",
+   "terms": [
+    {
+     "term": "Brief",
+     "say": "A short note of what a design must do."
+    },
+    {
+     "term": "Parts list",
+     "say": "A table of every part with its shape and size."
+    },
+    {
+     "term": "Tube",
+     "say": "A hollow cylinder with a wall thickness that you set."
+    }
+   ],
+   "steps": [
+    "Write what goes in.",
+    "Write how the parts join.",
+    "Write how each part will print.",
+    "List every shape with its size."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/tube-plan.svg",
+     "alt": "A dimensioned drawing of the coin tube and its cap, cut in half. The tube is 32 mm wide, 26 mm inside and 50 mm high. The cap is 32 mm wide and 8 mm high, with a ring 25.4 mm wide.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "the coin tube sums",
+    "intro": "<p>The tube is 32 mm wide with a 3 mm wall.</p>",
+    "explain": [
+     "Inside: 32 - 3 - 3 = <strong>26 mm</strong>.",
+     "Ring of the cap: 26 - 0.6 = <strong>25.4 mm</strong>.",
+     "So there is 0.3 mm on each side."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I start building and work out sizes as I go.",
+     "why": "Parts that must fit end up with sizes that do not match.",
+     "right": "I write the parts list first."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three questions",
+     "task": "<p>Name the three questions in a brief.</p>",
+     "solution": [
+      "What goes in?",
+      "How do the parts join?",
+      "How will it print?"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Answer each in one line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Ring size",
+     "task": "<p>A tube is 50 mm wide with a 2 mm wall. A ring slides into it with 0.3 mm on each side. How wide is the ring?</p>",
+     "solution": [
+      "Inside: 50 - 4 = 46.",
+      "Ring: 46 - 0.6 = 45.4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Work out the inside first.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Ask what goes in, how parts join and how they print.",
+    "Write a parts list before you build."
+   ]
+  },
+  {
+   "id": "test-and-improve-parts",
+   "lesson": "make-your-own-design",
+   "title": "Test and improve two parts",
+   "intro": "<p>A first design is a test. Check it on screen, print a small piece, change one number and try again.</p>",
+   "terms": [
+    {
+     "term": "Prototype",
+     "say": "A first version that you make to test an idea."
+    }
+   ],
+   "steps": [
+    "Check that there are two separate parts, flat on the plate.",
+    "Check every gap sum.",
+    "Print a test piece of the join.",
+    "Change the gap by 0.1 mm if you need to."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/own.webp",
+     "alt": "An open green coin tube with a round window in its side. An orange cap with a raised ring lies beside it.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a tight cap",
+    "intro": "<p>The ring of a cap is 25.4 mm wide and will not go into the tube.</p>",
+    "explain": [
+     "Ungroup the cap.",
+     "Select the ring and type Width <strong>25.2</strong> and Depth <strong>25.2</strong>.",
+     "Group the cap again.",
+     "The gap is now 0.4 mm on each side."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I change the gap, the height and the wall all at once.",
+     "why": "You cannot tell which change mended the fit.",
+     "right": "I change one thing at a time."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two parts",
+     "task": "<p>Why must the two parts not touch on the plate?</p>",
+     "solution": [
+      "Parts that touch count as one piece, and may print stuck together."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Leave a clear space between them.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Too loose",
+     "task": "<p>A cap ring is 25.0 mm wide in a 26 mm tube. Choose a ring width for a sliding fit.</p>",
+     "solution": [
+      "26 - 0.6 = 25.4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A sliding fit starts at 0.3 mm on each side.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Check the gap, print a test piece, then improve.",
+    "Change one thing at a time."
+   ]
+  }
+ ]
+}

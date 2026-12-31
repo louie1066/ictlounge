@@ -1,0 +1,2067 @@
+{
+ "lessons": [
+  {
+   "id": "how-a-hinge-works",
+   "title": "How a Hinge Works",
+   "summary": "Learn the parts of a hinge and make the two halves of a box.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>This box has a lid on a hinge. It prints open and flat, in one job. Then you fold it shut.</p>",
+     "image": {
+      "src": "cad-course-3/hinge-4.webp",
+      "alt": "The closed box seen from the back. The teal lid rests on the blue box, joined by a hinge with two blue parts and one teal part.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The parts of a hinge",
+     "html": "<p>A <strong>hinge</strong> lets two parts turn about one line. Look for it on a door.</p><!--term--><!--term--><!--term--><!--term--><ul><li>The blue half has two knuckles and the rod.</li><li>The teal half has one knuckle that goes round the rod.</li></ul>",
+     "image": {
+      "src": "cad-course-3/hinge-side.svg",
+      "alt": "The hinge from the side, with the box open. The hinge line is 16 mm above the plate, and each half of the box is 4.6 mm from it. The knuckle is 8 wide, the rod 4 and the hole 5.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Hinge",
+       "say": "A joint that lets two parts turn about one line.",
+       "eg": "A door"
+      },
+      {
+       "word": "Knuckle",
+       "say": "One of the round parts of a hinge.",
+       "eg": "This hinge has three"
+      },
+      {
+       "word": "Rod",
+       "say": "The thin bar that the knuckles turn on.",
+       "eg": "4 mm wide"
+      },
+      {
+       "word": "Hinge line",
+       "say": "The straight line that the parts turn about.",
+       "eg": "The middle of the rod"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Hinge",
+       "say": "A joint that turns about one line"
+      },
+      {
+       "code": "Knuckle",
+       "say": "A round part of a hinge"
+      },
+      {
+       "code": "Rod",
+       "say": "The bar that the knuckles turn on"
+      },
+      {
+       "code": "Hinge line",
+       "say": "The line that the hinge turns about"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why these places?",
+     "html": "<p>The hinge line runs from left to right, <strong>16 mm</strong> above the plate. That is the height of each half.</p><p>Both halves are <strong>4.6 mm</strong> from the line. When the lid turns over, its edge lands on top of the edge of the box.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Each half of a box is 20 mm high and prints open and flat. How high is the hinge line, if the halves meet when shut?",
+     "options": [
+      "20 mm",
+      "10 mm",
+      "40 mm",
+      "4.6 mm"
+     ],
+     "answer": 0,
+     "explain": "The line is level with the tops of both halves. Then the two rims meet when the lid turns over.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Hinge 1: the two halves",
+     "html": "<p>Both halves are the same, so you make one and copy it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Outside</td><td>Box</td><td>70, 40, 16</td><td>0, −24.6, 0</td><td>Blue</td></tr><tr><td><strong>B</strong> Inside</td><td>Box</td><td>64, 34, 16</td><td>0, −24.6, 3</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, 24.6, 0</strong>. Pick <strong>Teal</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hinge",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           70,
+           40,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           64,
+           34,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           70,
+           40,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           64,
+           34,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group",
+        "at": [
+         0,
+         24.6
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       }
+      ],
+      "run": "hinge",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "Both halves are hollow",
+       "fail": "Group the holes with the solid shape."
+      },
+      {
+       "type": "pieces",
+       "label": "Is in two separate parts",
+       "fail": "It should be in 2 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 2
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 70, 40, 16. Position: 0, −24.6, 0. Pick Blue.",
+      "Press Box. Size: 64, 34, 16. Position: 0, −24.6, 3. Press Make hole.",
+      "Press Select several, then All. Press Group.",
+      "Press Duplicate. Position: 0, 24.6, 0. Pick Teal."
+     ],
+     "hint": "Is there no floor? The inside box needs Above base 3.",
+     "done": "You have two halves, 9.2 mm apart.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/hinge-1.webp",
+      "alt": "Two open trays side by side, a blue one in front and a teal one behind, with a small space between them.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Keep both halves the same height. It makes the hinge much simpler to work out.</p>",
+     "remember": [
+      "A hinge turns about one line.",
+      "The hinge line is level with the top of each half.",
+      "Both halves are the same distance from the hinge line."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-the-knuckles",
+   "title": "Build the Knuckles",
+   "summary": "Add two knuckles and a rod to the blue half, with a slope that helps them print.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Hold up the knuckle",
+     "html": "<p>Each knuckle hangs outside the box, high above the plate. An <strong>arm</strong> joins it to the wall.</p><p>Under the arm goes a <strong>wedge</strong> with a slope of 45 degrees. Each layer then rests on the one below, so it prints without supports.</p><!--term-->",
+     "image": {
+      "src": "cad-course-3/hinge-side.svg",
+      "alt": "The hinge from the side. Under the arm of the teal knuckle, a wedge slopes at 45 degrees. The blue knuckles have the same shape of wedge.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "45 degree slope",
+       "say": "A slope halfway between flat and upright, which usually prints without supports.",
+       "eg": "The wedge under a knuckle"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Arm",
+       "say": "Joins a knuckle to the wall"
+      },
+      {
+       "code": "45 degree slope",
+       "say": "Usually prints without supports"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Groups inside groups",
+     "html": "<p>You group the knuckle, arm and wedge. Then you <strong>Duplicate</strong> the group to make the second knuckle.</p><p>Last, you group both knuckles and the rod with the blue half. A group can hold other groups, and they move as one.</p>",
+     "cheat": [
+      {
+       "code": "Group of groups",
+       "say": "Small groups joined into one bigger group"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is there a sloping wedge under each arm?",
+     "options": [
+      "So the knuckle prints without supports",
+      "So the lid can turn all the way round",
+      "So the rod does not need a hole",
+      "So the box can hold more things"
+     ],
+     "answer": 0,
+     "explain": "A flat arm would start in mid air. The slope gives each layer something to rest on.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Hinge 2: knuckles and rod",
+     "html": "<p>These parts belong to the blue half, so they turn with it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Knuckle</td><td>Cylinder</td><td>8, 8, 12</td><td>−20, 0, 12</td><td>Turn Y 90; Blue</td></tr><tr><td><strong>B</strong> Arm</td><td>Box</td><td>12, 5.6, 4</td><td>−20, −2.8, 12</td><td>Blue</td></tr><tr><td><strong>C</strong> Slope under the arm</td><td>Wedge</td><td>8, 12, 8</td><td>−20, −1.6, 4.4</td><td>Turn Z −90; Flip up / down; Blue</td></tr><tr><td><strong>D</strong> Rod</td><td>Cylinder</td><td>4, 4, 42</td><td>0, 0, 14</td><td>Turn Y 90; Blue</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong> and <strong>C</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong>, <strong>Box</strong> and <strong>Wedge</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>20, −0.8, 4.4</strong>.</li><li>Add part <strong>D</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first</strong>, <strong>third</strong> and <strong>fourth Group</strong>, and <strong>Cylinder</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hinge",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           70,
+           40,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           64,
+           34,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group",
+        "at": [
+         0,
+         24.6
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group",
+          "at": [
+           20,
+           -0.8
+          ],
+          "above": 4.4
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           4,
+           4,
+           42
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 14,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "hinge",
+      "stand": 2,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           70,
+           40,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           64,
+           34,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           70,
+           40,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           64,
+           34,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group",
+        "at": [
+         0,
+         24.6
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "The knuckles and the rod are joined to the blue half only",
+       "fail": "It should be in 2 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 2
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Size: 8, 8, 12. Turn Y: 90. Position: −20, 0, 12. Pick Blue.",
+      "Press Box. Size: 12, 5.6, 4. Position: −20, −2.8, 12. Pick Blue.",
+      "Press Wedge. Size: 8, 12, 8. Turn Z: −90. Open Flip and centre and press Up / down. Position: −20, −1.6, 4.4. Pick Blue.",
+      "Press Select several, then None. In Shapes in your design, press Cylinder, Box and Wedge. Press Group.",
+      "Press Duplicate. Position: 20, −0.8, 4.4.",
+      "Press Cylinder. Size: 4, 4, 42. Turn Y: 90. Position: 0, 0, 14. Pick Blue.",
+      "Press Select several, then None. In Shapes in your design, press the first, third and fourth Group, and Cylinder. Press Group."
+     ],
+     "hint": "Did the teal half join too? Press Undo. Select only the first, third and fourth Group, and the Cylinder.",
+     "done": "The blue half has its knuckles and rod.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/hinge-2.webp",
+      "alt": "The two box halves. The blue half now has two knuckles with a thin rod between them.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>The rod ends inside both knuckles, so it is held at each end.</p>",
+     "remember": [
+      "A 45 degree slope helps a part print without supports.",
+      "A group can hold other groups."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hang-the-lid",
+   "title": "Hang the Lid",
+   "summary": "Add the middle knuckle to the teal half, with a hole that lets it turn on the rod.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Gaps all round",
+     "html": "<p>The teal knuckle must turn freely. So it needs space round the rod and beside the other knuckles.</p><ul><li>The rod is 4 wide and the hole is 5 wide: <strong>0.5 mm</strong> all round.</li><li>The space between the blue knuckles is 28. The teal knuckle is 27 long: <strong>0.5 mm</strong> at each end.</li></ul>",
+     "image": {
+      "src": "cad-course-3/hinge-gaps.svg",
+      "alt": "The hinge from above, with sizes: two blue knuckles 12 long, a teal knuckle 27 long between them, a gap of 0.5 mm at each end, and a rod 42 long.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Pick from the list",
+     "html": "<p>There are now several groups. The list <strong>Shapes in your design</strong> shows them in order, so you can pick the right ones.</p>",
+     "image": {
+      "src": "cad-course-3/tool-list.webp",
+      "alt": "The 3D CAD Designer with the list Shapes in your design outlined. It shows three groups, and the third one is selected.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Shapes in your design",
+       "say": "A list that picks shapes that are hard to press"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The space between two knuckles is 28 mm. The knuckle in the middle is 27 mm long. How big is the gap at each end?",
+     "options": [
+      "0.5 mm",
+      "1 mm",
+      "0.1 mm",
+      "2 mm"
+     ],
+     "answer": 0,
+     "explain": "28 - 27 = 1. It is shared between two ends, so each gap is 0.5 mm.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Hinge 3: the middle knuckle",
+     "html": "<p>The hole goes through the teal parts only, so the rod stays whole.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Knuckle</td><td>Cylinder</td><td>8, 8, 27</td><td>0, 0, 12</td><td>Turn Y 90; Teal</td></tr><tr><td><strong>B</strong> Arm</td><td>Box</td><td>27, 5.6, 4</td><td>0, 2.8, 12</td><td>Teal</td></tr><tr><td><strong>C</strong> Slope under the arm</td><td>Wedge</td><td>8, 27, 8</td><td>0, 1.6, 4.4</td><td>Turn Z 90; Flip up / down; Teal</td></tr><tr><td><strong>D</strong> Hole for the rod</td><td>Cylinder</td><td>5, 5, 40</td><td>0, 0, 13.5</td><td>Turn Y 90; <strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong>, <strong>C</strong> and <strong>D</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong>, <strong>Box</strong>, <strong>Wedge</strong> and <strong>Cylinder 2 (hole)</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first</strong> and <strong>third Group</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hinge",
+      "answer": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group",
+          "at": [
+           20,
+           -0.8
+          ],
+          "above": 4.4
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           4,
+           4,
+           42
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 14,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "at": [
+           0,
+           24.6
+          ],
+          "above": 0,
+          "color": "#0c8599"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             27
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 12,
+            "color": "#0c8599"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             27,
+             5.6,
+             4
+            ],
+            "at": [
+             0,
+             2.8
+            ],
+            "above": 12,
+            "color": "#0c8599"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             27,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             0,
+             1.6
+            ],
+            "above": 4.4,
+            "color": "#0c8599"
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             5,
+             5,
+             40
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 13.5,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "hinge",
+      "stand": 3,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           70,
+           40,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           64,
+           34,
+           16
+          ],
+          "at": [
+           0,
+           -24.6
+          ],
+          "above": 3,
+          "hole": true
+         }
+        ],
+        "name": "Group",
+        "at": [
+         0,
+         24.6
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group",
+          "at": [
+           20,
+           -0.8
+          ],
+          "above": 4.4
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           4,
+           4,
+           42
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 14,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "The lid is loose, with a gap round the rod",
+       "fail": "It should be in 2 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 2
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Size: 8, 8, 27. Turn Y: 90. Position: 0, 0, 12. Pick Teal.",
+      "Press Box. Size: 27, 5.6, 4. Position: 0, 2.8, 12. Pick Teal.",
+      "Press Wedge. Size: 8, 27, 8. Turn Z: 90. Open Flip and centre and press Up / down. Position: 0, 1.6, 4.4. Pick Teal.",
+      "Press Cylinder. Size: 5, 5, 40. Turn Y: 90. Position: 0, 0, 13.5. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press Cylinder, Box, Wedge and Cylinder 2 (hole). Press Group.",
+      "Press Select several, then None. In Shapes in your design, press the first and third Group. Press Group."
+     ],
+     "hint": "Is the rod cut or joined to the lid? Press Undo. The hole belongs in the group with the teal knuckle, arm and wedge only.",
+     "done": "The hinge is complete, and the two halves are loose from each other.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/hinge-3.webp",
+      "alt": "The open box with its finished hinge: two blue knuckles and a teal knuckle between them.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>A hole only cuts the shapes in its own group. That is why the rod is safe.</p>",
+     "remember": [
+      "A moving joint needs a gap round it and at both ends.",
+      "Group a hole only with the parts that it should cut."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fold-it-shut",
+   "title": "Fold It Shut",
+   "summary": "Close the lid on screen to check that nothing gets in the way, then export the open box.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A test on screen",
+     "html": "<p>Shutting the lid is a half turn: <strong>180 degrees</strong> on X. The lid also moves to the front, over the box.</p><p>You set Above base to 12.2. A value of 12 would make the two rims touch. The extra 0.2 mm shows that nothing overlaps.</p>",
+     "cheat": [
+      {
+       "code": "Turn X 180",
+       "say": "Turns the lid right over"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The lid fits exactly at Above base 12. You set it to 12.2. What do you see?",
+     "options": [
+      "A gap of 0.2 mm between the rims",
+      "The lid sinking 0.2 mm into the box",
+      "A lid that is 0.2 mm higher than before",
+      "A hinge line 0.2 mm lower than before"
+     ],
+     "answer": 0,
+     "explain": "12.2 - 12 = 0.2. The whole lid is raised, so the two rims do not touch.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Hinge 4: close the lid",
+     "html": "<p>Closing the lid shows that the hinge works. Afterwards, choose <strong>Back</strong> in the View list to look at it.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>, the lid. Turn <strong>X</strong>: <strong>180</strong>. Position: <strong>0, −20.3, 12.2</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hinge",
+      "answer": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group",
+          "at": [
+           20,
+           -0.8
+          ],
+          "above": 4.4
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           4,
+           4,
+           42
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 14,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "at": [
+           0,
+           24.6
+          ],
+          "above": 0,
+          "color": "#0c8599"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             27
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 12,
+            "color": "#0c8599"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             27,
+             5.6,
+             4
+            ],
+            "at": [
+             0,
+             2.8
+            ],
+            "above": 12,
+            "color": "#0c8599"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             27,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             0,
+             1.6
+            ],
+            "above": 4.4,
+            "color": "#0c8599"
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             5,
+             5,
+             40
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 13.5,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         }
+        ],
+        "name": "Group",
+        "turn": [
+         180,
+         0,
+         0
+        ],
+        "at": [
+         0,
+         -20.3
+        ],
+        "above": 12.2
+       }
+      ],
+      "run": "hinge",
+      "stand": 4,
+      "start": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             12
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             -20,
+             0
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             12,
+             5.6,
+             4
+            ],
+            "at": [
+             -20,
+             -2.8
+            ],
+            "above": 12,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             12,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             -90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             -20,
+             -1.6
+            ],
+            "above": 4.4,
+            "color": "#1c7ed6"
+           }
+          ],
+          "name": "Group",
+          "at": [
+           20,
+           -0.8
+          ],
+          "above": 4.4
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           4,
+           4,
+           42
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 14,
+          "color": "#1c7ed6"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             70,
+             40,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 0,
+            "color": "#1c7ed6"
+           },
+           {
+            "t": "box",
+            "name": "Box 2",
+            "size": [
+             64,
+             34,
+             16
+            ],
+            "at": [
+             0,
+             -24.6
+            ],
+            "above": 3,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "at": [
+           0,
+           24.6
+          ],
+          "above": 0,
+          "color": "#0c8599"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             8,
+             8,
+             27
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 12,
+            "color": "#0c8599"
+           },
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             27,
+             5.6,
+             4
+            ],
+            "at": [
+             0,
+             2.8
+            ],
+            "above": 12,
+            "color": "#0c8599"
+           },
+           {
+            "t": "wedge",
+            "name": "Wedge",
+            "size": [
+             8,
+             27,
+             8
+            ],
+            "turn": [
+             0,
+             0,
+             90
+            ],
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             0,
+             1.6
+            ],
+            "above": 4.4,
+            "color": "#0c8599"
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             5,
+             5,
+             40
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 13.5,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "The closed lid does not touch the box",
+       "fail": "It should be in 2 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 2
+      },
+      {
+       "type": "match",
+       "label": "The lid is upside down on top of the box",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "In Shapes in your design, press the second Group, the lid. Turn X: 180. Position: 0, −20.3, 12.2."
+     ],
+     "hint": "Is the lid under the plate or far away? Select the second Group and check Turn X 180, then the three Position values.",
+     "done": "The lid closes without touching the box.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/hinge-4.webp",
+      "alt": "The closed box seen from the back, with the teal lid on the blue box and the hinge between them.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Open it again and export",
+     "html": "<p>Press <strong>Undo</strong> until the box is open and both halves lie flat. (Did you reload the page? Then press <strong>Start this task again</strong>.) Then press <strong>Export STL</strong>.</p><p>After printing, let it cool. Then turn the lid gently to break the hinge free. If it will not move, do not force it. Make the hole 0.1 mm wider and print again.</p><p><strong>Make it your own:</strong> cut your initials into the floor of the box.</p>",
+     "remember": [
+      "Close a hinged design on screen to check it.",
+      "Export the box open and flat.",
+      "Free a printed hinge gently."
+     ]
+    }
+   ]
+  }
+ ]
+}

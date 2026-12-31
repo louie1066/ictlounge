@@ -1,0 +1,259 @@
+{
+ "title": "Section 1 Notes: Copies and Cutters",
+ "summary": "Detailed notes for Section 1 of 3D Design Intermediate: duplicating shapes, equal spacing and cutting a whole row of holes, with examples and practice.",
+ "concepts": [
+  {
+   "id": "duplicate",
+   "lesson": "duplicate-and-repeat",
+   "title": "Duplicate and repeat a move",
+   "intro": "<p><strong>Duplicate</strong> makes an exact copy of a shape. If you move the copy and press Duplicate again, the tool repeats the move. It is like stamping the same print along a line.</p>",
+   "terms": [
+    {
+     "term": "Duplicate",
+     "say": "To make an exact copy of a shape."
+    },
+    {
+     "term": "Position",
+     "say": "Left / right, Front / back and Above base, in that order."
+    }
+   ],
+   "steps": [
+    "Add the first shape and place it.",
+    "Press <strong>Duplicate</strong>.",
+    "Type the new position of the copy.",
+    "Press <strong>Duplicate</strong> again for each extra copy."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/tool-duplicate.webp",
+     "alt": "The 3D tool with the Duplicate button outlined. A blue strip holds two orange pegs, and the copy is selected.",
+     "width": 1200,
+     "height": 768
+    },
+    {
+     "src": "cad-course-2/pegs.webp",
+     "alt": "A flat blue strip with five short orange pegs standing in a row on it.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "four posts",
+    "intro": "<p>These posts stand on a strip, 20 mm apart.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 80, 20, 4. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Size 8, 8, 12. Position -30, 0, 3.",
+     "Press <strong>Duplicate</strong>. Position -10, 0, 3.",
+     "Press <strong>Duplicate</strong> two more times. The posts land at 10 and 30.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I move the copy, select another shape, then come back and duplicate.",
+     "why": "The tool forgets the move when you change what is selected.",
+     "right": "I press Duplicate again straight after I place the copy."
+    },
+    {
+     "wrong": "I type each new shape and its size by hand.",
+     "why": "It is slow, and one wrong number makes a shape different.",
+     "right": "I duplicate the first shape."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Where next?",
+     "task": "<p>A peg is at Left / right -30. Its copy is at -15. You press Duplicate again. Where is the third peg?</p>",
+     "solution": [
+      "The move was 15 mm to the right.",
+      "-15 + 15 = 0."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The third peg is at 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Five posts, front to back",
+     "task": "<p>Make a strip 20 wide and 80 deep, 4 mm high. Stand five posts on it, 15 mm apart. Each post is 6, 6, 10.</p>",
+     "solution": [
+      "Press Box. Size 20, 80, 4. Position 0, 0, 0.",
+      "Press Cylinder. Size 6, 6, 10. Position 0, -30, 3.",
+      "Press Duplicate. Position 0, -15, 3.",
+      "Press Duplicate three more times.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The posts move along Front / back this time.</li><li>The last post is at 30.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Duplicate copies the size and the colour.",
+    "Duplicate, move, then Duplicate again repeats the move."
+   ]
+  },
+  {
+   "id": "spacing",
+   "lesson": "the-pen-block",
+   "title": "Equal spacing",
+   "intro": "<p>Things look and work best when they are equally spaced, like the teeth of a comb. In CAD a position gives the <strong>middle</strong> of a shape, so you measure from middle to middle.</p>",
+   "terms": [
+    {
+     "term": "Spacing",
+     "say": "The distance from the middle of one thing to the middle of the next."
+    }
+   ],
+   "steps": [
+    "Choose the width of each hole.",
+    "Choose the gap between holes.",
+    "Add them. This is the spacing.",
+    "Add the spacing to each position to find the next one."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/spacing.svg",
+     "alt": "Four round holes in a row, seen from above. Each hole is 12 mm wide, there is a gap of 10 mm between two holes, and the middles are 22 mm apart.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "the pen block row",
+    "intro": "<p>The holes are 12 mm wide with 10 mm between them.</p>",
+    "explain": [
+     "Spacing: 12 + 10 = <strong>22 mm</strong>.",
+     "The first hole is at -33.",
+     "The next holes are at -11, 11 and 33.",
+     "The row is the same on both sides of the middle."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The gap is 10 mm, so the middles are 10 mm apart.",
+     "why": "The holes would overlap, because each hole is wider than 10 mm.",
+     "right": "The middles are 12 + 10 = 22 mm apart."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Middle to middle",
+     "task": "<p>Holes are 10 mm wide with a 5 mm gap. What is the spacing?</p>",
+     "solution": [
+      "10 + 5 = 15 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add one width and one gap.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Brush holder",
+     "task": "<p>Make a block 70, 20, 20 with four holes 10 mm wide and 15 mm apart. Leave a 5 mm floor.</p>",
+     "solution": [
+      "Press Box. Size 70, 20, 20. Position 0, 0, 0.",
+      "Press Cylinder. Size 10, 10, 30. Position -22.5, 0, 5. Press Make hole.",
+      "Press Duplicate. Position -7.5, 0, 5.",
+      "Press Duplicate two more times.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The holes are at -22.5, -7.5, 7.5 and 22.5.</li><li>The row is in the middle of the block.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "How wide a block?",
+     "task": "<p>Five holes are 8 mm wide with 6 mm gaps. You want 6 mm of block left at each end. How wide is the block?</p>",
+     "solution": [
+      "Five holes: 5 × 8 = 40.",
+      "Four gaps: 4 × 6 = 24.",
+      "Two ends: 2 × 6 = 12.",
+      "40 + 24 + 12 = 76 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Five holes have four gaps between them.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Positions give the middle of a shape.",
+    "Spacing is width plus gap."
+   ]
+  },
+  {
+   "id": "cutters",
+   "lesson": "cut-a-whole-row",
+   "title": "A group of holes as one cutter",
+   "intro": "<p>Holes can be grouped with each other. The group is one <strong>cutter</strong>, like a biscuit cutter that stamps several shapes at once.</p>",
+   "terms": [
+    {
+     "term": "Cutter",
+     "say": "A hole shape, or a group of holes, that you use to cut."
+    }
+   ],
+   "steps": [
+    "Make one row of holes.",
+    "Select only the holes and press <strong>Group</strong>.",
+    "Duplicate the group for the next row.",
+    "Select everything and press <strong>Group</strong>."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/tool-group-holes.webp",
+     "alt": "Four grey holes grouped together in a teal block. The list of shapes is outlined and shows Box and Group (hole).",
+     "width": 1200,
+     "height": 768
+    },
+    {
+     "src": "cad-course-2/pen-3.webp",
+     "alt": "A teal block with rounded edges and two rows of four round holes in its top.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a peg board",
+    "intro": "<p>A board gets nine round dips, three rows of three.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 60, 60, 8. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Size 10, 10, 6. Position -18, -18, 5. Press <strong>Make hole</strong>.",
+     "Press <strong>Duplicate</strong>. Position 0, -18, 5. Press <strong>Duplicate</strong> once more.",
+     "Press <strong>Select several</strong>, then <strong>None</strong>. In the list, press all three holes. Press <strong>Group</strong>.",
+     "Press <strong>Duplicate</strong>. Position 0, 0, 5. Press <strong>Duplicate</strong> once more.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I group the holes with the block first, then try to copy a row.",
+     "why": "The holes are now part of the block, so you cannot copy them alone.",
+     "right": "I group the holes by themselves, copy them, and cut last."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the holes",
+     "task": "<p>A cutter has 3 holes. You duplicate it twice. How many holes can you cut?</p>",
+     "solution": [
+      "3 cutters × 3 holes = 9."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Count the first cutter too.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Vent plate",
+     "task": "<p>Make a plate 70, 40, 3 with five slots. Each slot is 4 wide and 24 deep. Put them 12 mm apart.</p>",
+     "solution": [
+      "Press Box. Size 70, 40, 3. Position 0, 0, 0.",
+      "Press Box. Size 4, 24, 10. Position -24, 0, -3. Press Make hole.",
+      "Press Duplicate. Position -12, 0, -3.",
+      "Press Duplicate three more times.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The slots are at -24, -12, 0, 12 and 24.</li><li>Each slot sticks out above and below the plate.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Group holes to make one cutter.",
+    "Copy the cutter before you cut."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1376 @@
+{
+ "lessons": [
+  {
+   "id": "line-up-a-frame",
+   "title": "Line Up a Frame",
+   "summary": "Use Line up to put four strips exactly on the edges of a sign, with no sums.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>You will make a sign with a raised frame and words cut right through it. First comes the frame.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th></tr></thead><tbody><tr><td>Board</td><td>Box</td><td>120, 50, 3</td></tr><tr><td>Front and back strips</td><td>Box</td><td>120, 4, 4</td></tr><tr><td>Side strips</td><td>Box</td><td>4, 50, 4</td></tr></tbody></table></div>",
+     "image": {
+      "src": "cad-course-2/sign-2.webp",
+      "alt": "A navy sign with a yellow frame. The word OPEN is cut right through it in stencil letters, and there is a small hole near each top corner.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Line up moves to the edge",
+     "html": "<p><strong>Line up</strong> gives the selected shapes the same side or middle. A side button uses the <strong>outermost</strong> edge of all the selected shapes.</p><p>So put a new strip in the middle of the board first. The board then has the outermost edge, and only the strip moves.</p>",
+     "image": {
+      "src": "cad-course-2/line-up.svg",
+      "alt": "Two boards seen from above. Before: a thin strip lies across the middle of the board. After pressing Front: the strip lies along the front edge of the board, and the board has not moved.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Line up, side button",
+       "say": "Moves shapes to the outermost edge of the selection"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The Line up buttons",
+     "html": "<p>Select two or more shapes to see the buttons. There are three rows.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Row</th><th scope=\"col\">Buttons</th></tr></thead><tbody><tr><td>First</td><td>Left, Middle, Right</td></tr><tr><td>Second</td><td>Front, Middle, Back</td></tr><tr><td>Third</td><td>Bottom, Middle, Top</td></tr></tbody></table></div><p>After you line up, press <strong>Done</strong> to stop selecting several shapes.</p>",
+     "image": {
+      "src": "cad-course-2/tool-line-up.webp",
+      "alt": "The 3D tool with the three rows of Line up buttons outlined. A navy board and a yellow strip are selected, and the strip is on the front edge.",
+      "width": 1200,
+      "height": 768
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A strip lies in the middle of a board. You select both and press Right in the first row. What moves?",
+     "options": [
+      "Only the strip, to the right edge",
+      "Only the board, to the left",
+      "Both shapes, to the middle of the plate",
+      "Nothing moves"
+     ],
+     "answer": 0,
+     "explain": "The board already has the right-most edge. The strip moves until its right side is level with it.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Sign 1: the board and frame",
+     "html": "<p>A frame makes the sign stronger and looks finished. Line up puts each strip exactly on an edge.</p><ol><li>Press <strong>Box</strong>. Size: <strong>120, 50, 3</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Navy</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>120, 4, 4</strong>. Position: <strong>0, 0, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Under <strong>Line up</strong>, press <strong>Front</strong> in the second row. Then press <strong>Done</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>120, 4, 4</strong>. Position: <strong>0, 0, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Box 3</strong>. Under <strong>Line up</strong>, press <strong>Back</strong> in the second row. Then press <strong>Done</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>4, 50, 4</strong>. Position: <strong>0, 0, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Box 4</strong>. Under <strong>Line up</strong>, press <strong>Left</strong> in the first row. Then press <strong>Done</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>4, 50, 4</strong>. Position: <strong>0, 0, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Box 5</strong>. Under <strong>Line up</strong>, press <strong>Right</strong> in the first row. Then press <strong>Done</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "sign",
+      "answer": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         120,
+         50,
+         3
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1e3a8a"
+       },
+       {
+        "t": "box",
+        "name": "Box 2",
+        "size": [
+         120,
+         4,
+         4
+        ],
+        "at": [
+         0,
+         -23
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       },
+       {
+        "t": "box",
+        "name": "Box 3",
+        "size": [
+         120,
+         4,
+         4
+        ],
+        "at": [
+         0,
+         23
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       },
+       {
+        "t": "box",
+        "name": "Box 4",
+        "size": [
+         4,
+         50,
+         4
+        ],
+        "at": [
+         -58,
+         0
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       },
+       {
+        "t": "box",
+        "name": "Box 5",
+        "size": [
+         4,
+         50,
+         4
+        ],
+        "at": [
+         58,
+         0
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       }
+      ],
+      "run": "sign",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a board: 120 × 50 × 3 mm",
+       "fail": "Press Box to add the board.",
+       "kind": "box",
+       "size": [
+        120,
+        50,
+        3
+       ]
+      },
+      {
+       "type": "shapes",
+       "label": "Has a frame made of 4 strips",
+       "fail": "The frame needs 4 strips.",
+       "min": 5
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "match",
+       "label": "The frame follows the edges of the board",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 120, 50, 3. Position: 0, 0, 0. Pick Navy.",
+      "Press Box. Size: 120, 4, 4. Position: 0, 0, 2. Pick Yellow.",
+      "Press Select several, then All. Under Line up, press Front in the second row. Then press Done.",
+      "Press Box. Size: 120, 4, 4. Position: 0, 0, 2. Pick Yellow.",
+      "Press Select several, then None. In Shapes in your design, press Box and Box 3. Under Line up, press Back in the second row. Then press Done.",
+      "Press Box. Size: 4, 50, 4. Position: 0, 0, 2. Pick Yellow.",
+      "Press Select several, then None. In Shapes in your design, press Box and Box 4. Under Line up, press Left in the first row. Then press Done.",
+      "Press Box. Size: 4, 50, 4. Position: 0, 0, 2. Pick Yellow.",
+      "Press Select several, then None. In Shapes in your design, press Box and Box 5. Under Line up, press Right in the first row. Then press Done."
+     ],
+     "hint": "Did the wrong shape move? Press Undo. Add the strip at its Position first, then select only the board and that strip.",
+     "done": "The frame follows the edges of the board exactly.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/sign-1.webp",
+      "alt": "A flat navy board with a raised yellow frame round its edges.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Line up saves you from working out half widths.</p>",
+     "remember": [
+      "Side buttons move shapes to the outermost edge.",
+      "Start the small part in the middle of the big part."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut-out-letters",
+   "title": "Cut Out Letters",
+   "summary": "Cut words right through a sign, and stop the middles of letters falling out.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why middles fall out",
+     "html": "<p>Cut an O right through a board. The middle of the O is not joined to anything, so it drops out as a loose piece. The same happens with P, A, B, D and R.</p><p>The answer is a <strong>bridge</strong>: a thin strip that holds the middle in place.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Bridge",
+       "say": "A thin strip that keeps the middle of a cut letter joined.",
+       "eg": "The two gaps in a stencil O"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/bridges.svg",
+      "alt": "Two yellow plates. On the first, a plain letter O is cut through and its round middle is loose. On the second, the O has two bridges, so its middle stays joined.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Bridge",
+       "say": "Holds the middle of a cut letter in place"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The Stencil font",
+     "html": "<p>The <strong>Stencil</strong> font has bridges built in. Choose it in the <strong>Font</strong> list.</p><!--term--><p>Press <strong>Bold</strong> to turn it <strong>off</strong>. Bold makes the letters fatter, and that closes the bridges.</p>",
+     "terms": [
+      {
+       "word": "Stencil",
+       "say": "A plate or a font where cut letters keep their middles.",
+       "eg": "Letters painted on a crate"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/tool-stencil.webp",
+      "alt": "The 3D tool with the Bold button outlined and turned off. The Font list says Stencil, and the word OPEN is a hole on the framed sign.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Stencil font",
+       "say": "Cut letters with bridges; turn Bold off"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "The middle of a cut O needs a [[bridge]].",
+      "Use the [[Stencil]] font to cut letters.",
+      "Turn [[Bold]] off, so the gaps stay open."
+     ],
+     "extra": [
+      "Plain",
+      "Italic"
+     ],
+     "explain": "The Stencil font leaves bridges. Bold would fill them in."
+    },
+    {
+     "type": "code",
+     "title": "Sign 2: holes and letters",
+     "html": "<p>Two small holes let you hang the sign. The words are a hole too, taller than the board, so they cut right through.</p><p>You can type your own short word in place of OPEN.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>5, 5, 10</strong>. Position: <strong>−50, 15, −3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>50, 15, −3</strong>.</li><li>Press <strong>Text</strong>. Type <strong>OPEN</strong> in <strong>Your words</strong>. Font: <strong>Stencil</strong>. Press <strong>Bold</strong> to turn it off. Letter height: <strong>20</strong>. Thickness: <strong>10</strong>. Position: <strong>0, 0, −3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "sign",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           120,
+           50,
+           3
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#1e3a8a"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           120,
+           4,
+           4
+          ],
+          "at": [
+           0,
+           -23
+          ],
+          "above": 2,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 3",
+          "size": [
+           120,
+           4,
+           4
+          ],
+          "at": [
+           0,
+           23
+          ],
+          "above": 2,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 4",
+          "size": [
+           4,
+           50,
+           4
+          ],
+          "at": [
+           -58,
+           0
+          ],
+          "above": 2,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box 5",
+          "size": [
+           4,
+           50,
+           4
+          ],
+          "at": [
+           58,
+           0
+          ],
+          "above": 2,
+          "color": "#f5c211"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           5,
+           5,
+           10
+          ],
+          "at": [
+           -50,
+           15
+          ],
+          "above": -3,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           5,
+           5,
+           10
+          ],
+          "at": [
+           50,
+           15
+          ],
+          "above": -3,
+          "hole": true
+         },
+         {
+          "t": "text",
+          "name": "Text",
+          "letter": 20,
+          "thick": 10,
+          "params": {
+           "text": "OPEN",
+           "font": "stencil",
+           "bold": false
+          },
+          "at": [
+           0,
+           0
+          ],
+          "above": -3,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "sign",
+      "stand": 2,
+      "start": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         120,
+         50,
+         3
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1e3a8a"
+       },
+       {
+        "t": "box",
+        "name": "Box 2",
+        "size": [
+         120,
+         4,
+         4
+        ],
+        "at": [
+         0,
+         -23
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       },
+       {
+        "t": "box",
+        "name": "Box 3",
+        "size": [
+         120,
+         4,
+         4
+        ],
+        "at": [
+         0,
+         23
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       },
+       {
+        "t": "box",
+        "name": "Box 4",
+        "size": [
+         4,
+         50,
+         4
+        ],
+        "at": [
+         -58,
+         0
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       },
+       {
+        "t": "box",
+        "name": "Box 5",
+        "size": [
+         4,
+         50,
+         4
+        ],
+        "at": [
+         58,
+         0
+        ],
+        "above": 2,
+        "color": "#f5c211"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "words",
+       "label": "Has your own words",
+       "fail": "Press Text to add your words."
+      },
+      {
+       "type": "cut",
+       "label": "The letters are cut right through",
+       "fail": "Make the text a hole, then group everything.",
+       "kind": "text"
+      },
+      {
+       "type": "part",
+       "label": "Has 2 holes to hang it up",
+       "fail": "Add a hole near each top corner.",
+       "kind": "cylinder",
+       "hole": true,
+       "min": 2
+      },
+      {
+       "type": "pieces",
+       "label": "The sign is one piece, and no part of a letter falls out",
+       "fail": "Use the Stencil font and turn Bold off. Do the letters touch the frame? Make the Letter height smaller."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "overall",
+       "label": "The sign has the right size",
+       "fail": "It should be 120 × 50 × 6 mm.",
+       "size": [
+        120,
+        50,
+        6
+       ]
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Size: 5, 5, 10. Position: −50, 15, −3. Press Make hole.",
+      "Press Duplicate. Position: 50, 15, −3.",
+      "Press Text. Type OPEN in Your words. Font: Stencil. Press Bold to turn it off. Letter height: 20. Thickness: 10. Position: 0, 0, −3. Press Make hole.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "Do bits of a letter fall out? Choose the Stencil font and turn Bold off. Do the letters run into the frame? Make the Letter height smaller.",
+     "done": "Your words are cut right through, and no part falls out.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/sign-2.webp",
+      "alt": "A navy sign with a yellow frame. The word OPEN is cut right through it in stencil letters, and there is a small hole near each top corner.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Look at every cut letter from above before you print.</p>",
+     "remember": [
+      "A cut middle falls out without a bridge.",
+      "Use Stencil with Bold off.",
+      "A text hole must be taller than the board to cut through."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-a-wall-hook",
+   "title": "Build a Wall Hook",
+   "summary": "Build a strong hook with a brace and a sloped cap that prints without supports.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>This hook is screwed to a wall. It has a back plate, an arm, a brace and a cap that stops things sliding off. It is for <strong>light things only</strong>, such as a hat or earphones.</p><p>You build it <strong>lying on its back</strong>, and print it that way too. The arm points up from the plate.</p>",
+     "image": {
+      "src": "cad-course-2/hook-3.webp",
+      "alt": "The finished wall hook lying on its back, with a round yellow cap, an orange brace and a screw hole near each end of the red plate.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A brace and Turn Z",
+     "html": "<p>An arm joined only at its end can snap. A sloping <strong>brace</strong> under it shares the pull.</p><!--term--><p>Our brace is a <strong>Wedge</strong>. It needs to face the other way, so you turn it on <strong>Z</strong>, like a door.</p>",
+     "terms": [
+      {
+       "word": "Brace",
+       "say": "A sloping part that makes a joint stronger.",
+       "eg": "The wedge under the arm"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/hook-1.webp",
+      "alt": "A long red plate lying flat. A red post stands on it, with an orange wedge sloping against one side of the post.",
+      "width": 800,
+      "height": 600
+     },
+     "cheat": [
+      {
+       "code": "Brace",
+       "say": "A sloping part that strengthens a joint"
+      },
+      {
+       "code": "Wedge",
+       "say": "A shape with one sloping side"
+      },
+      {
+       "code": "Turn Z",
+       "say": "Turns a shape like a door"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Hook 1: plate, arm and brace",
+     "html": "<p>The back plate takes the screws, the arm holds your things and the wedge props up the arm.</p><ol><li>Press <strong>Box</strong>. Size: <strong>30, 100, 5</strong>. <strong>Rounded edges</strong>: <strong>1</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Red</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>14, 10, 40</strong>. Position: <strong>0, −10, 3</strong>. Pick <strong>Red</strong>.</li><li>Press <strong>Wedge</strong>. Size: <strong>20, 14, 20</strong>. Turn <strong>Z</strong>: <strong>90</strong>. Position: <strong>0, −24, 4</strong>. Pick <strong>Orange</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hook",
+      "answer": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         30,
+         100,
+         5
+        ],
+        "params": {
+         "round": 1
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#e03131"
+       },
+       {
+        "t": "box",
+        "name": "Box 2",
+        "size": [
+         14,
+         10,
+         40
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 3,
+        "color": "#e03131"
+       },
+       {
+        "t": "wedge",
+        "name": "Wedge",
+        "size": [
+         20,
+         14,
+         20
+        ],
+        "turn": [
+         0,
+         0,
+         90
+        ],
+        "at": [
+         0,
+         -24
+        ],
+        "above": 4,
+        "color": "#f08c00"
+       }
+      ],
+      "run": "hook",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a back plate: 30 × 100 × 5 mm",
+       "fail": "Press Box to add the plate.",
+       "kind": "box",
+       "size": [
+        30,
+        100,
+        5
+       ]
+      },
+      {
+       "type": "part",
+       "label": "Has a wedge that is turned by 90 degrees",
+       "fail": "Press Wedge to add the brace.",
+       "kind": "wedge",
+       "size": [
+        20,
+        14,
+        20
+       ],
+       "turn": [
+        null,
+        null,
+        90
+       ]
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 30, 100, 5. Rounded edges: 1. Position: 0, 0, 0. Pick Red.",
+      "Press Box. Size: 14, 10, 40. Position: 0, −10, 3. Pick Red.",
+      "Press Wedge. Size: 20, 14, 20. Turn Z: 90. Position: 0, −24, 4. Pick Orange."
+     ],
+     "hint": "Does the wedge slope the wrong way? Check that Turn Z is 90, not Turn X or Turn Y.",
+     "done": "The arm and its brace are one strong shape with the plate.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/hook-1.webp",
+      "alt": "A long red plate lying flat. A red post stands on it, with an orange wedge sloping against one side of the post.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A cap with a slope",
+     "html": "<p>A flat cap on the arm would have nothing under its edge. A <strong>cone</strong> under the cap gives a slope instead.</p><ul><li><strong>Width of the top</strong> at 50% makes the narrow end half as wide as the wide end.</li><li><strong>Flip and centre</strong>, then <strong>Up / down</strong>, turns the cone upside down.</li><li>A <strong>Half ball</strong> on top rounds it off.</li></ul><!--term-->",
+     "terms": [
+      {
+       "word": "Flip",
+       "say": "To mirror a shape, such as top to bottom.",
+       "eg": "A cone with its wide end up"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/tool-flip.webp",
+      "alt": "The 3D tool with the Flip and centre panel outlined. A yellow cone sits upside down on the end of the red arm.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Cone, Width of the top",
+       "say": "How wide the top is, as a percentage"
+      },
+      {
+       "code": "Flip, Up / down",
+       "say": "Turns a shape upside down"
+      },
+      {
+       "code": "Half ball",
+       "say": "A rounded cap with a flat base"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the hook have a cone under its round cap?",
+     "options": [
+      "So each layer has something under it",
+      "So the hook can hold water",
+      "So the screws are hidden",
+      "So the arm can turn round"
+     ],
+     "answer": 0,
+     "explain": "A 3D printer cannot print on air. The sloping cone grows outwards a little with each layer.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Hook 2: the cap",
+     "html": "<p>The cap stops things sliding off the end of the arm.</p><ol><li>Press <strong>Cone</strong>. Size: <strong>22, 22, 6</strong>. <strong>Width of the top</strong>: <strong>50</strong>. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position: <strong>0, −10, 37</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Half ball</strong>. Size: <strong>22, 22, 11</strong>. Position: <strong>0, −10, 42.5</strong>. Pick <strong>Yellow</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hook",
+      "answer": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         30,
+         100,
+         5
+        ],
+        "params": {
+         "round": 1
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#e03131"
+       },
+       {
+        "t": "box",
+        "name": "Box 2",
+        "size": [
+         14,
+         10,
+         40
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 3,
+        "color": "#e03131"
+       },
+       {
+        "t": "wedge",
+        "name": "Wedge",
+        "size": [
+         20,
+         14,
+         20
+        ],
+        "turn": [
+         0,
+         0,
+         90
+        ],
+        "at": [
+         0,
+         -24
+        ],
+        "above": 4,
+        "color": "#f08c00"
+       },
+       {
+        "t": "cone",
+        "name": "Cone",
+        "size": [
+         22,
+         22,
+         6
+        ],
+        "params": {
+         "top": 50
+        },
+        "flip": [
+         1,
+         1,
+         -1
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 37,
+        "color": "#f5c211"
+       },
+       {
+        "t": "dome",
+        "name": "Half ball",
+        "size": [
+         22,
+         22,
+         11
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 42.5,
+        "color": "#f5c211"
+       }
+      ],
+      "run": "hook",
+      "stand": 2,
+      "start": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         30,
+         100,
+         5
+        ],
+        "params": {
+         "round": 1
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#e03131"
+       },
+       {
+        "t": "box",
+        "name": "Box 2",
+        "size": [
+         14,
+         10,
+         40
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 3,
+        "color": "#e03131"
+       },
+       {
+        "t": "wedge",
+        "name": "Wedge",
+        "size": [
+         20,
+         14,
+         20
+        ],
+        "turn": [
+         0,
+         0,
+         90
+        ],
+        "at": [
+         0,
+         -24
+        ],
+        "above": 4,
+        "color": "#f08c00"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a cone and a half ball at the end of the arm",
+       "fail": "Add the cone and the half ball.",
+       "kind": "dome",
+       "size": [
+        22,
+        22,
+        11
+       ]
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "match",
+       "label": "The cone is upside down, with the half ball on top of it",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Cone. Size: 22, 22, 6. Width of the top: 50. Open Flip and centre and press Up / down. Position: 0, −10, 37. Pick Yellow.",
+      "Press Half ball. Size: 22, 22, 11. Position: 0, −10, 42.5. Pick Yellow."
+     ],
+     "hint": "Is the wide end of the cone at the bottom? Select the cone, open Flip and centre and press Up / down once.",
+     "done": "The cap is rounded on top and sloped underneath.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/hook-2.webp",
+      "alt": "The red hook lying on its back. A yellow cone and a yellow half ball make a round cap on the end of the post.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Next, the hook needs holes for its screws.</p>",
+     "image": {
+      "src": "cad-course-2/hook-slope.svg",
+      "alt": "Two hooks seen from the side as they are printed. A flat cap has edges with nothing under them. A cap with a cone under it has sloping edges that are supported.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Think about how a part will print while you design it.",
+      "A brace makes an arm much stronger.",
+      "A slope can take the place of a flat overhang."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holes-for-screws",
+   "title": "Holes for Screws",
+   "summary": "Make a countersunk screw hole, copy it and finish the wall hook.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Countersunk holes",
+     "html": "<p>Many screws have a head shaped like a cone. A hole with a matching cone at the top lets the head sit level with the surface.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part of the cutter</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th></tr></thead><tbody><tr><td>For the thread</td><td>Cylinder</td><td>4.5, 4.5, 12</td></tr><tr><td>For the head</td><td>Cone, flipped</td><td>9, 9, 3</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Countersunk hole",
+       "say": "A screw hole with a cone shaped top, so the screw head sits level.",
+       "eg": "The holes in a hinge"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/countersink.svg",
+      "alt": "A plate cut in half through a screw hole. The hole is 4.5 mm wide and opens out to 9 mm at the top. The head of a screw sits level with the top of the plate.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Countersunk hole",
+       "say": "A thin hole plus a cone, so the screw head is level"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What goes wrong if a screw head sticks out from your hook?",
+     "options": [
+      "It can scratch or catch your things",
+      "The hole cannot be cut at all",
+      "The back plate becomes thicker",
+      "The brace stops working"
+     ],
+     "answer": 0,
+     "explain": "A level screw head leaves a smooth front. That is the job of the cone.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Hook 3: the screw holes",
+     "html": "<p>Join a cylinder and a cone into one screw hole cutter, then copy it to the other end.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>4.5, 4.5, 12</strong>. Position: <strong>0, 42, −3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Cone</strong>. Size: <strong>9, 9, 3</strong>. <strong>Width of the top</strong>: <strong>50</strong>. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position: <strong>0, 42, 2.1</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder (hole)</strong> and <strong>Cone 2 (hole)</strong>. Press <strong>Group</strong>. This is your screw hole cutter.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, −42, −3</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "hook",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           30,
+           100,
+           5
+          ],
+          "params": {
+           "round": 1
+          },
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#e03131"
+         },
+         {
+          "t": "box",
+          "name": "Box 2",
+          "size": [
+           14,
+           10,
+           40
+          ],
+          "at": [
+           0,
+           -10
+          ],
+          "above": 3,
+          "color": "#e03131"
+         },
+         {
+          "t": "wedge",
+          "name": "Wedge",
+          "size": [
+           20,
+           14,
+           20
+          ],
+          "turn": [
+           0,
+           0,
+           90
+          ],
+          "at": [
+           0,
+           -24
+          ],
+          "above": 4,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cone",
+          "name": "Cone",
+          "size": [
+           22,
+           22,
+           6
+          ],
+          "params": {
+           "top": 50
+          },
+          "flip": [
+           1,
+           1,
+           -1
+          ],
+          "at": [
+           0,
+           -10
+          ],
+          "above": 37,
+          "color": "#f5c211"
+         },
+         {
+          "t": "dome",
+          "name": "Half ball",
+          "size": [
+           22,
+           22,
+           11
+          ],
+          "at": [
+           0,
+           -10
+          ],
+          "above": 42.5,
+          "color": "#f5c211"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             4.5,
+             4.5,
+             12
+            ],
+            "at": [
+             0,
+             42
+            ],
+            "above": -3,
+            "hole": true
+           },
+           {
+            "t": "cone",
+            "name": "Cone 2",
+            "size": [
+             9,
+             9,
+             3
+            ],
+            "params": {
+             "top": 50
+            },
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             0,
+             42
+            ],
+            "above": 2.1,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             4.5,
+             4.5,
+             12
+            ],
+            "at": [
+             0,
+             42
+            ],
+            "above": -3,
+            "hole": true
+           },
+           {
+            "t": "cone",
+            "name": "Cone 2",
+            "size": [
+             9,
+             9,
+             3
+            ],
+            "params": {
+             "top": 50
+            },
+            "flip": [
+             1,
+             1,
+             -1
+            ],
+            "at": [
+             0,
+             42
+            ],
+            "above": 2.1,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true,
+          "at": [
+           0,
+           -42
+          ],
+          "above": -3
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "hook",
+      "stand": 3,
+      "start": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         30,
+         100,
+         5
+        ],
+        "params": {
+         "round": 1
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#e03131"
+       },
+       {
+        "t": "box",
+        "name": "Box 2",
+        "size": [
+         14,
+         10,
+         40
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 3,
+        "color": "#e03131"
+       },
+       {
+        "t": "wedge",
+        "name": "Wedge",
+        "size": [
+         20,
+         14,
+         20
+        ],
+        "turn": [
+         0,
+         0,
+         90
+        ],
+        "at": [
+         0,
+         -24
+        ],
+        "above": 4,
+        "color": "#f08c00"
+       },
+       {
+        "t": "cone",
+        "name": "Cone",
+        "size": [
+         22,
+         22,
+         6
+        ],
+        "params": {
+         "top": 50
+        },
+        "flip": [
+         1,
+         1,
+         -1
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 37,
+        "color": "#f5c211"
+       },
+       {
+        "t": "dome",
+        "name": "Half ball",
+        "size": [
+         22,
+         22,
+         11
+        ],
+        "at": [
+         0,
+         -10
+        ],
+        "above": 42.5,
+        "color": "#f5c211"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "The screw holes are cut",
+       "fail": "Group the cutters with the hook."
+      },
+      {
+       "type": "part",
+       "label": "Has 2 screw holes",
+       "fail": "Duplicate the cutter for the second hole.",
+       "kind": "cylinder",
+       "hole": true,
+       "min": 2
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Size: 4.5, 4.5, 12. Position: 0, 42, −3. Press Make hole.",
+      "Press Cone. Size: 9, 9, 3. Width of the top: 50. Open Flip and centre and press Up / down. Position: 0, 42, 2.1. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press Cylinder (hole) and Cone 2 (hole). Press Group. This is your screw hole cutter.",
+      "Press Duplicate. Position: 0, −42, −3.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "No cone shaped top in the hole? Check that the cone is flipped Up / down and that both cutters are holes before you group.",
+     "done": "Your hook is finished, with two countersunk holes.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/hook-3.webp",
+      "alt": "The finished wall hook lying on its back, with a round yellow cap, an orange brace and a screw hole near each end of the red plate.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p><strong>Safety:</strong> ask an adult to help you with screws and tools. Use your hook for light things only.</p>",
+     "remember": [
+      "A cone cutter lets a screw head sit level.",
+      "Make one cutter, then copy it for each screw."
+     ]
+    }
+   ]
+  }
+ ]
+}
