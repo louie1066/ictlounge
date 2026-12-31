@@ -46,12 +46,12 @@
       if (!link.send({ t: "join", name: pendingName, ship: ship })) $(".bp-error").textContent = "Not connected yet. Try again in a moment.";
     });
   }
-  const NO = { locked: "The host has closed the doors, so nobody else can join.", full: "This game is full.", name: "Use letters or numbers in your nickname.", rude: "Please choose a different nickname." };
+  const NO = { locked: "The host has closed the doors, so nobody else can join.", full: "This game is full.", over: "This quiz has no questions left, so it is too late to join.", name: "Use letters or numbers in your nickname.", rude: "Please choose a different nickname." };
   const BYE = { nogame: "There is no game with that code. Check the numbers and try again.", closed: "The game has finished. Thanks for playing!", expired: "The game has finished. Thanks for playing!", kicked: "The host removed you from the game.", moved: "You opened this game in another tab, so this one has stopped.", size: "Something went wrong. Please join again." };
 
   /* --- the game --- */
-  function waiting() {
-    show('<div class="bp-hero bp-hero--float">' + BQ.ship(me.ship) + '</div><h1 class="bp-title">You\'re aboard, ' + esc(me.name) + "!</h1><p>Look for your ship on the big screen.</p>" +
+  function waiting(late) {   // late: joined after the start, between two questions
+    show('<div class="bp-hero bp-hero--float">' + BQ.ship(me.ship) + '</div><h1 class="bp-title">You\'re aboard, ' + esc(me.name) + "!</h1><p>" + (late ? "The quiz has already started. You join in from the next question." : "Look for your ship on the big screen.") + "</p>" +
       '<div class="bp-rules"><p><b>Right answer:</b> 1,000 points, and up to 500 more for speed.</p><p><b>Booster:</b> you have ' + me.boosts + '. Use one when you are sure. A right answer earns 1,000 extra, but a wrong one loses 1,000.</p></div>', "lobby");
   }
   function ask(m) {
@@ -78,6 +78,7 @@
     show('<div class="bp-hero bp-hero--float' + (m.b ? " is-boosting" : "") + '">' + BQ.ship(me.ship) + '</div><h1 class="bp-title">Answer locked in</h1><p class="bq-answer bq-a' + m.c + ' bp-chosen"><b>' + BQ.LETTERS[m.c] + "</b><span>" + esc(question.options[m.c]) + "</span></p>" + (m.b ? '<p class="bp-boosted">Booster on!</p>' : "") + "<p>Waiting for the rest of the crew.</p>", "locked");
   }
   function result(m) {
+    if (m.late) return waiting(true);
     me.score = m.score; drawBar();
     BQ.sound.play(m.right ? "right" : "wrong");
     const head = m.right ? "Correct!" : m.answered ? "Not this time" : "No answer";

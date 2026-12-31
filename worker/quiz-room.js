@@ -127,7 +127,14 @@ export class QuizRoom extends DurableObject {
 
   /* --- what each screen is told --- */
   crew() { const on = this.online(); return [...this.players.values()].map((p) => ({ id: p.id, name: p.name, ship: p.ship, on: on.has(p.id) })); }
-  sendCrew() { this.toHost({ t: "crew", players: this.crew(), locked: this.game.locked, max: MAX_PLAYERS }); }
+  sendCrew() {
+    this.toHost({ t: "crew", players: this.crew(), locked: this.game.locked, max: MAX_PLAYERS });
+    if (this.game.phase === "question") this.sendCount();   // someone joined or left in the middle of a question
+  }
+  sendCount() { this.toHost({ t: "count", a: this.answered(), of: this.players.size }); }
+  // Does question n count for this player? p.from is the first one they are marked on, because players can join after the start.
+  // Somebody who joins during a question may still answer it, and then it counts.
+  counts(p, n) { return n >= (p.from || 0) || !!p.answers[n]; }
   ranked() { return [...this.players.values()].sort((a, b) => b.score - a.score || b.right - a.right || a.ms - b.ms); }
   answered() { return [...this.players.values()].filter((p) => p.answers[this.game.n]).length; }
   boosts() { return Math.max(1, Math.round(this.quiz.questions.length / 4)); }
@@ -141,27 +148,28 @@ export class QuizRoom extends DurableObject {
     const g = this.game, q = this.quiz.questions[g.n], counts = q.options.map(() => 0);
     let boosted = 0;
     this.players.forEach((p) => { const a = p.answers[g.n]; if (a && a.c >= 0) { counts[a.c]++; if (a.b) boosted++; } });
-    return { t: "reveal", n: g.n, total: this.quiz.questions.length, correct: q.correct, counts, boosted, explain: q.explain, q: q.q, options: q.options, players: this.players.size,
+    return { t: "reveal", n: g.n, total: this.quiz.questions.length, correct: q.correct, counts, boosted, explain: q.explain, q: q.q, options: q.options, players: [...this.players.values()].filter((p) => this.counts(p, g.n)).length,
       board: this.ranked().slice(0, 8).map((p) => ({ id: p.id, name: p.name, ship: p.ship, score: p.score, gain: (p.answers[g.n] || {}).p || 0, streak: p.streak })),
       fuel: g.asked ? g.right / g.asked : 0, mission: MISSION };
   }
   playerReveal(p) {
     const g = this.game, q = this.quiz.questions[g.n], a = p.answers[g.n];
-    return { t: "result", n: g.n, total: this.quiz.questions.length, answered: !!(a && a.c >= 0), right: !!(a && a.c === q.correct), boosted: !!(a && a.b), gain: a ? a.p : 0,
+    return { t: "result", n: g.n, total: this.quiz.questions.length, late: !this.counts(p, g.n), answered: !!(a && a.c >= 0), right: !!(a && a.c === q.correct), boosted: !!(a && a.b), gain: a ? a.p : 0,
       answer: q.options[q.correct], options: q.options, correct: q.correct, choice: a ? a.c : -1, explain: q.explain, score: p.score, streak: p.streak, rank: this.ranked().indexOf(p) + 1, of: this.players.size };
   }
   hostEnd() {
     const g = this.game;
     return { t: "end", title: this.quiz.title, fuel: g.asked ? g.right / g.asked : 0, mission: MISSION,
       questions: this.quiz.questions.map((q, i) => {
-        const got = [...this.players.values()].map((p) => p.answers[i]);
-        return { q: q.q, options: q.options, correct: q.correct, played: i <= g.n, right: got.filter((a) => a && a.c === q.correct).length };
+        const here = [...this.players.values()].filter((p) => this.counts(p, i)), got = here.map((p) => p.answers[i]);
+        return { q: q.q, options: q.options, correct: q.correct, played: i <= g.n, of: here.length, right: got.filter((a) => a && a.c === q.correct).length };
       }),
-      results: this.ranked().map((p) => ({ id: p.id, name: p.name, ship: p.ship, score: p.score, right: p.right, answers: this.quiz.questions.map((q, i) => (p.answers[i] ? p.answers[i].c : -1)) })) };
+      results: this.ranked().map((p) => ({ id: p.id, name: p.name, ship: p.ship, score: p.score, right: p.right,
+        answers: this.quiz.questions.map((q, i) => (p.answers[i] ? p.answers[i].c : this.counts(p, i) ? -1 : -2)) })) };   // -1: no answer, -2: joined later
   }
   playerEnd(p) {
     const g = this.game;
-    return { t: "end", rank: this.ranked().indexOf(p) + 1, of: this.players.size, score: p.score, right: p.right, total: g.n + 1, fuel: g.asked ? g.right / g.asked : 0, mission: MISSION };
+    return { t: "end", rank: this.ranked().indexOf(p) + 1, of: this.players.size, score: p.score, right: p.right, total: this.quiz.questions.filter((q, i) => i <= g.n && this.counts(p, i)).length, fuel: g.asked ? g.right / g.asked : 0, mission: MISSION };
   }
   // The current screen, sent when a host or player connects or reconnects.
   async now(ws, player) {
@@ -201,6 +209,7 @@ export class QuizRoom extends DurableObject {
     const g = this.game, no = (why) => this.send(ws, { t: "no", why });
     if (g.phase === "setup" || g.phase === "end") return this.bye(ws, "nogame");
     if (g.locked) return no("locked");
+    if (g.phase === "reveal" && g.n + 1 >= this.quiz.questions.length) return no("over");   // no questions left to answer
     if (this.players.size >= MAX_PLAYERS) return no("full");
     const taken = new Set([...this.players.values()].map((p) => p.name.toLowerCase()));
     let name = "";
@@ -212,7 +221,7 @@ export class QuizRoom extends DurableObject {
       name = typed.name;
       for (let i = 2, base = name.slice(0, 13).trim(); taken.has(name.toLowerCase()); i++) name = base + " " + i;
     }
-    const p = { id: secret().slice(0, 10), token: secret(), name, ship: Math.abs(Math.trunc(Number(m.ship)) || 0) % 48, score: 0, right: 0, ms: 0, streak: 0, boosts: this.boosts(), answers: {} };
+    const p = { id: secret().slice(0, 10), token: secret(), name, ship: Math.abs(Math.trunc(Number(m.ship)) || 0) % 48, score: 0, right: 0, ms: 0, streak: 0, boosts: this.boosts(), answers: {}, from: g.n + 1 };
     this.players.set(p.id, p);
     await this.savePlayer(p);
     ws.serializeAttachment({ role: "player", id: p.id });
@@ -299,7 +308,7 @@ export class QuizRoom extends DurableObject {
     g.phase = "reveal";
     for (const p of this.players.values()) {
       const a = p.answers[g.n], right = !!a && a.c === q.correct;
-      g.asked += 1;
+      if (this.counts(p, g.n)) g.asked += 1;   // someone who has just joined does not cost the class fuel
       if (right) {
         g.right += 1; p.right += 1; p.streak += 1;
         a.p = POINTS * (a.b ? 2 : 1) + Math.round(SPEED * (1 - a.ms / (q.secs * 1000)));
