@@ -498,17 +498,6 @@ def add_explore_row(path, text):
     return text[:found.end()] + row + text[found.end():]
 
 
-# Course start pages, tool pages and guide pages are counted without showing the number (js/views.js, functions/api/views.js).
-SILENT_COUNT = re.compile(r"([a-z]+-course(-\d)?|excel-(igcse|advanced|expert))/index\.html|(tools|guides)/(?!index\.)[a-z0-9-]+\.html")
-
-
-def add_silent_count(path, text):
-    """Add the hidden view count marker. To show the number on these pages later, remove ="silent"."""
-    if SILENT_COUNT.fullmatch(path.relative_to(OUT_DIR).as_posix()):
-        return text.replace("</main>", '<p class="view-count" data-view-count="silent" hidden></p>\n</main>', 1)
-    return text
-
-
 @lru_cache(maxsize=None)
 def hidden_lesson_pages():
     """The addresses of the lesson pages of hidden courses."""
@@ -542,7 +531,7 @@ def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html":
-        text = folder_links(drop_hidden_links(path, add_explore_row(path, add_silent_count(path, credit_links(text)))))
+        text = folder_links(drop_hidden_links(path, add_explore_row(path, credit_links(text))))
     path.write_text(text, encoding="utf-8")
 
 
@@ -2579,7 +2568,7 @@ def theory_layout(page, lead, main, lessons, preview, extra=""):
         f'<div class="lesson-layout">\n<article class="lesson{extra}">\n<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(course)} {esc(page["name"])}</h1>\n'
         f'<p class="lead">{lead}</p>\n'
-        f'<p class="lesson-byline">{THEORY_BYLINE}</p>\n<p class="view-count" data-view-count hidden></p>\n'
+        f'<p class="lesson-byline">{THEORY_BYLINE}</p>\n'
         '<div class="quiz-page">\n' + main +
         '</section>\n<section class="lesson-card lesson-foot">\n'
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n</article>\n'
@@ -5052,7 +5041,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
         f'{lesson_byline(lesson)}'
         f'{summary_print}'
-        # Only unit tests show a view count (lessons and unit summaries are not counted).
+        # Every page is counted (js/views.js), but of the lesson pages only unit tests show the number.
         f'{"<p class=\"view-count\" data-view-count hidden></p>" + chr(10) if lesson.get("is_test") else ""}'
         # A test's questions sit inside the header card, so the page is one white card. Lessons keep their body in their own cards.
         f'{keywords}\n{objectives}{head_body}</section>\n'
