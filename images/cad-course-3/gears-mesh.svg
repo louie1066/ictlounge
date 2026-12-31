@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two gears crash, then mesh</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="8" y="10" width="624" height="225" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="214.0,110.0 186.8,94.8 202.7,68.0 171.6,68.4 172.0,37.3 145.2,53.2 130.0,26.0 114.8,53.2 88.0,37.3 88.4,68.4 57.3,68.0 73.2,94.8 46.0,110.0 73.2,125.2 57.3,152.0 88.4,151.6 88.0,182.7 114.8,166.8 130.0,194.0 145.2,166.8 172.0,182.7 171.6,151.6 202.7,152.0 186.8,125.2" fill="#ffd43b" stroke="#7a5200" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="361.0,110.0 333.8,94.8 349.7,68.0 318.6,68.4 319.0,37.3 292.2,53.2 277.0,26.0 261.8,53.2 235.0,37.3 235.4,68.4 204.3,68.0 220.2,94.8 193.0,110.0 220.2,125.2 204.3,152.0 235.4,151.6 235.0,182.7 261.8,166.8 277.0,194.0 292.2,166.8 319.0,182.7 318.6,151.6 349.7,152.0 333.8,125.2" fill="#66d9e8" stroke="#083344" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="130" cy="110" r="15.0" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="277.0" cy="110" r="15.0" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="203.5" cy="110" r="24" fill="none" stroke="#b91c1c" stroke-width="4"/>
+  <circle cx="410" cy="90" r="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M402.8 82.8L417.2 97.2M417.2 82.8L402.8 97.2" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="440" y="97" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700">Tips crash</text>
+  <text x="390" y="150" font-size="21" text-anchor="start" fill="#1e293b">Both gears are</text>
+  <text x="390" y="178" font-size="21" text-anchor="start" fill="#1e293b">turned the same way.</text>
+  <rect x="8" y="245" width="624" height="225" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="214.0,345.0 186.8,329.8 202.7,303.0 171.6,303.4 172.0,272.3 145.2,288.2 130.0,261.0 114.8,288.2 88.0,272.3 88.4,303.4 57.3,303.0 73.2,329.8 46.0,345.0 73.2,360.2 57.3,387.0 88.4,386.6 88.0,417.7 114.8,401.8 130.0,429.0 145.2,401.8 172.0,417.7 171.6,386.6 202.7,387.0 186.8,360.2" fill="#ffd43b" stroke="#7a5200" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="358.1,323.3 327.9,315.6 336.4,285.6 306.4,294.1 298.7,263.9 277.0,286.2 255.3,263.9 247.6,294.1 217.6,285.6 226.1,315.6 195.9,323.3 218.2,345.0 195.9,366.7 226.1,374.4 217.6,404.4 247.6,395.9 255.3,426.1 277.0,403.8 298.7,426.1 306.4,395.9 336.4,404.4 327.9,374.4 358.1,366.7 335.8,345.0" fill="#66d9e8" stroke="#083344" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="130" cy="345" r="15.0" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="277.0" cy="345" r="15.0" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <path d="M130 361V461" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M277.0 361V461" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M132 453L275.0 453" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="291.0" y="460" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700">42 apart</text>
+  <circle cx="410" cy="325" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M401.9 325.9L408.2 333.1L419.0 317.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="440" y="332" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700">Teeth mesh</text>
+  <text x="390" y="385" font-size="21" text-anchor="start" fill="#1e293b">The second gear is</text>
+  <text x="390" y="413" font-size="21" text-anchor="start" fill="#1e293b">turned 15 degrees.</text>
+</svg>

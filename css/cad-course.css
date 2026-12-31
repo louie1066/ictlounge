@@ -25,6 +25,8 @@
   .lesson-layout:has(.pc-step--code.is-current) { grid-template-columns: minmax(0, 1fr); }
   .lesson-layout:has(.pc-step--code.is-current) > .pc-side { display: none; }
 }
+/* The parts table of 3D Design Advanced in the full screen steps panel, which can be only 256px wide */
+.lesson .lesson-card .fs-open .fs-body .lesson-table :is(th, td) { padding: 6px 5px; font-size: 0.84rem; overflow-wrap: normal; }
 
 /* The free guide at the end of the course (course.json "bonus"): the same card as in css/clackety-course.css */
 .pc-bonus { display: grid; gap: 16px; margin: 16px 0 0; padding: 16px; border-radius: 12px; background: #2b1f5c; color: #fff; }

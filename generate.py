@@ -72,7 +72,9 @@ HIDDEN_COURSES = {"igcse-cs",
                   # Artificial Intelligence (27 Dec 2026)
                   "ai-course",
                   # Clackety Intermediate and Advanced, hidden until Mark has checked them (29 Dec 2026)
-                  "clackety-course-2", "clackety-course-3"}
+                  "clackety-course-2", "clackety-course-3",
+                  # 3D Design Intermediate and Advanced, hidden until Mark has checked them (31 Dec 2026)
+                  "cad-course-2", "cad-course-3"}
 SOON_COURSES = HIDDEN_COURSES - {"igcse-cs"}   # listed in the menus as "Coming soon", with no link (27 Dec 2026)
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
@@ -483,7 +485,7 @@ def add_explore_row(path, text):
         return text
     classes = found.group(1).split()
     here = path.relative_to(OUT_DIR).as_posix()
-    if "course-side" in classes or ("pc-side" in classes and "pc-side--home" not in classes and not here.startswith("cad-course/")):
+    if "course-side" in classes or ("pc-side" in classes and "pc-side--home" not in classes and not here.startswith("cad-course")):
         return text
     row = ('<details class="explore-row">\n<summary>Explore the Site</summary>\n'
            + explore_groups(here=here, root="../" * here.count("/")) + '\n</details>\n')
@@ -1076,6 +1078,10 @@ SKILLS_CARDS = {
                       "M12 3c4 0 7 1.1 7 2.6S16 8.2 12 8.2 5 7.1 5 5.6 8 3 12 3zM5 5.6v12.8C5 19.9 8 21 12 21M19 5.6V10M16.5 12.5l1.2 2.5 2.8.3-2 1.9.5 2.8-2.5-1.4-2.5 1.4.5-2.8-2-1.9 2.8-.3z"),
     "cad-course": ("3D Design Basic", "Design objects and 3D print them",
                    "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"),
+    "cad-course-2": ("3D Design Intermediate", "Make parts that fit together",
+                     "M4 11h16v9H4zM3 6h18v4H3zM12 13v4"),
+    "cad-course-3": ("3D Design Advanced", "Design parts that move",
+                     "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"),
     "data-course": ("Data Analysis Basic", "Find answers with Excel",
                     "M4 20h16M6 20v-6M10 20V9M14 20v-4M18 20V5M5 9l4-4 4 4 5-5"),
     "data-course-2": ("Data Analysis Intermediate", "SQL and statistics",
@@ -1101,7 +1107,7 @@ SKILLS_GROUPS = [
     ("Presentations", ("powerpoint-course", "powerpoint-igcse", "powerpoint-advanced", "powerpoint-expert"), "PowerPoint"),
     ("Databases", ("access-course", "access-igcse", "access-advanced", "access-expert"), "Access"),
     ("Data Analysis", ("data-course", "data-course-2", "data-course-3"), "Data Analysis"),
-    ("3D Design", ("cad-course",), "CAD"),
+    ("3D Design", ("cad-course", "cad-course-2", "cad-course-3"), "CAD"),
     ("Windows", ("windows-course",), "Windows"),
     ("Command Prompt", ("cmd-course", "cmd-course-2", "cmd-course-3"), "Command Prompt"),
     ("Artificial Intelligence", ("ai-course",), "AI"),
@@ -1111,7 +1117,7 @@ SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "data-course-3": DATACOURSE3, "cmd-course": CMDCOURSE, "cmd-course-2": CMDCOURSE2, "cmd-course-3": CMDCOURSE3, "windows-course": WINCOURSE, "computer-course": PCBCOURSE, "computer-course-2": PCBCOURSE2, "computer-course-3": PCBCOURSE3, "ai-course": AICOURSE}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "cad-course-2": CADCOURSE2, "cad-course-3": CADCOURSE3, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "data-course-3": DATACOURSE3, "cmd-course": CMDCOURSE, "cmd-course-2": CMDCOURSE2, "cmd-course-3": CMDCOURSE3, "windows-course": WINCOURSE, "computer-course": PCBCOURSE, "computer-course-2": PCBCOURSE2, "computer-course-3": PCBCOURSE3, "ai-course": AICOURSE}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)) and key not in HIDDEN_COURSES,) for key in keys]
@@ -3682,6 +3688,8 @@ HOME_COURSE_LINES = {
     "access-advanced": "Design databases, write smarter queries and build menus.",
     "access-expert": "SQL, macros, VBA, and safe databases for a whole office.",
     "cad-course": "Design a phone stand and other objects in 3D, then get them ready for a 3D printer. Ages 11 and up.",
+    "cad-course-2": "Make a pen block, a sign, a wall hook and a box with a lid that fits.",
+    "cad-course-3": "Make a lantern, gears, a ball in a cage and a box with a working hinge.",
     "cmd-course": "Type your first commands, move around folders and manage files.",
     "cmd-course-2": "Work on many files at once, search their words and check a PC and its network.",
     "cmd-course-3": "Write batch files with variables, loops and menus to do whole jobs.",
@@ -3738,7 +3746,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("word-advanced", WORDCOURSE3), ("word-expert", WORDCOURSE4), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("powerpoint-advanced", PPTCOURSE3), ("powerpoint-expert", PPTCOURSE4), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3), ("access-expert", ACCESSCOURSE4), ("cad-course", CADCOURSE), ("cmd-course", CMDCOURSE), ("cmd-course-2", CMDCOURSE2), ("cmd-course-3", CMDCOURSE3), ("windows-course", WINCOURSE), ("computer-course", PCBCOURSE), ("computer-course-2", PCBCOURSE2), ("computer-course-3", PCBCOURSE3), ("ai-course", AICOURSE), ("data-course", DATACOURSE), ("data-course-2", DATACOURSE2), ("data-course-3", DATACOURSE3)) if course and key not in HIDDEN_COURSES]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("word-advanced", WORDCOURSE3), ("word-expert", WORDCOURSE4), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("powerpoint-advanced", PPTCOURSE3), ("powerpoint-expert", PPTCOURSE4), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3), ("access-expert", ACCESSCOURSE4), ("cad-course", CADCOURSE), ("cad-course-2", CADCOURSE2), ("cad-course-3", CADCOURSE3), ("cmd-course", CMDCOURSE), ("cmd-course-2", CMDCOURSE2), ("cmd-course-3", CMDCOURSE3), ("windows-course", WINCOURSE), ("computer-course", PCBCOURSE), ("computer-course-2", PCBCOURSE2), ("computer-course-3", PCBCOURSE3), ("ai-course", AICOURSE), ("data-course", DATACOURSE), ("data-course-2", DATACOURSE2), ("data-course-3", DATACOURSE3)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -3765,7 +3773,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "clackety-course": CLACKCOURSE, "clackety-course-2": CLACKCOURSE2, "clackety-course-3": CLACKCOURSE3, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "data-course-3": DATACOURSE3, "cmd-course": CMDCOURSE, "cmd-course-2": CMDCOURSE2, "cmd-course-3": CMDCOURSE3, "windows-course": WINCOURSE, "computer-course": PCBCOURSE, "computer-course-2": PCBCOURSE2, "computer-course-3": PCBCOURSE3, "ai-course": AICOURSE}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "word-expert": WORDCOURSE4, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "powerpoint-expert": PPTCOURSE4, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4, "cad-course": CADCOURSE, "cad-course-2": CADCOURSE2, "cad-course-3": CADCOURSE3, "clackety-course": CLACKCOURSE, "clackety-course-2": CLACKCOURSE2, "clackety-course-3": CLACKCOURSE3, "data-course": DATACOURSE, "data-course-2": DATACOURSE2, "data-course-3": DATACOURSE3, "cmd-course": CMDCOURSE, "cmd-course-2": CMDCOURSE2, "cmd-course-3": CMDCOURSE3, "windows-course": WINCOURSE, "computer-course": PCBCOURSE, "computer-course-2": PCBCOURSE2, "computer-course-3": PCBCOURSE3, "ai-course": AICOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -4107,6 +4115,8 @@ FOOTER_EXPLORE = [
         ("Data Analysis Intermediate", "data-course-2/index.html"),
         ("Data Analysis Advanced", "data-course-3/index.html"),
         ("3D Design Basic", "cad-course/index.html"),
+        ("3D Design Intermediate", "cad-course-2/index.html"),
+        ("3D Design Advanced", "cad-course-3/index.html"),
         ("Computer Essentials Basic", "computer-course/index.html"),
         ("Computer Essentials Intermediate", "computer-course-2/index.html"),
         ("Computer Essentials Advanced", "computer-course-3/index.html"),
@@ -4482,7 +4492,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "clackety-course": "Clackety Basic, ", "clackety-course-2": "Clackety Intermediate, ", "clackety-course-3": "Clackety Advanced, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "word-expert": "Word Expert, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "powerpoint-expert": "PowerPoint Expert, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "cad-course": "3D Design Basic, ", "clackety-course": "Code with Clackety, ", "cmd-course": "Command Prompt Basic, ", "cmd-course-2": "Command Prompt Intermediate, ", "cmd-course-3": "Command Prompt Advanced, ", "windows-course": "Windows 11, ", "computer-course": "Computer Essentials Basic, ", "computer-course-2": "Computer Essentials Intermediate, ", "computer-course-3": "Computer Essentials Advanced, ", "ai-course": "Artificial Intelligence, ", "data-course": "Data Analysis Basic, ", "data-course-2": "Data Analysis Intermediate, ", "data-course-3": "Data Analysis Advanced, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "clackety-course": "Clackety Basic, ", "clackety-course-2": "Clackety Intermediate, ", "clackety-course-3": "Clackety Advanced, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "word-expert": "Word Expert, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "powerpoint-expert": "PowerPoint Expert, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "cad-course": "3D Design Basic, ", "cad-course-2": "3D Design Intermediate, ", "cad-course-3": "3D Design Advanced, ", "clackety-course": "Code with Clackety, ", "cmd-course": "Command Prompt Basic, ", "cmd-course-2": "Command Prompt Intermediate, ", "cmd-course-3": "Command Prompt Advanced, ", "windows-course": "Windows 11, ", "computer-course": "Computer Essentials Basic, ", "computer-course-2": "Computer Essentials Intermediate, ", "computer-course-3": "Computer Essentials Advanced, ", "ai-course": "Artificial Intelligence, ", "data-course": "Data Analysis Basic, ", "data-course-2": "Data Analysis Intermediate, ", "data-course-3": "Data Analysis Advanced, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -8378,6 +8388,8 @@ BASICCOURSE = {}
 # content/tools/3d-designer.html) in the code steps and marks the design. "cad" on a code step: "start" and "answer" (short lists of shapes), "stand" (the stage of
 # the phone stand, which carries on from the learner's own work). Learn steps can have "demo": "dims" (1D, 2D, 3D sliders) or "layers" (a print, layer by layer).
 CADCOURSE = {}
+CADCOURSE2 = {}   # 3D Design Intermediate and Advanced (31 Dec 2026): the same tool and lesson player (scripts/make_cad_course2.py and make_cad_course3.py)
+CADCOURSE3 = {}
 # Code with Clackety (/clackety-course/, 28 Dec 2026): "lang" "clack". js/clackety-course.js puts the site's Clackety tool (clackety/, in a frame) in the code
 # steps and marks the project. "clack" on a code step: the names of the "start" and "answer" projects in files/clackety-course (made by
 # scripts/make_clackety_projects.js), the "sprite" on show and the "allowed" blocks. scripts/make_clackety_course.py writes the lessons.
@@ -8415,7 +8427,7 @@ DATACOURSE2 = {}
 DATACOURSE3 = {}
 DATA_CHECK_TYPES = {"runs": None, "py": "test", "code_has": "pattern", "code_lacks": "pattern"}
 DATA_SCRIPTS = ("excel-pivot.js", "excel-charts.js", "excel-goalseek.js", "excel-pivot-plus.js", "excel-pivot-dash.js", "excel-expert-charts.js", "data-sheet.js", "excel-advanced.js")
-PYCOURSES = [CLACKCOURSE2, CLACKCOURSE3, LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, CLACKCOURSE, DATACOURSE, DATACOURSE2, DATACOURSE3, CMDCOURSE, CMDCOURSE2, CMDCOURSE3, WINCOURSE, PCBCOURSE, PCBCOURSE2, PCBCOURSE3, AICOURSE]
+PYCOURSES = [CLACKCOURSE2, CLACKCOURSE3, LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, WORDCOURSE4, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, PPTCOURSE4, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE, CADCOURSE, CADCOURSE2, CADCOURSE3, CLACKCOURSE, DATACOURSE, DATACOURSE2, DATACOURSE3, CMDCOURSE, CMDCOURSE2, CMDCOURSE3, WINCOURSE, PCBCOURSE, PCBCOURSE2, PCBCOURSE3, AICOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -8489,6 +8501,10 @@ PC_COURSE_SETUP = {
                       "app": "computelounge-access-expert", "script_course": "access-expert", "lang": "database"},
     "cad-course": {"nav": "cad-course", "crumb": "3D Design Basic", "store": "computelounge-cadcourse-v1",
                    "app": "computelounge-cad-course", "script_course": "cad-course", "lang": "cad"},
+    "cad-course-2": {"nav": "cad-course-2", "crumb": "3D Design Intermediate", "store": "computelounge-cadcourse2-v1",
+                     "app": "computelounge-cad-course-2", "script_course": "cad-course-2", "lang": "cad"},
+    "cad-course-3": {"nav": "cad-course-3", "crumb": "3D Design Advanced", "store": "computelounge-cadcourse3-v1",
+                     "app": "computelounge-cad-course-3", "script_course": "cad-course-3", "lang": "cad"},
     "clackety-course": {"nav": "clackety-course", "crumb": "Clackety Basic", "store": "computelounge-clacketycourse-v1",
                         "app": "computelounge-clackety-course", "script_course": "clackety-course", "lang": "clack"},
     "clackety-course-2": {"nav": "clackety-course-2", "crumb": "Clackety Intermediate", "store": "computelounge-clacketycourse2-v1",
@@ -8745,7 +8761,7 @@ PC_WRAP = [False]   # set while a Markdown Basic page is written: long lines wra
 # Logic Gates tasks (js/logic-course.js, runChecks): joined (no loose parts), output (every row of the truth table is right), gates ("max" gates) and
 # given (the circuit is exactly the answer, as the 0478 exam asks; the two inputs of a gate can be swapped). The messages come from the script.
 # 3D Design tasks (js/cad-course.js, part 3): what each check needs is written at the top of that file.
-CAD_CHECK_TYPES = {"part", "cut", "pieces", "on_base", "overall", "words", "thick", "shapes", "exported"}
+CAD_CHECK_TYPES = {"match", "part", "cut", "pieces", "on_base", "overall", "words", "thick", "shapes", "exported"}
 CAD_DEMOS = {"dims", "layers"}
 # Clackety tasks (js/clackety-course.js, part 1): the key each check type cannot do without
 CLACK_CHECK_TYPES = {"did": "press", "title": "not", "own_words": "sprite", "sprite": "name", "setting": "key", "backdrop": "is", "names": "names", "uses": "blocks", "runs": "runs"}
@@ -11594,7 +11610,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('cad-course', 0) + sections.get('clackety-course', 0) + sections.get('cmd-course', 0) + sections.get('cmd-course-2', 0) + sections.get('cmd-course-3', 0) + sections.get('windows-course', 0) + sections.get('computer-course', 0) + sections.get('computer-course-2', 0) + sections.get('computer-course-3', 0) + sections.get('ai-course', 0) + sections.get('data-course', 0) + sections.get('data-course-2', 0) + sections.get('data-course-3', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('cad-course', 0) + sections.get('cad-course-2', 0) + sections.get('cad-course-3', 0) + sections.get('clackety-course', 0) + sections.get('cmd-course', 0) + sections.get('cmd-course-2', 0) + sections.get('cmd-course-3', 0) + sections.get('windows-course', 0) + sections.get('computer-course', 0) + sections.get('computer-course-2', 0) + sections.get('computer-course-3', 0) + sections.get('ai-course', 0) + sections.get('data-course', 0) + sections.get('data-course-2', 0) + sections.get('data-course-3', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "ai_news": f"{sections.get('ai-news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
@@ -11671,6 +11687,8 @@ def main():
     ACCESSCOURSE3.update(load_pycourse("access-advanced"))
     ACCESSCOURSE4.update(load_pycourse("access-expert"))
     CADCOURSE.update(load_pycourse("cad-course"))
+    CADCOURSE2.update(load_pycourse("cad-course-2"))
+    CADCOURSE3.update(load_pycourse("cad-course-3"))
     CLACKCOURSE.update(load_pycourse("clackety-course"))
     CLACKCOURSE2.update(load_pycourse("clackety-course-2"))
     CLACKCOURSE3.update(load_pycourse("clackety-course-3"))

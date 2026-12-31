@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A flat cap and a sloped cap, as they are printed</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="8" y="30" width="308" height="420" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="52" y="310" width="220" height="30" rx="3" fill="#ff8787" stroke="#7f1d1d" stroke-width="3"/>
+  <rect x="132" y="160" width="60" height="150" rx="0" fill="#ff8787" stroke="#7f1d1d" stroke-width="3"/>
+  <rect x="96" y="130" width="132" height="30" rx="2" fill="#ffd43b" stroke="#7a5200" stroke-width="3"/>
+  <path d="M112 170V215" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M212 170V215" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <circle cx="38" cy="60" r="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M31.6 53.6L44.4 66.4M44.4 53.6L31.6 66.4" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="324" y="30" width="308" height="420" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="368" y="310" width="220" height="30" rx="3" fill="#ff8787" stroke="#7f1d1d" stroke-width="3"/>
+  <rect x="448" y="180" width="60" height="130" rx="0" fill="#ff8787" stroke="#7f1d1d" stroke-width="3"/>
+  <polygon points="445.0,180.0 511.0,180.0 544.0,144.0 412.0,144.0" fill="#ffd43b" stroke="#7a5200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M412 145C416 80 540 80 544 145Z" fill="#ffd43b" stroke="#7a5200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="354" cy="60" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M346.8 60.8L352.4 67.2L362.0 53.6" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="162" y="384" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Flat cap:</text>
+  <text x="162" y="416" font-size="20" text-anchor="middle" fill="#1e293b">nothing under the edge</text>
+  <text x="478" y="384" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Cone under the cap:</text>
+  <text x="478" y="416" font-size="20" text-anchor="middle" fill="#1e293b">the slope holds it up</text>
+</svg>

@@ -1,0 +1,332 @@
+{
+ "title": "Section 1 Notes: Patterns That Turn",
+ "summary": "Detailed notes for Section 1 of 3D Design Advanced: dimensioned drawings, circular patterns, gear teeth that mesh and virtual tests, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "reading-a-drawing",
+   "lesson": "plan-the-lantern",
+   "title": "Drawings and parts tables",
+   "intro": "<p>A dimensioned drawing shows what an object should look like and how big it is. A parts table lists every shape you need. Together they are like a recipe.</p>",
+   "terms": [
+    {
+     "term": "Dimensioned drawing",
+     "say": "A drawing with the sizes written on it."
+    }
+   ],
+   "steps": [
+    "Look at the drawing and find the outside size.",
+    "Find the wall, floor and hole sizes.",
+    "Add the shapes in the order of the table.",
+    "Check each row before you go on."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/lantern-plan.svg",
+     "alt": "A lantern cut in half, with its sizes: 70 wide outside, 64 inside, 80 high, a 3 mm floor and 40 mm slots.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a small tub",
+    "intro": "<p>This tub is 40 wide and 25 high, with a wall and a floor of 2 mm.</p>",
+    "explain": [
+     "Press <strong>Cylinder</strong>. Type 40, 40 and 25. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 36, 36 and 25. Position 0, 0, 2. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.",
+     "Wall: (40 - 36) ÷ 2 = 2 mm."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The wall is the outside width take away the inside width.",
+     "why": "That gives both walls added together.",
+     "right": "Take away, then divide by 2."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Wall sum",
+     "task": "<p>A pot is 56 mm wide outside and 50 mm inside. How thick is the wall?</p>",
+     "solution": [
+      "3 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>(56 - 50) ÷ 2 = 3.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Read the sizes",
+     "task": "<p>A tub is 60 mm wide and 30 mm high. Its wall and floor are 3 mm. What size is the inside cylinder, and where does it go?</p>",
+     "solution": [
+      "The inside is 54, 54 and 30.",
+      "Position it at 0, 0, 3."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>60 - 3 - 3 = 54.</li><li>The floor is 3, so the hole starts 3 above the plate.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Tall cup",
+     "task": "<p>Build a cup 44 mm wide and 60 mm high, with walls and floor 2.5 mm thick.</p>",
+     "solution": [
+      "Press Cylinder. Type 44, 44 and 60. Position 0, 0, 0.",
+      "Press Cylinder. Type 39, 39 and 60. Position 0, 0, 2.5. Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>44 - 2.5 - 2.5 = 39.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "A drawing shows the sizes.",
+    "A table lists the shapes."
+   ]
+  },
+  {
+   "id": "circular-patterns",
+   "lesson": "copies-round-a-centre",
+   "title": "Copies round a centre",
+   "intro": "<p>A circular pattern is a set of copies spaced evenly round one point, like the numbers on a clock. You make one by duplicating a cutter and turning the copy.</p>",
+   "terms": [
+    {
+     "term": "Circular pattern",
+     "say": "Copies spaced evenly round a centre point."
+    }
+   ],
+   "steps": [
+    "Put the cutter in the middle of the plate.",
+    "Work out the angle: 360 divided by the number of copies.",
+    "Press <strong>Duplicate</strong> and type the angle in Turn Z.",
+    "Group the cutters with the solid shape."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/angles.svg",
+     "alt": "Seen from above: one bar cuts 2 slots, a cross cuts 4 and three crosses cut 12.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a pot with 6 slots",
+    "intro": "<p>Three bars through the middle cut six slots, 60 degrees apart.</p>",
+    "explain": [
+     "Press <strong>Cylinder</strong>. Type 50, 50 and 20. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 44, 44 and 20. Position 0, 0, 3. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.",
+     "Press <strong>Box</strong>. Type 5, 70 and 10. Position 0, 0, 8. Press <strong>Make hole</strong>.",
+     "Press <strong>Duplicate</strong>. Turn Z 60. Position 0, 0, 8.",
+     "Press <strong>Duplicate</strong>. Turn Z 120. Position 0, 0, 8.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "For 12 slots I need 12 bars.",
+     "why": "Each bar goes through both sides of the pot.",
+     "right": "6 bars make 12 slots."
+    },
+    {
+     "wrong": "I moved the cutter off the middle and then turned copies.",
+     "why": "A copy turns round its own middle, so the pattern goes wrong.",
+     "right": "Keep Left / right and Front / back at 0."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Angle sum",
+     "task": "<p>You want 9 copies spaced evenly round a centre. What is the angle between them?</p>",
+     "solution": [
+      "40 degrees."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>360 ÷ 9 = 40.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bars and slots",
+     "task": "<p>You want 8 slots from long bars. How many bars do you need, and at which angles?</p>",
+     "solution": [
+      "4 bars.",
+      "Turn them 0, 45, 90 and 135 degrees."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each bar cuts two slots.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Slotted ring",
+     "task": "<p>Make a ring 40 mm wide and 12 mm high, with a 3 mm wall and 4 slots that are 4 mm wide.</p>",
+     "solution": [
+      "Press Cylinder. Type 40, 40 and 12. Position 0, 0, 0.",
+      "Press Cylinder. Type 34, 34 and 20. Position 0, 0, -4. Press Make hole.",
+      "Press Box. Type 4, 50 and 6. Position 0, 0, 3. Press Make hole.",
+      "Press Duplicate. Turn Z 90. Position 0, 0, 3.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The slots go from 3 to 9, so the ring stays in one piece.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Angle = 360 ÷ number of copies.",
+    "Turn copies round the middle."
+   ]
+  },
+  {
+   "id": "gear-teeth",
+   "lesson": "gears-that-mesh",
+   "title": "Teeth that mesh",
+   "intro": "<p>Two gears work when the teeth of one sit in the gaps of the other. This needs the right distance between their middles and the right turn.</p>",
+   "terms": [
+    {
+     "term": "Gear",
+     "say": "A wheel with teeth that turns another wheel."
+    },
+    {
+     "term": "Mesh",
+     "say": "When the teeth of one gear sit in the gaps of another."
+    }
+   ],
+   "steps": [
+    "Make one gear from a star.",
+    "Duplicate it, so both have teeth of the same size.",
+    "Turn the copy by half a tooth: 360 ÷ teeth ÷ 2.",
+    "Put the middles closer than the width of a gear."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/gears-mesh.svg",
+     "alt": "Two gears with tips that crash, and the same gears meshing after the second one is turned by 15 degrees.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-3/gears-2.webp",
+     "alt": "A yellow gear and a teal gear meshing side by side.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "gears with 8 teeth",
+    "intro": "<p>These smaller gears have middles 35 mm apart.</p>",
+    "explain": [
+     "Press <strong>Star</strong>. Points 8, Inner size 70. Type 40, 40 and 6. Position -17.5, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 6, 6 and 20. Position -17.5, 0, -5. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.",
+     "Press <strong>Duplicate</strong>. Turn Z 22.5. Position 17.5, 0, 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The middles are as far apart as the width of a gear.",
+     "why": "Then only the tips can touch, and they slip.",
+     "right": "Move the middles closer, so teeth reach into gaps."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Half a tooth",
+     "task": "<p>A gear has 6 teeth. How far do you turn its copy?</p>",
+     "solution": [
+      "30 degrees."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>360 ÷ 6 = 60, and half of 60 is 30.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Speed",
+     "task": "<p>A gear with 8 teeth turns a gear with 24 teeth. How many turns of the small gear make one turn of the big one?</p>",
+     "solution": [
+      "3 turns."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>24 ÷ 8 = 3. The big gear turns more slowly.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A gear with 8 teeth",
+     "task": "<p>Make one gear with 8 teeth, 40 mm wide and 6 mm high, with a 6 mm middle hole.</p>",
+     "solution": [
+      "Press Star. Points 8, Inner size 70. Type 40, 40 and 6. Position 0, 0, 0.",
+      "Press Cylinder. Type 6, 6 and 20. Position 0, 0, -5. Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The hole cylinder sticks out above and below the gear.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Turn the copy by half a tooth.",
+    "Meshing gears turn in opposite directions."
+   ]
+  },
+  {
+   "id": "virtual-tests",
+   "lesson": "test-on-the-pegs",
+   "title": "Testing on screen",
+   "intro": "<p>A virtual test moves the parts into their working places on screen. It finds clashes before you use any plastic. It cannot show how your printer will behave.</p>",
+   "terms": [
+    {
+     "term": "Virtual test",
+     "say": "Moving parts on screen to see if they will fit."
+    }
+   ],
+   "steps": [
+    "Make the part that holds the others.",
+    "Lift each moving part into its working place.",
+    "Leave a small gap under and round it.",
+    "Press <strong>Undo</strong> until the parts lie flat again."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/gears-4.webp",
+     "alt": "Two meshing gears sitting on the two pegs of a blue base.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "pegs for the 8 tooth gears",
+    "intro": "<p>The gears have 6 mm holes and middles 35 mm apart, so the pegs are 5.4 mm wide.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type 55, 16 and 4. Position 0, -40, 0.",
+     "Press <strong>Cylinder</strong>. Type 5.4, 5.4 and 14. Position -17.5, -40, 3.",
+     "Press <strong>Duplicate</strong>. Position 17.5, -40, 3.",
+     "Select only the Box and the two Cylinder shapes. Press <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I export the design with the gears lifted on the pegs.",
+     "why": "Parts in mid air do not print well.",
+     "right": "I undo the test first, so every part lies flat."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Gap",
+     "task": "<p>A base is 5 mm high. A gear on it has Above base 5.4. How big is the gap?</p>",
+     "solution": [
+      "0.4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>5.4 - 5 = 0.4.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Peg size",
+     "task": "<p>A gear has a 10 mm hole. You want a 0.3 mm gap on each side. How wide is the peg?</p>",
+     "solution": [
+      "9.4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>10 - 0.3 - 0.3 = 9.4.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Test on screen, then print a small test piece.",
+    "Lay the parts flat before Export STL."
+   ]
+  }
+ ]
+}
