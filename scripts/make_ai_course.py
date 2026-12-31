@@ -49,6 +49,8 @@ if __name__ == "__main__":
         if (here / f"make_ai_course_s{n}.py").exists():
             write(n, importlib.import_module(f"make_ai_course_s{n}").L)
             entry["file"] = f"section-{n}.json"
+        if (OUT / f"notes-{n}.json").exists():   # the section notes, written by make_ai_notesN.py
+            entry["notes"] = f"notes-{n}.json"
         COURSE["sections"].append(entry)
     COURSE["bonus"] = [{"href": "../guides/make-it-with-ai.html", "title": "Make It with AI",
                        "text": "Ready to make things? Eight projects with a free AI chatbot: an article, a document, a summary, a web page, pictures, a spreadsheet, slides and a quiz.",

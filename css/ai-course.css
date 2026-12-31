@@ -339,3 +339,17 @@
 .lesson .ai-real > :last-child { margin-bottom: 0; }
 .lesson .ai-real .ai-real-prompt { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ai-real button { min-height: 44px; }
+
+/* Section notes (/ai-course/section-N-notes.html): a shorter printout. Cards may break across pages, pictures are smaller and gaps are tighter. */
+@media print {
+  .pc-notes .pc-notes-card { break-inside: auto; border: 0; margin: 6px 0; padding: 4px 0; }
+  .pc-notes :is(p, li, td, th) { font-size: 10pt; line-height: 1.3; }
+  .pc-notes .pc-notes-figure { margin: 4px 0; }
+  .pc-notes .pc-notes-figure img { width: auto; max-height: 48mm; }
+  .pc-notes .section-divider { margin: 6px 0 2px; padding-top: 4px; font-size: 11pt; break-after: avoid; }
+  .pc-notes :is(.keyterm, .pc-practice, .pc-mistake, .callout, ol, ul) { margin-top: 4px; margin-bottom: 4px; }
+  .pc-notes :is(.keyterm, .pc-practice, .pc-mistake, .callout) { padding-top: 3px; padding-bottom: 3px; break-inside: avoid; }
+  .pc-notes li { break-inside: avoid; }
+  .pc-notes :is(h2, .section-divider, .pc-practice-intro) { break-after: avoid; }
+  .pc-notes :is(.pc-notes-toc, .pc-notes-back) { display: none; }
+}
