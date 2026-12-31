@@ -1,0 +1,38 @@
+; Extra quiz questions for Flowcharts Basic, used only in the quizzes and Flash Card Builder. The lessons do not change.
+; "# 2" starts the questions for section 2. One question per line: question | A | B | C | D | right letter | explanation
+# 1
+How many START symbols should a flowchart have?|Exactly one|One for every step|None at all|Two, one for each path|A|A flowchart has only one START. It shows where to begin.
+A box says “Get some bread and spread the butter”. How can you make the flowchart better?|Move it above START|Split it into two boxes|Give the box round ends|Put it inside a diamond|B|Put one step in each box. The word “and” often means that a box has two steps.
+Which word in a story most often tells you to draw a loop?|If|And|Then|Until|D|“Until” means a step is done again and again, so an arrow goes back.
+A flowchart says: if your hands are dirty, wash them. Then eat lunch. Your hands are clean. What next?|Stop without eating|Ask the question again|Eat your lunch|Wash your hands|C|The No arrow goes past the washing step and joins the path at lunch.
+A loop: knock on the door, then ask “Is it open?” No goes back. It opens after the third knock. How many knocks?|1|3|2|4|B|You knock before each question. The third time, the answer is Yes.
+A loop says: wash the clothes until they are clean. The answer can never be Yes. What happens?|The flowchart stops at once|The washing never ends|The dirty clothes get hung up|The clothes are washed once|B|A loop needs a way out. If the answer never changes, it goes on for ever.
+Fill the kettle, switch it on, then loop until the water boils, then pour. Which step is in the loop?|Pour the water|Switch it on|Fill the kettle|Wait|D|Only waiting is done again and again. The kettle is filled once.
+A step must be done after both the Yes path and the No path. Where does its box go?|Before the decision|Only on the Yes path|After the paths join|Only on the No path|C|A step after the join is done every time, whatever the answer.
+# 2
+A program does INPUT Pet, then OUTPUT "Good dog ", Pet. You type Rex. What does the screen show?|Good dog Rex|Pet Good dog|Good dog Pet|Good Rex dog|A|The text shows as it is. Pet has no speech marks, so its value Rex shows.
+A program does Score ← 10, OUTPUT Score, Score ← 15, OUTPUT Score. What appears on the screen?|Only 15|15, then 15|10, then 15|Only 25|C|The first output happens while Score is 10. A new value does not change old output.
+A program does INPUT Number, then Answer ← Number * 2 - 1, then OUTPUT Answer. You type 6. What shows?|11|12|10|7|A|6 * 2 is 12, and 12 - 1 is 11.
+A program inputs Days, does Hours ← Days * 24 and outputs Hours. What is its purpose?|It changes hours into days|It adds 24 to some hours|It counts up to 24 days|It changes days into hours|D|There are 24 hours in a day, so the program changes days into hours.
+A program does Each ← Sweets / Friends. Sweets is 20 and Friends is 5. What is Each?|15|100|25|4|D|The sign / means divide. 20 / 5 is 4.
+In a flowchart, the box OUTPUT Total is drawn as a rectangle. What kind of bug is this?|A wrong symbol|A wrong order|A missing arrow|A wrong name|A|Output goes in a parallelogram, not a rectangle.
+You want to test a program for bugs. Which input is the best one to choose?|One that nobody can work out|One where you know the answer|One that leaves the box empty|The longest number you can type|B|If you know the answer already, you can compare it with what the screen shows.
+Which flowchart symbol does Score ← 10 go in?|A diamond|A rectangle|A terminator|A parallelogram|B|Putting a value into a variable is something to do, so it is a process.
+# 3
+IF Lives = 0, the program shows “Game over”. There is no No message. Lives is 2. What shows?|The number 2|Nothing|Game over|The number 0|B|2 = 0 is false, so the No arrow goes past the message.
+If Score >= 50 the program shows Pass. If not, it shows Try again. Score is 50. What shows?|Nothing|Both messages|Try again|Pass|D|50 >= 50 is true, because >= includes the number itself.
+A ride needs at least 4 riders to start. Which condition is true when the ride must wait?|Riders >= 4|Riders > 4|Riders < 4|Riders = 4|C|“At least 4” means 4 or more, so the ride waits when there are fewer than 4.
+The condition is Speed > 30. What is the smallest whole number speed that follows Yes?|31|30|32|29|A|30 is not more than 30, so the first Yes is 31.
+If Age < 5 the price is 0. If not, and Age < 16, it is 6. If not, it is 10. What does a 16-year-old pay?|16|0|10|6|C|16 < 5 is false and 16 < 16 is false, so the price is 10.
+A game asks Points >= 70 first (Silver). Only on No does it ask Points >= 90 (Gold). You score 95. What shows?|Nothing|Gold and Silver|Silver|Gold|C|95 >= 70 is true, so Gold is never asked about. The order of questions matters.
+A club lets you in if Age >= 8 AND Age <= 12. Which of these ages is turned away?|12|10|8|13|D|13 <= 12 is false. With AND, both conditions must be true.
+A museum is free if Age < 5 OR Age >= 65. Which of these ages must pay?|70|65|4|64|D|64 is not under 5 and not 65 or more, so both conditions are false.
+# 4
+Count starts at 2. A loop shows Count, then adds 3, until Count > 10. Which numbers show?|2, 3, 4|2, 5, 8|2, 5, 8, 11|5, 8, 11|B|It shows 2, 5 and 8. Then Count is 11, which is more than 10.
+Count starts at 8. A loop shows Count, then takes away 2, until Count = 0. How many numbers show?|5|3|4|8|C|It shows 8, 6, 4 and 2. Then Count is 0.
+Total starts at 0. A loop inputs Price and adds it to Total until Price = 0. You type 6, 5, 1, 0. What is Total?|3|12|0|17|B|6 + 5 + 1 + 0 is 12.
+A loop asks for a password until Password = "tiger7". You type Tiger7. What happens?|It lets you in|It changes T to t|It stops with no message|It asks you again|D|Capital letters matter, so Tiger7 is not the same as tiger7.
+Cans is 0 and Row is 1. A loop adds Row to Cans, then adds 1 to Row, until Row > 3. What is Cans?|6|3|4|10|A|Cans becomes 1, then 3, then 6. Then Row is 4, so the loop stops.
+Total starts at 0. A loop adds 15 each week until Total >= 50. How many weeks does it take?|4|3|5|15|A|The totals are 15, 30, 45 and 60. The fourth is the first that is 50 or more.
+In Python, how do you show that a line is inside a while loop?|Put a colon at the end of it|Put the word loop before it|Put spaces in front of it|Put speech marks around it|C|Indented lines are the ones in the loop.
+Which Python condition checks whether count is equal to 0?|count == 0|count = 0|count <> 0|count != 0|A|Python uses == for “equal to”. One = puts a value into a variable.
