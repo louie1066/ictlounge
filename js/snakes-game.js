@@ -147,6 +147,7 @@
     $("[data-players]").innerHTML = G.players.map((x, i) => '<li class="' + (i === G.turn && G.phase !== "end" ? "is-turn" : "") + '"' + (i === G.turn && G.phase !== "end" ? ' aria-current="true"' : "") + ' style="' + ring(x) + '">' + character(x.char) + "<b>" + esc(x.name) + "</b><span>Square " + shown.pos[i] + '</span><span class="sl-score"><i aria-hidden="true">&#10003;</i><span class="visually-hidden">Right: </span>' + x.right + ' <i aria-hidden="true">&#10007;</i><span class="visually-hidden">Wrong: </span>' + x.wrong + "</span></li>").join("");
     stage.querySelectorAll(".sl-piece").forEach((el, i) => el.classList.toggle("is-turn", i === G.turn && G.phase !== "end"));
     const can = G.phase === "roll" && mine() && !busy, b = $("[data-roll]"); b.disabled = !can; b.textContent = G.bonus && mine() ? "Roll again" : "Roll the dice";
+    b.classList.toggle("sl-go", !KIND.name);   // the big "roll now" signal, only in Snakes and Ladders (css/snakes.css)
     if (note !== undefined) $("[data-note]").textContent = note;
     if (can && !$(".bq-ask")) b.focus({ preventScroll: true });
   }
