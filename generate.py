@@ -2758,6 +2758,39 @@ def mind_back(key):
     return f'<p class="unit-back unit-back--course"><a href="../{key}/{MIND_PAGE}">{MIND_CARD}</a></p>\n'
 
 
+# ---------- Unit summary videos (files/videos and images/videos; titles and descriptions in content/units/videos.json) ----------
+# IGCSE ICT only. A unit gets its player and links when its video, its poster picture and its entry in videos.json all exist.
+# Keep each video under 25 MB (Cloudflare's limit for one file) and give a changed video a new file name.
+UNIT_VIDEOS = json.loads((ROOT / "content" / "units" / "videos.json").read_text(encoding="utf-8"))
+
+
+def unit_video(key, unit):
+    """The summary video of a unit: its videos.json entry plus {"number", "file", "poster"}, or None when it has none."""
+    topics = [slug(t) for _, names in MENU.get(key, []) for t in names]
+    if key != MIND_COURSE or unit not in topics or unit not in UNIT_VIDEOS:
+        return None
+    n = topics.index(unit) + 1
+    found = {**UNIT_VIDEOS[unit], "number": n, "file": f"files/videos/unit-{n}-summary-video.mp4", "poster": f"images/videos/unit-{n}-summary-video.webp"}
+    return found if (ROOT / found["file"]).exists() and (ROOT / found["poster"]).exists() else None
+
+
+def unit_video_player(video):
+    """The video under its own heading in the "Study for this unit" card. Nothing but the poster loads until Play is pressed."""
+    return (f'<h3 id="summary-video">Unit {video["number"]} Summary Video</h3>\n'
+            f'<video class="unit-video" controls playsinline preload="none" width="1920" height="1080" poster="../{video["poster"]}" '
+            f'aria-label="{esc(video["name"])}">\n<source src="../{video["file"]}" type="video/mp4">\n'
+            f'<a href="../{video["file"]}">Watch the video</a>\n</video>\n')
+
+
+def unit_video_json_ld(video):
+    """schema.org VideoObject markup, so Google can show the video in its results."""
+    data = {"@context": "https://schema.org", "@type": "VideoObject", "name": video["name"], "description": video["description"],
+            "thumbnailUrl": [f'{SITE_URL}/{video["poster"]}'], "uploadDate": video["uploaded"], "duration": video["duration"],
+            "contentUrl": f'{SITE_URL}/{video["file"]}', "inLanguage": "en", "isFamilyFriendly": True,
+            "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"}}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
+
+
 def unit_revision_links(key, unit, built):
     """The unit's revision links for the "Study for this unit" card: (Summary Notes and Mind Map, Summary Test), as two
     strings so the quiz sits between them. A part the unit does not have is "". IGCSE ICT only."""
@@ -2771,6 +2804,9 @@ def unit_revision_links(key, unit, built):
         links.append(f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(summary["id"])}.html">Summary Notes</a>')
     if found:
         links.append(f'<a class="quiz-button pdf-secondary" href="../{found["pdf"]}" {NEW_TAB}>Mind Map</a>')
+    video = unit_video(key, unit)
+    if video:
+        links.append(f'<a class="quiz-button pdf-secondary" href="../{video["file"]}" {NEW_TAB}>Summary Video</a>')
     if test:
         after = f'<a class="quiz-button pdf-secondary" href="../lessons/{esc(test["id"])}.html">Summary Test</a>'
     return "".join(links), after
@@ -3269,7 +3305,9 @@ def unit_tools_card(key, topic, built):
     links = notes + quiz + test + paper
     if not links:
         return ""
-    return f'<section class="lesson-card unit-practise">\n<h2>Study for this unit</h2>\n<p class="quiz-buttons">{links}</p>\n</section>\n'
+    video = unit_video(key, slug(topic))
+    player = unit_video_player(video) if video else ""
+    return f'<section class="lesson-card unit-practise">\n<h2>Study for this unit</h2>\n<p class="quiz-buttons">{links}</p>\n{player}</section>\n'
 
 
 def unit_page(key, topic, lessons, preview):
@@ -3396,7 +3434,16 @@ def unit_card(key, topic, lessons, preview):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
                 f'<div><h3 class="card-title">{esc(short)}</h3><p class="card-label">{label}</p></div></div>')
         return f'<div class="card card-static" id="{unit}"{tip}>{head}</div>'
-    rows = [f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built]
+    # IGCSE ICT theory units: the lessons are numbered (1. Computer Systems), with the same numbers as on the unit and lesson pages.
+    numbers = {}
+    if key == "igcse-ict" and topic in dict(MENU[key])["Theory"]:
+        in_unit = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and not i.get("hidden")]
+        numbers = {i["id"]: f"{n}. " for n, i in enumerate(in_unit, 1) if not i.get("is_test") and not i.get("is_summary")}
+    rows = [f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{numbers.get(i["id"], "")}{esc(i["title"])}</a></li>' for i in built]
+    if unit_video(key, unit):   # straight after the summary
+        at = next((n for n, i in enumerate(built, 1) if i.get("is_summary")), len(rows))
+        rows.insert(at, f'<li><a href="{unit}.html#summary-video">Unit Summary Video</a></li>')
+        built = built[:at] + [{}] + built[at:]   # keeps the places in step for the mind map below
     found = mind_map(key, unit)
     if found:   # after the summary, before the test
         at = next((n for n, i in enumerate(built) if i.get("is_test")), len(rows))
@@ -9502,7 +9549,7 @@ def load_pycourse(slug):
                     if not img.get("alt"):
                         sys.exit(f"{where}: images/{img['src']} needs alt text")
                 for task in concept.get("practice", []):
-                    if not ((task.get("starter") or course["lang"] == "cad") and (task.get("solution") or course["lang"] == "database" and task.get("explain"))):   # Access Basic: some tasks only ask a question
+                    if not ((task.get("starter") or course["lang"] in ("cad", "ai")) and (task.get("solution") or course["lang"] == "database" and task.get("explain"))):   # Access Basic: some tasks only ask a question
                         sys.exit(f"{where}: every practice task needs a starter and a solution")
                 for block in [concept.get("example") or {}] + concept.get("practice", []) + concept.get("trace", []):
                     vf = block.get("vfiles")
@@ -11396,7 +11443,7 @@ def pc_notes_concept(section, concept, number):
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex["intro"].replace("<!--flow-->", pc_flowart(ex)) if "<!--flow-->" in ex.get("intro", "") else ex.get("intro", "") + pc_flowart(ex)}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
-    if ex and section["course"]["lang"] == "cad":   # 3D Design Basic: the worked example is a list of steps, as there is no code
+    if ex and section["course"]["lang"] in ("cad", "ai"):   # 3D Design and AI: the worked example is a list of steps, as there is no code
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         out += pc_notes_figures(ex.get("images", []))
@@ -11413,7 +11460,7 @@ def pc_notes_concept(section, concept, number):
                        + (f'<div class="fa-tracestep">{pc_flowart(tr)}<div>' if tr.get("chart") else "") + pc_pair(tr.get("code"), tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
                        + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div>' + ("</div></div>" if tr.get("chart") else "") + "</div>")
     if concept.get("mistakes"):
-        word = "span" if section["course"]["lang"] == "cad" else "code"   # 3D Design Basic: the mistakes are sentences, not code
+        word = "span" if section["course"]["lang"] in ("cad", "ai") else "code"   # 3D Design and AI: the mistakes are sentences, not code
         rows = "".join(
             '<li class="pc-mistake">'
             f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--bad">Wrong</span><{word}>{esc(m["wrong"])}</{word}></p>'
@@ -11473,12 +11520,12 @@ def pc_notes_concept(section, concept, number):
             f'{pc_flowart(t["solution"] if "tree" in t["solution"] else {"chart": t["solution"]}) if "list" not in t["solution"] else t["solution"]["list"]}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Draw each flowchart here on the page. Nothing is saved. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
-    elif concept.get("practice") and section["course"]["lang"] == "cad":   # 3D Design Basic: tasks for the 3D tool ("tool": true) or for thinking; the solution is a list of steps
+    elif concept.get("practice") and section["course"]["lang"] in ("cad", "ai"):   # 3D Design: tasks for the 3D tool ("tool": true) or for thinking; AI: questions. The solution is a list of steps
         tool = ('<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="../tools/3d-designer.html" target="_blank" rel="noopener">'
                 'Open the 3D CAD Designer<span class="visually-hidden"> (opens in a new tab)</span></a></p>')
         tasks = "".join(
             f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
-            f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}{tool if t.get("tool") else ""}'
+            f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}{tool if t.get("tool") and section["course"]["lang"] == "cad" else ""}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
             f'<ol class="pc-notes-steps">{"".join(f"<li>{s}</li>" for s in t["solution"])}</ol>{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Try each task yourself before you look at the solution.</p>' + tasks)
@@ -11543,8 +11590,9 @@ def pycourse_notes_content(section):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Notes</p>\n'
         f'<h1>{esc(notes["title"])}</h1>\n<p class="lead no-clamp">{esc(notes["summary"])}</p>\n'
-        '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
-        + (('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
+        f'<p class="pc-notes-how">Each part explains one idea step by step, with {"a picture or a table" if section["course"]["lang"] == "ai" else "a diagram"}, a worked example and common mistakes. '
+        + ('Each answer is hidden until you click to show it.' if section["course"]["lang"] == "ai" else
+           ('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "logo" else
             'Click <strong>Try it</strong> to open an example in an editor and run it. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("js", "sql", "basic", "data") else
@@ -11875,6 +11923,7 @@ def main():
                 template, root="../", title=f"{exam_title(unit_title, key, f'Unit {unit_number(key, topic)}')} | Compute Lounge",
                 description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
                 share=unit_booklet(unit) is not None,   # a unit with a booklet gets the Share button beside its title
+                extra_head=unit_video_json_ld(unit_video(key, unit)) if unit_video(key, unit) else "",
             ))
             paths.append(f"{key}/{unit}.html")
             page_count += 1

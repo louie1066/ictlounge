@@ -82,7 +82,7 @@
     if (!FOUR) { const go = n > 0 && ok >= n && !look; [$("[data-to-play]"), $("[data-start-game]")].forEach((b) => b.classList.toggle("is-next", go)); }   // the orange button is the next thing to do
     $("[data-play-bar]").hidden = !n || picking; $("[data-play-count]").textContent = BQ.plural(n, "question");
     $("[data-wipe]").hidden = $("[data-save-low]").hidden = quiz.questions.every(empty);
-    $("[data-shuffle]").hidden = $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
+    $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
     if (!picking) return;
     const chosen = quiz.questions.filter((q) => picked.has(q)).length, all = chosen === quiz.questions.length;
     $("[data-pick-count]").textContent = chosen + " selected"; $("[data-pick-all]").textContent = all ? "Select none" : "Select all";
@@ -137,11 +137,6 @@
   // Selecting several questions to delete at once. Each card becomes one big tick box, and a bar with the buttons stays in view.
   if ($("[data-host-plays]")) $("[data-host-plays]").addEventListener("change", (e) => { $("[data-host-name-box]").hidden = !e.target.checked; });
   if ($("[data-host-plays]")) $("[data-host-name-box]").hidden = !$("[data-host-plays]").checked;   // a browser can keep the tick after a reload
-  $("[data-shuffle]").addEventListener("click", () => {
-    const before = quiz.questions.slice();
-    do quiz.questions = mix(before); while (quiz.questions.every((q, i) => q === before[i]));   // never the same order again
-    open = -1; draw(); say("Questions shuffled.");
-  });
   $("[data-select]").addEventListener("click", () => { picking = true; picked.clear(); open = -1; draw(); say(""); list.querySelector("[data-pick]").focus(); });
   $("[data-pick-all]").addEventListener("click", () => { const all = quiz.questions.every((q) => picked.has(q)); picked.clear(); if (!all) quiz.questions.forEach((q) => picked.add(q)); draw(); });
   $("[data-pick-done]").addEventListener("click", () => { picking = false; draw(); $("[data-select]").focus(); });
