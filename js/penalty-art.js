@@ -152,8 +152,10 @@ window.PenaltyArt = function (E) {
   /* ---------- 6. People ---------- */
   // q: points in metres { hip, chest, head, handL, handR, kneeL, kneeR, footL, footR }, each [x, y]. z: how far away.
   // k: colours and kit { shirt, trim, shorts, socks, skin, hair, boots, gloves, number, name, size }. size 1.1 is 10% bigger. With gloves, he faces us.
+  const NECK = 0.285;   // metres from the goalkeeper's chest to the middle of his head
   A.person = (q, z, k) => {
     if (k.size) { const o = {}; for (const n in q) o[n] = [q[n][0] / k.size, q[n][1] / k.size]; q = o; }   // the points are real metres, and the body is drawn bigger round them
+    if (k.gloves) { const d = Math.hypot(q.head[0] - q.chest[0], q.head[1] - q.chest[1]); if (d > NECK) q = Object.assign({}, q, { head: between(q.chest, q.head, NECK / d) }); }   // the goalkeeper's neck is never longer than this
     const big = k.size || 1, m = P(0, 0, z)[2] * big, px = (p) => P(p[0] * big, p[1] * big, z), faces = !!k.gloves, edge = 0.014;
     // A part of the body: wide at one end, narrower at the other, with light from the top left.
     const part = (a, b, ra, rb, col, flat) => {
@@ -176,9 +178,10 @@ window.PenaltyArt = function (E) {
       const h = on(0, e * 0.085), kn = q["knee" + s], f = q["foot" + s], L = Math.hypot(f[0] - kn[0], f[1] - kn[1]) || 1, d = [(f[0] - kn[0]) / L, (f[1] - kn[1]) / L], toe = [f[0] + d[0] * 0.02 + (faces ? e * 0.075 : e * 0.02), f[1] + d[1] * 0.02 - (faces ? 0 : 0.005)], calf = between(kn, f, 0.32);
       limb([[between(kn, f, 0.86), f, 0.05, 0.062, k.boots], [f, toe, 0.062, 0.052, k.boots], [h, kn, 0.108, 0.07, k.skin], [kn, calf, 0.068, 0.074, k.skin], [between(kn, f, 0.2), calf, 0.074, 0.08, k.socks], [calf, between(kn, f, 0.88), 0.08, 0.052, k.socks]]);
       band(kn, f, 0.2, 0.075, 0.035); band(kn, f, 0.31, 0.078, 0.02); c.lineCap = "round"; line(c, [px([f[0] - 0.04, f[1] - 0.056]), px([toe[0] + 0.03 * e, toe[1] - 0.05])], Math.max(0.8, m * 0.012), "rgba(255,255,255,.75)");
-      limb([[on(0.12, e * 0.075), between(h, kn, 0.6), 0.115, 0.122, k.shorts]]);
+      limb([[on(0.12, e * 0.075), h, 0.115, 0.122, k.shorts], [h, between(h, kn, 0.6), 0.122, 0.122, k.shorts]]);
       line(c, [px(between(on(0, e * 0.19), [kn[0] + v[0] * e * 0.115, kn[1] + v[1] * e * 0.115], 0.1)), px(between(on(0, e * 0.19), [kn[0] + v[0] * e * 0.115, kn[1] + v[1] * e * 0.115], 0.55))], Math.max(0.8, m * 0.022), k.shirt);
     };
+    part(on(0.03, -0.085), on(0.03, 0.085), 0.122, 0.122, k.shorts);   // the seat of the shorts, shaded like the legs and drawn under them, so it only fills the gap when he sits or falls
     leg("L", -1); leg("R", 1);
     const arm = (s, e) => {   // the elbow bends so that the arm keeps its length
       const sh = on(0.97, e * 0.175), h = q["hand" + s], dx = h[0] - sh[0], dy = h[1] - sh[1], D = Math.hypot(dx, dy) || 0.01, bend = Math.sqrt(Math.max(0, 0.092 - D * D / 4)), w = [-dy / D, dx / D], way = w[0] * e * (faces ? 1.6 : 0.7) - w[1] > 0 ? 1 : -1, el = [sh[0] + dx / 2 + w[0] * bend * way, sh[1] + dy / 2 + w[1] * bend * way], wrist = between(el, h, 0.86);
