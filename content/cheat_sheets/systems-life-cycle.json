@@ -1,0 +1,545 @@
+{
+ "what-is-the-systems-life-cycle": [
+  [
+   "Systems analysis and design",
+   [
+    "Also known as the systems life cycle",
+    "Steps that look at an existing system, then design a new one that performs to a higher level"
+   ]
+  ],
+  [
+   "Why plan first",
+   [
+    "Without proper planning, serious faults and defects usually appear once the system is built and in use",
+    "Faults found after building are very expensive and time-consuming to correct",
+    "A well-designed system with few faults is more usable, so more productive",
+    "House analogy: building without an architect's plans risks an unsound house; architects are like analysts"
+   ]
+  ],
+  [
+   "The analysis part",
+   [
+    "The existing system is looked at in detail to identify improvements",
+    "Paper-based system with no computers, e.g. paper files replaced by a computerised database",
+    "Computer-based system no longer good enough, e.g. needs a faster internet connection for online users",
+    "Computer-based systems are much more efficient at handling and processing data than paper-based ones"
+   ]
+  ],
+  [
+   "The design part",
+   [
+    "Detailed plans are created for the proposed new system",
+    "They make sure it will do its intended job and help to minimise faults and errors",
+    "They act as blueprints for the system developers to follow"
+   ]
+  ],
+  [
+   "The six stages (ADDIDE), in order",
+   [
+    "1 Analysis: look at the existing system and find improvements",
+    "2 Design: plan the proposed new system",
+    "3 Development and testing: create the new system and test it",
+    "4 Implementation: install the new system in the company",
+    "5 Documentation: user guides for everyday users and for those who may develop it further",
+    "6 Evaluation: decide how well the new system is working"
+   ]
+  ],
+  [
+   "A cycle",
+   [
+    "The life cycle never really ends",
+    "Evaluation identifies new improvements and the cycle starts again"
+   ]
+  ]
+ ],
+ "stage-1-systems-analysis": [
+  [
+   "What analysis is",
+   [
+    "A systems analyst looks in detail at a current (or proposed) system to decide how to make it work better",
+    "Finds what changes will make the new system better than the old one",
+    "With no current system, it looks at the requirements of the new one, e.g. management's list of features",
+    "Can help identify errors and faults in the current system"
+   ]
+  ],
+  [
+   "What analysis involves",
+   [
+    "Collecting data: what needs changing and what works well",
+    "Finding problems, such as limitations and bugs",
+    "Establishing the problem to solve, e.g. calculate pay, produce invoices",
+    "Identifying inputs, processing and outputs",
+    "Identifying requirements: the tasks the system must handle",
+    "Cost-benefit analysis: is it financially worth building the system?"
+   ]
+  ],
+  [
+   "Fact finding",
+   [
+    "Finding out information about a system",
+    "Four methods: questionnaires, interviews, observation, looking at existing documentation"
+   ]
+  ],
+  [
+   "Questionnaires",
+   [
+    "Prepared questions left with users to complete; a quick way to gather basic information",
+    "Usually simpler questions, answered by ticking, circling or shading",
+    "Advantages: quick to answer; anonymous, so more honest answers",
+    "Advantages: cheap, as staff are not away from work for long; can be analysed automatically by OMR",
+    "Disadvantages: often not completed or returned; unclear questions cannot be explained",
+    "Disadvantages: misunderstood questions give incorrect data; hard to ask technical or specific questions"
+   ]
+  ],
+  [
+   "Interviews",
+   [
+    "Face-to-face, usually with more detailed questions than questionnaires",
+    "People at various levels: managers about requirements; employees about use and problems",
+    "Advantages: questions can be explained; complex questions give more detail",
+    "Advantages: questions suit the person; more likely to get a full set of data",
+    "Disadvantages: take far longer; expensive, as staff are taken away from work",
+    "Disadvantages: not anonymous, so people may say what they think is expected"
+   ]
+  ],
+  [
+   "Observation",
+   [
+    "The analyst watches someone using the current system and makes notes",
+    "Notes the inputs, processes and outputs, what works well, and any errors or faults",
+    "Advantages: sees exactly what the system does well and badly; cheap, as staff keep working",
+    "Disadvantages: watched people may feel uncomfortable and work differently",
+    "Disadvantages: may take days or weeks; problems that happen rarely may be missed"
+   ]
+  ],
+  [
+   "Looking at system documentation",
+   [
+    "Studying paperwork: lists of data to be stored, employee pay scales, technical documentation",
+    "Technical documentation and manuals show exactly how the current system was built",
+    "It helps developers include the old system's good features in the new one",
+    "Advantages: earlier analysis may be reused, saving time",
+    "Advantages: shows inputs, processing and outputs, so the tasks expected of the system",
+    "Advantages: amount of data helps predict the size of system needed",
+    "Disadvantages: time-consuming; expensive analyst time; may be irrelevant to the new system"
+   ]
+  ],
+  [
+   "System specification",
+   [
+    "Lists the hardware and software the new system needs, with a justification (reason) for each",
+    "Shop example, barcode scanner: reads codes quickly and accurately, no typing",
+    "Receipt printer: record of each sale; external hard drive: backups to restore data",
+    "Database software: stores stock records, which can be searched, sorted and reported on",
+    "Operating system that runs on existing computers: no new computers, so lower cost",
+    "Choices must suit the tasks, the users' needs and the money available"
+   ]
+  ]
+ ],
+ "stage-2-design": [
+  [
+   "What design is",
+   [
+    "Planning how the new system will look and work, once requirements are clear",
+    "Needed for any system, e.g. e-commerce website, database, payroll",
+    "Data flow diagrams show how data is handled, including where it is input and output"
+   ]
+  ],
+  [
+   "Why designs matter",
+   [
+    "Careful design reduces faults and errors later",
+    "Faults found after building are very expensive and time-consuming to correct",
+    "A failed system could put a company out of business (bankruptcy)"
+   ]
+  ],
+  [
+   "What is designed",
+   [
+    "Data entry screens: easy to use, e.g. text boxes, check boxes, drop-down lists",
+    "User interface layouts: menus, search facilities",
+    "Outputs: screen-based and printed (e.g. payslips, bills), neat and easy to read",
+    "Data storage structures (e.g. database tables), validation methods and verification methods"
+   ]
+  ],
+  [
+   "File structures",
+   [
+    "Designed before building: the fields needed and the properties of each",
+    "Field name: short and meaningful, e.g. Surname",
+    "Data type: e.g. text, number, date",
+    "Field length: maximum number of characters",
+    "Coding of data: M for Male, F for Female; saves space, quicker entry, fewer errors"
+   ]
+  ],
+  [
+   "Data capture forms",
+   [
+    "Paper forms that collect data before it is typed into the system",
+    "Clear title and instructions, e.g. use BLOCK capitals",
+    "One box per character: neat writing and shows how long the answer can be",
+    "Tick boxes for set answers; enough space for each answer",
+    "Fields in a logical order matching the data entry screen, so typing is quick"
+   ]
+  ],
+  [
+   "Output formats",
+   [
+    "Screen layouts: clear heading, same position on every screen, readable fonts and good contrast",
+    "Screen layouts: easy-to-find instructions, menus and buttons; not crowded",
+    "Report layouts: title, clear column headings, data in columns and rows, totals",
+    "Report layouts: date, page numbers, company name and logo"
+   ]
+  ],
+  [
+   "Validation",
+   [
+    "The computer checks that data entered is sensible and usable, using validation rules",
+    "Data that fails a rule is not accepted, usually with an error message",
+    "Example: a learner driver must be 17 or over (>=17), so an age of 16 is rejected"
+   ]
+  ],
+  [
+   "Validation checks",
+   [
+    "Presence: data has been entered, not missed out",
+    "Length: correct number of characters, e.g. 10 for dd/mm/yyyy",
+    "Range: number or date within limits, e.g. age 17 to 90",
+    "Limit: not above or below one set limit, e.g. >=17",
+    "Format: a set pattern, e.g. dd/mm/yyyy",
+    "Data type: correct type, e.g. no text in a number field",
+    "Consistency: fields agree, e.g. 'Male' cannot have the title 'Mrs'",
+    "Character: only allowed characters, e.g. digits only in a telephone number",
+    "Check digit: extra end digit worked out from the others and rechecked, e.g. barcode, ISBN"
+   ]
+  ],
+  [
+   "Verification",
+   [
+    "Checks that data entered exactly matches the source, e.g. details typed from paper forms",
+    "Double entry: entered twice (maybe by two people) and compared by the computer, e.g. new passwords",
+    "Visual check: the person reads what was entered and compares it with the original document"
+   ]
+  ],
+  [
+   "Validation v verification",
+   [
+    "Validation checks data is sensible; it cannot tell if it is correct",
+    "Verification checks data matches the original source"
+   ]
+  ]
+ ],
+ "stage-3a-development": [
+  [
+   "What development is",
+   [
+    "Building the system: creating the working product with suitable code or development software",
+    "The developer follows the requirements from analysis and the designs from design",
+    "Good analysis and design should lead to a fully working, error-free system",
+    "Like a builder following an architect's plans; system designs show calculations, screens and data entry"
+   ]
+  ],
+  [
+   "The four parts",
+   [
+    "File structures to store data",
+    "Validation rules so that data entered is sensible",
+    "A user interface to input data",
+    "Output formats such as reports, payslips and bills"
+   ]
+  ],
+  [
+   "1 File structures",
+   [
+    "Store data in an organised way, e.g. in databases",
+    "Made of tables, fields (each with a data type), field properties (length, decimals) and records",
+    "Key fields link several tables; this link is a relationship",
+    "Relationships use data more efficiently and can reduce data redundancy"
+   ]
+  ],
+  [
+   "2 Validation rules",
+   [
+    "Decided at the design stage; only valid data can be entered, e.g. only 'F' or 'M'",
+    "Test with data that should be accepted and data that should be rejected"
+   ]
+  ],
+  [
+   "3 Data entry forms",
+   [
+    "Screens that let users input data",
+    "Include all required fields, suitable form controls and clear instructions; easy to understand"
+   ]
+  ],
+  [
+   "Form controls",
+   [
+    "Items on a form used to interact with the system and enter data",
+    "Text box: typed text, for answers that could be anything, e.g. a name",
+    "Option buttons: only one option can be selected",
+    "Check boxes: more than one option can be selected",
+    "Combo box (drop-down list): one item from a list",
+    "Command button: performs a command, e.g. save",
+    "Limited choices (e.g. gender) suit combo boxes or option buttons"
+   ]
+  ],
+  [
+   "4 Output formats",
+   [
+    "On-screen outputs (e.g. online phone bill) and printed hard copies (e.g. paper phone bill)",
+    "Created by following the stage 2 designs, with a print button for hard copies",
+    "Tested: output is clear, easy to read, complete and correct"
+   ]
+  ]
+ ],
+ "stage-3b-testing": [
+  [
+   "Why test",
+   [
+    "Done before implementation (installing and using the system)",
+    "Finds errors before real data is put at risk",
+    "Checks the system does what the requirements say",
+    "Much cheaper and quicker than fixing faults once in use"
+   ]
+  ],
+  [
+   "Test strategy",
+   [
+    "The overall plan for what will be tested and in what order",
+    "Module: each part tested on its own (unit testing)",
+    "Function: each task, e.g. calculation, search, sort, gives the correct result",
+    "Whole system: all parts working together (integration testing)"
+   ]
+  ],
+  [
+   "Unit (module) testing",
+   [
+    "Errors are corrected by the module's creator (e.g. a programmer), then the module is re-tested",
+    "Data/file structures: tables with field names, data types and properties store test data correctly",
+    "Validation rules: unreasonable or incorrect data is rejected, e.g. only F or M accepted, G rejected",
+    "Inputs: each form control (text box, drop-down, option button, check box) captures data correctly",
+    "Inputs: special formats are right, e.g. dd/mm/yyyy and currency",
+    "Outputs: reports are correct and complete, with company name, logo and contact details"
+   ]
+  ],
+  [
+   "Test plan",
+   [
+    "Used to test that every module works",
+    "Test number, test data and type of test (normal / extreme / abnormal)",
+    "Expected outcome and actual outcome (accepted / rejected)",
+    "Remedial action: what must be done to fix any problem"
+   ]
+  ],
+  [
+   "Test data (example: accept 1 to 5)",
+   [
+    "Normal: should be accepted, e.g. 1, 2, 3, 4, 5",
+    "Extreme: on the border of what is accepted, e.g. 1 and 5",
+    "Abnormal: should be rejected, e.g. 0, 6, Two, Hello",
+    "Live: real data, used to test the whole system; the others test modules"
+   ]
+  ],
+  [
+   "Example plan (ages 17 to 70)",
+   [
+    "Normal 20, 45, 59 and extreme 17, 70: accept",
+    "Abnormal Thirty, 16, 71, -10: reject with an error message",
+    "Failed tests: correct the module and test again"
+   ]
+  ],
+  [
+   "Integration testing",
+   [
+    "Tests the system as a whole, across the organisation, after the modules have been fixed",
+    "Uses the company's live data; correct results are already known from the current system, so compare",
+    "Checks modules work together, e.g. an entered date of birth shows clearly on a report",
+    "Problems are corrected and re-tested",
+    "Fully tested systems are more likely to work properly and give a productive workplace"
+   ]
+  ]
+ ],
+ "stage-4-implementation": [
+  [
+   "What implementation is",
+   [
+    "Installing the new system ready for use"
+   ]
+  ],
+  [
+   "Before installation",
+   [
+    "Staff training: system usable straight away, but training is expensive and time-consuming",
+    "File transfer from paper: scan the files, then input them into the new system",
+    "File transfer from a computer system: type into the new database manually, or import",
+    "Then change over, in one of four ways"
+   ]
+  ],
+  [
+   "Direct changeover",
+   [
+    "Old system stops one day and the new one starts the next",
+    "Advantages: fastest; new system used immediately",
+    "Advantages: cheap, as only one set of staff is paid",
+    "Disadvantages: staff must be fully trained first, which is hard to fit in",
+    "Disadvantages: all data must be uploaded first, which is time-consuming and hard to plan",
+    "Disadvantages: nothing to go back to; data may be lost for good and the company forced to shut down"
+   ]
+  ],
+  [
+   "Parallel running",
+   [
+    "Both run side by side, with data input into both, until the new system is proven; then old is switched off",
+    "Advantages: old system still there if new fails, so no data lost",
+    "Advantages: gradual training; tested with live data by comparing the two sets of results",
+    "Disadvantages: much more expensive, with two sets of running costs (extra staff, electricity)"
+   ]
+  ],
+  [
+   "Pilot running",
+   [
+    "New system used in one part (e.g. warehouse) first, then rolled out, e.g. to sales and payroll",
+    "Pilot: to test something before introducing it more widely",
+    "Advantages: tests it without massive restructuring; failure affects only one part",
+    "Advantages: smaller and easier to manage than direct changeover; cheaper than parallel running",
+    "Advantages: gradual training by department; pilot staff can train others",
+    "Disadvantages: takes longer to reach the whole company; pilot department can lose data"
+   ]
+  ],
+  [
+   "Phased implementation",
+   [
+    "New system is phased in one part at a time, each tested, as the old one is phased out",
+    "Advantages: staff train only on the current part; errors are easier to find",
+    "Advantages: if a new part fails, old parts still in use can be accessed",
+    "Disadvantages: costs more than direct changeover, as each phase is tested; can take a long time",
+    "Disadvantages: only for systems that can be split into separate parts"
+   ]
+  ],
+  [
+   "Which method suits",
+   [
+    "Direct: old system failing or not needed, or a small system; fast, cheap, risky",
+    "Parallel: critical system where data must never be lost, e.g. bank or hospital; safe, expensive",
+    "Pilot: several branches or departments, so try one first",
+    "Phased: system can be split into parts introduced one at a time; medium risk, lengthy"
+   ]
+  ]
+ ],
+ "stage-5-documentation": [
+  [
+   "System documentation",
+   [
+    "Explains how the system was created and how to use it",
+    "Two sets: technical documentation and user documentation"
+   ]
+  ],
+  [
+   "Technical documentation",
+   [
+    "For future developers, so they can maintain, repair and improve the system",
+    "Explains in minute detail exactly how it was developed"
+   ]
+  ],
+  [
+   "Technical: system and requirements",
+   [
+    "Purpose of the system (the problem it solves) and its limitations",
+    "Hardware (e.g. processor speed, hard disk space), software and memory (RAM) requirements",
+    "System flowcharts showing how data flows",
+    "All designs: input and output screen size, layout, colour schemes",
+    "User interface designs: what each form control is used for",
+    "Input formats (data accepted) and output formats (data produced and its look)"
+   ]
+  ],
+  [
+   "Technical: files, code and testing",
+   [
+    "File structures: table field names, data types, how tables are linked",
+    "Programming language, which helps in hiring programmers",
+    "Code listings with annotations; known system bugs",
+    "Program flowcharts/algorithms; list of variables (name, data type, purpose)",
+    "Validation rules and reasons for each; meanings of error messages and remedies",
+    "Testing information (plans, data, results) and sample runs"
+   ]
+  ],
+  [
+   "User documentation",
+   [
+    "For anyone expected to use the system; essentially a training manual",
+    "Purpose, limitations, hardware requirements and operating system required",
+    "How to install, open/load, log in and log out",
+    "How to search, input, amend, delete and sort data; save and print files",
+    "Error messages: the cause and how to solve them",
+    "FAQs, troubleshooting guides, help guides/tutorials",
+    "Input and output formats, and sample runs showing screens and results",
+    "Helpline contact details and a glossary of technical words"
+   ]
+  ],
+  [
+   "System requirements specification",
+   [
+    "Details minimum and recommended hardware and software",
+    "Minimum: bare essentials for basic functions; recommended: runs smoothly and optimally",
+    "Hardware: CPU speed, RAM, graphics card, storage, input/output devices (mouse, keyboard, printer)",
+    "Software: e.g. operating system version (Windows, macOS)",
+    "Example: computer games list minimum and recommended requirements"
+   ]
+  ]
+ ],
+ "stage-6-evaluation": [
+  [
+   "Why evaluate",
+   [
+    "Checks it does its designed job, works well with few errors, and staff can use it",
+    "Without proper evaluation it may not work as efficiently as it could"
+   ]
+  ],
+  [
+   "Questions asked",
+   [
+    "Efficient: fast, runs smoothly, saves time and money, reduces paper waste (better for the environment)?",
+    "Easy to use: user-friendly interface, usable by everyone with minimal training?",
+    "Appropriate: does its job, clients happy, anything missing that it should do?"
+   ]
+  ],
+  [
+   "Compare with requirements",
+   [
+    "The analyst compares the finished system with each item in the stage 1 requirements specification",
+    "If every requirement is met, the system can be considered a success"
+   ]
+  ],
+  [
+   "Users' experiences",
+   [
+    "Users are asked about performance and whether test results were as expected",
+    "Is it easy to use and helpful in their job? Any errors or glitches?",
+    "Daily users can find problems that testing misses"
+   ]
+  ],
+  [
+   "Limitations and improvements",
+   [
+    "Limitations include anything in the requirements specification the system cannot do",
+    "The analyst recommends improvements based on them"
+   ]
+  ],
+  [
+   "Final improvements",
+   [
+    "Error correction: limitations and errors are fixed and tested",
+    "Add functionality: extra features users ask for, e.g. translation for a new country",
+    "Performance: upgrade hardware (bigger hard disks, faster servers) or change code to remove bugs"
+   ]
+  ],
+  [
+   "What happens next",
+   [
+    "The system is re-analysed against the company's requirements",
+    "Updated requirements and new designs are produced, then developed",
+    "Improvements are tested, installed and evaluated: a continuous cycle"
+   ]
+  ]
+ ]
+}

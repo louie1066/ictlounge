@@ -3310,8 +3310,9 @@ def unit_tools_card(key, topic, built):
     return f'<section class="lesson-card unit-practise">\n<h2>Study for this unit</h2>\n<p class="quiz-buttons">{links}</p>\n{player}</section>\n'
 
 
-# Trial (Mark, 1 Jan 2027): units that get the "Lessons in this unit" drop-down and the floating Key words panel.
-LESSON_MENU_UNITS = {"types-of-computers"}
+# Units with the "Lessons in this Unit" drop-down, the floating Summary card and the closed course row (all theory units, 1 Jan 2027).
+LESSON_MENU_UNITS = {"types-of-computers", "input-and-output", "storage-devices", "computer-networks", "effects-of-using-ict",
+                     "ict-applications", "systems-life-cycle", "safety-and-security", "audience", "communication"}
 
 
 def unit_jump(unit, built, back):
@@ -4898,7 +4899,7 @@ def quick_links(lesson, lessons, preview, here=""):
             items.append(f'<li><a href="../{esc(key)}/{target}" aria-current="page">{esc(names[unit])}</a></li>')
         else:
             items.append(f'<li><a href="../{esc(key)}/{target}">{esc(names[unit])}</a></li>')
-    # Trial units (31 Dec 2026): the list is a closed row, like "Explore the Site", so the page's own menus show on load.
+    # Theory units: the list is a closed row, like "Explore the Site", so the page's own menus show on load.
     if lesson["unit"] in LESSON_MENU_UNITS:
         rows = "".join(items).replace(' aria-current="page"', ' aria-current="page" class="unit-current"')
         return (f'<details class="explore-row course-row">\n<summary>{esc(CATEGORIES[key][0])}</summary>\n'
