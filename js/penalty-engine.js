@@ -10,7 +10,7 @@
     questions: [5, 10, 15, 20],    // the choices for "Questions for each player" on the page. Each right answer earns one penalty
     usual: 10,                     // used when no choice is given
     whistle: [1, 2],               // the wait before the whistle: a random time between these two
-    timeLimit: 5,                  // from the whistle to the shot
+    timeLimit: 10,                 // from the whistle to the shot
     crosshair: {                   // a smaller number of seconds is a faster crosshair
       across: 2.1, up: 1.55,        // seconds to go from side to side and back, and from bottom to top and back
       width: 4.7,                  // how far it goes to each side. The posts are at 3.66
