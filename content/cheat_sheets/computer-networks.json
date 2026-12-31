@@ -1,0 +1,1032 @@
+{
+ "introduction-to-computer-networks": [
+  [
+   "What a computer network is",
+   [
+    "Two or more computers linked together to share data and resources",
+    "Sizes vary: a few computers at home or school, up to billions on huge networks like the internet",
+    "Smallest possible example: two smartphones connected via Bluetooth",
+    "A computer not connected to a network is a stand-alone computer"
+   ]
+  ],
+  [
+   "What networks enable us to do",
+   [
+    "Share files and data, and send emails to each other",
+    "Share resources such as printers and scanners",
+    "Share the same internet connection",
+    "A school network shares documents, information and printers"
+   ]
+  ],
+  [
+   "How computers are joined",
+   [
+    "Cables: computers in the same room or building",
+    "Wi-Fi signals",
+    "Telephone lines and satellites: long-range connections"
+   ]
+  ],
+  [
+   "Local area networks: advantages",
+   [
+    "Share printers, scanners, the internet, files and data",
+    "Easy to communicate, e.g. email and messaging",
+    "Access our data from any computer, e.g. students on a school network",
+    "Data can be backed up to a separate computer for security",
+    "Network administrator can change passwords, monitor internet use and roll out updates"
+   ]
+  ],
+  [
+   "Local area networks: disadvantages",
+   [
+    "If part fails, e.g. a severed cable, the whole network can break down",
+    "Viruses spread across the network very easily and quickly",
+    "If one computer is hacked, all the others are prone to attack",
+    "Too few printers can cause printing queues"
+   ]
+  ],
+  [
+   "Across the internet: advantages",
+   [
+    "Access to a huge amount of information and files",
+    "Easy worldwide communication, e.g. email and instant messaging",
+    "Media and entertainment such as music and YouTube videos",
+    "Online services such as shopping and banking"
+   ]
+  ],
+  [
+   "Across the internet: disadvantages",
+   [
+    "Very prone to virus and spyware infection from other users",
+    "Open to phishing and other scams after personal details such as bank numbers",
+    "We and our children can be exposed to undesirable material"
+   ]
+  ]
+ ],
+ "types-of-computer-networks": [
+  [
+   "Computer networks",
+   [
+    "Two or more computer devices joined together so they can share resources",
+    "Three main types: LAN, WLAN and WAN"
+   ]
+  ],
+  [
+   "LAN (Local Area Network)",
+   [
+    "Confined to a small area, usually a room or small building, e.g. a school network",
+    "Private: only accessed by people in the room or building, e.g. the school's own students",
+    "Computers connected by ethernet cables share printers, scanners and data"
+   ]
+  ],
+  [
+   "LAN: advantages",
+   [
+    "Saves money by sharing resources such as printers",
+    "Files and data shared easily and accessed from any computer on the network",
+    "Data such as emails is sent very fast",
+    "Wired LANs are harder to hack than wireless LANs",
+    "A network manager can easily monitor network health and what people are doing"
+   ]
+  ],
+  [
+   "LAN: disadvantages",
+   [
+    "Viruses spread very quickly",
+    "If one computer is hacked, the others can be accessed too",
+    "Cables can be tripped over",
+    "Network can become unusable if the main server breaks down",
+    "Slower internet because many computers share one connection",
+    "High initial cost for servers and cabling"
+   ]
+  ],
+  [
+   "WLAN (Wireless Local Area Network)",
+   [
+    "Like a LAN, but uses Wi-Fi instead of cables",
+    "Routers send and receive data around the network",
+    "Devices use a WNIC (Wireless Network Interface Card), built into most laptops, tablets and phones",
+    "Typical router range on 2.4 GHz: 45 m indoors, 90 m outdoors; shorter on 5 GHz",
+    "Most home networks are WLANs, sharing one internet connection through a router"
+   ]
+  ],
+  [
+   "WLAN: advantages",
+   [
+    "No cables to trip over, so physically safer than a LAN",
+    "Cheaper to set up: no need for lots of expensive cables",
+    "Easy to add more Wi-Fi computers, printers and scanners",
+    "Devices can be used anywhere in the building within Wi-Fi range"
+   ]
+  ],
+  [
+   "WLAN: disadvantages",
+   [
+    "Some areas may not pick up the signal; devices out of range cannot connect",
+    "Security: anyone with a wireless device can try to access it",
+    "Signals can suffer interference from other electronic devices",
+    "Slower data transfer than a wired LAN",
+    "Limited range makes it unsuitable for large buildings"
+   ]
+  ],
+  [
+   "WAN (Wide Area Network)",
+   [
+    "Computers and devices connected over a large geographical area",
+    "Made by connecting lots of LANs and individual computers",
+    "The internet is the largest WAN: billions of computers, the 'network of networks'",
+    "Using Wi-Fi or mobile data connects your device to a WAN",
+    "Connections: telephone lines, fibre-optic cables, satellites",
+    "A router or modem is needed to send and receive data"
+   ]
+  ],
+  [
+   "WAN: advantages",
+   [
+    "Connects computers over large areas, even globally, to share files and data",
+    "Very quick communication over large areas",
+    "E-commerce (shopping) websites can be used by people worldwide"
+   ]
+  ],
+  [
+   "WAN: disadvantages",
+   [
+    "Anyone with internet access can potentially reach computers on the network",
+    "Easy to download viruses by accident; more risk from viruses and hackers",
+    "Much slower data transfer than a LAN, so moving files can be slow",
+    "Hard to monitor so many computers, so inappropriate content may be uploaded"
+   ]
+  ],
+  [
+   "LAN and WLAN compared with WAN",
+   [
+    "Area: small (LAN/WLAN); cities, countries or global (WAN)",
+    "Size: limited computers in a room or building; billions across many countries",
+    "Links: LAN cables, WLAN radio signals; WAN satellite links or expensive cabling",
+    "Cost: LAN/WLAN cheaper (network cards and cable); WAN more expensive to build"
+   ]
+  ]
+ ],
+ "network-environments": [
+  [
+   "Three network environments",
+   [
+    "Internet, intranet and extranet, compared by their uses"
+   ]
+  ],
+  [
+   "Internet",
+   [
+    "Global network of connected devices; the name comes from 'interconnected networks'",
+    "The largest WAN, with billions of PCs, laptops, mobile phones and other devices",
+    "Lets you access and share data; the largest source of shared information"
+   ]
+  ],
+  [
+   "Uses of the internet",
+   [
+    "Browsing web pages on the World Wide Web (www)",
+    "Email, video conferencing (with a webcam) and voice calls (e.g. Zoom, WhatsApp, FaceTime)",
+    "Sharing files, streaming music and video",
+    "Online banking and e-commerce (buying and selling goods online)",
+    "Advertising, blogging, social media, multiplayer games",
+    "Works across vast distances, e.g. an email abroad in seconds"
+   ]
+  ],
+  [
+   "Connecting to the internet",
+   [
+    "Need a computer or device, a router or modem, and an ISP",
+    "Router/modem sends digital data over the telephone network",
+    "Phones and tablets can use a paid data plan instead of a router",
+    "ISP (Internet Service Provider): company giving internet access for a monthly or yearly fee",
+    "ISP gives you a username and password; Macau examples: CTM, China Telecom"
+   ]
+  ],
+  [
+   "Internet: advantages",
+   [
+    "Huge amounts of information from anywhere with a connection",
+    "Global communication, e.g. email and instant messaging",
+    "VoIP (Voice over Internet Protocol) makes international calls much cheaper",
+    "People with disabilities can live more independently by shopping and using services online"
+   ]
+  ],
+  [
+   "Internet: disadvantages",
+   [
+    "Misinformation spreads around the world very quickly",
+    "Cyber-crime such as fraud and hacking is very common",
+    "Gambling addiction: online casinos, horse racing and betting sites",
+    "Malware such as viruses and spyware spreads quickly, putting data at risk",
+    "Crimes against children, as offenders have some anonymity"
+   ]
+  ],
+  [
+   "Intranet",
+   [
+    "Private network inside one organisation, like a private internet",
+    "Exists only within its premises; outsiders cannot connect",
+    "Uses: web pages, emails to employees, sharing organisation files and information",
+    "School intranets: learning resources, course information, homework schedules, news"
+   ]
+  ],
+  [
+   "Connecting to an intranet",
+   [
+    "Valid login ID (username) and password needed",
+    "Normally you must be physically inside the building",
+    "Logins can restrict parts, e.g. students see courses and homework; teachers see everything"
+   ]
+  ],
+  [
+   "Intranet: advantages",
+   [
+    "More secure: login and password needed",
+    "Sensitive data only for relevant people, e.g. school finances for relevant admin",
+    "Only relevant information: blocks inappropriate websites and reduces time-wasting"
+   ]
+  ],
+  [
+   "Intranet: disadvantages",
+   [
+    "A hacker who gets in can easily reach all data, as it is stored in one place",
+    "Can cost a lot of time and money to set up",
+    "Can be complex and difficult to learn"
+   ]
+  ],
+  [
+   "Extranet",
+   [
+    "Private network like an intranet, but also open to some external people",
+    "E.g. a clothes company gives limited access to customers, suppliers and vendors",
+    "Falls somewhere between the internet and an intranet"
+   ]
+  ],
+  [
+   "Extranet: advantages",
+   [
+    "Automated processes, e.g. ordering from suppliers when stock runs low",
+    "Easy to share information with people and organisations it deals with",
+    "Better customer service: delivery schedules, product changes"
+   ]
+  ],
+  [
+   "Extranet: disadvantages",
+   [
+    "Expensive: hardware, software and training costs",
+    "Access by outsiders increases the risk of data breaches"
+   ]
+  ],
+  [
+   "Comparing the three",
+   [
+    "Owner: internet not owned by anyone; intranet and extranet owned by an organisation",
+    "Users: anyone online; intranet authorised only; extranet also some external people",
+    "Internet: public, many users; intranet and extranet: private, limited users",
+    "Information: internet almost unlimited; intranet and extranet company-related only",
+    "Internet: exposed to malware, fraudsters and other online threats",
+    "Intranet: secured; extranet: secured but extra risk from non-employees"
+   ]
+  ]
+ ],
+ "network-devices": [
+  [
+   "Seven networking devices",
+   [
+    "Router, Network Interface Card (NIC), network cable, hub, switch, bridge, modem"
+   ]
+  ],
+  [
+   "Router",
+   [
+    "Sends (routes) data packets between different networks, e.g. wired LAN to wireless LAN",
+    "Connects a LAN to a WAN, and can join two LANs",
+    "Lets many computers share one internet connection, by cable or wirelessly",
+    "Intelligent: reads data, decides where to send it and picks the fastest route",
+    "Formats data for transmission, e.g. binary into radio signals"
+   ]
+  ],
+  [
+   "Data packets",
+   [
+    "Data is split into packets, typically about 1500 bytes (1500 keyboard characters)",
+    "Packets are sent separately and reassembled at the destination",
+    "Header: holds the destination IP address, used by the router",
+    "Payload: the actual data being sent",
+    "Each router passed through is a hop, e.g. USA to Australia via the UK in 2 hops"
+   ]
+  ],
+  [
+   "IP addresses",
+   [
+    "Unique number (Internet Protocol address) for every device on the internet",
+    "Like a post or zip code; shows roughly where a device is connected, so it depends on location",
+    "Examples by country: Macau, United Kingdom, United States",
+    "Public IP: usually assigned to the router; locates the network and is shared by its devices",
+    "Private IP: identifies each device; last digits differ, e.g. 192.168.0.2, .3, .4"
+   ]
+  ],
+  [
+   "Routing table",
+   [
+    "Routers store IP addresses in it",
+    "Maps the possible routes to other networks, to choose the best and most efficient"
+   ]
+  ],
+  [
+   "Network Interface Card (NIC)",
+   [
+    "Connects an individual device to a network; usually built in",
+    "Ports let network cables plug in",
+    "Wired NIC: connects using cables",
+    "Wireless NIC: connects using Wi-Fi"
+   ]
+  ],
+  [
+   "Network cable",
+   [
+    "Plugs into a wired NIC; data travels through it",
+    "Faster than wireless",
+    "More secure than wireless: hackers can't intercept data easily"
+   ]
+  ],
+  [
+   "Hub",
+   [
+    "Connects devices to share files, data and resources",
+    "Non-intelligent: does not manage data",
+    "Sends the same data to every device, whether requested or not",
+    "Floods the network with unnecessary data, so it is very slow",
+    "Old technology, largely replaced by switches"
+   ]
+  ],
+  [
+   "Switch",
+   [
+    "Connects devices to form a LAN, like a hub, but is intelligent and more efficient",
+    "Each device has a unique MAC (Media Access Control) address of 12 hexadecimal digits",
+    "Packets hold the sender's and receiver's MAC addresses",
+    "Sends data only to the relevant device, so less traffic and a faster network"
+   ]
+  ],
+  [
+   "Bridge",
+   [
+    "Connects separate networks so they act as one single LAN",
+    "E.g. lets a cabled network and a wireless network communicate"
+   ]
+  ],
+  [
+   "Modem (Modulator Demodulator)",
+   [
+    "Connects computers to the internet; needed at each end of the phone line",
+    "Older connections use phone lines, which carry analogue signals (sound); computer data is digital",
+    "Modulate: digital data to an analogue signal, using a DAC",
+    "Demodulate: analogue signal back to digital data, using an ADC",
+    "Modern modems have built-in routers; without one, only one device can connect",
+    "A separate router can be bought and connected to the modem"
+   ]
+  ]
+ ],
+ "wi-fi-bluetooth": [
+  [
+   "Wireless networks",
+   [
+    "Connect devices without wires or cables, using radio signals (radio waves)",
+    "Two main technologies: Wi-Fi and Bluetooth"
+   ]
+  ],
+  [
+   "Wireless: advantages",
+   [
+    "Devices move freely within range, so you can work in different places",
+    "No wires: fewer tripping hazards and clearer work areas",
+    "Cheaper: no expensive cabling"
+   ]
+  ],
+  [
+   "Wireless: disadvantages",
+   [
+    "Easier to hack than wired networks",
+    "Weak or no signal in some areas (dead zones)",
+    "Thick walls and other computer devices can interfere and reduce performance",
+    "Not completely sure Wi-Fi signals have no negative impact on health"
+   ]
+  ],
+  [
+   "Wi-Fi basics",
+   [
+    "Needs a wireless router; to go online the router also needs an internet connection",
+    "Router connects through an ISP and shares it by broadcasting a wireless signal",
+    "Hotspots / access points: areas with Wi-Fi internet, e.g. cafés, airports, hotels",
+    "Range up to 45 m indoors, 90 m outdoors on 2.4 GHz; shorter on 5 GHz",
+    "Dead zones: out of range, so no internet access"
+   ]
+  ],
+  [
+   "Wi-Fi speeds",
+   [
+    "Most routers use two frequencies: 2.4 GHz and 5 GHz",
+    "2.4 GHz: up to 600 Mbps (100 GB in 22 minutes)",
+    "5 GHz: up to 1300 Mbps, or 1.3 Gbps (100 GB in 10 minutes)"
+   ]
+  ],
+  [
+   "Connecting and Wi-Fi security",
+   [
+    "SSID (Service Set Identifier): the public name of a wireless network",
+    "A router can broadcast 2.4 GHz and 5 GHz separately",
+    "Click the network name and enter the password, if needed",
+    "WPA (Wi-Fi Protected Access): most networks use WPA2 or WPA3 encryption",
+    "WPA2: 128-bit (340 billion billion billion billion key combinations)",
+    "WPA3: 128-bit, better against password guessing",
+    "Optional WPA3 enterprise 192-bit mode uses 256-bit encryption",
+    "Both make breaking in almost impossible, even with supercomputers"
+   ]
+  ],
+  [
+   "Bluetooth",
+   [
+    "Creates a WPAN (Wireless Personal Area Network) using radio waves over short distances",
+    "Typically up to 10 m; devices must be close together",
+    "Class 1: most powerful, up to 100 m",
+    "Class 2: most common, up to 10 m",
+    "Class 3: least powerful, up to 1 m"
+   ]
+  ],
+  [
+   "Connecting with Bluetooth",
+   [
+    "Have a Bluetooth device and turn Bluetooth on in settings",
+    "Let it scan for devices in range",
+    "Send a request to pair (join) with the other device",
+    "Once paired, share data while in range"
+   ]
+  ],
+  [
+   "Uses of Bluetooth",
+   [
+    "Wireless keyboards, mice, printers, speakers: tidy workspace, less tripping",
+    "Transferring phone data such as contacts",
+    "Hands-free headsets: talk while driving with hands free, much safer",
+    "Game console controllers and headsets"
+   ]
+  ],
+  [
+   "Bluetooth speed and security",
+   [
+    "Very slow: up to 3 Mbps (100 GB in about 74 hours)",
+    "Unsuitable for a LAN of PCs and laptops: overload, congestion, long waits",
+    "Most connections use AES-128 (Advanced Encryption Standard)",
+    "Can pair without a PIN or passkey, which does not confirm the other device's identity",
+    "AES protects only after pairing; then nearby devices cannot intercept data"
+   ]
+  ],
+  [
+   "Wi-Fi compared with Bluetooth",
+   [
+    "Both are wireless",
+    "Range: Wi-Fi typically 45 to 90 m; Bluetooth up to 10 m",
+    "Frequency: Wi-Fi 2.4 or 5 GHz; Bluetooth 2.4 GHz only",
+    "Speed: Wi-Fi up to 1300 Mbps; Bluetooth up to 3 Mbps",
+    "Use: Wi-Fi for many computers in a large room or building; Bluetooth for close, simple devices",
+    "Wi-Fi can use stronger encryption: WPA2/WPA3 128-bit, some 256-bit (192-bit mode, some Wi-Fi 7)",
+    "Bluetooth uses 128-bit AES"
+   ]
+  ]
+ ],
+ "setting-up-a-network": [
+  [
+   "What you need",
+   [
+    "Small network: up to 5 devices sharing an internet connection",
+    "Correct hardware, correct software and an ISP",
+    "Larger networks need more sophisticated hardware and software"
+   ]
+  ],
+  [
+   "Hardware",
+   [
+    "Computers or devices: laptops, desktop PCs, tablets",
+    "Other network devices: printers, scanners",
+    "Router/modem: lets computers send data to each other and reach the internet",
+    "NICs (wired or wireless): connect the computers together",
+    "Network cables: plug wired devices into the router",
+    "Telephone line, cable or fibre: connects to the WAN/internet"
+   ]
+  ],
+  [
+   "Software",
+   [
+    "Firewall: helps protect against hackers and online threats",
+    "Antivirus: keeps out viruses and spyware and protects data",
+    "Web browser: to access web pages",
+    "Email account: to communicate across the internet"
+   ]
+  ],
+  [
+   "Internet Service Provider (ISP)",
+   [
+    "Company giving internet access, usually for a monthly or yearly fee",
+    "Price depends on connection speed",
+    "Popular in Macau: CTM and China Telecom"
+   ]
+  ],
+  [
+   "Setup steps",
+   [
+    "1. Sign up and pay for an ISP account",
+    "2. Connect router/modem to the telephone or cable line and the wall box",
+    "3. Connect cabled devices to the router with network cable",
+    "4. Connect wireless devices by Wi-Fi",
+    "5. Install and configure a firewall and antivirus on each device",
+    "6. Configure the router with the ISP login details",
+    "7. Use a web browser on each device to access the internet"
+   ]
+  ]
+ ],
+ "network-security-issues": [
+  [
+   "Network security risks",
+   [
+    "Unauthorised people may try to get at data; risk is higher when connected to the internet",
+    "Illegal access methods include hacking and malware (viruses, spyware)"
+   ]
+  ],
+  [
+   "Hacking and passwords",
+   [
+    "Hacking: getting into a computer, account or network without permission",
+    "Authorised users log in with a valid username and password",
+    "Easy passwords can be guessed or intercepted",
+    "At risk: personal files, email, online bank accounts (money), shopping accounts"
+   ]
+  ],
+  [
+   "Why people hack",
+   [
+    "Financial gain: bank details; ransomware to disrupt networks and demand money",
+    "Stealing data (data breaches), e.g. about 533 million Facebook users' details posted in 2021",
+    "Disruption: hacktivists draw attention to causes, e.g. Anonymous and Donald Trump's data",
+    "Espionage: countries in conflict seeking state secrets",
+    "To prove they are smart"
+   ]
+  ],
+  [
+   "Methods of hacking",
+   [
+    "Password cracking: software rapidly tries millions of combinations",
+    "Keylogging: infecting software records keystrokes and sends them to the hacker",
+    "DNS spoofing: address lookup changed, so a real web address opens a fake site",
+    "Phishing: 'bait', usually by email or social media, tricks you into revealing passwords"
+   ]
+  ],
+  [
+   "Viruses",
+   [
+    "Programs that copy themselves (replicate) and use up computer resources",
+    "Clog up and slow the computer; some damage or delete files",
+    "Spread easily from one networked computer to all the others"
+   ]
+  ],
+  [
+   "Spyware",
+   [
+    "Malware installed without the owner's knowledge, often to commit fraud",
+    "Records websites visited and keystrokes (key logging), which can reveal passwords",
+    "Collects email addresses and bank account details"
+   ]
+  ],
+  [
+   "Why malware is made",
+   [
+    "Malware: any software made for malicious purposes",
+    "Slow computers, use storage space, cause crashes, show pop-up adverts",
+    "Steal or delete files and data",
+    "Collect usernames and passwords to steal money or buy online"
+   ]
+  ],
+  [
+   "Privacy and confidentiality",
+   [
+    "Data sent across a network can be intercepted (captured) by someone else",
+    "Privacy: personal data seen only by people who need it",
+    "Confidentiality: sensitive information read only by authorised people",
+    "Keep private: bank and card numbers, medical records, students' details and exam results",
+    "Unencrypted data can be read by a hacker; encrypted data cannot"
+   ]
+  ],
+  [
+   "Protecting data in transfer",
+   [
+    "Encryption: data scrambled before sending, so intercepted data cannot be read",
+    "Strong passwords and authentication: only authorised users get access",
+    "Secure websites: https addresses use encryption",
+    "Wi-Fi protected with a password and WPA2 or WPA3 encryption"
+   ]
+  ]
+ ],
+ "preventing-viruses": [
+  [
+   "Malware",
+   [
+    "Software created for malicious purposes, e.g. viruses and spyware",
+    "Can affect performance, or lead to identity or money being stolen",
+    "Reduce risk: antivirus/anti-malware software, and techniques to avoid infection",
+    "On a network, one infected computer puts the others at risk"
+   ]
+  ],
+  [
+   "Antivirus software",
+   [
+    "Finds and deletes viruses; also shields against them getting in",
+    "Anti-malware can block, remove or quarantine viruses, spyware and other malware",
+    "Can load automatically at start-up and protect constantly",
+    "Must run constantly; switching it off leaves the computer prone to infection"
+   ]
+  ],
+  [
+   "Keeping it up to date",
+   [
+    "New viruses appear all the time; old antivirus may not recognise them",
+    "Auto-update can usually be switched on"
+   ]
+  ],
+  [
+   "Reactive and proactive use",
+   [
+    "Reactive: install or switch on after suspecting infection; some damage may be done",
+    "Proactive: always running and up to date, stopping viruses before infection"
+   ]
+  ],
+  [
+   "Quarantine",
+   [
+    "A known virus: antivirus tries to remove it",
+    "If it cannot remove it, or is unsure it is a virus, the file is quarantined",
+    "Quarantine: part of storage kept apart, so files there cannot infect others or spread",
+    "User is asked to review quarantined files and remove or keep them"
+   ]
+  ],
+  [
+   "Anti-spyware software",
+   [
+    "Spyware looks for personal information stored on your computer",
+    "Anti-spyware detects and removes it",
+    "Run constantly and keep up to date to catch new versions"
+   ]
+  ],
+  [
+   "Other ways to prevent malware",
+   [
+    "Don't open emails or attachments from people you don't know",
+    "Install software only from trusted sources",
+    "Don't let network users use or install downloaded films, music, games or software",
+    "Scan memory sticks and external hard drives before use; scan internet downloads",
+    "Change passwords regularly, to limit damage if one is stolen"
+   ]
+  ],
+  [
+   "Fake (bogus) websites",
+   [
+    "Website spoofing: fake copies of real sites, e.g. banks or e-commerce",
+    "Logging in gives away your ID and password, or you may download malware",
+    "Signs: incorrect URL, poor spelling and grammar, incomplete or not working properly",
+    "Missing or unlocked padlock by the URL may mean the site is untrustworthy"
+   ]
+  ]
+ ],
+ "using-passwords": [
+  [
+   "Network authentication",
+   [
+    "Ensuring only authorised people use the computers and resources on a network",
+    "People prove their identity and their right to use the network",
+    "Techniques: usernames and passwords, zero login, biometric login",
+    "Also magnetic stripes, smart cards, physical and electronic tokens"
+   ]
+  ],
+  [
+   "Usernames and passwords",
+   [
+    "A valid username and password is needed to log on",
+    "Username: identifies which parts and resources the user may access",
+    "Password: proves the right to access, like the correct key for a locked door"
+   ]
+  ],
+  [
+   "Passwords",
+   [
+    "A string of characters: letters, numbers and symbols",
+    "Masked (shown as dots) when typed, so others cannot see it",
+    "Shoulder surfing: looking over someone's shoulder as they enter a password"
+   ]
+  ],
+  [
+   "Weak passwords",
+   [
+    "Can be guessed or quickly cracked, giving access to steal information and files",
+    "Brute force crackers try combinations until one works; complex ones take longer",
+    "Very short, only text or only numbers, obvious or common (123456), or personal (your name)",
+    "Examples: abc123, qwerty, 1234567, Password1"
+   ]
+  ],
+  [
+   "Strong passwords",
+   [
+    "Longer and more complex: almost impossible to guess, harder (not impossible) to crack",
+    "Most hackers give up and move to an easier target",
+    "At least 8 characters; text, numbers and symbols; upper and lower case",
+    "Random, not obvious, with no personal information",
+    "Examples: Rucksp!n94, zEu3@9!6Zq, Gu*82me@3F, gre@t2BAf1Gat0r"
+   ]
+  ],
+  [
+   "Password tips",
+   [
+    "No date of birth or pet's name",
+    "Never tell anyone your password; change it regularly",
+    "Never type a real password into a strength checker; use a similar one"
+   ]
+  ],
+  [
+   "Preventing password interception",
+   [
+    "Spyware can be used by hackers to collect passwords",
+    "Anti-spyware stops it; keep it up to date for new versions",
+    "Good antivirus and anti-spyware, e.g. Malwarebytes, protect computer and data"
+   ]
+  ]
+ ],
+ "authentication-techniques": [
+  [
+   "Alternatives to passwords",
+   [
+    "Zero login, biometric scans, magnetic stripe/ID cards, smart cards, physical and electronic tokens",
+    "All can be used with a password in case they fail"
+   ]
+  ],
+  [
+   "Zero login",
+   [
+    "Sign in without typing a username or password",
+    "Recognised by your phone, fingerprint, face, or how you type and use your device",
+    "Accounts (e-commerce, banking) can be linked to your phone",
+    "Tap 'Yes' on the phone to allow access, 'No' to block it"
+   ]
+  ],
+  [
+   "Biometrics",
+   [
+    "Biometric: a body feature that identifies a person uniquely",
+    "Unique, even for identical twins (fingerprints and eye patterns differ slightly)",
+    "Advantage over passwords and ID cards: cannot be lost, forgotten or stolen",
+    "A match with stored data grants access; no match means no access"
+   ]
+  ],
+  [
+   "Fingerprint scanning",
+   [
+    "Uses the unique skin patterns on fingertips and thumbs",
+    "Finger placed on scanner; pattern compared with those stored in memory",
+    "Used by most smartphones; some laptops have a small reader"
+   ]
+  ],
+  [
+   "Eye and face scanning",
+   [
+    "Retina scan: pattern at the back of the eye",
+    "Iris scan: coloured ring around the pupil",
+    "Eye patterns or colours compared with those stored in memory",
+    "Face recognition: unique face shape compared with authorised users' faces"
+   ]
+  ],
+  [
+   "Magnetic stripe card / ID card",
+   [
+    "Swiped through a magnetic stripe reader to prove authorisation",
+    "Stripe holds name, access rights and ID number",
+    "Recognised ID gives access to permitted parts; unrecognised or invalid cards are rejected",
+    "Lost or stolen card: usually log in with username and password instead",
+    "Hotel door cards work similarly, storing the door's passcode"
+   ]
+  ],
+  [
+   "Smart cards",
+   [
+    "Like ID cards, with details such as photo, name and employee ID number",
+    "Contain a microchip with authentication data",
+    "Scanned for access to network computers and resources (e.g. copiers), buildings and rooms"
+   ]
+  ],
+  [
+   "Two-factor authentication",
+   [
+    "Two layers of checking identity",
+    "E.g. banks ask for username and password, then an extra secret passcode"
+   ]
+  ],
+  [
+   "Physical tokens",
+   [
+    "A device that generates a one-time passcode needed to access the account",
+    "Login details alone are not enough without the token"
+   ]
+  ],
+  [
+   "Electronic tokens",
+   [
+    "Same purpose as physical tokens, e.g. for banks and e-commerce",
+    "Code generated by a phone app (e.g. Google Authenticator), so no separate device",
+    "Used with a password or biometric as an extra layer of security"
+   ]
+  ]
+ ],
+ "cloud-computing": [
+  [
+   "What cloud computing is",
+   [
+    "Storing documents, programs and data on the internet rather than your computer",
+    "Create, edit, store and share files from almost anywhere with internet access",
+    "Saves space on your own storage devices"
+   ]
+  ],
+  [
+   "How it works",
+   [
+    "'The cloud': servers you connect to through the internet",
+    "A paid service rents you storage space on a server; you upload files there",
+    "Share with others who have accounts, making collaboration easy"
+   ]
+  ],
+  [
+   "Storage and data centres",
+   [
+    "Millions of hard disk and solid-state drives in server computers in data centres",
+    "Companies keep adding drives; each upload takes up more space",
+    "Popular providers: Google Cloud, Microsoft Azure, Amazon Web Services",
+    "Google does not publish its data (estimated 10 to 100 exabytes) or server numbers",
+    "Gartner estimated about 2.5 million Google servers in 2016"
+   ]
+  ],
+  [
+   "Size of an exabyte",
+   [
+    "1 exabyte can store a video call lasting over 100,000 years",
+    "A 64GB phone card is 0.000000064 exabytes",
+    "50 exabytes = 50 million 1 TB hard disk drives"
+   ]
+  ],
+  [
+   "Storing and managing data",
+   [
+    "Upload needs internet; data is backed up and updated files resaved automatically",
+    "Others can download or access a copy; administrators can control the data",
+    "Synced automatically so all users have an up-to-date copy",
+    "Changes are tracked: what changed and who changed it"
+   ]
+  ],
+  [
+   "Cloud and private cloud",
+   [
+    "Cloud: technology to store data on the internet and share it with other users",
+    "Private cloud: for a single person or organisation, with increased security and control",
+    "Only authorised users; its owner completely controls the data"
+   ]
+  ],
+  [
+   "Uses",
+   [
+    "Google apps: free word processor, spreadsheet and slideshow software stored online",
+    "Collaboration: people in different places work on a document at the same time",
+    "Streaming: play music and video without downloading, e.g. YouTube, Netflix",
+    "Online storage and backup; some give up to 15GB free, with a fee for more"
+   ]
+  ],
+  [
+   "Advantages",
+   [
+    "Access files anywhere, anytime, from any internet-connected device",
+    "Easy transfer between devices using a shared folder",
+    "Share files and work on them together",
+    "Frees up space on your computer",
+    "Cloud companies back up and recover files, reducing the chance of losing work"
+   ]
+  ],
+  [
+   "Disadvantages and issues",
+   [
+    "No internet means no access; works poorly on a slow connection",
+    "Forgotten login: no access until resolved",
+    "Large amounts of storage can cost a lot",
+    "Company could go out of business, so data may be lost",
+    "Not 100% secure: hacking and data breaches",
+    "Never store sensitive data such as logins or identification documents",
+    "Rogue employees could access data on the company's servers"
+   ]
+  ]
+ ],
+ "electronic-conferencing": [
+  [
+   "Electronic conferencing",
+   [
+    "Virtual meetings using a computing device, with video or just sound",
+    "Across a network such as the internet, from within a building to across the globe",
+    "Types: video-conferencing, audio-conferencing, web-conferencing"
+   ]
+  ],
+  [
+   "Video-conferencing",
+   [
+    "Two or more people in different places see and speak to each other over the internet",
+    "Business meetings from anywhere, e.g. New York and Tokyo, without travel",
+    "Also used for personal calls; drastically cuts travel costs"
+   ]
+  ],
+  [
+   "Video-conferencing: what you need",
+   [
+    "Broadband or fibre internet for large video and sound data",
+    "Computer or mobile device",
+    "Webcam (video), microphone (sound), monitor/screen (display), speakers (output)",
+    "Software to host it, e.g. WhatsApp or Zoom",
+    "A smartphone has all of these built in, for small personal conferences"
+   ]
+  ],
+  [
+   "Video-conferencing: advantages",
+   [
+    "No travel costs; no travel time, so staff can be more productive",
+    "Meetings can be more frequent, so more decisions and deals",
+    "Less travel means less pollution",
+    "More chance everyone attends: no airport delays or road accidents",
+    "Safer: no risk of travel accidents",
+    "Digital documents can be shared"
+   ]
+  ],
+  [
+   "Video-conferencing: disadvantages",
+   [
+    "High initial equipment cost",
+    "Some communicate better face-to-face or dislike being on camera",
+    "No internet, no meeting",
+    "Slow internet: low-quality video and out-of-sync sound",
+    "Hard copies must be held to the camera or scanned and sent",
+    "Physical products cannot be passed around"
+   ]
+  ],
+  [
+   "Audio-conferencing",
+   [
+    "Like video-conferencing but without video, e.g. Zoom or FaceTime with video off",
+    "Uses VoIP (Voice over Internet Protocol) to send voices over the internet",
+    "Cheaper than mobile phone calls, especially between countries"
+   ]
+  ],
+  [
+   "Audio-conferencing: what you need",
+   [
+    "Broadband internet for sound data",
+    "Computer or mobile device to run the software",
+    "Microphone to capture voice",
+    "Monitor/screen to set up the call and choose a contact",
+    "Software such as FaceTime or Zoom"
+   ]
+  ],
+  [
+   "Audio-conferencing: pros and cons",
+   [
+    "Advantages and disadvantages mostly the same as video-conferencing",
+    "Still works with slow internet",
+    "Sound quality can be better than video-conferencing",
+    "Possible without some equipment, e.g. a video camera",
+    "No facial expressions, so reactions are hard to judge"
+   ]
+  ],
+  [
+   "Web-conferencing",
+   [
+    "One presentation broadcast over the internet to a wide audience",
+    "Sometimes called web seminars (webinars)",
+    "Used for lectures, presentations, seminars and training, watched from anywhere"
+   ]
+  ],
+  [
+   "Web-conference vs video-conference",
+   [
+    "Web: one-way; only the presenter is seen; viewers usually cannot see or speak to each other",
+    "Video: everyone can see, talk and interact"
+   ]
+  ],
+  [
+   "Web-conferencing: pros and cons",
+   [
+    "Most computers and smartphones have the hardware needed (screen and speakers)",
+    "Very efficient training: many people get the same lesson wherever they live",
+    "Needs stable, fast internet to avoid freezing or pausing",
+    "Too many viewers can affect quality unless the host's internet is very fast"
+   ]
+  ]
+ ]
+}
