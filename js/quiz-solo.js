@@ -50,6 +50,7 @@
       foot.innerHTML = '<button type="button" class="bq-btn bq-btn--go" data-next>' + (n + 1 < total ? "Next question" : "See my score") + "</button>";
       $("[data-next]").focus();
     }
+    const started = () => { if (window.countPlay) window.countPlay(); };
     function end() {
       BQ.sound.music(null);
       stage.style.paddingTop = stage.style.alignContent = "";
@@ -64,9 +65,10 @@
     stage.addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b && !b.disabled) answer(Number(b.dataset.pick)); });
     foot.addEventListener("click", (e) => {
       if (e.target.closest("[data-next]")) { n++; if (n < total) ask(); else end(); }
-      else if (e.target.closest("[data-again]")) { n = 0; score = 0; missed = []; ask(); }
+      else if (e.target.closest("[data-again]")) { n = 0; score = 0; missed = []; started(); ask(); }
       else if (e.target.closest("[data-close]")) close();
     });
+    started();
     ask();
   };
 })();

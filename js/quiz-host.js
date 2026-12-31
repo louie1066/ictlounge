@@ -73,7 +73,7 @@
   function lobby() {
     show('<section class="bq-join"><div class="bq-join-how"><p>On your phone or computer, go to</p><p class="bq-url">' + esc(location.host.replace(/^www\./, "")) + '/play</p><p>and type this code</p><p class="bq-code">' + code.slice(0, 3) + " " + code.slice(3) + "</p></div>" + qr(joinUrl()) + '</section><h2 class="bq-quiz-title">' + esc(quizTitle) + '</h2><p class="bq-crew-count" data-crew-count role="status"></p><ul class="bq-crew" data-crew></ul>', "lobby",
       '<a class="bq-btn bq-btn--plain" href="' + esc(joinUrl()) + '" target="_blank" rel="noopener">Join on this computer</a><button type="button" class="bq-btn bq-btn--plain" data-lock></button><button type="button" class="bq-btn bq-btn--go" data-main disabled>Start the countdown</button>');
-    press("[data-main]", () => link.send({ t: "next", n: -1 })); press("[data-lock]", () => link.send({ t: "lock", on: !locked }));
+    press("[data-main]", () => { if (window.countPlay) window.countPlay(); link.send({ t: "next", n: -1 }); }); press("[data-lock]", () => link.send({ t: "lock", on: !locked }));
     $("[data-crew]").addEventListener("click", (e) => { const b = e.target.closest("[data-kick]"); if (b) ask("Remove " + b.dataset.name + " from the game?", "Remove", () => link.send({ t: "kick", id: b.dataset.kick })); });
     crew(); BQ.sound.music("lobby");
   }

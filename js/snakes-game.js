@@ -221,6 +221,7 @@
     if (ev && ev.kind === "left") return left(s, ev.name);
     if (!s.game) return lobby(s);
     if (ev && ev.kind === "start" && box.hidden) reveal();
+    if (ev && ev.kind === "start" && (s.me === "all" || s.me === 0) && window.countPlay) window.countPlay();   // once per game, from the host's device
     if (ev && ev.kind === "start") { shown = null; if (s.game.players.length > 1) await spin(s.game); if (!box) return; table(); note(s.game.players.length > 1 ? whose(s.game.turn) + (s.me === s.game.turn ? ": you go first." : ": first to go.") : KIND.first || "Roll the dice to start."); return; }
     const next = ev && shown && s.seq === shown.seq + 1 && stage.dataset.screen === "play";
     if (!next) {   // nothing new, or this screen missed something: draw it as it is now
