@@ -11,7 +11,7 @@
   const FLUFFS = ["Slipped over!", "Missed the ball!", "Kicked the ground!"];
   const WORDS = {
     goal: ["GOAL!", { "": "What a shot!", gloves: "Off his gloves and in!" }], saved: ["SAVED!", { straight: "Straight at the keeper.", dive: "The keeper got to it.", slow: "Too slow. The keeper had plenty of time." }],
-    missed: ["MISSED!", { wide: "Wide of the post.", over: "Over the bar.", power: "Too much power. It went over the bar." }]
+    missed: ["MISSED!", { wide: "Wide of the post.", over: "Over the bar.", power: "Too much power. It went over the bar.", post: "The ball hit the post.", bar: "The ball hit the crossbar." }]
   };
 
   function play(X) {
@@ -99,11 +99,12 @@
       if (ev.kind !== "shot") { $("[data-ready]").innerHTML = ""; $("[data-result]").innerHTML = ""; kick = null; draw(); hud(); X.note(""); X.question(); return; }
       const G = X.view.game, p = G.players[ev.who]; live = null; $("[data-pitch]").classList.remove("is-live");
       if (!document.hidden) {
-        X.note(ev.late ? "Time is up! The shot is taken as it is." : "");
+        X.note(ev.late ? "Time is up! The ball is kicked for you." : "");
         const me = kick = { ev: ev, at: performance.now(), colour: X.ring(p).split(":")[1] }; loop();
         await X.wait(RUN * 1000); if (!X.box || kick !== me) return; BQ.sound.play("kick");
         await X.wait(ev.seconds * 1000); if (!X.box || kick !== me) return;
         if (ev.result === "saved" || ev.touch) BQ.sound.play("stop");
+        if (ev.why === "post" || ev.why === "bar") BQ.sound.play("post");
         if (ev.result === "goal") BQ.sound.play("net");
       }
       hud(ev.who); BQ.sound.play(ev.result === "goal" ? "cheer" : "groan");
@@ -236,6 +237,8 @@
       const T = ev.seconds, u = t / T, b = ev.ball, arc = (ev.weak ? 0.7 : 0.25), fly = (k) => ({ x: b.x * k, y: Math.max(E.BALL, lerp(E.BALL, b.y, k) + arc * 4 * k * (1 - k)), z: FAR * k });
       if (u <= 1) return fly(u);
       const s = t - T;
+      if (ev.why === "post" || ev.why === "bar") { const k = Math.min(s, 1.4), bar = ev.why === "bar";   // off the woodwork and back into play, never over the line
+        return { x: b.x - (bar ? -0.3 : Math.sign(b.x) * 1.6) * k, y: Math.max(E.BALL, b.y + (bar ? 1.8 : 0.6) * k - 4.9 * k * k), z: FAR - 3.6 * k }; }
       if (ev.result === "missed") return { x: b.x * u, y: Math.max(E.BALL, b.y + (b.y - E.BALL) / T * s - 3 * s * s), z: Math.min(FAR * u, 19) };
       if (ev.result === "goal") { const k = Math.min(1, s / 0.12), drop = Math.max(0, s - 0.16); return { x: b.x + Math.sign(b.x) * 0.04 * k, y: Math.max(E.BALL, b.y - 4.9 * drop * drop), z: FAR + NET * 0.85 * k - Math.min(0.5, drop) }; }
       if (caught(ev)) { const q = keeper(ev, t, 0); return { x: (q.handL[0] + q.handR[0]) / 2, y: (q.handL[1] + q.handR[1]) / 2, z: FAR - 0.45 }; }   // the ball stays in his gloves
