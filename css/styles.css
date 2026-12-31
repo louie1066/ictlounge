@@ -12546,10 +12546,9 @@ a.tq-set:hover { background: var(--current-row); color: var(--link); }
 }
 
 /* "Lessons in this unit" drop-down on a unit page: only where the "In this unit" box has dropped to the bottom. */
-.unit-jump { margin: 0 0 16px; }
-.unit-jump > summary { margin: -16px; padding: 12px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; }
-.unit-jump[open] > summary { margin-bottom: 12px; border-radius: 8px 8px 0 0; }
-.unit-jump > summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.course-card.unit-jump { margin: 0 0 16px; padding: 0; border: 0; background: none; box-shadow: none; }
+.unit-jump .unit-heading { padding: 0; border: 0; font-size: inherit; }
+.unit-jump .unit-back { margin: 0; padding: 0 18px 14px; text-align: center; }
 @media (min-width: 1024px) { .unit-jump { display: none; } }
 /* Below 1024px the drop-down takes the place of the open "In this unit" box, straight above "Study for this unit". */
 @media (max-width: 1023.98px) {
