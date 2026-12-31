@@ -7991,7 +7991,7 @@ def quiz_set_bank(key):
     for line in (ROOT / "content" / "quiz-banks" / f"{key}.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
             out.append((line[2:].replace(" ", ". ", 1), []))
-        elif line and not line.startswith(";"):
+        elif line and not line.startswith((";", "= ")):   # "= group" lines are read by quiz_bank_headings()
             fields = line.split("|")
             level = fields.pop() if len(fields) == 8 and fields[-1] in ("E", "M", "H") else ""   # difficulty, if the bank has it
             if len(fields) == 7:   # no syllabus: the line has no Core or Supplement letter and no syllabus point
@@ -8009,6 +8009,17 @@ def quiz_set_bank(key):
                 row["l"] = level
             out[-1][1].append(row)
     return out
+
+
+def quiz_bank_headings(key, names):
+    """The heading over each topic of a question bank in the tick list, from its "= group" lines: one for each unit name, or [] if the bank has none."""
+    path, group, found = ROOT / "content" / "quiz-banks" / f"{key}.txt", "", {}
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if line.startswith("= "):
+            group = line[2:]
+        elif line.startswith("# "):
+            found[line[2:].replace(" ", ". ", 1)] = group
+    return [found.get(name, "") for name in names] if group else []
 
 
 def quiz_set_groups():
@@ -8052,6 +8063,8 @@ def write_blast_off(template_dir):
                 if key in notes:   # the syllabus is shown, and each unit also says how many of its questions are Core
                     part["note"] = notes[key]
                     part["u"] = [[u["n"], len(u["qs"]), sum("x" not in q for q in u["qs"])] for u in units]
+                if headings := quiz_bank_headings(key, [u["n"] for u in units]):
+                    part["g"] = headings
                 index.append(part)
     write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page
     bodies = {tool["id"]: tool for tool in TOOLS}
@@ -8159,6 +8172,8 @@ def write_card_sets():
                     part["h"] = heading
                 if key in notes:
                     part["note"] = notes[key]
+                if headings := quiz_bank_headings(key, [u["n"] for u in units]):
+                    part["g"] = headings
                 index.append(part)
     write(OUT_DIR / "tools" / "card-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     for tool in TOOLS:
