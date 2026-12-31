@@ -6925,7 +6925,9 @@ def category_tag(name):
 
 SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing-tl",
                "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming-tl",
-               "Video Game Articles": "cat--top10", "Artificial Intelligence": "cat--gaming", "3D Design": "cat--top10"}
+               "Video Game Articles": "cat--top10",
+               # Guides page categories: their own colours, not the blog ones.
+               "Coding": "cat--guide-code", "3D Design": "cat--guide-3d", "Artificial Intelligence": "cat--guide-ai"}
 SHELF_TEXT = {
     "computing-history": "How computers, networks and software developed, with sources for each story.",
     "gaming-history": "The companies, consoles and games that shaped video gaming, then and now.",
