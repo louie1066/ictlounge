@@ -12560,6 +12560,10 @@ a.tq-set:hover { background: var(--current-row); color: var(--link); }
 /* Floating "Key words" button and panel on lessons (popover, so no script). Same look as the course cheat sheets. */
 .kw-panel.calc-panel { position: fixed; inset: auto 16px 76px auto; width: 340px; }
 .kw-panel:not(:popover-open) { display: none; }
+/* The page behind darkens while the panel is open, as behind the course cheat sheet (.pc-cheat-shade). */
+.kw-panel::backdrop { background: rgba(0, 0, 0, 0.7); animation: cheat-shade-in 0.22s ease-out; }
+@media (min-width: 1024px) { .kw-panel::backdrop { background: rgba(0, 0, 0, 0.45); } }
+@media (prefers-reduced-motion: reduce) { .kw-panel::backdrop { animation: none; } }
 .kw-panel .calc-panel-head { position: sticky; top: -16px; z-index: 1; }
 .kw-group > summary { padding: 8px 0; cursor: pointer; font-weight: 700; color: var(--title); border-bottom: 1px solid var(--border); }
 .kw-panel .kw-group { text-align: left; }
