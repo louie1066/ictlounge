@@ -1,6 +1,7 @@
 """Makes the guide "Five Fun 3D Models" from projects.py and the pictures of shots.py: the web pages (content/guides/five-3d-models/
 and images/guides/five-3d-models/) and the PDF (files/guides/Five_Fun_3D_Models.pdf). Both come from the same blocks, so their
 words and pictures are the same.
+Add --guide=2 to both commands for "Five Useful 3D Models" (projects2.py, content/guides/five-useful-3d-models/ and so on).
     python3 scripts/cad_guide/shots.py SHOTS && python3 scripts/cad_guide/build.py SHOTS && python3 generate.py
 The settings, titles and top text of the web pages are in content/shop/guides.json; this script writes that entry too."""
 import html
@@ -14,18 +15,32 @@ from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import projects as P
+if "--guide=2" in sys.argv:
+    sys.argv.remove("--guide=2")
+    import projects2 as P
+else:
+    import projects as P
 
 ROOT = HERE.parent.parent
 SHOTS = pathlib.Path(sys.argv[1]).resolve()
-ID, TITLE = "five-3d-models", "Five Fun 3D Models"
-WEB, PICS, PDF = ROOT / "content/guides" / ID, ROOT / "images/guides" / ID, ROOT / "files/guides/Five_Fun_3D_Models.pdf"
+G = getattr(P, "GUIDE", {      # projects2.py has its own
+    "id": "five-3d-models", "title": "Five Fun 3D Models", "level": "Basic", "pdf": "Five_Fun_3D_Models.pdf", "header": "Five Fun 3D Models",
+    "doc_title": "Five Fun 3D Models: Build a snowman, a car, a castle, a rocket and a trophy in 3D", "cover": "Build a snowman, a car, a castle, a rocket and a trophy with the 3D CAD Designer",
+    "for": "For absolute beginners, ages 10 to adult",
+    "intro": "Build a snowman, a racing car, a castle, a space rocket and a trophy in our free 3D CAD Designer. No experience needed. For ages 10 and up, and for adults.",
+    "contents_note": "The projects go from easiest to hardest. Each one starts from an empty design, so you can also jump straight to the one you like best.",
+    "menu_blurb": "Basic: five models to build, for ages 10+", "image": "space-rocket", "page_title": "Free 3D Modelling Guide",
+    "summary": "Build five 3D models in your browser, one step at a time, from a snowman to a trophy. Free for ages 10 and up: read it online or download the PDF.",
+    "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html).",
+    "after": "five-silly-programs.html"})
+ID, TITLE, SECOND = G["id"], G["title"], hasattr(P, "GUIDE")
+WEB, PICS, PDF = ROOT / "content/guides" / ID, ROOT / "images/guides" / ID, ROOT / "files/guides" / G["pdf"]
 MODELS = json.loads((SHOTS / "models.json").read_text())
 SITE = "https://computelounge.com/"
-INTRO = "Build a snowman, a racing car, a castle, a space rocket and a trophy in our free 3D CAD Designer. No experience needed. For ages 10 and up, and for adults."
+INTRO = G["intro"]
 TERMS = "You may print it and share it with your students or family. Please do not sell it or publish it as your own work."
 FREE = "<strong>This guide is free.</strong> " + TERMS
-CONTENTS_NOTE = "The projects go from easiest to hardest. Each one starts from an empty design, so you can also jump straight to the one you like best."
+CONTENTS_NOTE = G["contents_note"]
 
 
 def rich(t):
@@ -47,27 +62,45 @@ def num(v):
 # ---------- The list of shapes, worked out from the steps ----------
 def shape_list(project):
     """[(name, size, position, settings)] of every shape, and of every copied group."""
-    rows, loose, me = [], [], None
+    rows, loose, me, source = [], [], None, None
+
+    def group(label, at=None):          # a named group: it gets a row when it is moved, made a hole or copied
+        return {"name": label, "colour": None, "size": "Group", "pos": at, "more": [], "hole": False, "group": True}
+
     for s in project["steps"]:
         k = s["do"]
+        if me and me.get("group") and k in ("pos", "move", "hole", "dup", "centre") and not any(r is me for r in rows):
+            rows.append(me)
         if k == "add":
             me = {"name": s["shape"], "colour": s["colour"], "size": "", "pos": [0, 0, 0], "more": [], "hole": False}
             loose.append(me)
             rows.append(me)
         elif k == "dup":
-            me = {**me, "more": list(me["more"])}
-            loose.append(me)
-            rows.append(me)
+            for _ in range(s["times"]):
+                old = me
+                step = [round(a - b, 3) for a, b in zip(me["pos"], source)] if source and s["times"] > 1 else [10, 10, 0]
+                me = {**me, "more": list(me["more"]), "pos": [a + b for a, b in zip(me["pos"] or [0, 0, 0], step)]}
+                source = old["pos"]
+                loose.append(me)
+                rows.append(me)
         elif k == "size":
             me["size"] = " × ".join(num(v) for v in s["v"])
         elif k == "pos":
             me["pos"] = s["v"]
+        elif k == "move":
+            me["pos"] = [s["v"] if n == s["name"] else v for n, v in zip(("Left / right", "Front / back", "Above base"), me["pos"] or [0, 0, 0])]
+        elif k == "lineup":
+            me["pos"] = s["at"]
+        elif k == "centre":
+            me["pos"] = [0, 0, me["pos"][2] if me["pos"] else min(r["pos"][2] for r in loose)]
+        elif k in ("all", "join") and s["label"]:
+            me = group(s["label"], s.get("at"))
         elif k == "turn":
             me["more"].append(f"Turn {s['axis']} {s['angle']}")
         elif k == "setting":
             me["more"].append(f"{s['name'].split(' (')[0]} {num(s['v'])}{'%' if '%' in s['name'] else ''}")
         elif k == "flip":
-            me["more"].append("Flip up / down")
+            me["more"].append("Flip " + s["way"].lower())
         elif k == "text":
             me["more"].append(s["v"])
         elif k == "letters":
@@ -103,6 +136,8 @@ picture.done = {}
 
 
 def start_blocks():
+    if SECOND:
+        return P.start_blocks(picture)
     tool = f"[computelounge.com/tools/3d-designer.html]({P.TOOL})"
     return [
         ("p", "The **3D CAD Designer** is a free tool that runs in your web browser. CAD means computer-aided design: using a computer to design real objects. You add simple shapes, change their size and join them together. "
@@ -125,10 +160,11 @@ def start_blocks():
 
 def project_blocks(p):
     slug, thing = p["slug"], p["title"]
-    export = re.search(r": ([\d.]+ × [\d.]+ × [\d.]+ mm), 1 piece\.$", MODELS[slug]["export"]).group(1)
+    export, pieces = re.search(r": ([\d.]+ × [\d.]+ × [\d.]+ mm), (1 piece|2 separate pieces)\.", MODELS[slug]["export"]).groups()
+    assert pieces[0] == ("2" if "size" in p else "1"), slug
     out = [("hero", picture(f"{slug}-finished", 1, p["alt"]), "The finished model in the 3D CAD Designer"),
            ("h2", "You will learn to"),
-           ("learn", [(a, title, f"{P.COURSE}{page}.html") for a, title, page in p["learn"]]),
+           ("learn", [(a, None, None) for a in p["learn"]] if SECOND else [(a, title, f"{P.COURSE}{page}.html") for a, title, page in p["learn"]]),
            ("tip", f"**Start with an empty design.** Open the [3D CAD Designer]({P.TOOL}). If there are shapes in it already, press **File** and choose **New design**. If the tool asks, press **Yes, continue**.")]
     for s in p["steps"]:
         if s["do"] == "head":
@@ -139,6 +175,18 @@ def project_blocks(p):
         text = P.words(s)
         what = f"Step {s['n']}: {plain(text)} The {'whole model' if s['do'] == 'look' else 'boxes or buttons to use are framed in orange, beside the 3D view'}."
         out.append(("step", s["n"], text, s["note"], picture(f"{slug}-{s['n']:02d}", 0.62 if s["do"] == "look" else 1, what)))
+    if SECOND:
+        lesson, page = P.LESSONS[p["reminder"]]
+        out[3:3] = [("table", ["At a glance", "Details"], [["New skill", p["new"]], ["Tools", p["tools"]], ["Overall size", p.get("size", export)], ["Time", f"About {p['minutes']} minutes"]]),
+                    ("p", f"Do you need a reminder of the basics? The course lesson [{lesson}]({P.COURSE}{page}.html) can help.")]
+        return out + [("h2", "Test it"), ("p", p["test"]),
+                      ("p", f"To check your design, press **Export STL**. The message under the view should say {export} and {pieces}. " + p["print"]),
+                      ("table", ["What goes wrong", "How to fix it"], [list(r) for r in p["wrong"]]),
+                      ("h2", "Check your shapes"), ("p", "These are the shapes in the order that you made them. Size is Width × Depth × Height. Position is Left / right, Front / back, Above base. Groups are in the table when you move, copy or cut with them."),
+                      ("table", ["Shape", "Size (mm)", "Position (mm)", "Colour and settings"], [list(r) for r in shape_list(p)]),
+                      ("h2", "Your finished model"),
+                      ("end", picture(f"{slug}-front", 1, f"The finished {thing}. View: {p.get('end', 'Front')}."), f"This is how it looks when you choose {p.get('end', 'Front')} in the View list"),
+                      ("play", *p["play"])]
     out += [("h2", "Test it"), ("p", p["test"]),
             ("p", f"Do you want to print it, or check it? Press **Export STL**. The message under the view should say {export} and 1 piece. The file is for a 3D printer."),
             ("table", ["What goes wrong", "How to fix it"], [list(r) for r in p["wrong"]]),
@@ -182,7 +230,7 @@ def web_page(blocks):
         elif k == "ul":
             out.append("<ul>" + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
         elif k == "learn":
-            out.append("<ul>" + "".join(f'<li>{rich(a)}<br><span class="sg-lesson">Course lesson: <a href="{href}">{html.escape(t)}</a></span></li>' for a, t, href in b[1]) + "</ul>")
+            out.append("<ul>" + "".join(f'<li>{rich(a)}<br><span class="sg-lesson">Course lesson: <a href="{href}">{html.escape(t)}</a></span></li>' if t else f"<li>{rich(a)}</li>" for a, t, href in b[1]) + "</ul>")
         elif k == "tip":
             out.append(f'<aside class="callout callout-blue"><p>{rich(b[1])}</p></aside>')
         elif k == "play":
@@ -201,7 +249,7 @@ def pdf_html(book):
     logo = (ROOT / "images/brand/computelounge-logo-header-v6.svg").read_text(encoding="utf-8")
     logo = logo[logo.index("<svg"):]
     dark = logo.replace("#ffffff", "#22384c").replace("#e0f2fe", "#22384c")
-    link = lambda t: t.replace('href="../', f'href="{SITE}')
+    link = lambda t: re.sub(r'href="(?=[a-z0-9-]+\.html")', f'href="{SITE}guides/', t.replace('href="../', f'href="{SITE}'))
 
     def tag(pic, cls=""):
         jpg = SHOTS / "print" / f"{pic['src'].stem}.jpg"
@@ -233,7 +281,7 @@ def pdf_html(book):
             elif k == "ul":
                 out.append('<ul class="b">' + "".join(f"<li>{rich(t)}</li>" for t in b[1]) + "</ul>")
             elif k == "learn":
-                out.append('<ul class="b learn">' + "".join(f'<li>{rich(a)}<br><small>Course lesson: <a href="{href}">{html.escape(t)}</a></small></li>' for a, t, href in b[1]) + "</ul>")
+                out.append('<ul class="b learn">' + "".join(f'<li>{rich(a)}<br><small>Course lesson: <a href="{href}">{html.escape(t)}</a></small></li>' if t else f"<li>{rich(a)}</li>" for a, t, href in b[1]) + "</ul>")
             elif k == "tip":
                 out.append(f'<aside class="b tip"><p>{rich(b[1])}</p></aside>')
             elif k == "play":
@@ -242,7 +290,7 @@ def pdf_html(book):
                 out.append('<table class="b"><thead><tr>' + "".join(f'<th scope="col">{rich(c)}</th>' for c in b[1]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{rich(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table>")
         return link("\n".join(out))
 
-    tool = tag({"src": SHOTS / "tool.png", "alt": "The finished trophy in the 3D CAD Designer.", "w": 1160, "h": 744})
+    tool = tag({"src": SHOTS / "tool.png", "alt": f"The finished {P.PROJECTS[-1]['title'].lower()} in the 3D CAD Designer.", "w": 1160, "h": 744})
     parts = []
     for name, p, blocks in book:
         colour = p["colour"] if p else "#2c5777"
@@ -252,11 +300,11 @@ def pdf_html(book):
     rows = '<a class="row" href="#s0"><b>Before you start</b><i></i><b class="pg" data-for="0"></b></a>' + "".join(
         f'<a class="row" href="#s{n}"><span class="num" style="background:{p["colour"]}">{n}</span><span><b>{p["title"]}</b><small>{p["kind"]} · {p["minutes"]} minutes</small></span><i></i><b class="pg" data-for="{n}"></b></a>' for n, p in enumerate(P.PROJECTS, 1))
     css = (HERE / "guide.css").read_text(encoding="utf-8").replace("FONT", (ROOT / "css/fonts/lounge-display.woff2").as_uri())
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}: Build a snowman, a car, a castle, a rocket and a trophy in 3D</title><style>{css}</style></head><body>
-<div class="page cover"><div class="mark" aria-hidden="true">{logo}</div><h1>{TITLE}</h1><p class="sub">Build a snowman, a car, a castle, a rocket and a trophy with the 3D CAD Designer</p>{tool}
-<div class="foot"><b>For absolute beginners, ages 10 to adult</b><p>First edition, December 2026 · <a href="{SITE}">computelounge.com</a></p></div></div>
-<div class="page" id="contents"><div class="head">{TITLE}</div><div class="mark" aria-hidden="true">{dark}</div><div class="body"><h2>Contents</h2>{rows}<p>{CONTENTS_NOTE}</p><p>{FREE}</p></div><div class="end-line"><span>Contents</span><b>2</b></div></div>
-<div id="flow">{"".join(parts)}</div><template id="mark">{dark}</template><script>const TITLE = {json.dumps(TITLE)};{(HERE / "guide.js").read_text(encoding="utf-8")}</script></body></html>'''
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{G["doc_title"]}</title><style>{css}</style></head><body>
+<div class="page cover"><div class="mark" aria-hidden="true">{logo}</div>{'<p class="level">' + G["level"] + "</p>" if SECOND else ""}<h1>{TITLE}</h1><p class="sub">{G["cover"]}</p>{tool}
+<div class="foot"><b>{G["for"]}</b><p>First edition, December 2026 · <a href="{SITE}">computelounge.com</a></p></div></div>
+<div class="page" id="contents"><div class="head">{G["header"]}</div><div class="mark" aria-hidden="true">{dark}</div><div class="body"><h2>Contents</h2>{rows}<p>{CONTENTS_NOTE}</p><p>{FREE}</p></div><div class="end-line"><span>Contents</span><b>2</b></div></div>
+<div id="flow">{"".join(parts)}</div><template id="mark">{dark}</template><script>const TITLE = {json.dumps(G["header"])};{(HERE / "guide.js").read_text(encoding="utf-8")}</script></body></html>'''
 
 
 # ---------- Settings of the web guide ----------
@@ -264,12 +312,12 @@ def entry(pages):
     first = {"title": "Before you start", "slug": "", "label": "Start", "kind": "", "summary": "", "description": ""}
     size = PDF.stat().st_size / 1e6
     return {
-        "id": ID, "menu_blurb": "Five models to build, for ages 10+", "category": "3d-design",
-        "image": f"images/guides/{ID}/space-rocket-finished.webp", "image_alt": P.ROCKET["alt"],
+        "id": ID, "menu_blurb": G["menu_blurb"], "category": "3d-design", "level": G["level"],
+        "image": f"images/guides/{ID}/{G['image']}-finished.webp", "image_alt": next(p["alt"] for p in P.PROJECTS if p["slug"] == G["image"]),
         "title": TITLE, "tag": "Web guide and PDF", "kind": "free",
-        "summary": "Build five 3D models in your browser, one step at a time, from a snowman to a trophy. Free for ages 10 and up: read it online or download the PDF.",
+        "summary": G["summary"],
         "web": {
-            "pdf": f"files/guides/{PDF.name}", "pdf_note": f"{pages} pages, {size:.1f} MB", "page_title": "Free 3D Modelling Guide", "intro": INTRO,
+            "pdf": f"files/guides/{PDF.name}", "pdf_note": f"{pages} pages, {size:.1f} MB", "page_title": G["page_title"], "intro": INTRO, "related": G["related"],
             "terms": TERMS,
             "contents_note": CONTENTS_NOTE,
             "pages": [first] + [{"title": p["title"], "slug": p["slug"], "label": f"Project {n}", "kind": f"{p['kind']} · about {p['minutes']} minutes", "summary": p["summary"], "description": p["description"]} for n, p in enumerate(P.PROJECTS, 1)],
@@ -301,7 +349,7 @@ def main():
     new = entry(pages)
     at = next((i for i, g in enumerate(guides) if g["id"] == ID), None)
     if at is None:
-        guides.insert(next(i for i, g in enumerate(guides) if g["id"] == "five-silly-programs") + 1, new)
+        guides.insert(next(i for i, g in enumerate(guides) if g["id"] == G["after"].removesuffix(".html")) + 1, new)
     else:
         guides[at] = new
     f.write_text(json.dumps(guides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
