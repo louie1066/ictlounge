@@ -27,6 +27,11 @@
         for (let w = 100; w >= 60; w -= 4) { img.style.width = w + "mm"; if (body.scrollHeight <= body.clientHeight + 1) { return; } }
         img.style.width = "";
       }
+      if (b.matches(".play") && all[i - 1].matches(".end")) {     // guide 2: the challenge comes after the last picture
+        const img = all[i - 1].querySelector("img");
+        for (let w = 100; w >= 48; w -= 4) { img.style.width = w + "mm"; if (body.scrollHeight <= body.clientHeight + 1) { return; } }
+        img.style.width = "";
+      }
       const move = [b];
       while (body.children.length > 1 && move[0].previousElementSibling && (move[0].previousElementSibling.matches("h3") || (!move[0].matches("h3") && move[0].previousElementSibling.matches("p.b") && move[0].previousElementSibling.previousElementSibling && move[0].previousElementSibling.previousElementSibling.matches("h3")))) { move.unshift(move[0].previousElementSibling); }
       page();

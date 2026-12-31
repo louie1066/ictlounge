@@ -1,7 +1,7 @@
 """Builds the five projects in the real 3D CAD Designer with real clicks and typing, one step at a time (projects.py), and takes the
 picture of each step. Also saves each finished design and its export message in models.json.
 First build the site and serve it:  python3 generate.py && (cd build && python3 -m http.server 8123)
-    python3 scripts/cad_guide/shots.py OUT_FOLDER [slug ...]
+    python3 scripts/cad_guide/shots.py OUT_FOLDER [--guide=2] [slug ...]          --guide=2: Five Useful 3D Models (projects2.py)
 Only the camera is moved by code; everything else is pressed and typed as the step says. Needs Playwright with Chrome, and Pillow."""
 import io
 import json
@@ -12,7 +12,11 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import projects as P
+if "--guide=2" in sys.argv:
+    sys.argv.remove("--guide=2")
+    import projects2 as P
+else:
+    import projects as P
 
 OUT = pathlib.Path(sys.argv[1])
 ONLY = sys.argv[2:]
@@ -38,7 +42,7 @@ class Tool:
         page.goto(URL)
         page.wait_for_selector(".c3-shape img")
         page.wait_for_timeout(500)
-        page.evaluate("""() => { const c = document.querySelector('.c3'); document.body.append(c); c.style.cssText = 'position:absolute;left:0;top:0;width:940px;padding:10px;background:#fff;z-index:99999';
+        page.evaluate("""() => { const c = document.querySelector('.c3'); document.body.append(c); [...document.body.children].forEach(e => { if (e !== c) { e.style.visibility = 'hidden'; } }); c.style.cssText = 'position:absolute;left:0;top:0;width:940px;padding:10px;background:#fff;z-index:99999';
             window.scrollTo(0, 0); }""")
         page.wait_for_timeout(500)
 
@@ -104,7 +108,8 @@ class Tool:
             return [(self.section("Words"), [t])]
         if k == "dup":
             self.before = (self.shot(page.locator(".c3-bar--edit[data-editbar]"), [act("copy")]),)     # the button as it looks when you press it
-            act("copy").click()
+            for _ in range(s["times"]):
+                act("copy").click()
             return "before"
         if k == "hole":
             self.before = (self.shot(page.locator(".c3-bar--edit[data-editbar]"), [act("hole")]),)
@@ -117,6 +122,39 @@ class Tool:
             b = self.section("Flip").get_by_text(s["way"], exact=True)
             b.click()
             return [(self.section("Flip"), [self.section("Flip").get_by_text(s["way"], exact=True)])]
+        if k == "move":
+            self.type("Position (mm)", s["name"], s["v"])
+            return [(self.section("Position (mm)"), [self.field("Position (mm)", s["name"])])]
+        if k == "pick":
+            act("several").click()
+            for n in s["names"]:
+                self.list_item(n)
+            page.wait_for_timeout(150)
+            return [(page.locator("[data-pick]"), []), (self.section("Shapes in your design"), [page.locator(".c3-list .c3-item").get_by_text(n, exact=True) for n in s["names"]])]
+        if k == "lineup":
+            grid = page.locator(".c3-align button")
+            for a, i in s["rows"]:
+                assert grid.nth(a * 3 + i).inner_text() == P.ALIGN[a][i]
+                grid.nth(a * 3 + i).click()
+            self.before = (self.shot(self.section("Line up"), [grid.nth(a * 3 + i) for a, i in s["rows"]]), self.shot(page.locator("[data-pick]"), [act("several")], pad=0))
+            assert act("several").inner_text().strip() == "Done"
+            act("several").click()
+            return "before"
+        if k == "centre":
+            fold = page.locator(".c3-fold", has=page.get_by_text("Flip and centre", exact=True))
+            if not fold.evaluate("e => e.open"):
+                fold.locator("summary").click()
+            b = fold.get_by_text("Centre on the plate", exact=True)
+            b.click()
+            return [(self.section("Line up"), [b])]
+        if k == "view":
+            box = page.locator("[data-view]")
+            box.select_option(label=s["way"])
+            return [(page.locator(".c3-bar--view"), [box])]
+        if k == "choose":
+            item = page.locator(".c3-list .c3-item").get_by_text(s["name"], exact=True).nth(s["nth"] or 0)
+            item.click()
+            return [(self.section("Shapes in your design"), [item])]
         if k in ("join", "all"):
             act("several").click()
             if k == "all":
@@ -230,18 +268,21 @@ def main():
                     continue
                 show = t.do(s)
                 if not t.page.evaluate(CLOSE):
-                    t.page.evaluate(FIT, 1.12)
+                    t.page.evaluate(FIT, s.get("zoom", 1.12))
                 t.page.mouse.move(1, 1)
                 t.page.wait_for_timeout(200)
                 name = OUT / f'{slug}-{s["n"]:02d}.png'
+                if s["do"] == "pick":          # the picture of this bar is beside the view already
+                    t.page.evaluate("document.querySelector('[data-pick]').style.visibility = 'hidden'")
                 view = view_shot(t)
+                t.page.evaluate("document.querySelector('[data-pick]').style.visibility = ''")
                 if s["do"] == "look":          # the whole view, with the button that was pressed
                     view.close()
                     t.shot(t.page.locator("[data-frame]"), [t.page.locator('[data-do="fit"]')], pad=0).save(name)
                 else:
                     parts = [trim(x) for x in t.before if x] if show == "before" else [trim(t.shot(a, f)) for a, f in show]
                     beside(parts, view).save(name)
-            if slug == "winners-trophy":
+            if project is P.PROJECTS[-1]:
                 window_shot(t, OUT)
                 t.page.evaluate("() => { __app.selection().clear(); __view.sync(); }")
             # The finished model on its own: the buttons over the view are hidden for this one picture
@@ -250,7 +291,7 @@ def main():
             t.page.evaluate(FIT, project.get("zoom", 0.72))
             t.page.wait_for_timeout(300)
             view_shot(t).save(OUT / f"{slug}-finished.png")
-            t.page.locator("[data-view]").evaluate("e => { e.value = 'front'; e.dispatchEvent(new Event('change')); }")
+            t.page.locator("[data-view]").evaluate("(e, way) => { e.value = way; e.dispatchEvent(new Event('change')); }", project.get("end", "Front").lower())
             t.page.evaluate(FIT, project.get("zoom", 0.72))
             t.page.wait_for_timeout(300)
             view_shot(t).save(OUT / f"{slug}-front.png")
