@@ -297,7 +297,7 @@
 
   function drawLevel() {
     var elo = Engine.LEVELS[level].elo;
-    var text = elo === null ? "" : "Rating about " + elo + ".";
+    var text = elo === null ? Engine.LEVELS[level].name + "." : "Engine rating about " + elo + ".";
     if (level === 0) { text += " Makes plenty of mistakes."; }
     if (level === 11) { text += " Our estimate of Deep Blue\u2019s strength in 1997."; }
     if (level === 20) { text = "Full strength. Far stronger than any human."; }

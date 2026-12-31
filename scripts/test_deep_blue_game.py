@@ -25,8 +25,8 @@ FAKE = """
 window.__replies = []; window.__asked = []; window.__hint = "g1f3";
 window.DeepBlueEngine = {
   DEFAULT_LEVEL: 11,
-  LEVELS: [1345,1445,1565,1730,1955,2195,2385,2520,2625,2710,2785,2850,2910,2965,3010,3055,3100,3140,3175,3190,null]
-    .map(function (e, i) { return {level: i, elo: e, name: ""}; }),
+  LEVELS: [null,null,null,null,null,null,null,null,null,null,null,2850,2910,2965,3010,3055,3100,3140,3175,3190,null]
+    .map(function (e, i) { return {level: i, elo: e, name: "Name " + i}; }),
   create: function (opts) {
     var job = 0;
     window.__fail = function () { job++; opts.onError(new Error("pretend")); };
@@ -155,13 +155,13 @@ def test_menu(g):
     expect(not p.is_visible("[data-db-continue]"), "continue shown without a save")
     expect(p.evaluate("document.activeElement === document.body && scrollY === 0"), "focus or scroll moved on load")
     expect(p.locator("[data-db-lastboard] svg").count() > 15, "last board is empty")
-    expect_in("Rating about 2850. Our estimate", p.inner_text("[data-db-levelnote]"))
+    expect_in("Engine rating about 2850. Our estimate", p.inner_text("[data-db-levelnote]"))
     g.click("easier")
     expect(p.inner_text("[data-db-levelout]") == "10", "Easier")
     g.click("harder"), g.click("harder")
     expect(p.inner_text("[data-db-levelout]") == "12", "Harder")
     p.fill("[data-db-level]", "0")
-    expect_in("plenty of mistakes", p.inner_text("[data-db-levelnote]"))
+    expect_in("Name 0. Makes plenty of mistakes", p.inner_text("[data-db-levelnote]"))
     p.fill("[data-db-level]", "20")
     expect_in("Far stronger than any human", p.inner_text("[data-db-levelnote]"))
     g.click("reset")
