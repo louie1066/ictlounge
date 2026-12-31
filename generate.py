@@ -7965,10 +7965,31 @@ def quiz_set_cs_lessons():
     return out
 
 
+def quiz_set_extra(slug):
+    """Extra questions for a course with few of its own, used only in the quizzes and Flash Card Builder: {section number: rows},
+    from content/quiz-banks/courses/<course>.txt ("# 2" starts the questions for section 2). The lessons do not change."""
+    path, out = ROOT / "content" / "quiz-banks" / "courses" / f"{slug}.txt", {}
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if line.startswith("# "):
+            rows = out.setdefault(int(line[2:]), [])
+        elif line and not line.startswith(";"):
+            fields = line.split("|")
+            if len(fields) != 7 or fields[5] not in tuple("ABCD"):
+                sys.exit(f"Extra quiz questions, {slug}: check the line: {line}")
+            ask, *options, letter, explain = fields
+            right = "ABCD".index(letter)
+            row = quiz_set_row(ask, options[right], options[:right] + options[right + 1:], explain)
+            if not row:
+                sys.exit(f"Extra quiz questions, {slug}: too long or two answers the same: {ask}")
+            rows.append(row)
+    return out
+
+
 def quiz_set_course(slug):
     """The quick questions of one online course, section by section: [(section, rows)]. Questions about a program, sheet, page
-    or circuit shown beside them are left out, because the game shows only words."""
-    folder, out = ROOT / "content" / slug, []
+    or circuit shown beside them are left out, because the game shows only words.
+    The course's extra questions (quiz_set_extra) are added at the end of their section."""
+    folder, out, extra = ROOT / "content" / slug, [], quiz_set_extra(slug)
     for number, section in enumerate(json.loads((folder / "course.json").read_text(encoding="utf-8"))["sections"], 1):
         rows = []
         for lesson in json.loads((folder / section["file"]).read_text(encoding="utf-8"))["lessons"] if section.get("file") else []:
@@ -7983,7 +8004,9 @@ def quiz_set_course(slug):
                     words = [html.unescape(w) for w in words]
                 ask, *options, explain = words
                 rows.append(quiz_set_row(ask, options[step["answer"]], [o for k, o in enumerate(options) if k != step["answer"]], explain))
-        out.append((f"{number}. {section['title']}", rows))
+        out.append((f"{number}. {section['title']}", rows + extra.pop(number, [])))
+    if extra:
+        sys.exit(f"Extra quiz questions, {slug}: no section {list(extra)[0]}")
     return out
 
 

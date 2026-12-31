@@ -1,0 +1,47 @@
+; Extra quiz questions for 3D Design Basic, used only in the quizzes and Flash Card Builder. The lessons do not change.
+; "# 2" starts the questions for section 2. One question per line: question | A | B | C | D | right letter | explanation
+# 1
+What does the D in 3D stand for?|Diamond|Design|Dimension|Drawing|C|A dimension is a direction that you can measure.
+Which of these is a 2D image?|A model you can turn round|A straight line|A photo of a house|A solid wooden block|C|A photo is flat: it goes across and down.
+Which three measurements does a cube have?|Length, weight and colour|Height, angle and time|Width, mass and speed|Length, width and height|D|A cube has three dimensions.
+How can a flat screen show you the back of a 3D model?|It draws a new 2D picture as you turn it|It makes the screen bend into a solid shape|It has a second screen hidden behind it|It flips one saved photo of the front|A|The computer stores the whole object and redraws it from each new view.
+What does CAD stand for?|Computer-aided design|Computer art and drawing|Copy and delete|Central design disk|A|CAD means using a computer to design objects.
+Why is it better to find a mistake in a CAD design than in a real wall?|The wall gets stronger on screen|It can never be changed again|The computer hides the mistake|It is quick and cheap to fix|D|A change on screen takes moments. Rebuilding a wall is slow and expensive.
+A bank card is 85.6 mm wide. How many centimetres is that?|856 cm|85.6 cm|0.856 cm|8.56 cm|D|There are 10 mm in 1 cm, so divide by 10. CAD sizes are usually in millimetres.
+Which list gives the steps from an idea to a 3D print in the right order?|Export, design, print, slice|Slice, design, export, print|Design, export, slice, print|Design, slice, export, print|C|You design the object, export a file, slice it into layers and then print.
+# 2
+In the 3D CAD Designer, what is the flat grid that your design stands on?|The View list|The settings box|The toolbar|The base plate|D|It is like the plate that a printer builds on.
+You are lost while looking round in the 3D CAD Designer. Which button brings your design back into view?|Export STL|Fit to the view|Make hole|Group|B|Fit to the view brings the design back to the middle of the picture.
+In the 3D CAD Designer, which direction does the Z box, called Above base, control?|Left and right|Up and down|Turning like a door|Front and back|B|Above base is 0 when a shape sits on the plate.
+In the 3D CAD Designer, you type -20 in the Left / right box. Where does the shape's middle go?|20 mm behind the plate's middle|20 mm below the plate itself|20 mm right of the plate's middle|20 mm left of the plate's middle|D|In Left / right, 0 is the middle and numbers below 0 are to the left.
+A 3D design has a 1 mm gap between its two parts. What will the printer make?|A part with a hole|Two loose parts|One strong part|Nothing at all|B|Parts must overlap a little to print as one solid piece.
+In the 3D CAD Designer, what must you do before the Line up buttons appear?|Turn one shape into a hole|Select two or more shapes|Save the design to a file|Export the design first|B|Line up compares shapes, so it needs at least two.
+In the 3D CAD Designer, what does a shape look like after you press Make hole?|Invisible|Grey and see-through|Black and shiny|Red and solid|B|The grey shape is a cutter. It cuts when grouped with a solid shape.
+In CAD, you want a window that goes right through a wall. How should the hole shape sit?|Ending half way inside the wall|Resting on top of the wall|Sticking out at the front and back|Touching only the front face|C|A hole that sticks out on both sides cuts all the way through.
+Why can a diamond-shaped window be easier to 3D print than a square one?|Its sloping top is held up by layers below|It needs more plastic to fill the hole|Its flat top can be printed on thin air|It is printed from the top downwards|A|A square window has a flat top over nothing. A slope builds up bit by bit.
+In the 3D CAD Designer, which turn leans a wall forwards or backwards, like a rocking chair?|Turn X (red)|Turn Z (blue)|Turn Y (green)|Above base|A|Turn X tips a shape. Turn Y is like a wheel and Turn Z like a door.
+In the 3D CAD Designer, you turn a part and it moves up or down against the base. What should you check?|Its colour|Its Above base number|Its file name|The Letter height|B|A shape turns round its middle, so its bottom edge moves.
+In the 3D CAD Designer, new text lies flat on the plate. How do you stand it up?|Press Make hole and Group|Turn it 90 degrees on Z|Turn it 90 degrees on X|Make its Thickness 90 mm|C|Turning 90 degrees on X tips the flat text upright.
+In CAD, what do you do to make letters that are cut into a surface?|Sink the solid text in a little|Turn the text upside down|Make the letter height much smaller|Make the text a hole and group it|D|A text hole cuts the letter shapes out. Solid text gives raised letters.
+# 3
+A key ring tag is 3 mm thick and is printed in 0.2 mm layers. How many layers is that?|60|30|6|15|D|3 ÷ 0.2 = 15.
+You make a key ring in CAD and your name is too wide for the tag. What is a good fix?|Turn the ring hole into a solid|Make the Letter height smaller|Raise the text high above the tag|Make the letters much thicker|B|Smaller letters take up less width.
+A pot in CAD is 80 mm wide and its wall must be 5 mm thick. How wide should the inside hole be?|70 mm|85 mm|90 mm|75 mm|A|There is a wall on each side, so 80 - 5 - 5 = 70.
+In CAD, you cut a pot's inside with a cylinder. Why should that hole start a little above the plate?|So that the walls slope|So that the pot is taller|So that the pot has a floor|So that the pot has a lid|C|The solid plastic left below the hole becomes the floor.
+In the 3D CAD Designer, what does Free draw let you do?|Change a photo into an STL file|Turn your own drawing into a solid|Line up the middles of two shapes|Cut a design into printing layers|B|You draw on the plate, press Done, and the drawing gets a height.
+In CAD, a 3 mm high medal disc sits on the plate. A 3 mm high drawing has Above base 2. How far does it stick up?|3 mm|5 mm|2 mm|1 mm|C|The drawing reaches 2 + 3 = 5 mm, which is 2 mm above the 3 mm disc.
+You design an object to solve a problem. What is a first version made to test the idea called?|A prototype|A slicer|An overhang|A support|A|Designers test a prototype, change it and make it again.
+In CAD, a 20 mm wide block must fit into a slot. With 0.5 mm of space on each side, how wide is the slot?|19 mm|21 mm|20.5 mm|20 mm|B|20 + 0.5 + 0.5 = 21.
+# 4
+In a 3D printer that uses filament, which part melts the plastic and draws each layer?|The bed|The scraper|The nozzle|The reel|C|The hot nozzle melts the filament and lays it down.
+What is filament in 3D printing?|A file that stores the shape|A flat plate that holds the print|A thin tower that holds up a part|A long plastic string on a reel|D|The printer melts the filament to build the object.
+Why should you not leave a PLA print in a hot car?|PLA catches fire in sunlight|PLA turns back into a liquid resin|PLA goes soft at about 60 °C|PLA grows to twice its size|C|PLA is easy to print, but heat can bend it.
+What is an overhang on a 3D print?|A layer that is printed first|A gap left inside a solid wall|A part that sticks out over nothing|A part that touches the plate|C|Very flat overhangs need supports to hold up the plastic.
+In CAD, before printing, what is the least thickness that thin parts should have?|1 mm|0.1 mm|0.4 mm|10 mm|A|Parts should be at least 1 mm thick, and 2 mm is better.
+In the 3D CAD Designer, a robot made of loose parts is in the air. What should you do before pressing Drop?|Export it as an STL file|Change them to one colour|Turn all parts into holes|Group all the parts|D|Drop moves each shape by itself. A group drops as one shape.
+Which of these does an STL file hold?|The shape of the outside|The unit used to measure|The speed of the nozzle|The colour of each part|A|An STL file is made of small triangles. It has no colours or units.
+What does a slicer program do?|Cuts a shape into layers and plans moves|Draws a new shape from your sketch|Melts the plastic and pushes it out|Breaks the supports off a print|A|The printer follows the list of moves that the slicer makes.
+In a slicer, you choose thinner layers. What is the usual result?|Smoother, but slower to print|Bigger than the design|Hollow, with no walls|Rougher, but faster to print|A|More layers are needed for the same height, so it takes longer.
+While a 3D printer is working, which of these is safe?|Leaving it running in an empty house|Watching without touching it|Lifting the object off the bed|Touching the nozzle gently|B|The nozzle, bed and moving parts can hurt you.
+Your 3D print keeps coming off the bed. What could you add in the slicer to help?|A second colour|An overhang|More infill|A brim|D|A brim is a thin, flat edge that helps the first layer stick. Clean the bed too.
+Two 3D printed parts that should fit together are too tight. What should you try?|Leave more space and print again|Print again with more infill|Print again in another colour|Force them together while hot|A|Add about 0.2 mm on each side in the design, then test again.

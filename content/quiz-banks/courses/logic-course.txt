@@ -1,0 +1,38 @@
+; Extra quiz questions for Logic Gates Basic, used only in the quizzes and Flash Card Builder. The lessons do not change.
+; "# 2" starts the questions for section 2. One question per line: question | A | B | C | D | right letter | explanation
+# 1
+The input of a NOT gate is 1. Its output goes into a second NOT gate. What comes out of the second one?|2|1|0|11|B|The first NOT gives 0. The second NOT turns it back to 1.
+When do an AND gate and an OR gate give different outputs for the same two inputs?|When both inputs are 0|They never differ|When both inputs are 1|When just one input is 1|D|For 01 and 10, OR gives 1 but AND gives 0.
+A ride starts when the gate is shut (G = 1) and the button is pressed (B = 1). Which expression is right?|X = G AND B|X = NOT G|X = NOT B|X = G OR B|A|Both things must be true, so the gate is AND.
+In which order are the four input rows of a two-input truth table written?|11, 01, 10, 00|00, 01, 10, 11|00, 10, 01, 11|00, 11, 01, 10|B|This is counting in binary, so no row is missed.
+A gate has a curved back and a pointed front. Both of its inputs are 0. What is its output?|0|1|00|2|A|That is the OR symbol. OR gives 0 when both inputs are 0.
+How many rows does the truth table for X = NOT A have?|2|4|1|3|A|There is one input, and it can be 0 or 1.
+A car light comes on when the left or the right door is open. Both doors are open. What happens?|The output shows 2|The light is off|The light has no output|The light is on|D|An OR gate also gives 1 when both inputs are 1.
+What does a logic gate do?|It splits one wire into two wires|It lists every possible input|It stores letters for later use|It follows a rule to give an output|D|A gate checks its inputs, follows one rule and gives 1 or 0.
+# 2
+X = (NOT A) AND B. Which inputs make X = 1?|A = 1 and B = 1|A = 1 and B = 0|A = 0 and B = 1|A = 0 and B = 0|C|NOT A must be 1, so A is 0. B must also be 1.
+X = A OR (NOT B). Which inputs make X = 0?|A = 0 and B = 1|A = 0 and B = 0|A = 1 and B = 0|A = 1 and B = 1|A|OR gives 0 only when A is 0 and NOT B is 0, so B is 1.
+X = NOT (A OR B). A is 1 and B is 1. What is X?|1|11|0|2|C|1 OR 1 is 1. NOT 1 is 0.
+X = (A AND B) AND C. How many of the eight rows give X = 1?|7|3|4|1|D|All three inputs must be 1, which happens only in row 111.
+X = A AND (B OR C). A is 1, B is 1 and C is 0. What is X?|1|0|2|110|A|B OR C is 1. Then 1 AND 1 is 1.
+X = (A AND B) OR C. How many of the eight rows give X = 1?|6|5|3|4|B|C = 1 gives four rows. The row 110 adds one more.
+A “Free” sign is on only when nobody is inside: no guest (G) and no cleaner (C). Which expression is right?|X = (NOT G) OR C|X = NOT (G AND C)|X = NOT (G OR C)|X = G OR (NOT C)|C|First ask if anyone is inside, then turn the answer around.
+X = (A OR B) AND C. Which input must be 1 for X to be 1?|B|C|None of them has to be|A|B|The last gate is AND, so C must be 1.
+# 3
+X = (A AND B) OR (NOT C). A, B and C are all 0. What is X?|2|1|0|000|B|A AND B is 0, but NOT C is 1. OR needs only one.
+X = (A OR B) AND (NOT C). How many of the eight rows give X = 1?|6|1|5|3|D|C must be 0, and A or B must be 1. The rows are 010, 100 and 110.
+You are drawing a circuit from an expression. Which gate do you draw first?|The first one in the brackets|The one outside the brackets|Always the AND gate|Always the NOT gate|B|Draw the last gate first and join it to X. Then draw the parts in brackets.
+A circuit should do (A AND B) OR (NOT C), but has OR in place of AND. A = 1, B = 0, C = 1. What comes out?|2|101|0|1|D|A OR B is 1, so the output is 1. The correct circuit would give 0.
+A sprinkler does X = (B OR D) AND (NOT W). B is 0, D is 1 and W is 0. What is X?|2|0|010|1|D|B OR D is 1 and NOT W is 1, so X is 1.
+A warning is on when the battery is low (B = 1) and the lid is open (L = 1), or when the fan stops. F = 1 means the fan works. Which expression is right?|X = (B AND L) AND (NOT F)|X = (B AND L) OR (NOT F)|X = (B AND L) OR F|X = (B OR L) AND (NOT F)|B|The fan stops when F is 0, so use NOT F. The word “or” joins the two parts.
+A heater may be on only if there is no open window. W = 1 means open. How is this added to the rest?|OR W|AND W|AND (NOT W)|OR (NOT W)|C|“Only if” means AND. “No open window” means NOT W.
+Two gates give P and Q, and a last gate joins them to make X. In one wrong row, P and Q are right but X is wrong. What should you check?|The gate that makes P|The input letters|The last gate|The gate that makes Q|C|P and Q are correct, so the mistake is where they are joined.
+# 4
+A stairs light is on when one of its two switches is on, but not both. The light is on. What must be true?|Only one switch is on|The switches can be any way|Both switches are on|Both switches are off|A|“But not both” rules out two, and “one is on” rules out none.
+X = ((A OR B) AND C) OR (NOT A). A, B and C are all 1. What is X?|2|0|1|111|C|A OR B is 1, and 1 AND 1 is 1. So X is 1, even though NOT A is 0.
+X = (A AND B) OR (A AND C). A is 0. What can you say about X?|It is always 1|It is the same as B|It is always 0|It is the same as C|C|Both AND gates need A, so both give 0.
+Why is it useful to build an equivalent circuit with fewer gates?|It uses less space and power|It can give outputs besides 0 and 1|It gives more rows of output|It needs no inputs at all|A|Fewer gates can do the same job with less space and less power.
+Are NOT (A AND B) and (NOT A) OR (NOT B) equivalent?|No, only row 00 matches|No, one row is different|Yes, all four rows match|No, two rows are different|C|Both give 1, 1, 1, 0.
+Three judges vote with one AND gate for each pair. Only A and B say yes. Which pair’s gate gives 1?|All three pairs|A and B|A and C|B and C|B|An AND gate gives 1 only when both of its judges say yes.
+A door does X = (L AND (NOT A)) OR (A AND C). L is 1, A is 1 and C is 0. What is X?|2|110|1|0|D|NOT A is 0 and C is 0, so both AND gates give 0.
+Input A is split by a junction and goes to two gates. A is 1. What signal does each gate get?|Both gates get 1|Only the first gets 1|Both gates get 0|One gets 1, the other 0|A|The same signal goes along every branch of a split wire.
