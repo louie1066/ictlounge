@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Equal spacing: width plus gap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="150" width="600" height="170" rx="14" fill="#3bc9db" stroke="#083344" stroke-width="3"/>
+  <circle cx="95" cy="235" r="41" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <circle cx="95" cy="235" r="4" fill="#b91c1c" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="245" cy="235" r="41" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <circle cx="245" cy="235" r="4" fill="#b91c1c" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="395" cy="235" r="41" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <circle cx="395" cy="235" r="4" fill="#b91c1c" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="545" cy="235" r="41" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <circle cx="545" cy="235" r="4" fill="#b91c1c" stroke="#b91c1c" stroke-width="1"/>
+  <path d="M95 231L95 88" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M245 231L245 88" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M54 240L54 362" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M136 240L136 362" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M204 240L204 362" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M97 98L243 98" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="170" y="62" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">22 mm</text>
+  <text x="170" y="86" font-size="19" text-anchor="middle" fill="#1e293b">middle to middle</text>
+  <path d="M56 352L134 352" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="90" y="388" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">12 mm</text>
+  <text x="90" y="414" font-size="19" text-anchor="middle" fill="#1e293b">hole</text>
+  <path d="M138 352L202 352" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="178" y="388" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">10 mm</text>
+  <text x="178" y="414" font-size="19" text-anchor="middle" fill="#1e293b">gap</text>
+  <text x="450" y="100" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">12 + 10 = 22</text>
+  <text x="320" y="456" font-size="19" text-anchor="middle" fill="#1e293b">Seen from above</text>
+</svg>

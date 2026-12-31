@@ -1,0 +1,267 @@
+{
+ "title": "Section 3 Notes: A Box That Folds",
+ "summary": "Detailed notes for Section 3 of 3D Design Advanced: hinges and hinge lines, 45 degree slopes, gaps at moving joints and testing a lid on screen, with diagrams, worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "hinges",
+   "lesson": "how-a-hinge-works",
+   "title": "The parts of a hinge",
+   "intro": "<p>A hinge lets two parts turn about one straight line. Knuckles sit along that line, and a rod runs through them.</p>",
+   "terms": [
+    {
+     "term": "Hinge",
+     "say": "A joint that lets two parts turn about one line."
+    },
+    {
+     "term": "Knuckle",
+     "say": "One of the round parts of a hinge."
+    },
+    {
+     "term": "Hinge line",
+     "say": "The straight line that the parts turn about."
+    }
+   ],
+   "steps": [
+    "Make both halves the same height.",
+    "Put the hinge line level with the tops.",
+    "Keep both halves the same distance from the line.",
+    "Join the knuckles to one half or the other."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/hinge-side.svg",
+     "alt": "The hinge from the side, with the hinge line 16 mm above the plate and each half 4.6 mm from it.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "halves 20 mm high",
+    "intro": "<p>For taller halves, the hinge moves up with them.</p>",
+    "explain": [
+     "The hinge line is 20 mm above the plate.",
+     "A knuckle 8 mm wide has Above base 20 - 4 = 16.",
+     "A rod 4 mm wide has Above base 20 - 2 = 18."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I put the hinge line in the middle of the height.",
+     "why": "The lid would hit the box before it closed.",
+     "right": "The hinge line is level with the tops of both halves."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Line height",
+     "task": "<p>Both halves of a box are 25 mm high. How high is the hinge line?</p>",
+     "solution": [
+      "25 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It is level with the tops.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Knuckle place",
+     "task": "<p>The hinge line is 25 mm high. What is Above base for a lying knuckle 10 mm wide?</p>",
+     "solution": [
+      "20."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>25 - 5 = 20.</li></ul>"
+    }
+   ],
+   "remember": [
+    "The hinge line is level with the tops."
+   ]
+  },
+  {
+   "id": "slopes",
+   "lesson": "build-the-knuckles",
+   "title": "Slopes that hold things up",
+   "intro": "<p>A printer cannot start a layer in mid air. A slope of 45 degrees under a ledge gives each layer something to rest on.</p>",
+   "terms": [
+    {
+     "term": "45 degree slope",
+     "say": "A slope halfway between flat and upright, which usually prints without supports."
+    }
+   ],
+   "steps": [
+    "Find the part that hangs in mid air.",
+    "Add a wedge under it.",
+    "Flip the wedge so that its flat face is on top.",
+    "Sink it a little into both neighbours, then group."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/hinge-2.webp",
+     "alt": "The blue half of the box with two knuckles and a rod.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a shelf with a slope",
+    "intro": "<p>A wall holds a ledge 12 mm deep, with a slope under it.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Type 30, 4 and 20. Position 0, 0, 0.",
+     "Press <strong>Box</strong>. Type 30, 12 and 4. Position 0, -7, 16.",
+     "Press <strong>Wedge</strong>. Type 8, 30 and 8. Turn Z 90. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position 0, -5.5, 8.2.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The wedge only touches the wall.",
+     "why": "Parts that only touch may print as loose pieces.",
+     "right": "Let the wedge go a little way into the wall and the ledge."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Slope height",
+     "task": "<p>A 45 degree slope reaches 6 mm out from a wall. How high is it?</p>",
+     "solution": [
+      "6 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>At 45 degrees, out and up are equal.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Why slope",
+     "task": "<p>Which prints better without supports: a flat ledge or a ledge with a 45 degree slope under it?</p>",
+     "solution": [
+      "The ledge with the slope."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each layer rests on the one below.</li></ul>"
+    }
+   ],
+   "remember": [
+    "45 degrees usually needs no supports."
+   ]
+  },
+  {
+   "id": "joint-gaps",
+   "lesson": "hang-the-lid",
+   "title": "Gaps at a moving joint",
+   "intro": "<p>A joint needs space round the rod and space at each end of the knuckle. Without it, the parts print as one solid lump.</p>",
+   "steps": [
+    "Make the hole wider than the rod.",
+    "Make the middle knuckle shorter than its space.",
+    "Group the hole only with the parts it should cut."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/hinge-gaps.svg",
+     "alt": "The hinge from above, with a 0.5 mm gap at each end of the middle knuckle.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a test joint",
+    "intro": "<p>A loose sleeve turns on a rod held by two posts. It tests a 0.5 mm gap.</p>",
+    "explain": [
+     "Press <strong>Tube</strong>. Type 10, 10 and 12. Wall thickness 2. Turn Y 90. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 5, 5 and 30. Turn Y 90. Position 0, 0, 2.5.",
+     "Press <strong>Box</strong>. Type 4, 10 and 8. Position -13, 0, 0.",
+     "Press <strong>Duplicate</strong>. Position 13, 0, 0.",
+     "Select the cylinder and both boxes. Press <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The hole is 4 mm and the rod is 4 mm.",
+     "why": "There is no space, so the joint sticks.",
+     "right": "Make the hole 5 mm for a 4 mm rod."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hole size",
+     "task": "<p>A rod is 3 mm wide. You want 0.5 mm all round. How wide is the hole?</p>",
+     "solution": [
+      "4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 + 0.5 + 0.5 = 4.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Middle knuckle",
+     "task": "<p>Two knuckles are 30 mm apart. You want 0.5 mm at each end. How long is the middle knuckle?</p>",
+     "solution": [
+      "29 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>30 - 0.5 - 0.5 = 29.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Leave a gap round the rod and at both ends.",
+    "Print a small test piece first."
+   ]
+  },
+  {
+   "id": "closing-test",
+   "lesson": "fold-it-shut",
+   "title": "Closing the lid on screen",
+   "intro": "<p>Turning the lid by 180 degrees and moving it over the box shows how it will close. If it clashes, you change the design before printing.</p>",
+   "steps": [
+    "Select the lid group.",
+    "Type 180 in Turn X.",
+    "Type the new position.",
+    "Look from the back, then press <strong>Undo</strong>."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/hinge-4.webp",
+     "alt": "The closed box seen from the back, with the lid on top and the hinge between them.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "our box",
+    "intro": "<p>The lid lands 0.2 mm above the box.</p>",
+    "explain": [
+     "Select the second Group, the lid.",
+     "Turn X 180. Position 0, -20.3, 12.2.",
+     "Choose <strong>Back</strong> in the View list.",
+     "Press <strong>Undo</strong> until the box is open."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I export the box while it is shut.",
+     "why": "The lid would print in mid air, on top of the box.",
+     "right": "I export the box open and flat."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Half turn",
+     "task": "<p>How many degrees do you turn a lid to move it from open flat to shut?</p>",
+     "solution": [
+      "180 degrees."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It is a half turn.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Small gap",
+     "task": "<p>A lid fits exactly at Above base 20. What do you type to see a 0.3 mm gap?</p>",
+     "solution": [
+      "20.3."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>20 + 0.3 = 20.3.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Close the lid on screen.",
+    "Export it open."
+   ]
+  }
+ ]
+}

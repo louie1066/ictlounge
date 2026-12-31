@@ -206,6 +206,10 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .cat--top10 { background: #a34708; }
 .cat--computing-tl { background: #1d4ed8; }
 .cat--gaming-tl { background: #be185d; }
+/* Guides page categories */
+.cat--guide-code { background: #b91c1c; }
+.cat--guide-3d { background: #3f6212; }
+.cat--guide-ai { background: #475569; }
 .shelf-name .cat { padding: 2px 8px; border-radius: 3px; font-size: 0.95rem; line-height: 1.7; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 :root:not([data-theme="light"]) :is(.story-meta, .shelf-name) .cat { color: #0b2728; }
 :root:not([data-theme="light"]) .cat--computing { background: #5eead4; }
@@ -213,6 +217,9 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 :root:not([data-theme="light"]) .cat--top10 { background: #fbbf24; }
 :root:not([data-theme="light"]) .cat--computing-tl { background: #93c5fd; }
 :root:not([data-theme="light"]) .cat--gaming-tl { background: #f9a8d4; }
+:root:not([data-theme="light"]) .cat--guide-code { background: #fca5a5; }
+:root:not([data-theme="light"]) .cat--guide-3d { background: #bef264; }
+:root:not([data-theme="light"]) .cat--guide-ai { background: #cbd5e1; }
 .lx .stories--grid .story-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 6px; min-height: 4.5em; font-size: 0.86rem; line-height: 1.5; }
 /* A dividing line between rows of cards: drawn above every card except those in the first row. */
 .stories--grid > .story:nth-child(n+2)::before { content: ""; position: absolute; top: -23px; left: 0; right: 0; border-top: 1px solid var(--lx-line); }
@@ -439,6 +446,9 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx-guides .story-pic img { aspect-ratio: 8 / 5; }
 .lx-guides .stories--grid { margin-top: 0; padding-top: 0; border-top: 0; }
 .lx-guides[id], #categories { scroll-margin-top: 80px; }
+/* Section headings in the category colour, the same label as the category cards. */
+.lx-guides h2 .cat { padding: 2px 10px; border-radius: 4px; color: #fff; line-height: 1.6; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:root:not([data-theme="light"]) .lx-guides h2 .cat { color: #0b2728; }
 .lx .lx-guides .stories--grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .lx .lx-guides .stories--grid :is(.story-title, .story-meta) { min-height: 0; }
 .lx .lx-guides .stories--grid .story-text { display: block; overflow: visible; -webkit-line-clamp: unset; }

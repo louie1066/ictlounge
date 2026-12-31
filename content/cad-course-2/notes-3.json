@@ -1,0 +1,332 @@
+{
+ "title": "Section 3 Notes: A Box with a Lid",
+ "summary": "Detailed notes for Section 3 of 3D Design Intermediate: wall sums, clearance, mending a group, notches and labels, with examples and practice.",
+ "concepts": [
+  {
+   "id": "box-walls",
+   "lesson": "the-box",
+   "title": "Wall sums for a hollow box",
+   "intro": "<p>A box is a big block with a smaller block cut out. The walls are what is left over, like the crust round the soft middle of a loaf.</p>",
+   "terms": [
+    {
+     "term": "Wall thickness",
+     "say": "How thick the side of a hollow object is."
+    }
+   ],
+   "steps": [
+    "Choose the outside size.",
+    "Choose the wall thickness.",
+    "Take two walls from the width and from the depth.",
+    "Start the hole as high as the floor is thick."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/box-walls.svg",
+     "alt": "The box cut in half, seen from the front. It is 80 mm wide outside and 74 mm wide inside, with walls and a floor 3 mm thick.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-2/box-1.webp",
+     "alt": "An open purple box with thin walls and a floor.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "the course box",
+    "intro": "<p>The box is 80, 60, 40 with 3 mm walls.</p>",
+    "explain": [
+     "Inside width: 80 - 3 - 3 = <strong>74</strong>.",
+     "Inside depth: 60 - 3 - 3 = <strong>54</strong>.",
+     "The hole starts at Above base 3, so the floor is 3 mm."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The wall is 3 mm, so the inside is 77 mm.",
+     "why": "There is a wall on each side, so you take away two.",
+     "right": "The inside is 74 mm."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Inside width",
+     "task": "<p>A box is 60 mm wide with 2 mm walls. How wide is the inside?</p>",
+     "solution": [
+      "60 - 2 - 2 = 56 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take away one wall for each side.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Thin box",
+     "task": "<p>Make an open box 50, 40, 30 with walls and floor 2 mm thick.</p>",
+     "solution": [
+      "Press Box. Size 50, 40, 30. Position 0, 0, 0.",
+      "Press Box. Size 46, 36, 30. Position 0, 0, 2. Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The hole goes past the top, so the box is open.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Two spaces",
+     "task": "<p>Make a box 80, 50, 20 with two equal spaces. All walls, the floor and the middle wall are 2 mm thick.</p>",
+     "solution": [
+      "Press Box. Size 80, 50, 20. Position 0, 0, 0.",
+      "Press Box. Size 37, 46, 20. Position -19.5, 0, 2. Press Make hole.",
+      "Press Duplicate. Position 19.5, 0, 2.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Widths: 2 + 37 + 2 + 37 + 2 = 80.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Inside is outside take away two walls.",
+    "The hole starts at the floor thickness."
+   ]
+  },
+  {
+   "id": "clearance",
+   "lesson": "a-lid-that-fits",
+   "title": "Clearance: room to fit",
+   "intro": "<p>Two parts of exactly the same size will not fit together. You need <strong>clearance</strong>, the same way a drawer needs a little room to slide.</p>",
+   "terms": [
+    {
+     "term": "Clearance",
+     "say": "A small gap left so that two parts can fit together."
+    },
+    {
+     "term": "Tolerance",
+     "say": "How far a real size may be from the planned size."
+    },
+    {
+     "term": "Lip",
+     "say": "A raised edge on a lid that goes inside the box."
+    }
+   ],
+   "steps": [
+    "Find the inside size of the box.",
+    "Choose the gap on each side.",
+    "Take two gaps from the inside size. This is the lip."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/lid-gap.svg",
+     "alt": "The lid on the box, cut in half. The inside of the box is 74 mm and the lip is 73.4 mm, so there is a gap of 0.3 mm on each side. The gap is drawn larger than it is.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-2/box-2.webp",
+     "alt": "An open purple box. In front of it, the yellow lid lies upside down, with its raised lip facing up.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "the course lid",
+    "intro": "<p>The box is 74 by 54 mm inside and the gap is 0.3 mm.</p>",
+    "explain": [
+     "Lip width: 74 - 0.6 = <strong>73.4</strong>.",
+     "Lip depth: 54 - 0.6 = <strong>53.4</strong>.",
+     "The top of the lid is 80 by 60, the same as the box."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I take 0.3 mm off the width, so the gap is 0.3 mm on each side.",
+     "why": "The 0.3 mm is shared, so each side gets only 0.15 mm.",
+     "right": "I take 0.6 mm off the width."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lip size",
+     "task": "<p>A box is 40 mm wide inside. The gap is 0.3 mm on each side. How wide is the lip?</p>",
+     "solution": [
+      "40 - 0.3 - 0.3 = 39.4 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two sides, two gaps.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Round pot and lid",
+     "task": "<p>Make a pot 40 wide and 20 high, 34 wide inside, with a 2 mm floor. Make its lid with a lip 33.4 wide, beside it.</p>",
+     "solution": [
+      "Press Cylinder. Size 40, 40, 20. Position 0, 0, 0.",
+      "Press Cylinder. Size 34, 34, 20. Position 0, 0, 2. Press Make hole.",
+      "Press Select several, then All, then Group.",
+      "Press Cylinder. Size 40, 40, 3. Position 50, 0, 0.",
+      "Press Cylinder. Size 33.4, 33.4, 6. Position 50, 0, 2.",
+      "Press Select several, then None. In the list, press Cylinder and Cylinder 2. Press Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The gap is (34 - 33.4) ÷ 2 = 0.3 mm on each side.</li><li>The pot and the lid stay as two parts.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Gaps are counted on each side.",
+    "Take two gaps off the size."
+   ]
+  },
+  {
+   "id": "mend-a-group",
+   "lesson": "mend-a-tight-lid",
+   "title": "Ungroup to mend a part",
+   "intro": "<p>You can change a finished shape. <strong>Ungroup</strong> takes it apart, like opening a toy to swap one brick.</p>",
+   "terms": [
+    {
+     "term": "Ungroup",
+     "say": "To split a group into its separate shapes again."
+    }
+   ],
+   "steps": [
+    "Select the group and press <strong>Ungroup</strong>.",
+    "Select the part that is wrong.",
+    "Type the new size.",
+    "Select the same parts and press <strong>Group</strong>."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/tool-ungroup.webp",
+     "alt": "A box with its lid after Ungroup. The list of shapes is outlined, and the two parts of the lid, Box and Box 2, are selected.",
+     "width": 1200,
+     "height": 768
+    },
+    {
+     "src": "cad-course-2/tight-lid.webp",
+     "alt": "A purple box with its yellow lid on top.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a tight lid",
+    "intro": "<p>A lip is 74 by 54, the same as the inside of its box.</p>",
+    "explain": [
+     "Ungroup the lid.",
+     "Select the lip.",
+     "Type Width <strong>73.4</strong> and Depth <strong>53.4</strong>.",
+     "Group the lid again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I type a new width while the whole lid group is selected.",
+     "why": "That changes the whole lid, not only the lip.",
+     "right": "I ungroup first, then change the lip."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which button?",
+     "task": "<p>Which button gives you the separate shapes of a group again?</p>",
+     "solution": [
+      "Ungroup."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Group them again when you have finished.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Looser fit",
+     "task": "<p>A lip 73.4 by 53.4 is still tight. Give it 0.1 mm more gap on each side. What is its new size?</p>",
+     "solution": [
+      "73.4 - 0.2 = 73.2.",
+      "53.4 - 0.2 = 53.2."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>0.1 mm on each side is 0.2 mm in all.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Ungroup, change one part, group again.",
+    "Change the width and the depth."
+   ]
+  },
+  {
+   "id": "underside-label",
+   "lesson": "notch-and-label",
+   "title": "Notches and words underneath",
+   "intro": "<p>Small extras make a box nicer to use. A <strong>notch</strong> helps your finger, and a cut label says what is inside.</p>",
+   "terms": [
+    {
+     "term": "Notch",
+     "say": "A small cut in an edge."
+    },
+    {
+     "term": "Flip",
+     "say": "To mirror a shape, such as front to back."
+    }
+   ],
+   "steps": [
+    "Lay a cylinder on its side with Turn X 90, make it a hole and cut the box wall.",
+    "Add text and make it a hole.",
+    "Flip it <strong>Front / back</strong> and let it cut 1 mm into the face on the plate.",
+    "Check with the <strong>Below</strong> view."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/box-3.webp",
+     "alt": "The finished box and lid. The open purple box has a half round notch in the top of its front wall, and the yellow lid lies in front of it.",
+     "width": 800,
+     "height": 600
+    },
+    {
+     "src": "cad-course-2/box-3-below.webp",
+     "alt": "The box and lid seen from below. The word KEYS can be read on the underside of the lid.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a label under a tag",
+    "intro": "<p>The word PINS is cut into the underside of a flat plate.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 60, 30, 3. Position 0, 0, 0.",
+     "Press <strong>Text</strong>. Type <strong>PINS</strong>. Letter height <strong>12</strong>, Thickness <strong>2</strong>.",
+     "Flip <strong>Front / back</strong>. Position 0, 0, -1. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.",
+     "Look from <strong>Below</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I do not flip the words.",
+     "why": "They read backwards when you turn the lid over.",
+     "right": "I flip the text Front / back."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How deep?",
+     "task": "<p>A text hole is 2 mm thick and starts at Above base -1. How deep is the cut?</p>",
+     "solution": [
+      "It goes from -1 to 1.",
+      "1 mm is inside the plate."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the part above the plate cuts.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Notch size",
+     "task": "<p>A notch cylinder is 20 wide and its middle is level with the top of the box. How deep is the notch?</p>",
+     "solution": [
+      "Half of 20 is 10 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The top half of the circle is in the air.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A notch helps your finger.",
+    "Check words underneath with the Below view."
+   ]
+  }
+ ]
+}

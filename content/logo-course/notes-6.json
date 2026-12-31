@@ -1,0 +1,279 @@
+{
+ "title": "Section 6 Notes: Coordinates and Colours",
+ "summary": "Detailed notes for Section 6 of Logo Basic: x and y places, SETXY, SETX, SETY, SETH, LABEL and SETBG, with diagrams, worked examples, mistakes and practice.",
+ "concepts": [
+  {
+   "id": "x-and-y",
+   "lesson": "coordinates",
+   "title": "x and y: the name of a place",
+   "intro": "<p>Every place on the drawing area has two numbers. They are called <strong>coordinates</strong>. They work like a seat in a cinema, where two clues tell you exactly where to sit.</p>",
+   "terms": [
+    {"term": "Coordinates", "say": "Two numbers that name a place: x first, then y.", "eg": "70 -20", "mark": "70 -20"},
+    {"term": "x", "say": "The first number, which says how far across a place is.", "eg": "70 -20", "mark": "70"},
+    {"term": "y", "say": "The second number, which says how far up or down a place is.", "eg": "70 -20", "mark": "-20"}
+   ],
+   "steps": [
+    "Start in the middle. Its place is <code>0 0</code>.",
+    "Look at x. A plus number is to the <strong>right</strong>. A minus number is to the <strong>left</strong>.",
+    "Look at y. A plus number is <strong>up</strong>. A minus number is <strong>down</strong>.",
+    "Always say x first, then y.",
+    "Press <strong>Show grid</strong> to check where a place is."
+   ],
+   "images": [
+    {"src": "logo-course/logo-coordinate-grid.svg", "alt": "The drawing screen shown as a map with a grid. The middle is 0 0. The x number says how far across and the y number says how far up or down. The place 100 50 is 100 across and 50 up.", "width": 640, "height": 480},
+    {"src": "logo-course/logo-plus-minus.svg", "alt": "The four quarters of the screen. Right of the middle x is plus and left is minus. Above the middle y is plus and below is minus. The places 75 75, -75 75, -75 -75 and 75 -75 are shown.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a walk to the pond",
+    "intro": "<p>A frog pond is at the place <code>120 -70</code>. Walk the turtle there.</p>",
+    "code": ["RT 90", "FD 120", "RT 90", "FD 70"],
+    "explain": [
+     "<code>RT 90</code> makes the turtle face right.",
+     "<code>FD 120</code> goes across, so x is 120.",
+     "<code>RT 90</code> again makes the turtle face down.",
+     "<code>FD 70</code> goes down, so y is -70."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "RT 90\nFD 60", "why": "You wanted the place <code>-60 0</code>. This goes right, to <code>60 0</code>. Minus x means left. There is no message, only the wrong place.", "right": "LT 90\nFD 60"},
+    {"wrong": "RT 90\nFD 30\nLT 90\nFD 90", "why": "You wanted the place <code>90 30</code>. The two numbers are swapped, so the turtle stops at <code>30 90</code>. x comes first.", "right": "RT 90\nFD 90\nLT 90\nFD 30"}
+   ],
+   "practice": [
+    {"level": "Easy", "title": "Across only", "task": "<p>Walk the turtle from the middle to the place <code>90 0</code>.</p>", "starter": ["RT 90"], "solution": ["RT 90", "FD 90"], "explain": "<ul class=\"pc-points\"><li>x is 90, so go right 90.</li><li>y is 0, so do not go up or down.</li></ul>"},
+    {"level": "Medium", "title": "Left and down", "task": "<p>Walk the turtle to <code>-50 -110</code>. Go left first, then down.</p>", "starter": ["LT 90"], "solution": ["LT 90", "FD 50", "LT 90", "FD 110"], "explain": "<ul class=\"pc-points\"><li>The first <code>LT 90</code> faces left.</li><li>The second <code>LT 90</code> faces down.</li></ul>"},
+    {"level": "Challenge", "title": "Two places", "task": "<p>Go right and then up to reach <code>100 100</code>. Then walk straight across to <code>-100 100</code>.</p>", "starter": ["; first stop: 100 100"], "solution": ["RT 90", "FD 100", "LT 90", "FD 100", "LT 90", "FD 200"], "explain": "<ul class=\"pc-points\"><li>From x 100 to x -100 is 200 steps.</li><li>y stays at 100.</li></ul>"}
+   ],
+   "remember": [
+    "A place has two numbers: <strong>x</strong> (across), then <strong>y</strong> (up or down).",
+    "The middle of the screen is <code>0 0</code>.",
+    "Right and up are <strong>plus</strong>. Left and down are <strong>minus</strong>."
+   ]
+  },
+  {
+   "id": "setxy-jumps",
+   "lesson": "setxy",
+   "title": "SETXY: go straight to a place",
+   "intro": "<p><code>SETXY</code> sends the turtle straight to the place you name. It saves you from turning and walking. It draws a line on the way if the pen is down.</p>",
+   "terms": [
+    {"term": "SETXY", "say": "Sends the turtle to a place, using x and then y.", "eg": "SETXY -40 90", "mark": "SETXY"}
+   ],
+   "steps": [
+    "Pick the place. Write x first, then y.",
+    "To move with no line, write <code>PU</code> before <code>SETXY</code>.",
+    "Write <code>PD</code> when you want to draw again.",
+    "Use one <code>SETXY</code> for each corner of your shape.",
+    "The turtle does not turn. It still faces the same way."
+   ],
+   "images": [
+    {"src": "logo-course/logo-setxy-jump.svg", "alt": "Reaching the place 100 50 with FD and turns takes four commands: RT 90, FD 100, LT 90 and FD 50. SETXY 100 50 takes one command and goes straight to the place.", "width": 640, "height": 480},
+    {"src": "logo-course/logo-setxy-no-turn.svg", "alt": "After SETXY 100 0 the turtle is at x 100 but it still faces up, so FD 50 goes up to 100 50.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a kite",
+    "intro": "<p>A kite has four corners. Join them one by one.</p>",
+    "code": ["PU", "SETXY 0 120", "PD", "SETXY 60 40", "SETXY 0 -80", "SETXY -60 40", "SETXY 0 120"],
+    "explain": [
+     "<code>PU</code> and the first <code>SETXY</code> jump to the top corner with no line.",
+     "<code>PD</code> puts the pen down.",
+     "The next three lines visit the other corners.",
+     "The last line goes back to the top and closes the kite."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETXY 50", "why": "<code>SETXY</code> needs two numbers. With only one, Logo shows a message.", "right": "SETXY 50 0"},
+    {"wrong": "SETXY 80 20", "why": "You wanted 20 across and 80 up. This goes 80 across and 20 up. Write x first.", "right": "SETXY 20 80"},
+    {"wrong": "SETXY -90 50\nSETXY 90 50", "why": "You wanted one flat line near the top. With the pen down, the first jump also draws a line from the middle.", "right": "PU SETXY -90 50\nPD SETXY 90 50"}
+   ],
+   "practice": [
+    {"level": "Easy", "title": "One slanting line", "task": "<p>Draw a line from the middle to the place <code>-90 -40</code> with one command.</p>", "starter": ["; go to -90 -40"], "solution": ["SETXY -90 -40"], "explain": "<ul class=\"pc-points\"><li>Both numbers are minus, so the line goes left and down.</li></ul>"},
+    {"level": "Medium", "title": "A big V", "task": "<p>Jump to <code>-60 80</code> with no line. Then draw to <code>0 -60</code>, and on to <code>60 80</code>.</p>", "starter": ["PU"], "solution": ["PU", "SETXY -60 80", "PD", "SETXY 0 -60", "SETXY 60 80"], "explain": "<ul class=\"pc-points\"><li><code>PU</code> hides the trip to the start of the V.</li><li>Two lines meet at the bottom.</li></ul>"},
+    {"level": "Challenge", "title": "Two mountains", "task": "<p>Draw two separate peaks. The first joins <code>-160 -50</code>, <code>-100 60</code> and <code>-40 -50</code>.</p><p>The second joins <code>40 -50</code>, <code>100 60</code> and <code>160 -50</code>. Draw no line between them.</p>", "starter": ["PU", "SETXY -160 -50", "PD"], "solution": ["PU", "SETXY -160 -50", "PD", "SETXY -100 60", "SETXY -40 -50", "PU", "SETXY 40 -50", "PD", "SETXY 100 60", "SETXY 160 -50"], "explain": "<ul class=\"pc-points\"><li>Lift the pen between the two peaks.</li><li>Put it down again before the second one.</li></ul>"}
+   ],
+   "remember": [
+    "<code>SETXY x y</code> sends the turtle straight to a place.",
+    "Use <code>PU</code> and <code>PD</code> to jump without drawing.",
+    "SETXY moves the turtle, but it <strong>does not turn</strong> it."
+   ]
+  },
+  {
+   "id": "setx-and-sety",
+   "lesson": "setxy",
+   "title": "SETX and SETY: change one number",
+   "intro": "<p>Sometimes only x or only y needs to change. <code>SETX</code> slides the turtle across. <code>SETY</code> moves it up or down, like a lift in a building.</p>",
+   "terms": [
+    {"term": "SETX", "say": "Moves the turtle across to a new x and keeps y the same.", "eg": "SETX -70", "mark": "SETX"},
+    {"term": "SETY", "say": "Moves the turtle up or down to a new y and keeps x the same.", "eg": "SETY -30", "mark": "SETY"}
+   ],
+   "steps": [
+    "Decide which way you want to go.",
+    "For across, use <code>SETX</code>. For up or down, use <code>SETY</code>.",
+    "Give the <strong>place</strong> you want, not how far to walk.",
+    "<code>SETX 0</code> goes back to the middle line that runs up and down."
+   ],
+   "images": [
+    {"src": "logo-course/logo-setx-sety.svg", "alt": "SETX 100 moves the turtle across to x 100 and y stays 0. Then SETY 60 moves it up to y 60 and x stays 100.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "three stairs",
+    "intro": "<p>Stairs go up, then across, again and again.</p>",
+    "code": ["SETY 40", "SETX 40", "SETY 80", "SETX 80", "SETY 120", "SETX 120"],
+    "explain": [
+     "Each <code>SETY</code> makes the side of a step.",
+     "Each <code>SETX</code> makes the flat top of a step.",
+     "The numbers grow, because each one names a new place."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETX 50 80", "why": "<code>SETX</code> takes only one number. Logo does not know what to do with the 80, so it shows a message.", "right": "SETXY 50 80"},
+    {"wrong": "SETY 100", "why": "You wanted to go across. <code>SETY</code> goes up or down, so there is no message but the line points the wrong way.", "right": "SETX 100"},
+    {"wrong": "SETX 60\nSETX 60", "why": "The second line does nothing, because the turtle is already at x 60. To go 60 more, name the new place.", "right": "SETX 60\nSETX 120"}
+   ],
+   "practice": [
+    {"level": "Easy", "title": "Slide left", "task": "<p>Draw a line from the middle across to x <code>-130</code>.</p>", "starter": ["; slide to the left"], "solution": ["SETX -130"], "explain": "<ul class=\"pc-points\"><li>A minus x is on the left.</li></ul>"},
+    {"level": "Medium", "title": "A box below", "task": "<p>Draw a rectangle that is 140 across and 90 down from the middle. Use only <code>SETX</code> and <code>SETY</code>. Start by going right.</p>", "starter": ["SETX 140"], "solution": ["SETX 140", "SETY -90", "SETX 0", "SETY 0"], "explain": "<ul class=\"pc-points\"><li><code>SETY -90</code> goes down.</li><li><code>SETX 0</code> and <code>SETY 0</code> bring you home.</li></ul>"},
+    {"level": "Challenge", "title": "A big H", "task": "<p>Draw a letter H. The sides are at x <code>-60</code> and x <code>60</code>. Each goes from y <code>80</code> to y <code>-80</code>. The bar is at y <code>0</code>.</p>", "starter": ["PU", "SETX -60", "SETY 80", "PD"], "solution": ["PU", "SETX -60", "SETY 80", "PD", "SETY -80", "PU", "SETY 0", "PD", "SETX 60", "PU", "SETY 80", "PD", "SETY -80"], "explain": "<ul class=\"pc-points\"><li>Draw the left side, then the bar, then the right side.</li><li>Lift the pen when you move back along a line.</li></ul>"}
+   ],
+   "remember": [
+    "<code>SETX</code> changes only x. <code>SETY</code> changes only y.",
+    "The number is a <strong>place</strong>, not a distance."
+   ]
+  },
+  {
+   "id": "seth-headings",
+   "lesson": "setheading",
+   "title": "SETH: point the turtle",
+   "intro": "<p>The <strong>heading</strong> is the way the turtle faces. <code>SETH</code> points it at a heading in degrees. It works like a compass, where each direction has its own number.</p>",
+   "terms": [
+    {"term": "Heading", "say": "The way the turtle faces, given as a number of degrees.", "eg": "SETH 180", "mark": "180"},
+    {"term": "SETHEADING", "say": "Points the turtle at a heading, and SETH is its short name.", "eg": "SETH 180", "mark": "SETH"}
+   ],
+   "steps": [
+    "Remember that 0 is up.",
+    "90 is right, 180 is down and 270 is left.",
+    "For a slanting way, pick a number in between, such as <code>45</code>.",
+    "Write <code>SETH</code> and the number.",
+    "Then use <code>FD</code> to walk that way."
+   ],
+   "images": [
+    {"src": "logo-course/logo-setheading-compass.svg", "alt": "SETH points the turtle a new way. SETH 0 points up, SETH 90 points right, SETH 180 points down and SETH 270 points left.", "width": 640, "height": 480},
+    {"src": "logo-course/logo-rt-vs-seth.svg", "alt": "RT 90 turns the turtle 90 degrees more, so a turtle facing 90 now faces 180. SETH 90 points the turtle to 90 whatever way it faced before, so a turtle facing 180 now faces 90.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a tent roof",
+    "intro": "<p>Two slanting lines make the roof of a tent.</p>",
+    "code": ["SETH 45", "FD 80", "SETH 135", "FD 80"],
+    "explain": [
+     "<code>SETH 45</code> points halfway between up and right.",
+     "<code>SETH 135</code> points halfway between right and down.",
+     "The two lines are the same length, so the roof is even."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETH 90\nFD 50", "why": "You wanted to go left. 90 points right. Left is 270.", "right": "SETH 270\nFD 50"},
+    {"wrong": "RT 90\nRT 180", "why": "You wanted to face down. <code>RT</code> adds its turn, so the turtle ends up facing left. <code>SETH</code> names the way you want.", "right": "RT 90\nSETH 180"},
+    {"wrong": "SETH down", "why": "<code>SETH</code> needs a number, not a word. Logo shows a message.", "right": "SETH 180"}
+   ],
+   "practice": [
+    {"level": "Easy", "title": "Straight down", "task": "<p>Point the turtle down and draw a line <code>90</code> long.</p>", "starter": ["; point down, then draw"], "solution": ["SETH 180", "FD 90"], "explain": "<ul class=\"pc-points\"><li>180 points down.</li></ul>"},
+    {"level": "Medium", "title": "A big L", "task": "<p>Draw a letter L with <code>SETH</code>. Go down <code>120</code>, then right <code>70</code>.</p>", "starter": ["SETH 180"], "solution": ["SETH 180", "FD 120", "SETH 90", "FD 70"], "explain": "<ul class=\"pc-points\"><li>First point down.</li><li>Then point right.</li></ul>"},
+    {"level": "Challenge", "title": "A crossroads sign", "task": "<p>Draw an X with four arms of <code>80</code>. Use the headings 45, 135, 225 and 315. Come back to the middle after each arm.</p>", "starter": ["SETH 45 FD 80 BK 80"], "solution": ["SETH 45 FD 80 BK 80", "SETH 135 FD 80 BK 80", "SETH 225 FD 80 BK 80", "SETH 315 FD 80 BK 80"], "explain": "<ul class=\"pc-points\"><li><code>BK 80</code> returns to the middle.</li><li>The headings are 90 apart, so the arms make an X.</li></ul>"}
+   ],
+   "remember": [
+    "<code>SETH</code> points the turtle at a heading: 0 is up, 90 is right, 180 is down and 270 is left.",
+    "<code>RT</code> and <code>LT</code> turn <strong>from</strong> where the turtle is. <code>SETH</code> points to a <strong>number</strong>."
+   ]
+  },
+  {
+   "id": "label-words",
+   "lesson": "label",
+   "title": "LABEL: write on your drawing",
+   "intro": "<p><code>LABEL</code> writes words or a number on the drawing. It is handy for names, signs and titles. The writing starts where the turtle is.</p>",
+   "terms": [
+    {"term": "LABEL", "say": "Writes words or a number at the turtle's place.", "eg": "LABEL [My map]", "mark": "LABEL"},
+    {"term": "XCOR", "say": "Gives the turtle's x, the number across.", "eg": "LABEL XCOR", "mark": "XCOR"},
+    {"term": "YCOR", "say": "Gives the turtle's y, the number up or down.", "eg": "LABEL YCOR", "mark": "YCOR"}
+   ],
+   "steps": [
+    "Lift the pen with <code>PU</code>.",
+    "Move to the place where the words should start.",
+    "Pick a pen colour if you want one.",
+    "Write <code>LABEL</code> and put the words in square brackets.",
+    "To write where you are, use <code>LABEL XCOR</code> or <code>LABEL YCOR</code>."
+   ],
+   "images": [
+    {"src": "logo-course/logo-label-parts.svg", "alt": "LABEL [Hello] has three parts. LABEL writes words, the square brackets hold the words, and Hello is the words. The word Hello appears on the screen where the turtle is.", "width": 640, "height": 480},
+    {"src": "logo-course/logo-xcor-ycor.svg", "alt": "After SETXY 70 40, LABEL XCOR writes 70, because XCOR is the turtle's x. After SETXY 70 10, LABEL YCOR writes 10, because YCOR is the turtle's y.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a shop sign",
+    "intro": "<p>Write two lines of words, one under the other.</p>",
+    "code": ["PU", "SETXY -30 60", "LABEL [Fruit shop]", "SETXY -30 30", "SETPC green", "LABEL [Open]"],
+    "explain": [
+     "The first label starts at <code>-30 60</code>.",
+     "The second place has the same x, so the words line up.",
+     "<code>SETPC green</code> makes only the second label green."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "LABEL Cat", "why": "Words need square brackets. Without them, Logo shows a message.", "right": "LABEL [Cat]"},
+    {"wrong": "LABEL [XCOR]", "why": "Inside brackets it is only a word, so Logo writes XCOR. Leave the brackets off to write the number.", "right": "LABEL XCOR"},
+    {"wrong": "LABEL [Top]\nPU SETXY 0 100", "why": "The word is written before the turtle moves, so it appears in the middle. Move first.", "right": "PU SETXY 0 100\nLABEL [Top]"}
+   ],
+   "practice": [
+    {"level": "Easy", "title": "A greeting", "task": "<p>Write <code>Good morning</code> on the drawing.</p>", "starter": ["; write your greeting"], "solution": ["LABEL [Good morning]"], "explain": "<ul class=\"pc-points\"><li>Both words go inside one pair of brackets.</li></ul>"},
+    {"level": "Medium", "title": "North and south", "task": "<p>Write <code>North</code> at <code>-20 150</code> and <code>South</code> at <code>-20 -150</code>. Draw no lines.</p>", "starter": ["PU"], "solution": ["PU", "SETXY -20 150", "LABEL [North]", "SETXY -20 -150", "LABEL [South]"], "explain": "<ul class=\"pc-points\"><li><code>PU</code> stops the turtle drawing between the words.</li></ul>"},
+    {"level": "Challenge", "title": "Tell me where", "task": "<p>Jump to <code>130 -60</code> and write its x. Then move down to y <code>-90</code> and write its y.</p>", "starter": ["PU", "SETXY 130 -60"], "solution": ["PU", "SETXY 130 -60", "LABEL XCOR", "SETY -90", "LABEL YCOR"], "explain": "<ul class=\"pc-points\"><li>The turtle writes 130, then -90 under it.</li></ul>"}
+   ],
+   "remember": [
+    "<code>LABEL [words]</code> writes words. The words go inside <strong>square brackets</strong>.",
+    "A label starts at the <strong>turtle's place</strong>. Move the turtle first.",
+    "Words use the <strong>pen colour</strong>."
+   ]
+  },
+  {
+   "id": "background-colour",
+   "lesson": "setbg",
+   "title": "SETBG: colour the background",
+   "intro": "<p><code>SETBG</code> changes the colour behind your drawing. It is like choosing coloured paper. Then you pick a pen that shows up well on it.</p>",
+   "terms": [
+    {"term": "SETBG", "say": "Sets the colour of the whole background.", "eg": "SETBG pink", "mark": "SETBG"},
+    {"term": "Contrast", "say": "How easy it is to see the pen colour on the background.", "eg": "SETBG navy SETPC white", "mark": "SETPC white"}
+   ],
+   "steps": [
+    "Write <code>SETBG</code> and a colour.",
+    "Use a name, a number from 0 to 15, or a list like <code>[0 100 0]</code>.",
+    "Choose a pen with <code>SETPC</code>. Light on dark is easy to see.",
+    "Draw your shape."
+   ],
+   "images": [
+    {"src": "logo-course/logo-background-colour.svg", "alt": "Before SETBG the screen is white with a blue square on it. After SETBG yellow the whole screen is yellow and the blue square is still there.", "width": 640, "height": 480},
+    {"src": "logo-course/logo-contrast.svg", "alt": "Four pen and background pairs. White on black and yellow on navy are easy to see. Black on black cannot be seen at all, and yellow on white is hard to see.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a cloud ring",
+    "intro": "<p>A white ring floats on a blue sky.</p>",
+    "code": ["SETBG skyblue", "SETPC white", "SETPENSIZE 8", "REPEAT 36 [FD 8 RT 10]"],
+    "explain": [
+     "<code>SETBG skyblue</code> paints the whole screen.",
+     "A thick white pen stands out more than a thin one.",
+     "36 turns of 10 make 360, so the ring closes."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "SETBG", "why": "<code>SETBG</code> needs a colour after it. Without one, Logo shows a message.", "right": "SETBG orange"},
+    {"wrong": "SETBG black\nFD 80", "why": "The pen is still black, so the line cannot be seen. There is no message.", "right": "SETBG black\nSETPC white\nFD 80"},
+    {"wrong": "SETBG 80 0 80", "why": "Three colour numbers must go inside square brackets. Without them, Logo shows a message.", "right": "SETBG [80 0 80]"}
+   ],
+   "practice": [
+    {"level": "Easy", "title": "Green paper", "task": "<p>Make the background <code>lightgreen</code> and draw a line <code>100</code> long.</p>", "starter": ["; colour, then draw"], "solution": ["SETBG lightgreen", "FD 100"], "explain": "<ul class=\"pc-points\"><li>The black pen shows well on light green.</li></ul>"},
+    {"level": "Medium", "title": "An orange hexagon", "task": "<p>On a black screen, draw an orange shape with 6 sides. Each side is <code>60</code> long.</p>", "starter": ["SETBG black"], "solution": ["SETBG black", "SETPC orange", "REPEAT 6 [FD 60 RT 60]"], "explain": "<ul class=\"pc-points\"><li>360 shared by 6 sides is a turn of 60.</li></ul>"},
+    {"level": "Challenge", "title": "A party card", "task": "<p>Make the background <code>[80 0 80]</code>. With a yellow pen, draw a square with sides of <code>120</code>.</p><p>Then jump to <code>35 60</code> and write <code>Party</code>.</p>", "starter": ["SETBG [80 0 80]"], "solution": ["SETBG [80 0 80]", "SETPC yellow", "REPEAT 4 [FD 120 RT 90]", "PU", "SETXY 35 60", "LABEL [Party]"], "explain": "<ul class=\"pc-points\"><li>The square goes from the middle up and to the right.</li><li>So <code>35 60</code> is inside it.</li></ul>"}
+   ],
+   "remember": [
+    "<code>SETBG</code> colours the whole background. Your lines stay.",
+    "Write <code>SETBG</code> first, then choose a pen, then draw.",
+    "Choose a pen with good <strong>contrast</strong>."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,737 @@
+{
+  "title": "Section 5 Notes: Repeating with for Loops",
+  "summary": "Detailed notes for Section 5 of Python Basic: for loops, range(), regular shapes, running totals, averages and growing patterns, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "for-loops",
+      "lesson": "repeating-with-for",
+      "title": "Repeating with a for loop",
+      "intro": "<p>A <strong>loop</strong> repeats lines of code, so you write them only once. It is like singing a chorus again without writing it out again. A <code>for</code> loop repeats a set number of times.</p>",
+      "terms": [
+        {
+          "term": "Iteration",
+          "say": "Repeating code. Each time the code runs is called one iteration."
+        },
+        {
+          "term": "For loop",
+          "say": "A loop that repeats its indented lines a set number of times.",
+          "eg": "for i in range(4):",
+          "mark": "for"
+        }
+      ],
+      "steps": [
+        "Look for the part of your program that happens again and again.",
+        "Type <code>for i in range( ):</code> with the number of repeats inside the brackets.",
+        "End the line with a colon <code>:</code>",
+        "Indent the lines to repeat by 4 spaces.",
+        "Lines that run once, after the loop, are not indented."
+      ],
+      "images": [
+        {
+          "src": "python-course/for-loop-flow.svg",
+          "alt": "A flowchart of a for loop. The program asks whether there is another value left. If yes, it runs the loop body and goes back to ask again. If no, it carries on after the loop.",
+          "width": 640,
+          "height": 480,
+          "caption": "The loop keeps going until there are no values left."
+        }
+      ],
+      "example": {
+        "title": "drawing stairs",
+        "intro": "<p>One step of a staircase is drawn four times.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "t.color(\"brown\")",
+          "for i in range(4):",
+          "    t.forward(40)",
+          "    t.left(90)",
+          "    t.forward(40)",
+          "    t.right(90)"
+        ],
+        "explain": [
+          "The loop runs 4 times, so there are 4 steps.",
+          "Each iteration draws one flat part and one upright part.",
+          "<code>t.right(90)</code> turns the turtle to face right again, ready for the next step."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for i in range(3)\n    print(\"Knock\")",
+          "why": "The colon is missing at the end of the <code>for</code> line. Python shows a <strong>SyntaxError</strong>.",
+          "right": "for i in range(3):\n    print(\"Knock\")"
+        },
+        {
+          "wrong": "for i in range(3):\nprint(\"Knock\")",
+          "why": "The line to repeat is not indented. Python shows a <strong>SyntaxError</strong>.",
+          "right": "for i in range(3):\n    print(\"Knock\")"
+        },
+        {
+          "wrong": "for i in range(3):\n    print(\"Knock\")\n    print(\"Come in\")",
+          "why": "There is no error, but <code>Come in</code> is shown 3 times. Remove its indent to show it once.",
+          "right": "for i in range(3):\n    print(\"Knock\")\nprint(\"Come in\")"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Three cheers",
+          "task": "<p>Use a loop to print <code>Hip hip</code> and then <code>Hooray!</code> three times. After the loop, print <code>Well done</code> once.</p>",
+          "starter": [
+            "# Three cheers",
+            "# Write your loop here"
+          ],
+          "solution": [
+            "# Three cheers",
+            "for i in range(3):",
+            "    print(\"Hip hip\")",
+            "    print(\"Hooray!\")",
+            "print(\"Well done\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Both cheer lines are indented, so they repeat together.</li><li>The last line runs once.</li></ul>",
+          "out": [
+            "Hooray!",
+            "Well done"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Dashed line",
+          "task": "<p>Draw a dashed line with 6 dashes. Each dash is 20 pixels long. Each gap is 15 pixels long.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# Draw 6 dashes with a loop"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "for i in range(6):",
+            "    t.forward(20)",
+            "    t.penup()",
+            "    t.forward(15)",
+            "    t.pendown()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Lift the pen to make a gap.</li><li>Put the pen down again before the next dash.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Snowflake",
+          "task": "<p>Draw a snowflake with 6 arms in blue. Each arm is 90 pixels long. Come back to the middle after each arm, then turn left 60 degrees. After the loop, print <code>Finished</code>.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.color(\"blue\")",
+            "# Draw the 6 arms"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.color(\"blue\")",
+            "for i in range(6):",
+            "    t.forward(90)",
+            "    t.backward(90)",
+            "    t.left(60)",
+            "print(\"Finished\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li><code>t.backward(90)</code> takes the turtle back to the middle.</li><li>Six turns of 60 degrees make one full turn.</li></ul>",
+          "out": [
+            "Finished"
+          ]
+        }
+      ],
+      "remember": [
+        "<strong>Iteration</strong> means repeating code. A <code>for</code> loop repeats a set number of times.",
+        "Only the indented lines repeat.",
+        "The first line that is not indented runs once, after the loop."
+      ]
+    },
+    {
+      "id": "range",
+      "lesson": "counting-with-range",
+      "title": "Counting with range()",
+      "intro": "<p><code>range()</code> gives the loop a list of numbers to count through. You choose where it starts, where it stops and how big each jump is. The loop variable holds the current number, so you can use it in your code.</p>",
+      "terms": [
+        {
+          "term": "Loop variable",
+          "say": "The variable in a for line. It changes on every iteration.",
+          "eg": "for i in range(4):",
+          "mark": "i"
+        },
+        {
+          "term": "Step",
+          "say": "The third number in range(). It says how much to add each time.",
+          "eg": "range(10, 40, 10)",
+          "mark": "10)"
+        }
+      ],
+      "steps": [
+        "One number, <code>range(4)</code>, counts 0, 1, 2, 3.",
+        "Two numbers, <code>range(3, 7)</code>, give the start and the stop: 3, 4, 5, 6.",
+        "Three numbers add a step: <code>range(10, 40, 10)</code> gives 10, 20, 30.",
+        "A negative step counts down.",
+        "The stop number is never used, so choose one just past your last number."
+      ],
+      "images": [
+        {
+          "src": "python-course/range-number-line.svg",
+          "alt": "A number line from 0 to 8. The numbers 1, 2, 3, 4 and 5 are highlighted. An arrow marks the start at 1 and another marks the stop at 6, which is not used.",
+          "width": 640,
+          "height": 480,
+          "caption": "The start is used. The stop is not."
+        }
+      ],
+      "example": {
+        "title": "a bus and a street",
+        "intro": "<p>One loop counts up house numbers. The other counts down bus stops.</p>",
+        "code": [
+          "for house in range(2, 9, 2):",
+          "    print(\"House\", house)",
+          "for stops in range(3, 0, -1):",
+          "    print(\"Stops left:\", stops)",
+          "print(\"Your stop!\")"
+        ],
+        "explain": [
+          "The first loop shows houses 2, 4, 6 and 8.",
+          "The second loop shows 3, 2 and 1 stops left.",
+          "It stops before 0, then <code>Your stop!</code> is printed once."
+        ],
+        "out": [
+          "House 8",
+          "Stops left: 1",
+          "Your stop!"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for n in range(3, 9):\n    print(n)",
+          "why": "You wanted 3 to 9, but there is no 9. There is no error: <code>range()</code> stops before the second number.",
+          "right": "for n in range(3, 10):\n    print(n)"
+        },
+        {
+          "wrong": "for n in range(10, 0):\n    print(n)",
+          "why": "Nothing is printed, and there is no error. To count down, you need a negative step.",
+          "right": "for n in range(10, 0, -1):\n    print(n)"
+        },
+        {
+          "wrong": "for n in range(3):\n    print(\"n\")",
+          "why": "The quote marks make it text, so it shows the letter <code>n</code> three times. Leave them out to show the number.",
+          "right": "for n in range(3):\n    print(n)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Page numbers",
+          "task": "<p>Print the page numbers from 11 to 15, one on each line.</p>",
+          "starter": [
+            "# Print pages 11 to 15"
+          ],
+          "solution": [
+            "for page in range(11, 16):",
+            "    print(page)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The stop number is 16, so 15 is the last number.</li></ul>",
+          "out": [
+            "11\n",
+            "15\n"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Counting in fives",
+          "task": "<p>Print 5, 10, 15 and so on, up to 50. Use a step.</p>",
+          "starter": [
+            "# Count in fives up to 50"
+          ],
+          "solution": [
+            "for n in range(5, 51, 5):",
+            "    print(n)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The step is 5.</li><li>The stop is 51, so that 50 is included.</li></ul>",
+          "out": [
+            "5\n",
+            "50\n"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Kitchen timer",
+          "task": "<p>Count down from 60 to 0 in tens, printing lines like <code>Seconds: 60</code>. The last one is <code>Seconds: 0</code>. Then print <code>Ding!</code></p>",
+          "starter": [
+            "# Kitchen timer"
+          ],
+          "solution": [
+            "for s in range(60, -1, -10):",
+            "    print(\"Seconds:\", s)",
+            "print(\"Ding!\")"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The step is -10.</li><li>The stop is -1, so that 0 is included.</li></ul>",
+          "out": [
+            "Seconds: 0",
+            "Ding!"
+          ]
+        }
+      ],
+      "remember": [
+        "<code>range(5)</code> counts 0, 1, 2, 3, 4. It starts at 0.",
+        "<code>range(1, 6)</code> counts 1 to 5. It stops <strong>before</strong> the second number.",
+        "<code>range(2, 11, 2)</code> counts in steps of 2. A negative step counts down."
+      ]
+    },
+    {
+      "id": "regular-shapes",
+      "lesson": "shapes-with-any-number-of-sides",
+      "title": "Shapes with any number of sides",
+      "intro": "<p>A <strong>regular shape</strong> has sides of equal length and the same turn at every corner. To get back to the start, the turtle turns 360 degrees in total. So one loop can draw any regular shape.</p>",
+      "terms": [
+        {
+          "term": "Regular shape",
+          "say": "A shape whose sides are all the same length and whose corners are all the same."
+        }
+      ],
+      "steps": [
+        "Store the number of sides in a variable called <code>sides</code>.",
+        "Repeat with <code>for i in range(sides):</code>",
+        "Inside the loop, move forward by the length of one side.",
+        "Then turn by <code>360 / sides</code> degrees.",
+        "Change the value of <code>sides</code> to get a new shape."
+      ],
+      "images": [
+        {
+          "src": "python-course/polygon-turn.svg",
+          "alt": "A hexagon with six equal sides. At one corner, an arrow shows the turn of 60 degrees. The text says 360 divided by 6 is 60 degrees at every corner.",
+          "width": 640,
+          "height": 480,
+          "caption": "For a hexagon, each turn is 360 / 6 = 60 degrees."
+        }
+      ],
+      "example": {
+        "title": "a stop sign",
+        "intro": "<p>A stop sign has 8 sides. This one is filled with red.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "sides = 8",
+          "t.fillcolor(\"red\")",
+          "t.begin_fill()",
+          "for i in range(sides):",
+          "    t.forward(50)",
+          "    t.left(360 / sides)",
+          "t.end_fill()"
+        ],
+        "explain": [
+          "The turn is 360 / 8 = 45 degrees.",
+          "<code>t.begin_fill()</code> goes before the loop.",
+          "<code>t.end_fill()</code> is not indented, so it runs once, when the shape is complete."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for i in range(3):\n    t.forward(80)\n    t.left(60)",
+          "why": "60 is the angle inside the triangle, not the turn. There is no error, but the shape does not close.",
+          "right": "for i in range(3):\n    t.forward(80)\n    t.left(120)"
+        },
+        {
+          "wrong": "for i in range(4):\n    t.forward(50)\n    t.left(360 * 4)",
+          "why": "The turn uses <code>*</code> instead of <code>/</code>. The turtle spins round fully each time, so it draws one straight line.",
+          "right": "for i in range(4):\n    t.forward(50)\n    t.left(360 / 4)"
+        },
+        {
+          "wrong": "sides = 6\nfor i in range(4):\n    t.forward(50)\n    t.left(360 / sides)",
+          "why": "The loop repeats 4 times, so only 4 of the 6 sides are drawn. Use <code>sides</code> in both places.",
+          "right": "sides = 6\nfor i in range(sides):\n    t.forward(50)\n    t.left(360 / sides)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Nine sides",
+          "task": "<p>Draw a shape with 9 sides. Each side is 40 pixels long.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sides = 9",
+            "# Draw the shape"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sides = 9",
+            "for i in range(sides):",
+            "    t.forward(40)",
+            "    t.left(360 / sides)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The turn is 360 / 9 = 40 degrees.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Choose the size",
+          "task": "<p>Ask the user how long each side should be. Then draw a triangle with sides of that length, filled with yellow.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = int(input(\"Side? \"))"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = int(input(\"Side? \"))",
+            "t.fillcolor(\"yellow\")",
+            "t.begin_fill()",
+            "for i in range(3):",
+            "    t.forward(size)",
+            "    t.left(360 / 3)",
+            "t.end_fill()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li><code>int()</code> changes the typed text into a number.</li><li>The fill starts before the loop and ends after it.</li></ul>",
+          "inputs": [
+            "100"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Same distance round",
+          "task": "<p>Ask for the number of sides. Make each side <code>360 / sides</code> pixels long, so the distance all the way round is 360 pixels. Print the turn angle, then draw the shape.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sides = int(input(\"Sides? \"))",
+            "# Work out the turn and side"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sides = int(input(\"Sides? \"))",
+            "turn = 360 / sides",
+            "print(\"Turn:\", turn)",
+            "for i in range(sides):",
+            "    t.forward(360 / sides)",
+            "    t.left(turn)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Here the side length and the turn are the same number.</li><li>For 9 sides, both are 40.0.</li></ul>",
+          "inputs": [
+            "9"
+          ],
+          "out": [
+            "Turn: 40.0"
+          ]
+        }
+      ],
+      "remember": [
+        "A regular shape turns <code>360 / sides</code> degrees at each corner.",
+        "Put the number of sides in a variable, then one loop can draw any shape."
+      ]
+    },
+    {
+      "id": "totals-and-averages",
+      "lesson": "totals-and-counts",
+      "title": "Totals and averages",
+      "intro": "<p>A loop can add up numbers, like a till adding prices. You keep a <strong>running total</strong> and add each new value to it. Divide the total by how many values there are to get the average.</p>",
+      "terms": [
+        {
+          "term": "Running total",
+          "say": "A variable that grows as the loop adds a new value to it each time.",
+          "eg": "total = total + score",
+          "mark": "total + score"
+        },
+        {
+          "term": "Average",
+          "say": "The total divided by how many values there are.",
+          "eg": "average = total / amount",
+          "mark": "total / amount"
+        }
+      ],
+      "steps": [
+        "Set <code>total = 0</code> before the loop.",
+        "Get each value inside the loop.",
+        "Add it with <code>total = total + value</code>, also inside the loop.",
+        "After the loop, print the total.",
+        "For the average, divide the total by the number of values."
+      ],
+      "images": [
+        {
+          "src": "python-course/running-total.svg",
+          "alt": "A trace table for a running total. total starts at 0. Then n is 1, 2, 3, 4 and 5, and total becomes 1, 3, 6, 10 and finally 15.",
+          "width": 640,
+          "height": 480,
+          "caption": "The total changes once on each iteration."
+        }
+      ],
+      "example": {
+        "title": "pages read",
+        "intro": "<p>A reader types how many pages they read on 3 days.</p>",
+        "code": [
+          "days = 3",
+          "total = 0",
+          "for i in range(days):",
+          "    n = int(input(\"Pages: \"))",
+          "    total = total + n",
+          "print(\"Total:\", total)",
+          "print(\"Average:\", total / days)"
+        ],
+        "explain": [
+          "Suppose you type 12, 20 and 16.",
+          "The total grows from 0 to 12, then 32, then 48.",
+          "The average is 48 / 3, which Python shows as <code>16.0</code>."
+        ],
+        "inputs": [
+          "12",
+          "20",
+          "16"
+        ],
+        "out": [
+          "Total: 48",
+          "Average: 16.0"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "total = 0\nfor n in range(1, 5):\n    total = n\nprint(total)",
+          "why": "This shows 4, not 10. Each iteration replaces the total instead of adding to it.",
+          "right": "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)"
+        },
+        {
+          "wrong": "for n in range(1, 5):\n    total = total + n",
+          "why": "<code>total</code> was never given a starting value, so Python shows a <strong>NameError</strong>.",
+          "right": "total = 0\nfor n in range(1, 5):\n    total = total + n"
+        },
+        {
+          "wrong": "total = 0\nx = input(\"Number: \")\ntotal = total + x",
+          "why": "<code>input()</code> gives text, and text cannot be added to a number. Python shows a <strong>TypeError</strong>.",
+          "right": "total = 0\nx = int(input(\"Number: \"))\ntotal = total + x"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Even numbers",
+          "task": "<p>Add up the even numbers 2, 4, 6, 8 and 10 with a loop. Print the total like this: <code>Total: 30</code></p>",
+          "starter": [
+            "total = 0",
+            "# Add the even numbers"
+          ],
+          "solution": [
+            "total = 0",
+            "for n in range(2, 11, 2):",
+            "    total = total + n",
+            "print(\"Total:\", total)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>A step of 2 gives the even numbers.</li></ul>",
+          "out": [
+            "Total: 30"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Goals scored",
+          "task": "<p>Ask for the goals a team scored in 5 matches. Print <code>Total:</code> with the total, and <code>Average:</code> with the average.</p>",
+          "starter": [
+            "total = 0",
+            "# Ask about 5 matches"
+          ],
+          "solution": [
+            "total = 0",
+            "for i in range(5):",
+            "    g = int(input(\"Goals: \"))",
+            "    total = total + g",
+            "print(\"Total:\", total)",
+            "print(\"Average:\", total / 5)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Ask inside the loop.</li><li>Print after the loop.</li></ul>",
+          "inputs": [
+            "2",
+            "0",
+            "3",
+            "1",
+            "4"
+          ],
+          "out": [
+            "Total: 10",
+            "Average: 2.0"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Savings jar",
+          "task": "<p>Ask how many friends are saving. Then ask what each one saved. Print the total, then the average rounded to 1 decimal place.</p>",
+          "starter": [
+            "num = int(input(\"Friends? \"))",
+            "# Add up the savings"
+          ],
+          "solution": [
+            "num = int(input(\"Friends? \"))",
+            "total = 0",
+            "for i in range(num):",
+            "    s = int(input(\"Saved: \"))",
+            "    total = total + s",
+            "print(\"Total:\", total)",
+            "avg = total / num",
+            "print(\"Average:\", round(avg, 1))"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The loop repeats once for each friend.</li><li><code>round(avg, 1)</code> keeps 1 decimal place.</li></ul>",
+          "inputs": [
+            "3",
+            "5",
+            "8",
+            "4"
+          ],
+          "out": [
+            "Total: 17",
+            "Average: 5.7"
+          ]
+        }
+      ],
+      "remember": [
+        "A <strong>running total</strong> starts at 0 before the loop. Inside the loop, <code>total = total + n</code>.",
+        "The average is the total divided by how many values there are."
+      ]
+    },
+    {
+      "id": "growing-patterns",
+      "lesson": "patterns-with-loops",
+      "title": "Patterns that change",
+      "intro": "<p>A loop can change a variable each time it runs. If each line is longer than the last, the turtle draws a <strong>spiral</strong>. You can also use <code>goto()</code> to move to a new place before drawing.</p>",
+      "terms": [
+        {
+          "term": "Spiral",
+          "say": "A line that winds round and gets further from the middle, or closer to it."
+        },
+        {
+          "term": "goto(x, y)",
+          "say": "A command that moves the turtle straight to the point x, y.",
+          "eg": "t.goto(50, 0)",
+          "mark": "goto"
+        }
+      ],
+      "steps": [
+        "Give the variable a starting value before the loop.",
+        "Use the variable inside the loop, for example as a length.",
+        "Change the variable at the end of the loop, still indented.",
+        "To move without drawing, use <code>t.penup()</code>, then <code>t.goto()</code>, then <code>t.pendown()</code>."
+      ],
+      "images": [
+        {
+          "src": "python-course/loop-inside-outside.svg",
+          "alt": "Inside and outside a loop. The two lines indented by 4 spaces under for i in range(3): are inside the loop and repeat 3 times. The last line, t.forward(80), is not indented, so it runs once, after the loop.",
+          "width": 640,
+          "height": 480,
+          "caption": "A line that changes a value must be indented if it should run every time."
+        }
+      ],
+      "example": {
+        "title": "a triangle spiral",
+        "intro": "<p>The turn is always 120 degrees, but each side grows.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "t.color(\"blue\")",
+          "size = 10",
+          "for i in range(15):",
+          "    t.forward(size)",
+          "    t.left(120)",
+          "    size = size + 8"
+        ],
+        "explain": [
+          "The first side is 10 pixels long.",
+          "Each new side is 8 pixels longer than the one before.",
+          "The 15th side is 122 pixels long."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for i in range(9):\n    size = 10\n    t.forward(size)\n    size = size + 8",
+          "why": "<code>size</code> goes back to 10 every time, so the lines never grow. Set it before the loop.",
+          "right": "size = 10\nfor i in range(9):\n    t.forward(size)\n    size = size + 8"
+        },
+        {
+          "wrong": "size = 10\nfor i in range(9):\n    t.forward(size)\n    size + 8",
+          "why": "<code>size + 8</code> works out a number but does not store it. There is no error, but nothing grows.",
+          "right": "size = 10\nfor i in range(9):\n    t.forward(size)\n    size = size + 8"
+        },
+        {
+          "wrong": "t.goto(100, 50)",
+          "why": "If the pen is down, <code>goto()</code> draws a line on the way. Lift the pen first.",
+          "right": "t.penup()\nt.goto(100, 50)\nt.pendown()"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Spiral inwards",
+          "task": "<p>Draw 12 lines, turning left 90 degrees after each. The first line is 100 pixels. Each line is 8 pixels shorter than the one before.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = 100",
+            "# Draw 12 shrinking lines"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = 100",
+            "for i in range(12):",
+            "    t.forward(size)",
+            "    t.left(90)",
+            "    size = size - 8"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Taking 8 away makes the spiral wind inwards.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Fence posts",
+          "task": "<p>Draw 5 upright lines, each 80 pixels tall. The first goes from (-100, 0) to (-100, 80). Each next one is 50 pixels further right.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "x = -100",
+            "# Draw 5 posts"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "x = -100",
+            "for i in range(5):",
+            "    t.penup()",
+            "    t.goto(x, 0)",
+            "    t.pendown()",
+            "    t.goto(x, 80)",
+            "    x = x + 50"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The first <code>goto()</code> moves with the pen up.</li><li>The second one draws the post.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Hexagon spiral",
+          "task": "<p>Draw 24 lines, turning left 60 degrees after each. The first is 4 pixels and each is 4 pixels longer. Add up the lengths and print <code>Total:</code> with the answer.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = 4",
+            "total = 0",
+            "# Draw the spiral"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "size = 4",
+            "total = 0",
+            "for i in range(24):",
+            "    t.forward(size)",
+            "    t.left(60)",
+            "    total = total + size",
+            "    size = size + 4",
+            "print(\"Total:\", total)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Add to the total before you change <code>size</code>.</li><li>The total is 1200.</li></ul>",
+          "out": [
+            "Total: 1200"
+          ]
+        }
+      ],
+      "remember": [
+        "Change a variable inside the loop, such as <code>size = size + 5</code>, and the drawing can grow each time.",
+        "<code>goto(x, y)</code> moves the turtle straight to a point."
+      ]
+    }
+  ]
+}

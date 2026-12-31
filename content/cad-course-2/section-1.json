@@ -1,0 +1,876 @@
+{
+ "lessons": [
+  {
+   "id": "duplicate-and-repeat",
+   "title": "Duplicate and Repeat",
+   "summary": "See what is new in this course, then make a row of equal pegs with one button.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make it fit",
+     "html": "<p>You can already build with shapes, exact sizes, holes, groups and text. Now you will make parts that are <strong>equally spaced</strong>, parts that <strong>match</strong> and parts that <strong>fit together</strong>.</p><p>You start with a warm-up: a row of five pegs. Then you make a pen block, a stencil sign, a wall hook, a box with a lid and a design of your own.</p>",
+     "image": {
+      "src": "cad-course-2/pegs.webp",
+      "alt": "A flat blue strip with five short orange pegs standing in a row on it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "How to read the steps",
+     "html": "<p>The steps in this course are shorter. Two words stand for three numbers each.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">In the steps</th><th scope=\"col\">What you type</th></tr></thead><tbody><tr><td>Size: 8, 8, 12</td><td>Width 8, Depth 8, Height 12</td></tr><tr><td>Position: -36, 0, 3</td><td>Left / right -36, Front / back 0, Above base 3</td></tr></tbody></table></div><p>Type the numbers in that order. The position boxes are under <strong>Position and turn</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Size",
+       "say": "Width, Depth, Height"
+      },
+      {
+       "code": "Position",
+       "say": "Left / right, Front / back, Above base"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Duplicate",
+     "html": "<p><strong>Duplicate</strong> makes a copy of the selected shape, with the same size and colour.</p><!--term--><p>It can also repeat a move:</p><ol><li>Press <strong>Duplicate</strong>.</li><li>Type the new place for the copy.</li><li>Press <strong>Duplicate</strong> again straight away. The next copy moves by the same amount.</li></ol>",
+     "terms": [
+      {
+       "word": "Duplicate",
+       "say": "To make an exact copy of a shape.",
+       "eg": "Five equal pegs"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/tool-duplicate.webp",
+      "alt": "The 3D tool with the Duplicate button outlined. A blue strip holds two orange pegs, and the copy is selected.",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Duplicate",
+       "say": "Copies the selected shape, and can repeat the last move"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A peg is at Left / right -36. You duplicate it and move the copy to -18. Then you press Duplicate again. Where is the third peg?",
+     "options": [
+      "0",
+      "-18",
+      "-36",
+      "18"
+     ],
+     "answer": 0,
+     "explain": "The copy moved 18 mm to the right, so the next copy moves 18 mm to the right again: -18 + 18 = 0.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Warm-up: a row of pegs",
+     "html": "<p>Five pegs by hand would mean typing five sizes and five places. Duplicate does most of the work.</p><ol><li>Press <strong>Box</strong>. Size: <strong>90, 20, 4</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Blue</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>8, 8, 12</strong>. Position: <strong>−⁠36, 0, 3</strong>. Pick <strong>Orange</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>−⁠18, 0, 3</strong>.</li><li>Press <strong>Duplicate</strong> three more times. Each new copy moves by the same 18 mm.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "pegs",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           90,
+           20,
+           4
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#1c7ed6"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           12
+          ],
+          "at": [
+           -36,
+           0
+          ],
+          "above": 3,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           12
+          ],
+          "at": [
+           -18,
+           0
+          ],
+          "above": 3,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           12
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           12
+          ],
+          "at": [
+           18,
+           0
+          ],
+          "above": 3,
+          "color": "#f08c00"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           8,
+           8,
+           12
+          ],
+          "at": [
+           36,
+           0
+          ],
+          "above": 3,
+          "color": "#f08c00"
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "pegs",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has 5 pegs: 8 mm wide and 12 mm high",
+       "fail": "Press Duplicate to add more pegs. You need 5.",
+       "kind": "cylinder",
+       "size": [
+        8,
+        8,
+        12
+       ],
+       "min": 5
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "match",
+       "label": "The pegs are 18 mm apart",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 90, 20, 4. Position: 0, 0, 0. Pick Blue.",
+      "Press Cylinder. Size: 8, 8, 12. Position: −⁠36, 0, 3. Pick Orange.",
+      "Press Duplicate. Position: −⁠18, 0, 3.",
+      "Press Duplicate three more times. Each new copy moves by the same 18 mm.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "Are the copies in the wrong places? Press Undo. After you move the first copy, do not press anything else before you press Duplicate again.",
+     "done": "You have five equal pegs, all 18 mm apart.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/pegs.webp",
+      "alt": "A flat blue strip with five short orange pegs standing in a row on it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Copies are quick, and they are exactly the same as the first shape.</p>",
+     "remember": [
+      "Size means Width, Depth, Height.",
+      "Position means Left / right, Front / back, Above base.",
+      "Duplicate, move the copy, then Duplicate again to repeat the move."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-pen-block",
+   "title": "The Pen Block",
+   "summary": "Work out equal spacing, then cut a row of four pen holes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>A pen block is a heavy block with holes that hold your pens upright. Yours has two rows of four holes.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th></tr></thead><tbody><tr><td>Block</td><td>Box with rounded edges</td><td>96, 56, 40</td></tr><tr><td>Each hole</td><td>Cylinder, made a hole</td><td>12, 12, 50</td></tr></tbody></table></div><p>The holes start 5 mm above the plate, so the block has a floor.</p>",
+     "image": {
+      "src": "cad-course-2/pen-3.webp",
+      "alt": "A teal block with rounded edges and two rows of four round holes in its top.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Spacing: middle to middle",
+     "html": "<p>Positions give the <strong>middle</strong> of a shape. So we measure spacing from the middle of one hole to the middle of the next.</p><!--term--><p>Spacing = hole width + gap between the holes. For us: 12 + 10 = <strong>22 mm</strong>.</p>",
+     "terms": [
+      {
+       "word": "Spacing",
+       "say": "The distance from the middle of one thing to the middle of the next.",
+       "eg": "22 mm between pen holes"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/spacing.svg",
+      "alt": "Four round holes in a row, seen from above. Each hole is 12 mm wide, there is a gap of 10 mm between two holes, and the middles are 22 mm apart.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Spacing",
+       "say": "Middle to middle: width + gap"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Holes are 8 mm wide. You want a gap of 6 mm between them. How far apart are their middles?",
+     "options": [
+      "14 mm",
+      "6 mm",
+      "8 mm",
+      "2 mm"
+     ],
+     "answer": 0,
+     "explain": "Add the width and the gap: 8 + 6 = 14 mm.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Pen block 1: the block and one hole",
+     "html": "<p>Start with the block and the first hole. Rounded edges make the block nicer to hold.</p><ol><li>Press <strong>Box</strong>. Size: <strong>96, 56, 40</strong>. <strong>Rounded edges</strong>: <strong>3</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Teal</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>12, 12, 50</strong>. Position: <strong>−⁠33, −⁠12, 5</strong>. Press <strong>Make hole</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "penblock",
+      "answer": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         96,
+         56,
+         40
+        ],
+        "params": {
+         "round": 3
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         -33,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       }
+      ],
+      "run": "penblock",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a block: 96 × 56 × 40 mm, with rounded edges",
+       "fail": "Press Box to add the block.",
+       "kind": "box",
+       "size": [
+        96,
+        56,
+        40
+       ],
+       "round": 3
+      },
+      {
+       "type": "match",
+       "label": "The first hole is in the right place",
+       "fail": "Add a cylinder and press Make hole.",
+       "holes": true
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 96, 56, 40. Rounded edges: 3. Position: 0, 0, 0. Pick Teal.",
+      "Press Cylinder. Size: 12, 12, 50. Position: −⁠33, −⁠12, 5. Press Make hole."
+     ],
+     "hint": "Is the cylinder solid? Select it and press Make hole. Check that the minus signs are in its Position.",
+     "done": "The first hole is in place. It will cut when you group it later.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/pen-1.webp",
+      "alt": "A teal block with rounded edges. One grey, see-through cylinder stands in it near the left end.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "code",
+     "title": "Pen block 2: a row of holes",
+     "html": "<p>The other three holes are copies, each 22 mm further to the right.</p><ol><li>In <strong>Shapes in your design</strong>, press <strong>Cylinder (hole)</strong>. Press <strong>Duplicate</strong>. Position: <strong>−⁠11, −⁠12, 5</strong>.</li><li>Press <strong>Duplicate</strong> two more times.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "penblock",
+      "answer": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         96,
+         56,
+         40
+        ],
+        "params": {
+         "round": 3
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         -33,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         -11,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         11,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         33,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       }
+      ],
+      "run": "penblock",
+      "stand": 2,
+      "start": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         96,
+         56,
+         40
+        ],
+        "params": {
+         "round": 3
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         -33,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has 4 holes: 12 mm wide",
+       "fail": "Press Duplicate to add more holes. You need 4.",
+       "kind": "cylinder",
+       "hole": true,
+       "size": [
+        12,
+        12,
+        50
+       ],
+       "min": 4
+      },
+      {
+       "type": "match",
+       "label": "The holes are 22 mm apart",
+       "fail": "Press Duplicate to copy the hole.",
+       "holes": true
+      }
+     ],
+     "solution": [
+      "In Shapes in your design, press Cylinder (hole). Press Duplicate. Position: −⁠11, −⁠12, 5.",
+      "Press Duplicate two more times."
+     ],
+     "hint": "Is the spacing wrong? Undo the copies. Duplicate once, type the position, then press Duplicate twice more with nothing in between.",
+     "done": "You have a row of four holes, equally spaced.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/pen-2.webp",
+      "alt": "A teal block with rounded edges and a row of four grey, see-through cylinders standing in it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Do not group yet. The row has one more job in the next lesson.</p>",
+     "remember": [
+      "Positions give the middle of a shape.",
+      "Spacing is the width of a hole plus the gap."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut-a-whole-row",
+   "title": "Cut a Whole Row",
+   "summary": "Group four holes into one cutter, copy it and finish the pen block.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A group of holes is one cutter",
+     "html": "<p>You can group holes with each other. The result is one hole shape with several parts.</p><!--term--><ul><li>It moves as one shape.</li><li>One press of <strong>Duplicate</strong> copies every hole in it.</li><li>When you group it with a solid, all the holes cut at once.</li></ul>",
+     "terms": [
+      {
+       "word": "Cutter",
+       "say": "A hole shape, or a group of holes, that you use to cut.",
+       "eg": "A row of four holes"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/tool-group-holes.webp",
+      "alt": "Four grey holes grouped together in a teal block. The list of shapes is outlined and shows Box and Group (hole).",
+      "width": 1200,
+      "height": 768
+     },
+     "cheat": [
+      {
+       "code": "Cutter",
+       "say": "A group of holes that moves, copies and cuts as one"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A cutter has 4 holes. You duplicate it once, move the copy and group both with a block. How many holes does the block get?",
+     "options": [
+      "8",
+      "4",
+      "2",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "Each cutter has 4 holes, and you have two cutters: 4 + 4 = 8.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Pen block 3: two rows",
+     "html": "<p>Make the row into one cutter, copy it for the second row, then cut both.</p><ol><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press all four <strong>Cylinder (hole)</strong> shapes. Press <strong>Group</strong>. Now the row is one cutter.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, 12, 5</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "penblock",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           96,
+           56,
+           40
+          ],
+          "params": {
+           "round": 3
+          },
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#0c8599"
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             -33,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             -11,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             11,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             33,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true
+         },
+         {
+          "group": [
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             -33,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             -11,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             11,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             12,
+             12,
+             50
+            ],
+            "at": [
+             33,
+             -12
+            ],
+            "above": 5,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true,
+          "at": [
+           0,
+           12
+          ],
+          "above": 5
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "penblock",
+      "stand": 3,
+      "start": [
+       {
+        "t": "box",
+        "name": "Box",
+        "size": [
+         96,
+         56,
+         40
+        ],
+        "params": {
+         "round": 3
+        },
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#0c8599"
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         -33,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         -11,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         11,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       },
+       {
+        "t": "cylinder",
+        "name": "Cylinder",
+        "size": [
+         12,
+         12,
+         50
+        ],
+        "at": [
+         33,
+         -12
+        ],
+        "above": 5,
+        "hole": true
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has 8 holes",
+       "fail": "Copy the row of holes, so there are two rows.",
+       "kind": "cylinder",
+       "hole": true,
+       "min": 8
+      },
+      {
+       "type": "cut",
+       "label": "The holes are cut",
+       "fail": "Group the holes with the block."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Select several, then None. In Shapes in your design, press all four Cylinder (hole) shapes. Press Group. Now the row is one cutter.",
+      "Press Duplicate. Position: 0, 12, 5.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "Only one hole copied? You duplicated a single cylinder. Press Undo, then group the four holes before you press Duplicate.",
+     "done": "Your pen block is finished, with eight equal holes.",
+     "project": true,
+     "image": {
+      "src": "cad-course-2/pen-3.webp",
+      "alt": "A teal block with rounded edges and two rows of four round holes in its top.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Build one row well, then copy it. It works for window grids, game boards and vents too.</p>",
+     "remember": [
+      "A group of holes is one cutter.",
+      "Group first, then duplicate the whole row."
+     ]
+    }
+   ]
+  }
+ ]
+}

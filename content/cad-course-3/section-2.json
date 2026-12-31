@@ -1,0 +1,962 @@
+{
+ "lessons": [
+  {
+   "id": "hollow-it-out",
+   "title": "Hollow It Out",
+   "summary": "Start the ball cage: a block with a round room inside and a window on every side.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>This is a ball inside a cage. The ball rolls and spins, but it cannot come out. You print both together, so there is nothing to put together.</p><aside class=\"callout callout-red\"><p><strong>Warning:</strong> a loose ball is a choking risk. This is not for children under 3.</p></aside>",
+     "image": {
+      "src": "cad-course-3/cage-3.webp",
+      "alt": "A rounded purple cage with a round window on each side. A yellow ball sits loose inside it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Cut through the middle",
+     "html": "<p>Look at the drawing. It shows the cage cut in half.</p><ul><li>The block is 50 × 50 and 45 high.</li><li>The round room inside is 47 wide.</li><li>Each window is 32 wide.</li><li>The ball will be 42 wide, so it is too big for any window.</li></ul>",
+     "image": {
+      "src": "cad-course-3/cage-cutaway.svg",
+      "alt": "The cage cut in half from the front, with sizes: 50 wide and 45 high, a room 47 wide, a ball 42 wide, windows 32 wide and a gap of 2.5 mm round the ball.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Three windows, six openings",
+     "html": "<p>One long cylinder goes right through the block and opens two sides. You need one for each direction: up and down, front to back, and left to right.</p><p>For front to back, turn it 90 degrees on X. For left to right, turn it 90 degrees on Y.</p>",
+     "cheat": [
+      {
+       "code": "Turn X 90",
+       "say": "A cylinder points front to back"
+      },
+      {
+       "code": "Turn Y 90",
+       "say": "A cylinder points left to right"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The ball is 42 mm wide and each window is 32 mm wide. Why can the ball not get out?",
+     "options": [
+      "It is wider than every window",
+      "It is joined to the floor",
+      "It is heavier than the cage",
+      "It is taller than the block"
+     ],
+     "answer": 0,
+     "explain": "A ball is the same width in every direction. No way of turning it makes it fit through a 32 mm window.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Cage 1: the room and windows",
+     "html": "<p>The round room leaves space for the ball. The windows let you see it and push it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Cage<br>Box</td><td>Size 50, 50, 45<br>Purple</td><td>0, 0, 0</td></tr><tr><td><strong>B</strong> Room for the ball<br>Sphere</td><td>Size 47, 47, 47<br><strong>Make hole</strong></td><td>0, 0, −⁠3.5</td></tr><tr><td><strong>C</strong> Window, up and down<br>Cylinder</td><td>Size 32, 32, 80<br><strong>Make hole</strong></td><td>0, 0, −⁠20</td></tr><tr><td><strong>D</strong> Window, front to back<br>Cylinder</td><td>Size 32, 32, 80<br>Turn X 90<br><strong>Make hole</strong></td><td>0, 0, 4</td></tr><tr><td><strong>E</strong> Window, left to right<br>Cylinder</td><td>Size 32, 32, 80<br>Turn Y 90<br><strong>Make hole</strong></td><td>0, 0, 4</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong>, <strong>C</strong>, <strong>D</strong> and <strong>E</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
+     "cad": {
+      "name": "cage",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           50,
+           50,
+           45
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "sphere",
+          "name": "Sphere",
+          "size": [
+           47,
+           47,
+           47
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": -3.5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           32,
+           32,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": -20,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           32,
+           32,
+           80
+          ],
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 4,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 3",
+          "size": [
+           32,
+           32,
+           80
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 4,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "cage",
+      "stand": 1
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "The space and the windows are cut",
+       "fail": "Group the holes with the solid shape."
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 50, 50, 45. Position: 0, 0, 0. Pick Purple.",
+      "Press Sphere. Size: 47, 47, 47. Position: 0, 0, −⁠3.5. Press Make hole.",
+      "Press Cylinder. Size: 32, 32, 80. Position: 0, 0, −⁠20. Press Make hole.",
+      "Press Cylinder. Size: 32, 32, 80. Turn X: 90. Position: 0, 0, 4. Press Make hole.",
+      "Press Cylinder. Size: 32, 32, 80. Turn Y: 90. Position: 0, 0, 4. Press Make hole.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "A window is missing? Check the two turned cylinders: one has Turn X 90 and the other Turn Y 90.",
+     "done": "The block is hollow, with six openings.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/cage-1.webp",
+      "alt": "A purple block with a large round window in each face, hollow inside.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>The sphere starts below the plate on purpose. Its middle then sits 20 mm above the plate.</p>",
+     "remember": [
+      "One cylinder through a block opens two sides.",
+      "A part cannot get out of a window that is narrower than the part."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-inside-out-cutter",
+   "title": "The Inside-Out Cutter",
+   "summary": "Make a cutter that keeps only what is inside a ball, and round off the cage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Keep the inside",
+     "html": "<p>A normal hole removes what is inside its shape. This time you want the opposite: keep what is inside a ball and remove the rest.</p><ol><li>Take a block that is much bigger than the cage.</li><li>Cut a ball out of it.</li><li>Make the result a hole.</li><li>Group it with the cage.</li></ol><!--term-->",
+     "image": {
+      "src": "cad-course-3/inside-out.svg",
+      "alt": "Three drawings from the front. A big block with a round space in it is the cutter. The cutter lies over the square cage. The result is a cage with rounded corners.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Inside-out cutter",
+       "say": "A big hole with a space in it, which keeps only what is inside that space.",
+       "eg": "A block with a ball cut out"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Inside-out cutter",
+       "say": "Keeps what is inside a shape and removes the rest"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A hole inside a hole group",
+     "html": "<p>Group the big block with the ball. Then press <strong>Make hole</strong> for the whole group. The button now reads <strong>Make solid</strong>.</p><p>The cage is hard to see behind the big block. Choose shapes in <strong>Shapes in your design</strong> in place of pressing them in the view.</p>",
+     "image": {
+      "src": "cad-course-3/tool-inside-out.webp",
+      "alt": "The 3D CAD Designer with a large grey see-through group round the purple cage. The Make solid button is outlined, so the group is now a hole.",
+      "width": 1200,
+      "height": 768
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You group the cage with the inside-out cutter. Which parts of the cage stay?",
+     "options": [
+      "The parts inside the 66 mm ball",
+      "The parts outside the 66 mm ball",
+      "The parts inside the 32 mm windows",
+      "All of the cage and the big block"
+     ],
+     "answer": 0,
+     "explain": "The cutter is solid hole everywhere except inside the ball. So only the parts of the cage inside the ball are left.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Cage 2: round the corners",
+     "html": "<p>Sharp corners are cut away, so the cage feels round in your hand.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Big block<br>Box</td><td>Size 90, 90, 90<br>Black</td><td>0, 0, −⁠25</td></tr><tr><td><strong>B</strong> Part to keep<br>Sphere</td><td>Size 66, 66, 66<br><strong>Make hole</strong></td><td>0, 0, −⁠13</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Sphere (hole)</strong>. Press <strong>Group</strong>. Then press <strong>Make hole</strong>. This cutter keeps only what is inside the ball.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
+     "cad": {
+      "name": "cage",
+      "answer": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             50,
+             50,
+             45
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#7048e8"
+           },
+           {
+            "t": "sphere",
+            "name": "Sphere",
+            "size": [
+             47,
+             47,
+             47
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -3.5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -20,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "turn": [
+             90,
+             0,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 4,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 3",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 4,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             90,
+             90,
+             90
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -25,
+            "color": "#2b2f36"
+           },
+           {
+            "t": "sphere",
+            "name": "Sphere",
+            "size": [
+             66,
+             66,
+             66
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -13,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "cage",
+      "stand": 2,
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           50,
+           50,
+           45
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#7048e8"
+         },
+         {
+          "t": "sphere",
+          "name": "Sphere",
+          "size": [
+           47,
+           47,
+           47
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": -3.5,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           32,
+           32,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": -20,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 2",
+          "size": [
+           32,
+           32,
+           80
+          ],
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 4,
+          "hole": true
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder 3",
+          "size": [
+           32,
+           32,
+           80
+          ],
+          "turn": [
+           0,
+           90,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 4,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "cut",
+       "label": "The corners are cut round",
+       "fail": "Group the holes with the solid shape."
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Box. Size: 90, 90, 90. Position: 0, 0, −⁠25. Pick Black.",
+      "Press Sphere. Size: 66, 66, 66. Position: 0, 0, −⁠13. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press Box and Sphere (hole). Press Group. Then press Make hole. This cutter keeps only what is inside the ball.",
+      "Press Select several, then All. Press Group."
+     ],
+     "hint": "Did the cage disappear? Press Undo. The big block and the ball must be grouped and made a hole before you group everything.",
+     "done": "The cage is now rounded.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/cage-2.webp",
+      "alt": "The purple cage with round corners, keeping its round window on each side.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can use the same trick with any shape, such as a cylinder or a heart.</p>",
+     "remember": [
+      "A hole inside a hole group leaves a space in the cutter.",
+      "An inside-out cutter keeps only what is inside that space."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trap-the-ball",
+   "title": "Trap the Ball",
+   "summary": "Add a loose ball with a flat foot, so the whole toy prints in one go.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Print in place",
+     "html": "<p><strong>Print in place</strong> means that the moving parts are printed already put together. A gap keeps them from sticking.</p><!--term--><p>The room is 47 wide and the ball is 42 wide. So the gap is (47 - 42) ÷ 2 = <strong>2.5 mm</strong> all round.</p>",
+     "image": {
+      "src": "cad-course-3/cage-cutaway.svg",
+      "alt": "The cage cut in half from the front, showing a gap of 2.5 mm between the ball and the wall of the room, and the flat foot under the ball.",
+      "width": 640,
+      "height": 480
+     },
+     "terms": [
+      {
+       "word": "Print in place",
+       "say": "Printing parts that move as one job, already put together.",
+       "eg": "A ball in a cage"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Print in place",
+       "say": "Moving parts printed already put together"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A flat foot",
+     "html": "<p>A ball touches a flat plate at one tiny point. It could come loose while it prints. So cut 1 mm off the bottom to give it a <strong>flat foot</strong>.</p><!--term--><p>The foot rests on the plate, through the bottom window.</p>",
+     "terms": [
+      {
+       "word": "Flat foot",
+       "say": "A small flat bottom that helps a round part stick to the plate.",
+       "eg": "1 mm cut off a ball"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Flat foot",
+       "say": "A flat bottom that helps a round part stick"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A ball is 30 mm wide, inside a round room that is 36 mm wide. Both have the same middle. How big is the gap round the ball?",
+     "options": [
+      "3 mm",
+      "6 mm",
+      "1.5 mm",
+      "33 mm"
+     ],
+     "answer": 0,
+     "explain": "36 - 30 = 6. The space is shared between two sides, so the gap is 3 mm.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Cage 3: the ball",
+     "html": "<p>The ball is grouped only with its own cutter, so it stays loose from the cage.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Loose ball<br>Sphere</td><td>Size 42, 42, 42<br>Yellow</td><td>0, 0, −⁠1</td></tr><tr><td><strong>B</strong> Flat foot cutter<br>Box</td><td>Size 60, 60, 10<br><strong>Make hole</strong></td><td>0, 0, −⁠10</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Sphere</strong> and <strong>Box (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
+     "cad": {
+      "name": "cage",
+      "answer": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             50,
+             50,
+             45
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#7048e8"
+           },
+           {
+            "t": "sphere",
+            "name": "Sphere",
+            "size": [
+             47,
+             47,
+             47
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -3.5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -20,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "turn": [
+             90,
+             0,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 4,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 3",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 4,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             90,
+             90,
+             90
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -25,
+            "color": "#2b2f36"
+           },
+           {
+            "t": "sphere",
+            "name": "Sphere",
+            "size": [
+             66,
+             66,
+             66
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -13,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "t": "sphere",
+          "name": "Sphere",
+          "size": [
+           42,
+           42,
+           42
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": -1,
+          "color": "#f5c211"
+         },
+         {
+          "t": "box",
+          "name": "Box",
+          "size": [
+           60,
+           60,
+           10
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": -10,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ],
+      "run": "cage",
+      "stand": 3,
+      "start": [
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             50,
+             50,
+             45
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#7048e8"
+           },
+           {
+            "t": "sphere",
+            "name": "Sphere",
+            "size": [
+             47,
+             47,
+             47
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -3.5,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -20,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 2",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "turn": [
+             90,
+             0,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 4,
+            "hole": true
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder 3",
+            "size": [
+             32,
+             32,
+             80
+            ],
+            "turn": [
+             0,
+             90,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 4,
+            "hole": true
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "name": "Box",
+            "size": [
+             90,
+             90,
+             90
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -25,
+            "color": "#2b2f36"
+           },
+           {
+            "t": "sphere",
+            "name": "Sphere",
+            "size": [
+             66,
+             66,
+             66
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": -13,
+            "hole": true
+           }
+          ],
+          "name": "Group",
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "The ball is loose inside the cage",
+       "fail": "It should be in 2 separate parts. Two parts touch, or one is missing. Check the places in the table.",
+       "is": 2
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "match",
+       "label": "Every size and place is right",
+       "fail": "Compare your design with the steps."
+      }
+     ],
+     "solution": [
+      "Press Sphere. Size: 42, 42, 42. Position: 0, 0, −⁠1. Pick Yellow.",
+      "Press Box. Size: 60, 60, 10. Position: 0, 0, −⁠10. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press Sphere and Box (hole). Press Group."
+     ],
+     "hint": "Did the ball join the cage? Press Undo, then group only the Sphere and the Box hole.",
+     "done": "The ball is trapped but free to move.",
+     "project": true,
+     "image": {
+      "src": "cad-course-3/cage-3.webp",
+      "alt": "A rounded purple cage with a loose yellow ball inside it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>In your slicer, leave supports off, or you may not get them out of the cage. The lowest part of the ball may look a bit rough.</p><p><strong>Make it your own:</strong> try smaller windows. Keep them narrower than the ball.</p>",
+     "remember": [
+      "Print in place needs a gap all round the moving part.",
+      "A flat foot helps a ball stick to the plate.",
+      "Print a small test piece and change the gap by 0.1 mm if needed."
+     ]
+    }
+   ]
+  }
+ ]
+}

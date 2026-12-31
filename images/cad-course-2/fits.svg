@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Tight, sliding and loose fits</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="8" y="40" width="200" height="410" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="28.0,180.0 68.0,180.0 68.0,300.0 148.0,300.0 148.0,180.0 188.0,180.0 188.0,330.0 28.0,330.0" fill="#b197fc" stroke="#3b1d8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="72" y="112" width="72" height="186" rx="2" fill="#ffa94d" stroke="#7c2d12" stroke-width="3"/>
+  <text x="108" y="82" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Tight</text>
+  <text x="108" y="376" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">0.1 mm</text>
+  <text x="108" y="408" font-size="19" text-anchor="middle" fill="#1e293b">on each side</text>
+  <rect x="220" y="40" width="200" height="410" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="240.0,180.0 272.0,180.0 272.0,300.0 368.0,300.0 368.0,180.0 400.0,180.0 400.0,330.0 240.0,330.0" fill="#b197fc" stroke="#3b1d8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="284" y="112" width="72" height="186" rx="2" fill="#ffa94d" stroke="#7c2d12" stroke-width="3"/>
+  <text x="320" y="82" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Sliding</text>
+  <text x="320" y="376" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">0.3 mm</text>
+  <text x="320" y="408" font-size="19" text-anchor="middle" fill="#1e293b">on each side</text>
+  <rect x="432" y="40" width="200" height="410" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="452.0,180.0 474.0,180.0 474.0,300.0 590.0,300.0 590.0,180.0 612.0,180.0 612.0,330.0 452.0,330.0" fill="#b197fc" stroke="#3b1d8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="496" y="112" width="72" height="186" rx="2" fill="#ffa94d" stroke="#7c2d12" stroke-width="3"/>
+  <text x="532" y="82" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Loose</text>
+  <text x="532" y="376" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">0.5 mm</text>
+  <text x="532" y="408" font-size="19" text-anchor="middle" fill="#1e293b">on each side</text>
+  <text x="320" y="476" font-size="18" text-anchor="middle" fill="#1e293b">The gaps are drawn larger than they are.</text>
+</svg>

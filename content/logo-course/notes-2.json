@@ -1,0 +1,360 @@
+{
+ "title": "Section 2 Notes: Turning",
+ "summary": "Detailed notes for Section 2 of Logo Basic: turning with RT and LT, degrees, squares, rectangles, triangles and heading, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "turning",
+   "lesson": "right-and-left",
+   "title": "Turning with RT and LT",
+   "intro": "<p><code>RT</code> and <code>LT</code> turn the turtle on the spot. It is like turning your body before you walk a new way. Turning lets you draw corners.</p>",
+   "terms": [
+    {"term": "RIGHT (RT)", "say": "Turns the turtle to its right, without drawing.", "eg": "RT 90", "mark": "RT"},
+    {"term": "LEFT (LT)", "say": "Turns the turtle to its left, without drawing.", "eg": "LT 90", "mark": "LT"}
+   ],
+   "steps": [
+    "Walk with <code>FD</code> to draw a line.",
+    "Turn with <code>RT</code> or <code>LT</code> and a number.",
+    "Walk again. The new line goes the new way.",
+    "Think as if you are the turtle. Your right is its right."
+   ],
+   "images": [{"src": "logo-course/logo-turn-arrows.svg", "alt": "Two drawing areas. On the left, RT 90 turns the turtle from facing up to facing right, like the hands of a clock. On the right, LT 90 turns the turtle from facing up to facing left, the other way round.", "width": 640, "height": 480}, {"src": "logo-course/logo-turn-then-walk.svg", "alt": "The code FD 80, RT 90, FD 80. 1: the turtle walks up. 2: it turns right on the spot. 3: it walks to the right. The two lines meet at a corner.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a little staircase",
+    "intro": "<p>Turn right, then left, then right again to climb some stairs.</p>",
+    "code": ["FD 40", "RT 90", "FD 40", "LT 90", "FD 40", "RT 90", "FD 40"],
+    "explain": [
+     "The turtle walks up to make the first step.",
+     "<code>RT 90</code> turns it to the right, so it walks across.",
+     "<code>LT 90</code> turns it to face up again.",
+     "The same moves make the second step."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "RT90", "why": "There is no space. Logo asks you to put a space between <code>RT</code> and <code>90</code>.", "right": "RT 90"},
+    {"wrong": "FD 50\nRT 90", "why": "No mistake message shows, but there is no second line. <code>RT</code> only turns the turtle.", "right": "FD 50\nRT 90\nFD 50"},
+    {"wrong": "LT\nFD 50", "why": "<code>LT</code> needs a number to say how far to turn. Logo shows a message.", "right": "LT 90\nFD 50"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Up and left",
+     "task": "<p>Walk up <strong>70</strong>. Turn left with <code>LT 90</code>. Walk <strong>110</strong>.</p>",
+     "starter": ["FD 70"],
+     "solution": ["FD 70", "LT 90", "FD 110"],
+     "explain": "<ul class=\"pc-points\"><li><code>LT 90</code> makes the turtle face left.</li><li>The second <code>FD</code> draws the new line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Draw a chair",
+     "task": "<p>Walk up <strong>120</strong>, then go back <strong>60</strong> with <code>BK</code>. Turn right 90 and walk <strong>60</strong>. Turn right 90 and walk <strong>60</strong>.</p>",
+     "starter": ["FD 120", "BK 60"],
+     "solution": ["FD 120", "BK 60", "RT 90", "FD 60", "RT 90", "FD 60"],
+     "explain": "<ul class=\"pc-points\"><li>The first line is the back of the chair.</li><li><code>BK 60</code> takes the turtle to where the seat starts.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Stairs going left",
+     "task": "<p>Draw <strong>3</strong> stairs that climb to the left. For each stair, walk <strong>30</strong>, turn left 90, walk <strong>30</strong> and turn right 90.</p>",
+     "starter": ["FD 30", "LT 90"],
+     "solution": ["FD 30", "LT 90", "FD 30", "RT 90", "FD 30", "LT 90", "FD 30", "RT 90", "FD 30", "LT 90", "FD 30", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>One stair uses four commands.</li><li>Write the same four lines three times.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>RT</strong> turns the turtle right. <strong>LT</strong> turns it left.", "The turtle turns on the spot. It does not draw.", "Turn first, then use <code>FD</code> to walk the new way."]
+  },
+  {
+   "id": "degrees",
+   "lesson": "degrees",
+   "title": "Degrees: how big is a turn?",
+   "intro": "<p>Turns are measured in degrees. The number after <code>RT</code> or <code>LT</code> says how far round to go. A whole circle is 360 degrees.</p>",
+   "terms": [
+    {"term": "Degree", "say": "A tiny piece of a turn. There are 360 in a full circle.", "eg": "RT 45", "mark": "45"},
+    {"term": "Quarter turn", "say": "A turn of 90 degrees. It makes a square corner.", "eg": "RT 90", "mark": "90"},
+    {"term": "Half turn", "say": "A turn of 180 degrees. The turtle faces the opposite way.", "eg": "RT 180", "mark": "180"}
+   ],
+   "steps": [
+    "Decide which way the turtle should face next.",
+    "Use <code>90</code> for a quarter turn.",
+    "Use <code>180</code> to turn back the way you came.",
+    "Use a smaller number, such as <code>45</code>, for a gentle turn."
+   ],
+   "images": [{"src": "logo-course/logo-degree-circle.svg", "alt": "A circle with the turtle in the middle, facing up. Going round to the right: 90 degrees is to the right, 180 is down, 270 is to the left, and 360 is all the way round, back to the start.", "width": 640, "height": 480}, {"src": "logo-course/logo-small-turns.svg", "alt": "Lines going out from the turtle, which faces up. RT 30 is a small turn to the right. RT 45 is a bit bigger. RT 90 is a quarter turn, to the right.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a plus sign",
+    "intro": "<p>Draw one arm, walk back to the middle, then make a quarter turn. Do this four times.</p>",
+    "code": ["FD 60", "BK 60", "RT 90", "FD 60", "BK 60", "RT 90", "FD 60", "BK 60", "RT 90", "FD 60", "BK 60", "RT 90"],
+    "explain": [
+     "<code>FD 60</code> draws one arm of the plus.",
+     "<code>BK 60</code> brings the turtle back to the middle.",
+     "<code>RT 90</code> points it along the next arm.",
+     "Four quarter turns make 360, so it faces up at the end."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "RT 9\nFD 80", "why": "There is no message, but the turn is tiny. A quarter turn is <code>90</code>, not <code>9</code>.", "right": "RT 90\nFD 80"},
+    {"wrong": "RT 180\nFD 80", "why": "This does not go to the right. A half turn makes the turtle walk down.", "right": "RT 90\nFD 80"},
+    {"wrong": "RT 360\nFD 80", "why": "A full turn ends where it began, so the line still goes up. To walk down, turn <code>180</code>.", "right": "RT 180\nFD 80"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A line to the left",
+     "task": "<p>Make a quarter turn to the left. Then walk <strong>90</strong>.</p>",
+     "starter": ["FD 90"],
+     "solution": ["LT 90", "FD 90"],
+     "explain": "<ul class=\"pc-points\"><li>A quarter turn is 90 degrees.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "There, back and across",
+     "task": "<p>Walk up <strong>80</strong>. Make a half turn with <code>RT 180</code> and walk <strong>80</strong>. Then turn <code>LT 90</code> and walk <strong>80</strong>. Which way does the last line go?</p>",
+     "starter": ["FD 80", "RT 180"],
+     "solution": ["FD 80", "RT 180", "FD 80", "LT 90", "FD 80"],
+     "explain": "<ul class=\"pc-points\"><li>The turtle walks back to the middle, facing down.</li><li>Its left is now your right, so the line goes to the right.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The letter V",
+     "task": "<p>Draw a letter V. Turn <code>LT 45</code>, walk <strong>100</strong> and go back <strong>100</strong>. Then turn <code>RT 90</code> and walk <strong>100</strong>.</p>",
+     "starter": ["LT 45", "FD 100"],
+     "solution": ["LT 45", "FD 100", "BK 100", "RT 90", "FD 100"],
+     "explain": "<ul class=\"pc-points\"><li>The point of the V is in the middle.</li><li><code>RT 90</code> swings from the left arm to the right arm.</li></ul>"
+    }
+   ],
+   "remember": ["The number after <strong>RT</strong> or <strong>LT</strong> is the turn, in <strong>degrees</strong>.", "<strong>90</strong> is a quarter turn, <strong>180</strong> is a half turn and <strong>360</strong> is a full turn.", "A small number makes a small turn."]
+  },
+  {
+   "id": "squares",
+   "lesson": "squares-and-rectangles",
+   "title": "Squares",
+   "intro": "<p>A square has 4 sides that are all the same length. The turtle draws one side, then turns a corner. It does this 4 times.</p>",
+   "terms": [
+    {"term": "Side", "say": "One straight line of a shape.", "eg": "FD 70", "mark": "FD 70"},
+    {"term": "Corner", "say": "The place where two sides meet.", "eg": "RT 90", "mark": "RT 90"}
+   ],
+   "steps": [
+    "Pick how long each side will be.",
+    "Walk one side with <code>FD</code>.",
+    "Turn <code>90</code> at the corner.",
+    "Do the walk and the turn 4 times in all.",
+    "Keep turning the same way, all <code>RT</code> or all <code>LT</code>."
+   ],
+   "images": [{"src": "logo-course/logo-square-steps.svg", "alt": "The code for a square is FD 100 then RT 90, four times. Side 1 goes up, side 2 goes right, side 3 goes down and side 4 goes left. There is a turn of 90 at every corner.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a square to the left",
+    "intro": "<p>Use <code>LT</code> at every corner and the square sits on the left side.</p>",
+    "code": ["FD 70", "LT 90", "FD 70", "LT 90", "FD 70", "LT 90", "FD 70", "LT 90"],
+    "explain": [
+     "Every side is 70 steps long.",
+     "Every turn is a quarter turn to the left.",
+     "The last turn makes the turtle face up again."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "FD 70 RT 90\nFD 70 RT 90\nFD 70", "why": "There are only three sides, so the square stays open.", "right": "FD 70 RT 90\nFD 70 RT 90\nFD 70 RT 90\nFD 70 RT 90"},
+    {"wrong": "FD 70 RT 90\nFD 70 LT 90", "why": "Turning right and then left makes a stair, not a square.", "right": "FD 70 RT 90\nFD 70 RT 90"},
+    {"wrong": "FD 70 RT 80", "why": "A turn of <code>80</code> is not a square corner. The sides will not meet well.", "right": "FD 70 RT 90"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A big square",
+     "task": "<p>Draw a square with sides of <strong>130</strong>. Turn right at each corner.</p>",
+     "starter": ["FD 130", "RT 90"],
+     "solution": ["FD 130", "RT 90", "FD 130", "RT 90", "FD 130", "RT 90", "FD 130", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>Write the side and the turn four times.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two squares side by side",
+     "task": "<p>Draw a square with sides of <strong>80</strong>, turning right. Then draw another with sides of <strong>80</strong>, turning left.</p>",
+     "starter": ["FD 80", "RT 90"],
+     "solution": ["FD 80", "RT 90", "FD 80", "RT 90", "FD 80", "RT 90", "FD 80", "RT 90", "FD 80", "LT 90", "FD 80", "LT 90", "FD 80", "LT 90", "FD 80", "LT 90"],
+     "explain": "<ul class=\"pc-points\"><li>The first square goes to the right of the start.</li><li>The second goes to the left. They share one side.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A tower of two squares",
+     "task": "<p>Draw a square with sides of <strong>70</strong>, turning right. Walk <strong>FD 70</strong> up its left side. Then draw the same square again.</p>",
+     "starter": ["FD 70", "RT 90"],
+     "solution": ["FD 70", "RT 90", "FD 70", "RT 90", "FD 70", "RT 90", "FD 70", "RT 90", "FD 70", "FD 70", "RT 90", "FD 70", "RT 90", "FD 70", "RT 90", "FD 70", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>After one square, the turtle is back at the start, facing up.</li><li><code>FD 70</code> moves it to where the top square begins.</li></ul>"
+    }
+   ],
+   "remember": ["A square has 4 sides the same length and 4 turns of <strong>90</strong>.", "Walk a side, then turn a corner. Do it 4 times."]
+  },
+  {
+   "id": "rectangles",
+   "lesson": "squares-and-rectangles",
+   "title": "Rectangles",
+   "intro": "<p>A rectangle has 4 sides and 4 square corners, like a door or a book. The sides facing each other are the same length.</p>",
+   "terms": [
+    {"term": "Rectangle", "say": "A shape with 4 sides and 4 turns of 90 degrees.", "eg": "FD 140 RT 90 FD 60"}
+   ],
+   "steps": [
+    "Choose how tall and how wide it will be.",
+    "Walk the tall side and turn <code>RT 90</code>.",
+    "Walk the wide side and turn <code>RT 90</code>.",
+    "Do both sides and both turns once more."
+   ],
+   "images": [{"src": "logo-course/logo-rectangle.svg", "alt": "A square with four sides of 100, next to a rectangle with two long sides of 150 and two short sides of 80. Every corner is a turn of 90.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a door",
+    "intro": "<p>A door is taller than it is wide.</p>",
+    "code": ["FD 140", "RT 90", "FD 60", "RT 90", "FD 140", "RT 90", "FD 60", "RT 90"],
+    "explain": [
+     "The two tall sides are 140 steps.",
+     "The two short sides are 60 steps.",
+     "All four corners are turns of 90."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "FD 90 RT 90\nFD 40 RT 90\nFD 70 RT 90\nFD 40 RT 90", "why": "The two tall sides do not match, so the shape does not close well.", "right": "FD 90 RT 90\nFD 40 RT 90\nFD 90 RT 90\nFD 40 RT 90"},
+    {"wrong": "FD 90\nFD 40", "why": "With no turn, the two sides make one straight line.", "right": "FD 90\nRT 90\nFD 40"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A long, low rectangle",
+     "task": "<p>Draw a rectangle <strong>40</strong> steps tall and <strong>180</strong> steps wide. Start by walking up, and turn right.</p>",
+     "starter": ["FD 40", "RT 90"],
+     "solution": ["FD 40", "RT 90", "FD 180", "RT 90", "FD 40", "RT 90", "FD 180", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>The short sides are 40 and the long sides are 180.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A flag on a pole",
+     "task": "<p>Walk up <strong>150</strong> for the pole. Then draw a rectangle: turn right, walk <strong>90</strong>, turn right, walk <strong>50</strong>, turn right, walk <strong>90</strong>, turn right.</p>",
+     "starter": ["FD 150"],
+     "solution": ["FD 150", "RT 90", "FD 90", "RT 90", "FD 50", "RT 90", "FD 90", "RT 90"],
+     "explain": "<ul class=\"pc-points\"><li>The flag starts at the top of the pole.</li><li>Its left side is the top 50 steps of the pole, already drawn.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A phone",
+     "task": "<p>Draw a rectangle <strong>160</strong> tall and <strong>90</strong> wide, turning right. Then walk up <strong>30</strong>, turn right and walk <strong>90</strong>.</p>",
+     "starter": ["FD 160", "RT 90"],
+     "solution": ["FD 160", "RT 90", "FD 90", "RT 90", "FD 160", "RT 90", "FD 90", "RT 90", "FD 30", "RT 90", "FD 90"],
+     "explain": "<ul class=\"pc-points\"><li>The rectangle is the body of the phone.</li><li>The last line marks the bottom of the screen.</li></ul>"
+    }
+   ],
+   "remember": ["A rectangle can have 2 long sides and 2 short sides.", "It has 4 turns of 90, like a square."]
+  },
+  {
+   "id": "triangles",
+   "lesson": "the-triangle-trick",
+   "title": "Triangles and the 120 turn",
+   "intro": "<p>A triangle with equal sides has 3 sides. The turtle turns <strong>120</strong> at each corner. That is a bigger turn than a square corner.</p>",
+   "terms": [
+    {"term": "Outside turn", "say": "How far the turtle turns from straight ahead at a corner.", "eg": "RT 120", "mark": "120"}
+   ],
+   "steps": [
+    "Walk one side with <code>FD</code>.",
+    "Turn <code>120</code> at the corner.",
+    "Do this 3 times, turning the same way.",
+    "Check your turns: 120 + 120 + 120 = 360."
+   ],
+   "images": [{"src": "logo-course/logo-triangle-trick.svg", "alt": "A triangle with three equal sides. The turtle walks up one side. At the corner, the angle inside is 60 degrees, but the turtle turns 120 degrees to face along the next side. The turtle turns 120, not 60.", "width": 640, "height": 480}, {"src": "logo-course/logo-turns-add-up.svg", "alt": "A triangle has three turns of 120, and 120 plus 120 plus 120 is 360. A square has four turns of 90, and 90 plus 90 plus 90 plus 90 is 360. All the turns make one full turn.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a flag with a point",
+    "intro": "<p>Draw a pole, then a triangle flag at the top of it.</p>",
+    "code": ["FD 90", "FD 60", "RT 120", "FD 60", "RT 120", "FD 60", "RT 120"],
+    "explain": [
+     "<code>FD 90</code> draws the lower part of the pole.",
+     "<code>FD 60</code> draws one side of the flag.",
+     "Each <code>RT 120</code> turns to the next side.",
+     "The flag points to the right."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "FD 60 RT 60\nFD 60 RT 60\nFD 60", "why": "No message shows, but it is not a triangle. The turtle must turn <code>120</code>, not <code>60</code>.", "right": "FD 60 RT 120\nFD 60 RT 120\nFD 60"},
+    {"wrong": "FD 60 RT 120\nFD 60 LT 120\nFD 60", "why": "One turn goes the other way, so the sides do not meet.", "right": "FD 60 RT 120\nFD 60 RT 120\nFD 60"},
+    {"wrong": "FD 60 RT 90\nFD 60 RT 90\nFD 60", "why": "Turns of <code>90</code> make the start of a square.", "right": "FD 60 RT 120\nFD 60 RT 120\nFD 60"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A big triangle",
+     "task": "<p>Draw a triangle with 3 sides of <strong>170</strong>. Turn right at each corner.</p>",
+     "starter": ["FD 170", "RT 120"],
+     "solution": ["FD 170", "RT 120", "FD 170", "RT 120", "FD 170", "RT 120"],
+     "explain": "<ul class=\"pc-points\"><li>Three sides and three turns of 120.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A diamond",
+     "task": "<p>Draw a triangle with sides of <strong>80</strong>, turning left. Then draw another with sides of <strong>80</strong>, turning right.</p>",
+     "starter": ["FD 80", "LT 120"],
+     "solution": ["FD 80", "LT 120", "FD 80", "LT 120", "FD 80", "LT 120", "FD 80", "RT 120", "FD 80", "RT 120", "FD 80", "RT 120"],
+     "explain": "<ul class=\"pc-points\"><li>The two triangles share the first side.</li><li>Together they look like a diamond.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A tree",
+     "task": "<p>Walk up <strong>60</strong> for the trunk. Turn <code>LT 90</code>, walk <strong>50</strong>, then <code>RT 90</code>. Turn <code>RT 30</code> and draw a triangle with sides of <strong>100</strong>, turning right.</p>",
+     "starter": ["FD 60", "LT 90", "FD 50"],
+     "solution": ["FD 60", "LT 90", "FD 50", "RT 90", "RT 30", "FD 100", "RT 120", "FD 100", "RT 120", "FD 100"],
+     "explain": "<ul class=\"pc-points\"><li>Walking 50 to the left puts the trunk under the middle.</li><li><code>RT 30</code> makes the bottom of the triangle flat.</li></ul>"
+    }
+   ],
+   "remember": ["For a triangle with 3 equal sides, turn <strong>120</strong> at each corner.", "The turtle turns the outside of the corner, not the inside.", "The turns add up to <strong>360</strong>."]
+  },
+  {
+   "id": "heading",
+   "lesson": "which-way-is-the-turtle-facing",
+   "title": "Heading: which way am I facing?",
+   "intro": "<p>The heading is the way the turtle faces, given as a number. It works like a compass. It helps you plan your next turn.</p>",
+   "terms": [
+    {"term": "Heading", "say": "The way the turtle faces. 0 is up and 90 is right.", "eg": "RT 90", "mark": "90"}
+   ],
+   "steps": [
+    "Start at heading <code>0</code>, facing up.",
+    "Add the number for every <code>RT</code>.",
+    "Take away the number for every <code>LT</code>.",
+    "Remember that 180 is down and 270 is left."
+   ],
+   "images": [{"src": "logo-course/logo-heading-compass.svg", "alt": "The turtle in the middle. Heading 0 is up, 90 is right, 180 is down and 270 is left. RT 90 turns to 90, RT 180 turns to 180, and LT 90 turns to 270.", "width": 640, "height": 480}, {"src": "logo-course/logo-heading-adds.svg", "alt": "The turtle starts with heading 0. RT 90 makes the heading 90, so it faces right. Another RT 90 makes the heading 180, so it faces down. LT 90 takes the heading back to 90.", "width": 640, "height": 480}],
+   "example": {
+    "title": "the letter U",
+    "intro": "<p>Follow the heading as the turtle draws a U.</p>",
+    "code": ["RT 180", "FD 100", "LT 90", "FD 60", "LT 90", "FD 100"],
+    "explain": [
+     "<code>RT 180</code> makes the heading 180, so the turtle faces down.",
+     "The first <code>LT 90</code> makes it 90, which is right.",
+     "The next <code>LT 90</code> makes it 0, which is up."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "RT 90\nRT 90\nFD 50", "why": "The turns add up to <code>180</code>, so the line goes down, not to the right.", "right": "RT 90\nFD 50"},
+    {"wrong": "RT 90\nLT 90\nFD 50", "why": "<code>LT 90</code> undoes <code>RT 90</code>. The turtle faces up again.", "right": "RT 90\nFD 50"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Left, the long way round",
+     "task": "<p>Use <code>RT</code> to make the turtle face left. Then walk <strong>90</strong>.</p>",
+     "starter": ["FD 90"],
+     "solution": ["RT 270", "FD 90"],
+     "explain": "<ul class=\"pc-points\"><li>Heading 270 is left.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The letter F",
+     "task": "<p>Walk up <strong>140</strong>. Turn right, walk <strong>80</strong> and go back <strong>80</strong>. Turn right, walk <strong>60</strong>, turn left and walk <strong>60</strong>.</p>",
+     "starter": ["FD 140", "RT 90"],
+     "solution": ["FD 140", "RT 90", "FD 80", "BK 80", "RT 90", "FD 60", "LT 90", "FD 60"],
+     "explain": "<ul class=\"pc-points\"><li>All the turns are 90.</li><li>The heading goes 90, then 180, then back to 90.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The letter H",
+     "task": "<p>Walk up <strong>120</strong> and go back <strong>60</strong>. Turn right and walk <strong>70</strong>. Turn left and walk <strong>60</strong>. Then go back <strong>120</strong>.</p>",
+     "starter": ["FD 120", "BK 60"],
+     "solution": ["FD 120", "BK 60", "RT 90", "FD 70", "LT 90", "FD 60", "BK 120"],
+     "explain": "<ul class=\"pc-points\"><li>The middle bar starts halfway up.</li><li><code>BK 120</code> draws the whole right side.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>Heading</strong> is the way the turtle faces. 0 is up, 90 is right, 180 is down and 270 is left.", "RT adds to the heading. LT takes away.", "<code>FD</code> always walks the way the turtle faces."]
+  }
+ ]
+}

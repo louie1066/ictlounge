@@ -24,7 +24,8 @@
                  "alt": "A line, a flat square and a solid cube, with arrows between them"},
    "title": "Flat or Solid?",
    "summary": "Learn what 1D, 2D and 3D mean, what CAD is, and how a design becomes a real object.",
-   "file": "section-1.json"
+   "file": "section-1.json",
+   "notes": "notes-1.json"
   },
   {
    "number": 2,
@@ -32,7 +33,8 @@
                  "alt": "A phone stand from the side: a blue base, a yellow back that leans, and a green lip. A phone rests on it"},
    "title": "Build a Phone Stand",
    "summary": "Learn the 3D CAD tool with one big project: shapes, sizes, holes, turning and text.",
-   "file": "section-2.json"
+   "file": "section-2.json",
+   "notes": "notes-2.json"
   },
   {
    "number": 3,
@@ -40,7 +42,8 @@
                  "alt": "A key ring tag with the name SAM, a hexagon pencil pot and a yellow medal with a star"},
    "title": "Four Small Projects",
    "summary": "Make a key ring, a pencil pot, a medal and an object of your own.",
-   "file": "section-3.json"
+   "file": "section-3.json",
+   "notes": "notes-3.json"
   },
   {
    "number": 4,
@@ -48,7 +51,15 @@
                  "alt": "A 3D printer builds a blue object, one layer on top of another"},
    "title": "From Screen to 3D Printer",
    "summary": "See how a 3D printer works, check your design, export it, slice it and print it safely.",
-   "file": "section-4.json"
+   "file": "section-4.json",
+   "notes": "notes-4.json"
   }
- ]
+ ],
+ "bonus": {
+  "href": "../guides/five-3d-models.html",
+  "title": "Five Fun 3D Models",
+  "text": "Ready to build more? Make a snowman, a racing car, a castle, a space rocket and a trophy in the 3D CAD Designer. Every step has a picture.",
+  "label": "Start the free guide",
+  "image": "../images/guides/five-3d-models/castle-finished.webp"
+ }
 }

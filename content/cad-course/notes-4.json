@@ -1,0 +1,380 @@
+{
+ "title": "Section 4 Notes: From Screen to 3D Printer",
+ "summary": "Detailed notes for Section 4 of 3D Design Basic: how a 3D printer works, the four checks, overhangs, STL files, slicing and safe printing, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "how-printers-build",
+   "lesson": "how-a-3d-printer-works",
+   "title": "How a 3D printer builds",
+   "intro": "<p>Most home and school printers work like a hot glue gun that a computer moves. They melt plastic and draw with it, one thin layer at a time. The layers stack up like sheets in a pile of paper.</p>",
+   "terms": [
+    {"term": "Filament", "say": "The plastic string that a 3D printer melts."},
+    {"term": "Nozzle", "say": "The hot tip that the melted plastic comes out of."},
+    {"term": "Bed", "say": "The plate that the object is printed on."}
+   ],
+   "steps": [
+    "<strong>Filament</strong> goes in from a reel.",
+    "The hot <strong>nozzle</strong> melts it and draws one layer.",
+    "The plastic cools and becomes hard.",
+    "The nozzle moves up a little and draws the next layer on top."
+   ],
+   "images": [
+    {"src": "cad-course/printer-parts.svg", "alt": "A 3D printer with labels. A reel of filament at the top feeds the nozzle. The nozzle draws layers of plastic on the bed, and a half-finished stand is on the bed.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "counting layers",
+    "intro": "<p>A toy tower is 30 mm high. Each layer is 0.2 mm thick.</p>",
+    "explain": [
+     "Divide the height by the layer thickness.",
+     "30 ÷ 0.2 = 150.",
+     "The printer draws 150 layers, from the bottom to the top.",
+     "More layers need more time."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I choose a resin printer as a beginner.", "why": "A resin printer uses light to harden a liquid. The liquid is harmful to touch, so it is not for beginners.", "right": "I start with a filament printer and PLA."},
+    {"wrong": "I leave my PLA print in a hot car.", "why": "PLA goes soft at about 60 °C.", "right": "I keep PLA prints away from strong heat."},
+    {"wrong": "The printer can start a layer in mid-air.", "why": "Every layer needs something under it.", "right": "The printer builds from the bed upwards."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the part",
+     "task": "<p>Which part melts the plastic and draws the layers?</p>",
+     "solution": ["The nozzle."],
+     "explain": "<ul class=\"pc-points\"><li>It is very hot, so never touch it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Layer sum",
+     "task": "<p>A chess piece is 45 mm high. The layers are 0.2 mm thick. How many layers is that?</p>",
+     "solution": ["45 ÷ 0.2 = 225.", "There are 225 layers."],
+     "explain": "<ul class=\"pc-points\"><li>There are 5 layers in each millimetre.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Choose a material",
+     "task": "<p>Pick a material for each: a bendy phone case, a first key ring, and a stronger hook for a warm place.</p>",
+     "solution": ["The bendy case: TPU.", "The first key ring: PLA.", "The stronger hook for a warm place: PETG."],
+     "explain": "<ul class=\"pc-points\"><li>PLA is the easiest. TPU bends. PETG is stronger.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A 3D printer builds from the bottom to the top, in thin layers.",
+    "PLA is the easiest material for beginners."
+   ]
+  },
+  {
+   "id": "four-checks",
+   "lesson": "ready-to-print",
+   "title": "Four checks before printing",
+   "intro": "<p>Check a design before you print it. One minute of checking can save hours of printing. It is like checking your bag before a trip.</p>",
+   "steps": [
+    "<strong>Flat:</strong> does it sit flat on the plate?",
+    "<strong>Joined:</strong> is it one piece, with no gaps?",
+    "<strong>Thick:</strong> are the thin parts at least 1 mm thick? 2 mm is better.",
+    "<strong>Supported:</strong> does every part have something under it?",
+    "Group the design before you press <strong>Drop</strong>."
+   ],
+   "images": [
+    {"src": "cad-course/four-checks.svg", "alt": "Four pairs of small drawings, each with a wrong and a right one. Flat: a block in the air, and a block on the plate. Joined: two blocks with a gap, and two blocks that overlap. Thick: a very thin pole, and a thick pole. Supported: a wide flat top over nothing, and a sloping top.", "width": 640, "height": 480},
+    {"src": "cad-course/robot-bad.webp", "alt": "A small robot in the 3D tool. Its body floats above the plate, its head floats above the body, and its antenna is as thin as a hair.", "width": 800, "height": 600}
+   ],
+   "example": {
+    "title": "mending a floating mushroom",
+    "intro": "<p>A mushroom has a stalk 10 mm high on the plate. Its cap floats at Above base 12.</p>",
+    "explain": [
+     "Flat: the stalk is on the plate, so this check passes.",
+     "Joined: there is a 2 mm gap between the stalk and the cap.",
+     "Select the cap. Type <strong>8</strong> in Above base, so it goes 2 mm into the stalk.",
+     "Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.",
+     "Then check the thickness and the support."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I press Drop on separate parts that are stacked.", "why": "Drop moves each shape by itself, so the top parts fall to the plate.", "right": "I group the parts first, then press Drop."},
+    {"wrong": "A part 0.4 mm thick is fine.", "why": "Thin parts can snap. Use at least 1 mm, and 2 mm is better.", "right": "I make the thin part 2 mm or more."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which check fails?",
+     "task": "<p>A lamp post has a gap between the post and the light. Which of the four checks fails?</p>",
+     "solution": ["The joined check."],
+     "explain": "<ul class=\"pc-points\"><li>A gap means that you get two loose parts.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bring it down",
+     "task": "<p>Add a box and type 15 in Above base. Then make it sit on the plate with one button.</p>",
+     "solution": ["Press Box.", "Type 15 in Above base.", "With the box selected, press Drop."],
+     "explain": "<ul class=\"pc-points\"><li><strong>Drop</strong> moves the shape down until it touches the plate.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Floating stack",
+     "task": "<p>Add two boxes of 20 mm. Put one at Above base 10 and one at Above base 28, both at 0, 0. Land them as one object.</p>",
+     "solution": ["Press Box. Position 0, 0 and 10.", "Press Box. Position 0, 0 and 28.", "Press Select several, then All, then Group.", "Press Drop."],
+     "explain": "<ul class=\"pc-points\"><li>The boxes overlap by 2 mm, so they are joined.</li><li>The group drops as one shape and ends 38 mm high.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Check: flat, joined, thick, supported.",
+    "Group a design before you press Drop."
+   ]
+  },
+  {
+   "id": "overhangs",
+   "lesson": "ready-to-print",
+   "title": "Overhangs and supports",
+   "intro": "<p>An <strong>overhang</strong> is a part that sticks out with nothing under it, like a shelf. The printer cannot draw on air. A gentle slope is fine, because each layer rests on the one below.</p>",
+   "terms": [
+    {"term": "Overhang", "say": "A part that sticks out with nothing under it."},
+    {"term": "Support", "say": "Extra plastic that holds up an overhang while it prints."}
+   ],
+   "steps": [
+    "Look for flat parts that hang over empty space.",
+    "Slopes up to about <strong>45 degrees</strong> from straight up usually print well.",
+    "Flatter slopes need <strong>supports</strong>.",
+    "Try to turn the object, so that fewer parts hang over.",
+    "Break off any supports after printing. Be careful: they can be sharp."
+   ],
+   "images": [
+    {"src": "cad-course/overhangs.svg", "alt": "Three shapes from the side. A Y shape with arms at 45 degrees prints without help. A T shape with flat arms droops. The same T shape with thin support towers under its arms prints well.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a small table",
+    "intro": "<p>A model table has a flat top on four legs. Standing up, the top hangs in the air.</p>",
+    "explain": [
+     "Turn the whole table upside down.",
+     "The flat top now lies on the plate.",
+     "The four legs point up, and each layer rests on the layer under it.",
+     "This way it needs no supports."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I add supports to everything, to be safe.", "why": "Supports take time and plastic, and they leave marks.", "right": "I add supports only where a part needs them."},
+    {"wrong": "My arch has a long flat top, so it prints fine.", "why": "A flat top over nothing can sag or droop.", "right": "I give the top a slope, or use supports."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Support or not?",
+     "task": "<p>A wall leans 20 degrees from straight up. Does it usually need supports?</p>",
+     "solution": ["No."],
+     "explain": "<ul class=\"pc-points\"><li>20 degrees is less than 45 degrees from straight up.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A shelf",
+     "task": "<p>A model has a flat shelf that sticks straight out from a wall. Give two ways to print it well.</p>",
+     "solution": ["Turn supports on in the slicer.", "Or lay the model on its back, so that the shelf points up."],
+     "explain": "<ul class=\"pc-points\"><li>Lying on its back, the shelf rests on the wall under it, so nothing hangs over.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Better window",
+     "task": "<p>A toy house has a wide square window. The top may sag. Name one change to the shape and why it helps.</p>",
+     "solution": ["Turn the window hole 45 degrees to make a diamond.", "The top then slopes, so each layer rests on the layer below."],
+     "explain": "<ul class=\"pc-points\"><li>A sloping top needs less help than a flat one.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Every layer needs something under it.",
+    "Slopes up to about 45 degrees from straight up usually need no supports."
+   ]
+  },
+  {
+   "id": "stl-files",
+   "lesson": "export-and-slice",
+   "title": "STL files",
+   "intro": "<p>An <strong>STL file</strong> holds the outside of your object as many small triangles. Nearly every 3D printer program can open it.</p>",
+   "terms": [
+    {"term": "STL file", "say": "A file that holds a 3D shape as triangles."}
+   ],
+   "steps": [
+    "Do the four checks first.",
+    "Press <strong>Export STL</strong> at the top of the tool.",
+    "Find the file in your Downloads folder.",
+    "Read the line under the 3D view. It tells you the size and the number of pieces."
+   ],
+   "images": [
+    {"src": "cad-course/stl-triangles.svg", "alt": "A smooth ball on the left. On the right, the same ball made of many small flat triangles.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "exporting a doorstop",
+    "intro": "<p>You have made a doorstop and want a file for a printer.</p>",
+    "explain": [
+     "Check that it is flat, joined, thick and supported.",
+     "Press <strong>Export STL</strong>.",
+     "Read the line under the view. It should say 1 piece.",
+     "If it shows more pieces, find the gap, fix it and export again."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "My STL file keeps the colours of my shapes.", "why": "An STL file holds only the shape. The colour comes from the filament.", "right": "I choose the colour by choosing the filament."},
+    {"wrong": "The slicer asks for a unit, so I choose inches.", "why": "The tool uses millimetres. An STL file does not say which unit it uses.", "right": "I choose millimetres."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Inside the file",
+     "task": "<p>What small shapes make up the surface in an STL file?</p>",
+     "solution": ["Triangles."],
+     "explain": "<ul class=\"pc-points\"><li>Many small flat triangles can make a curved surface.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Export a brick",
+     "task": "<p>Make a box 30 by 15 by 10 mm. Export it and read the line under the view.</p>",
+     "solution": ["Press Box. Type 30, 15 and 10.", "Press Export STL.", "Read the size and see that it says 1 piece."],
+     "explain": "<ul class=\"pc-points\"><li>The line helps you to check the size before you print.</li></ul>",
+     "tool": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Two pieces",
+     "task": "<p>Add two boxes that do not touch and export them. Then join them with an overlap and export again.</p>",
+     "solution": ["Press Box. Position -20, 0, 0.", "Press Box. Position 20, 0, 0. Press Export STL.", "Change the positions to -9, 0, 0 and 9, 0, 0.", "Press Export STL again."],
+     "explain": "<ul class=\"pc-points\"><li>The first export has 2 separate pieces.</li><li>The second has 1 piece, because the boxes overlap by 2 mm.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Export STL makes the file for the slicer.",
+    "An STL file has no colours."
+   ]
+  },
+  {
+   "id": "slicing",
+   "lesson": "export-and-slice",
+   "title": "Slicing your design",
+   "intro": "<p>A printer cannot read an STL file. It needs a list of moves. A <strong>slicer</strong> makes this list, a bit like turning a map into step-by-step directions.</p>",
+   "terms": [
+    {"term": "Slicer", "say": "A program that cuts a 3D shape into layers for a printer."},
+    {"term": "G-code", "say": "The list of moves that the printer follows."},
+    {"term": "Infill", "say": "How full the inside of the object is."}
+   ],
+   "steps": [
+    "Open the slicer and choose your printer and your filament.",
+    "Open your STL file. Check that it sits flat and has the right size.",
+    "Choose the settings, such as <strong>0.2 mm</strong> layers, <strong>15%</strong> infill and PLA.",
+    "Press <strong>Slice</strong>. Read the time and the plastic needed.",
+    "Look at the <strong>preview</strong>, layer by layer.",
+    "Send it to the printer, or save it on a memory card or USB stick."
+   ],
+   "images": [
+    {"src": "cad-course/infill.svg", "alt": "A block cut open at three levels of infill. 0 percent is empty inside, 15 percent has a light grid inside, and 100 percent is solid.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "slicing a soap dish",
+    "intro": "<p>You want to print a soap dish that has walls and a floor.</p>",
+    "explain": [
+     "Choose your printer and PLA.",
+     "Open the STL file and check the size in mm.",
+     "Start with 0.2 mm layers and 15% infill.",
+     "Turn supports on only if a part hangs over.",
+     "Press <strong>Slice</strong> and check the preview."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I use 100% infill for every object.", "why": "The print takes longer and uses more plastic. 15% is strong enough for most objects.", "right": "I start with 15% infill."},
+    {"wrong": "I print without looking at the preview.", "why": "The preview shows problems before you waste time and plastic.", "right": "I move the preview slider and check the layers."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which program?",
+     "task": "<p>Which kind of program turns an STL file into moves for the printer? Name one.</p>",
+     "solution": ["A slicer.", "Examples: UltiMaker Cura, PrusaSlicer, OrcaSlicer or Bambu Studio."],
+     "explain": "<ul class=\"pc-points\"><li>Use the one that the maker of your printer suggests.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Thicker layers",
+     "task": "<p>You change the layer height from 0.2 mm to 0.1 mm. What happens to a 10 mm object?</p>",
+     "solution": ["It goes from 50 layers to 100 layers.", "It looks smoother, but takes longer to print."],
+     "explain": "<ul class=\"pc-points\"><li>Thinner layers mean more layers.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Save plastic",
+     "task": "<p>A solid block uses too much plastic. Name one change in the slicer and one in the design.</p>",
+     "solution": ["In the slicer, lower the infill.", "In the design, cut a window or make it hollow."],
+     "explain": "<ul class=\"pc-points\"><li>Less infill and less shape both mean less plastic.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Start with 0.2 mm layers, 15% infill and PLA.",
+    "Always look at the preview before you print."
+   ]
+  },
+  {
+   "id": "printing-safely",
+   "lesson": "print-it",
+   "title": "Print safely",
+   "intro": "<p><strong>Warning:</strong> parts of a 3D printer get very hot. The nozzle can be over 200 °C and the bed about 60 °C. If you are under 18, print with an adult.</p>",
+   "terms": [
+    {"term": "First layer", "say": "The bottom layer, which must stick to the bed."},
+    {"term": "Brim", "say": "A thin, flat edge round the first layer that helps it to stick."}
+   ],
+   "steps": [
+    "Use a room with good air, or open a window. Hot plastic gives off tiny particles and fumes. Do not sit close for a long time.",
+    "Check that the bed is clean and there is enough filament. Start the print.",
+    "Never touch the nozzle, the bed or moving parts while it prints. Do not leave it running when nobody is there.",
+    "Watch the <strong>first layer</strong>. The lines must stick and touch each other.",
+    "Let the bed cool. Bend the bed plate a little, or use a scraper.",
+    "Remove any supports. Take care: scrapers and supports can be sharp."
+   ],
+   "images": [
+    {"src": "cad-course/first-layer.svg", "alt": "Two first layers from above. Good: the lines lie side by side with no gaps. Bad: the lines are apart and one has come loose.", "width": 640, "height": 480}
+   ],
+   "example": {
+    "title": "a print that came loose",
+    "intro": "<p>The first layer of a bookmark lifts off the bed.</p>",
+    "explain": [
+     "Stop the print. Do not touch the hot bed or nozzle.",
+     "Wait for the bed to cool.",
+     "Clean the bed.",
+     "In the slicer, add a <strong>brim</strong> and slice again.",
+     "Start the print and watch the first layer."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "I touch the print while it is printing, to see if it is stuck.", "why": "The nozzle and the bed are hot and can burn you.", "right": "I watch the first layer and do not touch it."},
+    {"wrong": "I start a long print and go out of the house.", "why": "A printer must not run when nobody is there.", "right": "I print only when someone is there."},
+    {"wrong": "My part is too tight, so I force it in.", "why": "It can snap. Add 0.2 mm of space on each side and try again.", "right": "I change the design and print it again."}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hot parts",
+     "task": "<p>Name two parts of a printer that get very hot.</p>",
+     "solution": ["The nozzle, which can be over 200 °C.", "The bed, which is about 60 °C."],
+     "explain": "<ul class=\"pc-points\"><li>Do not touch them. If you are under 18, print with an adult.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the strings",
+     "task": "<p>Your print has thin strings between two posts. What can you try?</p>",
+     "solution": ["Dry the filament.", "Or print a little cooler."],
+     "explain": "<ul class=\"pc-points\"><li>Then print it again and compare the two.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "No printer",
+     "task": "<p>You have no printer at home. Give two ways to get your object printed, and say what you need.</p>",
+     "solution": ["Ask your computing or design teacher, or visit a library or makerspace with your STL file on a USB stick.", "Use an online service: upload the STL file, choose a material and pay. Ask an adult first."],
+     "explain": "<ul class=\"pc-points\"><li>Do the four checks again before you pay.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Hot parts, moving parts, fumes: print with care.",
+    "The first layer is the most important one.",
+    "Make it, test it, improve it."
+   ]
+  }
+ ]
+}

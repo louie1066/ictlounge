@@ -54,12 +54,13 @@
     bar();
     if (first) ($("[data-fill]").hidden ? $("[data-list] .bb-card") : $("[data-fill]")).scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });   // down to the new questions
   }
-  // The bar in "2. Check your questions": how many wrong answers are missing, and how many suggestions still need checking.
+  // The bar in "3. Check your questions": how many wrong answers are missing, and how many suggestions still need checking.
   function bar() {
+    if (enough.show) enough.show();
     const qs = b.quiz().questions, need = qs.filter(gaps).length, look = qs.filter((q) => q.check).length, el = $("[data-fill]");
     el.hidden = !need && !look;
     // The orange button is the next thing to do: Play and Start once there are questions and nothing is left to check.
-    const go = b.filled().length > 0 && !need && !look; $("[data-to-play]").classList.toggle("is-next", go); $("[data-start-game]").classList.toggle("is-next", go);
+    const go = b.filled().length > 0 && !need && !look && enough(); $("[data-to-play]").classList.toggle("is-next", go); $("[data-start-game]").classList.toggle("is-next", go);
     const html = (need ? "<p>" + BQ.plural(need, "question does", "questions do") + ' not have four answers yet.</p><button type="button" class="quiz-button" data-make>Suggest the missing wrong answers</button>' : "") +
       (look ? "<p><strong>" + BQ.plural(look, "question has", "questions have") + ' suggested wrong answers to check.</strong> Open each card. An answer must not be right as well.</p><ul class="sl-look">' + qs.filter((q) => q.check).map((q) => "<li><b>" + esc(q.q) + "</b><br>Right: " + esc(right(q)) + "<br>Suggested: " + esc(q.check) + "</li>").join("") + '</ul><button type="button" class="quiz-button pdf-secondary" data-accept>I have checked them all</button>' : "");
     if (el.innerHTML !== html) el.innerHTML = html;
@@ -68,35 +69,46 @@
     if (e.target.closest("[data-make]")) { e.target.disabled = true; fill(""); }
     if (e.target.closest("[data-accept]")) { b.quiz().questions.forEach((q) => { q.check = ""; }); b.draw(); bar(); b.say("All the suggested answers are accepted."); }
   });
+  function enough() { return enough.test ? enough.test() : true; }   // section 3 fills this in
   BQ.quizChanged = bar; bar();   // the builder calls this a moment after every change
 
   /* ---------- 3. Playing ---------- */
   const note = (text, bad) => { const n = $("[data-play-note]"); n.textContent = text; n.classList.toggle("is-bad", !!bad); };
-  const ready = () => { const qs = b.readyToPlay(); return qs; };
+  // Penalty Shootout needs enough questions for every player: the choice in "Questions for each player" on the page.
+  const each = () => { const el = $("[data-each-player]"); return el ? Number(el.value) : 0; };
+  const players = () => (S.waiting() || mode === "remote" ? 2 : Number(count.value) || 1), wanted = () => each() * players();
+  const whole = () => b.filled().filter((q) => q.q.trim() && right(q) && !gaps(q)).length;   // questions that are ready to use
+  const few = () => "You have " + BQ.plural(whole(), "question") + " ready. " + (players() > 1 ? "Two players need " + wanted() + ", so each player gets " + each() + "." : "You need " + wanted() + ".") + " Add " + (wanted() - whole()) + " more in step 2" + (each() > 5 ? ", or choose fewer questions for each player." : ".");
+  function need() { const el = $("[data-need]"); if (!el) return; const short = whole() < wanted(); el.textContent = short ? few() : "You have " + BQ.plural(whole(), "question") + " ready. That is enough to play."; el.classList.toggle("is-short", short); }
+  const ready = () => { const qs = b.readyToPlay(); if (qs && qs.length < wanted()) { note(few(), true); return null; } return qs; };
   const limit = () => Number($("[data-limit]").value);
+  const bounce = () => !!($("[data-bounce]") && $("[data-bounce]").checked);   // Penalty Shootout has no such box
   // Step 1 chooses how to play and glides to the next thing to do: adding questions, or starting if there are some already.
-  const NAMES = { 1: ["1 player", "Start the game"], local: ["", "Start the game"], remote: ["2 to 4 players, separate devices", "Create the game and get a code"] };
+  // The same choice can be changed in step 4, from the Players list.
+  const START = { 1: "Start the game", local: "Start the game", remote: "Create the game and get a code" };
   const glide = (el, focus) => { focus.focus({ preventScroll: true }); el.scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" }); };
   const heading = (id) => { const h = $(id); h.tabIndex = -1; glide(h.closest("section"), h); };
+  const count = $("[data-players-count]");
   let mode = "1";
   function choose(m) {
     mode = m; root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
-    $("[data-players-field]").hidden = m !== "local"; $("[data-chosen]").textContent = NAMES[m][0] || $("[data-players-count]").value + " players, 1 device"; $("[data-start-game]").textContent = NAMES[m][1];
+    if (m !== "local") count.value = m; else if (!(Number(count.value) > 1)) count.value = "2";
+    $("[data-start-game]").textContent = START[m]; if (each()) { note(""); bar(); }
   }
-  choose(mode); $("[data-players-count]").addEventListener("change", () => choose(mode));
+  enough.show = need; enough.test = () => whole() >= wanted(); if ($("[data-each-player]")) $("[data-each-player]").addEventListener("change", () => { note(""); bar(); });
+  choose(mode); count.addEventListener("change", () => choose(count.value === "remote" ? "remote" : count.value === "1" ? "1" : "local"));
   root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => { choose(el.dataset.mode); if (b.filled().length) glide($(".bb-play"), $("[data-start-game]")); else heading("#bb-step1"); }));
-  $("[data-change-mode]").addEventListener("click", () => glide($("[data-how]"), $('[data-mode="' + mode + '"]')));
   $("[data-open-saved]").addEventListener("click", () => $("[data-open]").click());
   $("[data-start-game]").addEventListener("click", async (e) => {
     const qs = ready(); if (!qs) return; note("");
-    if (mode !== "remote") return S.local(mode === "1" ? 1 : Number($("[data-players-count]").value), qs, limit());
-    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit()); e.target.disabled = false; note(error, !!error);
+    if (mode !== "remote") return S.local(Number(count.value), qs, limit(), each(), bounce());
+    e.target.disabled = true; note("Starting your game..."); const error = await S.host(qs, limit(), each(), bounce()); e.target.disabled = false; note(error, !!error);
   });
   const waiting = (on) => { $("[data-waiting]").hidden = !on; $("[data-start]").hidden = $("[data-how]").hidden = on; };   // between two games on separate devices
-  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit()); });
+  $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit(), each(), bounce()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
   S.page.change = (others) => {   // others: the names of the players on other devices.  "Change questions" on the performance card
-    if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names and characters."; }
+    if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names" + ((window.BoardKind || {}).plain ? "." : " and characters."); }
     heading("#bb-step1");
   };
   S.page.closed = (text) => { waiting(false); note(text || ""); if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname); };

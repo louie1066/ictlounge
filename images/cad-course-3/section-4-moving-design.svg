@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A round spinner with arrows that show it turning</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="240" cy="170" r="112" fill="#ff8787" stroke="#7f1d1d" stroke-width="3"/>
+  <circle cx="240" cy="170" r="68" fill="#7f1d1d" stroke="#7f1d1d" stroke-width="3"/>
+  <circle cx="240" cy="170" r="62" fill="#f1f3f5" stroke="#475569" stroke-width="3"/>
+  <circle cx="240" cy="170" r="26" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+  <path d="M330.0 62.8A140 140 0 0 1 330.0 277.2" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M150.0 277.2A140 140 0 0 1 150.0 62.8" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

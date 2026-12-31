@@ -1,0 +1,815 @@
+{
+  "title": "Section 7 Notes: Nested Loops and Patterns",
+  "summary": "Detailed notes for Section 7 of Python Basic: nested loops, rows and columns of text, dot grids, decisions inside loops, shape families and times tables, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "nested-loops",
+      "lesson": "loops-inside-loops",
+      "title": "A loop inside a loop",
+      "intro": "<p>You can put one loop inside another. The inner loop does all its repeats each time the outer loop goes round once. It is like a clock: the minute hand goes all the way round for each hour.</p>",
+      "terms": [
+        {
+          "term": "Nested loop",
+          "say": "A loop inside another loop."
+        }
+      ],
+      "steps": [
+        "Write the outer <code>for</code> loop.",
+        "Indent the inner <code>for</code> loop by 4 spaces.",
+        "Indent the inner loop's lines by 8 spaces.",
+        "Lines indented by 4 spaces run once for each outer round.",
+        "To count the inner repeats, multiply the two numbers."
+      ],
+      "images": [
+        {
+          "src": "python-course/nested-loop-trace.svg",
+          "alt": "A nested loop. The outer loop has 2 rounds. In each round the inner loop runs all 3 steps, so round 1 does steps 1, 2 and 3, and then round 2 does steps 1, 2 and 3 again.",
+          "width": 640,
+          "height": 480,
+          "caption": "The inner loop starts again in every outer round."
+        },
+        {
+          "src": "python-course/nested-count-grid.svg",
+          "alt": "Counting a nested loop. The outer loop runs 3 times and the inner loop runs 4 times each round, so the inner line runs 3 times 4, which is 12 times in total. The 12 steps are shown as dots in 3 rows of 4.",
+          "width": 640,
+          "height": 480,
+          "caption": "3 rounds of 4 steps make 12."
+        }
+      ],
+      "example": {
+        "title": "a training plan",
+        "intro": "<p>A plan has 2 weeks with 3 runs in each week.</p>",
+        "code": [
+          "for week in range(1, 3):",
+          "    print(\"Week\", week)",
+          "    for run in range(1, 4):",
+          "        print(\"Run\", run)"
+        ],
+        "explain": [
+          "The outer loop runs twice.",
+          "Each week prints its title once, then 3 runs.",
+          "A <code>Run</code> line is printed 2 x 3 = 6 times."
+        ],
+        "out": [
+          "Week 2\nRun 1\nRun 2\nRun 3"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for a in range(3):\nfor b in range(2):\n    print(\"x\")",
+          "why": "The inner loop must be indented under the outer loop. Python shows a <strong>SyntaxError</strong>.",
+          "right": "for a in range(3):\n    for b in range(2):\n        print(\"x\")"
+        },
+        {
+          "wrong": "for a in range(6):\n    for b in range(4):\n        t.forward(40)\n        t.left(90)\n        t.left(60)",
+          "why": "<code>t.left(60)</code> runs after every side, so the squares get muddled. Indent it less, to run once for each square.",
+          "right": "for a in range(6):\n    for b in range(4):\n        t.forward(40)\n        t.left(90)\n    t.left(60)"
+        },
+        {
+          "wrong": "for a in range(3):\n    n = 0\n    for b in range(4):\n        n = n + 1\nprint(n)",
+          "why": "This shows 4, not 12, because <code>n</code> goes back to 0 in every round. Set it before both loops.",
+          "right": "n = 0\nfor a in range(3):\n    for b in range(4):\n        n = n + 1\nprint(n)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Count the steps",
+          "task": "<p>Use a loop of 6 with a loop of 7 inside it. Count the inner repeats. Print the total.</p>",
+          "starter": [
+            "n = 0",
+            "# Write two loops"
+          ],
+          "solution": [
+            "n = 0",
+            "for a in range(6):",
+            "    for b in range(7):",
+            "        n = n + 1",
+            "print(n)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>6 x 7 = 42.</li></ul>",
+          "out": [
+            "42"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Four hexagons",
+          "task": "<p>Draw 4 hexagons with sides of 50 pixels. After each hexagon, turn left 90 degrees.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# Draw the hexagons"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "for shape in range(4):",
+            "    for side in range(6):",
+            "        t.forward(50)",
+            "        t.left(60)",
+            "    t.left(90)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The inner loop draws one hexagon.</li><li>The turn of 90 is in the outer loop.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Windmill",
+          "task": "<p>Ask how many sails the windmill has. Each sail is a triangle with sides of 80 pixels. Turn left by <code>360 / sails</code> after each one.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sails = int(input(\"Sails: \"))",
+            "# Draw the windmill"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "sails = int(input(\"Sails: \"))",
+            "for sail in range(sails):",
+            "    for side in range(3):",
+            "        t.forward(80)",
+            "        t.left(120)",
+            "    t.left(360 / sails)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The outer loop repeats once for each sail.</li><li>All the turns between sails add up to 360.</li></ul>",
+          "inputs": [
+            "5"
+          ]
+        }
+      ],
+      "remember": [
+        "A <strong>nested loop</strong> is a loop inside a loop.",
+        "The inner loop runs <strong>all</strong> its repeats every time the outer loop goes round once.",
+        "Outer times inner: 3 and 4 give 12 repeats of the inner lines."
+      ]
+    },
+    {
+      "id": "rows-and-columns",
+      "lesson": "rows-and-columns",
+      "title": "Rows and columns",
+      "intro": "<p>A grid has <strong>rows</strong> going down and <strong>columns</strong> going across. The outer loop makes the rows. The inner loop prints along one row.</p>",
+      "terms": [
+        {
+          "term": "end",
+          "say": "Tells print() what to put after the text, instead of a new line.",
+          "eg": "print(\"*\", end=\"\")",
+          "mark": "end=\"\""
+        }
+      ],
+      "steps": [
+        "Make an outer loop with one round for each row.",
+        "Inside it, make a loop with one round for each column.",
+        "Print each symbol with <code>end=\"\"</code> to stay on the same line.",
+        "After the inner loop, use <code>print()</code> to start a new line."
+      ],
+      "images": [
+        {
+          "src": "python-course/print-end.svg",
+          "alt": "Printing with and without a new line. Three print lines make A, B and C on separate lines. Adding end equals empty quotes to the first two prints keeps the output on one line as ABC.",
+          "width": 640,
+          "height": 480,
+          "caption": "end=\"\" keeps the next print on the same line."
+        },
+        {
+          "src": "python-course/rows-columns.svg",
+          "alt": "A grid of stars made with nested loops. The outer loop counts the rows. The inner loop prints the stars in one row. The print line with nothing in the brackets, indented under the outer loop, starts a new row.",
+          "width": 640,
+          "height": 480,
+          "caption": "The outer loop counts rows and the inner loop fills them."
+        }
+      ],
+      "example": {
+        "title": "a chocolate bar",
+        "intro": "<p>This prints a bar with 3 rows of 4 squares.</p>",
+        "code": [
+          "for row in range(3):",
+          "    for column in range(4):",
+          "        print(\"[]\", end=\"\")",
+          "    print()"
+        ],
+        "explain": [
+          "The inner loop prints <code>[]</code> 4 times on one line.",
+          "<code>print()</code> ends the row.",
+          "The outer loop does this 3 times."
+        ],
+        "out": [
+          "[][][][]\n[][][][]\n[][][][]"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for c in range(5):\n    print(\"=\")",
+          "why": "Each <code>=</code> is on its own line. There is no error. Add <code>end=\"\"</code>.",
+          "right": "for c in range(5):\n    print(\"=\", end=\"\")"
+        },
+        {
+          "wrong": "for r in range(3):\n    for c in range(5):\n        print(\"=\", end=\"\")\nprint()",
+          "why": "<code>print()</code> is not indented, so it runs once at the end. All 15 symbols are on one line.",
+          "right": "for r in range(3):\n    for c in range(5):\n        print(\"=\", end=\"\")\n    print()"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Double line",
+          "task": "<p>Print 2 rows with 8 <code>=</code> signs in each.</p>",
+          "starter": [
+            "# Print 2 rows of 8"
+          ],
+          "solution": [
+            "for row in range(2):",
+            "    for column in range(8):",
+            "        print(\"=\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The outer loop runs 2 times and the inner loop 8.</li></ul>",
+          "out": [
+            "========\n========"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Choose the sea",
+          "task": "<p>Ask for the number of rows and the width. Print a block of <code>~</code> signs of that size.</p>",
+          "starter": [
+            "rows = int(input(\"Rows: \"))",
+            "wide = int(input(\"Width: \"))",
+            "# Print the waves"
+          ],
+          "solution": [
+            "rows = int(input(\"Rows: \"))",
+            "wide = int(input(\"Width: \"))",
+            "for row in range(rows):",
+            "    for column in range(wide):",
+            "        print(\"~\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The typed numbers go into the two <code>range()</code> calls.</li></ul>",
+          "inputs": [
+            "3",
+            "6"
+          ],
+          "out": [
+            "~~~~~~\n~~~~~~\n~~~~~~"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Stripy rows",
+          "task": "<p>Print 4 rows. Each row is <code>ABABAB</code>. Print one letter at a time with a loop inside a loop.</p>",
+          "starter": [
+            "# Each row is ABABAB"
+          ],
+          "solution": [
+            "for row in range(4):",
+            "    for pair in range(3):",
+            "        print(\"A\", end=\"\")",
+            "        print(\"B\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The inner loop prints one pair each time.</li><li>3 pairs make 6 letters.</li></ul>",
+          "out": [
+            "ABABAB\nABABAB\nABABAB\nABABAB"
+          ]
+        }
+      ],
+      "remember": [
+        "<code>print(\"*\", end=\"\")</code> stays on the same line. <code>print()</code> starts a new line.",
+        "The outer loop makes the rows. The inner loop makes the columns."
+      ]
+    },
+    {
+      "id": "growing-rows",
+      "lesson": "rows-and-columns",
+      "title": "Rows of different lengths",
+      "intro": "<p>The inner loop can use the outer loop variable. Then each row can have a different length, like the steps of a staircase.</p>",
+      "steps": [
+        "Choose the outer loop so its variable matches the row lengths.",
+        "Use that variable inside the inner <code>range()</code>.",
+        "Print along the row with <code>end=\"\"</code>.",
+        "Start a new line after each row.",
+        "To make the rows shrink, count down in the outer loop."
+      ],
+      "images": [
+        {
+          "src": "python-course/triangle-pattern.svg",
+          "alt": "A triangle of stars. Row 1 has 1 star, row 2 has 2 stars, up to row 5 with 5 stars. The inner loop uses range(row), so the number of stars is the row number.",
+          "width": 640,
+          "height": 480,
+          "caption": "Row 1 has 1 star and row 5 has 5 stars."
+        }
+      ],
+      "example": {
+        "title": "a number tower",
+        "intro": "<p>Each row repeats its own row number.</p>",
+        "code": [
+          "for row in range(1, 5):",
+          "    for column in range(row):",
+          "        print(row, end=\"\")",
+          "    print()"
+        ],
+        "explain": [
+          "Row 1 shows <code>1</code> and row 2 shows <code>22</code>.",
+          "Rows 3 and 4 show <code>333</code> and <code>4444</code>."
+        ],
+        "out": [
+          "1\n22\n333\n4444"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for row in range(4):\n    for c in range(row):\n        print(\"*\", end=\"\")\n    print()",
+          "why": "<code>range(4)</code> starts at 0, so the first row is empty. There are only 3 rows of stars.",
+          "right": "for row in range(1, 5):\n    for c in range(row):\n        print(\"*\", end=\"\")\n    print()"
+        },
+        {
+          "wrong": "for row in range(1, 5):\n    for c in range(4):\n        print(\"*\", end=\"\")\n    print()",
+          "why": "The inner loop always runs 4 times, so you get a block. Use <code>row</code>.",
+          "right": "for row in range(1, 5):\n    for c in range(row):\n        print(\"*\", end=\"\")\n    print()"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Plus triangle",
+          "task": "<p>Print 4 rows of <code>+</code>. Row 1 has one, and row 4 has four.</p>",
+          "starter": [
+            "# Print a triangle of +"
+          ],
+          "solution": [
+            "for row in range(1, 5):",
+            "    for column in range(row):",
+            "        print(\"+\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The row number is the number of signs.</li></ul>",
+          "out": [
+            "+\n++\n+++\n++++"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Upside down",
+          "task": "<p>Print a triangle of <code>o</code> with 5 in the top row and 1 in the bottom row.</p>",
+          "starter": [
+            "# Count down in the outer loop"
+          ],
+          "solution": [
+            "for row in range(5, 0, -1):",
+            "    for column in range(row):",
+            "        print(\"o\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li><code>range(5, 0, -1)</code> gives 5, 4, 3, 2, 1.</li></ul>",
+          "out": [
+            "ooooo\noooo\nooo\noo\no"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Pyramid",
+          "task": "<p>Print a pyramid of 4 rows with 1, 3, 5 and 7 stars. Before the stars, print 3, 2, 1 and 0 spaces.</p>",
+          "starter": [
+            "# Spaces first, then stars"
+          ],
+          "solution": [
+            "for row in range(1, 5):",
+            "    for s in range(4 - row):",
+            "        print(\" \", end=\"\")",
+            "    for c in range(2 * row - 1):",
+            "        print(\"*\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>There are two inner loops, one after the other.</li><li><code>2 * row - 1</code> gives 1, 3, 5, 7.</li></ul>",
+          "out": [
+            "   *\n  ***\n *****\n*******"
+          ]
+        }
+      ],
+      "remember": [
+        "Use the outer variable in the inner loop to make rows longer and longer."
+      ]
+    },
+    {
+      "id": "turtle-grids",
+      "lesson": "grids-with-the-turtle",
+      "title": "Grids of dots",
+      "intro": "<p>The turtle can draw grids too. <code>goto</code> moves it to the start of each row. The inner loop then stamps dots along the row.</p>",
+      "terms": [
+        {
+          "term": "dot(size)",
+          "say": "A command that stamps a filled dot of that size.",
+          "eg": "t.dot(20)",
+          "mark": "dot"
+        }
+      ],
+      "steps": [
+        "Lift the pen with <code>t.penup()</code>.",
+        "In the outer loop, use <code>t.goto()</code> to reach the start of the row.",
+        "Take <code>row * gap</code> away from the top y value, so each row is lower.",
+        "In the inner loop, stamp a dot and move forward."
+      ],
+      "images": [
+        {
+          "src": "python-course/turtle-grid.svg",
+          "alt": "A grid of dots made with the turtle: 4 rows of 6 dots. At the start of each row, a goto command moves the turtle back to the left side and down one row, then the inner loop draws the 6 dots.",
+          "width": 640,
+          "height": 480,
+          "caption": "goto takes the turtle back to the left for each row."
+        }
+      ],
+      "example": {
+        "title": "an egg box",
+        "intro": "<p>An egg box holds 2 rows of 6 eggs.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "t.penup()",
+          "t.color(\"brown\")",
+          "for row in range(2):",
+          "    t.goto(-100, 20 - row * 40)",
+          "    for egg in range(6):",
+          "        t.dot(30)",
+          "        t.forward(40)"
+        ],
+        "explain": [
+          "Row 0 is at y = 20 and row 1 is at y = -20.",
+          "Each row starts at x = -100.",
+          "There are 12 dots in total."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for r in range(3):\n    t.goto(0, 50)\n    for c in range(3):\n        t.dot(20)\n        t.forward(40)",
+          "why": "The y value never changes, so the rows are drawn on top of each other. Use <code>r</code>.",
+          "right": "for r in range(3):\n    t.goto(0, 50 - r * 40)\n    for c in range(3):\n        t.dot(20)\n        t.forward(40)"
+        },
+        {
+          "wrong": "for r in range(3):\n    for c in range(3):\n        t.goto(0, 50 - r * 40)\n        t.dot(20)\n        t.forward(40)",
+          "why": "<code>goto</code> is in the inner loop, so every dot in a row lands in one place.",
+          "right": "for r in range(3):\n    t.goto(0, 50 - r * 40)\n    for c in range(3):\n        t.dot(20)\n        t.forward(40)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Nine dots",
+          "task": "<p>Draw 3 rows of 3 dots of size 20, spaced 50 apart. The first row starts at (-50, 50).</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "# Draw 3 rows of 3"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "for row in range(3):",
+            "    t.goto(-50, 50 - row * 50)",
+            "    for column in range(3):",
+            "        t.dot(20)",
+            "        t.forward(50)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The gap across and the gap down are both 50.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Cinema seats",
+          "task": "<p>Draw 4 rows of 7 red dots of size 25. The dots are 40 apart. The first row starts at (-120, 60).</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "t.color(\"red\")",
+            "# Draw the seats"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "t.color(\"red\")",
+            "for row in range(4):",
+            "    t.goto(-120, 60 - row * 40)",
+            "    for seat in range(7):",
+            "        t.dot(25)",
+            "        t.forward(40)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>4 x 7 = 28 seats.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Skittle triangle",
+          "task": "<p>Draw 5 rows of dots, size 20, spaced 30 apart. Row 1 has 1 dot and row 5 has 5. All rows start at x = -60, with the top at y = 60. Count the dots and print the total.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "count = 0",
+            "# Draw 5 rows"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "count = 0",
+            "for row in range(5):",
+            "    t.goto(-60, 60 - row * 30)",
+            "    for c in range(row + 1):",
+            "        t.dot(20)",
+            "        t.forward(30)",
+            "        count = count + 1",
+            "print(count)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li><code>range(row + 1)</code> gives 1 to 5 dots.</li><li>The total is 15.</li></ul>",
+          "out": [
+            "15"
+          ]
+        }
+      ],
+      "remember": [
+        "<code>dot()</code> stamps a filled dot.",
+        "For a grid: <code>goto</code> the start of each row, then the inner loop draws the dots along it."
+      ]
+    },
+    {
+      "id": "if-inside-loops",
+      "lesson": "decisions-inside-loops",
+      "title": "Decisions inside loops",
+      "intro": "<p>An <code>if</code> inside a loop is checked again on every repeat. This lets you treat some repeats differently. You can colour every second dot or make a checkerboard.</p>",
+      "steps": [
+        "Write the loop.",
+        "Indent an <code>if</code> inside it.",
+        "Indent the lines of the <code>if</code> once more.",
+        "Add <code>else</code> for all the other repeats.",
+        "In a grid, test <code>(row + column) % 2 == 0</code> to alternate colours."
+      ],
+      "images": [
+        {
+          "src": "python-course/if-in-loop.svg",
+          "alt": "A decision inside a loop. Every time round the loop, the program checks the if condition. If it is True, the if body runs. If it is False, the body is skipped. Then the loop goes round again.",
+          "width": 640,
+          "height": 480,
+          "caption": "The condition is checked on every round."
+        },
+        {
+          "src": "python-course/checker-parity.svg",
+          "alt": "A 4 by 4 checkerboard. Each square shows row plus column. Squares where the sum is even are red and squares where the sum is odd are blue, so the colours alternate like a chessboard.",
+          "width": 640,
+          "height": 480,
+          "caption": "Even totals and odd totals take turns."
+        }
+      ],
+      "example": {
+        "title": "seats on a bus",
+        "intro": "<p>Odd seat numbers are by the window on this bus.</p>",
+        "code": [
+          "for seat in range(1, 7):",
+          "    if seat % 2 == 1:",
+          "        print(seat, \"window\")",
+          "    else:",
+          "        print(seat, \"aisle\")"
+        ],
+        "explain": [
+          "<code>seat % 2</code> is the remainder after dividing by 2.",
+          "It is 1 for seats 1, 3 and 5.",
+          "The others show <code>aisle</code>."
+        ],
+        "out": [
+          "5 window",
+          "6 aisle"
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "if n % 2 = 0:\n    print(\"even\")",
+          "why": "One <code>=</code> stores a value. To compare, use <code>==</code>. Python shows a <strong>SyntaxError</strong>.",
+          "right": "if n % 2 == 0:\n    print(\"even\")"
+        },
+        {
+          "wrong": "if row + column % 2 == 0:",
+          "why": "Python works out <code>%</code> before <code>+</code>. There is no error, but the pattern is wrong. Add brackets.",
+          "right": "if (row + column) % 2 == 0:"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Fives",
+          "task": "<p>Check the numbers 1 to 20. Print only the ones that divide exactly by 5.</p>",
+          "starter": [
+            "for n in range(1, 21):",
+            "    # Check n here",
+            "    pass"
+          ],
+          "solution": [
+            "for n in range(1, 21):",
+            "    if n % 5 == 0:",
+            "        print(n)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The remainder is 0 for 5, 10, 15 and 20.</li></ul>",
+          "out": [
+            "5\n10\n15\n20"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Text board",
+          "task": "<p>Print a 4 by 4 board. Use <code>X</code> when <code>row + column</code> is even, and <code>.</code> when it is odd. Rows and columns count from 0.</p>",
+          "starter": [
+            "for row in range(4):",
+            "    for column in range(4):",
+            "        # Choose a symbol",
+            "        print(\"?\", end=\"\")",
+            "    print()"
+          ],
+          "solution": [
+            "for row in range(4):",
+            "    for column in range(4):",
+            "        k = row + column",
+            "        if k % 2 == 0:",
+            "            print(\"X\", end=\"\")",
+            "        else:",
+            "            print(\".\", end=\"\")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The first row is <code>X.X.</code></li><li>The second row is <code>.X.X</code></li></ul>",
+          "out": [
+            "X.X.\n.X.X\nX.X.\n.X.X"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Middle stripe",
+          "task": "<p>Draw 5 rows of 5 dots, size 25, 40 apart, from (-80, 80). The middle column is green and the others are orange. Count the green dots and print the count.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "green = 0",
+            "# Draw the grid"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "t.penup()",
+            "green = 0",
+            "for row in range(5):",
+            "    t.goto(-80, 80 - row * 40)",
+            "    for column in range(5):",
+            "        if column == 2:",
+            "            t.color(\"green\")",
+            "            green = green + 1",
+            "        else:",
+            "            t.color(\"orange\")",
+            "        t.dot(25)",
+            "        t.forward(40)",
+            "print(green)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>Columns count from 0, so the middle one is 2.</li><li>There is one green dot in each row.</li></ul>",
+          "out": [
+            "5"
+          ]
+        }
+      ],
+      "remember": [
+        "An <code>if</code> inside a loop is checked again on every repeat.",
+        "<code>n % 2 == 0</code> is True for every second number, so you can alternate two colours.",
+        "<code>(row + column) % 2 == 0</code> makes a checkerboard."
+      ]
+    },
+    {
+      "id": "shapes-and-tables",
+      "lesson": "shapes-and-tables",
+      "title": "Shape families and tables",
+      "intro": "<p>The outer variable can change what the inner loop does. It can set the size or the number of sides. It can also help to print times tables.</p>",
+      "steps": [
+        "Decide what changes: size, sides or table number.",
+        "Let the outer loop variable hold that value.",
+        "Use the variable inside the inner loop.",
+        "For a table, print <code>row * column</code> with <code>end=\" \"</code>.",
+        "Use <code>print()</code> after each table row."
+      ],
+      "images": [
+        {
+          "src": "python-course/polygon-family.svg",
+          "alt": "A family of polygons drawn from the same starting point: a triangle in blue, a square in green, a pentagon in amber and a hexagon in red. The outer loop changes the number of sides and the inner loop draws that many sides.",
+          "width": 640,
+          "height": 480,
+          "caption": "Here the outer loop changes the number of sides."
+        },
+        {
+          "src": "python-course/concentric-squares.svg",
+          "alt": "Squares inside squares, all starting from the same corner. The outer loop changes the size from 20 to 100 in steps of 20 and the inner loop draws a square of that size.",
+          "width": 640,
+          "height": 480,
+          "caption": "Here the outer loop changes the size."
+        }
+      ],
+      "example": {
+        "title": "growing hexagons",
+        "intro": "<p>Three hexagons start from the same corner.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "for size in range(20, 61, 20):",
+          "    for side in range(6):",
+          "        t.forward(size)",
+          "        t.left(60)"
+        ],
+        "explain": [
+          "<code>size</code> is 20, then 40, then 60.",
+          "The inner loop draws all 6 sides at that size."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "for sides in range(3, 6):\n    for i in range(4):\n        t.forward(50)\n        t.left(360 / sides)",
+          "why": "The inner loop always draws 4 sides. Use <code>sides</code> in <code>range()</code>.",
+          "right": "for sides in range(3, 6):\n    for i in range(sides):\n        t.forward(50)\n        t.left(360 / sides)"
+        },
+        {
+          "wrong": "for r in range(1, 4):\n    for c in range(1, 4):\n        print(r * c, end=\"\")\n    print()",
+          "why": "The numbers run together, such as <code>123</code>. Put a space between the quote marks.",
+          "right": "for r in range(1, 4):\n    for c in range(1, 4):\n        print(r * c, end=\" \")\n    print()"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Three triangles",
+          "task": "<p>Draw 3 triangles from the same corner, with sides of 40, 70 and 100 pixels.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# Sizes 40, 70 and 100"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "for size in range(40, 101, 30):",
+            "    for side in range(3):",
+            "        t.forward(size)",
+            "        t.left(120)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li><code>range(40, 101, 30)</code> gives 40, 70, 100.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Sevens and eights",
+          "task": "<p>Print the 7 and 8 times tables, up to 5 times. Put each table on its own row.</p>",
+          "starter": [
+            "# Two rows of answers"
+          ],
+          "solution": [
+            "for r in range(7, 9):",
+            "    for c in range(1, 6):",
+            "        print(r * c, end=\" \")",
+            "    print()"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>The outer loop gives 7 and 8.</li></ul>",
+          "out": [
+            "7 14 21 28 35",
+            "8 16 24 32 40"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Shape parade",
+          "task": "<p>Ask how many shapes to draw. Start with a triangle, then add a side each time. Each side is 40 pixels. Count all the sides and print the total.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "num = int(input(\"Shapes: \"))",
+            "total = 0",
+            "# Draw the shapes"
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "num = int(input(\"Shapes: \"))",
+            "total = 0",
+            "for sides in range(3, num + 3):",
+            "    for i in range(sides):",
+            "        t.forward(40)",
+            "        t.left(360 / sides)",
+            "        total = total + 1",
+            "print(total)"
+          ],
+          "explain": "<ul class=\"pc-points\"><li>For 5 shapes the sides run from 3 to 7.</li><li>The total is 25.</li></ul>",
+          "inputs": [
+            "5"
+          ],
+          "out": [
+            "25"
+          ]
+        }
+      ],
+      "remember": [
+        "An outer loop can change the number of sides or the size, and the inner loop draws each shape.",
+        "<code>print(row * column, end=\" \")</code> prints a times table with a space between the numbers."
+      ]
+    }
+  ]
+}

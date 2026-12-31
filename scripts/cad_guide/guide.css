@@ -1,0 +1,67 @@
+/* The PDF of Five Fun 3D Models: the same look as Five Seriously Silly Programs. */
+@font-face { font-family: "LoungeDisplay"; src: url("FONT") format("woff2"); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 11pt/1.5 "Liberation Sans", Arial, sans-serif; color: #2f3437; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: #0f5aa8; }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: #fff; }
+.page:last-of-type { break-after: auto; }
+/* The site logo as a watermark, top right on every page, above the text area */
+.mark { position: absolute; top: 3.4mm; right: 15mm; width: 34mm; height: 8.5mm; opacity: .5; }
+.mark svg { display: block; width: 100%; height: 100%; }
+.head { position: absolute; top: 7mm; left: 19mm; right: 19mm; height: 6mm; font-size: 9pt; color: #4c5763; border-bottom: .3mm solid #b9c4d0; }
+.end-line { position: absolute; left: 19mm; right: 19mm; bottom: 10mm; display: flex; justify-content: space-between; padding-top: 2mm; font-size: 9pt; color: #4c5763; border-top: .3mm solid #b9c4d0; }
+.end-line b { font-size: 11pt; color: #22364a; }
+.body { position: absolute; top: 19mm; left: 17mm; right: 15mm; bottom: 21mm; }
+.tab { position: absolute; top: 26mm; right: 0; width: 9mm; height: 15mm; display: grid; place-items: center; border-radius: 2mm 0 0 2mm; background: var(--c); color: #fff; font: 800 15pt "LoungeDisplay"; }
+h1, h2, h3, h4, .row b, .num, .foot b { font-family: "LoungeDisplay", sans-serif; }
+h2 { font-size: 27pt; line-height: 1.15; font-weight: 800; color: #22384c; margin-bottom: 3mm; }
+h3 { font-size: 15pt; line-height: 1.2; font-weight: 700; color: var(--c); padding-top: 4mm; margin-bottom: 1.5mm; }
+.body > h3:first-child { padding-top: 0; }
+h4 { font-size: 13pt; color: #9a3412; margin-bottom: 1mm; }
+p.b { margin-bottom: 2.5mm; }
+.kicker { font-weight: 700; color: var(--c); }
+.lead { font-size: 14pt; line-height: 1.45; }
+code { padding: 0 1.2mm; border: .25mm solid #e8b278; border-radius: 1mm; background: #fff4e5; font: 700 10.4pt "Liberation Mono", monospace; }
+figure.b { margin: 2mm 0 3mm; }
+figure img { display: block; }
+figcaption { margin-top: 1.5mm; font-size: 9.6pt; color: #5a6470; }
+.hero img { width: 171mm; border: .5mm solid var(--c); border-radius: 2mm; }
+.end img { width: 104mm; border: .5mm solid var(--c); border-radius: 2mm; }
+.wide img { width: 104mm; margin: 0 auto; border: .3mm solid #cbd5e1; border-radius: 1.5mm; }
+.labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 1mm 8mm; list-style: none; font-size: 10pt; line-height: 1.35; margin-bottom: 1mm; }
+.labels li { display: grid; grid-template-columns: 5mm 1fr; gap: 2mm; }
+.labels span { width: 5mm; height: 5mm; display: grid; place-items: center; border-radius: 50%; background: #c2410c; color: #fff; font-weight: 700; font-size: 8.5pt; }
+ul.b { list-style: none; margin-bottom: 2.5mm; }
+ul.b li { position: relative; padding-left: 5.5mm; margin-bottom: 1mm; line-height: 1.42; }
+ul.b li::before { content: ""; position: absolute; left: 1.5mm; top: 2mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: #c2410c; }
+.learn small { font-size: 10pt; color: #48525c; }
+.tip { margin: 3mm 0; padding: 2.5mm 4mm; border-left: 1.3mm solid #2196f3; border-radius: 0 1.5mm 1.5mm 0; background: #edfafe; }
+.play { margin: 4mm 0; padding: 3mm 4.5mm; border: .3mm solid #e8b278; border-radius: 2mm; background: #fff7e6; }
+.step { display: grid; grid-template-columns: 8mm 66mm 1fr; gap: 4.5mm; padding: 2.6mm 0; border-top: .3mm solid #cbd5e1; }
+.step .n { width: 8mm; height: 8mm; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font: 700 12pt "LoungeDisplay"; }
+.step p { line-height: 1.45; }
+.step .note { margin-top: 1.2mm; font-size: 10.4pt; color: #48525c; }
+.step .pic img { display: block; max-width: 95mm; height: 42mm; max-height: 42mm; border: .3mm solid #cbd5e1; border-radius: 1.2mm; }
+.step .pic img.tall { height: 72mm; max-height: 72mm; }
+table.b { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 10pt; line-height: 1.35; }
+th, td { padding: 1.3mm 2.5mm; border: .3mm solid #cbd5e1; text-align: left; vertical-align: top; }
+th { background: #e2e8f0; }
+/* Contents */
+.row { display: flex; align-items: center; gap: 4mm; margin: 4.5mm 0; color: #22384c; text-decoration: none; }
+.row b { font-size: 15pt; font-weight: 700; }
+.row small { display: block; font-size: 10.5pt; color: #5a6470; }
+.row i { flex: 1; border-bottom: .4mm dotted #94a3b8; }
+.num { width: 12mm; height: 12mm; display: grid; place-items: center; border-radius: 2mm; color: #fff; font-size: 18pt; font-weight: 800; }
+#contents p { margin-top: 5mm; }
+#contents .row + p { margin-top: 9mm; }
+/* Cover */
+.cover { background: #435d75; color: #fff; padding: 52mm 18mm 0; }
+.cover .mark { opacity: .6; }
+.cover a { color: #fff; }
+.cover h1 { font-size: 44pt; line-height: 1.12; font-weight: 800; }
+.cover .level { display: inline-block; margin-bottom: 5mm; padding: 1.5mm 5mm; border-radius: 2mm; background: #fff; color: #22384c; font: 800 15pt "LoungeDisplay"; }
+.cover .sub { margin-top: 5mm; font-size: 17pt; line-height: 1.35; }
+.cover img { width: 174mm; margin-top: 13mm; border: 1mm solid #22384c; border-radius: 3mm; background: #fff; }
+.foot { position: absolute; left: 18mm; bottom: 17mm; }
+.foot b { font-size: 14pt; }

@@ -913,9 +913,9 @@ def section_5():
              *code_panel(16, 56, 296, 54, [[("POLYGON ", C_NAME), ("6 50", C_NUM)]], size=28, pad=12), *code_panel(328, 56, 296, 54, [[("POLYGON ", C_NAME), ("50 6", C_NUM)]], size=28, pad=12),
              paper(16, 124, 296, 230), paper(328, 124, 296, 230), poly(hexa, color=GREEN[1], width=6, close=True), poly(circ, color=RED[1], width=5, close=True),
              tick(40, 392), text(66, 400, "6 sides of 50", size=22, bold=True, anchor="start", fill=GREEN[1]), cross(352, 392), text(378, 400, "50 sides of 6", size=22, bold=True, anchor="start", fill=RED[1]),
-             text(164, 432, "A hexagon.", size=21), text(476, 432, "A tiny circle. Oops!", size=21),
+             text(164, 432, "A hexagon.", size=21), text(476, 432, "Like a circle. Oops!", size=21),
              text(320, 468, "Check the order of your numbers.", size=24, bold=True)]
-    write("logo-input-order.svg", svg("The order of inputs matters. POLYGON 6 50 draws a hexagon with 6 sides of 50. POLYGON 50 6 draws a tiny circle with 50 sides of 6", parts))
+    write("logo-input-order.svg", svg("The order of inputs matters. POLYGON 6 50 draws a hexagon with 6 sides of 50. POLYGON 50 6 draws a shape like a circle, with 50 sides of 6", parts))
 
     # 14. My street (project)
     sc, gy = 1.45, 318

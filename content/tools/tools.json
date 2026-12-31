@@ -564,7 +564,7 @@
     "blurb": "Run a live quiz game with your class",
     "page_title": "Live Quiz Maker: Free Classroom Quiz Game, No Sign-Up",
     "app_category": "EducationalApplication",
-    "summary": "Make a quiz, show the code on your screen and let the class race into space on their phones or computers. Type your own questions, import them from a CSV file, or add ready-made ones in ICT, Computer Science, Science, Geography, History, coding and computer skills, or start a general knowledge quiz.",
+    "summary": "Free live quizzes with ready-made questions from our own ICT, coding and Office lessons. No sign-up needed. Make a quiz, show the code on your screen and let the class race into space on their phones or computers. Type your own questions, import them from a CSV file, or add ready-made ones in ICT, Computer Science, Science, Geography, History, coding and computer skills, or start a general knowledge quiz.",
     "description": "Free quiz game for a class or one player, with ready-made KS3 History, Science, Geography and ICT questions, plus IGCSE. Up to 50 players live.",
     "pdf": false,
     "scripts": [
@@ -603,6 +603,35 @@
       "snakes-characters.js",
       "snakes-board.js",
       "snakes-sound.js",
+      "snakes-game.js",
+      "snakes-setup.js"
+    ]
+  },
+  {
+    "id": "penalty-shootout",
+    "title": "Penalty Shootout Quiz",
+    "group": "Teacher tools",
+    "blurb": "A football revision game for 1 or 2 players",
+    "page_title": "Penalty Shootout Quiz: Free Football Revision Game",
+    "app_category": "EducationalApplication",
+    "summary": "Revise by taking penalties. Answer a question right to earn a shot, then aim, set your power and try to beat the keeper. Play on your own, share a screen, or play a friend on another device.",
+    "description": "Free penalty shootout revision game for 1 or 2 players. Use ready-made IGCSE and KS3 questions or upload your own. Play online with a code, no sign-up.",
+    "pdf": false,
+    "scripts": [
+      "qr-code.js",
+      "quiz-fx.js",
+      "unit-filter.js",
+      "quiz-builder.js",
+      "flash-read.js",
+      "flash-make.js",
+      "quiz-import.js",
+      "quiz-options.js",
+      "player-names.js",
+      "penalty-engine.js",
+      "snakes-characters.js",
+      "penalty-sound.js",
+      "penalty-art.js",
+      "penalty-game.js",
       "snakes-game.js",
       "snakes-setup.js"
     ]

@@ -1,0 +1,106 @@
+<link rel="stylesheet" href="../css/quiz-game.css?v={{version}}">
+<link rel="stylesheet" href="../css/snakes.css?v={{version}}">
+<link rel="stylesheet" href="../css/penalty.css?v={{version}}">
+<noscript><p class="tool-noscript">This game needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="bb sl-page" data-blastoff data-options="4" data-max="100" data-draft="computelounge-penalty-draft" hidden>
+
+<section class="bb-panel sl-how" data-how aria-labelledby="sl-how">
+<h3 id="sl-how">1. Set up a game</h3>
+<p>How do you want to play?</p>
+<div class="sl-modes" role="group" aria-labelledby="sl-how">
+<button type="button" class="sl-mode" data-mode="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8"/></svg><span>1 player<small>Score as many as you can</small></span></button>
+<button type="button" class="sl-mode" data-mode="local" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.500"/><path d="M1.500 20c0-4 2.800-6.500 6.500-6.500s6.500 2.500 6.500 6.500"/><circle cx="17" cy="8" r="3"/><path d="M17 13c3.200 0 5.500 2.200 5.500 6"/></svg><span>2 players, 1 device<small>Take turns on this screen</small></span></button>
+<button type="button" class="sl-mode" data-mode="remote" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/><path d="M5.500 16h1M17.500 16h1M10 10h4M10 13h4"/></svg><span>2 players, separate devices<small>You get a code to share</small></span></button>
+</div>
+<form class="sl-joinform" id="join" data-join novalidate>
+<h3>Or join a friend's game</h3>
+<div class="bb-row">
+<div class="np-field"><label for="sl-code">Game code</label>
+<input type="text" id="sl-code" name="code" class="pdf-text" inputmode="numeric" maxlength="7" placeholder="123456" autocomplete="off"></div>
+<button type="submit" class="quiz-button pdf-secondary">Join</button>
+</div>
+<p class="bb-problem" role="alert"></p>
+</form>
+</section>
+
+{{quiz_builder}}
+<section class="bb-panel bb-play" aria-labelledby="bb-step3">
+<h3 id="bb-step3">4. Start the game</h3>
+<div class="np-field sl-limit"><label for="sl-limit">Time to answer each question</label>
+<select id="sl-limit" class="pdf-text" data-limit><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option><option value="0">No time limit</option></select></div>
+<div class="np-field sl-limit"><label for="pk-each">Questions for each player</label>
+<select id="pk-each" class="pdf-text" data-each-player><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select></div>
+<p class="pk-need" data-need role="status"></p>
+<div class="sl-start" data-start>
+<div class="np-field sl-limit"><label for="sl-count">Players</label>
+<select id="sl-count" class="pdf-text" data-players-count><option value="1" selected>1 player</option><option value="2">2 players, this device</option><option value="remote">2 players, separate devices</option></select></div>
+<button type="button" class="quiz-button" data-start-game>Start the game</button>
+</div>
+<div data-waiting hidden>
+<p></p>
+<div class="nt-buttons"><button type="button" class="quiz-button" data-next-game>Play with these questions</button><button type="button" class="quiz-button pdf-secondary" data-end-game>End that game</button></div>
+</div>
+<p data-play-note role="status" aria-live="polite"></p>
+</section>
+
+</div>
+
+<h2>How to play</h2>
+<ol>
+<li>Choose 1 player, 2 players on one device, or 2 players on separate devices.</li>
+<li>Add questions in step 2. Use ready-made ones, a file or your own. Then check them in step 3. You need enough for every player: a 10-question game needs 10 questions for 1 player, or 20 for 2 players.</li>
+<li>In step 4, choose the time to answer and 5, 10, 15 or 20 questions for each player. You can also change the number of players there. Then start the game.</li>
+<li>Each player types a name. Leave the name empty for a surprise.</li>
+<li>A right answer earns one penalty. If you are wrong, you see the right answer and you do not get a shot. Your player fluffs the kick instead!</li>
+<li>With 2 players, you take turns. The player with the most goals wins. If the scores are equal, it is a draw.</li>
+</ol>
+
+<h2>How to take a penalty</h2>
+<ol>
+<li>Wait for the whistle. Then the crosshair and the power meter start to move.</li>
+<li>Click, tap or press Space to lock your aim.</li>
+<li>Click, tap or press Space again to lock your power and shoot.</li>
+</ol>
+<p>You have 10 seconds from the whistle to do both. If time runs out before you shoot, the ball is kicked for you and hits a post or the crossbar, so it cannot score. The keeper picks his side before you aim, so he cannot see where you will shoot. But he remembers your earlier shots, so do not always choose the same side.</p>
+
+<h2>What happens to your shot</h2>
+<table class="lesson-table">
+<thead><tr><th>Your shot</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Outside the goal or over the bar</td><td>You miss.</td></tr>
+<tr><td>Straight at the keeper</td><td>It is saved.</td></tr>
+<tr><td>Too much power</td><td>The ball rises, so it may go over the bar.</td></tr>
+<tr><td>Too little power</td><td>The ball is slow and easy to save.</td></tr>
+<tr><td>Into a corner</td><td>This is the hardest shot to save.</td></tr>
+</tbody>
+</table>
+
+<h2>Play on separate devices</h2>
+<ol>
+<li>One player chooses <strong>2 players, separate devices</strong>, adds the questions and presses <strong>Create the game and get a code</strong>. The screen shows a 6-number code and a QR code.</li>
+<li>The other player scans the QR code, or goes to <strong>computelounge.com/penalty</strong> and types the code.</li>
+<li>When you are both ready, the first player presses <strong>Start the game</strong>.</li>
+<li>Take turns to answer and shoot. You both see every question and every shot.</li>
+</ol>
+<p>If a connection drops, the other player sees a message. The game carries on when the player comes back.</p>
+
+<h2>Using your own questions</h2>
+<p>You can type questions or choose a CSV, TXT, Word, PDF, Excel, PowerPoint or Markdown file. These layouts work best:</p>
+<ul>
+<li><strong>Multiple choice:</strong> the question, then A) B) C) D) on their own lines, then <strong>Answer: B</strong>.</li>
+<li><strong>Question and answer:</strong> <strong>Q: What does CPU stand for?</strong> on one line and <strong>A: Central processing unit</strong> on the next.</li>
+<li><strong>Key words:</strong> one on each line, such as <strong>Router - a device that joins networks</strong>.</li>
+<li><strong>A spreadsheet:</strong> use the CSV template in step 2.</li>
+</ul>
+<p>Every question needs four answers. If some wrong answers are missing, the game suggests related words. Always check these before you play. If there are not enough related words, you are asked to write your own.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Questions come in a random order. No question is repeated in a game.</li>
+<li>Turn your sound on so that you can hear the whistle. You can mute the sound with the button at the top of the game.</li>
+<li>Games on one screen stay in your browser. In a game on separate devices, the questions, names and score are held on our game server. They are deleted when a player leaves, 2 hours after the last move, or after 30 minutes if nobody joins.</li>
+<li>You do not need an account. Use a first name or a nickname, not your full name.</li>
+<li>If your device is set to reduce motion, the decorations are turned off. The crosshair, ball and keeper still move, because you need them to play.</li>
+<li>Want to play with a whole class? Use the <a href="blast-off-quiz.html">Live Quiz Maker</a>.</li>
+<li>Prefer a board game? Try the <a href="snakes-and-ladders.html">Snakes and Ladders Quiz</a>.</li>
+</ul>

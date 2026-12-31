@@ -1,0 +1,787 @@
+{
+  "title": "Section 3 Notes: Input and Maths",
+  "summary": "Detailed notes for Section 3 of Python Basic: input(), changing data types, maths, DIV, MOD, rounding and input with the turtle, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "input",
+      "lesson": "asking-for-input",
+      "title": "Asking for input",
+      "intro": "<p><code>input()</code> lets your program ask a question and wait for an answer. It works like a form with an empty box for you to fill in. The same program can then give a different result for each person.</p>",
+      "terms": [
+        {
+          "term": "Input",
+          "say": "Data that goes into a program, for example text typed on the keyboard."
+        },
+        {
+          "term": "Prompt",
+          "say": "A message that tells the user what to type.",
+          "eg": "input(\"Pet's name? \")",
+          "mark": "\"Pet's name? \""
+        }
+      ],
+      "steps": [
+        "Choose a variable to hold the answer, such as <code>pet</code>.",
+        "Write <code>pet = input(\"Pet's name? \")</code>. The prompt goes inside the brackets.",
+        "End the prompt with a space, so the answer does not touch the question.",
+        "When the program runs, it waits. Type your answer and press <strong>Enter</strong>.",
+        "Use the variable later, with no quote marks: <code>print(\"Hello\", pet)</code>."
+      ],
+      "images": [
+        {
+          "src": "python-course/input-flow.svg",
+          "alt": "How input() works: the prompt What is your name? is shown, the user types Mia and presses Enter, input() gives back the text \"Mia\", and it is stored in the variable name.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "a holiday postcard",
+        "intro": "<p>This program asks two questions, then writes a postcard.</p>",
+        "code": [
+          "place = input(\"Where are you? \")",
+          "weather = input(\"Weather? \")",
+          "print(\"Greetings from\", place)",
+          "print(\"It is\", weather, \"here\")"
+        ],
+        "inputs": ["Whitby", "windy"],
+        "out": ["Greetings from Whitby\nIt is windy here"],
+        "explain": [
+          "The first answer is stored in <code>place</code> and the second in <code>weather</code>.",
+          "If you type Whitby and windy, the output lines are <strong>Greetings from Whitby</strong> and <strong>It is windy here</strong>.",
+          "Run it again with new answers and the postcard changes."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "input(\"Your team? \")\nprint(team)",
+          "why": "The answer is not stored anywhere. Python does not know <code>team</code>, so it shows a <strong>NameError</strong>.",
+          "right": "team = input(\"Your team? \")\nprint(team)"
+        },
+        {
+          "wrong": "team = input(Your team? )",
+          "why": "The prompt is text, so it needs quote marks. Without them, Python shows a <strong>SyntaxError</strong>.",
+          "right": "team = input(\"Your team? \")"
+        },
+        {
+          "wrong": "print(\"Go\", \"team\")",
+          "why": "<code>\"team\"</code> is in quote marks, so you see the word team. There is no error, but the answer is not used.",
+          "right": "print(\"Go\", team)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Favourite sport",
+          "task": "<p>Ask for a sport. Then show <code>You enjoy</code> followed by the answer.</p>",
+          "starter": [
+            "# Ask for a sport",
+            ""
+          ],
+          "solution": [
+            "sport = input(\"Sport? \")",
+            "print(\"You enjoy\", sport)"
+          ],
+          "inputs": ["netball"],
+          "out": ["You enjoy netball"]
+        },
+        {
+          "level": "Medium",
+          "title": "Book review",
+          "task": "<p>Ask for a book title and then for a word to describe it. Show one line such as <code>Matilda is funny</code>.</p>",
+          "starter": [
+            "title = input(\"Book title? \")",
+            "# Ask for one word, then print",
+            ""
+          ],
+          "solution": [
+            "title = input(\"Book title? \")",
+            "word = input(\"One word? \")",
+            "print(title, \"is\", word)"
+          ],
+          "inputs": ["Matilda", "funny"],
+          "out": ["Matilda is funny"]
+        },
+        {
+          "level": "Challenge",
+          "title": "Robot greeting",
+          "task": "<p>Make a robot that asks for your name, your planet and your favourite gadget. Show three lines: <code>Name:</code>, <code>Planet:</code> and <code>Gadget:</code>, each followed by the answer.</p>",
+          "starter": [
+            "print(\"BEEP. Robot ready.\")",
+            "# Three questions, three lines",
+            ""
+          ],
+          "solution": [
+            "print(\"BEEP. Robot ready.\")",
+            "name = input(\"Name? \")",
+            "planet = input(\"Planet? \")",
+            "gadget = input(\"Gadget? \")",
+            "print(\"Name:\", name)",
+            "print(\"Planet:\", planet)",
+            "print(\"Gadget:\", gadget)"
+          ],
+          "inputs": ["Kofi", "Earth", "torch"],
+          "out": ["Name: Kofi\nPlanet: Earth\nGadget: torch"]
+        }
+      ],
+      "remember": [
+        "<code>input()</code> waits for the user to type, then stores what they typed.",
+        "The <strong>prompt</strong> tells the user what to type. End it with a space."
+      ]
+    },
+    {
+      "id": "changing-data-types",
+      "lesson": "changing-data-types",
+      "title": "Changing data types",
+      "intro": "<p><code>input()</code> always gives a string, even when you type digits. To do maths, you must change the string into a number. It is like changing coins at a shop: the value is kept, but the form changes.</p>",
+      "terms": [
+        {
+          "term": "Type conversion",
+          "say": "Changing a value from one data type to another. It is also called casting.",
+          "eg": "int(\"40\")",
+          "mark": "int"
+        },
+        {
+          "term": "Concatenation",
+          "say": "Joining strings end to end with <code>+</code>.",
+          "eg": "\"sun\" + \"set\"",
+          "mark": "+"
+        }
+      ],
+      "steps": [
+        "For a whole number, use <code>int()</code>: <code>cats = int(input(\"Cats? \"))</code>.",
+        "For a number with a decimal point, use <code>float()</code>: <code>km = float(input(\"Km? \"))</code>.",
+        "To join a number to text with <code>+</code>, change it with <code>str()</code> first.",
+        "Count your brackets. <code>int(input(...))</code> ends with two closing brackets.",
+        "Type only digits for a number. Words such as <code>six</code> cause a <strong>ValueError</strong>."
+      ],
+      "images": [
+        {
+          "src": "python-course/input-convert.svg",
+          "alt": "The user types 5 and presses Enter. input() gives the string \"5\", then int() changes it into the integer 5.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "join or add",
+        "intro": "<p>The same two answers can be joined as text or added as numbers.</p>",
+        "code": [
+          "red = input(\"Red marbles? \")",
+          "blue = input(\"Blue marbles? \")",
+          "print(red + blue)",
+          "print(int(red) + int(blue))"
+        ],
+        "inputs": ["14", "25"],
+        "out": ["1425\n39"],
+        "explain": [
+          "Type 14 and 25. Both answers are stored as strings.",
+          "<code>red + blue</code> joins the strings, so you see <strong>1425</strong>.",
+          "<code>int(red) + int(blue)</code> adds two numbers, so you see <strong>39</strong>."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "n = input(\"Legs? \")\nprint(n + 2)",
+          "why": "<code>n</code> is a string. Python cannot add a number to a string, so it shows a <strong>TypeError</strong>.",
+          "right": "n = int(input(\"Legs? \"))\nprint(n + 2)"
+        },
+        {
+          "wrong": "km = int(\"3.8\")",
+          "why": "<code>int()</code> only reads text that looks like a whole number. This shows a <strong>ValueError</strong>.",
+          "right": "km = float(\"3.8\")"
+        },
+        {
+          "wrong": "print(\"Level \" + 4)",
+          "why": "<code>+</code> cannot join a string to a number. Python shows a <strong>TypeError</strong>.",
+          "right": "print(\"Level \" + str(4))"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "One more candle",
+          "task": "<p>Ask how many candles are on a cake. Add 1 and show the new number.</p>",
+          "starter": [
+            "n = input(\"How many? \")",
+            "# Add 1 and show the result",
+            ""
+          ],
+          "solution": [
+            "n = int(input(\"How many? \"))",
+            "print(n + 1)"
+          ],
+          "inputs": ["9"],
+          "out": ["10"],
+          "explain": "<ul class=\"pc-points\"><li>The first line must change the answer with int() before you can add.</li></ul>"
+        },
+        {
+          "level": "Medium",
+          "title": "Two walks",
+          "task": "<p>Ask for the length of two walks in kilometres. They can have decimal points. Show the total distance.</p>",
+          "starter": [
+            "# Ask for two distances",
+            ""
+          ],
+          "solution": [
+            "first = float(input(\"Day 1: \"))",
+            "second = float(input(\"Day 2: \"))",
+            "print(first + second)"
+          ],
+          "inputs": ["1.5", "2.25"],
+          "out": ["3.75"],
+          "explain": "<ul class=\"pc-points\"><li>float() is needed, because a distance can have a decimal point.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Locker label",
+          "task": "<p>Ask for a locker number. Show a label such as <code>Locker-27</code>, with no spaces. Then show the number of the next locker.</p>",
+          "starter": [
+            "number = input(\"Locker no? \")",
+            "# Label first, then next number",
+            ""
+          ],
+          "solution": [
+            "number = input(\"Locker no? \")",
+            "print(\"Locker-\" + number)",
+            "print(int(number) + 1)"
+          ],
+          "inputs": ["27"],
+          "out": ["Locker-27\n28"],
+          "explain": "<ul class=\"pc-points\"><li>number is a string, so + can join it to the label with no space.</li><li>int(number) is needed to add 1.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>input()</code> always gives a <strong>string</strong>, even if the user types digits.",
+        "<code>int()</code> and <code>float()</code> turn text into numbers. <code>str()</code> turns a number into text.",
+        "<code>int(\"ten\")</code> gives a ValueError, because the text is not a number."
+      ]
+    },
+    {
+      "id": "maths",
+      "lesson": "maths-in-python",
+      "title": "Maths and the order of operations",
+      "intro": "<p>Python can work like a calculator. It uses <code>*</code> for multiply and <code>/</code> for divide. It follows the same order of operations that you use in maths.</p>",
+      "terms": [
+        {
+          "term": "Arithmetic operator",
+          "say": "A symbol that does a calculation, such as <code>+</code> or <code>*</code>.",
+          "eg": "area = 8 * 3",
+          "mark": "*"
+        }
+      ],
+      "steps": [
+        "Use <code>+</code> to add, <code>-</code> to subtract, <code>*</code> to multiply and <code>/</code> to divide.",
+        "Use <code>**</code> for a power: <code>5 ** 2</code> is 5 &times; 5.",
+        "Python does brackets first, then <code>**</code>, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>.",
+        "Put brackets round the part that must be worked out first.",
+        "The <code>/</code> sign always gives a real number: <code>8 / 4</code> is 2.0."
+      ],
+      "images": [
+        {
+          "src": "python-course/maths-operators.svg",
+          "alt": "The arithmetic operators: + add, 7 + 3 is 10. - subtract, 7 - 3 is 4. * multiply, 7 * 3 is 21. / divide, 7 / 2 is 3.5. ** power, 2 ** 3 is 8.",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "python-course/bidmas.svg",
+          "alt": "BIDMAS, the order Python works things out. First Brackets, then Indices (powers) with **, then Division and Multiplication with / and *, then Addition and Subtraction with + and -. Operators in the same row are worked out from left to right.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "a school trip",
+        "intro": "<p>Three classes and some adults go to a museum in two buses.</p>",
+        "code": [
+          "groups = 3",
+          "pupils = 27",
+          "adults = 8",
+          "total = groups * pupils + adults",
+          "print(\"People:\", total)",
+          "print(\"Per bus:\", total / 2)"
+        ],
+        "out": ["People: 89\nPer bus: 44.5"],
+        "explain": [
+          "<code>*</code> is done before <code>+</code>, so Python works out 3 &times; 27 = 81 first.",
+          "Then it adds 8 to get 89.",
+          "<code>89 / 2</code> is 44.5. You cannot have half a person, so DIV and MOD are useful here."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "price = 4 x 6",
+          "why": "Python does not use x to multiply. This shows a <strong>SyntaxError</strong>.",
+          "right": "price = 4 * 6"
+        },
+        {
+          "wrong": "mean = 6 + 10 / 2",
+          "why": "The division is done first, so the answer is 11.0 and not 8.0. There is no error.",
+          "right": "mean = (6 + 10) / 2"
+        },
+        {
+          "wrong": "square = 7 * 2",
+          "why": "This doubles 7 and gives 14. To multiply 7 by itself, use <code>**</code>.",
+          "right": "square = 7 ** 2"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Egg trays",
+          "task": "<p>A farm has 7 trays with 12 eggs on each, and 5 loose eggs. Work out and show the total.</p>",
+          "starter": [
+            "# 7 trays of 12, plus 5 eggs",
+            ""
+          ],
+          "solution": [
+            "total = 7 * 12 + 5",
+            "print(total)"
+          ],
+          "out": ["89"]
+        },
+        {
+          "level": "Medium",
+          "title": "Average rain",
+          "task": "<p>It rained 4 mm, 9 mm and 2 mm on three days. Show the average: add the three, then divide by 3.</p>",
+          "starter": [
+            "mon = 4",
+            "tue = 9",
+            "wed = 2",
+            "# Work out the average",
+            ""
+          ],
+          "solution": [
+            "mon = 4",
+            "tue = 9",
+            "wed = 2",
+            "average = (mon + tue + wed) / 3",
+            "print(average)"
+          ],
+          "out": ["5.0"],
+          "explain": "<ul class=\"pc-points\"><li>The brackets make Python add first.</li><li>/ always gives a real number, so you see 5.0.</li></ul>"
+        },
+        {
+          "level": "Challenge",
+          "title": "Tile calculator",
+          "task": "<p>Ask for the side of a square floor, in tiles. Ask for the price of one tile. Show the number of tiles and the total cost.</p>",
+          "starter": [
+            "side = int(input(\"Side: \"))",
+            "# Ask the price, then work out",
+            ""
+          ],
+          "solution": [
+            "side = int(input(\"Side: \"))",
+            "price = float(input(\"Price: \"))",
+            "tiles = side ** 2",
+            "print(\"Tiles:\", tiles)",
+            "print(\"Cost:\", tiles * price)"
+          ],
+          "inputs": ["6", "1.5"],
+          "out": ["Tiles: 36\nCost: 54.0"],
+          "explain": "<ul class=\"pc-points\"><li>With side 6 and price 1.5, there are 36 tiles and the cost is 54.0.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>+</code> <code>-</code> <code>*</code> <code>/</code> add, subtract, multiply and divide. <code>/</code> always gives a real number.",
+        "<code>**</code> means to the power of.",
+        "Python does brackets first, then <code>**</code>, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>."
+      ]
+    },
+    {
+      "id": "div-and-mod",
+      "lesson": "div-mod-and-rounding",
+      "title": "DIV and MOD",
+      "intro": "<p>DIV and MOD help when you share out whole things. Think of packing eggs into boxes. DIV tells you how many boxes you fill, and MOD tells you how many eggs are left.</p>",
+      "terms": [
+        {
+          "term": "DIV",
+          "say": "Integer division. It gives the whole number part of a division. In Python it is <code>//</code>.",
+          "eg": "31 // 6",
+          "mark": "//"
+        },
+        {
+          "term": "MOD",
+          "say": "The remainder after a division. In Python it is <code>%</code>.",
+          "eg": "31 % 6",
+          "mark": "%"
+        }
+      ],
+      "steps": [
+        "Count in jumps of the number you divide by. For 31 and 6, count 6, 12, 18, 24, 30.",
+        "The number of jumps is the DIV answer. Here it is 5.",
+        "The gap from the last jump to the big number is the MOD answer. Here it is 1.",
+        "If nothing is left over, MOD gives 0.",
+        "If the first number is smaller than the second, DIV gives 0."
+      ],
+      "images": [
+        {
+          "src": "python-course/div-mod.svg",
+          "alt": "17 sweets shared by 5 friends. Normal division, 17 / 5, gives 3.4, which does not make sense for sweets. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "python-course/div-mod-jumps.svg",
+          "alt": "17 divided by 5 as jumps on a number line. Starting at 0, three jumps of 5 land on 5, 10 and 15. The 2 left to reach 17 is the remainder. So 17 // 5 is 3 whole jumps and 17 % 5 is 2 left over.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "packing eggs",
+        "intro": "<p>Each box holds 6 eggs.</p>",
+        "code": [
+          "eggs = 40",
+          "boxes = eggs // 6",
+          "spare = eggs % 6",
+          "print(\"Full boxes:\", boxes)",
+          "print(\"Eggs left:\", spare)"
+        ],
+        "out": ["Full boxes: 6\nEggs left: 4"],
+        "explain": [
+          "6 fits into 40 six whole times, because 6 &times; 6 = 36. So DIV gives 6.",
+          "40 - 36 = 4, so MOD gives 4."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "weeks = 30 / 7",
+          "why": "<code>/</code> gives a number with a decimal part. To count whole weeks, use <code>//</code>.",
+          "right": "weeks = 30 // 7"
+        },
+        {
+          "wrong": "days_left = 30 // 7",
+          "why": "This gives the whole weeks, 4, not the days left over. There is no error. Use <code>%</code>.",
+          "right": "days_left = 30 % 7"
+        },
+        {
+          "wrong": "spare = 6 % 40",
+          "why": "The numbers are the wrong way round. This gives 6, because 40 does not fit into 6.",
+          "right": "spare = 40 % 6"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Football teams",
+          "task": "<p>There are 38 players. Teams have 7 players each. Show the number of full teams and the number of players left over.</p>",
+          "starter": [
+            "players = 38",
+            "# Full teams, then spare players",
+            ""
+          ],
+          "solution": [
+            "players = 38",
+            "print(players // 7)",
+            "print(players % 7)"
+          ],
+          "out": ["5\n3"]
+        },
+        {
+          "level": "Medium",
+          "title": "Weeks and days",
+          "task": "<p>Ask for a number of days. Show it as weeks and days, such as <code>3 weeks 2 days</code>.</p>",
+          "starter": [
+            "days = int(input(\"Days? \"))",
+            "# Weeks first, then days left",
+            ""
+          ],
+          "solution": [
+            "days = int(input(\"Days? \"))",
+            "weeks = days // 7",
+            "left = days % 7",
+            "print(weeks, \"weeks\",",
+            "      left, \"days\")"
+          ],
+          "inputs": ["23"],
+          "out": ["3 weeks 2 days"]
+        },
+        {
+          "level": "Challenge",
+          "title": "Coin changer",
+          "task": "<p>Ask for an amount of pence. Show how many 50p coins it makes. Then show how many 10p coins fit in what is left, and the pence still left.</p>",
+          "starter": [
+            "pence = int(input(\"Pence? \"))",
+            "# 50p coins, 10p coins, rest",
+            ""
+          ],
+          "solution": [
+            "pence = int(input(\"Pence? \"))",
+            "fifties = pence // 50",
+            "rest = pence % 50",
+            "tens = rest // 10",
+            "print(\"50p coins:\", fifties)",
+            "print(\"10p coins:\", tens)",
+            "print(\"Pence left:\", rest % 10)"
+          ],
+          "inputs": ["187"],
+          "out": ["50p coins: 3\n10p coins: 3\nPence left: 7"],
+          "explain": "<ul class=\"pc-points\"><li>For 187 pence: three 50p coins, then 37 pence is left.</li><li>37 makes three 10p coins, with 7 pence left.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>//</code> (DIV) gives the whole number part. <code>%</code> (MOD) gives the remainder.",
+        "A MOD of 0 means the number divides exactly."
+      ]
+    },
+    {
+      "id": "odd-even-and-rounding",
+      "lesson": "div-mod-and-rounding",
+      "title": "Odd, even and rounding",
+      "intro": "<p>Two handy tools go with your maths. MOD 2 shows whether a number is odd or even. <code>round()</code> tidies a long decimal, which is useful for money and measurements.</p>",
+      "steps": [
+        "Work out <code>n % 2</code>. A result of 0 means even, and 1 means odd.",
+        "To round to a whole number, write <code>round(x)</code>.",
+        "To keep some decimal places, add a second number: <code>round(x, 2)</code>.",
+        "Store the rounded value, or print it straight away.",
+        "Round at the end, after all your sums are done."
+      ],
+      "images": [
+        {
+          "src": "python-course/odd-even.svg",
+          "alt": "Dots shared into pairs. Six dots make three pairs with none left over, so 6 % 2 is 0 and 6 is even. Five dots make two pairs with one dot left over, so 5 % 2 is 1 and 5 is odd.",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "example": {
+        "title": "ribbon and socks",
+        "intro": "<p>A ribbon is cut into equal parts. A pile of socks is put into pairs.</p>",
+        "code": [
+          "piece = 200 / 7",
+          "print(round(piece))",
+          "print(round(piece, 1))",
+          "socks = 15",
+          "print(socks % 2)"
+        ],
+        "out": ["29\n28.6\n1"],
+        "explain": [
+          "200 / 7 is about 28.571. As a whole number it rounds to 29.",
+          "With 1 decimal place it rounds to 28.6.",
+          "15 % 2 is 1, so 15 is odd and one sock has no partner."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "v = 4.678\nround(v, 1)\nprint(v)",
+          "why": "<code>round()</code> gives back a new number. It does not change <code>v</code>, so you still see 4.678.",
+          "right": "v = 4.678\nv = round(v, 1)\nprint(v)"
+        },
+        {
+          "wrong": "print(round(6.789), 2)",
+          "why": "The bracket closes too soon. The number is rounded to 7, and then 2 is printed next to it.",
+          "right": "print(round(6.789, 2))"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Odd or even",
+          "task": "<p>Ask for a whole number. Show the result of MOD 2: 0 means even and 1 means odd.</p>",
+          "starter": [
+            "n = int(input(\"Number? \"))",
+            "# Show n MOD 2",
+            ""
+          ],
+          "solution": [
+            "n = int(input(\"Number? \"))",
+            "print(n % 2)"
+          ],
+          "inputs": ["48"],
+          "out": ["0"]
+        },
+        {
+          "level": "Medium",
+          "title": "Share the bill",
+          "task": "<p>A meal costs 50 and 3 friends share it. Show each share, rounded to 2 decimal places.</p>",
+          "starter": [
+            "bill = 50",
+            "friends = 3",
+            "# Work out and round the share",
+            ""
+          ],
+          "solution": [
+            "bill = 50",
+            "friends = 3",
+            "share = bill / friends",
+            "print(round(share, 2))"
+          ],
+          "out": ["16.67"]
+        },
+        {
+          "level": "Challenge",
+          "title": "Inches to cm",
+          "task": "<p>One inch is 2.54 cm. Ask for a length in inches. Show it in centimetres with 1 decimal place.</p>",
+          "starter": [
+            "CM_PER_INCH = 2.54",
+            "# Ask, work out, round",
+            ""
+          ],
+          "solution": [
+            "CM_PER_INCH = 2.54",
+            "inches = float(input(\"Inch? \"))",
+            "cm = inches * CM_PER_INCH",
+            "print(round(cm, 1), \"cm\")"
+          ],
+          "inputs": ["12"],
+          "out": ["30.5 cm"],
+          "explain": "<ul class=\"pc-points\"><li>12 &times; 2.54 = 30.48, which rounds to 30.5.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>n % 2</code> is 0 for an even number and 1 for an odd number.",
+        "<code>round(x, 2)</code> keeps 2 decimal places."
+      ]
+    },
+    {
+      "id": "input-with-the-turtle",
+      "lesson": "input-and-the-turtle",
+      "title": "Input and the turtle",
+      "intro": "<p>With <code>input()</code>, the user can decide what the turtle draws. The program asks for a size or a colour, then uses the answer. It is like ordering a sign and choosing how big it should be.</p>",
+      "steps": [
+        "Ask for a size with <code>int(input(...))</code>, because <code>t.forward()</code> needs a number.",
+        "Ask for a colour with <code>input()</code> only, because a colour name is text.",
+        "Use simple colour names, such as red, blue, green or orange.",
+        "Use the variables in your turtle commands, with no quote marks.",
+        "Choose sizes that fit. From the middle, there are 200 pixels to each edge."
+      ],
+      "images": [
+        {
+          "src": "python-course/drawing-area.svg",
+          "alt": "A square drawing area 400 pixels wide and 400 pixels tall. The turtle starts in the middle and faces right.",
+          "width": 640,
+          "height": 480,
+          "caption": "A reminder from Section 1: keep the user's size small enough to fit."
+        }
+      ],
+      "example": {
+        "title": "a thick arrow tip",
+        "intro": "<p>You choose the length, thickness and colour of an upside-down V shape.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "size = int(input(\"Length: \"))",
+          "thick = int(input(\"Thick: \"))",
+          "ink = input(\"Colour: \")",
+          "t.pensize(thick)",
+          "t.color(ink)",
+          "t.left(45)",
+          "t.forward(size)",
+          "t.right(90)",
+          "t.forward(size)"
+        ],
+        "inputs": ["90", "6", "green"],
+        "explain": [
+          "<code>size</code> and <code>thick</code> are changed into integers. <code>ink</code> stays a string.",
+          "The turtle turns to face up and to the right, then draws one side.",
+          "It turns 90 degrees right and draws the other side, which makes a tip."
+        ]
+      },
+      "mistakes": [
+        {
+          "wrong": "s = int(input(\"Size: \"))\nt.forward(100)",
+          "why": "The size is asked for but never used. There is no error, but the line is always 100 pixels.",
+          "right": "s = int(input(\"Size: \"))\nt.forward(s)"
+        },
+        {
+          "wrong": "ink = int(input(\"Colour: \"))",
+          "why": "A colour name such as blue cannot become a number. Python shows a <strong>ValueError</strong>.",
+          "right": "ink = input(\"Colour: \")"
+        },
+        {
+          "wrong": "t.color(\"ink\")",
+          "why": "With quote marks, you ask for a colour called ink. You do not get the colour that was typed.",
+          "right": "t.color(ink)"
+        }
+      ],
+      "practice": [
+        {
+          "level": "Easy",
+          "title": "Line to order",
+          "task": "<p>Ask for a length. Draw a straight line of that length.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# Ask for a length, then draw",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "length = int(input(\"Length: \"))",
+            "t.forward(length)"
+          ],
+          "inputs": ["140"]
+        },
+        {
+          "level": "Medium",
+          "title": "Window frame",
+          "task": "<p>Ask for a width and a height. Draw a rectangle of that size.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "w = int(input(\"Width: \"))",
+            "# Ask the height, then draw",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "w = int(input(\"Width: \"))",
+            "h = int(input(\"Height: \"))",
+            "t.forward(w)",
+            "t.left(90)",
+            "t.forward(h)",
+            "t.left(90)",
+            "t.forward(w)",
+            "t.left(90)",
+            "t.forward(h)",
+            "t.left(90)"
+          ],
+          "inputs": ["120", "80"]
+        },
+        {
+          "level": "Challenge",
+          "title": "Filled hexagon",
+          "task": "<p>Ask for a side length and a fill colour. Draw a filled hexagon (6 sides, turn 60). Then show the distance round it.</p>",
+          "starter": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "# Ask, fill, draw, then print",
+            ""
+          ],
+          "solution": [
+            "import turtle",
+            "t = turtle.Turtle()",
+            "side = int(input(\"Side: \"))",
+            "ink = input(\"Fill colour: \")",
+            "t.fillcolor(ink)",
+            "t.begin_fill()",
+            "t.forward(side)",
+            "t.left(60)",
+            "t.forward(side)",
+            "t.left(60)",
+            "t.forward(side)",
+            "t.left(60)",
+            "t.forward(side)",
+            "t.left(60)",
+            "t.forward(side)",
+            "t.left(60)",
+            "t.forward(side)",
+            "t.left(60)",
+            "t.end_fill()",
+            "print(\"Perimeter:\", side * 6)"
+          ],
+          "inputs": ["70", "yellow"],
+          "out": ["Perimeter: 420"],
+          "explain": "<ul class=\"pc-points\"><li>A hexagon has 6 equal sides, so the distance round it is side &times; 6.</li></ul>"
+        }
+      ],
+      "remember": [
+        "<code>t.forward()</code> needs a number, so change the typed answer with <code>int()</code>.",
+        "A colour name is text, so it needs no <code>int()</code>."
+      ]
+    }
+  ]
+}

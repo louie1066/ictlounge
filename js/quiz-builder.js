@@ -79,6 +79,7 @@
     const n = quiz.questions.filter((q) => !empty(q)).length, ok = quiz.questions.filter((q) => !problem(q)).length, look = quiz.questions.filter((q) => q.check).length;
     $("[data-count]").textContent = BQ.plural(n, "question") + (ok < n ? ", " + (n - ok) + " not finished" : "") + (look ? ", " + look + " to check" : "") + ". The most is " + MAX + ".";
     $("[data-add]").disabled = quiz.questions.length >= MAX;
+    if (!FOUR) { const go = n > 0 && ok >= n && !look; [$("[data-to-play]"), $("[data-start-game]")].forEach((b) => b.classList.toggle("is-next", go)); }   // the orange button is the next thing to do
     $("[data-play-bar]").hidden = !n || picking; $("[data-play-count]").textContent = BQ.plural(n, "question");
     $("[data-wipe]").hidden = $("[data-save-low]").hidden = quiz.questions.every(empty);
     $("[data-shuffle]").hidden = $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
@@ -262,7 +263,7 @@
   // Ready-made questions. The filter and its tick boxes are in js/unit-filter.js, shared with Flash Card Builder.
   // A game that needs four answers leaves out True or False questions, and those marked z ("all of these"). p.f has how many are left in each unit.
   const fits4 = (q) => q.w && q.w.length === 3 && !q.z;
-  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions", changed: fitCount }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
+  const filter = window.UnitFilter(root, Object.assign({ dir: "quiz-sets/", thing: "questions", changed: fitCount, fold: 50, shuffle: true }, FOUR ? { count: (u, core, p, i) => p.f[i][core ? 1 : 0] } : {})), sets = filter.sets;
   // "How many?" never offers more questions than the ticked boxes hold (or than a quiz can have).
   const countBox = $("[data-ready-count]"), SIZES = [...countBox.options].map((o) => Number(o.value));
   let chosenCount = 10;
@@ -273,6 +274,11 @@
     countBox.replaceChildren(...sizes.map((n) => new Option(String(n), String(n), n === 10, n === 10)));
     countBox.value = String(sizes.filter((n) => n <= chosenCount).pop() || sizes[0]);
   }
+  // Ready-made questions already added on this device, oldest first. Short fingerprints only, shared with Snakes and Ladders.
+  const SEEN = "computelounge-quiz-used", KEEP = 1500;
+  const tag = (text) => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+  function recent() { try { const a = JSON.parse(localStorage.getItem(SEEN)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function remember(tags) { try { localStorage.setItem(SEEN, JSON.stringify(recent().filter((t) => !tags.includes(t)).concat(tags).slice(-KEEP))); } catch (e) { /* storage is off or full */ } }
   async function addReady(button, units, wanted, title) {   // adds ready-made questions from these units to the quiz
     const n = Math.min(wanted, room());
     if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
@@ -282,17 +288,23 @@
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
     const hard = $("[data-difficulty]").value;   // only general knowledge questions have a level (q.l); the rest always pass
-    let piles = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
-    while (some.length < n && piles.length) {
-      piles = piles.filter((pile) => {
-        while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
-        if (!pile.length) return false;
-        if (some.length < n) { const x = pile.pop(); used.add(key(x.q, x.c)); some.push(x); }
-        return true;
-      });
+    const all = mix(units).map((u) => mix((u.at === "all" ? sets[u.part.k].flatMap((x) => x.qs) : sets[u.part.k][u.at].qs).filter((q) => !(filter.core() && q.x) && !(FOUR && !fits4(q)) && !(hard && q.l && q.l !== hard))));
+    // New questions first. If there are not enough, the ones used longest ago fill the gap.
+    const age = new Map(recent().map((t, i) => [t, i])), last = (x) => { const a = age.get(tag(key(x.q, x.c))); return a === undefined ? -1 : a; };
+    const fresh = all.map((pile) => pile.filter((x) => last(x) < 0)), old = all.map((pile) => pile.filter((x) => last(x) >= 0).sort((a, b) => last(b) - last(a)));   // taken from the end
+    for (let piles of [fresh, old]) {
+      while (some.length < n && piles.length) {
+        piles = piles.filter((pile) => {
+          while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
+          if (!pile.length) return false;
+          if (some.length < n) { const x = pile.pop(); used.add(key(x.q, x.c)); some.push(x); }
+          return true;
+        });
+      }
     }
     if (!some.length) return say("All of these questions are already in your quiz. Tick something else.", true);
     if (!quiz.title) quiz.title = title || (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
+    remember(some.map((x) => tag(key(x.q, x.c))));
     add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
     if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in what you ticked." : "A quiz can have " + MAX + " at most."));
   }
@@ -320,7 +332,7 @@
   }
   $("[data-wipe-top]").addEventListener("click", clearQuiz);
   $("[data-wipe]").addEventListener("click", () => {   // the lower button also goes back to the top of the builder
-    clearQuiz(); (FOUR ? $("[role=tab][aria-selected=true]") : $("[data-title]")).focus({ preventScroll: true }); (FOUR ? $("#bb-step1").closest("section") : $(".bb-top")).scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
+    clearQuiz(); $("[role=tab][aria-selected=true]").focus({ preventScroll: true }); $("#bb-step1").closest("section").scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" });
   });
   const barWipe = $("[data-bar-wipe]"); let barArmed = 0;   // the bar's Clear needs a second press, so one slip does not empty the quiz
   const barDisarm = () => { clearTimeout(barArmed); barArmed = 0; barWipe.textContent = "Clear"; };
@@ -373,13 +385,38 @@
     if ($("[data-mix-a]").checked) qs = spread(qs);
     return qs;
   }
-  if (!FOUR) $("[data-solo]").addEventListener("click", () => { const qs = readyToPlay(); if (qs) { say(""); BQ.solo({ questions: qs }); } });
-  if (!FOUR) $("[data-launch]").addEventListener("click", async (e) => {
-    const qs = readyToPlay(); if (!qs) return;
-    e.target.disabled = true; say("Starting your game...");
-    const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, hostName: $("[data-host-plays]").checked ? $("[data-host-name]").value.trim() || "Host" : "", questions: qs });
-    e.target.disabled = false; say(error, !!error);
-  });
+  if (!FOUR) {   // step 1 chooses how to play, step 4 starts it (Snakes and Ladders does this in js/snakes-setup.js)
+    let mode = "live";
+    const start = $("[data-start-game]"), join = $("[data-join]");
+    const glide = (el, focus) => { focus.focus({ preventScroll: true }); el.scrollIntoView({ behavior: BQ.calm ? "auto" : "smooth" }); };
+    const choose = (m) => {
+      mode = m; const live = m === "live";
+      root.querySelectorAll("[data-mode]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.mode === m));
+      root.querySelectorAll("[data-live]").forEach((el) => { el.hidden = !live; });
+      $("[data-host-name-box]").hidden = !live || !$("[data-host-plays]").checked;
+      $("[data-game]").value = m; start.textContent = live ? "Create the game and get a code" : "Start the quiz";
+    };
+    root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => {
+      choose(el.dataset.mode);
+      if (!BQ.builder.isEmpty()) return glide($(".bb-play"), start);
+      const h = $("#bb-step1"); h.tabIndex = -1; glide(h.closest("section"), h);
+    }));
+    $("[data-game]").addEventListener("change", (e) => choose(e.target.value));
+    start.addEventListener("click", async () => {
+      const qs = readyToPlay(); if (!qs) return;
+      if (mode === "solo") { say(""); return BQ.solo({ questions: qs }); }
+      start.disabled = true; say("Starting your game...");
+      const error = await BQ.host({ title: quiz.title.trim() || "Quiz", madeUp: $("[data-made-up]").checked, hostName: $("[data-host-plays]").checked ? $("[data-host-name]").value.trim() || "Host" : "", questions: qs });
+      start.disabled = false; say(error, !!error);
+    });
+    join.addEventListener("submit", (e) => {
+      const code = join.elements.code.value.replace(/\D/g, "");
+      join.querySelector("[role=alert]").textContent = code.length === 6 ? "" : "The code has 6 numbers.";
+      if (code.length !== 6) return e.preventDefault();
+      join.elements.code.value = code;
+    });
+    choose(mode);
+  }
 
   // A refresh starts again from nothing. The last quiz is not lost: "Bring back my last quiz" puts it back.
   root.querySelectorAll("select, input[type=checkbox], input[type=search]").forEach((el) => { if (el.options) el.value = ([...el.options].find((o) => o.defaultSelected) || el.options[0]).value; else if (el.type === "checkbox") el.checked = el.defaultChecked; else el.value = ""; });

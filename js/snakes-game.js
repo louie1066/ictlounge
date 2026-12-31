@@ -2,17 +2,19 @@
    A game on one screen runs here with js/snakes-engine.js. A game on several devices runs on the server (worker/board-room.js) with the same
    rules. Both give this file the same "state" messages, so there is one screen for all three ways to play.
    1. The window   2. Choosing a name and character   3. The board and the panel   4. Showing what happened, step by step
-   5. Questions   6. The performance card   7. One screen   8. Several devices */
+   5. Questions   6. The performance card   7. One screen   8. Several devices
+   Penalty Shootout uses this file too. js/penalty-game.js sets window.BoardKind before this file runs: its own rules, name, number of
+   players, and its own versions of the board, panel, moves and end card (see the last lines). Without it, this is Snakes and Ladders. */
 (function () {
   "use strict";
-  const BQ = window.BQ, E = window.SnakesEngine, B = window.SnakesBoard, C = window.SnakesCharacters, SnakesSound = window.SnakesSound, N = window.PlayerNames, esc = BQ.esc;
-  const NAME = 15, SEAT = "computelounge-snakes";
+  const KIND = window.BoardKind || {}, BQ = window.BQ, E = KIND.engine || window.SnakesEngine, B = window.SnakesBoard, C = window.SnakesCharacters, SnakesSound = window.SnakesSound || {}, N = window.PlayerNames, esc = BQ.esc;
+  const NAME = 15, SEAT = KIND.seat || "computelounge-snakes", MOST = KIND.players || 4;   // MOST: the most players
   const SPEED = { step: 260, dice: 1300, slide: 1300, climb: 1200, spin: 2600 };   // milliseconds for each animation
   const FACES = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   const rnd = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
   const same = (a, b) => a.normalize("NFKC").toLowerCase().replace(/\s+/g, "") === b.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-  const character = (i, cls) => C.svg(i, cls);
+  const character = (i, cls) => KIND.plain ? "" : C.svg(i, cls);   // plain: a game with names only (Penalty Shootout)
   // Each player has a colour of their own, whatever their character looks like: orange, blue, lime and pink. Used for borders, glows and names.
   const COLOURS = ["#ffa02e", "#3fd8ff", "#a6f04a", "#ff86c8"], ring = (p) => "--ring:" + COLOURS[p.col % 4];
   const names = (list) => (list.length > 1 ? list.slice(0, -1).join(", ") + " and " : "") + list[list.length - 1];
@@ -23,14 +25,14 @@
   function open() {
     if (box) { reveal(); return; }
     back = document.activeElement; box = document.createElement("div");
-    box.className = "bq-game sl-game"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Snakes and Ladders"); box.tabIndex = -1;
-    box.innerHTML = '<header class="bq-top"><span class="bq-logo">Snakes <b>&amp; Ladders</b></span><span class="bq-top-code" data-code></span><span class="bq-tools"><button type="button" class="bq-icon" data-music></button><button type="button" class="bq-icon" data-sound></button>' +
+    box.className = "bq-game sl-game"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", KIND.name || "Snakes and Ladders"); box.tabIndex = -1;
+    box.innerHTML = '<header class="bq-top"><span class="bq-logo">' + (KIND.logo || "Snakes <b>&amp; Ladders</b>") + '</span><span class="bq-top-code" data-code></span><span class="bq-tools"><button type="button" class="bq-icon" data-music></button><button type="button" class="bq-icon" data-sound></button>' +
       '<button type="button" class="bq-icon" data-full aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>' +
       '<button type="button" class="bq-icon" data-exit aria-label="End the game" title="End the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span></header>' +
       '<p class="bq-offline" data-offline role="status" hidden></p><main class="sl-stage" data-stage></main><p class="visually-hidden" data-say role="status" aria-live="polite"></p>';
     document.body.appendChild(box); stage = $("[data-stage]");
     BQ.stars(box); BQ.soundButton($("[data-sound]"));
-    $("[data-sound]").addEventListener("click", musicIcon); $("[data-music]").addEventListener("click", musicPress); musicIcon();
+    $("[data-sound]").addEventListener("click", musicIcon); $("[data-music]").addEventListener("click", musicPress); musicIcon(); $("[data-music]").hidden = !!KIND.quiet;
     box.addEventListener("click", () => BQ.sound.wake());   // after a reload, the browser waits for a tap before it allows sound
     if (!box.requestFullscreen) $("[data-full]").hidden = true;
     $("[data-full]").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen(); });
@@ -75,7 +77,7 @@
   function music() {
     const on = box && !box.hidden && !document.hidden && view && view.game && view.game.phase !== "end";
     if (on && wanted === null) { wanted = starts(); musicIcon(); }
-    BQ.sound.music(on && wanted ? "snakes" : null);
+    BQ.sound.music(on && wanted && !KIND.quiet ? "snakes" : null);
   }
   function musicIcon() {
     const b = $("[data-music]"), on = musicOn();
@@ -99,11 +101,15 @@
   // opts = { title, name, char, taken: () => a list of the other players' characters, top: html, pick(c), ready(name, char) => "" or what is wrong }
   const WRONG = { rude: "Please choose a different name.", name: "Use letters or numbers in your name.", same: "Another player has that name. Please choose a different one.", taken: "Another player has just taken that character. Choose another one." };
   let form = null;
+  const PICK = KIND.plain ? "Enter your name" : "Choose your player";
+  // The menu order is shuffled once each time the page loads, so it does not jump about while players are choosing.
+  const order = C.LIST.map((c, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   function choose(opts) {
     form = opts;
     screen("choose", (opts.top || "") + '<form class="sl-card sl-choose" novalidate><h2 tabindex="-1">' + esc(opts.title) + '</h2><label for="sl-name">Your name</label><input id="sl-name" aria-label="Your name" maxlength="' + NAME + '" autocomplete="off" autocapitalize="words" spellcheck="false" value="' + esc(opts.name || "") + '" aria-describedby="sl-name-help sl-error"><p id="sl-name-help" class="sl-small">Up to ' + NAME + ' letters. Leave it empty for a surprise name.</p>' +
-      '<fieldset><legend>Your character</legend><div class="sl-grid">' + C.LIST.map((c, i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(c.name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset><p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
-    const el = $(".sl-choose"); if (opts.char >= 0) el.elements["sl-char"].value = String(opts.char);
+      (KIND.plain ? "" : '<fieldset><legend>Your character</legend><div class="sl-grid">' + order.map((i) => '<label class="sl-pick" data-c="' + i + '"><input type="radio" name="sl-char" value="' + i + '"><span>' + character(i) + "</span><b>" + esc(C.LIST[i].name) + "</b><em hidden>Taken</em></label>").join("") + '</div></fieldset>') + '<p id="sl-error" class="sl-error" role="alert"></p><button class="bq-btn bq-btn--go">' + esc(opts.button || "Ready") + "</button></form>");
+    const el = $(".sl-choose"); if (!KIND.plain && opts.char >= 0) el.elements["sl-char"].value = String(opts.char);
     el.addEventListener("change", (e) => { if (e.target.name === "sl-char") { BQ.sound.play("pop"); $("#sl-error").textContent = ""; opts.char = Number(e.target.value); if (opts.pick) opts.pick(opts.char); marks(); } });
     el.addEventListener("submit", (e) => { e.preventDefault(); $("#sl-error").textContent = ""; const why = opts.ready($("#sl-name").value, opts.char); if (why) problem(why); });
     marks(); $("h2").focus();
@@ -192,15 +198,17 @@
     if (ev && ev.kind === "left") return left(s, ev.name);
     if (!s.game) return lobby(s);
     if (ev && ev.kind === "start" && box.hidden) reveal();
-    if (ev && ev.kind === "start") { shown = null; if (s.game.players.length > 1) await spin(s.game); if (!box) return; table(); note(s.game.players.length > 1 ? whose(s.game.turn) + (s.me === s.game.turn ? ": you go first." : ": first to go.") : "Roll the dice to start."); return; }
+    if (ev && ev.kind === "start") { shown = null; if (s.game.players.length > 1) await spin(s.game); if (!box) return; table(); note(s.game.players.length > 1 ? whose(s.game.turn) + (s.me === s.game.turn ? ": you go first." : ": first to go.") : KIND.first || "Roll the dice to start."); return; }
     const next = ev && shown && s.seq === shown.seq + 1 && stage.dataset.screen === "play";
     if (!next) {   // nothing new, or this screen missed something: draw it as it is now
       if (shown && s.seq === shown.seq && old && old.game && stage.dataset.screen !== "message") { if (s.game.phase === "end") again(); return; }
       table(); if (s.game.phase === "question") question(); else if (s.game.phase === "end") card(); return;
     }
     shown.seq = s.seq;
+    if (ev.kind === "next" && s.game.phase === "end") return;   // Penalty Shootout can end on a wrong answer, and the end card is up already
     if (ev.kind === "next") { clearOver(); note(whose(s.game.turn) + "."); return; }
-    if (ev.kind === "answer") await answered(ev); else await rolled(ev);
+    if (ev.kind !== "answer") return rolled(ev);
+    await answered(ev); if (box && s.game.phase === "end") card();
   }
   const newQuestions = (s) => message("New questions", s.seats[0].name + " is choosing new questions. The next game starts by itself.");
   function left(s, name) {   // a player has gone and the others carry on
@@ -240,16 +248,20 @@
     dice.innerHTML = face(ev.dice); note(who + " rolled a " + ev.dice + "."); BQ.sound.play("count"); await wait(quick() ? 30 : 350);
     const el = stage.querySelector('[data-piece="' + ev.who + '"]'); el.classList.add("is-moving"); el.classList.remove("is-sharing"); el.style.setProperty("--up", 0);
     if (BQ.calm) BQ.sound.play("step");
-    for (let n = ev.from + 1; n <= ev.land; n++) {
-      if (!quick() && box) { const c = E.centre(n); el.classList.remove("is-hop"); void el.offsetWidth; el.classList.add("is-hop"); move(ev.who, { x: c.x, y: c.y + 0.3 }); BQ.sound.play("step", n - ev.from); await wait(pace(SPEED.step)); if (!box) return; }
+    const path = [];   // every square walked over. A bounce goes up to 100 and then back.
+    for (let n = ev.from + 1; n <= (ev.bounced ? 100 : ev.land); n++) path.push(n);
+    if (ev.bounced) { for (let n = 99; n >= ev.land; n--) path.push(n); }
+    for (const [k, n] of path.entries()) {
+      if (!quick() && box) { const c = E.centre(n); el.classList.remove("is-hop"); void el.offsetWidth; el.classList.add("is-hop"); move(ev.who, { x: c.x, y: c.y + 0.3 }); BQ.sound.play("step", k + 1); await wait(pace(SPEED.step)); if (!box) return; }
     }
     shown.pos[ev.who] = ev.land;
+    if (ev.bounced) note(who + " bounced back to square " + ev.land + ".");
     if (kind === "snake" || kind === "ladder") {
       const up = kind === "ladder", line = up ? E.ladderLine(G.board.ladders.find((l) => l[0] === ev.land), 60) : E.snakeLine(G.board.snakes.find((s) => s[0] === ev.land), 60);
       note(who + (up ? " climbed the ladder to square " : " slid down the snake to square ") + ev.to + "."); BQ.sound.play(up ? "ladder" : "snake");
       if (!quick()) { el.classList.add("is-sliding"); await along(ev.who, line, pace(up ? SPEED.climb : SPEED.slide)); if (!box) return; el.classList.remove("is-sliding"); }
       shown.pos[ev.who] = ev.to;
-    } else if (kind === "none") note(who + " landed on square " + ev.to + ".");
+    } else if (kind === "none" && !ev.bounced) note(who + " landed on square " + ev.to + ".");
     el.classList.remove("is-moving", "is-hop"); stand();
     if (ev.won) { panel(); note(who + " reached square 100!"); music(); BQ.sound.play("finish"); await wait(quick() ? 30 : 900); if (box) card(false, true); return; }
     if (kind === "question") { await wait(quick() ? 30 : 350); if (box) { panel(); question(); } return; }
@@ -300,6 +312,7 @@
       if (i === ev.correct || i === ev.choice) b.insertAdjacentHTML("beforeend", "<em>" + (i === ev.correct ? "Right answer" : actor && G.players.length < 2 || view.me === ev.who ? "Your answer" : esc(p.name)) + "</em>");
     });
     BQ.sound.play(ev.right ? "right" : "wrong"); panelScores();
+    if (ev.right && kind.earned) return kind.earned(after);   // Penalty Shootout goes straight on to the shot
     after.innerHTML = '<p class="sl-verdict ' + (ev.right ? "is-right" : "is-wrong") + '">' + (ev.right ? "Correct!" : ev.choice < 0 ? "Time is up!" : "Not this time.") + "</p>" + (ev.explain ? "<p>" + esc(ev.explain) + "</p>" : "") + (actor ? '<button type="button" class="bq-btn bq-btn--go" data-next>' + (ev.right ? "Roll again" : "Continue") + "</button>" : '<p class="sl-small">Waiting for ' + esc(p.name) + " to carry on...</p>");
     const b = $("[data-next]") || after; b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" });
     // Only the player who answered has the button. The other screens move on when that player does.
@@ -307,6 +320,7 @@
     nudge = null; if (!box) return;
     clearOver(); note(ev.right ? (view.me === ev.who || G.players.length < 2 ? "Correct. Roll again." : p.name + " was right and rolls again.") : "The turn is over." + (view.me === "all" && G.players.length > 1 ? " " + whose(G.turn) + "." : ""));
     if (pressed && !ev.right && actor && driver.online) driver.skip(view.seq);
+    if (!ev.right && kind.fluffed) await kind.fluffed(ev);   // Penalty Shootout: the player fluffs the shot
     if (pressed && ev.right && actor && !queue.length) setTimeout(rollNow, 0);   // once the button is ready again
   }
   function panelScores() { const G = view.game; stage.querySelectorAll(".sl-score").forEach((el, i) => { el.innerHTML = '<i aria-hidden="true">&#10003;</i><span class="visually-hidden">Right: </span>' + G.players[i].right + ' <i aria-hidden="true">&#10007;</i><span class="visually-hidden">Wrong: </span>' + G.players[i].wrong; }); }
@@ -323,7 +337,7 @@
   function again(over) {   // the buttons on the card. "over": the other players have gone, or the game has closed.
     const b = $("[data-buttons]"); if (!b) return;
     const s = view, asked = driver && driver.online && s.again[s.me], others = driver && driver.online ? s.seats.filter((x, i) => i !== s.me) : [], want = others.filter((x) => s.again[s.seats.indexOf(x)]), n = $("[data-again-note]");
-    b.innerHTML = over ? '<button type="button" class="bq-btn bq-btn--go" data-close>Close</button>' : '<button type="button" class="bq-btn bq-btn--go" data-again' + (asked ? " disabled" : "") + ">Play again</button>" + (s.me > 0 ? "" : '<button type="button" class="bq-btn bq-btn--plain" data-change>Change questions</button>');
+    b.innerHTML = over ? '<button type="button" class="bq-btn bq-btn--go" data-close>Close</button>' : '<button type="button" class="bq-btn bq-btn--go" data-again' + (asked ? " disabled" : "") + ">Play again</button>" + (s.me > 0 ? "" : '<button type="button" class="bq-btn bq-btn--plain" data-change>' + (KIND.change || "Change questions") + "</button>");
     n.textContent = over || (asked ? "Waiting for " + names(others.filter((x) => !want.includes(x)).map((x) => x.name)) + " to press Play again..." : want.length ? names(want.map((x) => x.name)) + (want.length > 1 ? " want" : " wants") + " to play again." : s.me > 0 ? s.seats[0].name + " can change the questions." : "");
     const on = (sel, fn) => { const x = b.querySelector(sel); if (x) x.addEventListener("click", fn); };
     on("[data-again]", () => driver.again()); on("[data-change]", () => driver.change()); on("[data-close]", leave);
@@ -331,8 +345,8 @@
 
   /* ---------- 7. One screen ---------- */
   let people = [];   // names and characters, kept for the next game on this page
-  function local(count, questions, limit) {
-    const setup = (i) => choose({ title: count > 1 ? "Player " + (i + 1) : "Choose your player", name: people[i] ? people[i].name : "", char: people[i] ? people[i].char : -1, button: i + 1 < count ? "Next player" : "Start the game", taken: () => people.slice(0, i).map((p) => p.char), ready: (raw, char) => {
+  function local(count, questions, limit, each, bounce) {   // each: questions for each player (Penalty Shootout)
+    const setup = (i) => choose({ title: count > 1 ? "Player " + (i + 1) : PICK, name: people[i] ? people[i].name : "", char: people[i] ? people[i].char : -1, button: i + 1 < count ? "Next player" : "Start the game", taken: () => people.slice(0, i).map((p) => p.char), ready: (raw, char) => {
       const t = N.check(raw, NAME), before = people.slice(0, i), has = (c) => before.some((p) => p.char === c); if (t.why) return t.why;
       if (t.name && before.some((p) => same(t.name, p.name))) return "same";
       if (char >= 0 && has(char)) return "taken";
@@ -342,11 +356,12 @@
     } });
     let G = null, seq = 0;
     const send = (event) => receive({ me: "all", seq: seq, event: event, again: [], seats: [], game: Object.assign({}, G, { players: G.players.map((p) => Object.assign({}, p)), ask: E.asked(G, questions) }) });
-    const begin = () => { G = E.newGame(people.slice(0, count), questions.length, null, Date.now(), G, limit); seq++; send({ kind: "start" }); };
+    const begin = () => { G = E.newGame(people.slice(0, count), questions.length, null, Date.now(), G, limit, each, bounce); seq++; send({ kind: "start" }); };
     driver = {
       online: false, image: (i) => questions[i].img, leave: () => {}, again: begin, change: () => { driver = null; shut(); page.change(); },
       roll: () => { const e = E.roll(G, questions, null, Date.now()); if (!e) return false; e.kind = "roll:" + e.kind; seq++; send(e); return true; },
       answer: (c) => { const e = E.answer(G, questions, c); if (!e) return false; e.kind = "answer"; seq++; send(e); return true; },
+      shoot: (aimed, powered) => { const e = E.shoot(G, aimed, powered, Date.now()); if (!e) return false; seq++; send(e); return true; },   // Penalty Shootout
       late: () => driver.answer(-1)
     };
     view = null; open(); BQ.sound.wake(); setup(0);
@@ -354,24 +369,24 @@
 
   /* ---------- 8. Several devices ---------- */
   const keep = { get: () => { try { return JSON.parse(sessionStorage.getItem(SEAT)); } catch (e) { return null; } }, set: (v) => { try { if (v) sessionStorage.setItem(SEAT, JSON.stringify(v)); else sessionStorage.removeItem(SEAT); } catch (e) { /* storage is off: a reload cannot rejoin */ } } };
-  const BYE = { nogame: ["No game found", "There is no game with that code. Check the numbers and try again."], full: ["This game is full", "Four players have already joined."], started: ["The game has started", "Players can only join before the first game starts."], left: ["The game has ended", "There are not enough players left."], host: ["The game has ended", "The player who made the game has left."], expired: ["The game has ended", "It was closed because nobody had played for a while."], moved: ["Game moved", "You opened this game in another tab, so this one has stopped."], size: ["Something went wrong", "Please start a new game."] };
+  const BYE = { nogame: ["No game found", "There is no game with that code. Check the numbers and try again."], full: ["This game is full", (MOST < 3 ? "Two" : "Four") + " players have already joined."], started: ["The game has started", "Players can only join before the first game starts."], left: ["The game has ended", "There are not enough players left."], host: ["The game has ended", "The player who made the game has left."], expired: ["The game has ended", "It was closed because nobody had played for a while."], moved: ["Game moved", "You opened this game in another tab, so this one has stopped."], size: ["Something went wrong", "Please start a new game."] };
   const joinUrl = (code) => location.origin + location.pathname + "?code=" + code;
 
-  async function host(questions, limit) {
-    let made; try { const r = await fetch("/api/board", { method: "POST" }); if (!r.ok) throw new Error(String(r.status)); made = await r.json(); } catch (e) { return /429/.test(e.message) ? "Too many games were started at once. Wait a minute and try again." : "The game could not be started. Check your internet connection and try again."; }
-    connect(made.code, made.token, questions, limit); return "";
+  async function host(questions, limit, each, bounce) {
+    let made; try { const r = await fetch("/api/board" + (KIND.id ? "?game=" + KIND.id : ""), { method: "POST" }); if (!r.ok) throw new Error(String(r.status)); made = await r.json(); } catch (e) { return /429/.test(e.message) ? "Too many games were started at once. Wait a minute and try again." : "The game could not be started. Check your internet connection and try again."; }
+    connect(made.code, made.token, questions, limit, each, bounce); return "";
   }
-  function connect(code, token, questions, limit) {
+  function connect(code, token, questions, limit, each, bounce) {
     let link = null, sent = false, over = false; view = null; open(); BQ.sound.wake(); message("Connecting...", "");
-    const upload = (qs) => { link.send({ t: "quiz", limit: limit, quiz: { title: "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
+    const upload = (qs) => { link.send({ t: "quiz", limit: limit, each: each, bounce: bounce, quiz: { title: KIND.name || "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
     const d = driver = {
-      online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), again: () => link.send({ t: "again" }), skip: (n) => link.send({ t: "next", n: n }), begin: () => link.send({ t: "start" }), without: (i, name) => link.send({ t: "without", i: i, name: name }),
+      online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), shoot: (aimed, powered) => link.send({ t: "shoot", n: view.seq, aimed: aimed, powered: powered }), again: () => link.send({ t: "again" }), skip: (n) => link.send({ t: "next", n: n }), begin: () => link.send({ t: "start" }), without: (i, name) => link.send({ t: "without", i: i, name: name }),
       pick: (c) => link.send({ t: "pick", c: c }), ready: (name) => link.send({ t: "ready", name: name }),
       change: () => { link.send({ t: "changing" }); hide(); page.change(view.seats.slice(1).map((s) => s.name)); },
-      next: (qs, secs) => { questions = qs; limit = secs; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
+      next: (qs, secs, count, back) => { questions = qs; limit = secs; each = count; bounce = back; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
       leave: () => { keep.set(null); if (!over) link.send({ t: "leave" }); setTimeout(link.stop, 300); }
     };
-    link = BQ.connect(code, () => { sent = false; return { t: "join", token: token }; }, (m) => {
+    link = BQ.connect(code, () => { sent = false; return { t: "join", token: token, game: KIND.id }; }, (m) => {
       if (driver !== d) return;
       if (m.t === "bye") {
         over = true; if (m.why !== "moved") keep.set(null);
@@ -402,19 +417,19 @@
   function lobby(s) {
     const me = s.seats[s.me], n = s.seats.length, host = s.me === 0; musicIcon();
     if (s.played) return s.me ? newQuestions(s) : undefined;   // between two games
-    const code = host ? '<section class="sl-join">' + qr(joinUrl(s.code)) + "<div><p>" + (n > 3 ? "<b>All 4 players are here.</b>" : (n > 1 ? "<b>" + n + " players are here.</b> To add more, scan" : "On the other devices, scan") + " this or go to") + "</p>" + (n > 3 ? "" : '<p class="sl-url">' + esc(location.host.replace(/^www\./, "")) + "/snakes</p><p>and type this code</p>") + '<p class="bq-code">' + s.code.slice(0, 3) + " " + s.code.slice(3) + "</p></div></section>" : "";
+    const code = host ? '<section class="sl-join">' + qr(joinUrl(s.code)) + "<div><p>" + (n >= MOST ? "<b>" + (MOST < 3 ? "Both" : "All 4") + " players are here.</b>" : (n > 1 ? "<b>" + n + " players are here.</b> To add more, scan" : "On the other devices, scan") + " this or go to") + "</p>" + (n >= MOST ? "" : '<p class="sl-url">' + esc(location.host.replace(/^www\./, "")) + (KIND.join || "/snakes") + "</p><p>and type this code</p>") + '<p class="bq-code">' + s.code.slice(0, 3) + " " + s.code.slice(3) + "</p></div></section>" : "";
     if (!me.ready) {
       if (stage.dataset.screen === "choose") {   // only change what is new, so typing is not lost
         const top = stage.querySelector(".sl-join"); if (top) { const t = document.createElement("div"); t.innerHTML = code; top.replaceWith(t.firstChild); }
         if (me.char >= 0 && form.char < 0) { form.char = me.char; const r = stage.querySelector('input[value="' + me.char + '"]'); if (r) r.checked = true; }
         return marks();
       }
-      return choose({ title: "Choose your player", top: code, char: me.char, taken: () => view.seats.filter((x, i) => i !== view.me).map((x) => x.char), pick: driver.pick, ready: (name) => { const t = N.check(name, NAME); if (t.why) return t.why; driver.ready(name); } });
+      return choose({ title: PICK, top: code, char: me.char, taken: () => view.seats.filter((x, i) => i !== view.me).map((x) => x.char), pick: driver.pick, ready: (name) => { const t = N.check(name, NAME); if (t.why) return t.why; driver.ready(name); } });
     }
     const slow = s.seats.filter((x) => !x.ready && x.on), can = s.loaded && n > 1 && !slow.length && s.seats.filter((x) => x.ready).length > 1;
-    const line = (x, i) => '<li class="' + (x.ready ? "is-ready" : "") + '" style="' + ring(x) + '">' + (x.char >= 0 ? character(x.char) : '<span class="sl-blank">?</span>') + "<b>" + esc(x.name || "Player " + (i + 1)) + "</b><span>" + (x.ready ? "Ready" : x.on ? "Choosing..." : "Lost connection") + "</span></li>";
+    const line = (x, i) => '<li class="' + (x.ready ? "is-ready" : "") + '" style="' + ring(x) + '">' + (KIND.plain ? "" : x.char >= 0 ? character(x.char) : '<span class="sl-blank">?</span>') + "<b>" + esc(x.name || "Player " + (i + 1)) + "</b><span>" + (x.ready ? "Ready" : x.on ? "Choosing..." : "Lost connection") + "</span></li>";
     const title = !host ? "Waiting for " + (s.seats[0].name || "the host") + " to start the game" : n < 2 ? "Waiting for players to join" : slow.length ? "Waiting for everyone to be ready" : !s.loaded ? "Getting the questions..." : "Ready to play!";
-    screen("wait", code + '<div class="sl-card"><h2 tabindex="-1">' + esc(title) + '</h2><ul class="sl-ready">' + s.seats.map(line).join("") + "</ul>" + (host ? '<button type="button" class="bq-btn bq-btn--go" data-begin' + (can ? "" : " disabled") + ">Start the game</button>" + (can && n < 4 ? '<p class="sl-small">Up to 4 can play. Nobody can join once the game has started.</p>' : "") : "") + "</div>");
+    screen("wait", code + '<div class="sl-card"><h2 tabindex="-1">' + esc(title) + '</h2><ul class="sl-ready">' + s.seats.map(line).join("") + "</ul>" + (host ? '<button type="button" class="bq-btn bq-btn--go" data-begin' + (can ? "" : " disabled") + ">Start the game</button>" + (can && n < MOST ? '<p class="sl-small">Up to 4 can play. Nobody can join once the game has started.</p>' : "") : "") + "</div>");
     tell(title); const go = $("[data-begin]"); if (go) { go.addEventListener("click", () => { go.disabled = true; driver.begin(); }); if (can) go.focus({ preventScroll: true }); }
   }
   function qr(text) {
@@ -425,5 +440,14 @@
   }
 
   const page = { closed: () => {}, change: () => {} };   // filled in by js/snakes-setup.js
-  window.SnakesGame = { page: page, local: local, host: host, join: (code, token) => connect(code, token || "", null), saved: keep.get, waiting: () => !!(driver && driver.online && box && box.hidden), next: (qs, secs) => driver.next(qs, secs), end: leave };
+  window.SnakesGame = { page: page, local: local, host: host, join: (code, token) => connect(code, token || "", null), saved: keep.get, waiting: () => !!(driver && driver.online && box && box.hidden), next: (qs, secs, count) => driver.next(qs, secs, count), end: leave };
+
+  /* ---------- 9. Another game on the same screens ---------- */
+  // Penalty Shootout swaps these four parts for its own. kind.earned is what follows a right answer, and kind.fluffed a wrong one.
+  let kind = {};
+  if (KIND.play) {
+    kind = KIND.play({ get box() { return box; }, get stage() { return stage; }, get view() { return view; }, get driver() { return driver; }, set shown(v) { shown = v; }, get busy() { return busy; },
+      $: $, wait: wait, quick: quick, note: note, clearOver: clearOver, question: question, mine: mine, whose: whose, character: character, ring: ring, screen: screen, again: again });
+    ({ table, panel, rolled, card } = kind);
+  }
 })();

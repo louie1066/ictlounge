@@ -1,0 +1,353 @@
+{
+ "title": "Section 5 Notes: Procedures",
+ "summary": "Detailed notes for Section 5 of Logo Basic: teaching new words with TO and END, using them again, helpers, tidying up and inputs, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "to-and-end",
+   "lesson": "to-and-end",
+   "title": "Teach a new word",
+   "intro": "<p>You can teach the turtle a new word. This is called a procedure. It is like teaching a dog a trick, then saying its name.</p>",
+   "terms": [
+    {"term": "Procedure", "say": "A new word that you teach the turtle.", "eg": "TO DIAMOND"},
+    {"term": "TO and END", "say": "TO starts a new word and END finishes it.", "eg": "TO DIAMOND", "mark": "TO"},
+    {"term": "Call", "say": "Write the name of a procedure to make it happen.", "eg": "DIAMOND"}
+   ],
+   "steps": [
+    "Write <code>TO</code> and a name with no spaces.",
+    "Write the commands on the next lines.",
+    "Write <code>END</code> on its own line.",
+    "Under it, write the name to call your word."
+   ],
+   "images": [{"src": "logo-course/logo-procedure-parts.svg", "alt": "A procedure in four parts. TO starts the new word. SQUARE is its name. REPEAT 4 [FD 50 RT 90] is the commands. END finishes the procedure.", "width": 640, "height": 480}, {"src": "logo-course/logo-procedure-learn-use.svg", "alt": "Step 1, teach the word: TO SQUARE, REPEAT 4 [FD 50 RT 90], END. The paper is empty, because nothing is drawn yet. Step 2, use the word: SQUARE. The turtle draws a square.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a diamond",
+    "intro": "<p>Teach the word <code>DIAMOND</code>, then call it.</p>",
+    "code": ["TO DIAMOND", "  RT 45", "  REPEAT 4 [FD 60 RT 90]", "  LT 45", "END", "DIAMOND"],
+    "explain": [
+     "<code>RT 45</code> tilts the turtle.",
+     "The square it draws now stands on one corner.",
+     "<code>LT 45</code> turns the turtle back.",
+     "The last line calls the new word."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "TO GATE\n  FD 60\nGATE", "why": "<code>END</code> is missing. Logo shows a message.", "right": "TO GATE\n  FD 60\nEND\nGATE"},
+    {"wrong": "TO GATE\n  FD 60\nEND", "why": "No message shows, but nothing is drawn. The word was never called.", "right": "TO GATE\n  FD 60\nEND\nGATE"},
+    {"wrong": "TO FD\n  RT 90\nEND", "why": "<code>FD</code> is already a Logo word. Choose a new name.", "right": "TO SPIN\n  RT 90\nEND"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Teach ELL",
+     "task": "<p>Teach the word <code>ELL</code>: walk <strong>100</strong>, go back <strong>100</strong>, turn right <strong>90</strong> and walk <strong>50</strong>. Then call it.</p>",
+     "starter": ["TO ELL", "  FD 100", "END"],
+     "solution": ["TO ELL", "  FD 100", "  BK 100", "  RT 90", "  FD 50", "END", "ELL"],
+     "explain": "<ul class=\"pc-points\"><li>You see a letter L.</li><li>The last line calls the word.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Teach DOORWAY",
+     "task": "<p>Teach <code>DOORWAY</code>: walk <strong>80</strong>, turn right <strong>90</strong>, walk <strong>50</strong>, turn right <strong>90</strong>, walk <strong>80</strong>. Call it once.</p>",
+     "starter": ["TO DOORWAY", "  FD 80", "END"],
+     "solution": ["TO DOORWAY", "  FD 80", "  RT 90", "  FD 50", "  RT 90", "  FD 80", "END", "DOORWAY"],
+     "explain": "<ul class=\"pc-points\"><li>The doorway has no bottom line.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Teach SPOKES",
+     "task": "<p>Teach <code>SPOKES</code>. It repeats <strong>6</strong> times: walk <strong>70</strong>, go back <strong>70</strong>, turn right <strong>60</strong>. Call it.</p>",
+     "starter": ["TO SPOKES", "END"],
+     "solution": ["TO SPOKES", "  REPEAT 6 [FD 70 BK 70 RT 60]", "END", "SPOKES"],
+     "explain": "<ul class=\"pc-points\"><li>A REPEAT can go inside a procedure.</li></ul>"
+    }
+   ],
+   "remember": ["<code>TO</code> starts a procedure and <code>END</code> finishes it.", "<strong>Call</strong> a procedure by writing its name.", "Write <code>TO ... END</code> first. Then call it."]
+  },
+  {
+   "id": "use-again",
+   "lesson": "use-it-again",
+   "title": "Use your word again and again",
+   "intro": "<p>Teach a word once, then use it as often as you like. It works inside <code>REPEAT</code> too. Fix it in one place, and every use is fixed.</p>",
+   "terms": [
+    {"term": "Reuse", "say": "Use the same procedure again and again.", "eg": "REPEAT 4 [STAIR]", "mark": "STAIR"}
+   ],
+   "steps": [
+    "Teach the word once.",
+    "Call it as many times as you want.",
+    "Put it inside <code>REPEAT</code> to save typing.",
+    "Change the lines between <code>TO</code> and <code>END</code> to change every copy."
+   ],
+   "images": [{"src": "logo-course/logo-procedure-in-repeat.svg", "alt": "Two ways to draw a ring of 8 squares. On the left, a REPEAT 4 inside a REPEAT 8 is hard to read. On the right, REPEAT 8 [SQUARE RT 45] is easy to read. Both draw the same ring.", "width": 640, "height": 480}, {"src": "logo-course/logo-change-once.svg", "alt": "Before: TO SQUARE has FD 50, and three squares are drawn. After: FD 50 is changed to FD 30 in one place, and all three squares get smaller.", "width": 640, "height": 480}],
+   "example": {
+    "title": "stairs from one word",
+    "intro": "<p>Teach one stair, then use it four times.</p>",
+    "code": ["TO STAIR", "  FD 30 RT 90", "  FD 30 LT 90", "END", "REPEAT 4 [STAIR]"],
+    "explain": [
+     "<code>STAIR</code> draws one step up and across.",
+     "<code>REPEAT 4</code> calls it four times.",
+     "Change both 30s to 40 and every stair grows."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "REPEAT 3 [STAIRS]", "why": "The word is <code>STAIR</code>, with no S. Logo does not know <code>STAIRS</code>.", "right": "REPEAT 3 [STAIR]"},
+    {"wrong": "REPEAT 8 [FLAG] RT 45", "why": "The turn is outside the brackets. All 8 flags land on the same spot.", "right": "REPEAT 8 [FLAG RT 45]"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Five dashes",
+     "task": "<p>Teach <code>DASH</code>: draw <strong>20</strong>, pen up, walk <strong>10</strong>, pen down. Use <code>REPEAT</code> to call it <strong>5</strong> times.</p>",
+     "starter": ["TO DASH", "  FD 20", "END"],
+     "solution": ["TO DASH", "  FD 20 PU FD 10 PD", "END", "REPEAT 5 [DASH]"],
+     "explain": "<ul class=\"pc-points\"><li>Each call adds one dash and one gap.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A ring of flags",
+     "task": "<p>Teach <code>FLAG</code>: walk <strong>70</strong>, then do <code>RT 120</code> and <code>FD 30</code> twice, then <code>RT 120</code> and <code>BK 40</code>. Draw <strong>6</strong> flags, turning <strong>60</strong> after each.</p>",
+     "starter": ["TO FLAG", "  FD 70", "END"],
+     "solution": ["TO FLAG", "  FD 70", "  RT 120 FD 30", "  RT 120 FD 30", "  RT 120", "  BK 40", "END", "REPEAT 6 [FLAG RT 60]"],
+     "explain": "<ul class=\"pc-points\"><li><code>BK 40</code> takes the turtle back to the middle.</li><li>6 turns of 60 make 360.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Twelve petals",
+     "task": "<p>Teach <code>PETAL</code>: repeat <strong>2</strong> times <code>FD 50 RT 60 FD 50 RT 120</code>. Then draw <strong>12</strong> petals in a full ring.</p>",
+     "starter": ["TO PETAL", "END"],
+     "solution": ["TO PETAL", "  REPEAT 2 [", "    FD 50 RT 60", "    FD 50 RT 120", "  ]", "END", "REPEAT 12 [PETAL RT 30]"],
+     "explain": "<ul class=\"pc-points\"><li>360 ÷ 12 = 30, so turn 30 each time.</li></ul>"
+    }
+   ],
+   "remember": ["Once taught, a procedure can be used <strong>again and again</strong>.", "A procedure works inside <code>REPEAT</code>.", "Change a procedure in <strong>one place</strong>, and every call changes."]
+  },
+  {
+   "id": "helpers",
+   "lesson": "procedures-inside-procedures",
+   "title": "Procedures that use helpers",
+   "intro": "<p>A procedure can call other procedures. The small ones are its helpers. You build a big picture from small pieces, like a model from blocks.</p>",
+   "terms": [
+    {"term": "Helper", "say": "A small procedure that a bigger procedure uses.", "eg": "REPEAT 4 [PANE RT 90]", "mark": "PANE"}
+   ],
+   "steps": [
+    "Split your picture into small parts.",
+    "Teach a helper for a part.",
+    "Teach the big word, and call the helpers inside it.",
+    "Call the big word at the end."
+   ],
+   "images": [{"src": "logo-course/logo-house-parts.svg", "alt": "The procedure HOUSE uses two helper procedures. SQUARE draws the walls and TRIANGLE draws the roof, with FD 60 and RT 30 in between. Together they draw a house.", "width": 640, "height": 480}, {"src": "logo-course/logo-house-steps.svg", "alt": "The four lines of HOUSE. 1: SQUARE draws the walls. 2: FD 60 moves the turtle up to the top of the left wall. 3: RT 30 tilts the turtle. 4: TRIANGLE draws the roof.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a window",
+    "intro": "<p>One pane is a small square. A window is four panes.</p>",
+    "code": ["TO PANE", "  REPEAT 4 [FD 40 RT 90]", "END", "TO WINDOW", "  REPEAT 4 [PANE RT 90]", "END", "WINDOW"],
+    "explain": [
+     "<code>PANE</code> is the helper.",
+     "<code>WINDOW</code> calls it four times.",
+     "A quarter turn between panes puts them round the middle."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "TO LOLLY\n  SWEET\n  FD 100\nEND", "why": "The order is wrong. The sweet is drawn at the bottom of the stick.", "right": "TO LOLLY\n  FD 100\n  SWEET\nEND"},
+    {"wrong": "TO LOLLY\n  FD 100\n  SWEAT\nEND\nLOLLY", "why": "The helper is called <code>SWEET</code>. Logo does not know <code>SWEAT</code>.", "right": "TO LOLLY\n  FD 100\n  SWEET\nEND\nLOLLY"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A lolly",
+     "task": "<p>The helper <code>SWEET</code> is ready. Teach <code>LOLLY</code>: walk <strong>100</strong>, then call <code>SWEET</code>. Call <code>LOLLY</code>.</p>",
+     "starter": ["TO SWEET", "  ARC 360 30", "END"],
+     "solution": ["TO SWEET", "  ARC 360 30", "END", "TO LOLLY", "  FD 100", "  SWEET", "END", "LOLLY"],
+     "explain": "<ul class=\"pc-points\"><li><code>ARC</code> draws the sweet round the top of the stick.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A pine tree",
+     "task": "<p>Keep the helper <code>CROWN</code> as it is. Teach <code>TREE</code>: walk up <strong>50</strong> for the trunk, then call <code>CROWN</code>. Call <code>TREE</code>.</p>",
+     "starter": ["TO CROWN", "  LT 90 FD 30", "  RT 120 FD 60", "  RT 120 FD 60", "  RT 120 FD 30", "  RT 90", "END"],
+     "solution": ["TO CROWN", "  LT 90 FD 30", "  RT 120 FD 60", "  RT 120 FD 60", "  RT 120 FD 30", "  RT 90", "END", "TO TREE", "  FD 50", "  CROWN", "END", "TREE"],
+     "explain": "<ul class=\"pc-points\"><li><code>CROWN</code> draws a triangle with the turtle under its middle.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A brick wall",
+     "task": "<p><code>BRICK</code> is ready. <code>ROW</code> draws 3 bricks side by side, then goes back. Teach <code>WALL</code>: call <code>ROW</code>, walk <strong>20</strong> up, call <code>ROW</code>. Call <code>WALL</code>.</p>",
+     "starter": ["TO BRICK", "  REPEAT 2 [", "    FD 20 RT 90", "    FD 40 RT 90", "  ]", "END", "TO ROW", "  REPEAT 3 [", "    BRICK", "    RT 90 FD 40 LT 90", "  ]", "  LT 90 FD 120 RT 90", "END"],
+     "solution": ["TO BRICK", "  REPEAT 2 [", "    FD 20 RT 90", "    FD 40 RT 90", "  ]", "END", "TO ROW", "  REPEAT 3 [", "    BRICK", "    RT 90 FD 40 LT 90", "  ]", "  LT 90 FD 120 RT 90", "END", "TO WALL", "  ROW", "  FD 20", "  ROW", "END", "WALL"],
+     "explain": "<ul class=\"pc-points\"><li><code>WALL</code> uses <code>ROW</code>, and <code>ROW</code> uses <code>BRICK</code>.</li></ul>"
+    }
+   ],
+   "remember": ["A procedure can <strong>call other procedures</strong>. They are its <strong>helpers</strong>.", "Write the helpers <strong>first</strong>."]
+  },
+  {
+   "id": "tidy-up",
+   "lesson": "procedures-inside-procedures",
+   "title": "Tidy up at the end",
+   "intro": "<p>A tidy procedure ends where it began, facing the same way. It is like putting a toy back after play. Then you know where the next drawing starts.</p>",
+   "terms": [
+    {"term": "Tidy up", "say": "Put the turtle back where the procedure began.", "eg": "FD 60 BK 60", "mark": "BK 60"}
+   ],
+   "steps": [
+    "Note where the turtle starts and which way it faces.",
+    "Write the drawing commands.",
+    "Undo the walks and turns that moved the turtle away.",
+    "Run it and check where the turtle ends."
+   ],
+   "images": [{"src": "logo-course/logo-tidy-up.svg", "alt": "Without tidy up, the turtle is left on the roof, facing a tilted way. With tidy up, LT 30 and BK 60 put the turtle back at the start of the house, facing up, ready for the next one.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a fence",
+    "intro": "<p><code>POST</code> tidies up, so the next hop starts from the ground.</p>",
+    "code": ["TO POST", "  FD 60 BK 60", "END", "REPEAT 5 [", "  POST", "  PU RT 90 FD 30 LT 90 PD", "]"],
+    "explain": [
+     "<code>BK 60</code> brings the turtle down again.",
+     "The turtle then hops 30 to the right.",
+     "Five posts stand in a straight row."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "TO POST\n  FD 60\nEND", "why": "The turtle stays at the top. The next post starts too high.", "right": "TO POST\n  FD 60\n  BK 60\nEND"},
+    {"wrong": "TO ARM\n  RT 90\n  FD 40\n  BK 40\nEND", "why": "The turtle walks back but still faces right. Turn it back too.", "right": "TO ARM\n  RT 90\n  FD 40\n  BK 40\n  LT 90\nEND"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Tidy the spike",
+     "task": "<p>Add one command to <code>SPIKE</code> so it goes back <strong>70</strong>. Then 6 spikes meet in the middle.</p>",
+     "starter": ["TO SPIKE", "  FD 70", "END", "REPEAT 6 [SPIKE RT 60]"],
+     "solution": ["TO SPIKE", "  FD 70", "  BK 70", "END", "REPEAT 6 [SPIKE RT 60]"],
+     "explain": "<ul class=\"pc-points\"><li>Without <code>BK 70</code>, the spikes make a six sided shape.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Tidy the hook",
+     "task": "<p><code>HOOK</code> walks <strong>50</strong>, turns right and walks <strong>20</strong>. Add commands to tidy up: go back <strong>20</strong>, turn left and go back <strong>50</strong>.</p>",
+     "starter": ["TO HOOK", "  FD 50 RT 90", "  FD 20", "END", "REPEAT 4 [HOOK RT 90]"],
+     "solution": ["TO HOOK", "  FD 50 RT 90", "  FD 20", "  BK 20 LT 90", "  BK 50", "END", "REPEAT 4 [HOOK RT 90]"],
+     "explain": "<ul class=\"pc-points\"><li>Undo the moves in the opposite order.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Five blooms",
+     "task": "<p>Teach <code>BLOOM</code>: walk <strong>80</strong>, draw a circle with radius <strong>20</strong>, go back <strong>80</strong>. Draw <strong>5</strong> in a full ring.</p>",
+     "starter": ["TO BLOOM", "  FD 80", "END"],
+     "solution": ["TO BLOOM", "  FD 80", "  ARC 360 20", "  BK 80", "END", "REPEAT 5 [BLOOM RT 72]"],
+     "explain": "<ul class=\"pc-points\"><li><code>ARC</code> does not move the turtle.</li><li>360 ÷ 5 = 72.</li></ul>"
+    }
+   ],
+   "remember": ["<strong>Tidy up</strong>: end where you began, facing the same way."]
+  },
+  {
+   "id": "inputs",
+   "lesson": "inputs",
+   "title": "An input changes the size",
+   "intro": "<p>An input is a number you choose each time you call a word. One procedure can then draw small and big shapes. It is like choosing a cup size.</p>",
+   "terms": [
+    {"term": "Input", "say": "A number you give a procedure when you call it.", "eg": "DIAMOND 40", "mark": "40"},
+    {"term": "Input name", "say": "The name of an input, starting with a colon.", "eg": "TO DIAMOND :size", "mark": ":size"}
+   ],
+   "steps": [
+    "Add <code>:size</code> after the name on the <code>TO</code> line.",
+    "Use <code>:size</code> where the length goes.",
+    "Call the word with a number after it.",
+    "Try different numbers."
+   ],
+   "images": [{"src": "logo-course/logo-input-slot.svg", "alt": "TO SQUARE :size has a slot for a number. SQUARE 30 draws a small square, SQUARE 60 draws a medium one and SQUARE 90 draws a big one, all with the same procedure.", "width": 640, "height": 480}, {"src": "logo-course/logo-input-parts.svg", "alt": "A procedure with an input. TO SQUARE :size gives the input a name that starts with a colon. FD :size uses the input inside the procedure. SQUARE 70 gives the number when the word is used.", "width": 640, "height": 480}],
+   "example": {
+    "title": "diamonds of three sizes",
+    "intro": "<p>One word draws all three diamonds.</p>",
+    "code": ["TO DIAMOND :size", "  RT 45", "  REPEAT 4 [FD :size RT 90]", "  LT 45", "END", "DIAMOND 30", "DIAMOND 60", "DIAMOND 90"],
+    "explain": [
+     "<code>:size</code> gets the number from each call.",
+     "The turtle turns back with <code>LT 45</code>, so it stays tidy.",
+     "The three diamonds share their left corner."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "TO RING size\n  ARC 360 :size\nEND", "why": "The input name needs a colon on the <code>TO</code> line. Logo shows a message.", "right": "TO RING :size\n  ARC 360 :size\nEND"},
+    {"wrong": "TO RING :size\n  ARC 360 :size\nEND\nRING", "why": "No number was given. Logo says <code>RING</code> needs an input after it.", "right": "TO RING :size\n  ARC 360 :size\nEND\nRING 50"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rings of any size",
+     "task": "<p>Teach <code>RING</code> with input <code>:size</code>, the radius. Draw <code>RING 30</code> and <code>RING 70</code>.</p>",
+     "starter": ["TO RING :size", "END"],
+     "solution": ["TO RING :size", "  ARC 360 :size", "END", "RING 30", "RING 70"],
+     "explain": "<ul class=\"pc-points\"><li>The number goes into <code>:size</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A cross of any size",
+     "task": "<p>Teach <code>CROSS :arm</code>. Repeat <strong>4</strong> times: walk <code>:arm</code>, go back <code>:arm</code>, turn right <strong>90</strong>. Call <code>CROSS 80</code>.</p>",
+     "starter": ["TO CROSS :arm", "END"],
+     "solution": ["TO CROSS :arm", "  REPEAT 4 [", "    FD :arm BK :arm", "    RT 90", "  ]", "END", "CROSS 80"],
+     "explain": "<ul class=\"pc-points\"><li>The input can have any name, such as <code>:arm</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two staircases",
+     "task": "<p>Teach <code>STAIRS :tall</code>: repeat <strong>4</strong> times <code>FD :tall RT 90 FD :tall LT 90</code>. Call <code>STAIRS 20</code>. Go home with the pen up. Call <code>STAIRS 40</code>.</p>",
+     "starter": ["TO STAIRS :tall", "END"],
+     "solution": ["TO STAIRS :tall", "  REPEAT 4 [", "    FD :tall RT 90", "    FD :tall LT 90", "  ]", "END", "STAIRS 20", "PU HOME PD", "STAIRS 40"],
+     "explain": "<ul class=\"pc-points\"><li>Both staircases start in the middle.</li><li>The second is twice as big.</li></ul>"
+    }
+   ],
+   "remember": ["An <strong>input</strong> is a number you give a procedure each time you use it.", "The input name starts with a colon, like <code>:size</code>. Write it on the <code>TO</code> line."]
+  },
+  {
+   "id": "two-inputs",
+   "lesson": "more-than-one-input",
+   "title": "Two inputs",
+   "intro": "<p>A procedure can have two inputs. You might choose how many and how big. Logo takes your numbers in the order you give them.</p>",
+   "terms": [
+    {"term": "Input order", "say": "The first number goes to the first input, the second to the next.", "eg": "FLOWER 6 50"}
+   ],
+   "steps": [
+    "Write both input names after the word on the <code>TO</code> line.",
+    "Use each name where its number belongs.",
+    "Call the word with two numbers.",
+    "Check that the numbers are in the right order."
+   ],
+   "images": [{"src": "logo-course/logo-two-inputs.svg", "alt": "TO POLYGON :sides :size has two inputs. In POLYGON 5 50, the first number, 5, goes to :sides and the second number, 50, goes to :size. The result is a pentagon.", "width": 640, "height": 480}, {"src": "logo-course/logo-input-order.svg", "alt": "POLYGON 6 50 draws a hexagon with 6 sides of 50. POLYGON 50 6 draws a tiny circle with 50 sides of 6.", "width": 640, "height": 480}],
+   "example": {
+    "title": "a flower of squares",
+    "intro": "<p>Choose how many squares, and how big they are.</p>",
+    "code": ["TO FLOWER :count :side", "  REPEAT :count [", "    REPEAT 4 [FD :side RT 90]", "    RT 360 / :count", "  ]", "END", "FLOWER 6 50"],
+    "explain": [
+     "<code>:count</code> gets 6 and <code>:side</code> gets 50.",
+     "The inside REPEAT draws one square.",
+     "<code>360 / :count</code> works out the turn."
+    ]
+   },
+   "mistakes": [
+    {"wrong": "FLOWER 50 6", "why": "The numbers are swapped. You get 50 tiny squares of size 6.", "right": "FLOWER 6 50"},
+    {"wrong": "FLOWER 6", "why": "<code>FLOWER</code> needs two numbers. Logo shows a message.", "right": "FLOWER 6 50"}
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A corner word",
+     "task": "<p>Teach <code>CORNER :tall :wide</code>: walk <code>:tall</code>, turn right <strong>90</strong> and walk <code>:wide</code>. Call <code>CORNER 100 40</code>.</p>",
+     "starter": ["TO CORNER :tall :wide", "END"],
+     "solution": ["TO CORNER :tall :wide", "  FD :tall", "  RT 90", "  FD :wide", "END", "CORNER 100 40"],
+     "explain": "<ul class=\"pc-points\"><li>100 goes up and 40 goes across.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dashes to order",
+     "task": "<p>Teach <code>DASHES :count :long</code>. Repeat <code>:count</code> times: draw <code>:long</code>, pen up, walk <strong>10</strong>, pen down. Call <code>DASHES 5 20</code>.</p>",
+     "starter": ["TO DASHES :count :long", "END"],
+     "solution": ["TO DASHES :count :long", "  REPEAT :count [", "    FD :long", "    PU FD 10 PD", "  ]", "END", "DASHES 5 20"],
+     "explain": "<ul class=\"pc-points\"><li>The first input can be a repeat count.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A fan of lines",
+     "task": "<p>Teach <code>FAN :count :long</code>. It draws <code>:count</code> lines from the middle, in a full ring. Each goes out <code>:long</code> and back. Call <code>FAN 12 80</code>.</p>",
+     "starter": ["TO FAN :count :long", "END"],
+     "solution": ["TO FAN :count :long", "  REPEAT :count [", "    FD :long BK :long", "    RT 360 / :count", "  ]", "END", "FAN 12 80"],
+     "explain": "<ul class=\"pc-points\"><li>With 12 lines, each turn is 30.</li></ul>"
+    }
+   ],
+   "remember": ["A procedure can have <strong>more than one input</strong>. Write the names after the procedure name.", "Logo fills the inputs <strong>in order</strong>: first number, first input."]
+  }
+ ]
+}

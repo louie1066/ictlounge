@@ -1234,10 +1234,10 @@
     {
      "type": "learn",
      "title": "The order matters",
-     "html": "<p>Logo fills the inputs in the order you wrote them. If you swap the numbers, you get a very different picture.</p><p><code>POLYGON 6 50</code> means 6 sides of 50. <code>POLYGON 50 6</code> means 50 sides of 6. That makes a tiny circle!</p>",
+     "html": "<p>Logo fills the inputs in the order you wrote them. If you swap the numbers, you get a very different picture.</p><p><code>POLYGON 6 50</code> means 6 sides of 50. <code>POLYGON 50 6</code> means 50 sides of 6. That looks like a circle!</p>",
      "image": {
       "src": "logo-course/logo-input-order.svg",
-      "alt": "POLYGON 6 50 draws a hexagon with 6 sides of 50. POLYGON 50 6 draws a tiny circle with 50 sides of 6.",
+      "alt": "POLYGON 6 50 draws a hexagon with 6 sides of 50. POLYGON 50 6 draws a shape like a circle, with 50 sides of 6.",
       "width": 640,
       "height": 480
      },
@@ -1325,7 +1325,7 @@
     {
      "type": "code",
      "title": "Spot the bug: the numbers are the wrong way round",
-     "html": "<p>This code should draw a hexagon with sides of 60, but it draws a tiny circle. Press ▶ Run, then fix the code.</p>",
+     "html": "<p>This code should draw a hexagon with sides of 60, but it draws a shape like a circle. Press ▶ Run, then fix the code.</p>",
      "starter": [
       "TO POLYGON :sides :size",
       "  REPEAT :sides [FD :size RT 360 / :sides]",

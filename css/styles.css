@@ -6563,6 +6563,12 @@ html.js .share { display: block; }
 .pc-code--lines .pc-ln { flex: none; padding: 0 0.6em 0 0.5em; margin-right: 0.7em; border-right: 1px solid var(--border); color: var(--text-muted);
   text-align: right; user-select: none; -webkit-user-select: none; }
 .pc-code--lines code { display: block; }
+/* New or changed lines (Chatbots Basic steps with "new"): generate.py sets the size and place of each band; a line is 1.6em high */
+.pc-code--new { --pc-new: rgba(245, 158, 11, 0.2); --pc-new-edge: #d97706; padding-left: 4px; }
+.pc-code--new code { display: block; width: max-content; min-width: 100%; padding-left: 10px; background-repeat: no-repeat; }
+.pc-new-note { margin: 14px 0 -6px; font-size: 0.95em; font-weight: 700; }
+.lesson .pc-new-note--out { margin: 14px 0 6px; }
+.pc-vfile > summary { cursor: pointer; }   /* a .py file to import: folded away under the example */
 /* Code words inside lesson sentences (variable names, commands) stand out: bold, heading colour, a soft chip behind them */
 .pc-step :not(pre) > code, .pc-done :not(pre) > code {
   font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.95em; font-weight: 700; color: var(--title);
@@ -11011,6 +11017,15 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   :root.nav-row-hidden .unit-side-explore > .quick-links { top: calc(var(--brand-h) + 6px); }
 }
 
+/* ---------- One links card in the right column (31 Dec 2026), desktop only ----------
+   Pages whose only card is the units list (Theory Questions, Mind Maps): it stays in view while the page scrolls. */
+@media (min-width: 1024px) {
+  .page-side > .explore-row + .quick-links {
+    position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); transition: top 0.25s ease;
+    max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
+  :root.nav-row-hidden .page-side > .explore-row + .quick-links { top: calc(var(--brand-h) + 6px); }
+}
+
 /* ---------- "On this page" card on IGCSE lessons and unit summaries (23 Dec 2026), desktop only ----------
    It is the last card in the column, so it is the sticky one (the block above limits its height). "In this unit" above it
    scrolls away. On phones and tablets the column comes after the whole lesson, so the card is hidden there. */
@@ -12497,7 +12512,10 @@ a.tq-set:hover { background: var(--current-row); color: var(--link); }
   .tablet-pics .figure-group > .lesson-figure.lesson-figure--desktop { display: block; }
   .tablet-pics .figure-group > .lesson-figure.lesson-figure--cropped.lesson-figure--desktop:not(.is-wide) { display: flex; }
   .tablet-pics .figure-group:has(> .lesson-figure--phone:only-child) { display: none; }
-  .tablet-pics .figure-group > .lesson-figure.lesson-figure--phone.lesson-figure--phone { display: none; }
+  /* Phone copies are hidden, except those that sit in a picture row on desktop (--even). */
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--phone.lesson-figure--phone:not(.lesson-figure--even),
+  .tablet-pics .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--phone:has(~ .lesson-figure--row2) { display: none; }
+  .tablet-pics .lesson-figure.lesson-figure--phone-only { display: none !important; }
   /* A single picture floats to the right of the text. */
   .tablet-pics .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
     float: right; width: 40%; margin: 4px 0 16px 24px; grid-template-columns: 1fr;

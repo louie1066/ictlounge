@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The lid on the box, cut in half</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <polygon points="100.0,160.0 135.0,160.0 135.0,385.0 505.0,385.0 505.0,160.0 540.0,160.0 540.0,420.0 100.0,420.0" fill="#b197fc" stroke="#3b1d8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="100.0,122.0 540.0,122.0 540.0,158.0 495.0,158.0 495.0,235.0 462.0,235.0 462.0,158.0 178.0,158.0 178.0,235.0 145.0,235.0 145.0,158.0 100.0,158.0" fill="#ffd43b" stroke="#7a5200" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M147 270L493 270" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="302" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Lip 73.4 mm</text>
+  <path d="M145 238L145 278" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M495 238L495 278" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M137 348L503 348" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="336" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Inside 74 mm</text>
+  <path d="M96 58L140 200" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="140" cy="200" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <text x="96" y="46" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Gap 0.3 mm</text>
+  <path d="M544 58L500 200" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="500" cy="200" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <text x="544" y="46" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Gap 0.3 mm</text>
+  <text x="320" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Lid</text>
+  <text x="320" y="410" font-size="22" text-anchor="middle" fill="#2e1065" font-weight="700">Box</text>
+  <text x="320" y="456" font-size="19" text-anchor="middle" fill="#1e293b">The gaps are drawn larger than they are.</text>
+</svg>

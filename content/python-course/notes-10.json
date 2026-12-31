@@ -1,0 +1,342 @@
+{
+  "title": "Section 10 Notes: Lists",
+  "summary": "Detailed notes for Section 10 of Python Basic: making lists, looping through them, list tools, turtle bar charts and pixel art, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "making-lists",
+      "lesson": "what-is-a-list",
+      "title": "Making a list",
+      "intro": "<p>A <strong>list</strong> keeps many values in order, under one name. It is like a train with numbered carriages. Without lists, you would need a new variable for every value.</p>",
+      "terms": [
+        {"term": "List", "say": "A way to store many items in one variable.", "eg": "days = [\"Mon\", \"Tue\"]", "mark": "[\"Mon\", \"Tue\"]"},
+        {"term": "Index", "say": "The position of an item in a list, counting from 0.", "eg": "days[0]", "mark": "0"}
+      ],
+      "steps": [
+        "Give the list a name, then <code>=</code>.",
+        "Put the items inside square brackets, with commas between them.",
+        "Read one item with its index: <code>days[0]</code> is the first.",
+        "Use <code>-1</code> for the last item.",
+        "Change an item with <code>=</code>, or add one with <code>append()</code>.",
+        "Count the items with <code>len()</code>."
+      ],
+      "images": [{"src": "python-course/list-boxes.svg", "alt": "A list of three colours in numbered boxes. The list colours holds red, green and blue. They sit at index 0, 1 and 2, and also at -3, -2 and -1 counting from the end. colours[1] gives green and len(colours) gives 3.", "width": 640, "height": 480}],
+      "example": {
+        "title": "planets in order",
+        "intro": "<p>This list holds the three planets nearest the Sun. Then one more is added.</p>",
+        "code": [
+          "planets = [\"Mercury\",",
+          "           \"Venus\",",
+          "           \"Earth\"]",
+          "",
+          "print(planets[0])",
+          "print(planets[-1])",
+          "planets.append(\"Mars\")",
+          "print(planets[-1])",
+          "print(len(planets))"
+        ],
+        "out": ["Mercury\nEarth\nMars\n4\n"],
+        "explain": [
+          "A long list can go over several lines, inside its brackets.",
+          "<code>planets[0]</code> is the first item.",
+          "After <code>append</code>, the last item is <code>Mars</code>.",
+          "The list now has 4 items."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "eggs = [1, 2, 3]\nprint(eggs[3])", "why": "The indexes are 0, 1 and 2. There is no index 3, so Python shows an <strong>IndexError</strong>.", "right": "eggs = [1, 2, 3]\nprint(eggs[2])"},
+        {"wrong": "toys = [ball, kite]", "why": "Text needs quote marks. Without them Python looks for variables with those names and shows a <strong>NameError</strong>.", "right": "toys = [\"ball\", \"kite\"]"},
+        {"wrong": "toys = [\"ball\", \"kite\"]\nprint(toys[1])", "why": "If you wanted the first item, this is wrong. There is no error, but it shows <code>kite</code>.", "right": "toys = [\"ball\", \"kite\"]\nprint(toys[0])"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Favourite drinks", "task": "<p>Make a list called <code>drinks</code> with <code>water</code>, <code>milk</code> and <code>juice</code>. Print the middle item.</p>",
+          "starter": ["# Make drinks, print the middle"],
+          "solution": ["drinks = [\"water\", \"milk\",", "          \"juice\"]", "print(drinks[1])"],
+          "out": ["milk\n"],
+          "explain": "<ul class=\"pc-points\"><li>The middle of three items is at index 1.</li></ul>"},
+        {"level": "Medium", "title": "Swap the winner", "task": "<p>Start with <code>race = [\"Kai\", \"Mo\", \"Zed\"]</code>. Change the first item to <code>\"Ola\"</code>. Add <code>\"Ian\"</code> to the end. Print the whole list and its length.</p>",
+          "starter": ["race = [\"Kai\", \"Mo\", \"Zed\"]", "", "# Change, add and print"],
+          "solution": ["race = [\"Kai\", \"Mo\", \"Zed\"]", "", "race[0] = \"Ola\"", "race.append(\"Ian\")", "print(race)", "print(len(race))"],
+          "out": ["['Ola', 'Mo', 'Zed', 'Ian']\n4\n"],
+          "explain": "<ul class=\"pc-points\"><li>Python shows a list with square brackets and single quote marks.</li></ul>"},
+        {"level": "Challenge", "title": "Build from answers", "task": "<p>Start with an empty list <code>pack = []</code>. Ask for 3 things to take camping and add each one. Then print <code>First in:</code> and the first item, and <code>Last in:</code> and the last.</p>", "inputs": ["tent", "torch", "map"],
+          "starter": ["pack = []", "", "# Ask 3 times, then print"],
+          "solution": ["pack = []", "", "for i in range(3):", "    pack.append(input(\"Item: \"))", "print(\"First in:\", pack[0])", "print(\"Last in:\", pack[-1])"],
+          "out": ["First in: tent", "Last in: map"],
+          "explain": "<ul class=\"pc-points\"><li><code>[]</code> is a list with nothing in it yet.</li></ul>"}
+      ],
+      "remember": [
+        "A <strong>list</strong> keeps many items in one variable, inside square brackets.",
+        "The first item has index <strong>0</strong>. Index <code>-1</code> is the last item.",
+        "<code>len()</code> gives the number of items. <code>append()</code> adds one to the end."
+      ]
+    },
+    {
+      "id": "looping-over-items",
+      "lesson": "looping-through-lists",
+      "title": "Looping through a list",
+      "intro": "<p>A <code>for</code> loop can visit every item in a list, one at a time. It is like a teacher going down a register, name by name. The same loop works for 3 items or 300.</p>",
+      "steps": [
+        "Write <code>for</code>, a name for one item, <code>in</code>, then the list.",
+        "End the line with a colon.",
+        "Indent the lines that use the item.",
+        "If you need the position too, loop over <code>range(len(items))</code>.",
+        "For a total, start at 0 before the loop and add each number."
+      ],
+      "images": [{"src": "python-course/list-loop.svg", "alt": "Looping through a list. The line for colour in colours runs the loop body once for each item. On pass 1 the variable colour holds red, on pass 2 it holds green, and on pass 3 it holds blue.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a running diary",
+        "intro": "<p>The list holds the distance run on three days, in km.</p>",
+        "code": [
+          "runs = [3, 5, 4]",
+          "",
+          "total = 0",
+          "for i in range(len(runs)):",
+          "    print(\"Day\", i + 1, runs[i])",
+          "    total = total + runs[i]",
+          "print(\"Total km:\", total)"
+        ],
+        "out": ["Day 1 3\nDay 2 5\nDay 3 4\nTotal km: 12\n"],
+        "explain": [
+          "<code>i</code> is 0, then 1, then 2.",
+          "<code>i + 1</code> makes the days count from 1.",
+          "<code>runs[i]</code> is the distance for that day.",
+          "The total grows: 3, then 8, then 12."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "nums = [10, 20]\nfor n in nums:\n    print(nums[n])", "why": "<code>n</code> is already an item. <code>nums[10]</code> does not exist, so Python shows an <strong>IndexError</strong>.", "right": "nums = [10, 20]\nfor n in nums:\n    print(n)"},
+        {"wrong": "for n in [4, 5]:\n    total = 0\n    total = total + n\nprint(total)", "why": "The total restarts every time round. There is no error, but it shows 5 instead of 9.", "right": "total = 0\nfor n in [4, 5]:\n    total = total + n\nprint(total)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Say hello", "task": "<p>Use a loop to print <code>Hi</code> and each name in <code>[\"Nia\", \"Omar\", \"Lin\"]</code>.</p>",
+          "starter": ["friends = [\"Nia\", \"Omar\", \"Lin\"]", "", "# Greet each friend"],
+          "solution": ["friends = [\"Nia\", \"Omar\", \"Lin\"]", "", "for name in friends:", "    print(\"Hi\", name)"],
+          "out": ["Hi Nia\nHi Omar\nHi Lin\n"],
+          "explain": "<ul class=\"pc-points\"><li><code>name</code> holds the next name each time round.</li></ul>"},
+        {"level": "Medium", "title": "Circle sizes", "task": "<p>Use a loop to draw a circle for each radius in <code>[10, 25, 40, 55]</code> with <code>t.circle()</code>.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "sizes = [10, 25, 40, 55]", "", "# Draw one circle each"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "sizes = [10, 25, 40, 55]", "", "for r in sizes:", "    t.circle(r)"],
+          "explain": "<ul class=\"pc-points\"><li>All four circles start at the same point, so they sit inside each other.</li></ul>"},
+        {"level": "Challenge", "title": "Count the passes", "task": "<p>Scores are <code>[12, 7, 18, 9, 15]</code>. A pass is 10 or more. Use a loop to count the passes, and print <code>Passed:</code> and the count.</p>",
+          "starter": ["scores = [12, 7, 18, 9, 15]", "passed = 0", "", "# Count the passes"],
+          "solution": ["scores = [12, 7, 18, 9, 15]", "passed = 0", "", "for s in scores:", "    if s >= 10:", "        passed = passed + 1", "print(\"Passed:\", passed)"],
+          "out": ["Passed: 3\n"],
+          "explain": "<ul class=\"pc-points\"><li>12, 18 and 15 pass. The counter goes up 3 times.</li></ul>"}
+      ],
+      "remember": [
+        "<code>for item in list:</code> goes through the list. The loop variable holds the next item each time.",
+        "<code>for i in range(len(list)):</code> gives you the index as well as the item."
+      ]
+    },
+    {
+      "id": "changing-and-checking",
+      "lesson": "list-tools",
+      "title": "List tools",
+      "intro": "<p>Lists come with tools that add, remove, sort and check items. Think of a music playlist that you keep changing. You can also find totals and the biggest or smallest number.</p>",
+      "terms": [
+        {"term": "Method", "say": "A command that belongs to something, written after a dot.", "eg": "queue.pop()", "mark": "pop()"}
+      ],
+      "steps": [
+        "Add to the end with <code>append(x)</code>.",
+        "Add at a chosen place with <code>insert(index, x)</code>.",
+        "Take out a value with <code>remove(x)</code>, or the last item with <code>pop()</code>.",
+        "Put the list in order with <code>sort()</code>.",
+        "Ask if something is there with <code>in</code>.",
+        "Use <code>sum()</code>, <code>min()</code> and <code>max()</code> on numbers."
+      ],
+      "images": [{"src": "python-course/list-methods.svg", "alt": "Four list methods. nums.append(9) changes the list 5, 8 into 5, 8, 9. nums.insert(0, 1) changes it into 1, 5, 8. nums.remove(5) changes it into 8. nums.pop() removes the last item and the list becomes 5.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a lunch queue",
+        "intro": "<p>People join and leave a queue.</p>",
+        "code": [
+          "queue = [\"Ida\", \"Raj\"]",
+          "",
+          "queue.append(\"Tom\")",
+          "queue.insert(1, \"Uma\")",
+          "print(queue)",
+          "queue.remove(\"Raj\")",
+          "last = queue.pop()",
+          "print(last, \"left\")",
+          "print(queue)",
+          "print(\"Ida\" in queue)"
+        ],
+        "out": ["['Ida', 'Uma', 'Raj', 'Tom']\nTom left\n['Ida', 'Uma']\nTrue\n"],
+        "explain": [
+          "<code>insert(1, \"Uma\")</code> puts Uma in second place.",
+          "<code>remove(\"Raj\")</code> takes Raj out by name.",
+          "<code>pop()</code> takes out the last item and gives it back.",
+          "<code>in</code> answers <code>True</code> or <code>False</code>."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "bag = [\"pen\"]\nbag = bag.append(\"ink\")\nprint(len(bag))", "why": "<code>append</code> gives back nothing, so <code>bag</code> becomes <code>None</code>. <code>len</code> then shows a <strong>TypeError</strong>.", "right": "bag = [\"pen\"]\nbag.append(\"ink\")\nprint(len(bag))"},
+        {"wrong": "bag = [\"pen\"]\nbag.remove(\"cup\")", "why": "There is no <code>cup</code> in the list. Python shows a <strong>ValueError</strong>.", "right": "bag = [\"pen\"]\nif \"cup\" in bag:\n    bag.remove(\"cup\")"},
+        {"wrong": "n = [3, 1, 2]\nprint(n.sort())", "why": "<code>sort</code> changes the list and gives back nothing. There is no error, but it shows <code>None</code>.", "right": "n = [3, 1, 2]\nn.sort()\nprint(n)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Tallest and shortest", "task": "<p>Plant heights are <code>[14, 31, 9, 22]</code>. Print the tallest and then the shortest.</p>",
+          "starter": ["heights = [14, 31, 9, 22]", "", "# Print tallest, then shortest"],
+          "solution": ["heights = [14, 31, 9, 22]", "", "print(max(heights))", "print(min(heights))"],
+          "out": ["31\n9\n"],
+          "explain": "<ul class=\"pc-points\"><li><code>max</code> and <code>min</code> look at the whole list.</li></ul>"},
+        {"level": "Medium", "title": "Sorted times", "task": "<p>Swim times are <code>[42, 37, 51, 39]</code> seconds. Sort them. Print the list, then <code>Fastest:</code> and the smallest time.</p>",
+          "starter": ["times = [42, 37, 51, 39]", "", "# Sort and print"],
+          "solution": ["times = [42, 37, 51, 39]", "", "times.sort()", "print(times)", "print(\"Fastest:\", times[0])"],
+          "out": ["[37, 39, 42, 51]\nFastest: 37\n"],
+          "explain": "<ul class=\"pc-points\"><li>After sorting, the smallest number is first.</li></ul>"},
+        {"level": "Challenge", "title": "Pocket money", "task": "<p>Savings are <code>[2, 5, 3]</code>. Ask for one more amount as a whole number and add it. Print <code>Total:</code> and the sum. Then use <code>random.choice</code> to print one amount.</p>", "inputs": ["10"],
+          "starter": ["import random", "savings = [2, 5, 3]", "", "# Ask, add, total and pick"],
+          "solution": ["import random", "savings = [2, 5, 3]", "", "new = int(input(\"Amount: \"))", "savings.append(new)", "print(\"Total:\", sum(savings))", "print(random.choice(savings))"],
+          "out": ["Total: 20"],
+          "explain": "<ul class=\"pc-points\"><li>If you type 10, the total is 20.</li><li>The picked amount can be different each run.</li></ul>"}
+      ],
+      "remember": [
+        "<code>append()</code> adds to the end. <code>insert()</code> adds at an index. <code>remove()</code> takes an item out.",
+        "<code>sum()</code>, <code>min()</code> and <code>max()</code> work on a whole list.",
+        "<code>in</code> checks whether an item is in the list."
+      ]
+    },
+    {
+      "id": "drawing-bar-charts",
+      "lesson": "bar-charts",
+      "title": "Drawing a bar chart",
+      "intro": "<p>A bar chart shows numbers as bars, so you can compare them at a glance. A list holds the numbers. A procedure draws one bar, and a loop draws them all.</p>",
+      "steps": [
+        "Write a procedure that draws one filled bar of any height.",
+        "Lift the pen and go to the bottom left of the chart.",
+        "Loop through the list and draw a bar for each number.",
+        "Move along after each bar, so the bars do not overlap.",
+        "Multiply small numbers so the bars are tall enough to see."
+      ],
+      "images": [{"src": "python-course/bar-chart-plan.svg", "alt": "A bar chart drawn from a list. The list scores holds 40, 90 and 65. Each value becomes the height of one bar, so bar 2 is the tallest and bar 1 the shortest.", "width": 640, "height": 480}],
+      "example": {
+        "title": "books read each month",
+        "intro": "<p>The counts are small, so each book is drawn 20 high.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "",
+          "def bar(height):",
+          "    t.begin_fill()",
+          "    for i in range(2):",
+          "        t.forward(30)",
+          "        t.left(90)",
+          "        t.forward(height)",
+          "        t.left(90)",
+          "    t.end_fill()",
+          "",
+          "books = [3, 6, 2, 5]",
+          "t.color(\"purple\")",
+          "t.penup()",
+          "t.goto(-80, -80)",
+          "for n in books:",
+          "    t.pendown()",
+          "    bar(n * 20)",
+          "    t.penup()",
+          "    t.forward(45)"
+        ],
+        "explain": [
+          "<code>bar()</code> draws a rectangle 30 wide and ends where it began.",
+          "The bars are 60, 120, 40 and 100 high.",
+          "Moving 45 leaves a gap of 15 between bars."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "for n in books:\n    bar(n * 20)", "why": "The turtle does not move along, so the bars are drawn on top of each other. There is no error.", "right": "for n in books:\n    bar(n * 20)\n    t.forward(45)"},
+        {"wrong": "avg = sum(books) / books", "why": "You cannot divide by a list. Python shows a <strong>TypeError</strong>. Divide by the number of items.", "right": "avg = sum(books) / len(books)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Average goals", "task": "<p>Goals in four matches are <code>[2, 0, 3, 1]</code>. Print the average.</p>",
+          "starter": ["goals = [2, 0, 3, 1]", "", "# Print the average"],
+          "solution": ["goals = [2, 0, 3, 1]", "", "print(sum(goals) / len(goals))"],
+          "out": ["1.5\n"],
+          "explain": "<ul class=\"pc-points\"><li>6 goals shared over 4 matches is 1.5.</li></ul>"},
+        {"level": "Medium", "title": "Stick chart", "task": "<p>For each number in <code>[50, 120, 80]</code>, draw a thick upright line. Use <code>t.pensize(20)</code>. Start at (-60, -60). Turn left 90, draw the line, go back with <code>backward</code>, then turn right 90. Move right 60 with the pen up.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "heights = [50, 120, 80]", "", "# Draw one thick line each"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "heights = [50, 120, 80]", "", "t.pensize(20)", "t.penup()", "t.goto(-60, -60)", "for h in heights:", "    t.left(90)", "    t.pendown()", "    t.forward(h)", "    t.penup()", "    t.backward(h)", "    t.right(90)", "    t.forward(60)"],
+          "explain": "<ul class=\"pc-points\"><li>A thick line makes a quick bar.</li><li>Going backwards returns the turtle to the bottom.</li></ul>"},
+        {"level": "Challenge", "title": "Above average", "task": "<p>Draw bars 30 wide for <code>[60, 130, 90, 40]</code>, moving 40 after each. Work out the average first. Colour a bar orange if it is above the average, and grey if not. Start at (-80, -80).</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "data = [60, 130, 90, 40]", "", "# Draw the coloured bars"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "data = [60, 130, 90, 40]", "", "avg = sum(data) / len(data)", "t.penup()", "t.goto(-80, -80)", "t.pendown()", "for n in data:", "    if n > avg:", "        t.color(\"orange\")", "    else:", "        t.color(\"grey\")", "    t.begin_fill()", "    for i in range(2):", "        t.forward(30)", "        t.left(90)", "        t.forward(n)", "        t.left(90)", "    t.end_fill()", "    t.penup()", "    t.forward(40)", "    t.pendown()"],
+          "explain": "<ul class=\"pc-points\"><li>The average is 80, so 130 and 90 are orange.</li></ul>"}
+      ],
+      "remember": [
+        "A loop can draw one bar for each item in a list.",
+        "The average is the total divided by the number of items: <code>sum(data) / len(data)</code>."
+      ]
+    },
+    {
+      "id": "pictures-from-strings",
+      "lesson": "pixel-art-with-lists",
+      "title": "Pixel art from strings",
+      "intro": "<p>A <strong>string</strong> is a row of characters. A list of strings can hold a picture, like squares coloured in on grid paper. Loops read it and draw a dot for each mark.</p>",
+      "terms": [
+        {"term": "Pixel", "say": "One small dot of a picture."},
+        {"term": "Character", "say": "One letter, digit or symbol in a string."}
+      ],
+      "steps": [
+        "Plan the picture on a grid. Keep every row the same length.",
+        "Write each row as a string, using <code>#</code> for a dot and <code>.</code> for a gap.",
+        "Loop through the rows. Go to the left edge at the start of each.",
+        "Loop through the characters in the row.",
+        "Draw if it is a mark. Move forward for every character.",
+        "Lower <code>y</code> after each row."
+      ],
+      "images": [{"src": "python-course/pixel-grid.svg", "alt": "Pixel art from a list of strings. The list pixels has five strings of five characters. Each hash character becomes a blue dot and each full stop is a gap, so the five rows draw a diamond shape.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a red heart",
+        "intro": "<p>Six rows of seven characters make a heart.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "t.penup()",
+          "t.color(\"red\")",
+          "",
+          "heart = [\".##.##.\",",
+          "         \"#######\",",
+          "         \"#######\",",
+          "         \".#####.\",",
+          "         \"..###..\",",
+          "         \"...#...\"]",
+          "y = 90",
+          "for row in heart:",
+          "    t.goto(-90, y)",
+          "    for ch in row:",
+          "        if ch == \"#\":",
+          "            t.dot(28)",
+          "        t.forward(30)",
+          "    y = y - 30"
+        ],
+        "explain": [
+          "Writing one row per line lets you see the shape in the code.",
+          "The outer loop takes one row at a time.",
+          "The inner loop checks each character.",
+          "The turtle moves 30 whether or not it draws."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "for ch in row:\n    if ch == \"#\":\n        t.dot(28)\n        t.forward(30)", "why": "The turtle only moves for a <code>#</code>, so gaps vanish. There is no error, but the picture is squashed.", "right": "for ch in row:\n    if ch == \"#\":\n        t.dot(28)\n    t.forward(30)"},
+        {"wrong": "for row in heart:\n    y = 90\n    t.goto(-90, y)\n    y = y - 30", "why": "<code>y</code> is set to 90 again for every row, so all rows land in the same place. There is no error.", "right": "y = 90\nfor row in heart:\n    t.goto(-90, y)\n    y = y - 30"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Count the marks", "task": "<p>Count the <code>#</code> characters in the string <code>\"##..#.###\"</code> and print the count.</p>",
+          "starter": ["row = \"##..#.###\"", "count = 0", "", "# Count the # marks"],
+          "solution": ["row = \"##..#.###\"", "count = 0", "", "for ch in row:", "    if ch == \"#\":", "        count = count + 1", "print(count)"],
+          "out": ["6\n"],
+          "explain": "<ul class=\"pc-points\"><li>A loop can visit a string one character at a time.</li></ul>"},
+        {"level": "Medium", "title": "A plus sign", "task": "<p>Draw <code>[\".#.\", \"###\", \".#.\"]</code> with green dots of size 36, spaced 40 apart. Start the first row at (-40, 40) and go down 40 each row.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "t.penup()", "", "# Draw the plus sign"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "t.penup()", "", "t.color(\"green\")", "y = 40", "plus = [\".#.\", \"###\", \".#.\"]", "for row in plus:", "    t.goto(-40, y)", "    for ch in row:", "        if ch == \"#\":", "            t.dot(36)", "        t.forward(40)", "    y = y - 40"],
+          "explain": "<ul class=\"pc-points\"><li>You should see 5 green dots in a cross.</li></ul>"},
+        {"level": "Challenge", "title": "A two-colour tree", "task": "<p>Draw <code>[\"..G..\", \".GGG.\", \"GGGGG\", \"..N..\"]</code>. <code>G</code> is a green dot and <code>N</code> is a brown dot, size 28, spaced 30 apart. Start at (-60, 60).</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "t.penup()", "", "# Draw the tree"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "t.penup()", "", "tree = [\"..G..\", \".GGG.\",", "        \"GGGGG\", \"..N..\"]", "y = 60", "for row in tree:", "    t.goto(-60, y)", "    for ch in row:", "        if ch == \"G\":", "            t.color(\"green\")", "            t.dot(28)", "        elif ch == \"N\":", "            t.color(\"brown\")", "            t.dot(28)", "        t.forward(30)", "    y = y - 30"],
+          "explain": "<ul class=\"pc-points\"><li>Full stops match neither test, so they stay empty.</li></ul>"}
+      ],
+      "remember": [
+        "A list of strings can hold a picture. Each string is one row and each character is one pixel.",
+        "Loop through the rows, then through each character, and use <code>if</code> to decide what to draw."
+      ]
+    }
+  ]
+}

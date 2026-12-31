@@ -1,0 +1,287 @@
+{
+  "title": "Section 11 Notes: Building Bigger Programs",
+  "summary": "Detailed notes for Section 11 of Python Basic: planning, clear names and comments, testing, debugging and building in stages, with diagrams, worked examples, common mistakes and practice tasks.",
+  "concepts": [
+    {
+      "id": "plan-with-placeholders",
+      "lesson": "planning-a-bigger-program",
+      "title": "Planning with small jobs",
+      "intro": "<p>A big program is easier when you split it into small jobs. It is like planning a party: food, music and games are separate jobs. A <strong>plan</strong> tells you what to build and in what order.</p>",
+      "terms": [
+        {"term": "Decomposition", "say": "Breaking a big problem into small jobs."},
+        {"term": "Placeholder", "say": "A procedure that only prints a message until you write the real code.", "eg": "print(\"TODO: moon\")", "mark": "TODO"}
+      ],
+      "steps": [
+        "Write your idea in one sentence.",
+        "List the features: what must the program do?",
+        "Give each job a procedure name that says what it does.",
+        "Write every procedure as a placeholder, then run the program.",
+        "Replace one placeholder at a time, and test after each."
+      ],
+      "images": [{"src": "python-course/plan-steps.svg", "alt": "Five steps for planning a bigger program. Step 1 idea: what will it draw. Step 2 features: list what it must do. Step 3 procedures: give each job a name. Step 4 build: one piece at a time. Step 5 test: run it after each piece.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a space scene plan",
+        "intro": "<p>The moon is already written. The rocket is still a placeholder.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "",
+          "def draw_moon(size):",
+          "    t.color(\"gray\")",
+          "    t.dot(size)",
+          "",
+          "def draw_rocket():",
+          "    print(\"TODO: rocket\")",
+          "",
+          "def show_title(words):",
+          "    print(\"TODO: title\", words)",
+          "",
+          "draw_moon(80)",
+          "draw_rocket()",
+          "show_title(\"Lift off\")"
+        ],
+        "out": ["TODO: rocket\nTODO: title Lift off\n"],
+        "explain": [
+          "The program runs from start to end, even though it is not finished.",
+          "You can see the moon and two messages.",
+          "The messages remind you which jobs are left.",
+          "Next, you would write <code>draw_rocket</code> and test it."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "def draw_sea():\n\ndraw_sea()", "why": "A <code>def</code> needs at least one indented line. With none, Python shows a <strong>SyntaxError</strong>.", "right": "def draw_sea():\n    print(\"TODO: sea\")\n\ndraw_sea()"},
+        {"wrong": "def add_boat():\n    print(\"TODO: boat\")\nadd_boats()", "why": "The call has an extra <code>s</code>, so Python cannot find that name. It shows a <strong>NameError</strong>.", "right": "def add_boat():\n    print(\"TODO: boat\")\nadd_boat()"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Sandwich shop", "task": "<p>Write placeholders <code>take_order()</code> and <code>make_food()</code>. They print <code>TODO: order</code> and <code>TODO: food</code>. Call them in that order.</p>",
+          "starter": ["# Two placeholders, two calls"],
+          "solution": ["def take_order():", "    print(\"TODO: order\")", "", "def make_food():", "    print(\"TODO: food\")", "", "take_order()", "make_food()"],
+          "out": ["TODO: order\nTODO: food\n"],
+          "explain": "<ul class=\"pc-points\"><li>The whole shop runs before any real code exists.</li></ul>"},
+        {"level": "Medium", "title": "Fill one job", "task": "<p>A plan has <code>draw_sun()</code> and <code>draw_kite()</code>. Keep the kite as a placeholder printing <code>TODO: kite</code>. Write the sun: set the colour to orange and draw a dot of size 70. Call both.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Write the sun and the kite"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def draw_sun():", "    t.color(\"orange\")", "    t.dot(70)", "", "def draw_kite():", "    print(\"TODO: kite\")", "", "draw_sun()", "draw_kite()"],
+          "out": ["TODO: kite"],
+          "explain": "<ul class=\"pc-points\"><li>One job is finished and one is waiting.</li></ul>"},
+        {"level": "Challenge", "title": "Quiz plan", "task": "<p>Plan a quiz. <code>welcome(name)</code> prints <code>Hello</code> and the name. <code>ask_question(num)</code> prints <code>TODO: question</code> and the number. Call <code>welcome(\"Jo\")</code>, then use a loop to call <code>ask_question</code> with 1, 2 and 3.</p>",
+          "starter": ["# Write welcome and ask_question", "", "# Call them"],
+          "solution": ["def welcome(name):", "    print(\"Hello\", name)", "", "def ask_question(num):", "    print(\"TODO: question\", num)", "", "welcome(\"Jo\")", "for n in range(1, 4):", "    ask_question(n)"],
+          "out": ["Hello Jo\nTODO: question 1\nTODO: question 2\nTODO: question 3\n"],
+          "explain": "<ul class=\"pc-points\"><li>The values show that each call gets the right number.</li></ul>"}
+      ],
+      "remember": [
+        "<strong>Decomposition</strong>: break a big program into small jobs. Each job can be a procedure.",
+        "Write placeholder procedures first. Replace each one with real code, one at a time."
+      ]
+    },
+    {
+      "id": "readable-code",
+      "lesson": "clear-names-and-comments",
+      "title": "Code that is easy to read",
+      "intro": "<p>Good names and comments help people understand your program. It is like labelling boxes before you move house. In a month, you will thank yourself.</p>",
+      "terms": [
+        {"term": "Comment", "say": "A note for people. It starts with <code>#</code> and Python ignores it.", "eg": "# Tickets cost 6 pounds", "mark": "#"}
+      ],
+      "steps": [
+        "Name a variable after what it holds, such as <code>ticket_price</code>.",
+        "Name a procedure after what it does, such as <code>draw_wheel</code>.",
+        "Use small letters, with underscores between words.",
+        "Put a comment above each procedure to say what it is for.",
+        "Use comments to explain why, not to repeat the code."
+      ],
+      "images": [{"src": "python-course/names-compare.svg", "alt": "Clear and unclear names. The unclear names x, n and f(a, b) are shown beside clear names side, lives_left and draw_star(size). Below, a comment above a procedure says what it is for. Names say what, comments say why.", "width": 640, "height": 480}],
+      "example": {
+        "title": "saving for a bike",
+        "intro": "<p>The names tell you what each number means.</p>",
+        "code": [
+          "bike_price = 90",
+          "saving = 8",
+          "saved = 0",
+          "weeks = 0",
+          "",
+          "# Save until there is enough",
+          "while saved < bike_price:",
+          "    saved = saved + saving",
+          "    weeks = weeks + 1",
+          "",
+          "print(\"Weeks needed:\", weeks)"
+        ],
+        "out": ["Weeks needed: 12\n"],
+        "explain": [
+          "You can read the loop almost like a sentence.",
+          "After 11 weeks there are 88, which is not enough.",
+          "After 12 weeks there are 96, so the loop stops."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "max_speed = 30\nprint(max_sped)", "why": "The two spellings differ, so Python does not know the second name. It shows a <strong>NameError</strong>.", "right": "max_speed = 30\nprint(max_speed)"},
+        {"wrong": "Add up the prices\ntotal = 4 + 6", "why": "A note without <code>#</code> is read as code. Python shows a <strong>SyntaxError</strong>.", "right": "# Add up the prices\ntotal = 4 + 6"},
+        {"wrong": "top score = 50", "why": "A name cannot contain a space. Python shows a <strong>SyntaxError</strong>.", "right": "top_score = 50"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Better names", "task": "<p>Rename <code>a</code> to <code>apples</code> and <code>b</code> to <code>bags</code>. Then the program must still print 24.</p>",
+          "starter": ["a = 6", "b = 4", "print(a * b)"],
+          "solution": ["apples = 6", "bags = 4", "print(apples * bags)"],
+          "out": ["24\n"],
+          "explain": "<ul class=\"pc-points\"><li>Change the name everywhere it is used.</li></ul>"},
+        {"level": "Medium", "title": "Explain the why", "task": "<p>Add a comment above each of the two lines that say why the number is there: there are 60 minutes in an hour, and a lesson lasts 50 minutes.</p>",
+          "starter": ["minutes = 5 * 60", "lessons = minutes // 50", "print(lessons)"],
+          "solution": ["# 60 minutes in each hour", "minutes = 5 * 60", "# Each lesson lasts 50 minutes", "lessons = minutes // 50", "print(lessons)"],
+          "out": ["6\n"],
+          "explain": "<ul class=\"pc-points\"><li>The result is the same, because Python ignores comments.</li><li><code>//</code> gives the number of whole lessons.</li></ul>"},
+        {"level": "Challenge", "title": "Tidy the shape", "task": "<p>Rename <code>q</code> to <code>draw_stairs</code>, <code>n</code> to <code>steps</code> and <code>s</code> to <code>size</code>. Add at least 2 comments. The drawing must not change.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "def q(n, s):", "    for i in range(n):", "        t.left(90)", "        t.forward(s)", "        t.right(90)", "        t.forward(s)", "", "q(5, 30)"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "# Draw a staircase going up", "def draw_stairs(steps, size):", "    for i in range(steps):", "        t.left(90)", "        t.forward(size)", "        t.right(90)", "        t.forward(size)", "", "# Five steps, each 30 high", "draw_stairs(5, 30)"],
+          "explain": "<ul class=\"pc-points\"><li>Run it before and after. Both should show the same stairs.</li></ul>"}
+      ],
+      "remember": [
+        "Names say <strong>what</strong> something is. Comments say <strong>why</strong>.",
+        "A comment starts with <code>#</code>. Put one above each procedure to say what it is for."
+      ]
+    },
+    {
+      "id": "find-and-fix-bugs",
+      "lesson": "testing-and-debugging",
+      "title": "Testing and fixing bugs",
+      "intro": "<p>A <strong>bug</strong> is a mistake in a program. Every programmer makes them. Find them calmly, like a detective following one clue at a time.</p>",
+      "terms": [
+        {"term": "Testing", "say": "Running the program with different values to check that it works."},
+        {"term": "Debugging", "say": "Finding and fixing bugs."},
+        {"term": "Edge case", "say": "A value at the limit of what is allowed, or next to it."}
+      ],
+      "steps": [
+        "Run the program and read the message, if there is one.",
+        "Look at that line and the lines just above it.",
+        "With a wrong answer but no error, add <code>print</code> lines to watch the values.",
+        "Change one thing, then run it again.",
+        "Test normal values, the edges, and values outside them."
+      ],
+      "images": [{"src": "python-course/debug-cycle.svg", "alt": "The debugging cycle. Run the program, read the error message, find the line, fix just one thing, then run it again. Repeat until it works. Change only one thing each time.", "width": 640, "height": 480}],
+      "example": {
+        "title": "who can ride?",
+        "intro": "<p>A ride allows heights from 120 cm to 195 cm. Test both limits.</p>",
+        "code": [
+          "def can_ride(h):",
+          "    return h >= 120 and h <= 195",
+          "",
+          "for h in [119, 120, 150,",
+          "          195, 196]:",
+          "    print(h, can_ride(h))"
+        ],
+        "out": ["119 False\n120 True\n150 True\n195 True\n196 False\n"],
+        "explain": [
+          "150 is a normal value.",
+          "120 and 195 are the edges, and both must be accepted.",
+          "119 and 196 are outside, and both must be refused.",
+          "A loop over a list runs all the tests at once."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "def can_ride(h):\n    return h > 120", "why": "A rider of exactly 120 cm is refused. There is no error, so only an edge test finds it.", "right": "def can_ride(h):\n    return h >= 120"},
+        {"wrong": "for i in range(1, 5):\n    print(i)", "why": "To count to 5, this is wrong. There is no error, but <code>range(1, 5)</code> stops at 4.", "right": "for i in range(1, 6):\n    print(i)"},
+        {"wrong": "if score = 10:\n    print(\"Full marks\")", "why": "One <code>=</code> stores a value. To compare, use two. Python shows a <strong>SyntaxError</strong>.", "right": "if score == 10:\n    print(\"Full marks\")"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "Missing colon", "task": "<p>Fix this program so that it prints <code>Go</code> three times.</p>",
+          "starter": ["for i in range(3)", "    print(\"Go\")"],
+          "solution": ["for i in range(3):", "    print(\"Go\")"],
+          "out": ["Go\nGo\nGo\n"],
+          "explain": "<ul class=\"pc-points\"><li>A <code>for</code> line ends with a colon.</li></ul>"},
+        {"level": "Medium", "title": "Wrong total", "task": "<p>This should add 2, 4 and 6 and print 12. It prints 6. Add a test <code>print</code> if you need it, then fix the bug.</p>",
+          "starter": ["total = 0", "for n in [2, 4, 6]:", "    total = n", "print(total)"],
+          "solution": ["total = 0", "for n in [2, 4, 6]:", "    total = total + n", "print(total)"],
+          "out": ["12\n"],
+          "explain": "<ul class=\"pc-points\"><li>The old line replaced the total each time instead of adding to it.</li></ul>"},
+        {"level": "Challenge", "title": "Test the discount", "task": "<p>Write <code>is_child(age)</code> to return <code>True</code> for ages 4 to 11. Print its answers for 3, 4, 11 and 12 on one line.</p>",
+          "starter": ["# Write is_child", "", "# Test 3, 4, 11 and 12"],
+          "solution": ["def is_child(age):", "    if age < 4:", "        return False", "    return age <= 11", "", "print(is_child(3), is_child(4),", "    is_child(11), is_child(12))"],
+          "out": ["False True True False\n"],
+          "explain": "<ul class=\"pc-points\"><li>These four tests check both edges from inside and outside.</li></ul>"}
+      ],
+      "remember": [
+        "<strong>Testing</strong> runs the program with different values to check it works.",
+        "<strong>Debugging</strong> finds and fixes bugs. A test <code>print()</code> shows what the variables hold.",
+        "Test the edges as well as normal values."
+      ]
+    },
+    {
+      "id": "grow-in-stages",
+      "lesson": "build-it-in-stages",
+      "title": "Growing a program in stages",
+      "intro": "<p>Build a little, test it, then add more. It is like building a tower, one floor at a time. If something breaks, look at the newest part first.</p>",
+      "terms": [
+        {"term": "Stage", "say": "A step in building that ends with a program that works."},
+        {"term": "Validation loop", "say": "A loop that keeps asking until the answer is allowed.", "eg": "while n < 2 or n > 5:", "mark": "while"}
+      ],
+      "steps": [
+        "Stage 1: write a procedure for one shape and test it.",
+        "Stage 2: use a loop and <code>goto</code> to place several shapes.",
+        "Stage 3: ask how many, and check the answer with a <code>while</code> loop.",
+        "Add a function that returns a value, and print a summary.",
+        "Run the program after every stage."
+      ],
+      "images": [{"src": "python-course/build-stages.svg", "alt": "Building a garden in three stages. Stage 1 draws one flower with draw_flower. Stage 2 uses a loop and goto to draw a row of flowers. Stage 3 adds input, a count and a summary that shows Petals: 18.", "width": 640, "height": 480}],
+      "example": {
+        "title": "a string of lanterns",
+        "intro": "<p>This is the finished program after three stages.</p>",
+        "code": [
+          "import turtle",
+          "t = turtle.Turtle()",
+          "",
+          "# Stage 1: one lantern",
+          "def lantern(colour):",
+          "    t.color(colour)",
+          "    t.begin_fill()",
+          "    t.circle(25)",
+          "    t.end_fill()",
+          "",
+          "# Stage 3: ask how many",
+          "n = int(input(\"2 to 5? \"))",
+          "while n < 2 or n > 5:",
+          "    n = int(input(\"2 to 5? \"))",
+          "",
+          "# Stage 2: place them in a row",
+          "colours = [\"red\", \"gold\"]",
+          "for i in range(n):",
+          "    t.penup()",
+          "    t.goto(-150 + i * 75, 0)",
+          "    t.pendown()",
+          "    lantern(colours[i % 2])",
+          "",
+          "print(\"Lanterns:\", n)"
+        ],
+        "inputs": ["9", "4"],
+        "out": ["Lanterns: 4\n"],
+        "explain": [
+          "9 is not allowed, so the program asks again.",
+          "Each lantern is 75 to the right of the one before.",
+          "<code>i % 2</code> is 0, 1, 0, 1, so the colours take turns.",
+          "The summary shows how many were drawn."
+        ]
+      },
+      "mistakes": [
+        {"wrong": "n = int(input())\nif n > 5:\n    n = int(input())", "why": "An <code>if</code> checks only once, so a second wrong answer gets through. There is no error.", "right": "n = int(input())\nwhile n > 5:\n    n = int(input())"},
+        {"wrong": "n = input(\"How many? \")\nfor i in range(n):\n    print(i)", "why": "<code>input</code> gives text, and <code>range</code> needs a whole number. Python shows a <strong>TypeError</strong>.", "right": "n = int(input(\"How many? \"))\nfor i in range(n):\n    print(i)"}
+      ],
+      "practice": [
+        {"level": "Easy", "title": "One box", "task": "<p>Do stage 1 of a block of flats. Write <code>draw_window(size)</code> to draw a square, then call it with 40.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Stage 1: one window"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def draw_window(size):", "    for i in range(4):", "        t.forward(size)", "        t.left(90)", "", "draw_window(40)"],
+          "explain": "<ul class=\"pc-points\"><li>Test one window before you draw many.</li></ul>"},
+        {"level": "Medium", "title": "A row of windows", "task": "<p>Stage 2: draw 4 windows of size 40. Window <code>i</code> starts at x = -120 + i * 60, with y = 0. Lift the pen to move.</p>",
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "def draw_window(size):", "    for i in range(4):", "        t.forward(size)", "        t.left(90)", "", "# Stage 2: a row of 4"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def draw_window(size):", "    for i in range(4):", "        t.forward(size)", "        t.left(90)", "", "for i in range(4):", "    t.penup()", "    t.goto(-120 + i * 60, 0)", "    t.pendown()", "    draw_window(40)"],
+          "explain": "<ul class=\"pc-points\"><li>The gaps between windows are 20 wide.</li></ul>"},
+        {"level": "Challenge", "title": "Choose the floors", "task": "<p>Ask for 1 to 4 floors, asking again while the answer is out of range. Each floor has 3 windows of size 30, at x = -60, -10 and 40. Floor <code>f</code> is at y = -100 + f * 50. Write <code>total(floors)</code> to return 3 windows per floor. Print <code>Windows:</code> and the total.</p>", "inputs": ["3"],
+          "starter": ["import turtle", "t = turtle.Turtle()", "", "# Stage 3: floors and a total"],
+          "solution": ["import turtle", "t = turtle.Turtle()", "", "def draw_window(size):", "    for i in range(4):", "        t.forward(size)", "        t.left(90)", "", "def total(floors):", "    return floors * 3", "", "n = int(input(\"Floors? \"))", "while n < 1 or n > 4:", "    n = int(input(\"Floors? \"))", "", "for f in range(n):", "    for k in range(3):", "        t.penup()", "        x = -60 + k * 50", "        y = -100 + f * 50", "        t.goto(x, y)", "        t.pendown()", "        draw_window(30)", "print(\"Windows:\", total(n))"],
+          "out": ["Windows: 9"],
+          "explain": "<ul class=\"pc-points\"><li>The outer loop counts floors. The inner loop counts windows.</li></ul>"}
+      ],
+      "remember": [
+        "Build a program in stages. Run and test each stage before you add the next.",
+        "A validation loop keeps asking until the answer is in range."
+      ]
+    }
+  ]
+}

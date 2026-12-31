@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The hinge from above, with the gaps</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="110" y="220" width="420" height="40" rx="4" fill="#74c0fc" stroke="#0b3a66" stroke-width="2"/>
+  <rect x="60" y="200" width="120" height="80" rx="6" fill="#74c0fc" stroke="#0b3a66" stroke-width="2"/>
+  <rect x="185.0" y="200" width="270" height="80" rx="6" fill="#66d9e8" stroke="#083344" stroke-width="2"/>
+  <rect x="460" y="200" width="120" height="80" rx="6" fill="#74c0fc" stroke="#0b3a66" stroke-width="2"/>
+  <rect x="110" y="220" width="70" height="40" rx="0" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <rect x="185.0" y="220" width="270.0" height="40" rx="0" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <rect x="460" y="220" width="70" height="40" rx="0" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <path d="M60 194V150" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M180 194V150" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M460 194V150" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M580 194V150" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M62 158L178 158" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="120" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">12</text>
+  <path d="M462 158L578 158" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="520" y="142" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">12</text>
+  <path d="M185 194V100" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M455 194V100" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M187 108L453 108" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="92" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">teal knuckle 27</text>
+  <path d="M180 286V324" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M460 286V324" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M182 316L458 316" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="344" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">28 between the blue knuckles</text>
+  <path d="M110 266V386" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M530 266V386" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M112 378L528 378" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="406" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">rod 42</text>
+  <circle cx="182.5" cy="272" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <path d="M182.5 272L72 342" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="72" y="366" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">gap 0.5</text>
+  <circle cx="457.5" cy="272" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+  <path d="M457.5 272L568 342" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="568" y="366" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">gap 0.5</text>
+  <text x="320" y="44" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Seen from above</text>
+  <text x="320" y="456" font-size="20" text-anchor="middle" fill="#1e293b">The rod is dashed where it is inside a knuckle</text>
+</svg>

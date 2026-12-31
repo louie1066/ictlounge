@@ -1,0 +1,915 @@
+{
+ "title": "Section 8 Notes: Fancy Shapes Studio",
+ "summary": "Detailed notes for Section 8 of Logo Basic: stars, flowers, spirals, spirograph rings, snowflakes, scenes and recursion, with diagrams, examples and practice.",
+ "concepts": [
+  {
+   "id": "star-rule",
+   "lesson": "stars",
+   "title": "The star rule",
+   "intro": "<p>A star is made of straight lines with big turns. One rule gives you the turn. The turtle goes round the middle more than once before it gets home.</p>",
+   "terms": [
+    {
+     "term": "Rounds",
+     "say": "How many times the turtle goes all the way round while it draws.",
+     "eg": "RT 360 * 3 / 8",
+     "mark": "3"
+    },
+    {
+     "term": "Points",
+     "say": "The sharp tips of the star.",
+     "eg": "RT 360 * 3 / 8",
+     "mark": "8"
+    }
+   ],
+   "steps": [
+    "Choose the number of points.",
+    "Choose the rounds, such as 2 or 3.",
+    "Write the turn as <code>360 * rounds / points</code>.",
+    "Repeat one line and one turn for each point.",
+    "Pick numbers that do not share a factor."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-star-turn.svg",
+     "alt": "The code REPEAT 5 [FD 100 RT 144] draws a five-point star. At each of the five corners the turtle turns 144 degrees, which is a big turn, so every corner is a sharp point.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-star-rounds.svg",
+     "alt": "Three stars. 5 points and 2 rounds: 360 * 2 / 5 is a turn of 144. 7 points and 2 rounds: 360 * 2 / 7 is a turn of about 103, which makes a wide star. 7 points and 3 rounds: 360 * 3 / 7 is a turn of about 154, which makes a sharp star.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a nine-point star",
+    "intro": "<p>Nine points, going round two times, on a dark screen.</p>",
+    "code": [
+     "SETBG navy",
+     "SETPC yellow",
+     "REPEAT 9 [",
+     "  FD 100 RT 360 * 2 / 9",
+     "]"
+    ],
+    "explain": [
+     "The turn is 720 / 9 = 80 degrees.",
+     "Nine turns of 80 make two full rounds.",
+     "The star ends where it began."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "REPEAT 5 [FD 90 RT 72]",
+     "why": "A turn of 72 goes round only once, so you get a pentagon. There is no message.",
+     "right": "REPEAT 5 [FD 90 RT 144]"
+    },
+    {
+     "wrong": "REPEAT 6 [FD 90 RT 120]",
+     "why": "6 points and 2 rounds share the factor 2. You get a triangle drawn twice.",
+     "right": "REPEAT 7 [FD 90 RT 360 * 2 / 7]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A big orange star",
+     "task": "<p>Draw an orange star with 5 points and sides of <code>130</code>.</p>",
+     "starter": [
+      "SETPC orange"
+     ],
+     "solution": [
+      "SETPC orange",
+      "REPEAT 5 [FD 130 RT 144]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>144 is the turn for five points.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Eight points",
+     "task": "<p>Draw a star with 8 points that goes round 3 times. Each side is <code>90</code>. Let Logo work out the turn.</p>",
+     "starter": [
+      "REPEAT 8 []"
+     ],
+     "solution": [
+      "REPEAT 8 [FD 90 RT 360 * 3 / 8]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turn is 135.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two stars",
+     "task": "<p>Write a procedure <code>STAR</code> with inputs points, rounds and size. Draw <code>STAR 11 4 90</code> at <code>-130 0</code>.</p><p>Then draw <code>STAR 7 2 60</code> at <code>60 0</code>, with no line between.</p>",
+     "starter": [
+      "TO STAR :p :r :s",
+      "END"
+     ],
+     "solution": [
+      "TO STAR :p :r :s",
+      "  REPEAT :p [",
+      "    FD :s RT 360 * :r / :p",
+      "  ]",
+      "END",
+      "PU SETXY -130 0 PD",
+      "STAR 11 4 90",
+      "PU SETXY 60 0 PD",
+      "STAR 7 2 60"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The inputs stay in the order points, rounds, size.</li><li><code>PU</code> hides the move to the second star.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A star has big turns. A five-point star turns <strong>144</strong>.",
+    "The star rule: <code>RT 360 * rounds / points</code>."
+   ]
+  },
+  {
+   "id": "flower-petals",
+   "lesson": "flowers",
+   "title": "Flowers from petals and circles",
+   "intro": "<p>A flower is one shape repeated round the middle. You can use petals made from curves, or you can use circles.</p>",
+   "terms": [
+    {
+     "term": "Quarter circle",
+     "say": "A curve that turns 90 degrees.",
+     "eg": "REPEAT 45 [FD 2 RT 2]",
+     "mark": "45"
+    },
+    {
+     "term": "Petal",
+     "say": "A leaf shape made from two quarter circles."
+    }
+   ],
+   "steps": [
+    "Draw one quarter circle and turn 90.",
+    "Draw a second one and turn 90. That is a petal.",
+    "Put the petal in a procedure.",
+    "Turn it <code>360 / petals</code> after each copy."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-petal-ring.svg",
+     "alt": "REPEAT 8 [PETAL RT 360 / 8] draws a flower. Eight petals are turned round the middle, 45 degrees each, and 8 turns of 45 make a full turn of 360.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-circle-flower.svg",
+     "alt": "REPEAT 8 [PU FD 45 PD ARC 360 35 PU BK 45 RT 360 / 8] makes a flower of eight circles. Each time round the turtle moves out 45, draws a circle of radius 35, goes back to the middle and turns 45.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a daisy of rings",
+    "intro": "<p>Ten small circles sit round the middle.</p>",
+    "code": [
+     "SETPC orange",
+     "SETPENSIZE 2",
+     "REPEAT 10 [",
+     "  PU FD 50 PD",
+     "  ARC 360 20",
+     "  PU BK 50 RT 36",
+     "]"
+    ],
+    "explain": [
+     "Each time, the turtle moves out 50 and draws a circle.",
+     "<code>BK 50</code> brings it back to the middle.",
+     "Ten turns of 36 make 360."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "REPEAT 6 [\n  PU FD 40 PD\n  ARC 360 20\n  RT 60\n]",
+     "why": "The turtle never goes back, so the circles wander off from the middle. There is no message.",
+     "right": "REPEAT 6 [\n  PU FD 40 PD\n  ARC 360 20\n  PU BK 40 RT 60\n]"
+    },
+    {
+     "wrong": "REPEAT 45 [FD 2 RT 4]",
+     "why": "This turns 180 degrees, so you get a half circle, not a quarter.",
+     "right": "REPEAT 45 [FD 2 RT 2]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One large petal",
+     "task": "<p>Draw one blue petal. Make each tiny step <code>3</code> long.</p>",
+     "starter": [
+      "SETPC blue"
+     ],
+     "solution": [
+      "SETPC blue",
+      "REPEAT 2 [",
+      "  REPEAT 45 [FD 3 RT 2]",
+      "  RT 90",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A longer step makes a larger petal.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Five petals",
+     "task": "<p>Write <code>PETAL</code> with steps of 2. Then draw a red flower with 5 petals.</p>",
+     "starter": [
+      "TO PETAL",
+      "  REPEAT 2 [",
+      "    REPEAT 45 [FD 2 RT 2]",
+      "    RT 90",
+      "  ]",
+      "END"
+     ],
+     "solution": [
+      "TO PETAL",
+      "  REPEAT 2 [",
+      "    REPEAT 45 [FD 2 RT 2]",
+      "    RT 90",
+      "  ]",
+      "END",
+      "SETPC red",
+      "REPEAT 5 [PETAL RT 360 / 5]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turn between petals is 72.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two layers",
+     "task": "<p>Give <code>PETAL</code> an input for the step. Draw 6 red petals with step 2.5.</p><p>Turn right 30. Then draw 6 orange petals with step 1.5.</p>",
+     "starter": [
+      "TO PETAL :s",
+      "END"
+     ],
+     "solution": [
+      "TO PETAL :s",
+      "  REPEAT 2 [",
+      "    REPEAT 45 [FD :s RT 2]",
+      "    RT 90",
+      "  ]",
+      "END",
+      "SETPC red",
+      "REPEAT 6 [PETAL 2.5 RT 60]",
+      "RT 30",
+      "SETPC orange",
+      "REPEAT 6 [PETAL 1.5 RT 60]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The extra turn puts small petals between big ones.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A <strong>petal</strong> is two quarter circles.",
+    "Turn the petal round the middle to make a flower. The turn is 360 / petals."
+   ]
+  },
+  {
+   "id": "growing-spirals",
+   "lesson": "spirals",
+   "title": "Spirals that grow",
+   "intro": "<p>A spiral moves further out each time it goes round, like the pattern on a snail shell. You make it with a line that keeps getting longer.</p>",
+   "terms": [
+    {
+     "term": "Spiral",
+     "say": "A line that goes round and gets further from the middle."
+    },
+    {
+     "term": "Growing step",
+     "say": "An amount added to the length every time round.",
+     "eg": "MAKE \"len :len + 7",
+     "mark": "+ 7"
+    }
+   ],
+   "steps": [
+    "Put a small number in a variable.",
+    "Inside <code>REPEAT</code>, draw a line of that length.",
+    "Turn. The turn sets the shape.",
+    "Add a little to the variable with <code>MAKE</code>."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-spiral-square.svg",
+     "alt": "A square spiral. MAKE \"len 5 starts the lines at 5. Each time round, FD :len draws a line, RT 90 turns, and MAKE \"len :len + 6 makes the next line 6 longer: 5, 11, 17, 23 and so on.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-spiral-angle.svg",
+     "alt": "The same code with different turns. RT 90 draws a square spiral. RT 120 draws a triangle spiral. RT 72 draws a pentagon spiral. The turn decides how many corners go round the spiral.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a twisting square",
+    "intro": "<p>A turn a bit bigger than 90 makes the corners swirl.</p>",
+    "code": [
+     "MAKE \"len 5",
+     "REPEAT 30 [",
+     "  FD :len RT 93",
+     "  MAKE \"len :len + 5",
+     "]"
+    ],
+    "explain": [
+     "The first line is 5 long and each next one is 5 longer.",
+     "The extra 3 degrees twist the square a little more each time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "MAKE \"len 5\nREPEAT 20 [\n  FD :len RT 90\n  MAKE \"len 7\n]",
+     "why": "This puts 7 in the box every time. The lines stop growing after the second one.",
+     "right": "MAKE \"len 5\nREPEAT 20 [\n  FD :len RT 90\n  MAKE \"len :len + 7\n]"
+    },
+    {
+     "wrong": "REPEAT 20 [FD :len RT 90]",
+     "why": "There is no box called <code>len</code> yet, so Logo shows a message.",
+     "right": "MAKE \"len 50\nREPEAT 20 [FD :len RT 90]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Wide gaps",
+     "task": "<p>Draw a square spiral. Start at 5, add 10 each time and draw 15 lines.</p>",
+     "starter": [
+      "MAKE \"len 5"
+     ],
+     "solution": [
+      "MAKE \"len 5",
+      "REPEAT 15 [",
+      "  FD :len RT 90",
+      "  MAKE \"len :len + 10",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A bigger step spreads the lines out.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Six-sided spiral",
+     "task": "<p>Draw a hexagon spiral with 30 lines. Turn 60. Start at 5 and add 4.</p>",
+     "starter": [
+      "MAKE \"len 5"
+     ],
+     "solution": [
+      "MAKE \"len 5",
+      "REPEAT 30 [",
+      "  FD :len RT 60",
+      "  MAKE \"len :len + 4",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turn of 60 gives six corners in each round.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bright triangles",
+     "task": "<p>Draw a triangle spiral of 30 lines on a black screen. Start at 6 and add 5.</p><p>Before each line, set the pen to <code>8 + REPCOUNT / 5</code>.</p>",
+     "starter": [
+      "SETBG black",
+      "MAKE \"len 6"
+     ],
+     "solution": [
+      "SETBG black",
+      "MAKE \"len 6",
+      "REPEAT 30 [",
+      "  SETPC 8 + REPCOUNT / 5",
+      "  FD :len RT 120",
+      "  MAKE \"len :len + 5",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The colour number rises slowly from 8.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A <strong>spiral</strong> gets bigger every time round.",
+    "Make a <strong>growing step</strong> with <code>MAKE</code>.",
+    "The turn decides the shape."
+   ]
+  },
+  {
+   "id": "spirograph-rings",
+   "lesson": "spirograph",
+   "title": "Spirograph rings",
+   "intro": "<p>Draw one shape, turn a little and draw it again. Do this all the way round and you get a ring pattern.</p>",
+   "terms": [
+    {
+     "term": "Outer loop",
+     "say": "The big REPEAT, which counts the copies."
+    },
+    {
+     "term": "Inner loop",
+     "say": "The small REPEAT inside it, which draws one shape."
+    }
+   ],
+   "steps": [
+    "Write the inner <code>REPEAT</code> that draws one shape.",
+    "Choose how many copies you want.",
+    "Turn <code>360 / copies</code> after each shape.",
+    "Wrap it all in the outer <code>REPEAT</code>.",
+    "For colours, put <code>SETPC REPCOUNT</code> in the outer loop."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-ring-rule.svg",
+     "alt": "The turn between copies is 360 divided by the number of copies. 10 copies turn 36. 12 copies turn 30. 15 copies turn 24. 20 copies turn 18. In each case the copies times the turn make 360.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-ring-nested-colours.svg",
+     "alt": "SETPC REPCOUNT in the outer loop gives each of the 15 squares its own colour, because REPCOUNT counts 1 to 15. SETPC REPCOUNT inside the inner loop only counts 1 to 4, so only four colours are used, again and again.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a ring of triangles",
+    "intro": "<p>Eighteen triangles make a lacy wheel.</p>",
+    "code": [
+     "SETPC purple",
+     "REPEAT 18 [",
+     "  REPEAT 3 [FD 90 RT 120]",
+     "  RT 20",
+     "]"
+    ],
+    "explain": [
+     "The inner loop draws one triangle.",
+     "<code>RT 20</code> is outside the inner loop.",
+     "18 turns of 20 make 360."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "REPEAT 10 [\n  REPEAT 4 [FD 60 RT 90]\n  RT 24\n]",
+     "why": "10 turns of 24 make only 240, so there is a gap in the ring.",
+     "right": "REPEAT 10 [\n  REPEAT 4 [FD 60 RT 90]\n  RT 36\n]"
+    },
+    {
+     "wrong": "REPEAT 12 [\n  REPEAT 4 [FD 60 RT 90 RT 30]\n]",
+     "why": "The ring turn is inside the inner loop, so every corner turns too far.",
+     "right": "REPEAT 12 [\n  REPEAT 4 [FD 60 RT 90]\n  RT 30\n]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Six squares",
+     "task": "<p>Draw a ring of 6 squares with sides of <code>70</code>.</p>",
+     "starter": [
+      "REPEAT 6 []"
+     ],
+     "solution": [
+      "REPEAT 6 [",
+      "  REPEAT 4 [FD 70 RT 90]",
+      "  RT 60",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>360 / 6 is 60.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Nine pentagons",
+     "task": "<p>Put 9 in <code>copies</code>. Draw that many pentagons with sides of <code>50</code>.</p>",
+     "starter": [
+      "MAKE \"copies 9"
+     ],
+     "solution": [
+      "MAKE \"copies 9",
+      "REPEAT :copies [",
+      "  REPEAT 5 [FD 50 RT 72]",
+      "  RT 360 / :copies",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Logo works out the ring turn of 40.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rainbow triangles",
+     "task": "<p>On black, draw 12 triangles with sides of <code>100</code>. Give each triangle the colour number REPCOUNT.</p>",
+     "starter": [
+      "SETBG black"
+     ],
+     "solution": [
+      "SETBG black",
+      "REPEAT 12 [",
+      "  SETPC REPCOUNT",
+      "  REPEAT 3 [FD 100 RT 120]",
+      "  RT 30",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>SETPC</code> goes in the outer loop.</li><li>The colours are 1 to 12.</li></ul>"
+    }
+   ],
+   "remember": [
+    "The turn for a ring is <code>360 / copies</code>.",
+    "REPCOUNT counts the loop it is inside."
+   ]
+  },
+  {
+   "id": "snowflakes-and-rosettes",
+   "lesson": "snowflake-and-rosette",
+   "title": "Snowflakes and rosettes",
+   "intro": "<p>Draw one part and copy it round a middle point. The result looks the same after each turn, like the spokes of a bicycle wheel.</p>",
+   "terms": [
+    {
+     "term": "Symmetry",
+     "say": "When a pattern looks the same after you turn it."
+    },
+    {
+     "term": "Rosette",
+     "say": "A ring made by turning one shape round a middle point."
+    }
+   ],
+   "steps": [
+    "Write a procedure for one arm or shape.",
+    "Make it end where it started, facing the same way.",
+    "Count the copies you want.",
+    "Turn <code>360 / copies</code> after each one.",
+    "A colour can be an input, such as <code>:colour</code>."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-snowflake-arm.svg",
+     "alt": "The ARM procedure goes forward 35, draws a pair of twigs of 25, goes forward 35, draws a pair of twigs of 20, goes forward 25, and goes back 95 to the middle. TWIG turns left 45, goes out and back, turns right 90, goes out and back, and turns left 45 so that it faces the same way.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-rosette.svg",
+     "alt": "ROSETTE has two inputs, a colour and a size. ROSETTE blue 60 draws a ring of 12 big blue hexagons. ROSETTE red 35 draws a ring of 12 smaller red hexagons inside it. The two rings together make one pattern.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "forked arms",
+    "intro": "<p>Each arm ends in a fork.</p>",
+    "code": [
+     "TO ARM",
+     "  FD 60",
+     "  LT 30 FD 25 BK 25",
+     "  RT 60 FD 25 BK 25",
+     "  LT 30",
+     "  BK 60",
+     "END",
+     "SETPC blue",
+     "REPEAT 6 [ARM RT 60]"
+    ],
+    "explain": [
+     "The turtle walks out and draws two short prongs.",
+     "<code>LT 30</code> makes it face along the arm again.",
+     "<code>BK 60</code> takes it back to the middle."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "TO ARM\n  FD 50\nEND\nREPEAT 6 [ARM RT 60]",
+     "why": "The arm does not come back, so you get a hexagon instead of spokes.",
+     "right": "TO ARM\n  FD 50 BK 50\nEND\nREPEAT 6 [ARM RT 60]"
+    },
+    {
+     "wrong": "REPEAT 6 [FD 50 BK 50 RT 45]",
+     "why": "6 turns of 45 make only 270, so one side of the pattern is empty.",
+     "right": "REPEAT 6 [FD 50 BK 50 RT 60]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Five spokes",
+     "task": "<p>Draw 5 spokes, each <code>80</code> long, evenly spaced.</p>",
+     "starter": [
+      "REPEAT 5 []"
+     ],
+     "solution": [
+      "REPEAT 5 [FD 80 BK 80 RT 72]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>360 / 5 is 72.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Boxes on arms",
+     "task": "<p>Make an arm: go out 60, draw a square of 15, come back. Draw 8 of them.</p>",
+     "starter": [
+      "TO ARM",
+      "END"
+     ],
+     "solution": [
+      "TO ARM",
+      "  FD 60",
+      "  REPEAT 4 [FD 15 RT 90]",
+      "  BK 60",
+      "END",
+      "REPEAT 8 [ARM RT 45]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The square ends where it began, so <code>BK 60</code> gets home.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Triangle rosettes",
+     "task": "<p>Write <code>TRI :size</code> for a triangle. Write <code>RING :colour :size</code> that draws 10 of them in a ring.</p><p>Draw a green ring of size 90, then a red ring of size 50.</p>",
+     "starter": [
+      "TO TRI :size",
+      "END"
+     ],
+     "solution": [
+      "TO TRI :size",
+      "  REPEAT 3 [FD :size RT 120]",
+      "END",
+      "TO RING :colour :size",
+      "  SETPC :colour",
+      "  REPEAT 10 [TRI :size RT 36]",
+      "END",
+      "RING green 90",
+      "RING red 50"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One procedure makes both rings.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<strong>Symmetry</strong> is a pattern that looks the same after you turn it.",
+    "Draw one part and turn it round the middle.",
+    "A procedure should <strong>return to the start</strong>."
+   ]
+  },
+  {
+   "id": "scenes-and-layers",
+   "lesson": "rainbow-and-sun",
+   "title": "Curves, filling and layers",
+   "intro": "<p>You can build a picture from parts, such as a sky, a hill and a sun. <code>ARC</code> gives the curves and <code>FILL</code> adds colour. The order of drawing matters.</p>",
+   "terms": [
+    {
+     "term": "Scene",
+     "say": "A picture made of several parts."
+    },
+    {
+     "term": "Layer",
+     "say": "One part of a scene, where later parts go on top."
+    }
+   ],
+   "steps": [
+    "Set the background first.",
+    "Draw the things at the back.",
+    "For an arch, face left with <code>SETH 270</code>, then use <code>ARC 180</code>.",
+    "To fill a circle, stay in its middle and use <code>FILL</code>.",
+    "Draw the front things last."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-rainbow-bands.svg",
+     "alt": "A rainbow. The turtle points left with SETH 270. ARC 180 150 draws a red half circle, then ARC 180 138 draws an orange one inside it, and so on down to purple at 90. The pen is 12 thick and the radius gets 12 smaller each time, so the bands touch.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-scene-layers.svg",
+     "alt": "The scene is drawn in four layers, from the back to the front. First the sky colour with SETBG, then the grass, then the rainbow, and last the sun. Each layer is drawn on top of the one before.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "moon and hill",
+    "intro": "<p>A white moon shines over a green arch of a hill.</p>",
+    "code": [
+     "SETBG navy",
+     "PU SETXY 90 90 PD",
+     "SETPC white",
+     "SETFC white",
+     "ARC 360 30",
+     "FILL",
+     "PU SETXY 0 -120 PD",
+     "SETPC green",
+     "SETPENSIZE 12",
+     "SETH 270",
+     "ARC 180 90"
+    ],
+    "explain": [
+     "<code>FILL</code> colours the moon from its middle.",
+     "<code>SETH 270</code> faces the turtle left.",
+     "The half circle goes up and over."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SETPC red\nARC 180 100",
+     "why": "The turtle faces up, so the curve goes down the right side. It is not an arch.",
+     "right": "SETH 270\nSETPC red\nARC 180 100"
+    },
+    {
+     "wrong": "SETPENSIZE 12\nSETH 270\nARC 180 150\nARC 180 120",
+     "why": "The radius drops by 30, so there is a wide gap between the bands.",
+     "right": "SETPENSIZE 12\nSETH 270\nARC 180 150\nARC 180 138"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "An orange arch",
+     "task": "<p>Draw an orange arch with radius <code>80</code> and pen size 12.</p>",
+     "starter": [
+      "SETPENSIZE 12"
+     ],
+     "solution": [
+      "SETPENSIZE 12",
+      "SETPC orange",
+      "SETH 270",
+      "ARC 180 80"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle must face left first.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A morning sun",
+     "task": "<p>At <code>120 100</code>, draw a gold circle of radius 25 and fill it yellow.</p><p>Add 6 rays: move out 35, draw 20, come back.</p>",
+     "starter": [
+      "PU SETXY 120 100 PD"
+     ],
+     "solution": [
+      "PU SETXY 120 100 PD",
+      "SETPC gold",
+      "SETFC yellow",
+      "ARC 360 25",
+      "FILL",
+      "REPEAT 6 [",
+      "  PU FD 35 PD FD 20",
+      "  PU BK 55 RT 60",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>35 + 20 = 55, so <code>BK 55</code> gets back.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rainbow and cloud",
+     "task": "<p>Draw red, yellow and blue arches with radius 130, 118 and 106. Use pen size 12.</p><p>Then draw a white filled circle of radius 30 as a cloud at <code>-150 110</code>. Use a <code>skyblue</code> background.</p>",
+     "starter": [
+      "SETBG skyblue",
+      "SETPENSIZE 12"
+     ],
+     "solution": [
+      "SETBG skyblue",
+      "SETPENSIZE 12",
+      "SETH 270",
+      "SETPC red ARC 180 130",
+      "SETPC yellow ARC 180 118",
+      "SETPC blue ARC 180 106",
+      "PU SETXY -150 110 PD",
+      "SETPC white",
+      "SETFC white",
+      "ARC 360 30",
+      "FILL"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The cloud is in empty sky, so <code>FILL</code> colours all of it.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>ARC 180</code> draws a half circle.",
+    "Draw the back of a scene first. Later parts go on top."
+   ]
+  },
+  {
+   "id": "recursion-trees",
+   "lesson": "fractal-tree",
+   "title": "Recursion: a procedure that uses itself",
+   "intro": "<p>A procedure can run itself again with a smaller or bigger number. This is called <strong>recursion</strong>. It needs a rule that says when to stop.</p>",
+   "terms": [
+    {
+     "term": "Recursion",
+     "say": "When a procedure uses itself."
+    },
+    {
+     "term": "STOP",
+     "say": "Ends the procedure that is running.",
+     "eg": "IF :size < 15 [STOP]",
+     "mark": "STOP"
+    },
+    {
+     "term": "Fractal",
+     "say": "A shape whose small parts look like the whole shape."
+    }
+   ],
+   "steps": [
+    "Give the procedure an input.",
+    "First, write the stop rule with <code>IF</code> and <code>STOP</code>.",
+    "Draw a part.",
+    "Run the procedure again with a new number.",
+    "For branches, walk back to where you began."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-recursion-spiral.svg",
+     "alt": "SPIRAL 5 draws a line of 5, turns, and then runs SPIRAL 10. That draws a line of 10, turns, and runs SPIRAL 15, and so on. When the size is bigger than 100, the IF line runs STOP and the chain of procedures ends.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "logo-course/logo-tree-branch.svg",
+     "alt": "One branch of TREE. The turtle goes forward by the size, turns left 25 and draws a smaller tree, turns right 50 and draws another smaller tree, turns left 25 to face the way it started, and goes back by the size. Each smaller tree is 0.7 times as long, and is drawn the same way.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a sea coral",
+    "intro": "<p>Each branch of this coral splits into three.</p>",
+    "code": [
+     "TO CORAL :s",
+     "  IF :s < 15 [STOP]",
+     "  FD :s",
+     "  LT 35",
+     "  CORAL :s * 0.6",
+     "  RT 35",
+     "  CORAL :s * 0.6",
+     "  RT 35",
+     "  CORAL :s * 0.6",
+     "  LT 35",
+     "  BK :s",
+     "END",
+     "SETPC red",
+     "CORAL 80"
+    ],
+    "explain": [
+     "The coral stops when a branch would be under 15.",
+     "Each new branch is 0.6 times as long.",
+     "<code>BK :s</code> walks back down, so the next branch starts in the right place."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "TO GO :s\n  FD :s RT 90\n  GO :s + 5\nEND\nGO 5",
+     "why": "There is no stop rule, so it would go on for ever. Logo stops it and shows a message.",
+     "right": "TO GO :s\n  IF :s > 80 [STOP]\n  FD :s RT 90\n  GO :s + 5\nEND\nGO 5"
+    },
+    {
+     "wrong": "TO GO :s\n  IF :s > 80 [STOP]\n  FD :s RT 90\n  GO :s\nEND\nGO 5",
+     "why": "The number never changes, so the stop rule never comes true. Logo shows a message.",
+     "right": "TO GO :s\n  IF :s > 80 [STOP]\n  FD :s RT 90\n  GO :s + 5\nEND\nGO 5"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A growing square spiral",
+     "task": "<p>Write <code>GROW :s</code>. Draw a line <code>:s</code> long, turn right 90 and run it again with 8 more. Stop above 80. Start at 8.</p>",
+     "starter": [
+      "TO GROW :s",
+      "END"
+     ],
+     "solution": [
+      "TO GROW :s",
+      "  IF :s > 80 [STOP]",
+      "  FD :s RT 90",
+      "  GROW :s + 8",
+      "END",
+      "GROW 8"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The last line is 80 long.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A growing triangle",
+     "task": "<p>Write <code>TRIS :s</code>. Draw a line <code>:s</code> long, turn right 120 and run it again with 10 more. Stop above 150. Start at 10.</p>",
+     "starter": [
+      "TO TRIS :s",
+      "END"
+     ],
+     "solution": [
+      "TO TRIS :s",
+      "  IF :s > 150 [STOP]",
+      "  FD :s RT 120",
+      "  TRIS :s + 10",
+      "END",
+      "TRIS 10"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the turn, the step and the limit set the shape.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A tall thin tree",
+     "task": "<p>Make a tree from <code>0 -150</code>. Each tree goes forward, turns left 15, grows a tree, turns right 30 and grows another.</p><p>Then it turns left 15 and goes back. New trees are 0.7 times as long. Stop under 12. Start at 70.</p>",
+     "starter": [
+      "TO TREE :s",
+      "END",
+      "PU SETXY 0 -150 PD"
+     ],
+     "solution": [
+      "TO TREE :s",
+      "  IF :s < 12 [STOP]",
+      "  FD :s",
+      "  LT 15",
+      "  TREE :s * 0.7",
+      "  RT 30",
+      "  TREE :s * 0.7",
+      "  LT 15",
+      "  BK :s",
+      "END",
+      "PU SETXY 0 -150 PD",
+      "TREE 70"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Small turns keep the branches close together.</li></ul>"
+    }
+   ],
+   "remember": [
+    "A procedure that uses itself is called <strong>recursion</strong>.",
+    "It needs <code>IF ... [STOP]</code> to know when to finish."
+   ]
+  }
+ ]
+}
