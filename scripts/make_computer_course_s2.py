@@ -4,10 +4,10 @@ from computer_course_lib import *
 # The pictures of this section: file name in images/computer-course/ -> drawing brief. Own drawings only, 640x480, text 20px or more,
 # no real logos, no arrows through boxes, no text on lines. "section-2" is the brief for the 480x340 section picture.
 PICTURES = {
-    "safe-desk.svg": "A side view of an adult sitting well at a sturdy desk with a desktop PC. The back is held by the chair, shoulders are low, "
+    "safe-desk-2.svg": "A side view of an adult sitting well at a sturdy desk with a desktop PC. The back is held by the chair, shoulders are low, "
         "elbows are bent with the keyboard a little below elbow height, wrists are straight and feet are flat on the floor. The top of the screen is level "
         "with the eyes, about an arm's length away. The computer case stands with clear space around its air vents. A window with a plant is off to "
-        "one side. No drink on the desk. Short labels beside the drawing: 'Top of screen at eye level', 'An arm's length', 'Straight wrists', "
+        "one side. No drink on the desk. Short labels beside the drawing: 'Top of screen just below eye level', 'An arm's length', 'Straight wrists', "
         "'Feet flat', 'Space for air'.",
     "plugs-side-by-side.svg": "Six large cable plugs seen end on and slightly from the side, in two rows of three, each with its name below: "
         "'USB-A' (flat rectangle), 'USB-C' (small oval), 'HDMI' (wide, two slanted lower corners), 'DisplayPort' (one slanted corner), "
@@ -58,7 +58,7 @@ L = [
                         "Your shoulders are relaxed and your back is supported.", "The keyboard is a little below elbow height, and your wrists are straight.",
                         "Your feet are flat on the floor or a footrest.")
               + "<p>Take a short break often: 5 to 10 minutes away from the screen each hour.</p>",
-              image=pic("safe-desk.svg", "A person sitting well at a computer desk, with the screen at eye level, straight wrists and flat feet.")),
+              image=pic("safe-desk-2.svg", "A person sitting well at a computer desk, with the top of the screen just below eye level, straight wrists and flat feet.")),
         learn("A laptop needs care too", "<p>A laptop screen and keyboard are joined, so it is hard to get both at a good height. For long work, "
               "raise the laptop on a stand and add a separate keyboard and mouse.</p>"
               "<p>A hot laptop resting on your legs for a long time can burn your skin. A table is better for you and for the laptop, "
@@ -82,7 +82,7 @@ L = [
              ["On a dry desk with space around its vents", "On a soft bed where it cannot fall very far", "Inside a closed cupboard to keep off dust", "On a sunny windowsill next to the plants"],
              "A hard, dry, flat surface with free space lets the warm air get away. Soft places and cupboards trap heat."),
         learn("What you know now", "<p>You can pick a safe home for a computer and look after your body while you use it.</p>",
-              remember=["Hard, dry, flat, with space for air. No drinks nearby.", "Screen at arm's length, top at eye level. Take short breaks.",
+              remember=["Hard, dry, flat, with space for air. No drinks nearby.", "Screen at arm's length, top just below eye level. Take short breaks.",
                         "Before cleaning: shut down and unplug."]),
     ),
     lesson("cables-and-ports", "Cables and Ports", "Match each plug to its socket, without forcing anything.",

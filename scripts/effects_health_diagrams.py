@@ -38,8 +38,8 @@ def backache():
 def postures():
     b = B(0, 0, 1000, 750, "#ffffff") + B(6, 6, 486, 738, "#fee2e2", 16) + B(508, 6, 486, 738, "#dcfce7", 16) + P("M20 514 H478 M522 514 H980", s="#78716c", sw=6)
     b += G(-66, 122, .7, sit_badly()) + G(420, 122, .7, sit_well()) + T(28, 78, "Incorrect", 60, "#991b1b", True) + T(530, 78, "Correct", 60, "#166534", True) + bad(438, 60, .95) + good(940, 60, .95)
-    for i, (l, r) in enumerate((("Curved back", "Straight back"), ("Screen too low", "Screen at eye level"), ("Feet off the floor", "Feet flat on the floor"))): b += T(34, 580 + i*62, l, 43, INK, True) + T(526, 580 + i*62, r, 43, INK, True)
-    save("incorrect-and-correct-posture", 1000, 750, b)
+    for i, (l, r) in enumerate((("Curved back", "Straight back"), ("Screen too low", "Screen just below eyes"), ("Feet off the floor", "Feet flat on the floor"))): b += T(34, 580 + i*62, l, 43, INK, True) + T(526, 580 + i*62, r, 40, INK, True)
+    save("incorrect-and-correct-posture-2", 1000, 750, b)
 def measured():
     b = B(0, 0, 800, 600, "#f0f9ff") + floor_line() + sit_well(20)
     b += P("M372 146 V70 M634 150 V70", s="#64748b", sw=3) + ar(500, 92, 378, 92, WIFI, 6, 17) + ar(500, 92, 628, 92, WIFI, 6, 17) + tag(503, 40, 250, ("45 to 75 cm",), 38)

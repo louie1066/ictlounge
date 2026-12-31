@@ -146,7 +146,7 @@ def flow():
 
 # ---------- Section 2 ----------
 def safe_desk():
-    s = Sheet("A person sitting well at a computer desk, with the screen at eye level, straight wrists and flat feet", "blue")
+    s = Sheet("A person sitting well at a computer desk, with the top of the screen just below eye level, straight wrists and flat feet", "blue")
     s.add(R(0, 0, 640, 452, v("#f7fbff", "#dcebff")), R(0, 452, 640, 28, v("#c99a6b", "#a5774c")))
     s.add(window(500, 40, 112, 130), pot_plant(594, 178, .75))
     # chair behind the person
@@ -161,7 +161,7 @@ def safe_desk():
     # sight line and arm's length
     s.add(L("M204 164H416", "#2360d8", 3, ' stroke-dasharray="3 9"'))
     s.add(L("M218 190H408", "#51607a", 3), head_at(210, 190, 180, "grey", .7), head_at(420, 190, 0, "grey", .7))
-    s.add(tag(316, 120, "Top of screen at eye level", 20, 282, "blue"), L("M316 139V158", "#2360d8", 2.5))
+    s.add(tag(316, 120, "Top of screen just below eye level", 19, 330, "blue"), L("M316 139V158", "#2360d8", 2.5))
     s.add(tag(316, 213, "An arm's length", 20, 180, "grey"))
     s.add(tag(340, 255, "Straight wrists", 20, 166, "teal"), L("M270 273L262 284", "#0f766e", 3), C(260, 287, 4.5, "#0f766e"))
     s.add(tag(394, 416, "Feet flat", 20, 118, "amber"), L("M334 420L320 436", "#b45309", 3), C(318, 439, 4.5, "#b45309"))
@@ -308,7 +308,7 @@ def section_2():
 
 # (file, drawing) for every lesson picture, and the section pictures
 LESSON = {"desktop-computers.svg": desktops, "laptop.svg": laptop, "tablet-and-phone.svg": tablet_and_phone, "hidden-computers.svg": hidden, "kitchen-comparison.svg": kitchen, "input-process-output.svg": flow,
-          "safe-desk.svg": safe_desk, "plugs-side-by-side.svg": plugs, "first-start-screens.svg": first_start, "four-ways-to-stop.svg": ways_to_stop, "calm-checks.svg": calm}
+          "safe-desk-2.svg": safe_desk, "plugs-side-by-side.svg": plugs, "first-start-screens.svg": first_start, "four-ways-to-stop.svg": ways_to_stop, "calm-checks.svg": calm}
 SECTION = {1: section_1, 2: section_2}
 ONLY = {int(a) for a in sys.argv[1:]}      # section numbers asked for; none = all
 
