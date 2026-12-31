@@ -9,9 +9,15 @@
      values   { resistor: [470, 1000], capacitor: [100], led: ["red"] }: the choices for a selected part
      meter    true shows the multimeter. "modes": ["V", "mA", "ohm"]
      numbers  true shows the volts and milliamps of a selected part
-     start    the circuit at the beginning (as get() returns it)
-     onChange called after each change
-   bench.get(), bench.set(circuit), bench.sim (the solver)
+     start    the circuit at the beginning (as get() returns it). Reset goes back to it
+     circuit  the learner's saved circuit, shown in place of start
+     tip      the text over the board at the beginning
+     onChange called after each change: onChange(bench, what). what is "reset", "undo" or "turn" after those buttons
+     onState  called after each drawing of the board, with bench.state(): what is picked, held, half done and switched on
+   bench.get(), bench.set(circuit), bench.sim (the solver), bench.list() (what the solver gets), bench.node("h:3,5") (the name of the joined holes),
+   bench.nodes("R1") (the same for each leg), bench.title("R1")
+   bench.hint([...]) shows where to tap: a point ("h:3,5", "p:B1:0"), a part or wire ("S1"), "probe0", "add:led", or a button: "do:sound", "do:turn",
+   "do:delete", "do:undo", "do:symbols", "do:V", "do:mA", "do:ohm"
 
    A circuit is data: { parts: [{ id, type, x, y, turn, value, on }], wires: [{ id, a, b, color }], probes: [red, black], mode }.
      x, y   the place of the first leg, in squares. turn: quarter turns, 0 to 3. value: ohms, microfarads or a colour
@@ -41,10 +47,25 @@
     button: { name: "Push button", legs: [[0, 0], [3, 0]], bb: [[0, 0], [2, 0], [0, 3], [2, 3]], names: ["leg 1", "leg 2", "leg 3", "leg 4"], box: [0.5, 1.1, 0.5, 1.1] },
     slide: { name: "Slide switch", legs: [[0, 0], [2, 0], [4, 0]], bb: [[0, 0], [1, 0], [2, 0]], names: ["left leg", "middle leg", "right leg"], box: [0.5, 1.2, 0.5, 0.6] },
     npn: { name: "Transistor", legs: [[0, 0], [2, 0], [4, 0]], bb: [[0, 0], [1, 0], [2, 0]], names: ["emitter", "base", "collector"], box: [0.5, 2.2, 0.5, 0.6] },
+    touch: { name: "Touch pad", legs: [[0, 0], [3, 0]], bb: [[0, 0], [2, 0]], names: ["pad 1", "pad 2"], box: [0.5, 1.1, 0.5, 0.6] },
     thing: { name: "Test object", legs: [[0, 0], [4, 0]], names: ["end 1", "end 2"], box: [0.5, 0.9, 0.5, 0.9] }
   };
   var CHOICES = { resistor: [470, 1000, 4700, 10000], capacitor: [100, 470, 1000], led: ["red", "yellow", "green"] };
-  var LETTER = { battery: "B", buzzer: "Z", resistor: "R", led: "D", diode: "P", capacitor: "C", "switch": "S", button: "K", slide: "L", npn: "T", thing: "O" };
+  var LETTER = { battery: "B", buzzer: "Z", resistor: "R", led: "D", diode: "P", capacitor: "C", "switch": "S", button: "K", slide: "L", npn: "T", touch: "F", thing: "O" };
+  function pressed(p) { return p.type === "button" || p.type === "touch"; }   // works only while it is held
+  function finger(n) { return n ? Math.round(2e6 * Math.pow(0.05, n / 100)) : 1e12; }   // a light touch is about 2 megohms, a firm one 100 kilohms. No finger: no path
+
+  // The first one that applies is shown
+  var WARN = [
+    ["meter-fuse", "Stop! On mA, the meter is like a plain wire. Straight across the battery it blows its fuse. Put it into the loop."],
+    ["led-burn", "Too much current! This LED burns out. It needs a resistor in its loop."],
+    ["short", "Stop! This is a short circuit. The current goes straight round, and the battery gets very hot. Take out a wire."],
+    ["ohm-live", "Take the battery out before you measure ohms."],
+    ["cap-reverse", "The capacitor is the wrong way round. It can get hot and burst. Turn it round."],
+    ["hot", "This resistor gets too hot. Use one with more ohms."],
+    ["led-high", "This LED gets more than 20 mA. It will not last long. Use a resistor with more ohms."]
+  ];
+  function warnText(list) { var w = WARN.filter(function (x) { return list.some(function (y) { return y.kind === x[0]; }); })[0]; return w ? w[1] : ""; }
 
   function s(tag, attrs, parent, text) {
     var e = document.createElementNS(NS, tag), k;
@@ -70,10 +91,10 @@
   function make(mount, o) {
     var bread = o.board === "breadboard", cols = o.cols || (bread ? 15 : 14), rows = bread ? 22 : o.rows || 12;
     var c, undo = [], picked = null, pending = null, cursor = null, drag = null, held = null, symbols = false, sound = false, zoom = 1, message = "", bad = false;
-    var sim = window.CircuitSolve.create([]), refs = {}, fresh = clean(o.start);
+    var sim = window.CircuitSolve.create([]), refs = {}, fresh = clean(o.start), hints = [], touch = 0;   // touch: how firmly the finger slider presses, 0 to 100
 
     function clean(x) { x = JSON.parse(JSON.stringify(x || {})); return { parts: x.parts || [], wires: x.wires || [], probes: x.probes || [null, null], mode: x.mode || (o.modes || ["V"])[0] }; }
-    c = clean(fresh);
+    c = clean(o.circuit || fresh);
 
     /* ---------- 2. Points and joins ---------- */
     function find(id) { return c.parts.filter(function (p) { return p.id === id; })[0] || null; }
@@ -160,7 +181,7 @@
       var out = c.wires.map(function (w) { return { id: w.id, type: "wire", a: group(w.a), b: group(w.b) }; });
       c.parts.forEach(function (p) {
         var n = legs(p).map(function (l, k) { return group(legRef(p, k)); }), down = held === p.id;
-        function add(t, a, b, more) { var q = { id: p.id, type: t, a: a, b: b }, k; for (k in more) { q[k] = more[k]; } out.push(q); }
+        function add(t, a, b, more) { var q = { id: p.id, type: t, a: a, b: b, part: p.id, of: p.type }, k; for (k in more) { q[k] = more[k]; } out.push(q); }
         if (p.type === "resistor") { add("resistor", n[0], n[1], { ohms: p.value }); }
         else if (p.type === "thing") { add("resistor", n[0], n[1], { ohms: p.value }); }
         else if (p.type === "led") { add("led", n[0], n[1], { vf: LEDS[p.value][1] }); }
@@ -170,7 +191,8 @@
         else if (p.type === "button") {
           add("switch", n[0], n[1], { closed: down });
           if (n.length > 2) { add("wire", n[0], n[2], { id: p.id + "a" }); add("wire", n[1], n[3], { id: p.id + "b" }); }
-        } else if (p.type === "npn") { out.push({ id: p.id, type: "npn", e: n[0], b: n[1], c: n[2] }); }
+        } else if (p.type === "touch") { add("resistor", n[0], n[1], { ohms: finger(down ? 100 : touch) }); }
+        else if (p.type === "npn") { out.push({ id: p.id, type: "npn", e: n[0], b: n[1], c: n[2], part: p.id, of: "npn" }); }
         else { add(p.type, n[0], n[1]); }
       });
       if (o.meter && c.probes[0] && c.probes[1]) { out.push({ id: "meter", type: "meter", mode: c.mode, a: group(c.probes[0]), b: group(c.probes[1]) }); }
@@ -255,6 +277,11 @@
         if (bread) { l.forEach(function (m) { line(g, m, [m[0], (l[0][1] + l[3][1]) / 2]); }); } else { line(g, a, b); }
         s("rect", { x: -23, y: -23, width: 46, height: 46, rx: 4, fill: "#3a3f47", stroke: "#0b0c0e" }, q);
         r.cap = s("circle", { r: 14, fill: "#e5484d", stroke: "#7f1d1d", "stroke-width": 2, "class": "cb-cap" }, q);
+      } else if (p.type === "touch") {   // two bare pieces of metal, close together
+        line(g, a, b); q = along(g, a, b);
+        s("rect", { x: -25, y: -13, width: 50, height: 26, rx: 5, fill: "#d9b382", stroke: "#8a6d3b" }, q);
+        [-20, 3].forEach(function (x) { s("rect", { x: x, y: -9, width: 17, height: 18, rx: 2, fill: "#dfe3e8", stroke: "#6b7280" }, q); });
+        r.finger = s("path", { d: "M-9 6V-9a9 9 0 0 1 18 0V6a9 9 0 0 1 -18 0zM-5 -11a5.5 5.5 0 0 1 10 0", "class": "cb-finger" }, q);
       } else if (p.type === "slide") {
         q = stand(g, l[0], l[2]); half = Math.hypot(l[2][0] - l[0][0], l[2][1] - l[0][1]) / 2;
         [-half, 0, half].forEach(function (x) { s("path", { d: "M" + x + " 0V-8", "class": "cb-leg" }, q.g); });
@@ -297,6 +324,7 @@
       } else if (p.type === "capacitor") { ends(4); path("M-4 -13V13M4 -13V13"); s("text", { x: -12, y: -5, "class": "cb-sign" }, q, "+"); }
       else if (p.type === "switch") { lever(g, p, l, r, false); }
       else if (p.type === "button") { ends(16); s("circle", { cx: -16, r: 3, "class": "cb-node" }, q); s("circle", { cx: 16, r: 3, "class": "cb-node" }, q); r.cap = path("M-20 -9H20M0 -9V-20M-7 -20H7", "cb-line cb-line--thick cb-cap"); }
+      else if (p.type === "touch") { ends(6); path("M-6 -10V10M6 -10V10", "cb-line cb-line--thick"); r.finger = path("M0 -30V-12m-4 -5l4 5 4 -5", "cb-line cb-finger"); }
       else if (p.type === "thing") { ends(34); s("rect", { x: -34, y: -12, width: 68, height: 24, "class": "cb-line" }, q); s("text", { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 + 4.5, "class": "cb-name" }, g, p.name); }
       else if (p.type === "slide") { path("M" + -h + " 0V-14H-22M" + h + " 0V-14H22M0 0V-6"); path(p.on ? "M0 -6L20 -14" : "M0 -6L-20 -14", "cb-line cb-line--thick"); }
       else if (p.type === "npn") {
@@ -314,14 +342,20 @@
     var edit = el("div", "lb-bar lb-edit cb-edit", null, root), choose = el("div", "cb-choose", null, root), info = el("p", "cb-info", null, root);
     (o.parts || []).forEach(function (t) {
       var name = typeof t === "string" ? KINDS[t].name : t.name;
-      var b = button("lb-add cb-add", null, function () { add(t); }, bar), i = s("svg", { viewBox: "0 0 48 36", "aria-hidden": "true" }, b);
+      var b = button("lb-add cb-add", null, function () { add(t); }, bar), i = s("svg", { viewBox: "0 0 48 36", "aria-hidden": "true" }, b); b.setAttribute("data-add", typeof t === "string" ? t : t.name);
       icon(i, typeof t === "string" ? t : "thing"); el("span", null, name, b); b.setAttribute("aria-label", "Add: " + name);
     });
+    var touchRow = el("label", "cb-touch"), touchIn, touchOut;   // the finger for a touch pad
+    el("span", null, "Finger on the touch pad", touchRow); touchIn = el("input", null, null, touchRow); touchOut = el("output", null, "", touchRow);
+    touchIn.type = "range"; touchIn.min = 0; touchIn.max = 100; touchIn.step = 1; touchIn.value = 0;
+    touchIn.addEventListener("input", function () { touch = Number(touchIn.value); recalc(); });
+    root.insertBefore(touchRow, edit);
     var turnBtn = button("quiz-button pdf-secondary", "Turn", turn, edit), delBtn = button("quiz-button pdf-secondary", "Delete", remove, edit);
-    var undoBtn = button("quiz-button pdf-secondary", "Undo", function () { if (undo.length) { c = JSON.parse(undo.pop()); picked = pending = null; say("The last change is undone."); changed(true); } }, edit);
-    button("quiz-button pdf-secondary", "Reset", function () { before(); c = clean(fresh); picked = pending = null; sim.empty(); say("The board is back to the start. Undo brings your work back."); changed(true); }, edit);
-    if (!bread) { var viewBtn = button("quiz-button pdf-secondary cb-view", "Show symbols", function () { symbols = !symbols; viewBtn.textContent = symbols ? "Show pictures" : "Show symbols"; render(); }, edit); }
-    var soundBtn = button("quiz-button pdf-secondary", "Sound: off", function () { sound = !sound; soundBtn.textContent = "Sound: " + (sound ? "on" : "off"); beep(); }, edit);
+    var undoBtn = button("quiz-button pdf-secondary", "Undo", function () { if (undo.length) { c = JSON.parse(undo.pop()); picked = pending = null; say("The last change is undone."); changed("undo"); } }, edit);
+    button("quiz-button pdf-secondary", "Reset", function () { before(); c = clean(fresh); picked = pending = null; sim.empty(); say("The board is back to the start. Undo brings your work back."); changed("reset"); }, edit);
+    var viewBtn = null;
+    if (!bread) { viewBtn = button("quiz-button pdf-secondary cb-view", "Show symbols", function () { symbols = !symbols; viewBtn.textContent = symbols ? "Show pictures" : "Show symbols"; render(); }, edit); }
+    var soundBtn = button("quiz-button pdf-secondary", "Sound: off", function () { sound = !sound; soundBtn.textContent = "Sound: " + (sound ? "on" : "off"); beep(); tell(); }, edit);
     var zoomBox = el("div", "lb-zoom", null, edit);
     [["−", -1, "Zoom out"], ["+", 1, "Zoom in"]].forEach(function (z) { var b = button("quiz-button pdf-secondary", z[0], function () { zoom = Math.max(1, Math.min(2.5, zoom + z[1] * 0.25)); size(); }, zoomBox); b.setAttribute("aria-label", z[2]); });
 
@@ -342,25 +376,18 @@
       ({ battery: function () { p("M2 18H17M31 18H46M17 7V29M22 13V23M26 7V29M31 13V23"); }, buzzer: function () { p("M10 14H38A14 14 0 0 1 10 14M18 14V5M30 14V5"); }, resistor: function () { p("M2 18H11M37 18H46M11 12H37V24H11z"); },
         led: function () { p("M4 20H18M30 20H44M18 12V28L30 20zM30 12V28M27 9l5 -6M33 11l5 -6"); }, diode: function () { p("M4 18H18M30 18H44M18 10V26L30 18zM30 10V26"); }, capacitor: function () { p("M4 18H20M28 18H44M20 7V29M28 7V29M9 11h6M12 8v6"); },
         "switch": function () { p("M4 24H14M34 24H44M14 24L32 11"); }, button: function () { p("M4 24H14M34 24H44M12 15H36M24 15V6M18 6H30"); }, slide: function () { p("M8 12H40V24H8zM12 24V31M24 24V31M36 24V31"); p("M10 14H23V22H10z", "currentColor"); },
-        npn: function () { p("M6 18H20M20 9V27M20 14L34 6M20 22L34 30M28 30h6v-5"); }, thing: function () { p("M2 18H8M40 18H46M8 9H40V27H8z"); } })[t]();
+        npn: function () { p("M6 18H20M20 9V27M20 14L34 6M20 22L34 30M28 30h6v-5"); }, touch: function () { p("M2 27H12M36 27H46M12 21H22V33H12zM26 21H36V33H26z"); p("M20 17V8a4 4 0 0 1 8 0V17"); }, thing: function () { p("M2 18H8M40 18H46M8 9H40V27H8z"); } })[t]();
     }
 
     function say(t, isBad) { message = t; bad = !!isBad; showTip(); }
     function showTip() {
       var w = warning();
-      tip.textContent = w || message || (bread ? "Add a part, then tap one hole and another hole to join them with a wire." : "Add a part, then tap one dot and another dot to join them with a wire.");
+      tip.textContent = w || message || o.tip || (bread ? "Add a part, then tap one hole and another hole to join them with a wire." : "Add a part, then tap one dot and another dot to join them with a wire.");
       tip.classList.toggle("is-bad", !!w || bad);
     }
     function warning() {
       if (!sim.ok) { return "This circuit cannot be worked out. Check your wires."; }
-      var kinds = {}; sim.warnings.forEach(function (w) { kinds[w.kind] = w.id; });
-      return "meter-fuse" in kinds ? "Stop! On mA, the meter is like a plain wire. Straight across the battery it blows its fuse. Put it into the loop."
-        : "short" in kinds ? "Stop! This is a short circuit. The current goes straight round, and the battery gets very hot. Take out a wire."
-        : "ohm-live" in kinds ? "Take the battery out before you measure ohms."
-        : "led-burn" in kinds ? "Too much current! This LED burns out. It needs a resistor in its loop."
-        : "cap-reverse" in kinds ? "The capacitor is the wrong way round. It can get hot and burst. Turn it round."
-        : "hot" in kinds ? "This resistor gets too hot. Use one with more ohms."
-        : "led-high" in kinds ? "This LED gets more than 20 mA. It will not last long. Use a resistor with more ohms." : "";
+      return warnText(sim.warnings);
     }
 
     function size() {
@@ -396,7 +423,7 @@
 
       layer = s("g", {}, board);
       c.parts.forEach(function (p) {
-        var l = legs(p).map(function (q) { return [q[0] * U, q[1] * U]; }), r = refs[p.id] = {}, press = p.type === "button", flips = p.type === "switch" || p.type === "slide";
+        var l = legs(p).map(function (q) { return [q[0] * U, q[1] * U]; }), r = refs[p.id] = {}, press = pressed(p), flips = p.type === "switch" || p.type === "slide";
         g = s("g", { "class": "cb-part" + (picked === p.id ? " is-picked" : "") + (press ? " cb-part--press" : ""), "data-part": p.id, "data-key": p.id, tabindex: 0, role: "button",
           "aria-label": title(p) + (flips ? p.on ? ", on" : ", off" : "") + (press ? ". Hold Space to press" : "") }, layer);
         (symbols ? symbol : picture)(g, p, l, r);
@@ -405,6 +432,7 @@
         if (bb && bb.width) { g.insertBefore(s("rect", { x: bb.x - 3, y: bb.y - 3, width: bb.width + 6, height: bb.height + 6, rx: 6, "class": "cb-hit" }), g.firstChild); }
         r.g = g;
       });
+      if (meter && !bread) { drawProbes(); }   // under the dots, so that a dot with a probe on it can still be tapped
       if (!bread || c.parts.some(off)) {
         points().forEach(function (r) {
           if (r.charAt(0) !== "p") { return; }
@@ -421,14 +449,25 @@
       if (pending && pending.charAt(0) === "h") { x = place(pending); s("circle", { cx: x[0] * U, cy: x[1] * U, r: 7, "class": "cb-now" }, board); }
       if (cursor && place(cursor)) { x = place(cursor); } else { cursor = points()[0] || null; x = cursor && place(cursor); }
       if (cursor) { s("circle", { cx: x[0] * U, cy: x[1] * U, r: 11, "class": "cb-cursor", tabindex: 0, role: "button", "data-key": "cursor", "aria-label": pointName(cursor) + ". Arrow keys move, Enter starts or ends a wire" }, board); }
-      if (meter) { drawProbes(); }
+      if (meter && bread) { drawProbes(); }
       refs.rubber = s("path", { "class": "cb-rubber" }, board);
 
       turnBtn.disabled = !(picked && find(picked) && !(bread && (find(picked).type === "button" || off(find(picked)))));
       delBtn.disabled = !picked; undoBtn.disabled = !undo.length;
       drawChoices();
       if (keep) { var again = root.querySelector('[data-key="' + keep + '"]'); if (again) { again.focus({ preventScroll: true }); } }
-      live();
+      touchRow.hidden = !c.parts.some(function (p) { return p.type === "touch"; });
+      live(); showHints(); tell();
+    }
+
+    function showHints() {   // "tap here": rings on the board, and a glow round parts and buttons
+      root.querySelectorAll(".is-hint").forEach(function (n) { n.classList.remove("is-hint"); });
+      board.querySelectorAll(".cb-hint").forEach(function (n) { n.remove(); });
+      hints.forEach(function (h) {
+        var q = /^[hp]:/.test(h) ? place(h) : null, doing = { "do:sound": soundBtn, "do:turn": turnBtn, "do:delete": delBtn, "do:undo": undoBtn, "do:symbols": viewBtn, "do:V": modeBtns.V, "do:mA": modeBtns.mA, "do:ohm": modeBtns.ohm, "do:touch": touchRow };
+        var n = h.indexOf("add:") === 0 ? bar.querySelector('[data-add="' + h.slice(4) + '"]') : h.indexOf("do:") === 0 ? doing[h] : board.querySelector('[data-key="' + h + '"]');
+        if (q) { s("circle", { cx: q[0] * U, cy: q[1] * U, r: 10, "class": "cb-hint" }, board); } else if (n) { n.classList.add("is-hint"); if (n.matches(".cb-wire") && document.activeElement !== n) { n.parentNode.appendChild(n); } }   // that wire goes on top, so a tap does not take the one beside it
+      });
     }
 
     function drawBreadboard() {
@@ -456,8 +495,14 @@
         if (!at) { c.probes[k] = null; at = HOME[k]; }
         if (drag && drag.probe === k && drag.at) { at = drag.at; }
         x = at[0] * U; y = at[1] * U;
-        s("path", { d: "M" + (x + 15) + " " + (y + 32) + "Q" + (x + 30) + " " + (y + 60) + " " + (cols - 1 + k * 0.6) * U + " " + (rows + 1) * U, "class": "cb-lead", stroke: col }, board);
+        var plug = bread && r && !(drag && drag.probe === k && drag.at);   // in a hole: a small round plug, so that the holes round it stay free
+        s("path", { d: plug ? "M" + x + " " + y + "Q" + (x + 20) + " " + (y + 90) + " " + (cols - 1 + k * 0.6) * U + " " + (rows + 1) * U : "M" + (x + 15) + " " + (y + 32) + "Q" + (x + 30) + " " + (y + 60) + " " + (cols - 1 + k * 0.6) * U + " " + (rows + 1) * U, "class": "cb-lead" + (plug ? " cb-lead--thin" : ""), stroke: col }, board);
         g = s("g", { "class": "cb-probe" + (pending === "probe" + k ? " is-picked" : ""), "data-probe": k, "data-key": "probe" + k, tabindex: 0, role: "button", "aria-label": name + (r ? " on " + pointName(r) : ", put away") + ". Press Enter, then choose a point", transform: "translate(" + x + " " + y + ")" }, board);
+        if (plug) {
+          s("rect", { x: -11.5, y: -11.5, width: 23, height: 23, "class": "cb-clear" }, g);
+          s("circle", { r: 9, fill: col, stroke: "#fff", "stroke-width": 1.5 }, g); s("circle", { r: 3.5, fill: "#d5d9df" }, g);
+          return;
+        }
         s("rect", { x: -6, y: -8, width: 34, height: 48, "class": "cb-clear" }, g);
         s("path", { d: "M0 0L6 13", stroke: "#8a8f98", "stroke-width": 3, "stroke-linecap": "round" }, g);
         s("path", { d: "M3 13L10 10L21 33L14 36z", fill: col, stroke: "#fff", "stroke-width": 1.2, "stroke-linejoin": "round" }, g);
@@ -476,7 +521,8 @@
 
     /* ---------- 6. Taps, drags and keys ---------- */
     function before() { undo.push(JSON.stringify(c)); if (undo.length > 60) { undo.shift(); } }
-    function changed() { sim.setParts(solverParts()).solve(); render(); beep(); run(); if (o.onChange) { o.onChange(api); } }
+    function changed(what) { sim.setParts(solverParts()).solve(); render(); beep(); run(); if (o.onChange) { o.onChange(api, what || ""); } }
+    function recalc() { sim.setParts(solverParts()).solve(); live(); beep(); run(); tell(); }   // a finger or a pressed button: the board itself does not change
     function newId(t) { var n = 1; while (find(t + n) || c.wires.some(function (w) { return w.id === t + n; })) { n++; } return t + n; }
 
     function add(t) {
@@ -492,10 +538,14 @@
     function turn() {
       var p = find(picked), n, d, dx, dy;
       if (!p) { return; }
+      if (bread && p.turn % 3 === 0) {   // on the breadboard, first turn it round in its own holes: that is how a real LED is put right
+        var ends = legs(p), far = ends[ends.length - 1];
+        before(); p.x = far[0]; p.y = far[1]; p.turn = (p.turn + 2) % 4; say(title(p) + " is turned round."); changed("turn"); return;
+      }
       for (n = 1; n < 4; n++) {   // the next quarter turn that fits, here or close by
-        var t = (p.turn + n) % 4;
+        var t = (p.turn + (bread && p.turn === 1 ? 4 - n : n)) % 4;
         for (d = 0; d < 6; d++) { for (dy = -d; dy <= d; dy++) { for (dx = -d; dx <= d; dx++) {
-          if (Math.max(Math.abs(dx), Math.abs(dy)) === d && fits(p, p.x + dx, p.y + dy, t)) { before(); p.x += dx; p.y += dy; p.turn = t; say(title(p) + " is turned."); changed(); return; }
+          if (Math.max(Math.abs(dx), Math.abs(dy)) === d && fits(p, p.x + dx, p.y + dy, t)) { before(); p.x += dx; p.y += dy; p.turn = t; say(title(p) + " is turned."); changed("turn"); return; }
         } } }
       }
       say("There is no room to turn it here.", true);
@@ -537,17 +587,22 @@
       if (p.type === "switch" || p.type === "slide") { p.on = !p.on; picked = p.id; say(title(p) + (p.on ? " is on." : " is off.")); changed(); return; }
       picked = picked === p.id ? null : p.id; pending = null; say(picked ? title(p) + " is selected." : ""); render();
     }
-    function hold(id) { if (held === id) { return; } held = id; sim.setParts(solverParts()).solve(); live(); beep(); run(); if (o.onChange) { o.onChange(api); } }
+    function hold(id) { if (held === id) { return; } held = id; recalc(); }
+    function state() { return { pending: pending, picked: picked, held: held, sound: sound, symbols: symbols, mode: c.mode, touch: touch }; }
+    function tell() { if (o.onState) { o.onState(state()); } }
 
     function where(e) { var m = board.getScreenCTM(), q = board.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; q = q.matrixTransform(m.inverse()); return [q.x / U, q.y / U]; }
-    function hitOf(e, name) { var t = e.target.closest && e.target.closest("[data-" + name + "]"); return t && board.contains(t) ? t.getAttribute("data-" + name) : null; }
+    // What is exactly under the finger. (Phones move a touch to the nearest button, and that can be a part beside the hole)
+    function hitOf(e, name) { var n = document.elementFromPoint(e.clientX, e.clientY) || e.target, t = n.closest && n.closest("[data-" + name + "]"); return t && board.contains(t) ? t.getAttribute("data-" + name) : null; }
 
     board.addEventListener("pointerdown", function (e) {
       if (drag || (e.button && e.button > 0)) { return; }
       var at = where(e), id = hitOf(e, "part"), p = id && find(id), probe = hitOf(e, "probe"), dot = hitOf(e, "dot"), hole = hitOf(e, "hole");
-      drag = { pointer: e.pointerId, from: at, sx: e.clientX, sy: e.clientY, touch: e.pointerType === "touch", part: p, wire: hitOf(e, "wire"), probe: probe === null ? null : Number(probe), point: dot || hole, moved: false };
+      var aim = e.pointerType === "touch" && hints.filter(function (r) { var q = /^[hp]:/.test(r) && place(r); return q && Math.hypot(q[0] - at[0], q[1] - at[1]) < 0.9; })[0];
+      if (aim) { p = null; probe = null; dot = aim; }   // a finger is wide: a touch beside the ring counts as the ring
+      drag = { pointer: e.pointerId, from: at, sx: e.clientX, sy: e.clientY, touch: e.pointerType === "touch", part: p, wire: aim ? null : hitOf(e, "wire"), probe: probe === null ? null : Number(probe), point: dot || hole, moved: false };
       if (p) { drag.dx = p.x - at[0]; drag.dy = p.y - at[1]; }
-      if (p && p.type === "button" && !pending) { hold(p.id); }
+      if (p && pressed(p) && !pending) { hold(p.id); }
       if (p || drag.probe !== null || dot || (hole && !drag.touch)) { try { board.setPointerCapture(e.pointerId); } catch (x) { /* the pointer has gone */ } }
     });
     board.addEventListener("pointermove", function (e) {
@@ -571,7 +626,7 @@
       if (!drag || drag.pointer !== e.pointerId) { return; }
       var d = drag, at = where(e), end;
       drag = null;
-      if (held) { hold(null); if (!d.moved && !stopped) { picked = d.part.id; say("Push button: hold it down to join its two sides."); render(); } return; }
+      if (held) { hold(null); if (!d.moved && !stopped) { picked = d.part.id; say(d.part.type === "touch" ? "Touch pad: hold it, or move the finger slider." : "Push button: hold it down to join its two sides."); render(); } return; }
       if (stopped) { if (d.done) { undo.push(d.before); changed(); } else { pending = null; render(); } return; }
       if (d.moved) {
         if (d.probe !== null) {
@@ -584,7 +639,8 @@
         }
         return;
       }
-      if (d.probe !== null) { pending = "probe" + d.probe; picked = null; say("Now tap where the " + (d.probe ? "black" : "red") + " probe goes."); render(); }
+      if (d.probe !== null && pending && pending.indexOf("probe") && c.probes[d.probe]) { tapPoint(c.probes[d.probe]); }   // a wire to the point under the probe
+      else if (d.probe !== null) { pending = "probe" + d.probe; picked = null; say("Now tap where the " + (d.probe ? "black" : "red") + " probe goes."); render(); }
       else if (pending && d.part) { end = nearest(at, 1); if (end) { tapPoint(end); } }
       else if (d.point) { tapPoint(d.point); }
       else if (d.part) { tapPart(d.part); }
@@ -605,7 +661,7 @@
         if (best) { cursor = best; render(); }
       } else if (key === "cursor" && go) { tapPoint(cursor); }
       else if (key.indexOf("probe") === 0 && go) { pending = key; say("Move to a point and press Enter."); render(); var cur = board.querySelector(".cb-cursor"); if (cur) { cur.focus(); } }
-      else if (p && p.type === "button" && go) { hold(p.id); }
+      else if (p && pressed(p) && go) { hold(p.id); }
       else if (go) { if (p) { tapPart(p); } else { picked = key; say("This wire is selected. Press Delete to remove it."); render(); } }
       else if ((e.key === "Delete" || e.key === "Backspace") && (p || c.wires.some(function (w) { return w.id === key; }))) { picked = key; remove(); undoBtn.focus({ preventScroll: true }); }
       else if (p && move && !off(p)) {
@@ -629,9 +685,12 @@
           r.burst.classList.toggle("is-on", burnt);
         }
         if (r.waves) { r.waves.classList.toggle("is-on", sim.on(p.id)); }
+        if (r.finger) { on = held === p.id ? 100 : touch; r.finger.classList.toggle("is-on", on > 0); r.finger.style.opacity = on ? (0.45 + on / 200).toFixed(2) : ""; }
         if (r.cap) { r.cap.classList.toggle("is-down", held === p.id); }
         if (r.level) { mA = Math.max(0, Math.min(1, sim.across(p.id) / 9)) * 36; r.level.setAttribute("height", mA.toFixed(1)); r.level.setAttribute("y", (-12 - mA).toFixed(1)); }
       });
+      var push = held && find(held).type === "touch" ? 100 : touch;
+      touchOut.textContent = push ? (push < 34 ? "Light" : push < 67 ? "Medium" : "Firm") + ", " + short(finger(push) / 1000) + " kΩ" : "Not touching";
       if (meter) {
         var v = c.probes[0] && c.probes[1] ? sim.read("meter") : null, kinds = sim.warnings.map(function (w) { return w.kind; });
         screen.textContent = v === null ? "– – –" : kinds.indexOf("meter-fuse") >= 0 ? "FUSE" : kinds.indexOf("ohm-live") >= 0 ? "– – –" : c.mode === "ohm" ? v === Infinity ? "OL" : v < 1 ? "0.0 Ω" : v >= 1000 ? short(v / 1000) + " kΩ" : short(v) + " Ω" : short(v) + (c.mode === "V" ? " V" : " mA");
@@ -639,7 +698,7 @@
       }
       var p = o.numbers && picked && find(picked);
       info.hidden = !o.numbers;
-      if (o.numbers) { info.textContent = !p ? "Tap a part to see its volts and milliamps." : p.type === "button" || p.type === "slide" || p.type === "switch" ? title(p) + (p.type === "button" ? "." : p.on ? " is on." : " is off.") : title(p) + ": " + short(Math.abs(sim.across(p.id))) + " V across it, " + short(Math.abs(sim.i(p.id)) * 1000) + " mA through it" + (p.type === "npn" ? ", " + (Math.abs(sim.ib(p.id)) * 1000).toFixed(3) + " mA into the base." : "."); }
+      if (o.numbers) { info.textContent = !p ? "Tap a part to see its volts and milliamps." : pressed(p) || p.type === "slide" || p.type === "switch" ? title(p) + (pressed(p) ? "." : p.on ? " is on." : " is off.") : title(p) + ": " + short(Math.abs(sim.across(p.id))) + " V across it, " + short(Math.abs(sim.i(p.id)) * 1000) + " mA through it" + (p.type === "npn" ? ", " + (Math.abs(sim.ib(p.id)) * 1000).toFixed(3) + " mA into the base." : "."); }
       showTip();
     }
 
@@ -672,14 +731,19 @@
 
     soundBtn.hidden = !((o.parts || []).indexOf("buzzer") >= 0 || c.parts.some(function (p) { return p.type === "buzzer"; }));
     if (calm()) { root.classList.add("cb--calm"); }
-    if (window.ResizeObserver) { new ResizeObserver(size).observe(frame); } else { window.addEventListener("resize", size); }
+    var seen = !!frame.clientWidth;   // a hidden board (a later task of a lesson) cannot measure its parts: it is drawn again when it appears
+    if (window.ResizeObserver) { new ResizeObserver(function () { size(); if (frame.clientWidth && !seen) { render(); } seen = !!frame.clientWidth; }).observe(frame); } else { window.addEventListener("resize", size); }
     var api = {
       root: root, sim: sim, say: say, get: function () { return JSON.parse(JSON.stringify(c)); },
-      set: function (x) { before(); c = clean(x); picked = pending = null; sim.empty(); changed(); }, press: hold
+      set: function (x) { before(); c = clean(x); picked = pending = null; sim.empty(); changed(); }, press: hold,
+      touch: function (n) { touchIn.value = touch = n; recalc(); }, state: state, list: solverParts, title: function (id) { return title(find(id)); },
+      nodes: function (id) { var p = find(id); return p ? legs(p).map(function (l, k) { return group(legRef(p, k)); }) : []; },
+      node: function (ref) { var a = ref.split(":"), p = a[0] === "p" && find(a[1]); return a[0] === "p" && !p ? null : group(p ? legRef(p, Number(a[2])) : ref); },
+      hint: function (list) { list = list || []; if (list.join() !== hints.join()) { hints = list; showHints(); } }
     };
     size(); changed();
     return api;
   }
 
-  window.CircuitBench = { make: make, KINDS: KINDS };
+  window.CircuitBench = { make: make, KINDS: KINDS, LEDS: LEDS, warnText: warnText, finger: finger };
 })();
