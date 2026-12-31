@@ -84,6 +84,7 @@ label.bb-open:has(input:focus-visible) { outline: 3px solid var(--focus); outlin
 /* Ready-made questions: the units that match the filter, in a box that scrolls, and the ticked units below it */
 .bb-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 16px; max-height: 17rem; padding: 8px 12px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .bb-units > strong { grid-column: 1 / -1; margin-top: 6px; }
+.bb-group { grid-column: 1 / -1; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); font-style: normal; font-weight: 600; }
 .bb-units .bb-check { min-height: 44px; }
 .bb-fold { grid-column: 1 / -1; margin-top: 6px; }
 .bb-fold summary { display: list-item; padding: 10px 0; font-weight: 700; cursor: pointer; }
