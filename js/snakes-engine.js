@@ -10,7 +10,7 @@
   "use strict";
   const LIMITS = { least: 5, most: 7, covered: 50, share: 0.8, cards: 38, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3,
     early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99],   // early ladders, late snakes and the snake near 100
-    longest: 7, diagonal: 1, lean: 3 };   // most rows for the long ones; how many of each kind are diagonal, and the most columns they lean. All others are straight up
+    longest: 7, second: [30, 30], lean: 3 };   // most rows for the long ones; % chance of a second diagonal snake and ladder (there is always one of each), and the most columns a diagonal leans. All others are straight up
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -86,7 +86,7 @@
     say(board.snakes.filter((s) => height(s) >= LIMITS.lateRows && s[0] >= LIMITS.lateHead).length >= 2, "too few big snakes near the end");
     say(board.snakes.some((s) => s[0] >= LIMITS.finish[0] && s[0] <= LIMITS.finish[1]), "no snake head just before 100");
     [board.snakes, board.ladders].forEach((list) => { const lean = list.map((x) => Math.abs(colOf(x[0]) - colOf(x[1]))).filter((n) => n > 0);
-      say(lean.length === LIMITS.diagonal && lean.every((n) => n <= LIMITS.lean), "there must be one diagonal of each kind"); });
+      say(lean.length >= 1 && lean.length <= 2 && lean.every((n) => n <= LIMITS.lean), "there must be one or two diagonals of each kind"); });
     say(Array.from({ length: 10 }, (_, row) => board.cards.filter((n) => rowOf(n) === row).length).every((k) => k >= LIMITS.row), "a row has too few Question squares");
     say(Math.abs(board.cards.length / free.length - LIMITS.share) < 0.03, "wrong share of Question squares");
     say(new Set(board.cards).size === board.cards.length && board.cards.every((n) => free.includes(n)), "a Question square is on 1, 100 or an occupied square");
@@ -112,7 +112,7 @@
     ladderJobs[1].low = ladderJobs[2].low = () => random(3);   // early momentum
     ladderJobs[3].low = top2(ladderJobs[3]);
     const jobs = [...snakeJobs, ...ladderJobs].sort((a, b) => b.rows - a.rows);
-    [snakeJobs, ladderJobs].forEach((list) => mix(list, random).slice(0, LIMITS.diagonal).forEach((job) => { job.slant = true; }));   // which one is diagonal is random
+    [snakeJobs, ladderJobs].forEach((list, i) => mix(list, random).slice(0, random(100) < LIMITS.second[i] ? 2 : 1).forEach((job) => { job.slant = true; }));   // which ones are diagonal is random
     const placed = [], all = new Set(), ends = new Set();
     for (const [i, job] of jobs.entries()) {
       const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left

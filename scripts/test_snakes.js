@@ -37,13 +37,13 @@ for (let b = 0; b < N; b++) {
     ok(rows.filter((r) => r >= 5).length === 1 && rows.every((r) => r >= 2 && r <= 7), why + "lengths: " + rows); });
   ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");
   const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
-  ok([board.snakes, board.ladders].every((l) => l.filter((x) => E.colOf(x[0]) !== E.colOf(x[1])).length === 1), why + "not one diagonal of each kind");
+  ok([board.snakes, board.ladders].every((l) => l.filter((x) => E.colOf(x[0]) !== E.colOf(x[1])).length >= 1 && l.filter((x) => E.colOf(x[0]) !== E.colOf(x[1])).length <= 2), why + "not one or two diagonals of each kind");
   [...board.snakes, ...board.ladders].forEach((x) => { all++; if (Math.abs(E.colOf(x[0]) - E.colOf(x[1])) > 0) slanted++; });
   cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));
 }
 const facts = (a) => "lowest " + Math.min(...a) + ", highest " + Math.max(...a) + ", average " + (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);
 ok(seen.size === N, "two boards were the same");
-ok(all < 5000 || Math.abs(slanted / all - 0.17) < 0.02, "diagonal share " + slanted + "/" + all);
+ok(all < 5000 || Math.abs(slanted / all - 0.195) < 0.015, "diagonal share " + slanted + "/" + all);
 console.log("Diagonal: " + (100 * slanted / all).toFixed(1) + "%");
 console.log(N + " boards. Question squares: " + facts(cards) + ". Squares covered: " + facts(covered) + ". Snakes " + JSON.stringify(snakes) + ", ladders " + JSON.stringify(ladders) + ". Slowest " + slowest.toFixed(0) + " ms.");
 
