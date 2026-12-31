@@ -77,7 +77,11 @@ with sync_playwright() as pw:
         p.wait_for_timeout(1230 if power != SOFT else 1700); shot(p, f"shot-{i}"); text = banner(p)
         ok(say is None or say in text, f"{say or 'slow shot'}: {text}")
     ok(p.evaluate("T.state.every((s) => s === 'running')") and p.evaluate("T.whistles") == 7, "the whistle played for all 7 shots, sound allowed by the browser")
-    for i in range(3): pick(p, False)
+    fluffs = set()
+    for i in range(3):
+        pick(p, False); p.wait_for_selector(".pk-banner.is-fluffed"); p.wait_for_timeout(500); shot(p, f"fluff-{i}"); fluffs.add(p.inner_text(".pk-banner")); ok(not p.query_selector(".sl-end"), "the fluffed shot is shown before anything else")
+        p.wait_for_selector(".pk-banner", state="detached")
+    ok(len(fluffs) == 3 and p.evaluate("T.sounds.filter((s) => s === 'fluff').length") == 3 and p.evaluate("T.whistles") == 7, f"three wrong answers, three different fluffed shots, no whistle: {fluffs}")
     p.wait_for_selector(".sl-end"); r = rows(p); ok(r[0][2] == "7" and r[0][3] == "7 of 10", f"end card {r}"); shot(p, "end-1")
     p.click("[data-again]"); pick(p, False); ok(p.inner_text(".pk-count").replace("\n", " ").endswith("of 10"), "Play again keeps the settings")
 

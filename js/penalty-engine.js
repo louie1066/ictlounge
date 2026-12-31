@@ -23,15 +23,16 @@
       slowest: 1.35, slow: 0.95, good: 0.62, fastest: 0.46   // flight times at power 0, "weak", "strong" and 100
     },
     keeper: {
-      body: 0.65, head: 2,         // a crosshair this close to the middle, and no higher than this, is straight at the keeper
-      dive: [1.4, 3.5],            // how far to the side his hands get: a random distance between these two
-      height: [0.35, 2],           // how high his hands get: a random height between these two
-      reach: 1,                    // he can touch a ball this close to his arms and body
-      slowReach: 1.9              // the same for a shot with too little power, because he has more time
+      body: 0.75, head: 2.1,       // a crosshair this close to the middle, and no higher than this, is straight at the keeper
+      dive: [2, 3.3],              // how far to the side his hands get: a random distance between these two
+      height: [0.4, 1.9],          // how high his hands get: a random height between these two
+      reach: 1.2,                  // he can touch a ball this close to his arms and body
+      slowReach: 2.2,              // the same for a shot with too little power, because he has more time
+      memory: 0.25                 // he remembers this player's earlier shots, and dives more often to the side they like. 0: always a random side, 0.5: always their side
     },
-    save: { centre: 0.97, corner: 0.8, slow: 1 }   // the chance that he keeps out a ball he can touch: near the middle, in a corner, and a slow one
+    save: { centre: 1, corner: 0.9, slow: 1 }   // the chance that he keeps out a ball he can touch: near the middle, in a corner, and a slow one
   };
-  const S = SETTINGS, POST = 3.66, BAR = 2.44, BALL = 0.16, LENGTH = 2.5;   // LENGTH: the keeper from his feet to his hands at full stretch
+  const S = SETTINGS, POST = 3.66, BAR = 2.44, BALL = 0.16, LENGTH = 2.75;   // LENGTH: the keeper from his feet to his hands at full stretch
   const LEAD = 4000;   // time for the "Correct!" message and a slow connection before a shot on two devices counts as too late
 
   const inBrowser = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
@@ -43,11 +44,12 @@
   const aimAt = (start, t) => { const c = S.crosshair, w = 2 * Math.PI; return { x: c.width * Math.sin(w * (t / c.across + start[0])), y: (c.low + c.high) / 2 + (c.high - c.low) / 2 * Math.sin(w * (t / c.up + start[1])) }; };
   const powerAt = (t) => 50 - 50 * Math.cos(2 * Math.PI * t / S.meter.seconds);
   // The dive is chosen here, before the whistle and before the player has aimed. Nothing changes it afterwards.
-  function newDive(random) {
-    const side = random(2) ? 1 : -1, hands = { x: side * between(S.keeper.dive, random), y: between(S.keeper.height, random) }, up = hands.y - 0.2;
+  // habit: -1 when all this player's shots so far went left, 1 when all went right, 0 for no shots or an equal number. The keeper never knows about this shot.
+  function newDive(random, habit) {
+    const side = part(random) < 0.5 + S.keeper.memory * (habit || 0) ? 1 : -1, hands = { x: side * between(S.keeper.dive, random), y: between(S.keeper.height, random) }, up = hands.y - 0.2;
     return { side: side, hands: hands, feet: { x: hands.x - side * Math.sqrt(LENGTH * LENGTH - up * up), y: 0.2 }, luck: part(random) };
   }
-  const newShot = (random, now) => { const wait = Math.round(1000 * between(S.whistle, random)); return { start: [part(random), part(random)], wait: wait, until: now + LEAD + wait + S.timeLimit * 1000, dive: newDive(random) }; };
+  const newShot = (random, now, p) => { const wait = Math.round(1000 * between(S.whistle, random)); return { start: [part(random), part(random)], wait: wait, until: now + LEAD + wait + S.timeLimit * 1000, dive: newDive(random, p.shots ? (p.side || 0) / p.shots : 0) }; };
 
   /* ---------- 3. What happens to a shot ---------- */
   // How long the ball is in the air, in seconds.
@@ -112,7 +114,7 @@
     random = random || inBrowser; now = now || Date.now();
     if (game.phase !== "question" || !Number.isInteger(choice) || choice < -1 || choice > 3) return null;
     const a = game.ask, p = game.players[game.turn], right = choice === a.correct, out = { who: game.turn, choice: choice, correct: a.correct, right: right, explain: questions[a.i].explain || "" };
-    if (right) { p.right += 1; game.ask = null; game.phase = "shot"; game.shot = newShot(random, now); } else { p.wrong += 1; p.marks.push("none"); pass(game, now); }
+    if (right) { p.right += 1; game.ask = null; game.phase = "shot"; game.shot = newShot(random, now, p); } else { p.wrong += 1; p.marks.push("none"); pass(game, now); }
     return out;
   }
   // What the screens may know before the shot is taken. The keeper's dive is not in it.
@@ -122,9 +124,9 @@
     if (game.phase !== "shot") return null;
     const end = S.timeLimit, time = (t) => (Number.isFinite(t) && t >= 0 && t < end ? t : end), p = game.players[game.turn], shot = game.shot, tp = time(powered), ta = Math.min(time(aimed), tp);
     const out = Object.assign({ kind: "shot", who: game.turn }, judge(aimAt(shot.start, ta), powerAt(tp), shot.dive), { late: tp === end });
-    p.shots += 1; if (out.result === "goal") p.goals += 1; p.marks.push(out.result); pass(game, now);
+    p.shots += 1; p.side = (p.side || 0) + Math.sign(out.ball.x); if (out.result === "goal") p.goals += 1; p.marks.push(out.result); pass(game, now);
     return out;
   }
 
-  g.PenaltyEngine = { SETTINGS: SETTINGS, POST: POST, BAR: BAR, BALL: BALL, aimAt: aimAt, powerAt: powerAt, newDive: newDive, flight: flight, nearest: nearest, judge: judge, newGame: newGame, roll: roll, asked: asked, answer: answer, ready: ready, shoot: shoot };
+  g.PenaltyEngine = { SETTINGS: SETTINGS, POST: POST, BAR: BAR, BALL: BALL, LENGTH: LENGTH, aimAt: aimAt, powerAt: powerAt, newDive: newDive, flight: flight, nearest: nearest, judge: judge, newGame: newGame, roll: roll, asked: asked, answer: answer, ready: ready, shoot: shoot };
 })(globalThis);

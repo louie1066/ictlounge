@@ -319,6 +319,7 @@
     nudge = null; if (!box) return;
     clearOver(); note(ev.right ? (view.me === ev.who || G.players.length < 2 ? "Correct. Roll again." : p.name + " was right and rolls again.") : "The turn is over." + (view.me === "all" && G.players.length > 1 ? " " + whose(G.turn) + "." : ""));
     if (pressed && !ev.right && actor && driver.online) driver.skip(view.seq);
+    if (!ev.right && kind.fluffed) await kind.fluffed(ev);   // Penalty Shootout: the player fluffs the shot
     if (pressed && ev.right && actor && !queue.length) setTimeout(rollNow, 0);   // once the button is ready again
   }
   function panelScores() { const G = view.game; stage.querySelectorAll(".sl-score").forEach((el, i) => { el.innerHTML = '<i aria-hidden="true">&#10003;</i><span class="visually-hidden">Right: </span>' + G.players[i].right + ' <i aria-hidden="true">&#10007;</i><span class="visually-hidden">Wrong: </span>' + G.players[i].wrong; }); }
@@ -441,7 +442,7 @@
   window.SnakesGame = { page: page, local: local, host: host, join: (code, token) => connect(code, token || "", null), saved: keep.get, waiting: () => !!(driver && driver.online && box && box.hidden), next: (qs, secs, count) => driver.next(qs, secs, count), end: leave };
 
   /* ---------- 9. Another game on the same screens ---------- */
-  // Penalty Shootout swaps these four parts for its own. kind.earned is what follows a right answer.
+  // Penalty Shootout swaps these four parts for its own. kind.earned is what follows a right answer, and kind.fluffed a wrong one.
   let kind = {};
   if (KIND.play) {
     kind = KIND.play({ get box() { return box; }, get stage() { return stage; }, get view() { return view; }, get driver() { return driver; }, set shown(v) { shown = v; }, get busy() { return busy; },

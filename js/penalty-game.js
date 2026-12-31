@@ -5,9 +5,10 @@
 (function () {
   "use strict";
   const BQ = window.BQ, E = window.PenaltyEngine, S = E.SETTINGS, esc = BQ.esc;
-  const RUN = 0.6, DIVE = 0.42, AFTER = 1.9, EARNED = 1100;   // seconds: the run-up, the dive, how long the result stays. EARNED: milliseconds for "Correct!"
+  const RUN = 0.6, DIVE = 0.42, AFTER = 2.1, EARNED = 1100;   // seconds: the run-up, the dive, how long the result stays. EARNED: milliseconds for "Correct!"
   const MARKS = { goal: ["Goal", "M5 13l5 5 9-12"], saved: ["Saved", "M7 21V11M11 21V5M15 21V5M19 21V9M7 21h12"], missed: ["Missed", "M6 6l12 12M18 6L6 18"], none: ["Wrong answer, no shot", "M7 12h10"] };
   const mark = (m) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + MARKS[m][1] + '"/></svg>';
+  const FLUFFS = ["Slipped over!", "Missed the ball!", "Kicked the ground!"];
   const WORDS = {
     goal: ["GOAL!", { "": "What a shot!", gloves: "Off his gloves and in!" }], saved: ["SAVED!", { straight: "Straight at the keeper.", dive: "The keeper got to it.", slow: "Too slow. The keeper had plenty of time." }],
     missed: ["MISSED!", { wide: "Wide of the post.", over: "Over the bar.", power: "Too much power. It went over the bar." }]
@@ -114,6 +115,19 @@
       if (G.phase === "end") card(false);
     }
 
+    // After a wrong answer: the player runs up and makes a mess of it. It is only for fun, so nothing is counted.
+    // js/snakes-game.js calls this when the answer card closes, on both devices. The kind of mess changes each time.
+    async function fluffed(ev) {
+      const p = X.view.game.players[ev.who]; if (document.hidden || !$("[data-pitch]")) return;
+      const n = (p.marks.length + ev.who) % FLUFFS.length, me = kick = { fluff: n, who: ev.who, at: performance.now() - (BQ.calm ? 9000 : 0), colour: X.ring(p).split(":")[1] };   // reduced motion: only the last picture
+      live = null; $("[data-ready]").innerHTML = ""; hud(ev.who); X.note(p.name + ": wrong answer, so no goal."); loop();
+      const next = async (ms) => { await X.wait(ms); return X.box && kick === me; };
+      if (!BQ.calm) { if (!await next(RUN * 1000)) return; BQ.sound.play("fluff", n); if (!await next(500)) return; }
+      $("[data-result]").innerHTML = '<div class="pk-banner is-fluffed"><b>FLUFFED IT!</b>' + FLUFFS[n] + " Wrong answer, so no goal.</div>";
+      if (!await next(2200)) return;
+      $("[data-result]").innerHTML = ""; kick = null; draw(); X.note("");
+    }
+
     /* ---------- 5. The end card ---------- */
     function card(quiet) {   // quiet: it was on the screen before, so no sound and no confetti
       const G = X.view.game, one = G.players.length < 2, w = G.players[G.winner]; X.clearOver(); hud(); X.note(""); $("[data-ready]").innerHTML = "";
@@ -130,31 +144,53 @@
     const art = window.PenaltyArt(E), FAR = art.FAR, NET = art.NET;
     const lerp = (a, b, t) => a + (b - a) * t, mixPose = (a, b, t) => { const o = {}; for (const k in a) o[k] = [lerp(a[k][0], b[k][0], t), lerp(a[k][1], b[k][1], t)]; return o; }, movePose = (a, x, y) => { const o = {}; for (const k in a) o[k] = [a[k][0] + x, a[k][1] + y]; return o; };
     const between = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
-    const KEEPER = { shirt: "#d3f02a", trim: "#161c38", shorts: "#1d2440", socks: "#d3f02a", skin: "#c68a63", hair: "#2c1b12", boots: "#ff4f7b", gloves: "#f6f8ff", palm: "#ff4f7b", number: "1" };
-    const stand = (t) => { const on = BQ.calm ? 0 : 1, b = on * Math.abs(Math.sin(t * 6)) * 0.07, x = on * Math.sin(t * 2.6) * 0.22, w = on * Math.sin(t * 4.2) * 0.1;
-      return movePose({ hip: [0, 0.8 + b], chest: [0, 1.28 + b], head: [0, 1.63 + b], handL: [-0.6, 1.06 + b + w], handR: [0.6, 1.06 + b - w], kneeL: [-0.34, 0.46 + b / 2], kneeR: [0.34, 0.46 + b / 2], footL: [-0.38, 0.06 + b / 3], footR: [0.38, 0.06 + b / 3] }, x, 0); };
-    // The keeper at full stretch: his feet and hands are where js/penalty-engine.js says they are.
-    function stretched(d) {
-      const f = [d.feet.x, d.feet.y], h = [d.hands.x, d.hands.y], L = Math.hypot(h[0] - f[0], h[1] - f[1]), u = [(h[0] - f[0]) / L, (h[1] - f[1]) / L], v = [-u[1] * d.side, u[0] * d.side];   // v: towards the sky
-      const at = (a, b) => [f[0] + u[0] * a + v[0] * b, f[1] + u[1] * a + v[1] * b], lead = d.side > 0 ? "R" : "L", other = d.side > 0 ? "L" : "R";
-      return { hip: at(0.95, 0), chest: at(1.45, 0.02), head: at(1.8, 0.08), ["hand" + lead]: h, ["hand" + other]: at(L - 0.1, 0.22), ["knee" + lead]: at(0.5, -0.02), ["knee" + other]: at(0.55, 0.22), ["foot" + lead]: f, ["foot" + other]: at(0.12, 0.34) };
+    const KEEPER = { shirt: "#d3f02a", trim: "#161c38", shorts: "#1d2440", socks: "#d3f02a", skin: "#c68a63", hair: "#2c1b12", boots: "#ff4f7b", gloves: "#f6f8ff", palm: "#ff4f7b", number: "1", size: 1.1 };
+    const TALL = 1.1, two = (s, lead, other) => (s > 0 ? { R: lead, L: other } : { L: lead, R: other });   // two: the side he dives to, then the other side
+    const make = (s, o) => { const q = { hip: o.hip, chest: o.chest, head: o.head }; for (const n of ["hand", "knee", "foot"]) { const d = two(s, o[n][0], o[n][1]); q[n + "L"] = d.L; q[n + "R"] = d.R; } return q; };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (x) => x * x * (3 - 2 * x), out = (x) => 1 - (1 - x) * (1 - x), fall = (x) => x * x;
+    // Goes from pose to pose. steps: [seconds, pose, how it speeds up or slows down on the way there].
+    const through = (t, steps) => { let q = steps[0][1]; for (let i = 1; i < steps.length; i++) { const a = steps[i - 1][0], b = steps[i][0]; if (t <= a) break; q = mixPose(q, steps[i][1], (steps[i][2] || smooth)(clamp((t - a) / (b - a), 0, 1))); } return q; };
+    // Waiting: knees bent, on his toes, moving along the line and sometimes making himself big. It only follows the clock, never the aim. busy: 1 to 0 as he gets set in the middle.
+    const stand = (t, busy) => {
+      const on = BQ.calm ? 0 : 1, a = on * (busy === undefined ? 1 : busy), b = on * Math.abs(Math.sin(t * 5.5)) * 0.06, x = a * Math.sin(t * 1.9) * 0.45, w = a * Math.sin(t * 5.5) * 0.07, big = a * Math.pow(Math.max(0, Math.sin(t * 1.25)), 5), step = (n) => 0.06 + a * Math.max(0, Math.sin(t * 5.5 + n)) * 0.09;
+      const arm = (e) => [e * lerp(0.66, 0.82, big), lerp(1.02, 1.72, big) + b + e * w];
+      const q = { hip: [0, 0.76 + b], chest: [0, 1.23 + b], head: [0, 1.58 + b], handL: arm(-1), handR: arm(1), kneeL: [-0.37, 0.44 + b / 2], kneeR: [0.37, 0.44 + b / 2], footL: [-0.4, step(0)], footR: [0.4, step(Math.PI)] };
+      for (const k in q) q[k] = [q[k][0] * TALL + x, q[k][1] * TALL]; return q;
+    };
+    // The keeper at full stretch with his hands at h. s: 1 for his dive to the right, -1 to the left. raw: his feet are exactly where js/penalty-engine.js has them.
+    function stretched(s, h, raw) {
+      const up = h[1] - 0.2, far = h[0] * s, feet = Math.max(raw ? -9 : 0.05, far - Math.sqrt(Math.max(0, E.LENGTH * E.LENGTH - up * up))), L = Math.hypot(far - feet, up), u = [(far - feet) / L, up / L], v = [-u[1], u[0]];   // v: towards the sky
+      const at = (a, b) => [s * (feet + u[0] * a + v[0] * b), 0.2 + u[1] * a + v[1] * b], spare = Math.max(0, E.LENGTH - L), arm = 1.14 - Math.min(0.4, spare), chest = L - arm, hip = chest - 0.55, bend = Math.sqrt(Math.max(0, 1.1 - hip * hip)) * 0.5;   // a shorter dive bends his arms, then his legs
+      return make(s, { hip: at(hip, 0), chest: at(chest, 0.03), head: at(chest + 0.38, 0.1), hand: [[h[0], h[1]], at(L - 0.06, 0.2)], knee: [at(hip * 0.5, Math.min(0.4, bend)), at(hip - 0.3, 0.36)], foot: [at(0, 0), at(hip - 0.72, 0.3)] });
     }
-    const onFloor = (q) => { const low = Math.min(...Object.values(q).map((p) => p[1])), o = {}; for (const k in q) o[k] = [q[k][0], 0.14 + (q[k][1] - low) * 0.3]; return o; };
-    // t: seconds after the kick. Every dive starts the same time before the ball arrives, in the direction chosen before the whistle.
+    // On one knee after it is over. x: where, how: "ball" (he has it), "save" (a fist in the air), "goal" (head down) or "" (watching).
+    const kneel = (x, s, how) => make(s, { hip: [x, 0.52], chest: [x + s * 0.02, how === "goal" ? 1.02 : 1.08], head: [x + s * (how === "goal" ? 0.08 : 0.02), how === "goal" ? 1.33 : 1.47], hand: how === "ball" ? [[x + s * 0.13, 0.95], [x - s * 0.13, 0.95]] : how === "save" ? [[x + s * 0.42, 1.86], [x - s * 0.4, 0.75]] : how === "goal" ? [[x + s * 0.3, 0.5], [x - s * 0.3, 0.5]] : [[x + s * 0.5, 0.8], [x - s * 0.5, 0.8]], knee: [[x + s * 0.3, 0.6], [x - s * 0.2, 0.14]], foot: [[x + s * 0.34, 0.07], [x - s * 0.34, 0.09]] });
+    const caught = (ev) => ev.result === "saved" && (ev.touch === "body" || ev.touch === "hands" && ev.power < 62);   // he holds the ball. A harder shot is pushed away
+    // t: seconds after the kick. He steps, pushes off, stretches, lands and gets up. He always reaches the ball when it reaches him, in the direction chosen before the whistle.
     function keeper(ev, t, now) {
-      const ready = stand(now), T = ev.seconds, d = ev.dive, b = ev.ball, ease = (x) => 1 - (1 - x) * (1 - x), part = (a, len) => Math.max(0, Math.min(1, (t - a) / len));
-      if (ev.why === "straight") {   // his weight goes to the side he chose, but the ball is already on him
-        const lean = movePose(ready, 0, 0), k = part(T - DIVE, DIVE); lean.chest = [d.side * 0.1, 1.33]; lean.head = [d.side * 0.13, Math.max(1.66, Math.min(1.9, b.y - 0.3))]; lean.handL = [b.x - 0.13, b.y]; lean.handR = [b.x + 0.13, b.y];
-        const hold = movePose(lean, 0, 0), y = Math.min(b.y, 1.2); hold.handL = [-0.14, y]; hold.handR = [0.14, y]; hold.head = [0, 1.66]; hold.chest = [0, 1.33]; return mixPose(mixPose(ready, lean, ease(k)), hold, ease(part(T + 0.1, 0.35)));
+      const T = ev.seconds, d = ev.dive, b = ev.ball, s = d.side, hold = caught(ev), ready = stand(now, clamp(-t / RUN, 0, 1)), end = hold ? "ball" : ev.result === "saved" ? "save" : ev.result === "goal" ? "goal" : "", go = T - DIVE;
+      const near = ev.touch && ev.touch !== "legs" && (ev.touch === "body" || b.x * s < 1.4), gloves = (q) => { const a = hold ? [0.12, 0] : [0, 0], o = two(s, [b.x + s * a[0], b.y], [b.x - s * (hold ? 0.12 : 0.14), b.y + (hold ? 0 : 0.1)]); q.handL = o.L; q.handR = o.R; return q; };
+      if (near) {   // close to him: a quick step, and his hands go to the ball
+        const x = clamp(b.x * 0.5, -0.8, 0.8), y = clamp(b.y + 0.2, 0.85, 1.42), jump = Math.max(0, b.y - 1.95), e = b.x < 0 ? -1 : 1, block = make(e, { hip: [x * 0.6, y - 0.5 + jump], chest: [x, y + jump], head: [x * 1.1, y + 0.4 + jump], hand: [[0, 0], [0, 0]], knee: [[x * 0.6 + e * 0.42, Math.max(0.2, y * 0.36) + jump], [x * 0.6 - e * 0.36, Math.max(0.16, y * 0.33) + jump]], foot: [[x * 0.6 + e * 0.46, 0.07 + jump], [x * 0.6 - e * 0.5, 0.07 + jump]] });
+        if (ev.touch === "body" && b.y > 1.45) block.head = [x - e * 0.2, y + 0.38];   // his head moves out of the ball's way
+        return through(t, [[T - 0.28, ready], [T, gloves(block), out], [T + 0.12, block], [T + 0.55, kneel(x, s, end)]]);
       }
-      const full = stretched(d);
-      if (ev.touch) {   // he reaches the ball: his whole body goes the last bit, and his hands or his foot meet it
-        const n = E.nearest(d, b), L = [lerp(d.feet.x, d.hands.x, n.along), lerp(d.feet.y, d.hands.y, n.along)], gx = b.x - L[0], gy = b.y - L[1], o = movePose(full, gx * 0.6, gy * 0.6), lead = d.side > 0 ? "R" : "L", other = d.side > 0 ? "L" : "R";
-        for (const k in o) o[k][1] = Math.max(0.1, o[k][1]); if (ev.touch === "hands") { o["hand" + lead] = [b.x, b.y]; o["hand" + other] = [b.x - d.side * 0.12, b.y + 0.12]; } else o["foot" + other] = [b.x, b.y];
-        Object.assign(full, o);
+      let full;
+      if (ev.touch === "hands") full = gloves(stretched(s, [b.x, b.y]));
+      else {
+        full = stretched(s, [d.hands.x, d.hands.y], ev.touch === "legs");
+        if (ev.touch === "legs") {   // his foot or knee gets there
+          const n = E.nearest(d, b), gx = b.x - lerp(d.feet.x, d.hands.x, n.along), gy = b.y - lerp(d.feet.y, d.hands.y, n.along), g = Math.hypot(gx, gy) || 1, k = Math.max(0, g - 0.3) / g, o = s > 0 ? "L" : "R"; full = movePose(full, gx * k, gy * k);
+          for (const p in full) full[p][1] = Math.max(0.1, full[p][1]); full["foot" + o] = [b.x, b.y]; full["knee" + o] = [lerp(full.hip[0], b.x, 0.5), lerp(full.hip[1], b.y, 0.5) + 0.08];
+        }
       }
-      const dip = Math.sin(Math.PI * part(T - DIVE - 0.16, 0.24)) * 0.15; for (const k of ["hip", "chest", "head"]) ready[k][1] -= dip;
-      return mixPose(mixPose(ready, full, ease(part(T - DIVE, DIVE))), onFloor(full), Math.pow(part(T + 0.06, 0.42), 2));
+      // Load: a low step to that side. Push: his near foot is still on the grass and his body is already flying.
+      const top = full["hand" + (s > 0 ? "R" : "L")], load = make(s, { hip: [s * 0.24, 0.66], chest: [s * 0.4, 1.1], head: [s * 0.54, 1.46], hand: [[s * 0.95, 0.72], [-s * 0.12, 0.7]], knee: [[s * 0.68, 0.46], [-s * 0.16, 0.42]], foot: [[s * 0.62, 0.07], [-s * 0.46, 0.07]] });
+      const a = lerp(Math.PI / 2, Math.atan2(full.chest[1] - full.hip[1], Math.abs(full.chest[0] - full.hip[0])), 0.62), c = Math.cos(a), i = Math.sin(a), at = (f, u, v) => [s * (f[0] + c * u - i * v), f[1] + i * u + c * v], foot = [0.6, 0.09];
+      const push = make(s, { hip: at(foot, 0.86, 0), chest: at(foot, 1.4, 0.02), head: at(foot, 1.76, 0.08), hand: [at(foot, 2.05, -0.12), at(foot, 1.8, 0.42)], knee: [at(foot, 0.44, -0.05), at(foot, 0.8, 0.42)], foot: [[s * 0.6, 0.09], at(foot, 0.4, 0.44)] });
+      const floor = stretched(s, [clamp(top[0] + s * 0.12, -3.6, 3.6), 0.24]), x = clamp(floor.hip[0], -2.9, 2.9);
+      if (hold) floor["hand" + (s > 0 ? "L" : "R")] = [floor["hand" + (s > 0 ? "R" : "L")][0] - s * 0.26, 0.24];
+      return through(t, [[go - 0.2, ready], [go, load], [go + 0.17, push, (x) => x], [T, full, out], [T + 0.06, full], [T + 0.36, floor, fall], [T + 0.75, floor], [T + 1.2, kneel(x, s, end)]]);
     }
     // The player taking the penalty, seen from behind. t: seconds from the start of the run-up. Gives [pose, z].
     function taker(t, end) {
@@ -165,6 +201,35 @@
       return [movePose(q, x, 0), z];
     }
 
+    // A fluffed shot. n: 0 he slips over, 1 he misses the ball and sits down, 2 he kicks the ground and hops about holding his foot. t: seconds from the start of the run-up.
+    const SIT = { hip: [0, 0.2], chest: [0, 0.7], head: [0, 1.02], handL: [-0.45, 0.12], handR: [0.45, 0.12], kneeL: [-0.36, 0.42], kneeR: [0.36, 0.42], footL: [-0.5, 0.12], footR: [0.5, 0.12] };
+    function fluffer(n, t) {
+      const [q, z] = taker(Math.min(t, RUN - 0.13)), s = t - RUN + 0.12, x = -0.42; if (s <= 0) return [taker(t)[0], taker(t)[1]];
+      const own = movePose(q, -q.hip[0], 0), end = [x, -0.25], put = (p, dx) => [movePose(p, x + (dx || 0), 0), lerp(z, end[1], clamp(s / 0.2, 0, 1))], shake = Math.sin(t * 9) * 0.05;
+      if (n === 0) {   // both feet shoot out to the right, he hangs in the air, then lands flat
+        const slide = { hip: [0.05, 0.86], chest: [-0.2, 1.3], head: [-0.32, 1.6], handL: [-0.75, 1.5], handR: [0.35, 1.5], kneeL: [0.4, 0.62], kneeR: [0.45, 0.66], footL: [0.75, 0.32], footR: [0.85, 0.5] };
+        const air = { hip: [0, 0.98], chest: [-0.5, 1.02], head: [-0.8, 1.06], handL: [-0.85, 1.6], handR: [-0.3, 1.65], kneeL: [0.42, 1.12], kneeR: [0.4, 1.28], footL: [0.8, 1.32], footR: [0.72, 1.62] };
+        const flat = { hip: [0, 0.18], chest: [-0.5, 0.2], head: [-0.84, 0.19], handL: [-0.9, 0.62], handR: [-0.2, 0.55], kneeL: [0.4, 0.3], kneeR: [0.4, 0.5], footL: [0.82, 0.12], footR: [0.8, 0.62] };
+        const rest = Object.assign({}, flat, { handL: [-0.95, 0.12], handR: [-0.78, 0.36], kneeR: [0.36, 0.52], footR: [0.62, 0.12], head: [-0.84, 0.2 + Math.max(0, shake)] });   // a hand over his face
+        return put(through(s, [[0, own], [0.14, slide, (k) => k], [0.32, air, out], [0.52, flat, fall], [0.62, movePose(flat, 0, 0.09), out], [0.74, flat, fall], [1.15, rest]]), -0.1);
+      }
+      if (n === 1) {   // a huge swing at nothing, which pulls him off his feet
+        const swing = { hip: [0.05, 0.95], chest: [-0.12, 1.42], head: [-0.2, 1.72], handL: [-0.75, 1.5], handR: [0.32, 0.95], kneeL: [-0.02, 0.5], kneeR: [0.42, 1.12], footL: [-0.08, 0.07], footR: [0.72, 1.52] };
+        const lift = { hip: [0.05, 1], chest: [-0.12, 1.44], head: [-0.2, 1.74], handL: [-0.8, 1.7], handR: [0.55, 1.65], kneeL: [-0.2, 0.86], kneeR: [0.42, 1.1], footL: [-0.4, 0.62], footR: [0.75, 1.2] };
+        const sad = Object.assign({}, SIT, { head: [shake, 0.96], handL: [-0.17, 1.08], handR: [0.17, 1.08], chest: [0, 0.68] });   // head in his hands
+        return put(through(s, [[0, own], [0.2, swing, out], [0.38, lift], [0.6, SIT, fall], [0.7, movePose(SIT, 0, 0.08), out], [0.8, SIT, fall], [1.1, SIT], [1.4, sad]]));
+      }
+      const jab = { hip: [0.04, 0.88], chest: [-0.04, 1.36], head: [-0.02, 1.64], handL: [-0.6, 1.2], handR: [0.5, 1.05], kneeL: [-0.1, 0.46], kneeR: [0.2, 0.48], footL: [-0.14, 0.06], footR: [0.32, 0.05] };
+      const hop = Math.abs(Math.sin((s - 0.45) * 8)) * 0.17 * clamp((3 - s) / 1, 0.4, 1), sore = { hip: [0, 0.88 + hop], chest: [0.1, 1.34 + hop], head: [0.14, 1.62 + hop], handL: [0.22, 0.78 + hop], handR: [0.5, 0.8 + hop], kneeL: [-0.1, 0.48 + hop], kneeR: [0.5, 0.96 + hop], footL: [-0.12, 0.06 + hop], footR: [0.3, 0.66 + hop] };
+      return put(through(s, [[0, own], [0.12, jab, (k) => k], [0.3, jab], [0.45, sore], [9, sore]]), -0.35 * clamp((s - 0.45) / 1.8, 0, 1));
+    }
+    // The ball rolls a little way, or does not move at all. t: seconds after the kick should have been.
+    function dribble(n, t) { const k = 1 - Math.exp(-Math.max(0, t) * 1.7), far = [[0.7, 3.2], [0, 0], [2.6, 2.4]][n]; return { x: far[0] * k, y: E.BALL, z: far[1] * k }; }
+    function laughing(t, now) {   // the keeper gets set, then holds his stomach and laughs
+      const q = stand(now, clamp(-t / RUN, 0, 1)), up = Math.abs(Math.sin(t * 13)) * 0.05, lean = Math.sin(t * 2.4) * 0.07;
+      return through(t, [[0.5, q], [0.85, { hip: [0, 0.9], chest: [lean, 1.42 + up], head: [lean * 2, 1.79 + up * 1.6], handL: [-0.13, 1.14 + up], handR: [0.13, 1.1 + up], kneeL: [-0.2, 0.5], kneeR: [0.2, 0.5], footL: [-0.26, 0.07], footR: [0.26, 0.07] }]]);
+    }
+
     /* ---------- 7. One picture ---------- */
     // Where the ball is t seconds after the kick. It always goes through ev.ball on the goal line, ev.seconds after the kick.
     function ballAt(ev, t) {
@@ -173,24 +238,24 @@
       const s = t - T;
       if (ev.result === "missed") return { x: b.x * u, y: Math.max(E.BALL, b.y + (b.y - E.BALL) / T * s - 3 * s * s), z: Math.min(FAR * u, 19) };
       if (ev.result === "goal") { const k = Math.min(1, s / 0.12), drop = Math.max(0, s - 0.16); return { x: b.x + Math.sign(b.x) * 0.04 * k, y: Math.max(E.BALL, b.y - 4.9 * drop * drop), z: FAR + NET * 0.85 * k - Math.min(0.5, drop) }; }
-      if (ev.touch === "body") { const k = Math.min(1, Math.max(0, s - 0.1) / 0.35); return { x: b.x * (1 - k), y: lerp(b.y, Math.min(b.y, 1.2), k), z: FAR - 0.35 }; }
+      if (caught(ev)) { const q = keeper(ev, t, 0); return { x: (q.handL[0] + q.handR[0]) / 2, y: (q.handL[1] + q.handR[1]) / 2, z: FAR - 0.45 }; }   // the ball stays in his gloves
       const out = Math.abs(b.x) > 2.4 ? 1 : -0.3;   // pushed back out: round the post, or in front of the goal
       return { x: b.x + ev.dive.side * out * 2.4 * s, y: Math.max(E.BALL, b.y + 1.2 * s - 4.9 * s * s), z: FAR - 0.35 - 3.2 * s };
     }
     function draw() {
       if (!art.size(X.box && $("[data-pitch]"))) return;
       const now = performance.now(), sec = now / 1000, G = X.view.game, colour = kick ? kick.colour : X.ring(G.players[G.turn]).split(":")[1];
-      const run = kick ? (now - kick.at) / 1000 : 0, ev = kick && kick.ev, t = run - RUN, b = kick && t > 0 ? ballAt(ev, t) : { x: 0, y: E.BALL, z: 0 }, spin = kick && t > 0 ? Math.min(t, ev.seconds + 0.5) * 11 : 0.3, past = ev ? t - ev.seconds : -1;
+      const run = kick ? (now - kick.at) / 1000 : 0, ev = kick && kick.ev, t = run - RUN, mess = kick && kick.fluff !== undefined, b = mess ? dribble(kick.fluff, t) : kick && t > 0 ? ballAt(ev, t) : { x: 0, y: E.BALL, z: 0 }, spin = mess ? 0.3 + b.z / E.BALL : kick && t > 0 ? Math.min(t, ev.seconds + 0.5) * 11 : 0.3, past = ev ? t - ev.seconds : -1;
       const goal = ev && ev.result === "goal", joy = goal && past > 0 && !BQ.calm ? Math.min(1, past * 3) : 0; art.background(joy, sec);
       let push = null; if (goal && past > 0.05) { const s = past - 0.05; push = { x: ev.ball.x, y: ev.ball.y, size: Math.exp(-s * 3.2) * Math.cos(s * 13) * Math.min(1, s * 14) }; }
-      const behind = b.z > FAR, trail = kick && t > 0.02 && past < 0.05 ? [1, 2, 3, 4, 5, 6].map((i) => ballAt(ev, Math.max(0, t - i * 0.016))) : [];
+      const behind = b.z > FAR, trail = ev && t > 0.02 && past < 0.05 ? [1, 2, 3, 4, 5, 6].map((i) => ballAt(ev, Math.max(0, t - i * 0.016))) : [];
       if (behind && !goal) art.ball(b, spin);
       art.net(push); if (behind && goal) art.ball(b, spin);
-      art.frame(); art.person(kick ? keeper(ev, t, sec) : stand(live || !BQ.calm ? sec : 0), FAR - 0.25, KEEPER);
-      if (!behind) { art.trail(trail); art.ball(b, spin); } if (kick && t > 0 && t < 0.7 && !BQ.calm) art.turf(t);
-      const [q, z] = taker(run, past > 0.1 ? { t: past - 0.1, goal: goal } : null), who = G.players[ev ? ev.who : G.turn];
+      art.frame(); art.person(mess ? laughing(t, sec) : kick ? keeper(ev, t, sec) : stand(live || !BQ.calm ? sec : 0), FAR - 0.25, KEEPER);
+      if (!behind) { art.trail(trail); art.ball(b, spin); } if (kick && t > 0 && t < 0.7 && !BQ.calm && kick.fluff !== 1) art.turf(t);
+      const [q, z] = mess ? fluffer(kick.fluff, run) : taker(run, past > 0.1 ? { t: past - 0.1, goal: goal } : null), who = G.players[kick ? (ev || kick).who : G.turn];
       art.person(q, z, { shirt: colour, trim: "#1b1057", shorts: "#f4f6fb", socks: colour, skin: "#a86f4b", hair: "#2a1a12", boots: "#23283c", number: "10", name: who.name.toUpperCase() });
-      if (live) controls(); else if (kick && run < RUN + ev.seconds) art.cross(ev.aim, true);   // the locked aim stays until the ball arrives
+      if (live) controls(); else if (ev && run < RUN + ev.seconds) art.cross(ev.aim, true);   // the locked aim stays until the ball arrives
     }
     function controls() {   // the crosshair, the power meter and the time left
       const t = since(), on = t >= 0, now = Math.min(S.timeLimit, Math.max(0, t)), aimed = live.aimed !== null;
@@ -204,7 +269,7 @@
       requestAnimationFrame(step);
     }
 
-    return { table: table, panel: panel, rolled: rolled, card: card, earned: earned };
+    return { table: table, panel: panel, rolled: rolled, card: card, earned: earned, fluffed: fluffed };
   }
 
   window.BoardKind = { id: "penalty", name: "Penalty Shootout", logo: "Penalty <b>Shootout</b>", seat: "computelounge-penalty", players: 2, join: "/penalty", engine: E, quiet: true, first: "Your first question is coming.", change: "New game", play: play };

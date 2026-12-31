@@ -17,7 +17,7 @@ const save = (x, y, p) => share(all(x, y, p), "saved"), mid = save(1.3, 0.9, goo
 ok(mid > corner + 0.1 && mid > low + 0.1, "corners are harder to save than the centre");
 const spots = []; for (let x = -3.4; x <= 3.4; x += 0.2) for (let y = 0.2; y < 2.4; y += 0.2) if (Math.abs(x) > 0.6) spots.push([x, y]);
 const mean = (p) => spots.reduce((t, s) => t + save(s[0], s[1], p), 0) / spots.length, weak = mean(15), firm = mean(good);
-ok(weak > firm * 1.8, "a slow shot is much easier to save");
+ok(weak > firm * 1.5, "a slow shot is much easier to save");
 ok(E.flight(10) > E.flight(good) && E.flight(good) > E.flight(100), "more power is faster");
 
 // 2. The result agrees with the keeper's dive and the ball's path, and the dive never depends on the aim
@@ -29,6 +29,7 @@ for (let i = 0; i < N; i++) {
   if (s.result === "goal" && !s.touch) ok(n.far > S.keeper.reach, "goal through the keeper");
 }
 ok(Math.abs(dives.filter((d) => d.side > 0).length / dives.length - 0.5) < 0.05, "both sides are equally likely");
+const liked = Array.from({ length: 4000 }, () => E.newDive(rnd, 1)).filter((d) => d.side > 0).length / 4000; ok(Math.abs(liked - 0.5 - S.keeper.memory) < 0.05, "a player who always shoots right meets a keeper who often dives right");
 
 // 3. Whole games
 const people = [{ name: "A", char: 0 }, { name: "B", char: 1 }], bank = (n) => Array.from({ length: n }, (_, i) => ({ q: "Q" + i, options: ["a", "b", "c", "d"], correct: i % 4, explain: "" }));
@@ -73,5 +74,5 @@ function player(off, careful) {
 }
 const beginner = player(0.14, false), expert = player(0.045, true);
 console.log("First-time player: " + beginner.text + "\nPractised player:  " + expert.text + "\nSaved: near the middle " + Math.round(mid * 100) + "%, top corner " + Math.round(corner * 100) + "%, bottom corner " + Math.round(low * 100) + "%. Whole goal: good power " + Math.round(firm * 100) + "%, slow " + Math.round(weak * 100) + "%");
-ok(beginner.rate >= 0.27 && beginner.rate <= 0.39, "a first-time player should score about 30 to 35%"); ok(expert.rate >= 0.58 && expert.rate <= 0.72, "a practised player should score about 65%");
+ok(beginner.rate >= 0.22 && beginner.rate <= 0.34, "a first-time player should score about 25 to 30%"); ok(expert.rate >= 0.52 && expert.rate <= 0.65, "a practised player should score about 58%");
 console.log(bad ? bad + " problems" : "All tests passed."); process.exit(bad ? 1 : 0);
