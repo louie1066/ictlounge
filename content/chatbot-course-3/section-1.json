@@ -34,7 +34,7 @@
       "    m = message(\"user\", q)",
       "    print(\"  AI:\", ask_ai([m]))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Q: How much is a ticket?\n  Rules: A ticket is 5 coins.\n  AI: Sure! Tell me more.\nQ: Where is the toilet?\n  Rules: Turn left at the shark.\n  AI: Good question! Tell me more.\nQ: Do sharks have bones?\n  Rules: (no rule)\n  AI: Good question! Sharks have no bones.\nQ: Tell me about the moon\n  Rules: (no rule)\n  AI: Let me see. The Moon has almost no air.\nQ: I like jam\n  Rules: (no rule)\n  AI: Good question! I could talk about that all day.</code></pre><ul><li><code>get_reply()</code> is your rule finder from Chatbots Intermediate. It gives back <code>\"\"</code> when no rule matches.</li><li><code>ask_ai()</code> sends a message to the pretend AI and gets a reply.</li><li><code>message()</code> wraps your question so that the AI can read it. Lesson 2 explains it.</li><li>To run this on your own computer, download <a href=\"../files/chatbot-course-3/chat_ai.py\" download>chat_ai.py</a>, <a href=\"../files/chatbot-course-3/ai_kit.py\" download>ai_kit.py</a> and <a href=\"../files/chatbot-course-2/bot_kit.py\" download>bot_kit.py</a> into the folder of your program.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Q: How much is a ticket?\n  Rules: A ticket is 5 coins.\n  AI: Good question! I could talk about that all day.\nQ: Where is the toilet?\n  Rules: Turn left at the shark.\n  AI: Let me see. That sounds fun.\nQ: Do sharks have bones?\n  Rules: (no rule)\n  AI: Sure! Sharks have no bones.\nQ: Tell me about the moon\n  Rules: (no rule)\n  AI: Let me see. The Moon has almost no air.\nQ: I like jam\n  Rules: (no rule)\n  AI: Good question! I could talk about that all day.</code></pre><ul><li><code>get_reply()</code> is your rule finder from Chatbots Intermediate. It gives back <code>\"\"</code> when no rule matches.</li><li><code>ask_ai()</code> sends a message to the pretend AI and gets a reply.</li><li><code>message()</code> wraps your question so that the AI can read it. Lesson 2 explains it.</li><li>To run this on your own computer, download <a href=\"../files/chatbot-course-3/chat_ai.py\" download>chat_ai.py</a>, <a href=\"../files/chatbot-course-3/ai_kit.py\" download>ai_kit.py</a> and <a href=\"../files/chatbot-course-2/bot_kit.py\" download>bot_kit.py</a> into the folder of your program.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -422,7 +422,7 @@
       "    m = message(\"user\", \"I like jam\")",
       "    print(ask_ai([m]))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Sure! That sounds fun.\nLet me see. Tell me more.\nSure! That sounds fun.</code></pre><ul><li>The pretend AI picks some of its words by chance.</li><li>A real AI can also give different replies to the same question.</li><li>A rule gives the same reply every time. It is very loyal, and a bit boring.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Good question! Tell me more.\nGood question! Tell me more.\nGood question! I could talk about that all day.</code></pre><ul><li>The pretend AI picks some of its words by chance.</li><li>A real AI can also give different replies to the same question.</li><li>A rule gives the same reply every time. It is very loyal, and a bit boring.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -799,7 +799,7 @@
       "m = message(\"user\", q)",
       "print(ask_ai([m]))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Ask: How many hearts has an octopus?\nGood question! An octopus has three hearts.</code></pre><ul><li>Your words go into <code>message()</code>, and the message goes into <code>ask_ai()</code>.</li><li>The square brackets in <code>[m]</code> make a list with one message. Lesson 2 shows why.</li><li>For a topic it does not know, the pretend AI just chats.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Ask: How many hearts has an octopus?\nLet me see. An octopus has three hearts.</code></pre><ul><li>Your words go into <code>message()</code>, and the message goes into <code>ask_ai()</code>.</li><li>The square brackets in <code>[m]</code> make a list with one message. Lesson 2 shows why.</li><li>For a topic it does not know, the pretend AI just chats.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -2463,7 +2463,7 @@
       "    messages = [message(\"user\", msg)]",
       "    say(ask_ai(messages))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: Do sharks have bones?\nBiscuit: Good question! Sharks have no bones.\nYou: I like jam\nBiscuit: Sure! That sounds fun.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li>Each thing you type becomes one <strong>message</strong>.</li><li><code>ask_ai()</code> gets the message in a list and gives back a reply.</li><li>This program imports only <code>chat_ai.py</code>. It has its own copy of <code>message()</code>.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: Do sharks have bones?\nBiscuit: Good question! Sharks have no bones.\nYou: I like jam\nBiscuit: Let me see. That sounds fun.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li>Each thing you type becomes one <strong>message</strong>.</li><li><code>ask_ai()</code> gets the message in a list and gives back a reply.</li><li>This program imports only <code>chat_ai.py</code>. It has its own copy of <code>message()</code>.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -2727,7 +2727,7 @@
       "reply = ask_ai(messages)",
       "print(reply)"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Let me see. The Moon has almost no air.</code></pre><ul><li>The square brackets make a list.</li><li><code>ask_ai(messages)</code> reads the list and returns the reply as a text.</li><li>Real AI services also take a list of messages, though the details differ.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Good question! The Moon has almost no air.</code></pre><ul><li>The square brackets make a list.</li><li><code>ask_ai(messages)</code> reads the list and returns the reply as a text.</li><li>Real AI services also take a list of messages, though the details differ.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -5519,7 +5519,7 @@
       "    ]",
       "    say(ask_ai(messages))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: Hello!\nBiscuit: Ahoy! That sounds fun.\nYou: Can you help with my homework?\nBiscuit: Arrr! I can't discuss that.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li>The reply starts like a pirate.</li><li>The homework question gets <code>I can't discuss that.</code> A pirate has standards.</li><li>Both come from the text called <code>system</code> near the top.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: Hello!\nBiscuit: Yo ho! Tell me more.\nYou: Can you help with my homework?\nBiscuit: Arrr! I can't discuss that.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li>The reply starts like a pirate.</li><li>The homework question gets <code>I can't discuss that.</code> A pirate has standards.</li><li>Both come from the text called <code>system</code> near the top.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -6292,7 +6292,7 @@
       "    s = message(\"system\", system)",
       "    print(who, \"-\", ask_ai([s, q]))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>pirate - Arrr! That sounds fun.\nrobot - Beep. Tell me more.\nqueen - How royal. I could talk about that all day.</code></pre><ul><li>The pretend AI knows five characters: <code>pirate</code>, <code>robot</code>, <code>queen</code>, <code>ghost</code> and <code>wizard</code>.</li><li>It spots the word in the system prompt and uses that character's opening words.</li><li>A real AI can play far more characters, and can change its whole style.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>pirate - Arrr! Tell me more.\nrobot - Beep. Tell me more.\nqueen - How royal. That sounds fun.</code></pre><ul><li>The pretend AI knows five characters: <code>pirate</code>, <code>robot</code>, <code>queen</code>, <code>ghost</code> and <code>wizard</code>.</li><li>It spots the word in the system prompt and uses that character's opening words.</li><li>A real AI can play far more characters, and can change its whole style.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -6666,7 +6666,7 @@
       "]",
       "print(ask_ai(messages))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Tssss! That sounds fun.</code></pre><ul><li>The pretend AI picks one of the <code>Start with:</code> lines.</li><li>Each of these lines must be a line of its own.</li><li><code>Start with:</code> wins over the five names it knows.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Click! That sounds fun.</code></pre><ul><li>The pretend AI picks one of the <code>Start with:</code> lines.</li><li>Each of these lines must be a line of its own.</li><li><code>Start with:</code> wins over the five names it knows.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -7037,7 +7037,7 @@
       "    q = message(\"user\", text)",
       "    print(ask_ai([s, q]))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Let me see. I can't discuss that.\nGood question! Tell me more.</code></pre><ul><li>The pretend AI looks for the words <code>Never talk about</code>.</li><li>It bans the <strong>one word</strong> that comes next. Here that word is <code>cheese</code>.</li><li>It looks for those letters anywhere, so a ban on <code>art</code> would also block <code>heart</code>.</li><li>A real AI reads the whole instruction and tries to follow its meaning.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Good question! I can't discuss that.\nLet me see. I could talk about that all day.</code></pre><ul><li>The pretend AI looks for the words <code>Never talk about</code>.</li><li>It bans the <strong>one word</strong> that comes next. Here that word is <code>cheese</code>.</li><li>It looks for those letters anywhere, so a ban on <code>art</code> would also block <code>heart</code>.</li><li>A real AI reads the whole instruction and tries to follow its meaning.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -9122,7 +9122,7 @@
       "    messages = [message(\"user\", msg)]",
       "    say(ask_ai(messages))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: My name is Zoe\nBiscuit: Sure! Hello, Zoe.\nYou: What is my name?\nBiscuit: Let me see. I don't know your name.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li>The bot says hello to your name, then has no idea what it was.</li><li>Each time round the loop, <code>messages</code> is a brand new list with one message.</li><li>A goldfish would be offended by the comparison.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: My name is Zoe\nBiscuit: Good question! Hello, Zoe.\nYou: What is my name?\nBiscuit: Good question! I don't know your name.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li>The bot says hello to your name, then has no idea what it was.</li><li>Each time round the loop, <code>messages</code> is a brand new list with one message.</li><li>A goldfish would be offended by the comparison.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -9356,7 +9356,7 @@
       "]",
       "print(ask_ai(messages))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Good question! Your name is Zoe.</code></pre><ul><li>The list holds what you said, what the bot replied and your new question.</li><li>The pretend AI searches the messages it gets for <code>My name is</code>.</li><li>Now it can answer.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Sure! Your name is Zoe.</code></pre><ul><li>The list holds what you said, what the bot replied and your new question.</li><li>The pretend AI searches the messages it gets for <code>My name is</code>.</li><li>Now it can answer.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -10483,7 +10483,7 @@
       "    messages.append(new)",
       "    say(reply)"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: My name is Zoe\nBiscuit: Yo ho! Hello, Zoe.\nYou: What is my name?\nBiscuit: Yo ho! Your name is Zoe.\nYou: What did you just say?\nBiscuit: Ahoy! I said: Yo ho! Your name is Zoe.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li><code>messages</code> starts with the system prompt, and is never emptied.</li><li>Two messages are added each turn: yours and the reply.</li><li><code>What did you just say?</code> makes the pretend AI repeat the newest reply it can see.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>You: My name is Zoe\nBiscuit: Arrr! Hello, Zoe.\nYou: What is my name?\nBiscuit: Yo ho! Your name is Zoe.\nYou: What did you just say?\nBiscuit: Arrr! I said: Yo ho! Your name is Zoe.\nYou: bye\nBiscuit: Bye!</code></pre><ul><li><code>messages</code> starts with the system prompt, and is never emptied.</li><li>Two messages are added each turn: yours and the reply.</li><li><code>What did you just say?</code> makes the pretend AI repeat the newest reply it can see.</li></ul>",
      "new": [
       10,
       16,
@@ -12589,7 +12589,7 @@
       "    new = message(\"assistant\", reply)",
       "    messages.append(new)"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>2 Arrr! Tell me more.\n4 Ahoy! Hello, Zoe.\n6 Ahoy! That sounds fun.\n8 Arrr! I could talk about that all day.\n10 Good question! Tell me more.\n12 Sure! Tell me more.\n14 Let me see. I don't know your name.</code></pre><ul><li>Up to 8 messages, Biscuit talks like a pirate.</li><li>At 10, the system prompt is one of the messages that no longer fit. The pirate is gone.</li><li>Later the message with the name falls out too, so the last reply does not know it.</li><li>Nothing was deleted from your list. The pretend AI just did not read that far back.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>2 Ahoy! Tell me more.\n4 Arrr! Hello, Zoe.\n6 Yo ho! Tell me more.\n8 Ahoy! I could talk about that all day.\n10 Sure! Tell me more.\n12 Let me see. That sounds fun.\n14 Sure! I don't know your name.</code></pre><ul><li>Up to 8 messages, Biscuit talks like a pirate.</li><li>At 10, the system prompt is one of the messages that no longer fit. The pirate is gone.</li><li>Later the message with the name falls out too, so the last reply does not know it.</li><li>Nothing was deleted from your list. The pretend AI just did not read that far back.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",
@@ -13111,7 +13111,7 @@
       "    messages.append(new)",
       "    say(reply)"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Your name? Zoe\nYou: Hello!\nBiscuit: Ahoy! That sounds fun.\nYou: I like jam\nBiscuit: Arrr! Tell me more.\nYou: I like rain\nBiscuit: Arrr! I could talk about that all day.\nYou: I like socks\nBiscuit: Yo ho! I could talk about that all day.\nYou: I like hats\nBiscuit: Ahoy! That sounds fun.\nYou: What is my name?\nBiscuit: Yo ho! Your name is Zoe.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li><code>trim(messages, 6)</code> keeps 7 messages at most, safely under the limit of 8.</li><li><code>\"\\n\"</code> puts the name on a new line of the system prompt.</li><li>The pretend AI looks for the words <code>The user's name is</code> there.</li><li>In this run, five messages go by and Biscuit still knows.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Your name? Zoe\nYou: Hello!\nBiscuit: Yo ho! That sounds fun.\nYou: I like jam\nBiscuit: Arrr! Tell me more.\nYou: I like rain\nBiscuit: Yo ho! That sounds fun.\nYou: I like socks\nBiscuit: Yo ho! That sounds fun.\nYou: I like hats\nBiscuit: Yo ho! I could talk about that all day.\nYou: What is my name?\nBiscuit: Ahoy! Your name is Zoe.\nYou: bye\nBiscuit: Bye Zoe</code></pre><ul><li><code>trim(messages, 6)</code> keeps 7 messages at most, safely under the limit of 8.</li><li><code>\"\\n\"</code> puts the name on a new line of the system prompt.</li><li>The pretend AI looks for the words <code>The user's name is</code> there.</li><li>In this run, five messages go by and Biscuit still knows.</li></ul>",
      "new": [
       17,
       18,
@@ -14829,7 +14829,7 @@
       "messages.append(message(\"user\", q))",
       "print(ask_ai(messages))"
      ],
-     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Poof! Tell me more.\nPoof! I said: Poof! Tell me more.</code></pre><ul><li>The first reply goes back into the list as <code>assistant</code>.</li><li>So the pretend AI can see what it said, and repeats it.</li><li>The second reply gets a wizard opening of its own, in front of <code>I said:</code>.</li></ul>",
+     "after": "<p class=\"pc-new-note pc-new-note--out\">One possible chat</p><pre class=\"pc-code pc-vfile-text\" tabindex=\"0\" role=\"region\" aria-label=\"One possible chat\"><code>Abracadabra! That sounds fun.\nAbracadabra! I said: Abracadabra! That sounds fun.</code></pre><ul><li>The first reply goes back into the list as <code>assistant</code>.</li><li>So the pretend AI can see what it said, and repeats it.</li><li>The second reply gets a wizard opening of its own, in front of <code>I said:</code>.</li></ul>",
      "vfiles": {
       "chat_ai.py": [
        "# chat_ai.py",

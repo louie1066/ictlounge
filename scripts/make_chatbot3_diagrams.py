@@ -135,7 +135,7 @@ def four_routes():
     s.add(box(96, 240, 140, 92, ("Router",), "purple", 30))
     s.add(L("M168 240H208", TONES["grey"][2], 6), L("M208 66V414", TONES["grey"][2], 6))
     for y, name, tone in zip((66, 182, 298, 414), ("serious", "rule", "fact", "ai"), ("teal", "blue", "green", "purple")):
-        s.add(arrow(208, y, 336, y, tone, 7), word(270, y - 14, name, tone, 25, mono=True), panel(344, y - 52, 280, 104, tone, 18))
+        s.add(arrow(208, y, 336, y, tone, 7), word(262, y - 21, name, tone, 25, mono=True), panel(344, y - 52, 280, 104, tone, 18))
     s.add(word(484, 40, "Fixed reply:", "teal", 21), word(484, 73, "Please tell", "teal", 26), word(484, 103, "an adult.", "teal", 26))
     s.add(G(394, 182, 1.0, book("#2360d8")), word(438, 191, "Rule book", "blue", 26, "start"))
     s.add(G(392, 300, .9, clipboard()), word(432, 307, "Checked facts", "green", 24, "start"))
@@ -191,7 +191,7 @@ def five_times():
     s.add(T(109, 218, "When do", 26), T(109, 250, "you open?", 26))
     for i, t in enumerate(("Arrr!", "Ahoy!", "Yo ho!", "Arrr!", "Ahoy!")):
         y = 48 + i * 80
-        s.add(arrow(210, 176 + i * 16, 264, y, "purple", 5), bubble(272, y - 30, 296, 60, (f"{t} We open at ten.",), "none", "green", 22, True), G(603, y, 1, tick(21)))
+        s.add(arrow(210, 176 + i * 16, 254, y, "purple", 5), bubble(272, y - 30, 296, 60, (f"{t} We open at ten.",), "none", "green", 22, True), G(603, y, 1, tick(21)))
     s.add(pill(320, 446, "Pass rate: 5 out of 5", "green", 27))
     s.save("run-it-five-times.svg")
 

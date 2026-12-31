@@ -1,5 +1,5 @@
 """Writes Chatbots Advanced (content/chatbot-course-3): course.json, and each section from make_chatbot3_course_s1.py and _s2.py.
-Run this after a change of words, then generate.py, then test_chatbot_course.py --course3.
+Run this after a change of words, then make_chatbot3_diagrams.py (pictures), then generate.py, then test_chatbot_course.py --course3.
 Never edit the JSON. "make_chatbot3_course.py 2" writes Section 2 only."""
 import importlib
 import json

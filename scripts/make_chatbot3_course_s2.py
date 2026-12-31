@@ -1201,7 +1201,7 @@ L11 = lesson(
         terms=[term("Pass rate", "How many times a test passes out of all the times you run it.", "5 out of 5", "5 out of 5")],
         cheat=cheat(("for turn in range(5):", "Runs the test five times.")),
         image=pic3("run-it-five-times.svg", "One test card, When do you open, sends five arrows to five reply bubbles. Each bubble starts with a "
-                   "different pirate word, says We open at ten and has a green tick. A label underneath reads Pass rate: 5 out of 5.")),
+                   "pirate word picked at random, says We open at ten and has a green tick. A label underneath reads Pass rate: 5 out of 5.")),
     predict(
         code('''
 from ai_kit import message
