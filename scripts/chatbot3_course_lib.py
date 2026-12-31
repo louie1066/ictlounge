@@ -169,8 +169,9 @@ facts = {
 }
 ''')
 SERIOUS = code('''
-serious = ["hurt", "hurting", "danger",
-           "unsafe", "scared", "bullied",
+serious = ["hurt", "hurts", "hurting",
+           "danger", "unsafe",
+           "scared", "bullied",
            "emergency"]
 serious_reply = ("I am only a program. "
                  "Please tell an adult "
@@ -181,12 +182,12 @@ first = message("system", system)
 while True:
     msg = input("You: ")
     words = clean(msg)
-    if "bye" in words:
-        say("Bye!")
-        break
     way = route(words, rules, facts)
     if way == "serious":
         say(serious_reply)
+    elif "bye" in words:
+        say("Bye!")
+        break
     elif way == "rule":
         say(get_reply(words, rules))
     elif way == "fact":
@@ -350,14 +351,15 @@ say("Welcome, " + name)
 while True:
     msg = input("You: ")
     words = clean(msg)
+    way = route(words, rules, facts)
+    if way == "serious":
+        say(serious_reply)
+        continue
     if "bye" in words:
         say("Bye " + name)
         break
-    way = route(words, rules, facts)
     reply = ""
-    if way == "serious":
-        reply = serious_reply
-    elif way == "rule":
+    if way == "rule":
         reply = get_reply(words, rules)
     elif way == "fact":
         reply = get_reply(words, facts)

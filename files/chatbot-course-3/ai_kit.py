@@ -15,8 +15,9 @@ def trim(messages, keep):
     return first + newest
 
 # --- Lesson 7 ---
-serious = ["hurt", "hurting", "danger",
-           "unsafe", "scared", "bullied",
+serious = ["hurt", "hurts", "hurting",
+           "danger", "unsafe",
+           "scared", "bullied",
            "emergency"]
 serious_reply = ("I am only a program. "
                  "Please tell an adult "
