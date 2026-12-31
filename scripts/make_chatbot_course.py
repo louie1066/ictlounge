@@ -30,6 +30,10 @@ COURSE = {
         "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
         "<strong>Certificate:</strong> finish the last lesson to claim it.",
     ],
+    "next_course": {
+        "href": "../chatbot-course-2/index.html",
+        "label": "Next: Chatbots Intermediate",
+    },
     "sections": [],
 }
 
