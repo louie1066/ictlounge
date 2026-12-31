@@ -17,7 +17,7 @@
   // The Question cards are drawn over the snakes and ladders, so every one is the same size and can be seen.
   function card(n) {
     const c = E.centre(n), x = (c.x - 0.5) * 100, y = (c.y - 0.5) * 100;
-    return '<g transform="translate(' + (x + 56) + " " + (y + 57) + ') rotate(6)"><rect x="-24" y="-31" width="48" height="62" rx="8" fill="' + INK + '" opacity=".35" transform="translate(3 4)"/><rect x="-24" y="-31" width="48" height="62" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="3.500"/><rect x="-18" y="-25" width="36" height="50" rx="4" fill="#6a35e8"/><text class="sl-q" y="16">?</text></g>';
+    return '<g transform="translate(' + (x + 56) + " " + (y + 57) + ') rotate(6) scale(0.85)"><rect x="-24" y="-31" width="48" height="62" rx="8" fill="' + INK + '" opacity=".35" transform="translate(3 4)"/><rect x="-24" y="-31" width="48" height="62" rx="8" fill="#fff" stroke="' + INK + '" stroke-width="3.500"/><rect x="-18" y="-25" width="36" height="50" rx="4" fill="#6a35e8"/><text class="sl-q" y="16">?</text></g>';
   }
   // Numbers sit in the top left corner, above the snakes and ladders, with an edge in the square's colour so they can always be read.
   function number(n) {
