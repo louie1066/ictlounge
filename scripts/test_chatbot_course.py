@@ -1,6 +1,7 @@
 """Runs Chatbots Basic in the site's own Python tool (js/py-course.js in Chrome), without a full build:
   python3 scripts/test_chatbot_course.py [section numbers]             Chatbots Basic
   python3 scripts/test_chatbot_course.py --course2 [section numbers]   Chatbots Intermediate (make_chatbot2_course.py)
+  python3 scripts/test_chatbot_course.py --course3 [section numbers]   Chatbots Advanced (make_chatbot3_course.py)
 Every example must show the output printed in the lesson, every starter must fail and every solution must pass, and every "predict"
 program must run. Run make_chatbot_course.py first. Needs playwright and Google Chrome."""
 import functools
@@ -16,12 +17,12 @@ from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-TWO = "--course2" in sys.argv
-lib = importlib.import_module("chatbot2_course_lib" if TWO else "chatbot_course_lib")
-MAKER, SLUG = ("make_chatbot2_course_s", "chatbot-course-2") if TWO else ("make_chatbot_course_s", "chatbot-course")
+WHICH = "3" if "--course3" in sys.argv else "2" if "--course2" in sys.argv else ""
+lib = importlib.import_module(f"chatbot{WHICH}_course_lib")
+MAKER, SLUG = f"make_chatbot{WHICH}_course_s", "chatbot-course" + (WHICH and "-" + WHICH)
 import generate as G
 
-numbers = [int(a) for a in sys.argv[1:] if a.isdigit()] or [1, 2, 3]
+numbers = [int(a) for a in sys.argv[1:] if a.isdigit()] or ([1, 2] if WHICH == "3" else [1, 2, 3])
 bad = []
 
 
@@ -79,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
             course = {**G.PC_COURSE_SETUP[SLUG], "slug": SLUG, "title": "Chatbots"}
             section = {"number": n, "title": "Test", "lessons": L, "course": course}
             course["sections"] = [section]
-            (G.CHATCOURSE2 if TWO else G.CHATCOURSE).update(course)
+            getattr(G, "CHATCOURSE" + WHICH).update(course)
             for lesson in L:
                 lesson["lang"] = "python"
                 (tmp / "c" / f"{lesson['id']}.html").write_text(page_html(lesson, section), encoding="utf-8")
