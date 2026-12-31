@@ -14,6 +14,8 @@
   const rnd = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
   const same = (a, b) => a.normalize("NFKC").toLowerCase().replace(/\s+/g, "") === b.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const ROLL_SECONDS = 20;   // also ROLL_MS in worker/board-room.js
+  let rollTimer = 0, rollSeq = -1, rollTick = null;
   const character = (i, cls) => KIND.plain ? "" : C.svg(i, cls);   // plain: a game with names only (Penalty Shootout)
   // Each player has a colour of their own, whatever their character looks like: orange, blue, lime and pink. Used for borders, glows and names.
   const COLOURS = ["#ffa02e", "#3fd8ff", "#a6f04a", "#ff86c8"], ring = (p) => "--ring:" + COLOURS[p.col % 4];
@@ -150,7 +152,26 @@
     b.classList.toggle("sl-go", !KIND.name);   // the big "roll now" signal, only in Snakes and Ladders (css/snakes.css)
     if (note !== undefined) $("[data-note]").textContent = note;
     if (can && !$(".bq-ask")) b.focus({ preventScroll: true });
+    rollClock();
   }
+  // Nobody is left waiting: with two or more players the dice roll by themselves after ROLL_SECONDS. The button counts down the last
+  // 10. It stops while "End the game?" is open. On separate devices, if the player's own screen does nothing, another screen asks.
+  function rollClock() {
+    const G = view.game, seq = view.seq;
+    if (KIND.name || G.phase !== "roll" || G.players.length < 2 || busy) return stopRoll();   // Snakes and Ladders only
+    if (rollSeq !== seq) { stopRoll(); rollSeq = seq; let last = performance.now(), spent = 0, asked = 0;
+      rollTick = () => {
+        if (!box || !driver) return stopRoll();
+        const now = performance.now(), b = $("[data-roll]"); if (!$(".bq-ask")) spent += (now - last) / 1000; last = now;
+        const left = Math.ceil(ROLL_SECONDS - spent); if (!b) return;
+        if (!b.disabled) { if (left <= 0) return rollNow(); if (left <= 10) b.textContent = (G.bonus ? "Roll again" : "Roll the dice") + " (" + left + ")"; }
+        else if (driver.online && left <= -5 && now - asked > 3000) { asked = now; driver.idle(seq); }
+      };
+      rollTimer = setInterval(() => rollTick(), 250);
+    }
+    rollTick();
+  }
+  function stopRoll() { clearInterval(rollTimer); rollSeq = -1; }
   // Puts a piece on a point of the board (in squares), or on its own square. Its name stays inside the edges of the board.
   function move(i, point) {
     const el = stage.querySelector('[data-piece="' + i + '"]'), at = B.place(point), half = tagSize(el).w / 2; el.style.left = at.x * 100 + "%"; el.style.top = at.y * 100 + "%";
@@ -194,6 +215,7 @@
   const quick = () => BQ.calm || document.hidden || queue.length > 2;   // no animation: reduced motion, a hidden tab, or a screen that has fallen behind
   const pace = (ms) => (queue.some((s) => s.event) ? ms / 2 : ms);   // twice as fast while the next move is already waiting
   async function show(s) {
+    stopRoll();
     const old = view, ev = s.event; view = s;
     if (ev && ev.kind === "changing" && s.played) return s.me ? newQuestions(s) : undefined;
     if (ev && ev.kind === "left") return left(s, ev.name);
@@ -381,7 +403,7 @@
     let link = null, sent = false, over = false; view = null; open(); BQ.sound.wake(); message("Connecting...", "");
     const upload = (qs) => { link.send({ t: "quiz", limit: limit, each: each, bounce: bounce, quiz: { title: KIND.name || "Snakes and Ladders", questions: qs.map((q) => ({ q: q.q, options: q.options, correct: q.correct, explain: q.explain, alt: q.alt })) } }); qs.forEach((q, i) => { if (q.img) link.send({ t: "img", i: i, data: q.img }); }); link.send({ t: "loaded" }); };
     const d = driver = {
-      online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), shoot: (aimed, powered) => link.send({ t: "shoot", n: view.seq, aimed: aimed, powered: powered }), again: () => link.send({ t: "again" }), skip: (n) => link.send({ t: "next", n: n }), begin: () => link.send({ t: "start" }), without: (i, name) => link.send({ t: "without", i: i, name: name }),
+      online: true, code: code, image: () => "", roll: () => link.send({ t: "roll", n: view.seq }), answer: (c) => link.send({ t: "answer", n: view.seq, c: c }), late: () => link.send({ t: "late", n: view.seq }), idle: (n) => link.send({ t: "idle", n: n }), shoot: (aimed, powered) => link.send({ t: "shoot", n: view.seq, aimed: aimed, powered: powered }), again: () => link.send({ t: "again" }), skip: (n) => link.send({ t: "next", n: n }), begin: () => link.send({ t: "start" }), without: (i, name) => link.send({ t: "without", i: i, name: name }),
       pick: (c) => link.send({ t: "pick", c: c }), ready: (name) => link.send({ t: "ready", name: name }),
       change: () => { link.send({ t: "changing" }); hide(); page.change(view.seats.slice(1).map((s) => s.name)); },
       next: (qs, secs, count, back) => { questions = qs; limit = secs; each = count; bounce = back; images = {}; reveal(); message("Starting the next game...", ""); upload(qs); },
