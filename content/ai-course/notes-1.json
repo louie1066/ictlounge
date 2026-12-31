@@ -1,0 +1,335 @@
+{
+ "title": "Section 1 Notes: What Is AI?",
+ "summary": "Easy notes on what AI is, how it differs from a simple program, what it cannot do, its history and safe use, with examples and questions.",
+ "concepts": [
+  {
+   "id": "meet-ai",
+   "lesson": "meet-ai",
+   "title": "Meet AI",
+   "intro": "<p><strong>AI</strong> means <strong>artificial intelligence</strong>. <strong>Software</strong> means the programs on a computer or phone.</p>",
+   "terms": [
+    {
+     "term": "Artificial intelligence (AI)",
+     "say": "Software that does jobs which normally need human thinking.",
+     "eg": "Knowing a face in a photo"
+    },
+    {
+     "term": "Prompt",
+     "say": "What you type to an AI to ask for something.",
+     "eg": "Tell me about bees"
+    }
+   ],
+   "steps": [
+    "Type a short, clear prompt.",
+    "Read the reply.",
+    "If it is not what you need, add more detail."
+   ],
+   "images": [
+    {
+     "src": "ai-course/ai-around-you-2.svg",
+     "alt": "Four everyday uses of AI: face unlock on a phone, a junk mail filter, video suggestions and a map that guesses travel time.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "asking for quiz ideas",
+    "intro": "<p>You want help with a class quiz about rivers.</p>",
+    "explain": [
+     "The prompt <strong>Rivers</strong> makes the AI guess what you want.",
+     "<strong>Write 3 easy quiz questions about rivers</strong> says what to make, how many and how hard."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "AI is always a robot with a body.",
+     "why": "AI is software. It can work inside a phone or a website.",
+     "right": "Some robots use AI, but AI does not need a robot."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Spot the job",
+     "task": "<p>A phone turns your speech into text. Why might this use AI?</p>",
+     "solution": [
+      "Understanding speech normally needs human thinking."
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "Better prompt",
+     "task": "<p>Improve this prompt: <strong>Animals</strong>.</p>",
+     "solution": [
+      "For example: Tell me 3 facts about how owls hunt."
+     ]
+    }
+   ],
+   "remember": [
+    "AI is software that does jobs which normally need human thinking.",
+    "A prompt is what you type to an AI.",
+    "Nibble is a practice AI, not a real one."
+   ]
+  },
+  {
+   "id": "ai-or-not",
+   "lesson": "ai-or-not",
+   "title": "AI or just a program?",
+   "intro": "<p>Some programs only follow rules that a person wrote. Many AI programs find patterns in <strong>examples</strong>.</p>",
+   "terms": [
+    {
+     "term": "Machine learning",
+     "say": "A way of making software that finds patterns in examples.",
+     "eg": "A junk mail filter"
+    },
+    {
+     "term": "Program",
+     "say": "A list of instructions that a computer follows."
+    }
+   ],
+   "steps": [
+    "Could one short, simple rule do the job? Then it is probably just a program.",
+    "Does it cope with things that are different every time? Then it is probably AI."
+   ],
+   "images": [
+    {
+     "src": "ai-course/program-or-ai-2.svg",
+     "alt": "On the left, a person writes a rule for a lamp timer. On the right, software studies many photos of cats and dogs and finds a pattern.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a bird table camera",
+    "intro": "<p>One camera takes a photo every hour. Another names the kind of bird in each photo.</p>",
+    "explain": [
+     "A photo every hour follows one simple rule, so that is probably just a program.",
+     "Birds look different in every photo, so naming them is probably AI."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "It has a screen and buttons, so it must be AI.",
+     "why": "Looks do not tell you how it works.",
+     "right": "Ask how it decides what to do."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The barrier",
+     "task": "<p>A car park barrier lifts when you press a button. AI or just a program?</p>",
+     "solution": [
+      "Probably just a program.",
+      "One simple rule can do it: if the button is pressed, lift."
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "Leaf app",
+     "task": "<p>An app studied many named photos of leaves. Now it names new ones. What is this way of making software called?</p>",
+     "solution": [
+      "Machine learning."
+     ]
+    }
+   ],
+   "remember": [
+    "A program follows instructions.",
+    "Machine learning finds patterns in many examples.",
+    "A machine can be useful without being AI."
+   ]
+  },
+  {
+   "id": "what-ai-can-and-cannot-do",
+   "lesson": "what-ai-can-and-cannot-do",
+   "title": "What AI can and cannot do",
+   "intro": "<p>Today's AI can be very good at a job it was built and trained for. This is called <strong>narrow AI</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">AI can often</th><th scope=\"col\">AI cannot be trusted to</th></tr></thead><tbody><tr><td>Find patterns in huge numbers of photos</td><td>Always be right</td></tr><tr><td>Write a first draft in seconds</td><td>Know what happened in your day</td></tr><tr><td>Translate between many languages</td><td>Care about how you feel</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Narrow AI",
+     "say": "AI that does certain kinds of job, not everything a person can do.",
+     "eg": "A chess program"
+    },
+    {
+     "term": "General AI",
+     "say": "The idea of an AI that could do every job a person can."
+    }
+   ],
+   "steps": [
+    "Ask if your question fits the job the AI was built for.",
+    "Check important facts somewhere else."
+   ],
+   "images": [],
+   "example": {
+    "title": "the flower app",
+    "intro": "<p>An app was trained to name garden flowers. You show it a photo of a shoe.</p>",
+    "explain": [
+     "A shoe is outside the job the app was trained for.",
+     "The app may still give a flower name, and sound sure. Do not trust it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The chatbot wrote sorry, so it feels bad.",
+     "why": "It produced words that fit. It has no feelings.",
+     "right": "A kind word from AI does not show a feeling."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which kind?",
+     "task": "<p>An AI makes pictures from words. Is it narrow AI or general AI?</p>",
+     "solution": [
+      "Narrow AI.",
+      "It does certain kinds of job, not everything a person can do."
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "Snow day",
+     "task": "<p>A chatbot says firmly that your school is closed tomorrow. What should you do?</p>",
+     "solution": [
+      "Check the school's own message or ask a parent.",
+      "A sure-sounding answer can still be wrong."
+     ]
+    }
+   ],
+   "remember": [
+    "Today's AI is good at some jobs, not at everything.",
+    "AI has no feelings and does not understand as you do.",
+    "A sure-sounding answer can still be wrong."
+   ]
+  },
+  {
+   "id": "a-very-short-history",
+   "lesson": "a-very-short-history",
+   "title": "A very short history of AI",
+   "intro": "<p>AI is not brand new. A 1955 plan used the words <strong>artificial intelligence</strong>.</p>",
+   "terms": [
+    {
+     "term": "Turing test",
+     "say": "A game where a judge chats by typing and tries to tell a machine from a person."
+    }
+   ],
+   "steps": [
+    "1950: Turing asks if machines can think.",
+    "1956: the Dartmouth summer project is held.",
+    "1997: Deep Blue beats the chess champion Garry Kasparov.",
+    "2012: software gets far better at naming things in photos.",
+    "2022: chat assistants become popular."
+   ],
+   "images": [
+    {
+     "src": "ai-course/ai-timeline-2.svg",
+     "alt": "A timeline of AI: 1950 Turing's question, 1956 the Dartmouth summer project, 1997 the chess win, 2012 better photo naming, 2022 popular chat assistants.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "counting the years",
+    "intro": "<p>How long did it take to get from Turing's question to popular chat assistants?</p>",
+    "explain": [
+     "The question was asked in 1950. Chat assistants became popular in 2022.",
+     "2022 - 1950 = 72 years."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "AI began in 2022.",
+     "why": "Chat assistants became popular then, but the work is much older.",
+     "right": "AI became a subject that people study in 1956."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which first?",
+     "task": "<p>Which came first, the chess win or popular chat assistants? By how many years?</p>",
+     "solution": [
+      "The chess win, by 25 years (1997 and 2022)."
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "The judge",
+     "task": "<p>A machine does well in a Turing test. Does this prove that it has feelings?</p>",
+     "solution": [
+      "No. Passing does not prove that a machine thinks or feels."
+     ]
+    }
+   ],
+   "remember": [
+    "1950: Turing asks whether machines can think.",
+    "1956: the Dartmouth project starts AI as a subject.",
+    "1997 chess, 2012 photos, 2022 chat assistants."
+   ]
+  },
+  {
+   "id": "using-real-ai-safely",
+   "lesson": "using-real-ai-safely",
+   "title": "Using real AI safely",
+   "intro": "<p>You do not need a real AI for this course. Age rules differ and can change. See the lesson <a href=\"using-real-ai-safely.html\">Using Real AI Safely</a>.</p>",
+   "terms": [
+    {
+     "term": "Personal data",
+     "say": "Facts that show who someone is or how to reach them.",
+     "eg": "A home address"
+    }
+   ],
+   "steps": [
+    "Check the age rule and follow your school's rules.",
+    "Ask a parent or teacher first.",
+    "Take personal data out of your prompt."
+   ],
+   "images": [
+    {
+     "src": "ai-course/keep-private-2.svg",
+     "alt": "A shield. Keep private: passwords, addresses, phone numbers and photos of people. Safe to ask: questions about topics such as bees and the Moon.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "an invitation",
+    "intro": "<p>You want help to invite a friend to study with you.</p>",
+    "explain": [
+     "Your draft prompt has your friend's full name and your address. Delete them.",
+     "Send: <strong>Write a short, friendly invitation to a study session.</strong>",
+     "Add the name later, without the AI."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I only want a caption, so I can upload a photo of my class.",
+     "why": "A photo of people is personal data, whatever you ask for.",
+     "right": "Describe the scene in words, without names."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Leave it out",
+     "task": "<p>You want help with a letter about a broken school bench. Name two things to leave out of your prompt.</p>",
+     "solution": [
+      "Any two: your full name, your address, your phone number or a classmate's name."
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "A date to check",
+     "task": "<p>An AI gives you a date for a history project. What do you do before you use it?</p>",
+     "solution": [
+      "Check it in a book or on a trusted website."
+     ]
+    }
+   ],
+   "remember": [
+    "Check the age rule and ask an adult first.",
+    "Never type personal data into an AI.",
+    "Check important answers in a second place."
+   ]
+  }
+ ]
+}

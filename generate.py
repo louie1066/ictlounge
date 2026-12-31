@@ -9513,7 +9513,7 @@ def load_pycourse(slug):
                     if not img.get("alt"):
                         sys.exit(f"{where}: images/{img['src']} needs alt text")
                 for task in concept.get("practice", []):
-                    if not ((task.get("starter") or course["lang"] == "cad") and (task.get("solution") or course["lang"] == "database" and task.get("explain"))):   # Access Basic: some tasks only ask a question
+                    if not ((task.get("starter") or course["lang"] in ("cad", "ai")) and (task.get("solution") or course["lang"] == "database" and task.get("explain"))):   # Access Basic: some tasks only ask a question
                         sys.exit(f"{where}: every practice task needs a starter and a solution")
                 for block in [concept.get("example") or {}] + concept.get("practice", []) + concept.get("trace", []):
                     vf = block.get("vfiles")
@@ -11407,7 +11407,7 @@ def pc_notes_concept(section, concept, number):
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex["intro"].replace("<!--flow-->", pc_flowart(ex)) if "<!--flow-->" in ex.get("intro", "") else ex.get("intro", "") + pc_flowart(ex)}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
-    if ex and section["course"]["lang"] == "cad":   # 3D Design Basic: the worked example is a list of steps, as there is no code
+    if ex and section["course"]["lang"] in ("cad", "ai"):   # 3D Design and AI: the worked example is a list of steps, as there is no code
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         out += pc_notes_figures(ex.get("images", []))
@@ -11424,7 +11424,7 @@ def pc_notes_concept(section, concept, number):
                        + (f'<div class="fa-tracestep">{pc_flowart(tr)}<div>' if tr.get("chart") else "") + pc_pair(tr.get("code"), tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
                        + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div>' + ("</div></div>" if tr.get("chart") else "") + "</div>")
     if concept.get("mistakes"):
-        word = "span" if section["course"]["lang"] == "cad" else "code"   # 3D Design Basic: the mistakes are sentences, not code
+        word = "span" if section["course"]["lang"] in ("cad", "ai") else "code"   # 3D Design and AI: the mistakes are sentences, not code
         rows = "".join(
             '<li class="pc-mistake">'
             f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--bad">Wrong</span><{word}>{esc(m["wrong"])}</{word}></p>'
@@ -11484,12 +11484,12 @@ def pc_notes_concept(section, concept, number):
             f'{pc_flowart(t["solution"] if "tree" in t["solution"] else {"chart": t["solution"]}) if "list" not in t["solution"] else t["solution"]["list"]}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Draw each flowchart here on the page. Nothing is saved. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
-    elif concept.get("practice") and section["course"]["lang"] == "cad":   # 3D Design Basic: tasks for the 3D tool ("tool": true) or for thinking; the solution is a list of steps
+    elif concept.get("practice") and section["course"]["lang"] in ("cad", "ai"):   # 3D Design: tasks for the 3D tool ("tool": true) or for thinking; AI: questions. The solution is a list of steps
         tool = ('<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="../tools/3d-designer.html" target="_blank" rel="noopener">'
                 'Open the 3D CAD Designer<span class="visually-hidden"> (opens in a new tab)</span></a></p>')
         tasks = "".join(
             f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
-            f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}{tool if t.get("tool") else ""}'
+            f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}{tool if t.get("tool") and section["course"]["lang"] == "cad" else ""}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
             f'<ol class="pc-notes-steps">{"".join(f"<li>{s}</li>" for s in t["solution"])}</ol>{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Try each task yourself before you look at the solution.</p>' + tasks)
@@ -11554,8 +11554,9 @@ def pycourse_notes_content(section):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Notes</p>\n'
         f'<h1>{esc(notes["title"])}</h1>\n<p class="lead no-clamp">{esc(notes["summary"])}</p>\n'
-        '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
-        + (('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
+        f'<p class="pc-notes-how">Each part explains one idea step by step, with {"a picture or a table" if section["course"]["lang"] == "ai" else "a diagram"}, a worked example and common mistakes. '
+        + ('Each answer is hidden until you click to show it.' if section["course"]["lang"] == "ai" else
+           ('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "logo" else
             'Click <strong>Try it</strong> to open an example in an editor and run it. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("js", "sql", "basic", "data") else
