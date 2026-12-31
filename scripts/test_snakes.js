@@ -18,11 +18,11 @@ for (let b = 0; b < N; b++) {
   const ends = [...board.snakes.flatMap((s) => [s[0], s[1]]), ...board.ladders.flat()], free = Array.from({ length: 98 }, (_, i) => i + 2).filter((n) => !on.has(n));
   const why = "board " + (b + 1) + ": ";
   ok(board.snakes.length >= 5 && board.snakes.length <= 7 && board.ladders.length >= 5 && board.ladders.length <= 7, why + "numbers");
-  ok(on.size <= 55, why + "covers " + on.size);
+  ok(on.size <= 50, why + "covers " + on.size);
   ok(board.snakes.every((s) => inRow(s[0]) > inRow(s[1]) && s[0] !== 100) && board.ladders.every((l) => inRow(l[1]) > inRow(l[0])), why + "direction");
   ok(new Set(ends).size === ends.length && !ends.includes(1), why + "ends");
   ok(board.cards.every((n) => n > 1 && n < 100 && !on.has(n)), why + "Question square on an occupied square");
-  ok(board.cards.length >= 34 && board.cards.length / free.length > 0.75 && board.cards.length / free.length < 0.85, why + "share " + board.cards.length + "/" + free.length);
+  ok(board.cards.length >= 38 && board.cards.length / free.length > 0.75 && board.cards.length / free.length < 0.85, why + "share " + board.cards.length + "/" + free.length);
   ok(board.snakes.some((s) => inRow(s[0]) === 10), why + "no snake head on the top row");
   ok(board.snakes.filter((s) => inRow(s[0]) === 10).length <= 2, why + "more than two snake heads on the top row");
   ok(board.ladders.some((l) => inRow(l[1]) >= 9 && inRow(l[1]) - inRow(l[0]) >= 3), why + "no medium or long ladder to the top two rows");
@@ -37,7 +37,7 @@ for (let b = 0; b < N; b++) {
     ok(rows.filter((r) => r >= 5).length === 1 && rows.every((r) => r >= 2 && r <= 7), why + "lengths: " + rows); });
   ok(Array.from({ length: 10 }, (_, r) => board.cards.filter((n) => inRow(n) === r + 1).length).every((k) => k >= 2), why + "a row is short of Question squares");
   const gaps = free.filter((n) => !board.cards.includes(n)); ok([[2, 34], [35, 67], [68, 99]].every(([a, z]) => gaps.some((n) => n >= a && n <= z)), why + "empty squares are bunched");
-  [...board.snakes, ...board.ladders].forEach((x) => { all++; if (Math.abs(E.colOf(x[0]) - E.colOf(x[1])) > 1) slanted++; });
+  [...board.snakes, ...board.ladders].forEach((x) => { all++; if (Math.abs(E.colOf(x[0]) - E.colOf(x[1])) > 0) slanted++; });
   cards.push(board.cards.length); covered.push(on.size); snakes[board.snakes.length] = (snakes[board.snakes.length] || 0) + 1; ladders[board.ladders.length] = (ladders[board.ladders.length] || 0) + 1; seen.add(JSON.stringify(board));
 }
 const facts = (a) => "lowest " + Math.min(...a) + ", highest " + Math.max(...a) + ", average " + (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);

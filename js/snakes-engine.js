@@ -8,9 +8,9 @@
    of the snake's body. The screen draws the same shapes that are measured here, so a drawing can never touch a Question square. */
 (function (g) {
   "use strict";
-  const LIMITS = { least: 5, most: 7, covered: 55, share: 0.8, cards: 34, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3,
+  const LIMITS = { least: 5, most: 7, covered: 50, share: 0.8, cards: 38, row: 2, topHeads: 2, climb: 3, long: 5, short: 2, quarter: 7, quarterEnds: 3,
     early: 2, earlyTop: 30, lateHead: 81, lateRows: 4, finish: [96, 99],   // early ladders, late snakes and the snake near 100
-    longest: 7, diagonal: [24, 29] };   // most rows for the long ones; % chance that a snake and a ladder start out diagonal (ends 2 or 3 columns apart). Some of those boards are thrown away, which leaves 15%
+    longest: 7, diagonal: [22, 21] };   // most rows for the long ones; % chance that a snake and a ladder start out diagonal (ends 1 to 3 columns apart, all others are straight up). Some of those boards are thrown away, which leaves 15%
 
   /* ---------- 1. Squares. The board is 10 by 10 units, with 0,0 at the top left ---------- */
   const rowOf = (n) => Math.floor((n - 1) / 10);   // 0 is the bottom row
@@ -116,13 +116,13 @@
       const most = Math.max(job.rows + 1, Math.ceil((LIMITS.covered - all.size) * (job.rows + 1.5) / jobs.slice(i).reduce((sum, j) => sum + j.rows + 1.5, 0)));   // its fair share of the squares that are left
       let done = false;
       for (let k = 0; k < 40 && !done; k++) {
-        const low = job.low ? job.low() : random(10 - job.rows), sideways = job.slant ? (random(2) ? 1 : -1) * (2 + random(2)) : random(3) - 1;   // diagonal, or close to upright
+        const low = job.low ? job.low() : random(10 - job.rows), sideways = job.slant ? (random(2) ? 1 : -1) * (1 + random(3)) : 0;   // diagonal, or straight up
         const c1 = random(10), c2 = c1 + sideways; if (c2 < 0 || c2 > 9) continue;
         const at = (row, col) => row * 10 + (row % 2 ? 9 - col : col) + 1, bottom = at(low, c1), top = at(low + job.rows, c2);
         if (bottom === 1 || (job.finish && (top < LIMITS.finish[0] || top > LIMITS.finish[1])) || (job.snake && top === 100) || all.has(bottom) || all.has(top)) continue;
         const item = job.snake ? [top, bottom, (random(2) ? 1 : -1) * (0.7 + random(4) / 10)] : [bottom, top], on = job.snake ? snakeSquares(item) : ladderSquares(item);
         const extra = [...on].filter((n) => !all.has(n)).length;
-        if (extra > most + (job.slant ? 4 : 0)) continue;   // a diagonal one needs more squares
+        if (extra > most + 2 * Math.abs(sideways)) continue;   // a diagonal one needs more squares
         const line = job.snake ? snakeLine(item, 40) : ladderLine(item, 40);
         // No drawing covers the end of another one, and no two cross, so it is always clear where each one leads.
         if ([...ends].some((n) => on.has(n)) || placed.some((p) => p.line.some((a) => line.some((b) => Math.abs(a.x - b.x) < 0.5 && Math.hypot(a.x - b.x, a.y - b.y) < 0.5)))) continue;
