@@ -57,6 +57,17 @@ for (const n of [20, 27, 40]) { let old = null; for (let i = 0; i < 6; i++) old 
 G = E.newGame(people.slice(0, 1), 10, rnd, 0, null, 0); E.roll(G, bank(10), rnd, 0); E.answer(G, bank(10), G.ask.correct, rnd, 0);
 const aim = E.aimAt(G.shot.start, S.timeLimit), late = E.shoot(G, NaN, 99, 0); ok(late.late && late.aim.x === aim.x && late.power === E.powerAt(S.timeLimit), "when time runs out, the shot uses the crosshair and the power at that moment");
 
+// Time runs out: the shot always hits the woodwork and never scores, wherever the crosshair was.
+{ const seen = new Set(); let fine = true;
+  for (let i = 0; i < 2000; i++) {
+    const g = E.newGame([{ name: "A" }], 40, undefined, 0, null, 0, 5); g.phase = "shot";
+    g.shot = { start: [Math.random(), Math.random()], dive: E.newDive((n) => Math.floor(Math.random() * n), 0) };
+    const s = E.shoot(g, i % 2 ? NaN : Math.random() * 4, NaN, 0); seen.add(s.why);
+    if (!(s.late && s.result === "missed" && g.players[0].goals === 0 && (s.why === "post" ? Math.abs(s.ball.x) === E.POST : s.ball.y === E.BAR))) fine = false;
+  }
+  ok(fine && seen.size === 2, "a late shot always hits a post or the bar");
+}
+
 // 4. How hard it is. These are made-up players, not real ones: they wait for a good spot, then press a little early or late.
 const bell = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 function player(off, careful) {

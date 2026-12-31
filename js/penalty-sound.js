@@ -61,6 +61,7 @@
       wind(t, 0.5, "highpass", 2600, 0.7, shape(t, [[0.03, 0.45], [0.12, 0.2], [0.5, 0]]));
       for (let i = 0; i < 9; i++) { const at = t + rand(0.02, 0.3); wind(at, 0.04, "bandpass", rand(1500, 4500), 2, hit(at, 0.04, rand(0.1, 0.35))); }
     }),
+    post: make((t) => { wind(t, 0.04, "bandpass", 2400, 1, hit(t, 0.04, 0.8)); tone(t, 0.6, "sine", 640, 625, hit(t, 0.6, 0.55)); tone(t, 0.35, "sine", 1730, 1700, hit(t, 0.35, 0.25)); }),   // the ring of the post or the bar
     stop: make((t) => { wind(t, 0.07, "bandpass", 1500, 0.8, hit(t, 0.07, 1.2)); tone(t, 0.14, "sine", 130, 55, hit(t, 0.14, 0.7)); }),
     cheer: make((t) => {
       crowd(t, 3.4, 0.55, [[0.18, 1], [1.2, 0.85], [2.2, 0.55], [3.4, 0]]); voices(t, 14, 2.6, [260, 520], 1.12, [800, 1250], 0.05);

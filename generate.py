@@ -3119,6 +3119,11 @@ def web_guide_menu(guide, current):
             f'<ul>{rows}</ul>{arrow(current + 1, "&gt;", "Next", "next")}</div>{contents}</nav>\n')
 
 
+def web_guide_related(web):
+    """The line that links the basic and the intermediate guide ("related" in content/shop/guides.json, with [text](address) links)."""
+    return '<p class="sg-related">' + re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', esc(web["related"])) + "</p>\n"
+
+
 def web_guide_page(guide, number):
     """One page of a guide that is read on the site ("web" in content/shop/guides.json). The text comes from
     content/guides/<id>/, made from the PDF by scripts/make_web_guide.py."""
@@ -3133,7 +3138,8 @@ def web_guide_page(guide, number):
     else:
         crumb += f'<span aria-current="page">{esc(guide["title"])}</span>'
         head = (f'<h1>{esc(guide["title"])}</h1>\n<p class="lead no-clamp">{esc(web["intro"])}</p>\n'
-                f'<p><strong>This guide is free.</strong> Read it here, one {web.get("unit", "project")} at a time, or {pdf.replace("Download", "download", 1)} ({esc(web["pdf_note"])}). {esc(web["terms"])}</p>\n')
+                f'<p><strong>This guide is free.</strong> Read it here, one {web.get("unit", "project")} at a time, or {pdf.replace("Download", "download", 1)} ({esc(web["pdf_note"])}). {esc(web["terms"])}</p>\n'
+                + (web_guide_related(web) if web.get("related") else ""))
         cards = "".join(
             f'<li><a href="{web_guide_url(guide, p)}">'
             + (f'<img src="../images/guides/{guide["id"]}/{p["slug"]}-finished.webp" alt="" width="800" height="500" loading="lazy" decoding="async">' if web.get("card_pictures", True) else "")
@@ -3141,6 +3147,8 @@ def web_guide_page(guide, number):
             for p in web["pages"] if p["slug"])
         body = (f'<h2 id="projects">{esc(web.get("contents_heading", "The five projects"))}</h2>\n<p>{esc(web["contents_note"])}</p>\n<ul class="sg-cards">{cards}</ul>\n'
                 f'<h2>{esc(part["title"])}</h2>\n{body}')
+    if web.get("related") and number == len(web["pages"]) - 1:   # the last project leads to the guide of the next level
+        body += web_guide_related(web)
     menu = web_guide_menu(guide, number)
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card sg-guide">\n'
             f'<p class="breadcrumb breadcrumb--top">{crumb}</p>\n{head}{menu}{body}{menu}<p class="breadcrumb breadcrumb--bottom">{crumb}</p>\n'
@@ -3152,7 +3160,7 @@ GUIDE_CATEGORIES = {
     "coding": ("Coding", "images/guides/five-silly-programs/tocks-giant-sneeze-finished.webp", "A cartoon floppy disk character mid-sneeze under a night sky",
                "Make games, music and animations by snapping blocks together."),
     "3d-design": ("3D Design", "images/guides/five-3d-models/racing-car-finished.webp", "A red racing car model with a blue cabin and a yellow rear wing",
-                  "Build models from simple shapes in your browser. No experience needed."),
+                  "Build models from simple shapes in your browser. Start with the basic guide, then go on to the intermediate one."),
     "artificial-intelligence": ("Artificial Intelligence", "images/guides/make-it-with-ai/cover-800.webp", "The cover of the guide Make It with AI",
                                 "Learn to use free AI chat tools well, one step at a time."),
 }
@@ -3217,7 +3225,7 @@ def guides_index():
     groups = [(key, *info, [g for g in free if g.get("category") == key]) for key, info in GUIDE_CATEGORIES.items()]
     groups = [g for g in groups if g[-1]]
     paid = shown_guides("paid")
-    card = lambda g: story_card(f'{g["id"]}.html', g["image"], g["image_alt"], g["title"], g["tag"], g["summary"], "../")
+    card = lambda g: story_card(f'{g["id"]}.html', g["image"], g["image_alt"], g["title"], f'{g["level"]} · {g["tag"]}' if g.get("level") else g["tag"], g["summary"], "../")
     listing = lambda items: f'<div class="stories stories--grid">{"".join(map(card, items))}</div>'
     tabs = landing_tabs([("#categories", "All guides", len(free) + len(paid), True)]
                         + [(f"#{key}", name, len(items), False) for key, name, *_, items in groups]
@@ -6925,7 +6933,9 @@ def category_tag(name):
 
 SHELF_CLASS = {"Computing History": "cat--computing", "Computing History Timeline": "cat--computing-tl",
                "Gaming History": "cat--gaming", "Gaming History Timeline": "cat--gaming-tl",
-               "Video Game Articles": "cat--top10", "Artificial Intelligence": "cat--gaming", "3D Design": "cat--top10"}
+               "Video Game Articles": "cat--top10",
+               # Guides page categories: their own colours, not the blog ones.
+               "Coding": "cat--guide-code", "3D Design": "cat--guide-3d", "Artificial Intelligence": "cat--guide-ai"}
 SHELF_TEXT = {
     "computing-history": "How computers, networks and software developed, with sources for each story.",
     "gaming-history": "The companies, consoles and games that shaped video gaming, then and now.",

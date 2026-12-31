@@ -12,10 +12,10 @@ def size(w, d, h, note=""): return {"do": "size", "v": [w, d, h], "note": note}
 def pos(x, y, z, note=""): return {"do": "pos", "v": [x, y, z], "note": note}
 def turn(axis, angle, note=""): return {"do": "turn", "axis": axis, "angle": angle, "note": note}
 def setting(name, value, note=""): return {"do": "setting", "name": name, "v": value, "note": note}
-def dup(note=""): return {"do": "dup", "note": note}
+def dup(note="", times=1): return {"do": "dup", "note": note, "times": times}      # times: pressed again and again (guide 2)
 def hole(note=""): return {"do": "hole", "note": note}
-def join(*names, note=""): return {"do": "join", "names": list(names), "note": note}     # the shape added last is still selected
-def group_all(note=""): return {"do": "all", "note": note}
+def join(*names, note="", label=""): return {"do": "join", "names": list(names), "note": note, "label": label}     # the shape added last is still selected
+def group_all(note="", label="", at=None): return {"do": "all", "note": note, "label": label, "at": at}     # label, at: the name and place of the group in "Check your shapes"
 def flip(way, note=""): return {"do": "flip", "way": way, "note": note}
 def text(words, note=""): return {"do": "text", "v": words, "note": note}
 def letter_height(v, note=""): return {"do": "letters", "v": v, "note": note}
@@ -23,8 +23,20 @@ def thickness(v, note=""): return {"do": "thick", "v": v, "note": note}
 def look(note=""): return {"do": "look", "note": note}
 
 
+# Used by the second guide only (projects2.py)
+def move(name, v, note=""): return {"do": "move", "name": name, "v": v, "note": note}                      # one Position box
+def pick(*names, note=""): return {"do": "pick", "names": list(names), "note": note}                       # adds to the selection
+def line_up(*rows, at, note=""): return {"do": "lineup", "rows": list(rows), "at": at, "note": note}       # (row 0-2, place 0-2); at: where the shape ends up
+def centre(note=""): return {"do": "centre", "note": note}
+def view(way, note="", zoom=1.12): return {"do": "view", "way": way, "note": note, "zoom": zoom}
+def choose(name, nth, note=""): return {"do": "choose", "name": name, "nth": nth, "note": note}            # one shape in the list, by its place (None: the only one)
+
+
 AXES = {"X": "X (red)", "Y": "Y (green)", "Z": "Z (blue)"}
 FLAT = ("Star", "Heart", "Hexagon")
+ALIGN = [["Left", "Middle", "Right"], ["Front", "Middle", "Back"], ["Bottom", "Middle", "Top"]]
+NTH = ["first", "second", "third"]
+TIMES = {2: "two more times", 3: "three more times", 4: "four more times", 5: "five more times", 6: "six more times"}
 
 
 def words(s):
@@ -41,7 +53,19 @@ def words(s):
     if k == "setting":
         return f"In **Shape**, type `{s['v']}` in the **{s['name']}** box."
     if k == "dup":
-        return "Press **Duplicate**."
+        return "Press **Duplicate**." if s["times"] == 1 else f"Press **Duplicate** {TIMES[s['times']]}."
+    if k == "move":
+        return f"In **Position (mm)**, type `{s['v']}` in the **{s['name']}** box."
+    if k == "pick":
+        return "Press **Select several**. In **Shapes in your design**, press " + " and ".join(f"**{n}**" for n in s["names"]) + "."
+    if k == "lineup":
+        return "Under **Line up**, press " + " and ".join(f"**{ALIGN[a][i]}** in the {NTH[a]} row" for a, i in s["rows"]) + ". Then press **Done**."
+    if k == "centre":
+        return "Open **Flip and centre**. Under **Line up**, press **Centre on the plate**."
+    if k == "view":
+        return f"In the **View** list, choose **{s['way']}**."
+    if k == "choose":
+        return "In **Shapes in your design**, press " + (f"the {NTH[s['nth']]} " if s["nth"] is not None else "") + f"**{s['name']}**."
     if k == "hole":
         return "Press **Make hole**."
     if k == "join":
@@ -343,12 +367,16 @@ TROPHY = {
     "next": ["Swap the star for a **Heart**.", "Make a bronze trophy: paint the stem, the cup and the handles brown.", "Type `6` in the **Sides** box of the stem to give it six sides."],
 }
 
-PROJECTS = [SNOWMAN, CAR, CASTLE, ROCKET, TROPHY]
-for p in PROJECTS:
-    n = 0
-    for s in p["steps"]:
-        if s["do"] != "head":
-            n += 1
-            s["n"] = n
-    p["count"] = n
-    p["description"] = p["description"].format(n=n)
+def number_steps(projects):
+    for p in projects:
+        n = 0
+        for s in p["steps"]:
+            if s["do"] != "head":
+                n += 1
+                s["n"] = n
+        p["count"] = n
+        p["description"] = p["description"].format(n=n)
+    return projects
+
+
+PROJECTS = number_steps([SNOWMAN, CAR, CASTLE, ROCKET, TROPHY])

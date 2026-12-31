@@ -92,8 +92,9 @@
   },
   {
     "id": "five-3d-models",
-    "menu_blurb": "Five models to build, for ages 10+",
+    "menu_blurb": "Basic: five models to build, for ages 10+",
     "category": "3d-design",
+    "level": "Basic",
     "image": "images/guides/five-3d-models/space-rocket-finished.webp",
     "image_alt": "A white 3D space rocket with a red nose cone, a red stripe, four blue fins, a black engine and two round windows with yellow frames.",
     "title": "Five Fun 3D Models",
@@ -105,6 +106,7 @@
       "pdf_note": "53 pages, 14.7 MB",
       "page_title": "Free 3D Modelling Guide",
       "intro": "Build a snowman, a racing car, a castle, a space rocket and a trophy in our free 3D CAD Designer. No experience needed. For ages 10 and up, and for adults.",
+      "related": "Finished these projects? Go on to the intermediate guide, [Five Useful 3D Models](five-useful-3d-models.html).",
       "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
       "contents_note": "The projects go from easiest to hardest. Each one starts from an empty design, so you can also jump straight to the one you like best.",
       "pages": [
@@ -155,6 +157,77 @@
           "kind": "Everything together · about 20 minutes",
           "summary": "Make a golden cup with two handles, a star and raised letters. Then award it to somebody who deserves it.",
           "description": "Free 3D design project for beginners: build a trophy cup with handles, a star and letters. 34 short steps with real screenshots."
+        }
+      ]
+    }
+  },
+  {
+    "id": "five-useful-3d-models",
+    "menu_blurb": "Intermediate: five useful things to build",
+    "category": "3d-design",
+    "level": "Intermediate",
+    "image": "images/guides/five-useful-3d-models/house-money-box-finished.webp",
+    "image_alt": "A 3D money box shaped like a house. It has white walls, two windows, a brown door, and a red roof with a chimney and a coin slot along the top.",
+    "title": "Five Useful 3D Models",
+    "tag": "Web guide and PDF",
+    "kind": "free",
+    "summary": "Build five useful objects in your browser and learn exact alignment, repeated cuts, hollow shapes and parts that fit together. Read it online or download the PDF.",
+    "web": {
+      "pdf": "files/guides/Five_Useful_3D_Models_Intermediate.pdf",
+      "pdf_note": "51 pages, 13.7 MB",
+      "page_title": "Intermediate 3D Modelling Guide",
+      "intro": "Make a cable tidy, a bookend, a soap dish, a mini drawer and a house money box in our free 3D CAD Designer. This is an intermediate guide, for anyone who can already place, resize and group shapes. For ages 11 and up, and for adults.",
+      "related": "New to the 3D CAD Designer? Start with the basic guide, [Five Fun 3D Models](five-3d-models.html), or the free course, [3D Design Basic](../cad-course/index.html). Ready to build? Open the [3D CAD Designer](../tools/3d-designer.html).",
+      "terms": "You may print it and share it with your students or family. Please do not sell it or publish it as your own work.",
+      "contents_note": "The projects go from easiest to hardest, and later projects use skills from earlier ones. So it is best to work in order. Each project starts from an empty design.",
+      "pages": [
+        {
+          "title": "Before you start",
+          "slug": "",
+          "label": "Start",
+          "kind": "",
+          "summary": "",
+          "description": ""
+        },
+        {
+          "title": "Cable Tidy",
+          "slug": "cable-tidy",
+          "label": "Project 1",
+          "kind": "Repeated cuts · about 15 minutes",
+          "summary": "Make a small desk block that holds four charging cables, so they never slide off the back of the table.",
+          "description": "Free intermediate 3D design project: build a cable tidy with four equal slots. 22 short steps with real screenshots."
+        },
+        {
+          "title": "Heart Bookend",
+          "slug": "bookend",
+          "label": "Project 2",
+          "kind": "Exact alignment and mirrored parts · about 20 minutes",
+          "summary": "Build a strong stand for the end of a row of books, with angled corners, two braces and a heart in the middle.",
+          "description": "Free intermediate 3D design project: build a bookend with aligned and mirrored parts. 32 short steps with real screenshots."
+        },
+        {
+          "title": "Soap Dish",
+          "slug": "soap-dish",
+          "label": "Project 3",
+          "kind": "Curved hollows · about 20 minutes",
+          "summary": "Make a smooth, rounded dish with drain slots, so the soap stays dry and lasts longer.",
+          "description": "Free intermediate 3D design project: build a rounded soap dish with even walls and drain slots. 28 short steps with real screenshots."
+        },
+        {
+          "title": "Mini Drawer",
+          "slug": "mini-drawer",
+          "label": "Project 4",
+          "kind": "Two parts that fit together · about 25 minutes",
+          "summary": "Design a small case with a drawer that slides in and out. The secret is a gap that is just big enough.",
+          "description": "Free intermediate 3D design project: build a sliding drawer with a clearance gap. 28 short steps with real screenshots."
+        },
+        {
+          "title": "House Money Box",
+          "slug": "house-money-box",
+          "label": "Project 5",
+          "kind": "Everything together · about 35 minutes",
+          "summary": "Build a little house that saves your coins. They go in through the roof, and the roof lifts off when you need them.",
+          "description": "Free intermediate 3D design project: build a house money box with a lift-off roof. 53 short steps with real screenshots."
         }
       ]
     }
