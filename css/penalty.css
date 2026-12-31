@@ -8,7 +8,7 @@
 .pk-hud[data-n="1"] { grid-template-columns: minmax(0, 1fr) auto; max-width: 760px; }
 .pk-count { text-align: center; font-size: 0.85rem; font-weight: 700; line-height: 1.3; }
 .pk-count b { display: block; color: var(--sun); font-size: 1.05rem; }
-.pk-side { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; min-width: 0; padding: 4px 10px; border: 3px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, 0.12); }
+.pk-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; min-width: 0; padding: 4px 10px; border: 3px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, 0.12); }
 .pk-side.is-turn { border-color: var(--ring); background: rgba(255, 255, 255, 0.22); }
 .pk-side > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pk-side > b small { display: block; color: var(--ring); font-size: 0.72rem; line-height: 1.2; min-height: 1.2em; }
@@ -37,16 +37,18 @@
 @media (max-width: 600px) {
   .pk-hud, .pk-hud[data-n="1"] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 6px; }
   .sl-game .pk-note { min-height: 2.8em; font-size: 0.9rem; }   /* always room for two lines, so the goal never moves during a shot */
-  .pk-scene .sl-end :is(th, td) { padding: 6px 4px; font-size: 0.88rem; } .pk-scene .sl-end th span { overflow-wrap: break-word; } .pk-scene .sl-end th .sl-char { display: none; }
+  .pk-scene .sl-end :is(th, td) { padding: 6px 4px; font-size: 0.88rem; } .pk-scene .sl-end th span { overflow-wrap: break-word; }
   .pk-count { grid-column: 1 / -1; order: -1; display: flex; justify-content: center; gap: 0.6em; } .pk-count b { display: inline; font-size: inherit; }
-  .pk-side { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 5px; padding: 3px 7px; font-size: 0.85rem; } .pk-goals { font-size: 1.5rem; }
+  .pk-side { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 5px; padding: 3px 7px; font-size: 0.85rem; } .pk-goals { font-size: 1.5rem; }
   .pk-hud[data-n="2"] .pk-marks { grid-template-columns: repeat(10, minmax(0, 18px)); gap: 2px; } .pk-hud[data-n="2"] .pk-marks li { border-width: 1px; }
 }
 @media (orientation: landscape) and (max-height: 480px) {   /* phones on their side: the scores share the top line with the buttons */
   .sl-game:has(.pk-scene) .sl-stage[data-screen="play"] { padding: 4px 8px; gap: 3px; } .sl-game:has(.pk-scene) .bq-tools { gap: 4px; }
   .pk-hud, .pk-hud[data-n="1"] { max-width: none; justify-self: start; width: calc(100% - 150px); gap: 4px 8px; }
-  .pk-side { grid-template-columns: 22px minmax(0, 1fr) auto; padding: 1px 6px; font-size: 0.75rem; border-width: 2px; } .pk-goals { font-size: 1.2rem; } .pk-count { font-size: 0.7rem; } .pk-count b { font-size: 0.8rem; }
+  .pk-side { grid-template-columns: minmax(0, 1fr) auto; padding: 1px 6px; font-size: 0.75rem; border-width: 2px; } .pk-goals { font-size: 1.2rem; } .pk-count { font-size: 0.7rem; } .pk-count b { font-size: 0.8rem; }
   .pk-side > b small { display: inline; margin-left: 4px; } .pk-hud .pk-marks, .pk-hud[data-n="2"] .pk-marks { grid-template-columns: repeat(var(--each), minmax(0, 13px)); gap: 2px; } .pk-marks li { border-width: 1px; }
   .sl-game .pk-note { font-size: 0.78rem; line-height: 1.2; min-height: 1.2em; } .pk-banner b { font-size: 1.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .pk-banner { animation: none; } }
+/* Names only, no characters: there is room to show "Player 1" or "Player 2" on a phone held sideways. */
+.sl-choose:not(:has(fieldset)) h2 { position: static; width: auto; height: auto; clip-path: none; }

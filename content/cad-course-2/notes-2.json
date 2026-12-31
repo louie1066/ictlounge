@@ -1,0 +1,326 @@
+{
+ "title": "Section 2 Notes: Signs and Hooks",
+ "summary": "Detailed notes for Section 2 of 3D Design Intermediate: lining up shapes, stencil letters, braces, slopes and countersunk screw holes, with practice.",
+ "concepts": [
+  {
+   "id": "line-up",
+   "lesson": "line-up-a-frame",
+   "title": "Line up shapes on an edge",
+   "intro": "<p><strong>Line up</strong> puts the sides or middles of shapes level, like pushing books against a wall. A side button uses the outermost edge of the selected shapes.</p>",
+   "terms": [
+    {
+     "term": "Line up",
+     "say": "To give selected shapes the same side or middle."
+    }
+   ],
+   "steps": [
+    "Add the big part.",
+    "Add the small part near the middle of it.",
+    "Select both shapes.",
+    "Press a button in the row you need, then <strong>Done</strong>."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/line-up.svg",
+     "alt": "Two boards seen from above. Before: a thin strip lies across the middle of the board. After pressing Front: the strip lies along the front edge of the board, and the board has not moved.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-2/sign-1.webp",
+     "alt": "A flat navy board with a raised yellow frame round its edges.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a tray edge",
+    "intro": "<p>A thin wall goes along the front of a flat tray.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 80, 40, 3. Position 0, 0, 0.",
+     "Press <strong>Box</strong>. Size 80, 3, 6. Position 0, 0, 2.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Front</strong> in the second row. Press <strong>Done</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The small part is already past the edge of the big part.",
+     "why": "Then the small part has the outermost edge, and the big part moves.",
+     "right": "I start the small part in the middle."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which button?",
+     "task": "<p>You want a strip on the right edge of a board. Which button do you press?</p>",
+     "solution": [
+      "Right, in the first row."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first row works from left to right.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Corner guide",
+     "task": "<p>Make a board 60, 60, 3. Add a strip 60, 4, 5 on the back edge and a strip 4, 60, 5 on the left edge.</p>",
+     "solution": [
+      "Press Box. Size 60, 60, 3. Position 0, 0, 0.",
+      "Press Box. Size 60, 4, 5. Position 0, 0, 2.",
+      "Select both. Press Back in the second row, then Done.",
+      "Press Box. Size 4, 60, 5. Position 0, 0, 2.",
+      "Press Select several, then None. In the list, press Box and Box 3. Press Left in the first row, then Done.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each strip moves to an edge of the board.</li><li>No half widths to work out.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Side buttons use the outermost edge.",
+    "Start the small part in the middle."
+   ]
+  },
+  {
+   "id": "stencil-bridges",
+   "lesson": "cut-out-letters",
+   "title": "Bridges and stencil letters",
+   "intro": "<p>When you cut a letter right through, its middle may be joined to nothing. A <strong>bridge</strong> holds it, like the small ties in a painting stencil.</p>",
+   "terms": [
+    {
+     "term": "Bridge",
+     "say": "A thin strip that keeps the middle of a cut letter joined."
+    },
+    {
+     "term": "Stencil",
+     "say": "A plate or a font where cut letters keep their middles."
+    }
+   ],
+   "steps": [
+    "Press <strong>Text</strong> and type your words.",
+    "Choose the <strong>Stencil</strong> font.",
+    "Turn <strong>Bold</strong> off.",
+    "Make the text thicker than the plate, make it a hole, and group."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/bridges.svg",
+     "alt": "Two yellow plates. On the first, a plain letter O is cut through and its round middle is loose. On the second, the O has two bridges, so its middle stays joined.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-2/sign-2.webp",
+     "alt": "A navy sign with a yellow frame. The word OPEN is cut right through it in stencil letters, and there is a small hole near each top corner.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a book box label",
+    "intro": "<p>The word BOOK is cut through a small plate.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 80, 30, 3. Position 0, 0, 0.",
+     "Press <strong>Text</strong>. Type <strong>BOOK</strong>. Font: <strong>Stencil</strong>. Turn <strong>Bold</strong> off.",
+     "Letter height <strong>16</strong>, Thickness <strong>10</strong>. Position 0, 0, -3. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I use the Plain font for a cut word with an O in it.",
+     "why": "The middle of the O falls out as a loose piece.",
+     "right": "I use the Stencil font."
+    },
+    {
+     "wrong": "I leave Bold on.",
+     "why": "The fatter letters can close the gaps that make the bridges.",
+     "right": "I turn Bold off."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which fall out?",
+     "task": "<p>In the Plain font, which letters in BOOK have a middle that falls out?</p>",
+     "solution": [
+      "B, O and O."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>K has no closed middle.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Name plate",
+     "task": "<p>Cut MAX through a plate 90, 34, 3, with letters 18 mm high. Add a 5 mm hole at Left / right -38 and another at 38.</p>",
+     "solution": [
+      "Press Box. Size 90, 34, 3. Position 0, 0, 0.",
+      "Press Text. Type MAX. Font Stencil, Bold off. Letter height 18, Thickness 10. Position 0, 0, -3. Press Make hole.",
+      "Press Cylinder. Size 5, 5, 10. Position -38, 0, -3. Press Make hole.",
+      "Press Duplicate. Position 38, 0, -3.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every hole starts below the plate and ends above it.</li><li>The A keeps its middle in the Stencil font.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "A cut middle falls out without a bridge.",
+    "Use Stencil with Bold off."
+   ]
+  },
+  {
+   "id": "brace-and-slope",
+   "lesson": "build-a-wall-hook",
+   "title": "Braces and slopes",
+   "intro": "<p>A good part is strong and can be printed. A <strong>brace</strong> makes a joint strong, like the angled bar under a shelf. A slope holds up what is above it while it prints.</p>",
+   "terms": [
+    {
+     "term": "Brace",
+     "say": "A sloping part that makes a joint stronger."
+    },
+    {
+     "term": "Flip",
+     "say": "To mirror a shape, such as top to bottom."
+    }
+   ],
+   "steps": [
+    "Think which way up the part will print.",
+    "Add a wedge where an arm meets a plate.",
+    "Put a flipped cone under a wide cap."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/hook-slope.svg",
+     "alt": "Two hooks seen from the side as they are printed. A flat cap has edges with nothing under them. A cap with a cone under it has sloping edges that are supported.",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "cad-course-2/hook-3.webp",
+     "alt": "The finished wall hook lying on its back, with a round yellow cap, an orange brace and a screw hole near each end of the red plate.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a round peg",
+    "intro": "<p>A short peg stands on a square plate and has a sloped cap.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 30, 30, 4. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Size 10, 10, 30. Position 0, 0, 3.",
+     "Press <strong>Cone</strong>. Size 18, 18, 5. Width of the top 50. Flip <strong>Up / down</strong>. Position 0, 0, 32.",
+     "Press <strong>Half ball</strong>. Size 18, 18, 9. Position 0, 0, 36.5.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I put a wide flat disc on top of a thin post.",
+     "why": "The edge of the disc has nothing under it while it prints.",
+     "right": "I add a cone under the disc, with its wide end up."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which turn?",
+     "task": "<p>Which turn makes a shape spin like a door?</p>",
+     "solution": [
+      "Turn Z."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The wedge of the hook uses it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Small bracket",
+     "task": "<p>Make a plate 30, 60, 4. Stand an arm 10, 8, 30 in the middle. Brace it with a wedge 16, 10, 16, turned 90 on Z.</p>",
+     "solution": [
+      "Press Box. Size 30, 60, 4. Position 0, 0, 0.",
+      "Press Box. Size 10, 8, 30. Position 0, 0, 3.",
+      "Press Wedge. Size 16, 10, 16. Turn Z 90. Position 0, -11, 3.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The wedge goes 1 mm into the arm and 1 mm into the plate.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Brace an arm that has to hold something.",
+    "Use a slope in place of a flat overhang."
+   ]
+  },
+  {
+   "id": "countersink",
+   "lesson": "holes-for-screws",
+   "title": "Countersunk screw holes",
+   "intro": "<p>A <strong>countersunk</strong> hole has a cone at the top. The head of the screw sinks in until it is level with the surface.</p>",
+   "terms": [
+    {
+     "term": "Countersunk hole",
+     "say": "A screw hole with a cone shaped top, so the screw head sits level."
+    }
+   ],
+   "steps": [
+    "Make a thin cylinder hole for the thread.",
+    "Make a cone for the head and flip it, so the wide end is up.",
+    "Make both holes and group them into one cutter.",
+    "Duplicate the cutter and group everything."
+   ],
+   "images": [
+    {
+     "src": "cad-course-2/countersink.svg",
+     "alt": "A plate cut in half through a screw hole. The hole is 4.5 mm wide and opens out to 9 mm at the top. The head of a screw sits level with the top of the plate.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "one screw hole",
+    "intro": "<p>This plate is 5 mm thick. Ask an adult to help you with real screws.</p>",
+    "explain": [
+     "Press <strong>Box</strong>. Size 40, 20, 5. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Size 4.5, 4.5, 12. Position 0, 0, -3. Press <strong>Make hole</strong>.",
+     "Press <strong>Cone</strong>. Size 9, 9, 3. Width of the top 50. Flip <strong>Up / down</strong>. Position 0, 0, 2.1. Press <strong>Make hole</strong>.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The cone has its narrow end up.",
+     "why": "The screw head cannot sink into it.",
+     "right": "I flip the cone Up / down, so the wide end is at the top."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which end?",
+     "task": "<p>Which end of the cone cutter is at the surface?</p>",
+     "solution": [
+      "The wide end."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The screw head is wide at the top.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Strap with two holes",
+     "task": "<p>Make a strap 60, 20, 5 with a countersunk hole 20 mm left and right of the middle.</p>",
+     "solution": [
+      "Press Box. Size 60, 20, 5. Position 0, 0, 0.",
+      "Press Cylinder. Size 4.5, 4.5, 12. Position -20, 0, -3. Press Make hole.",
+      "Press Cone. Size 9, 9, 3. Width of the top 50. Flip Up / down. Position -20, 0, 2.1. Press Make hole.",
+      "Press Select several, then None. In the list, press the two holes. Press Group.",
+      "Press Duplicate. Position 20, 0, -3.",
+      "Press Select several, then All, then Group."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One cutter gives two holes that match.</li></ul>",
+     "tool": true
+    }
+   ],
+   "remember": [
+    "Thin hole plus cone makes a countersunk hole.",
+    "Ask an adult to help with screws."
+   ]
+  }
+ ]
+}

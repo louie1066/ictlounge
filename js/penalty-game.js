@@ -21,7 +21,7 @@
     /* ---------- 1. The scores ---------- */
     function hud(turn) {
       const G = X.view.game, end = G.phase === "end", at = turn === undefined ? G.turn : turn, p = G.players[at], number = Math.min(G.each, p.marks.length + (turn === undefined && !end ? 1 : 0));
-      const side = (x, i) => { const now = i === at && !end; return '<section class="pk-side' + (now ? " is-turn" : "") + '" style="' + X.ring(x) + '" aria-label="' + esc(x.name) + '">' + X.character(x.char) + "<b>" + esc(x.name) + "<small>" + (now ? (G.players.length < 2 ? "Playing" : X.view.me === i ? "Your turn" : "Playing now") : "") + '</small></b><span class="pk-goals"><span class="visually-hidden">Goals: </span>' + x.goals + "</span>" + row(x, G.each, now && turn === undefined ? x.marks.length : -1) + "</section>"; };
+      const side = (x, i) => { const now = i === at && !end; return '<section class="pk-side' + (now ? " is-turn" : "") + '" style="' + X.ring(x) + '" aria-label="' + esc(x.name) + '">' + "<b>" + esc(x.name) + "<small>" + (now ? (G.players.length < 2 ? "Playing" : X.view.me === i ? "Your turn" : "Playing now") : "") + '</small></b><span class="pk-goals"><span class="visually-hidden">Goals: </span>' + x.goals + "</span>" + row(x, G.each, now && turn === undefined ? x.marks.length : -1) + "</section>"; };
       const count = '<p class="pk-count">Question <b>' + number + " of " + G.each + "</b></p>", h = $(".pk-hud");
       h.dataset.n = G.players.length; h.style.setProperty("--n", G.players.length); h.style.setProperty("--each", G.each);
       h.innerHTML = side(G.players[0], 0) + count + (G.players[1] ? side(G.players[1], 1) : "");
@@ -132,9 +132,9 @@
     function card(quiet) {   // quiet: it was on the screen before, so no sound and no confetti
       const G = X.view.game, one = G.players.length < 2, w = G.players[G.winner]; X.clearOver(); hud(); X.note(""); $("[data-ready]").innerHTML = "";
       const title = one ? "You scored " + BQ.plural(G.players[0].goals, "goal") + "!" : w ? w.name + " wins!" : "It is a draw!";
-      $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-card sl-end" aria-labelledby="sl-end">' + (w || one ? '<div class="sl-winner">' + X.character((w || G.players[0]).char) + "</div>" : "") + '<h2 id="sl-end" tabindex="-1">' + esc(title) + "</h2>" +
+      $("[data-over]").innerHTML = '<div class="sl-over"><section class="sl-card sl-end" aria-labelledby="sl-end">' + '<h2 id="sl-end" tabindex="-1">' + esc(title) + "</h2>" +
         '<table><caption class="visually-hidden">Results</caption><thead><tr><th scope="col">Player</th><th scope="col">Goals</th><th scope="col">Shots</th><th scope="col">Right answers</th></tr></thead><tbody>' +
-        G.players.map((p) => '<tr><th scope="row"><span>' + X.character(p.char) + esc(p.name) + "</span></th><td>" + p.goals + "</td><td>" + p.shots + "</td><td>" + p.right + " of " + G.each + "</td></tr>").join("") + '</tbody></table><p class="sl-small" data-again-note role="status"></p><div class="sl-buttons" data-buttons></div></section></div>';
+        G.players.map((p) => '<tr><th scope="row"><span>' + esc(p.name) + "</span></th><td>" + p.goals + "</td><td>" + p.shots + "</td><td>" + p.right + " of " + G.each + "</td></tr>").join("") + '</tbody></table><p class="sl-small" data-again-note role="status"></p><div class="sl-buttons" data-buttons></div></section></div>';
       X.again(); $("#sl-end").focus();
       if (!quiet && w && (!one || w.goals)) { BQ.sound.play("win"); BQ.confetti(X.box, 90); }   // not for a draw or for no goals
     }
@@ -272,5 +272,5 @@
     return { table: table, panel: panel, rolled: rolled, card: card, earned: earned, fluffed: fluffed };
   }
 
-  window.BoardKind = { id: "penalty", name: "Penalty Shootout", logo: "Penalty <b>Shootout</b>", seat: "computelounge-penalty", players: 2, join: "/penalty", engine: E, quiet: true, first: "Your first question is coming.", change: "New game", play: play };
+  window.BoardKind = { id: "penalty", name: "Penalty Shootout", logo: "Penalty <b>Shootout</b>", seat: "computelounge-penalty", players: 2, plain: true, join: "/penalty", engine: E, quiet: true, first: "Your first question is coming.", change: "New game", play: play };
 })();

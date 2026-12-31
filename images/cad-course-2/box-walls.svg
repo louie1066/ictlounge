@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The box cut in half</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <polygon points="120.0,130.0 135.0,130.0 135.0,315.0 505.0,315.0 505.0,130.0 520.0,130.0 520.0,330.0 120.0,330.0" fill="#b197fc" stroke="#3b1d8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 126L120 66" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M520 126L520 66" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M135 160L135 208" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M505 160L505 208" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M122 76L518 76" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="62" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">80 mm outside</text>
+  <path d="M137 196L503 196" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="182" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">74 mm inside</text>
+  <path d="M74 250L114 250" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="58" y="222" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Wall</text>
+  <text x="58" y="290" font-size="21" text-anchor="middle" fill="#1e293b">3 mm</text>
+  <path d="M320 390V334" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="320" y="418" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Floor 3 mm</text>
+  <text x="320" y="456" font-size="19" text-anchor="middle" fill="#1e293b">Open at the top. Seen from the front.</text>
+</svg>

@@ -108,7 +108,7 @@
   $("[data-next-game]").addEventListener("click", () => { const qs = ready(); if (!qs) return; waiting(false); S.next(qs, limit(), each(), bounce()); });
   $("[data-end-game]").addEventListener("click", () => S.end());
   S.page.change = (others) => {   // others: the names of the players on other devices.  "Change questions" on the performance card
-    if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names and characters."; }
+    if (others) { waiting(true); $("[data-waiting] p").textContent = (others.length === 1 ? others[0] + " is" : "The other players are") + " waiting. Choose the questions, then carry on. You all keep your names" + ((window.BoardKind || {}).plain ? "." : " and characters."); }
     heading("#bb-step1");
   };
   S.page.closed = (text) => { waiting(false); note(text || ""); if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname); };

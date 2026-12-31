@@ -1,0 +1,135 @@
+{
+ "title": "Section 4 Notes: Your Own Moving Design",
+ "summary": "Detailed notes for Section 4 of 3D Design Advanced: choosing a movement, trapping the moving part, setting gaps and testing, with diagrams, a worked example, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "trapping-parts",
+   "lesson": "plan-a-mechanism",
+   "title": "Planning a mechanism",
+   "intro": "<p>A mechanism moves in a planned way and stays together. Decide what moves, what traps it, how big the gap is and how it prints.</p>",
+   "terms": [
+    {
+     "term": "Mechanism",
+     "say": "Parts that move in a planned way."
+    }
+   ],
+   "steps": [
+    "Choose turn, slide, fold or roll.",
+    "Draw the trap: the shape that stops the part falling out.",
+    "Write the gap on your drawing.",
+    "Check how each part rests on the plate."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/spinner-cutaway.svg",
+     "alt": "A spinner cut in half. The wheel is wider in the middle than the openings of the ring.",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a wheel under a cap",
+    "intro": "<p>The cap is wider than the hole in the wheel, so the wheel cannot come off.</p>",
+    "explain": [
+     "Press <strong>Cylinder</strong>. Type 30, 30 and 3. Position 0, 0, 0.",
+     "Press <strong>Cylinder</strong>. Type 8, 8 and 12. Position 0, 0, 2.",
+     "Press <strong>Cylinder</strong>. Type 12, 12 and 3. Position 0, 0, 13.",
+     "Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.",
+     "Press <strong>Cylinder</strong>. Type 24, 24 and 6. Position 0, 0, 3.5.",
+     "Press <strong>Cylinder</strong>. Type 9, 9 and 20. Position 0, 0, 0. Press <strong>Make hole</strong>.",
+     "Select only the two new cylinders. Press <strong>Group</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The cap is the same width as the hole.",
+     "why": "The wheel could slide off the top.",
+     "right": "Make the trap clearly wider than the opening."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the trap",
+     "task": "<p>What keeps the ball inside its cage?</p>",
+     "solution": [
+      "Windows that are narrower than the ball."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The ball cannot pass through them.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sliding lid",
+     "task": "<p>A lid 40 mm wide slides in a groove. You want 0.4 mm on each side. How wide is the groove?</p>",
+     "solution": [
+      "40.8 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>40 + 0.4 + 0.4 = 40.8.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Every moving part needs a trap and a gap."
+   ]
+  },
+  {
+   "id": "testing-gaps",
+   "lesson": "make-something-that-moves",
+   "title": "Test and improve",
+   "intro": "<p>Printers differ, so a gap that works on one may stick on another. A small test piece saves time and plastic.</p>",
+   "steps": [
+    "Check on screen that the parts do not touch.",
+    "Print only the joint as a small test.",
+    "Change the gap by 0.1 mm.",
+    "Print the whole design when the test moves well."
+   ],
+   "images": [
+    {
+     "src": "cad-course-3/own.webp",
+     "alt": "A red spinner ring with a white wheel in the middle.",
+     "width": 800,
+     "height": 600
+    }
+   ],
+   "example": {
+    "title": "a tight spinner",
+    "intro": "<p>A wheel that will not turn needs a little more room.</p>",
+    "explain": [
+     "Break the wheel free gently. Do not force it.",
+     "In the design, make both wheel cones 0.2 mm narrower. That adds 0.1 mm of gap on each side.",
+     "Print again and compare."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "I change the gap, the size and the shape all at once.",
+     "why": "You cannot tell which change helped.",
+     "right": "Change one thing, then test."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Too loose",
+     "task": "<p>A part rattles. Do you make the gap bigger or smaller?</p>",
+     "solution": [
+      "Smaller, by about 0.1 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A smaller gap gives less play.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Narrower wheel",
+     "task": "<p>A wheel is 31 mm wide. You want 0.1 mm more gap on each side. What width do you type?</p>",
+     "solution": [
+      "30.8 mm."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>31 - 0.1 - 0.1 = 30.8.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Test small, then print big.",
+    "Change one thing at a time."
+   ]
+  }
+ ]
+}

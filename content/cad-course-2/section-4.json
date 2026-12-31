@@ -1,0 +1,415 @@
+{
+ "lessons": [
+  {
+   "id": "test-the-fit",
+   "title": "Test the Fit",
+   "summary": "Choose a loose, sliding or tight fit, and test it with a small print first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three kinds of fit",
+     "html": "<p>The gap decides how two parts behave. These are good <strong>starting points</strong> for the gap on each side.</p><!--term--><!--term--><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Fit</th><th scope=\"col\">Gap on each side</th><th scope=\"col\">Use it for</th></tr></thead><tbody><tr><td>Tight</td><td>0.1 mm</td><td>A peg that should stay in</td></tr><tr><td>Sliding</td><td>0.3 mm</td><td>A lid that you take off often</td></tr><tr><td>Loose</td><td>0.5 mm</td><td>A rod that must turn freely</td></tr></tbody></table></div><p>We checked the designs in this course in the tool. We did not print them, and printers differ.</p>",
+     "terms": [
+      {
+       "word": "Tight fit",
+       "say": "Parts that push together and stay.",
+       "eg": "A peg in a model"
+      },
+      {
+       "word": "Sliding fit",
+       "say": "Parts that move on and off by hand.",
+       "eg": "A box lid"
+      },
+      {
+       "word": "Loose fit",
+       "say": "Parts that move freely.",
+       "eg": "A wheel on a rod"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/fits.svg",
+      "alt": "Three pegs in holes, cut in half. The tight fit has a gap of 0.1 mm on each side, the sliding fit 0.3 mm and the loose fit 0.5 mm. The gaps are drawn larger than they are.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Tight fit",
+       "say": "About 0.1 mm on each side"
+      },
+      {
+       "code": "Sliding fit",
+       "say": "About 0.3 mm on each side"
+      },
+      {
+       "code": "Loose fit",
+       "say": "About 0.5 mm on each side"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Print a small test piece",
+     "html": "<p>Do not spend hours on a box to find that the lid jams. Print a small piece first, such as one corner or one peg and hole.</p><!--term--><ul><li>Too tight: make the gap 0.1 mm bigger on each side.</li><li>Too loose: make the gap 0.1 mm smaller on each side.</li><li>Change one thing, then print again.</li></ul><p>A 3D printer gets very hot. If you are under 18, print with an adult. See <a href=\"../cad-course/index.html\">3D Design Basic, Section 4</a>.</p>",
+     "terms": [
+      {
+       "word": "Test piece",
+       "say": "A small print that checks one thing before the whole object.",
+       "eg": "A peg and a hole"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Test piece",
+       "say": "A small print to check a fit first"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A 10 mm peg should slide in and out. Which hole width is a good start?",
+     "options": [
+      "10.6 mm",
+      "10 mm",
+      "10.3 mm",
+      "9.4 mm"
+     ],
+     "answer": 0,
+     "explain": "A sliding fit has about 0.3 mm on each side: 10 + 0.3 + 0.3 = 10.6 mm.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Choose the fit",
+     "ask": "Sort the jobs: which fit does each one need?",
+     "code": [
+      "A lid you lift off every day: [[sliding]].",
+      "A wheel that spins on its rod: [[loose]].",
+      "A peg that must never fall out: [[tight]]."
+     ],
+     "extra": [
+      "sticky",
+      "solid"
+     ],
+     "explain": "The more the parts must move, the bigger the gap."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Now you can plan two parts of your own.</p>",
+     "remember": [
+      "Gaps are given for each side.",
+      "Start with 0.1 mm tight, 0.3 mm sliding, 0.5 mm loose.",
+      "Print a small test piece and change the gap by 0.1 mm."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan-two-parts",
+   "title": "Plan Two Parts",
+   "summary": "Write a short brief and a parts list before you build your own design.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Write a brief",
+     "html": "<p>Before you build, write a <strong>brief</strong> in a few lines.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Our coin tube</th></tr></thead><tbody><tr><td>What goes in?</td><td>Coins up to 25 mm wide</td></tr><tr><td>How do the parts join?</td><td>A ring on the cap goes into the tube</td></tr><tr><td>How will it print?</td><td>Both parts flat on the plate, open side up</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Brief",
+       "say": "A short note of what a design must do.",
+       "eg": "Hold coins and have a cap"
+      }
+     ],
+     "image": {
+      "src": "cad-course-2/tube-plan.svg",
+      "alt": "A dimensioned drawing of the coin tube and its cap, cut in half. The tube is 32 mm wide, 26 mm inside and 50 mm high. The cap is 32 mm wide and 8 mm high, with a ring 25.4 mm wide.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Brief",
+       "say": "What it holds, how it joins, how it prints"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Make a parts list",
+     "html": "<p>A <strong>parts list</strong> names every shape and its size. It shows mistakes in your sums before you build.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th></tr></thead><tbody><tr><td>Tube wall</td><td>Tube, wall 3</td><td>32, 32, 50</td></tr><tr><td>Tube floor</td><td>Cylinder</td><td>32, 32, 3</td></tr><tr><td>Cap top</td><td>Cylinder</td><td>32, 32, 3</td></tr><tr><td>Cap ring</td><td>Tube, wall 2</td><td>25.4, 25.4, 6</td></tr><tr><td>Window</td><td>Cylinder, made a hole</td><td>12, 12, 60</td></tr></tbody></table></div><p>A <strong>Tube</strong> is a new shape: a cylinder that is already hollow. You set its <strong>Wall thickness</strong>.</p>",
+     "terms": [
+      {
+       "word": "Parts list",
+       "say": "A table of every part with its shape and size.",
+       "eg": "Tube, 32 × 32 × 50 mm"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Parts list",
+       "say": "Every part, its shape and its size"
+      },
+      {
+       "code": "Tube",
+       "say": "A hollow cylinder; you set the wall thickness"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A tube is 40 mm wide with a wall 3 mm thick. A ring must slide into it with 0.3 mm on each side. How wide is the ring?",
+     "options": [
+      "33.4 mm",
+      "34 mm",
+      "39.4 mm",
+      "36.4 mm"
+     ],
+     "answer": 0,
+     "explain": "The inside is 40 - 3 - 3 = 34 mm. Then take off two gaps: 34 - 0.6 = 33.4 mm.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A [[brief]] says what the design must do.",
+      "A [[parts list]] gives each shape and size.",
+      "Parts that fit need [[clearance]]."
+     ],
+     "extra": [
+      "notch",
+      "brace"
+     ],
+     "explain": "Plan the job, then the parts, then the gaps."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Sketch your two parts on paper now, with sizes. You will use the sketch next.</p>",
+     "remember": [
+      "Ask what goes in, how the parts join and how they print.",
+      "Write a parts list before you build."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-your-own-design",
+   "title": "Make Your Own Design",
+   "summary": "Build your own two-part object, or a coin tube with a cap, then test and improve it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>Make something with <strong>two parts</strong> that fit together. Use your own plan, or build our coin tube. Its window shows how full it is.</p>",
+     "image": {
+      "src": "cad-course-2/own.webp",
+      "alt": "An open green coin tube with a round window in its side. An orange cap with a raised ring lies beside it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "How your design is checked",
+     "html": "<p><strong>Submit</strong> checks general things, so your design can be different from ours.</p><ul><li>There are two separate parts.</li><li>It uses at least 5 shapes and at least one hole.</li><li>It sits flat on the plate.</li><li>Every solid shape is at least 2 mm thick.</li><li>It is no bigger than 150 mm in any direction.</li></ul><p>Submit cannot tell if your two parts fit, so check your gap sums yourself.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your two parts touch each other on the plate. What will Submit say?",
+     "options": [
+      "The design is not in two separate parts",
+      "The design is bigger than 150 mm",
+      "There is no hole in the design",
+      "The shapes are too thin"
+     ],
+     "answer": 0,
+     "explain": "Parts that touch count as one piece. Move one part away until there is a clear space.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Build your two-part design",
+     "html": "<p>Use your own plan, or build our coin tube with these steps. Keep the two parts apart on the plate.</p><ol><li>Press <strong>Tube</strong>. Size: <strong>32, 32, 50</strong>. <strong>Wall thickness</strong>: <strong>3</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Green</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>32, 32, 3</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Green</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>32, 32, 3</strong>. Position: <strong>45, 0, 0</strong>. Pick <strong>Orange</strong>.</li><li>Press <strong>Tube</strong>. Size: <strong>25.4, 25.4, 6</strong>. <strong>Wall thickness</strong>: <strong>2</strong>. Position: <strong>45, 0, 2</strong>. Pick <strong>Orange</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong> and <strong>Tube</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>12, 12, 60</strong>. Turn <strong>X</strong>: <strong>90</strong>. Position: <strong>0, 0, 20</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the tube) and <strong>Cylinder 2 (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "cad": {
+      "name": "design",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           32,
+           32,
+           3
+          ],
+          "at": [
+           45,
+           0
+          ],
+          "above": 0,
+          "color": "#f08c00"
+         },
+         {
+          "t": "tube",
+          "name": "Tube",
+          "size": [
+           25.4,
+           25.4,
+           6
+          ],
+          "params": {
+           "wall": 2
+          },
+          "at": [
+           45,
+           0
+          ],
+          "above": 2,
+          "color": "#f08c00"
+         }
+        ],
+        "name": "Group"
+       },
+       {
+        "group": [
+         {
+          "group": [
+           {
+            "t": "tube",
+            "name": "Tube",
+            "size": [
+             32,
+             32,
+             50
+            ],
+            "params": {
+             "wall": 3
+            },
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#2f9e44"
+           },
+           {
+            "t": "cylinder",
+            "name": "Cylinder",
+            "size": [
+             32,
+             32,
+             3
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 0,
+            "color": "#2f9e44"
+           }
+          ],
+          "name": "Group"
+         },
+         {
+          "t": "cylinder",
+          "name": "Cylinder",
+          "size": [
+           12,
+           12,
+           60
+          ],
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 20,
+          "hole": true
+         }
+        ],
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "Is in two separate parts",
+       "fail": "The two parts must not touch. Check their places in the steps.",
+       "is": 2
+      },
+      {
+       "type": "shapes",
+       "label": "Uses at least 5 shapes",
+       "fail": "Add more shapes. You need at least 5.",
+       "min": 5
+      },
+      {
+       "type": "cut",
+       "label": "Has at least one hole that cuts",
+       "fail": "Add a shape, press Make hole, then group it with a solid shape."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything, group it and press Drop."
+      },
+      {
+       "type": "thick",
+       "label": "Every solid shape is at least 2 mm thick",
+       "fail": "Make the thin parts thicker.",
+       "min": 2
+      },
+      {
+       "type": "overall",
+       "label": "Is no bigger than 150 mm in any direction",
+       "fail": "Make it smaller. The most is 150 mm.",
+       "max": [
+        150,
+        150,
+        150
+       ]
+      }
+     ],
+     "solution": [
+      "Press Tube. Size: 32, 32, 50. Wall thickness: 3. Position: 0, 0, 0. Pick Green.",
+      "Press Cylinder. Size: 32, 32, 3. Position: 0, 0, 0. Pick Green.",
+      "Press Select several, then All. Press Group.",
+      "Press Cylinder. Size: 32, 32, 3. Position: 45, 0, 0. Pick Orange.",
+      "Press Tube. Size: 25.4, 25.4, 6. Wall thickness: 2. Position: 45, 0, 2. Pick Orange.",
+      "Press Select several, then None. In Shapes in your design, press Cylinder and Tube. Press Group.",
+      "Press Cylinder. Size: 12, 12, 60. Turn X: 90. Position: 0, 0, 20. Press Make hole.",
+      "Press Select several, then None. In Shapes in your design, press the first Group (the tube) and Cylinder 2 (hole). Press Group."
+     ],
+     "hint": "Is it all one piece? Move one part further away. Each part must be grouped by itself.",
+     "done": "You have designed an object with two parts that fit together.",
+     "image": {
+      "src": "cad-course-2/own.webp",
+      "alt": "An open green coin tube with a round window in its side. An orange cap with a raised ring lies beside it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Test, improve and what next",
+     "html": "<p>Print a test piece of the join first: for the tube, a short ring of the tube and the cap. If it is tight or loose, change the gap by 0.1 mm.</p><ul><li><strong>Make it your own:</strong> add a label, change the width or make a second cap.</li><li>Printing help is in <a href=\"../cad-course/index.html\">3D Design Basic, Section 4</a>.</li><li>Next is <a href=\"../cad-course-3/index.html\">3D Design Advanced</a>, where your parts move.</li></ul><p>Press <strong>Finish lesson</strong> to get your certificate.</p>",
+     "remember": [
+      "Check the gap, print a test piece, then improve.",
+      "Spacing, Line up, cutters and clearance work in any design."
+     ]
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and can design parts in 3D that fit together."
+  }
+ ]
+}

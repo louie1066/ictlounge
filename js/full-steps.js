@@ -23,7 +23,7 @@
 
   var VIEWS = [{ box: "[data-pc-task].hc-full", button: ".hc-fullbtn" },
     { box: ".lg--full", button: "[data-full]" },           // flowchart boards
-    { box: ".c3--full", button: "[data-act=full]" }];      // 3D design
+    { box: ".c3--full", button: "[data-do=full]" }];      // 3D design
   var WIDE = window.matchMedia("(min-width: 1100px) and (min-height: 480px)");   // the same as in css/full-steps.css and Code with Clackety
   var OVER = "#pc-cheat, .pc-cheat-shade, .image-viewer";   // these open on top of the page: in full screen they must be inside the box
   var now = null;   // the task in full screen: { box, button, task, panel, head, body, foot, next, toggle, words, marks, raised, watcher, top }
