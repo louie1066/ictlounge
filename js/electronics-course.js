@@ -364,10 +364,27 @@
       return info.picked === last;
     }
     function lights(s) {                  // which of the things to tap comes next
-      const t = s.tap || [], at = t.indexOf(info.pending);
+      const t = s.tap || [], at = t.findIndex(function (x) { return x === info.pending || (info.pending && point(x) && point(info.pending) && bench.node(x) === bench.node(info.pending)); });   // another hole of the same line is just as good
       if (at >= 0) { return t.filter(function (x, k) { return k !== at; }).slice(0, 1); }
       if (t.length > 1 && t[0] === info.picked) { return t.slice(1, 2); }
       return t.slice(0, 1);
+    }
+    let follow = 0, was = "";
+    function show(list) {                 // lights up the next thing to tap, and moves the page or the board when it is out of sight
+      const next = list.join();
+      bench.hint(list);
+      if (next === was || !next) { return; }
+      const early = !was; was = next; window.clearTimeout(follow);
+      if (early) { return; }
+      follow = window.setTimeout(function go() {
+        const n = bench.root.querySelector(".cb-hint, .is-hint"), frame = bench.root.querySelector(".cb-frame");
+        if (!n || !n.getClientRects().length) { return; }
+        if (bench.state().held) { follow = window.setTimeout(go, 300); return; }
+        const how = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", r = n.getBoundingClientRect(), f = frame.getBoundingClientRect(), g = place.getBoundingClientRect();
+        if (frame.contains(n) && (r.left < f.left + 20 || r.right > f.right - 20)) { frame.scrollBy({ left: (r.left + r.right) / 2 - (f.left + f.right) / 2, behavior: how }); }
+        const top = g.right > r.left && g.left < r.right ? Math.max(76, g.bottom) + 12 : 76, bottom = window.innerHeight - 24;   // under the steps when they lie over the board
+        if (r.top < top || r.bottom > bottom) { window.scrollBy({ top: r.top < top ? r.top - top - 60 : r.bottom - bottom + 60, behavior: how }); }
+      }, 250);
     }
     function look() {
       if (!bench) { return; }
@@ -393,7 +410,7 @@
       }
       if (bench.get().wires.length === wires) { base = now; }
       note.textContent = stuck ? "That wire went to a different place. Tap Undo, then try this step again." : "";
-      bench.hint(stuck ? ["do:undo"] : step ? lights(step) : []);
+      show(stuck ? ["do:undo"] : step ? lights(step) : []);
     }
     return {
       see: function (b, what) {           // after a change of the circuit

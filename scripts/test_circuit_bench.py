@@ -117,6 +117,41 @@ with sync_playwright() as pw:
         if width == 1280:
             page.wait_for_timeout(33000)
             check("light fades", amps("D1") < 8, f"{amps('D1'):.1f} mA 35 s later")
+        # Fingers: taps that are up to 9 px off, on and beside parts
+        page.evaluate("""() => { const p = document.querySelector('#bench'); p.textContent = ''; window.bench = CircuitBench.make(p, { board: 'breadboard', cols: 15, parts: ['led', 'npn'], start: { parts: [{ id: 'T1', type: 'npn', x: 5, y: 12, turn: 0 }, { id: 'D1', type: 'led', x: 10, y: 13, turn: 0, value: 'red' }] } }); }""")
+        def off(ref, dx, dy):
+            x, y = at(ref)
+            page.touchscreen.tap(x + dx, y + dy) if touch else page.mouse.click(x + dx / 2, y + dy / 2)
+        wires = lambda: page.evaluate("bench.get().wires.map(w => bench.node(w.a) + ' ' + bench.node(w.b))")
+        off("h:5,12", 7, 5); off("h:3,17", -8, 6)
+        check(f"{tag} a tap on the transistor's leg starts a wire", wires() == ["low5 bottom17"], wires())
+        off("h:9,16", 6, -7); off("h:6,10", 5, 8)   # e6 is under the transistor
+        check(f"{tag} a wire can end on top of the transistor", wires()[1:] == ["bottom16 low6"], wires())
+        off("h:10,13", -6, 8); off("h:12,17", 8, 3)
+        check(f"{tag} a tap on the LED's leg", wires()[2:] == ["low10 bottom17"], wires())
+        box = page.locator('[data-part="D1"] .cb-hit').bounding_box(); x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.touchscreen.tap(x, y) if touch else page.mouse.click(x, y)
+        check(f"{tag} a tap on the LED's body picks it", page.evaluate("bench.state().picked") == "D1")
+        page.get_by_role("button", name="Move right").click()
+        check(f"{tag} the arrow moves it one hole", page.evaluate("bench.get().parts[1].x") == 11)
+        # Drag it over the transistor and over the gap, with a finger
+        box = page.locator('[data-part="D1"] .cb-hit').bounding_box(); x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        px = page.locator(".cb-board").bounding_box()["width"] / 16.6
+        send = page.context.new_cdp_session(page).send if touch else None
+        def finger(kind, x, y):
+            if touch:
+                send("Input.dispatchTouchEvent", {"type": "touch" + kind, "touchPoints": [] if kind == "End" else [{"x": x, "y": y}]})
+            else:
+                {"Start": lambda: (page.mouse.move(x, y), page.mouse.down()), "Move": lambda: page.mouse.move(x, y), "End": page.mouse.up}[kind]()
+        finger("Start", x, y)
+        for k in range(1, 11):
+            finger("Move", x - 8 * px * k / 10, y - 6 * px * k / 10)
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / f"{width}-drag.png"))
+        finger("End", 0, 0); page.wait_for_timeout(50)
+        p = page.evaluate("bench.get().parts[1]")
+        check(f"{tag} a drag over the transistor and the gap works", p["x"] in (2, 3, 4) and 3 <= p["y"] <= 7, (p["x"], p["y"]))
+        check(f"{tag} no page scroll sideways", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         check(f"{tag} no script errors", not errors, errors)
         page.close()
     browser.close()

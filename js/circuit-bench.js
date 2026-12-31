@@ -47,11 +47,13 @@
     button: { name: "Push button", legs: [[0, 0], [3, 0]], bb: [[0, 0], [2, 0], [0, 3], [2, 3]], names: ["leg 1", "leg 2", "leg 3", "leg 4"], box: [0.5, 1.1, 0.5, 1.1] },
     slide: { name: "Slide switch", legs: [[0, 0], [2, 0], [4, 0]], bb: [[0, 0], [1, 0], [2, 0]], names: ["left leg", "middle leg", "right leg"], box: [0.5, 1.2, 0.5, 0.6] },
     npn: { name: "Transistor", legs: [[0, 0], [2, 0], [4, 0]], bb: [[0, 0], [1, 0], [2, 0]], names: ["emitter", "base", "collector"], box: [0.5, 2.2, 0.5, 0.6] },
-    touch: { name: "Touch pad", legs: [[0, 0], [3, 0]], bb: [[0, 0], [2, 0]], names: ["pad 1", "pad 2"], box: [0.5, 1.1, 0.5, 0.6] },
+    touch: { name: "Touch pad", legs: [[0, 0], [3, 0]], bb: [[0, 0], [3, 0]], names: ["pad 1", "pad 2"], box: [0.5, 1.1, 0.5, 0.6] },
     thing: { name: "Test object", legs: [[0, 0], [4, 0]], names: ["end 1", "end 2"], box: [0.5, 0.9, 0.5, 0.9] }
   };
   var CHOICES = { resistor: [470, 1000, 4700, 10000], capacitor: [100, 470, 1000], led: ["red", "yellow", "green"] };
   var LETTER = { battery: "B", buzzer: "Z", resistor: "R", led: "D", diode: "P", capacitor: "C", "switch": "S", button: "K", slide: "L", npn: "T", touch: "F", thing: "O" };
+  var BODY = { resistor: [-26, -12, 52, 24], diode: [-20, -12, 40, 24], thing: [-36, -16, 72, 32], battery: [-36, -22, 72, 44], buzzer: [-24, -24, 48, 48], led: [-13, -48, 26, 34], capacitor: [-15, -54, 30, 44],
+    "switch": [-33, -26, 66, 40], button: [-24, -24, 48, 48], touch: [-27, -15, 54, 30], npn: [-18, -48, 36, 34] };
   function pressed(p) { return p.type === "button" || p.type === "touch"; }   // works only while it is held
   function finger(n) { return n ? Math.round(2e6 * Math.pow(0.05, n / 100)) : 1e12; }   // a light touch is about 2 megohms, a firm one 100 kilohms. No finger: no path
 
@@ -144,6 +146,38 @@
       return best;
     }
 
+    function holeAt(at, far) {   // the hole nearest to a tap
+      var x = Math.max(1, Math.min(cols, Math.round(at[0]))), best = null, d = far, y, e;
+      for (y = 0; y < 18; y++) { e = Math.hypot(x - at[0], y - at[1]); if (isHole(x, y) && e < d) { d = e; best = "h:" + x + "," + y; } }
+      return best;
+    }
+    function legAt(at) {   // the leg under a tap: { part, point }
+      var hit = null;
+      c.parts.forEach(function (p) { if (!off(p)) { legs(p).forEach(function (l) { if (Math.abs(l[0] - at[0]) <= 0.5 && Math.abs(l[1] - at[1]) <= 0.5) { hit = { part: p, point: "h:" + l.join() }; } }); } });
+      return hit;
+    }
+    function freeIn(ref) {   // the nearest free hole that is joined to this one, or null
+      var a = place(ref), best = null, d = 1e9;
+      points().forEach(function (r) {
+        if (r.charAt(0) !== "h" || group(r) !== group(ref) || user(r)) { return; }
+        var q = place(r), e = Math.hypot(q[0] - a[0], q[1] - a[1]) + (covered(q) ? 50 : 0);   // a hole that can be seen comes first
+        if (e < d) { d = e; best = r; }
+      });
+      return best;
+    }
+    function covered(q) {   // is this hole under the picture of a part?
+      return Object.keys(refs).some(function (id) {
+        var b = refs[id].box; if (!b) { return false; }
+        var p = board.createSVGPoint(); p.x = q[0] * U; p.y = q[1] * U; p = p.matrixTransform(board.getScreenCTM()).matrixTransform(b.getScreenCTM().inverse());
+        return p.x > +b.getAttribute("x") && p.x < +b.getAttribute("x") + +b.getAttribute("width") && p.y > +b.getAttribute("y") && p.y < +b.getAttribute("y") + +b.getAttribute("height");
+      });
+    }
+    function landing(p, x, y) {   // the place nearest to x, y where the part fits
+      var best = null, d = 5, cx = Math.round(x), cy = Math.round(y), i, j, e;
+      for (i = cx - 4; i <= cx + 4; i++) { for (j = cy - 4; j <= cy + 4; j++) { e = Math.hypot(i - x, j - y); if (e < d && fits(p, i, j, p.turn)) { d = e; best = [i, j]; } } }
+      return best;
+    }
+
     function boxOf(type, l, turn) {
       var b = KINDS[type].box, xs = l.map(function (q) { return q[0]; }), ys = l.map(function (q) { return q[1]; }), t = turn || 0, k;
       b = b.slice();
@@ -219,7 +253,7 @@
     function picture(g, p, l, r) {
       var a = l[0], b = l[1], q, h, half, k;
       if (p.type === "resistor" || p.type === "diode" || p.type === "thing") {
-        line(g, a, b); q = along(g, a, b);
+        line(g, a, b); q = r.body = p.type === "thing" ? s("g", { transform: "translate(" + (a[0] + b[0]) / 2 + " " + (a[1] + b[1]) / 2 + ")" }, g) : along(g, a, b);
         if (p.type === "resistor") {
           s("path", { d: "M-24 -7q5 -3 10 0h28q5 -3 10 0v14q-5 3 -10 0h-28q-5 3 -10 0z", fill: "#e6cfa0", stroke: "#8a6d3b", "stroke-width": 1.2 }, q);
           k = bands(p.value);
@@ -234,27 +268,27 @@
       } else if (p.type === "battery") {
         half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2;
         if (bread) {
-          q = s("g", { transform: "translate(" + (a[0] + b[0]) / 2 + " " + a[1] + ")" }, g);
+          q = r.body = s("g", { transform: "translate(" + (a[0] + b[0]) / 2 + " " + a[1] + ")" }, g); r.size = [-36, 8, 72, 38];
           s("rect", { x: -34, y: 8, width: 68, height: 36, rx: 4, fill: "#2b2f36", stroke: "#0b0c0e" }, q);
           s("rect", { x: -34, y: 8, width: 68, height: 11, rx: 4, fill: "#e0912a" }, q);
           s("text", { x: 0, y: 36, "class": "cb-ink cb-ink--light" }, q, "9 V");
           s("rect", { x: -29, y: 0, width: 10, height: 9, rx: 2, fill: "#b9bec6" }, q); s("rect", { x: 19, y: 0, width: 10, height: 9, rx: 2, fill: "#b9bec6" }, q);
           s("text", { x: -46, y: 5, "class": "cb-sign" }, q, "+"); s("text", { x: 46, y: 5, "class": "cb-sign" }, q, "−");
         } else {
-          line(g, a, b); q = along(g, a, b);
+          line(g, a, b); q = r.body = along(g, a, b);
           s("rect", { x: -half + 10, y: -20, width: 2 * half - 20, height: 40, rx: 4, fill: "#2b2f36", stroke: "#0b0c0e" }, q);
           s("rect", { x: -half + 10, y: -20, width: 14, height: 40, rx: 4, fill: "#e0912a" }, q);
           s("text", { x: (a[0] + b[0]) / 2 + (a[1] === b[1] ? 6 * Math.sign(b[0] - a[0]) : 0), y: (a[1] + b[1]) / 2 + 5 + (a[1] === b[1] ? 0 : 6 * Math.sign(b[1] - a[1])), "class": "cb-ink cb-ink--light" }, g, "9 V");
           sign(g, a, b);
         }
       } else if (p.type === "buzzer") {
-        line(g, a, b); q = s("g", { transform: "translate(" + (a[0] + b[0]) / 2 + " " + (a[1] + b[1]) / 2 + ")" }, g);
+        line(g, a, b); q = r.body = s("g", { transform: "translate(" + (a[0] + b[0]) / 2 + " " + (a[1] + b[1]) / 2 + ")" }, g);
         r.waves = s("g", { "class": "cb-waves" }, q);
         [27, 33].forEach(function (d) { s("path", { d: "M" + -d * 0.7 + " " + -d * 0.7 + "A" + d + " " + d + " 0 0 1 " + d * 0.7 + " " + -d * 0.7 }, r.waves); s("path", { d: "M" + -d * 0.7 + " " + d * 0.7 + "A" + d + " " + d + " 0 0 0 " + d * 0.7 + " " + d * 0.7 }, r.waves); });
         s("circle", { r: 21, fill: "#25282e", stroke: "#0b0c0e" }, q); s("circle", { r: 5, fill: "#000", stroke: "#5b616b" }, q);
         sign(g, a, b);
       } else if (p.type === "led") {
-        q = stand(g, a, b); h = q.dir * U * (bread ? 0.5 : 1);
+        q = stand(g, a, b); r.body = q.g; h = q.dir * U * (bread ? 0.5 : 1);
         s("path", { d: "M" + -h + " 0V-8L" + -5 * q.dir + " -16V-24", "class": "cb-leg cb-leg--long" }, q.g);
         s("path", { d: "M" + h + " 0V-6L" + 5 * q.dir + " -14V-24", "class": "cb-leg" }, q.g);
         r.glow = s("circle", { cy: -30, r: 34, fill: "url(#" + uid + "-" + p.value + ")", "class": "cb-glow", opacity: 0 }, q.g);
@@ -263,7 +297,7 @@
         r.burst = s("path", { d: "M0 -52l4 10 10 -4 -4 10 10 4 -10 4 4 10 -10 -4 -4 10 -4 -10 -10 4 4 -10 -10 -4 10 -4 -4 -10 10 4z", "class": "cb-burst" }, q.g);
         s("text", { x: -h - 7 * q.dir, y: 1, "class": "cb-sign cb-sign--small" }, q.g, "+");
       } else if (p.type === "capacitor") {
-        q = stand(g, a, b); h = q.dir * U * (bread ? 0.5 : 1);
+        q = stand(g, a, b); r.body = q.g; h = q.dir * U * (bread ? 0.5 : 1);
         s("path", { d: "M" + -h + " 0L" + -6 * q.dir + " -10M" + h + " 0L" + 6 * q.dir + " -10", "class": "cb-leg" }, q.g);
         s("rect", { x: -13, y: -52, width: 26, height: 43, rx: 3, fill: "#24407e", stroke: "#101d3d" }, q.g);
         s("rect", { x: q.dir > 0 ? 5 : -13, y: -51, width: 8, height: 41, fill: "#c9d3ea" }, q.g);
@@ -273,23 +307,23 @@
       } else if (p.type === "switch") {
         lever(g, p, l, r, true);
       } else if (p.type === "button") {
-        q = s("g", { transform: "translate(" + (l[0][0] + l[l.length - 1][0]) / 2 + " " + (l[0][1] + l[l.length - 1][1]) / 2 + ")" }, g);
+        q = r.body = s("g", { transform: "translate(" + (l[0][0] + l[l.length - 1][0]) / 2 + " " + (l[0][1] + l[l.length - 1][1]) / 2 + ")" }, g);
         if (bread) { l.forEach(function (m) { line(g, m, [m[0], (l[0][1] + l[3][1]) / 2]); }); } else { line(g, a, b); }
         s("rect", { x: -23, y: -23, width: 46, height: 46, rx: 4, fill: "#3a3f47", stroke: "#0b0c0e" }, q);
         r.cap = s("circle", { r: 14, fill: "#e5484d", stroke: "#7f1d1d", "stroke-width": 2, "class": "cb-cap" }, q);
       } else if (p.type === "touch") {   // two bare pieces of metal, close together
-        line(g, a, b); q = along(g, a, b);
+        line(g, a, b); q = r.body = along(g, a, b);
         s("rect", { x: -25, y: -13, width: 50, height: 26, rx: 5, fill: "#d9b382", stroke: "#8a6d3b" }, q);
         [-20, 3].forEach(function (x) { s("rect", { x: x, y: -9, width: 17, height: 18, rx: 2, fill: "#dfe3e8", stroke: "#6b7280" }, q); });
         r.finger = s("path", { d: "M-9 6V-9a9 9 0 0 1 18 0V6a9 9 0 0 1 -18 0zM-5 -11a5.5 5.5 0 0 1 10 0", "class": "cb-finger" }, q);
       } else if (p.type === "slide") {
-        q = stand(g, l[0], l[2]); half = Math.hypot(l[2][0] - l[0][0], l[2][1] - l[0][1]) / 2;
+        q = stand(g, l[0], l[2]); half = Math.hypot(l[2][0] - l[0][0], l[2][1] - l[0][1]) / 2; r.body = q.g; r.size = [-half - 10, -32, 2 * half + 20, 28];
         [-half, 0, half].forEach(function (x) { s("path", { d: "M" + x + " 0V-8", "class": "cb-leg" }, q.g); });
         s("rect", { x: -half - 8, y: -26, width: 2 * half + 16, height: 20, rx: 3, fill: "#b9bec6", stroke: "#4a4f57" }, q.g);
         s("rect", { x: -half, y: -21, width: 2 * half, height: 10, fill: "#3a3f47" }, q.g);
         s("rect", { x: (p.on ? 1 : -1) * q.dir * half / 2 - half / 2, y: -30, width: half, height: 20, rx: 2, fill: "#1d1f24", stroke: "#8a8f98" }, q.g);
       } else if (p.type === "npn") {
-        q = stand(g, l[0], l[2]); half = Math.hypot(l[2][0] - l[0][0], l[2][1] - l[0][1]) / 2;
+        q = stand(g, l[0], l[2]); half = Math.hypot(l[2][0] - l[0][0], l[2][1] - l[0][1]) / 2; r.body = q.g;
         [-1, 0, 1].forEach(function (n) { s("path", { d: "M" + n * half + " 0V-6L" + n * 7 + " -14V-20", "class": "cb-leg" }, q.g); });
         s("path", { d: "M-16 -18V-40q0 -6 6 -6H10q6 0 6 6V-18z", fill: "#25282e", stroke: "#0b0c0e" }, q.g);
         ["E", "B", "C"].forEach(function (n, i) { s("text", { x: (i - 1) * 10 * q.dir, y: -26, "class": "cb-ink cb-ink--light cb-ink--small" }, q.g, n); });
@@ -302,6 +336,7 @@
     }
     function lever(g, p, l, r, real) {   // a switch: two posts and an arm that opens
       var a = l[0], b = l[1], q = along(g, a, b), h = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, w = 22;
+      if (real) { r.body = q; }
       s("path", { d: "M" + -h + " 0H" + -w + "M" + w + " 0H" + h, "class": real ? "cb-leg" : "cb-line" }, q);
       if (real) { s("rect", { x: -w - 9, y: -7, width: 2 * w + 18, height: 18, rx: 4, fill: "#d9b382", stroke: "#8a6d3b" }, q); }
       s("path", { d: p.on ? "M" + -w + " 0H" + w : "M" + -w + " 0L" + (w - 4) + " -22", "class": real ? "cb-arm" : "cb-line cb-line--thick" }, q);
@@ -350,6 +385,9 @@
     touchIn.type = "range"; touchIn.min = 0; touchIn.max = 100; touchIn.step = 1; touchIn.value = 0;
     touchIn.addEventListener("input", function () { touch = Number(touchIn.value); recalc(); });
     root.insertBefore(touchRow, edit);
+    var moveRow = el("div", "cb-move"); el("span", null, "Move it:", moveRow);
+    [["←", -1, 0, "left"], ["↑", 0, -1, "up"], ["↓", 0, 1, "down"], ["→", 1, 0, "right"]].forEach(function (m) { button("quiz-button pdf-secondary", m[0], function () { nudge(find(picked), m[1], m[2]); }, moveRow).setAttribute("aria-label", "Move " + m[3]); });
+    root.insertBefore(moveRow, edit);
     var turnBtn = button("quiz-button pdf-secondary", "Turn", turn, edit), delBtn = button("quiz-button pdf-secondary", "Delete", remove, edit);
     var undoBtn = button("quiz-button pdf-secondary", "Undo", function () { if (undo.length) { c = JSON.parse(undo.pop()); picked = pending = null; say("The last change is undone."); changed("undo"); } }, edit);
     button("quiz-button pdf-secondary", "Reset", function () { before(); c = clean(fresh); picked = pending = null; sim.empty(); say("The board is back to the start. Undo brings your work back."); changed("reset"); }, edit);
@@ -357,7 +395,7 @@
     if (!bread) { viewBtn = button("quiz-button pdf-secondary cb-view", "Show symbols", function () { symbols = !symbols; viewBtn.textContent = symbols ? "Show pictures" : "Show symbols"; render(); }, edit); }
     var soundBtn = button("quiz-button pdf-secondary", "Sound: off", function () { sound = !sound; soundBtn.textContent = "Sound: " + (sound ? "on" : "off"); beep(); tell(); }, edit);
     var zoomBox = el("div", "lb-zoom", null, edit);
-    [["−", -1, "Zoom out"], ["+", 1, "Zoom in"]].forEach(function (z) { var b = button("quiz-button pdf-secondary", z[0], function () { zoom = Math.max(1, Math.min(2.5, zoom + z[1] * 0.25)); size(); }, zoomBox); b.setAttribute("aria-label", z[2]); });
+    [["−", -1, "Zoom out"], ["+", 1, "Zoom in"]].forEach(function (z) { var b = button("quiz-button pdf-secondary", z[0], function () { zoom = Math.max(0.5, Math.min(2.5, zoom + z[1] * 0.25)); size(); }, zoomBox); b.setAttribute("aria-label", z[2]); });
 
     var meter = null, screen, modeBtns = {};
     if (o.meter) {
@@ -391,8 +429,9 @@
     }
 
     function size() {
-      var w = (cols + (bread ? 1.6 : 0)) * U, room = frame.clientWidth || 340, tall = (bread ? rows + 0.6 : rows) * U, least = bread ? 0.62 : 0.8;
+      var w = (cols + (bread ? 1.6 : 0)) * U, room = frame.clientWidth || 340, tall = (bread ? rows + 0.6 : rows) * U, finger = navigator.maxTouchPoints > 0, least = bread ? finger ? 27 / U : 0.62 : 0.8;
       var scale = Math.min(1.6, Math.max(least, Math.min(room / w, window.innerHeight * 0.76 / tall))) * zoom;   // the whole board fits on the screen, unless it would be too small to tap
+      frame.classList.toggle("is-zoomed", zoom > 1);
       board.style.width = Math.round(w * scale) + "px";
       board.style.height = Math.round(tall * scale) + "px";
     }
@@ -407,7 +446,15 @@
 
     function render() {
       var keep = document.activeElement && root.contains(document.activeElement) ? document.activeElement.getAttribute("data-key") : null, defs, g, layer, x, y;
-      board.textContent = ""; refs = {};
+      // A phone stops a drag when the thing under the finger is taken off the page. So that one stays, hidden, until the finger lifts
+      var stay = drag && drag.target && board.contains(drag.target) ? drag.target : null;
+      while (stay && stay.parentNode !== board) { stay = stay.parentNode; }
+      Array.prototype.slice.call(board.childNodes).forEach(function (n) { if (n !== stay) { n.remove(); } });
+      if (stay && !stay.classList.contains("cb-stay")) {
+        stay.setAttribute("class", "cb-stay"); stay.setAttribute("aria-hidden", "true");
+        [stay].concat(Array.prototype.slice.call(stay.querySelectorAll("*"))).forEach(function (n) { ["data-part", "data-key", "data-dot", "data-wire", "data-probe", "tabindex", "role"].forEach(function (k) { n.removeAttribute(k); }); });
+      }
+      refs = {};
       board.setAttribute("viewBox", bread ? "0 " + -0.8 * U + " " + (cols + 1.6) * U + " " + (rows + 0.6) * U : "0 0 " + cols * U + " " + rows * U);
       defs = s("defs", {}, board);
       Object.keys(LEDS).forEach(function (n) {
@@ -429,7 +476,12 @@
         (symbols ? symbol : picture)(g, p, l, r);
         var bb = g.getBBox ? g.getBBox() : null;
         if (r.glow) { bb = { x: Math.min(l[0][0], l[1][0]) - 14, y: Math.min(l[0][1], l[1][1]) - (symbols ? 20 : 50), width: Math.abs(l[0][0] - l[1][0]) + 28, height: Math.abs(l[0][1] - l[1][1]) + (symbols ? 40 : 58) }; if (l[0][0] === l[1][0] && !symbols) { bb = { x: l[0][0] - 8, y: Math.min(l[0][1], l[1][1]) - 14, width: 58, height: Math.abs(l[0][1] - l[1][1]) + 28 }; } }
-        if (bb && bb.width) { g.insertBefore(s("rect", { x: bb.x - 3, y: bb.y - 3, width: bb.width + 6, height: bb.height + 6, rx: 6, "class": "cb-hit" }), g.firstChild); }
+        var solid = !symbols && r.body, w = solid && (r.size || BODY[p.type]);
+        if (solid) {   // legs: a tap there starts a wire. Body: a tap picks the part up. When it is picked, there is more room to hold it
+          if (bread && !off(p)) { l.forEach(function (q) { g.insertBefore(s("rect", { x: q[0] - 12, y: q[1] - 12, width: 24, height: 24, "class": "cb-clear" }), g.firstChild); }); }
+          r.box = s("rect", { x: w[0], y: w[1], width: w[2], height: w[3], rx: 6, "class": "cb-hit" }); r.body.insertBefore(r.box, r.body.firstChild);
+          if (picked === p.id) { r.body.insertBefore(s("rect", { x: w[0] - 12, y: w[1] - 12, width: w[2] + 24, height: w[3] + 24, "class": "cb-clear", "data-grab": 1 }), r.body.firstChild); }
+        } else if (bb && bb.width) { g.insertBefore(s("rect", { x: bb.x - 3, y: bb.y - 3, width: bb.width + 6, height: bb.height + 6, rx: 6, "class": "cb-hit" }), g.firstChild); }
         r.g = g;
       });
       if (meter && !bread) { drawProbes(); }   // under the dots, so that a dot with a probe on it can still be tapped
@@ -452,6 +504,7 @@
       if (meter && bread) { drawProbes(); }
       refs.rubber = s("path", { "class": "cb-rubber" }, board);
 
+      moveRow.hidden = !(picked && find(picked) && !off(find(picked)));
       turnBtn.disabled = !(picked && find(picked) && !(bread && (find(picked).type === "button" || off(find(picked)))));
       delBtn.disabled = !picked; undoBtn.disabled = !undo.length;
       drawChoices();
@@ -550,6 +603,10 @@
       }
       say("There is no room to turn it here.", true);
     }
+    function nudge(p, dx, dy) {   // one place that way, or over what is there
+      for (var n = 1; p && n < 8; n++) { if (fits(p, p.x + dx * n, p.y + dy * n, p.turn)) { before(); p.x += dx * n; p.y += dy * n; picked = p.id; say(title(p) + " is moved."); changed(); return; } }
+      say("There is no room that way.", true);
+    }
     function remove() {
       if (!picked) { return; }
       var p = find(picked), id = picked;
@@ -576,8 +633,12 @@
       if (pending && pending.indexOf("probe") === 0) { c.probes[Number(pending.slice(5))] = ref; pending = null; say("The probe is on " + pointName(ref) + "."); changed(); return; }
       if (bread && ref.charAt(0) === "h") {
         var u = user(ref);
-        if (u && !pending) { picked = u.part ? u.part.id : u.wire.id; say(u.part ? title(u.part) + " is in this hole." : "This wire is selected. Tap Delete to remove it."); render(); return; }
-        if (u && pending !== ref) { say("This hole is full. Use another hole in the same line: they are joined.", true); return; }
+        if (u && u.wire && !pending) { picked = u.wire.id; say("This wire is selected. Tap Delete to remove it."); render(); return; }
+        if (u) {   // a leg or a wire is in this hole: use the next free hole of the same line. That is the same point of the circuit
+          ref = freeIn(ref);
+          if (!ref) { say("This line has no free hole left.", true); return; }
+        }
+        if (pending && pending !== ref && group(pending) === group(ref)) { say("These two holes are joined already, under the board. Tap a hole in another line.", true); return; }
       }
       if (pending) { join(pending, ref); return; }
       pending = ref; picked = null;
@@ -595,14 +656,27 @@
     // What is exactly under the finger. (Phones move a touch to the nearest button, and that can be a part beside the hole)
     function hitOf(e, name) { var n = document.elementFromPoint(e.clientX, e.clientY) || e.target, t = n.closest && n.closest("[data-" + name + "]"); return t && board.contains(t) ? t.getAttribute("data-" + name) : null; }
 
+    function partAt(e) {   // the part under a tap: the one that the steps ask for, then a body, then a leg
+      var all = (document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [e.target]).map(function (n) { var g = board.contains(n) && n.closest("[data-part]"); return g && { id: g.getAttribute("data-part"), soft: n.classList.contains("cb-clear") }; }).filter(Boolean);
+      var best = all.filter(function (x) { return hints.indexOf(x.id) >= 0; })[0] || all.filter(function (x) { return !x.soft; })[0] || all[0];
+      return best ? best.id : null;
+    }
     board.addEventListener("pointerdown", function (e) {
       if (drag || (e.button && e.button > 0)) { return; }
-      var at = where(e), id = hitOf(e, "part"), p = id && find(id), probe = hitOf(e, "probe"), dot = hitOf(e, "dot"), hole = hitOf(e, "hole");
-      var aim = e.pointerType === "touch" && hints.filter(function (r) { var q = /^[hp]:/.test(r) && place(r); return q && Math.hypot(q[0] - at[0], q[1] - at[1]) < 0.9; })[0];
+      var at = where(e), id = partAt(e), p = id && find(id), probe = hitOf(e, "probe"), dot = hitOf(e, "dot"), hole = hitOf(e, "hole");
+      var aim = e.pointerType === "touch" && hints.filter(function (r) { var q = /^[hp]:/.test(r) && place(r); return q && Math.hypot(q[0] - at[0], q[1] - at[1]) < (bread ? 1.3 : 1); })[0], leg = null, grab = hitOf(e, "grab");
       if (aim) { p = null; probe = null; dot = aim; }   // a finger is wide: a touch beside the ring counts as the ring
-      drag = { pointer: e.pointerId, from: at, sx: e.clientX, sy: e.clientY, touch: e.pointerType === "touch", part: p, wire: aim ? null : hitOf(e, "wire"), probe: probe === null ? null : Number(probe), point: dot || hole, moved: false };
+      else if (bread && !dot) {
+        leg = legAt(at); if (leg && p && !grab && leg.part !== p) { leg = null; }   // the body of a part on top of another part's leg
+        if (pending) { hole = holeAt(at, 1.1); p = null; if (hole) { probe = null; } }   // a wire or a probe is on its way: every tap is for a hole, also on top of a part
+        else if (leg && probe === null) { p = leg.part; hole = leg.point; }
+        else if (p && !grab) { hole = null; }
+        else if (hitOf(e, "wire")) { hole = holeAt(at, 0.25); if (hole && user(hole)) { hole = null; } }   // a wire lies over this hole: the hole counts only for a tap right on it
+        else if (probe === null && !hitOf(e, "wire")) { hole = holeAt(at, 0.8); }
+      } else if (!bread && !dot && !p && probe === null && e.pointerType === "touch") { dot = nearest(at, 0.9); }
+      drag = { pointer: e.pointerId, target: e.target, from: at, sx: e.clientX, sy: e.clientY, touch: e.pointerType === "touch", part: p, wire: aim || (bread && (pending || hole)) ? null : hitOf(e, "wire"), probe: probe === null ? null : Number(probe), point: dot || hole, moved: false };
       if (p) { drag.dx = p.x - at[0]; drag.dy = p.y - at[1]; }
-      if (p && pressed(p) && !pending) { hold(p.id); }
+      if (p && pressed(p) && !pending && !hole) { hold(p.id); }
       if (p || drag.probe !== null || dot || (hole && !drag.touch)) { try { board.setPointerCapture(e.pointerId); } catch (x) { /* the pointer has gone */ } }
     });
     board.addEventListener("pointermove", function (e) {
@@ -610,12 +684,19 @@
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8) { return; }   // a small wobble is still a tap
       var at = where(e), first = !drag.moved, p = drag.part, x, y;
       drag.moved = true;
+      var edge = frame.getBoundingClientRect();   // near the side of a board that is wider than the screen: the board moves along
+      if (drag.part || drag.probe !== null || drag.point) { frame.scrollLeft += e.clientX > edge.right - 40 ? 14 : e.clientX < edge.left + 40 ? -14 : 0; }
       if (drag.probe !== null) { drag.at = [at[0] - 0.1, at[1] - 0.6]; pending = null; render(); }   // the tip sits above the finger, so it can be seen
       else if (p && !off(p)) {
         if (first) { drag.before = JSON.stringify(c); picked = p.id; pending = null; if (held) { hold(null); } }
-        x = Math.round(at[0] + drag.dx); y = Math.round(at[1] + drag.dy);
-        if ((x !== p.x || y !== p.y) && fits(p, x, y, p.turn)) { p.x = x; p.y = y; drag.done = true; sim.setParts(solverParts()).solve(); render(); }
+        x = at[0] + drag.dx; y = at[1] + drag.dy - (bread && drag.touch ? 34 * board.viewBox.baseVal.width / U / board.getBoundingClientRect().width : 0);   // above the finger, so it can be seen
+        var spot = landing(p, x, y);
+        if (spot && (spot[0] !== p.x || spot[1] !== p.y)) { p.x = spot[0]; p.y = spot[1]; drag.done = true; sim.setParts(solverParts()).solve(); render(); }
         else if (first) { render(); }
+        var lifted = refs[p.id].g;   // the picture follows the finger, and rings show where the legs will go
+        lifted.setAttribute("transform", "translate(" + (x - p.x) * U + " " + (y - p.y) * U + ")"); lifted.classList.add("is-lifted");
+        board.querySelectorAll(".cb-land").forEach(function (n) { n.remove(); });
+        legs(p).forEach(function (q) { s("circle", { cx: q[0] * U, cy: q[1] * U, r: 8, "class": "cb-land" }, board); });
       } else if (drag.point && !(drag.touch && drag.point.charAt(0) === "h")) {
         if (first) { pending = drag.point; picked = null; render(); }
         var a = place(drag.point);
@@ -627,26 +708,30 @@
       var d = drag, at = where(e), end;
       drag = null;
       if (held) { hold(null); if (!d.moved && !stopped) { picked = d.part.id; say(d.part.type === "touch" ? "Touch pad: hold it, or move the finger slider." : "Push button: hold it down to join its two sides."); render(); } return; }
-      if (stopped) { if (d.done) { undo.push(d.before); changed(); } else { pending = null; render(); } return; }
+      if (stopped) { if (d.done) { undo.push(d.before); changed(); } else if (d.moved) { render(); } return; }
       if (d.moved) {
         if (d.probe !== null) {
           end = nearest(d.at, 1.1); c.probes[d.probe] = end;
           say(end ? "The " + (d.probe ? "black" : "red") + " probe is on " + pointName(end) + "." : "The probe is put away. Drop it on a " + (bread ? "hole." : "dot.")); changed();
-        } else if (d.part) { if (d.done) { undo.push(d.before); say(title(d.part) + " is moved."); changed(); } }
+        } else if (d.part) { if (d.done) { undo.push(d.before); say(title(d.part) + " is moved."); changed(); } else { render(); } }
         else if (d.point && pending === d.point) {
           end = nearest(at, 0.9, d.point);
           if (!end) { pending = null; say("No wire was added. Drop it on a " + (bread ? "hole." : "dot.")); render(); } else { tapPoint(end); if (pending) { pending = null; render(); } }
         }
         return;
       }
-      if (d.probe !== null && pending && pending.indexOf("probe") && c.probes[d.probe]) { tapPoint(c.probes[d.probe]); }   // a wire to the point under the probe
+      if (d.point) { tapPoint(d.point); }
+      else if (d.probe !== null && pending && pending.indexOf("probe") && c.probes[d.probe]) { tapPoint(c.probes[d.probe]); }   // a wire to the point under the probe
       else if (d.probe !== null) { pending = "probe" + d.probe; picked = null; say("Now tap where the " + (d.probe ? "black" : "red") + " probe goes."); render(); }
       else if (pending && d.part) { end = nearest(at, 1); if (end) { tapPoint(end); } }
-      else if (d.point) { tapPoint(d.point); }
       else if (d.part) { tapPart(d.part); }
       else if (d.wire) { picked = d.wire; pending = null; say("This wire is selected. Tap Delete to remove it."); render(); }
       else { end = pending && nearest(at, 0.9); if (end) { tapPoint(end); return; } if (pending) { say("Stopped."); } picked = pending = null; render(); }
     }
+    // Phones ignore touch-action inside a drawing, and would scroll the page in place of moving the part. This stops the scroll, but only for things that can be dragged
+    board.addEventListener("touchmove", function (e) {
+      if (drag && e.cancelable && ((drag.part && !off(drag.part)) || drag.probe !== null || (drag.point && drag.point.charAt(0) === "p"))) { e.preventDefault(); }
+    }, { passive: false });
     board.addEventListener("pointerup", function (e) { finish(e, false); });
     board.addEventListener("pointercancel", function (e) { finish(e, true); });
     board.addEventListener("contextmenu", function (e) { if (hitOf(e, "part")) { e.preventDefault(); } });   // a long press on the push button
@@ -665,7 +750,7 @@
       else if (go) { if (p) { tapPart(p); } else { picked = key; say("This wire is selected. Press Delete to remove it."); render(); } }
       else if ((e.key === "Delete" || e.key === "Backspace") && (p || c.wires.some(function (w) { return w.id === key; }))) { picked = key; remove(); undoBtn.focus({ preventScroll: true }); }
       else if (p && move && !off(p)) {
-        for (var n = 1; n < 8; n++) { if (fits(p, p.x + move[0] * n, p.y + move[1] * n, p.turn)) { before(); p.x += move[0] * n; p.y += move[1] * n; picked = p.id; say(title(p) + " is moved."); changed(); break; } }
+        nudge(p, move[0], move[1]);
       } else if (p && (e.key === "r" || e.key === "R")) { picked = p.id; turn(); }
       else { return; }
       e.preventDefault();
