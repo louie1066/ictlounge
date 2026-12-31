@@ -11048,6 +11048,9 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   .side-stack > .unit-box { position: static; margin: 0; min-height: 0; overflow-y: auto; }
   .side-stack > .onpage-box { flex: 0 1 auto; max-height: 40vh; min-height: 120px; }
   .side-stack > .unit-box:not(.onpage-box) { flex: 0 1 auto; min-height: 160px; }
+  /* Pages with the floating Summary button: the cards stop above it, so it covers nothing. */
+  body:has(.kw-fab) .lesson-side > .side-stack { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 80px); }
+  .course-row > nav { padding: 6px 10px 2px; border-top: 1px solid var(--border); }
   /* The section being read (js/main.js): the same look as the current lesson in "In this unit". */
   .onpage-box .unit-list a[aria-current="location"] { background: var(--current-row); border-left-color: #EF5D15; color: var(--title); font-weight: 700; }
 }

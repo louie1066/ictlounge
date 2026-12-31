@@ -4886,6 +4886,11 @@ def quick_links(lesson, lessons, preview, here=""):
             items.append(f'<li><a href="../{esc(key)}/{target}" aria-current="page">{esc(names[unit])}</a></li>')
         else:
             items.append(f'<li><a href="../{esc(key)}/{target}">{esc(names[unit])}</a></li>')
+    # Trial units (31 Dec 2026): the list is a closed row, like "Explore the Site", so the page's own menus show on load.
+    if lesson["unit"] in LESSON_MENU_UNITS:
+        rows = "".join(items).replace(' aria-current="page"', ' aria-current="page" class="unit-current"')
+        return (f'<details class="explore-row course-row">\n<summary>{esc(CATEGORIES[key][0])}</summary>\n'
+                f'<nav aria-label="Course and units"><ul class="unit-list">{rows}</ul></nav>\n</details>\n')
     return (f'<nav class="quick-links" aria-label="Course and units">'
             f'<h2 class="quick-links-title">{esc(CATEGORIES[key][0])}</h2><ul>{"".join(items)}</ul></nav>\n')
 
