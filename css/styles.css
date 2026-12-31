@@ -12477,6 +12477,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 /* Unit overview pages, "Study for this unit" card: outlined buttons in the site link colour; two per row on phones. */
 .unit-practise .quiz-button, .unit-practise .quiz-button:visited { color: var(--link); border-color: var(--link); }
 .unit-practise .quiz-button:hover { color: var(--link); background: var(--current-row); }
+/* Unit summary video: fills the card and keeps its 16:9 shape. The scroll margin keeps its heading clear of the fixed header. */
+.unit-practise h3 { margin: 24px 0 12px; scroll-margin-top: 96px; }
+.unit-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 6px; background: #000000; }
 @media (max-width: 479.98px) {
   .unit-practise .quiz-buttons { align-items: stretch; }
   .unit-practise .quiz-button { flex: 1 1 40%; display: flex; align-items: center; justify-content: center; padding: 8px 6px; font-size: 0.9rem; text-align: center; }
