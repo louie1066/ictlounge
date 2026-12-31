@@ -9490,7 +9490,7 @@ def load_pycourse(slug):
             notes = json.loads((folder / section["notes"]).read_text(encoding="utf-8"))
             for concept in notes["concepts"]:
                 where = f"{slug} section {section['number']} notes, {concept['id']}"
-                for img in concept.get("images", []):
+                for img in concept.get("images", []) + (concept.get("example") or {}).get("images", []):
                     if not (ROOT / "images" / img["src"]).exists():
                         sys.exit(f"{where}: images/{img['src']} does not exist")
                     if not img.get("alt"):
@@ -11336,6 +11336,13 @@ def pc_editor_link(lines, name):
 PC_LEVELS = {"Easy": "easy", "Medium": "medium", "Challenge": "challenge"}
 
 
+def pc_notes_figures(images):
+    """The pictures of a notes page, under the steps of a concept or of a 3D Design worked example."""
+    return [f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
+            f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy">'
+            + (f'<figcaption>{img["caption"]}</figcaption>' if img.get("caption") else "") + '</figure>' for img in images]
+
+
 def pc_notes_concept(section, concept, number):
     """One concept on a notes page, as a white card: what it is (with blue key-term cards), step by step, diagrams,
     a worked example (Try it), common mistakes, and practice tasks with an Open in Python Editor button and a hidden solution."""
@@ -11353,10 +11360,7 @@ def pc_notes_concept(section, concept, number):
     out.append(pc_in_powerpoint(concept.get("powerpoint")))
     out.append(pc_in_access(concept.get("access")))
     out.append(pc_in_excel(concept.get("excel")))   # Excel for IGCSE ICT: an "In Excel" or "Exam tip" box under the steps
-    for img in concept.get("images", []):
-        cap = f'<figcaption>{img["caption"]}</figcaption>' if img.get("caption") else ""
-        out.append(f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
-                   f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy">{cap}</figure>')
+    out += pc_notes_figures(concept.get("images", []))
     out.append(ppt_file_html(concept.get("file")))   # PowerPoint for IGCSE ICT: a text file to look at
     out.append(pc_circuit(concept.get("circuit")))   # Logic Gates: the symbol and the truth table side by side
     if section["course"]["lang"] == "flow":
@@ -11389,6 +11393,7 @@ def pc_notes_concept(section, concept, number):
     if ex and section["course"]["lang"] == "cad":   # 3D Design Basic: the worked example is a list of steps, as there is no code
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
+        out += pc_notes_figures(ex.get("images", []))
         ex = None
     if ex:
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
