@@ -16,7 +16,7 @@ import "../js/penalty-engine.js";  // globalThis.PenaltyEngine
 const Names = globalThis.PlayerNames, Snakes = globalThis.SnakesEngine, Penalty = globalThis.PenaltyEngine;
 const CHARACTERS = 16, NAME = 15, MAX_QUESTIONS = 100, MAX_IMAGE = 160000, MAX_MESSAGE = 400000;   // CHARACTERS: how many are in js/snakes-characters.js
 const LIMITS = [0, 10, 15, 20, 30, 45, 60, 90, 120], LATE_MS = 3000;   // seconds to answer; allowance for a slow connection
-const SEATS = 4, HOLD_MS = 15e3, AWAY_MS = 10e3;   // most players; how long an answer stays up without a press; how long someone must be gone before the others can carry on
+const SEATS = 4, HOLD_MS = 15e3, AWAY_MS = 10e3, ROLL_MS = 20e3;   // most players; how long an answer stays up without a press; how long someone must be gone before the others can carry on
 const WAIT_MS = 30 * 60e3, IDLE_MS = 2 * 3600e3;
 const secret = () => crypto.randomUUID().replace(/-/g, "");
 const random = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
@@ -68,6 +68,7 @@ export class BoardRoom extends DurableObject {
   }
   seat(col) { return { token: secret(), name: "", char: -1, ready: false, col, away: 0 }; }   // col: the player's colour, 0 to 3
   async save(life = this.room.seats[1] ? IDLE_MS : WAIT_MS) {
+    if (this.room.seq !== this.room.sinceSeq) { this.room.sinceSeq = this.room.seq; this.room.since = Date.now(); }   // when this turn began
     await this.ctx.storage.put("room", this.room);
     await this.ctx.storage.setAlarm(Date.now() + life);
   }
@@ -191,11 +192,13 @@ export class BoardRoom extends DurableObject {
       return this.tell({ kind: "next" });
     }
 
-    if (playing && g.turn === at && m.n === r.seq && (!r.hold || r.hold.who === at)) {   // m.n stops a double click counting twice
-      const event = m.t === "roll" ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, g.ask && g.ask.until && Date.now() > g.ask.until + LATE_MS ? -1 : m.c)
+    // Snakes and Ladders: the player has not rolled in time and their own screen has not done it, so another screen may ask.
+    const idle = playing && m.t === "idle" && !r.kind && !r.hold && g.players.length > 1 && Date.now() - r.since >= ROLL_MS;
+    if (playing && m.n === r.seq && (idle || (g.turn === at && (!r.hold || r.hold.who === at)))) {   // m.n stops a double click counting twice
+      const event = m.t === "roll" || idle ? Engine.roll(g, this.questions, random, Date.now()) : m.t === "answer" ? Engine.answer(g, this.questions, g.ask && g.ask.until && Date.now() > g.ask.until + LATE_MS ? -1 : m.c)
         : m.t === "shoot" && Engine.shoot ? (g.shot && Date.now() > g.shot.until + LATE_MS ? Engine.shoot(g, NaN, NaN, Date.now()) : Engine.shoot(g, m.aimed, m.powered, Date.now())) : null;
       if (!event) return;
-      if (m.t === "roll") event.kind = "roll:" + event.kind; else if (m.t === "answer") event.kind = "answer";
+      if (m.t === "roll" || idle) event.kind = "roll:" + event.kind; else if (m.t === "answer") event.kind = "answer";
       r.seq += 1; r.hold = event.kind === "answer" && g.phase !== "shot" ? { who: at, until: Date.now() + HOLD_MS } : null;
       await this.save();
       this.tell(event);

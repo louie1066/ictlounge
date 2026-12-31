@@ -87,6 +87,12 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
 .sl-turn { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 12px 4px 8px; border-radius: 14px; background: var(--ring); font: 800 1.2rem "Lounge Display", Verdana, sans-serif; color: #1b1057 !important; } .sl-turn .sl-char { flex: none; width: 36px; } .sl-turn b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.15; }
 .sl-roll { display: flex; align-items: center; gap: 10px; grid-column: 2; grid-row: 1; }
 .sl-roll .bq-btn { min-height: 48px; padding: 6px 16px; font-size: 1.05rem; white-space: nowrap; }
+/* Your turn to roll: the button grows and glows, and an arrow bounces above it. It stops as soon as the button is switched off. */
+.sl-roll .sl-go:not(:disabled) { position: relative; animation: sl-go 1s ease-in-out infinite; box-shadow: 0 0 0 3px #fff, 0 0 18px 6px var(--sun); }
+.sl-roll .sl-go:not(:disabled)::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 6px); width: 30px; height: 24px; margin-left: -15px; background: var(--sun); clip-path: polygon(30% 0, 70% 0, 70% 45%, 100% 45%, 50% 100%, 0 45%, 30% 45%); pointer-events: none; animation: sl-point 0.5s ease-in-out infinite alternate; }
+@keyframes sl-go { 50% { scale: 1.08; box-shadow: 0 0 0 6px #fff, 0 0 30px 12px var(--sun); } }
+@keyframes sl-point { to { translate: 0 -7px; } }
+@media (prefers-reduced-motion: reduce) { .sl-roll .sl-go:not(:disabled), .sl-roll .sl-go:not(:disabled)::before { animation: none; } }
 .sl-dice { flex: none; width: 50px; } .sl-dice svg { display: block; width: 100%; }
 .sl-dice { position: relative; } .sl-dice.is-away > svg { visibility: hidden; }
 /* The rolling dice: a cube on top of the flat dice. --h is half its width. */
@@ -201,3 +207,6 @@ html.bq-open { scrollbar-gutter: auto; }   /* no empty strip beside the game */
   .sl-game .bq-top { gap: 6px; } .sl-game .bq-top-code:empty { display: none; } .sl-game .bq-logo { white-space: normal; line-height: 1.1; } .sl-game .bq-tools { gap: 4px; flex: none; }
 }
 @media (max-width: 380px) { .sl-game .bq-icon { width: 40px; height: 40px; } }
+/* Room above the Roll button for its arrow, where something sits there. */
+@media (orientation: landscape) and (min-height: 560px) { .sl-roll .sl-go { margin-top: 20px; } }
+@media (orientation: landscape) and (max-height: 480px) { .sl-roll { padding-top: 30px; } .sl-roll .sl-go { margin-top: 0; } }
