@@ -2771,7 +2771,7 @@ def mind_back(key):
 
 # ---------- Unit summary videos (files/videos and images/videos; titles and descriptions in content/units/videos.json) ----------
 # IGCSE ICT only. A unit gets its player and links when its video, its poster picture and its entry in videos.json all exist.
-# Keep each video under 25 MB (Cloudflare's limit for one file) and give a changed video a new file name.
+# Keep each video under 25 MB (Cloudflare's limit for one file) and give a changed video a new file name ("file" in videos.json).
 UNIT_VIDEOS = json.loads((ROOT / "content" / "units" / "videos.json").read_text(encoding="utf-8"))
 
 
@@ -2781,7 +2781,7 @@ def unit_video(key, unit):
     if key != MIND_COURSE or unit not in topics or unit not in UNIT_VIDEOS:
         return None
     n = topics.index(unit) + 1
-    found = {**UNIT_VIDEOS[unit], "number": n, "file": f"files/videos/unit-{n}-summary-video.mp4", "poster": f"images/videos/unit-{n}-summary-video.webp"}
+    found = {**UNIT_VIDEOS[unit], "number": n, "file": "files/videos/" + UNIT_VIDEOS[unit].get("file", f"unit-{n}-summary-video.mp4"), "poster": f"images/videos/unit-{n}-summary-video.webp"}
     return found if (ROOT / found["file"]).exists() and (ROOT / found["poster"]).exists() else None
 
 
