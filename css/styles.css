@@ -11017,6 +11017,15 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
   :root.nav-row-hidden .unit-side-explore > .quick-links { top: calc(var(--brand-h) + 6px); }
 }
 
+/* ---------- One links card in the right column (31 Dec 2026), desktop only ----------
+   Pages whose only card is the units list (Theory Questions, Mind Maps): it stays in view while the page scrolls. */
+@media (min-width: 1024px) {
+  .page-side > .explore-row + .quick-links {
+    position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); transition: top 0.25s ease;
+    max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
+  :root.nav-row-hidden .page-side > .explore-row + .quick-links { top: calc(var(--brand-h) + 6px); }
+}
+
 /* ---------- "On this page" card on IGCSE lessons and unit summaries (23 Dec 2026), desktop only ----------
    It is the last card in the column, so it is the sticky one (the block above limits its height). "In this unit" above it
    scrolls away. On phones and tablets the column comes after the whole lesson, so the card is hidden there. */
