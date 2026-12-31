@@ -71,7 +71,7 @@
     {
      "type": "code",
      "title": "Warm-up: a row of pegs",
-     "html": "<p>Five pegs by hand would mean typing five sizes and five places. Duplicate does most of the work.</p><ol><li>Press <strong>Box</strong>. Size: <strong>90, 20, 4</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Blue</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>8, 8, 12</strong>. Position: <strong>−36, 0, 3</strong>. Pick <strong>Orange</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>−18, 0, 3</strong>.</li><li>Press <strong>Duplicate</strong> three more times. Each new copy moves by the same 18 mm.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Five pegs by hand would mean typing five sizes and five places. Duplicate does most of the work.</p><ol><li>Press <strong>Box</strong>. Size: <strong>90, 20, 4</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Blue</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>8, 8, 12</strong>. Position: <strong>−⁠36, 0, 3</strong>. Pick <strong>Orange</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>−⁠18, 0, 3</strong>.</li><li>Press <strong>Duplicate</strong> three more times. Each new copy moves by the same 18 mm.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "pegs",
       "answer": [
@@ -200,8 +200,8 @@
      ],
      "solution": [
       "Press Box. Size: 90, 20, 4. Position: 0, 0, 0. Pick Blue.",
-      "Press Cylinder. Size: 8, 8, 12. Position: −36, 0, 3. Pick Orange.",
-      "Press Duplicate. Position: −18, 0, 3.",
+      "Press Cylinder. Size: 8, 8, 12. Position: −⁠36, 0, 3. Pick Orange.",
+      "Press Duplicate. Position: −⁠18, 0, 3.",
       "Press Duplicate three more times. Each new copy moves by the same 18 mm.",
       "Press Select several, then All. Press Group."
      ],
@@ -283,7 +283,7 @@
     {
      "type": "code",
      "title": "Pen block 1: the block and one hole",
-     "html": "<p>Start with the block and the first hole. Rounded edges make the block nicer to hold.</p><ol><li>Press <strong>Box</strong>. Size: <strong>96, 56, 40</strong>. <strong>Rounded edges</strong>: <strong>3</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Teal</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>12, 12, 50</strong>. Position: <strong>−33, −12, 5</strong>. Press <strong>Make hole</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Start with the block and the first hole. Rounded edges make the block nicer to hold.</p><ol><li>Press <strong>Box</strong>. Size: <strong>96, 56, 40</strong>. <strong>Rounded edges</strong>: <strong>3</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Teal</strong>.</li><li>Press <strong>Cylinder</strong>. Size: <strong>12, 12, 50</strong>. Position: <strong>−⁠33, −⁠12, 5</strong>. Press <strong>Make hole</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "penblock",
       "answer": [
@@ -346,7 +346,7 @@
      ],
      "solution": [
       "Press Box. Size: 96, 56, 40. Rounded edges: 3. Position: 0, 0, 0. Pick Teal.",
-      "Press Cylinder. Size: 12, 12, 50. Position: −33, −12, 5. Press Make hole."
+      "Press Cylinder. Size: 12, 12, 50. Position: −⁠33, −⁠12, 5. Press Make hole."
      ],
      "hint": "Is the cylinder solid? Select it and press Make hole. Check that the minus signs are in its Position.",
      "done": "The first hole is in place. It will cut when you group it later.",
@@ -361,7 +361,7 @@
     {
      "type": "code",
      "title": "Pen block 2: a row of holes",
-     "html": "<p>The other three holes are copies, each 22 mm further to the right.</p><ol><li>In <strong>Shapes in your design</strong>, press <strong>Cylinder (hole)</strong>. Press <strong>Duplicate</strong>. Position: <strong>−11, −12, 5</strong>.</li><li>Press <strong>Duplicate</strong> two more times.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The other three holes are copies, each 22 mm further to the right.</p><ol><li>In <strong>Shapes in your design</strong>, press <strong>Cylinder (hole)</strong>. Press <strong>Duplicate</strong>. Position: <strong>−⁠11, −⁠12, 5</strong>.</li><li>Press <strong>Duplicate</strong> two more times.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "penblock",
       "answer": [
@@ -504,7 +504,7 @@
       }
      ],
      "solution": [
-      "In Shapes in your design, press Cylinder (hole). Press Duplicate. Position: −11, −12, 5.",
+      "In Shapes in your design, press Cylinder (hole). Press Duplicate. Position: −⁠11, −⁠12, 5.",
       "Press Duplicate two more times."
      ],
      "hint": "Is the spacing wrong? Undo the copies. Duplicate once, type the position, then press Duplicate twice more with nothing in between.",

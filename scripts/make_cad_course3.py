@@ -42,8 +42,8 @@ S1 = [
               image=pic("lantern-plan.svg", "A drawing of the lantern from the front, cut in half, with sizes: 70 wide outside, 64 wide inside, 80 high, a 3 mm floor, and slots 40 high that start 20 above the plate."),
               terms=[term("Dimensioned drawing", "A drawing with the sizes written on it.", "70 mm wide")], cheat=cheat(("Dimensioned drawing", "A drawing with the sizes on it"))),
         learn("Read the table", "<p>Each row of a table is one shape. Add the shapes in order, from A downwards.</p>"
-              + table(["Column", "What to do"], ["Shape", "Press the button with this name."], ["Size", "Type Width, Depth and Height."], ["Position", "Type Left / right, Front / back and Above base."], ["Settings", "Do what it says, such as pick a colour or press <strong>Make hole</strong>."])
-              + "<p>Then follow the numbered steps under the table.</p>", cheat=cheat(("Parts table", "One row for each shape: size, position and settings"))),
+              + table(["Column", "What to do"], ["Part and shape", "The second line is the shape. Press the button with this name."], ["Size and settings", "Type Width, Depth and Height. Then do what the other lines say, such as turn it, pick a colour or press <strong>Make hole</strong>."], ["Position", "Type Left / right, Front / back and Above base."])
+              + "<p>Work from left to right. A turn after you type the position would move the shape.</p><p>The numbered steps under the table tell you when to add each part.</p>", cheat=cheat(("Parts table", "One row for each shape: size, position and settings"))),
         quiz("The body is 70 mm wide outside and 64 mm wide inside. How thick is the wall?", ["3 mm", "6 mm", "7 mm", "12 mm"], "70 - 64 = 6. There is a wall on each side, so each one is 3 mm thick."),
         task("lantern-1", "Lantern 1: the body", "<p>The body holds the light. Its floor keeps the light from falling through.</p>",
              "A round orange pot with thin walls, a floor and an open top.",

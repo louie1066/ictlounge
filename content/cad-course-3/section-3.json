@@ -88,7 +88,7 @@
     {
      "type": "code",
      "title": "Hinge 1: the two halves",
-     "html": "<p>Both halves are the same, so you make one and copy it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Outside</td><td>Box</td><td>70, 40, 16</td><td>0, −24.6, 0</td><td>Blue</td></tr><tr><td><strong>B</strong> Inside</td><td>Box</td><td>64, 34, 16</td><td>0, −24.6, 3</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, 24.6, 0</strong>. Pick <strong>Teal</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Both halves are the same, so you make one and copy it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Outside<br>Box</td><td>Size 70, 40, 16<br>Blue</td><td>0, −⁠24.6, 0</td></tr><tr><td><strong>B</strong> Inside<br>Box</td><td>Size 64, 34, 16<br><strong>Make hole</strong></td><td>0, −⁠24.6, 3</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, 24.6, 0</strong>. Pick <strong>Teal</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "hinge",
       "answer": [
@@ -196,8 +196,8 @@
       }
      ],
      "solution": [
-      "Press Box. Size: 70, 40, 16. Position: 0, −24.6, 0. Pick Blue.",
-      "Press Box. Size: 64, 34, 16. Position: 0, −24.6, 3. Press Make hole.",
+      "Press Box. Size: 70, 40, 16. Position: 0, −⁠24.6, 0. Pick Blue.",
+      "Press Box. Size: 64, 34, 16. Position: 0, −⁠24.6, 3. Press Make hole.",
       "Press Select several, then All. Press Group.",
       "Press Duplicate. Position: 0, 24.6, 0. Pick Teal."
      ],
@@ -283,7 +283,7 @@
     {
      "type": "code",
      "title": "Hinge 2: knuckles and rod",
-     "html": "<p>These parts belong to the blue half, so they turn with it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Knuckle</td><td>Cylinder</td><td>8, 8, 12</td><td>−20, 0, 12</td><td>Turn Y 90; Blue</td></tr><tr><td><strong>B</strong> Arm</td><td>Box</td><td>12, 5.6, 4</td><td>−20, −2.8, 12</td><td>Blue</td></tr><tr><td><strong>C</strong> Slope under the arm</td><td>Wedge</td><td>8, 12, 8</td><td>−20, −1.6, 4.4</td><td>Turn Z −90; Flip up / down; Blue</td></tr><tr><td><strong>D</strong> Rod</td><td>Cylinder</td><td>4, 4, 42</td><td>0, 0, 14</td><td>Turn Y 90; Blue</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong> and <strong>C</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong>, <strong>Box</strong> and <strong>Wedge</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>20, −0.8, 4.4</strong>.</li><li>Add part <strong>D</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first</strong>, <strong>third</strong> and <strong>fourth Group</strong>, and <strong>Cylinder</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>These parts belong to the blue half, so they turn with it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Knuckle<br>Cylinder</td><td>Size 8, 8, 12<br>Turn Y 90<br>Blue</td><td>−⁠20, 0, 12</td></tr><tr><td><strong>B</strong> Arm<br>Box</td><td>Size 12, 5.6, 4<br>Blue</td><td>−⁠20, −⁠2.8, 12</td></tr><tr><td><strong>C</strong> Slope under the arm<br>Wedge</td><td>Size 8, 12, 8<br>Turn Z −⁠90<br>Flip up / down<br>Blue</td><td>−⁠20, −⁠1.6, 4.4</td></tr><tr><td><strong>D</strong> Rod<br>Cylinder</td><td>Size 4, 4, 42<br>Turn Y 90<br>Blue</td><td>0, 0, 14</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong> and <strong>C</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong>, <strong>Box</strong> and <strong>Wedge</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>20, −⁠0.8, 4.4</strong>.</li><li>Add part <strong>D</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first</strong>, <strong>third</strong> and <strong>fourth Group</strong>, and <strong>Cylinder</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "hinge",
       "answer": [
@@ -624,11 +624,11 @@
       }
      ],
      "solution": [
-      "Press Cylinder. Size: 8, 8, 12. Turn Y: 90. Position: −20, 0, 12. Pick Blue.",
-      "Press Box. Size: 12, 5.6, 4. Position: −20, −2.8, 12. Pick Blue.",
-      "Press Wedge. Size: 8, 12, 8. Turn Z: −90. Open Flip and centre and press Up / down. Position: −20, −1.6, 4.4. Pick Blue.",
+      "Press Cylinder. Size: 8, 8, 12. Turn Y: 90. Position: −⁠20, 0, 12. Pick Blue.",
+      "Press Box. Size: 12, 5.6, 4. Position: −⁠20, −⁠2.8, 12. Pick Blue.",
+      "Press Wedge. Size: 8, 12, 8. Turn Z: −⁠90. Open Flip and centre and press Up / down. Position: −⁠20, −⁠1.6, 4.4. Pick Blue.",
       "Press Select several, then None. In Shapes in your design, press Cylinder, Box and Wedge. Press Group.",
-      "Press Duplicate. Position: 20, −0.8, 4.4.",
+      "Press Duplicate. Position: 20, −⁠0.8, 4.4.",
       "Press Cylinder. Size: 4, 4, 42. Turn Y: 90. Position: 0, 0, 14. Pick Blue.",
       "Press Select several, then None. In Shapes in your design, press the first, third and fourth Group, and Cylinder. Press Group."
      ],
@@ -702,7 +702,7 @@
     {
      "type": "code",
      "title": "Hinge 3: the middle knuckle",
-     "html": "<p>The hole goes through the teal parts only, so the rod stays whole.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Knuckle</td><td>Cylinder</td><td>8, 8, 27</td><td>0, 0, 12</td><td>Turn Y 90; Teal</td></tr><tr><td><strong>B</strong> Arm</td><td>Box</td><td>27, 5.6, 4</td><td>0, 2.8, 12</td><td>Teal</td></tr><tr><td><strong>C</strong> Slope under the arm</td><td>Wedge</td><td>8, 27, 8</td><td>0, 1.6, 4.4</td><td>Turn Z 90; Flip up / down; Teal</td></tr><tr><td><strong>D</strong> Hole for the rod</td><td>Cylinder</td><td>5, 5, 40</td><td>0, 0, 13.5</td><td>Turn Y 90; <strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong>, <strong>C</strong> and <strong>D</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong>, <strong>Box</strong>, <strong>Wedge</strong> and <strong>Cylinder 2 (hole)</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first</strong> and <strong>third Group</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The hole goes through the teal parts only, so the rod stays whole.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Knuckle<br>Cylinder</td><td>Size 8, 8, 27<br>Turn Y 90<br>Teal</td><td>0, 0, 12</td></tr><tr><td><strong>B</strong> Arm<br>Box</td><td>Size 27, 5.6, 4<br>Teal</td><td>0, 2.8, 12</td></tr><tr><td><strong>C</strong> Slope under the arm<br>Wedge</td><td>Size 8, 27, 8<br>Turn Z 90<br>Flip up / down<br>Teal</td><td>0, 1.6, 4.4</td></tr><tr><td><strong>D</strong> Hole for the rod<br>Cylinder</td><td>Size 5, 5, 40<br>Turn Y 90<br><strong>Make hole</strong></td><td>0, 0, 13.5</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong>, <strong>C</strong> and <strong>D</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder</strong>, <strong>Box</strong>, <strong>Wedge</strong> and <strong>Cylinder 2 (hole)</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first</strong> and <strong>third Group</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "hinge",
       "answer": [
@@ -1353,7 +1353,7 @@
     {
      "type": "code",
      "title": "Hinge 4: close the lid",
-     "html": "<p>Closing the lid shows that the hinge works. Afterwards, choose <strong>Back</strong> in the View list to look at it.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>, the lid. Turn <strong>X</strong>: <strong>180</strong>. Position: <strong>0, −20.3, 12.2</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Closing the lid shows that the hinge works. Afterwards, choose <strong>Back</strong> in the View list to look at it.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>, the lid. Turn <strong>X</strong>: <strong>180</strong>. Position: <strong>0, −⁠20.3, 12.2</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "hinge",
       "answer": [
@@ -2039,7 +2039,7 @@
       }
      ],
      "solution": [
-      "In Shapes in your design, press the second Group, the lid. Turn X: 180. Position: 0, −20.3, 12.2."
+      "In Shapes in your design, press the second Group, the lid. Turn X: 180. Position: 0, −⁠20.3, 12.2."
      ],
      "hint": "Is the lid under the plate or far away? Select the second Group and check Turn X 180, then the three Position values.",
      "done": "The lid closes without touching the box.",

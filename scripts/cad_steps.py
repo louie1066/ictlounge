@@ -21,7 +21,7 @@ KEY = "<p><strong>Size</strong> means Width, Depth, Height. <strong>Position</st
 
 
 def num(v):
-    return f"{v:g}".replace("-", "\u2212")
+    return f"{v:g}".replace("-", "\u2212\u2060")     # a word joiner keeps the minus sign on the same line as its number
 
 
 def nums(v):
@@ -236,11 +236,12 @@ class Build:
                 k += 1
                 letter = "ABCDEFGHIJ"[len(rows)]
                 more = [f"{PARAM[a]} {num(v)}{UNIT.get(a, '')}" for a, v in (spec.get("params") or {}).items()]
+                first, more = (more, []) if spec["t"] in ("star", "polygon") else ([], more)     # the settings of a star change its size
                 more += [f"Turn {AXES[i]} {num(v)}" for i, v in enumerate(turn or []) if v]
                 more += [f"Flip {FLIPS[i].lower()}" for i, v in enumerate(spec.get("flip") or []) if v < 0]
                 more += [next(c for c, h in COLOURS.items() if h == spec["color"])] if spec.get("color") else []
                 more += ["<strong>Make hole</strong>"] if ["do", "hole"] in ops else []
-                rows.append([f"<strong>{letter}</strong> {part or spec['name']}", ops[0][1], ", ".join(num(v) for v in size), ", ".join(num(v) for v in at), "; ".join(more) or "None"])
+                rows.append([f"<strong>{letter}</strong> {part or spec['name']}<br>{ops[0][1]}", "<br>".join(first + ["Size " + ", ".join(num(v) for v in size)] + more), ", ".join(num(v) for v in at)])
                 waiting.append(letter)
             else:
                 if ops and ops[0][0] == "add":
@@ -248,10 +249,10 @@ class Build:
                 flush()
                 out.append(text)
         flush()
-        head = ("Part", "Shape", "Size (mm)", "Position (mm)", "Settings")
+        head = ("Part and shape", "Size and settings", "Position")     # in the order of work: a turn or a flip after the position would move the shape
         t = ('<div class="table-wrap"><table class="lesson-table"><thead><tr>' + "".join(f'<th scope="col">{h}</th>' for h in head) + "</tr></thead><tbody>"
              + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>") if rows else ""
-        return t + "<ol>" + "".join(f"<li>{s}</li>" for s in out) + "</ol>" + KEY
+        return t + "<ol>" + "".join(f"<li>{s}</li>" for s in out) + "</ol>" + KEY + ("<p>Work from left to right along each row of the table.</p>" if rows else "")
 
 
 def make_task(folder, stage, checks, title, intro, name, alt, hint, done):

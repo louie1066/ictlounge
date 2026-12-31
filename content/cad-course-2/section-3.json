@@ -223,7 +223,7 @@
     {
      "type": "code",
      "title": "Box 2: the lid",
-     "html": "<p>The lid is printed upside down, with its flat top on the plate and the lip pointing up.</p><ol><li>Press <strong>Box</strong>. Size: <strong>80, 60, 3</strong>. Position: <strong>0, −70, 0</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>73.4, 53.4, 6</strong>. Position: <strong>0, −70, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>67.4, 47.4, 10</strong>. Position: <strong>0, −70, 3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong>, <strong>Box 2</strong> and <strong>Box 3 (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The lid is printed upside down, with its flat top on the plate and the lip pointing up.</p><ol><li>Press <strong>Box</strong>. Size: <strong>80, 60, 3</strong>. Position: <strong>0, −⁠70, 0</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>73.4, 53.4, 6</strong>. Position: <strong>0, −⁠70, 2</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>67.4, 47.4, 10</strong>. Position: <strong>0, −⁠70, 3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong>, <strong>Box 2</strong> and <strong>Box 3 (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "box",
       "answer": [
@@ -383,9 +383,9 @@
       }
      ],
      "solution": [
-      "Press Box. Size: 80, 60, 3. Position: 0, −70, 0. Pick Yellow.",
-      "Press Box. Size: 73.4, 53.4, 6. Position: 0, −70, 2. Pick Yellow.",
-      "Press Box. Size: 67.4, 47.4, 10. Position: 0, −70, 3. Press Make hole.",
+      "Press Box. Size: 80, 60, 3. Position: 0, −⁠70, 0. Pick Yellow.",
+      "Press Box. Size: 73.4, 53.4, 6. Position: 0, −⁠70, 2. Pick Yellow.",
+      "Press Box. Size: 67.4, 47.4, 10. Position: 0, −⁠70, 3. Press Make hole.",
       "Press Select several, then None. In Shapes in your design, press Box, Box 2 and Box 3 (hole). Press Group."
      ],
      "hint": "Did the box change too? Press Undo. Select only Box, Box 2 and Box 3 (hole) before you group.",
@@ -701,7 +701,7 @@
     {
      "type": "code",
      "title": "Box 3: notch and label",
-     "html": "<p>The notch helps you open the box, and the label says what is inside. You can type your own short word in place of KEYS.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>20, 20, 10</strong>. Turn <strong>X</strong>: <strong>90</strong>. Position: <strong>0, −30, 30</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the box) and <strong>Cylinder (hole)</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Text</strong>. Type <strong>KEYS</strong> in <strong>Your words</strong>. Letter height: <strong>14</strong>. Thickness: <strong>2</strong>. Open <strong>Flip and centre</strong> and press <strong>Front / back</strong>. Position: <strong>0, −70, −1</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the lid) and <strong>Text (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The notch helps you open the box, and the label says what is inside. You can type your own short word in place of KEYS.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>20, 20, 10</strong>. Turn <strong>X</strong>: <strong>90</strong>. Position: <strong>0, −⁠30, 30</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the box) and <strong>Cylinder (hole)</strong>. Press <strong>Group</strong>.</li><li>Press <strong>Text</strong>. Type <strong>KEYS</strong> in <strong>Your words</strong>. Letter height: <strong>14</strong>. Thickness: <strong>2</strong>. Open <strong>Flip and centre</strong> and press <strong>Front / back</strong>. Position: <strong>0, −⁠70, −⁠1</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press the <strong>first Group</strong> (the lid) and <strong>Text (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "box",
       "answer": [
@@ -964,9 +964,9 @@
       }
      ],
      "solution": [
-      "Press Cylinder. Size: 20, 20, 10. Turn X: 90. Position: 0, −30, 30. Press Make hole.",
+      "Press Cylinder. Size: 20, 20, 10. Turn X: 90. Position: 0, −⁠30, 30. Press Make hole.",
       "Press Select several, then None. In Shapes in your design, press the first Group (the box) and Cylinder (hole). Press Group.",
-      "Press Text. Type KEYS in Your words. Letter height: 14. Thickness: 2. Open Flip and centre and press Front / back. Position: 0, −70, −1. Press Make hole.",
+      "Press Text. Type KEYS in Your words. Letter height: 14. Thickness: 2. Open Flip and centre and press Front / back. Position: 0, −⁠70, −⁠1. Press Make hole.",
       "Press Select several, then None. In Shapes in your design, press the first Group (the lid) and Text (hole). Press Group."
      ],
      "hint": "Did the box and lid join into one group? Press Undo. Each time, select only the two shapes in the step.",

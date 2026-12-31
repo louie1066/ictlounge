@@ -275,7 +275,7 @@
     {
      "type": "code",
      "title": "Sign 2: holes and letters",
-     "html": "<p>Two small holes let you hang the sign. The words are a hole too, taller than the board, so they cut right through.</p><p>You can type your own short word in place of OPEN.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>5, 5, 10</strong>. Position: <strong>−50, 15, −3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>50, 15, −3</strong>.</li><li>Press <strong>Text</strong>. Type <strong>OPEN</strong> in <strong>Your words</strong>. Font: <strong>Stencil</strong>. Press <strong>Bold</strong> to turn it off. Letter height: <strong>20</strong>. Thickness: <strong>10</strong>. Position: <strong>0, 0, −3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Two small holes let you hang the sign. The words are a hole too, taller than the board, so they cut right through.</p><p>You can type your own short word in place of OPEN.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>5, 5, 10</strong>. Position: <strong>−⁠50, 15, −⁠3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Duplicate</strong>. Position: <strong>50, 15, −⁠3</strong>.</li><li>Press <strong>Text</strong>. Type <strong>OPEN</strong> in <strong>Your words</strong>. Font: <strong>Stencil</strong>. Press <strong>Bold</strong> to turn it off. Letter height: <strong>20</strong>. Thickness: <strong>10</strong>. Position: <strong>0, 0, −⁠3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "sign",
       "answer": [
@@ -529,9 +529,9 @@
       }
      ],
      "solution": [
-      "Press Cylinder. Size: 5, 5, 10. Position: −50, 15, −3. Press Make hole.",
-      "Press Duplicate. Position: 50, 15, −3.",
-      "Press Text. Type OPEN in Your words. Font: Stencil. Press Bold to turn it off. Letter height: 20. Thickness: 10. Position: 0, 0, −3. Press Make hole.",
+      "Press Cylinder. Size: 5, 5, 10. Position: −⁠50, 15, −⁠3. Press Make hole.",
+      "Press Duplicate. Position: 50, 15, −⁠3.",
+      "Press Text. Type OPEN in Your words. Font: Stencil. Press Bold to turn it off. Letter height: 20. Thickness: 10. Position: 0, 0, −⁠3. Press Make hole.",
       "Press Select several, then All. Press Group."
      ],
      "hint": "Do bits of a letter fall out? Choose the Stencil font and turn Bold off. Do the letters run into the frame? Make the Letter height smaller.",
@@ -607,7 +607,7 @@
     {
      "type": "code",
      "title": "Hook 1: plate, arm and brace",
-     "html": "<p>The back plate takes the screws, the arm holds your things and the wedge props up the arm.</p><ol><li>Press <strong>Box</strong>. Size: <strong>30, 100, 5</strong>. <strong>Rounded edges</strong>: <strong>1</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Red</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>14, 10, 40</strong>. Position: <strong>0, −10, 3</strong>. Pick <strong>Red</strong>.</li><li>Press <strong>Wedge</strong>. Size: <strong>20, 14, 20</strong>. Turn <strong>Z</strong>: <strong>90</strong>. Position: <strong>0, −24, 4</strong>. Pick <strong>Orange</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The back plate takes the screws, the arm holds your things and the wedge props up the arm.</p><ol><li>Press <strong>Box</strong>. Size: <strong>30, 100, 5</strong>. <strong>Rounded edges</strong>: <strong>1</strong>. Position: <strong>0, 0, 0</strong>. Pick <strong>Red</strong>.</li><li>Press <strong>Box</strong>. Size: <strong>14, 10, 40</strong>. Position: <strong>0, −⁠10, 3</strong>. Pick <strong>Red</strong>.</li><li>Press <strong>Wedge</strong>. Size: <strong>20, 14, 20</strong>. Turn <strong>Z</strong>: <strong>90</strong>. Position: <strong>0, −⁠24, 4</strong>. Pick <strong>Orange</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "hook",
       "answer": [
@@ -709,8 +709,8 @@
      ],
      "solution": [
       "Press Box. Size: 30, 100, 5. Rounded edges: 1. Position: 0, 0, 0. Pick Red.",
-      "Press Box. Size: 14, 10, 40. Position: 0, −10, 3. Pick Red.",
-      "Press Wedge. Size: 20, 14, 20. Turn Z: 90. Position: 0, −24, 4. Pick Orange."
+      "Press Box. Size: 14, 10, 40. Position: 0, −⁠10, 3. Pick Red.",
+      "Press Wedge. Size: 20, 14, 20. Turn Z: 90. Position: 0, −⁠24, 4. Pick Orange."
      ],
      "hint": "Does the wedge slope the wrong way? Check that Turn Z is 90, not Turn X or Turn Y.",
      "done": "The arm and its brace are one strong shape with the plate.",
@@ -770,7 +770,7 @@
     {
      "type": "code",
      "title": "Hook 2: the cap",
-     "html": "<p>The cap stops things sliding off the end of the arm.</p><ol><li>Press <strong>Cone</strong>. Size: <strong>22, 22, 6</strong>. <strong>Width of the top</strong>: <strong>50</strong>. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position: <strong>0, −10, 37</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Half ball</strong>. Size: <strong>22, 22, 11</strong>. Position: <strong>0, −10, 42.5</strong>. Pick <strong>Yellow</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The cap stops things sliding off the end of the arm.</p><ol><li>Press <strong>Cone</strong>. Size: <strong>22, 22, 6</strong>. <strong>Width of the top</strong>: <strong>50</strong>. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position: <strong>0, −⁠10, 37</strong>. Pick <strong>Yellow</strong>.</li><li>Press <strong>Half ball</strong>. Size: <strong>22, 22, 11</strong>. Position: <strong>0, −⁠10, 42.5</strong>. Pick <strong>Yellow</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "hook",
       "answer": [
@@ -948,8 +948,8 @@
       }
      ],
      "solution": [
-      "Press Cone. Size: 22, 22, 6. Width of the top: 50. Open Flip and centre and press Up / down. Position: 0, −10, 37. Pick Yellow.",
-      "Press Half ball. Size: 22, 22, 11. Position: 0, −10, 42.5. Pick Yellow."
+      "Press Cone. Size: 22, 22, 6. Width of the top: 50. Open Flip and centre and press Up / down. Position: 0, −⁠10, 37. Pick Yellow.",
+      "Press Half ball. Size: 22, 22, 11. Position: 0, −⁠10, 42.5. Pick Yellow."
      ],
      "hint": "Is the wide end of the cone at the bottom? Select the cone, open Flip and centre and press Up / down once.",
      "done": "The cap is rounded on top and sloped underneath.",
@@ -1024,7 +1024,7 @@
     {
      "type": "code",
      "title": "Hook 3: the screw holes",
-     "html": "<p>Join a cylinder and a cone into one screw hole cutter, then copy it to the other end.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>4.5, 4.5, 12</strong>. Position: <strong>0, 42, −3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Cone</strong>. Size: <strong>9, 9, 3</strong>. <strong>Width of the top</strong>: <strong>50</strong>. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position: <strong>0, 42, 2.1</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder (hole)</strong> and <strong>Cone 2 (hole)</strong>. Press <strong>Group</strong>. This is your screw hole cutter.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, −42, −3</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Join a cylinder and a cone into one screw hole cutter, then copy it to the other end.</p><ol><li>Press <strong>Cylinder</strong>. Size: <strong>4.5, 4.5, 12</strong>. Position: <strong>0, 42, −⁠3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Cone</strong>. Size: <strong>9, 9, 3</strong>. <strong>Width of the top</strong>: <strong>50</strong>. Open <strong>Flip and centre</strong> and press <strong>Up / down</strong>. Position: <strong>0, 42, 2.1</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Cylinder (hole)</strong> and <strong>Cone 2 (hole)</strong>. Press <strong>Group</strong>. This is your screw hole cutter.</li><li>Press <strong>Duplicate</strong>. Position: <strong>0, −⁠42, −⁠3</strong>.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "hook",
       "answer": [
@@ -1345,10 +1345,10 @@
       }
      ],
      "solution": [
-      "Press Cylinder. Size: 4.5, 4.5, 12. Position: 0, 42, −3. Press Make hole.",
+      "Press Cylinder. Size: 4.5, 4.5, 12. Position: 0, 42, −⁠3. Press Make hole.",
       "Press Cone. Size: 9, 9, 3. Width of the top: 50. Open Flip and centre and press Up / down. Position: 0, 42, 2.1. Press Make hole.",
       "Press Select several, then None. In Shapes in your design, press Cylinder (hole) and Cone 2 (hole). Press Group. This is your screw hole cutter.",
-      "Press Duplicate. Position: 0, −42, −3.",
+      "Press Duplicate. Position: 0, −⁠42, −⁠3.",
       "Press Select several, then All. Press Group."
      ],
      "hint": "No cone shaped top in the hole? Check that the cone is flipped Up / down and that both cutters are holes before you group.",

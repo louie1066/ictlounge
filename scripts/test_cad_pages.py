@@ -101,7 +101,7 @@ def full(page, l, i):
     page.locator('.c3--full [data-do="full"]').click()
     page.wait_for_timeout(200)
     note(not page.locator(".fs-panel").count(), l["id"], i + 1, "the panel stays after full screen")
-    seen = page.evaluate("() => { const r = document.querySelector('.is-current [data-do=\\"full\\"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }")
+    seen = page.evaluate("() => { const r = document.querySelector('.is-current [data-do=full]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }")
     note(seen, l["id"], i + 1, "the full screen button is not in view after full screen")
 
 

@@ -25,3 +25,5 @@
   .lesson-layout:has(.pc-step--code.is-current) { grid-template-columns: minmax(0, 1fr); }
   .lesson-layout:has(.pc-step--code.is-current) > .pc-side { display: none; }
 }
+/* The parts table of 3D Design Advanced in the full screen steps panel, which can be only 256px wide */
+.fs-open .fs-body .lesson-table :is(th, td) { padding: 6px 5px; font-size: 0.84rem; overflow-wrap: normal; }

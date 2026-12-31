@@ -43,7 +43,7 @@
     {
      "type": "learn",
      "title": "Read the table",
-     "html": "<p>Each row of a table is one shape. Add the shapes in order, from A downwards.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Column</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><td>Shape</td><td>Press the button with this name.</td></tr><tr><td>Size</td><td>Type Width, Depth and Height.</td></tr><tr><td>Position</td><td>Type Left / right, Front / back and Above base.</td></tr><tr><td>Settings</td><td>Do what it says, such as pick a colour or press <strong>Make hole</strong>.</td></tr></tbody></table></div><p>Then follow the numbered steps under the table.</p>",
+     "html": "<p>Each row of a table is one shape. Add the shapes in order, from A downwards.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Column</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><td>Part and shape</td><td>The second line is the shape. Press the button with this name.</td></tr><tr><td>Size and settings</td><td>Type Width, Depth and Height. Then do what the other lines say, such as turn it, pick a colour or press <strong>Make hole</strong>.</td></tr><tr><td>Position</td><td>Type Left / right, Front / back and Above base.</td></tr></tbody></table></div><p>Work from left to right. A turn after you type the position would move the shape.</p><p>The numbered steps under the table tell you when to add each part.</p>",
      "cheat": [
       {
        "code": "Parts table",
@@ -67,7 +67,7 @@
     {
      "type": "code",
      "title": "Lantern 1: the body",
-     "html": "<p>The body holds the light. Its floor keeps the light from falling through.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Outside</td><td>Cylinder</td><td>70, 70, 80</td><td>0, 0, 0</td><td>Orange</td></tr><tr><td><strong>B</strong> Inside</td><td>Cylinder</td><td>64, 64, 80</td><td>0, 0, 3</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The body holds the light. Its floor keeps the light from falling through.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Outside<br>Cylinder</td><td>Size 70, 70, 80<br>Orange</td><td>0, 0, 0</td></tr><tr><td><strong>B</strong> Inside<br>Cylinder</td><td>Size 64, 64, 80<br><strong>Make hole</strong></td><td>0, 0, 3</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "lantern",
       "answer": [
@@ -220,7 +220,7 @@
     {
      "type": "code",
      "title": "Lantern 2: the first cross",
-     "html": "<p>You group two bars into one cutter. Then you can copy four slots at once.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Slot cutter</td><td>Box</td><td>8, 100, 40</td><td>0, 0, 20</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add part <strong>A</strong> from the table.</li><li>Press <strong>Duplicate</strong>. Turn <strong>Z</strong>: <strong>90</strong>. Position: <strong>0, 0, 20</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press both <strong>Box (hole)</strong> shapes. Press <strong>Group</strong>. You have a cross that cuts four slots.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>You group two bars into one cutter. Then you can copy four slots at once.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Slot cutter<br>Box</td><td>Size 8, 100, 40<br><strong>Make hole</strong></td><td>0, 0, 20</td></tr></tbody></table></div><ol><li>Add part <strong>A</strong> from the table.</li><li>Press <strong>Duplicate</strong>. Turn <strong>Z</strong>: <strong>90</strong>. Position: <strong>0, 0, 20</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press both <strong>Box (hole)</strong> shapes. Press <strong>Group</strong>. You have a cross that cuts four slots.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "lantern",
       "answer": [
@@ -776,7 +776,7 @@
     {
      "type": "code",
      "title": "Gears 1: the first gear",
-     "html": "<p>The middle hole lets the gear turn on its peg. The handle lets you turn it with one finger.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Gear</td><td>Star</td><td>48, 48, 8</td><td>−21, 0, 0</td><td>Points 12; Inner size 70%; Yellow</td></tr><tr><td><strong>B</strong> Middle hole</td><td>Cylinder</td><td>8.6, 8.6, 20</td><td>−21, 0, −5</td><td><strong>Make hole</strong></td></tr><tr><td><strong>C</strong> Handle</td><td>Cylinder</td><td>6, 6, 12</td><td>−10, 0, 7</td><td>Red</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong> and <strong>C</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The middle hole lets the gear turn on its peg. The handle lets you turn it with one finger.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Gear<br>Star</td><td>Points 12<br>Inner size 70%<br>Size 48, 48, 8<br>Yellow</td><td>−⁠21, 0, 0</td></tr><tr><td><strong>B</strong> Middle hole<br>Cylinder</td><td>Size 8.6, 8.6, 20<br><strong>Make hole</strong></td><td>−⁠21, 0, −⁠5</td></tr><tr><td><strong>C</strong> Handle<br>Cylinder</td><td>Size 6, 6, 12<br>Red</td><td>−⁠10, 0, 7</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong> and <strong>C</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "gears",
       "answer": [
@@ -872,9 +872,9 @@
       }
      ],
      "solution": [
-      "Press Star. Points: 12. Inner size: 70. Size: 48, 48, 8. Position: −21, 0, 0. Pick Yellow.",
-      "Press Cylinder. Size: 8.6, 8.6, 20. Position: −21, 0, −5. Press Make hole.",
-      "Press Cylinder. Size: 6, 6, 12. Position: −10, 0, 7. Pick Red.",
+      "Press Star. Points: 12. Inner size: 70. Size: 48, 48, 8. Position: −⁠21, 0, 0. Pick Yellow.",
+      "Press Cylinder. Size: 8.6, 8.6, 20. Position: −⁠21, 0, −⁠5. Press Make hole.",
+      "Press Cylinder. Size: 6, 6, 12. Position: −⁠10, 0, 7. Pick Red.",
       "Press Select several, then All. Press Group."
      ],
      "hint": "Does the star have the wrong number of points? Type 12 in Points and 70 in Inner size, then type the size again.",
@@ -1245,7 +1245,7 @@
     {
      "type": "code",
      "title": "Gears 3: the base",
-     "html": "<p>The base holds the gears at the right distance from each other.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Base</td><td>Box</td><td>80, 20, 4</td><td>0, −45, 0</td><td>Rounded edges 1; Blue</td></tr><tr><td><strong>B</strong> Left peg</td><td>Cylinder</td><td>8, 8, 14</td><td>−21, −45, 3</td><td>Blue</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Duplicate</strong>. Position: <strong>21, −45, 3</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and both <strong>Cylinder</strong> shapes. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The base holds the gears at the right distance from each other.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Base<br>Box</td><td>Size 80, 20, 4<br>Rounded edges 1<br>Blue</td><td>0, −⁠45, 0</td></tr><tr><td><strong>B</strong> Left peg<br>Cylinder</td><td>Size 8, 8, 14<br>Blue</td><td>−⁠21, −⁠45, 3</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Duplicate</strong>. Position: <strong>21, −⁠45, 3</strong>.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and both <strong>Cylinder</strong> shapes. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "gears",
       "answer": [
@@ -1565,9 +1565,9 @@
       }
      ],
      "solution": [
-      "Press Box. Size: 80, 20, 4. Rounded edges: 1. Position: 0, −45, 0. Pick Blue.",
-      "Press Cylinder. Size: 8, 8, 14. Position: −21, −45, 3. Pick Blue.",
-      "Press Duplicate. Position: 21, −45, 3.",
+      "Press Box. Size: 80, 20, 4. Rounded edges: 1. Position: 0, −⁠45, 0. Pick Blue.",
+      "Press Cylinder. Size: 8, 8, 14. Position: −⁠21, −⁠45, 3. Pick Blue.",
+      "Press Duplicate. Position: 21, −⁠45, 3.",
       "Press Select several, then None. In Shapes in your design, press Box and both Cylinder shapes. Press Group."
      ],
      "hint": "Did a gear join the base? Press Undo, then select only the Box and the two Cylinder shapes before you press Group.",
@@ -1583,7 +1583,7 @@
     {
      "type": "code",
      "title": "Gears 4: the virtual test",
-     "html": "<p>Now check that both gears fit on their pegs and mesh.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>first Group</strong>. Position: <strong>−21, −45, 4.3</strong>.</li><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>. Position: <strong>21, −45, 4.3</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Now check that both gears fit on their pegs and mesh.</p><ol><li>In <strong>Shapes in your design</strong>, press the <strong>first Group</strong>. Position: <strong>−⁠21, −⁠45, 4.3</strong>.</li><li>In <strong>Shapes in your design</strong>, press the <strong>second Group</strong>. Position: <strong>21, −⁠45, 4.3</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
      "cad": {
       "name": "gears",
       "answer": [
@@ -1956,8 +1956,8 @@
       }
      ],
      "solution": [
-      "In Shapes in your design, press the first Group. Position: −21, −45, 4.3.",
-      "In Shapes in your design, press the second Group. Position: 21, −45, 4.3."
+      "In Shapes in your design, press the first Group. Position: −⁠21, −⁠45, 4.3.",
+      "In Shapes in your design, press the second Group. Position: 21, −⁠45, 4.3."
      ],
      "hint": "Is a peg not through its hole? Check Left / right: -21 for the first gear and 21 for the second.",
      "done": "Both gears fit on their pegs. The test has passed.",

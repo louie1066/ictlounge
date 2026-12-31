@@ -58,7 +58,7 @@
     {
      "type": "code",
      "title": "Cage 1: the room and windows",
-     "html": "<p>The round room leaves space for the ball. The windows let you see it and push it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Cage</td><td>Box</td><td>50, 50, 45</td><td>0, 0, 0</td><td>Purple</td></tr><tr><td><strong>B</strong> Room for the ball</td><td>Sphere</td><td>47, 47, 47</td><td>0, 0, −3.5</td><td><strong>Make hole</strong></td></tr><tr><td><strong>C</strong> Window, up and down</td><td>Cylinder</td><td>32, 32, 80</td><td>0, 0, −20</td><td><strong>Make hole</strong></td></tr><tr><td><strong>D</strong> Window, front to back</td><td>Cylinder</td><td>32, 32, 80</td><td>0, 0, 4</td><td>Turn X 90; <strong>Make hole</strong></td></tr><tr><td><strong>E</strong> Window, left to right</td><td>Cylinder</td><td>32, 32, 80</td><td>0, 0, 4</td><td>Turn Y 90; <strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong>, <strong>C</strong>, <strong>D</strong> and <strong>E</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The round room leaves space for the ball. The windows let you see it and push it.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Cage<br>Box</td><td>Size 50, 50, 45<br>Purple</td><td>0, 0, 0</td></tr><tr><td><strong>B</strong> Room for the ball<br>Sphere</td><td>Size 47, 47, 47<br><strong>Make hole</strong></td><td>0, 0, −⁠3.5</td></tr><tr><td><strong>C</strong> Window, up and down<br>Cylinder</td><td>Size 32, 32, 80<br><strong>Make hole</strong></td><td>0, 0, −⁠20</td></tr><tr><td><strong>D</strong> Window, front to back<br>Cylinder</td><td>Size 32, 32, 80<br>Turn X 90<br><strong>Make hole</strong></td><td>0, 0, 4</td></tr><tr><td><strong>E</strong> Window, left to right<br>Cylinder</td><td>Size 32, 32, 80<br>Turn Y 90<br><strong>Make hole</strong></td><td>0, 0, 4</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong>, <strong>B</strong>, <strong>C</strong>, <strong>D</strong> and <strong>E</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "cage",
       "answer": [
@@ -180,8 +180,8 @@
      ],
      "solution": [
       "Press Box. Size: 50, 50, 45. Position: 0, 0, 0. Pick Purple.",
-      "Press Sphere. Size: 47, 47, 47. Position: 0, 0, −3.5. Press Make hole.",
-      "Press Cylinder. Size: 32, 32, 80. Position: 0, 0, −20. Press Make hole.",
+      "Press Sphere. Size: 47, 47, 47. Position: 0, 0, −⁠3.5. Press Make hole.",
+      "Press Cylinder. Size: 32, 32, 80. Position: 0, 0, −⁠20. Press Make hole.",
       "Press Cylinder. Size: 32, 32, 80. Turn X: 90. Position: 0, 0, 4. Press Make hole.",
       "Press Cylinder. Size: 32, 32, 80. Turn Y: 90. Position: 0, 0, 4. Press Make hole.",
       "Press Select several, then All. Press Group."
@@ -263,7 +263,7 @@
     {
      "type": "code",
      "title": "Cage 2: round the corners",
-     "html": "<p>Sharp corners are cut away, so the cage feels round in your hand.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Big block</td><td>Box</td><td>90, 90, 90</td><td>0, 0, −25</td><td>Black</td></tr><tr><td><strong>B</strong> Part to keep</td><td>Sphere</td><td>66, 66, 66</td><td>0, 0, −13</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Sphere (hole)</strong>. Press <strong>Group</strong>. Then press <strong>Make hole</strong>. This cutter keeps only what is inside the ball.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>Sharp corners are cut away, so the cage feels round in your hand.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Big block<br>Box</td><td>Size 90, 90, 90<br>Black</td><td>0, 0, −⁠25</td></tr><tr><td><strong>B</strong> Part to keep<br>Sphere</td><td>Size 66, 66, 66<br><strong>Make hole</strong></td><td>0, 0, −⁠13</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Box</strong> and <strong>Sphere (hole)</strong>. Press <strong>Group</strong>. Then press <strong>Make hole</strong>. This cutter keeps only what is inside the ball.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "cage",
       "answer": [
@@ -517,8 +517,8 @@
       }
      ],
      "solution": [
-      "Press Box. Size: 90, 90, 90. Position: 0, 0, −25. Pick Black.",
-      "Press Sphere. Size: 66, 66, 66. Position: 0, 0, −13. Press Make hole.",
+      "Press Box. Size: 90, 90, 90. Position: 0, 0, −⁠25. Pick Black.",
+      "Press Sphere. Size: 66, 66, 66. Position: 0, 0, −⁠13. Press Make hole.",
       "Press Select several, then None. In Shapes in your design, press Box and Sphere (hole). Press Group. Then press Make hole. This cutter keeps only what is inside the ball.",
       "Press Select several, then All. Press Group."
      ],
@@ -606,7 +606,7 @@
     {
      "type": "code",
      "title": "Cage 3: the ball",
-     "html": "<p>The ball is grouped only with its own cutter, so it stays loose from the cage.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size (mm)</th><th scope=\"col\">Position (mm)</th><th scope=\"col\">Settings</th></tr></thead><tbody><tr><td><strong>A</strong> Loose ball</td><td>Sphere</td><td>42, 42, 42</td><td>0, 0, −1</td><td>Yellow</td></tr><tr><td><strong>B</strong> Flat foot cutter</td><td>Box</td><td>60, 60, 10</td><td>0, 0, −10</td><td><strong>Make hole</strong></td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Sphere</strong> and <strong>Box (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p>",
+     "html": "<p>The ball is grouped only with its own cutter, so it stays loose from the cage.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part and shape</th><th scope=\"col\">Size and settings</th><th scope=\"col\">Position</th></tr></thead><tbody><tr><td><strong>A</strong> Loose ball<br>Sphere</td><td>Size 42, 42, 42<br>Yellow</td><td>0, 0, −⁠1</td></tr><tr><td><strong>B</strong> Flat foot cutter<br>Box</td><td>Size 60, 60, 10<br><strong>Make hole</strong></td><td>0, 0, −⁠10</td></tr></tbody></table></div><ol><li>Add parts <strong>A</strong> and <strong>B</strong> from the table.</li><li>Press <strong>Select several</strong>, then <strong>None</strong>. In <strong>Shapes in your design</strong>, press <strong>Sphere</strong> and <strong>Box (hole)</strong>. Press <strong>Group</strong>.</li></ol><p><strong>Size</strong> means Width, Depth, Height. <strong>Position</strong> means Left / right, Front / back, Above base.</p><p>Work from left to right along each row of the table.</p>",
      "cad": {
       "name": "cage",
       "answer": [
@@ -932,8 +932,8 @@
       }
      ],
      "solution": [
-      "Press Sphere. Size: 42, 42, 42. Position: 0, 0, −1. Pick Yellow.",
-      "Press Box. Size: 60, 60, 10. Position: 0, 0, −10. Press Make hole.",
+      "Press Sphere. Size: 42, 42, 42. Position: 0, 0, −⁠1. Pick Yellow.",
+      "Press Box. Size: 60, 60, 10. Position: 0, 0, −⁠10. Press Make hole.",
       "Press Select several, then None. In Shapes in your design, press Sphere and Box (hole). Press Group."
      ],
      "hint": "Did the ball join the cage? Press Undo, then group only the Sphere and the Box hole.",
